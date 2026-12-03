@@ -65,8 +65,8 @@ jobs:
       - name: Fetch the Maxima source tree
         run: tools/fetch-maxima.sh
       - run: moon update
-      - run: moon test --release core -f 'lisp eval*'
-      - run: moon test --release core -f 'smoke*'
+      - run: /usr/bin/time -v moon test --release -j 1 core -f 'lisp eval*'
+      - run: /usr/bin/time -v moon test --release -j 1 core -f 'smoke*'
 
   testsuite:
     name: Maxima test suite (${{ matrix.suite }})
