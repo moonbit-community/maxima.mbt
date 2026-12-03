@@ -1,6 +1,9 @@
 import {
   "moonbit-community/maxima/lisp",
   "moonbitlang/core/bigint",
+  "moonbitlang/core/buffer",
+  "moonbitlang/core/cmp",
+  "moonbitlang/core/double",
   "moonbitlang/core/math",
   "moonbit-community/maxima/slatec",
   "moonbit-community/maxima/f2cl",
