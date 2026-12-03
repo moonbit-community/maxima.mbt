@@ -305,7 +305,7 @@ pub fn subseq(s : Value, start : Int, end? : Int) -> Value raise LispError {
       if a.elt == "character" {
         Str(lstring(s) |> substring(start, end=e))
       } else {
-        vector(a.data[start:e].to_array())
+        vector(a.data[start:e].to_owned())
       }
     }
     _ => raise type_error(s, "sequence")

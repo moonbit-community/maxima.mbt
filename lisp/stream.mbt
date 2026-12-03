@@ -119,7 +119,7 @@ pub fn directory_p(path : String) -> Bool {
 ///|
 /// Entries of a directory.
 pub fn list_directory(path : String) -> Array[String] {
-  (@fs.read_dir(path) catch { _ => [][:] }).to_array()
+  (@fs.read_dir(path) catch { _ => [][:] }).to_owned()
 }
 
 ///|
@@ -211,7 +211,7 @@ pub let error_output : Value = {
 ///|
 /// `(make-string-output-stream)`
 pub fn make_string_output_stream() -> Value {
-  Stream(new_stream(out=StringBuilder::new()))
+  Stream(new_stream(out=StringBuilder::StringBuilder()))
 }
 
 ///|
@@ -502,7 +502,7 @@ pub fn unread_char(c : Char, stream? : Value = Nil) -> Unit {
 /// `(read-line stream nil eof)`
 pub fn read_line(stream? : Value = Nil) -> String? {
   let st = in_stream(stream)
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut any = false
   while true {
     match st.read_char() {

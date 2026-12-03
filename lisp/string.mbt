@@ -26,7 +26,7 @@ pub fn lstring(x : Value) -> String {
   match x {
     Str(s) => s
     Vec(a) => {
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       let n = match a.fill {
         Some(f) => f
         None => a.data.length()
@@ -137,7 +137,7 @@ pub fn code_char(n : Int) -> Char {
 ///|
 /// `(string-upcase s)`
 pub fn string_upcase(s : String) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in s {
     sb.write_char(char_upcase(c))
   }
@@ -147,7 +147,7 @@ pub fn string_upcase(s : String) -> String {
 ///|
 /// `(string-downcase s)`
 pub fn string_downcase(s : String) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in s {
     sb.write_char(char_downcase(c))
   }
@@ -167,7 +167,7 @@ pub fn string_chars(s : String) -> Array[Char] {
 ///|
 /// String from characters.
 pub fn chars_to_string(cs : Array[Char]) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in cs {
     sb.write_char(c)
   }
@@ -196,7 +196,7 @@ pub fn char_at(s : String, i : Int) -> Char raise LispError {
 pub fn substring(s : String, start : Int, end? : Int) -> String {
   let cs = string_chars(s)
   let e = end.unwrap_or(cs.length())
-  chars_to_string(cs[start:e].to_array())
+  chars_to_string(cs[start:e].to_owned())
 }
 
 ///|
@@ -223,7 +223,7 @@ pub fn string_left_trim(bag : String, s : String) -> String {
   while i < cs.length() && bs.contains(cs[i]) {
     i += 1
   }
-  chars_to_string(cs[i:].to_array())
+  chars_to_string(cs[i:].to_owned())
 }
 
 ///|
@@ -234,7 +234,7 @@ pub fn string_right_trim(bag : String, s : String) -> String {
   while j > 0 && bs.contains(cs[j - 1]) {
     j -= 1
   }
-  chars_to_string(cs[0:j].to_array())
+  chars_to_string(cs[0:j].to_owned())
 }
 
 ///|
@@ -283,7 +283,7 @@ pub fn string_equal(a : String, b : String) -> Bool {
 ///|
 /// `(concatenate 'string ...)`
 pub fn concat_strings(xs : Array[Value]) -> Value {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for x in xs {
     match x {
       Char(c) => sb.write_char(c)
@@ -309,7 +309,7 @@ pub fn string_to_char_list(s : String) -> Value {
 ///|
 /// `(coerce chars 'string)` from a list of characters.
 pub fn char_list_to_string(l : Value) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for x in l.iter() {
     match x {
       Char(c) => sb.write_char(c)
@@ -352,7 +352,7 @@ pub fn parse_integer(s : String, radix? : Int = 10) -> Value? {
 /// Split a string on a separator character.
 pub fn split_string(s : String, sep : Char) -> Array[String] {
   let r = []
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in s {
     if c == sep {
       r.push(sb.to_string())

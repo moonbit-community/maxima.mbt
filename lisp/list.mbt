@@ -286,7 +286,7 @@ pub fn list_to_array(l : Value) -> Array[Value] {
 ///|
 /// Iterate over the elements of a list.
 pub fn Value::iter(self : Value) -> Iter[Value] {
-  Iter::new(fn() {
+  Iter::Iter(fn() {
     let mut p = self
     fn() -> Value? {
       match p {
@@ -1191,8 +1191,8 @@ fn merge_sort(
     return arr
   }
   let mid = n / 2
-  let a = merge_sort(arr[0:mid].to_array(), lt)
-  let b = merge_sort(arr[mid:].to_array(), lt)
+  let a = merge_sort(arr[0:mid].to_owned(), lt)
+  let b = merge_sort(arr[mid:].to_owned(), lt)
   let r = Array(capacity=n)
   let mut i = 0
   let mut j = 0

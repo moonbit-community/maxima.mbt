@@ -149,7 +149,7 @@ pub fn lread_from_string(
   eof_value? : Value = Nil,
 ) -> (Value, Int) raise LispError {
   let chars = string_chars(s)
-  let st = out_or_in_stream(chars_to_string(chars[start:].to_array()))
+  let st = out_or_in_stream(chars_to_string(chars[start:].to_owned()))
   let v = lread_stream(Stream(st), eof_error~, eof_value~)
   // the number of characters consumed, minus those pushed back
   let consumed_units = st.pos
@@ -262,7 +262,7 @@ fn LReader::read_inner(self : LReader) -> Value? raise LispError {
         _ => Some(list2(qq_unquote, self.read()))
       }
     '"' => {
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       while true {
         let d = self.next_or_eof()
         if d == '"' {
@@ -353,7 +353,7 @@ fn LReader::base(self : LReader) -> Int {
 fn LReader::token(
   self : LReader,
 ) -> (String, Bool, String?, Bool) raise LispError {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut escaped = false
   let mut pkg : String? = None
   let mut internal = false
@@ -620,7 +620,7 @@ fn LReader::read_dispatch(self : LReader) -> Value? raise LispError {
     '\\' => {
       // a character: one char, or a name
       let first = self.next_or_eof()
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       sb.write_char(first)
       while self.peek() is Some(c) && !is_terminating(c) {
         sb.write_char(c)
@@ -700,7 +700,7 @@ fn LReader::read_dispatch(self : LReader) -> Value? raise LispError {
         self.next() |> ignore
         meval_flag = false
       }
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       while true {
         let c = self.next_or_eof()
         sb.write_char(c)
@@ -843,7 +843,7 @@ pub fn parse_number_token(tok : String) -> Value? {
   // float: digits, optional '.', optional exponent with marker e/d/f/s/l
   let mut has_digit = false
   let mut ok = true
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut seen_exp = false
   for c in tok {
     if c.is_ascii_digit() {

@@ -129,7 +129,7 @@ fn ffloat_to_digits(
     mp = two
     mm = BigInt::from_int(1)
   }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let generate = (r0 : BigInt, s : BigInt, mp0 : BigInt, mm0 : BigInt) => {
     let mut r = r0
     let mut mp = mp0
@@ -317,7 +317,7 @@ fn ffloat_to_string(
     None => e0
   }
   let e = if x.zero { e1 } else { e1 + sc }
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   let len = string.length()
   if (e == 0 && exponent_zero is Some(_)) || e > 0 {
     out.write_view(string[:len.min(e)])

@@ -34,7 +34,7 @@ pub fn format_to_string(
     i: 0,
     args,
     ai: 0,
-    out: StringBuilder::new(),
+    out: StringBuilder::StringBuilder(),
     hook,
   }
   fmt_run(st, st.ctl.length()) |> ignore
@@ -155,7 +155,7 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
     while st.i < end {
       let ch = st.ctl[st.i]
       if ch.is_ascii_digit() || ch == '-' || ch == '+' {
-        let sb = StringBuilder::new()
+        let sb = StringBuilder::StringBuilder()
         sb.write_char(ch)
         st.i += 1
         while st.i < end && st.ctl[st.i].is_ascii_digit() {
@@ -375,7 +375,7 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
         }
       '(' => {
         let (close, _) = fmt_find_close(st.ctl, st.i, ')')
-        let sub = StringBuilder::new()
+        let sub = StringBuilder::StringBuilder()
         let st2 = {
           ctl: st.ctl,
           i: st.i,
@@ -562,7 +562,7 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
       '<' => {
         // justification: just output the segments concatenated
         let (close, _) = fmt_find_close(st.ctl, st.i, '>')
-        let sub = StringBuilder::new()
+        let sub = StringBuilder::StringBuilder()
         let st2 = {
           ctl: st.ctl,
           i: st.i,
@@ -597,7 +597,7 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
 fn group_digits(s : String) -> String {
   let neg = s.has_prefix("-")
   let digits = if neg { s[1:] } else { s[:] }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let n = digits.length()
   for i in 0..<n {
     if i > 0 && (n - i) % 3 == 0 {
@@ -610,7 +610,7 @@ fn group_digits(s : String) -> String {
 
 ///|
 fn capitalize_words(s : String) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut start = true
   for c in s {
     if alphanumericp(c) {
@@ -755,7 +755,7 @@ pub fn format_general(x : Double, w : Int?, d : Int?) -> String {
 fn roman(n : Int) -> String {
   let vals = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
   let syms = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut m = n
   for i, v in vals {
     while m >= v {

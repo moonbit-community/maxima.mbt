@@ -45,7 +45,7 @@ fn subnormal_digits(d : Double) -> (String, Int) {
     mm = mm * ten
     k -= 1
   }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   while true {
     let rr = r * ten
     let dgt = rr / s
@@ -316,7 +316,7 @@ pub fn print_value(sb : StringBuilder, x : Value, escape : Bool) -> Unit {
 ///|
 /// `(prin1-to-string x)`
 pub fn prin1_to_string(x : Value) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   print_value(sb, x, true)
   sb.to_string()
 }
@@ -324,7 +324,7 @@ pub fn prin1_to_string(x : Value) -> String {
 ///|
 /// `(princ-to-string x)`
 pub fn princ_to_string(x : Value) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   print_value(sb, x, false)
   sb.to_string()
 }

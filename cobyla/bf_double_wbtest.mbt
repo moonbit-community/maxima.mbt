@@ -129,7 +129,7 @@ impl BfReal for Double with coerce_bigfloat(a) {
 ///|
 impl BfReal for Double with format_directive(a, d) {
   // the double-precision code's directive
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let saved = @f2cl.output_hook.val
   @f2cl.output_hook.val = s => sb.write_string(s)
   fformat(6, [Dir(d.replace(old="E/bigfloat:format-e/", new="EE"))], [AD(a)])
@@ -144,7 +144,7 @@ impl BfReal for Double with calcfc(_n, _m, x, _f, con, co) {
 
 ///|
 fn bf_test_bits(xs : Iter[Double]) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for x in xs {
     sb.write_string(" " + x.reinterpret_as_int64().to_string())
   }
@@ -164,7 +164,7 @@ fn bf_test_run(
   bf_test_problem.val = p
   let n = x0.length()
   let size = n * (3 * n + 2 * m + 11) + 4 * m + 6 + 6
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   let saved = @f2cl.output_hook.val
   @f2cl.output_hook.val = s => out.write_string(s)
   // double precision
