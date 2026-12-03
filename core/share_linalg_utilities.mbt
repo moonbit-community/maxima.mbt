@@ -2,9 +2,9 @@
 
 ///|
 fn inform(level : Value, pck : Value, msg : Value, arg : Value) -> Value raise {
-  if member(
+  if list_member(
       level,
-      member(
+      list_member(
         d_get(q_d_infolevel, pck),
         list3(q_d_debug, q_d_verbose, q_d_silent),
       ),

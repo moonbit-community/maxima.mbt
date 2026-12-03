@@ -64,7 +64,7 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
           continue
         }
         if d_ratp(gr).truthy() {
-          if member(q_trunc, car(gr)).truthy() {
+          if list_member(q_trunc, car(gr)).truthy() {
             return srf(list3(list1(q_mexpt), gr, pot))
           } else if integerp(pot) {
             let g = gr
@@ -160,7 +160,7 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
             res = flonum_eval(q_p_sqrt, gr)
             res.truthy() ||
             (
-              !member(q_simp, cdar(x)).truthy() &&
+              !list_member(q_simp, cdar(x)).truthy() &&
               {
                 res = big_float_eval(q_p_sqrt, gr)
                 res.truthy()
@@ -490,7 +490,7 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
           // Numerically evaluate if the power is a (complex)
           // big-float.  (This is basically the guts of
           // big-float-eval, but we can't use big-float-eval.)
-          if !member(q_simp, cdar(x)).truthy() &&
+          if !list_member(q_simp, cdar(x)).truthy() &&
             complex_number_p(pot, ntypep=q_bigfloat_or_number_p).truthy() {
             let xy = trisplit(pot)
             let xr = car(xy)

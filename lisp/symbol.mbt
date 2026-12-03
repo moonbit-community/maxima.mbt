@@ -1,5 +1,5 @@
 ///|
-let symbol_table : Map[String, Symbol] = Map::new(capacity=32768)
+let symbol_table : Map[String, Symbol] = Map([], capacity=32768)
 
 ///|
 let symbol_counter : Ref[Int] = Ref(0)
@@ -96,7 +96,7 @@ pub fn symbol_name(x : Value) -> String raise LispError {
   match x {
     Nil => "nil"
     // CL keyword names exclude the package marker.
-    Sym(s) => if is_keyword_name(s.name) { s.name.substring(start=1) } else { s.name }
+    Sym(s) => if is_keyword_name(s.name) { s.name[1:].to_owned() } else { s.name }
     _ => raise SimpleError("symbol-name: not a symbol: \{x}")
   }
 }
@@ -132,41 +132,21 @@ fn plist_symbol(s : Value) -> Symbol? {
 ///|
 /// `(get sym prop)`
 pub fn get(s : Value, prop : Value) -> Value {
-  match plist_symbol(s) {
-    Some(sy) => plist_get(sy.plist, prop)
-    None => Nil
-  }
+  get_default(s, prop, Nil)
 }
 
 ///|
 /// `(get sym prop default)`
 pub fn get_default(s : Value, prop : Value, default : Value) -> Value {
-  match plist_symbol(s) {
-    Some(sy) =>
-      loop sy.plist {
-        Cons({ car: k, cdr: Cons({ car: v, cdr: rest }) }) =>
-          if eq(k, prop) {
-            break v
-          } else {
-            continue rest
-          }
-        _ => break default
-      }
-    _ => default
+  guard plist_symbol(s) is Some(sy) else { return default }
+  let mut pl = sy.plist
+  while pl is Cons({ car: k, cdr: Cons({ car: v, cdr: rest }) }) {
+    if eq(k, prop) {
+      return v
+    }
+    pl = rest
   }
-}
-
-///|
-fn plist_get(pl : Value, prop : Value) -> Value {
-  loop pl {
-    Cons({ car: k, cdr: Cons({ car: v, cdr: rest }) }) =>
-      if eq(k, prop) {
-        break v
-      } else {
-        continue rest
-      }
-    _ => break Nil
-  }
+  default
 }
 
 ///|

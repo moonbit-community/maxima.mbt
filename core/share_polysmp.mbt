@@ -1752,7 +1752,7 @@ fn polysmp__grobner_monomials(
       }
       check_arg(variables, q_d_listp, list1(Str("macsyma list"))) |> ignore
       if num_eq(n, Fix(0L)) {
-        if member(Fix(1L), replacements_).truthy() {
+        if list_member(Fix(1L), replacements_).truthy() {
           Nil
         } else {
           list1(Fix(1L))

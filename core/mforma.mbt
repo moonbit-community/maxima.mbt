@@ -191,7 +191,7 @@ fn white_space_p(x : Value) -> Value raise {
     Char('\u{0B}'),
   ])
   match x {
-    Char(_) => member(x, ws)
+    Char(_) => list_member(x, ws)
     _ => raise type_error(x, "character")
   }
 }

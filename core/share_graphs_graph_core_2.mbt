@@ -30,7 +30,7 @@ fn d_connected_components(gr : Value) -> Value raise {
         c = cons(x, c)
         sethash(x, visited, t) |> ignore
         for u in neighbors(x, gr).iter() {
-          if !(gethash(u, visited).truthy() || member(u, active).truthy()) {
+          if !(gethash(u, visited).truthy() || list_member(u, active).truthy()) {
             active = cons(u, active)
           }
         }
@@ -94,7 +94,7 @@ fn d_reachable_vertices(v : Value, gr : Value) -> Value raise {
         out_h_neighbors(x, gr)
       }
       for u in nb.iter() {
-        if !(gethash(u, visited).truthy() || member(u, active).truthy()) {
+        if !(gethash(u, visited).truthy() || list_member(u, active).truthy()) {
           active = cons(u, active)
         }
       }
@@ -367,7 +367,7 @@ fn bi_partition(v : Value, gr : Value) -> Value raise {
         if num_eq(gethash(u, colors), wc) {
           return Nil
         }
-      } else if !member(u, active).truthy() {
+      } else if !list_member(u, active).truthy() {
         active = cons(u, active)
         sethash(u, colors, num_sub(Fix(1L), wc)) |> ignore
       }
@@ -427,10 +427,10 @@ fn bicomponents(v : Value, gr : Value) -> Value raise {
     for e in c.iter() {
       let u = car(e)
       let v = cadr(e)
-      if !member(u, curr_comp).truthy() {
+      if !list_member(u, curr_comp).truthy() {
         curr_comp = cons(u, curr_comp)
       }
-      if !member(v, curr_comp).truthy() {
+      if !list_member(v, curr_comp).truthy() {
         curr_comp = cons(v, curr_comp)
       }
     }
@@ -524,7 +524,7 @@ fn dfs_strong_components(gr : Value, v : Value) -> Value raise {
   for u in neighbors(v, gr).iter() {
     if gethash(u, dfn).truthy() {
       if num_lt(gethash(u, dfn), gethash(v, dfn)) &&
-        member(u, symval(q_ear_scon_st)).truthy() {
+        list_member(u, symval(q_ear_scon_st)).truthy() {
         sethash(v, low, num_min(gethash(v, low), gethash(u, dfn))) |> ignore
       }
     } else {
@@ -861,12 +861,12 @@ fn hamilton_h_cycle(part : Value, gr : Value) -> Value raise {
     share_graphs__digraph_order(gr)
   }
   if num_eq(int(length(part)), order) {
-    if member(car(last(part)), neighbors(car(part), gr)).truthy() {
+    if list_member(car(last(part)), neighbors(car(part), gr)).truthy() {
       set(q_ear_hamilton_cycle, append(last(part), part)) |> ignore
     }
   }
   for v in neighbors(car(part), gr).iter() {
-    if member(v, part) is Nil {
+    if list_member(v, part) is Nil {
       if length(part) < 3 {
         hamilton_h_cycle(cons(v, part), gr) |> ignore
       } else {
@@ -874,7 +874,7 @@ fn hamilton_h_cycle(part : Value, gr : Value) -> Value raise {
         let in_part = cdr(reverse(part))
         d_remove_vertices(cons(list([q_mlist, q_simp]), in_part), gr1) |> ignore
         let v0 = symval(q_ear_v0)
-        if !member(v, neighbors(v0, gr)).truthy() {
+        if !list_member(v, neighbors(v0, gr)).truthy() {
           d_add_edge(share_graphs__ml(list([v, v0])), gr1) |> ignore
         }
         if d_is_biconnected(gr1).truthy() {
@@ -993,7 +993,7 @@ fn d_min_vertex_cover(gr : Value) -> Value raise {
     let mut vc : Value = Nil
     let mc = cdr(d_max_clique(d_complement_graph(gr)))
     for v in vertices(gr).iter() {
-      if !member(v, mc).truthy() {
+      if !list_member(v, mc).truthy() {
         vc = cons(v, vc)
       }
     }
@@ -1010,7 +1010,7 @@ fn d_max_independent_set(gr : Value) -> Value raise {
     let mut mis : Value = Nil
     let vc = cdr(d_min_vertex_cover(gr))
     for v in vertices(gr).iter() {
-      if !member(v, vc).truthy() {
+      if !list_member(v, vc).truthy() {
         mis = cons(v, mis)
       }
     }
@@ -1039,7 +1039,7 @@ fn extend_clique(
     // can we do better?
     let mut colors : Value = Nil
     for x in neigh.iter() {
-      if !member(gethash(x, coloring), colors).truthy() {
+      if !list_member(gethash(x, coloring), colors).truthy() {
         colors = cons(gethash(x, coloring), colors)
       }
     }
@@ -1095,7 +1095,7 @@ fn d_edge_coloring(gr : Value) -> Value raise {
     for j in (i + 1)..<nn {
       let e = car(rassoc(int(i), edge_list))
       let f = car(rassoc(int(j), edge_list))
-      if member(car(e), f).truthy() || member(cadr(e), f).truthy() {
+      if list_member(car(e), f).truthy() || list_member(cadr(e), f).truthy() {
         add_h_edge(list([int(i), int(j)]), g) |> ignore
       }
     }
@@ -1165,7 +1165,7 @@ fn dsatur(g : Value) -> Value raise {
   for v in vertices(g).iter() {
     sethash(v, dsat, Fix(0L)) |> ignore
     sethash(v, uncolored, int(length(neighbors(v, g)))) |> ignore
-    if !member(v, clique).truthy() {
+    if !list_member(v, clique).truthy() {
       a[i] = v
       i = i + 1
       sethash(v, f, Fix(0L)) |> ignore
@@ -1330,7 +1330,7 @@ fn extend_greedy_clique(clique : Value, neigh : Value, g : Value) -> Value raise
   for v in neigh.iter() {
     let mut tmp_neigh = copy_tree(neigh)
     for w in neigh.iter() {
-      if !member(w, neighbors(v, g)).truthy() {
+      if !list_member(w, neighbors(v, g)).truthy() {
         tmp_neigh = remove(w, tmp_neigh)
       }
     }

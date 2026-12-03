@@ -701,7 +701,7 @@ fn p_coerce_float_fun(float_fun : Value, expr : Value, rest_ : Value) -> Value r
     )
   }
   if symbolp(expr) &&
-    !member(expr, lvars).truthy() &&
+    !list_member(expr, lvars).truthy() &&
     !d_constantp(expr).truthy() {
     if fboundp(expr) {
       let args = if lvars.truthy() { cdr(lvars) } else { list1(gensym()) }

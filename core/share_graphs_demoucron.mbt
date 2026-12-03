@@ -140,7 +140,7 @@ fn dfs_find_bridge(v : Value, gr : Value) -> Value raise {
   for u in neighbors(v, gr).iter() {
     if gethash(u, visited) is Nil {
       share_graphs__push_special(q_ear_current_bridge, u)
-      if member(u, symval(q_ear_h_vertices)).truthy() {
+      if list_member(u, symval(q_ear_h_vertices)).truthy() {
         sethash(u, visited, t) |> ignore
         share_graphs__push_special(q_ear_current_attachements, u)
       } else {
@@ -207,9 +207,9 @@ fn dfs_find_path(v : Value, bridge : Value, gr : Value) -> Value raise {
   sethash(v, visited, t) |> ignore
   for u in neighbors(v, gr).iter() {
     if !gethash(list([v, u]), symval(q_ear_h_edges)).truthy() {
-      if gethash(u, visited) is Nil && member(u, bridge).truthy() {
+      if gethash(u, visited) is Nil && list_member(u, bridge).truthy() {
         sethash(u, prev, v) |> ignore
-        if !member(u, symval(q_ear_h_vertices)).truthy() {
+        if !list_member(u, symval(q_ear_h_vertices)).truthy() {
           dfs_find_path(u, bridge, gr) |> ignore
         }
       }

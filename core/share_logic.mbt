@@ -60,7 +60,7 @@ fn contains_operator(expr : Value, op : Value) -> Value raise {
   if eq(o, op) {
     t
   } else {
-    member(t, mapcar(e => contains_operator(e, op), args))
+    list_member(t, mapcar(e => contains_operator(e, op), args))
   }
 }
 
@@ -231,7 +231,7 @@ fn simp_implies(x : Value, y : Value) -> Value raise {
 ///|
 /// Webb-operation or Peirce arrow (Quine's dagger, NOR)
 fn simp_nor(args : Value) -> Value raise {
-  if member(t, args).truthy() {
+  if list_member(t, args).truthy() {
     return Nil
   }
   let args = remove_duplicates(remove(Nil, args), pred2=(a, b) => equal(a, b))
@@ -247,7 +247,7 @@ fn simp_nor(args : Value) -> Value raise {
 ///|
 /// Sheffer stroke (alternative denial, NAND)
 fn simp_nand(args : Value) -> Value raise {
-  if member(Nil, args).truthy() {
+  if list_member(Nil, args).truthy() {
     return t
   }
   let args = remove_duplicates(remove(t, args), pred2=(a, b) => equal(a, b))
@@ -310,7 +310,7 @@ fn x_not_x(args : Value) -> Value raise {
 /// Logical AND (conjunction)
 fn simp_and(args : Value) -> Value raise {
   let args = flatten_nested(args, share_logic__op(share_logic__q_and_op))
-  if member(Nil, args).truthy() {
+  if list_member(Nil, args).truthy() {
     return Nil
   }
   let args = remove_duplicates(remove(t, args), pred2=(a, b) => equal(a, b))
@@ -329,7 +329,7 @@ fn simp_and(args : Value) -> Value raise {
 /// Logical OR (disjunction)
 fn simp_or(args : Value) -> Value raise {
   let args = flatten_nested(args, share_logic__op(share_logic__q_or_op))
-  if member(t, args).truthy() {
+  if list_member(t, args).truthy() {
     return t
   }
   let args = remove_duplicates(remove(Nil, args), pred2=(a, b) => equal(a, b))
@@ -622,7 +622,7 @@ fn functionally_complete(table : Value) -> Value raise {
   }
   let mut table = table
   while table.truthy() {
-    if !member(Nil, car(table)).truthy() {
+    if !list_member(Nil, car(table)).truthy() {
       return Nil
     }
     table = cdr(table)
@@ -668,7 +668,7 @@ fn diff_zhegalkin_form(expr : Value, x : Value) -> Value raise {
     simp_xor(mapcar(e => diff_zhegalkin_form(e, x), cdr(expr)))
   } else if eq(op, share_logic__op(share_logic__q_and_op)) {
     let args = cdr(expr)
-    if member(x, args).truthy() {
+    if list_member(x, args).truthy() {
       simp_and(remove(x, args))
     } else {
       Nil

@@ -569,7 +569,7 @@ pub fn physical_equal_value(a : Value, b : Value) -> Bool {
 
 ///|
 /// `(member x l)` with eql.
-pub fn member(x : Value, l : Value) -> Value {
+pub fn list_member(x : Value, l : Value) -> Value {
   let mut p = l
   while p is Cons(c) {
     if eql(x, c.car) {
@@ -1025,7 +1025,7 @@ pub fn reduce(
 ///|
 /// `(adjoin x l)` with eql.
 pub fn adjoin(x : Value, l : Value) -> Value {
-  if member(x, l) is Nil {
+  if list_member(x, l) is Nil {
     cons(x, l)
   } else {
     l
@@ -1193,7 +1193,7 @@ fn merge_sort(
   let mid = n / 2
   let a = merge_sort(arr[0:mid].to_array(), lt)
   let b = merge_sort(arr[mid:].to_array(), lt)
-  let r = Array::new(capacity=n)
+  let r = Array(capacity=n)
   let mut i = 0
   let mut j = 0
   while i < a.length() && j < b.length() {

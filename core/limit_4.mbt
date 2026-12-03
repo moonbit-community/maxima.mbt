@@ -337,7 +337,7 @@ fn mrv_sign_to_number(sgn : Value) -> Value raise {
 /// The function mrv-sign-constant returns the mrv-sign of an expression that
 /// is free of the variable x. An extended real input throws to taylor-catch.
 fn mrv_sign_constant(e : Value) -> Value raise {
-  if member(e, symval(q_extended_reals)).truthy() {
+  if list_member(e, symval(q_extended_reals)).truthy() {
     throw_tag(q_taylor_catch, Nil)
   } else {
     mrv_sign_to_number(maybe_asksign(e))

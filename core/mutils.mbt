@@ -77,7 +77,7 @@ fn find_duplicate(list_ : Value, test_? : Value, key? : Value = Nil) -> Value ra
   for e in list_.iter() {
     let i = if key.truthy() { funcall(key, [e]) } else { e }
     let found = match test_ {
-      None => member(i, seen).truthy()
+      None => list_member(i, seen).truthy()
       Some(tst) => {
         let mut f = false
         for s in seen.iter() {

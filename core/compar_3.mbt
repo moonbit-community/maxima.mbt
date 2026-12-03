@@ -508,7 +508,7 @@ fn d_featurep(e : Value, ind : Value) -> Value raise {
     return merr("featurep: second argument must be a symbol; found ~M", [ind])
   }
   // Properties not related to the assume database.
-  if member(ind, symval(q_opers)).truthy() {
+  if list_member(ind, symval(q_opers)).truthy() {
     let v = safe_get(e, ind)
     if v.truthy() {
       return v
@@ -529,7 +529,7 @@ fn d_featurep(e : Value, ind : Value) -> Value raise {
       return v
     }
   }
-  if eq(ind, q_d_feature) && member(e, symval(q_d_features)).truthy() {
+  if eq(ind, q_d_feature) && list_member(e, symval(q_d_features)).truthy() {
     return t
   }
   if eq(ind, q_d_alphabetic) && stringp(e) {
@@ -537,7 +537,7 @@ fn d_featurep(e : Value, ind : Value) -> Value raise {
       Str(s) => {
         let alphabet = symval(q_ear_alphabet)
         for c in s {
-          if member(Char(c), alphabet) is Nil {
+          if list_member(Char(c), alphabet) is Nil {
             return Nil
           }
         }

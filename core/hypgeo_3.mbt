@@ -223,11 +223,11 @@ fn whittest(r : Value, a : Value, i1 : Value, i2 : Value) -> Value raise {
   }
   let n = sub(sub(hypgeo__r(1, 2), i2), i1)
   let c1 = maxima_integerp(n).truthy() &&
-    member(d_sign(n), list([q_d_zero, q_d_neg, q_d_nz])).truthy()
+    list_member(d_sign(n), list([q_d_zero, q_d_neg, q_d_nz])).truthy()
   if !c1 {
     let m = sub(add2(hypgeo__r(1, 2), i2), i1)
     let c2 = maxima_integerp(m).truthy() &&
-      member(d_sign(m), list([q_d_zero, q_d_neg, q_d_nz])).truthy()
+      list_member(d_sign(m), list([q_d_zero, q_d_neg, q_d_nz])).truthy()
     if !c2 {
       // 1/2-u-k and 1/2+u-k are not zero or a negative integer
       // Transform to Whittaker M and try again.

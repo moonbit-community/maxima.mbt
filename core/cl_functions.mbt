@@ -58,7 +58,7 @@ fn register_cl_functions() -> Unit {
   cl__def("nth", a => nth(to_int(arg(a, 0)), arg(a, 1)))
   cl__def("nthcdr", a => nthcdr(to_int(arg(a, 0)), arg(a, 1)))
   cl__def("last", a => last(arg(a, 0)))
-  cl__def("member", a => member(arg(a, 0), arg(a, 1)))
+  cl__def("member", a => list_member(arg(a, 0), arg(a, 1)))
   cl__def("position", a => {
     let i = position(arg(a, 0), arg(a, 1))
     if i < 0 {

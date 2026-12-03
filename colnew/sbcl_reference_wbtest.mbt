@@ -106,15 +106,12 @@ fn quote_text(t : String) -> String {
 fn ref_case(body : (StringBuilder) -> Unit raise) -> String raise {
   let s = StringBuilder()
   let text = StringBuilder()
-  let saved = @f2cl.output_hook.val
-  @f2cl.output_hook.val = t => text.write_string(t)
-  body(s) catch {
-    e => {
-      @f2cl.output_hook.val = saved
-      raise e
-    }
+  {
+    let saved = @f2cl.output_hook.val
+    @f2cl.output_hook.val = t => text.write_string(t)
+    defer { @f2cl.output_hook.val = saved }
+    body(s)
   }
-  @f2cl.output_hook.val = saved
   s.write_string(" s\"" + quote_text(text.to_string()) + "\"")
   s.to_string()
 }
@@ -131,12 +128,12 @@ fn cvec(xs : Array[(Double, Double)]) -> FixedArray[Complex] {
 
 
 ///|
-fn p1_fsub(x : Double, z : FixedArray[Double], zo : Int, f : FixedArray[Double], fo : Int) -> Unit raise {
+let p1_fsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, z, zo, f, fo) => {
   f[fo] = (1.0 - 6.0 * x * x * z[zo + 3] - 6.0 * x * z[zo + 2]) / (x * x * x)
 }
 
 ///|
-fn p1_dfsub(x : Double, _z : FixedArray[Double], _zo : Int, df : FixedArray[Double], o : Int) -> Unit raise {
+let p1_dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, _z, _zo, df, o) => {
   df[o] = 0.0
   df[o + 1] = 0.0
   df[o + 2] = -6.0 * x / (x * x * x)
@@ -144,12 +141,12 @@ fn p1_dfsub(x : Double, _z : FixedArray[Double], _zo : Int, df : FixedArray[Doub
 }
 
 ///|
-fn p1_gsub(i : Int, z : FixedArray[Double], zo : Int, _d : Double) -> Double raise {
+let p1_gsub : (Int, FixedArray[Double], Int, Double) -> Double raise = (i, z, zo, _d) => {
   z[zo + (if i % 2 == 1 { 0 } else { 2 })]
 }
 
 ///|
-fn p1_dgsub(i : Int, _z : FixedArray[Double], _zo : Int, dg : FixedArray[Double], o : Int) -> Unit raise {
+let p1_dgsub : (Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (i, _z, _zo, dg, o) => {
   for k in 0..<4 {
     dg[o + k] = 0.0
   }
@@ -172,7 +169,7 @@ let p2_eps4mu : Double = p2_eps * p2_eps * p2_eps * p2_eps / p2_dmu
 let p2_xt : Double = (2.0 * (p2_gamma - 1.0) / p2_gamma).sqrt()
 
 ///|
-fn p2_fsub(x : Double, z : FixedArray[Double], zo : Int, f : FixedArray[Double], fo : Int) -> Unit raise {
+let p2_fsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, z, zo, f, fo) => {
   let z1 = z[zo]
   let z2 = z[zo + 1]
   let z3 = z[zo + 2]
@@ -183,7 +180,7 @@ fn p2_fsub(x : Double, z : FixedArray[Double], zo : Int, f : FixedArray[Double],
 }
 
 ///|
-fn p2_dfsub(x : Double, z : FixedArray[Double], zo : Int, df : FixedArray[Double], o : Int) -> Unit raise {
+let p2_dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, z, zo, df, o) => {
   let z1 = z[zo]
   let z3 = z[zo + 2]
   df[o] = 1.0 / (x * x) + (1.0 + z3 / x) / p2_eps4mu
@@ -197,7 +194,7 @@ fn p2_dfsub(x : Double, z : FixedArray[Double], zo : Int, df : FixedArray[Double
 }
 
 ///|
-fn p2_gsub(i : Int, z : FixedArray[Double], zo : Int, _d : Double) -> Double raise {
+let p2_gsub : (Int, FixedArray[Double], Int, Double) -> Double raise = (i, z, zo, _d) => {
   match i {
     1 => z[zo]
     2 => z[zo + 2]
@@ -207,7 +204,7 @@ fn p2_gsub(i : Int, z : FixedArray[Double], zo : Int, _d : Double) -> Double rai
 }
 
 ///|
-fn p2_dgsub(i : Int, _z : FixedArray[Double], _zo : Int, dg : FixedArray[Double], o : Int) -> Unit raise {
+let p2_dgsub : (Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (i, _z, _zo, dg, o) => {
   for k in 0..<4 {
     dg[o + k] = 0.0
   }
@@ -223,7 +220,7 @@ fn p2_dgsub(i : Int, _z : FixedArray[Double], _zo : Int, dg : FixedArray[Double]
 }
 
 ///|
-fn p2_guess(x : Double, z : FixedArray[Double], zo : Int, dm : FixedArray[Double], o : Int) -> Unit raise {
+let p2_guess : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, z, zo, dm, o) => {
   let cons = p2_gamma * x * (1.0 - 0.5 * x * x)
   let dcons = p2_gamma * (1.0 - 1.5 * x * x)
   let d2cons = -3.0 * p2_gamma * x
@@ -257,7 +254,7 @@ let p3_s : Ref[Double] = { val: 0.2 }
 let p3_l : Ref[Double] = { val: 60.0 }
 
 ///|
-fn p3_fsub(_x : Double, z : FixedArray[Double], zo : Int, f : FixedArray[Double], fo : Int) -> Unit raise {
+let p3_fsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_x, z, zo, f, fo) => {
   let z1 = z[zo]
   let z2 = z[zo + 1]
   let z3 = z[zo + 2]
@@ -273,7 +270,7 @@ fn p3_fsub(_x : Double, z : FixedArray[Double], zo : Int, f : FixedArray[Double]
 }
 
 ///|
-fn p3_dfsub(_x : Double, z : FixedArray[Double], zo : Int, df : FixedArray[Double], o : Int) -> Unit raise {
+let p3_dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_x, z, zo, df, o) => {
   let z1 = z[zo]
   let z2 = z[zo + 1]
   let z3 = z[zo + 2]
@@ -296,7 +293,7 @@ fn p3_dfsub(_x : Double, z : FixedArray[Double], zo : Int, df : FixedArray[Doubl
 }
 
 ///|
-fn p3_gsub(i : Int, z : FixedArray[Double], zo : Int, _d : Double) -> Double raise {
+let p3_gsub : (Int, FixedArray[Double], Int, Double) -> Double raise = (i, z, zo, _d) => {
   match i {
     1 => z[zo]
     2 => z[zo + 2]
@@ -307,7 +304,7 @@ fn p3_gsub(i : Int, z : FixedArray[Double], zo : Int, _d : Double) -> Double rai
 }
 
 ///|
-fn p3_dgsub(i : Int, _z : FixedArray[Double], _zo : Int, dg : FixedArray[Double], o : Int) -> Unit raise {
+let p3_dgsub : (Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (i, _z, _zo, dg, o) => {
   for k in 0..<5 {
     dg[o + k] = 0.0
   }
@@ -321,7 +318,7 @@ fn p3_dgsub(i : Int, _z : FixedArray[Double], _zo : Int, dg : FixedArray[Double]
 }
 
 ///|
-fn p3_guess(x : Double, z : FixedArray[Double], zo : Int, dm : FixedArray[Double], o : Int) -> Unit raise {
+let p3_guess : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, z, zo, dm, o) => {
   let l = p3_l.val
   let e = @f2cl.f_exp(-(l * x))
   z[zo] = 1.0 - e

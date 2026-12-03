@@ -1080,7 +1080,7 @@ fn vtk_terminal() -> Value raise {
   ])
   let mut extension = ""
   let mut classformat = ""
-  if member(terminal, offscreenterms).truthy() {
+  if list_member(terminal, offscreenterms).truthy() {
     if eq(terminal, q_d_png) || eq(terminal, q_d_pngcairo) {
       extension = "png"
       classformat = "vtkPNGWriter"

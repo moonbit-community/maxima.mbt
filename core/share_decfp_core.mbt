@@ -152,7 +152,7 @@ fn wxxml_bigfloat(x : Value, l : Value, r : Value) -> Value raise {
 /// decimal bigfloat predicate
 fn decimalfpp(x : Value) -> Value raise {
   if consp(x) && eq(caar(x), q_bigfloat) {
-    member(q_decimal, cddar(x))
+    list_member(q_decimal, cddar(x))
   } else {
     Nil
   }
@@ -162,7 +162,7 @@ fn decimalfpp(x : Value) -> Value raise {
 /// binary bigfloat predicate
 fn binaryfpp(x : Value) -> Value raise {
   lbool(
-    consp(x) && eq(caar(x), q_bigfloat) && member(q_decimal, cddar(x)) is Nil,
+    consp(x) && eq(caar(x), q_bigfloat) && list_member(q_decimal, cddar(x)) is Nil,
   )
 }
 
@@ -419,9 +419,9 @@ fn d_binarybfloat(x : Value) -> Value raise {
     return y
   }
   if numberp(x) ||
-    member(x, list3(q_d__pcte, q_d__pctpi, q_d__pctgamma)).truthy() {
+    list_member(x, list3(q_d__pcte, q_d__pctpi, q_d__pctgamma)).truthy() {
     bcons(intofp(x))
-  } else if atom(x) || member(q_array, cdar(x)).truthy() {
+  } else if atom(x) || list_member(q_array, cdar(x)).truthy() {
     if eq(x, q_d__pctphi) {
       d_binarybfloat(
         list3(

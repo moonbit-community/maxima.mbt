@@ -473,7 +473,7 @@ fn d_ichr2(nargs : Value) -> Value raise {
   let mut flag = false
   while !flag {
     d = d_idummy()
-    if member(d, l) is Nil {
+    if list_member(d, l) is Nil {
       flag = true
     }
   }
@@ -1139,7 +1139,7 @@ fn contract5(e : Value) -> Value raise {
   while i is Cons(_) {
     if !atom(car(i)) {
       ()
-    } else if member(car(i), con).truthy() {
+    } else if list_member(car(i), con).truthy() {
       f = true
       con = delete(car(i), con)
       cov = delete(car(i), cov)
@@ -1673,7 +1673,7 @@ fn contract1(f : Value, g : Value) -> Value raise {
           c = reverse(k)
           break
         }
-        if atom(car(i)) || member(caddar(i), cdr(ff)).truthy() {
+        if atom(car(i)) || list_member(caddar(i), cdr(ff)).truthy() {
           k = cons(car(i), k)
         } else if j.truthy() {
           k = cons(car(j), k)
@@ -1696,7 +1696,7 @@ fn contract1(f : Value, g : Value) -> Value raise {
           a = append(plusi(a), mapcar(x => share_itensor__neg_index(x), j))
           break
         }
-        if member(car(i), cdr(ff)).truthy() {
+        if list_member(car(i), cdr(ff)).truthy() {
           k = cons(car(i), k)
         } else if j.truthy() {
           k = cons(share_itensor__neg_index(car(j)), k)
@@ -1722,7 +1722,7 @@ fn contract1(f : Value, g : Value) -> Value raise {
   // replaces ICHR1 with ICHR2 or vice versa as appropriate.
   let ch1 = symval(q_christoffels1)
   let ch2 = symval(q_christoffels2)
-  if member(car(cf), ch1).truthy() {
+  if list_member(car(cf), ch1).truthy() {
     // VTT - before anything else, check that we're contracting on the last
     // index only
     if !equal(append(c, last(cdadr(g))), cdadr(g)) {
@@ -1732,13 +1732,13 @@ fn contract1(f : Value, g : Value) -> Value raise {
     } else if !(share_itensor__nidx(a, b) == 3 && share_itensor__nidx(b, a) == 0) {
       return Nil
     }
-  } else if member(car(cf), ch2).truthy() {
+  } else if list_member(car(cf), ch2).truthy() {
     if share_itensor__nidx(a, b) == 3 && share_itensor__nidx(b, a) == 0 {
       cf = cons(elt(ch1, position(car(cf), ch2)), cdr(cf))
     } else if !(share_itensor__nidx(a, b) == 2 && share_itensor__nidx(b, a) == 1) {
       return Nil
     }
-  } else if member(car(cf), symval(q_christoffels)).truthy() {
+  } else if list_member(car(cf), symval(q_christoffels)).truthy() {
     return Nil
   }
   let mut fv = meval(

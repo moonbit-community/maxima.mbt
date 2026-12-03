@@ -593,7 +593,7 @@ pub fn dlsodis(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
           pc2 = 13
           continue tb1~
         }
-        let (_, mv14, mv15) = fail("TYPE-ERROR: argument 5 of DAINVGS: an array of DOUBLE-FLOAT is not of type (ARRAY (SIGNED-BYTE 32))")
+        let (_, mv14, mv15) = (fail("TYPE-ERROR: argument 5 of DAINVGS: an array of DOUBLE-FLOAT is not of type (ARRAY (SIGNED-BYTE 32))") : (Int, Double, Int))
         t_ = mv14
         ier = mv15
         dls001_part_1[34] = dls001_part_1[34] + 1

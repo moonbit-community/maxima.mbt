@@ -1,7 +1,7 @@
 ///|
 /// `(make-hash-table :test test)`
 pub fn make_hash_table(kind? : HashTest = Eql) -> Value {
-  Hash({ kind, buckets: Map::new(), count: 0, order: [] })
+  Hash({ kind, buckets: Map([]), count: 0, order: [] })
 }
 
 ///|

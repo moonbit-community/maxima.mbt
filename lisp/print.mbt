@@ -102,11 +102,11 @@ pub fn float_to_string(d : Double) -> String {
     } else if e >= digits.length() {
       sign + digits + "0".repeat(e - digits.length()) + ".0"
     } else {
-      sign + digits.substring(end=e) + "." + digits.substring(start=e)
+      "\{sign}\{digits[:e]}.\{digits[e:]}"
     }
   } else {
-    let frac = if digits.length() > 1 { digits.substring(start=1) } else { "0" }
-    sign + digits.substring(end=1) + "." + frac + "e" + (e - 1).to_string()
+    let frac = if digits.length() > 1 { digits[1:] } else { "0"[:] }
+    "\{sign}\{digits[:1]}.\{frac}e\{e - 1}"
   }
 }
 
@@ -130,7 +130,7 @@ fn needs_escape(name : String) -> Bool {
 ///|
 /// The `:print-function` of defstruct types, by type name: a function of
 /// (struct stream depth) that writes the printed representation.
-pub let struct_print_functions : Map[String, Value] = Map::new()
+pub let struct_print_functions : Map[String, Value] = Map([])
 
 ///|
 /// Print a value to a StringBuilder. `escape` is prin1 (true) vs princ.
@@ -151,7 +151,7 @@ pub fn print_value(sb : StringBuilder, x : Value, escape : Bool) -> Unit {
         sb.write_string("#:" + s.name)
       } else if !escape && s.interned && s.name.length() > 1 && s.name.has_prefix(":") && is_keyword_name(s.name) {
         // princ omits the package marker of a keyword
-        sb.write_string(s.name.substring(start=1))
+        sb.write_view(s.name[1:])
       } else {
         sb.write_string(s.name)
       }

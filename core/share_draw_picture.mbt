@@ -187,7 +187,7 @@ fn d_take_channel(pic : Value, chn : Value) -> Value raise {
     )
     |> ignore
   }
-  if !member(chn, list([q_d_red, q_d_green, q_d_blue])).truthy() {
+  if !list_member(chn, list([q_d_red, q_d_green, q_d_blue])).truthy() {
     merr("take_channel: color channel must be red, green, or blue.", [])
     |> ignore
   }

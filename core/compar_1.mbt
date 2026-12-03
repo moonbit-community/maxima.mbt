@@ -128,7 +128,7 @@ fn d_facts(ctxt? : Value) -> Value raise {
     Some(c) => c
     None => symval(q_d_context)
   }
-  if member(ctxt, cdr(symval(q_d_contexts))).truthy() {
+  if list_member(ctxt, cdr(symval(q_d_contexts))).truthy() {
     facts1(ctxt)
   } else {
     facts2(ctxt)
@@ -317,7 +317,7 @@ fn killcontext(x : Value) -> Value raise {
       // context is built on it. After CONTEXTMARK, the CMARK of X counts the
       // current and the activated contexts that are X or built on X.
       contextmark() |> ignore
-      let own = if member(x, cdr(symval(q_d_activecontexts))).truthy() {
+      let own = if list_member(x, cdr(symval(q_d_activecontexts))).truthy() {
         1L
       } else {
         0L
@@ -329,7 +329,7 @@ fn killcontext(x : Value) -> Value raise {
     |> ignore
     Nil
   } else {
-    if member(x, symval(q_d_activecontexts)).truthy() {
+    if list_member(x, symval(q_d_activecontexts)).truthy() {
       // X may have been activated. Deactivate it before deleting.
       d_deactivate(list1(x)) |> ignore
     }

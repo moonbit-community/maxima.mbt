@@ -803,7 +803,7 @@ fn find_good_variable_order(ideal : Value) -> Value raise {
   let f = (v : Value) => {
     let mut tem = 0
     for _w in vars.iter() {
-      if member(v, vars).truthy() {
+      if list_member(v, vars).truthy() {
         tem += 1
       }
     }

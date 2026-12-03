@@ -106,15 +106,12 @@ fn quote_text(t : String) -> String {
 fn ref_case(body : (StringBuilder) -> Unit raise) -> String raise {
   let s = StringBuilder()
   let text = StringBuilder()
-  let saved = @f2cl.output_hook.val
-  @f2cl.output_hook.val = t => text.write_string(t)
-  body(s) catch {
-    e => {
-      @f2cl.output_hook.val = saved
-      raise e
-    }
+  {
+    let saved = @f2cl.output_hook.val
+    @f2cl.output_hook.val = t => text.write_string(t)
+    defer { @f2cl.output_hook.val = saved }
+    body(s)
   }
-  @f2cl.output_hook.val = saved
   s.write_string(" s\"" + quote_text(text.to_string()) + "\"")
   s.to_string()
 }
@@ -131,7 +128,7 @@ fn cvec(xs : Array[(Double, Double)]) -> FixedArray[Complex] {
 
 
 ///|
-fn ex2_f(x : FixedArray[Double], xo : Int, v : FixedArray[Double], vo : Int) -> Unit raise {
+let ex2_f : (FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, xo, v, vo) => {
   let x1 = x[xo]
   let x2 = x[xo + 1]
   let x3 = x[xo + 2]
@@ -146,13 +143,7 @@ fn ex2_f(x : FixedArray[Double], xo : Int, v : FixedArray[Double], vo : Int) -> 
 }
 
 ///|
-fn ex2_fjac(
-  x : FixedArray[Double],
-  xo : Int,
-  v : FixedArray[Double],
-  vo : Int,
-  k : Int,
-) -> Unit raise {
+let ex2_fjac : (FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Unit raise = (x, xo, v, vo, k) => {
   let mut p = 1.0
   for j in 0..<5 {
     if j != k - 1 {
@@ -166,7 +157,7 @@ fn ex2_fjac(
 }
 
 ///|
-fn circ_f(x : FixedArray[Double], xo : Int, v : FixedArray[Double], vo : Int) -> Unit raise {
+let circ_f : (FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, xo, v, vo) => {
   let x1 = x[xo]
   let x2 = x[xo + 1]
   v[vo] = x1 * x1 + x2 * x2 - 4.0
@@ -174,13 +165,7 @@ fn circ_f(x : FixedArray[Double], xo : Int, v : FixedArray[Double], vo : Int) ->
 }
 
 ///|
-fn circ_fjac(
-  x : FixedArray[Double],
-  xo : Int,
-  v : FixedArray[Double],
-  vo : Int,
-  k : Int,
-) -> Unit raise {
+let circ_fjac : (FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Unit raise = (x, xo, v, vo, k) => {
   let x1 = x[xo]
   let x2 = x[xo + 1]
   if k == 1 {

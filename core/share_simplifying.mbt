@@ -103,7 +103,7 @@ fn simpfunmake(fun : Value, args : Value) -> Value raise {
   if !(
       (
         symbolp(fun) &&
-        !member(fun, list([t, Nil, q_d__pcte, q_d__pcti, q_d__pctpi])).truthy()
+        !list_member(fun, list([t, Nil, q_d__pcte, q_d__pcti, q_d__pctpi])).truthy()
       ) ||
       d_subvarp(fun).truthy() ||
       (stringp(fun) && getopr0(fun).truthy()) ||

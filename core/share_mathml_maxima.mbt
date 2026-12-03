@@ -207,7 +207,7 @@ fn next_char() -> Value raise {
   // Gobble whitespace
   while true {
     let c = tyi(stream=symval(q_ear_in), eof_option=Fix(-1L))
-    if !member(
+    if !list_member(
         c,
         list([
           Char('>'),
@@ -360,7 +360,7 @@ fn get_token(endc? : Value = Nil) -> Value raise {
       break
     }
     if endc is Nil &&
-      member(
+      list_member(
         c,
         list([
           Char('<'),

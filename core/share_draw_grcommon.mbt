@@ -573,7 +573,7 @@ fn update_terminal(val : Value) -> Value raise {
     q_d_aquaterm, q_d_tiff, q_d_vrml, q_d_obj, q_d_stl, q_d_pnm, q_d_ply, q_d_cairolatex_pdf,
     q_d_cairolatex_pdf_standalone,
   ])
-  if member(val, terms).truthy() {
+  if list_member(val, terms).truthy() {
     let mut val = val
     if eq(val, q_d_png) && symval(q_d_draw_use_pngcairo).truthy() {
       val = q_d_pngcairo
@@ -582,7 +582,7 @@ fn update_terminal(val : Value) -> Value raise {
     set(q_ear_draw_terminal_number, Str(""))
   } else if d_listp(val).truthy() &&
     share_draw__mlength(val) == 2 &&
-    member(
+    list_member(
       cadr(val),
       list([q_d_screen, q_d_wxt, q_d_aquaterm, q_d_qt, q_d_windows]),
     ).truthy() &&
@@ -1101,7 +1101,7 @@ fn update_linestyle(opt : Value, val : Value) -> Value raise {
 
 ///|
 fn update_pointsjoined(val : Value) -> Value raise {
-  if member(val, list([t, Nil, q_d_impulses])).truthy() {
+  if list_member(val, list([t, Nil, q_d_impulses])).truthy() {
     share_draw__set_option(q_d_points_joined, val)
   } else {
     merr("draw: illegal points_joined option: ~M ", [val])
@@ -1114,10 +1114,10 @@ fn update_capping(val : Value) -> Value raise {
   let nil_t = list2(Nil, t)
   if d_listp(val).truthy() &&
     share_draw__mlength(val) == 2 &&
-    member(d_first(val), nil_t).truthy() &&
-    member(funcall(q_d_second, [val]), nil_t).truthy() {
+    list_member(d_first(val), nil_t).truthy() &&
+    list_member(funcall(q_d_second, [val]), nil_t).truthy() {
     share_draw__set_option(q_d_capping, val)
-  } else if member(val, nil_t).truthy() {
+  } else if list_member(val, nil_t).truthy() {
     share_draw__set_option(q_d_capping, mk_simp(q_mlist, [val, val]))
   } else {
     merr("draw: illegal capping: ~M ", [val])
@@ -1163,10 +1163,10 @@ let share_draw__lit_dimensions : Value = list2(Fix(600L), Fix(500L))
 ///|
 /// Tics option value of UPDATE-GR-OPTION.
 fn share_draw__update_tics(opt : Value, val : Value) -> Value raise {
-  if member(val, list2(q_d_none, Nil)).truthy() {
+  if list_member(val, list2(q_d_none, Nil)).truthy() {
     return share_draw__set_option(opt, Nil)
   }
-  if member(val, list2(q_d_auto, t)).truthy() {
+  if list_member(val, list2(q_d_auto, t)).truthy() {
     return share_draw__set_option(opt, Str("autofreq"))
   }
   let val = d_float(val)
@@ -1211,7 +1211,7 @@ fn share_draw__update_tics(opt : Value, val : Value) -> Value raise {
 ///|
 /// Range option value of UPDATE-GR-OPTION.
 fn share_draw__update_range(opt : Value, val : Value) -> Value raise {
-  if member(val, list2(q_d_auto, Nil)).truthy() {
+  if list_member(val, list2(q_d_auto, Nil)).truthy() {
     share_draw__set_option(opt, Nil)
   } else if !d_listp(val).truthy() || share_draw__mlength(val) != 2 {
     merr("draw: illegal range: ~M ", [val])
@@ -1310,7 +1310,7 @@ fn update_gr_option(opt : Value, val : Value) -> Value raise {
     update_pointsjoined(val)
   } else if opt_is([q_d_colorbox]) {
     // defined as true, false or string
-    if member(val, list2(t, Nil)).truthy() || stringp(val) {
+    if list_member(val, list2(t, Nil)).truthy() || stringp(val) {
       share_draw__set_option(opt, val)
     } else {
       merr("draw: illegal colorbox option: ~M ", [val])
@@ -1357,43 +1357,43 @@ fn update_gr_option(opt : Value, val : Value) -> Value raise {
   } else if opt_is([q_d_key_pos]) {
     update_key_pos(val)
   } else if opt_is([q_d_zlabel_rotate]) {
-    if member(val, list([t, Nil, q_d_auto])).truthy() {
+    if list_member(val, list([t, Nil, q_d_auto])).truthy() {
       share_draw__set_option(opt, val)
     } else {
       merr("draw: illegal zlabel_rotate option: ~M", [val])
     }
   } else if opt_is([q_d_head_type]) {
-    if member(val, list([q_d_filled, q_d_empty, q_d_nofilled])).truthy() {
+    if list_member(val, list([q_d_filled, q_d_empty, q_d_nofilled])).truthy() {
       share_draw__set_option(opt, val)
     } else {
       merr("draw: illegal head type for vectors: ~M", [val])
     }
   } else if opt_is([q_d_contour]) {
-    if member(val, list([q_d_none, q_d_base, q_d_surface, q_d_both, q_d_map])).truthy() {
+    if list_member(val, list([q_d_none, q_d_base, q_d_surface, q_d_both, q_d_map])).truthy() {
       share_draw__set_option(opt, val)
     } else {
       merr("draw: illegal contour allocation: ~M", [val])
     }
   } else if opt_is([q_d_proportional_axes]) {
-    if member(val, list([q_d_none, q_d_xy, q_d_xyz])).truthy() {
+    if list_member(val, list([q_d_none, q_d_xy, q_d_xyz])).truthy() {
       share_draw__set_option(opt, val)
     } else {
       merr("draw: illegal proportional_axes specification", [])
     }
   } else if opt_is([q_d_error_type]) {
-    if member(val, list([q_d_x, q_d_y, q_d_xy, q_d_boxes])).truthy() {
+    if list_member(val, list([q_d_x, q_d_y, q_d_xy, q_d_boxes])).truthy() {
       share_draw__set_option(opt, val)
     } else {
       merr("draw: illegal error_type specification", [])
     }
   } else if opt_is([q_d_label_alignment]) {
-    if member(val, list([q_d_center, q_d_left, q_d_right])).truthy() {
+    if list_member(val, list([q_d_center, q_d_left, q_d_right])).truthy() {
       share_draw__set_option(opt, val)
     } else {
       merr("draw: illegal label alignment: ~M", [val])
     }
   } else if opt_is([q_d_label_orientation]) {
-    if member(val, list([q_d_horizontal, q_d_vertical])).truthy() {
+    if list_member(val, list([q_d_horizontal, q_d_vertical])).truthy() {
       share_draw__set_option(opt, val)
     } else {
       merr("draw: illegal label orientation: ~M", [val])
@@ -1724,9 +1724,9 @@ fn find_triangles(
 ///                            => png file with two plots side by side
 fn d_draw(args : Value) -> Value raise {
   let r = symval(q_d_draw_renderer)
-  if member(r, list2(q_d_gnuplot, q_d_gnuplot_pipes)).truthy() {
+  if list_member(r, list2(q_d_gnuplot, q_d_gnuplot_pipes)).truthy() {
     apply(q_draw_gnuplot, args)
-  } else if member(r, list([q_d_vtk, q_d_vtk6, q_d_vtk7])).truthy() {
+  } else if list_member(r, list([q_d_vtk, q_d_vtk6, q_d_vtk7])).truthy() {
     apply(q_draw_vtk, args)
   } else {
     merr("draw: unknown renderer ~M", [r])
@@ -1743,9 +1743,9 @@ fn d_draw2d(args : Value) -> Value raise {
 /// Equivalent to draw(gr3d(opt & obj)).
 fn d_draw3d(args : Value) -> Value raise {
   let r = symval(q_d_draw_renderer)
-  if member(r, list2(q_d_gnuplot, q_d_gnuplot_pipes)).truthy() {
+  if list_member(r, list2(q_d_gnuplot, q_d_gnuplot_pipes)).truthy() {
     draw_gnuplot(list1(cons(list1(q_d_gr3d), args)))
-  } else if member(r, list([q_d_vtk, q_d_vtk6, q_d_vtk7])).truthy() {
+  } else if list_member(r, list([q_d_vtk, q_d_vtk6, q_d_vtk7])).truthy() {
     draw_vtk(list1(cons(list1(q_d_gr3d), args)))
   } else {
     merr("draw: unknown renderer ~M", [r])

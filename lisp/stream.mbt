@@ -415,7 +415,7 @@ fn LStream::refill(self : LStream) -> Bool {
   if self.name == "*terminal-io*" && !self.eof {
     match (console_reader.val)() {
       Some(line) => {
-        self.input = self.input.substring(start=self.pos) + line
+        self.input = self.input[self.pos:].to_owned() + line
         self.pos = 0
         true
       }

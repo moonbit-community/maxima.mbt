@@ -435,7 +435,7 @@ fn lofactors(poly : Value) -> Value raise {
 /// pairwise intersections, this returns all selections of items, one from
 /// each list.
 fn combiney(listofl : Value) -> Value raise {
-  if member(Nil, listofl).truthy() {
+  if list_member(Nil, listofl).truthy() {
     Nil
   } else {
     combiney1(remove_equal(list1(Fix(0L)), listofl))

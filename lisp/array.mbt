@@ -314,7 +314,7 @@ pub fn subseq(s : Value, start : Int, end? : Int) -> Value raise LispError {
 
 ///|
 /// `(copy-seq s)`
-pub fn copy_seq(s : Value) -> Value raise LispError {
+pub fn copy_seq(s : Value) -> Value {
   match s {
     Vec(a) => Vec({ data: a.data.copy(), dims: a.dims.copy(), fill: a.fill, elt: a.elt })
     Nil | Cons(_) => copy_list(s)

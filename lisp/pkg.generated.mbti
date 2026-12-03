@@ -183,7 +183,7 @@ pub fn consp(Value) -> Bool
 
 pub fn copy_list(Value) -> Value
 
-pub fn copy_seq(Value) -> Value raise LispError
+pub fn copy_seq(Value) -> Value
 
 pub fn copy_tree(Value) -> Value
 
@@ -441,6 +441,8 @@ pub fn list4(Value, Value, Value, Value) -> Value
 
 pub fn list_directory(String) -> Array[String]
 
+pub fn list_member(Value, Value) -> Value
+
 pub fn list_star(Array[Value]) -> Value
 
 pub fn list_to_array(Value) -> Array[Value]
@@ -528,8 +530,6 @@ pub fn mapcar2((Value, Value) -> Value raise, Value, Value) -> Value raise
 pub fn maphash((Value, Value) -> Unit raise, Value) -> Unit raise
 
 pub fn maplist((Value) -> Value raise, Value) -> Value raise
-
-pub fn member(Value, Value) -> Value
 
 pub fn member_equal(Value, Value) -> Value
 
@@ -955,12 +955,13 @@ pub(all) struct Cons {
   mut cdr : Value
 }
 
+#derive(Eq)
 pub(all) enum HashTest {
   Eq
   Eql
   Equal
   Equalp
-} derive(Eq)
+}
 
 pub(all) struct LArray {
   mut data : Array[Value]

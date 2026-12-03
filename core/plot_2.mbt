@@ -1942,14 +1942,14 @@ fn realpositivep(x : Value) -> Value raise {
 ///|
 /// possible values for the axes option
 fn axesoptionp(o : Value) -> Value raise {
-  lbool(member(o, list3(q_d_x, q_d_y, q_d_solid)).truthy())
+  lbool(list_member(o, list3(q_d_x, q_d_y, q_d_solid)).truthy())
 }
 
 ///|
 /// the 13 possibilities for the point types
 fn pointtypep(p : Value) -> Value raise {
   lbool(
-    member(
+    list_member(
       p,
       list([
         q_d_bullet, q_d_circle, q_d_plus, q_d_times, q_d_asterisk, q_mbox, q_d_square,
@@ -2115,7 +2115,7 @@ fn check_option_label(option : Value) -> Value raise {
 /// one of the possible formats
 fn check_option_format(option : Value) -> Value raise {
   let formats = list([q_d_geomview, q_d_gnuplot, q_d_gnuplot_pipes, q_d_xmaxima])
-  if !member(cadr(option), formats).truthy() {
+  if !list_member(cadr(option), formats).truthy() {
     merr(
       "Wrong argument ~M for option ~M. Must one of the following symbols: geomview, gnuplot, xmaxima (or gnuplot_pipes in Unix)",
       [cadr(option), car(option)],
@@ -2145,7 +2145,7 @@ fn check_option_palette(option : Value) -> Value raise {
       }
     }
   } else if d_listp(palette).truthy() {
-    if member(
+    if list_member(
         cadr(palette),
         list([q_d_hue, q_d_saturation, q_d_value, q_d_gradient]),
       ).truthy() {
@@ -2203,7 +2203,7 @@ fn check_option_style(option : Value) -> Value raise {
     let mut parsed : Value = Nil
     for item in cdr(option).iter() {
       let name = if d_listp(item).truthy() { second(item) } else { item }
-      if !member(
+      if !list_member(
           name,
           list([q_d_lines, q_d_points, q_d_linespoints, q_d_dots, q_d_impulses]),
         ).truthy() {

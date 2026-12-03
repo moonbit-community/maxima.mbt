@@ -8,7 +8,7 @@ fn simpmatrix(x : Value, vestigial : Value, z : Value) -> Value raise {
   let smp = symval(q_d_scalarmatrixp)
   if cddr(x) is Nil &&
     smp.truthy() &&
-    (eq(smp, q_d_all) || member(q_mult, cdar(x)).truthy()) &&
+    (eq(smp, q_d_all) || list_member(q_mult, cdar(x)).truthy()) &&
     d_listp(cadr(x)).truthy() &&
     cdadr(x).truthy() &&
     cddr(cadr(x)) is Nil {
@@ -395,8 +395,8 @@ fn great(x : Value, y : Value) -> Value raise {
           Nil
         } else if !alike1(mop(x), mop(y)).truthy() {
           great(mop(x), mop(y))
-        } else if member(q_array, cdar(x)).truthy() {
-          lbool(!member(q_array, cdar(y)).truthy())
+        } else if list_member(q_array, cdar(x)).truthy() {
+          lbool(!list_member(q_array, cdar(y)).truthy())
         } else {
           Nil
         }

@@ -665,7 +665,7 @@ fn one_degree_factors(u : Value, deg : Value, p : Value) -> Value raise {
         i = i + 1
       }
     }
-    if member(Fix(1L), answ).truthy() {
+    if list_member(Fix(1L), answ).truthy() {
       fsignal(list1(q_bad)) |> ignore
     }
     let mut total : Value = Fix(0L)
@@ -1093,7 +1093,7 @@ fn correct_factors(pol : Value, factors : Value, p : Value, mod_ : Value) -> Val
 ///|
 fn q__primep(i : Value) -> Value raise {
   let lis = list([Fix(2L), Fix(3L), Fix(5L), Fix(7L), Fix(11L), Fix(13L)])
-  let m = car(member(i, lis))
+  let m = car(list_member(i, lis))
   if m.truthy() {
     m
   } else if evenp(i) {

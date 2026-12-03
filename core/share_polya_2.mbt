@@ -610,7 +610,7 @@ fn ncsimp(expr : Value) -> Value raise {
     expr
   } else if atom(expr) {
     expr
-  } else if member(q_ncsimp, car(expr)).truthy() {
+  } else if list_member(q_ncsimp, car(expr)).truthy() {
     // the Lisp clause is ((member 'ncsimp (car expr)) expr :test #'eq)
     q_kw_test
   } else {
@@ -2010,7 +2010,7 @@ fn poly_data_from_nc_matrix(nc_matrix : Value) -> Value raise {
     let mut tem : Value = Nil
     for v in mat_polys.iter() {
       tem = zl_union(list2(list_variables(nth(i, v)), tem))
-      if member(Fix(1L), tem) is Nil &&
+      if list_member(Fix(1L), tem) is Nil &&
         pzerop(gencoeff(nth(i, v), Fix(1L), vars_to_exclude=tem)) is Nil {
         tem = cons(Fix(1L), tem)
       }

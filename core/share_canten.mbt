@@ -39,7 +39,7 @@ fn specialrpobj(e : Value) -> Value raise {
   if atom(e) || atom(car(e)) {
     Nil
   } else {
-    let m = member(caar(e), symval(q_christoffels))
+    let m = list_member(caar(e), symval(q_christoffels))
     if m.truthy() {
       m
     } else {

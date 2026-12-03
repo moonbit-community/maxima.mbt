@@ -16,7 +16,7 @@ fn d_eval_when(argl : Value) -> Value raise {
   } else {
     list1(car(argl))
   }
-  if member(q_d_batch, whens).truthy() {
+  if list_member(q_d_batch, whens).truthy() {
     cons(list1(q_d_evaluated_when), mapcar(x => meval(x), cdr(argl)))
   } else {
     q_d_not_evaluated_when

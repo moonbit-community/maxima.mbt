@@ -99,7 +99,7 @@ enum Value { Nil; Sym(Symbol); Cons(Cons); Fix(Int64); Big(BigInt);
 
 `car cdr caar cadr cddr caddr cadddr ... cons list1 list2 list3 list4
 list([..]) list_star([..]) append nconc reverse nreverse length nth nthcdr
-last member memq member_equal assoc assq assoc_equal rassoc getf remove
+last list_member memq member_equal assoc assq assoc_equal rassoc getf remove
 delete remove_if mapcar mapc mapcan maplist every some find_if position
 subst sublis copy_list copy_tree sort_list ...` — see the runtime mbti.
 `car`/`cdr` of non-lists return `Nil` (no error). Iterate with

@@ -350,7 +350,7 @@ fn d_tmlinsolve(arglist : Value) -> Value raise {
 fn tmerge(vars : Value, outvars : Value) -> Value raise {
   let mut l : Value = Nil
   for v in vars.iter() {
-    if !member(v, outvars).truthy() {
+    if !list_member(v, outvars).truthy() {
       l = cons(v, l)
     }
   }

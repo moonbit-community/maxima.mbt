@@ -51,7 +51,7 @@ fn globals__setting_list_assign(possible_values : Value) -> Value {
   lfunc("defmvar-setting-list", args => {
     let var_ = arg(args, 0)
     let val = arg(args, 1)
-    if member(val, possible_values) is Nil {
+    if list_member(val, possible_values) is Nil {
       mseterr(
         var_,
         val,
@@ -820,7 +820,7 @@ fn init_globals() -> Unit raise {
       globals__q_kw_setting_predicate,
       globals__pred(
         val => {
-          d_listp(val).truthy() || member(val, list([q_d_all, t, Nil])).truthy()
+          d_listp(val).truthy() || list_member(val, list([q_d_all, t, Nil])).truthy()
         },
         "must be a list or one of all, true, or false",
       ),
@@ -872,7 +872,7 @@ fn init_globals() -> Unit raise {
         if val is Nil {
           t
         } else {
-          member(val, symval(q_ear_gcdl))
+          list_member(val, symval(q_ear_gcdl))
         }
       }),
     ]),
@@ -1087,7 +1087,7 @@ fn init_globals() -> Unit raise {
       list([list2(q_evflag, t)]),
       globals__q_kw_setting_predicate,
       globals__pred(
-        val => member(val, list([q_d_all, t, Nil])).truthy(),
+        val => list_member(val, list([q_d_all, t, Nil])).truthy(),
         "must be one of all, true, or false",
       ),
     ]),

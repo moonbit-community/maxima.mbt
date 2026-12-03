@@ -1125,7 +1125,7 @@ fn test_batch(
         }
         let next_result = third(next)
         let correct = batch_equal_check(next_result, result).truthy()
-        let expected_error = member(int(i), expected_errors).truthy()
+        let expected_error = list_member(int(i), expected_errors).truthy()
         let pass = correct || expected_error
         if show_all ||
           !pass ||

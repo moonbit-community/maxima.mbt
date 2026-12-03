@@ -466,7 +466,7 @@ fn has_repeat(ar : Value) -> Value raise {
           break
         }
       }
-      if found && member(tem, ans) is Nil {
+      if found && list_member(tem, ans) is Nil {
         ans = cons(tem, ans)
       }
     }

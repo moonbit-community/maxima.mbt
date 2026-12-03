@@ -966,7 +966,7 @@ fn tr_macsyma_user_function_call(
     } else {
       // MFUNCTION-CALL cleverely punts this question to a FSUBR in the
       // interpreter, and a macro in the compiler.
-      if member(caar(form), symval(q_ear_untranslated_functions_called)) is Nil {
+      if list_member(caar(form), symval(q_ear_untranslated_functions_called)) is Nil {
         set(
           q_ear_untranslated_functions_called,
           cons(caar(form), symval(q_ear_untranslated_functions_called)),

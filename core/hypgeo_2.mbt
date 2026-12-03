@@ -410,10 +410,10 @@ fn lt_exec(u0 : Value, e : Value, f : Value) -> Value raise {
     {
       let sgn = d_csign(cdras(q_a, l))
       // Ask for an unknown sign of a real shift, as LAPHSTEP does.
-      member(sgn, list([q_d_pos, q_d_pz, q_d_zero])).truthy() ||
+      list_member(sgn, list([q_d_pos, q_d_pz, q_d_zero])).truthy() ||
       (
-        member(sgn, list([q_d_pn, q_d_pnz])).truthy() &&
-        member(d_asksign(cdras(q_a, l)), list([q_d_pos, q_d_zero])).truthy()
+        list_member(sgn, list([q_d_pn, q_d_pnz])).truthy() &&
+        list_member(d_asksign(cdras(q_a, l)), list([q_d_pos, q_d_zero])).truthy()
       )
     } {
     // unit_step(t+a) with a >= 0 is 1 for t > 0, so drop it.
@@ -474,7 +474,7 @@ fn lt_exec(u0 : Value, e : Value, f : Value) -> Value raise {
 /// True unless $CSIGN finds X complex or imaginary. $ASKSIGN signals an
 /// error for such an X.
 fn lt_real_p(x : Value) -> Value raise {
-  lbool(!member(d_csign(x), list2(q_d_complex, q_d_imaginary)).truthy())
+  lbool(!list_member(d_csign(x), list2(q_d_complex, q_d_imaginary)).truthy())
 }
 
 ///|

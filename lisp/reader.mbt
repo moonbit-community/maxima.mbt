@@ -20,7 +20,7 @@ priv struct LReader {
 ///|
 /// `#.form`: evaluate a form at read time (installed by the evaluator).
 pub let read_eval_hook : Ref[(Value) -> Value raise] = Ref(fn(x) raise {
-  raise SimpleError("read: #. is not supported here: " + x.to_string())
+  raise SimpleError("read: #. is not supported here: " + prin1_to_string(x))
 })
 
 ///|
@@ -153,7 +153,7 @@ pub fn lread_from_string(
   let v = lread_stream(Stream(st), eof_error~, eof_value~)
   // the number of characters consumed, minus those pushed back
   let consumed_units = st.pos
-  let prefix = st.input.substring(end=consumed_units)
+  let prefix = st.input[:consumed_units].to_owned()
   let consumed = string_chars(prefix).length() - st.unread.length()
   (v, start + consumed)
 }
@@ -468,7 +468,7 @@ fn LReader::parse_number(self : LReader, tok : String) -> Value? {
   }
   // a trailing decimal point forces a decimal integer
   if tok.has_suffix(".") && tok.length() > 1 {
-    match parse_integer(tok.substring(end=tok.length() - 1)) {
+    match parse_integer(tok[:tok.length() - 1].to_owned()) {
       Some(n) => return Some(n)
       None => ()
     }
@@ -481,8 +481,8 @@ fn LReader::parse_number(self : LReader, tok : String) -> Value? {
     Some(k) =>
       match
         (
-          parse_integer(tok.substring(end=k), radix=base),
-          parse_integer(tok.substring(start=k + 1), radix=base),
+          parse_integer(tok[:k].to_owned(), radix=base),
+          parse_integer(tok[k + 1:].to_owned(), radix=base),
         ) {
         (Some(x), Some(y)) =>
           return (fn() -> Value? raise {
@@ -517,9 +517,9 @@ fn char_by_name(name : String) -> Char? {
     _ => {
       let n = string_downcase(name)
       let hex = if n.has_prefix("u+") {
-        n.substring(start=2)
+        n[2:].to_owned()
       } else if n.has_prefix("u") {
-        n.substring(start=1)
+        n[1:].to_owned()
       } else {
         return None
       }
@@ -552,7 +552,7 @@ fn feature_true(x : Value) -> Bool {
     }
     Cons({ car: Sym(op), cdr: args }) => {
       let o = if op.name.has_prefix(":") {
-        op.name.substring(start=1)
+        op.name[1:].to_owned()
       } else {
         op.name
       }
@@ -799,8 +799,8 @@ fn LReader::read_radix(self : LReader, radix : Int) -> Value raise LispError {
         Some(k) =>
           match
             (
-              parse_integer(t.substring(end=k), radix~),
-              parse_integer(t.substring(start=k + 1), radix~),
+              parse_integer(t[:k].to_owned(), radix~),
+              parse_integer(t[k + 1:].to_owned(), radix~),
             ) {
             (Some(x), Some(y)) => make_ratio(to_big(x), to_big(y))
             _ => raise SimpleError("read: bad number #r" + n)
@@ -818,7 +818,7 @@ pub fn parse_number_token(tok : String) -> Value? {
   }
   let mut t = tok
   if t.has_suffix(".") && t.length() > 1 {
-    t = t.substring(end=t.length() - 1)
+    t = t[:t.length() - 1].to_owned()
   }
   match parse_integer(t) {
     Some(n) => return Some(n)
@@ -826,8 +826,8 @@ pub fn parse_number_token(tok : String) -> Value? {
   }
   match t.find("/") {
     Some(k) => {
-      let a = parse_integer(t.substring(end=k))
-      let b = parse_integer(t.substring(start=k + 1))
+      let a = parse_integer(t[:k].to_owned())
+      let b = parse_integer(t[k + 1:].to_owned())
       match (a, b) {
         (Some(x), Some(y)) =>
           return (fn() -> Value? raise {

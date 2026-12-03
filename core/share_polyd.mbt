@@ -646,7 +646,7 @@ fn list_variables1(expr : Value) -> Value raise {
     Nil
   } else if affine_polynomialp(expr).truthy() {
     let var_ = p__var(expr)
-    if member(var_, symval(q_ear_all_vars)) is Nil {
+    if list_member(var_, symval(q_ear_all_vars)) is Nil {
       set(q_ear_all_vars, cons(var_, symval(q_ear_all_vars))) |> ignore
     }
     let mut r = cdr(expr)

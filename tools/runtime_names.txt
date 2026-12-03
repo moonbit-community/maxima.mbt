@@ -215,6 +215,7 @@ list2
 list3
 list4
 list_directory
+list_member
 list_star
 list_to_array
 list_to_vector
@@ -259,7 +260,6 @@ mapcar
 mapcar2
 maphash
 maplist
-member
 member_equal
 member_if
 member_if_test
@@ -369,6 +369,7 @@ round1
 rplaca
 rplacd
 run_shell_command
+run_with_stack
 scale_float
 second
 set

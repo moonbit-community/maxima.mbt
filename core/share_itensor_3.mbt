@@ -1115,7 +1115,7 @@ fn share_itensor__i_dependencies(l : Value) -> Value raise {
       let mut zz = z
       let mut y : Value = Nil
       while zz.truthy() {
-        if cadr(zz).truthy() && member(cadr(zz), y) is Nil {
+        if cadr(zz).truthy() && list_member(cadr(zz), y) is Nil {
           y = cons(cadr(zz), y)
         }
         zz = cdr(zz)

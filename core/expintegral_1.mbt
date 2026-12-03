@@ -189,8 +189,8 @@ fn simp__pctexpintegral_e(
       give_up()
     }
   }
-  if (symbolp(order) && member(order, symval(q_ear_infinities)).truthy()) ||
-    (symbolp(arg) && member(arg, symval(q_ear_infinities)).truthy()) {
+  if (symbolp(order) && list_member(order, symval(q_ear_infinities)).truthy()) ||
+    (symbolp(arg) && list_member(arg, symval(q_ear_infinities)).truthy()) {
     // order or arg is one of the infinities, we return a noun form,
     // but we have already handled the special value inf for arg.
     return give_up()

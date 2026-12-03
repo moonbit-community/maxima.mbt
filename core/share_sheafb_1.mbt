@@ -895,8 +895,8 @@ fn blowup_sheaf(
     dls = cdr(dls)
     des(dl) |> ignore
     let iiv = int(ii)
-    if (opens_to_blowup is Nil && member(iiv, opens_not_to_blowup) is Nil) ||
-      member(iiv, opens_to_blowup).truthy() {
+    if (opens_to_blowup is Nil && list_member(iiv, opens_not_to_blowup) is Nil) ||
+      list_member(iiv, opens_to_blowup).truthy() {
       format(t, "~%Blowing up open number ~A ", [iiv]) |> ignore
       let k = to_int(firstk)
       for i in 1..=k {

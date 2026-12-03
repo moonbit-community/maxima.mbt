@@ -380,7 +380,7 @@ fn limfact2(n : Value, d : Value, var_ : Value, val : Value) -> Value raise {
 ///   ((MTIMES SIMP) ... ) => (MTIMES)
 ///   ((PSI SIMP ARRAY) 0) => (PSI ARRAY)
 fn operator_with_array_flag(exp_ : Value) -> Value raise {
-  if member(q_array, car(exp_)).truthy() {
+  if list_member(q_array, car(exp_)).truthy() {
     list2(caar(exp_), q_array)
   } else {
     list1(caar(exp_))
@@ -657,7 +657,7 @@ fn simplim_pctmabs(e : Value, x : Value, pt : Value) -> Value raise {
 
 ///|
 fn extended_real_p(e : Value) -> Value raise {
-  member(
+  list_member(
     e,
     list([q_d_minf, q_d_zerob, q_d_zeroa, q_d_ind, q_d_und, q_d_inf, q_d_infinity]),
   )

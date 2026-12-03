@@ -152,7 +152,7 @@ fn scalarclass(exp_ : Value, constant? : Value = Nil) -> Value raise {
     }
     return Nil
   }
-  if member(q_array, car(exp_)).truthy() {
+  if list_member(q_array, car(exp_)).truthy() {
     return if mget(caar(exp_), q_d_scalar).truthy() {
       q_d_scalar
     } else if mget(caar(exp_), q_d_nonscalar).truthy() {
@@ -234,7 +234,7 @@ fn constmx(const_ : Value, x : Value) -> Value raise {
 fn isinop(expr : Value, op : Value) -> Value raise {
   if atom(expr) {
     Nil
-  } else if eq(caar(expr), op) && !member(q_array, cdar(expr)).truthy() {
+  } else if eq(caar(expr), op) && !list_member(q_array, cdar(expr)).truthy() {
     expr
   } else {
     for e in cdr(expr).iter() {
@@ -555,7 +555,7 @@ fn simpargs(x : Value, y : Value) -> Value raise {
     get(op, q_binary).truthy() {
     twoargcheck(x) |> ignore
   }
-  if member(q_array, cdar(x)).truthy() && margs(x) is Nil {
+  if list_member(q_array, cdar(x)).truthy() && margs(x) is Nil {
     merr("SIMPARGS: subscripted variable found with no subscripts.", []) |> ignore
   }
   eqtest(
@@ -629,7 +629,7 @@ fn addk(x : Value, y : Value) -> Value raise {
 /// *RED1 is called from SIMPLIFYA to reduce and simplify a Maxima rational
 /// number.
 fn n_starred1(x : Value) -> Value raise {
-  if member(q_simp, cdar(x)).truthy() {
+  if list_member(q_simp, cdar(x)).truthy() {
     if symval(q_d_float).truthy() {
       fpcofrat(x)
     } else {
@@ -836,7 +836,7 @@ fn simplus(x : Value, w : Value, z : Value) -> Value raise {
       } else if eq(caar(w), q_mrat) {
         if eqnflag.truthy() ||
           matrixflag.truthy() ||
-          (sumflag.truthy() && !member(q_trunc, cdar(w)).truthy()) ||
+          (sumflag.truthy() && !list_member(q_trunc, cdar(w)).truthy()) ||
           spsimpcases(cdr(x), w).truthy() {
           w = ratdisrep(w)
           continue

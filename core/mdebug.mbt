@@ -1039,7 +1039,7 @@ fn relative_line(fun : Value, l : Value) -> Value raise {
 fn iterate_over_bkpts(l : Value, action : Value) -> Value raise {
   let bps = symval(q_ear_break_points)
   for i in 0..<mdebug__vector_length(bps) {
-    if member(int(i), l).truthy() || l is Nil {
+    if list_member(int(i), l).truthy() || l is Nil {
       let mut tem = aref1(bps, i)
       let newv : Value = if eq(action, kw("delete")) {
         if car(tem) is Nil {

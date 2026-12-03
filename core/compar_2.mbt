@@ -157,11 +157,11 @@ fn meqp(a : Value, b : Value, csign? : Value = t) -> Value raise {
       let sysconstp = (x : Value) => symbolp(x) &&
         (eq(t, x) || x is Nil || get(x, q_sysconst).truthy())
       if like(a, b).truthy() {
-        lbool(member(a, indefinites) is Nil)
-      } else if member(a, indefinites).truthy() ||
-        member(b, indefinites).truthy() ||
-        member(a, infinities).truthy() ||
-        member(b, infinities).truthy() {
+        lbool(list_member(a, indefinites) is Nil)
+      } else if list_member(a, indefinites).truthy() ||
+        list_member(b, indefinites).truthy() ||
+        list_member(a, infinities).truthy() ||
+        list_member(b, infinities).truthy() {
         Nil
       } else if sysconstp(a) && sysconstp(b) {
         Nil
