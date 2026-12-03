@@ -11,19 +11,13 @@ fn grind__grind1(x0 : Value) -> Unit raise {
   let x = d_verbify(x0)
   let mut y = mget(x, q_mexpr)
   if y.truthy() {
-    mgrind(
-      list([list1(q_mdefine), cons(list1(x), cdadr(y)), caddr(y)]),
-      Nil,
-    )
+    mgrind(list([list1(q_mdefine), cons(list1(x), cdadr(y)), caddr(y)]), Nil)
     |> ignore
     return
   }
   y = mget(x, q_mmacro)
   if y.truthy() {
-    mgrind(
-      list([list1(q_mdefmacro), cons(list1(x), cdadr(y)), caddr(y)]),
-      Nil,
-    )
+    mgrind(list([list1(q_mdefmacro), cons(list1(x), cdadr(y)), caddr(y)]), Nil)
     |> ignore
     return
   }

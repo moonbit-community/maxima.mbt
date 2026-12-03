@@ -33,22 +33,22 @@ fn bata0(e : Value, ivar : Value) -> (Value, Value) raise {
     if mtimesp(e).truthy() &&
       cdddr(e) is Nil &&
       (
-        {
+        ({
           k = findp(cadr(e), ivar)
           k.truthy() &&
-          {
+          ({
             c = bxm(caddr(e), polyinx(caddr(e), ivar, Nil), ivar)
             c.truthy()
-          }
-        } ||
-        {
+          })
+        }) ||
+        ({
           k = findp(caddr(e), ivar)
           k.truthy() &&
-          {
+          ({
             c = bxm(cadr(e), polyinx(cadr(e), ivar, Nil), ivar)
             c.truthy()
-          }
-        }
+          })
+        })
       ) {
       (k, c)
     } else {
@@ -96,7 +96,11 @@ fn zto1(e : Value, ivar : Value, ul : Value) -> Value raise {
       if kk.truthy() {
         let aa = div(add2(Fix(1L), ivar), r)
         let bb = sub(s, aa)
-        let m : Value = if eq(d_asksign(m.val), q_d_zero) { Fix(0L) } else { m.val }
+        let m : Value = if eq(d_asksign(m.val), q_d_zero) {
+          Fix(0L)
+        } else {
+          m.val
+        }
         let res = div(
           mk(q_p_beta, [aa, bb]),
           mul3(power(cc, aa), power(d, bb), r),
@@ -109,7 +113,11 @@ fn zto1(e : Value, ivar : Value, ul : Value) -> Value raise {
       let (k_sln, l, n, b) = batap_new(e, ivar, ul)
       if k_sln.truthy() {
         let beta = ftake_star(q_p_beta, [k_sln, l])
-        let m : Value = if eq(d_asksign(m.val), q_d_zero) { Fix(0L) } else { m.val }
+        let m : Value = if eq(d_asksign(m.val), q_d_zero) {
+          Fix(0L)
+        } else {
+          m.val
+        }
         // The result looks like B(k/n,l) ( ... ).  Perhaps, we should
         // just $factor, instead of pulling out beta like this.
         mul2(
@@ -123,7 +131,10 @@ fn zto1(e : Value, ivar : Value, ul : Value) -> Value raise {
                 d_at(
                   d_diff(
                     list3(
-                      mul2(power(ul, mul2(n, ivar)), list3(list1(q_p_beta), ivar, l)),
+                      mul2(
+                        power(ul, mul2(n, ivar)),
+                        list3(list1(q_p_beta), ivar, l),
+                      ),
                       ivar,
                       m,
                     ),
@@ -149,7 +160,11 @@ fn zto1(e : Value, ivar : Value, ul : Value) -> Value raise {
 /// If e is of the form given below, make the obvious change of variables
 /// (substituting ul*x^(1/n) for x) in order to reduce e to the usual form
 /// of the integrand in the Eulerian integral of the first kind.
-fn batap_new(e : Value, ivar : Value, ul : Value) -> (Value, Value, Value, Value) raise {
+fn batap_new(
+  e : Value,
+  ivar : Value,
+  ul : Value,
+) -> (Value, Value, Value, Value) raise {
   // Parse e
   let (k, c) = bata0(e, ivar)
   if k.truthy() {
@@ -165,17 +180,21 @@ fn batap_new(e : Value, ivar : Value, ul : Value) -> (Value, Value, Value, Value
       alike1(a, neg(mul2(b, power(ul, n)))).truthy() &&
       eq(d_asksign(b), q_d_neg) &&
       eq(
-        d_asksign({
-          k = add2(Fix(1L), k)
-          k
-        }),
+        d_asksign(
+          {
+            k = add2(Fix(1L), k)
+            k
+          },
+        ),
         q_d_pos,
       ) &&
       eq(
-        d_asksign({
-          l = add2(Fix(1L), l)
-          l
-        }),
+        d_asksign(
+          {
+            l = add2(Fix(1L), l)
+            l
+          },
+        ),
         q_d_pos,
       ) &&
       eq(d_asksign(n), q_d_pos) {
@@ -195,7 +214,10 @@ fn batap_new(e : Value, ivar : Value, ul : Value) -> (Value, Value, Value, Value
 ///
 /// This function matches this and returns k-1, d, r, c, a, b.  And also
 /// checks that all the conditions hold.  If not, NIL is returned.
-fn batap_inf(e : Value, ivar : Value) -> (Value, Value, Value, Value, Value) raise {
+fn batap_inf(
+  e : Value,
+  ivar : Value,
+) -> (Value, Value, Value, Value, Value) raise {
   let (k, c) = bata0(e, ivar)
   if k.truthy() {
     let l = nth(0, c)
@@ -370,14 +392,14 @@ fn scaxn(e : Value, ivar : Value) -> Value raise {
   let mut e = e
   let mut ind : Value = Nil
   if (eq(caar(e), q_p_sin) || eq(caar(e), q_p_cos)) &&
-    {
+    ({
       ind = caar(e)
       ind.truthy()
-    } &&
-    {
+    }) &&
+    ({
       e = bx_star_starn(cadr(e), ivar)
       e.truthy()
-    } {
+    }) {
     // Ok, we have cos(b*x^n) or sin(b*x^n), and we set e = (n b)
     if equal(car(e), Fix(1L)) {
       // n = 1.  Give up.  (Why not divergent?)
@@ -600,7 +622,7 @@ fn log_starrat(n : Value, d : Value, m : Value, ivar : Value) -> Value raise {
   let mm = to_int(m)
   let i_vals : Array[Value] = Array::make(mm + 1, Fix(0L))
   let j_vals : Array[Value] = Array::make(mm + 1, Fix(0L))
-  fn sumi(c : Int) -> Value raise {
+  fn sumi(c : Int32) -> Value raise {
     let mut ans : Value = Nil
     let mut k = 1
     while k != c {
@@ -620,7 +642,7 @@ fn log_starrat(n : Value, d : Value, m : Value, ivar : Value) -> Value raise {
   fn logcpi(
     n : Value,
     d : Value,
-    c : Int,
+    c : Int32,
     ivar : Value,
   ) -> (Value, Value, Value, Value, Value, Value, Value) raise {
     if c == 0 {
@@ -680,9 +702,7 @@ fn fan(p : Value, m : Value, a : Value, n : Value, b : Value) -> Value raise {
               add2(Fix(-1L), m),
             ]),
           ),
-          mk(q_mabs, [
-            power_star(a, add2_star(povern, defint__mneg(m))),
-          ]),
+          mk(q_mabs, [power_star(a, add2_star(povern, defint__mneg(m)))]),
         ]),
         muln_star([
           power_star(b, povern),
@@ -757,7 +777,13 @@ fn coefsolve(n : Value, cl : Value, e : Value) -> Value raise {
 /// transformation y = exp(x) to get
 /// integrate(p(log(y))*f(y)/g(y)/y,y,0,inf).  This should be handled by
 /// dintlog.
-fn log_transform(p : Value, pe : Value, d : Value, ivar : Value, ul : Value) -> Value raise {
+fn log_transform(
+  p : Value,
+  pe : Value,
+  d : Value,
+  ivar : Value,
+  ul : Value,
+) -> Value raise {
   let new_p = subst(list2(list1(q_p_log), ivar), ivar, p)
   let new_pe = subst(ivar, q_z_star, defint__catch_pin(pe, ivar))
   let new_d = subst(ivar, q_z_star, defint__catch_pin(d, ivar))
@@ -783,14 +809,17 @@ fn log_transform(p : Value, pe : Value, d : Value, ivar : Value, ul : Value) -> 
 /// residues of R(exp(z))*q(z).  The only tricky part is that we want the
 /// log function to have an imaginary part between 0 and 2*%pi instead of
 /// -%pi to %pi.
-fn rectzto_pctpi2(p : Value, pe : Value, d : Value, ivar : Value) -> Value raise {
+fn rectzto_pctpi2(
+  p : Value,
+  pe : Value,
+  d : Value,
+  ivar : Value,
+) -> Value raise {
   // We have R(exp(x))*p(x) represented as p(x)*pe(exp(x))/d(exp(x)).
   let denom_exponential = defint__catch_pin(d, ivar)
-  if !(
-      denom_exponential.truthy() &&
-      p_e_integer_coeff(pe, ivar).truthy() &&
-      p_e_integer_coeff(d, ivar).truthy()
-    ) {
+  if !(denom_exponential.truthy() &&
+    p_e_integer_coeff(pe, ivar).truthy() &&
+    p_e_integer_coeff(d, ivar).truthy()) {
     return Nil
   }
   let pi2 = symval(q_p_pi2)
@@ -929,11 +958,7 @@ fn pin_pctex(exp_ : Value, ivar : Value) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   pin_pctex0(
-    if notinvolve_var(
-        defint__exp(),
-        ivar,
-        list([q_p_sinh, q_p_cosh, q_p_tanh]),
-      ).truthy() {
+    if notinvolve_var(defint__exp(), ivar, list([q_p_sinh, q_p_cosh, q_p_tanh])).truthy() {
       defint__exp()
     } else {
       with_special(q_d_exponentialize, t, fn() {
@@ -1000,7 +1025,7 @@ fn funclogor_pcte(e : Value, ivar : Value) -> Value raise {
   let mut r : Value = Nil
   if ratp(e, ivar).truthy() ||
     involve_var(e, ivar, list([q_p_sin, q_p_cos, q_p_tan])).truthy() ||
-    {
+    ({
       let a = {
         arg = involve_var(e, ivar, list1(q_p_log))
         if arg.truthy() {
@@ -1012,7 +1037,7 @@ fn funclogor_pcte(e : Value, ivar : Value) -> Value raise {
       }
       arg = xor(a, p_einvolve_var(e, ivar))
       !arg.truthy()
-    } {
+    }) {
     return Nil
   }
   while true {
@@ -1030,10 +1055,10 @@ fn funclogor_pcte(e : Value, ivar : Value) -> Value raise {
     if !among(ivar, ans).truthy() {
       return list2(subst(ivar, q_yx, ans), nvar)
     } else if r is Nil &&
-      {
+      ({
         arg = findsub(arg, ivar)
         arg.truthy()
-      } {
+      }) {
       continue
     } else {
       return Nil
@@ -1049,7 +1074,13 @@ fn funclogor_pcte(e : Value, ivar : Value) -> Value raise {
 ///              |b
 ///   = u(x)*v(x)| - integrate(v(x)*diff(u(x),x))
 ///              |a
-fn dintbypart(u : Value, v : Value, a : Value, b : Value, ivar : Value) -> Value raise {
+fn dintbypart(
+  u : Value,
+  v : Value,
+  a : Value,
+  b : Value,
+  ivar : Value,
+) -> Value raise {
   // SINCE ONLY CALLED FROM DINTLOG TO get RID OF LOGS - IF LOG REMAINS,
   // QUIT
   let ad = antideriv(v, ivar)
@@ -1088,14 +1119,14 @@ fn dintexp(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
   defer unbind(b0)
   let mut ans : Value = Nil
   if sinintp(defint__exp(), ivar).truthy() && // To be moved higher in the code.
-    {
+    ({
       ans = antideriv(defint__exp(), ivar)
       ans.truthy()
-    } &&
-    {
+    }) &&
+    ({
       ans = intsubs(ans, ll, ul, ivar)
       ans.truthy()
-    } {
+    }) {
     // If we can integrate it directly, do so and take the appropriate
     // limits. INTSUBS builds the difference of two endpoint limits
     // without simplifying across it, so the parts that cancel have to be
@@ -1128,7 +1159,13 @@ fn dintexp(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
 
 ///|
 /// integrate(log(g(x))*f(x),x,0,inf)
-fn dintlog(exp_ : Value, arg : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn dintlog(
+  exp_ : Value,
+  arg : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   // recursion stopper
@@ -1143,9 +1180,7 @@ fn dintlog(exp_ : Value, arg : Value, ivar : Value, ll : Value, ul : Value) -> V
         div_star(
           defint__exp(),
           mul2_star(
-            defint__mneg(
-              subin_var(power(ivar, Fix(-1L)), defint__exp(), ivar),
-            ),
+            defint__mneg(subin_var(power(ivar, Fix(-1L)), defint__exp(), ivar)),
             power(ivar, Fix(-2L)),
           ),
         ),
@@ -1224,10 +1259,10 @@ fn maybpc(e : Value, ivar : Value, nd_var : Value) -> (Value, Value) raise {
   let mut zn : Value = Nil
   if among(q_d__pcti, caddr(e)).truthy() &&
     zerop1(d_realpart(caddr(e))).truthy() &&
-    {
+    ({
       zn = d_imagpart(caddr(e))
       zn.truthy()
-    } &&
+    }) &&
     eq(d_asksign(cadr(e)), q_d_pos) {
     // If we're here, b is complex, and n > 0.  zn = imagpart(b).
     //
@@ -1250,10 +1285,10 @@ fn maybpc(e : Value, ivar : Value, nd_var : Value) -> (Value, Value) raise {
     return (list3(caddr(e), cadr(e), car(e)), zd)
   }
   if (
-      {
+      ({
         ivar = d_asksign(d_realpart(caddr(e)))
         eq(ivar, q_d_neg)
-      } ||
+      }) ||
       equal(ivar, q_d_zero)
     ) &&
     equal(d_imagpart(cadr(e)), Fix(0L)) &&
@@ -1286,14 +1321,14 @@ fn ggr(e : Value, ind : Value, ivar : Value) -> Value raise {
   if ind.truthy() {
     e = d_expand(e)
     if mplusp(e).truthy() &&
-      {
+      ({
         e = with_special(q_ear_nodiverg, t, fn() {
           defint__catch_divergent(fn() {
             defint__andmapcar(j => ggr(j, Nil, ivar), cdr(e))
           })
         })
         e.truthy()
-      } {
+      }) {
       if eq(e, q_divergent) {
         ()
       } else {
@@ -1382,7 +1417,7 @@ fn ggr1(e : Value, ivar : Value, nd_var : Value) -> (Value, Value) raise {
     // make sure the realpart of p > -1.  If so, check the other term has
     // the right form via another call to ggr1.
     (
-      {
+      (
         set(q_dn_star, xtorterm(cadr(e), ivar)).truthy() &&
         ratgreaterp(
           {
@@ -1391,14 +1426,14 @@ fn ggr1(e : Value, ivar : Value, nd_var : Value) -> (Value, Value) raise {
           },
           Fix(-1L),
         ).truthy() &&
-        {
+        ({
           let (a, b) = ggr1(caddr(e), ivar, nd_var)
           set(q_nn_star, a) |> ignore
           zd = b
           a.truthy()
-        }
-      } ||
-      {
+        })
+      ) ||
+      (
         set(q_dn_star, xtorterm(caddr(e), ivar)).truthy() &&
         ratgreaterp(
           {
@@ -1407,13 +1442,13 @@ fn ggr1(e : Value, ivar : Value, nd_var : Value) -> (Value, Value) raise {
           },
           Fix(-1L),
         ).truthy() &&
-        {
+        ({
           let (a, b) = ggr1(cadr(e), ivar, nd_var)
           set(q_nn_star, a) |> ignore
           zd = b
           a.truthy()
-        }
-      }
+        })
+      )
     ) {
     // Both terms have the right form and nn* contains the ivar of the
     // exponential term.  Put dn* as the car of nn*.  The result is
@@ -1479,9 +1514,7 @@ fn xexponget(e : Value, nn_star : Value) -> Value raise {
     }
   } else if mnump(e).truthy() {
     Nil
-  } else if mexptp(e).truthy() &&
-    eq(cadr(e), v) &&
-    !among(v, caddr(e)).truthy() {
+  } else if mexptp(e).truthy() && eq(cadr(e), v) && !among(v, caddr(e)).truthy() {
     caddr(e)
   } else {
     some_value(j => xexponget(j, symval(q_nn_star)), cdr(e))
@@ -1532,10 +1565,10 @@ fn bxm(e : Value, ind : Value, ivar : Value) -> Value raise {
           m
         },
       ).truthy() &&
-      {
+      ({
         e = div_star(subin_var(Fix(0L), e, ivar), power(car(r), m))
         e.truthy()
-      } {
+      }) {
       if equal(e, Fix(1L)) {
         cons(m, r)
       } else {
@@ -1581,7 +1614,10 @@ fn tbf(l : Value) -> Value raise {
   power_star(
     mul2_star(
       power_star(caddr(l), defint__rat(1L, 2L)),
-      add2_star(cadr(l), power_star(mul2_star(car(l), caddr(l)), defint__rat(1L, 2L))),
+      add2_star(
+        cadr(l),
+        power_star(mul2_star(car(l), caddr(l)), defint__rat(1L, 2L)),
+      ),
     ),
     Fix(-1L),
   )
@@ -1614,11 +1650,7 @@ fn sqdtc(e : Value, ind : Value, ivar : Value) -> Value raise {
       q_d_pos,
     ) &&
     (
-      (
-        ind.truthy() &&
-        !eq(d_asksign(a), q_d_neg) &&
-        eq(d_asksign(c), q_d_pos)
-      ) ||
+      (ind.truthy() && !eq(d_asksign(a), q_d_neg) && eq(d_asksign(c), q_d_pos)) ||
       (eq(d_asksign(a), q_d_pos) && !eq(d_asksign(c), q_d_neg))
     ) {
     list3(a, b, c)
@@ -1628,7 +1660,13 @@ fn sqdtc(e : Value, ind : Value, ivar : Value) -> Value raise {
 }
 
 ///|
-fn difap1(e : Value, pwr : Value, ivar : Value, m : Value, pt : Value) -> Value raise {
+fn difap1(
+  e : Value,
+  pwr : Value,
+  ivar : Value,
+  m : Value,
+  pt : Value,
+) -> Value raise {
   div_star(
     muln_star([
       if eq(ask_integer(m, q_d_even), q_d_yes) {
@@ -1669,10 +1707,10 @@ fn bydif(r : Value, s : Value, d : Value, ivar : Value) -> Value raise {
   if zerop1(p).truthy() ||
     (
       zerop1(add2_star(Fix(1L), p)).truthy() &&
-      {
+      ({
         b = ivar
         b.truthy()
-      }
+      })
     ) {
     difap1(
       dintrad0(b, power_star(d, defint__rat(3L, 2L)), ivar),
@@ -1734,10 +1772,10 @@ fn dintrad0(n : Value, d : Value, ivar : Value) -> Value raise {
           ) ||
           diverg().truthy()
         ) &&
-        {
+        ({
           s = add2_star(defint__rat(-3L, 2L), caddr(d))
           s.truthy()
-        } &&
+        }) &&
         eq(d_asksign(s), q_d_pos) &&
         eq(ask_integer(s, q_d_integer), q_d_yes) {
         bydif(r, s, cadr(d), ivar)
@@ -1805,7 +1843,12 @@ fn p_i_out_of_denom(exp_ : Value) -> Value raise {
 /// Returns $no $unknown or a list of poles in the interval (ll ul) for
 /// exp w.r.t. ivar.  Form of list ((pole . multiplicity) (pole1 .
 /// multiplicity) ....)
-fn poles_in_interval(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn poles_in_interval(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   let e = defint__exp()
@@ -1871,7 +1914,12 @@ fn poles_in_interval(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Valu
 
 ///|
 /// Returns $YES if there is no pole and $NO if there is one.
-fn limit_pole(exp_ : Value, ivar : Value, limit : Value, direction : Value) -> Value raise {
+fn limit_pole(
+  exp_ : Value,
+  ivar : Value,
+  limit : Value,
+  direction : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   let ans = if defint__memq(limit, [q_d_minf, q_d_inf]) {
@@ -1902,7 +1950,11 @@ fn limit_pole(exp_ : Value, ivar : Value, limit : Value, direction : Value) -> V
 
 ///|
 /// Takes care of forms that the ratio test fails on.
-fn special_convergent_formp(exp_ : Value, limit : Value, ivar : Value) -> Value raise {
+fn special_convergent_formp(
+  exp_ : Value,
+  limit : Value,
+  ivar : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   if !oscip_var(defint__exp(), ivar).truthy() {
@@ -1949,10 +2001,7 @@ fn sc_converg_form(exp_ : Value, limit : Value, ivar : Value) -> Value raise {
   if scarg is Nil {
     return q_d_no
   } else if polyinx(scarg, ivar, Nil).truthy() &&
-    eq(
-      d_asksign(sub_star(funcall(q_d_hipow, [scarg, ivar]), Fix(1L))),
-      q_d_pos,
-    ) {
+    eq(d_asksign(sub_star(funcall(q_d_hipow, [scarg, ivar]), Fix(1L))), q_d_pos) {
     return q_d_yes
   } else if !freeof(ivar, sdiff(scarg, ivar)).truthy() {
     return q_d_no
@@ -2032,8 +2081,14 @@ fn strictly_in_interval(place : Value, ll : Value, ul : Value) -> Value raise {
   // real values for ll and ul; place can be imaginary.
   lbool(
     equal(d_imagpart(place), Fix(0L)) &&
-    (eq(ul, q_d_inf) || eq(d_asksign(add2_star(ul, defint__mneg(place))), q_d_pos)) &&
-    (eq(ll, q_d_minf) || eq(d_asksign(add2_star(place, defint__mneg(ll))), q_d_pos)),
+    (
+      eq(ul, q_d_inf) ||
+      eq(d_asksign(add2_star(ul, defint__mneg(place))), q_d_pos)
+    ) &&
+    (
+      eq(ll, q_d_minf) ||
+      eq(d_asksign(add2_star(place, defint__mneg(ll))), q_d_pos)
+    ),
   )
 }
 
@@ -2044,7 +2099,7 @@ fn strictly_in_interval(place : Value, ll : Value, ul : Value) -> Value raise {
 /// of expressions, and and each will be solved. All solutions are
 /// returned as a single list, without multiplicities, with duplicate
 /// solutions removed.
-fn real_roots(exp_ : Value, ivar : Value, multi? : Value = Nil) -> Value raise {
+fn real_roots(exp_ : Value, ivar : Value, multi~ : Value = Nil) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   if multi.truthy() {
@@ -2096,7 +2151,10 @@ fn real_roots(exp_ : Value, ivar : Value, multi? : Value = Nil) -> Value raise {
   let mut dummy = symval(q_n_starroots)
   while dummy.truthy() {
     if equal(d_imagpart(caddr(car(dummy))), Fix(0L)) {
-      rootlist = cons(cons(d_rectform(caddr(car(dummy))), cadr(dummy)), rootlist)
+      rootlist = cons(
+        cons(d_rectform(caddr(car(dummy))), cadr(dummy)),
+        rootlist,
+      )
     }
     dummy = cddr(dummy)
   }
@@ -2147,10 +2205,12 @@ fn ask_greateq(x : Value, y : Value) -> Value raise {
 
 ///|
 fn sort_poles(pole_list : Value) -> Value raise {
-  sort_list(pole_list, (x, y) => if eq(ask_greateq(car(x), car(y)), q_d_yes) {
-    false
-  } else {
-    true
+  sort_list(pole_list, (x, y) => {
+    if eq(ask_greateq(car(x), car(y)), q_d_yes) {
+      false
+    } else {
+      true
+    }
   })
 }
 
@@ -2217,7 +2277,12 @@ fn m2_log_exp_2(expr : Value, ivar : Value) -> Value raise {
 }
 
 ///|
-fn defint_log_exp(expr : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn defint_log_exp(
+  expr : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let mut x : Value = Nil
   let mut result : Value = Nil
   let var1 = gensym()
@@ -2234,10 +2299,10 @@ fn defint_log_exp(expr : Value, ivar : Value, ll : Value, ul : Value) -> Value r
   |> ignore
   let debug = symval(q_ear_debug_defint_log).truthy()
   if eq(ul, q_d_inf) &&
-    {
+    ({
       x = m2_log_exp_1(expr, ivar)
       x.truthy()
-    } {
+    }) {
     // The integrand matches the cases 1 and 2.
     let c = cdras(q_c, x)
     let w = cdras(q_w, x)
@@ -2306,10 +2371,10 @@ fn defint_log_exp(expr : Value, ivar : Value, ll : Value, ul : Value) -> Value r
     })
   } else if zerop1(ll).truthy() &&
     onep1(ul).truthy() &&
-    {
+    ({
       x = m2_log_exp_2(expr, ivar)
       x.truthy()
-    } {
+    }) {
     // Case 3: Generated by the Beta function.
     let c = cdras(q_c, x)
     let r = cdras(q_r, x)

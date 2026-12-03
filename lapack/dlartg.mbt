@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlartg.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlartg_zero : Double = 0.0
 
@@ -13,20 +12,26 @@ let dlartg_one : Double = 1.0
 let dlartg_two : Double = 2.0
 
 ///|
-let dlartg_first_ : Ref[Bool] = { val: true }
+let dlartg_first_ : Ref[Bool] = { val: true, }
 
 ///|
-let dlartg_safmn2 : Ref[Double] = { val: 0.0 }
+let dlartg_safmn2 : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlartg_safmin : Ref[Double] = { val: 0.0 }
+let dlartg_safmin : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlartg_safmx2 : Ref[Double] = { val: 0.0 }
+let dlartg_safmx2 : Ref[Double] = { val: 0.0, }
 
 ///|
 /// Translated from BLAS/LAPACK routine DLARTG (share/lapack/{blas,lapack}/dlartg.lisp).
-pub fn dlartg(f : Double, g : Double, cs : Double, sn : Double, r : Double) -> (Double, Double, Double) {
+pub fn dlartg(
+  f : Double,
+  g : Double,
+  cs : Double,
+  sn : Double,
+  r : Double,
+) -> (Double, Double, Double) {
   let mut cs = cs
   let mut sn = sn
   let mut r = r
@@ -34,13 +39,16 @@ pub fn dlartg(f : Double, g : Double, cs : Double, sn : Double, r : Double) -> (
   let mut f1 : Double = 0.0
   let mut g1 : Double = 0.0
   let mut scale : Double = 0.0
-  let mut i : Int = 0
-  let mut count_ : Int = 0
+  let mut i : Int32 = 0
+  let mut count_ : Int32 = 0
   if dlartg_first_.val {
     dlartg_first_.val = false
     dlartg_safmin.val = dlamch("S")
     eps = dlamch("E")
-    dlartg_safmn2.val = f_pow(dlamch("B"), (f_int((((f_log((dlartg_safmin.val / eps))) / (f_log(dlamch("B")))) / dlartg_two))).to_double())
+    dlartg_safmn2.val = f_pow(
+      dlamch("B"),
+      f_int(f_log(dlartg_safmin.val / eps) / f_log(dlamch("B")) / dlartg_two).to_double(),
+    )
     dlartg_safmx2.val = dlartg_one / dlartg_safmn2.val
   }
   if g == dlartg_zero {
@@ -73,7 +81,7 @@ pub fn dlartg(f : Double, g : Double, cs : Double, sn : Double, r : Double) -> (
               pc3 = 1
               continue tb2~
             }
-            r = f_sqrt(((f1 * f1) + (g1 * g1)))
+            r = f_sqrt(f1 * f1 + g1 * g1)
             cs = f1 / r
             sn = g1 / r
             let mut cnt4 = i_max(0, (count_ - 1 + 1) / 1)
@@ -106,7 +114,7 @@ pub fn dlartg(f : Double, g : Double, cs : Double, sn : Double, r : Double) -> (
               pc6 = 1
               continue tb5~
             }
-            r = f_sqrt(((f1 * f1) + (g1 * g1)))
+            r = f_sqrt(f1 * f1 + g1 * g1)
             cs = f1 / r
             sn = g1 / r
             let mut cnt7 = i_max(0, (count_ - 1 + 1) / 1)
@@ -122,11 +130,11 @@ pub fn dlartg(f : Double, g : Double, cs : Double, sn : Double, r : Double) -> (
         }
       }
     } else {
-      r = f_sqrt(((f1 * f1) + (g1 * g1)))
+      r = f_sqrt(f1 * f1 + g1 * g1)
       cs = f1 / r
       sn = g1 / r
     }
-    if ((d_abs(f)) > (d_abs(g))) && (cs < dlartg_zero) {
+    if d_abs(f) > d_abs(g) && cs < dlartg_zero {
       cs = -cs
       sn = -sn
       r = -r

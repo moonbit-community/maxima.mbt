@@ -36,7 +36,11 @@ fn share_coeflist__mlist1(a : Value) -> Value raise {
 ///|
 /// Returns an mlist of all subexpressions of expr which `match' predicate.
 /// Predicate(expr,args,...) returns non-nil if the expression matches.
-fn d_matching_parts(expr : Value, predicate : Value, args : Value) -> Value raise {
+fn d_matching_parts(
+  expr : Value,
+  predicate : Value,
+  args : Value,
+) -> Value raise {
   let mut matches : Value = Nil
   fn srch(expr : Value) -> Unit raise {
     let mut expr = expr
@@ -109,7 +113,10 @@ fn totalspecdisrep(expr : Value) -> Value raise {
   } else if eq(caar(expr), q_mpois) {
     d_outofpois(expr)
   } else {
-    cons(remove(q_ratsimp, car(expr)), mapcar(x => totalspecdisrep(x), cdr(expr)))
+    cons(
+      remove(q_ratsimp, car(expr)),
+      mapcar(x => totalspecdisrep(x), cdr(expr)),
+    )
   }
 }
 
@@ -123,7 +130,7 @@ fn instanciate_variable_list(
   vars : Value,
   expr : Value,
   caller : Value,
-  max_vars? : Value = Nil,
+  max_vars~ : Value = Nil,
 ) -> Value raise {
   let ivars = mapcan(
     v_ => {
@@ -140,7 +147,10 @@ fn instanciate_variable_list(
     vars,
   )
   if max_vars.truthy() && num_gt(int(length(ivars)), max_vars) {
-    merr("Too many variables for ~M: ~M", [caller, share_coeflist__mlist1(ivars)])
+    merr("Too many variables for ~M: ~M", [
+      caller,
+      share_coeflist__mlist1(ivars),
+    ])
     |> ignore
   }
   ivars
@@ -152,10 +162,9 @@ fn instanciate_variable_list(
 ///|
 /// Similar to lisp:reduce with the :key keyword.
 fn cl_reduce(function : Value, list_ : Value, key : Value) -> Value raise {
-  share_coeflist__reduce((a, b) => funcall(function, [a, b]), list_, x => funcall(
-    key,
-    [x],
-  ))
+  share_coeflist__reduce((a, b) => funcall(function, [a, b]), list_, x => {
+    funcall(key, [x])
+  })
 }
 
 ///|
@@ -237,7 +246,7 @@ fn clist_add(l1 : Value, l2 : Value) -> Value raise {
 ///|
 /// Multiply two CLISTs. Optional ORDER is for use by series arithmetic
 /// (single variable): truncates powers>order.
-fn clist_mul(l1 : Value, l2 : Value, order? : Value = Nil) -> Value raise {
+fn clist_mul(l1 : Value, l2 : Value, order~ : Value = Nil) -> Value raise {
   if !(l1.truthy() && l2.truthy()) {
     return Nil
   }
@@ -336,36 +345,36 @@ fn clist_mbag(op : Value, clists : Value) -> Value raise {
     }
     l1.truthy() && minusp(signum1(sub(car(l1), car(l2))))
   }
-  let keys = share_coeflist__reduce(
-    (a, b) => union1(a, b),
-    clists,
-    e => mapcar(x => cdr(x), e),
-  )
+  let keys = share_coeflist__reduce((a, b) => union1(a, b), clists, e => {
+    mapcar(x => cdr(x), e)
+  })
   mapcar(
-    p => cons(
+    p => {
       cons(
-        list1(op),
-        mapcar(
-          l => {
-            let mut found : Value = Nil
-            for x in l.iter() {
-              if consp(x) && alike(p, cdr(x)).truthy() {
-                found = x
-                break
+        cons(
+          list1(op),
+          mapcar(
+            l => {
+              let mut found : Value = Nil
+              for x in l.iter() {
+                if consp(x) && alike(p, cdr(x)).truthy() {
+                  found = x
+                  break
+                }
               }
-            }
-            let c = car(found)
-            if c.truthy() {
-              c
-            } else {
-              z
-            }
-          },
-          clists,
+              let c = car(found)
+              if c.truthy() {
+                c
+              } else {
+                z
+              }
+            },
+            clists,
+          ),
         ),
-      ),
-      p,
-    ),
+        p,
+      )
+    },
     sort_list(keys, keylessp),
   )
 }
@@ -390,39 +399,39 @@ fn d_coeffs(expr : Value, vars : Value) -> Value raise {
       return v
     }
     let r = {
-    let op = if listp(expr) { caar(expr) } else { Nil }
-    if mbagp(expr).truthy() {
-      clist_mbag(op, mapcar(x => gcf(x), cdr(expr)))
-    } else if op is Nil || !dependsall(expr, vs).truthy() {
-      list1(cons(expr, zeros))
-    } else if eq(op, q_mplus) {
-      share_coeflist__reduce((a, b) => clist_add(a, b), cdr(expr), x => gcf(x))
-    } else if eq(op, q_mtimes) {
-      share_coeflist__reduce((a, b) => clist_mul(a, b), cdr(expr), x => gcf(x))
-    } else if eq(op, q_mexpt) {
-      // Check that we can actually compute X^Y
-      let x = gcf(cadr(expr))
-      let y = caddr(expr)
-      if y.truthy() &&
-        (
-          (integerp(y) && plusp(y)) || // Either integer y > 0
+      let op = if listp(expr) { caar(expr) } else { Nil }
+      if mbagp(expr).truthy() {
+        clist_mbag(op, mapcar(x => gcf(x), cdr(expr)))
+      } else if op is Nil || !dependsall(expr, vs).truthy() {
+        list1(cons(expr, zeros))
+      } else if eq(op, q_mplus) {
+        share_coeflist__reduce((a, b) => clist_add(a, b), cdr(expr), x => gcf(x))
+      } else if eq(op, q_mtimes) {
+        share_coeflist__reduce((a, b) => clist_mul(a, b), cdr(expr), x => gcf(x))
+      } else if eq(op, q_mexpt) {
+        // Check that we can actually compute X^Y
+        let x = gcf(cadr(expr))
+        let y = caddr(expr)
+        if y.truthy() &&
           (
-            cdr(x) is Nil && // or x is a single monomial
-            !dependsall(y, vs).truthy() && // w/ y must be free of vars
+            (integerp(y) && plusp(y)) || // Either integer y > 0
             (
-              eql(symval(q_d_radexpand), q_d_all) || // & dont care about cuts
-              integerp(y) || // or y is an integer
-              every(p => zerop1(p).truthy() || onep(p).truthy(), cdar(x)) // or x is linear in vars.
+              cdr(x) is Nil && // or x is a single monomial
+              !dependsall(y, vs).truthy() && // w/ y must be free of vars
+              (
+                eql(symval(q_d_radexpand), q_d_all) || // & dont care about cuts
+                integerp(y) || // or y is an integer
+                every(p => zerop1(p).truthy() || onep(p).truthy(), cdar(x)) // or x is linear in vars.
+              )
             )
-          )
-        ) {
-        clist_pow(x, y)
+          ) {
+          clist_pow(x, y)
+        } else {
+          list1(cons(expr, zeros))
+        }
       } else {
         list1(cons(expr, zeros))
       }
-    } else {
-      list1(cons(expr, zeros))
-    }
     }
     cache = cons(cons(expr, r), cache)
     r
@@ -444,10 +453,12 @@ fn unclist(clist : Value, vars : Value) -> Value raise {
   }
   addn(
     mapcar(
-      e => share_coeflist__mul2(
-        cadr(e),
-        muln(mapcar2((a, b) => power(a, b), vars, cddr(e)), t),
-      ),
+      e => {
+        share_coeflist__mul2(
+          cadr(e),
+          muln(mapcar2((a, b) => power(a, b), vars, cddr(e)), t),
+        )
+      },
       clist,
     ),
     t,
@@ -514,7 +525,10 @@ fn tlist_mul1(l1 : Value, l2 : Value, c1p : Value, c2p : Value) -> Value raise {
         let m1 = cdr(i1)
         let cc = div(share_coeflist__mul2(c1v, c2v), Fix(2L))
         t1 = cons(
-          cons(share_coeflist__mul2(s1, cc), mapcar2((a, b) => sub(a, b), m1, m2)),
+          cons(
+            share_coeflist__mul2(s1, cc),
+            mapcar2((a, b) => sub(a, b), m1, m2),
+          ),
           t1,
         )
         t2 = cons(
@@ -527,7 +541,10 @@ fn tlist_mul1(l1 : Value, l2 : Value, c1p : Value, c2p : Value) -> Value raise {
       }
       while t1.truthy() && list_negp(cdar(t1)).truthy() {
         t3 = cons(
-          cons(share_coeflist__mul2(s3, caar(t1)), mapcar(x => neg(x), cdar(t1))),
+          cons(
+            share_coeflist__mul2(s3, caar(t1)),
+            mapcar(x => neg(x), cdar(t1)),
+          ),
           t3,
         )
         t1 = cdr(t1)
@@ -576,7 +593,10 @@ fn tlist_pow(l : Value, n : Value, zeros : Value) -> Value raise {
     let mut kk : Int64 = nn
     while kk > 0L {
       let kkv = Value::Fix(kk)
-      result = cons(cons(c, mapcar(mm => share_coeflist__mul2(kkv, mm), m)), result)
+      result = cons(
+        cons(c, mapcar(mm => share_coeflist__mul2(kkv, mm), m)),
+        result,
+      )
       k = k + 1L
       c = share_coeflist__mul2(c, div(Fix(s * (nn - (k - 1L))), Fix(k)))
       kk = kk - 2L
@@ -670,33 +690,33 @@ fn d_trig_coeffs(expr : Value, vars : Value) -> Value raise {
       return v
     }
     let r = {
-    let op = if listp(expr) { caar(expr) } else { Nil }
-    if mbagp(expr).truthy() {
-      let elements = mapcar(x => gcf(x), cdr(expr))
-      list2(
-        clist_mbag(op, mapcar(x => car(x), elements)),
-        clist_mbag(op, mapcar(x => cadr(x), elements)),
-      )
-    } else if op is Nil || !dependsall(expr, vars).truthy() {
-      list2(Nil, list1(cons(expr, zeros)))
-    } else if eq(op, q_p_sin) || eq(op, q_p_cos) {
-      encode_tlist(expr, vars)
-    } else if eq(op, q_mplus) {
-      share_coeflist__reduce((a, b) => tlist_add(a, b), cdr(expr), x => gcf(x))
-    } else if eq(op, q_mtimes) {
-      share_coeflist__reduce((a, b) => tlist_mul(a, b), cdr(expr), x => gcf(x))
-    } else if eq(op, q_mexpt) {
-      // x^y Check that we can actually compute: need int y >0
-      let x = gcf(cadr(expr))
-      let y = caddr(expr)
-      if y.truthy() && integerp(y) && plusp(y) {
-        tlist_pow(x, y, zeros)
+      let op = if listp(expr) { caar(expr) } else { Nil }
+      if mbagp(expr).truthy() {
+        let elements = mapcar(x => gcf(x), cdr(expr))
+        list2(
+          clist_mbag(op, mapcar(x => car(x), elements)),
+          clist_mbag(op, mapcar(x => cadr(x), elements)),
+        )
+      } else if op is Nil || !dependsall(expr, vars).truthy() {
+        list2(Nil, list1(cons(expr, zeros)))
+      } else if eq(op, q_p_sin) || eq(op, q_p_cos) {
+        encode_tlist(expr, vars)
+      } else if eq(op, q_mplus) {
+        share_coeflist__reduce((a, b) => tlist_add(a, b), cdr(expr), x => gcf(x))
+      } else if eq(op, q_mtimes) {
+        share_coeflist__reduce((a, b) => tlist_mul(a, b), cdr(expr), x => gcf(x))
+      } else if eq(op, q_mexpt) {
+        // x^y Check that we can actually compute: need int y >0
+        let x = gcf(cadr(expr))
+        let y = caddr(expr)
+        if y.truthy() && integerp(y) && plusp(y) {
+          tlist_pow(x, y, zeros)
+        } else {
+          list2(Nil, list1(cons(expr, zeros)))
+        }
       } else {
         list2(Nil, list1(cons(expr, zeros)))
       }
-    } else {
-      list2(Nil, list1(cons(expr, zeros)))
-    }
     }
     cache = cons(cons(expr, r), cache)
     r
@@ -746,10 +766,12 @@ fn d_taylor_coeffs(expr : Value, var_ : Value, order : Value) -> Value raise {
       let hdr = list4(car(ohdr), cadr(ohdr), caddr(ohdr), cadddr(ohdr))
       if eq(cadr(r), q_ps) {
         mapcar(
-          p => list2(
-            specdisrep(cons(hdr, cdr(p))),
-            ftake_star(q_rat, [caar(p), cdar(p)]),
-          ),
+          p => {
+            list2(
+              specdisrep(cons(hdr, cdr(p))),
+              ftake_star(q_rat, [caar(p), cdar(p)]),
+            )
+          },
           cddddr(r),
         )
       } else {
@@ -784,11 +806,9 @@ fn slist_pow(s : Value, n : Value, order : Value) -> Value raise {
       p
     }
   } else {
-    let g = share_coeflist__reduce(
-      (a, b) => d_gcd(a, b, Nil),
-      s,
-      x => sub(cadr(x), m),
-    )
+    let g = share_coeflist__reduce((a, b) => d_gcd(a, b, Nil), s, x => {
+      sub(cadr(x), m)
+    })
     let kmax = div(sub(order, nm), g)
     let mut k : Value = Fix(1L)
     while !great(k, kmax).truthy() {
@@ -857,9 +877,9 @@ fn d_series_coeffs(expr : Value, var_ : Value, order : Value) -> Value raise {
         x => mino(x),
       )
     } else if eq(op, q_mtimes) {
-      share_coeflist__reduce((a, b) => share_coeflist__add2(a, b), cdr(expr), x => mino(
-        x,
-      ))
+      share_coeflist__reduce((a, b) => share_coeflist__add2(a, b), cdr(expr), x => {
+        mino(x)
+      })
     } else if eq(op, q_mexpt) && d_numberp(caddr(expr)).truthy() {
       // can we compute?
       share_coeflist__mul2(mino(cadr(expr)), caddr(expr))
@@ -880,9 +900,9 @@ fn d_series_coeffs(expr : Value, var_ : Value, order : Value) -> Value raise {
     } else if mbagp(expr).truthy() {
       clist_mbag(op, mapcar(el => gcf(el, order), cdr(expr)))
     } else if eq(op, q_mplus) {
-      share_coeflist__reduce((a, b) => clist_add(a, b), cdr(expr), el => gcf(
-        el, order,
-      ))
+      share_coeflist__reduce((a, b) => clist_add(a, b), cdr(expr), el => {
+        gcf(el, order)
+      })
     } else if eq(op, q_mtimes) {
       let ms = mapcar(x => mino(x), cdr(expr))
       let mtot = addn(ms, t)
@@ -894,7 +914,7 @@ fn d_series_coeffs(expr : Value, var_ : Value, order : Value) -> Value raise {
         let mut m = ms
         while terms.truthy() {
           let term = gcf(car(terms), sub(add(list2(order, car(m))), mtot))
-          prod = clist_mul(term, prod, order=order)
+          prod = clist_mul(term, prod, order~)
           terms = cdr(terms)
           m = cdr(m)
         }
@@ -1012,7 +1032,10 @@ fn d_partition_trig(
   let vars = cddr(cadr(tlist))
   let (sp, sf) = partition_clist(cdr(caddr(tlist)), sintest)
   let (cp, cf) = partition_clist(cdr(cadddr(tlist)), costest)
-  mlist_star(untlist(list2(sp, cp), vars), list2(untlist(list2(sf, cf), vars), Nil))
+  mlist_star(
+    untlist(list2(sp, cp), vars),
+    list2(untlist(list2(sf, cf), vars), Nil),
+  )
 }
 
 ///|

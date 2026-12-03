@@ -2,29 +2,37 @@
 // share/fftpack5/lisp/rfftf1.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine RFFTF1 (share/fftpack5/lisp/rfftf1.lisp).
-pub fn rfftf1(n : Int, in_ : Int, c : FixedArray[Double], ch : FixedArray[Double], wa : FixedArray[Double], wa_off : Int, fac : FixedArray[Double], fac_off : Int) -> Unit {
-  let mut j : Int = 0
-  let mut nl : Int = 0
-  let mut modn : Int = 0
+pub fn rfftf1(
+  n : Int32,
+  in_ : Int32,
+  c : FixedArray[Double],
+  ch : FixedArray[Double],
+  wa : FixedArray[Double],
+  wa_off : Int32,
+  fac : FixedArray[Double],
+  fac_off : Int32,
+) -> Unit {
+  let mut j : Int32 = 0
+  let mut nl : Int32 = 0
+  let mut modn : Int32 = 0
   let mut tsnm : Double = 0.0
   let mut tsn : Double = 0.0
   let mut sn : Double = 0.0
-  let mut ix4 : Int = 0
-  let mut ix3 : Int = 0
-  let mut ix2 : Int = 0
-  let mut idl1 : Int = 0
-  let mut ido : Int = 0
-  let mut l1 : Int = 0
-  let mut ip : Int = 0
-  let mut kh : Int = 0
-  let mut k1 : Int = 0
-  let mut iw : Int = 0
-  let mut l2 : Int = 0
-  let mut na : Int = 0
-  let mut nf : Int = 0
+  let mut ix4 : Int32 = 0
+  let mut ix3 : Int32 = 0
+  let mut ix2 : Int32 = 0
+  let mut idl1 : Int32 = 0
+  let mut ido : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut ip : Int32 = 0
+  let mut kh : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut iw : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut na : Int32 = 0
+  let mut nf : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -41,11 +49,11 @@ pub fn rfftf1(n : Int, in_ : Int, c : FixedArray[Double], ch : FixedArray[Double
             match pc5 {
               0 => {
                 kh = nf - k1
-                ip = f_int(fac[fac_off + ((kh + 3) - 1)])
+                ip = f_int(fac[fac_off + (kh + 3 - 1)])
                 l1 = l2 / ip
                 ido = n / l2
                 idl1 = ido * l1
-                iw = iw - ((ip - 1) * ido)
+                iw = iw - (ip - 1) * ido
                 na = 1 - na
                 if ip != 4 {
                   pc5 = 2
@@ -57,12 +65,38 @@ pub fn rfftf1(n : Int, in_ : Int, c : FixedArray[Double], ch : FixedArray[Double
                   pc5 = 1
                   continue tb4~
                 }
-                r1f4kf(ido, l1, c, in_, ch, 1, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1))
+                r1f4kf(
+                  ido,
+                  l1,
+                  c,
+                  in_,
+                  ch,
+                  1,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
               1 => {
-                r1f4kf(ido, l1, ch, 1, c, in_, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1))
+                r1f4kf(
+                  ido,
+                  l1,
+                  ch,
+                  1,
+                  c,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
@@ -94,12 +128,34 @@ pub fn rfftf1(n : Int, in_ : Int, c : FixedArray[Double], ch : FixedArray[Double
                   pc5 = 5
                   continue tb4~
                 }
-                r1f3kf(ido, l1, c, in_, ch, 1, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1))
+                r1f3kf(
+                  ido,
+                  l1,
+                  c,
+                  in_,
+                  ch,
+                  1,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
               5 => {
-                r1f3kf(ido, l1, ch, 1, c, in_, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1))
+                r1f3kf(
+                  ido,
+                  l1,
+                  ch,
+                  1,
+                  c,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
@@ -115,12 +171,42 @@ pub fn rfftf1(n : Int, in_ : Int, c : FixedArray[Double], ch : FixedArray[Double
                   pc5 = 7
                   continue tb4~
                 }
-                r1f5kf(ido, l1, c, in_, ch, 1, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1), wa, wa_off + (ix4 - 1))
+                r1f5kf(
+                  ido,
+                  l1,
+                  c,
+                  in_,
+                  ch,
+                  1,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                  wa,
+                  wa_off + (ix4 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
               7 => {
-                r1f5kf(ido, l1, ch, 1, c, in_, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1), wa, wa_off + (ix4 - 1))
+                r1f5kf(
+                  ido,
+                  l1,
+                  ch,
+                  1,
+                  c,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                  wa,
+                  wa_off + (ix4 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
@@ -132,13 +218,41 @@ pub fn rfftf1(n : Int, in_ : Int, c : FixedArray[Double], ch : FixedArray[Double
                   pc5 = 9
                   continue tb4~
                 }
-                r1fgkf(ido, ip, l1, idl1, c, c, c, in_, ch, ch, 1, wa, wa_off + (iw - 1))
+                r1fgkf(
+                  ido,
+                  ip,
+                  l1,
+                  idl1,
+                  c,
+                  c,
+                  c,
+                  in_,
+                  ch,
+                  ch,
+                  1,
+                  wa,
+                  wa_off + (iw - 1),
+                )
                 na = 1
                 pc5 = 10
                 continue tb4~
               }
               9 => {
-                r1fgkf(ido, ip, l1, idl1, ch, ch, ch, 1, c, c, in_, wa, wa_off + (iw - 1))
+                r1fgkf(
+                  ido,
+                  ip,
+                  l1,
+                  idl1,
+                  ch,
+                  ch,
+                  ch,
+                  1,
+                  c,
+                  c,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                )
                 na = 0
                 pc5 = 10
                 continue tb4~
@@ -153,8 +267,8 @@ pub fn rfftf1(n : Int, in_ : Int, c : FixedArray[Double], ch : FixedArray[Double
           k1 = k1 + 1
           cnt3 = cnt3 - 1
         }
-        sn = 1.0 / (n.to_double())
-        tsn = 2.0 / (n.to_double())
+        sn = 1.0 / n.to_double()
+        tsn = 2.0 / n.to_double()
         tsnm = -tsn
         modn = i_mod(n, 2)
         nl = n - 2
@@ -165,40 +279,38 @@ pub fn rfftf1(n : Int, in_ : Int, c : FixedArray[Double], ch : FixedArray[Double
           pc2 = 1
           continue tb1~
         }
-        c[(1 - 1) + in_ * (1 - 1)] = sn * ch[1 - 1]
+        c[1 - 1 + in_ * (1 - 1)] = sn * ch[1 - 1]
         let mut cnt6 = i_max(0, (nl - 2 + 2) / 2)
         j = 2
         while cnt6 > 0 {
-          c[(1 - 1) + in_ * (j - 1)] = tsn * ch[j - 1]
-          c[(1 - 1) + in_ * ((j + 1) - 1)] = tsnm * ch[(j + 1) - 1]
+          c[1 - 1 + in_ * (j - 1)] = tsn * ch[j - 1]
+          c[1 - 1 + in_ * (j + 1 - 1)] = tsnm * ch[j + 1 - 1]
           j = j + 2
           cnt6 = cnt6 - 1
         }
         if modn != 0 {
           return
         }
-        c[(1 - 1) + in_ * (n - 1)] = sn * ch[n - 1]
+        c[1 - 1 + in_ * (n - 1)] = sn * ch[n - 1]
         return
       }
       1 => {
-        c[(1 - 1) + in_ * (1 - 1)] = sn * c[(1 - 1) + in_ * (1 - 1)]
+        c[1 - 1 + in_ * (1 - 1)] = sn * c[1 - 1 + in_ * (1 - 1)]
         let mut cnt7 = i_max(0, (nl - 2 + 2) / 2)
         j = 2
         while cnt7 > 0 {
-          c[(1 - 1) + in_ * (j - 1)] = tsn * c[(1 - 1) + in_ * (j - 1)]
-          c[(1 - 1) + in_ * ((j + 1) - 1)] = tsnm * c[(1 - 1) + in_ * ((j + 1) - 1)]
+          c[1 - 1 + in_ * (j - 1)] = tsn * c[1 - 1 + in_ * (j - 1)]
+          c[1 - 1 + in_ * (j + 1 - 1)] = tsnm * c[1 - 1 + in_ * (j + 1 - 1)]
           j = j + 2
           cnt7 = cnt7 - 1
         }
         if modn != 0 {
           return
         }
-        c[(1 - 1) + in_ * (n - 1)] = sn * c[(1 - 1) + in_ * (n - 1)]
+        c[1 - 1 + in_ * (n - 1)] = sn * c[1 - 1 + in_ * (n - 1)]
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

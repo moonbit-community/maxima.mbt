@@ -2,34 +2,50 @@
 // share/fftpack5/lisp/cmfgkf.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine CMFGKF (share/fftpack5/lisp/cmfgkf.lisp).
-pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArray[Double], cc1 : FixedArray[Double], im1 : Int, in1 : Int, ch : FixedArray[Double], ch1 : FixedArray[Double], im2 : Int, in2 : Int, wa : FixedArray[Double], wa_off : Int) -> Unit {
-  let mut k : Int = 0
-  let mut i : Int = 0
+pub fn cmfgkf(
+  lot : Int32,
+  ido : Int32,
+  ip : Int32,
+  l1 : Int32,
+  lid : Int32,
+  na : Int32,
+  cc : FixedArray[Double],
+  cc1 : FixedArray[Double],
+  im1 : Int32,
+  in1 : Int32,
+  ch : FixedArray[Double],
+  ch1 : FixedArray[Double],
+  im2 : Int32,
+  in2 : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+) -> Unit {
+  let mut k : Int32 = 0
+  let mut i : Int32 = 0
   let mut chold2 : Double = 0.0
   let mut chold1 : Double = 0.0
   let mut sn : Double = 0.0
   let mut wai : Double = 0.0
   let mut war : Double = 0.0
-  let mut idlj : Int = 0
-  let mut lc : Int = 0
-  let mut l : Int = 0
-  let mut jc : Int = 0
-  let mut j : Int = 0
-  let mut m1 : Int = 0
-  let mut m2 : Int = 0
-  let mut ki : Int = 0
-  let mut ipph : Int = 0
-  let mut ipp2 : Int = 0
-  let mut m2s : Int = 0
-  let mut m1d : Int = 0
+  let mut idlj : Int32 = 0
+  let mut lc : Int32 = 0
+  let mut l : Int32 = 0
+  let mut jc : Int32 = 0
+  let mut j : Int32 = 0
+  let mut m1 : Int32 = 0
+  let mut m2 : Int32 = 0
+  let mut ki : Int32 = 0
+  let mut ipph : Int32 = 0
+  let mut ipp2 : Int32 = 0
+  let mut m2s : Int32 = 0
+  let mut m1d : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        m1d = ((lot - 1) * im1) + 1
+        m1d = (lot - 1) * im1 + 1
         m2s = 1 - im2
         ipp2 = ip + 2
         ipph = (ip + 1) / 2
@@ -42,8 +58,12 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
           m1 = 1
           while cnt4 > 0 {
             m2 = m2 + im2
-            ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (1 - 1)))] = cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))]
-            ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (1 - 1)))] = cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))]
+            ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (1 - 1)))] = cc1[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))]
+            ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (1 - 1)))] = cc1[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))]
             m1 = m1 + im1
             cnt4 = cnt4 - 1
           }
@@ -63,10 +83,22 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
             m1 = 1
             while cnt8 > 0 {
               m2 = m2 + im2
-              ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (j - 1)))] = cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] + cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))]
-              ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (jc - 1)))] = cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] - cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))]
-              ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (j - 1)))] = cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] + cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))]
-              ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (jc - 1)))] = cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] - cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))]
+              ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (j - 1)))] = cc1[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] +
+                cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+              ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (jc - 1)))] = cc1[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] -
+                cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+              ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (j - 1)))] = cc1[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] +
+                cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+              ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (jc - 1)))] = cc1[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] -
+                cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
               m1 = m1 + im1
               cnt8 = cnt8 - 1
             }
@@ -88,8 +120,14 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
             m1 = 1
             while cnt12 > 0 {
               m2 = m2 + im2
-              cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))] = cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))] + ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (j - 1)))]
-              cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))] = cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))] + ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (j - 1)))]
+              cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))] = cc1[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))] +
+                ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (j - 1)))]
+              cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))] = cc1[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))] +
+                ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (j - 1)))]
               m1 = m1 + im1
               cnt12 = cnt12 - 1
             }
@@ -112,10 +150,22 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
             m1 = 1
             while cnt16 > 0 {
               m2 = m2 + im2
-              cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (l - 1)))] = ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (1 - 1)))] + (wa[wa_off + ((1 - 1) + ido * (((l - 1) - 1) + (ip + (-1)) * (1 - 1)))] * ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (2 - 1)))])
-              cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (lc - 1)))] = (-wa[wa_off + ((1 - 1) + ido * (((l - 1) - 1) + (ip + (-1)) * (2 - 1)))]) * ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (ip - 1)))]
-              cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (l - 1)))] = ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (1 - 1)))] + (wa[wa_off + ((1 - 1) + ido * (((l - 1) - 1) + (ip + (-1)) * (1 - 1)))] * ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (2 - 1)))])
-              cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (lc - 1)))] = (-wa[wa_off + ((1 - 1) + ido * (((l - 1) - 1) + (ip + (-1)) * (2 - 1)))]) * ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (ip - 1)))]
+              cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (l - 1)))] = ch1[1 -
+                1 +
+                2 * (m2 - 1 + in2 * (ki - 1 + lid * (1 - 1)))] +
+                wa[wa_off + (1 - 1 + ido * (l - 1 - 1 + (ip + -1) * (1 - 1)))] *
+                ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (2 - 1)))]
+              cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (lc - 1)))] = -wa[wa_off +
+                (1 - 1 + ido * (l - 1 - 1 + (ip + -1) * (2 - 1)))] *
+                ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (ip - 1)))]
+              cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (l - 1)))] = ch1[2 -
+                1 +
+                2 * (m2 - 1 + in2 * (ki - 1 + lid * (1 - 1)))] +
+                wa[wa_off + (1 - 1 + ido * (l - 1 - 1 + (ip + -1) * (1 - 1)))] *
+                ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (2 - 1)))]
+              cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (lc - 1)))] = -wa[wa_off +
+                (1 - 1 + ido * (l - 1 - 1 + (ip + -1) * (2 - 1)))] *
+                ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (ip - 1)))]
               m1 = m1 + im1
               cnt16 = cnt16 - 1
             }
@@ -126,9 +176,9 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
           j = 3
           while cnt18 > 0 {
             jc = ipp2 - j
-            idlj = i_mod(((l - 1) * (j - 1)), ip)
-            war = wa[wa_off + ((1 - 1) + ido * ((idlj - 1) + (ip + (-1)) * (1 - 1)))]
-            wai = -wa[wa_off + ((1 - 1) + ido * ((idlj - 1) + (ip + (-1)) * (2 - 1)))]
+            idlj = i_mod((l - 1) * (j - 1), ip)
+            war = wa[wa_off + (1 - 1 + ido * (idlj - 1 + (ip + -1) * (1 - 1)))]
+            wai = -wa[wa_off + (1 - 1 + ido * (idlj - 1 + (ip + -1) * (2 - 1)))]
             let mut cnt19 = i_max(0, (lid - 1 + 1) / 1)
             ki = 1
             while cnt19 > 0 {
@@ -138,10 +188,26 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
               m1 = 1
               while cnt20 > 0 {
                 m2 = m2 + im2
-                cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (l - 1)))] = cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (l - 1)))] + (war * ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (j - 1)))])
-                cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (lc - 1)))] = cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (lc - 1)))] + (wai * ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (jc - 1)))])
-                cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (l - 1)))] = cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (l - 1)))] + (war * ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (j - 1)))])
-                cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (lc - 1)))] = cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (lc - 1)))] + (wai * ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (jc - 1)))])
+                cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (l - 1)))] = cc1[1 -
+                  1 +
+                  2 * (m1 - 1 + in1 * (ki - 1 + lid * (l - 1)))] +
+                  war *
+                  ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (j - 1)))]
+                cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (lc - 1)))] = cc1[1 -
+                  1 +
+                  2 * (m1 - 1 + in1 * (ki - 1 + lid * (lc - 1)))] +
+                  wai *
+                  ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (jc - 1)))]
+                cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (l - 1)))] = cc1[2 -
+                  1 +
+                  2 * (m1 - 1 + in1 * (ki - 1 + lid * (l - 1)))] +
+                  war *
+                  ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (j - 1)))]
+                cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (lc - 1)))] = cc1[2 -
+                  1 +
+                  2 * (m1 - 1 + in1 * (ki - 1 + lid * (lc - 1)))] +
+                  wai *
+                  ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (jc - 1)))]
                 m1 = m1 + im1
                 cnt20 = cnt20 - 1
               }
@@ -158,7 +224,7 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
           pc2 = 2
           continue tb1~
         }
-        sn = 1.0 / ((Float::from_int((ip * l1))).to_double())
+        sn = 1.0 / Float::from_int(ip * l1).to_double()
         if na == 1 {
           pc2 = 1
           continue tb1~
@@ -172,8 +238,10 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
           m1 = 1
           while cnt23 > 0 {
             m2 = m2 + im2
-            cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))] = sn * cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))]
-            cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))] = sn * cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))]
+            cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))] = sn *
+              cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))]
+            cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))] = sn *
+              cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))]
             m1 = m1 + im1
             cnt23 = cnt23 - 1
           }
@@ -191,12 +259,28 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
             let mut cnt27 = i_max(0, (m1d - 1 + step28) / step28)
             m1 = 1
             while cnt27 > 0 {
-              chold1 = sn * (cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] - cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))])
-              chold2 = sn * (cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] + cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))])
-              cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] = chold1
-              cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))] = sn * (cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] - cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))])
-              cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] = sn * (cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] + cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))])
-              cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))] = chold2
+              chold1 = sn *
+                (
+                  cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] -
+                  cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+                )
+              chold2 = sn *
+                (
+                  cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] +
+                  cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+                )
+              cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] = chold1
+              cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))] = sn *
+                (
+                  cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] -
+                  cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+                )
+              cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] = sn *
+                (
+                  cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] +
+                  cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+                )
+              cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))] = chold2
               m1 = m1 + im1
               cnt27 = cnt27 - 1
             }
@@ -218,8 +302,10 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
           m1 = 1
           while cnt30 > 0 {
             m2 = m2 + im2
-            ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (1 - 1)))] = sn * cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))]
-            ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (1 - 1)))] = sn * cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))]
+            ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (1 - 1)))] = sn *
+              cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))]
+            ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (1 - 1)))] = sn *
+              cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))]
             m1 = m1 + im1
             cnt30 = cnt30 - 1
           }
@@ -239,10 +325,26 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
             m1 = 1
             while cnt34 > 0 {
               m2 = m2 + im2
-              ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (j - 1)))] = sn * (cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] - cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))])
-              ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (j - 1)))] = sn * (cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] + cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))])
-              ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (jc - 1)))] = sn * (cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] + cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))])
-              ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (jc - 1)))] = sn * (cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] - cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))])
+              ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (j - 1)))] = sn *
+                (
+                  cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] -
+                  cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+                )
+              ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (j - 1)))] = sn *
+                (
+                  cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] +
+                  cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+                )
+              ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (jc - 1)))] = sn *
+                (
+                  cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] +
+                  cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+                )
+              ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (jc - 1)))] = sn *
+                (
+                  cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] -
+                  cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+                )
               m1 = m1 + im1
               cnt34 = cnt34 - 1
             }
@@ -264,8 +366,12 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
           m1 = 1
           while cnt37 > 0 {
             m2 = m2 + im2
-            ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (1 - 1)))] = cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))]
-            ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (1 - 1)))] = cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (1 - 1)))]
+            ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (1 - 1)))] = cc1[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))]
+            ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (1 - 1)))] = cc1[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (ki - 1 + lid * (1 - 1)))]
             m1 = m1 + im1
             cnt37 = cnt37 - 1
           }
@@ -285,10 +391,22 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
             m1 = 1
             while cnt41 > 0 {
               m2 = m2 + im2
-              ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (j - 1)))] = cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] - cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))]
-              ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (j - 1)))] = cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] + cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))]
-              ch1[(1 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (jc - 1)))] = cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] + cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))]
-              ch1[(2 - 1) + 2 * ((m2 - 1) + in2 * ((ki - 1) + lid * (jc - 1)))] = cc1[(2 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (j - 1)))] - cc1[(1 - 1) + 2 * ((m1 - 1) + in1 * ((ki - 1) + lid * (jc - 1)))]
+              ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (j - 1)))] = cc1[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] -
+                cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+              ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (j - 1)))] = cc1[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] +
+                cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+              ch1[1 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (jc - 1)))] = cc1[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] +
+                cc1[2 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
+              ch1[2 - 1 + 2 * (m2 - 1 + in2 * (ki - 1 + lid * (jc - 1)))] = cc1[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (ki - 1 + lid * (j - 1)))] -
+                cc1[1 - 1 + 2 * (m1 - 1 + in1 * (ki - 1 + lid * (jc - 1)))]
               m1 = m1 + im1
               cnt41 = cnt41 - 1
             }
@@ -310,8 +428,16 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
             m1 = 1
             while cnt45 > 0 {
               m2 = m2 + im2
-              cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ip * (i - 1))))] = ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1))))]
-              cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ip * (i - 1))))] = ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1))))]
+              cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ip * (i - 1))))] = ch[1 -
+                1 +
+                2 * (m2 - 1 + in2 * (k - 1 + l1 * (i - 1 + ido * (1 - 1))))]
+              cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ip * (i - 1))))] = ch[2 -
+                1 +
+                2 * (m2 - 1 + in2 * (k - 1 + l1 * (i - 1 + ido * (1 - 1))))]
               m1 = m1 + im1
               cnt45 = cnt45 - 1
             }
@@ -333,8 +459,16 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
             m1 = 1
             while cnt49 > 0 {
               m2 = m2 + im2
-              cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((j - 1) + ip * (1 - 1))))] = ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + ido * (j - 1))))]
-              cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((j - 1) + ip * (1 - 1))))] = ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + ido * (j - 1))))]
+              cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (j - 1 + ip * (1 - 1))))] = ch[1 -
+                1 +
+                2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + ido * (j - 1))))]
+              cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (j - 1 + ip * (1 - 1))))] = ch[2 -
+                1 +
+                2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + ido * (j - 1))))]
               m1 = m1 + im1
               cnt49 = cnt49 - 1
             }
@@ -359,8 +493,28 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
               m1 = 1
               while cnt54 > 0 {
                 m2 = m2 + im2
-                cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((j - 1) + ip * (i - 1))))] = (wa[wa_off + ((i - 1) + ido * (((j - 1) - 1) + (ip + (-1)) * (1 - 1)))] * ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (j - 1))))]) + (wa[wa_off + ((i - 1) + ido * (((j - 1) - 1) + (ip + (-1)) * (2 - 1)))] * ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (j - 1))))])
-                cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((j - 1) + ip * (i - 1))))] = (wa[wa_off + ((i - 1) + ido * (((j - 1) - 1) + (ip + (-1)) * (1 - 1)))] * ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (j - 1))))]) - (wa[wa_off + ((i - 1) + ido * (((j - 1) - 1) + (ip + (-1)) * (2 - 1)))] * ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (j - 1))))])
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (j - 1 + ip * (i - 1))))] = wa[wa_off +
+                  (i - 1 + ido * (j - 1 - 1 + (ip + -1) * (1 - 1)))] *
+                  ch[1 -
+                  1 +
+                  2 * (m2 - 1 + in2 * (k - 1 + l1 * (i - 1 + ido * (j - 1))))] +
+                  wa[wa_off + (i - 1 + ido * (j - 1 - 1 + (ip + -1) * (2 - 1)))] *
+                  ch[2 -
+                  1 +
+                  2 * (m2 - 1 + in2 * (k - 1 + l1 * (i - 1 + ido * (j - 1))))]
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (j - 1 + ip * (i - 1))))] = wa[wa_off +
+                  (i - 1 + ido * (j - 1 - 1 + (ip + -1) * (1 - 1)))] *
+                  ch[2 -
+                  1 +
+                  2 * (m2 - 1 + in2 * (k - 1 + l1 * (i - 1 + ido * (j - 1))))] -
+                  wa[wa_off + (i - 1 + ido * (j - 1 - 1 + (ip + -1) * (2 - 1)))] *
+                  ch[1 -
+                  1 +
+                  2 * (m2 - 1 + in2 * (k - 1 + l1 * (i - 1 + ido * (j - 1))))]
                 m1 = m1 + im1
                 cnt54 = cnt54 - 1
               }
@@ -375,9 +529,7 @@ pub fn cmfgkf(lot : Int, ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc 
         }
         return
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

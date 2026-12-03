@@ -16,10 +16,7 @@ fn gnuplot_color(colors : Value, c : Value) -> Value raise {
     if !integerp(c) {
       c = round1(c)
     }
-    c = nth(
-      to_int(num_mod(num_sub(c, Fix(1L)), int(length(colors)))),
-      colors,
-    )
+    c = nth(to_int(num_mod(num_sub(c, Fix(1L)), int(length(colors)))), colors)
   }
   format(Nil, "rgb ~s", [rgb_color(c)])
 }
@@ -187,18 +184,23 @@ fn gnuplot_palette(palette : Value) -> Value raise {
     }
   }
   let st = make_string_output_stream()
-  let wraps = (x : Value) => num_lt(num_add(x, range), Fix(0L)) ||
-    num_gt(num_add(x, range), Fix(1L))
+  let wraps = (x : Value) => {
+    num_lt(num_add(x, range), Fix(0L)) || num_gt(num_add(x, range), Fix(1L))
+  }
   if eq(type_, q_d_hue) {
     let fun = if wraps(hue) {
-      format(Nil, "~,3f+~,3f*gray-floor(~,3f+~,3f*gray)", [hue, range, hue, range])
+      format(Nil, "~,3f+~,3f*gray-floor(~,3f+~,3f*gray)", [
+        hue, range, hue, range,
+      ])
     } else {
       format(Nil, "~,3f+~,3f*gray", [hue, range])
     }
     format(st, "model HSV functions ~a, ~,3f, ~,3f", [fun, sat, val]) |> ignore
   } else if eq(type_, q_d_saturation) {
     let fun = if wraps(sat) {
-      format(Nil, "~,3f+~,3f*gray-floor(~,3f+~,3f*gray)", [sat, range, sat, range])
+      format(Nil, "~,3f+~,3f*gray-floor(~,3f+~,3f*gray)", [
+        sat, range, sat, range,
+      ])
     } else {
       format(Nil, "~,3f+~,3f*gray", [sat, range])
     }
@@ -207,7 +209,9 @@ fn gnuplot_palette(palette : Value) -> Value raise {
     let fun = if wraps(val) {
       format(Nil, "~,3f+~,3f*gray", [val, range])
     } else {
-      format(Nil, "~,3f+~,3f*gray-floor(~,3f+~,3f*gray)", [val, range, val, range])
+      format(Nil, "~,3f+~,3f*gray-floor(~,3f+~,3f*gray)", [
+        val, range, val, range,
+      ])
     }
     format(st, "model HSV functions ~,3f, ~,3f, ~a", [hue, sat, fun]) |> ignore
   } else {
@@ -216,7 +220,11 @@ fn gnuplot_palette(palette : Value) -> Value raise {
     for i in 0..<n {
       let c = rgb_color(nth(i, colors))
       map = cons(
-        if c.truthy() { c } else { Str("#ffffff") },
+        if c.truthy() {
+          c
+        } else {
+          Str("#ffffff")
+        },
         cons(num_div(int(i), int(n - 1)), map),
       )
     }
@@ -241,7 +249,7 @@ fn gnuplot_plot3d_command(
   let out = make_string_output_stream()
   format(out, "splot ", []) |> ignore
   let nv = to_int(n)
-  for i in 1..=nv {
+  for i in 1..<=nv {
     if palette is Nil {
       if gstyles.truthy() {
         if !listp(gstyles) {
@@ -363,11 +371,7 @@ fn gnuplot_terminal_and_file(plot_options : Value) -> Value raise {
     }
   }
   if out_file.truthy() {
-    out_file = plot_file_path(
-      out_file,
-      preserve_file~,
-      plot_options~,
-    )
+    out_file = plot_file_path(out_file, preserve_file~, plot_options~)
     // plots that create a file work better in gnuplot than gnuplot_pipes
     if eq(opt(q_d_plot_format), q_d_gnuplot_pipes) {
       plot__putf(plot_options, q_d_plot_format, q_d_gnuplot) |> ignore
@@ -398,7 +402,10 @@ fn gnuplot_def__tics(
 
 ///|
 /// Method PLOT-PREAMBLE of gnuplot-plot.
-fn gnuplot_def__plot_preamble(plot : PlotObj, plot_options : Value) -> Value raise {
+fn gnuplot_def__plot_preamble(
+  plot : PlotObj,
+  plot_options : Value,
+) -> Value raise {
   let opt = (k : Value) => getf(plot_options, k)
   let palette = opt(q_d_palette)
   let meshcolor = if memq(q_d_mesh_lines_color, plot_options).truthy() {
@@ -410,8 +417,9 @@ fn gnuplot_def__plot_preamble(plot : PlotObj, plot_options : Value) -> Value rai
   // sets-up terminal command and output file name
   let terminal_file = gnuplot_terminal_and_file(plot_options)
   let dest = make_string_output_stream()
-  let f = (ctl : String, args : Array[Value]) => format(dest, ctl, args)
-  |> ignore
+  let f = (ctl : String, args : Array[Value]) => {
+    format(dest, ctl, args) |> ignore
+  }
   let type_is = (s : String) => lstring(opt(q_d_type)) == s
   // record Maxima version and date-time
   f("# Created by Maxima ~a~%", [symval(q_ear_autoconf_version)])
@@ -419,8 +427,7 @@ fn gnuplot_def__plot_preamble(plot : PlotObj, plot_options : Value) -> Value rai
   // reset initial state
   f("reset~%unset output~%unset multiplot~%set clip two~%", [])
   // user's preamble
-  if opt(q_d_gnuplot_preamble).truthy() &&
-    length(opt(q_d_gnuplot_preamble)) > 0 {
+  if opt(q_d_gnuplot_preamble).truthy() && length(opt(q_d_gnuplot_preamble)) > 0 {
     f("~a~%", [opt(q_d_gnuplot_preamble)])
   }
   // Don't round numbers with absolute value less than 1e-8 to zero
@@ -433,10 +440,7 @@ fn gnuplot_def__plot_preamble(plot : PlotObj, plot_options : Value) -> Value rai
     f("set output ~s~%", [second(terminal_file)])
   }
   // background color
-  f(
-    "set obj 1 rectangle behind from screen 0.0,0.0 to screen 1.0,1.0~%",
-    [],
-  )
+  f("set obj 1 rectangle behind from screen 0.0,0.0 to screen 1.0,1.0~%", [])
   // options specific to plot3d
   f("set obj 1 fc rgb ~s fs solid 1.0 noborder~%", [
     rgb_color(opt(q_d_background_color)),
@@ -625,7 +629,10 @@ fn gnuplot_def__plot_preamble(plot : PlotObj, plot_options : Value) -> Value rai
 /// The y range of the points of POINTS-LISTS whose x is within the range
 /// of OPTIONS, enlarged by 5% on each side: the "set yrange" line written
 /// by the PLOT2D-COMMAND methods, or None.
-fn plot__auto_yrange(points_lists : Value, options : Value) -> (Value, Value)? raise {
+fn plot__auto_yrange(
+  points_lists : Value,
+  options : Value,
+) -> (Value, Value)? raise {
   let mut ymin : Value = Nil
   let mut ymax : Value = Nil
   let mut xmin : Value = Flo(-1.7976931348623157e308)
@@ -699,7 +706,13 @@ fn plot__prune_legends(points_lists : Value, options : Value) -> Unit raise {
 
 ///|
 /// The title of the I-th function V of the PLOT2D-COMMAND methods.
-fn plot__plot_name(v : Value, fun : Value, options : Value, legend : Value, i : Int) -> Value raise {
+fn plot__plot_name(
+  v : Value,
+  fun : Value,
+  options : Value,
+  legend : Value,
+  i : Int32,
+) -> Value raise {
   if memq(q_d_legend, options).truthy() {
     if first(legend).truthy() {
       ensure_string(nth((i - 1) % length(legend), legend))
@@ -749,10 +762,8 @@ fn gnuplot_def__plot2d_command(
   plot__prune_legends(points_lists, options)
   let st = make_string_output_stream()
   let f = (ctl : String, args : Array[Value]) => format(st, ctl, args) |> ignore
-  if !(
-      getf(options, q_d_logy).truthy() ||
-      (getf(options, q_d_y).truthy() && listp(getf(options, q_d_y)))
-    ) {
+  if !(getf(options, q_d_logy).truthy() ||
+    (getf(options, q_d_y).truthy() && listp(getf(options, q_d_y)))) {
     match plot__auto_yrange(points_lists, options) {
       Some((ymin, ymax)) =>
         f("set yrange [~,,,,,,'eg: ~,,,,,,'eg]~%", [ymin, ymax])
@@ -789,7 +800,7 @@ fn gnuplot_def__plot2d_command(
   if !listp(styles) {
     styles = list1(styles)
   }
-  let style_for = (i : Int) => {
+  let style_for = (i : Int32) => {
     let style = if styles.truthy() {
       nth(i % length(styles), styles)
     } else {
@@ -915,7 +926,11 @@ fn gnuplot_def__plot3d_command(
         getf(options, q_d_gnuplot_curve_styles),
         {
           let m = getf(options, q_d_mesh_lines_color)
-          if m.truthy() { m } else { Str("#000000") }
+          if m.truthy() {
+            m
+          } else {
+            Str("#000000")
+          }
         },
         titles,
         int(n),
@@ -1026,8 +1041,8 @@ fn gnuplot_def__plot_shipout(
 ///|
 fn gnuplot_process(
   plot_options : Value,
-  file? : Value = Nil,
-  out_file? : Value = Nil,
+  file~ : Value = Nil,
+  out_file~ : Value = Nil,
 ) -> Value raise {
   let gnuplot_term = getf(plot_options, q_d_gnuplot_term)
   let run_viewer = getf(plot_options, q_d_run_viewer)
@@ -1056,10 +1071,7 @@ fn gnuplot_process(
         symval(q_d_gnuplot_view_args)
       }
       d_system(
-        list2(
-          symval(q_d_gnuplot_command),
-          format(Nil, lstring(args), [file]),
-        ),
+        list2(symval(q_d_gnuplot_command), format(Nil, lstring(args), [file])),
       )
       |> ignore
     } else if eq(gnuplot_term, q_d_dumb) {
@@ -1096,9 +1108,7 @@ fn start_gnuplot_process(path : Value) -> Value raise {
       "Couldn't execute \"" + p + "\": No such file or directory",
     )
   }
-  let h = open_output_pipe(
-    "exec " + gnuplot_def__shell_quote(p) + " 1>&2",
-  )
+  let h = open_output_pipe("exec " + gnuplot_def__shell_quote(p) + " 1>&2")
   if h >= 0 {
     set(q_ear_gnuplot_stream, int(h)) |> ignore
   }
@@ -1157,7 +1167,10 @@ fn stop_gnuplot_process() -> Value raise {
 }
 
 ///|
-fn send_gnuplot_command(command : Value, recursive? : Value = Nil) -> Value raise {
+fn send_gnuplot_command(
+  command : Value,
+  recursive~ : Value = Nil,
+) -> Value raise {
   if symval(q_ear_gnuplot_stream) is Nil {
     start_gnuplot_process(symval(q_d_gnuplot_command)) |> ignore
   }
@@ -1177,11 +1190,9 @@ fn send_gnuplot_command(command : Value, recursive? : Value = Nil) -> Value rais
   if recursive.truthy() {
     raise e
   }
-  format(
-    error_output,
-    "WARNING: ~a~%Trying new stream.~%",
-    [Str("Couldn't write to the Gnuplot process: Broken pipe")],
-  )
+  format(error_output, "WARNING: ~a~%Trying new stream.~%", [
+    Str("Couldn't write to the Gnuplot process: Broken pipe"),
+  ])
   |> ignore
   close_output_pipe(h) |> ignore
   set(q_ear_gnuplot_stream, Nil) |> ignore
@@ -1195,7 +1206,7 @@ fn d_gnuplot_reset() -> Value raise {
 }
 
 ///|
-fn d_gnuplot_replot(s? : Value = Nil) -> Value raise {
+fn d_gnuplot_replot(s~ : Value = Nil) -> Value raise {
   if symval(q_ear_gnuplot_stream) is Nil {
     merr("gnuplot_replot: Gnuplot is not running.", []) |> ignore
   }
@@ -1205,10 +1216,9 @@ fn d_gnuplot_replot(s? : Value = Nil) -> Value raise {
     send_gnuplot_command(s) |> ignore
     send_gnuplot_command(Str("replot")) |> ignore
   } else {
-    merr(
-      "gnuplot_replot: argument, if present, must be a string; found: ~M",
-      [s],
-    )
+    merr("gnuplot_replot: argument, if present, must be a string; found: ~M", [
+      s,
+    ])
     |> ignore
   }
   Str("")

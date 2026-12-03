@@ -2,14 +2,22 @@
 // share/fftpack5/lisp/r1f2kb.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine R1F2KB (share/fftpack5/lisp/r1f2kb.lisp).
-pub fn r1f2kb(ido : Int, l1 : Int, cc : FixedArray[Double], in1 : Int, ch : FixedArray[Double], in2 : Int, wa1 : FixedArray[Double], wa1_off : Int) -> Unit {
-  let mut ic : Int = 0
-  let mut i : Int = 0
-  let mut idp2 : Int = 0
-  let mut k : Int = 0
+pub fn r1f2kb(
+  ido : Int32,
+  l1 : Int32,
+  cc : FixedArray[Double],
+  in1 : Int32,
+  ch : FixedArray[Double],
+  in2 : Int32,
+  wa1 : FixedArray[Double],
+  wa1_off : Int32,
+) -> Unit {
+  let mut ic : Int32 = 0
+  let mut i : Int32 = 0
+  let mut idp2 : Int32 = 0
+  let mut k : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -17,8 +25,14 @@ pub fn r1f2kb(ido : Int, l1 : Int, cc : FixedArray[Double], in1 : Int, ch : Fixe
         let mut cnt3 = i_max(0, (l1 - 1 + 1) / 1)
         k = 1
         while cnt3 > 0 {
-          ch[(1 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (1 - 1)))] = cc[(1 - 1) + in1 * ((1 - 1) + ido * ((1 - 1) + 2 * (k - 1)))] + cc[(1 - 1) + in1 * ((ido - 1) + ido * ((2 - 1) + 2 * (k - 1)))]
-          ch[(1 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (2 - 1)))] = cc[(1 - 1) + in1 * ((1 - 1) + ido * ((1 - 1) + 2 * (k - 1)))] - cc[(1 - 1) + in1 * ((ido - 1) + ido * ((2 - 1) + 2 * (k - 1)))]
+          ch[1 - 1 + in2 * (1 - 1 + ido * (k - 1 + l1 * (1 - 1)))] = cc[1 -
+            1 +
+            in1 * (1 - 1 + ido * (1 - 1 + 2 * (k - 1)))] +
+            cc[1 - 1 + in1 * (ido - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+          ch[1 - 1 + in2 * (1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] = cc[1 -
+            1 +
+            in1 * (1 - 1 + ido * (1 - 1 + 2 * (k - 1)))] -
+            cc[1 - 1 + in1 * (ido - 1 + ido * (2 - 1 + 2 * (k - 1)))]
           k = k + 1
           cnt3 = cnt3 - 1
         }
@@ -45,17 +59,43 @@ pub fn r1f2kb(ido : Int, l1 : Int, cc : FixedArray[Double], in1 : Int, ch : Fixe
           i = 3
           while cnt6 > 0 {
             ic = idp2 - i
-            ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (1 - 1)))] = cc[(1 - 1) + in1 * (((i - 1) - 1) + ido * ((1 - 1) + 2 * (k - 1)))] + cc[(1 - 1) + in1 * (((ic - 1) - 1) + ido * ((2 - 1) + 2 * (k - 1)))]
-            ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (1 - 1)))] = cc[(1 - 1) + in1 * ((i - 1) + ido * ((1 - 1) + 2 * (k - 1)))] - cc[(1 - 1) + in1 * ((ic - 1) + ido * ((2 - 1) + 2 * (k - 1)))]
-            ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))] = (wa1[wa1_off + ((i - 2) - 1)] * (cc[(1 - 1) + in1 * (((i - 1) - 1) + ido * ((1 - 1) + 2 * (k - 1)))] - cc[(1 - 1) + in1 * (((ic - 1) - 1) + ido * ((2 - 1) + 2 * (k - 1)))])) - (wa1[wa1_off + ((i - 1) - 1)] * (cc[(1 - 1) + in1 * ((i - 1) + ido * ((1 - 1) + 2 * (k - 1)))] + cc[(1 - 1) + in1 * ((ic - 1) + ido * ((2 - 1) + 2 * (k - 1)))]))
-            ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))] = (wa1[wa1_off + ((i - 2) - 1)] * (cc[(1 - 1) + in1 * ((i - 1) + ido * ((1 - 1) + 2 * (k - 1)))] + cc[(1 - 1) + in1 * ((ic - 1) + ido * ((2 - 1) + 2 * (k - 1)))])) + (wa1[wa1_off + ((i - 1) - 1)] * (cc[(1 - 1) + in1 * (((i - 1) - 1) + ido * ((1 - 1) + 2 * (k - 1)))] - cc[(1 - 1) + in1 * (((ic - 1) - 1) + ido * ((2 - 1) + 2 * (k - 1)))]))
+            ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (1 - 1)))] = cc[1 -
+              1 +
+              in1 * (i - 1 - 1 + ido * (1 - 1 + 2 * (k - 1)))] +
+              cc[1 - 1 + in1 * (ic - 1 - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+            ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (1 - 1)))] = cc[1 -
+              1 +
+              in1 * (i - 1 + ido * (1 - 1 + 2 * (k - 1)))] -
+              cc[1 - 1 + in1 * (ic - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+            ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] = wa1[wa1_off +
+              (i - 2 - 1)] *
+              (
+                cc[1 - 1 + in1 * (i - 1 - 1 + ido * (1 - 1 + 2 * (k - 1)))] -
+                cc[1 - 1 + in1 * (ic - 1 - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+              ) -
+              wa1[wa1_off + (i - 1 - 1)] *
+              (
+                cc[1 - 1 + in1 * (i - 1 + ido * (1 - 1 + 2 * (k - 1)))] +
+                cc[1 - 1 + in1 * (ic - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+              )
+            ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))] = wa1[wa1_off +
+              (i - 2 - 1)] *
+              (
+                cc[1 - 1 + in1 * (i - 1 + ido * (1 - 1 + 2 * (k - 1)))] +
+                cc[1 - 1 + in1 * (ic - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+              ) +
+              wa1[wa1_off + (i - 1 - 1)] *
+              (
+                cc[1 - 1 + in1 * (i - 1 - 1 + ido * (1 - 1 + 2 * (k - 1)))] -
+                cc[1 - 1 + in1 * (ic - 1 - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+              )
             i = i + 2
             cnt6 = cnt6 - 1
           }
           k = k + 1
           cnt5 = cnt5 - 1
         }
-        if (i_mod(ido, 2)) == 1 {
+        if i_mod(ido, 2) == 1 {
           return
         }
         pc2 = 2
@@ -65,20 +105,22 @@ pub fn r1f2kb(ido : Int, l1 : Int, cc : FixedArray[Double], in1 : Int, ch : Fixe
         let mut cnt7 = i_max(0, (l1 - 1 + 1) / 1)
         k = 1
         while cnt7 > 0 {
-          ch[(1 - 1) + in2 * ((ido - 1) + ido * ((k - 1) + l1 * (1 - 1)))] = cc[(1 - 1) + in1 * ((ido - 1) + ido * ((1 - 1) + 2 * (k - 1)))] + cc[(1 - 1) + in1 * ((ido - 1) + ido * ((1 - 1) + 2 * (k - 1)))]
-          ch[(1 - 1) + in2 * ((ido - 1) + ido * ((k - 1) + l1 * (2 - 1)))] = -(cc[(1 - 1) + in1 * ((1 - 1) + ido * ((2 - 1) + 2 * (k - 1)))] + cc[(1 - 1) + in1 * ((1 - 1) + ido * ((2 - 1) + 2 * (k - 1)))])
+          ch[1 - 1 + in2 * (ido - 1 + ido * (k - 1 + l1 * (1 - 1)))] = cc[1 -
+            1 +
+            in1 * (ido - 1 + ido * (1 - 1 + 2 * (k - 1)))] +
+            cc[1 - 1 + in1 * (ido - 1 + ido * (1 - 1 + 2 * (k - 1)))]
+          ch[1 - 1 + in2 * (ido - 1 + ido * (k - 1 + l1 * (2 - 1)))] = -(cc[1 -
+            1 +
+            in1 * (1 - 1 + ido * (2 - 1 + 2 * (k - 1)))] +
+            cc[1 - 1 + in1 * (1 - 1 + ido * (2 - 1 + 2 * (k - 1)))])
           k = k + 1
           cnt7 = cnt7 - 1
         }
         pc2 = 3
         continue tb1~
       }
-      3 => {
-        return
-      }
-      4 => {
-        return
-      }
+      3 => return
+      4 => return
       _ => panic()
     }
   }

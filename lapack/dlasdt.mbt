@@ -2,48 +2,66 @@
 // share/lapack/{blas,lapack}/dlasdt.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasdt_two : Double = 2.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASDT (share/lapack/{blas,lapack}/dlasdt.lisp).
-pub fn dlasdt(n : Int, lvl : Int, nd : Int, inode : FixedArray[Int], inode_off : Int, ndiml : FixedArray[Int], ndiml_off : Int, ndimr : FixedArray[Int], ndimr_off : Int, msub : Int) -> (Int, Int) {
+pub fn dlasdt(
+  n : Int32,
+  lvl : Int32,
+  nd : Int32,
+  inode : FixedArray[Int32],
+  inode_off : Int32,
+  ndiml : FixedArray[Int32],
+  ndiml_off : Int32,
+  ndimr : FixedArray[Int32],
+  ndimr_off : Int32,
+  msub : Int32,
+) -> (Int32, Int32) {
   let mut lvl = lvl
   let mut nd = nd
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut il : Int = 0
-  let mut ir : Int = 0
-  let mut llst : Int = 0
-  let mut maxn : Int = 0
-  let mut ncrnt : Int = 0
-  let mut nlvl : Int = 0
+  let mut i : Int32 = 0
+  let mut il : Int32 = 0
+  let mut ir : Int32 = 0
+  let mut llst : Int32 = 0
+  let mut maxn : Int32 = 0
+  let mut ncrnt : Int32 = 0
+  let mut nlvl : Int32 = 0
   maxn = i_max(1, n)
-  temp = (f_log(((maxn.to_double()) / ((msub + 1).to_double())))) / (f_log(dlasdt_two))
-  lvl = (f_int(temp)) + 1
+  temp = f_log(maxn.to_double() / (msub + 1).to_double()) / f_log(dlasdt_two)
+  lvl = f_int(temp) + 1
   i = n / 2
   inode[inode_off + (1 - 1)] = i + 1
   ndiml[ndiml_off + (1 - 1)] = i
-  ndimr[ndimr_off + (1 - 1)] = (n - i) - 1
+  ndimr[ndimr_off + (1 - 1)] = n - i - 1
   il = 0
   ir = 1
   llst = 1
-  let mut cnt2 = i_max(0, ((lvl + (-1)) - 1 + 1) / 1)
+  let mut cnt2 = i_max(0, (lvl + -1 - 1 + 1) / 1)
   nlvl = 1
   while cnt2 > 0 {
-    let mut cnt3 = i_max(0, ((llst + (-1)) - 0 + 1) / 1)
+    let mut cnt3 = i_max(0, (llst + -1 - 0 + 1) / 1)
     i = 0
     while cnt3 > 0 {
       il = il + 2
       ir = ir + 2
       ncrnt = llst + i
       ndiml[ndiml_off + (il - 1)] = ndiml[ndiml_off + (ncrnt - 1)] / 2
-      ndimr[ndimr_off + (il - 1)] = (ndiml[ndiml_off + (ncrnt - 1)] - ndiml[ndiml_off + (il - 1)]) - 1
-      inode[inode_off + (il - 1)] = (inode[inode_off + (ncrnt - 1)] - ndimr[ndimr_off + (il - 1)]) - 1
+      ndimr[ndimr_off + (il - 1)] = ndiml[ndiml_off + (ncrnt - 1)] -
+        ndiml[ndiml_off + (il - 1)] -
+        1
+      inode[inode_off + (il - 1)] = inode[inode_off + (ncrnt - 1)] -
+        ndimr[ndimr_off + (il - 1)] -
+        1
       ndiml[ndiml_off + (ir - 1)] = ndimr[ndimr_off + (ncrnt - 1)] / 2
-      ndimr[ndimr_off + (ir - 1)] = (ndimr[ndimr_off + (ncrnt - 1)] - ndiml[ndiml_off + (ir - 1)]) - 1
-      inode[inode_off + (ir - 1)] = (inode[inode_off + (ncrnt - 1)] + ndiml[ndiml_off + (ir - 1)]) + 1
+      ndimr[ndimr_off + (ir - 1)] = ndimr[ndimr_off + (ncrnt - 1)] -
+        ndiml[ndiml_off + (ir - 1)] -
+        1
+      inode[inode_off + (ir - 1)] = inode[inode_off + (ncrnt - 1)] +
+        ndiml[ndiml_off + (ir - 1)] +
+        1
       i = i + 1
       cnt3 = cnt3 - 1
     }
@@ -51,6 +69,6 @@ pub fn dlasdt(n : Int, lvl : Int, nd : Int, inode : FixedArray[Int], inode_off :
     nlvl = nlvl + 1
     cnt2 = cnt2 - 1
   }
-  nd = (llst * 2) - 1
+  nd = llst * 2 - 1
   (lvl, nd)
 }

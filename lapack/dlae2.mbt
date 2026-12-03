@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlae2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlae2_one : Double = 1.0
 
@@ -17,7 +16,13 @@ let dlae2_half : Double = 0.5
 
 ///|
 /// Translated from BLAS/LAPACK routine DLAE2 (share/lapack/{blas,lapack}/dlae2.lisp).
-pub fn dlae2(a : Double, b : Double, c : Double, rt1 : Double, rt2 : Double) -> (Double, Double) {
+pub fn dlae2(
+  a : Double,
+  b : Double,
+  c : Double,
+  rt1 : Double,
+  rt2 : Double,
+) -> (Double, Double) {
   let mut rt1 = rt1
   let mut rt2 = rt2
   let mut ab : Double = 0.0
@@ -33,7 +38,7 @@ pub fn dlae2(a : Double, b : Double, c : Double, rt1 : Double, rt2 : Double) -> 
   adf = d_abs(df)
   tb = b + b
   ab = d_abs(tb)
-  if (d_abs(a)) > (d_abs(c)) {
+  if d_abs(a) > d_abs(c) {
     acmx = a
     acmn = c
   } else {
@@ -41,21 +46,21 @@ pub fn dlae2(a : Double, b : Double, c : Double, rt1 : Double, rt2 : Double) -> 
     acmn = a
   }
   if adf > ab {
-    rt = adf * (f_sqrt((dlae2_one + (d_sq(ab / adf)))))
+    rt = adf * f_sqrt(dlae2_one + d_sq(ab / adf))
   } else if adf < ab {
-    rt = ab * (f_sqrt((dlae2_one + (d_sq(adf / ab)))))
+    rt = ab * f_sqrt(dlae2_one + d_sq(adf / ab))
   } else {
-    rt = ab * (f_sqrt(dlae2_two))
+    rt = ab * f_sqrt(dlae2_two)
   }
   if sm < dlae2_zero {
     rt1 = dlae2_half * (sm - rt)
-    rt2 = ((acmx / rt1) * acmn) - ((b / rt1) * b)
+    rt2 = acmx / rt1 * acmn - b / rt1 * b
   } else if sm > dlae2_zero {
     rt1 = dlae2_half * (sm + rt)
-    rt2 = ((acmx / rt1) * acmn) - ((b / rt1) * b)
+    rt2 = acmx / rt1 * acmn - b / rt1 * b
   } else {
     rt1 = dlae2_half * rt
-    rt2 = (-dlae2_half) * rt
+    rt2 = -dlae2_half * rt
   }
   (rt1, rt2)
 }

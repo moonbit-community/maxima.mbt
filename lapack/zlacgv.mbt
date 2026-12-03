@@ -2,12 +2,16 @@
 // share/lapack/{blas,lapack}/zlacgv.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine ZLACGV (share/lapack/{blas,lapack}/zlacgv.lisp).
-pub fn zlacgv(n : Int, x : FixedArray[Complex], x_off : Int, incx : Int) -> Unit {
-  let mut i : Int = 0
-  let mut ioff : Int = 0
+pub fn zlacgv(
+  n : Int32,
+  x : FixedArray[Complex],
+  x_off : Int32,
+  incx : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut ioff : Int32 = 0
   if incx == 1 {
     let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
     i = 1
@@ -19,7 +23,7 @@ pub fn zlacgv(n : Int, x : FixedArray[Complex], x_off : Int, incx : Int) -> Unit
   } else {
     ioff = 1
     if incx < 0 {
-      ioff = 1 - ((n - 1) * incx)
+      ioff = 1 - (n - 1) * incx
     }
     let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
     i = 1

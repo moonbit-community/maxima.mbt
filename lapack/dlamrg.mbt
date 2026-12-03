@@ -2,15 +2,23 @@
 // share/lapack/{blas,lapack}/dlamrg.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DLAMRG (share/lapack/{blas,lapack}/dlamrg.lisp).
-pub fn dlamrg(n1 : Int, n2 : Int, a : FixedArray[Double], a_off : Int, dtrd1 : Int, dtrd2 : Int, indx : FixedArray[Int], indx_off : Int) -> Unit {
-  let mut i : Int = 0
-  let mut ind1 : Int = 0
-  let mut ind2 : Int = 0
-  let mut n1sv : Int = 0
-  let mut n2sv : Int = 0
+pub fn dlamrg(
+  n1 : Int32,
+  n2 : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  dtrd1 : Int32,
+  dtrd2 : Int32,
+  indx : FixedArray[Int32],
+  indx_off : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut ind1 : Int32 = 0
+  let mut ind2 : Int32 = 0
+  let mut n1sv : Int32 = 0
+  let mut n2sv : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -32,7 +40,7 @@ pub fn dlamrg(n1 : Int, n2 : Int, a : FixedArray[Double], a_off : Int, dtrd1 : I
         continue tb1~
       }
       1 => {
-        if (n1sv > 0) && (n2sv > 0) {
+        if n1sv > 0 && n2sv > 0 {
           if a[a_off + (ind1 - 1)] <= a[a_off + (ind2 - 1)] {
             indx[indx_off + (i - 1)] = ind1
             i = i + 1
@@ -70,9 +78,7 @@ pub fn dlamrg(n1 : Int, n2 : Int, a : FixedArray[Double], a_off : Int, dtrd1 : I
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

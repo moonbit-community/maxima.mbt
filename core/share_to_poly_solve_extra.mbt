@@ -151,7 +151,11 @@ fn simp__pctif(e : Value, yy : Value, z : Value) -> Value raise {
   cnd = standardize_inequality(
     d_substitute(q_p_or, q_mor, expr=d_substitute(q_p_and, q_mand, expr=cnd)),
   )
-  cnd = d_substitute(q_p_or, q_mor, expr=d_substitute(q_p_and, q_mand, expr=cnd))
+  cnd = d_substitute(
+    q_p_or,
+    q_mor,
+    expr=d_substitute(q_p_and, q_mand, expr=cnd),
+  )
   if eq(cnd, t) {
     simpcheck(a, z)
   } else if cnd is Nil {
@@ -175,9 +179,7 @@ fn simp__pctintegerp(e : Value, yy : Value, z : Value) -> Value raise {
   let sgn = d_compare(e, take(list1(q_d_floor), [e]))
   if equal(sgn, Str("=")) {
     t
-  } else if equal(sgn, Str("<")) ||
-    equal(sgn, Str(">")) ||
-    equal(sgn, Str("#")) {
+  } else if equal(sgn, Str("<")) || equal(sgn, Str(">")) || equal(sgn, Str("#")) {
     Nil
   } else if symbolp(e) && d_featurep(e, q_d_noninteger).truthy() {
     Nil
@@ -213,14 +215,17 @@ fn simp_isnonnegative_p(e : Value, yy : Value, z : Value) -> Value raise {
 ///|
 /// (sublis alist tree :test #'alike), as SBCL implements it: the test is
 /// called with the subtree first and the key second.
-fn share_to_poly_solve_extra__sublis(alist : Value, tree : Value) -> Value raise {
+fn share_to_poly_solve_extra__sublis(
+  alist : Value,
+  tree : Value,
+) -> Value raise {
   for pair in alist.iter() {
     if alike(tree, car(pair)).truthy() {
       return cdr(pair)
     }
   }
   match tree {
-    Cons({ car: a, cdr: d }) => {
+    Cons({ car: a, cdr: d, }) => {
       let a1 = share_to_poly_solve_extra__sublis(alist, a)
       let d1 = share_to_poly_solve_extra__sublis(alist, d)
       if physical_equal_value(a1, a) && physical_equal_value(d1, d) {
@@ -264,9 +269,18 @@ fn init_share_to_poly_solve_extra() -> Unit raise {
   // non-short-circuited boolean operators and or.
   mfuncall(q_d_nary, list1(Str("%and"))) |> ignore
   putprop(q_p_and, share_to_poly_solve_extra__q_wxxml_nary, q_wxxml) |> ignore
-  putprop(q_p_and, Str("<mspace/><fnm> %and </fnm><mspace/>"), share_to_poly_solve_extra__q_wxxmlsym)
+  putprop(
+    q_p_and,
+    Str("<mspace/><fnm> %and </fnm><mspace/>"),
+    share_to_poly_solve_extra__q_wxxmlsym,
+  )
   |> ignore
-  putprop(q_p_and, Str("<fnm> %and </fnm>"), share_to_poly_solve_extra__q_wxxmlword) |> ignore
+  putprop(
+    q_p_and,
+    Str("<fnm> %and </fnm>"),
+    share_to_poly_solve_extra__q_wxxmlword,
+  )
+  |> ignore
   putprop(q_p_and, Fix(120L), share_to_poly_solve_extra__q_wxxml_lbp) |> ignore
   putprop(q_p_and, Fix(120L), share_to_poly_solve_extra__q_wxxml_rbp) |> ignore
   displa_def(q_p_and, q_dimension_nary, list1(Str(" %and "))) |> ignore
@@ -289,9 +303,18 @@ fn init_share_to_poly_solve_extra() -> Unit raise {
   |> ignore
   mfuncall(q_d_nary, list1(Str("%or"))) |> ignore
   putprop(q_p_or, share_to_poly_solve_extra__q_wxxml_nary, q_wxxml) |> ignore
-  putprop(q_p_or, Str("<mspace/><fnm> %or </fnm><mspace/>"), share_to_poly_solve_extra__q_wxxmlsym)
+  putprop(
+    q_p_or,
+    Str("<mspace/><fnm> %or </fnm><mspace/>"),
+    share_to_poly_solve_extra__q_wxxmlsym,
+  )
   |> ignore
-  putprop(q_p_or, Str("<fnm> %or </fnm>"), share_to_poly_solve_extra__q_wxxmlword) |> ignore
+  putprop(
+    q_p_or,
+    Str("<fnm> %or </fnm>"),
+    share_to_poly_solve_extra__q_wxxmlword,
+  )
+  |> ignore
   putprop(q_p_or, Fix(120L), share_to_poly_solve_extra__q_wxxml_lbp) |> ignore
   putprop(q_p_or, Fix(120L), share_to_poly_solve_extra__q_wxxml_rbp) |> ignore
   putprop(q_p_or, q_tex_nary, q_tex) |> ignore

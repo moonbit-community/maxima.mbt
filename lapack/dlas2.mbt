@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlas2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlas2_zero : Double = 0.0
 
@@ -14,7 +13,13 @@ let dlas2_two : Double = 2.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLAS2 (share/lapack/{blas,lapack}/dlas2.lisp).
-pub fn dlas2(f : Double, g : Double, h : Double, ssmin : Double, ssmax : Double) -> (Double, Double) {
+pub fn dlas2(
+  f : Double,
+  g : Double,
+  h : Double,
+  ssmin : Double,
+  ssmax : Double,
+) -> (Double, Double) {
   let mut ssmin = ssmin
   let mut ssmax = ssmax
   let mut as_ : Double = 0.0
@@ -36,29 +41,29 @@ pub fn dlas2(f : Double, g : Double, h : Double, ssmin : Double, ssmax : Double)
     if fhmx == dlas2_zero {
       ssmax = ga
     } else {
-      ssmax = (d_max(fhmx, ga)) * (f_sqrt((dlas2_one + (d_sq((d_min(fhmx, ga)) / (d_max(fhmx, ga)))))))
+      ssmax = d_max(fhmx, ga) *
+        f_sqrt(dlas2_one + d_sq(d_min(fhmx, ga) / d_max(fhmx, ga)))
     }
+  } else if ga < fhmx {
+    as_ = dlas2_one + fhmn / fhmx
+    at = (fhmx - fhmn) / fhmx
+    au = d_sq(ga / fhmx)
+    c = dlas2_two / (f_sqrt(as_ * as_ + au) + f_sqrt(at * at + au))
+    ssmin = fhmn * c
+    ssmax = fhmx / c
   } else {
-    if ga < fhmx {
-      as_ = dlas2_one + (fhmn / fhmx)
-      at = (fhmx - fhmn) / fhmx
-      au = d_sq(ga / fhmx)
-      c = dlas2_two / ((f_sqrt(((as_ * as_) + au))) + (f_sqrt(((at * at) + au))))
-      ssmin = fhmn * c
-      ssmax = fhmx / c
+    au = fhmx / ga
+    if au == dlas2_zero {
+      ssmin = fhmn * fhmx / ga
+      ssmax = ga
     } else {
-      au = fhmx / ga
-      if au == dlas2_zero {
-        ssmin = (fhmn * fhmx) / ga
-        ssmax = ga
-      } else {
-        as_ = dlas2_one + (fhmn / fhmx)
-        at = (fhmx - fhmn) / fhmx
-        c = dlas2_one / ((f_sqrt((dlas2_one + (d_sq(as_ * au))))) + (f_sqrt((dlas2_one + (d_sq(at * au))))))
-        ssmin = (fhmn * c) * au
-        ssmin = ssmin + ssmin
-        ssmax = ga / (c + c)
-      }
+      as_ = dlas2_one + fhmn / fhmx
+      at = (fhmx - fhmn) / fhmx
+      c = dlas2_one /
+        (f_sqrt(dlas2_one + d_sq(as_ * au)) + f_sqrt(dlas2_one + d_sq(at * au)))
+      ssmin = fhmn * c * au
+      ssmin = ssmin + ssmin
+      ssmax = ga / (c + c)
     }
   }
   (ssmin, ssmax)

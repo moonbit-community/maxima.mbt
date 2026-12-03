@@ -2,7 +2,6 @@
 // src/numerical/slatec/zrati.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zrati_czeror : Double = 0.0
 
@@ -20,15 +19,23 @@ let zrati_rt2 : Double = 1.4142135623730951
 
 ///|
 /// Translated from SLATEC routine ZRATI (numerical/slatec/zrati.lisp).
-pub fn zrati(zr : Double, zi : Double, fnu : Double, n : Int, cyr : FixedArray[Double], cyi : FixedArray[Double], tol : Double) -> Unit {
-  let mut i : Int = 0
-  let mut id : Int = 0
-  let mut idnu : Int = 0
-  let mut inu : Int = 0
-  let mut itime : Int = 0
-  let mut k : Int = 0
-  let mut kk : Int = 0
-  let mut magz : Int = 0
+pub fn zrati(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  n : Int32,
+  cyr : FixedArray[Double],
+  cyi : FixedArray[Double],
+  tol : Double,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut id : Int32 = 0
+  let mut idnu : Int32 = 0
+  let mut inu : Int32 = 0
+  let mut itime : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut magz : Int32 = 0
   let mut ak : Double = 0.0
   let mut amagz : Double = 0.0
   let mut ap1 : Double = 0.0
@@ -64,17 +71,17 @@ pub fn zrati(zr : Double, zi : Double, fnu : Double, n : Int, cyr : FixedArray[D
       0 => {
         az = zabs(zr, zi)
         inu = f_int(fnu)
-        idnu = (inu + n) - 1
+        idnu = inu + n - 1
         magz = f_int(az)
         amagz = (magz + 1).to_double()
         fdnu = idnu.to_double()
         fnup = d_max(amagz, fdnu)
-        id = (idnu - magz) - 1
+        id = idnu - magz - 1
         itime = 1
         k = 1
         ptr = 1.0 / az
-        rzr = (ptr * (zr + zr)) * ptr
-        rzi = ((-ptr) * (zi + zi)) * ptr
+        rzr = ptr * (zr + zr) * ptr
+        rzi = -ptr * (zi + zi) * ptr
         t1r = rzr * fnup
         t1i = rzi * fnup
         p2r = -t1r
@@ -105,8 +112,8 @@ pub fn zrati(zr : Double, zi : Double, fnu : Double, n : Int, cyr : FixedArray[D
         ap1 = ap2
         ptr = p2r
         pti = p2i
-        p2r = p1r - ((t1r * ptr) - (t1i * pti))
-        p2i = p1i - ((t1r * pti) + (t1i * ptr))
+        p2r = p1r - (t1r * ptr - t1i * pti)
+        p2i = p1i - (t1r * pti + t1i * ptr)
         p1r = ptr
         p1i = pti
         t1r = t1r + rzr
@@ -120,20 +127,20 @@ pub fn zrati(zr : Double, zi : Double, fnu : Double, n : Int, cyr : FixedArray[D
           pc2 = 2
           continue tb1~
         }
-        ak = (zabs(t1r, t1i)) * 0.5
-        flam = ak + (f_sqrt(((ak * ak) - 1.0)))
-        rho = d_min((ap2 / ap1), flam)
-        test_ = test1 * (f_sqrt((rho / ((rho * rho) - 1.0))))
+        ak = zabs(t1r, t1i) * 0.5
+        flam = ak + f_sqrt(ak * ak - 1.0)
+        rho = d_min(ap2 / ap1, flam)
+        test_ = test1 * f_sqrt(rho / (rho * rho - 1.0))
         itime = 2
         pc2 = 1
         continue tb1~
       }
       2 => {
-        kk = (k + 1) - id
+        kk = k + 1 - id
         ak = kk.to_double()
         t1r = ak
         t1i = zrati_czeroi
-        dfnu = fnu + ((n - 1).to_double())
+        dfnu = fnu + (n - 1).to_double()
         p1r = 1.0 / ap2
         p1i = zrati_czeroi
         p2r = zrati_czeror
@@ -146,15 +153,15 @@ pub fn zrati(zr : Double, zi : Double, fnu : Double, n : Int, cyr : FixedArray[D
           rap1 = dfnu + t1r
           ttr = rzr * rap1
           tti = rzi * rap1
-          p1r = ((ptr * ttr) - (pti * tti)) + p2r
-          p1i = ((ptr * tti) + (pti * ttr)) + p2i
+          p1r = ptr * ttr - pti * tti + p2r
+          p1i = ptr * tti + pti * ttr + p2i
           p2r = ptr
           p2i = pti
           t1r = t1r - zrati_coner
           i = i + 1
           cnt3 = cnt3 - 1
         }
-        if (p1r != zrati_czeror) || (p1i != zrati_czeroi) {
+        if p1r != zrati_czeror || p1i != zrati_czeroi {
           pc2 = 3
           continue tb1~
         }
@@ -183,8 +190,8 @@ pub fn zrati(zr : Double, zi : Double, fnu : Double, n : Int, cyr : FixedArray[D
           tb7~: while true {
             match pc8 {
               0 => {
-                ptr = (cdfnur + ((t1r * rzr) - (t1i * rzi))) + cyr[(k + 1) - 1]
-                pti = (cdfnui + ((t1r * rzi) + (t1i * rzr))) + cyi[(k + 1) - 1]
+                ptr = cdfnur + (t1r * rzr - t1i * rzi) + cyr[k + 1 - 1]
+                pti = cdfnui + (t1r * rzi + t1i * rzr) + cyi[k + 1 - 1]
                 ak = zabs(ptr, pti)
                 if ak != zrati_czeror {
                   pc8 = 1
@@ -198,8 +205,8 @@ pub fn zrati(zr : Double, zi : Double, fnu : Double, n : Int, cyr : FixedArray[D
               }
               1 => {
                 rak = zrati_coner / ak
-                cyr[k - 1] = (rak * ptr) * rak
-                cyi[k - 1] = ((-rak) * pti) * rak
+                cyr[k - 1] = rak * ptr * rak
+                cyi[k - 1] = -rak * pti * rak
                 t1r = t1r - zrati_coner
                 k = k - 1
                 break tb7~
@@ -212,9 +219,7 @@ pub fn zrati(zr : Double, zi : Double, fnu : Double, n : Int, cyr : FixedArray[D
         }
         return
       }
-      4 => {
-        return
-      }
+      4 => return
       _ => panic()
     }
   }

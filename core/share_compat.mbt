@@ -3,7 +3,12 @@
 ///|
 /// FORMAT directive function: (format t "~/maxima::tilde-q-fsh/" x)
 /// prints X with FSH.
-fn tilde_q_fsh(stream : Value, arg : Value, colonp : Value, at_p : Value) -> Value raise {
+fn tilde_q_fsh(
+  stream : Value,
+  arg : Value,
+  colonp : Value,
+  at_p : Value,
+) -> Value raise {
   ignore(colonp)
   ignore(at_p)
   fsh(arg, stream~)

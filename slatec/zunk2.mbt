@@ -2,7 +2,6 @@
 // src/numerical/slatec/zunk2.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zunk2_zeror : Double = 0.0
 
@@ -41,7 +40,20 @@ let zunk2_cipi : FixedArray[Double] = [0.0, -1.0, 0.0, 1.0]
 
 ///|
 /// Translated from SLATEC routine ZUNK2 (numerical/slatec/zunk2.lisp).
-pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, tol : Double, elim : Double, alim : Double) -> Int {
+pub fn zunk2(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  mr : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> Int32 {
   let mut nz = nz
   let bry : FixedArray[Double] = FixedArray::make(3, 0.0)
   let asumr : FixedArray[Double] = FixedArray::make(2, 0.0)
@@ -60,25 +72,25 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
   let cyi : FixedArray[Double] = FixedArray::make(2, 0.0)
   let cssr : FixedArray[Double] = FixedArray::make(3, 0.0)
   let csrr : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let mut i : Int = 0
-  let mut ib : Int = 0
-  let mut iflag : Int = 0
-  let mut ifn : Int = 0
-  let mut il : Int = 0
-  let mut in_ : Int = 0
-  let mut inu : Int = 0
-  let mut iuf : Int = 0
-  let mut k : Int = 0
-  let mut kdflg : Int = 0
-  let mut kflag : Int = 0
-  let mut kk : Int = 0
-  let mut nai : Int = 0
-  let mut ndai : Int = 0
-  let mut nw : Int = 0
-  let mut idum : Int = 0
-  let mut j : Int = 0
-  let mut ipard : Int = 0
-  let mut ic : Int = 0
+  let mut i : Int32 = 0
+  let mut ib : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut ifn : Int32 = 0
+  let mut il : Int32 = 0
+  let mut in_ : Int32 = 0
+  let mut inu : Int32 = 0
+  let mut iuf : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kdflg : Int32 = 0
+  let mut kflag : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut nai : Int32 = 0
+  let mut ndai : Int32 = 0
+  let mut nw : Int32 = 0
+  let mut idum : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ipard : Int32 = 0
+  let mut ic : Int32 = 0
   let mut aarg : Double = 0.0
   let mut aii : Double = 0.0
   let mut air : Double = 0.0
@@ -154,7 +166,7 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         csrr[1 - 1] = crsc
         csrr[2 - 1] = zunk2_coner
         csrr[3 - 1] = cscl
-        bry[1 - 1] = (1000.0 * (d1mach(1))) / tol
+        bry[1 - 1] = 1000.0 * d1mach(1) / tol
         bry[2 - 1] = 1.0 / bry[1 - 1]
         bry[3 - 1] = d1mach(2)
         zrr = zr
@@ -175,17 +187,17 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         zbr = zrr
         zbi = zri
         inu = f_int(fnu)
-        fnf = fnu - (inu.to_double())
-        ang = (-zunk2_hpi) * fnf
+        fnf = fnu - inu.to_double()
+        ang = -zunk2_hpi * fnf
         car_ = f_cos(ang)
         sar = f_sin(ang)
         c2r = zunk2_hpi * sar
-        c2i = (-zunk2_hpi) * car_
-        kk = (i_mod(inu, 4)) + 1
-        str = (c2r * zunk2_cipr[kk - 1]) - (c2i * zunk2_cipi[kk - 1])
-        sti = (c2r * zunk2_cipi[kk - 1]) + (c2i * zunk2_cipr[kk - 1])
-        csr = (zunk2_cr1r * str) - (zunk2_cr1i * sti)
-        csi = (zunk2_cr1r * sti) + (zunk2_cr1i * str)
+        c2i = -zunk2_hpi * car_
+        kk = i_mod(inu, 4) + 1
+        str = c2r * zunk2_cipr[kk - 1] - c2i * zunk2_cipi[kk - 1]
+        sti = c2r * zunk2_cipi[kk - 1] + c2i * zunk2_cipr[kk - 1]
+        csr = zunk2_cr1r * str - zunk2_cr1i * sti
+        csi = zunk2_cr1r * sti + zunk2_cr1i * str
         if yy > 0.0 {
           pc2 = 2
           continue tb1~
@@ -205,8 +217,39 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
             match pc5 {
               0 => {
                 j = 3 - j
-                fn_ = fnu + ((i - 1).to_double())
-                let (mv6, mv7, mv8, mv9, mv10, mv11, mv12, mv13, mv14, mv15, mv16, mv17) = zunhj(znr, zni, fn_, 0, tol, phir[j - 1], phii[j - 1], argr[j - 1], argi[j - 1], zeta1r[j - 1], zeta1i[j - 1], zeta2r[j - 1], zeta2i[j - 1], asumr[j - 1], asumi[j - 1], bsumr[j - 1], bsumi[j - 1])
+                fn_ = fnu + (i - 1).to_double()
+                let (
+                  mv6,
+                  mv7,
+                  mv8,
+                  mv9,
+                  mv10,
+                  mv11,
+                  mv12,
+                  mv13,
+                  mv14,
+                  mv15,
+                  mv16,
+                  mv17,
+                ) = zunhj(
+                  znr,
+                  zni,
+                  fn_,
+                  0,
+                  tol,
+                  phir[j - 1],
+                  phii[j - 1],
+                  argr[j - 1],
+                  argi[j - 1],
+                  zeta1r[j - 1],
+                  zeta1i[j - 1],
+                  zeta2r[j - 1],
+                  zeta2i[j - 1],
+                  asumr[j - 1],
+                  asumi[j - 1],
+                  bsumr[j - 1],
+                  bsumi[j - 1],
+                )
                 phir[j - 1] = mv6
                 phii[j - 1] = mv7
                 argr[j - 1] = mv8
@@ -225,9 +268,9 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                 }
                 str = zbr + zeta2r[j - 1]
                 sti = zbi + zeta2i[j - 1]
-                rast = fn_ / (zabs(str, sti))
-                str = (str * rast) * rast
-                sti = ((-sti) * rast) * rast
+                rast = fn_ / zabs(str, sti)
+                str = str * rast * rast
+                sti = -sti * rast * rast
                 s1r = zeta1r[j - 1] - str
                 s1i = zeta1i[j - 1] - sti
                 pc5 = 2
@@ -241,21 +284,21 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
               }
               2 => {
                 rs1 = s1r
-                if (d_abs(rs1)) > elim {
+                if d_abs(rs1) > elim {
                   pc5 = 5
                   continue tb4~
                 }
                 if kdflg == 1 {
                   kflag = 2
                 }
-                if (d_abs(rs1)) < alim {
+                if d_abs(rs1) < alim {
                   pc5 = 3
                   continue tb4~
                 }
                 aphi = zabs(phir[j - 1], phii[j - 1])
                 aarg = zabs(argr[j - 1], argi[j - 1])
-                rs1 = ((rs1 + (f_log(aphi))) - (0.25 * (f_log(aarg)))) - zunk2_aic
-                if (d_abs(rs1)) > elim {
+                rs1 = rs1 + f_log(aphi) - 0.25 * f_log(aarg) - zunk2_aic
+                if d_abs(rs1) > elim {
                   pc5 = 5
                   continue tb4~
                 }
@@ -273,33 +316,37 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                 continue tb4~
               }
               3 => {
-                c2r = (argr[j - 1] * zunk2_cr2r) - (argi[j - 1] * zunk2_cr2i)
-                c2i = (argr[j - 1] * zunk2_cr2i) + (argi[j - 1] * zunk2_cr2r)
-                let (mv18, mv19, mv20, mv21) = zairy(c2r, c2i, 0, 2, air, aii, nai, idum)
+                c2r = argr[j - 1] * zunk2_cr2r - argi[j - 1] * zunk2_cr2i
+                c2i = argr[j - 1] * zunk2_cr2i + argi[j - 1] * zunk2_cr2r
+                let (mv18, mv19, mv20, mv21) = zairy(
+                  c2r, c2i, 0, 2, air, aii, nai, idum,
+                )
                 air = mv18
                 aii = mv19
                 nai = mv20
                 idum = mv21
-                let (mv22, mv23, mv24, mv25) = zairy(c2r, c2i, 1, 2, dair, daii, ndai, idum)
+                let (mv22, mv23, mv24, mv25) = zairy(
+                  c2r, c2i, 1, 2, dair, daii, ndai, idum,
+                )
                 dair = mv22
                 daii = mv23
                 ndai = mv24
                 idum = mv25
-                str = (dair * bsumr[j - 1]) - (daii * bsumi[j - 1])
-                sti = (dair * bsumi[j - 1]) + (daii * bsumr[j - 1])
-                ptr = (str * zunk2_cr2r) - (sti * zunk2_cr2i)
-                pti = (str * zunk2_cr2i) + (sti * zunk2_cr2r)
-                str = ptr + ((air * asumr[j - 1]) - (aii * asumi[j - 1]))
-                sti = pti + ((air * asumi[j - 1]) + (aii * asumr[j - 1]))
-                ptr = (str * phir[j - 1]) - (sti * phii[j - 1])
-                pti = (str * phii[j - 1]) + (sti * phir[j - 1])
-                s2r = (ptr * csr) - (pti * csi)
-                s2i = (ptr * csi) + (pti * csr)
-                str = (f_exp(s1r)) * cssr[kflag - 1]
-                s1r = str * (f_cos(s1i))
-                s1i = str * (f_sin(s1i))
-                str = (s2r * s1r) - (s2i * s1i)
-                s2i = (s1r * s2i) + (s2r * s1i)
+                str = dair * bsumr[j - 1] - daii * bsumi[j - 1]
+                sti = dair * bsumi[j - 1] + daii * bsumr[j - 1]
+                ptr = str * zunk2_cr2r - sti * zunk2_cr2i
+                pti = str * zunk2_cr2i + sti * zunk2_cr2r
+                str = ptr + (air * asumr[j - 1] - aii * asumi[j - 1])
+                sti = pti + (air * asumi[j - 1] + aii * asumr[j - 1])
+                ptr = str * phir[j - 1] - sti * phii[j - 1]
+                pti = str * phii[j - 1] + sti * phir[j - 1]
+                s2r = ptr * csr - pti * csi
+                s2i = ptr * csi + pti * csr
+                str = f_exp(s1r) * cssr[kflag - 1]
+                s1r = str * f_cos(s1i)
+                s1i = str * f_sin(s1i)
+                str = s2r * s1r - s2i * s1i
+                s2i = s1r * s2i + s2r * s1i
                 s2r = str
                 if kflag != 1 {
                   pc5 = 4
@@ -351,11 +398,11 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                 if i == 1 {
                   break tb4~
                 }
-                if (yr[(i - 1) - 1] == zunk2_zeror) && (yi[(i - 1) - 1] == zunk2_zeroi) {
+                if yr[i - 1 - 1] == zunk2_zeror && yi[i - 1 - 1] == zunk2_zeroi {
                   break tb4~
                 }
-                yr[(i - 1) - 1] = zunk2_zeror
-                yi[(i - 1) - 1] = zunk2_zeroi
+                yr[i - 1 - 1] = zunk2_zeror
+                yi[i - 1 - 1] = zunk2_zeroi
                 nz = nz + 1
                 break tb4~
               }
@@ -370,9 +417,9 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         continue tb1~
       }
       3 => {
-        razr = 1.0 / (zabs(zrr, zri))
+        razr = 1.0 / zabs(zrr, zri)
         str = zrr * razr
-        sti = (-zri) * razr
+        sti = -zri * razr
         rzr = (str + str) * razr
         rzi = (sti + sti) * razr
         ckr = fn_ * rzr
@@ -382,12 +429,28 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
           pc2 = 8
           continue tb1~
         }
-        fn_ = fnu + ((n - 1).to_double())
+        fn_ = fnu + (n - 1).to_double()
         ipard = 1
         if mr != 0 {
           ipard = 0
         }
-        let (mv27, mv28, mv29, mv30, mv31, mv32, mv33, mv34, mv35, mv36, mv37, mv38) = zunhj(znr, zni, fn_, ipard, tol, phidr, phidi, argdr, argdi, zet1dr, zet1di, zet2dr, zet2di, asumdr, asumdi, bsumdr, bsumdi)
+        let (
+          mv27,
+          mv28,
+          mv29,
+          mv30,
+          mv31,
+          mv32,
+          mv33,
+          mv34,
+          mv35,
+          mv36,
+          mv37,
+          mv38,
+        ) = zunhj(
+          znr, zni, fn_, ipard, tol, phidr, phidi, argdr, argdi, zet1dr, zet1di,
+          zet2dr, zet2di, asumdr, asumdi, bsumdr, bsumdi,
+        )
         phidr = mv27
         phidi = mv28
         argdr = mv29
@@ -406,9 +469,9 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         }
         str = zbr + zet2dr
         sti = zbi + zet2di
-        rast = fn_ / (zabs(str, sti))
-        str = (str * rast) * rast
-        sti = ((-sti) * rast) * rast
+        rast = fn_ / zabs(str, sti)
+        str = str * rast * rast
+        sti = -sti * rast * rast
         s1r = zet1dr - str
         s1i = zet1di - sti
         pc2 = 5
@@ -422,17 +485,17 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
       }
       5 => {
         rs1 = s1r
-        if (d_abs(rs1)) > elim {
+        if d_abs(rs1) > elim {
           pc2 = 6
           continue tb1~
         }
-        if (d_abs(rs1)) < alim {
+        if d_abs(rs1) < alim {
           pc2 = 7
           continue tb1~
         }
         aphi = zabs(phidr, phidi)
-        rs1 = rs1 + (f_log(aphi))
-        if (d_abs(rs1)) < elim {
+        rs1 = rs1 + f_log(aphi)
+        if d_abs(rs1) < elim {
           pc2 = 7
           continue tb1~
         }
@@ -472,8 +535,8 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
           tb41~: while true {
             c2r = s2r
             c2i = s2i
-            s2r = ((ckr * c2r) - (cki * c2i)) + s1r
-            s2i = ((ckr * c2i) + (cki * c2r)) + s1i
+            s2r = ckr * c2r - cki * c2i + s1r
+            s2i = ckr * c2i + cki * c2r + s1i
             s1r = c2r
             s1i = c2i
             ckr = ckr + rzr
@@ -516,16 +579,16 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         }
         nz = 0
         fmr = mr.to_double()
-        sgn = -(d_sign(zunk2_pi_, fmr))
+        sgn = -d_sign(zunk2_pi_, fmr)
         csgni = sgn
         if yy <= 0.0 {
           csgni = -csgni
         }
-        ifn = (inu + n) - 1
+        ifn = inu + n - 1
         ang = fnf * sgn
         cspnr = f_cos(ang)
         cspni = f_sin(ang)
-        if (i_mod(ifn, 2)) == 0 {
+        if i_mod(ifn, 2) == 0 {
           pc2 = 9
           continue tb1~
         }
@@ -537,11 +600,11 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
       9 => {
         csr = sar * csgni
         csi = car_ * csgni
-        in_ = (i_mod(ifn, 4)) + 1
+        in_ = i_mod(ifn, 4) + 1
         c2r = zunk2_cipr[in_ - 1]
         c2i = zunk2_cipi[in_ - 1]
-        str = (csr * c2r) + (csi * c2i)
-        csi = ((-csr) * c2i) + (csi * c2r)
+        str = csr * c2r + csi * c2i
+        csi = -csr * c2i + csi * c2r
         csr = str
         asc = bry[1 - 1]
         iuf = 0
@@ -556,7 +619,7 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
           tb43~: while true {
             match pc44 {
               0 => {
-                fn_ = fnu + ((kk - 1).to_double())
+                fn_ = fnu + (kk - 1).to_double()
                 if n > 2 {
                   pc44 = 2
                   continue tb43~
@@ -582,15 +645,31 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                 continue tb43~
               }
               2 => {
-                if (kk == n) && (ib < n) {
+                if kk == n && ib < n {
                   pc44 = 3
                   continue tb43~
                 }
-                if (kk == ib) || (kk == ic) {
+                if kk == ib || kk == ic {
                   pc44 = 1
                   continue tb43~
                 }
-                let (mv45, mv46, mv47, mv48, mv49, mv50, mv51, mv52, mv53, mv54, mv55, mv56) = zunhj(znr, zni, fn_, 0, tol, phidr, phidi, argdr, argdi, zet1dr, zet1di, zet2dr, zet2di, asumdr, asumdi, bsumdr, bsumdi)
+                let (
+                  mv45,
+                  mv46,
+                  mv47,
+                  mv48,
+                  mv49,
+                  mv50,
+                  mv51,
+                  mv52,
+                  mv53,
+                  mv54,
+                  mv55,
+                  mv56,
+                ) = zunhj(
+                  znr, zni, fn_, 0, tol, phidr, phidi, argdr, argdi, zet1dr, zet1di,
+                  zet2dr, zet2di, asumdr, asumdi, bsumdr, bsumdi,
+                )
                 phidr = mv45
                 phidi = mv46
                 argdr = mv47
@@ -613,9 +692,9 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                 }
                 str = zbr + zet2dr
                 sti = zbi + zet2di
-                rast = fn_ / (zabs(str, sti))
-                str = (str * rast) * rast
-                sti = ((-sti) * rast) * rast
+                rast = fn_ / zabs(str, sti)
+                str = str * rast * rast
+                sti = -sti * rast * rast
                 s1r = str - zet1dr
                 s1i = sti - zet1di
                 pc44 = 5
@@ -629,21 +708,21 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
               }
               5 => {
                 rs1 = s1r
-                if (d_abs(rs1)) > elim {
+                if d_abs(rs1) > elim {
                   pc44 = 10
                   continue tb43~
                 }
                 if kdflg == 1 {
                   iflag = 2
                 }
-                if (d_abs(rs1)) < alim {
+                if d_abs(rs1) < alim {
                   pc44 = 6
                   continue tb43~
                 }
                 aphi = zabs(phidr, phidi)
                 aarg = zabs(argdr, argdi)
-                rs1 = ((rs1 + (f_log(aphi))) - (0.25 * (f_log(aarg)))) - zunk2_aic
-                if (d_abs(rs1)) > elim {
+                rs1 = rs1 + f_log(aphi) - 0.25 * f_log(aarg) - zunk2_aic
+                if d_abs(rs1) > elim {
                   pc44 = 10
                   continue tb43~
                 }
@@ -661,29 +740,33 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                 continue tb43~
               }
               6 => {
-                let (mv57, mv58, mv59, mv60) = zairy(argdr, argdi, 0, 2, air, aii, nai, idum)
+                let (mv57, mv58, mv59, mv60) = zairy(
+                  argdr, argdi, 0, 2, air, aii, nai, idum,
+                )
                 air = mv57
                 aii = mv58
                 nai = mv59
                 idum = mv60
-                let (mv61, mv62, mv63, mv64) = zairy(argdr, argdi, 1, 2, dair, daii, ndai, idum)
+                let (mv61, mv62, mv63, mv64) = zairy(
+                  argdr, argdi, 1, 2, dair, daii, ndai, idum,
+                )
                 dair = mv61
                 daii = mv62
                 ndai = mv63
                 idum = mv64
-                str = (dair * bsumdr) - (daii * bsumdi)
-                sti = (dair * bsumdi) + (daii * bsumdr)
-                str = str + ((air * asumdr) - (aii * asumdi))
-                sti = sti + ((air * asumdi) + (aii * asumdr))
-                ptr = (str * phidr) - (sti * phidi)
-                pti = (str * phidi) + (sti * phidr)
-                s2r = (ptr * csr) - (pti * csi)
-                s2i = (ptr * csi) + (pti * csr)
-                str = (f_exp(s1r)) * cssr[iflag - 1]
-                s1r = str * (f_cos(s1i))
-                s1i = str * (f_sin(s1i))
-                str = (s2r * s1r) - (s2i * s1i)
-                s2i = (s2r * s1i) + (s2i * s1r)
+                str = dair * bsumdr - daii * bsumdi
+                sti = dair * bsumdi + daii * bsumdr
+                str = str + (air * asumdr - aii * asumdi)
+                sti = sti + (air * asumdi + aii * asumdr)
+                ptr = str * phidr - sti * phidi
+                pti = str * phidi + sti * phidr
+                s2r = ptr * csr - pti * csi
+                s2i = ptr * csi + pti * csr
+                str = f_exp(s1r) * cssr[iflag - 1]
+                s1r = str * f_cos(s1i)
+                s1i = str * f_sin(s1i)
+                str = s2r * s1r - s2i * s1i
+                s2i = s2r * s1i + s2i * s1r
                 s2r = str
                 if iflag != 1 {
                   pc44 = 7
@@ -716,7 +799,9 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                   pc44 = 8
                   continue tb43~
                 }
-                let (mv66, mv67, mv68, mv69, mv70, mv71) = zs1s2(zrr, zri, s1r, s1i, s2r, s2i, nw, asc, alim, iuf)
+                let (mv66, mv67, mv68, mv69, mv70, mv71) = zs1s2(
+                  zrr, zri, s1r, s1i, s2r, s2i, nw, asc, alim, iuf,
+                )
                 s1r = mv66
                 s1i = mv67
                 s2r = mv68
@@ -728,15 +813,15 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                 continue tb43~
               }
               8 => {
-                yr[kk - 1] = ((s1r * cspnr) - (s1i * cspni)) + s2r
-                yi[kk - 1] = ((s1r * cspni) + (s1i * cspnr)) + s2i
+                yr[kk - 1] = s1r * cspnr - s1i * cspni + s2r
+                yi[kk - 1] = s1r * cspni + s1i * cspnr + s2i
                 kk = kk - 1
                 cspnr = -cspnr
                 cspni = -cspni
                 str = csi
                 csi = -csr
                 csr = str
-                if (c2r != 0.0) || (c2i != 0.0) {
+                if c2r != 0.0 || c2i != 0.0 {
                   pc44 = 9
                   continue tb43~
                 }
@@ -792,8 +877,8 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
               0 => {
                 c2r = s2r
                 c2i = s2i
-                s2r = s1r + ((fn_ + fnf) * ((rzr * c2r) - (rzi * c2i)))
-                s2i = s1i + ((fn_ + fnf) * ((rzr * c2i) + (rzi * c2r)))
+                s2r = s1r + (fn_ + fnf) * (rzr * c2r - rzi * c2i)
+                s2i = s1i + (fn_ + fnf) * (rzr * c2i + rzi * c2r)
                 s1r = c2r
                 s1i = c2i
                 fn_ = fn_ - 1.0
@@ -807,7 +892,9 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                   pc74 = 1
                   continue tb73~
                 }
-                let (mv75, mv76, mv77, mv78, mv79, mv80) = zs1s2(zrr, zri, c1r, c1i, c2r, c2i, nw, asc, alim, iuf)
+                let (mv75, mv76, mv77, mv78, mv79, mv80) = zs1s2(
+                  zrr, zri, c1r, c1i, c2r, c2i, nw, asc, alim, iuf,
+                )
                 c1r = mv75
                 c1i = mv76
                 c2r = mv77
@@ -819,8 +906,8 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                 continue tb73~
               }
               1 => {
-                yr[kk - 1] = ((c1r * cspnr) - (c1i * cspni)) + c2r
-                yi[kk - 1] = ((c1r * cspni) + (c1i * cspnr)) + c2i
+                yr[kk - 1] = c1r * cspnr - c1i * cspni + c2r
+                yi[kk - 1] = c1r * cspni + c1i * cspnr + c2i
                 kk = kk - 1
                 cspnr = -cspnr
                 cspni = -cspni
@@ -858,9 +945,7 @@ pub fn zunk2(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         nz = -1
         return nz
       }
-      12 => {
-        return nz
-      }
+      12 => return nz
       _ => panic()
     }
   }

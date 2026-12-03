@@ -80,38 +80,43 @@ fn d_degree(form : Value, var_ : Value) -> Value raise {
 }
 
 ///|
-fn sub_rat2(poly : Value, var_ : Value, denom : Value, deg : Value) -> Value raise {
+fn sub_rat2(
+  poly : Value,
+  var_ : Value,
+  denom : Value,
+  deg : Value,
+) -> Value raise {
   let mut poly = poly
   if atom(poly) {
     poly = ptimes(poly, pexpt(denom, deg))
   } else if eq(car(poly), var_) {
     if pointergp(var_, car(denom)).truthy() {
-      sub_proj__replace_coefficients(poly, (degree, cof) => ptimes(
-        cof,
-        pexpt(denom, num_sub(deg, degree)),
-      ))
+      sub_proj__replace_coefficients(poly, (degree, cof) => {
+        ptimes(cof, pexpt(denom, num_sub(deg, degree)))
+      })
       |> ignore
     } else {
       let p = poly
-      poly = sub_proj__sum_over(p, (degree, cof) => ptimes(
-        list([car(p), degree, Fix(1L)]),
-        ptimes(cof, pexpt(denom, num_sub(deg, degree))),
-      ))
+      poly = sub_proj__sum_over(p, (degree, cof) => {
+        ptimes(
+          list([car(p), degree, Fix(1L)]),
+          ptimes(cof, pexpt(denom, num_sub(deg, degree))),
+        )
+      })
     }
   } else if pointergp(car(poly), var_).truthy() {
     if pointergp(car(poly), car(denom)).truthy() {
       print(q_a) |> ignore
-      sub_proj__replace_coefficients(poly, (_degree, cof) => sub_rat2(
-        cof, var_, denom, deg,
-      ))
+      sub_proj__replace_coefficients(poly, (_degree, cof) => {
+        sub_rat2(cof, var_, denom, deg)
+      })
       |> ignore
     } else {
       print(q_b) |> ignore
       let p = poly
-      poly = sub_proj__sum_over(p, (degree, cof) => ptimes(
-        list([car(p), degree, Fix(1L)]),
-        sub_rat2(cof, var_, denom, deg),
-      ))
+      poly = sub_proj__sum_over(p, (degree, cof) => {
+        ptimes(list([car(p), degree, Fix(1L)]), sub_rat2(cof, var_, denom, deg))
+      })
     }
   } else {
     poly = ptimes(poly, pexpt(denom, deg))
@@ -124,7 +129,7 @@ fn d_sub1(
   poly : Value,
   var_ : Value,
   denom : Value,
-  deg? : Value = Nil,
+  deg~ : Value = Nil,
 ) -> Value raise {
   ignore(deg)
   let poly = st_rat(poly)
@@ -193,9 +198,9 @@ fn rsublis(
   a_list : Value,
   denom : Value,
   poly : Value,
-  degree? : Value = Nil,
-  vars_to_sub? : Value = Nil,
-  reduce_? : Value = Nil,
+  degree~ : Value = Nil,
+  vars_to_sub~ : Value = Nil,
+  reduce_~ : Value = Nil,
 ) -> Value raise {
   let tem = if vars_to_sub.truthy() {
     vars_to_sub
@@ -241,10 +246,12 @@ fn d_psublis(a_list : Value, denom : Value, poly : Value) -> Value raise {
 fn sub_proj__append_all(lists : Value) -> Value raise {
   match lists {
     Nil => Nil
-    Cons({ car: x, cdr: Nil }) => x
-    Cons({ car: x, cdr: more }) => {
+    Cons({ car: x, cdr: Nil, }) => x
+    Cons({ car: x, cdr: more, }) => {
       if !(x is Nil || x is Cons(_)) {
-        raise LispError::SimpleError("The value \{princ_to_string(x)} is not of type LIST")
+        raise LispError::SimpleError(
+          "The value \{princ_to_string(x)} is not of type LIST",
+        )
       }
       append(x, sub_proj__append_all(more))
     }
@@ -440,8 +447,8 @@ fn vdivide(b : Value, divisor : Value) -> Value raise {
   } else {
     let mon = list([p__var(r), Fix(1L), Fix(1L)])
     while !(atom(r) ||
-      !eql(p__var(r), p__var(divisor)) ||
-      num_lt(p__le(r), p__le(divisor))) {
+          !eql(p__var(r), p__var(divisor)) ||
+          num_lt(p__le(r), p__le(divisor))) {
       let leading_gcd = pgcd(p__lc(r), p__lc(divisor))
       let rfactor = pquotient(p__lc(divisor), leading_gcd)
       // make r so that you can form r-divisor*q ==> lower degree
@@ -547,7 +554,7 @@ fn gen_rat_sublis(
   old : Value,
   new_ : Value,
   f : Value,
-  switch? : Value = t,
+  switch~ : Value = t,
 ) -> Value raise {
   ignore(switch)
   simple_rat_sublis(subs_for_simple_rat_sublis(old, new_), f)
@@ -630,7 +637,11 @@ fn subs_for_psublis(old : Value, new_ : Value) -> (Value, Value) raise {
 }
 
 ///|
-fn simple_rat_sublis(subs : Value, f : Value, switch? : Value = t) -> Value raise {
+fn simple_rat_sublis(
+  subs : Value,
+  f : Value,
+  switch~ : Value = t,
+) -> Value raise {
   if atom(f) {
     cons(f, Fix(1L))
   } else if numberp(car(f)) && numberp(cdr(f)) {
@@ -692,7 +703,10 @@ fn subs_for_simple_rat_sublis(varl : Value, subs : Value) -> Value raise {
 ///|
 /// Returns a list of all coefficients of all monomials in VARIABLES
 /// occurring in POLY.
-fn collect_monomial_coefficients(poly : Value, variables : Value) -> Value raise {
+fn collect_monomial_coefficients(
+  poly : Value,
+  variables : Value,
+) -> Value raise {
   if variables is Nil {
     list1(poly)
   } else if d_zerop(poly).truthy() {
@@ -732,7 +746,7 @@ fn collect_monomial_coefficients(poly : Value, variables : Value) -> Value raise
 fn collect_monomial_coefficients_and_monomials(
   poly : Value,
   variables : Value,
-  monomial? : Value = Fix(1L),
+  monomial~ : Value = Fix(1L),
 ) -> Value raise {
   if variables is Nil {
     list1(list([monomial, poly]))
@@ -769,7 +783,10 @@ fn collect_monomial_coefficients_and_monomials(
 }
 
 ///|
-fn collect_and_verify_coefficients(poly : Value, variables : Value) -> Value raise {
+fn collect_and_verify_coefficients(
+  poly : Value,
+  variables : Value,
+) -> Value raise {
   let answ = collect_monomial_coefficients_and_monomials(poly, variables)
   let mut answer : Value = Fix(0L)
   for v in answ.iter() {
@@ -778,10 +795,7 @@ fn collect_and_verify_coefficients(poly : Value, variables : Value) -> Value rai
   // (iassert (equal answer poly))
   if !equal(answer, poly) {
     fsignal(
-      list([
-        Str("The expression ~A was not true"),
-        Str("(EQUAL ANSWER POLY)"),
-      ]),
+      list([Str("The expression ~A was not true"), Str("(EQUAL ANSWER POLY)")]),
     )
     |> ignore
   }
@@ -796,8 +810,7 @@ fn va(h : Value) -> Value raise {
 ///|
 fn init_share_sub_proj() -> Unit raise {
   // sub-proj.lisp redefines PRESULTANT (algsys.lisp) at load time.
-  defun(
-    q_presultant,
-    args => sub_proj__presultant(arg(args, 0), arg(args, 1), arg(args, 2)),
-  )
+  defun(q_presultant, args => {
+    sub_proj__presultant(arg(args, 0), arg(args, 1), arg(args, 2))
+  })
 }

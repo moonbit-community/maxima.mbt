@@ -102,7 +102,10 @@ fn sumcombine1(pattern : Value, llist : Value) -> Value raise {
       un_matched_sums = cons(try_this_one, un_matched_sums)
     }
   }
-  cons(cons(simplifya(cons(list1(q_p_sum), sum), Nil), non_sums), un_matched_sums)
+  cons(
+    cons(simplifya(cons(list1(q_p_sum), sum), Nil), non_sums),
+    un_matched_sums,
+  )
 }
 
 ///|
@@ -141,7 +144,7 @@ fn sumcombine2(sum1 : Value, sum2 : Value) -> Value raise {
 }
 
 ///|
-fn get_free_index(llist : Value, i? : Value = Nil) -> Value raise {
+fn get_free_index(llist : Value, i~ : Value = Nil) -> Value raise {
   let pref = symval(q_d_niceindicespref)
   for try_ in cdr(pref).iter() {
     if free(llist, try_).truthy() || eq(i, try_) {

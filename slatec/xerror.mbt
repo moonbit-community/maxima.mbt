@@ -8,7 +8,7 @@
 
 ///|
 /// Fortran CHARACTER*n assignment: pad with blanks or truncate to `n`.
-fn fstr(s : String, n : Int) -> String {
+fn fstr(s : String, n : Int32) -> String {
   let len = s.length()
   if len == n {
     s
@@ -21,7 +21,7 @@ fn fstr(s : String, n : Int) -> String {
 
 ///|
 /// Fortran substring s(a:b), 1-based and inclusive.
-fn fsub(s : String, a : Int, b : Int) -> String {
+fn fsub(s : String, a : Int32, b : Int32) -> String {
   let sb = StringBuilder()
   for k in (a - 1)..<b {
     sb.write_char(s.get_char(k).unwrap())
@@ -36,14 +36,14 @@ priv struct CharBuf {
 }
 
 ///|
-fn CharBuf::new(n : Int) -> CharBuf {
-  { chars: FixedArray::make(n, ' ') }
+fn CharBuf::new(n : Int32) -> CharBuf {
+  { chars: FixedArray::make(n, ' '), }
 }
 
 ///|
 /// f2cl-lib FSET-STRING of buf(a:b) = src: replaces min(b-a+1, len(src))
 /// characters starting at position a.
-fn CharBuf::set(self : CharBuf, a : Int, b : Int, src : String) -> Unit {
+fn CharBuf::set(self : CharBuf, a : Int32, b : Int32, src : String) -> Unit {
   let n = i_min(b - a + 1, src.length())
   for k in 0..<n {
     self.chars[a - 1 + k] = src.get_char(k).unwrap()
@@ -51,7 +51,7 @@ fn CharBuf::set(self : CharBuf, a : Int, b : Int, src : String) -> Unit {
 }
 
 ///|
-fn CharBuf::sub(self : CharBuf, a : Int, b : Int) -> String {
+fn CharBuf::sub(self : CharBuf, a : Int32, b : Int32) -> String {
   let sb = StringBuilder()
   for k in (a - 1)..<b {
     sb.write_char(self.chars[k])
@@ -61,7 +61,7 @@ fn CharBuf::sub(self : CharBuf, a : Int, b : Int) -> String {
 
 ///|
 /// f2cl-lib INDEX: (or (search s2 s1) 0) -- a 0-based position, or 0.
-fn f2cl_index(s1 : String, s2 : String) -> Int {
+fn f2cl_index(s1 : String, s2 : String) -> Int32 {
   match s1.find(s2) {
     Some(p) => p
     None => 0
@@ -71,18 +71,23 @@ fn f2cl_index(s1 : String, s2 : String) -> Int {
 ///|
 /// Output of FFORMAT to a Fortran unit; units 5/6 are standard I/O in f2cl,
 /// everything is printed to standard output here.
-fn fortran_write_line(_unit : Int, line : String) -> Unit {
+fn fortran_write_line(_unit : Int32, line : String) -> Unit {
   println(line)
 }
 
 ///|
 /// XERPRN: print an error message, splitting it at "$$" markers and wrapping
 /// at NWRAP columns, each line preceded by PREFIX.
-pub fn xerprn(prefix : String, npref : Int, messg : String, nwrap : Int) -> Unit {
-  let iu : FixedArray[Int] = FixedArray::make(5, 0)
+pub fn xerprn(
+  prefix : String,
+  npref : Int32,
+  messg : String,
+  nwrap : Int32,
+) -> Unit {
+  let iu : FixedArray[Int32] = FixedArray::make(5, 0)
   let nunit = xgetua(iu, 0)
   let n0 = i1mach(4)
-  for i in 1..=nunit {
+  for i in 1..<=nunit {
     if iu[i - 1] == 0 {
       iu[i - 1] = n0
     }
@@ -96,7 +101,7 @@ pub fn xerprn(prefix : String, npref : Int, messg : String, nwrap : Int) -> Unit
   let lwrap = i_max(16, i_min(132, nwrap))
   let mut lenmsg = messg.length()
   let n = lenmsg
-  for _i in 1..=n {
+  for _i in 1..<=n {
     if fsub(messg, lenmsg, lenmsg) != " " {
       break
     }
@@ -104,7 +109,7 @@ pub fn xerprn(prefix : String, npref : Int, messg : String, nwrap : Int) -> Unit
   }
   if lenmsg == 0 {
     cbuff.set(lpref + 1, lpref + 1, " ")
-    for i in 1..=nunit {
+    for i in 1..<=nunit {
       fortran_write_line(iu[i - 1], cbuff.sub(1, lpref + 1))
     }
     return
@@ -127,7 +132,11 @@ pub fn xerprn(prefix : String, npref : Int, messg : String, nwrap : Int) -> Unit
           i = i - 1
         }
       }
-      cbuff.set(lpref + 1, lpref + lpiece, fsub(messg, nextc, nextc + lpiece - 1))
+      cbuff.set(
+        lpref + 1,
+        lpref + lpiece,
+        fsub(messg, nextc, nextc + lpiece - 1),
+      )
       nextc = nextc + lpiece + idelta
     } else if lpiece == 1 {
       nextc = nextc + 2
@@ -144,14 +153,22 @@ pub fn xerprn(prefix : String, npref : Int, messg : String, nwrap : Int) -> Unit
         }
         i = i - 1
       }
-      cbuff.set(lpref + 1, lpref + lpiece, fsub(messg, nextc, nextc + lpiece - 1))
+      cbuff.set(
+        lpref + 1,
+        lpref + lpiece,
+        fsub(messg, nextc, nextc + lpiece - 1),
+      )
       nextc = nextc + lpiece + idelta
     } else {
       lpiece = lpiece - 1
-      cbuff.set(lpref + 1, lpref + lpiece, fsub(messg, nextc, nextc + lpiece - 1))
+      cbuff.set(
+        lpref + 1,
+        lpref + lpiece,
+        fsub(messg, nextc, nextc + lpiece - 1),
+      )
       nextc = nextc + lpiece + 2
     }
-    for i in 1..=nunit {
+    for i in 1..<=nunit {
       fortran_write_line(iu[i - 1], cbuff.sub(1, lpref + lpiece))
     }
     if nextc > lenmsg {
@@ -161,22 +178,22 @@ pub fn xerprn(prefix : String, npref : Int, messg : String, nwrap : Int) -> Unit
 }
 
 ///|
-let xersve_lentab : Int = 10
+let xersve_lentab : Int32 = 10
 
 ///|
-let xersve_nmsg : Ref[Int] = { val: 0 }
+let xersve_nmsg : Ref[Int32] = { val: 0, }
 
 ///|
-let xersve_kountx : Ref[Int] = { val: 0 }
+let xersve_kountx : Ref[Int32] = { val: 0, }
 
 ///|
-let xersve_kount : FixedArray[Int] = FixedArray::make(10, 0)
+let xersve_kount : FixedArray[Int32] = FixedArray::make(10, 0)
 
 ///|
-let xersve_levtab : FixedArray[Int] = FixedArray::make(10, 0)
+let xersve_levtab : FixedArray[Int32] = FixedArray::make(10, 0)
 
 ///|
-let xersve_nertab : FixedArray[Int] = FixedArray::make(10, 0)
+let xersve_nertab : FixedArray[Int32] = FixedArray::make(10, 0)
 
 ///|
 let xersve_mestab : FixedArray[String] = FixedArray::make(10, fstr("", 20))
@@ -189,7 +206,7 @@ let xersve_libtab : FixedArray[String] = FixedArray::make(10, fstr("", 8))
 
 ///|
 /// Right-justify `n` in a field of `w` columns (CL ~wD).
-fn fmt_int(n : Int, w : Int) -> String {
+fn fmt_int(n : Int32, w : Int32) -> String {
   let s = n.to_string()
   if s.length() >= w {
     s
@@ -206,18 +223,18 @@ pub fn xersve(
   librar : String,
   subrou : String,
   messg : String,
-  kflag : Int,
-  nerr : Int,
-  level : Int,
-  icount : Int,
-) -> Int {
+  kflag : Int32,
+  nerr : Int32,
+  level : Int32,
+  icount : Int32,
+) -> Int32 {
   if kflag <= 0 {
     if xersve_nmsg.val == 0 {
       return icount
     }
-    let lun : FixedArray[Int] = FixedArray::make(5, 0)
+    let lun : FixedArray[Int32] = FixedArray::make(5, 0)
     let nunit = xgetua(lun, 0)
-    for kunit in 1..=nunit {
+    for kunit in 1..<=nunit {
       let mut iunit = lun[kunit - 1]
       if iunit == 0 {
         iunit = i1mach(4)
@@ -226,7 +243,7 @@ pub fn xersve(
       fortran_write_line(
         iunit, " LIBRARY    SUBROUTINE MESSAGE START             NERR     LEVEL     COUNT",
       )
-      for i in 1..=xersve_nmsg.val {
+      for i in 1..<=xersve_nmsg.val {
         fortran_write_line(
           iunit,
           " " +
@@ -259,7 +276,7 @@ pub fn xersve(
   let sub = fstr(subrou, 8)
   let mes = fstr(messg, 20)
   let nmsg = xersve_nmsg.val
-  for i in 1..=nmsg {
+  for i in 1..<=nmsg {
     if lib == xersve_libtab[i - 1] &&
       sub == xersve_subtab[i - 1] &&
       mes == xersve_mestab[i - 1] &&
@@ -297,18 +314,14 @@ pub fn xermsg(
   librar : String,
   subrou : String,
   messg : String,
-  nerr : Int,
-  level : Int,
+  nerr : Int32,
+  level : Int32,
 ) -> Unit {
   let mut kdummy = 0
   let mut kount = 0
   let mut lkntrl = j4save(2, 0, false)
   let maxmes = j4save(4, 0, false)
-  if nerr < -9999999 ||
-    nerr > 99999999 ||
-    nerr == 0 ||
-    level < -1 ||
-    level > 2 {
+  if nerr < -9999999 || nerr > 99999999 || nerr == 0 || level < -1 || level > 2 {
     xerprn(
       " ***",
       -1,

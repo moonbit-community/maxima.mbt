@@ -2,9 +2,8 @@
 // share/lapack/{blas,lapack}/dlaed6.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let dlaed6_maxit : Int = 20
+let dlaed6_maxit : Int32 = 20
 
 ///|
 let dlaed6_zero : Double = 0.0
@@ -25,26 +24,35 @@ let dlaed6_four : Double = 4.0
 let dlaed6_eight : Double = 8.0
 
 ///|
-let dlaed6_first_ : Ref[Bool] = { val: true }
+let dlaed6_first_ : Ref[Bool] = { val: true, }
 
 ///|
-let dlaed6_eps : Ref[Double] = { val: 0.0 }
+let dlaed6_eps : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlaed6_sminv2 : Ref[Double] = { val: 0.0 }
+let dlaed6_sminv2 : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlaed6_small2 : Ref[Double] = { val: 0.0 }
+let dlaed6_small2 : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlaed6_sminv1 : Ref[Double] = { val: 0.0 }
+let dlaed6_sminv1 : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlaed6_small1 : Ref[Double] = { val: 0.0 }
+let dlaed6_small1 : Ref[Double] = { val: 0.0, }
 
 ///|
 /// Translated from BLAS/LAPACK routine DLAED6 (share/lapack/{blas,lapack}/dlaed6.lisp).
-pub fn dlaed6(kniter : Int, orgati : Bool, rho : Double, d : FixedArray[Double], z : FixedArray[Double], finit : Double, tau : Double, info : Int) -> (Double, Int) {
+pub fn dlaed6(
+  kniter : Int32,
+  orgati : Bool,
+  rho : Double,
+  d : FixedArray[Double],
+  z : FixedArray[Double],
+  finit : Double,
+  tau : Double,
+  info : Int32,
+) -> (Double, Int32) {
   let mut tau = tau
   let mut info = info
   let mut a : Double = 0.0
@@ -64,9 +72,9 @@ pub fn dlaed6(kniter : Int, orgati : Bool, rho : Double, d : FixedArray[Double],
   let mut temp2 : Double = 0.0
   let mut temp3 : Double = 0.0
   let mut temp4 : Double = 0.0
-  let mut i : Int = 0
-  let mut iter : Int = 0
-  let mut niter : Int = 0
+  let mut i : Int32 = 0
+  let mut iter : Int32 = 0
+  let mut niter : Int32 = 0
   let mut scale : Bool = false
   let dscale : FixedArray[Double] = FixedArray::make(3, 0.0)
   let zscale : FixedArray[Double] = FixedArray::make(3, 0.0)
@@ -80,14 +88,18 @@ pub fn dlaed6(kniter : Int, orgati : Bool, rho : Double, d : FixedArray[Double],
         if kniter == 2 {
           if orgati {
             temp = (d[3 - 1] - d[2 - 1]) / dlaed6_two
-            c = rho + (z[1 - 1] / ((d[1 - 1] - d[2 - 1]) - temp))
-            a = ((c * (d[2 - 1] + d[3 - 1])) + z[2 - 1]) + z[3 - 1]
-            b = (((c * d[2 - 1]) * d[3 - 1]) + (z[2 - 1] * d[3 - 1])) + (z[3 - 1] * d[2 - 1])
+            c = rho + z[1 - 1] / (d[1 - 1] - d[2 - 1] - temp)
+            a = c * (d[2 - 1] + d[3 - 1]) + z[2 - 1] + z[3 - 1]
+            b = c * d[2 - 1] * d[3 - 1] +
+              z[2 - 1] * d[3 - 1] +
+              z[3 - 1] * d[2 - 1]
           } else {
             temp = (d[1 - 1] - d[2 - 1]) / dlaed6_two
-            c = rho + (z[3 - 1] / ((d[3 - 1] - d[2 - 1]) - temp))
-            a = ((c * (d[1 - 1] + d[2 - 1])) + z[1 - 1]) + z[2 - 1]
-            b = (((c * d[1 - 1]) * d[2 - 1]) + (z[1 - 1] * d[2 - 1])) + (z[2 - 1] * d[1 - 1])
+            c = rho + z[3 - 1] / (d[3 - 1] - d[2 - 1] - temp)
+            a = c * (d[1 - 1] + d[2 - 1]) + z[1 - 1] + z[2 - 1]
+            b = c * d[1 - 1] * d[2 - 1] +
+              z[1 - 1] * d[2 - 1] +
+              z[2 - 1] * d[1 - 1]
           }
           temp = d_max(d_max(d_abs(a), d_abs(b)), d_abs(c))
           a = a / temp
@@ -96,28 +108,37 @@ pub fn dlaed6(kniter : Int, orgati : Bool, rho : Double, d : FixedArray[Double],
           if c == dlaed6_zero {
             tau = b / a
           } else if a <= dlaed6_zero {
-            tau = (a - (f_sqrt(d_abs(((a * a) + (((-dlaed6_four) * b) * c)))))) / (dlaed6_two * c)
+            tau = (a - f_sqrt(d_abs(a * a + -dlaed6_four * b * c))) /
+              (dlaed6_two * c)
           } else {
-            tau = (dlaed6_two * b) / (a + (f_sqrt(d_abs(((a * a) + (((-dlaed6_four) * b) * c))))))
+            tau = dlaed6_two *
+              b /
+              (a + f_sqrt(d_abs(a * a + -dlaed6_four * b * c)))
           }
-          temp = ((rho + (z[1 - 1] / (d[1 - 1] - tau))) + (z[2 - 1] / (d[2 - 1] - tau))) + (z[3 - 1] / (d[3 - 1] - tau))
-          if (d_abs(finit)) <= (d_abs(temp)) {
+          temp = rho +
+            z[1 - 1] / (d[1 - 1] - tau) +
+            z[2 - 1] / (d[2 - 1] - tau) +
+            z[3 - 1] / (d[3 - 1] - tau)
+          if d_abs(finit) <= d_abs(temp) {
             tau = dlaed6_zero
           }
         }
         if dlaed6_first_.val {
           dlaed6_eps.val = dlamch("Epsilon")
           base = dlamch("Base")
-          dlaed6_small1.val = f_pow(base, (f_int((((f_log(dlamch("SafMin"))) / (f_log(base))) / dlaed6_three))).to_double())
+          dlaed6_small1.val = f_pow(
+            base,
+            f_int(f_log(dlamch("SafMin")) / f_log(base) / dlaed6_three).to_double(),
+          )
           dlaed6_sminv1.val = dlaed6_one / dlaed6_small1.val
           dlaed6_small2.val = dlaed6_small1.val * dlaed6_small1.val
           dlaed6_sminv2.val = dlaed6_sminv1.val * dlaed6_sminv1.val
           dlaed6_first_.val = false
         }
         if orgati {
-          temp = d_min(d_abs((d[2 - 1] - tau)), d_abs((d[3 - 1] - tau)))
+          temp = d_min(d_abs(d[2 - 1] - tau), d_abs(d[3 - 1] - tau))
         } else {
-          temp = d_min(d_abs((d[1 - 1] - tau)), d_abs((d[2 - 1] - tau)))
+          temp = d_min(d_abs(d[1 - 1] - tau), d_abs(d[2 - 1] - tau))
         }
         scale = false
         if temp <= dlaed6_small1.val {
@@ -158,14 +179,14 @@ pub fn dlaed6(kniter : Int, orgati : Bool, rho : Double, d : FixedArray[Double],
           temp1 = zscale[i - 1] * temp
           temp2 = temp1 * temp
           temp3 = temp2 * temp
-          fc = fc + (temp1 / dscale[i - 1])
+          fc = fc + temp1 / dscale[i - 1]
           df = df + temp2
           ddf = ddf + temp3
           i = i + 1
           cnt5 = cnt5 - 1
         }
-        f = finit + (tau * fc)
-        if (d_abs(f)) <= dlaed6_zero {
+        f = finit + tau * fc
+        if d_abs(f) <= dlaed6_zero {
           pc2 = 1
           continue tb1~
         }
@@ -180,9 +201,9 @@ pub fn dlaed6(kniter : Int, orgati : Bool, rho : Double, d : FixedArray[Double],
             temp1 = dscale[1 - 1] - tau
             temp2 = dscale[2 - 1] - tau
           }
-          a = ((temp1 + temp2) * f) + (((-temp1) * temp2) * df)
-          b = (temp1 * temp2) * f
-          c = (f - ((temp1 + temp2) * df)) + ((temp1 * temp2) * ddf)
+          a = (temp1 + temp2) * f + -temp1 * temp2 * df
+          b = temp1 * temp2 * f
+          c = f - (temp1 + temp2) * df + temp1 * temp2 * ddf
           temp = d_max(d_max(d_abs(a), d_abs(b)), d_abs(c))
           a = a / temp
           b = b / temp
@@ -190,26 +211,29 @@ pub fn dlaed6(kniter : Int, orgati : Bool, rho : Double, d : FixedArray[Double],
           if c == dlaed6_zero {
             eta = b / a
           } else if a <= dlaed6_zero {
-            eta = (a - (f_sqrt(d_abs(((a * a) + (((-dlaed6_four) * b) * c)))))) / (dlaed6_two * c)
+            eta = (a - f_sqrt(d_abs(a * a + -dlaed6_four * b * c))) /
+              (dlaed6_two * c)
           } else {
-            eta = (dlaed6_two * b) / (a + (f_sqrt(d_abs(((a * a) + (((-dlaed6_four) * b) * c))))))
+            eta = dlaed6_two *
+              b /
+              (a + f_sqrt(d_abs(a * a + -dlaed6_four * b * c)))
           }
-          if (f * eta) >= dlaed6_zero {
-            eta = (-f) / df
+          if f * eta >= dlaed6_zero {
+            eta = -f / df
           }
           temp = eta + tau
           if orgati {
-            if (eta > dlaed6_zero) && (temp >= dscale[3 - 1]) {
+            if eta > dlaed6_zero && temp >= dscale[3 - 1] {
               eta = (dscale[3 - 1] - tau) / dlaed6_two
             }
-            if (eta < dlaed6_zero) && (temp <= dscale[2 - 1]) {
+            if eta < dlaed6_zero && temp <= dscale[2 - 1] {
               eta = (dscale[2 - 1] - tau) / dlaed6_two
             }
           } else {
-            if (eta > dlaed6_zero) && (temp >= dscale[2 - 1]) {
+            if eta > dlaed6_zero && temp >= dscale[2 - 1] {
               eta = (dscale[2 - 1] - tau) / dlaed6_two
             }
-            if (eta < dlaed6_zero) && (temp <= dscale[1 - 1]) {
+            if eta < dlaed6_zero && temp <= dscale[1 - 1] {
               eta = (dscale[1 - 1] - tau) / dlaed6_two
             }
           }
@@ -227,15 +251,16 @@ pub fn dlaed6(kniter : Int, orgati : Bool, rho : Double, d : FixedArray[Double],
             temp3 = temp2 * temp
             temp4 = temp1 / dscale[i - 1]
             fc = fc + temp4
-            erretm = erretm + (d_abs(temp4))
+            erretm = erretm + d_abs(temp4)
             df = df + temp2
             ddf = ddf + temp3
             i = i + 1
             cnt7 = cnt7 - 1
           }
-          f = finit + (tau * fc)
-          erretm = (dlaed6_eight * ((d_abs(finit)) + ((d_abs(tau)) * erretm))) + ((d_abs(tau)) * df)
-          if (d_abs(f)) <= (dlaed6_eps.val * erretm) {
+          f = finit + tau * fc
+          erretm = dlaed6_eight * (d_abs(finit) + d_abs(tau) * erretm) +
+            d_abs(tau) * df
+          if d_abs(f) <= dlaed6_eps.val * erretm {
             pc2 = 1
             continue tb1~
           }
@@ -252,9 +277,7 @@ pub fn dlaed6(kniter : Int, orgati : Bool, rho : Double, d : FixedArray[Double],
         }
         return (tau, info)
       }
-      2 => {
-        return (tau, info)
-      }
+      2 => return (tau, info)
       _ => panic()
     }
   }

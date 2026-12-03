@@ -2,25 +2,41 @@
 // src/numerical/slatec/dqawf.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAWF (numerical/slatec/dqawf.lisp).
-pub fn dqawf(f : (Double) -> Double raise, a : Double, omega : Double, integr : Int, epsabs : Double, result : Double, abserr : Double, neval : Int, ier : Int, limlst : Int, lst : Int, leniw : Int, maxp1 : Int, lenw : Int, iwork : FixedArray[Int], work : FixedArray[Double]) -> (Int, Double, Double, Int, Int, Int) raise {
+pub fn dqawf(
+  f : (Double) -> Double raise,
+  a : Double,
+  omega : Double,
+  integr : Int32,
+  epsabs : Double,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  limlst : Int32,
+  lst : Int32,
+  leniw : Int32,
+  maxp1 : Int32,
+  lenw : Int32,
+  iwork : FixedArray[Int32],
+  work : FixedArray[Double],
+) -> (Int32, Double, Double, Int32, Int32, Int32) raise {
   let mut integr = integr
   let mut result = result
   let mut abserr = abserr
   let mut neval = neval
   let mut ier = ier
   let mut lst = lst
-  let mut limit : Int = 0
-  let mut ll2 : Int = 0
-  let mut lvl : Int = 0
-  let mut l1 : Int = 0
-  let mut l2 : Int = 0
-  let mut l3 : Int = 0
-  let mut l4 : Int = 0
-  let mut l5 : Int = 0
-  let mut l6 : Int = 0
+  let mut limit : Int32 = 0
+  let mut ll2 : Int32 = 0
+  let mut lvl : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut l3 : Int32 = 0
+  let mut l4 : Int32 = 0
+  let mut l5 : Int32 = 0
+  let mut l6 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -29,7 +45,10 @@ pub fn dqawf(f : (Double) -> Double raise, a : Double, omega : Double, integr : 
         neval = 0
         result = 0.0
         abserr = 0.0
-        if (limlst < 3) || (leniw < (limlst + 2)) || (maxp1 < 1) || (lenw < ((leniw * 2) + (maxp1 * 25))) {
+        if limlst < 3 ||
+          leniw < limlst + 2 ||
+          maxp1 < 1 ||
+          lenw < leniw * 2 + maxp1 * 25 {
           pc2 = 1
           continue tb1~
         }
@@ -41,7 +60,41 @@ pub fn dqawf(f : (Double) -> Double raise, a : Double, omega : Double, integr : 
         l5 = limit + l4
         l6 = limit + l5
         ll2 = limit + l1
-        let (mv3, mv4, mv5, mv6, mv7, mv8) = dqawfe(f, a, omega, integr, epsabs, limlst, limit, maxp1, result, abserr, neval, ier, work, 1 - 1, work, l1 - 1, iwork, 1 - 1, lst, work, l2 - 1, work, l3 - 1, work, l4 - 1, work, l5 - 1, iwork, l1 - 1, iwork, ll2 - 1, work, l6 - 1)
+        let (mv3, mv4, mv5, mv6, mv7, mv8) = dqawfe(
+          f,
+          a,
+          omega,
+          integr,
+          epsabs,
+          limlst,
+          limit,
+          maxp1,
+          result,
+          abserr,
+          neval,
+          ier,
+          work,
+          1 - 1,
+          work,
+          l1 - 1,
+          iwork,
+          1 - 1,
+          lst,
+          work,
+          l2 - 1,
+          work,
+          l3 - 1,
+          work,
+          l4 - 1,
+          work,
+          l5 - 1,
+          iwork,
+          l1 - 1,
+          iwork,
+          ll2 - 1,
+          work,
+          l6 - 1,
+        )
         integr = mv3
         result = mv4
         abserr = mv5
@@ -61,9 +114,7 @@ pub fn dqawf(f : (Double) -> Double raise, a : Double, omega : Double, integr : 
         }
         return (integr, result, abserr, neval, ier, lst)
       }
-      2 => {
-        return (integr, result, abserr, neval, ier, lst)
-      }
+      2 => return (integr, result, abserr, neval, ier, lst)
       _ => panic()
     }
   }

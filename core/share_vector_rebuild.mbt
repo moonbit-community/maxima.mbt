@@ -16,11 +16,7 @@
 ///|
 fn simp_mtimesq(a : Value, tmp : Value, z : Value) -> Value raise {
   ignore(tmp)
-  list3(
-    list2(q_mtimesq, q_simp),
-    simplifya(cadr(a), z),
-    simplifya(caddr(a), z),
-  )
+  list3(list2(q_mtimesq, q_simp), simplifya(cadr(a), z), simplifya(caddr(a), z))
 }
 
 ///|
@@ -65,9 +61,9 @@ fn tex_mtimesq(x : Value, l : Value, r : Value) -> Value raise {
 ///|
 /// mtimesq needs an extra evaluation here
 fn d_vector_simp(expre_dol_dolion : Value) -> Value raise {
-  with_specials([(q_d_listarith, t), (q_d_doallmxops, t)], () => d_expand(
-    meval(list3(list1(q_d_ev), expre_dol_dolion, q_d_infeval)),
-  ))
+  with_specials([(q_d_listarith, t), (q_d_doallmxops, t)], () => {
+    d_expand(meval(list3(list1(q_d_ev), expre_dol_dolion, q_d_infeval)))
+  })
 }
 
 ///|
@@ -78,8 +74,10 @@ fn d_vector_rebuild(expr : Value, params? : Value) -> Value raise {
   }
   if d_listp(params) is Nil ||
     some(
-      p => d_constantp(p).truthy() ||
-        !(d_symbolp(p).truthy() || d_subvarp(p).truthy()),
+      p => {
+        d_constantp(p).truthy() ||
+        !(d_symbolp(p).truthy() || d_subvarp(p).truthy())
+      },
       cdr(params),
     ) {
     merror(
@@ -173,7 +171,9 @@ fn coef_list(expr : Value, params : Value) -> Value raise {
 
 ///|
 fn d_extract_equations(equation : Value) -> Value raise {
-  let err_msg : Value = Str("Argument to `extract_equations' is not a vector equation.")
+  let err_msg : Value = Str(
+    "Argument to `extract_equations' is not a vector equation.",
+  )
   if !atom(equation) && !eq(mop(equation), q_mequal) {
     merror(err_msg, Nil) |> ignore
   }
@@ -220,11 +220,7 @@ fn d_vector_factor(expr : Value) -> Value raise {
     cons(list2(q_mequal, q_simp), mapcar(e => d_vector_factor(e), cdr(expr)))
   } else if eq(op, q_mdefine) {
     meval(
-      list3(
-        list2(q_mdefine, q_simp),
-        cadr(expr),
-        d_vector_factor(caddr(expr)),
-      ),
+      list3(list2(q_mdefine, q_simp), cadr(expr), d_vector_factor(caddr(expr))),
     )
   } else if eq(op, q_mplus) || eq(op, q_mnctimes) || eq(op, q_crossq) {
     cons(list2(op, q_simp), mapcar(e => d_vector_factor(e), cdr(expr)))
@@ -264,10 +260,12 @@ fn vector_extract_gcd(expr : Value) -> Value raise {
       let mut minus_flag = false
       if symval(q_d_vector_factor_minus).truthy() &&
         every(
-          a => eq(
-            t,
-            meval(list2(list1(q_d_is), list3(list1(q_mlessp), a, Fix(0L)))),
-          ),
+          a => {
+            eq(
+              t,
+              meval(list2(list1(q_d_is), list3(list1(q_mlessp), a, Fix(0L)))),
+            )
+          },
           args,
         ) {
         minus_flag = true
@@ -316,9 +314,7 @@ fn simp_vector_length(a : Value, tmp : Value, z : Value) -> Value raise {
       mapcar(x => cadr(x), cdr(a))
     }
     let args = mapcar(x => meval(list3(list1(q_mexpt), x, Fix(2L))), args)
-    meval(
-      list2(list2(q_d_sqrt, q_simp), cons(list2(q_mplus, q_simp), args)),
-    )
+    meval(list2(list2(q_d_sqrt, q_simp), cons(list2(q_mplus, q_simp), args)))
   } else {
     list2(list1(q_d_op_bar), a)
   }
@@ -327,7 +323,12 @@ fn simp_vector_length(a : Value, tmp : Value, z : Value) -> Value raise {
 ///|
 /// `((mplus simp) ((mtimes simp) a b) ((mminus) ((mtimes simp) c d)))`
 /// evaluated
-fn vector_rebuild__det2(a : Value, b : Value, c : Value, d : Value) -> Value raise {
+fn vector_rebuild__det2(
+  a : Value,
+  b : Value,
+  c : Value,
+  d : Value,
+) -> Value raise {
   meval(
     list3(
       list2(q_mplus, q_simp),

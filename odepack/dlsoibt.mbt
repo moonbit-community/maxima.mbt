@@ -2,36 +2,93 @@
 // share/odepack/src/dlsoibt.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dlsoibt_mord : FixedArray[Int32] = [12, 5]
 
 ///|
-let dlsoibt_mord : FixedArray[Int] = [12, 5]
+let dlsoibt_mxstp0 : Int32 = 500
 
 ///|
-let dlsoibt_mxstp0 : Int = 500
-
-///|
-let dlsoibt_mxhnl0 : Int = 10
+let dlsoibt_mxhnl0 : Int32 = 10
 
 ///|
 /// Translated from ODEPACK routine DLSOIBT (share/odepack/src/dlsoibt.lisp).
-pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Int raise, adda : (FixedArray[Int], Double, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, jac : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, neq : FixedArray[Int], y : FixedArray[Double], ydoti : FixedArray[Double], t_ : Double, tout : Double, itol : Int, rtol : FixedArray[Double], atol : FixedArray[Double], itask : Int, istate : Int, iopt : Int, rwork : FixedArray[Double], lrw : Int, iwork : FixedArray[Int], liw : Int, mf : Int) -> (Double, Int) raise {
+pub fn dlsoibt(
+  res : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  adda : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  ydoti : FixedArray[Double],
+  t_ : Double,
+  tout : Double,
+  itol : Int32,
+  rtol : FixedArray[Double],
+  atol : FixedArray[Double],
+  itask : Int32,
+  istate : Int32,
+  iopt : Int32,
+  rwork : FixedArray[Double],
+  lrw : Int32,
+  iwork : FixedArray[Int32],
+  liw : Int32,
+  mf : Int32,
+) -> (Double, Int32) raise {
   let mut t_ = t_
   let mut istate = istate
-  let mut nb : Int = 0
-  let mut mb : Int = 0
-  let mut lyd0 : Int = 0
-  let mut lp : Int = 0
-  let mut lenwm : Int = 0
-  let mut lenrw : Int = 0
-  let mut leniw : Int = 0
-  let mut kgo : Int = 0
-  let mut ires : Int = 0
-  let mut imxer : Int = 0
-  let mut iflag : Int = 0
-  let mut ier : Int = 0
-  let mut i2 : Int = 0
-  let mut i1 : Int = 0
-  let mut i : Int = 0
+  let mut nb : Int32 = 0
+  let mut mb : Int32 = 0
+  let mut lyd0 : Int32 = 0
+  let mut lp : Int32 = 0
+  let mut lenwm : Int32 = 0
+  let mut lenrw : Int32 = 0
+  let mut leniw : Int32 = 0
+  let mut kgo : Int32 = 0
+  let mut ires : Int32 = 0
+  let mut imxer : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut ier : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i : Int32 = 0
   let mut w0 : Double = 0.0
   let mut sum : Double = 0.0
   let mut size : Double = 0.0
@@ -56,11 +113,11 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
   tb1~: while true {
     match pc2 {
       0 => {
-        if (istate < 0) || (istate > 3) {
+        if istate < 0 || istate > 3 {
           pc2 = 45
           continue tb1~
         }
-        if (itask < 1) || (itask > 5) {
+        if itask < 1 || itask > 5 {
           pc2 = 46
           continue tb1~
         }
@@ -105,27 +162,27 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
       }
       3 => {
         dls001_part_1[31] = neq[1 - 1]
-        if (itol < 1) || (itol > 4) {
+        if itol < 1 || itol > 4 {
           pc2 = 50
           continue tb1~
         }
-        if (iopt < 0) || (iopt > 1) {
+        if iopt < 0 || iopt > 1 {
           pc2 = 51
           continue tb1~
         }
         dls001_part_1[25] = mf / 10
-        dls001_part_1[26] = mf - (10 * dls001_part_1[25])
-        if (dls001_part_1[25] < 1) || (dls001_part_1[25] > 2) {
+        dls001_part_1[26] = mf - 10 * dls001_part_1[25]
+        if dls001_part_1[25] < 1 || dls001_part_1[25] > 2 {
           pc2 = 52
           continue tb1~
         }
-        if (dls001_part_1[26] < 1) || (dls001_part_1[26] > 2) {
+        if dls001_part_1[26] < 1 || dls001_part_1[26] > 2 {
           pc2 = 52
           continue tb1~
         }
         mb = iwork[1 - 1]
         nb = iwork[2 - 1]
-        if (mb < 1) || (mb > dls001_part_1[31]) {
+        if mb < 1 || mb > dls001_part_1[31] {
           pc2 = 53
           continue tb1~
         }
@@ -133,7 +190,7 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
           pc2 = 54
           continue tb1~
         }
-        if (mb * nb) != dls001_part_1[31] {
+        if mb * nb != dls001_part_1[31] {
           pc2 = 53
           continue tb1~
         }
@@ -161,7 +218,10 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         if dls001_part_1[27] == 0 {
           dls001_part_1[27] = 100
         }
-        dls001_part_1[27] = i_min(dls001_part_1[27], dlsoibt_mord[dls001_part_1[25] - 1])
+        dls001_part_1[27] = i_min(
+          dls001_part_1[27],
+          dlsoibt_mord[dls001_part_1[25] - 1],
+        )
         dls001_part_1[1] = iwork[6 - 1]
         if dls001_part_1[1] < 0 {
           pc2 = 56
@@ -183,7 +243,7 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
           continue tb1~
         }
         h0 = rwork[5 - 1]
-        if ((tout - t_) * h0) < 0.0 {
+        if (tout - t_) * h0 < 0.0 {
           pc2 = 58
           continue tb1~
         }
@@ -213,12 +273,13 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         if istate <= 1 {
           dls001_part_1[5] = dls001_part_1[31]
         }
-        dls001_part_1[23] = dls001_part_1[19] + ((dls001_part_1[27] + 1) * dls001_part_1[5])
-        lenwm = (((3 * mb) * mb) * nb) + 2
+        dls001_part_1[23] = dls001_part_1[19] +
+          (dls001_part_1[27] + 1) * dls001_part_1[5]
+        lenwm = 3 * mb * mb * nb + 2
         dls001_part_1[20] = dls001_part_1[23] + lenwm
         dls001_part_1[22] = dls001_part_1[20] + dls001_part_1[31]
         dls001_part_1[21] = dls001_part_1[22] + dls001_part_1[31]
-        lenrw = (dls001_part_1[21] + dls001_part_1[31]) - 1
+        lenrw = dls001_part_1[21] + dls001_part_1[31] - 1
         iwork[17 - 1] = lenrw
         dls001_part_1[24] = 1
         leniw = 20 + dls001_part_1[31]
@@ -239,7 +300,7 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
           if itol >= 3 {
             rtoli = rtol[i - 1]
           }
-          if (itol == 2) || (itol == 4) {
+          if itol == 2 || itol == 4 {
             atoli = atol[i - 1]
           }
           if rtoli < 0.0 {
@@ -265,7 +326,7 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         let mut cnt4 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          ydoti[i - 1] = rwork[((i + dls001_part_1[23]) - 1) - 1]
+          ydoti[i - 1] = rwork[i + dls001_part_1[23] - 1 - 1]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -278,8 +339,8 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
           pc2 = 15
           continue tb1~
         }
-        i1 = dls001_part_1[19] + (dls001_part_1[18] * dls001_part_1[5])
-        i2 = (dls001_part_1[19] + ((dls001_part_1[27] + 1) * dls001_part_1[5])) - 1
+        i1 = dls001_part_1[19] + dls001_part_1[18] * dls001_part_1[5]
+        i2 = dls001_part_1[19] + (dls001_part_1[27] + 1) * dls001_part_1[5] - 1
         if i1 > i2 {
           pc2 = 15
           continue tb1~
@@ -297,16 +358,16 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
       8 => {
         dls001_part_0[217] = dumach()
         dls001_part_0[216] = t_
-        if (itask != 4) && (itask != 5) {
+        if itask != 4 && itask != 5 {
           pc2 = 9
           continue tb1~
         }
         tcrit = rwork[1 - 1]
-        if ((tcrit - tout) * (tout - t_)) < 0.0 {
+        if (tcrit - tout) * (tout - t_) < 0.0 {
           pc2 = 69
           continue tb1~
         }
-        if (h0 != 0.0) && ((((t_ + h0) - tcrit) * h0) > 0.0) {
+        if h0 != 0.0 && (t_ + h0 - tcrit) * h0 > 0.0 {
           h0 = tcrit - t_
         }
         pc2 = 9
@@ -332,7 +393,22 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
           pc2 = 10
           continue tb1~
         }
-        let (mv6, mv7, mv8, mv9) = daigbt(res, adda, neq, t_, y, rwork, lyd0 - 1, mb, nb, rwork, lp - 1, iwork, 21 - 1, ier)
+        let (mv6, mv7, mv8, mv9) = daigbt(
+          res,
+          adda,
+          neq,
+          t_,
+          y,
+          rwork,
+          lyd0 - 1,
+          mb,
+          nb,
+          rwork,
+          lp - 1,
+          iwork,
+          21 - 1,
+          ier,
+        )
         t_ = mv6
         mb = mv7
         nb = mv8
@@ -349,7 +425,7 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         let mut cnt10 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt10 > 0 {
-          rwork[((i + dls001_part_1[19]) - 1) - 1] = y[i - 1]
+          rwork[i + dls001_part_1[19] - 1 - 1] = y[i - 1]
           i = i + 1
           cnt10 = cnt10 - 1
         }
@@ -360,8 +436,8 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         let mut cnt11 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt11 > 0 {
-          rwork[((i + dls001_part_1[19]) - 1) - 1] = y[i - 1]
-          rwork[((i + lyd0) - 1) - 1] = ydoti[i - 1]
+          rwork[i + dls001_part_1[19] - 1 - 1] = y[i - 1]
+          rwork[i + lyd0 - 1 - 1] = ydoti[i - 1]
           i = i + 1
           cnt11 = cnt11 - 1
         }
@@ -371,15 +447,25 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
       11 => {
         dls001_part_1[32] = 1
         dls001_part_0[211] = 1.0
-        dewset(dls001_part_1[31], itol, rtol, atol, rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1)
+        dewset(
+          dls001_part_1[31],
+          itol,
+          rtol,
+          atol,
+          rwork,
+          dls001_part_1[19] - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+        )
         let mut cnt12 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt12 > 0 {
-          if (rwork[((i + dls001_part_1[20]) - 1) - 1]) <= 0.0 {
+          if rwork[i + dls001_part_1[20] - 1 - 1] <= 0.0 {
             pc2 = 65
             continue tb1~
           }
-          rwork[((i + dls001_part_1[20]) - 1) - 1] = 1.0 / (rwork[((i + dls001_part_1[20]) - 1) - 1])
+          rwork[i + dls001_part_1[20] - 1 - 1] = 1.0 /
+            rwork[i + dls001_part_1[20] - 1 - 1]
           i = i + 1
           cnt12 = cnt12 - 1
         }
@@ -387,9 +473,9 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
           pc2 = 14
           continue tb1~
         }
-        tdist = d_abs((tout - t_))
+        tdist = d_abs(tout - t_)
         w0 = d_max(d_abs(t_), d_abs(tout))
-        if tdist < ((2.0 * dls001_part_0[217]) * w0) {
+        if tdist < 2.0 * dls001_part_0[217] * w0 {
           pc2 = 66
           continue tb1~
         }
@@ -417,12 +503,12 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         let mut cnt14 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt14 > 0 {
-          if (itol == 2) || (itol == 4) {
+          if itol == 2 || itol == 4 {
             atoli = atol[i - 1]
           }
           ayi = d_abs(y[i - 1])
           if ayi != 0.0 {
-            tol = d_max(tol, (atoli / ayi))
+            tol = d_max(tol, atoli / ayi)
           }
           i = i + 1
           cnt14 = cnt14 - 1
@@ -431,18 +517,24 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       13 => {
-        tol = d_max(tol, (100.0 * dls001_part_0[217]))
+        tol = d_max(tol, 100.0 * dls001_part_0[217])
         tol = d_min(tol, 0.001)
-        sum = dvnorm(dls001_part_1[31], rwork, lyd0 - 1, rwork, dls001_part_1[20] - 1)
-        sum = (1.0 / ((tol * w0) * w0)) + (tol * (sum * sum))
-        h0 = 1.0 / (f_sqrt(sum))
+        sum = dvnorm(
+          dls001_part_1[31],
+          rwork,
+          lyd0 - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+        )
+        sum = 1.0 / (tol * w0 * w0) + tol * (sum * sum)
+        h0 = 1.0 / f_sqrt(sum)
         h0 = d_min(h0, tdist)
-        h0 = d_sign(h0, (tout - t_))
+        h0 = d_sign(h0, tout - t_)
         pc2 = 14
         continue tb1~
       }
       14 => {
-        rh = (d_abs(h0)) * dls001_part_0[213]
+        rh = d_abs(h0) * dls001_part_0[213]
         if rh > 1.0 {
           h0 = h0 / rh
         }
@@ -450,7 +542,7 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         let mut cnt15 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt15 > 0 {
-          rwork[((i + lyd0) - 1) - 1] = h0 * rwork[((i + lyd0) - 1) - 1]
+          rwork[i + lyd0 - 1 - 1] = h0 * rwork[i + lyd0 - 1 - 1]
           i = i + 1
           cnt15 = cnt15 - 1
         }
@@ -486,11 +578,19 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       16 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 21
           continue tb1~
         }
-        let mv16 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv16 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv16
         if iflag != 0 {
           pc2 = 71
@@ -501,12 +601,13 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       17 => {
-        tp = dls001_part_0[216] - (dls001_part_0[214] * (1.0 + (100.0 * dls001_part_0[217])))
-        if ((tp - tout) * dls001_part_0[211]) > 0.0 {
+        tp = dls001_part_0[216] -
+          dls001_part_0[214] * (1.0 + 100.0 * dls001_part_0[217])
+        if (tp - tout) * dls001_part_0[211] > 0.0 {
           pc2 = 67
           continue tb1~
         }
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 21
           continue tb1~
         }
@@ -515,19 +616,27 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
       }
       18 => {
         tcrit = rwork[1 - 1]
-        if ((dls001_part_0[216] - tcrit) * dls001_part_0[211]) > 0.0 {
+        if (dls001_part_0[216] - tcrit) * dls001_part_0[211] > 0.0 {
           pc2 = 68
           continue tb1~
         }
-        if ((tcrit - tout) * dls001_part_0[211]) < 0.0 {
+        if (tcrit - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 69
           continue tb1~
         }
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 20
           continue tb1~
         }
-        let mv17 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv17 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv17
         if iflag != 0 {
           pc2 = 71
@@ -539,7 +648,7 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
       }
       19 => {
         tcrit = rwork[1 - 1]
-        if ((dls001_part_0[216] - tcrit) * dls001_part_0[211]) > 0.0 {
+        if (dls001_part_0[216] - tcrit) * dls001_part_0[211] > 0.0 {
           pc2 = 68
           continue tb1~
         }
@@ -547,18 +656,21 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       20 => {
-        hmx = (d_abs(dls001_part_0[216])) + (d_abs(dls001_part_0[211]))
-        ihit = (d_abs((dls001_part_0[216] - tcrit))) <= ((100.0 * dls001_part_0[217]) * hmx)
+        hmx = d_abs(dls001_part_0[216]) + d_abs(dls001_part_0[211])
+        ihit = d_abs(dls001_part_0[216] - tcrit) <=
+          100.0 * dls001_part_0[217] * hmx
         if ihit {
           pc2 = 31
           continue tb1~
         }
-        tnext = dls001_part_0[216] + (dls001_part_0[211] * (1.0 + (4.0 * dls001_part_0[217])))
-        if ((tnext - tcrit) * dls001_part_0[211]) <= 0.0 {
+        tnext = dls001_part_0[216] +
+          dls001_part_0[211] * (1.0 + 4.0 * dls001_part_0[217])
+        if (tnext - tcrit) * dls001_part_0[211] <= 0.0 {
           pc2 = 21
           continue tb1~
         }
-        dls001_part_0[211] = (tcrit - dls001_part_0[216]) * (1.0 - (4.0 * dls001_part_0[217]))
+        dls001_part_0[211] = (tcrit - dls001_part_0[216]) *
+          (1.0 - 4.0 * dls001_part_0[217])
         if istate == 2 {
           dls001_part_1[16] = -2
         }
@@ -566,19 +678,29 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       21 => {
-        if (dls001_part_1[33] - dls001_part_1[4]) >= dls001_part_1[1] {
+        if dls001_part_1[33] - dls001_part_1[4] >= dls001_part_1[1] {
           pc2 = 33
           continue tb1~
         }
-        dewset(dls001_part_1[31], itol, rtol, atol, rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1)
+        dewset(
+          dls001_part_1[31],
+          itol,
+          rtol,
+          atol,
+          rwork,
+          dls001_part_1[19] - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+        )
         let mut cnt18 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt18 > 0 {
-          if (rwork[((i + dls001_part_1[20]) - 1) - 1]) <= 0.0 {
+          if rwork[i + dls001_part_1[20] - 1 - 1] <= 0.0 {
             pc2 = 34
             continue tb1~
           }
-          rwork[((i + dls001_part_1[20]) - 1) - 1] = 1.0 / (rwork[((i + dls001_part_1[20]) - 1) - 1])
+          rwork[i + dls001_part_1[20] - 1 - 1] = 1.0 /
+            rwork[i + dls001_part_1[20] - 1 - 1]
           i = i + 1
           cnt18 = cnt18 - 1
         }
@@ -586,7 +708,14 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       22 => {
-        tolsf = dls001_part_0[217] * (dvnorm(dls001_part_1[31], rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1))
+        tolsf = dls001_part_0[217] *
+          dvnorm(
+            dls001_part_1[31],
+            rwork,
+            dls001_part_1[19] - 1,
+            rwork,
+            dls001_part_1[20] - 1,
+          )
         if tolsf <= 1.0 {
           pc2 = 23
           continue tb1~
@@ -600,7 +729,7 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       23 => {
-        if (dls001_part_0[216] + dls001_part_0[211]) != dls001_part_0[216] {
+        if dls001_part_0[216] + dls001_part_0[211] != dls001_part_0[216] {
           pc2 = 24
           continue tb1~
         }
@@ -609,25 +738,70 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
           pc2 = 24
           continue tb1~
         }
-        msg = f2cl_string("DLSOIBT- Warning..Internal T (=R1) and H (=R2) are", 60)
+        msg = f2cl_string(
+          "DLSOIBT- Warning..Internal T (=R1) and H (=R2) are", 60,
+        )
         xerrwd(msg, 50, 101, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      such that in the machine, T + H = T on the next step  ", 60)
+        msg = f2cl_string(
+          "      such that in the machine, T + H = T on the next step  ", 60,
+        )
         xerrwd(msg, 60, 101, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("     (H = step size). Solver will continue anyway.", 60)
-        xerrwd(msg, 50, 101, 0, 0, 0, 0, 2, dls001_part_0[216], dls001_part_0[211])
+        msg = f2cl_string(
+          "     (H = step size). Solver will continue anyway.", 60,
+        )
+        xerrwd(
+          msg,
+          50,
+          101,
+          0,
+          0,
+          0,
+          0,
+          2,
+          dls001_part_0[216],
+          dls001_part_0[211],
+        )
         if dls001_part_1[3] < dls001_part_1[2] {
           pc2 = 24
           continue tb1~
         }
-        msg = f2cl_string("DLSOIBT- Above warning has been issued I1 times.  ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- Above warning has been issued I1 times.  ", 60,
+        )
         xerrwd(msg, 50, 102, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("     It will not be issued again for this problem.", 60)
+        msg = f2cl_string(
+          "     It will not be issued again for this problem.", 60,
+        )
         xerrwd(msg, 50, 102, 0, 1, dls001_part_1[2], 0, 0, 0.0, 0.0)
         pc2 = 24
         continue tb1~
       }
       24 => {
-        let mv19 = dstodi(neq, y, rwork, dls001_part_1[19] - 1, dls001_part_1[5], rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1, ydoti, rwork, dls001_part_1[22] - 1, rwork, dls001_part_1[21] - 1, rwork, dls001_part_1[23] - 1, iwork, dls001_part_1[24] - 1, res, adda, jac, dpjibt, dslsbt)
+        let mv19 = dstodi(
+          neq,
+          y,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          rwork,
+          dls001_part_1[19] - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+          ydoti,
+          rwork,
+          dls001_part_1[22] - 1,
+          rwork,
+          dls001_part_1[21] - 1,
+          rwork,
+          dls001_part_1[23] - 1,
+          iwork,
+          dls001_part_1[24] - 1,
+          res,
+          adda,
+          jac,
+          dpjibt,
+          dslsbt,
+        )
         dls001_part_1[5] = mv19
         kgo = 1 - dls001_part_1[17]
         match kgo {
@@ -685,18 +859,26 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       26 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 21
           continue tb1~
         }
-        let mv20 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv20 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv20
         t_ = tout
         pc2 = 32
         continue tb1~
       }
       27 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) >= 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] >= 0.0 {
           pc2 = 31
           continue tb1~
         }
@@ -704,36 +886,48 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       28 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 29
           continue tb1~
         }
-        let mv21 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv21 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv21
         t_ = tout
         pc2 = 32
         continue tb1~
       }
       29 => {
-        hmx = (d_abs(dls001_part_0[216])) + (d_abs(dls001_part_0[211]))
-        ihit = (d_abs((dls001_part_0[216] - tcrit))) <= ((100.0 * dls001_part_0[217]) * hmx)
+        hmx = d_abs(dls001_part_0[216]) + d_abs(dls001_part_0[211])
+        ihit = d_abs(dls001_part_0[216] - tcrit) <=
+          100.0 * dls001_part_0[217] * hmx
         if ihit {
           pc2 = 31
           continue tb1~
         }
-        tnext = dls001_part_0[216] + (dls001_part_0[211] * (1.0 + (4.0 * dls001_part_0[217])))
-        if ((tnext - tcrit) * dls001_part_0[211]) <= 0.0 {
+        tnext = dls001_part_0[216] +
+          dls001_part_0[211] * (1.0 + 4.0 * dls001_part_0[217])
+        if (tnext - tcrit) * dls001_part_0[211] <= 0.0 {
           pc2 = 21
           continue tb1~
         }
-        dls001_part_0[211] = (tcrit - dls001_part_0[216]) * (1.0 - (4.0 * dls001_part_0[217]))
+        dls001_part_0[211] = (tcrit - dls001_part_0[216]) *
+          (1.0 - 4.0 * dls001_part_0[217])
         dls001_part_1[16] = -2
         pc2 = 21
         continue tb1~
       }
       30 => {
-        hmx = (d_abs(dls001_part_0[216])) + (d_abs(dls001_part_0[211]))
-        ihit = (d_abs((dls001_part_0[216] - tcrit))) <= ((100.0 * dls001_part_0[217]) * hmx)
+        hmx = d_abs(dls001_part_0[216]) + d_abs(dls001_part_0[211])
+        ihit = d_abs(dls001_part_0[216] - tcrit) <=
+          100.0 * dls001_part_0[217] * hmx
         pc2 = 31
         continue tb1~
       }
@@ -741,12 +935,12 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         let mut cnt22 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt22 > 0 {
-          y[i - 1] = rwork[((i + dls001_part_1[19]) - 1) - 1]
+          y[i - 1] = rwork[i + dls001_part_1[19] - 1 - 1]
           i = i + 1
           cnt22 = cnt22 - 1
         }
         t_ = dls001_part_0[216]
-        if (itask != 4) && (itask != 5) {
+        if itask != 4 && itask != 5 {
           pc2 = 32
           continue tb1~
         }
@@ -758,7 +952,7 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
       }
       32 => {
         istate = 2
-        if dls001_part_1[17] == (-3) {
+        if dls001_part_1[17] == -3 {
           istate = 3
         }
         rwork[11 - 1] = dls001_part_0[214]
@@ -772,26 +966,47 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         return (t_, istate)
       }
       33 => {
-        msg = f2cl_string("DLSOIBT- At current T (=R1), MXSTEP (=I1) steps   ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- At current T (=R1), MXSTEP (=I1) steps   ", 60,
+        )
         xerrwd(msg, 50, 201, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      taken on this call before reaching TOUT     ", 60)
-        xerrwd(msg, 50, 201, 0, 1, dls001_part_1[1], 0, 1, dls001_part_0[216], 0.0)
+        msg = f2cl_string(
+          "      taken on this call before reaching TOUT     ", 60,
+        )
+        xerrwd(
+          msg,
+          50,
+          201,
+          0,
+          1,
+          dls001_part_1[1],
+          0,
+          1,
+          dls001_part_0[216],
+          0.0,
+        )
         istate = -1
         pc2 = 42
         continue tb1~
       }
       34 => {
-        ewti = rwork[((dls001_part_1[20] + i) - 1) - 1]
-        msg = f2cl_string("DLSOIBT- At T (=R1), EWT(I1) has become R2  <=  0.", 60)
+        ewti = rwork[dls001_part_1[20] + i - 1 - 1]
+        msg = f2cl_string(
+          "DLSOIBT- At T (=R1), EWT(I1) has become R2  <=  0.", 60,
+        )
         xerrwd(msg, 50, 202, 0, 1, i, 0, 2, dls001_part_0[216], ewti)
         istate = -6
         pc2 = 43
         continue tb1~
       }
       35 => {
-        msg = f2cl_string("DLSOIBT- At T (=R1), too much accuracy requested  ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- At T (=R1), too much accuracy requested  ", 60,
+        )
         xerrwd(msg, 50, 203, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      for precision of machine..  See TOLSF (=R2) ", 60)
+        msg = f2cl_string(
+          "      for precision of machine..  See TOLSF (=R2) ", 60,
+        )
         xerrwd(msg, 50, 203, 0, 0, 0, 0, 2, dls001_part_0[216], tolsf)
         rwork[14 - 1] = tolsf
         istate = -2
@@ -799,27 +1014,59 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       36 => {
-        msg = f2cl_string("DLSOIBT- At T (=R1) and step size H (=R2), the    ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- At T (=R1) and step size H (=R2), the    ", 60,
+        )
         xerrwd(msg, 50, 204, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("error test failed repeatedly or with ABS(H) = HMIN", 60)
-        xerrwd(msg, 50, 204, 0, 0, 0, 0, 2, dls001_part_0[216], dls001_part_0[211])
+        msg = f2cl_string(
+          "error test failed repeatedly or with ABS(H) = HMIN", 60,
+        )
+        xerrwd(
+          msg,
+          50,
+          204,
+          0,
+          0,
+          0,
+          0,
+          2,
+          dls001_part_0[216],
+          dls001_part_0[211],
+        )
         istate = -4
         pc2 = 41
         continue tb1~
       }
       37 => {
-        msg = f2cl_string("DLSOIBT- At T (=R1) and step size H (=R2), the    ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- At T (=R1) and step size H (=R2), the    ", 60,
+        )
         xerrwd(msg, 50, 205, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      corrector convergence failed repeatedly     ", 60)
+        msg = f2cl_string(
+          "      corrector convergence failed repeatedly     ", 60,
+        )
         xerrwd(msg, 50, 205, 0, 0, 0, 0, 0, 0.0, 0.0)
         msg = f2cl_string("      or with ABS(H) = HMIN   ", 60)
-        xerrwd(msg, 30, 205, 0, 0, 0, 0, 2, dls001_part_0[216], dls001_part_0[211])
+        xerrwd(
+          msg,
+          30,
+          205,
+          0,
+          0,
+          0,
+          0,
+          2,
+          dls001_part_0[216],
+          dls001_part_0[211],
+        )
         istate = -5
         pc2 = 41
         continue tb1~
       }
       38 => {
-        msg = f2cl_string("DLSOIBT- At T (=R1) residual routine returned     ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- At T (=R1) residual routine returned     ", 60,
+        )
         xerrwd(msg, 50, 206, 0, 0, 0, 0, 0, 0.0, 0.0)
         msg = f2cl_string("      error IRES = 3 repeatedly.        ", 60)
         xerrwd(msg, 40, 206, 0, 0, 0, 0, 1, dls001_part_0[216], 0.0)
@@ -829,17 +1076,25 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
       }
       39 => {
         ier = -ier
-        msg = f2cl_string("DLSOIBT- Attempt to initialize dy/dt failed:  Matrix A has a", 60)
+        msg = f2cl_string(
+          "DLSOIBT- Attempt to initialize dy/dt failed:  Matrix A has a", 60,
+        )
         xerrwd(msg, 60, 207, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      singular diagonal block, block no. = (I1)   ", 60)
+        msg = f2cl_string(
+          "      singular diagonal block, block no. = (I1)   ", 60,
+        )
         xerrwd(msg, 50, 207, 0, 1, ier, 0, 0, 0.0, 0.0)
         istate = -8
         return (t_, istate)
       }
       40 => {
-        msg = f2cl_string("DLSOIBT- Attempt to initialize dy/dt failed       ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- Attempt to initialize dy/dt failed       ", 60,
+        )
         xerrwd(msg, 50, 208, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      because residual routine set its error flag ", 60)
+        msg = f2cl_string(
+          "      because residual routine set its error flag ", 60,
+        )
         xerrwd(msg, 50, 208, 0, 0, 0, 0, 0, 0.0, 0.0)
         msg = f2cl_string("      to IRES = (I1)", 60)
         xerrwd(msg, 20, 208, 0, 1, ier, 0, 0, 0.0, 0.0)
@@ -853,7 +1108,10 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         i = 1
         while cnt23 > 0 {
           tb24~: while true {
-            size = d_abs(((rwork[((i + dls001_part_1[21]) - 1) - 1]) * (rwork[((i + dls001_part_1[20]) - 1) - 1])))
+            size = d_abs(
+              rwork[i + dls001_part_1[21] - 1 - 1] *
+              rwork[i + dls001_part_1[20] - 1 - 1],
+            )
             if big >= size {
               break tb24~
             }
@@ -873,22 +1131,37 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         let mut cnt25 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt25 > 0 {
-          rwork[((i + dls001_part_1[22]) - 1) - 1] = rwork[((i + lyd0) - 1) - 1] / dls001_part_0[211]
-          y[i - 1] = rwork[((i + dls001_part_1[19]) - 1) - 1]
+          rwork[i + dls001_part_1[22] - 1 - 1] = rwork[i + lyd0 - 1 - 1] /
+            dls001_part_0[211]
+          y[i - 1] = rwork[i + dls001_part_1[19] - 1 - 1]
           i = i + 1
           cnt25 = cnt25 - 1
         }
         ires = 1
-        let mv26 = res(neq, dls001_part_0[216], y, 0, rwork, dls001_part_1[22] - 1, ydoti, 0, ires)
+        let mv26 = res(
+          neq,
+          dls001_part_0[216],
+          y,
+          0,
+          rwork,
+          dls001_part_1[22] - 1,
+          ydoti,
+          0,
+          ires,
+        )
         ires = mv26
         dls001_part_1[34] = dls001_part_1[34] + 1
         if ires <= 1 {
           pc2 = 44
           continue tb1~
         }
-        msg = f2cl_string("DLSOIBT- Residual routine set its flag IRES       ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- Residual routine set its flag IRES       ", 60,
+        )
         xerrwd(msg, 50, 210, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      to (I1) when called for final output.       ", 60)
+        msg = f2cl_string(
+          "      to (I1) when called for final output.       ", 60,
+        )
         xerrwd(msg, 50, 210, 0, 1, ires, 0, 0, 0.0, 0.0)
         pc2 = 44
         continue tb1~
@@ -897,7 +1170,7 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         let mut cnt27 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt27 > 0 {
-          y[i - 1] = rwork[((i + dls001_part_1[19]) - 1) - 1]
+          y[i - 1] = rwork[i + dls001_part_1[19] - 1 - 1]
           i = i + 1
           cnt27 = cnt27 - 1
         }
@@ -933,7 +1206,9 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       47 => {
-        msg = f2cl_string("DLSOIBT- ISTATE > 1 but DLSOIBT not initialized. ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- ISTATE > 1 but DLSOIBT not initialized. ", 60,
+        )
         xerrwd(msg, 50, 3, 0, 0, 0, 0, 0, 0.0, 0.0)
         pc2 = 72
         continue tb1~
@@ -945,7 +1220,9 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       49 => {
-        msg = f2cl_string("DLSOIBT- ISTATE = 3 and NEQ increased (I1 to I2). ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- ISTATE = 3 and NEQ increased (I1 to I2). ", 60,
+        )
         xerrwd(msg, 50, 5, 0, 2, dls001_part_1[31], neq[1 - 1], 0, 0.0, 0.0)
         pc2 = 72
         continue tb1~
@@ -1001,7 +1278,9 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
       58 => {
         msg = f2cl_string("DLSOIBT- TOUT (=R1) behind T (=R2)      ", 60)
         xerrwd(msg, 40, 14, 0, 0, 0, 0, 2, tout, t_)
-        msg = f2cl_string("      Integration direction is given by H0 (=R1)  ", 60)
+        msg = f2cl_string(
+          "      Integration direction is given by H0 (=R1)  ", 60,
+        )
         xerrwd(msg, 50, 14, 0, 0, 0, 0, 1, h0, 0.0)
         pc2 = 72
         continue tb1~
@@ -1019,13 +1298,17 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       61 => {
-        msg = f2cl_string("DLSOIBT- RWORK length needed, LENRW (=I1), exceeds LRW (=I2)", 60)
+        msg = f2cl_string(
+          "DLSOIBT- RWORK length needed, LENRW (=I1), exceeds LRW (=I2)", 60,
+        )
         xerrwd(msg, 60, 17, 0, 2, lenrw, lrw, 0, 0.0, 0.0)
         pc2 = 72
         continue tb1~
       }
       62 => {
-        msg = f2cl_string("DLSOIBT- IWORK length needed, LENIW (=I1), exceeds LIW (=I2)", 60)
+        msg = f2cl_string(
+          "DLSOIBT- IWORK length needed, LENIW (=I1), exceeds LIW (=I2)", 60,
+        )
         xerrwd(msg, 60, 18, 0, 2, leniw, liw, 0, 0.0, 0.0)
         pc2 = 72
         continue tb1~
@@ -1043,47 +1326,61 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         continue tb1~
       }
       65 => {
-        ewti = rwork[((dls001_part_1[20] + i) - 1) - 1]
+        ewti = rwork[dls001_part_1[20] + i - 1 - 1]
         msg = f2cl_string("DLSOIBT- EWT(I1) is R1  <=  0.0         ", 60)
         xerrwd(msg, 40, 21, 0, 1, i, 0, 1, ewti, 0.0)
         pc2 = 72
         continue tb1~
       }
       66 => {
-        msg = f2cl_string("DLSOIBT- TOUT(=R1) too close to T(=R2) to start integration.", 60)
+        msg = f2cl_string(
+          "DLSOIBT- TOUT(=R1) too close to T(=R2) to start integration.", 60,
+        )
         xerrwd(msg, 60, 22, 0, 0, 0, 0, 2, tout, t_)
         pc2 = 72
         continue tb1~
       }
       67 => {
-        msg = f2cl_string("DLSOIBT- ITASK = I1 and TOUT (=R1) behind TCUR - HU (= R2)  ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- ITASK = I1 and TOUT (=R1) behind TCUR - HU (= R2)  ", 60,
+        )
         xerrwd(msg, 60, 23, 0, 1, itask, 0, 2, tout, tp)
         pc2 = 72
         continue tb1~
       }
       68 => {
-        msg = f2cl_string("DLSOIBT- ITASK = 4 or 5 and TCRIT (=R1) behind TCUR (=R2)   ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- ITASK = 4 or 5 and TCRIT (=R1) behind TCUR (=R2)   ", 60,
+        )
         xerrwd(msg, 60, 24, 0, 0, 0, 0, 2, tcrit, dls001_part_0[216])
         pc2 = 72
         continue tb1~
       }
       69 => {
-        msg = f2cl_string("DLSOIBT- ITASK = 4 or 5 and TCRIT (=R1) behind TOUT (=R2)   ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- ITASK = 4 or 5 and TCRIT (=R1) behind TOUT (=R2)   ", 60,
+        )
         xerrwd(msg, 60, 25, 0, 0, 0, 0, 2, tcrit, tout)
         pc2 = 72
         continue tb1~
       }
       70 => {
-        msg = f2cl_string("DLSOIBT- At start of problem, too much accuracy   ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- At start of problem, too much accuracy   ", 60,
+        )
         xerrwd(msg, 50, 26, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      requested for precision of machine..  See TOLSF (=R1) ", 60)
+        msg = f2cl_string(
+          "      requested for precision of machine..  See TOLSF (=R1) ", 60,
+        )
         xerrwd(msg, 60, 26, 0, 0, 0, 0, 1, tolsf, 0.0)
         rwork[14 - 1] = tolsf
         pc2 = 72
         continue tb1~
       }
       71 => {
-        msg = f2cl_string("DLSOIBT- Trouble in DINTDY.  ITASK = I1, TOUT = R1", 60)
+        msg = f2cl_string(
+          "DLSOIBT- Trouble in DINTDY.  ITASK = I1, TOUT = R1", 60,
+        )
         xerrwd(msg, 50, 27, 0, 1, itask, 0, 1, tout, 0.0)
         pc2 = 72
         continue tb1~
@@ -1093,13 +1390,13 @@ pub fn dlsoibt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArr
         return (t_, istate)
       }
       73 => {
-        msg = f2cl_string("DLSOIBT- Run aborted.. apparent infinite loop.    ", 60)
+        msg = f2cl_string(
+          "DLSOIBT- Run aborted.. apparent infinite loop.    ", 60,
+        )
         xerrwd(msg, 50, 303, 2, 0, 0, 0, 0, 0.0, 0.0)
         return (t_, istate)
       }
-      74 => {
-        return (t_, istate)
-      }
+      74 => return (t_, istate)
       _ => panic()
     }
   }

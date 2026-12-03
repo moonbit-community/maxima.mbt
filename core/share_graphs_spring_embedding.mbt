@@ -175,10 +175,12 @@ fn d_spring_embedding(
               let single = share_graphs__single_distance_p(delta)
               let force = repulsive_force(delta_abs)
               let vu_disp = mapcar(
-                u => num_mul(
-                  share_graphs__div_dist(u, delta_abs, eps, single),
-                  force,
-                ),
+                u => {
+                  num_mul(
+                    share_graphs__div_dist(u, delta_abs, eps, single),
+                    force,
+                  )
+                },
                 delta,
               )
               let v_disp = gethash(v, vertex_displacement)
@@ -223,7 +225,9 @@ fn d_spring_embedding(
             attractive_force(delta_abs)
           }
           let vu_disp = mapcar(
-            u => num_mul(share_graphs__div_dist(u, delta_abs, eps, single), force),
+            u => {
+              num_mul(share_graphs__div_dist(u, delta_abs, eps, single), force)
+            },
             delta,
           )
           sethash(
@@ -246,7 +250,9 @@ fn d_spring_embedding(
             let v_disp = gethash(v, vertex_displacement)
             let v_disp = mapcar(u => num_div(u, Fix(2L)), v_disp)
             let v_disp_abs = share_graphs__cl_sqrt(
-              num_sum(list_to_array(mapcar2((a, b) => num_mul(a, b), v_disp, v_disp))),
+              num_sum(
+                list_to_array(mapcar2((a, b) => num_mul(a, b), v_disp, v_disp)),
+              ),
             )
             let mut v_pos = gethash(v, vpos)
             if num_gt(v_disp_abs, step) {

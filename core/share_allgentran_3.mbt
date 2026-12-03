@@ -9,27 +9,29 @@
 ///|
 fn ratcode(forms : Value) -> Value raise {
   mapcan(
-    f => if atom(f) {
-      if equal(f, q_d_begin_group) {
-        mkfratbegingp()
-      } else if equal(f, q_d_end_group) {
-        mkfratendgp()
+    f => {
+      if atom(f) {
+        if equal(f, q_d_begin_group) {
+          mkfratbegingp()
+        } else if equal(f, q_d_end_group) {
+          mkfratendgp()
+        } else {
+          ratexpgen(f)
+        }
+      } else if lispstmtp(f).truthy() || lispstmtgpp(f).truthy() {
+        if symval(q_n_stargendecs).truthy() {
+          let d = ratdecs(symtabget(q_ear_main, q_ear_decs))
+          let r = append(d, ratstmt(f))
+          symtabrem(q_ear_main, q_ear_decs) |> ignore
+          r
+        } else {
+          ratstmt(f)
+        }
+      } else if lispdefp(f).truthy() {
+        ratsubprog(f)
       } else {
         ratexpgen(f)
       }
-    } else if lispstmtp(f).truthy() || lispstmtgpp(f).truthy() {
-      if symval(q_n_stargendecs).truthy() {
-        let d = ratdecs(symtabget(q_ear_main, q_ear_decs))
-        let r = append(d, ratstmt(f))
-        symtabrem(q_ear_main, q_ear_decs) |> ignore
-        r
-      } else {
-        ratstmt(f)
-      }
-    } else if lispdefp(f).truthy() {
-      ratsubprog(f)
-    } else {
-      ratexpgen(f)
     },
     forms,
   )
@@ -465,7 +467,10 @@ fn allgentran__for_header(
   }
   let semicolon = symval(q_semicolon)
   append(
-    append(append(list([tab, q_for, q_op_sp, q_op_u0028]), var1), cons(semicolon, cond)),
+    append(
+      append(list([tab, q_for, q_op_sp, q_op_u0028]), var1),
+      cons(semicolon, cond),
+    ),
     append(cons(semicolon, var2), list2(q_op_u0029, mkterpri())),
   )
 }
@@ -497,14 +502,16 @@ fn mkfratif(exp_ : Value) -> Value raise {
 ///|
 fn mkfratliteral(args : Value) -> Value raise {
   mapcan(
-    a => if equal(a, q_d_tab) {
-      list1(mkrattab())
-    } else if equal(a, q_d_cr) {
-      list1(mkterpri())
-    } else if listp(a) {
-      ratexpgen(a)
-    } else {
-      list1(a)
+    a => {
+      if equal(a, q_d_tab) {
+        list1(mkrattab())
+      } else if equal(a, q_d_cr) {
+        list1(mkterpri())
+      } else if listp(a) {
+        ratexpgen(a)
+      } else {
+        list1(a)
+      }
     },
     args,
   )
@@ -608,27 +615,29 @@ fn indentratlevel(n : Value) -> Value raise {
 ///|
 fn ccode(forms : Value) -> Value raise {
   mapcan(
-    f => if atom(f) {
-      if equal(f, q_d_begin_group) {
-        mkfcbegingp()
-      } else if equal(f, q_d_end_group) {
-        mkfcendgp()
+    f => {
+      if atom(f) {
+        if equal(f, q_d_begin_group) {
+          mkfcbegingp()
+        } else if equal(f, q_d_end_group) {
+          mkfcendgp()
+        } else {
+          cexp_(f)
+        }
+      } else if lispstmtp(f).truthy() || lispstmtgpp(f).truthy() {
+        if symval(q_n_stargendecs).truthy() {
+          let d = cdecs(symtabget(q_ear_main, q_ear_decs))
+          let r = append(d, cstmt(f))
+          symtabrem(q_ear_main, q_ear_decs) |> ignore
+          r
+        } else {
+          cstmt(f)
+        }
+      } else if lispdefp(f).truthy() {
+        cproc(f)
       } else {
         cexp_(f)
       }
-    } else if lispstmtp(f).truthy() || lispstmtgpp(f).truthy() {
-      if symval(q_n_stargendecs).truthy() {
-        let d = cdecs(symtabget(q_ear_main, q_ear_decs))
-        let r = append(d, cstmt(f))
-        symtabrem(q_ear_main, q_ear_decs) |> ignore
-        r
-      } else {
-        cstmt(f)
-      }
-    } else if lispdefp(f).truthy() {
-      cproc(f)
-    } else {
-      cexp_(f)
     },
     forms,
   )
@@ -717,7 +726,10 @@ fn cexp1(exp_ : Value, wtin : Value) -> Value raise {
     let mut res = list1(car(exp_))
     let mut exp_ = cdr(exp_)
     while exp_.truthy() {
-      res = append(res, aconc(cons(q_op_lb, cexp1(car(exp_), Fix(0L))), q_op_rb))
+      res = append(
+        res,
+        aconc(cons(q_op_lb, cexp1(car(exp_), Fix(0L))), q_op_rb),
+      )
       exp_ = cdr(exp_)
     }
     res
@@ -957,15 +969,20 @@ fn mkfcbreak() -> Value raise {
 ///|
 fn mkfcdec(type_ : Value, varlist : Value) -> Value raise {
   let varlist = mapcar(
-    v => if atom(v) {
-      v
-    } else {
-      cons(car(v), mapcar(dim => num_add(dim, Fix(1L)), cdr(v)))
+    v => {
+      if atom(v) {
+        v
+      } else {
+        cons(car(v), mapcar(dim => num_add(dim, Fix(1L)), cdr(v)))
+      }
     },
     varlist,
   )
   append(
-    cons(mkctab(), cons(type_, cons(q_op_sp, allgentran__params(varlist, cexp_)))),
+    cons(
+      mkctab(),
+      cons(type_, cons(q_op_sp, allgentran__params(varlist, cexp_))),
+    ),
     list2(symval(q_semicolon), mkterpri()),
   )
 }
@@ -1049,14 +1066,16 @@ fn mkfclabel(label : Value) -> Value raise {
 ///|
 fn mkfcliteral(args : Value) -> Value raise {
   mapcan(
-    a => if equal(a, q_d_tab) {
-      list1(mkctab())
-    } else if equal(a, q_d_cr) {
-      list1(mkterpri())
-    } else if listp(a) {
-      cexp_(a)
-    } else {
-      list1(a)
+    a => {
+      if equal(a, q_d_tab) {
+        list1(mkctab())
+      } else if equal(a, q_d_cr) {
+        list1(mkterpri())
+      } else if listp(a) {
+        cexp_(a)
+      } else {
+        list1(a)
+      }
     },
     args,
   )
@@ -1468,34 +1487,38 @@ fn d_gendecs(name : Value) -> Value raise {
 /// terminal, $all every open file.
 fn fargstonames(args : Value, openp : Value) -> Value raise {
   let args = mapcan(
-    a => if list_member(a, list2(Nil, Fix(0L))).truthy() {
-      let co = symval(q_ear_currout)
-      if car(co).truthy() {
-        list1(car(co))
-      } else {
-        copy_list(cdr(co))
-      }
-    } else if eq(a, t) {
-      list1(car(symval(q_ear_stdout)))
-    } else if eq(a, q_d_all) {
-      mapcan(
-        fp => if car(fp).truthy() && !equal(fp, symval(q_ear_stdout)) {
-          list1(car(fp))
+    a => {
+      if list_member(a, list2(Nil, Fix(0L))).truthy() {
+        let co = symval(q_ear_currout)
+        if car(co).truthy() {
+          list1(car(co))
         } else {
-          Nil
-        },
-        symval(q_ear_outstk),
-      )
-    } else if atom(a) {
-      if openp.truthy() {
-        list1(a)
-      } else if filpr(a, symval(q_ear_outstk)).truthy() {
-        list1(a)
+          copy_list(cdr(co))
+        }
+      } else if eq(a, t) {
+        list1(car(symval(q_ear_stdout)))
+      } else if eq(a, q_d_all) {
+        mapcan(
+          fp => {
+            if car(fp).truthy() && !equal(fp, symval(q_ear_stdout)) {
+              list1(car(fp))
+            } else {
+              Nil
+            }
+          },
+          symval(q_ear_outstk),
+        )
+      } else if atom(a) {
+        if openp.truthy() {
+          list1(a)
+        } else if filpr(a, symval(q_ear_outstk)).truthy() {
+          list1(a)
+        } else {
+          gentranerr(q_w, a, Str("file not open for output"))
+        }
       } else {
-        gentranerr(q_w, a, Str("file not open for output"))
+        gentranerr(q_e, a, Str("wrong type of arg"))
       }
-    } else {
-      gentranerr(q_e, a, Str("wrong type of arg"))
     },
     if listp(args) {
       args
@@ -1650,7 +1673,10 @@ fn preproc1(exp_ : Value) -> Value raise {
     }
     if tassigns.truthy() {
       return list1(
-        append1(cons(list1(q_mprogn), tassigns), list3(list1(q_msetq), lhs, rhs)),
+        append1(
+          cons(list1(q_mprogn), tassigns),
+          list3(list1(q_msetq), lhs, rhs),
+        ),
       )
     } else {
       return list1(list3(list1(q_msetq), lhs, rhs))
@@ -1811,9 +1837,17 @@ fn init_share_allgentran() -> Unit raise {
   set(q_n_starc, Nil) |> ignore
   set(q_n_stargendecs, t) |> ignore
   let switch_forms = (form : Value) => list2(list1(Nil), list2(t, form))
-  put(q_fortran, q_simpfg, switch_forms(list2(q_gentranswitch, list2(q_quote, q_fortran))))
+  put(
+    q_fortran,
+    q_simpfg,
+    switch_forms(list2(q_gentranswitch, list2(q_quote, q_fortran))),
+  )
   |> ignore
-  put(q_ratfor, q_simpfg, switch_forms(list2(q_gentranswitch, list2(q_quote, q_ratfor))))
+  put(
+    q_ratfor,
+    q_simpfg,
+    switch_forms(list2(q_gentranswitch, list2(q_quote, q_ratfor))),
+  )
   |> ignore
   put(q_c, q_simpfg, switch_forms(list2(q_gentranswitch, list2(q_quote, q_c))))
   |> ignore
@@ -1867,9 +1901,7 @@ fn init_share_allgentran() -> Unit raise {
   |> ignore
   set(
     q_ear_lispstmtops,
-    list([
-      q_break, q_cond, q_do, q_end, q_go, q_princ, q_return, q_setq, q_stop,
-    ]),
+    list([q_break, q_cond, q_do, q_end, q_go, q_princ, q_return, q_setq, q_stop]),
   )
   |> ignore
   set(q_ear_lispstmtgpops, list2(q_prog, q_progn)) |> ignore
@@ -1888,147 +1920,154 @@ fn init_share_allgentran() -> Unit raise {
   )
   |> ignore
   // Lisp names of Maxima operators
-  for p in [
-    (q_mor, q_or),
-    (q_mand, q_and),
-    (q_mnot, q_not),
-    (q_mgreaterp, q_greaterp),
-    (q_mequal, q_equal),
-    (q_mnotequal, q_notequal),
-    (q_mlessp, q_lessp),
-    (q_mgeqp, q_geqp),
-    (q_mleqp, q_leqp),
-    (q_mplus, q_plus),
-    (q_mtimes, q_times),
-    (q_mquotient, q_quotient),
-    (q_rat, q_quotient),
-    (q_mexpt, q_expt),
-    (q_mminus, q_minus),
-    (q_mabs, q_abs),
-  ] {
+  for
+    p in [
+      (q_mor, q_or),
+      (q_mand, q_and),
+      (q_mnot, q_not),
+      (q_mgreaterp, q_greaterp),
+      (q_mequal, q_equal),
+      (q_mnotequal, q_notequal),
+      (q_mlessp, q_lessp),
+      (q_mgeqp, q_geqp),
+      (q_mleqp, q_leqp),
+      (q_mplus, q_plus),
+      (q_mtimes, q_times),
+      (q_mquotient, q_quotient),
+      (q_rat, q_quotient),
+      (q_mexpt, q_expt),
+      (q_mminus, q_minus),
+      (q_mabs, q_abs),
+    ] {
     putprop(p.0, p.1, q_franznotn) |> ignore
   }
   // Fortran
-  for p in [
-    (q_or, 1L),
-    (q_and, 2L),
-    (q_not, 3L),
-    (q_equal, 4L),
-    (q_notequal, 4L),
-    (q_op_gt, 4L),
-    (q_greaterp, 4L),
-    (q_geqp, 4L),
-    (q_op_lt, 4L),
-    (q_lessp, 4L),
-    (q_leqp, 4L),
-    (q_op_plus, 5L),
-    (q_plus, 5L),
-    (q_op_star, 6L),
-    (q_times, 6L),
-    (q_quotient, 6L),
-    (q_op_h_, 7L),
-    (q_minus, 7L),
-    (q_expt, 8L),
-  ] {
+  for
+    p in [
+      (q_or, 1L),
+      (q_and, 2L),
+      (q_not, 3L),
+      (q_equal, 4L),
+      (q_notequal, 4L),
+      (q_op_gt, 4L),
+      (q_greaterp, 4L),
+      (q_geqp, 4L),
+      (q_op_lt, 4L),
+      (q_lessp, 4L),
+      (q_leqp, 4L),
+      (q_op_plus, 5L),
+      (q_plus, 5L),
+      (q_op_star, 6L),
+      (q_times, 6L),
+      (q_quotient, 6L),
+      (q_op_h_, 7L),
+      (q_minus, 7L),
+      (q_expt, 8L),
+    ] {
     put(p.0, q_ear_fortranprecedence, Fix(p.1)) |> ignore
   }
-  for p in [
-    (q_or, q_n_sp_dot_co__cr__dot_sp),
-    (q_and, q_n_sp_dot_ca__cn__cd__dot_sp),
-    (q_not, q_n_sp_dot_cn__co__ct__dot_sp),
-    (q_equal, q_n_sp_dot_ce__cq__dot_sp),
-    (q_notequal, q_n_sp_dot_cn__ce__dot_sp),
-    (q_op_gt, q_n_sp_dot_cg__ct__dot_sp),
-    (q_greaterp, q_n_sp_dot_cg__ct__dot_sp),
-    (q_geqp, q_n_sp_dot_cg__ce__dot_sp),
-    (q_op_lt, q_n_sp_dot_cl__ct__dot_sp),
-    (q_lessp, q_n_sp_dot_cl__ct__dot_sp),
-    (q_leqp, q_n_sp_dot_cl__ce__dot_sp),
-    (q_op_plus, q_op_plus),
-    (q_plus, q_op_plus),
-    (q_op_star, q_op_star),
-    (q_times, q_op_star),
-    (q_quotient, q_op_sl),
-    (q_expt, q_op_star_star),
-    (q_op_h_, q_op_h_),
-    (q_minus, q_op_h_),
-  ] {
+  for
+    p in [
+      (q_or, q_n_sp_dot_co__cr__dot_sp),
+      (q_and, q_n_sp_dot_ca__cn__cd__dot_sp),
+      (q_not, q_n_sp_dot_cn__co__ct__dot_sp),
+      (q_equal, q_n_sp_dot_ce__cq__dot_sp),
+      (q_notequal, q_n_sp_dot_cn__ce__dot_sp),
+      (q_op_gt, q_n_sp_dot_cg__ct__dot_sp),
+      (q_greaterp, q_n_sp_dot_cg__ct__dot_sp),
+      (q_geqp, q_n_sp_dot_cg__ce__dot_sp),
+      (q_op_lt, q_n_sp_dot_cl__ct__dot_sp),
+      (q_lessp, q_n_sp_dot_cl__ct__dot_sp),
+      (q_leqp, q_n_sp_dot_cl__ce__dot_sp),
+      (q_op_plus, q_op_plus),
+      (q_plus, q_op_plus),
+      (q_op_star, q_op_star),
+      (q_times, q_op_star),
+      (q_quotient, q_op_sl),
+      (q_expt, q_op_star_star),
+      (q_op_h_, q_op_h_),
+      (q_minus, q_op_h_),
+    ] {
     put(p.0, q_ear_fortranop, p.1) |> ignore
   }
   put(Nil, q_ear_fortranname, Str(".false.")) |> ignore
   set(q_comma_star, Str(",")) |> ignore
   // Ratfor
   put(Nil, q_ear_ratforname, Str(".false.")) |> ignore
-  for p in [
-    (q_or, 1L),
-    (q_and, 2L),
-    (q_not, 3L),
-    (q_equal, 4L),
-    (q_notequal, 4L),
-    (q_greaterp, 4L),
-    (q_geqp, 4L),
-    (q_lessp, 4L),
-    (q_leqp, 4L),
-    (q_plus, 5L),
-    (q_times, 6L),
-    (q_quotient, 6L),
-    (q_minus, 7L),
-    (q_expt, 8L),
-  ] {
+  for
+    p in [
+      (q_or, 1L),
+      (q_and, 2L),
+      (q_not, 3L),
+      (q_equal, 4L),
+      (q_notequal, 4L),
+      (q_greaterp, 4L),
+      (q_geqp, 4L),
+      (q_lessp, 4L),
+      (q_leqp, 4L),
+      (q_plus, 5L),
+      (q_times, 6L),
+      (q_quotient, 6L),
+      (q_minus, 7L),
+      (q_expt, 8L),
+    ] {
     put(p.0, q_ear_ratforprecedence, Fix(p.1)) |> ignore
   }
-  for p in [
-    (q_or, Value::Str("||")),
-    (q_and, q_op_amp),
-    (q_not, q_op_bang),
-    (q_equal, q_op_eq_eq),
-    (q_notequal, q_op_bang_eq),
-    (q_greaterp, q_op_gt),
-    (q_geqp, q_op_gt_eq),
-    (q_lessp, q_op_lt),
-    (q_leqp, q_op_lt_eq),
-    (q_plus, q_op_plus),
-    (q_times, q_op_star),
-    (q_quotient, q_op_sl),
-    (q_expt, q_op_star_star),
-    (q_minus, q_op_h_),
-  ] {
+  for
+    p in [
+      (q_or, Value::Str("||")),
+      (q_and, q_op_amp),
+      (q_not, q_op_bang),
+      (q_equal, q_op_eq_eq),
+      (q_notequal, q_op_bang_eq),
+      (q_greaterp, q_op_gt),
+      (q_geqp, q_op_gt_eq),
+      (q_lessp, q_op_lt),
+      (q_leqp, q_op_lt_eq),
+      (q_plus, q_op_plus),
+      (q_times, q_op_star),
+      (q_quotient, q_op_sl),
+      (q_expt, q_op_star_star),
+      (q_minus, q_op_h_),
+    ] {
     put(p.0, q_ear_ratforop, p.1) |> ignore
   }
   // C
   put(Nil, q_ear_cname, Fix(0L)) |> ignore
-  for p in [
-    (q_or, 1L),
-    (q_and, 2L),
-    (q_equal, 3L),
-    (q_notequal, 3L),
-    (q_greaterp, 4L),
-    (q_geqp, 4L),
-    (q_lessp, 4L),
-    (q_leqp, 4L),
-    (q_plus, 5L),
-    (q_times, 6L),
-    (q_quotient, 6L),
-    (q_not, 7L),
-    (q_minus, 7L),
-  ] {
+  for
+    p in [
+      (q_or, 1L),
+      (q_and, 2L),
+      (q_equal, 3L),
+      (q_notequal, 3L),
+      (q_greaterp, 4L),
+      (q_geqp, 4L),
+      (q_lessp, 4L),
+      (q_leqp, 4L),
+      (q_plus, 5L),
+      (q_times, 6L),
+      (q_quotient, 6L),
+      (q_not, 7L),
+      (q_minus, 7L),
+    ] {
     put(p.0, q_ear_cprecedence, Fix(p.1)) |> ignore
   }
-  for p in [
-    (q_and, q_op_amp_amp),
-    (q_not, q_op_bang),
-    (q_equal, q_op_eq_eq),
-    (q_notequal, q_op_bang_eq),
-    (q_greaterp, q_op_gt),
-    (q_geqp, q_op_gt_eq),
-    (q_lessp, q_op_lt),
-    (q_leqp, q_op_lt_eq),
-    (q_plus, q_op_plus),
-    (q_times, q_op_star),
-    (q_quotient, q_op_sl),
-    (q_minus, q_op_h_),
-    (q_or, Value::Str("||")),
-  ] {
+  for
+    p in [
+      (q_and, q_op_amp_amp),
+      (q_not, q_op_bang),
+      (q_equal, q_op_eq_eq),
+      (q_notequal, q_op_bang_eq),
+      (q_greaterp, q_op_gt),
+      (q_geqp, q_op_gt_eq),
+      (q_lessp, q_op_lt),
+      (q_leqp, q_op_lt_eq),
+      (q_plus, q_op_plus),
+      (q_times, q_op_star),
+      (q_quotient, q_op_sl),
+      (q_minus, q_op_h_),
+      (q_or, Value::Str("||")),
+    ] {
     put(p.0, q_ear_cop, p.1) |> ignore
   }
 }

@@ -91,9 +91,7 @@ fn psexpt_fn(p : Value) -> Value raise {
   } else if e_eq(rczero(), ps_le(p)).truthy() {
     pstimes(
       psexpt_fn2(srdis(lc(terms(p)))),
-      psexpt_fn(
-        pscheck(gvar_o(p), list1(trunc_lvl(p)), n__term(terms(p))),
-      ),
+      psexpt_fn(pscheck(gvar_o(p), list1(trunc_lvl(p)), n__term(terms(p)))),
     )
   } else {
     Nil
@@ -180,10 +178,10 @@ fn gvar_logp(gvar : Value) -> Value raise {
   if consp(var2) &&
     eq(caar(var2), q_mexpt) &&
     equal(caddr(var2), Fix(-1L)) &&
-    {
+    ({
       var2 = cadr(var2)
       consp(var2)
-    } &&
+    }) &&
     eq(caar(var2), q_p_log) {
     var2
   } else {
@@ -340,13 +338,13 @@ fn lim_times(lim1 : Value, lim2 : Value) -> Value raise {
   } else if lim_zerop(lim1).truthy() && lim_zerop(lim2).truthy() {
     lim = q_d_pos
   } else if (if lim_finitep(lim2).truthy() {
-               let tmp = lim1
-               lim1 = lim2
-               lim2 = tmp
-               true
-             } else {
-               false
-             }) ||
+      let tmp = lim1
+      lim1 = lim2
+      lim2 = tmp
+      true
+    } else {
+      false
+    }) ||
     lim_finitep(lim1).truthy() {
     // After the ROTATEF above, LIM1 is the finite one, so the infinity test
     // must look at LIM2.
@@ -447,10 +445,9 @@ fn expand_and_disrep(term : Value, p : Value) -> Value raise {
     list1(mul2_star(srdis(a), x_n))
   } else {
     mapcar(
-      subterm => mul2_star(
-        cons(list1(q_mtimes), expand_and_disrep(subterm, a)),
-        x_n,
-      ),
+      subterm => {
+        mul2_star(cons(list1(q_mtimes), expand_and_disrep(subterm, a)), x_n)
+      },
       terms(a),
     )
   }
@@ -579,10 +576,10 @@ fn adjoin_pvar(g : Value) -> Value raise {
   }
   if eq(caar(kernel), q_mexpt) &&
     eq(cadr(kernel), q_d__pcte) &&
-    {
+    ({
       expt = caddr(kernel)
       !atom(expt)
-    } &&
+    }) &&
     eq(caar(expt), q_mtimes) &&
     !mfree(expt, list1(q_d__pcti)).truthy() {
     let rp = trisplit(expt)
@@ -601,9 +598,7 @@ fn adjoin_pvar(g : Value) -> Value raise {
   }
   if eq(caar(kernel), q_mexpt) {
     expt = caddr(kernel)
-    if !atom(expt) &&
-      eq(caar(expt), q_mtimes) &&
-      d_ratnump(cadr(expt)).truthy() {
+    if !atom(expt) && eq(caar(expt), q_mtimes) && d_ratnump(cadr(expt)).truthy() {
       pow = cadr(expt)
       kernel = power_star(kernel, inv_star(pow))
       g = prep1(kernel)
@@ -818,9 +813,7 @@ fn stronger_var_q(v1 : Value, v2 : Value) -> Value raise {
 
 ///|
 fn neg_monom_q(exp_ : Value) -> Value raise {
-  if mtimesp(exp_).truthy() &&
-    equal(cadr(exp_), Fix(-1L)) &&
-    cdddr(exp_) is Nil {
+  if mtimesp(exp_).truthy() && equal(cadr(exp_), Fix(-1L)) && cdddr(exp_) is Nil {
     caddr(exp_)
   } else {
     Nil
@@ -904,7 +897,14 @@ fn stronger_datum_q(d1 : Value, d2 : Value) -> Value raise {
   let mut answer : Value = Nil
   while !end_flag {
     answer = retrieve(
-      list([list1(q_mtext), sym("Is  "), d1, sym(" stronger than "), d2, sym("?")]),
+      list([
+        list1(q_mtext),
+        sym("Is  "),
+        d1,
+        sym(" stronger than "),
+        d2,
+        sym("?"),
+      ]),
       Nil,
     )
     if hayat__memq_arr(answer, [q_d_yes, q_d_y, q_d_no, q_d_n]) {
@@ -1232,9 +1232,7 @@ fn pslog(p : Value) -> Value raise {
 
 ///|
 fn invert_terms(terms : Value) -> Value raise {
-  nreverse(
-    mapc(x => rplaca(x, e_(e(x))) |> ignore, terms),
-  )
+  nreverse(mapc(x => rplaca(x, e_(e(x))) |> ignore, terms))
 }
 
 ///|
@@ -1348,9 +1346,7 @@ fn pslog_monom(monom : Value) -> Value raise {
       if equal(tvar_lim(cadr(var2)), q_d_minf) {
         c = rcexpt(rcmone(), ps_le(monom))
         logvar = psminus(
-          adjoin_tvar(
-            list2(list1(q_p_log), mul2_star(Fix(-1L), cadr(var2))),
-          ),
+          adjoin_tvar(list2(list1(q_p_log), mul2_star(Fix(-1L), cadr(var2)))),
         )
       } else {
         logvar = psminus(adjoin_tvar(list2(list1(q_p_log), cadr(var2))))
@@ -1362,13 +1358,7 @@ fn pslog_monom(monom : Value) -> Value raise {
     }
   }
   psplus(
-    pslog(
-      if c.truthy() {
-        pstimes(c, ps_lc(monom))
-      } else {
-        ps_lc(monom)
-      },
-    ),
+    pslog(if c.truthy() { pstimes(c, ps_lc(monom)) } else { ps_lc(monom) }),
     pstimes(ps_le(monom), logvar),
   )
 }
@@ -1404,7 +1394,10 @@ fn pslog3(p : Value) -> Value raise {
       if !symval(q_d_taylor_logexpand).truthy() {
         list2(list1(q_p_log), p)
       } else {
-        sub_star(list2(list1(q_p_log), cadr(p)), list2(list1(q_p_log), caddr(p)))
+        sub_star(
+          list2(list1(q_p_log), cadr(p)),
+          list2(list1(q_p_log), caddr(p)),
+        )
       },
     )
   } else if symval(q_full_log).truthy() && !free(p, q_d__pcti).truthy() {
@@ -1435,7 +1428,11 @@ fn getfun_lt(fun : Value) -> Value raise {
   } else {
     exp_datum = get(oper_name(fun), q_sp2)
     if exp_datum.truthy() {
-      exp_datum = get_lexp(subst(dummy_var(), q_sp2var, exp_datum), rcone(), Nil)
+      exp_datum = get_lexp(
+        subst(dummy_var(), q_sp2var, exp_datum),
+        rcone(),
+        Nil,
+      )
       if psp(exp_datum).truthy() {
         ps_lt(exp_datum)
       } else {
@@ -1523,11 +1520,7 @@ fn expexp_funs(
     let coef = rctimes(
       e_sl_sl(
         sign,
-        e2=if e_eq(inc, rcone()).truthy() {
-          e
-        } else {
-          e_star(e, e1_(e))
-        },
+        e2=if e_eq(inc, rcone()).truthy() { e } else { e_star(e, e1_(e)) },
       ),
       cons(Fix(1L), cdr(lc(lt_l))),
     )
@@ -1542,7 +1535,12 @@ fn expexp_funs(
 /// Returns series expansion of %expintegral_si from term x^i to term x^max;
 /// sign is sign of term x^i (1 or -1); ifac is i! (to avoid repeated
 /// computation).
-fn expsi_series(i : Value, sign : Value, ifac : Value, max_ : Value) -> Value raise {
+fn expsi_series(
+  i : Value,
+  sign : Value,
+  ifac : Value,
+  max_ : Value,
+) -> Value raise {
   if num_gt(i, max_) {
     // we have all powers up to max
     Nil
@@ -1713,11 +1711,7 @@ fn expasin_funs(pw : Value, l : Value, chng : Value) -> Value raise {
     add_term(
       lt_l,
       term_or_e=e,
-      c=if atom(x) {
-        x
-      } else {
-        cons(cadr(x), caddr(x))
-      },
+      c=if atom(x) { x } else { cons(cadr(x), caddr(x)) },
     )
     |> ignore
     lt_l = n__term(lt_l)
@@ -1777,26 +1771,23 @@ fn known_ps(fun : Value) -> Value raise {
 ///|
 /// SRF is only called externally; by RATF and SIMPEXPT.
 fn srf(x : Value) -> Value raise {
-  with_specials(
-    [(q_exact_poly, t), (q_tlist, Nil), (q_ear_within_srf_q, t)],
-    () => {
-      let x = taylor1(x, Nil)
-      set(q_tlist, mrat_tlist(x)) |> ignore
-      // Set trunc levels in the local tlist to correspond to the maximum
-      // level occurring in any series.
-      let mut data = symval(q_tlist)
-      let mut truncs = trunc_vector(mrat_ps(x), Nil)
-      while !(data is Nil) {
-        if car(truncs).truthy() &&
-          e_gt(car(truncs), current_trunc(car(data))).truthy() {
-          rplaca(cadr(car(data)), car(truncs)) |> ignore
-        }
-        data = cdr(data)
-        truncs = cdr(truncs)
+  with_specials([(q_exact_poly, t), (q_tlist, Nil), (q_ear_within_srf_q, t)], () => {
+    let x = taylor1(x, Nil)
+    set(q_tlist, mrat_tlist(x)) |> ignore
+    // Set trunc levels in the local tlist to correspond to the maximum
+    // level occurring in any series.
+    let mut data = symval(q_tlist)
+    let mut truncs = trunc_vector(mrat_ps(x), Nil)
+    while !(data is Nil) {
+      if car(truncs).truthy() &&
+        e_gt(car(truncs), current_trunc(car(data))).truthy() {
+        rplaca(cadr(car(data)), car(truncs)) |> ignore
       }
-      x
-    },
-  )
+      data = cdr(data)
+      truncs = cdr(truncs)
+    }
+    x
+  })
 }
 
 ///|

@@ -579,25 +579,27 @@ fn cmnull(n : Value) -> Value raise {
   let mone = cmod(Fix(-1L))
   let fa = symval(q_fctc)
   let ia = symval(q_invc)
-  for i in 0..=sub1n {
+  for i in 0..<=sub1n {
     aset1(fa, i, Fix(-1L)) |> ignore
     aset1(ia, i, Fix(-1L)) |> ignore
   }
   let mut k = 1
   let mut nullsp = list1(Fix(1L))
-  let ga = (r : Int, c : Int) => aref(symval(q_anotype), [r, c])
-  let sa = (r : Int, c : Int, v : Value) => aset(symval(q_anotype), [r, c], v)
+  let ga = (r : Int32, c : Int32) => aref(symval(q_anotype), [r, c])
+  let sa = (r : Int32, c : Int32, v : Value) => {
+    aset(symval(q_anotype), [r, c], v)
+  }
   while k <= sub1n {
     let mut j = 0
     // n3a
     while j <= sub1n &&
-      (equal(ga(k, j), Fix(0L)) || num_gt(aref1(fa, j), Fix(-1L))) {
+          (equal(ga(k, j), Fix(0L)) || num_gt(aref1(fa, j), Fix(-1L))) {
       j += 1
     }
     if j > sub1n {
       // null
       let mut nullv : Value = Nil
-      for s in 0..=sub1n {
+      for s in 0..<=sub1n {
         if s == k {
           nullv = cons(int(s), cons(Fix(1L), nullv))
         } else if num_gt(aref1(ia, s), Fix(-1L)) {
@@ -617,13 +619,13 @@ fn cmnull(n : Value) -> Value raise {
       aset1(ia, k, int(j)) |> ignore
       aset1(fa, j, int(k)) |> ignore
       let m = ptimes(mone, painvmod(ga(k, j)))
-      for s in k..=sub1n {
+      for s in k..<=sub1n {
         sa(s, j, ptimes(m, ga(s, j))) |> ignore
       }
-      for s in 0..=sub1n {
+      for s in 0..<=sub1n {
         if s != j {
           let aks = ga(k, s)
-          for i in k..=sub1n {
+          for i in k..<=sub1n {
             sa(i, s, pplus(ga(i, s), ptimes(ga(i, j), aks))) |> ignore
           }
         }

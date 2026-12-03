@@ -2,21 +2,30 @@
 // src/numerical/slatec/dqpsrt.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQPSRT (numerical/slatec/dqpsrt.lisp).
-pub fn dqpsrt(limit : Int, last_ : Int, maxerr : Int, ermax : Double, elist : FixedArray[Double], elist_off : Int, iord : FixedArray[Int], iord_off : Int, nrmax : Int) -> (Int, Double, Int) {
+pub fn dqpsrt(
+  limit : Int32,
+  last_ : Int32,
+  maxerr : Int32,
+  ermax : Double,
+  elist : FixedArray[Double],
+  elist_off : Int32,
+  iord : FixedArray[Int32],
+  iord_off : Int32,
+  nrmax : Int32,
+) -> (Int32, Double, Int32) {
   let mut maxerr = maxerr
   let mut ermax = ermax
   let mut nrmax = nrmax
-  let mut i : Int = 0
-  let mut ibeg : Int = 0
-  let mut ido : Int = 0
-  let mut isucc : Int = 0
-  let mut j : Int = 0
-  let mut jbnd : Int = 0
-  let mut jupbn : Int = 0
-  let mut k : Int = 0
+  let mut i : Int32 = 0
+  let mut ibeg : Int32 = 0
+  let mut ido : Int32 = 0
+  let mut isucc : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jbnd : Int32 = 0
+  let mut jupbn : Int32 = 0
+  let mut k : Int32 = 0
   let mut errmax : Double = 0.0
   let mut errmin : Double = 0.0
   let mut pc2 = 0
@@ -42,7 +51,7 @@ pub fn dqpsrt(limit : Int, last_ : Int, maxerr : Int, ermax : Double, elist : Fi
         let mut cnt3 = i_max(0, (ido - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          isucc = iord[iord_off + ((nrmax - 1) - 1)]
+          isucc = iord[iord_off + (nrmax - 1 - 1)]
           if errmax <= elist[elist_off + (isucc - 1)] {
             pc2 = 2
             continue tb1~
@@ -57,8 +66,8 @@ pub fn dqpsrt(limit : Int, last_ : Int, maxerr : Int, ermax : Double, elist : Fi
       }
       2 => {
         jupbn = last_
-        if last_ > ((limit / 2) + 2) {
-          jupbn = (limit + 3) - last_
+        if last_ > limit / 2 + 2 {
+          jupbn = limit + 3 - last_
         }
         errmin = elist[elist_off + (last_ - 1)]
         jbnd = jupbn - 1
@@ -75,7 +84,7 @@ pub fn dqpsrt(limit : Int, last_ : Int, maxerr : Int, ermax : Double, elist : Fi
             pc2 = 4
             continue tb1~
           }
-          iord[iord_off + ((i - 1) - 1)] = isucc
+          iord[iord_off + (i - 1 - 1)] = isucc
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -89,7 +98,7 @@ pub fn dqpsrt(limit : Int, last_ : Int, maxerr : Int, ermax : Double, elist : Fi
         continue tb1~
       }
       4 => {
-        iord[iord_off + ((i - 1) - 1)] = maxerr
+        iord[iord_off + (i - 1 - 1)] = maxerr
         k = jbnd
         let mut cnt5 = i_max(0, (jbnd - i + 1) / 1)
         j = i
@@ -99,7 +108,7 @@ pub fn dqpsrt(limit : Int, last_ : Int, maxerr : Int, ermax : Double, elist : Fi
             pc2 = 5
             continue tb1~
           }
-          iord[iord_off + ((k + 1) - 1)] = isucc
+          iord[iord_off + (k + 1 - 1)] = isucc
           k = k - 1
           j = j + 1
           cnt5 = cnt5 - 1
@@ -109,7 +118,7 @@ pub fn dqpsrt(limit : Int, last_ : Int, maxerr : Int, ermax : Double, elist : Fi
         continue tb1~
       }
       5 => {
-        iord[iord_off + ((k + 1) - 1)] = last_
+        iord[iord_off + (k + 1 - 1)] = last_
         pc2 = 6
         continue tb1~
       }
@@ -118,9 +127,7 @@ pub fn dqpsrt(limit : Int, last_ : Int, maxerr : Int, ermax : Double, elist : Fi
         ermax = elist[elist_off + (maxerr - 1)]
         return (maxerr, ermax, nrmax)
       }
-      7 => {
-        return (maxerr, ermax, nrmax)
-      }
+      7 => return (maxerr, ermax, nrmax)
       _ => panic()
     }
   }

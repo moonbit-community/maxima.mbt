@@ -43,7 +43,7 @@ fn share_draw__adaptive_plot(
   f_a : Value,
   f_b : Value,
   f_c : Value,
-  depth : Int,
+  depth : Int32,
   eps : Value,
 ) -> Value raise {
   adaptive_plot(
@@ -95,7 +95,7 @@ fn share_draw__set_option(opt : Value, val : Value) -> Value raise {
 
 ///|
 /// ($length x) as an Int.
-fn share_draw__mlength(x : Value) -> Int raise {
+fn share_draw__mlength(x : Value) -> Int32 raise {
   to_int(d_length(x))
 }
 
@@ -194,9 +194,24 @@ fn share_draw__transform_lists3(
     let f2 = symval(q_ear_draw_transform_f2)
     let f3 = symval(q_ear_draw_transform_f3)
     (
-      share_draw__mapcar3((u1, u2, u3) => funcall(f1, [u1, u2, u3]), xold, yold, zold),
-      share_draw__mapcar3((u1, u2, u3) => funcall(f2, [u1, u2, u3]), xold, yold, zold),
-      share_draw__mapcar3((u1, u2, u3) => funcall(f3, [u1, u2, u3]), xold, yold, zold),
+      share_draw__mapcar3(
+        (u1, u2, u3) => funcall(f1, [u1, u2, u3]),
+        xold,
+        yold,
+        zold,
+      ),
+      share_draw__mapcar3(
+        (u1, u2, u3) => funcall(f2, [u1, u2, u3]),
+        xold,
+        yold,
+        zold,
+      ),
+      share_draw__mapcar3(
+        (u1, u2, u3) => funcall(f3, [u1, u2, u3]),
+        xold,
+        yold,
+        zold,
+      ),
     )
   } else {
     (x, y, z)
@@ -618,7 +633,11 @@ fn update_transform(val : Value) -> Value raise {
       ),
     ).truthy() {
     // transformation in 2d
-    let vars = list([list1(q_mlist), nth_m(q_d_third, val), nth_m(q_d_fourth, val)])
+    let vars = list([
+      list1(q_mlist),
+      nth_m(q_d_third, val),
+      nth_m(q_d_fourth, val),
+    ])
     share_draw__set_option(q_d_transform, val) |> ignore
     set(q_ear_draw_transform_dimensions, Fix(2L)) |> ignore
     set(
@@ -785,11 +804,7 @@ fn share_draw__update_texture(
 ///|
 fn update_enhanced3d(val : Value) -> Value raise {
   share_draw__update_texture(
-    val,
-    q_d_enhanced3d,
-    q_ear_draw_enhanced3d_type,
-    q_ear_draw_enhanced3d_fun,
-    "enhanced3d",
+    val, q_d_enhanced3d, q_ear_draw_enhanced3d_type, q_ear_draw_enhanced3d_fun, "enhanced3d",
   )
 }
 
@@ -814,11 +829,7 @@ fn update_isolines_expression(vars : Value) -> Value raise {
 ///|
 fn update_isolines(val : Value) -> Value raise {
   share_draw__update_texture(
-    val,
-    q_d_isolines,
-    q_ear_draw_isolines_type,
-    q_ear_draw_isolines_fun,
-    "isolines",
+    val, q_d_isolines, q_ear_draw_isolines_type, q_ear_draw_isolines_fun, "isolines",
   )
 }
 
@@ -933,10 +944,7 @@ fn update_interpolate_color(val : Value) -> Value raise {
 fn update_allocation(val : Value) -> Value raise {
   if d_listp(val).truthy() &&
     share_draw__mlength(val) == 2 &&
-    every(
-      z => d_listp(z).truthy() && share_draw__mlength(z) == 2,
-      rest(val),
-    ) {
+    every(z => d_listp(z).truthy() && share_draw__mlength(z) == 2, rest(val)) {
     let fval = rest(d_float(val))
     let cls = list([
       cadar(fval),
@@ -945,9 +953,7 @@ fn update_allocation(val : Value) -> Value raise {
       caddr(cadr(fval)),
     ])
     if every(
-        z => lfloat(z).truthy() &&
-          num_ge(z, Flo(0.0)) &&
-          num_le(z, Flo(1.0)),
+        z => lfloat(z).truthy() && num_ge(z, Flo(0.0)) && num_le(z, Flo(1.0)),
         cls,
       ) {
       share_draw__set_option(q_d_allocation, cls)
@@ -1027,10 +1033,7 @@ fn update_palette(val : Value) -> Value raise {
     share_draw__set_option(q_d_palette, val)
   } else if d_listp(val).truthy() &&
     share_draw__mlength(val) == 3 &&
-    every(
-      x => integerp(x) && num_le(num_abs(x), Fix(36L)),
-      cdr(val),
-    ) {
+    every(x => integerp(x) && num_le(num_abs(x), Fix(36L)), cdr(val)) {
     share_draw__set_option(q_d_palette, rest(val))
   } else if d_listp(val).truthy() && !d_listp(cadr(val)).truthy() {
     // user defined palette without transparency
@@ -1192,9 +1195,9 @@ fn share_draw__update_tics(opt : Value, val : Value) -> Value raise {
     share_draw__set_option(opt, Str("(" + string_right_trim(",", str) + ")"))
   } else if d_setp(val).truthy() &&
     every(
-      z => d_listp(z).truthy() &&
-        share_draw__mlength(z) == 2 &&
-        numberp(caddr(z)),
+      z => {
+        d_listp(z).truthy() && share_draw__mlength(z) == 2 && numberp(caddr(z))
+      },
       cdr(val),
     ) {
     // {[lab1,n1],[lab2,n2],...}
@@ -1315,7 +1318,9 @@ fn update_gr_option(opt : Value, val : Value) -> Value raise {
     } else {
       merr("draw: illegal colorbox option: ~M ", [val])
     }
-  } else if opt_is([q_d_line_type, q_d_xaxis_type, q_d_yaxis_type, q_d_zaxis_type]) {
+  } else if opt_is([
+      q_d_line_type, q_d_xaxis_type, q_d_yaxis_type, q_d_zaxis_type,
+    ]) {
     update_linestyle(opt, val)
   } else if opt_is([q_d_capping]) {
     update_capping(val)
@@ -1349,7 +1354,8 @@ fn update_gr_option(opt : Value, val : Value) -> Value raise {
   } else if opt_is([q_d_isolines]) {
     update_isolines(val)
   } else if opt_is([
-      q_d_xtics, q_d_ytics, q_d_xtics_secondary, q_d_ytics_secondary, q_d_ztics, q_d_cbtics,
+      q_d_xtics, q_d_ytics, q_d_xtics_secondary, q_d_ytics_secondary, q_d_ztics,
+      q_d_cbtics,
     ]) {
     share_draw__update_tics(opt, val)
   } else if opt_is([q_d_terminal]) {
@@ -1369,7 +1375,10 @@ fn update_gr_option(opt : Value, val : Value) -> Value raise {
       merr("draw: illegal head type for vectors: ~M", [val])
     }
   } else if opt_is([q_d_contour]) {
-    if list_member(val, list([q_d_none, q_d_base, q_d_surface, q_d_both, q_d_map])).truthy() {
+    if list_member(
+        val,
+        list([q_d_none, q_d_base, q_d_surface, q_d_both, q_d_map]),
+      ).truthy() {
       share_draw__set_option(opt, val)
     } else {
       merr("draw: illegal contour allocation: ~M", [val])
@@ -1439,33 +1448,51 @@ fn update_gr_option(opt : Value, val : Value) -> Value raise {
     // DEPRECATED OPTIONS
   } else if opt_is([q_d_tube_extremes]) {
     d_print(
-      list1(Str("Warning: 'tube_extremes' is deprecated, using 'capping' instead...")),
+      list1(
+        Str(
+          "Warning: 'tube_extremes' is deprecated, using 'capping' instead...",
+        ),
+      ),
     )
     |> ignore
     update_capping(
-      share_draw__substitute(Nil, q_d_open, share_draw__substitute(t, q_d_closed, val)),
+      share_draw__substitute(
+        Nil,
+        q_d_open,
+        share_draw__substitute(t, q_d_closed, val),
+      ),
     )
   } else if opt_is([q_d_file_bgcolor]) {
     d_print(
       list1(
-        Str("Warning: 'file_bgcolor' is deprecated, using 'background_color' instead..."),
+        Str(
+          "Warning: 'file_bgcolor' is deprecated, using 'background_color' instead...",
+        ),
       ),
     )
     |> ignore
     update_color(q_d_background_color, val)
   } else if opt_is([q_d_rot_vertical]) {
-    d_print(list1(Str("Warning: 'rot_vertical' is deprecated, using 'view' instead...")))
+    d_print(
+      list1(
+        Str("Warning: 'rot_vertical' is deprecated, using 'view' instead..."),
+      ),
+    )
     |> ignore
     update_view(list([list1(q_mlist), val, second(get_option(q_d_view))]))
   } else if opt_is([q_d_rot_horizontal]) {
     d_print(
-      list1(Str("Warning: 'rot_horizontal' is deprecated, using 'view' instead...")),
+      list1(
+        Str("Warning: 'rot_horizontal' is deprecated, using 'view' instead..."),
+      ),
     )
     |> ignore
     update_view(list([list1(q_mlist), first(get_option(q_d_view)), val]))
   } else if opt_is([q_d_pic_width]) {
     d_print(
-      list1(Str("Warning: 'pic_width' is deprecated, using 'dimensions' instead...")),
+      list1(
+        Str("Warning: 'pic_width' is deprecated, using 'dimensions' instead..."),
+      ),
     )
     |> ignore
     update_dimensions(
@@ -1473,7 +1500,11 @@ fn update_gr_option(opt : Value, val : Value) -> Value raise {
     )
   } else if opt_is([q_d_pic_height]) {
     d_print(
-      list1(Str("Warning: 'pic_height' is deprecated, using 'dimensions' instead...")),
+      list1(
+        Str(
+          "Warning: 'pic_height' is deprecated, using 'dimensions' instead...",
+        ),
+      ),
     )
     |> ignore
     update_dimensions(
@@ -1481,7 +1512,9 @@ fn update_gr_option(opt : Value, val : Value) -> Value raise {
     )
   } else if opt_is([q_d_eps_width, q_d_pdf_width]) {
     d_print(
-      list1(Str("Warning: 'eps_width' is deprecated, using 'dimensions' instead...")),
+      list1(
+        Str("Warning: 'eps_width' is deprecated, using 'dimensions' instead..."),
+      ),
     )
     |> ignore
     update_dimensions(
@@ -1493,7 +1526,11 @@ fn update_gr_option(opt : Value, val : Value) -> Value raise {
     )
   } else if opt_is([q_d_eps_height, q_d_pdf_height]) {
     d_print(
-      list1(Str("Warning: 'eps_height' is deprecated, using 'dimensions' instead...")),
+      list1(
+        Str(
+          "Warning: 'eps_height' is deprecated, using 'dimensions' instead...",
+        ),
+      ),
     )
     |> ignore
     update_dimensions(
@@ -1527,7 +1564,8 @@ fn near_equal(a : Value, b : Value) -> Value raise {
 /// Copies multidimensional arrays.
 fn copy_array(array : Value) -> Value raise {
   match array {
-    Vec(a) => Vec({ data: a.data.copy(), dims: a.dims.copy(), fill: None, elt: a.elt })
+    Vec(a) =>
+      Vec({ data: a.data.copy(), dims: a.dims.copy(), fill: None, elt: a.elt, })
     _ => raise LispError::SimpleError("copy-array: not an array")
   }
 }
@@ -1605,18 +1643,18 @@ fn find_triangles(
   let mut oldval = make_array([nx + 1, ny + 1], elt="flonum")
   let newval = make_array([nx + 1, ny + 1], elt="flonum")
   // initialize coordinate arrays
-  for i in 0..=nx {
+  for i in 0..<=nx {
     px[i] = num_add(xmin, num_mul(int(i), dx))
   }
-  for j in 0..=ny {
+  for j in 0..<=ny {
     py[j] = num_add(ymin, num_mul(int(j), dy))
   }
-  for k in 0..=nz {
+  for k in 0..<=nz {
     pz[k] = num_add(zmin, num_mul(int(k), dz))
   }
   // initialize first layer
-  for i in 0..=nx {
-    for j in 0..=ny {
+  for i in 0..<=nx {
+    for j in 0..<=ny {
       let fxy = funcall(fcn, [px[i], py[j], pz[0]])
       if floatp(fxy) {
         aset(oldval, [i, j], fxy) |> ignore
@@ -1627,18 +1665,15 @@ fn find_triangles(
   }
   let triangles_table = symval(q_ear_i3d_triangles)
   // begin triangularization process
-  for k in 1..=nz {
+  for k in 1..<=nz {
     // calculate node values in new layer
-    for i in 0..=nx {
-      for j in 0..=ny {
+    for i in 0..<=nx {
+      for j in 0..<=ny {
         let fxy = funcall(fcn, [px[i], py[j], pz[k]])
         if floatp(fxy) {
           aset(newval, [i, j], fxy) |> ignore
         } else {
-          merr(
-            "draw3d (implicit): check surface definition; non real value",
-            [],
-          )
+          merr("draw3d (implicit): check surface definition; non real value", [])
           |> ignore
         }
       }
@@ -1668,24 +1703,26 @@ fn find_triangles(
         // edges intersecting the surface
         let triangles = aref1(triangles_table, cubidx)
         let vertices = (
-          i1 : Int,
-          j1 : Int,
-          k1 : Int,
-          i2 : Int,
-          j2 : Int,
-          k2 : Int,
-          e1 : Int,
-          e2 : Int,
-        ) => edge_interpolation(
-          px[i1],
-          py[j1],
-          pz[k1],
-          px[i2],
-          py[j2],
-          pz[k2],
-          val[e1],
-          val[e2],
-        )
+          i1 : Int32,
+          j1 : Int32,
+          k1 : Int32,
+          i2 : Int32,
+          j2 : Int32,
+          k2 : Int32,
+          e1 : Int32,
+          e2 : Int32,
+        ) => {
+          edge_interpolation(
+            px[i1],
+            py[j1],
+            pz[k1],
+            px[i2],
+            py[j2],
+            pz[k2],
+            val[e1],
+            val[e2],
+          )
+        }
         let mut e = 0
         while to_int(aref1(triangles, e)) != -1 {
           let v = match to_int(aref1(triangles, e)) {
@@ -2296,4 +2333,3 @@ let share_draw__grcommon_colors : Array[(String, String)] = [
   ("yellow3", "#CDCD00"),
   ("yellow4", "#8B8B00"),
 ]
-

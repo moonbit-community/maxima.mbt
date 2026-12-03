@@ -2,22 +2,44 @@
 // share/odepack/src/md.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine MD (share/odepack/src/md.lisp).
-pub fn md(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_off : Int, max_ : Int, v : FixedArray[Int], v_off : Int, l : FixedArray[Int], l_off : Int, head : FixedArray[Int], head_off : Int, last_ : FixedArray[Int], last__off : Int, next : FixedArray[Int], next_off : Int, mark : FixedArray[Int], mark_off : Int, flag : Int) -> Int {
+pub fn md(
+  n : Int32,
+  ia : FixedArray[Int32],
+  ia_off : Int32,
+  ja : FixedArray[Int32],
+  ja_off : Int32,
+  max_ : Int32,
+  v : FixedArray[Int32],
+  v_off : Int32,
+  l : FixedArray[Int32],
+  l_off : Int32,
+  head : FixedArray[Int32],
+  head_off : Int32,
+  last_ : FixedArray[Int32],
+  last__off : Int32,
+  next : FixedArray[Int32],
+  next_off : Int32,
+  mark : FixedArray[Int32],
+  mark_off : Int32,
+  flag : Int32,
+) -> Int32 {
   let mut flag = flag
-  let mut tag : Int = 0
-  let mut dmin : Int = 0
-  let mut ek : Int = 0
-  let mut tail : Int = 0
-  let mut k : Int = 0
+  let mut tag : Int32 = 0
+  let mut dmin : Int32 = 0
+  let mut ek : Int32 = 0
+  let mut tail : Int32 = 0
+  let mut k : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         tag = 0
-        let mv3 = mdi(n, ia, ia_off, ja, ja_off, max_, v, v_off, l, l_off, head, head_off, last_, last__off, next, next_off, mark, mark_off, tag, flag)
+        let mv3 = mdi(
+          n, ia, ia_off, ja, ja_off, max_, v, v_off, l, l_off, head, head_off, last_,
+          last__off, next, next_off, mark, mark_off, tag, flag,
+        )
         flag = mv3
         if flag != 0 {
           return flag
@@ -55,12 +77,20 @@ pub fn md(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_
         last_[last__off + (ek - 1)] = dmin - 1
         tag = tag + last_[last__off + (ek - 1)]
         mark[mark_off + (ek - 1)] = tag
-        let mv4 = mdm(ek, tail, v, v_off, l, l_off, last_, last__off, next, next_off, mark, mark_off)
+        let mv4 = mdm(
+          ek, tail, v, v_off, l, l_off, last_, last__off, next, next_off, mark, mark_off,
+        )
         tail = mv4
-        let (mv5, mv6) = mdp(k, ek, tail, v, v_off, l, l_off, head, head_off, last_, last__off, next, next_off, mark, mark_off)
+        let (mv5, mv6) = mdp(
+          k, ek, tail, v, v_off, l, l_off, head, head_off, last_, last__off, next,
+          next_off, mark, mark_off,
+        )
         k = mv5
         tail = mv6
-        let mv7 = mdu(ek, dmin, v, v_off, l, l_off, head, head_off, last_, last__off, next, next_off, mark, mark_off)
+        let mv7 = mdu(
+          ek, dmin, v, v_off, l, l_off, head, head_off, last_, last__off, next, next_off,
+          mark, mark_off,
+        )
         dmin = mv7
         pc2 = 1
         continue tb1~
@@ -76,9 +106,7 @@ pub fn md(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_
         }
         return flag
       }
-      5 => {
-        return flag
-      }
+      5 => return flag
       _ => panic()
     }
   }

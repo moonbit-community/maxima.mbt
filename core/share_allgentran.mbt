@@ -31,7 +31,7 @@ fn allgentran__eval(form : Value) -> Value raise {
   match form {
     Nil => Nil
     Sym(_) => symval(form)
-    Cons({ car: op, cdr: args }) =>
+    Cons({ car: op, cdr: args, }) =>
       if eq(op, q_quote) {
         car(args)
       } else if eq(op, q_terpri) {
@@ -516,7 +516,10 @@ fn allgentran__peek_skip_ws(stream : Value) -> Value raise {
     match c {
       Char(' ' | '\t' | '\n' | '\r' | '\u{0c}') => read_char(stream~) |> ignore
       Char(_) => return c
-      _ => raise LispError::SimpleError("end of file on \{princ_to_string(stream)}")
+      _ =>
+        raise LispError::SimpleError(
+          "end of file on \{princ_to_string(stream)}",
+        )
     }
   }
   Nil
@@ -538,9 +541,9 @@ fn d_readvexp(in_ : Value) -> Value raise {
     set(q_n_starvexptrm, test_) |> ignore
   }
   set(q_n_starvexptrm, Char('$')) |> ignore
-  let r = with_special(q_ear_prompt_on_read_hang, Nil, () => mread(
-    list2(iport, Nil),
-  ))
+  let r = with_special(q_ear_prompt_on_read_hang, Nil, () => {
+    mread(list2(iport, Nil))
+  })
   caddr(r)
 }
 
@@ -1328,10 +1331,7 @@ fn allgentran__format1(
     if listp(elt) {
       allgentran__eval(elt) |> ignore
     } else {
-      if num_gt(
-          num_add(posn(), int(length(explode2(elt)))),
-          symval(linelen),
-        ) {
+      if num_gt(num_add(posn(), int(length(explode2(elt)))), symval(linelen)) {
         contline() |> ignore
       }
       princ_invert_case(elt) |> ignore
@@ -1489,12 +1489,14 @@ fn safe_caar(x : Value) -> Value raise {
 /// Translate forms from Maxima's internal representation into Lisp.
 fn franz(form : Value) -> Value raise {
   mapcar(
-    f => if list_member(f, list2(q_d_begin_group, q_d_end_group)).truthy() {
-      f
-    } else if macexpp(f).truthy() {
-      franzexp(f, Fix(0L), f)
-    } else {
-      franzstmt(f)
+    f => {
+      if list_member(f, list2(q_d_begin_group, q_d_end_group)).truthy() {
+        f
+      } else if macexpp(f).truthy() {
+        franzexp(f, Fix(0L), f)
+      } else {
+        franzstmt(f)
+      }
     },
     form,
   )
@@ -1584,11 +1586,7 @@ fn franzexp(exp_ : Value, ind : Value, context : Value) -> Value raise {
       list2(q_exp, franzexp(pow, Fix(3L), context))
     } else if eql(pow, Fix(-1L)) ||
       (listp(pow) && eq(caar(pow), q_mminus) && onep(cadr(pow)).truthy()) {
-      list3(
-        q_quotient,
-        franzexp(Fix(1L), ind, exp_),
-        franzexp(var_, ind, exp_),
-      )
+      list3(q_quotient, franzexp(Fix(1L), ind, exp_), franzexp(var_, ind, exp_))
     } else if numberp(pow) && minusp(pow) {
       list3(
         q_quotient,
@@ -1742,23 +1740,25 @@ fn simptimes1(terms : Value) -> Value raise {
   let mut denoms : Value = Nil
   let one = list2(Fix(1L), Flo(1.0))
   let mut terms = mapcan(
-    trm => if atom(trm) {
-      if list_member(trm, one).truthy() {
-        Nil
-      } else if list_member(trm, list2(Fix(-1L), Flo(-1.0))).truthy() {
+    trm => {
+      if atom(trm) {
+        if list_member(trm, one).truthy() {
+          Nil
+        } else if list_member(trm, list2(Fix(-1L), Flo(-1.0))).truthy() {
+          neg = !neg
+          Nil
+        } else {
+          list1(trm)
+        }
+      } else if eq(car(trm), q_minus) && list_member(cadr(trm), one).truthy() {
         neg = !neg
+        Nil
+      } else if eq(car(trm), q_quotient) && list_member(cadr(trm), one).truthy() {
+        denoms = aconc(denoms, caddr(trm))
         Nil
       } else {
         list1(trm)
       }
-    } else if eq(car(trm), q_minus) && list_member(cadr(trm), one).truthy() {
-      neg = !neg
-      Nil
-    } else if eq(car(trm), q_quotient) && list_member(cadr(trm), one).truthy() {
-      denoms = aconc(denoms, caddr(trm))
-      Nil
-    } else {
-      list1(trm)
     },
     simptimes2(terms),
   )
@@ -1782,12 +1782,14 @@ fn simptimes1(terms : Value) -> Value raise {
 ///|
 fn simptimes2(terms : Value) -> Value raise {
   mapcan(
-    trm => if atom(trm) {
-      list1(trm)
-    } else if eq(car(trm), q_times) {
-      simptimes2(cdr(trm))
-    } else {
-      list1(trm)
+    trm => {
+      if atom(trm) {
+        list1(trm)
+      } else if eq(car(trm), q_times) {
+        simptimes2(cdr(trm))
+      } else {
+        list1(trm)
+      }
     },
     terms,
   )
@@ -1850,12 +1852,14 @@ fn franzliteral(fn_ : Value, stmt : Value) -> Value raise {
   cons(
     fn_,
     mapcar(
-      exp_ => if memq(exp_, list2(q_d_tab, q_d_cr)).truthy() {
-        exp_
-      } else if listp(exp_) {
-        franzexp(exp_, Fix(0L), stmt)
-      } else {
-        stripdollar1(exp_)
+      exp_ => {
+        if memq(exp_, list2(q_d_tab, q_d_cr)).truthy() {
+          exp_
+        } else if listp(exp_) {
+          franzexp(exp_, Fix(0L), stmt)
+        } else {
+          stripdollar1(exp_)
+        }
       },
       cdr(stmt),
     ),
@@ -2002,7 +2006,7 @@ fn franzassign(stmt : Value) -> Value raise {
 
 ///|
 /// `(destructuring-bind (x exp stmt1 y stmt2) stmt ...)`
-fn allgentran__destructure(l : Value, n : Int) -> Array[Value] raise {
+fn allgentran__destructure(l : Value, n : Int32) -> Array[Value] raise {
   let a = list_to_array(l)
   if a.length() != n {
     raise LispError::SimpleError(
@@ -2131,9 +2135,7 @@ fn franzforin(stmt : Value) -> Value raise {
       ),
     )
   }
-  let dovars = list1(
-    list3(gvar, Fix(1L), list3(q_op_plus, gvar, Fix(1L))),
-  )
+  let dovars = list1(list3(gvar, Fix(1L), list3(q_op_plus, gvar, Fix(1L))))
   let doexit = list1(list3(q_op_gt, gvar, int(n)))
   if doexitcond.truthy() {
     list([
@@ -2215,21 +2217,8 @@ fn macexpp(exp_ : Value) -> Value raise {
       !memq(
         caar(exp_),
         list([
-          q_mcond,
-          q_mdefine,
-          q_mdo,
-          q_mdoin,
-          q_mgo,
-          q_mprog,
-          q_mprogn,
-          q_mreturn,
-          q_msetq,
-          q_d_end,
-          q_d_ev,
-          q_d_literal,
-          q_d_print,
-          q_d_readonly,
-          q_d_stop,
+          q_mcond, q_mdefine, q_mdo, q_mdoin, q_mgo, q_mprog, q_mprogn, q_mreturn,
+          q_msetq, q_d_end, q_d_ev, q_d_literal, q_d_print, q_d_readonly, q_d_stop,
           q_d_data,
         ]),
       ).truthy(),
@@ -2247,26 +2236,9 @@ fn maclogexpp(exp_ : Value) -> Value raise {
       !memq(
         caar(exp_),
         list([
-          q_mcond,
-          q_mdefine,
-          q_mdo,
-          q_mdoin,
-          q_mgo,
-          q_mexpt,
-          q_mminus,
-          q_mplus,
-          q_mprog,
-          q_mprogn,
-          q_mquotient,
-          q_mreturn,
-          q_msetq,
-          q_mtimes,
-          q_rat,
-          q_d_end,
-          q_d_ev,
-          q_d_print,
-          q_d_readonly,
-          q_d_stop,
+          q_mcond, q_mdefine, q_mdo, q_mdoin, q_mgo, q_mexpt, q_mminus, q_mplus,
+          q_mprog, q_mprogn, q_mquotient, q_mreturn, q_msetq, q_mtimes, q_rat, q_d_end,
+          q_d_ev, q_d_print, q_d_readonly, q_d_stop,
         ]),
       ).truthy(),
     )
@@ -2287,15 +2259,7 @@ fn macstmtp(stmt : Value) -> Value raise {
   } else if list_member(
       caar(stmt),
       list([
-        q_mcond,
-        q_mdo,
-        q_mdoin,
-        q_mgo,
-        q_mreturn,
-        q_msetq,
-        q_d_end,
-        q_d_print,
-        q_d_readonly,
+        q_mcond, q_mdo, q_mdoin, q_mgo, q_mreturn, q_msetq, q_d_end, q_d_print, q_d_readonly,
         q_d_stop,
       ]),
     ).truthy() {
@@ -2325,10 +2289,12 @@ fn macdefp(stmt : Value) -> Value raise {
   } else {
     lbool(
       equal(caar(stmt), q_mdefine) ||
-      (equal(caar(stmt), q_msetq) &&
-      listp(caddr(stmt)) &&
-      listp(car(caddr(stmt))) &&
-      equal(caaaddr(stmt), q_lambda)),
+      (
+        equal(caar(stmt), q_msetq) &&
+        listp(caddr(stmt)) &&
+        listp(car(caddr(stmt))) &&
+        equal(caaaddr(stmt), q_lambda)
+      ),
     )
   }
 }

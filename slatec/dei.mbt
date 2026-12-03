@@ -2,11 +2,10 @@
 // src/numerical/slatec/dei.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DEI (numerical/slatec/dei.lisp).
 pub fn dei(x : Double) -> Double {
   let mut dei_v : Double = 0.0
-  dei_v = -(de1(-x))
+  dei_v = -de1(-x)
   dei_v
 }

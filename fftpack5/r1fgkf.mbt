@@ -2,33 +2,46 @@
 // share/fftpack5/lisp/r1fgkf.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine R1FGKF (share/fftpack5/lisp/r1fgkf.lisp).
-pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double], c1 : FixedArray[Double], c2 : FixedArray[Double], in1 : Int, ch : FixedArray[Double], ch2 : FixedArray[Double], in2 : Int, wa : FixedArray[Double], wa_off : Int) -> Unit {
-  let mut ic : Int = 0
-  let mut j2 : Int = 0
+pub fn r1fgkf(
+  ido : Int32,
+  ip : Int32,
+  l1 : Int32,
+  idl1 : Int32,
+  cc : FixedArray[Double],
+  c1 : FixedArray[Double],
+  c2 : FixedArray[Double],
+  in1 : Int32,
+  ch : FixedArray[Double],
+  ch2 : FixedArray[Double],
+  in2 : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+) -> Unit {
+  let mut ic : Int32 = 0
+  let mut j2 : Int32 = 0
   let mut ar2h : Double = 0.0
   let mut ai2 : Double = 0.0
   let mut ar2 : Double = 0.0
   let mut ds2 : Double = 0.0
   let mut dc2 : Double = 0.0
   let mut ar1h : Double = 0.0
-  let mut lc : Int = 0
-  let mut l : Int = 0
+  let mut lc : Int32 = 0
+  let mut l : Int32 = 0
   let mut ai1 : Double = 0.0
   let mut ar1 : Double = 0.0
-  let mut jc : Int = 0
-  let mut i : Int = 0
-  let mut idij : Int = 0
-  let mut is_ : Int = 0
-  let mut k : Int = 0
-  let mut j : Int = 0
-  let mut ik : Int = 0
-  let mut nbd : Int = 0
-  let mut idp2 : Int = 0
-  let mut ipp2 : Int = 0
-  let mut ipph : Int = 0
+  let mut jc : Int32 = 0
+  let mut i : Int32 = 0
+  let mut idij : Int32 = 0
+  let mut is_ : Int32 = 0
+  let mut k : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ik : Int32 = 0
+  let mut nbd : Int32 = 0
+  let mut idp2 : Int32 = 0
+  let mut ipp2 : Int32 = 0
+  let mut ipph : Int32 = 0
   let mut dsp : Double = 0.0
   let mut dcp : Double = 0.0
   let mut arg : Double = 0.0
@@ -37,8 +50,8 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
   tb1~: while true {
     match pc2 {
       0 => {
-        tpi = (2.0 * 4.0) * (f_atan(1.0))
-        arg = tpi / ((Float::from_int(ip)).to_double())
+        tpi = 2.0 * 4.0 * f_atan(1.0)
+        arg = tpi / Float::from_int(ip).to_double()
         dcp = f_cos(arg)
         dsp = f_sin(arg)
         ipph = (ip + 1) / 2
@@ -52,7 +65,9 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
         let mut cnt3 = i_max(0, (idl1 - 1 + 1) / 1)
         ik = 1
         while cnt3 > 0 {
-          ch2[(1 - 1) + in2 * ((ik - 1) + idl1 * (1 - 1))] = c2[(1 - 1) + in1 * ((ik - 1) + idl1 * (1 - 1))]
+          ch2[1 - 1 + in2 * (ik - 1 + idl1 * (1 - 1))] = c2[1 -
+            1 +
+            in1 * (ik - 1 + idl1 * (1 - 1))]
           ik = ik + 1
           cnt3 = cnt3 - 1
         }
@@ -62,7 +77,9 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
           let mut cnt5 = i_max(0, (l1 - 1 + 1) / 1)
           k = 1
           while cnt5 > 0 {
-            ch[(1 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))] = c1[(1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))]
+            ch[1 - 1 + in2 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = c1[1 -
+              1 +
+              in1 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))]
             k = k + 1
             cnt5 = cnt5 - 1
           }
@@ -86,8 +103,16 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
             let mut cnt8 = i_max(0, (l1 - 1 + 1) / 1)
             k = 1
             while cnt8 > 0 {
-              ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] = (wa[wa_off + ((idij - 1) - 1)] * c1[(1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))]) + (wa[wa_off + (idij - 1)] * c1[(1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))])
-              ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] = (wa[wa_off + ((idij - 1) - 1)] * c1[(1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))]) - (wa[wa_off + (idij - 1)] * c1[(1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))])
+              ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = wa[wa_off +
+                (idij - 1 - 1)] *
+                c1[1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                wa[wa_off + (idij - 1)] *
+                c1[1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))]
+              ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] = wa[wa_off +
+                (idij - 1 - 1)] *
+                c1[1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                wa[wa_off + (idij - 1)] *
+                c1[1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))]
               k = k + 1
               cnt8 = cnt8 - 1
             }
@@ -114,8 +139,16 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
             i = 3
             while cnt11 > 0 {
               idij = idij + 2
-              ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] = (wa[wa_off + ((idij - 1) - 1)] * c1[(1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))]) + (wa[wa_off + (idij - 1)] * c1[(1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))])
-              ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] = (wa[wa_off + ((idij - 1) - 1)] * c1[(1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))]) - (wa[wa_off + (idij - 1)] * c1[(1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))])
+              ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = wa[wa_off +
+                (idij - 1 - 1)] *
+                c1[1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                wa[wa_off + (idij - 1)] *
+                c1[1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))]
+              ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] = wa[wa_off +
+                (idij - 1 - 1)] *
+                c1[1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                wa[wa_off + (idij - 1)] *
+                c1[1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))]
               i = i + 2
               cnt11 = cnt11 - 1
             }
@@ -143,10 +176,22 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
             let mut cnt14 = i_max(0, (ido - 3 + 2) / 2)
             i = 3
             while cnt14 > 0 {
-              c1[(1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] = ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] + ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              c1[(1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] - ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              c1[(1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] = ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] + ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              c1[(1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))] - ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))]
+              c1[1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              c1[1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              c1[1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              c1[1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] -
+                ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))]
               i = i + 2
               cnt14 = cnt14 - 1
             }
@@ -170,10 +215,22 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
             let mut cnt17 = i_max(0, (l1 - 1 + 1) / 1)
             k = 1
             while cnt17 > 0 {
-              c1[(1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] = ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] + ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              c1[(1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] - ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              c1[(1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] = ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] + ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              c1[(1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))] - ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))]
+              c1[1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              c1[1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              c1[1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              c1[1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] -
+                ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))]
               k = k + 1
               cnt17 = cnt17 - 1
             }
@@ -190,7 +247,9 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
         let mut cnt18 = i_max(0, (idl1 - 1 + 1) / 1)
         ik = 1
         while cnt18 > 0 {
-          c2[(1 - 1) + in1 * ((ik - 1) + idl1 * (1 - 1))] = ch2[(1 - 1) + in2 * ((ik - 1) + idl1 * (1 - 1))]
+          c2[1 - 1 + in1 * (ik - 1 + idl1 * (1 - 1))] = ch2[1 -
+            1 +
+            in2 * (ik - 1 + idl1 * (1 - 1))]
           ik = ik + 1
           cnt18 = cnt18 - 1
         }
@@ -205,8 +264,14 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
           let mut cnt20 = i_max(0, (l1 - 1 + 1) / 1)
           k = 1
           while cnt20 > 0 {
-            c1[(1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))] = ch[(1 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))] + ch[(1 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-            c1[(1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = ch[(1 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (jc - 1)))] - ch[(1 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))]
+            c1[1 - 1 + in1 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = ch[1 -
+              1 +
+              in2 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+              ch[1 - 1 + in2 * (1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+            c1[1 - 1 + in1 * (1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] = ch[1 -
+              1 +
+              in2 * (1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] -
+              ch[1 - 1 + in2 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))]
             k = k + 1
             cnt20 = cnt20 - 1
           }
@@ -219,14 +284,18 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
         l = 2
         while cnt21 > 0 {
           lc = ipp2 - l
-          ar1h = (dcp * ar1) - (dsp * ai1)
-          ai1 = (dcp * ai1) + (dsp * ar1)
+          ar1h = dcp * ar1 - dsp * ai1
+          ai1 = dcp * ai1 + dsp * ar1
           ar1 = ar1h
           let mut cnt22 = i_max(0, (idl1 - 1 + 1) / 1)
           ik = 1
           while cnt22 > 0 {
-            ch2[(1 - 1) + in2 * ((ik - 1) + idl1 * (l - 1))] = c2[(1 - 1) + in1 * ((ik - 1) + idl1 * (1 - 1))] + (ar1 * c2[(1 - 1) + in1 * ((ik - 1) + idl1 * (2 - 1))])
-            ch2[(1 - 1) + in2 * ((ik - 1) + idl1 * (lc - 1))] = ai1 * c2[(1 - 1) + in1 * ((ik - 1) + idl1 * (ip - 1))]
+            ch2[1 - 1 + in2 * (ik - 1 + idl1 * (l - 1))] = c2[1 -
+              1 +
+              in1 * (ik - 1 + idl1 * (1 - 1))] +
+              ar1 * c2[1 - 1 + in1 * (ik - 1 + idl1 * (2 - 1))]
+            ch2[1 - 1 + in2 * (ik - 1 + idl1 * (lc - 1))] = ai1 *
+              c2[1 - 1 + in1 * (ik - 1 + idl1 * (ip - 1))]
             ik = ik + 1
             cnt22 = cnt22 - 1
           }
@@ -238,14 +307,20 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
           j = 3
           while cnt23 > 0 {
             jc = ipp2 - j
-            ar2h = (dc2 * ar2) - (ds2 * ai2)
-            ai2 = (dc2 * ai2) + (ds2 * ar2)
+            ar2h = dc2 * ar2 - ds2 * ai2
+            ai2 = dc2 * ai2 + ds2 * ar2
             ar2 = ar2h
             let mut cnt24 = i_max(0, (idl1 - 1 + 1) / 1)
             ik = 1
             while cnt24 > 0 {
-              ch2[(1 - 1) + in2 * ((ik - 1) + idl1 * (l - 1))] = ch2[(1 - 1) + in2 * ((ik - 1) + idl1 * (l - 1))] + (ar2 * c2[(1 - 1) + in1 * ((ik - 1) + idl1 * (j - 1))])
-              ch2[(1 - 1) + in2 * ((ik - 1) + idl1 * (lc - 1))] = ch2[(1 - 1) + in2 * ((ik - 1) + idl1 * (lc - 1))] + (ai2 * c2[(1 - 1) + in1 * ((ik - 1) + idl1 * (jc - 1))])
+              ch2[1 - 1 + in2 * (ik - 1 + idl1 * (l - 1))] = ch2[1 -
+                1 +
+                in2 * (ik - 1 + idl1 * (l - 1))] +
+                ar2 * c2[1 - 1 + in1 * (ik - 1 + idl1 * (j - 1))]
+              ch2[1 - 1 + in2 * (ik - 1 + idl1 * (lc - 1))] = ch2[1 -
+                1 +
+                in2 * (ik - 1 + idl1 * (lc - 1))] +
+                ai2 * c2[1 - 1 + in1 * (ik - 1 + idl1 * (jc - 1))]
               ik = ik + 1
               cnt24 = cnt24 - 1
             }
@@ -261,7 +336,10 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
           let mut cnt26 = i_max(0, (idl1 - 1 + 1) / 1)
           ik = 1
           while cnt26 > 0 {
-            ch2[(1 - 1) + in2 * ((ik - 1) + idl1 * (1 - 1))] = ch2[(1 - 1) + in2 * ((ik - 1) + idl1 * (1 - 1))] + c2[(1 - 1) + in1 * ((ik - 1) + idl1 * (j - 1))]
+            ch2[1 - 1 + in2 * (ik - 1 + idl1 * (1 - 1))] = ch2[1 -
+              1 +
+              in2 * (ik - 1 + idl1 * (1 - 1))] +
+              c2[1 - 1 + in1 * (ik - 1 + idl1 * (j - 1))]
             ik = ik + 1
             cnt26 = cnt26 - 1
           }
@@ -278,7 +356,9 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
           let mut cnt28 = i_max(0, (ido - 1 + 1) / 1)
           i = 1
           while cnt28 > 0 {
-            cc[(1 - 1) + in1 * ((i - 1) + ido * ((1 - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (1 - 1)))]
+            cc[1 - 1 + in1 * (i - 1 + ido * (1 - 1 + ip * (k - 1)))] = ch[1 -
+              1 +
+              in2 * (i - 1 + ido * (k - 1 + l1 * (1 - 1)))]
             i = i + 1
             cnt28 = cnt28 - 1
           }
@@ -295,7 +375,9 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
           let mut cnt30 = i_max(0, (l1 - 1 + 1) / 1)
           k = 1
           while cnt30 > 0 {
-            cc[(1 - 1) + in1 * ((i - 1) + ido * ((1 - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (1 - 1)))]
+            cc[1 - 1 + in1 * (i - 1 + ido * (1 - 1 + ip * (k - 1)))] = ch[1 -
+              1 +
+              in2 * (i - 1 + ido * (k - 1 + l1 * (1 - 1)))]
             k = k + 1
             cnt30 = cnt30 - 1
           }
@@ -314,8 +396,12 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
           let mut cnt32 = i_max(0, (l1 - 1 + 1) / 1)
           k = 1
           while cnt32 > 0 {
-            cc[(1 - 1) + in1 * ((ido - 1) + ido * (((j2 - 2) - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))]
-            cc[(1 - 1) + in1 * ((1 - 1) + ido * (((j2 - 1) - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
+            cc[1 - 1 + in1 * (ido - 1 + ido * (j2 - 2 - 1 + ip * (k - 1)))] = ch[1 -
+              1 +
+              in2 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))]
+            cc[1 - 1 + in1 * (1 - 1 + ido * (j2 - 1 - 1 + ip * (k - 1)))] = ch[1 -
+              1 +
+              in2 * (1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
             k = k + 1
             cnt32 = cnt32 - 1
           }
@@ -341,10 +427,22 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
             i = 3
             while cnt35 > 0 {
               ic = idp2 - i
-              cc[(1 - 1) + in1 * (((i - 1) - 1) + ido * (((j2 - 1) - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] + ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              cc[(1 - 1) + in1 * (((ic - 1) - 1) + ido * (((j2 - 2) - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] - ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              cc[(1 - 1) + in1 * ((i - 1) + ido * (((j2 - 1) - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] + ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              cc[(1 - 1) + in1 * ((ic - 1) + ido * (((j2 - 2) - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))] - ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))]
+              cc[1 - 1 + in1 * (i - 1 - 1 + ido * (j2 - 1 - 1 + ip * (k - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              cc[1 - 1 + in1 * (ic - 1 - 1 + ido * (j2 - 2 - 1 + ip * (k - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              cc[1 - 1 + in1 * (i - 1 + ido * (j2 - 1 - 1 + ip * (k - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              cc[1 - 1 + in1 * (ic - 1 + ido * (j2 - 2 - 1 + ip * (k - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))] -
+                ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))]
               i = i + 2
               cnt35 = cnt35 - 1
             }
@@ -369,10 +467,22 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
             let mut cnt38 = i_max(0, (l1 - 1 + 1) / 1)
             k = 1
             while cnt38 > 0 {
-              cc[(1 - 1) + in1 * (((i - 1) - 1) + ido * (((j2 - 1) - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] + ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              cc[(1 - 1) + in1 * (((ic - 1) - 1) + ido * (((j2 - 2) - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] - ch[(1 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              cc[(1 - 1) + in1 * ((i - 1) + ido * (((j2 - 1) - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] + ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              cc[(1 - 1) + in1 * ((ic - 1) + ido * (((j2 - 2) - 1) + ip * (k - 1)))] = ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))] - ch[(1 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))]
+              cc[1 - 1 + in1 * (i - 1 - 1 + ido * (j2 - 1 - 1 + ip * (k - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              cc[1 - 1 + in1 * (ic - 1 - 1 + ido * (j2 - 2 - 1 + ip * (k - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                ch[1 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              cc[1 - 1 + in1 * (i - 1 + ido * (j2 - 1 - 1 + ip * (k - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              cc[1 - 1 + in1 * (ic - 1 + ido * (j2 - 2 - 1 + ip * (k - 1)))] = ch[1 -
+                1 +
+                in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))] -
+                ch[1 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))]
               k = k + 1
               cnt38 = cnt38 - 1
             }
@@ -384,9 +494,7 @@ pub fn r1fgkf(ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double]
         }
         return
       }
-      9 => {
-        return
-      }
+      9 => return
       _ => panic()
     }
   }

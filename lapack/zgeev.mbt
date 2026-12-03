@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zgeev.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zgeev_zero : Double = 0.0
 
@@ -11,7 +10,22 @@ let zgeev_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine ZGEEV (share/lapack/{blas,lapack}/zgeev.lisp).
-pub fn zgeev(jobvl : String, jobvr : String, n : Int, a : FixedArray[Complex], lda : Int, w : FixedArray[Complex], vl : FixedArray[Complex], ldvl : Int, vr : FixedArray[Complex], ldvr : Int, work : FixedArray[Complex], lwork : Int, rwork : FixedArray[Double], info : Int) -> Int {
+pub fn zgeev(
+  jobvl : String,
+  jobvr : String,
+  n : Int32,
+  a : FixedArray[Complex],
+  lda : Int32,
+  w : FixedArray[Complex],
+  vl : FixedArray[Complex],
+  ldvl : Int32,
+  vr : FixedArray[Complex],
+  ldvr : Int32,
+  work : FixedArray[Complex],
+  lwork : Int32,
+  rwork : FixedArray[Double],
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let dum : FixedArray[Double] = FixedArray::make(1, 0.0)
   let select : FixedArray[Bool] = FixedArray::make(1, false)
@@ -22,19 +36,19 @@ pub fn zgeev(jobvl : String, jobvr : String, n : Int, a : FixedArray[Complex], l
   let mut eps : Double = 0.0
   let mut scl : Double = 0.0
   let mut smlnum : Double = 0.0
-  let mut hswork : Int = 0
-  let mut i : Int = 0
-  let mut ibal : Int = 0
-  let mut ierr : Int = 0
-  let mut ihi : Int = 0
-  let mut ilo : Int = 0
-  let mut irwork : Int = 0
-  let mut itau : Int = 0
-  let mut iwrk : Int = 0
-  let mut k : Int = 0
-  let mut maxwrk : Int = 0
-  let mut minwrk : Int = 0
-  let mut nout : Int = 0
+  let mut hswork : Int32 = 0
+  let mut i : Int32 = 0
+  let mut ibal : Int32 = 0
+  let mut ierr : Int32 = 0
+  let mut ihi : Int32 = 0
+  let mut ilo : Int32 = 0
+  let mut irwork : Int32 = 0
+  let mut itau : Int32 = 0
+  let mut iwrk : Int32 = 0
+  let mut k : Int32 = 0
+  let mut maxwrk : Int32 = 0
+  let mut minwrk : Int32 = 0
+  let mut nout : Int32 = 0
   let mut side : String = " "
   let mut lquery : Bool = false
   let mut scalea : Bool = false
@@ -45,20 +59,20 @@ pub fn zgeev(jobvl : String, jobvr : String, n : Int, a : FixedArray[Complex], l
     match pc2 {
       0 => {
         info = 0
-        lquery = lwork == (-1)
+        lquery = lwork == -1
         wantvl = lsame(jobvl, "V")
         wantvr = lsame(jobvr, "V")
-        if !wantvl && !(lsame(jobvl, "N")) {
+        if !wantvl && !lsame(jobvl, "N") {
           info = -1
-        } else if !wantvr && !(lsame(jobvr, "N")) {
+        } else if !wantvr && !lsame(jobvr, "N") {
           info = -2
         } else if n < 0 {
           info = -3
-        } else if lda < (i_max(1, n)) {
+        } else if lda < i_max(1, n) {
           info = -5
-        } else if (ldvl < 1) || (wantvl && (ldvl < n)) {
+        } else if ldvl < 1 || (wantvl && ldvl < n) {
           info = -8
-        } else if (ldvr < 1) || (wantvr && (ldvr < n)) {
+        } else if ldvr < 1 || (wantvr && ldvr < n) {
           info = -10
         }
         if info == 0 {
@@ -66,25 +80,37 @@ pub fn zgeev(jobvl : String, jobvr : String, n : Int, a : FixedArray[Complex], l
             minwrk = 1
             maxwrk = 1
           } else {
-            maxwrk = n + (n * (ilaenv(1, "ZGEHRD", " ", n, 1, n, 0)))
+            maxwrk = n + n * ilaenv(1, "ZGEHRD", " ", n, 1, n, 0)
             minwrk = 2 * n
             if wantvl {
-              maxwrk = i_max(maxwrk, (n + ((n - 1) * (ilaenv(1, "ZUNGHR", " ", n, 1, n, (-1))))))
-              let mv3 = zhseqr("S", "V", n, 1, n, a, lda, w, vl, ldvl, work, 0, (-1), info)
+              maxwrk = i_max(
+                maxwrk,
+                n + (n - 1) * ilaenv(1, "ZUNGHR", " ", n, 1, n, -1),
+              )
+              let mv3 = zhseqr(
+                "S", "V", n, 1, n, a, lda, w, vl, ldvl, work, 0, -1, info,
+              )
               info = mv3
             } else if wantvr {
-              maxwrk = i_max(maxwrk, (n + ((n - 1) * (ilaenv(1, "ZUNGHR", " ", n, 1, n, (-1))))))
-              let mv4 = zhseqr("S", "V", n, 1, n, a, lda, w, vr, ldvr, work, 0, (-1), info)
+              maxwrk = i_max(
+                maxwrk,
+                n + (n - 1) * ilaenv(1, "ZUNGHR", " ", n, 1, n, -1),
+              )
+              let mv4 = zhseqr(
+                "S", "V", n, 1, n, a, lda, w, vr, ldvr, work, 0, -1, info,
+              )
               info = mv4
             } else {
-              let mv5 = zhseqr("E", "N", n, 1, n, a, lda, w, vr, ldvr, work, 0, (-1), info)
+              let mv5 = zhseqr(
+                "E", "N", n, 1, n, a, lda, w, vr, ldvr, work, 0, -1, info,
+              )
               info = mv5
             }
             hswork = f_int(work[1 - 1].re)
             maxwrk = i_max(i_max(maxwrk, hswork), minwrk)
           }
           work[1 - 1] = cplx(maxwrk.to_double(), 0.0)
-          if (lwork < minwrk) && !lquery {
+          if lwork < minwrk && !lquery {
             info = -12
           }
         }
@@ -103,11 +129,11 @@ pub fn zgeev(jobvl : String, jobvr : String, n : Int, a : FixedArray[Complex], l
         let (mv6, mv7) = dlabad(smlnum, bignum)
         smlnum = mv6
         bignum = mv7
-        smlnum = (f_sqrt(smlnum)) / eps
+        smlnum = f_sqrt(smlnum) / eps
         bignum = zgeev_one / smlnum
         anrm = zlange("M", n, n, a, lda, dum)
         scalea = false
-        if (anrm > zgeev_zero) && (anrm < smlnum) {
+        if anrm > zgeev_zero && anrm < smlnum {
           scalea = true
           cscale = smlnum
         } else if anrm > bignum {
@@ -119,21 +145,71 @@ pub fn zgeev(jobvl : String, jobvr : String, n : Int, a : FixedArray[Complex], l
           ierr = mv8
         }
         ibal = 1
-        let (mv9, mv10, mv11) = zgebal("B", n, a, lda, ilo, ihi, rwork, ibal - 1, ierr)
+        let (mv9, mv10, mv11) = zgebal(
+          "B",
+          n,
+          a,
+          lda,
+          ilo,
+          ihi,
+          rwork,
+          ibal - 1,
+          ierr,
+        )
         ilo = mv9
         ihi = mv10
         ierr = mv11
         itau = 1
         iwrk = itau + n
-        let mv12 = zgehrd(n, ilo, ihi, a, 0, lda, work, itau - 1, work, iwrk - 1, ((lwork - iwrk) + 1), ierr)
+        let mv12 = zgehrd(
+          n,
+          ilo,
+          ihi,
+          a,
+          0,
+          lda,
+          work,
+          itau - 1,
+          work,
+          iwrk - 1,
+          lwork - iwrk + 1,
+          ierr,
+        )
         ierr = mv12
         if wantvl {
           side = f2cl_string("L", 1)
           zlacpy("L", n, n, a, 0, lda, vl, 0, ldvl)
-          let mv13 = zunghr(n, ilo, ihi, vl, ldvl, work, itau - 1, work, iwrk - 1, ((lwork - iwrk) + 1), ierr)
+          let mv13 = zunghr(
+            n,
+            ilo,
+            ihi,
+            vl,
+            ldvl,
+            work,
+            itau - 1,
+            work,
+            iwrk - 1,
+            lwork - iwrk + 1,
+            ierr,
+          )
           ierr = mv13
           iwrk = itau
-          let mv14 = zhseqr("S", "V", n, ilo, ihi, a, lda, w, vl, ldvl, work, iwrk - 1, ((lwork - iwrk) + 1), info)
+          let mv14 = zhseqr(
+            "S",
+            "V",
+            n,
+            ilo,
+            ihi,
+            a,
+            lda,
+            w,
+            vl,
+            ldvl,
+            work,
+            iwrk - 1,
+            lwork - iwrk + 1,
+            info,
+          )
           info = mv14
           if wantvr {
             side = f2cl_string("B", 1)
@@ -142,14 +218,56 @@ pub fn zgeev(jobvl : String, jobvr : String, n : Int, a : FixedArray[Complex], l
         } else if wantvr {
           side = f2cl_string("R", 1)
           zlacpy("L", n, n, a, 0, lda, vr, 0, ldvr)
-          let mv15 = zunghr(n, ilo, ihi, vr, ldvr, work, itau - 1, work, iwrk - 1, ((lwork - iwrk) + 1), ierr)
+          let mv15 = zunghr(
+            n,
+            ilo,
+            ihi,
+            vr,
+            ldvr,
+            work,
+            itau - 1,
+            work,
+            iwrk - 1,
+            lwork - iwrk + 1,
+            ierr,
+          )
           ierr = mv15
           iwrk = itau
-          let mv16 = zhseqr("S", "V", n, ilo, ihi, a, lda, w, vr, ldvr, work, iwrk - 1, ((lwork - iwrk) + 1), info)
+          let mv16 = zhseqr(
+            "S",
+            "V",
+            n,
+            ilo,
+            ihi,
+            a,
+            lda,
+            w,
+            vr,
+            ldvr,
+            work,
+            iwrk - 1,
+            lwork - iwrk + 1,
+            info,
+          )
           info = mv16
         } else {
           iwrk = itau
-          let mv17 = zhseqr("E", "N", n, ilo, ihi, a, lda, w, vr, ldvr, work, iwrk - 1, ((lwork - iwrk) + 1), info)
+          let mv17 = zhseqr(
+            "E",
+            "N",
+            n,
+            ilo,
+            ihi,
+            a,
+            lda,
+            w,
+            vr,
+            ldvr,
+            work,
+            iwrk - 1,
+            lwork - iwrk + 1,
+            info,
+          )
           info = mv17
         }
         if info > 0 {
@@ -158,52 +276,108 @@ pub fn zgeev(jobvl : String, jobvr : String, n : Int, a : FixedArray[Complex], l
         }
         if wantvl || wantvr {
           irwork = ibal + n
-          let (mv18, mv19) = ztrevc(side, "B", select, n, a, lda, vl, ldvl, vr, ldvr, n, nout, work, iwrk - 1, rwork, irwork - 1, ierr)
+          let (mv18, mv19) = ztrevc(
+            side,
+            "B",
+            select,
+            n,
+            a,
+            lda,
+            vl,
+            ldvl,
+            vr,
+            ldvr,
+            n,
+            nout,
+            work,
+            iwrk - 1,
+            rwork,
+            irwork - 1,
+            ierr,
+          )
           nout = mv18
           ierr = mv19
         }
         if wantvl {
-          let mv20 = zgebak("B", "L", n, ilo, ihi, rwork, ibal - 1, n, vl, ldvl, ierr)
+          let mv20 = zgebak(
+            "B",
+            "L",
+            n,
+            ilo,
+            ihi,
+            rwork,
+            ibal - 1,
+            n,
+            vl,
+            ldvl,
+            ierr,
+          )
           ierr = mv20
           let mut cnt21 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt21 > 0 {
-            scl = zgeev_one / (dznrm2(n, vl, (1 - 1) + ldvl * (i - 1), 1))
-            zdscal(n, scl, vl, (1 - 1) + ldvl * (i - 1), 1)
+            scl = zgeev_one / dznrm2(n, vl, 1 - 1 + ldvl * (i - 1), 1)
+            zdscal(n, scl, vl, 1 - 1 + ldvl * (i - 1), 1)
             let mut cnt22 = i_max(0, (n - 1 + 1) / 1)
             k = 1
             while cnt22 > 0 {
-              rwork[((irwork + k) - 1) - 1] = (d_sq(vl[(k - 1) + ldvl * (i - 1)].re)) + (d_sq(vl[(k - 1) + ldvl * (i - 1)].im))
+              rwork[irwork + k - 1 - 1] = d_sq(vl[k - 1 + ldvl * (i - 1)].re) +
+                d_sq(vl[k - 1 + ldvl * (i - 1)].im)
               k = k + 1
               cnt22 = cnt22 - 1
             }
             k = idamax(n, rwork, irwork - 1, 1)
-            tmp = c_div(c_conj(vl[(k - 1) + ldvl * (i - 1)]), cplx(f_sqrt(rwork[((irwork + k) - 1) - 1]), 0.0))
-            zscal(n, tmp, vl, (1 - 1) + ldvl * (i - 1), 1)
-            vl[(k - 1) + ldvl * (i - 1)] = cplx(vl[(k - 1) + ldvl * (i - 1)].re, zgeev_zero)
+            tmp = c_div(
+              c_conj(vl[k - 1 + ldvl * (i - 1)]),
+              cplx(f_sqrt(rwork[irwork + k - 1 - 1]), 0.0),
+            )
+            zscal(n, tmp, vl, 1 - 1 + ldvl * (i - 1), 1)
+            vl[k - 1 + ldvl * (i - 1)] = cplx(
+              vl[k - 1 + ldvl * (i - 1)].re,
+              zgeev_zero,
+            )
             i = i + 1
             cnt21 = cnt21 - 1
           }
         }
         if wantvr {
-          let mv23 = zgebak("B", "R", n, ilo, ihi, rwork, ibal - 1, n, vr, ldvr, ierr)
+          let mv23 = zgebak(
+            "B",
+            "R",
+            n,
+            ilo,
+            ihi,
+            rwork,
+            ibal - 1,
+            n,
+            vr,
+            ldvr,
+            ierr,
+          )
           ierr = mv23
           let mut cnt24 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt24 > 0 {
-            scl = zgeev_one / (dznrm2(n, vr, (1 - 1) + ldvr * (i - 1), 1))
-            zdscal(n, scl, vr, (1 - 1) + ldvr * (i - 1), 1)
+            scl = zgeev_one / dznrm2(n, vr, 1 - 1 + ldvr * (i - 1), 1)
+            zdscal(n, scl, vr, 1 - 1 + ldvr * (i - 1), 1)
             let mut cnt25 = i_max(0, (n - 1 + 1) / 1)
             k = 1
             while cnt25 > 0 {
-              rwork[((irwork + k) - 1) - 1] = (d_sq(vr[(k - 1) + ldvr * (i - 1)].re)) + (d_sq(vr[(k - 1) + ldvr * (i - 1)].im))
+              rwork[irwork + k - 1 - 1] = d_sq(vr[k - 1 + ldvr * (i - 1)].re) +
+                d_sq(vr[k - 1 + ldvr * (i - 1)].im)
               k = k + 1
               cnt25 = cnt25 - 1
             }
             k = idamax(n, rwork, irwork - 1, 1)
-            tmp = c_div(c_conj(vr[(k - 1) + ldvr * (i - 1)]), cplx(f_sqrt(rwork[((irwork + k) - 1) - 1]), 0.0))
-            zscal(n, tmp, vr, (1 - 1) + ldvr * (i - 1), 1)
-            vr[(k - 1) + ldvr * (i - 1)] = cplx(vr[(k - 1) + ldvr * (i - 1)].re, zgeev_zero)
+            tmp = c_div(
+              c_conj(vr[k - 1 + ldvr * (i - 1)]),
+              cplx(f_sqrt(rwork[irwork + k - 1 - 1]), 0.0),
+            )
+            zscal(n, tmp, vr, 1 - 1 + ldvr * (i - 1), 1)
+            vr[k - 1 + ldvr * (i - 1)] = cplx(
+              vr[k - 1 + ldvr * (i - 1)].re,
+              zgeev_zero,
+            )
             i = i + 1
             cnt24 = cnt24 - 1
           }
@@ -213,19 +387,41 @@ pub fn zgeev(jobvl : String, jobvr : String, n : Int, a : FixedArray[Complex], l
       }
       1 => {
         if scalea {
-          let mv26 = zlascl("G", 0, 0, cscale, anrm, (n - info), 1, w, (info + 1) - 1, i_max((n - info), 1), ierr)
+          let mv26 = zlascl(
+            "G",
+            0,
+            0,
+            cscale,
+            anrm,
+            n - info,
+            1,
+            w,
+            info + 1 - 1,
+            i_max(n - info, 1),
+            ierr,
+          )
           ierr = mv26
           if info > 0 {
-            let mv27 = zlascl("G", 0, 0, cscale, anrm, (ilo - 1), 1, w, 0, n, ierr)
+            let mv27 = zlascl(
+              "G",
+              0,
+              0,
+              cscale,
+              anrm,
+              ilo - 1,
+              1,
+              w,
+              0,
+              n,
+              ierr,
+            )
             ierr = mv27
           }
         }
         work[1 - 1] = cplx(maxwrk.to_double(), 0.0)
         return info
       }
-      2 => {
-        return info
-      }
+      2 => return info
       _ => panic()
     }
   }

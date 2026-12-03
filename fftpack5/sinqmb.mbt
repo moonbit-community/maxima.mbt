@@ -2,37 +2,54 @@
 // share/fftpack5/lisp/sinqmb.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine SINQMB (share/fftpack5/lisp/sinqmb.lisp).
-pub fn sinqmb(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double], lenx : Int, wsave : FixedArray[Double], lensav : Int, work : FixedArray[Double], lenwrk : Int, ier : Int) -> Int {
+pub fn sinqmb(
+  lot : Int32,
+  jump : Int32,
+  n : Int32,
+  inc : Int32,
+  x : FixedArray[Double],
+  lenx : Int32,
+  wsave : FixedArray[Double],
+  lensav : Int32,
+  work : FixedArray[Double],
+  lenwrk : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
   let mut xhold : Double = 0.0
-  let mut kc : Int = 0
-  let mut ier1 : Int = 0
-  let mut k : Int = 0
-  let mut ns2 : Int = 0
-  let mut m : Int = 0
-  let mut lj : Int = 0
+  let mut kc : Int32 = 0
+  let mut ier1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ns2 : Int32 = 0
+  let mut m : Int32 = 0
+  let mut lj : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         ier = 0
-        if lenx < ((((lot + (-1)) * jump) + (inc * (n + (-1)))) + 1) {
+        if lenx < (lot + -1) * jump + inc * (n + -1) + 1 {
           ier = 1
           xerfft("SINQMB", 6)
-        } else if lensav < (((2 * n) + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4) {
+        } else if lensav <
+          2 * n +
+          f_int(
+            Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4 {
           ier = 2
           xerfft("SINQMB", 8)
-        } else if lenwrk < (lot * n) {
+        } else if lenwrk < lot * n {
           ier = 3
           xerfft("SINQMB", 10)
-        } else if !(xercon(inc, jump, n, lot)) {
+        } else if !xercon(inc, jump, n, lot) {
           ier = 4
-          xerfft("SINQMB", (-1))
+          xerfft("SINQMB", -1)
         }
-        lj = ((lot - 1) * jump) + 1
+        lj = (lot - 1) * jump + 1
         if n > 1 {
           pc2 = 1
           continue tb1~
@@ -41,7 +58,7 @@ pub fn sinqmb(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         let mut cnt3 = i_max(0, (lj - 1 + step4) / step4)
         m = 1
         while cnt3 > 0 {
-          x[(m - 1) + inc * (1 - 1)] = 4.0 * x[(m - 1) + inc * (1 - 1)]
+          x[m - 1 + inc * (1 - 1)] = 4.0 * x[m - 1 + inc * (1 - 1)]
           m = m + jump
           cnt3 = cnt3 - 1
         }
@@ -56,18 +73,20 @@ pub fn sinqmb(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
           let mut cnt6 = i_max(0, (lj - 1 + step7) / step7)
           m = 1
           while cnt6 > 0 {
-            x[(m - 1) + inc * (k - 1)] = -x[(m - 1) + inc * (k - 1)]
+            x[m - 1 + inc * (k - 1)] = -x[m - 1 + inc * (k - 1)]
             m = m + jump
             cnt6 = cnt6 - 1
           }
           k = k + 2
           cnt5 = cnt5 - 1
         }
-        let mv8 = cosqmb(lot, jump, n, inc, x, lenx, wsave, lensav, work, lenwrk, ier1)
+        let mv8 = cosqmb(
+          lot, jump, n, inc, x, lenx, wsave, lensav, work, lenwrk, ier1,
+        )
         ier1 = mv8
         if ier1 != 0 {
           ier = 20
-          xerfft("SINQMB", (-5))
+          xerfft("SINQMB", -5)
           pc2 = 2
           continue tb1~
         }
@@ -79,9 +98,9 @@ pub fn sinqmb(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
           let mut cnt10 = i_max(0, (lj - 1 + step11) / step11)
           m = 1
           while cnt10 > 0 {
-            xhold = x[(m - 1) + inc * (k - 1)]
-            x[(m - 1) + inc * (k - 1)] = x[(m - 1) + inc * ((kc + 1) - 1)]
-            x[(m - 1) + inc * ((kc + 1) - 1)] = xhold
+            xhold = x[m - 1 + inc * (k - 1)]
+            x[m - 1 + inc * (k - 1)] = x[m - 1 + inc * (kc + 1 - 1)]
+            x[m - 1 + inc * (kc + 1 - 1)] = xhold
             m = m + jump
             cnt10 = cnt10 - 1
           }
@@ -91,12 +110,8 @@ pub fn sinqmb(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return ier
-      }
-      3 => {
-        return ier
-      }
+      2 => return ier
+      3 => return ier
       _ => panic()
     }
   }

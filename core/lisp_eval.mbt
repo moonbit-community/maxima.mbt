@@ -39,7 +39,7 @@ type LeCode = (LeFrame) -> Value raise
 ///|
 /// Size of a runtime frame, known once its scope is compiled.
 priv struct LeFInfo {
-  mut size : Int
+  mut size : Int32
 }
 
 ///|
@@ -53,13 +53,13 @@ priv struct LeBlockInfo {
 priv enum LeEnv {
   Top
   Frame(LeFInfo, LeEnv)
-  Var(Symbol, Int, LeEnv)
+  Var(Symbol, Int32, LeEnv)
   Special(Symbol, LeEnv)
   SymMacro(Symbol, Value, LeEnv)
-  Fun(Symbol, Int, LeEnv)
+  Fun(Symbol, Int32, LeEnv)
   Mac(Symbol, Value, LeEnv)
-  Block(Value, Int, LeBlockInfo, LeEnv)
-  Tags(Array[Value], Array[Int], Int, LeBlockInfo, LeEnv)
+  Block(Value, Int32, LeBlockInfo, LeEnv)
+  Tags(Array[Value], Array[Int32], Int32, LeBlockInfo, LeEnv)
 }
 
 ///|
@@ -171,7 +171,7 @@ fn le__proclaim_special(s : Value) -> Unit {
 
 ///|
 priv enum LeVarLoc {
-  Lex(Int, Int)
+  Lex(Int32, Int32)
   Dyn
   SMac(Value)
 }
@@ -214,7 +214,7 @@ fn le__lookup_var(env : LeEnv, s : Symbol) -> LeVarLoc {
 
 ///|
 priv enum LeFunLoc {
-  LexFun(Int, Int)
+  LexFun(Int32, Int32)
   LocalMac(Value)
   GlobalFun
 }
@@ -252,7 +252,7 @@ fn le__lookup_fun(env : LeEnv, s : Symbol) -> LeFunLoc {
 
 ///|
 /// Allocate a slot in the nearest frame. Returns the slot index.
-fn le__alloc_slot(env : LeEnv) -> Int raise {
+fn le__alloc_slot(env : LeEnv) -> Int32 raise {
   let mut e = env
   while true {
     match e {
@@ -265,8 +265,11 @@ fn le__alloc_slot(env : LeEnv) -> Int raise {
         info.size += 1
         return k
       }
-      Var(_, _, p) | Special(_, p) | SymMacro(_, _, p) | Fun(_, _, p) | Mac(_, _, p) =>
-        e = p
+      Var(_, _, p)
+      | Special(_, p)
+      | SymMacro(_, _, p)
+      | Fun(_, _, p)
+      | Mac(_, _, p) => e = p
       Block(_, _, _, p) | Tags(_, _, _, _, p) => e = p
     }
   }
@@ -274,7 +277,7 @@ fn le__alloc_slot(env : LeEnv) -> Int raise {
 }
 
 ///|
-fn le__frame_at(f : LeFrame, depth : Int) -> LeFrame {
+fn le__frame_at(f : LeFrame, depth : Int32) -> LeFrame {
   let mut fr = f
   for _ in 0..<depth {
     match fr.up {
@@ -287,7 +290,7 @@ fn le__frame_at(f : LeFrame, depth : Int) -> LeFrame {
 
 ///|
 fn le__new_frame(info : LeFInfo, up : LeFrame) -> LeFrame {
-  { vals: Array::make(info.size, Value::Nil), up: Some(up) }
+  { vals: Array::make(info.size, Value::Nil), up: Some(up), }
 }
 
 // ---------------------------------------------------------------------------
@@ -355,7 +358,7 @@ fn le__parse_body(body : Value, doc_ok : Bool) -> (Array[Symbol], Value) {
   let mut b = body
   while true {
     match b {
-      Cons({ car: Cons({ car: hd, cdr: specs }), cdr: rest }) if eq(
+      Cons({ car: Cons({ car: hd, cdr: specs, }), cdr: rest, }) if eq(
           hd, le__q_declare,
         ) => {
         for spec in specs.iter() {
@@ -369,7 +372,7 @@ fn le__parse_body(body : Value, doc_ok : Bool) -> (Array[Symbol], Value) {
         }
         b = rest
       }
-      Cons({ car: Str(_), cdr: Cons(_) as rest }) if doc_ok => b = rest
+      Cons({ car: Str(_), cdr: Cons(_) as rest, }) if doc_ok => b = rest
       _ => break
     }
   }
@@ -422,9 +425,9 @@ fn le__comp(form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
       } else {
         le__single(le__comp_var(s, form, env), mv)
       }
-    Cons({ car: Sym(s) as head, cdr: args }) =>
+    Cons({ car: Sym(s) as head, cdr: args, }) =>
       le__comp_compound(s, head, args, form, env, mv)
-    Cons({ car: Cons({ car: lam, .. }) as fn_, cdr: args }) if eq(
+    Cons({ car: Cons({ car: lam, .. }) as fn_, cdr: args, }) if eq(
         lam, le__q_lambda,
       ) => {
       let fc = le__comp_function(fn_, env)
@@ -443,28 +446,21 @@ fn le__comp_var(s : Symbol, form : Value, env : LeEnv) -> LeCode raise {
   match le__lookup_var(env, s) {
     Lex(0, i) => f => f.vals[i]
     Lex(1, i) =>
-      f => match f.up {
-        Some(u) => u.vals[i]
-        None => Nil
+      f => {
+        match f.up {
+          Some(u) => u.vals[i]
+          None => Nil
+        }
       }
     Lex(d, i) => f => le__frame_at(f, d).vals[i]
-    Dyn =>
-      _f => if s.bound {
-        s.value
-      } else {
-        le__unbound(form)
-      }
+    Dyn => _f => if s.bound { s.value } else { le__unbound(form) }
     SMac(x) => le__comp(x, env, false)
   }
 }
 
 ///|
 /// Code that stores a value into a variable.
-fn le__comp_setvar(
-  s : Symbol,
-  env : LeEnv,
-  vc : LeCode,
-) -> LeCode raise {
+fn le__comp_setvar(s : Symbol, env : LeEnv, vc : LeCode) -> LeCode raise {
   match le__lookup_var(env, s) {
     Lex(0, i) =>
       f => {
@@ -503,7 +499,7 @@ fn le__comp_setvar(
 /// Evaluate a form at run time in a given compile-time environment (used
 /// for rare paths such as SETQ of a symbol macro).
 fn le__eval_in(form : Value, env : LeEnv, f : LeFrame) -> Value raise {
-  (le__comp(form, env, false))(f)
+  le__comp(form, env, false)(f)
 }
 
 ///|
@@ -537,9 +533,9 @@ fn le__comp_progn(body : Value, env : LeEnv, mv : Bool) -> LeCode raise {
     n =>
       f => {
         for i in 0..<(n - 1) {
-          (codes[i])(f) |> ignore
+          codes[i](f) |> ignore
         }
-        (codes[n - 1])(f)
+        codes[n - 1](f)
       }
   }
 }
@@ -559,7 +555,7 @@ fn le__eval_args(codes : Array[LeCode], f : LeFrame) -> Array[Value] raise {
   let n = codes.length()
   let a = Array::make(n, Value::Nil)
   for i in 0..<n {
-    a[i] = (codes[i])(f)
+    a[i] = codes[i](f)
   }
   a
 }
@@ -601,7 +597,7 @@ fn le__funcall(fv : Value, a : Array[Value]) -> Value raise {
 ///|
 /// The CL functions compiled inline (when the function cell still holds
 /// the evaluator's own definition): name -> (arity, operation).
-fn le__inline_op(name : String, n : Int) -> ((Value, Value) -> Value raise)? {
+fn le__inline_op(name : String, n : Int32) -> ((Value, Value) -> Value raise)? {
   match (name, n) {
     ("+", 2) => Some((a, b) => num_add(a, b))
     ("-", 2) => Some((a, b) => num_sub(a, b))
@@ -633,7 +629,7 @@ fn le__inline_op(name : String, n : Int) -> ((Value, Value) -> Value raise)? {
 ///|
 /// The function cells of the inlined operations as the evaluator set them
 /// up (an inline call checks that the cell has not been redefined).
-let le__inline_cells : Map[Int, LFunc] = Map::new()
+let le__inline_cells : Map[Int32, LFunc] = Map::new()
 
 ///|
 fn le__comp_global_call(
@@ -648,7 +644,8 @@ fn le__comp_global_call(
       let a0 = le__comp(car(args), env, false)
       let slow = le__comp_global_call_slow(s, head, args, env)
       if nargs == 1 {
-        return f => match s.func {
+        return f => {
+          match s.func {
             Some(lf) if physical_equal(lf, orig) => {
               let x = a0(f)
               le__mv.val = None
@@ -656,9 +653,11 @@ fn le__comp_global_call(
             }
             _ => slow(f)
           }
+        }
       }
       let a1 = le__comp(cadr(args), env, false)
-      return f => match s.func {
+      return f => {
+        match s.func {
           Some(lf) if physical_equal(lf, orig) => {
             let x = a0(f)
             let y = a1(f)
@@ -667,6 +666,7 @@ fn le__comp_global_call(
           }
           _ => slow(f)
         }
+      }
     }
     _ => ()
   }
@@ -756,14 +756,19 @@ fn le__global_macro_or_library(s : Symbol) -> Value? raise {
 
 ///|
 /// Expand a macro form with an expander function value.
-fn le__call_expander(expander : Value, form : Value, env : LeEnv) -> Value raise {
+fn le__call_expander(
+  expander : Value,
+  form : Value,
+  env : LeEnv,
+) -> Value raise {
   let saved = le__cur_env.val
   le__cur_env.val = env
   defer {
     le__cur_env.val = saved
   }
   match expander {
-    Cons(_) => le__funcall(le__closure_of_lambda(expander, Top, None), [form, Nil])
+    Cons(_) =>
+      le__funcall(le__closure_of_lambda(expander, Top, None), [form, Nil])
     _ => funcall(expander, [form, Nil])
   }
 }
@@ -826,32 +831,34 @@ fn le__comp_library_macro_call(
 ) -> LeCode {
   let as_call : Ref[LeCode?] = Ref(None)
   let as_macro : Ref[(LeFInfo, LeCode)?] = Ref(None)
-  f => match s.func {
-    Some(_) => {
-      let c = match as_call.val {
-        Some(c) => c
-        None => {
-          let c = le__comp_global_call(s, head, args, env)
-          as_call.val = Some(c)
-          c
-        }
-      }
-      c(f)
-    }
-    None => {
-      let (fi, c) = match as_macro.val {
-        Some(p) => p
-        None => {
-          if !le__define_library_macro(s) {
-            le__undefined_function(head) |> ignore
+  f => {
+    match s.func {
+      Some(_) => {
+        let c = match as_call.val {
+          Some(c) => c
+          None => {
+            let c = le__comp_global_call(s, head, args, env)
+            as_call.val = Some(c)
+            c
           }
-          let fi = { size: 0 }
-          let c = le__comp(form, Frame(fi, env), mv)
-          as_macro.val = Some((fi, c))
-          (fi, c)
         }
+        c(f)
       }
-      c(le__new_frame(fi, f))
+      None => {
+        let (fi, c) = match as_macro.val {
+          Some(p) => p
+          None => {
+            if !le__define_library_macro(s) {
+              le__undefined_function(head) |> ignore
+            }
+            let fi = { size: 0, }
+            let c = le__comp(form, Frame(fi, env), mv)
+            as_macro.val = Some((fi, c))
+            (fi, c)
+          }
+        }
+        c(le__new_frame(fi, f))
+      }
     }
   }
 }
@@ -932,10 +939,10 @@ fn le__macroexpand(form : Value, env : LeEnv) -> (Value, Bool) raise {
 ///|
 /// Compile and run a form in the null lexical environment.
 fn le__eval_toplevel(form : Value) -> Value raise {
-  let info = { size: 0 }
+  let info = { size: 0, }
   let env = Frame(info, Top)
   let code = le__comp(form, env, true)
-  let fr = { vals: Array::make(info.size, Value::Nil), up: None }
+  let fr = { vals: Array::make(info.size, Value::Nil), up: None, }
   code(fr)
 }
 
@@ -945,14 +952,19 @@ fn le__eval_toplevel(form : Value) -> Value raise {
 /// one form is used by the next.
 fn le__eval_file_form(form : Value) -> Value raise {
   match form {
-    Cons({ car: Sym({ name: "progn", .. }), cdr: body }) => {
+    Cons({ car: Sym({ name: "progn", .. }), cdr: body, }) => {
       let mut v : Value = Nil
       for x in body.iter() {
         v = le__eval_file_form(x)
       }
       v
     }
-    Cons({ car: Sym({ name: "eval-when", .. }), cdr: Cons({ car: sit, cdr: body }) }) =>
+    Cons(
+      {
+        car: Sym({ name: "eval-when", .. }),
+        cdr: Cons({ car: sit, cdr: body, }),
+      },
+    ) =>
       if le__eval_when_executes(sit, false) {
         let mut v : Value = Nil
         for x in body.iter() {
@@ -963,7 +975,10 @@ fn le__eval_file_form(form : Value) -> Value raise {
         Nil
       }
     Cons({ car: Sym(s), .. }) if !le__special_forms().contains(s.name) &&
-      (le__global_macro_or_library(s) is Some(_) || le__builtin_macros().contains(s.name)) => {
+      (
+        le__global_macro_or_library(s) is Some(_) ||
+        le__builtin_macros().contains(s.name)
+      ) => {
       let (g, ex) = le__macroexpand_1(form, Top)
       if ex {
         le__eval_file_form(g)

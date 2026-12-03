@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/ztrevc.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let ztrevc_zero : Double = 0.0
 
@@ -17,12 +16,30 @@ let ztrevc_cmone : Complex = cplx(1.0, 0.0)
 
 ///|
 fn ztrevc_cabs1(cdum : Complex) -> Double {
-  (d_abs(cdum.re)) + (d_abs(cdum.im))
+  d_abs(cdum.re) + d_abs(cdum.im)
 }
 
 ///|
 /// Translated from BLAS/LAPACK routine ZTREVC (share/lapack/{blas,lapack}/ztrevc.lisp).
-pub fn ztrevc(side : String, howmny : String, select : FixedArray[Bool], n : Int, t_ : FixedArray[Complex], ldt : Int, vl : FixedArray[Complex], ldvl : Int, vr : FixedArray[Complex], ldvr : Int, mm : Int, m : Int, work : FixedArray[Complex], work_off : Int, rwork : FixedArray[Double], rwork_off : Int, info : Int) -> (Int, Int) {
+pub fn ztrevc(
+  side : String,
+  howmny : String,
+  select : FixedArray[Bool],
+  n : Int32,
+  t_ : FixedArray[Complex],
+  ldt : Int32,
+  vl : FixedArray[Complex],
+  ldvl : Int32,
+  vr : FixedArray[Complex],
+  ldvr : Int32,
+  mm : Int32,
+  m : Int32,
+  work : FixedArray[Complex],
+  work_off : Int32,
+  rwork : FixedArray[Double],
+  rwork_off : Int32,
+  info : Int32,
+) -> (Int32, Int32) {
   let mut m = m
   let mut info = info
   let cdum : Complex = cplx(0.0, 0.0)
@@ -33,12 +50,12 @@ pub fn ztrevc(side : String, howmny : String, select : FixedArray[Bool], n : Int
   let mut smlnum : Double = 0.0
   let mut ulp : Double = 0.0
   let mut unfl : Double = 0.0
-  let mut i : Int = 0
-  let mut ii : Int = 0
-  let mut is_ : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut ki : Int = 0
+  let mut i : Int32 = 0
+  let mut ii : Int32 = 0
+  let mut is_ : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ki : Int32 = 0
   let mut allv : Bool = false
   let mut bothv : Bool = false
   let mut leftv : Bool = false
@@ -73,11 +90,11 @@ pub fn ztrevc(side : String, howmny : String, select : FixedArray[Bool], n : Int
     info = -2
   } else if n < 0 {
     info = -4
-  } else if ldt < (i_max(1, n)) {
+  } else if ldt < i_max(1, n) {
     info = -6
-  } else if (ldvl < 1) || (leftv && (ldvl < n)) {
+  } else if ldvl < 1 || (leftv && ldvl < n) {
     info = -8
-  } else if (ldvr < 1) || (rightv && (ldvr < n)) {
+  } else if ldvr < 1 || (rightv && ldvr < n) {
     info = -10
   } else if mm < m {
     info = -11
@@ -95,11 +112,11 @@ pub fn ztrevc(side : String, howmny : String, select : FixedArray[Bool], n : Int
   unfl = mv3
   ovfl = mv4
   ulp = dlamch("Precision")
-  smlnum = unfl * ((n.to_double()) / ulp)
+  smlnum = unfl * (n.to_double() / ulp)
   let mut cnt5 = i_max(0, (n - 1 + 1) / 1)
   i = 1
   while cnt5 > 0 {
-    work[work_off + ((i + n) - 1)] = t_[(i - 1) + ldt * (i - 1)]
+    work[work_off + (i + n - 1)] = t_[i - 1 + ldt * (i - 1)]
     i = i + 1
     cnt5 = cnt5 - 1
   }
@@ -107,7 +124,7 @@ pub fn ztrevc(side : String, howmny : String, select : FixedArray[Bool], n : Int
   let mut cnt6 = i_max(0, (n - 2 + 1) / 1)
   j = 2
   while cnt6 > 0 {
-    rwork[rwork_off + (j - 1)] = dzasum((j - 1), t_, (1 - 1) + ldt * (j - 1), 1)
+    rwork[rwork_off + (j - 1)] = dzasum(j - 1, t_, 1 - 1 + ldt * (j - 1), 1)
     j = j + 1
     cnt6 = cnt6 - 1
   }
@@ -122,62 +139,103 @@ pub fn ztrevc(side : String, howmny : String, select : FixedArray[Bool], n : Int
             break tb8~
           }
         }
-        smin = d_max((ulp * (ztrevc_cabs1(t_[(ki - 1) + ldt * (ki - 1)]))), smlnum)
+        smin = d_max(ulp * ztrevc_cabs1(t_[ki - 1 + ldt * (ki - 1)]), smlnum)
         work[work_off + (1 - 1)] = ztrevc_cmone
-        let mut cnt9 = i_max(0, ((ki + (-1)) - 1 + 1) / 1)
+        let mut cnt9 = i_max(0, (ki + -1 - 1 + 1) / 1)
         k = 1
         while cnt9 > 0 {
-          work[work_off + (k - 1)] = c_neg(t_[(k - 1) + ldt * (ki - 1)])
+          work[work_off + (k - 1)] = c_neg(t_[k - 1 + ldt * (ki - 1)])
           k = k + 1
           cnt9 = cnt9 - 1
         }
-        let mut cnt10 = i_max(0, ((ki + (-1)) - 1 + 1) / 1)
+        let mut cnt10 = i_max(0, (ki + -1 - 1 + 1) / 1)
         k = 1
         while cnt10 > 0 {
-          t_[(k - 1) + ldt * (k - 1)] = c_sub(t_[(k - 1) + ldt * (k - 1)], t_[(ki - 1) + ldt * (ki - 1)])
-          if (ztrevc_cabs1(t_[(k - 1) + ldt * (k - 1)])) < smin {
-            t_[(k - 1) + ldt * (k - 1)] = cplx(smin, 0.0)
+          t_[k - 1 + ldt * (k - 1)] = c_sub(
+            t_[k - 1 + ldt * (k - 1)],
+            t_[ki - 1 + ldt * (ki - 1)],
+          )
+          if ztrevc_cabs1(t_[k - 1 + ldt * (k - 1)]) < smin {
+            t_[k - 1 + ldt * (k - 1)] = cplx(smin, 0.0)
           }
           k = k + 1
           cnt10 = cnt10 - 1
         }
         if ki > 1 {
-          let (mv11, mv12) = zlatrs("Upper", "No transpose", "Non-unit", "Y", (ki - 1), t_, 0, ldt, work, work_off + (1 - 1), scale, rwork, rwork_off, info)
+          let (mv11, mv12) = zlatrs(
+            "Upper",
+            "No transpose",
+            "Non-unit",
+            "Y",
+            ki - 1,
+            t_,
+            0,
+            ldt,
+            work,
+            work_off + (1 - 1),
+            scale,
+            rwork,
+            rwork_off,
+            info,
+          )
           scale = mv11
           info = mv12
           work[work_off + (ki - 1)] = cplx(scale, 0.0)
         }
         if !over {
-          zcopy(ki, work, work_off + (1 - 1), 1, vr, (1 - 1) + ldvr * (is_ - 1), 1)
-          ii = izamax(ki, vr, (1 - 1) + ldvr * (is_ - 1), 1)
-          remax = ztrevc_one / (ztrevc_cabs1(vr[(ii - 1) + ldvr * (is_ - 1)]))
-          zdscal(ki, remax, vr, (1 - 1) + ldvr * (is_ - 1), 1)
+          zcopy(
+            ki,
+            work,
+            work_off + (1 - 1),
+            1,
+            vr,
+            1 - 1 + ldvr * (is_ - 1),
+            1,
+          )
+          ii = izamax(ki, vr, 1 - 1 + ldvr * (is_ - 1), 1)
+          remax = ztrevc_one / ztrevc_cabs1(vr[ii - 1 + ldvr * (is_ - 1)])
+          zdscal(ki, remax, vr, 1 - 1 + ldvr * (is_ - 1), 1)
           let mut cnt13 = i_max(0, (n - (ki + 1) + 1) / 1)
           k = ki + 1
           while cnt13 > 0 {
-            vr[(k - 1) + ldvr * (is_ - 1)] = ztrevc_cmzero
+            vr[k - 1 + ldvr * (is_ - 1)] = ztrevc_cmzero
             k = k + 1
             cnt13 = cnt13 - 1
           }
         } else {
           if ki > 1 {
-            zgemv("N", n, (ki - 1), ztrevc_cmone, vr, 0, ldvr, work, work_off + (1 - 1), 1, cplx(scale, 0.0), vr, (1 - 1) + ldvr * (ki - 1), 1)
+            zgemv(
+              "N",
+              n,
+              ki - 1,
+              ztrevc_cmone,
+              vr,
+              0,
+              ldvr,
+              work,
+              work_off + (1 - 1),
+              1,
+              cplx(scale, 0.0),
+              vr,
+              1 - 1 + ldvr * (ki - 1),
+              1,
+            )
           }
-          ii = izamax(n, vr, (1 - 1) + ldvr * (ki - 1), 1)
-          remax = ztrevc_one / (ztrevc_cabs1(vr[(ii - 1) + ldvr * (ki - 1)]))
-          zdscal(n, remax, vr, (1 - 1) + ldvr * (ki - 1), 1)
+          ii = izamax(n, vr, 1 - 1 + ldvr * (ki - 1), 1)
+          remax = ztrevc_one / ztrevc_cabs1(vr[ii - 1 + ldvr * (ki - 1)])
+          zdscal(n, remax, vr, 1 - 1 + ldvr * (ki - 1), 1)
         }
-        let mut cnt14 = i_max(0, ((ki + (-1)) - 1 + 1) / 1)
+        let mut cnt14 = i_max(0, (ki + -1 - 1 + 1) / 1)
         k = 1
         while cnt14 > 0 {
-          t_[(k - 1) + ldt * (k - 1)] = work[work_off + ((k + n) - 1)]
+          t_[k - 1 + ldt * (k - 1)] = work[work_off + (k + n - 1)]
           k = k + 1
           cnt14 = cnt14 - 1
         }
         is_ = is_ - 1
         break tb8~
       }
-      ki = ki + (-1)
+      ki = ki + -1
       cnt7 = cnt7 - 1
     }
   }
@@ -192,55 +250,96 @@ pub fn ztrevc(side : String, howmny : String, select : FixedArray[Bool], n : Int
             break tb16~
           }
         }
-        smin = d_max((ulp * (ztrevc_cabs1(t_[(ki - 1) + ldt * (ki - 1)]))), smlnum)
+        smin = d_max(ulp * ztrevc_cabs1(t_[ki - 1 + ldt * (ki - 1)]), smlnum)
         work[work_off + (n - 1)] = ztrevc_cmone
         let mut cnt17 = i_max(0, (n - (ki + 1) + 1) / 1)
         k = ki + 1
         while cnt17 > 0 {
-          work[work_off + (k - 1)] = c_neg(c_conj(t_[(ki - 1) + ldt * (k - 1)]))
+          work[work_off + (k - 1)] = c_neg(c_conj(t_[ki - 1 + ldt * (k - 1)]))
           k = k + 1
           cnt17 = cnt17 - 1
         }
         let mut cnt18 = i_max(0, (n - (ki + 1) + 1) / 1)
         k = ki + 1
         while cnt18 > 0 {
-          t_[(k - 1) + ldt * (k - 1)] = c_sub(t_[(k - 1) + ldt * (k - 1)], t_[(ki - 1) + ldt * (ki - 1)])
-          if (ztrevc_cabs1(t_[(k - 1) + ldt * (k - 1)])) < smin {
-            t_[(k - 1) + ldt * (k - 1)] = cplx(smin, 0.0)
+          t_[k - 1 + ldt * (k - 1)] = c_sub(
+            t_[k - 1 + ldt * (k - 1)],
+            t_[ki - 1 + ldt * (ki - 1)],
+          )
+          if ztrevc_cabs1(t_[k - 1 + ldt * (k - 1)]) < smin {
+            t_[k - 1 + ldt * (k - 1)] = cplx(smin, 0.0)
           }
           k = k + 1
           cnt18 = cnt18 - 1
         }
         if ki < n {
-          let (mv19, mv20) = zlatrs("Upper", "Conjugate transpose", "Non-unit", "Y", (n - ki), t_, ((ki + 1) - 1) + ldt * ((ki + 1) - 1), ldt, work, work_off + ((ki + 1) - 1), scale, rwork, rwork_off, info)
+          let (mv19, mv20) = zlatrs(
+            "Upper",
+            "Conjugate transpose",
+            "Non-unit",
+            "Y",
+            n - ki,
+            t_,
+            ki + 1 - 1 + ldt * (ki + 1 - 1),
+            ldt,
+            work,
+            work_off + (ki + 1 - 1),
+            scale,
+            rwork,
+            rwork_off,
+            info,
+          )
           scale = mv19
           info = mv20
           work[work_off + (ki - 1)] = cplx(scale, 0.0)
         }
         if !over {
-          zcopy(((n - ki) + 1), work, work_off + (ki - 1), 1, vl, (ki - 1) + ldvl * (is_ - 1), 1)
-          ii = ((izamax(((n - ki) + 1), vl, (ki - 1) + ldvl * (is_ - 1), 1)) + ki) - 1
-          remax = ztrevc_one / (ztrevc_cabs1(vl[(ii - 1) + ldvl * (is_ - 1)]))
-          zdscal(((n - ki) + 1), remax, vl, (ki - 1) + ldvl * (is_ - 1), 1)
-          let mut cnt21 = i_max(0, ((ki + (-1)) - 1 + 1) / 1)
+          zcopy(
+            n - ki + 1,
+            work,
+            work_off + (ki - 1),
+            1,
+            vl,
+            ki - 1 + ldvl * (is_ - 1),
+            1,
+          )
+          ii = izamax(n - ki + 1, vl, ki - 1 + ldvl * (is_ - 1), 1) + ki - 1
+          remax = ztrevc_one / ztrevc_cabs1(vl[ii - 1 + ldvl * (is_ - 1)])
+          zdscal(n - ki + 1, remax, vl, ki - 1 + ldvl * (is_ - 1), 1)
+          let mut cnt21 = i_max(0, (ki + -1 - 1 + 1) / 1)
           k = 1
           while cnt21 > 0 {
-            vl[(k - 1) + ldvl * (is_ - 1)] = ztrevc_cmzero
+            vl[k - 1 + ldvl * (is_ - 1)] = ztrevc_cmzero
             k = k + 1
             cnt21 = cnt21 - 1
           }
         } else {
           if ki < n {
-            zgemv("N", n, (n - ki), ztrevc_cmone, vl, (1 - 1) + ldvl * ((ki + 1) - 1), ldvl, work, work_off + ((ki + 1) - 1), 1, cplx(scale, 0.0), vl, (1 - 1) + ldvl * (ki - 1), 1)
+            zgemv(
+              "N",
+              n,
+              n - ki,
+              ztrevc_cmone,
+              vl,
+              1 - 1 + ldvl * (ki + 1 - 1),
+              ldvl,
+              work,
+              work_off + (ki + 1 - 1),
+              1,
+              cplx(scale, 0.0),
+              vl,
+              1 - 1 + ldvl * (ki - 1),
+              1,
+            )
           }
-          ii = izamax(n, vl, (1 - 1) + ldvl * (ki - 1), 1)
-          remax = ztrevc_one / (ztrevc_cabs1(vl[(ii - 1) + ldvl * (ki - 1)]))
-          zdscal(n, remax, vl, (1 - 1) + ldvl * (ki - 1), 1)
+          ii = izamax(n, vl, 1 - 1 + ldvl * (ki - 1), 1)
+          remax = ztrevc_one / ztrevc_cabs1(vl[ii - 1 + ldvl * (ki - 1)])
+          zdscal(n, remax, vl, 1 - 1 + ldvl * (ki - 1), 1)
         }
         let mut cnt22 = i_max(0, (n - (ki + 1) + 1) / 1)
         k = ki + 1
         while cnt22 > 0 {
-          t_[(k - 1) + ldt * (k - 1)] = work[work_off + ((k + n) - 1)]
+          t_[k - 1 + ldt * (k - 1)] = work[work_off + (k + n - 1)]
           k = k + 1
           cnt22 = cnt22 - 1
         }

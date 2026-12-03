@@ -2,7 +2,6 @@
 // src/numerical/slatec/zs1s2.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zs1s2_zeror : Double = 0.0
 
@@ -11,14 +10,25 @@ let zs1s2_zeroi : Double = 0.0
 
 ///|
 /// Translated from SLATEC routine ZS1S2 (numerical/slatec/zs1s2.lisp).
-pub fn zs1s2(zrr : Double, zri : Double, s1r : Double, s1i : Double, s2r : Double, s2i : Double, nz : Int, ascle : Double, alim : Double, iuf : Int) -> (Double, Double, Double, Double, Int, Int) {
+pub fn zs1s2(
+  zrr : Double,
+  zri : Double,
+  s1r : Double,
+  s1i : Double,
+  s2r : Double,
+  s2i : Double,
+  nz : Int32,
+  ascle : Double,
+  alim : Double,
+  iuf : Int32,
+) -> (Double, Double, Double, Double, Int32, Int32) {
   let mut s1r = s1r
   let mut s1i = s1i
   let mut s2r = s2r
   let mut s2i = s2i
   let mut nz = nz
   let mut iuf = iuf
-  let mut idum : Int = 0
+  let mut idum : Int32 = 0
   let mut aa : Double = 0.0
   let mut aln : Double = 0.0
   let mut as1 : Double = 0.0
@@ -34,7 +44,7 @@ pub fn zs1s2(zrr : Double, zri : Double, s1r : Double, s1i : Double, s2r : Doubl
         nz = 0
         as1 = zabs(s1r, s1i)
         as2 = zabs(s2r, s2i)
-        if (s1r == 0.0) && (s1i == 0.0) {
+        if s1r == 0.0 && s1i == 0.0 {
           pc2 = 1
           continue tb1~
         }
@@ -42,13 +52,13 @@ pub fn zs1s2(zrr : Double, zri : Double, s1r : Double, s1i : Double, s2r : Doubl
           pc2 = 1
           continue tb1~
         }
-        aln = ((-zrr) - zrr) + (f_log(as1))
+        aln = -zrr - zrr + f_log(as1)
         s1dr = s1r
         s1di = s1i
         s1r = zs1s2_zeror
         s1i = zs1s2_zeroi
         as1 = zs1s2_zeror
-        if aln < (-alim) {
+        if aln < -alim {
           pc2 = 1
           continue tb1~
         }
@@ -56,8 +66,8 @@ pub fn zs1s2(zrr : Double, zri : Double, s1r : Double, s1i : Double, s2r : Doubl
         c1r = mv3
         c1i = mv4
         idum = mv5
-        c1r = (c1r - zrr) - zrr
-        c1i = (c1i - zri) - zri
+        c1r = c1r - zrr - zrr
+        c1i = c1i - zri - zri
         let (mv6, mv7) = zexp(c1r, c1i, s1r, s1i)
         s1r = mv6
         s1i = mv7
@@ -79,9 +89,7 @@ pub fn zs1s2(zrr : Double, zri : Double, s1r : Double, s1i : Double, s2r : Doubl
         iuf = 0
         return (s1r, s1i, s2r, s2i, nz, iuf)
       }
-      2 => {
-        return (s1r, s1i, s2r, s2i, nz, iuf)
-      }
+      2 => return (s1r, s1i, s2r, s2i, nz, iuf)
       _ => panic()
     }
   }

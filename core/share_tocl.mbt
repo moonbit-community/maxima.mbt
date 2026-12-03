@@ -48,11 +48,13 @@ fn share_tocl__prin1(sb : StringBuilder, x : Value) -> Unit raise {
         sb.write_string(name)
       }
     }
-    Cons({ car: Sym({ name: "quote", .. }), cdr: Cons({ car: q, cdr: Nil }) }) => {
+    Cons({ car: Sym({ name: "quote", .. }), cdr: Cons({ car: q, cdr: Nil, }), }) => {
       sb.write_char('\'')
       share_tocl__prin1(sb, q)
     }
-    Cons({ car: Sym({ name: "function", .. }), cdr: Cons({ car: q, cdr: Nil }) }) => {
+    Cons(
+      { car: Sym({ name: "function", .. }), cdr: Cons({ car: q, cdr: Nil, }), },
+    ) => {
       sb.write_string("#'")
       share_tocl__prin1(sb, q)
     }
@@ -97,10 +99,9 @@ fn d_common_lisp(e : Value) -> Value raise {
     share_tocl__print(
       list([
         q_lambda,
-        sort_list(mapcar(v => stripdollar(v), vars), (a, b) => invert_case(
-            symbol_name(a),
-          ) <
-          invert_case(symbol_name(b))),
+        sort_list(mapcar(v => stripdollar(v), vars), (a, b) => {
+          invert_case(symbol_name(a)) < invert_case(symbol_name(b))
+        }),
         expr_to_cl(nformat(d_ratdisrep(e))),
       ]),
     )

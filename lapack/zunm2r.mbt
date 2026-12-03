@@ -2,25 +2,41 @@
 // share/lapack/{blas,lapack}/zunm2r.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zunm2r_one : Complex = cplx(1.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZUNM2R (share/lapack/{blas,lapack}/zunm2r.lisp).
-pub fn zunm2r(side : String, trans : String, m : Int, n : Int, k : Int, a : FixedArray[Complex], a_off : Int, lda : Int, tau : FixedArray[Complex], tau_off : Int, c : FixedArray[Complex], c_off : Int, ldc : Int, work : FixedArray[Complex], work_off : Int, info : Int) -> Int {
+pub fn zunm2r(
+  side : String,
+  trans : String,
+  m : Int32,
+  n : Int32,
+  k : Int32,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  tau : FixedArray[Complex],
+  tau_off : Int32,
+  c : FixedArray[Complex],
+  c_off : Int32,
+  ldc : Int32,
+  work : FixedArray[Complex],
+  work_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut aii : Complex = cplx(0.0, 0.0)
   let mut taui : Complex = cplx(0.0, 0.0)
-  let mut i : Int = 0
-  let mut i1 : Int = 0
-  let mut i2 : Int = 0
-  let mut i3 : Int = 0
-  let mut ic : Int = 0
-  let mut jc : Int = 0
-  let mut mi : Int = 0
-  let mut ni : Int = 0
-  let mut nq : Int = 0
+  let mut i : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut i3 : Int32 = 0
+  let mut ic : Int32 = 0
+  let mut jc : Int32 = 0
+  let mut mi : Int32 = 0
+  let mut ni : Int32 = 0
+  let mut nq : Int32 = 0
   let mut left : Bool = false
   let mut notran : Bool = false
   info = 0
@@ -31,26 +47,26 @@ pub fn zunm2r(side : String, trans : String, m : Int, n : Int, k : Int, a : Fixe
   } else {
     nq = n
   }
-  if !left && !(lsame(side, "R")) {
+  if !left && !lsame(side, "R") {
     info = -1
-  } else if !notran && !(lsame(trans, "C")) {
+  } else if !notran && !lsame(trans, "C") {
     info = -2
   } else if m < 0 {
     info = -3
   } else if n < 0 {
     info = -4
-  } else if (k < 0) || (k > nq) {
+  } else if k < 0 || k > nq {
     info = -5
-  } else if lda < (i_max(1, nq)) {
+  } else if lda < i_max(1, nq) {
     info = -7
-  } else if ldc < (i_max(1, m)) {
+  } else if ldc < i_max(1, m) {
     info = -10
   }
   if info != 0 {
     xerbla("ZUNM2R", -info)
     return info
   }
-  if (m == 0) || (n == 0) || (k == 0) {
+  if m == 0 || n == 0 || k == 0 {
     return info
   }
   if (left && !notran) || (!left && notran) {
@@ -74,10 +90,10 @@ pub fn zunm2r(side : String, trans : String, m : Int, n : Int, k : Int, a : Fixe
   i = i1
   while cnt2 > 0 {
     if left {
-      mi = (m - i) + 1
+      mi = m - i + 1
       ic = i
     } else {
-      ni = (n - i) + 1
+      ni = n - i + 1
       jc = i
     }
     if notran {
@@ -85,10 +101,23 @@ pub fn zunm2r(side : String, trans : String, m : Int, n : Int, k : Int, a : Fixe
     } else {
       taui = c_conj(tau[tau_off + (i - 1)])
     }
-    aii = a[a_off + ((i - 1) + lda * (i - 1))]
-    a[a_off + ((i - 1) + lda * (i - 1))] = zunm2r_one
-    let _ = zlarf(side, mi, ni, a, a_off + ((i - 1) + lda * (i - 1)), 1, taui, c, c_off + ((ic - 1) + ldc * (jc - 1)), ldc, work, work_off)
-    a[a_off + ((i - 1) + lda * (i - 1))] = aii
+    aii = a[a_off + (i - 1 + lda * (i - 1))]
+    a[a_off + (i - 1 + lda * (i - 1))] = zunm2r_one
+    let _ = zlarf(
+      side,
+      mi,
+      ni,
+      a,
+      a_off + (i - 1 + lda * (i - 1)),
+      1,
+      taui,
+      c,
+      c_off + (ic - 1 + ldc * (jc - 1)),
+      ldc,
+      work,
+      work_off,
+    )
+    a[a_off + (i - 1 + lda * (i - 1))] = aii
     i = i + i3
     cnt2 = cnt2 - 1
   }

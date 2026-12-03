@@ -1,13 +1,13 @@
 ///|
 #borrow(b)
-extern "c" fn c_write_stdout(b : Bytes, len : Int) = "maxima_write_stdout"
+extern "c" fn c_write_stdout(b : Bytes, len : Int32) = "maxima_write_stdout"
 
 ///|
 extern "c" fn c_flush_stdout() = "maxima_flush_stdout"
 
 ///|
 #borrow(b)
-extern "c" fn c_write_stderr(b : Bytes, len : Int) = "maxima_write_stderr"
+extern "c" fn c_write_stderr(b : Bytes, len : Int32) = "maxima_write_stderr"
 
 ///|
 /// Write a string to the process's stderr.
@@ -18,13 +18,13 @@ pub fn write_stderr(s : String) -> Unit {
 
 ///|
 #borrow(eof)
-extern "c" fn c_read_line(eof : Ref[Int]) -> Bytes = "maxima_read_line"
+extern "c" fn c_read_line(eof : Ref[Int32]) -> Bytes = "maxima_read_line"
 
 ///|
 extern "c" fn c_cpu_time() -> Double = "maxima_cpu_time"
 
 ///|
-extern "c" fn c_exit(code : Int) = "maxima_exit"
+extern "c" fn c_exit(code : Int32) = "maxima_exit"
 
 ///|
 /// Write a string to the process's stdout (unbuffered at this layer).
@@ -64,7 +64,7 @@ pub fn wall_time_ms() -> UInt64 {
 
 ///|
 /// Exit the process.
-pub fn exit_process(code : Int) -> Unit {
+pub fn exit_process(code : Int32) -> Unit {
   c_exit(code)
 }
 
@@ -73,7 +73,11 @@ pub fn exit_process(code : Int) -> Unit {
 pub fn read_file(path : String) -> String raise LispError {
   @fs.read_file_to_string(path) catch {
     _ =>
-      raise Condition(intern("file-error"), "cannot open file \{path}", Str(path))
+      raise Condition(
+        intern("file-error"),
+        "cannot open file \{path}",
+        Str(path),
+      )
   }
 }
 
@@ -82,7 +86,11 @@ pub fn read_file(path : String) -> String raise LispError {
 pub fn read_file_bytes(path : String) -> Bytes raise LispError {
   @fs.read_file_to_bytes(path) catch {
     _ =>
-      raise Condition(intern("file-error"), "cannot open file \{path}", Str(path))
+      raise Condition(
+        intern("file-error"),
+        "cannot open file \{path}",
+        Str(path),
+      )
   }
 }
 
@@ -91,17 +99,28 @@ pub fn read_file_bytes(path : String) -> Bytes raise LispError {
 pub fn write_file(path : String, contents : String) -> Unit raise LispError {
   @fs.write_string_to_file(path, contents) catch {
     _ =>
-      raise Condition(intern("file-error"), "cannot write file \{path}", Str(path))
+      raise Condition(
+        intern("file-error"),
+        "cannot write file \{path}",
+        Str(path),
+      )
   }
 }
 
 ///|
 /// Write a whole file as octets (`:element-type '(unsigned-byte 8)`,
 /// `:if-exists :supersede`).
-pub fn write_file_bytes(path : String, contents : Bytes) -> Unit raise LispError {
+pub fn write_file_bytes(
+  path : String,
+  contents : Bytes,
+) -> Unit raise LispError {
   @fs.write_bytes_to_file(path, contents) catch {
     _ =>
-      raise Condition(intern("file-error"), "cannot write file \{path}", Str(path))
+      raise Condition(
+        intern("file-error"),
+        "cannot write file \{path}",
+        Str(path),
+      )
   }
 }
 
@@ -132,11 +151,11 @@ pub fn getenv(name : String) -> String? {
 
 ///|
 fn new_stream(
-  input? : String = "",
+  input~ : String = "",
   out? : StringBuilder,
-  name? : String = "",
+  name~ : String = "",
   sink? : (String) -> Unit,
-  is_input? : Bool = false,
+  is_input~ : Bool = false,
 ) -> LStream {
   {
     input,
@@ -164,7 +183,9 @@ pub let console_reader : Ref[() -> String?] = Ref(read_stdin_line)
 
 ///|
 /// The console input stream; refills from `console_reader`.
-pub let console_in : Value = Stream(new_stream(is_input=true, name="*terminal-io*"))
+pub let console_in : Value = Stream(
+  new_stream(is_input=true, name="*terminal-io*"),
+)
 
 ///|
 /// `*standard-output*`
@@ -229,14 +250,18 @@ pub fn open_input_file(path : String) -> Value raise LispError {
 
 ///|
 #borrow(path, b)
-extern "c" fn c_append_file(path : Bytes, b : Bytes, len : Int) -> Int = "maxima_append_file"
+extern "c" fn c_append_file(path : Bytes, b : Bytes, len : Int32) -> Int32 = "maxima_append_file"
 
 ///|
 /// Append a string (UTF-8) to a file, creating the file if needed.
 pub fn append_file(path : String, contents : String) -> Unit raise LispError {
   let b = @utf8.encode(contents)
   if c_append_file(cstr(path), b, b.length()) != 0 {
-    raise Condition(intern("file-error"), "cannot write file \{path}", Str(path))
+    raise Condition(
+      intern("file-error"),
+      "cannot write file \{path}",
+      Str(path),
+    )
   }
 }
 
@@ -247,7 +272,7 @@ pub fn append_file(path : String, contents : String) -> Unit raise LispError {
 /// file is complete without a CLOSE).
 pub fn open_output_file(
   path : String,
-  append? : Bool = false,
+  append~ : Bool = false,
 ) -> Value raise LispError {
   if append {
     append_file(path, "")
@@ -280,18 +305,20 @@ pub fn out_stream(s : Value) -> LStream {
     Nil =>
       match symval(standard_output) {
         Stream(st) => st
-        _ => match console_out {
-          Stream(st) => st
-          _ => abort("no console")
-        }
+        _ =>
+          match console_out {
+            Stream(st) => st
+            _ => abort("no console")
+          }
       }
     _ =>
       match symval(terminal_io) {
         Stream(st) => st
-        _ => match console_out {
-          Stream(st) => st
-          _ => abort("no console")
-        }
+        _ =>
+          match console_out {
+            Stream(st) => st
+            _ => abort("no console")
+          }
       }
   }
 }
@@ -326,25 +353,25 @@ pub fn LStream::write_str(self : LStream, s : String) -> Unit {
 
 ///|
 /// `(write-string s stream)`
-pub fn write_string(s : String, stream? : Value = Nil) -> Unit {
+pub fn write_string(s : String, stream~ : Value = Nil) -> Unit {
   out_stream(stream).write_str(s)
 }
 
 ///|
 /// `(write-char c stream)`
-pub fn write_char(c : Char, stream? : Value = Nil) -> Unit {
+pub fn write_char(c : Char, stream~ : Value = Nil) -> Unit {
   out_stream(stream).write_str(c.to_string())
 }
 
 ///|
 /// `(terpri stream)`
-pub fn terpri(stream? : Value = Nil) -> Unit {
+pub fn terpri(stream~ : Value = Nil) -> Unit {
   out_stream(stream).write_str("\n")
 }
 
 ///|
 /// `(fresh-line stream)`
-pub fn fresh_line(stream? : Value = Nil) -> Bool {
+pub fn fresh_line(stream~ : Value = Nil) -> Bool {
   let st = out_stream(stream)
   if st.column != 0 {
     st.write_str("\n")
@@ -356,7 +383,7 @@ pub fn fresh_line(stream? : Value = Nil) -> Bool {
 
 ///|
 /// `(finish-output)` / `(force-output)`
-pub fn finish_output(stream? : Value = Nil) -> Unit {
+pub fn finish_output(stream~ : Value = Nil) -> Unit {
   let st = out_stream(stream)
   if st.sink is Some(_) {
     flush_stdout()
@@ -365,7 +392,7 @@ pub fn finish_output(stream? : Value = Nil) -> Unit {
 
 ///|
 /// Current output column of a stream.
-pub fn stream_column(stream? : Value = Nil) -> Int {
+pub fn stream_column(stream~ : Value = Nil) -> Int32 {
   out_stream(stream).column
 }
 
@@ -402,10 +429,11 @@ fn in_stream(s : Value) -> LStream {
     _ =>
       match symval(standard_input) {
         Stream(st) => st
-        _ => match console_in {
-          Stream(st) => st
-          _ => abort("no console")
-        }
+        _ =>
+          match console_in {
+            Stream(st) => st
+            _ => abort("no console")
+          }
       }
   }
 }
@@ -476,7 +504,7 @@ pub fn LStream::unread_char(self : LStream, c : Char) -> Unit {
 
 ///|
 /// `(read-char stream nil eof)`: returns Char or the eof value.
-pub fn read_char(stream? : Value = Nil, eof_value? : Value = Nil) -> Value {
+pub fn read_char(stream~ : Value = Nil, eof_value~ : Value = Nil) -> Value {
   match in_stream(stream).read_char() {
     Some(c) => Char(c)
     None => eof_value
@@ -485,7 +513,7 @@ pub fn read_char(stream? : Value = Nil, eof_value? : Value = Nil) -> Value {
 
 ///|
 /// `(peek-char nil stream nil eof)`
-pub fn peek_char(stream? : Value = Nil, eof_value? : Value = Nil) -> Value {
+pub fn peek_char(stream~ : Value = Nil, eof_value~ : Value = Nil) -> Value {
   match in_stream(stream).peek_char() {
     Some(c) => Char(c)
     None => eof_value
@@ -494,13 +522,13 @@ pub fn peek_char(stream? : Value = Nil, eof_value? : Value = Nil) -> Value {
 
 ///|
 /// `(unread-char c stream)`
-pub fn unread_char(c : Char, stream? : Value = Nil) -> Unit {
+pub fn unread_char(c : Char, stream~ : Value = Nil) -> Unit {
   in_stream(stream).unread_char(c)
 }
 
 ///|
 /// `(read-line stream nil eof)`
-pub fn read_line(stream? : Value = Nil) -> String? {
+pub fn read_line(stream~ : Value = Nil) -> String? {
   let st = in_stream(stream)
   let sb = StringBuilder::StringBuilder()
   let mut any = false

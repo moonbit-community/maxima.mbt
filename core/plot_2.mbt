@@ -13,22 +13,33 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
   let ymax = second(getf(options, q_d_y))
   let gridx = {
     let g = first(getf(options, q_d_sample))
-    if g.truthy() { g } else { Fix(47L) }
+    if g.truthy() {
+      g
+    } else {
+      Fix(47L)
+    }
   }
   let gridy = {
     let g = second(getf(options, q_d_sample))
-    if g.truthy() { g } else { Fix(47L) }
+    if g.truthy() {
+      g
+    } else {
+      Fix(47L)
+    }
   }
   let eps = {
     let e = getf(options, q_d_plotepsilon)
-    if e.truthy() { e } else { Flo(1.0e-6) }
+    if e.truthy() {
+      e
+    } else {
+      Flo(1.0e-6)
+    }
   }
   let ngx = to_int(gridx)
   let ngy = to_int(gridy)
-  let f : Array[Array[Value]] = Array::makei(ngx + 1, _ => Array::make(
-    ngy + 1,
-    Nil,
-  ))
+  let f : Array[Array[Value]] = Array::makei(ngx + 1, _ => {
+    Array::make(ngy + 1, Nil)
+  })
   let dx = num_div(num_sub(xmax, xmin), gridx)
   let dy = num_div(num_sub(ymax, ymin), gridy)
   let vx = getf(options, q_d_xvar)
@@ -46,8 +57,8 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
   let mut fmax : Value = Nil
   // sets up array f with values of the function at corners of sample grid.
   // finds maximum and minimum values in that array.
-  for i in 0..=ngx {
-    for j in 0..=ngy {
+  for i in 0..<=ngx {
+    for j in 0..<=ngy {
       let faux = funcall(fun, [
         num_add(xmin, num_mul(int(i), dx)),
         num_add(ymin, num_mul(int(j), dy)),
@@ -117,22 +128,24 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
   let level = () => symval(q_level)
   let ffun = (x : Value, y : Value) => num_sub(funcall(fun, [x, y]), level())
   // (dotimes (n 2 (if (< ... 1.5) (list xp yp) nil)) ...)
-  let accept = (fi : Value, fi1 : Value, fp : Value, xp : Value, yp : Value) => if num_lt(
-      num_div(
-        num_add(num_abs(num_sub(fi, fp)), num_abs(num_sub(fi1, fp))),
-        num_abs(num_sub(fi, fi1)),
-      ),
-      Flo(1.5),
-    ) {
-    list2(xp, yp)
-  } else {
-    Nil
+  let accept = (fi : Value, fi1 : Value, fp : Value, xp : Value, yp : Value) => {
+    if num_lt(
+        num_div(
+          num_add(num_abs(num_sub(fi, fp)), num_abs(num_sub(fi1, fp))),
+          num_abs(num_sub(fi, fi1)),
+        ),
+        Flo(1.5),
+      ) {
+      list2(xp, yp)
+    } else {
+      Nil
+    }
   }
   // interp+ and interp- (SIGN 1 or -1): along the diagonals
   let interp_diag = fn(
-    sign : Int,
-    i : Int,
-    j : Int,
+    sign : Int32,
+    i : Int32,
+    j : Int32,
     fi : Value,
     fi1 : Value,
   ) -> Value raise {
@@ -164,14 +177,8 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
         y2 = yp
         f2 = fp
       }
-      xp = num_div(
-        num_sub(num_mul(f1, x2), num_mul(f2, x1)),
-        num_sub(f1, f2),
-      )
-      yp = num_div(
-        num_sub(num_mul(f1, y2), num_mul(f2, y1)),
-        num_sub(f1, f2),
-      )
+      xp = num_div(num_sub(num_mul(f1, x2), num_mul(f2, x1)), num_sub(f1, f2))
+      yp = num_div(num_sub(num_mul(f1, y2), num_mul(f2, y1)), num_sub(f1, f2))
       fp = ffun(xp, yp)
       if !numberp(fp) {
         return Nil
@@ -188,21 +195,18 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
     }
     accept(fi, fi1, fp, xp, yp)
   }
-  let interp_p = (i : Int, j : Int, fi : Value, fi1 : Value) => interp_diag(
-    1,
-    i,
-    j,
-    fi,
-    fi1,
-  )
-  let interp_m = (i : Int, j : Int, fi : Value, fi1 : Value) => interp_diag(
-    -1,
-    i,
-    j,
-    fi,
-    fi1,
-  )
-  let interpx = fn(i : Int, j : Int, fi : Value, fi1 : Value) -> Value raise {
+  let interp_p = (i : Int32, j : Int32, fi : Value, fi1 : Value) => {
+    interp_diag(1, i, j, fi, fi1)
+  }
+  let interp_m = (i : Int32, j : Int32, fi : Value, fi1 : Value) => {
+    interp_diag(-1, i, j, fi, fi1)
+  }
+  let interpx = fn(
+    i : Int32,
+    j : Int32,
+    fi : Value,
+    fi1 : Value,
+  ) -> Value raise {
     if !minusp(num_mul(fi, fi1)) {
       return Nil
     }
@@ -226,10 +230,7 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
         x2 = xp
         f2 = fp
       }
-      xp = num_div(
-        num_sub(num_mul(f1, x2), num_mul(f2, x1)),
-        num_sub(f1, f2),
-      )
+      xp = num_div(num_sub(num_mul(f1, x2), num_mul(f2, x1)), num_sub(f1, f2))
       fp = ffun(xp, yp)
       if !numberp(fp) {
         return Nil
@@ -244,7 +245,12 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
     }
     accept(fi, fi1, fp, xp, yp)
   }
-  let interpy = fn(i : Int, j : Int, fj : Value, fj1 : Value) -> Value raise {
+  let interpy = fn(
+    i : Int32,
+    j : Int32,
+    fj : Value,
+    fj1 : Value,
+  ) -> Value raise {
     if !minusp(num_mul(fj, fj1)) {
       return Nil
     }
@@ -268,10 +274,7 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
         y2 = yp
         f2 = fp
       }
-      yp = num_div(
-        num_sub(num_mul(f1, y2), num_mul(f2, y1)),
-        num_sub(f1, f2),
-      )
+      yp = num_div(num_sub(num_mul(f1, y2), num_mul(f2, y1)), num_sub(f1, f2))
       fp = ffun(xp, yp)
       if !numberp(fp) {
         return Nil
@@ -286,10 +289,12 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
     }
     accept(fj, fj1, fp, xp, yp)
   }
-  let coords = (i : Int, j : Int) => list2(
-    num_add(xmin, num_mul(int(i), dx)),
-    num_add(ymin, num_mul(int(j), dy)),
-  )
+  let coords = (i : Int32, j : Int32) => {
+    list2(
+      num_add(xmin, num_mul(int(i), dx)),
+      num_add(ymin, num_mul(int(j), dy)),
+    )
+  }
   let draw_line = (p1 : Value, p2 : Value) => {
     result = cons(first(p1), result)
     result = cons(second(p1), result)
@@ -333,10 +338,10 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
                   // real and 0 at i+j and ij+
                   draw_line(coords(i + 1, j), coords(i, j + 1))
                 } else if numberp(fi_j_) &&
-                  {
+                  ({
                     p2 = interpx(i, j + 1, fij_, fi_j_)
                     p2.truthy()
-                  } {
+                  }) {
                   // real at i+j, ij+ and i+j+, 0 at i+j and segment ij+ i+j+
                   draw_line(coords(i + 1, j), p2)
                 }
@@ -347,14 +352,14 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
                     // real at i+j, and i+j+, 0 at ij+ and segment i+j i+j+
                     draw_line(coords(i, j + 1), p2)
                   }
-                } else if {
+                } else if ({
                     p1 = interpx(i, j + 1, fij_, fi_j_)
                     p1.truthy()
-                  } &&
-                  {
+                  }) &&
+                  ({
                     p2 = interpy(i + 1, j, fi_j, fi_j_)
                     p2.truthy()
-                  } {
+                  }) {
                   // real at i+j, ij+ and i+j+, 0 at segments ij+ i+j+ and
                   // i+j i+j+
                   draw_line(p1, p2)
@@ -372,22 +377,22 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
                   // zero at ij and ij+
                   draw_line(coords(i, j), coords(i, j + 1))
                 } else if numberp(fi_j_) &&
-                  {
+                  ({
                     p2 = interpx(i, j + 1, fij_, fi_j_)
                     p2.truthy()
-                  } {
+                  }) {
                   // real at ij+ and i+j+, 0 at ij and segment ij+ i+j+
                   draw_line(coords(i, j), p2)
                 }
               } else if numberp(fi_j_) &&
-                {
+                ({
                   p1 = interpy(i, j, fij, fij_)
                   p1.truthy()
-                } &&
-                {
+                }) &&
+                ({
                   p2 = interpx(i, j + 1, fij_, fi_j_)
                   p2.truthy()
-                } {
+                }) {
                 // real at ij, ij+ and i+j+, 0 at segments ij ij+ and ij+ i+j+
                 draw_line(p1, p2)
               }
@@ -477,14 +482,14 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
           if next && !numberp(fij_) {
             next = false
             if numberp(fi_j_) &&
-              {
+              ({
                 p1 = interpx(i, j, fij, fi_j)
                 p1.truthy()
-              } &&
-              {
+              }) &&
+              ({
                 p2 = interpy(i + 1, j, fi_j, fi_j_)
                 p2.truthy()
-              } {
+              }) {
               // 0 at segments ij i+j and i+j i+j+
               draw_line(p1, p2)
             }
@@ -492,14 +497,14 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
           // 6. real at ij, i+j and ij+, but undefined at i+j+
           if next && !numberp(fi_j_) {
             next = false
-            if {
+            if ({
                 p1 = interpy(i, j, fij, fij_)
                 p1.truthy()
-              } &&
-              {
+              }) &&
+              ({
                 p2 = interpx(i, j, fij, fi_j)
                 p2.truthy()
-              } {
+              }) {
               // 0 at segments ij ij+ and ij i+j
               draw_line(p1, p2)
             }
@@ -540,10 +545,10 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
           }
           // 9. real at the four corners and 0 at segment ij i+j
           if next &&
-            {
+            ({
               p1 = interpx(i, j, fij, fi_j)
               p1.truthy()
-            } {
+            }) {
             next = false
             p2 = interpy(i, j, fij, fij_)
             if p2.truthy() {
@@ -570,14 +575,14 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
                   // 0 at segments ij i+j, i+j i+j+ and diagonal ij+ i+j
                   draw_lines(p1, p2, p4)
                 }
-              } else if {
+              } else if ({
                   p3 = interpx(i, j + 1, fij_, fi_j_)
                   p3.truthy()
-                } &&
-                {
+                }) &&
+                ({
                   p2 = interp_p(i, j, fij, fi_j_)
                   p2.truthy()
-                } {
+                }) {
                 // 0 at segments ij i+j, ij+ i+j+ and diagonal ij i+j+
                 draw_lines(p1, p2, p3)
               }
@@ -594,29 +599,29 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
                   // 0 at segments ij ij+ and ij+ i+j+ and diagonal ij+ i+j
                   draw_lines(p2, p4, p3)
                 }
-              } else if {
+              } else if ({
                   p4 = interpy(i + 1, j, fi_j, fi_j_)
                   p4.truthy()
-                } &&
-                {
+                }) &&
+                ({
                   p3 = interp_p(i, j, fij, fi_j_)
                   p3.truthy()
-                } {
+                }) {
                 // 0 at segments ij ij+ and i+j i+j+ and diagonal ij i+j+
                 draw_lines(p2, p3, p4)
               }
-            } else if {
+            } else if ({
                 p3 = interpx(i, j + 1, fij_, fi_j_)
                 p3.truthy()
-              } &&
-              {
+              }) &&
+              ({
                 p4 = interpy(i + 1, j, fi_j, fi_j_)
                 p4.truthy()
-              } &&
-              {
+              }) &&
+              ({
                 p1 = interp_p(i, j, fij, fi_j_)
                 p1.truthy()
-              } {
+              }) {
               // 0 at segments ij+ i+j+ and i+j i+j+ and diagonal ij i+j+
               draw_lines(p4, p1, p3)
             }
@@ -649,8 +654,8 @@ fn draw2d_implicit(expr : Value, options : Value) -> Value raise {
 /// list of the remaining points.
 fn plot__finish_points(
   result : Value,
-  n_clipped : Int,
-  n_non_numeric : Int,
+  n_clipped : Int32,
+  n_non_numeric : Int32,
 ) -> Value raise {
   let n = length(result)
   for i in 0..<n {
@@ -710,11 +715,9 @@ fn draw2d_parametric_adaptive(param : Value, options : Value) -> Value raise {
     |> ignore
   }
   let range = nth(4, param)
-  if !(
-      d_listp(range).truthy() &&
-      symbolp(second(range)) &&
-      eql(d_length(range), Fix(3L))
-    ) {
+  if !(d_listp(range).truthy() &&
+    symbolp(second(range)) &&
+    eql(d_length(range), Fix(3L))) {
     merr("plot2d: wrong interval for parametric plot: ~M", [range]) |> ignore
   }
   let range = check_range(range)
@@ -723,11 +726,19 @@ fn draw2d_parametric_adaptive(param : Value, options : Value) -> Value raise {
   let tvar = second(range)
   let xrange = {
     let v = getf(options, q_d_x)
-    if v.truthy() { v } else { getf(options, q_d_xbounds) }
+    if v.truthy() {
+      v
+    } else {
+      getf(options, q_d_xbounds)
+    }
   }
   let yrange = {
     let v = getf(options, q_d_y)
-    if v.truthy() { v } else { getf(options, q_d_ybounds) }
+    if v.truthy() {
+      v
+    } else {
+      getf(options, q_d_ybounds)
+    }
   }
   let tmin = coerce_float(first(trange))
   let tmax = coerce_float(second(trange))
@@ -813,12 +824,10 @@ fn draw2d_parametric_adaptive(param : Value, options : Value) -> Value raise {
   while y.truthy() {
     if numberp(car(x)) && numberp(car(y)) {
       // Let clipping to the graphic program. See the comment in DRAW2D.
-      if !(
-          num_le(ymin, car(y)) &&
-          num_le(car(y), ymax) &&
-          num_le(xmin, car(x)) &&
-          num_le(car(x), xmax)
-        ) {
+      if !(num_le(ymin, car(y)) &&
+        num_le(car(y), ymax) &&
+        num_le(xmin, car(x)) &&
+        num_le(car(x), xmax)) {
         n_clipped = n_clipped + 1
       }
     } else {
@@ -892,7 +901,9 @@ fn draw2d_discrete(f : Value) -> Value raise {
     let gaps = count_if(v => eq(v, q_moveto), data)
     if gaps == 2 {
       // one point has non-real value
-      mtell(list1(Str("Warning: excluding 1 point with non-numerical value.~%")))
+      mtell(
+        list1(Str("Warning: excluding 1 point with non-numerical value.~%")),
+      )
       |> ignore
     }
     if gaps > 2 {
@@ -994,18 +1005,20 @@ fn slow_oscillation_p(
   f3 : Value,
   f4 : Value,
 ) -> Value raise {
-  let sign_change = (x : Value, y : Value, z : Value) => if !(
-      numberp(x) && numberp(y) && numberp(z)
-    ) {
-    // Something is not a number.  Assume the oscillation is not slow.
-    2
-  } else if (num_gt(y, x) && num_gt(y, z)) || (num_lt(y, x) && num_lt(y, z)) {
-    1
-  } else {
-    0
+  let sign_change = (x : Value, y : Value, z : Value) => {
+    if !(numberp(x) && numberp(y) && numberp(z)) {
+      // Something is not a number.  Assume the oscillation is not slow.
+      2
+    } else if (num_gt(y, x) && num_gt(y, z)) || (num_lt(y, x) && num_lt(y, z)) {
+      1
+    } else {
+      0
+    }
   }
-  lbool(sign_change(f0, f1, f2) + sign_change(f1, f2, f3) + sign_change(f2, f3, f4) <=
-    2)
+  lbool(
+    sign_change(f0, f1, f2) + sign_change(f1, f2, f3) + sign_change(f2, f3, f4) <=
+    2,
+  )
 }
 
 ///|
@@ -1028,10 +1041,7 @@ fn smooth_enough_p(
     let quad = num_div(
       num_add(
         num_add(
-          num_add(
-            num_add(f_a, num_mul(Fix(-5L), f_a1)),
-            num_mul(Fix(9L), f_b),
-          ),
+          num_add(num_add(f_a, num_mul(Fix(-5L), f_a1)), num_mul(Fix(9L), f_b)),
           num_mul(Fix(-7L), f_b1),
         ),
         num_mul(Fix(2L), f_c),
@@ -1053,10 +1063,7 @@ fn smooth_enough_p(
     // plot2d(0.99,[x,0,5]), roundoff prevents this from happening.  So we
     // do diff < delta instead, for some value of delta.
     let fmin = num_min(num_min(num_min(num_min(f_a, f_a1), f_b), f_b1), f_c)
-    let diff = num_sub(
-      num_abs(quad),
-      num_mul(eps, num_sub(quad_b, fmin)),
-    )
+    let diff = num_sub(num_abs(quad), num_mul(eps, num_sub(quad_b, fmin)))
     let delta = num_mul(Fix(150L), Flo(1.1102230246251568e-16))
     lbool(num_le(diff, delta))
   } else {
@@ -1153,8 +1160,8 @@ fn adaptive_parametric_plot(
   let y_b1 = funcall(y_fcn, [b1])
   if !plusp(depth) ||
     (
-      // Should we have a different algorithm to determine slow oscillation
-      // and smooth-enough for parametric plots?
+    // Should we have a different algorithm to determine slow oscillation
+    // and smooth-enough for parametric plots?
       slow_oscillation_p(y_a, y_a1, y_b, y_b1, y_c).truthy() &&
       slow_oscillation_p(x_a, x_a1, x_b, x_b1, x_c).truthy() &&
       smooth_enough_p(y_a, y_a1, y_b, y_b1, y_c, eps).truthy() &&
@@ -1378,7 +1385,7 @@ fn get_range(lis : Value) -> Value raise {
 ///|
 /// The state of CL's *RANDOM-STATE* as used by RANDOM-NAME, which reseeds it
 /// with (make-random-state t) on every call.
-let plot__random_counter : Ref[Int] = Ref(0)
+let plot__random_counter : Ref[Int32] = Ref(0)
 
 ///|
 /// random-file-name
@@ -1401,7 +1408,7 @@ fn random_name(count : Value) -> Value raise {
 }
 
 ///|
-fn plot_temp_file0(file : Value, preserve_file? : Value = Nil) -> Value raise {
+fn plot_temp_file0(file : Value, preserve_file~ : Value = Nil) -> Value raise {
   let tmp = symval(q_ear_maxima_tempdir)
   let filename = if tmp.truthy() {
     format(Nil, "~a/~a", [tmp, file])
@@ -1417,8 +1424,8 @@ fn plot_temp_file0(file : Value, preserve_file? : Value = Nil) -> Value raise {
 ///|
 fn plot_temp_file(
   file : Value,
-  preserve_file? : Value = Nil,
-  plot_options? : Value = Nil,
+  preserve_file~ : Value = Nil,
+  plot_options~ : Value = Nil,
 ) -> Value raise {
   let script_name_or_fun = if plot_options.truthy() {
     getf(plot_options, q_d_gnuplot_script_file)
@@ -1445,8 +1452,8 @@ fn plot_temp_file(
 /// If no file path is given, uses temporary directory path
 fn plot_file_path(
   file : Value,
-  preserve_file? : Value = Nil,
-  plot_options? : Value = Nil,
+  preserve_file~ : Value = Nil,
+  plot_options~ : Value = Nil,
 ) -> Value raise {
   if plot__has_directory(file) {
     file
@@ -1485,14 +1492,14 @@ fn plot_options_parser(maxopts : Value, options : Value) -> Value raise {
     plot__string_designator(v) |> ignore
     true
   })
-  let nonneg_int = plot__pred("non-negative-integer", n => integerp(n) &&
-    num_ge(n, Fix(0L)))
+  let nonneg_int = plot__pred("non-negative-integer", n => {
+    integerp(n) && num_ge(n, Fix(0L))
+  })
   for opt in maxopts.iter() {
     if !(d_listp(opt).truthy() || symbolp(opt)) {
-      merr(
-        "plot-options-parser: option \"~M\" should be a list or a symbol",
-        [opt],
-      )
+      merr("plot-options-parser: option \"~M\" should be a list or a symbol", [
+        opt,
+      ])
       |> ignore
     }
     if d_listp(opt).truthy() {
@@ -1553,7 +1560,12 @@ fn plot_options_parser(maxopts : Value, options : Value) -> Value raise {
           plot__coerce_float_tail(opt)
           put(
             q_d_color_bar_tics,
-            check_option_b(cdr(opt), realp_, Str("a real number"), count=Fix(3L)),
+            check_option_b(
+              cdr(opt),
+              realp_,
+              Str("a real number"),
+              count=Fix(3L),
+            ),
           )
         }
         "$elevation" => {
@@ -1588,14 +1600,17 @@ fn plot_options_parser(maxopts : Value, options : Value) -> Value raise {
           )
         "$label" => put(q_d_label, check_option_label(cdr(opt)))
         "$legend" =>
-          put(q_d_legend, {
-            let x = check_option_b(cdr(opt), stringp_, Str("a string"))
-            if listp(x) {
-              x
-            } else {
-              cons(x, Nil)
-            }
-          })
+          put(
+            q_d_legend,
+            {
+              let x = check_option_b(cdr(opt), stringp_, Str("a string"))
+              if listp(x) {
+                x
+              } else {
+                cons(x, Nil)
+              }
+            },
+          )
         "$levels" => put(q_d_levels, check_option_levels(cdr(opt)))
         "$lighting" => put(q_d_lighting, check_option_boole(cdr(opt)))
         "$logx" => put(q_d_logx, check_option_boole(cdr(opt)))
@@ -1703,7 +1718,12 @@ fn plot_options_parser(maxopts : Value, options : Value) -> Value raise {
           plot__coerce_float_tail(opt)
           put(
             q_d_xtics,
-            check_option_b(cdr(opt), realp_, Str("a real number"), count=Fix(3L)),
+            check_option_b(
+              cdr(opt),
+              realp_,
+              Str("a real number"),
+              count=Fix(3L),
+            ),
           )
         }
         "$xy_scale" => {
@@ -1729,7 +1749,12 @@ fn plot_options_parser(maxopts : Value, options : Value) -> Value raise {
           plot__coerce_float_tail(opt)
           put(
             q_d_ytics,
-            check_option_b(cdr(opt), realp_, Str("a real number"), count=Fix(3L)),
+            check_option_b(
+              cdr(opt),
+              realp_,
+              Str("a real number"),
+              count=Fix(3L),
+            ),
           )
         }
         "$yx_ratio" => {
@@ -1753,14 +1778,24 @@ fn plot_options_parser(maxopts : Value, options : Value) -> Value raise {
           }
           put(
             q_d_zmin,
-            check_option_b(cdr(opt), realp_, Str("a real number"), count=Fix(1L)),
+            check_option_b(
+              cdr(opt),
+              realp_,
+              Str("a real number"),
+              count=Fix(1L),
+            ),
           )
         }
         "$ztics" => {
           plot__coerce_float_tail(opt)
           put(
             q_d_ztics,
-            check_option_b(cdr(opt), realp_, Str("a real number"), count=Fix(3L)),
+            check_option_b(
+              cdr(opt),
+              realp_,
+              Str("a real number"),
+              count=Fix(3L),
+            ),
           )
         }
         "$gnuplot_4_0" => put(q_d_gnuplot_4_0, check_option_boole(cdr(opt)))
@@ -1985,7 +2020,7 @@ fn check_option(
   option : Value,
   test_ : Value,
   type_ : Value,
-  count? : Value = Nil,
+  count~ : Value = Nil,
 ) -> Value raise {
   if count.truthy() {
     if !num_eq(int(length(option) - 1), count) {
@@ -2019,7 +2054,7 @@ fn check_option_b(
   option : Value,
   test_ : Value,
   type_ : Value,
-  count? : Value = Nil,
+  count~ : Value = Nil,
 ) -> Value raise {
   let n = length(option) - 1
   if count.truthy() {
@@ -2036,7 +2071,9 @@ fn check_option_b(
     // (merror "Option ~M should be given ..." option): OPTION is a Lisp
     // list, which the error message display cannot handle.
     raise LispError::SimpleError(
-      "The value\n  " + prin1_to_string(car(option)) + "\nis not of type\n  LIST",
+      "The value\n  " +
+      prin1_to_string(car(option)) +
+      "\nis not of type\n  LIST",
     )
   } else if n == 1 {
     if funcall(test_, [cadr(option)]).truthy() ||
@@ -2092,14 +2129,14 @@ fn check_option_label(option : Value) -> Value raise {
     let ok = d_listp(item).truthy() &&
       length(item) == 4 &&
       stringp(second(item)) &&
-      {
+      ({
         rplaca(cddr(item), coerce_float(third(item))) |> ignore
         realp(third(item))
-      } &&
-      {
+      }) &&
+      ({
         rplaca(cdddr(item), coerce_float(fourth(item))) |> ignore
         realp(fourth(item))
-      }
+      })
     if !ok {
       merr(
         "Wrong argument ~M for option ~M. Must be either [label,\"text\",x,y] or [label, [\"text 1\",x1,y1],...,[\"text n\",xn,yn]]",

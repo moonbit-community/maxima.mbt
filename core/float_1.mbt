@@ -23,7 +23,7 @@ fn float__prec() -> Value {
 }
 
 ///|
-fn float__iprec() -> Int raise {
+fn float__iprec() -> Int32 raise {
   to_int(symval(q_fpprec))
 }
 
@@ -64,18 +64,18 @@ fn float__quot(a : Value, b : Value) -> Value raise {
 
 ///|
 /// `(- a b)` etc. on integers given as Value and Int.
-fn float__addi(a : Value, n : Int) -> Value raise {
+fn float__addi(a : Value, n : Int32) -> Value raise {
   num_add(a, int(n))
 }
 
 ///|
 /// The widest byte whose mask is certainly a fixnum.
-fn float__hipart_fixnum_width() -> Int raise {
+fn float__hipart_fixnum_width() -> Int32 raise {
   logcount(most_positive_fixnum)
 }
 
 ///|
-fn float__machine_fixnum_precision() -> Int raise {
+fn float__machine_fixnum_precision() -> Int32 raise {
   integer_length(most_positive_fixnum)
 }
 
@@ -117,7 +117,9 @@ fn hipart_zerop(x : Value, nn : Value) -> Value raise {
 ///|
 /// The definition of FPPREC1 installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_fpprec1 : Ref[((Value, Value) -> Value raise)?] = Ref::new(None)
+let float__redefined_fpprec1 : Ref[((Value, Value) -> Value raise)?] = Ref::new(
+  None,
+)
 
 ///|
 fn fpprec1(assign_var : Value, q : Value) -> Value raise {
@@ -140,7 +142,9 @@ fn fpprec1(assign_var : Value, q : Value) -> Value raise {
 ///|
 /// The definition of BIGFLOAT-PREC installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_bigfloat_prec : Ref[((Value) -> Value raise)?] = Ref::new(None)
+let float__redefined_bigfloat_prec : Ref[((Value) -> Value raise)?] = Ref::new(
+  None,
+)
 
 ///|
 /// Assume that X has the form ((BIGFLOAT ... <prec>) ...).  Return <prec>.
@@ -182,10 +186,7 @@ fn bigfloatp(x0 : Value) -> Value raise {
     // Current precision is LOWER than bigfloat precision.  Round the number
     // to the desired precision.
     let m = fpround(cadr(x))
-    let e = num_sub(
-      num_add(num_add(caddr(x), symval(q_n_starm)), prec),
-      x_prec,
-    )
+    let e = num_sub(num_add(num_add(caddr(x), symval(q_n_starm)), prec), x_prec)
     x = bcons(list([m, e]))
   }
   // Fix up any bogus zeros that we might have created.
@@ -198,7 +199,7 @@ fn bigfloatp(x0 : Value) -> Value raise {
 
 ///|
 /// CL FLOAT-PRECISION of a double.
-fn float__float_precision(d : Double) -> Int {
+fn float__float_precision(d : Double) -> Int32 {
   if d == 0.0 {
     0
   } else {
@@ -451,7 +452,7 @@ fn float_ratio(x : Value) -> Value raise {
   let mut shifted_num = ash(num, shift)
   scale -= delta
   let sign : Value = if plusp_ { Fix(1L) } else { Fix(-1L) }
-  fn float_and_scale(bits0 : Value, scale : Int) -> Value raise {
+  fn float_and_scale(bits0 : Value, scale : Int32) -> Value raise {
     let bits = ash(bits0, -1)
     let len = integer_length(bits)
     if len > digits {
@@ -542,45 +543,45 @@ fn fpmagnitude_length(l : Value) -> Value raise {
 fn fpround(l : Value) -> Value raise {
   let prec = float__prec()
   if !float__decfp() {
-      // *M will be positive if the precision of the argument is greater
-      // than the current precision being used.
-      let m = num_sub(fpmagnitude_length(l), prec)
-      set(q_n_starm, m) |> ignore
-      if zerop(m) {
-        set(q_n_starcancelled, Fix(0L)) |> ignore
-        return l
+    // *M will be positive if the precision of the argument is greater
+    // than the current precision being used.
+    let m = num_sub(fpmagnitude_length(l), prec)
+    set(q_n_starm, m) |> ignore
+    if zerop(m) {
+      set(q_n_starcancelled, Fix(0L)) |> ignore
+      return l
+    }
+    if minusp(m) {
+      // Nothing is shifted off the low end: an exact left shift.
+      set(q_n_starcancelled, num_neg(m)) |> ignore
+      return float__ash(l, num_neg(m))
+    }
+    // *M > 0. Round the magnitude of L to FPPREC bits, half to even.  Bit
+    // *M-1 of the magnitude is the round bit, bits 0 to *M-2 are the
+    // sticky bits.
+    let minus = minusp(l)
+    let u = if minus { num_neg(l) } else { l }
+    let mut q = float__ash(u, num_neg(m))
+    let mut mm = m
+    if logbitp(to_int(one_minus(mm)), u) &&
+      // The round bit is set, so round up - unless L is exactly halfway
+      // and Q is even already.
+      (logbitp(0, q) || !hipart_zerop(u, num_sub(Fix(1L), mm)).truthy()) {
+      q = one_plus(q)
+      if num_gt(int(integer_length(q)), prec) {
+        // The carry ran off the top: Q is 2^FPPREC and needs one more
+        // shift to fit, which costs another cancelled bit.
+        q = ash(q, -1)
+        mm = one_plus(mm)
+        set(q_n_starm, mm) |> ignore
       }
-      if minusp(m) {
-        // Nothing is shifted off the low end: an exact left shift.
-        set(q_n_starcancelled, num_neg(m)) |> ignore
-        return float__ash(l, num_neg(m))
-      }
-      // *M > 0. Round the magnitude of L to FPPREC bits, half to even.  Bit
-      // *M-1 of the magnitude is the round bit, bits 0 to *M-2 are the
-      // sticky bits.
-      let minus = minusp(l)
-      let u = if minus { num_neg(l) } else { l }
-      let mut q = float__ash(u, num_neg(m))
-      let mut mm = m
-      if logbitp(to_int(one_minus(mm)), u) &&
-        // The round bit is set, so round up - unless L is exactly halfway
-        // and Q is even already.
-        (logbitp(0, q) || !hipart_zerop(u, num_sub(Fix(1L), mm)).truthy()) {
-        q = one_plus(q)
-        if num_gt(int(integer_length(q)), prec) {
-          // The carry ran off the top: Q is 2^FPPREC and needs one more
-          // shift to fit, which costs another cancelled bit.
-          q = ash(q, -1)
-          mm = one_plus(mm)
-          set(q_n_starm, mm) |> ignore
-        }
-      }
-      set(q_n_starcancelled, mm) |> ignore
-      if minus {
-        num_neg(q)
-      } else {
-        q
-      }
+    }
+    set(q_n_starcancelled, mm) |> ignore
+    if minus {
+      num_neg(q)
+    } else {
+      q
+    }
   } else {
     // FLATSIZE counts decimal digits: bind *PRINT-BASE* as FPROUND's &AUX.
     with_specials([(q_ear_print_base, Fix(10L)), (q_ear_print_radix, Nil)], () => {
@@ -757,14 +758,8 @@ fn fpplusminus(a : Value, b : Value, subtract : Value) -> Value raise {
       // COMPUTE STICKY BIT
       sticky = if hipart_zerop(car(b), num_sub(Fix(1L), exp)).truthy() {
         Fix(0L)
-      } else if (
-          // the sign B enters the sum with
-          if subtract.truthy() {
-            plusp(car(b))
-          } else {
-            minusp(car(b))
-          }
-        ) {
+        // the sign B enters the sum with
+      } else if (if subtract.truthy() { plusp(car(b)) } else { minusp(car(b)) }) {
         Fix(-1L)
       } else {
         Fix(1L)
@@ -948,9 +943,9 @@ fn exptbigfloat(p0 : Value, n0 : Value) -> Value raise {
         Fix(1L),
         num_add(caddr(n), int(integer_length(caddr(p)))),
       )
-      p = with_special(q_fpprec, num_add(extrabits, float__prec()), () => fpexp(
-        fptimes_star(cdr(bigfloatp(n)), fplog(cdr(bigfloatp(p)))),
-      ))
+      p = with_special(q_fpprec, num_add(extrabits, float__prec()), () => {
+        fpexp(fptimes_star(cdr(bigfloatp(n)), fplog(cdr(bigfloatp(p)))))
+      })
       let m = fpround(car(p))
       p = list([
         m,
@@ -1049,7 +1044,9 @@ fn fproot_sqrt(a : Value) -> Value raise {
 ///|
 /// The definition of TIMESBIGFLOAT installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_timesbigfloat : Ref[((Value) -> Value raise)?] = Ref::new(None)
+let float__redefined_timesbigfloat : Ref[((Value) -> Value raise)?] = Ref::new(
+  None,
+)
 
 ///|
 fn timesbigfloat(h : Value) -> Value raise {
@@ -1084,7 +1081,9 @@ fn timesbigfloat(h : Value) -> Value raise {
 ///|
 /// The definition of INVERTBIGFLOAT installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_invertbigfloat : Ref[((Value) -> Value raise)?] = Ref::new(None)
+let float__redefined_invertbigfloat : Ref[((Value) -> Value raise)?] = Ref::new(
+  None,
+)
 
 ///|
 fn invertbigfloat(a : Value) -> Value raise {
@@ -1133,7 +1132,7 @@ fn fpentier(f : Value) -> Value raise {
 /// MANTISSA * 2^(EXPONENT - FPPREC), of which FPPREC bits are known.  If
 /// EXPONENT >= FPPREC we only know the integer part when
 /// SKIP-EXPONENT-CHECK-P is true; otherwise signal a Maxima error.
-fn fpintpart(f : Value, skip_exponent_check_p? : Value = Nil) -> Value raise {
+fn fpintpart(f : Value, skip_exponent_check_p~ : Value = Nil) -> Value raise {
   let mantissa = car(f)
   let exponent = cadr(f)
   let prec = float__prec()

@@ -2,14 +2,22 @@
 // share/odepack/src/dhesl.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DHESL (share/odepack/src/dhesl.lisp).
-pub fn dhesl(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : FixedArray[Int], ipvt_off : Int, b : FixedArray[Double], b_off : Int) -> Unit {
-  let mut k : Int = 0
-  let mut kb : Int = 0
-  let mut l : Int = 0
-  let mut nm1 : Int = 0
+pub fn dhesl(
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  n : Int32,
+  ipvt : FixedArray[Int32],
+  ipvt_off : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+) -> Unit {
+  let mut k : Int32 = 0
+  let mut kb : Int32 = 0
+  let mut l : Int32 = 0
+  let mut nm1 : Int32 = 0
   let mut t_ : Double = 0.0
   let mut pc2 = 0
   tb1~: while true {
@@ -39,7 +47,8 @@ pub fn dhesl(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
                 continue tb4~
               }
               1 => {
-                b[b_off + ((k + 1) - 1)] = b[b_off + ((k + 1) - 1)] + (t_ * a[a_off + (((k + 1) - 1) + lda * (k - 1))])
+                b[b_off + (k + 1 - 1)] = b[b_off + (k + 1 - 1)] +
+                  t_ * a[a_off + (k + 1 - 1 + lda * (k - 1))]
                 break tb4~
               }
               _ => panic()
@@ -55,18 +64,26 @@ pub fn dhesl(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
         let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
         kb = 1
         while cnt6 > 0 {
-          k = (n + 1) - kb
-          b[b_off + (k - 1)] = b[b_off + (k - 1)] / a[a_off + ((k - 1) + lda * (k - 1))]
+          k = n + 1 - kb
+          b[b_off + (k - 1)] = b[b_off + (k - 1)] /
+            a[a_off + (k - 1 + lda * (k - 1))]
           t_ = -b[b_off + (k - 1)]
-          daxpy((k - 1), t_, a, a_off + ((1 - 1) + lda * (k - 1)), 1, b, b_off + (1 - 1), 1)
+          daxpy(
+            k - 1,
+            t_,
+            a,
+            a_off + (1 - 1 + lda * (k - 1)),
+            1,
+            b,
+            b_off + (1 - 1),
+            1,
+          )
           kb = kb + 1
           cnt6 = cnt6 - 1
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

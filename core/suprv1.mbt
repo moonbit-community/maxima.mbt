@@ -41,13 +41,13 @@ fn suprv1__delete1_equal(x : Value, l : Value) -> Value {
 ///|
 fn suprv1__delete1_if(p : (Value) -> Bool, l : Value) -> Value {
   match l {
-    Cons({ car, cdr }) =>
+    Cons({ car, cdr, }) =>
       if p(car) {
         cdr
       } else {
         let mut prev = l
         let mut cur = cdr
-        while cur is Cons({ car: c, cdr: rest }) {
+        while cur is Cons({ car: c, cdr: rest, }) {
           if p(c) {
             rplacd(prev, rest) |> ignore
             return l
@@ -97,19 +97,19 @@ fn suprv1__errcatch(f : () -> Value raise) -> Value raise {
   with_specials([(q_errcatch, ec), (q_ear_mdebug, Nil)], () => {
     let body = () => {
       // WITH-ERRCATCH-TAG-$ERRORS
-      let caught = catch_tag(q_macsyma_quit, () => catch_tag(q_errorsw, () => {
-        let v = suprv1__rat_error_to_merror(f)
-        raise LispError::ReturnFrom(block, v)
-      }))
+      let caught = catch_tag(q_macsyma_quit, () => {
+        catch_tag(q_errorsw, () => {
+          let v = suprv1__rat_error_to_merror(f)
+          raise LispError::ReturnFrom(block, v)
+        })
+      })
       ignore(caught)
-      with_special(q_ear_merror_signals__dolerror_p, t, () => merr(
-        "An error was caught by errcatch.",
-        [],
-      ))
+      with_special(q_ear_merror_signals__dolerror_p, t, () => {
+        merr("An error was caught by errcatch.", [])
+      })
     }
     let r = body() catch {
-      LispError::ReturnFrom(tag, v) if physical_equal_value(tag, block) =>
-        v
+      LispError::ReturnFrom(tag, v) if physical_equal_value(tag, block) => v
       e if is_maxima_error(e) => {
         errlfun1(ec) |> ignore
         return Nil
@@ -180,14 +180,16 @@ fn suprv1__with_top_level_environment(f : () -> Value raise) -> Value raise {
 /// The macro WITH-TOP-LEVEL-ENVIRONMENT called as a function: BODY is a list
 /// of Maxima forms (or a function value) evaluated in that environment.
 fn with_top_level_environment(body : Value) -> Value raise {
-  suprv1__with_top_level_environment(() => match body {
-    Func(_) => funcall(body, [])
-    _ => {
-      let mut v : Value = Nil
-      for f in body.iter() {
-        v = meval(f)
+  suprv1__with_top_level_environment(() => {
+    match body {
+      Func(_) => funcall(body, [])
+      _ => {
+        let mut v : Value = Nil
+        for f in body.iter() {
+          v = meval(f)
+        }
+        v
       }
-      v
     }
   })
 }
@@ -196,9 +198,11 @@ fn with_top_level_environment(body : Value) -> Value raise {
 /// The MCATCH macro called as a function: FORM is a Maxima form (or a
 /// function value).
 fn mcatch(form : Value) -> Value raise {
-  suprv1__mcatch(() => match form {
-    Func(_) => funcall(form, [])
-    _ => meval(form)
+  suprv1__mcatch(() => {
+    match form {
+      Func(_) => funcall(form, [])
+      _ => meval(form)
+    }
   })
 }
 
@@ -239,9 +243,9 @@ fn suprv1__meval_star_base(expr : Value) -> Value raise {
 ///|
 fn makelabel10(x : Value) -> Value raise {
   // x should be a symbol (one of $inchar, $outchar, $linechar)
-  with_specials([(q_ear_print_radix, Nil), (q_ear_print_base, Fix(10L))], () => d_concat(
-    list([x, symval(q_d_linenum)]),
-  ))
+  with_specials([(q_ear_print_radix, Nil), (q_ear_print_base, Fix(10L))], () => {
+    d_concat(list([x, symval(q_d_linenum)]))
+  })
 }
 
 ///|
@@ -274,9 +278,9 @@ fn printlabel() -> Value raise {
 
 ///|
 fn mexploden(x : Value) -> Value raise {
-  with_specials([(q_ear_print_radix, Nil), (q_ear_print_base, Fix(10L))], () => exploden(
-    x,
-  ))
+  with_specials([(q_ear_print_radix, Nil), (q_ear_print_base, Fix(10L))], () => {
+    exploden(x)
+  })
 }
 
 ///|
@@ -327,11 +331,9 @@ fn continuep() -> Value raise {
 /// CHECKLABEL returns T iff label is not in use
 fn checklabel(x : Value) -> Value raise {
   lbool(
-    !(
-      symval(q_d_nolabels).truthy() ||
-      num_eq(symval(q_d_linenum), Fix(0L)) ||
-      boundp(makelabel10(x))
-    ),
+    !(symval(q_d_nolabels).truthy() ||
+    num_eq(symval(q_d_linenum), Fix(0L)) ||
+    boundp(makelabel10(x))),
   )
 }
 
@@ -369,26 +371,28 @@ fn d_loadfile(form : Value) -> Value raise {
 
 ///|
 fn dollarify(l : Value) -> Value raise {
-  with_special(q_errset, t, () => cons(
-    list2(q_mlist, q_simp),
-    mapcar(
-      x => {
-        if numberp(x) {
-          return x
-        }
-        let y = match errset(() => readlist(mexploden(x))) {
-          Some(v) => v
-          None => Nil
-        }
-        if numberp(y) {
-          y
-        } else {
-          makealias(x)
-        }
-      },
-      l,
-    ),
-  ))
+  with_special(q_errset, t, () => {
+    cons(
+      list2(q_mlist, q_simp),
+      mapcar(
+        x => {
+          if numberp(x) {
+            return x
+          }
+          let y = match errset(() => readlist(mexploden(x))) {
+            Some(v) => v
+            None => Nil
+          }
+          if numberp(y) {
+            y
+          } else {
+            makealias(x)
+          }
+        },
+        l,
+      ),
+    )
+  })
 }
 
 ///|
@@ -414,7 +418,11 @@ fn loadfile(file : Value, findp : Value, printp : Value) -> Value raise {
   }
   let path = lstring(file)
   let tem = with_specials(
-    [(q_d_load_pathname, Str(path)), (q_ear_read_base, Fix(10L)), (q_ear_print_base, Fix(10L))],
+    [
+      (q_d_load_pathname, Str(path)),
+      (q_ear_read_base, Fix(10L)),
+      (q_ear_print_base, Fix(10L)),
+    ],
     () => errset(() => suprv1__load_lisp_file(path)),
   )
   if tem is None {
@@ -639,7 +647,9 @@ fn suprv1__kill1_base(x : Value) -> Value raise {
     }
   } else if memq(
       x,
-      list([q_d_functions, q_d_macros, q_d_gradefs, q_d_dependencies, q_d_structures]),
+      list([
+        q_d_functions, q_d_macros, q_d_gradefs, q_d_dependencies, q_d_structures,
+      ]),
     ).truthy() {
     for y in cdr(symval(x)).iter() {
       kill1(caar(y)) |> ignore
@@ -721,9 +731,9 @@ fn suprv1__kill1_rest(x : Value) -> Value raise {
     }
     if ok {
       let x1 = x
-      with_special(q_d_linenum, caddr(x1), () => remlabels(
-        num_sub(caddr(x1), cadr(x1)),
-      ))
+      with_special(q_d_linenum, caddr(x1), () => {
+        remlabels(num_sub(caddr(x1), cadr(x1)))
+      })
       |> ignore
       return Nil
     }
@@ -733,9 +743,7 @@ fn suprv1__kill1_rest(x : Value) -> Value raise {
     remarrelem(z, x) |> ignore
     return Nil
   }
-  if d_subvarp(x).truthy() &&
-    boundp(caar(x)) &&
-    hash_table_p(symval(caar(x))) {
+  if d_subvarp(x).truthy() && boundp(caar(x)) && hash_table_p(symval(caar(x))) {
     let z = symval(caar(x))
     // Evaluate the subscripts (as is done in ARRSTORE)
     let indices = mevalargs(cdr(x))
@@ -784,8 +792,10 @@ fn remvalue(x : Value, fn_ : Value) -> Value raise {
   if !boundp(x) {
     return Nil
   }
-  let restore = () => if member_equal(x, symval(q_ear_builtin_symbols_with_values)).truthy() {
-    set(x, gethash(x, symval(q_ear_builtin_symbol_values))) |> ignore
+  let restore = () => {
+    if member_equal(x, symval(q_ear_builtin_symbols_with_values)).truthy() {
+      set(x, gethash(x, symval(q_ear_builtin_symbol_values))) |> ignore
+    }
   }
   let y = member_equal(x, cdr(symval(q_d_values)))
   if y.truthy() || member_equal(x, cdr(symval(q_d_labels))).truthy() {
@@ -870,7 +880,7 @@ fn errlfun1(mpdls : Value) -> Value raise {
   }
   munbind(l1) |> ignore
   while !physical_equal_value(symval(q_loclist), cdr(mpdls)) &&
-    symval(q_loclist) is Cons(_) {
+        symval(q_loclist) is Cons(_) {
     munlocal() |> ignore
   }
   Nil
@@ -988,51 +998,54 @@ fn d_playback(x : Value) -> Value raise {
     let lab = car(l1)
     let incharp = getlabcharn(lab) is Char(c) && inchar is Char(ic) && c == ic
     let mut go_a = false
-    with_special(q_errset, t, () => errset(() => {
-      if !nostringp && incharp {
-        with_special(q_ear_linelabel, lab, () => {
-          mterpri() |> ignore
-          printlabel()
-        })
-        |> ignore
-        if grindp.truthy() {
-          mgrind(meval1(lab).0, Nil) |> ignore
-        } else {
-          for c in mstring(meval1(lab).0).iter() {
-            match c {
-              Char(ch) => write_char(ch)
-              _ => princ(c) |> ignore
-            }
-          }
-        }
-        if get(lab, q_nodisp).truthy() {
-          princ(Str("$")) |> ignore
-        } else {
-          princ(Str(";")) |> ignore
-        }
-        mterpri() |> ignore
-      } else if incharp ||
-        {
-          if timep.truthy() {
-            let tm = get(lab, q_time)
-            if tm.truthy() {
-              let xx = gctimep(timep, cdr(tm))
-              mtell(list([Str("~A seconds"), car(tm)])) |> ignore
-              if xx.truthy() {
-                mtell(list([Str("  GC time = ~A seconds"), cdr(tm)])) |> ignore
+    with_special(q_errset, t, () => {
+      errset(() => {
+        if !nostringp && incharp {
+          with_special(q_ear_linelabel, lab, () => {
+            mterpri() |> ignore
+            printlabel()
+          })
+          |> ignore
+          if grindp.truthy() {
+            mgrind(meval1(lab).0, Nil) |> ignore
+          } else {
+            for c in mstring(meval1(lab).0).iter() {
+              match c {
+                Char(ch) => write_char(ch)
+                _ => princ(c) |> ignore
               }
-              mterpri() |> ignore
             }
           }
-          !(inputp || get(lab, q_nodisp).truthy())
-        } {
-        mterpri() |> ignore
-        displa(list([list1(q_mlabel), lab, meval1(lab).0])) |> ignore
-      } else {
-        go_a = true
-      }
-      Nil
-    }))
+          if get(lab, q_nodisp).truthy() {
+            princ(Str("$")) |> ignore
+          } else {
+            princ(Str(";")) |> ignore
+          }
+          mterpri() |> ignore
+        } else if incharp ||
+          ({
+            if timep.truthy() {
+              let tm = get(lab, q_time)
+              if tm.truthy() {
+                let xx = gctimep(timep, cdr(tm))
+                mtell(list([Str("~A seconds"), car(tm)])) |> ignore
+                if xx.truthy() {
+                  mtell(list([Str("  GC time = ~A seconds"), cdr(tm)]))
+                  |> ignore
+                }
+                mterpri() |> ignore
+              }
+            }
+            !(inputp || get(lab, q_nodisp).truthy())
+          }) {
+          mterpri() |> ignore
+          displa(list([list1(q_mlabel), lab, meval1(lab).0])) |> ignore
+        } else {
+          go_a = true
+        }
+        Nil
+      })
+    })
     |> ignore
     if !go_a && slowp && cdr(l1).truthy() && !continuep().truthy() {
       return q_d_terminated
@@ -1092,7 +1105,7 @@ fn alias(x : Value, y : Value) -> Value raise {
 }
 
 ///|
-fn remalias(x : Value, remp? : Value = Nil) -> Value raise {
+fn remalias(x : Value, remp~ : Value = Nil) -> Value raise {
   let y = if remp.truthy() || member_equal(x, cdr(symval(q_d_aliases))).truthy() {
     get(x, q_reversealias)
   } else {
@@ -1148,9 +1161,9 @@ fn string_star(x : Value) -> Value raise {
 
 ///|
 fn string_star1(x : Value) -> Value raise {
-  with_specials([(q_d_stringdisp, Nil), (q_d_lispdisp, Nil)], () => makestring(
-    x,
-  ))
+  with_specials([(q_d_stringdisp, Nil), (q_d_lispdisp, Nil)], () => {
+    makestring(x)
+  })
 }
 
 ///|
@@ -1246,66 +1259,78 @@ fn d_stringout(x : Value) -> Value raise {
     eq(symval(q_d_file_output_append), t)
   let x = cdr(x)
   let savefile = make_string_output_stream()
-  let r = with_special(q_savefile, savefile, () => errset(() => {
-    let mut l = x
-    while true {
-      if l is Nil {
-        break
-      }
-      let a = car(l)
-      if eq(a, q_d_all) || eq(a, q_d_input) {
-        l = nconc(getlabels_star(symval(q_d_inchar), t), cdr(l))
-      } else if eq(a, q_d_values) {
-        l = nconc(
-          mapcan(
-            v => if boundp(v) {
-              list1(list([list1(q_msetq), v, symval(v)]))
-            } else {
-              Nil
-            },
-            cdr(symval(q_d_values)),
-          ),
-          cdr(l),
-        )
-      } else if eq(a, q_d_functions) {
-        l = nconc_n([
-          mapcar(f => consfundef(caar(f), Nil, Nil), cdr(symval(q_d_functions))),
-          mapcan(
-            f => if mget(f, q_aexpr).truthy() {
-              list1(consfundef(f, t, Nil))
-            } else {
-              Nil
-            },
-            cdr(symval(q_d_arrays)),
-          ),
-          mapcar(f => consfundef(caar(f), Nil, Nil), cdr(symval(q_d_macros))),
-          cdr(l),
-        ])
-      } else {
-        let l1 = listargp(a)
-        if l1.truthy() {
-          l = nconc(getlabels(car(l1), cdr(l1), t), cdr(l))
+  let r = with_special(q_savefile, savefile, () => {
+    errset(() => {
+      let mut l = x
+      while true {
+        if l is Nil {
+          break
         }
+        let a = car(l)
+        if eq(a, q_d_all) || eq(a, q_d_input) {
+          l = nconc(getlabels_star(symval(q_d_inchar), t), cdr(l))
+        } else if eq(a, q_d_values) {
+          l = nconc(
+            mapcan(
+              v => {
+                if boundp(v) {
+                  list1(list([list1(q_msetq), v, symval(v)]))
+                } else {
+                  Nil
+                }
+              },
+              cdr(symval(q_d_values)),
+            ),
+            cdr(l),
+          )
+        } else if eq(a, q_d_functions) {
+          l = nconc_n([
+            mapcar(
+              f => consfundef(caar(f), Nil, Nil),
+              cdr(symval(q_d_functions)),
+            ),
+            mapcan(
+              f => {
+                if mget(f, q_aexpr).truthy() {
+                  list1(consfundef(f, t, Nil))
+                } else {
+                  Nil
+                }
+              },
+              cdr(symval(q_d_arrays)),
+            ),
+            mapcar(f => consfundef(caar(f), Nil, Nil), cdr(symval(q_d_macros))),
+            cdr(l),
+          ])
+        } else {
+          let l1 = listargp(a)
+          if l1.truthy() {
+            l = nconc(getlabels(car(l1), cdr(l1), t), cdr(l))
+          }
+        }
+        if l is Nil {
+          break
+        }
+        terpri(stream=savefile)
+        if symval(q_d_grind).truthy() {
+          mgrind(strmeval(car(l)), savefile) |> ignore
+        } else {
+          write_string(
+            char_list_to_string(mstring(strmeval(car(l)))),
+            stream=savefile,
+          )
+        }
+        if (symbolp(car(l)) && get(car(l), q_nodisp).truthy()) ||
+          !symval(q_d_strdisp).truthy() {
+          write_char('$', stream=savefile)
+        } else {
+          write_char(';', stream=savefile)
+        }
+        l = cdr(l)
       }
-      if l is Nil {
-        break
-      }
-      terpri(stream=savefile)
-      if symval(q_d_grind).truthy() {
-        mgrind(strmeval(car(l)), savefile) |> ignore
-      } else {
-        write_string(char_list_to_string(mstring(strmeval(car(l)))), stream=savefile)
-      }
-      if (symbolp(car(l)) && get(car(l), q_nodisp).truthy()) ||
-        !symval(q_d_strdisp).truthy() {
-        write_char('$', stream=savefile)
-      } else {
-        write_char(';', stream=savefile)
-      }
-      l = cdr(l)
-    }
-    Nil
-  }))
+      Nil
+    })
+  })
   let maxima_error = r is None
   terpri(stream=savefile)
   let text = get_output_stream_string(savefile)
@@ -1468,7 +1493,7 @@ fn timeorg(tim : Value) -> Value raise {
 
 ///|
 /// Quit Maxima with an optional exit code.
-fn d_quit(exit_code? : Value = Fix(0L)) -> Value raise {
+fn d_quit(exit_code~ : Value = Fix(0L)) -> Value raise {
   princ(symval(q_ear_maxima_epilog)) |> ignore
   bye(exit_code~) |> ignore
   mtell(list([Str("quit: No known quit function for this Lisp.~%")]))
@@ -1616,18 +1641,19 @@ fn init_suprv1() -> Unit raise {
   defvar_init(q_ear_builtin_symbol_values, make_hash_table())
   putprop(q_d_debugmode, q_debugmode1, q_assign) |> ignore
   putprop(q_d_poislim, q_poislim1, q_assign) |> ignore
-  for x in [
-    (q_d_block, q_mprog),
-    (q_d_lambda, q_lambda),
-    (q_d_subst, q_d_substitute),
-    (q_d_go, q_mgo),
-    (q_d_signum, q_p_signum),
-    (q_d_return, q_mreturn),
-    (q_d_factorial, q_mfactorial),
-    (q_d_ibase, q_ear_read_base),
-    (q_d_obase, q_ear_print_base),
-    (q_d_mode_declare, q_d_modedeclare),
-  ] {
+  for
+    x in [
+      (q_d_block, q_mprog),
+      (q_d_lambda, q_lambda),
+      (q_d_subst, q_d_substitute),
+      (q_d_go, q_mgo),
+      (q_d_signum, q_p_signum),
+      (q_d_return, q_mreturn),
+      (q_d_factorial, q_mfactorial),
+      (q_d_ibase, q_ear_read_base),
+      (q_d_obase, q_ear_print_base),
+      (q_d_mode_declare, q_d_modedeclare),
+    ] {
     putprop(x.0, x.1, q_alias) |> ignore
     putprop(x.1, x.0, q_reversealias) |> ignore
   }
@@ -1647,23 +1673,25 @@ fn init_suprv1() -> Unit raise {
   })
   putprop(q_ear_read_base, base_check, q_assign) |> ignore
   putprop(q_ear_print_base, base_check, q_assign) |> ignore
-  for x in [
-    (q_d_ratcoeff, q_d_ratcoef),
-    (q_d_ratnum, q_d_ratnumer),
-    (q_d_true, t),
-    (q_d_derivative, q_d_diff),
-    (q_d_prod, q_d_product),
-    (q_d_bothcoeff, q_d_bothcoef),
-  ] {
+  for
+    x in [
+      (q_d_ratcoeff, q_d_ratcoef),
+      (q_d_ratnum, q_d_ratnumer),
+      (q_d_true, t),
+      (q_d_derivative, q_d_diff),
+      (q_d_prod, q_d_product),
+      (q_d_bothcoeff, q_d_bothcoef),
+    ] {
     putprop(x.0, x.1, q_alias) |> ignore
   }
   register_mspec(q_d_sstatus, form => suprv1__sstatus(cadr(form), caddr(form)))
-  for l in [
-    q_d_sin, q_d_cos, q_d_tan, q_d_sec, q_d_csc, q_d_cot, q_d_sinh, q_d_cosh, q_d_tanh,
-    q_d_sech, q_d_csch, q_d_coth, q_d_asin, q_d_acos, q_d_atan, q_d_acot, q_d_acsc,
-    q_d_asec, q_d_asinh, q_d_acosh, q_d_atanh, q_d_acsch, q_d_asech, q_d_acoth,
-    q_d_del,
-  ] {
+  for
+    l in [
+      q_d_sin, q_d_cos, q_d_tan, q_d_sec, q_d_csc, q_d_cot, q_d_sinh, q_d_cosh, q_d_tanh,
+      q_d_sech, q_d_csch, q_d_coth, q_d_asin, q_d_acos, q_d_atan, q_d_acot, q_d_acsc,
+      q_d_asec, q_d_asinh, q_d_acosh, q_d_atanh, q_d_acsch, q_d_asech, q_d_acoth,
+      q_d_del,
+    ] {
     let x = d_nounify(l)
     putprop(l, x, q_alias) |> ignore
     putprop(x, l, q_reversealias) |> ignore

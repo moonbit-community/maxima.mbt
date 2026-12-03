@@ -8,7 +8,7 @@
 
 ///|
 /// DEF-MTRVAR expander: `(def-mtrvar v a &optional priority)`.
-fn def_mtrvar(v : Value, a : Value, priority? : Value = Fix(1L)) -> Value raise {
+fn def_mtrvar(v : Value, a : Value, priority~ : Value = Fix(1L)) -> Value raise {
   ignore(priority)
   // ignored variable around for TRANSLATED files pre 3:03pm Thursday, 11
   // March 1982 -gjc
@@ -44,7 +44,13 @@ fn skip_declare_exprs(l : Value) -> Value raise {
 fn vanilla_lambda(bvl : Value, body : Value) -> Value raise {
   cons(
     q_lambda,
-    cons(bvl, cons(cons(q_declare, list1(cons(q_special, bvl))), skip_declare_exprs(body))),
+    cons(
+      bvl,
+      cons(
+        cons(q_declare, list1(cons(q_special, bvl))),
+        skip_declare_exprs(body),
+      ),
+    ),
   )
 }
 
@@ -150,7 +156,11 @@ fn m_tlambda_amp(bvl : Value, body : Value) -> Value raise {
 /// lambda([u,...],...) with free unquoted variables in the body which have
 /// a local binding in some enclosing block, but no global one. fvl is a
 /// list of all free vars. cfvl is a list of the free vars to capture.
-fn transq__m_tlambda_ampenv(spec : Value, body : Value, rest_p : Value) -> Value raise {
+fn transq__m_tlambda_ampenv(
+  spec : Value,
+  body : Value,
+  rest_p : Value,
+) -> Value raise {
   make_tlambda(car(spec), cadr(spec), caddr(spec), rest_p, body)
 }
 

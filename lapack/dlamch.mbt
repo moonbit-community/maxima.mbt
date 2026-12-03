@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlamch.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlamch_one : Double = 1.0
 
@@ -10,52 +9,61 @@ let dlamch_one : Double = 1.0
 let dlamch_zero : Double = 0.0
 
 ///|
-let dlamch_first_ : Ref[Bool] = { val: true }
+let dlamch_first_ : Ref[Bool] = { val: true, }
 
 ///|
-let dlamch_prec : Ref[Double] = { val: 0.0 }
+let dlamch_prec : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamch_rmax : Ref[Double] = { val: 0.0 }
+let dlamch_rmax : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamch_emax : Ref[Double] = { val: 0.0 }
+let dlamch_emax : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamch_rmin : Ref[Double] = { val: 0.0 }
+let dlamch_rmin : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamch_emin : Ref[Double] = { val: 0.0 }
+let dlamch_emin : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamch_rnd : Ref[Double] = { val: 0.0 }
+let dlamch_rnd : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamch_t_ : Ref[Double] = { val: 0.0 }
+let dlamch_t_ : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamch_base : Ref[Double] = { val: 0.0 }
+let dlamch_base : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamch_sfmin : Ref[Double] = { val: 0.0 }
+let dlamch_sfmin : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamch_eps : Ref[Double] = { val: 0.0 }
+let dlamch_eps : Ref[Double] = { val: 0.0, }
 
 ///|
 /// Translated from BLAS/LAPACK routine DLAMCH (share/lapack/{blas,lapack}/dlamch.lisp).
 pub fn dlamch(cmach : String) -> Double {
   let mut rmach : Double = 0.0
   let mut small : Double = 0.0
-  let mut beta : Int = 0
-  let mut imax : Int = 0
-  let mut imin : Int = 0
-  let mut it : Int = 0
+  let mut beta : Int32 = 0
+  let mut imax : Int32 = 0
+  let mut imin : Int32 = 0
+  let mut it : Int32 = 0
   let mut lrnd : Bool = false
   let mut dlamch_v : Double = 0.0
   if dlamch_first_.val {
     dlamch_first_.val = false
-    let (mv2, mv3, mv4, mv5, mv6, mv7, mv8, mv9) = dlamc2(beta, it, lrnd, dlamch_eps.val, imin, dlamch_rmin.val, imax, dlamch_rmax.val)
+    let (mv2, mv3, mv4, mv5, mv6, mv7, mv8, mv9) = dlamc2(
+      beta,
+      it,
+      lrnd,
+      dlamch_eps.val,
+      imin,
+      dlamch_rmin.val,
+      imax,
+      dlamch_rmax.val,
+    )
     beta = mv2
     it = mv3
     lrnd = mv4
@@ -68,7 +76,7 @@ pub fn dlamch(cmach : String) -> Double {
     dlamch_t_.val = it.to_double()
     if lrnd {
       dlamch_rnd.val = dlamch_one
-      dlamch_eps.val = (f_pow(dlamch_base.val, (1 - it).to_double())) / 2.0
+      dlamch_eps.val = f_pow(dlamch_base.val, (1 - it).to_double()) / 2.0
     } else {
       dlamch_rnd.val = dlamch_zero
       dlamch_eps.val = f_pow(dlamch_base.val, (1 - it).to_double())

@@ -47,7 +47,7 @@ fn le__defmfun_ll(ll : Value) -> LeDefmfunLL {
         }
     }
   }
-  { req, opt, rest, keys, allow_other }
+  { req, opt, rest, keys, allow_other, }
 }
 
 ///|
@@ -73,7 +73,7 @@ fn le__m_defmfun(form : Value, _env : LeEnv) -> Value raise {
   let ll = caddr(form)
   let body = cdddr(form)
   let (name, opts) = match spec {
-    Cons({ car: n, cdr: o }) => (n, o)
+    Cons({ car: n, cdr: o, }) => (n, o)
     _ => (spec, Nil)
   }
   let sname = match name {
@@ -81,13 +81,23 @@ fn le__m_defmfun(form : Value, _env : LeEnv) -> Value raise {
     _ => ""
   }
   let add_props = [
-    list4(sym("putprop"), le__quote(name), le__quote(ll), le__quote(sym("arg-list"))),
+    list4(
+      sym("putprop"),
+      le__quote(name),
+      le__quote(ll),
+      le__quote(sym("arg-list")),
+    ),
     list4(sym("defprop"), name, t, sym("translated")),
   ]
   let func_props = []
   for p in getf(opts, sym(":properties")).iter() {
     func_props.push(
-      list4(sym("putprop"), le__quote(name), le__quote(cadr(p)), le__quote(car(p))),
+      list4(
+        sym("putprop"),
+        le__quote(name),
+        le__quote(cadr(p)),
+        le__quote(car(p)),
+      ),
     )
   }
   let narg = ll is Sym(_)
@@ -107,7 +117,9 @@ fn le__m_defmfun(form : Value, _env : LeEnv) -> Value raise {
       cons(list_star([sym("defun"), name, ll2, body]), list(add_props)),
     )
   }
-  let implv = sym(le__port_name(le__port_name(sname).substring(start=1) + "-IMPL"))
+  let implv = sym(
+    le__port_name(le__port_name(sname).substring(start=1) + "-IMPL"),
+  )
   let p = le__defmfun_ll(ll)
   let keyp = p.keys.length() > 0
   let header = list1(name)
@@ -141,7 +153,7 @@ fn le__m_defmfun(form : Value, _env : LeEnv) -> Value raise {
   // (defun impl ll decls (block name (let ((%%pretty-fname 'pretty)) ...)))
   let (decls, forms) = le__split_decls(
     match body {
-      Cons({ car: Str(_), cdr: Cons(_) as rest }) => rest
+      Cons({ car: Str(_), cdr: Cons(_) as rest, }) => rest
       _ => body
     },
   )
@@ -178,7 +190,12 @@ fn le__m_defmfun(form : Value, _env : LeEnv) -> Value raise {
     out.add(x)
   }
   out.add(
-    list4(sym("putprop"), le__quote(name), le__quote(implv), le__quote(sym("impl-name"))),
+    list4(
+      sym("putprop"),
+      le__quote(name),
+      le__quote(implv),
+      le__quote(sym("impl-name")),
+    ),
   )
   out.result()
 }
@@ -196,16 +213,19 @@ fn le__register_maxima_support() -> Unit {
     let maxima_keywords = le__arg(a, 7)
     defun(name, args => {
       let nargs = args.length()
-      let err = (control : String, expected : Int) => defmfun_arity_error(
-        Str(control),
-        pretty,
-        int(expected),
-        int(nargs),
-        list(args),
-      )
+      let err = (control : String, expected : Int32) => {
+        defmfun_arity_error(
+          Str(control),
+          pretty,
+          int(expected),
+          int(nargs),
+          list(args),
+        )
+      }
       if restp || keyp {
         if nreq > 0 && nargs < nreq {
-          err("~M: expected at least ~M arguments but got ~M: ~M", nreq) |> ignore
+          err("~M: expected at least ~M arguments but got ~M: ~M", nreq)
+          |> ignore
         }
       } else if nopt > 0 {
         if nargs > nreq + nopt {
@@ -213,14 +233,19 @@ fn le__register_maxima_support() -> Unit {
           |> ignore
         }
         if nargs < nreq {
-          err("~M: expected at least ~M arguments but got ~M: ~M", nreq) |> ignore
+          err("~M: expected at least ~M arguments but got ~M: ~M", nreq)
+          |> ignore
         }
       } else if nargs != nreq {
         err("~M: expected exactly ~M arguments but got ~M: ~M", nreq) |> ignore
       }
       if keyp {
         let n = nreq.min(nargs)
-        let keys = defmfun_keywords(pretty, list(args[n:].to_array()), maxima_keywords)
+        let keys = defmfun_keywords(
+          pretty,
+          list(args[n:].to_array()),
+          maxima_keywords,
+        )
         le__funcall(implv, args[0:n].to_array() + list_to_array(keys))
       } else {
         le__funcall(implv, args)
@@ -242,14 +267,7 @@ fn le__register_maxima_support() -> Unit {
     if boundp(v) {
       symval(v)
     } else {
-      set(
-        v,
-        if cdr(l) is Cons(_) {
-          le__eval_toplevel(cadr(l))
-        } else {
-          v
-        },
-      )
+      set(v, if cdr(l) is Cons(_) { le__eval_toplevel(cadr(l)) } else { v })
     }
   })
 }

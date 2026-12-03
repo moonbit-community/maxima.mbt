@@ -2,32 +2,51 @@
 // share/colnew/lisp/vwblok.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine VWBLOK (share/colnew/lisp/vwblok.lisp).
-pub fn vwblok(xcol : Double, hrho : Double, jj : Int, wi : FixedArray[Double], wi_off : Int, vi : FixedArray[Double], vi_off : Int, ipvtw : FixedArray[Int], ipvtw_off : Int, kd : Int, zval : FixedArray[Double], df : FixedArray[Double], acol : FixedArray[Double], acol_off : Int, dmzo : FixedArray[Double], dmzo_off : Int, ncomp : Int, dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, msing : Int) -> (Double, Int) raise {
+pub fn vwblok(
+  xcol : Double,
+  hrho : Double,
+  jj : Int32,
+  wi : FixedArray[Double],
+  wi_off : Int32,
+  vi : FixedArray[Double],
+  vi_off : Int32,
+  ipvtw : FixedArray[Int32],
+  ipvtw_off : Int32,
+  kd : Int32,
+  zval : FixedArray[Double],
+  df : FixedArray[Double],
+  acol : FixedArray[Double],
+  acol_off : Int32,
+  dmzo : FixedArray[Double],
+  dmzo_off : Int32,
+  ncomp : Int32,
+  dfsub : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  msing : Int32,
+) -> (Double, Int32) raise {
   let mut xcol = xcol
   let mut msing = msing
   let mut bl : Double = 0.0
-  let mut jdf : Int = 0
-  let mut ll : Int = 0
-  let mut lp1 : Int = 0
-  let mut iw : Int = 0
+  let mut jdf : Int32 = 0
+  let mut ll : Int32 = 0
+  let mut lp1 : Int32 = 0
+  let mut iw : Int32 = 0
   let mut ajl : Double = 0.0
-  let mut jw : Int = 0
-  let mut jv : Int = 0
-  let mut mj : Int = 0
-  let mut jcomp : Int = 0
-  let mut jn : Int = 0
-  let mut i2 : Int = 0
-  let mut i1 : Int = 0
-  let mut i0 : Int = 0
-  let mut ir : Int = 0
-  let mut jcol : Int = 0
-  let mut j : Int = 0
-  let mut l : Int = 0
+  let mut jw : Int32 = 0
+  let mut jv : Int32 = 0
+  let mut mj : Int32 = 0
+  let mut jcomp : Int32 = 0
+  let mut jn : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i0 : Int32 = 0
+  let mut ir : Int32 = 0
+  let mut jcol : Int32 = 0
+  let mut j : Int32 = 0
+  let mut l : Int32 = 0
   let mut fact : Double = 0.0
-  let mut id : Int = 0
+  let mut id : Int32 = 0
   let basm : FixedArray[Double] = FixedArray::make(5, 0.0)
   let ha : FixedArray[Double] = FixedArray::make(28, 0.0)
   let mut pc2 = 0
@@ -41,7 +60,7 @@ pub fn vwblok(xcol : Double, hrho : Double, jj : Int, wi : FixedArray[Double], w
         let mut cnt3 = i_max(0, (kd - 1 + 1) / 1)
         id = 1
         while cnt3 > 0 {
-          wi[wi_off + ((id - 1) + kd * (id - 1))] = 1.0
+          wi[wi_off + (id - 1 + kd * (id - 1))] = 1.0
           id = id + 1
           cnt3 = cnt3 - 1
         }
@@ -53,12 +72,13 @@ pub fn vwblok(xcol : Double, hrho : Double, jj : Int, wi : FixedArray[Double], w
         let mut cnt4 = i_max(0, (colord_part_0[4] - 1 + 1) / 1)
         l = 1
         while cnt4 > 0 {
-          fact = (fact * hrho) / (l.to_double())
+          fact = fact * hrho / l.to_double()
           basm[l - 1] = fact
           let mut cnt5 = i_max(0, (colord_part_0[0] - 1 + 1) / 1)
           j = 1
           while cnt5 > 0 {
-            ha[(j - 1) + 7 * (l - 1)] = fact * acol[acol_off + ((j - 1) + 7 * (l - 1))]
+            ha[j - 1 + 7 * (l - 1)] = fact *
+              acol[acol_off + (j - 1 + 7 * (l - 1))]
             j = j + 1
             cnt5 = cnt5 - 1
           }
@@ -71,7 +91,7 @@ pub fn vwblok(xcol : Double, hrho : Double, jj : Int, wi : FixedArray[Double], w
           let mut cnt7 = i_max(0, (ncomp - 1 + 1) / 1)
           ir = 1
           while cnt7 > 0 {
-            df[(ir - 1) + ncomp * (jcol - 1)] = 0.0
+            df[ir - 1 + ncomp * (jcol - 1)] = 0.0
             ir = ir + 1
             cnt7 = cnt7 - 1
           }
@@ -82,7 +102,7 @@ pub fn vwblok(xcol : Double, hrho : Double, jj : Int, wi : FixedArray[Double], w
         i0 = (jj - 1) * ncomp
         i1 = i0 + 1
         i2 = i0 + ncomp
-        if (colnln_part_0[0] == 0) || (colnln_part_0[1] > 0) {
+        if colnln_part_0[0] == 0 || colnln_part_0[1] > 0 {
           pc2 = 2
           continue tb1~
         }
@@ -93,7 +113,8 @@ pub fn vwblok(xcol : Double, hrho : Double, jj : Int, wi : FixedArray[Double], w
           let mut cnt9 = i_max(0, (ncomp - 1 + 1) / 1)
           id = 1
           while cnt9 > 0 {
-            dmzo[dmzo_off + ((i0 + id) - 1)] = dmzo[dmzo_off + ((i0 + id) - 1)] + (fact * df[(id - 1) + ncomp * (j - 1)])
+            dmzo[dmzo_off + (i0 + id - 1)] = dmzo[dmzo_off + (i0 + id - 1)] +
+              fact * df[id - 1 + ncomp * (j - 1)]
             id = id + 1
             cnt9 = cnt9 - 1
           }
@@ -110,7 +131,9 @@ pub fn vwblok(xcol : Double, hrho : Double, jj : Int, wi : FixedArray[Double], w
           let mut cnt11 = i_max(0, (ncomp - 1 + 1) / 1)
           id = 1
           while cnt11 > 0 {
-            vi[vi_off + (((i0 + id) - 1) + kd * (j - 1))] = df[(id - 1) + ncomp * (j - 1)]
+            vi[vi_off + (i0 + id - 1 + kd * (j - 1))] = df[id -
+              1 +
+              ncomp * (j - 1)]
             id = id + 1
             cnt11 = cnt11 - 1
           }
@@ -132,11 +155,13 @@ pub fn vwblok(xcol : Double, hrho : Double, jj : Int, wi : FixedArray[Double], w
               let mut cnt15 = i_max(0, (colord_part_0[0] - 1 + 1) / 1)
               j = 1
               while cnt15 > 0 {
-                ajl = -ha[(j - 1) + 7 * (l - 1)]
+                ajl = -ha[j - 1 + 7 * (l - 1)]
                 let mut cnt16 = i_max(0, (i2 - i1 + 1) / 1)
                 iw = i1
                 while cnt16 > 0 {
-                  wi[wi_off + ((iw - 1) + kd * (jw - 1))] = wi[wi_off + ((iw - 1) + kd * (jw - 1))] + (ajl * vi[vi_off + ((iw - 1) + kd * (jv - 1))])
+                  wi[wi_off + (iw - 1 + kd * (jw - 1))] = wi[wi_off +
+                    (iw - 1 + kd * (jw - 1))] +
+                    ajl * vi[vi_off + (iw - 1 + kd * (jv - 1))]
                   iw = iw + 1
                   cnt16 = cnt16 - 1
                 }
@@ -152,11 +177,13 @@ pub fn vwblok(xcol : Double, hrho : Double, jj : Int, wi : FixedArray[Double], w
               ll = lp1
               while cnt17 > 0 {
                 jdf = jn - ll
-                bl = basm[(ll - l) - 1]
+                bl = basm[ll - l - 1]
                 let mut cnt18 = i_max(0, (i2 - i1 + 1) / 1)
                 iw = i1
                 while cnt18 > 0 {
-                  vi[vi_off + ((iw - 1) + kd * (jv - 1))] = vi[vi_off + ((iw - 1) + kd * (jv - 1))] + (bl * vi[vi_off + ((iw - 1) + kd * (jdf - 1))])
+                  vi[vi_off + (iw - 1 + kd * (jv - 1))] = vi[vi_off +
+                    (iw - 1 + kd * (jv - 1))] +
+                    bl * vi[vi_off + (iw - 1 + kd * (jdf - 1))]
                   iw = iw + 1
                   cnt18 = cnt18 - 1
                 }
@@ -183,15 +210,23 @@ pub fn vwblok(xcol : Double, hrho : Double, jj : Int, wi : FixedArray[Double], w
         let mut cnt20 = i_max(0, (colord_part_0[2] - 1 + 1) / 1)
         j = 1
         while cnt20 > 0 {
-          dgesl(wi, wi_off, kd, kd, ipvtw, ipvtw_off, vi, vi_off + ((1 - 1) + kd * (j - 1)), 0)
+          dgesl(
+            wi,
+            wi_off,
+            kd,
+            kd,
+            ipvtw,
+            ipvtw_off,
+            vi,
+            vi_off + (1 - 1 + kd * (j - 1)),
+            0,
+          )
           j = j + 1
           cnt20 = cnt20 - 1
         }
         return (xcol, msing)
       }
-      3 => {
-        return (xcol, msing)
-      }
+      3 => return (xcol, msing)
       _ => panic()
     }
   }

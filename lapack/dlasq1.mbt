@@ -2,21 +2,29 @@
 // share/lapack/{blas,lapack}/dlasq1.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasq1_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASQ1 (share/lapack/{blas,lapack}/dlasq1.lisp).
-pub fn dlasq1(n : Int, d : FixedArray[Double], d_off : Int, e : FixedArray[Double], e_off : Int, work : FixedArray[Double], work_off : Int, info : Int) -> Int {
+pub fn dlasq1(
+  n : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  e : FixedArray[Double],
+  e_off : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut eps : Double = 0.0
   let mut scale : Double = 0.0
   let mut safmin : Double = 0.0
   let mut sigmn : Double = 0.0
   let mut sigmx : Double = 0.0
-  let mut i : Int = 0
-  let mut iinfo : Int = 0
+  let mut i : Int32 = 0
+  let mut iinfo : Int32 = 0
   info = 0
   if n < 0 {
     info = -2
@@ -28,7 +36,13 @@ pub fn dlasq1(n : Int, d : FixedArray[Double], d_off : Int, e : FixedArray[Doubl
     d[d_off + (1 - 1)] = d_abs(d[d_off + (1 - 1)])
     return info
   } else if n == 2 {
-    let (mv2, mv3) = dlas2(d[d_off + (1 - 1)], e[e_off + (1 - 1)], d[d_off + (2 - 1)], sigmn, sigmx)
+    let (mv2, mv3) = dlas2(
+      d[d_off + (1 - 1)],
+      e[e_off + (1 - 1)],
+      d[d_off + (2 - 1)],
+      sigmn,
+      sigmx,
+    )
     sigmn = mv2
     sigmx = mv3
     d[d_off + (1 - 1)] = sigmx
@@ -36,7 +50,7 @@ pub fn dlasq1(n : Int, d : FixedArray[Double], d_off : Int, e : FixedArray[Doubl
     return info
   }
   sigmx = dlasq1_zero
-  let mut cnt4 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+  let mut cnt4 = i_max(0, (n + -1 - 1 + 1) / 1)
   i = 1
   while cnt4 > 0 {
     d[d_off + (i - 1)] = d_abs(d[d_off + (i - 1)])
@@ -59,19 +73,32 @@ pub fn dlasq1(n : Int, d : FixedArray[Double], d_off : Int, e : FixedArray[Doubl
   }
   eps = dlamch("Precision")
   safmin = dlamch("Safe minimum")
-  scale = f_sqrt((eps / safmin))
+  scale = f_sqrt(eps / safmin)
   dcopy(n, d, d_off, 1, work, work_off + (1 - 1), 2)
-  dcopy((n - 1), e, e_off, 1, work, work_off + (2 - 1), 2)
-  let mv7 = dlascl("G", 0, 0, sigmx, scale, ((2 * n) - 1), 1, work, work_off, ((2 * n) - 1), iinfo)
+  dcopy(n - 1, e, e_off, 1, work, work_off + (2 - 1), 2)
+  let mv7 = dlascl(
+    "G",
+    0,
+    0,
+    sigmx,
+    scale,
+    2 * n - 1,
+    1,
+    work,
+    work_off,
+    2 * n - 1,
+    iinfo,
+  )
   iinfo = mv7
-  let mut cnt8 = i_max(0, (((2 * n) + (-1)) - 1 + 1) / 1)
+  let mut cnt8 = i_max(0, (2 * n + -1 - 1 + 1) / 1)
   i = 1
   while cnt8 > 0 {
-    work[work_off + (i - 1)] = work[work_off + (i - 1)] * work[work_off + (i - 1)]
+    work[work_off + (i - 1)] = work[work_off + (i - 1)] *
+      work[work_off + (i - 1)]
     i = i + 1
     cnt8 = cnt8 - 1
   }
-  work[work_off + ((2 * n) - 1)] = dlasq1_zero
+  work[work_off + (2 * n - 1)] = dlasq1_zero
   let mv9 = dlasq2(n, work, work_off, info)
   info = mv9
   if info == 0 {

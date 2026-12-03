@@ -158,11 +158,7 @@ fn subresult(p : Value, q : Value) -> Value raise {
     d = num_sub(p__le(p), degq)
     h1d = if equal(h, Fix(1L)) { Fix(1L) } else { pexpt(h, one_minus(d)) }
     if zerop(degq) {
-      return if pzerop(q).truthy() {
-        q
-      } else {
-        pquotient(pexpt(q, d), h1d)
-      }
+      return if pzerop(q).truthy() { q } else { pquotient(pexpt(q, d), h1d) }
     }
     let np = q
     let nq = presign(
@@ -274,10 +270,7 @@ fn bezout(p : Value, q : Value) -> Value raise {
     let mut z = cons(Fix(0L), l)
     while x is Cons(_) && y is Cons(_) && z is Cons(_) {
       acc.add(
-        ppluschk(
-          car(z),
-          pdifference(ptimes(br1, car(x)), ptimes(ar1, car(y))),
-        ),
+        ppluschk(car(z), pdifference(ptimes(br1, car(x)), ptimes(ar1, car(y)))),
       )
       x = cdr(x)
       y = cdr(y)

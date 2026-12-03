@@ -2,10 +2,18 @@
 // share/{hompack/lisp,lapack/blas}/mulp.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine MULP (share/{hompack/lisp,lapack/blas}/mulp.lisp).
-pub fn mulp(xxxx : FixedArray[Double], xxxx_off : Int, yyyy : FixedArray[Double], yyyy_off : Int, zzzz : FixedArray[Double], zzzz_off : Int) -> Unit {
-  zzzz[zzzz_off + (1 - 1)] = (xxxx[xxxx_off + (1 - 1)] * yyyy[yyyy_off + (1 - 1)]) - (xxxx[xxxx_off + (2 - 1)] * yyyy[yyyy_off + (2 - 1)])
-  zzzz[zzzz_off + (2 - 1)] = (xxxx[xxxx_off + (1 - 1)] * yyyy[yyyy_off + (2 - 1)]) + (xxxx[xxxx_off + (2 - 1)] * yyyy[yyyy_off + (1 - 1)])
+pub fn mulp(
+  xxxx : FixedArray[Double],
+  xxxx_off : Int32,
+  yyyy : FixedArray[Double],
+  yyyy_off : Int32,
+  zzzz : FixedArray[Double],
+  zzzz_off : Int32,
+) -> Unit {
+  zzzz[zzzz_off + (1 - 1)] = xxxx[xxxx_off + (1 - 1)] * yyyy[yyyy_off + (1 - 1)] -
+    xxxx[xxxx_off + (2 - 1)] * yyyy[yyyy_off + (2 - 1)]
+  zzzz[zzzz_off + (2 - 1)] = xxxx[xxxx_off + (1 - 1)] * yyyy[yyyy_off + (2 - 1)] +
+    xxxx[xxxx_off + (2 - 1)] * yyyy[yyyy_off + (1 - 1)]
 }

@@ -18,7 +18,11 @@ fn simp__complex_sign_p(s : Value) -> Bool {
 fn simp__pctlog(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
   ignore(y)
   if length(cdr(form)) != 1 {
-    wna_err(form, required_arg_count=Fix(1L), pretty_name=list2(list1(q_p_log), q_d_y))
+    wna_err(
+      form,
+      required_arg_count=Fix(1L),
+      pretty_name=list2(list1(q_p_log), q_d_y),
+    )
     |> ignore
   }
   let y = simpcheck(nth(1, form), p__pctsimpflag)
@@ -129,7 +133,11 @@ fn simpln1(w : Value) -> Value raise {
   let simped = lbool(list_member(q_simp, cdar(w)).truthy())
   // Don't lie to SIMPLIFYA (2nd arg)!
   simplifya(
-    list3(list1(q_mtimes), caddr(w), simplifya(list2(list1(q_p_log), cadr(w)), simped)),
+    list3(
+      list1(q_mtimes),
+      caddr(w),
+      simplifya(list2(list1(q_p_log), cadr(w)), simped),
+    ),
     simped,
   )
 }
@@ -312,7 +320,14 @@ fn simpmin(x : Value, vestigial : Value, z : Value) -> Value raise {
     mul2(Fix(-1L), if z.truthy() { cadr(x) } else { simplifya(cadr(x), Nil) })
   } else {
     // ((mminus) a b ...) -> ((mplus) a ((mtimes) -1 b) ...)
-    sub(if z.truthy() { cadr(x) } else { simplifya(cadr(x), Nil) }, addn(cddr(x), z))
+    sub(
+      if z.truthy() {
+        cadr(x)
+      } else {
+        simplifya(cadr(x), Nil)
+      },
+      addn(cddr(x), z),
+    )
   }
 }
 
@@ -417,12 +432,14 @@ fn simptimes(x : Value, w : Value, z : Value) -> Value raise {
           let res1 = res
           return with_specials(
             [(q_varlist, symval(q_varlist)), (q_genvar, symval(q_genvar))],
-            () => ratf(
-              cons(
-                list1(q_mtimes),
-                nconc(mapcar(a => simplify(a), cons(w1, cdr(x1))), cdr(res1)),
-              ),
-            ),
+            () => {
+              ratf(
+                cons(
+                  list1(q_mtimes),
+                  nconc(mapcar(a => simplify(a), cons(w1, cdr(x1))), cdr(res1)),
+                ),
+              )
+            },
           )
         }
       } else if eq(caar(w), q_mequal) {
@@ -484,10 +501,8 @@ fn simptimes(x : Value, w : Value, z : Value) -> Value raise {
     res = expandtimes(res)
   } else if mplusp(cadr(res)).truthy() &&
     fixnump(caddr(res)) &&
-    !(
-      num_gt(caddr(res), symval(q_d_expop)) ||
-      num_gt(num_neg(caddr(res)), symval(q_d_expon))
-    ) {
+    !(num_gt(caddr(res), symval(q_d_expop)) ||
+    num_gt(num_neg(caddr(res)), symval(q_d_expon))) {
     res = expandexpt(cadr(res), caddr(res))
   }
   if matrixflag.truthy() {
@@ -524,7 +539,9 @@ fn spsimpcases(l : Value, e : Value) -> Value raise {
   for u in l.iter() {
     if mbagp(u).truthy() ||
       (
-        !atom(u) && eq(caar(u), q_p_sum) && !list_member(q_trunc, cdar(e)).truthy()
+        !atom(u) &&
+        eq(caar(u), q_p_sum) &&
+        !list_member(q_trunc, cdar(e)).truthy()
       ) {
       return t
     }
@@ -538,11 +555,9 @@ fn mxtimesc(sc : Value, mx : Value) -> Value raise {
   if mtimesp(sc).truthy() &&
     simp__minus_one_p(cadr(sc)) &&
     symval(q_d_doscmxops).truthy() &&
-    !(
-      symval(q_d_doallmxops).truthy() ||
-      symval(q_d_domxmxops).truthy() ||
-      symval(q_d_domxtimes).truthy()
-    ) {
+    !(symval(q_d_doallmxops).truthy() ||
+    symval(q_d_domxmxops).truthy() ||
+    symval(q_d_domxtimes).truthy()) {
     sign = cadr(sc)
     rplaca(cdr(sc), Nil) |> ignore
   }
@@ -562,10 +577,10 @@ fn mxtimesc(sc : Value, mx : Value) -> Value raise {
       (
         cdr(scp_star) is Nil &&
         !(cdr(sc) is Nil) &&
-        {
+        ({
           scp_star = cons(list1(q_mtimes), car(scp_star))
           true
-        }
+        })
       ) ||
       !mtimesp(sc).truthy() {
       simplifya(outermap1(list([q_mtimes, scp_star, mx])), Nil)
@@ -575,7 +590,9 @@ fn mxtimesc(sc : Value, mx : Value) -> Value raise {
         append(
           list1(
             simplifya(
-              outermap1(list([q_mtimes, cons(list1(q_mtimes), car(scp_star)), mx])),
+              outermap1(
+                list([q_mtimes, cons(list1(q_mtimes), car(scp_star)), mx]),
+              ),
               t,
             ),
           ),
@@ -599,10 +616,9 @@ fn mxtimesc(sc : Value, mx : Value) -> Value raise {
 
 ///|
 fn stimex(x : Value, y : Value) -> Value raise {
-  with_specials(
-    [(q_d_doscmxops, t), (q_d_domxmxops, t), (q_d_listarith, t)],
-    () => simplify(fmapl1(q_mtimes, list2(x, y))),
-  )
+  with_specials([(q_d_doscmxops, t), (q_d_domxmxops, t), (q_d_listarith, t)], () => {
+    simplify(fmapl1(q_mtimes, list2(x, y)))
+  })
 }
 
 ///|
@@ -753,10 +769,10 @@ fn simpinteg(x : Value, vestigial : Value, z : Value) -> Value raise {
     return Fix(0L)
   }
   if l1 == 5 &&
-    {
+    ({
       z = sub(cadddr(y), caddr(y))
       free(z, q_d__pcti).truthy()
-    } &&
+    }) &&
     eq(d_sign(z), q_d_neg) {
     return neg(
       simplifya(
@@ -811,10 +827,8 @@ fn simplambda(x : Value, vestigial : Value, simp_flag : Value) -> Value raise {
       params = cdar(params)
     }
     let mut p = car(params)
-    if !(
-        mdefparam(p).truthy() ||
-        (op_equalp(p, list1(q_mquote)).truthy() && mdefparam(cadr(p)).truthy())
-      ) {
+    if !(mdefparam(p).truthy() ||
+      (op_equalp(p, list1(q_mquote)).truthy() && mdefparam(cadr(p)).truthy())) {
       merr(
         "lambda: parameter must be a symbol and must not be a system constant; found: ~M",
         [p],
@@ -871,13 +885,13 @@ fn infsimp1(x : Value, e : Value) -> Value raise {
   let inf_coef = coeff(x, q_d_inf, Fix(1L))
   if (equal(minf_coef, Fix(0L)) && equal(inf_coef, Fix(0L))) ||
     (!free(minf_coef, q_d_inf).truthy() && !free(inf_coef, q_d_minf).truthy()) ||
-    {
+    ({
       let new_exp = sub(
         add2(mul2(minf_coef, q_d_minf), mul2(inf_coef, q_d_inf)),
         x,
       )
       !free(new_exp, q_d_inf).truthy() || !free(new_exp, q_d_minf).truthy()
-    } {
+    }) {
     infsimp2(x, e)
   } else {
     let sign_minf_coef = d_asksign(minf_coef)
@@ -939,7 +953,7 @@ fn simpderiv(x : Value, y : Value, z : Value) -> Value raise {
         cddr(w) is Nil ||
         (
           !alike1(y, caddr(w)).truthy() &&
-          {
+          ({
             let mut found = false
             let mut u = cddr(w)
             while !(u is Nil) {
@@ -950,7 +964,7 @@ fn simpderiv(x : Value, y : Value, z : Value) -> Value raise {
               u = cddr(u)
             }
             found
-          }
+          })
         )
       )
     ) {
@@ -1058,7 +1072,11 @@ fn simp__take_signum(s : Value) -> Value raise {
 
 ///|
 /// def-simplifier signum (x)
-fn simp__pctsignum(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctsignum(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   if length(cdr(form)) != 1 {
     wna_err(
@@ -1089,9 +1107,11 @@ fn simp__pctsignum(form : Value, y : Value, p__pctsimpflag : Value) -> Value rai
   // signum nounform, for example.
   let sgn = with_specials(
     [(q_d_errormsg, Nil), (q_errcatch, t), (q_errset, Nil)],
-    () => match errset(() => d_csign(x)) {
-      Some(v) => v
-      None => Nil
+    () => {
+      match errset(() => d_csign(x)) {
+        Some(v) => v
+        None => Nil
+      }
     },
   )
   if eq(sgn, q_d_neg) {
@@ -1176,10 +1196,7 @@ fn exptrl(r1 : Value, r2 : Value) -> Value raise {
     return exptb(fpcofrat(r1), floor1(r2))
   }
   if symval(q_d_numer).truthy() ||
-    (
-      floatp(r2) &&
-      (plusp(num1(r1)) || symval(q_d_numer_pbranch).truthy())
-    ) {
+    (floatp(r2) && (plusp(num1(r1)) || symval(q_d_numer_pbranch).truthy())) {
     let mut r1 = addk(Flo(0.0), r1)
     let mut r2 = r2
     if minusp(r1) {
@@ -1196,7 +1213,12 @@ fn exptrl(r1 : Value, r2 : Value) -> Value raise {
         )
       } else {
         let y = with_specials(
-          [(q_d_numer, Nil), (q_d_float, Nil), (q_d_keepfloat, Nil), (q_d_ratprint, Nil)],
+          [
+            (q_d_numer, Nil),
+            (q_d_float, Nil),
+            (q_d_keepfloat, Nil),
+            (q_d_ratprint, Nil),
+          ],
           () => power(Fix(-1L), r2),
         )
         return mul2(y, exptrl(num_neg(r1), r2))
@@ -1264,10 +1286,9 @@ fn exptrl(r1 : Value, r2 : Value) -> Value raise {
   }
   with_special(q_ear_exptrlsw, t, () => {
     let a = exptrl(r1, num_truncate(cadr(r2), b=caddr(r2)).0)
-    let y = with_specials([(q_d_keepfloat, Nil), (q_d_ratprint, Nil)], () => simpnrt(
-      r1,
-      caddr(r2),
-    ))
+    let y = with_specials([(q_d_keepfloat, Nil), (q_d_ratprint, Nil)], () => {
+      simpnrt(r1, caddr(r2))
+    })
     let z = num_rem(cadr(r2), caddr(r2))
     let b = if mexptp(y).truthy() {
       list3(car(y), cadr(y), mul2(caddr(y), z))

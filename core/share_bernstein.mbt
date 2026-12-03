@@ -67,7 +67,10 @@ fn bernstein_poly_simp(e : Value, y : Value, z : Value) -> Value raise {
       ntypep=lfunc("bernstein-numberp", args => {
         let s = args[0]
         lbool(
-          integerp(s) || d_ratnump(s).truthy() || floatp(s) || d_bfloatp(s).truthy(),
+          integerp(s) ||
+          d_ratnump(s).truthy() ||
+          floatp(s) ||
+          d_bfloatp(s).truthy(),
         )
       }),
     ).truthy() {
@@ -76,7 +79,8 @@ fn bernstein_poly_simp(e : Value, y : Value, z : Value) -> Value raise {
     opcons(q_p_kron_delta, list2(k, Fix(0L)))
   } else if onep1(x).truthy() {
     opcons(q_p_kron_delta, list2(k, n))
-  } else if symval(q_d_bernstein_explicit).truthy() || (integerp(k) && integerp(n)) {
+  } else if symval(q_d_bernstein_explicit).truthy() ||
+    (integerp(k) && integerp(n)) {
     if integerp(k) && integerp(n) && (num_lt(k, Fix(0L)) || num_gt(k, n)) {
       mul2(Fix(0L), x)
     } else {
@@ -124,7 +128,11 @@ fn d_bernstein_approx(e : Value, vars : Value, n : Value) -> Value raise {
           list2(
             opcons(
               q_p_multibernstein_poly,
-              list3(cons(list1(q_mlist), list(d)), nn, cons(list1(q_mlist), vars)),
+              list3(
+                cons(list1(q_mlist), list(d)),
+                nn,
+                cons(list1(q_mlist), vars),
+              ),
             ),
             d_substitute(cons(list1(q_mlist), eqs.result()), e),
           ),
@@ -205,7 +213,8 @@ fn init_share_bernstein() -> Unit raise {
       let k = car(e)
       let n = cadr(e)
       let x = caddr(e)
-      if d_featurep(k, q_d_integer).truthy() && d_featurep(n, q_d_integer).truthy() {
+      if d_featurep(k, q_d_integer).truthy() &&
+        d_featurep(n, q_d_integer).truthy() {
         opcons(q_p_bernstein_poly, list3(k, n, opcons(q_d_conjugate, list1(x))))
       } else {
         list2(

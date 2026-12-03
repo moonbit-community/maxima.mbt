@@ -31,13 +31,7 @@ fn diffint(e : Value, x : Value) -> Value raise {
           Fix(0L)
         } else {
           simplifya(
-            list([
-              list1(q_p_integrate),
-              a,
-              caddr(e),
-              cadddr(e),
-              car(cddddr(e)),
-            ]),
+            list([list1(q_p_integrate), a, caddr(e), cadddr(e), car(cddddr(e))]),
             t,
           )
         },
@@ -206,10 +200,12 @@ fn stotaldiff(e : Value) -> Value raise {
   } else if specrepp(e).truthy() {
     stotaldiff(specdisrep(e))
   } else if eq(caar(e), q_mnctimes) {
-    with_special(q_d_dotdistrib, t, () => add2(
-      ncmuln(cons(stotaldiff(cadr(e)), cddr(e)), t),
-      ncmul2(cadr(e), stotaldiff(ncmuln(cddr(e), t))),
-    ))
+    with_special(q_d_dotdistrib, t, () => {
+      add2(
+        ncmuln(cons(stotaldiff(cadr(e)), cddr(e)), t),
+        ncmul2(cadr(e), stotaldiff(ncmuln(cddr(e), t))),
+      )
+    })
   } else if eq(caar(e), q_mncexpt) {
     if fixnump(caddr(e)) && num_gt(caddr(e), Fix(0L)) {
       stotaldiff(
@@ -320,15 +316,7 @@ fn d_atvalue(exp_ : Value, eqs : Value, val : Value) -> Value raise {
     let a = assq(v, eqs)
     l3 = nconc(
       l3,
-      list1(
-        cdr(
-          if a.truthy() {
-            a
-          } else {
-            cons(Nil, symval(q_munbound))
-          },
-        ),
-      ),
+      list1(cdr(if a.truthy() { a } else { cons(Nil, symval(q_munbound)) })),
     )
   }
   let vl = l3
@@ -413,13 +401,15 @@ fn at_not_dependent_find_vars(eqn : Value, arg : Value) -> Value raise {
 }
 
 ///|
-fn at_not_dependent_find_vars_mv(eqn : Value, arg_ : Value) -> (Value, Value) raise {
+fn at_not_dependent_find_vars_mv(
+  eqn : Value,
+  arg_ : Value,
+) -> (Value, Value) raise {
   let e = mapcar(x => second(x), rest(eqn))
   partition_by(
-    lfunc("at-not-dependent-find-vars-1", a => at_not_dependent_find_vars_1(
-      arg(a, 0),
-      arg_,
-    )),
+    lfunc("at-not-dependent-find-vars-1", a => {
+      at_not_dependent_find_vars_1(arg(a, 0), arg_)
+    }),
     e,
   )
 }
@@ -641,19 +631,19 @@ fn lgcsimp(e : Value) -> Value raise {
 /// is a number times a logarithm. This function assumes that its argument
 /// is not an atom.
 fn lgcsimplep(e : Value) -> Value raise {
-  let lgc_nonsimple_arg_p = (arg : Value) => !(
-      atom(arg) ||
-      eq(caar(arg), q_p_log) ||
-      !isinop(arg, q_p_log).truthy() ||
-      // Product of a number with a logarithm e.g. 3*log(x)
-      (
-        eq(caar(arg), q_mtimes) &&
-        cdddr(arg) is Nil &&
-        mnump(cadr(arg)).truthy() &&
-        !atom(caddr(arg)) &&
-        eq(caar(caddr(arg)), q_p_log)
-      )
-    )
+  let lgc_nonsimple_arg_p = (arg : Value) => {
+    !(atom(arg) ||
+    eq(caar(arg), q_p_log) ||
+    !isinop(arg, q_p_log).truthy() ||
+    // Product of a number with a logarithm e.g. 3*log(x)
+    (
+      eq(caar(arg), q_mtimes) &&
+      cdddr(arg) is Nil &&
+      mnump(cadr(arg)).truthy() &&
+      !atom(caddr(arg)) &&
+      eq(caar(caddr(arg)), q_p_log)
+    ))
+  }
   lbool(eq(caar(e), q_mplus) && !some(lgc_nonsimple_arg_p, cdr(e)))
 }
 
@@ -798,7 +788,10 @@ fn rtcon(e : Value, radpe : Value) -> Value raise {
       rtc_fixitup(roots, notroots)
     }
   } else if radpe.truthy() && eq(caar(e), q_mabs) {
-    power(power(rtcon(cadr(e), radpe), Fix(2L)), mk_simp(q_rat, [Fix(1L), Fix(2L)]))
+    power(
+      power(rtcon(cadr(e), radpe), Fix(2L)),
+      mk_simp(q_rat, [Fix(1L), Fix(2L)]),
+    )
   } else {
     recur_apply(lfunc("rtcon", a => rtcon(arg(a, 0), radpe)), e)
   }
@@ -901,7 +894,7 @@ fn d_nterms(e : Value) -> Value raise {
 // ARITHF
 
 ///|
-fn d_fibtophi(e : Value, lnorecurse? : Value = Nil) -> Value raise {
+fn d_fibtophi(e : Value, lnorecurse~ : Value = Nil) -> Value raise {
   if atom(e) {
     e
   } else if eq(caar(e), q_d_fib) {
@@ -1106,7 +1099,10 @@ fn scanmap1(func : Value, e : Value, flag? : Value) -> Value raise {
           list1(caar(newarg2)),
           list1(
             subst0(
-              mcons_op_args(mop(arg2), mapcar(u => scanmap1(func, u), margs(arg2))),
+              mcons_op_args(
+                mop(arg2),
+                mapcar(u => scanmap1(func, u), margs(arg2)),
+              ),
               arg2,
             ),
           ),
@@ -1171,7 +1167,7 @@ fn d_genmatrix(
   a : Value,
   i2 : Value,
   j2? : Value,
-  i1? : Value = Fix(1L),
+  i1~ : Value = Fix(1L),
   j1? : Value,
 ) -> Value raise {
   let j2 = j2.unwrap_or(i2)
@@ -1287,22 +1283,15 @@ fn addrow(m : Value, r : Value) -> Value raise {
       (
         eq(caar(r), q_d_matrix) &&
         length(cadr(m)) != length(cadr(r)) &&
-        {
+        ({
           r = d_transpose(r)
           length(cadr(m)) != length(cadr(r))
-        }
+        })
       )
     ) {
     merr("addrow or addcol: incompatible structure.", []) |> ignore
   }
-  append(
-    m,
-    if eq(caar(r), q_d_matrix) {
-      cdr(r)
-    } else {
-      list1(r)
-    },
-  )
+  append(m, if eq(caar(r), q_d_matrix) { cdr(r) } else { list1(r) })
 }
 
 // ARRAYF
@@ -1321,14 +1310,9 @@ fn my_lambda_expr_p(e : Value) -> Value raise {
 fn d_arraymake(ary : Value, subs : Value) -> Value raise {
   // We go through some gyrations here to allow as wide a range of inputs
   // as possible.
-  if !(
-      symbolp(ary) ||
-      d_subvarp(ary).truthy() ||
-      (
-        my_nonatomic_expr_p(ary).truthy() &&
-        !my_lambda_expr_p(ary).truthy()
-      )
-    ) {
+  if !(symbolp(ary) ||
+    d_subvarp(ary).truthy() ||
+    (my_nonatomic_expr_p(ary).truthy() && !my_lambda_expr_p(ary).truthy())) {
     merr(
       "arraymake: first argument must be a symbol, subscripted symbol, or nonatomic expression (but not a lambda expression); found: ~M",
       [ary],
@@ -1370,14 +1354,16 @@ fn arrayinfo_aux(sym_ : Value, val : Value) -> Value raise {
       let dim1 = gethash(q_dim1, arra)
       let keys = Collector::new()
       maphash(
-        (u, _) => if !eq(u, q_dim1) {
-          keys.add(
-            if dim1.truthy() {
-              u
-            } else {
-              cons(list2(q_mlist, q_simp), u)
-            },
-          )
+        (u, _) => {
+          if !eq(u, q_dim1) {
+            keys.add(
+              if dim1.truthy() {
+                u
+              } else {
+                cons(list2(q_mlist, q_simp), u)
+              },
+            )
+          }
         },
         arra,
       )
@@ -1545,7 +1531,9 @@ fn init_comm2() -> Unit raise {
       }
       let r = if cdr(mbox_args).truthy() {
         if cddr(mbox_args).truthy() {
-          raise LispError::SimpleError("invalid number of arguments to MAKE-MBOX")
+          raise LispError::SimpleError(
+            "invalid number of arguments to MAKE-MBOX",
+          )
         }
         make_mbox(car(mbox_args), l=cadr(mbox_args))
       } else {
@@ -1562,7 +1550,9 @@ fn init_comm2() -> Unit raise {
     check_arity("$derivdegree", args, 3)
     d_derivdegree(arg(args, 0), arg(args, 1), arg(args, 2))
   })
-  defun(comm2__q_derivdeg1, args => derivdeg1(arg(args, 0), arg(args, 1), arg(args, 2)))
+  defun(comm2__q_derivdeg1, args => {
+    derivdeg1(arg(args, 0), arg(args, 1), arg(args, 2))
+  })
 }
 
 ///|

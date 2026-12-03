@@ -39,7 +39,12 @@ pub fn lstring(x : Value) -> String {
       }
       sb.to_string()
     }
-    Sym(s) => if is_keyword_name(s.name) { s.name[1:].to_owned() } else { s.name }
+    Sym(s) =>
+      if is_keyword_name(s.name) {
+        s.name[1:].to_owned()
+      } else {
+        s.name
+      }
     Nil => "nil"
     Char(c) => c.to_string()
     _ => ""
@@ -99,7 +104,7 @@ pub fn alpha_char_p(c : Char) -> Bool {
 }
 
 ///|
-pub fn digit_char_p(c : Char, radix? : Int = 10) -> Int? {
+pub fn digit_char_p(c : Char, radix~ : Int32 = 10) -> Int32? {
   let n = c.to_int()
   let d = if n >= '0'.to_int() && n <= '9'.to_int() {
     n - '0'.to_int()
@@ -124,13 +129,13 @@ pub fn alphanumericp(c : Char) -> Bool {
 
 ///|
 /// `(char-code c)`
-pub fn char_code(c : Char) -> Int {
+pub fn char_code(c : Char) -> Int32 {
   c.to_int()
 }
 
 ///|
 /// `(code-char n)`
-pub fn code_char(n : Int) -> Char {
+pub fn code_char(n : Int32) -> Char {
   n.unsafe_to_char()
 }
 
@@ -176,7 +181,7 @@ pub fn chars_to_string(cs : Array[Char]) -> String {
 
 ///|
 /// `(char s i)` by code point index.
-pub fn char_at(s : String, i : Int) -> Char raise LispError {
+pub fn char_at(s : String, i : Int32) -> Char raise LispError {
   let mut k = 0
   for c in s {
     if k == i {
@@ -193,7 +198,7 @@ pub fn char_at(s : String, i : Int) -> Char raise LispError {
 
 ///|
 /// `(subseq s start end)` on strings, by code point.
-pub fn substring(s : String, start : Int, end? : Int) -> String {
+pub fn substring(s : String, start : Int32, end? : Int32) -> String {
   let cs = string_chars(s)
   let e = end.unwrap_or(cs.length())
   chars_to_string(cs[start:e].to_owned())
@@ -201,7 +206,7 @@ pub fn substring(s : String, start : Int, end? : Int) -> String {
 
 ///|
 /// Number of code points in a string.
-pub fn string_length(s : String) -> Int {
+pub fn string_length(s : String) -> Int32 {
   let mut n = 0
   for _ in s {
     n += 1
@@ -239,7 +244,7 @@ pub fn string_right_trim(bag : String, s : String) -> String {
 
 ///|
 /// `(search sub s)`: index of sub in s (code points), or -1.
-pub fn string_search(sub : String, s : String, start? : Int = 0) -> Int {
+pub fn string_search(sub : String, s : String, start~ : Int32 = 0) -> Int32 {
   let a = string_chars(sub)
   let b = string_chars(s)
   if a.length() == 0 {
@@ -262,7 +267,7 @@ pub fn string_search(sub : String, s : String, start? : Int = 0) -> Int {
 
 ///|
 /// `(string< a b)` etc: lexicographic compare by code point.
-pub fn string_compare(a : String, b : String) -> Int {
+pub fn string_compare(a : String, b : String) -> Int32 {
   let x = string_chars(a)
   let y = string_chars(b)
   let n = x.length().min(y.length())
@@ -321,7 +326,7 @@ pub fn char_list_to_string(l : Value) -> String {
 
 ///|
 /// `(parse-integer s :radix r :junk-allowed j)`
-pub fn parse_integer(s : String, radix? : Int = 10) -> Value? {
+pub fn parse_integer(s : String, radix~ : Int32 = 10) -> Value? {
   let t = string_trim(" \t\n", s)
   if t.length() == 0 {
     return None

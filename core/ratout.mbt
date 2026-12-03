@@ -255,11 +255,13 @@ fn pgcdp(
   let f1 = pgathercoef(bigf1, xv, Fix(0L))
   let mut f1f2 = pgathercoef(bigf2, xv, Fix(0L))
   let gbar = pgcdu(f1, f1f2)
-  let step15a = () => list3(
-    c,
-    ptimeschk(pquotient(c1, c), bigf1),
-    ptimeschk(pquotient(c2, c), bigf2),
-  )
+  let step15a = () => {
+    list3(
+      c,
+      ptimeschk(pquotient(c1, c), bigf1),
+      ptimeschk(pquotient(c2, c), bigf2),
+    )
+  }
   if equal(Fix(0L), f1f2) {
     return step15a()
   }
@@ -476,7 +478,7 @@ fn pgcdm(ratout_bigf1 : Value, ratout_bigf2 : Value) -> Value raise {
 /// Maxima's ERRSET macro: (list value) on success, NIL when an error is
 /// signalled (re-signalled when the special ERRSET is true).
 fn ratout__errset(f : () -> Value raise) -> Value raise {
-  f() catch {
+  try f() catch {
     LispError::Throw(_, _) as e => raise e
     LispError::ReturnFrom(_, _) as e => raise e
     LispError::Go(_) as e => raise e
@@ -636,10 +638,7 @@ fn p11(ele : Value) -> Value raise {
 
 ///|
 fn pinterpolate(l : Value, var_ : Value) -> Value raise {
-  psimp(
-    var_,
-    pinterpolate1(pinterpolate2(l, Fix(1L)), int(length(l) - 2)),
-  )
+  psimp(var_, pinterpolate1(pinterpolate2(l, Fix(1L)), int(length(l) - 2)))
 }
 
 ///|
@@ -743,10 +742,7 @@ fn d_fasttimes(ratout_x : Value, ratout_y : Value) -> Value raise {
     equal(cddr(y), Fix(1L)) {
     cons(car(x), cons(fptimes(cadr(x), cadr(y)), Fix(1L)))
   } else {
-    merr(
-      "fasttimes: arguments must be CRE polynomials with same variables.",
-      [],
-    )
+    merr("fasttimes: arguments must be CRE polynomials with same variables.", [])
   }
 }
 
@@ -865,7 +861,11 @@ fn pweight(ratout_x : Value) -> Value raise {
 }
 
 ///|
-fn wtptimes(ratout_x : Value, ratout_y : Value, ratout_wtsofar : Value) -> Value raise {
+fn wtptimes(
+  ratout_x : Value,
+  ratout_y : Value,
+  ratout_wtsofar : Value,
+) -> Value raise {
   let x = ratout_x
   let y = ratout_y
   if ratmac__pz(x) ||
@@ -1066,11 +1066,7 @@ fn wtpexpt(ratout_x : Value, ratout_n : Value) -> Value raise {
     let xn2 = wtpexpt(ratout_x, num_div(ratout_n, Fix(2L)))
     wtptimes(xn2, xn2, Fix(0L))
   } else {
-    wtptimes(
-      ratout_x,
-      wtpexpt(ratout_x, num_sub(ratout_n, Fix(1L))),
-      Fix(0L),
-    )
+    wtptimes(ratout_x, wtpexpt(ratout_x, num_sub(ratout_n, Fix(1L))), Fix(0L))
   }
 }
 
@@ -1078,11 +1074,7 @@ fn wtpexpt(ratout_x : Value, ratout_n : Value) -> Value raise {
 fn d_horner(e : Value, l : Value) -> Value raise {
   let arg1 = taychk2rat(e)
   with_specials(
-    [
-      (q_d_ratfac, Nil),
-      (q_varlist, cdr(symval(q_d_ratvars))),
-      (q_genvar, Nil),
-    ],
+    [(q_d_ratfac, Nil), (q_varlist, cdr(symval(q_d_ratvars))), (q_genvar, Nil)],
     () => {
       if mbagp(arg1).truthy() {
         cons(car(arg1), mapcar(u => apply(q_d_horner, cons(u, l)), cdr(arg1)))
@@ -1334,9 +1326,7 @@ fn d_ratdiff(p : Value, ratout_x : Value) -> Value raise {
       ex => alike1(x, ex).truthy() || free(ex, x).truthy(),
       symval(q_varlist),
     ) {
-    merr("ratdiff: first argument must be a polynomial in ~M; found: ~M", [
-      x, p,
-    ])
+    merr("ratdiff: first argument must be a polynomial in ~M; found: ~M", [x, p])
     |> ignore
   }
   p = ratf(p)

@@ -179,7 +179,10 @@ fn find_path(bridge : Value, gr : Value) -> Value raise {
     return car(bridge)
   }
   with_specials(
-    [(q_ear_dfs_prev, make_hash_table()), (q_ear_dfs_visited, make_hash_table())],
+    [
+      (q_ear_dfs_prev, make_hash_table()),
+      (q_ear_dfs_visited, make_hash_table()),
+    ],
     () => {
       let attachements = cadr(bridge)
       dfs_find_path(car(attachements), car(bridge), gr) |> ignore
@@ -251,7 +254,8 @@ fn embedd_path(path : Value, face : Value) -> Value raise {
   let mut inner = cdr(path)
   while cdr(inner).truthy() {
     share_graphs__push_special(q_ear_h_vertices, car(inner))
-    set(q_ear_g_vertices, remove(car(inner), symval(q_ear_g_vertices))) |> ignore
+    set(q_ear_g_vertices, remove(car(inner), symval(q_ear_g_vertices)))
+    |> ignore
     inner = cdr(inner)
   }
   let h_edges = symval(q_ear_h_edges)
@@ -406,7 +410,10 @@ fn demoucron(g : Value, return_walks : Value) -> Value raise {
       if return_walks.truthy() {
         cons(
           list([q_mlist, q_simp]),
-          mapcar(u => cons(list([q_mlist, q_simp]), u), symval(q_ear_facial_walks)),
+          mapcar(
+            u => cons(list([q_mlist, q_simp]), u),
+            symval(q_ear_facial_walks),
+          ),
         )
       } else {
         t

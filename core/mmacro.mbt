@@ -26,10 +26,10 @@ fn mdefmacro1(fun : Value, body : Value) -> Value raise {
   if atom(fun) ||
     !atom(caar(fun)) ||
     memq(q_array, cdar(fun)).truthy() ||
-    {
+    ({
       name = d_verbify(caar(fun))
       mopp(name).truthy()
-    } ||
+    }) ||
     eq(name, q_d_all) ||
     eq(name, q_d_op_pct) ||
     eq(name, q_d_op_pct_pct) ||
@@ -70,9 +70,7 @@ fn mdefmacro1(fun : Value, body : Value) -> Value raise {
   add2lnc(cons(list1(name), args), symval(q_d_macros)) |> ignore
   mputprop(name, mdefine1(args, body), q_mmacro) |> ignore
   if symval(q_d_translate).truthy() {
-    translate_and_eval_macsyma_expression(
-      list3(list1(q_mdefmacro), fun, body),
-    )
+    translate_and_eval_macsyma_expression(list3(list1(q_mdefmacro), fun, body))
     |> ignore
   }
   list3(list2(q_mdefmacro, q_simp), fun, body)

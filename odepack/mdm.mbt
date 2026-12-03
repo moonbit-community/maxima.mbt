@@ -2,20 +2,32 @@
 // share/odepack/src/mdm.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine MDM (share/odepack/src/mdm.lisp).
-pub fn mdm(vk : Int, tail : Int, v : FixedArray[Int], v_off : Int, l : FixedArray[Int], l_off : Int, last_ : FixedArray[Int], last__off : Int, next : FixedArray[Int], next_off : Int, mark : FixedArray[Int], mark_off : Int) -> Int {
+pub fn mdm(
+  vk : Int32,
+  tail : Int32,
+  v : FixedArray[Int32],
+  v_off : Int32,
+  l : FixedArray[Int32],
+  l_off : Int32,
+  last_ : FixedArray[Int32],
+  last__off : Int32,
+  next : FixedArray[Int32],
+  next_off : Int32,
+  mark : FixedArray[Int32],
+  mark_off : Int32,
+) -> Int32 {
   let mut tail = tail
-  let mut tag : Int = 0
-  let mut s : Int = 0
-  let mut ls : Int = 0
-  let mut es : Int = 0
-  let mut b : Int = 0
-  let mut lb : Int = 0
-  let mut vb : Int = 0
-  let mut blp : Int = 0
-  let mut blpmax : Int = 0
+  let mut tag : Int32 = 0
+  let mut s : Int32 = 0
+  let mut ls : Int32 = 0
+  let mut es : Int32 = 0
+  let mut b : Int32 = 0
+  let mut lb : Int32 = 0
+  let mut vb : Int32 = 0
+  let mut blp : Int32 = 0
+  let mut blpmax : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -77,9 +89,7 @@ pub fn mdm(vk : Int, tail : Int, v : FixedArray[Int], v_off : Int, l : FixedArra
         l[l_off + (tail - 1)] = 0
         return tail
       }
-      5 => {
-        return tail
-      }
+      5 => return tail
       _ => panic()
     }
   }

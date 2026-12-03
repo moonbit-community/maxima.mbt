@@ -177,7 +177,7 @@ fn fill_row(
 /// Interchange row m and n.
 fn swap_rows(mat : Value, m : Value, n : Value) -> Value raise {
   let l = array_dimension(mat, 0)
-  for k in 0..=l {
+  for k in 0..<=l {
     let a = aref(mat, [to_int(n), k])
     aset(mat, [to_int(n), k], aref(mat, [to_int(m), k])) |> ignore
     aset(mat, [to_int(m), k], a) |> ignore
@@ -363,10 +363,12 @@ fn create_lobjs(prev_lift : Value) -> Value raise {
 ///|
 fn clear_lobjs(lobjs : Value) -> Value raise {
   mapcar(
-    q => cons(
-      car(q),
-      list([q_matrix, caddr(q), cadddr(q), caddr(cddr(q)), Fix(0L), Nil]),
-    ),
+    q => {
+      cons(
+        car(q),
+        list([q_matrix, caddr(q), cadddr(q), caddr(cddr(q)), Fix(0L), Nil]),
+      )
+    },
     lobjs,
   )
 }
@@ -414,7 +416,7 @@ fn lifting_factors_image(c : Value, f : Value, g : Value) -> Value raise {
 
 ///|
 /// `(eql w n)` for a small integer n.
-fn spgcd__eqn(w : Value, n : Int) -> Bool {
+fn spgcd__eqn(w : Value, n : Int32) -> Bool {
   eql(w, Fix(n.to_int64()))
 }
 
@@ -507,16 +509,18 @@ fn make_linsols(prev_lift : Value) -> Value raise {
     car(prev_lift),
     cadr(prev_lift),
     mapcan(
-      q => if pcoefp(q).truthy() {
-        list1(list1(q))
-      } else {
-        let mut l = p__terms(q)
-        let mut ans : Value = Nil
-        while !(l is Nil) {
-          ans = cons(list1(pt_lc(l)), ans)
-          l = pt_red(l)
+      q => {
+        if pcoefp(q).truthy() {
+          list1(list1(q))
+        } else {
+          let mut l = p__terms(q)
+          let mut ans : Value = Nil
+          while !(l is Nil) {
+            ans = cons(list1(pt_lc(l)), ans)
+            l = pt_red(l)
+          }
+          ans
         }
-        ans
       },
       caddr(prev_lift),
     ),
@@ -538,7 +542,10 @@ fn merge_sol_lin(l1 : Value, l2 : Value) -> Value raise {
   let mut l2 = l2
   while !(l is Nil) {
     if num_eq(caar(l), caar(l2)) {
-      rplaca(cddar(l), mapcar2((a, b) => cons(a, b), cadddr(cddar(l2)), caddar(l)))
+      rplaca(
+        cddar(l),
+        mapcar2((a, b) => cons(a, b), cadddr(cddar(l2)), caddar(l)),
+      )
       |> ignore
     }
     l = cdr(l)
@@ -550,7 +557,12 @@ fn merge_sol_lin(l1 : Value, l2 : Value) -> Value raise {
 ///|
 fn interp_polys(l : Value, pts : Value, var_ : Value) -> Value raise {
   mapcar(
-    q => cons(car(q), new_skel(cadr(q), mapcar(r => pinterp(var_, pts, r), caddr(q)))),
+    q => {
+      cons(
+        car(q),
+        new_skel(cadr(q), mapcar(r => pinterp(var_, pts, r), caddr(q))),
+      )
+    },
     l,
   )
 }
@@ -602,9 +614,9 @@ fn zgcd1(f : Value, g : Value) -> Value raise {
   let bm = bind(q_modulus, symval(q_modulus))
   defer unbind(bm)
   let mut c : Value = Nil
-  let vars = sort_list(union1(listovars(f), listovars(g)), (a, b) => pointergp(
-      a, b,
-    ).truthy())
+  let vars = sort_list(union1(listovars(f), listovars(g)), (a, b) => {
+    pointergp(a, b).truthy()
+  })
   let bg = bind(q_genvar, reverse(vars))
   defer unbind(bg)
   // The elements of the following degree vectors all correspond to the
@@ -650,9 +662,13 @@ fn zgcd1(f : Value, g : Value) -> Value raise {
   } else {
     let h = num_mul(maxcoefficient(f), maxcoefficient(g))
     set(q_modulus, symval(q_n_staralpha)) |> ignore // Really should randomize
-    let first_lift = zgcd_lift_star(pmod(c), pmod(f), pmod(g), cdr(vars), cdr(
-      degb,
-    ))
+    let first_lift = zgcd_lift_star(
+      pmod(c),
+      pmod(f),
+      pmod(g),
+      cdr(vars),
+      cdr(degb),
+    )
     let mut linsols = mapcar(
       q => cons(car(q), new_skel(cadr(q), caddr(q))),
       first_lift,

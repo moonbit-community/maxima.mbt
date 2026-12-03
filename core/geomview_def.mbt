@@ -9,7 +9,10 @@ fn geomview_palette(palette : Value) -> Value raise {
   if atom(palette) {
     if getf(symval(q_ear_plot_palettes), palette).truthy() {
       colors = hex(
-        mapcar(c => rgb_color(c), cdr(getf(symval(q_ear_plot_palettes), palette))),
+        mapcar(
+          c => rgb_color(c),
+          cdr(getf(symval(q_ear_plot_palettes), palette)),
+        ),
       )
     } else {
       colors = rgb_color(palette)
@@ -278,9 +281,7 @@ fn geomview_def__plot_shipout(
   ignore(options)
   let file = plot_file_path(format(Nil, "maxout~d.gcl", [int(process_id())]))
   write_file(lstring(file), plot.data)
-  d_system(
-    list2(symval(q_d_geomview_command), format(Nil, " ~s &", [file])),
-  )
+  d_system(list2(symval(q_d_geomview_command), format(Nil, " ~s &", [file])))
   |> ignore
   cons(list1(q_mlist), cons(file, output_file))
 }

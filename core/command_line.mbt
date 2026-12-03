@@ -6,9 +6,9 @@
 /// (defstruct cl-option names argument action help-string)
 fn cmdline__make_cl_option(
   names~ : Value,
-  argument? : Value = Nil,
-  action? : Value = Nil,
-  help_string? : Value = Nil,
+  argument~ : Value = Nil,
+  action~ : Value = Nil,
+  help_string~ : Value = Nil,
 ) -> Value {
   make_struct("cl-option", [names, argument, action, help_string])
 }
@@ -51,7 +51,7 @@ fn cmdline_cl_option_description(name : Value, arg : Value) -> Value raise {
 
 ///|
 /// The column the next character written to *standard-output* lands in.
-fn cmdline__column() -> Int {
+fn cmdline__column() -> Int32 {
   stream_column(stream=symval(standard_output))
 }
 
@@ -64,8 +64,8 @@ fn cmdline__wrap_items(
   segment_prefix : String,
   separator : String,
   newline_indent : String,
-  spare~ : Int = 1,
-  width~ : Int = 80,
+  spare~ : Int32 = 1,
+  width~ : Int32 = 80,
 ) -> Unit {
   let out = symval(standard_output)
   for i, item in items {
@@ -111,7 +111,7 @@ fn cmdline_print_help_string(help_string : Value) -> Value raise {
 /// to commandline-options.texi.
 fn cmdline_list_cl_options(
   cl_option_list : Value,
-  texi_table_form? : Value = Nil,
+  texi_table_form~ : Value = Nil,
 ) -> Value raise {
   if texi_table_form.truthy() {
     format(t, "@need 100~%@table @code~%", []) |> ignore
@@ -125,7 +125,10 @@ fn cmdline_list_cl_options(
     if texi_table_form.truthy() {
       format(t, "@need 150~%@item ", []) |> ignore
     }
-    let options = mapcar(name => cmdline_cl_option_description(name, arg), names)
+    let options = mapcar(
+      name => cmdline_cl_option_description(name, arg),
+      names,
+    )
     // Wrap any long list of options, except we don't when producing output
     // for the texi file.
     if texi_table_form.truthy() {

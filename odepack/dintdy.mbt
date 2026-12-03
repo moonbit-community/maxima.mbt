@@ -2,19 +2,26 @@
 // share/odepack/src/dintdy.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DINTDY (share/odepack/src/dintdy.lisp).
-pub fn dintdy(t_ : Double, k : Int, yh : FixedArray[Double], yh_off : Int, nyh : Int, dky : FixedArray[Double], iflag : Int) -> Int {
+pub fn dintdy(
+  t_ : Double,
+  k : Int32,
+  yh : FixedArray[Double],
+  yh_off : Int32,
+  nyh : Int32,
+  dky : FixedArray[Double],
+  iflag : Int32,
+) -> Int32 {
   let mut iflag = iflag
-  let mut jp1 : Int = 0
-  let mut jj1 : Int = 0
-  let mut jj : Int = 0
-  let mut jb2 : Int = 0
-  let mut jb : Int = 0
-  let mut j : Int = 0
-  let mut ic : Int = 0
-  let mut i : Int = 0
+  let mut jp1 : Int32 = 0
+  let mut jj1 : Int32 = 0
+  let mut jj : Int32 = 0
+  let mut jb2 : Int32 = 0
+  let mut jb : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ic : Int32 = 0
+  let mut i : Int32 = 0
   let mut tp : Double = 0.0
   let mut s : Double = 0.0
   let mut r : Double = 0.0
@@ -25,12 +32,16 @@ pub fn dintdy(t_ : Double, k : Int, yh : FixedArray[Double], yh_off : Int, nyh :
     match pc2 {
       0 => {
         iflag = 0
-        if (k < 0) || (k > dls001_part_1[32]) {
+        if k < 0 || k > dls001_part_1[32] {
           pc2 = 3
           continue tb1~
         }
-        tp = (dls001_part_0[216] - dls001_part_0[214]) + (((-100.0) * dls001_part_0[217]) * (dls001_part_0[216] + dls001_part_0[214]))
-        if ((t_ - tp) * (t_ - dls001_part_0[216])) > 0.0 {
+        tp = dls001_part_0[216] -
+          dls001_part_0[214] +
+          -100.0 *
+          dls001_part_0[217] *
+          (dls001_part_0[216] + dls001_part_0[214])
+        if (t_ - tp) * (t_ - dls001_part_0[216]) > 0.0 {
           pc2 = 4
           continue tb1~
         }
@@ -56,7 +67,7 @@ pub fn dintdy(t_ : Double, k : Int, yh : FixedArray[Double], yh_off : Int, nyh :
         let mut cnt4 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          dky[i - 1] = c * (yh[yh_off + ((i - 1) + nyh * (dls001_part_1[18] - 1))])
+          dky[i - 1] = c * yh[yh_off + (i - 1 + nyh * (dls001_part_1[18] - 1))]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -95,7 +106,8 @@ pub fn dintdy(t_ : Double, k : Int, yh : FixedArray[Double], yh_off : Int, nyh :
                 let mut cnt9 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
                 i = 1
                 while cnt9 > 0 {
-                  dky[i - 1] = (c * yh[yh_off + ((i - 1) + nyh * (jp1 - 1))]) + (s * dky[i - 1])
+                  dky[i - 1] = c * yh[yh_off + (i - 1 + nyh * (jp1 - 1))] +
+                    s * dky[i - 1]
                   i = i + 1
                   cnt9 = cnt9 - 1
                 }
@@ -133,14 +145,14 @@ pub fn dintdy(t_ : Double, k : Int, yh : FixedArray[Double], yh_off : Int, nyh :
       4 => {
         msg = f2cl_string("DINTDY-  T (=R1) illegal      ", 80)
         xerrwd(msg, 30, 52, 0, 0, 0, 0, 1, t_, 0.0)
-        msg = f2cl_string("      T not in interval TCUR - HU (= R1) to TCUR (=R2)      ", 80)
+        msg = f2cl_string(
+          "      T not in interval TCUR - HU (= R1) to TCUR (=R2)      ", 80,
+        )
         xerrwd(msg, 60, 52, 0, 0, 0, 0, 2, tp, dls001_part_0[216])
         iflag = -2
         return iflag
       }
-      5 => {
-        return iflag
-      }
+      5 => return iflag
       _ => panic()
     }
   }

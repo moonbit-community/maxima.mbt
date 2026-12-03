@@ -68,7 +68,7 @@ fn share_miller_format__dittop(ptrn : Value) -> Value {
 /// Format a `piece' of an expression, accounting for any current
 /// subtemplates. If NTH is given, use NTH subtemplate for this piece, else
 /// use next subtemplate. Account for %DITTO'd templates.
-fn d_format_piece(piece : Value, nth_? : Value = Nil) -> Value raise {
+fn d_format_piece(piece : Value, nth_~ : Value = Nil) -> Value raise {
   let subs = symval(q_ear_subtemplates)
   let subtmp : Value = if subs is Nil {
     // no piecewise templates.
@@ -205,7 +205,8 @@ fn share_miller_format__def_formatter_fn(
 /// Arithmetic template: eg.  a*%p(x)-b
 /// is there a template in expr?
 fn template_p(expr : Value) -> Value raise {
-  if listp(expr) && memq(caar(expr), list([q_mplus, q_mtimes, q_mexpt])).truthy() {
+  if listp(expr) &&
+    memq(caar(expr), list([q_mplus, q_mtimes, q_mexpt])).truthy() {
     // for arithmetic, find a `real' format in args
     lbool(some(x => template_p(x).truthy(), cdr(expr)))
   } else {
@@ -214,7 +215,10 @@ fn template_p(expr : Value) -> Value raise {
 }
 
 ///|
-fn partition_arithmetic_template(op : Value, args : Value) -> (Value, Value) raise {
+fn partition_arithmetic_template(
+  op : Value,
+  args : Value,
+) -> (Value, Value) raise {
   // Find the 1 (!) term or factor with a regular template in it.
   let pat = remove_if(x => !template_p(x).truthy(), args) // find arg with template in it
   if pat is Nil || cdr(pat).truthy() {
@@ -275,7 +279,12 @@ fn d_coerce_bag(oper : Value, expr : Value) -> Value raise {
     )
   } else if eq(oper, q_d_matrix) {
     // swap level 1 & 2 (oper & matrix), then 2 & 3.
-    map1(list2(lfunc("swap", args => swap(q_mlist, arg(args, 0))), swap(oper, expr)))
+    map1(
+      list2(
+        lfunc("swap", args => swap(q_mlist, arg(args, 0))),
+        swap(oper, expr),
+      ),
+    )
   } else {
     // swap 1st & 2nd levels.
     swap(oper, expr)
@@ -292,11 +301,9 @@ fn format_bag(expr : Value, op : Value) -> Value raise {
 /// mostly shorthand for things which can be done using subtemplates, but
 /// more concise.
 fn format_nth(expr : Value, n : Value) -> Value raise {
-  if !(
-      d_integerp(n).truthy() &&
-      plusp(n) &&
-      num_lt(n, Fix(length(expr).to_int64()))
-    ) {
+  if !(d_integerp(n).truthy() &&
+    plusp(n) &&
+    num_lt(n, Fix(length(expr).to_int64()))) {
     merr("FORMAT ~M: ~M doesn't have an argument #~M", [
       symval(q_ear_template),
       expr,
@@ -405,14 +412,18 @@ fn init_share_miller_format() -> Unit raise {
   let df = share_miller_format__def_formatter
   // Subtemplate aids.
   // merge elements w/ following chain.
-  df([q_mlist], args => format_from_chain(
-    arg(args, 0),
-    ear_templates=append(rest_args(args, 1), symval(q_ear_templates)),
-  ))
+  df([q_mlist], args => {
+    format_from_chain(
+      arg(args, 0),
+      ear_templates=append(rest_args(args, 1), symval(q_ear_templates)),
+    )
+  })
   // preformat using template chain
-  df([s("$%preformat")], args => format_w_slo_subtemplates(
-    format_from_chain(arg(args, 0), ear_templates=rest_args(args, 1)),
-  ))
+  df([s("$%preformat")], args => {
+    format_w_slo_subtemplates(
+      format_from_chain(arg(args, 0), ear_templates=rest_args(args, 1)),
+    )
+  })
   // subtemplate filler.
   share_miller_format__def_formatter_fn(
     [s("$%noop")],
@@ -443,23 +454,16 @@ fn init_share_miller_format() -> Unit raise {
     if template_p(b).truthy() {
       power(format_one(power(expr, inv(p)), b), p)
     } else if template_p(p).truthy() {
-      power(
-        b,
-        format_one(
-          div(ftake(q_p_log, [expr]), ftake(q_p_log, [b])),
-          p,
-        ),
-      )
+      power(b, format_one(div(ftake(q_p_log, [expr]), ftake(q_p_log, [b])), p))
     } else {
       merr("FORMAT: Pattern must contain exactly 1 template ~M", [power(b, p)])
     }
   })
   // Control templates
   // IF ... ELSEIF ... ELSE
-  df([q_d__pctif], args => share_miller_format__if(
-    arg(args, 0),
-    rest_args(args, 1),
-  ))
+  df([q_d__pctif], args => {
+    share_miller_format__if(arg(args, 0), rest_args(args, 1))
+  })
   // format arguments/operands
   df([s("$%expr"), s("$%expression")], args => {
     let expr = arg(args, 0)
@@ -469,55 +473,55 @@ fn init_share_miller_format() -> Unit raise {
     map1(list2(q_d_format_piece, expr))
   })
   // Convenience templates
-  df([s("$%subst")], args => format_w_slo_subtemplates(
-    d_substitute(mlist_star(rest_args(args, 1), Nil), arg(args, 0)),
-  ))
-  df([s("$%ratsubst")], args => format_w_slo_subtemplates(
-    mfuncall(
-      q_d_lratsubst,
-      list2(mlist_star(rest_args(args, 1), Nil), arg(args, 0)),
-    ),
-  ))
+  df([s("$%subst")], args => {
+    format_w_slo_subtemplates(
+      d_substitute(mlist_star(rest_args(args, 1), Nil), arg(args, 0)),
+    )
+  })
+  df([s("$%ratsubst")], args => {
+    format_w_slo_subtemplates(
+      mfuncall(
+        q_d_lratsubst,
+        list2(mlist_star(rest_args(args, 1), Nil), arg(args, 0)),
+      ),
+    )
+  })
   // `Bag' & Relation templates.
-  df(
-    [s("$%eq"), s("$%equation"), s("$%rel"), s("$%relation")],
-    args => format_bag(
-      arg(args, 0),
-      if args.length() > 1 {
-        args[1]
-      } else {
-        q_mequal
-      },
-    ),
-  )
+  df([s("$%eq"), s("$%equation"), s("$%rel"), s("$%relation")], args => {
+    format_bag(arg(args, 0), if args.length() > 1 { args[1] } else { q_mequal })
+  })
   df([s("$%list")], args => format_bag(arg(args, 0), q_mlist))
   // Note: %matrix subtemplates apply to ROWS. To target elements, use %list
   // for rows.
   df([s("$%matrix")], args => format_bag(arg(args, 0), q_d_matrix))
   // Targeting templates.
   share_miller_format__def_formatter_fn([s("$%arg")], q_format_nth)
-  df([s("$%lhs")], args => format_nth(
-    d_coerce_bag(
-      if args.length() > 1 {
-        args[1]
-      } else {
-        q_mequal
-      },
-      arg(args, 0),
-    ),
-    Fix(1L),
-  ))
-  df([s("$%rhs")], args => format_nth(
-    d_coerce_bag(
-      if args.length() > 1 {
-        args[1]
-      } else {
-        q_mequal
-      },
-      arg(args, 0),
-    ),
-    Fix(2L),
-  ))
+  df([s("$%lhs")], args => {
+    format_nth(
+      d_coerce_bag(
+        if args.length() > 1 {
+          args[1]
+        } else {
+          q_mequal
+        },
+        arg(args, 0),
+      ),
+      Fix(1L),
+    )
+  })
+  df([s("$%rhs")], args => {
+    format_nth(
+      d_coerce_bag(
+        if args.length() > 1 {
+          args[1]
+        } else {
+          q_mequal
+        },
+        arg(args, 0),
+      ),
+      Fix(2L),
+    )
+  })
   df([s("$%el"), s("$%element")], args => {
     let indices = rest_args(args, 1)
     let array = d_copymatrix(d_coerce_bag(q_d_matrix, arg(args, 0)))
@@ -612,9 +616,9 @@ fn init_share_miller_format() -> Unit raise {
   })
   // Sums
   share_miller_format__def_formatter_fn([s("$%sum")], q_format_sum)
-  df([s("$%partfrac"), s("$%pf")], args => format_sum(
-    d_partfrac(arg(args, 0), arg(args, 1)),
-  ))
+  df([s("$%partfrac"), s("$%pf")], args => {
+    format_sum(d_partfrac(arg(args, 0), arg(args, 1)))
+  })
   // Products
   share_miller_format__def_formatter_fn(
     [s("$%product"), s("$%prod")],
@@ -636,9 +640,9 @@ fn init_share_miller_format() -> Unit raise {
   })
   // Fractions
   share_miller_format__def_formatter_fn([s("$%frac")], q_format_fraction)
-  df([s("$%ratsimp"), s("$%r")], args => format_fraction(
-    d_ratsimp(arg(args, 0), Nil),
-  ))
+  df([s("$%ratsimp"), s("$%r")], args => {
+    format_fraction(d_ratsimp(arg(args, 0), Nil))
+  })
   // Complex number templates.
   // Express EXPR = A+%I*B; format A & B.
   df([s("$%rectform"), s("$%g")], args => {

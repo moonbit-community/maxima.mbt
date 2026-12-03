@@ -37,10 +37,14 @@ fn info_print_prompt(prompt_count : Value) -> Value raise {
 ///|
 /// (parse-integer line :start pos :junk-allowed t): the integer (or NIL)
 /// and the index where parsing stopped.
-fn cl_info__parse_integer_junk(cs : Array[Char], start : Int) -> (Value, Int) {
+fn cl_info__parse_integer_junk(
+  cs : Array[Char],
+  start : Int32,
+) -> (Value, Int32) {
   let n = cs.length()
   let mut i = start
-  while i < n && (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
+  while i < n &&
+        (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
     i += 1
   }
   if i >= n {
@@ -88,7 +92,9 @@ fn info_parse_user_choice(nitems : Value) -> Value raise {
       break
     }
     if minusp(nth_) || num_ge(nth_, nitems) {
-      suprv1__fmt(symval(q_ear_debug_io), "~&Discarding invalid number ~d.", [nth_])
+      suprv1__fmt(symval(q_ear_debug_io), "~&Discarding invalid number ~d.", [
+        nth_,
+      ])
       |> ignore
     } else {
       list.add(nth_)
@@ -111,7 +117,11 @@ fn info_parse_user_choice(nitems : Value) -> Value raise {
   }
   if keyword is Nil {
     keyword = cl_info__q_noop
-    suprv1__fmt(symval(q_ear_debug_io), "~&Ignoring trailing garbage in input.", [])
+    suprv1__fmt(
+      symval(q_ear_debug_io),
+      "~&Ignoring trailing garbage in input.",
+      [],
+    )
     |> ignore
   }
   cons(keyword, list.result())
@@ -188,7 +198,9 @@ fn cl_info__load_index(path : String) -> Unit {
   if !probe_file(path) {
     cl_info__warn(
       cl_info__index_warning([
-        "Couldn't load", "\"" + path + "\":", "file does not exist.",
+        "Couldn't load",
+        "\"" + path + "\":",
+        "file does not exist.",
       ]),
     )
     return
@@ -456,14 +468,19 @@ fn cl_info__string_lessp(a : String, b : String) -> Bool {
 }
 
 ///|
-fn info_find_regex_matches(regex_string : Value, hashtable : Value) -> Value raise {
+fn info_find_regex_matches(
+  regex_string : Value,
+  hashtable : Value,
+) -> Value raise {
   // Do the search ignoring case by wrapping the regex-string in "(?i:...)"
   let regex : Value = Str("(?i:" + lstring(regex_string) + ")")
   let mut regex_matches : Value = Nil
   let compiled = rx_pregexp(regex)
   maphash(
-    (key, value) => if rx_pregexp_match_positions(compiled, key).truthy() {
-      regex_matches = cons(cons(key, value), regex_matches)
+    (key, value) => {
+      if rx_pregexp_match_positions(compiled, key).truthy() {
+        regex_matches = cons(cons(key, value), regex_matches)
+      }
     },
     hashtable,
   )
@@ -501,7 +518,7 @@ fn cl_info__merge_path(filename : String, dir_name : Value) -> String {
 
 ///|
 /// Decode UTF-8 OCTETS[start:] into at most COUNT characters.
-fn cl_info__decode_utf8(octets : Bytes, start : Int, count : Int) -> String {
+fn cl_info__decode_utf8(octets : Bytes, start : Int32, count : Int32) -> String {
   let sb = StringBuilder::new()
   let n = octets.length()
   let mut i = start
@@ -551,15 +568,13 @@ fn info_read_info_text(dir_name : Value, parameters : Value) -> Value raise {
   }
   // (read-sequence text in :start 0 :end char-count) on a string made by
   // (make-string char-count): characters not read stay as they were.
-  let text = cl_info__decode_utf8(octets, to_int(byte_offset), to_int(char_count))
-  let missing = to_int(char_count) - string_length(text)
-  Str(
-    if missing > 0 {
-      text + String::make(missing, '\u{0}')
-    } else {
-      text
-    },
+  let text = cl_info__decode_utf8(
+    octets,
+    to_int(byte_offset),
+    to_int(char_count),
   )
+  let missing = to_int(char_count) - string_length(text)
+  Str(if missing > 0 { text + String::make(missing, '\u{0}') } else { text })
 }
 
 // --------------- build help topic indices ---------------

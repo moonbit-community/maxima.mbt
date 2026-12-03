@@ -813,9 +813,11 @@ fn semantics(pat : Value) -> Value raise {
 fn db_mnump(x : Value) -> Value raise {
   lbool(
     numberp(x) ||
-    (!atom(x) &&
-    !atom(car(x)) &&
-    (eq(caar(x), q_rat) || eq(caar(x), q_bigfloat))),
+    (
+      !atom(x) &&
+      !atom(car(x)) &&
+      (eq(caar(x), q_rat) || eq(caar(x), q_bigfloat))
+    ),
   )
 }
 
@@ -1074,7 +1076,7 @@ fn gccon1() -> Value raise {
   let n = to_int(symval(q_ear_connumber))
   let conmark = symval(q_conmark)
   let conunmrk = symval(q_conunmrk)
-  for i in 0..=n {
+  for i in 0..<=n {
     if !eq(aref1(conmark, i), cdr(aref1(conunmrk, i))) {
       killc(aref1(conmark, i)) |> ignore
     } else {

@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dgeevx.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dgeevx_zero : Double = 0.0
 
@@ -11,7 +10,31 @@ let dgeevx_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DGEEVX (share/lapack/{blas,lapack}/dgeevx.lisp).
-pub fn dgeevx(balanc : String, jobvl : String, jobvr : String, sense : String, n : Int, a : FixedArray[Double], lda : Int, wr : FixedArray[Double], wi : FixedArray[Double], vl : FixedArray[Double], ldvl : Int, vr : FixedArray[Double], ldvr : Int, ilo : Int, ihi : Int, scale : FixedArray[Double], abnrm : Double, rconde : FixedArray[Double], rcondv : FixedArray[Double], work : FixedArray[Double], lwork : Int, iwork : FixedArray[Int], info : Int) -> (Int, Int, Double, Int) {
+pub fn dgeevx(
+  balanc : String,
+  jobvl : String,
+  jobvr : String,
+  sense : String,
+  n : Int32,
+  a : FixedArray[Double],
+  lda : Int32,
+  wr : FixedArray[Double],
+  wi : FixedArray[Double],
+  vl : FixedArray[Double],
+  ldvl : Int32,
+  vr : FixedArray[Double],
+  ldvr : Int32,
+  ilo : Int32,
+  ihi : Int32,
+  scale : FixedArray[Double],
+  abnrm : Double,
+  rconde : FixedArray[Double],
+  rcondv : FixedArray[Double],
+  work : FixedArray[Double],
+  lwork : Int32,
+  iwork : FixedArray[Int32],
+  info : Int32,
+) -> (Int32, Int32, Double, Int32) {
   let mut ilo = ilo
   let mut ihi = ihi
   let mut abnrm = abnrm
@@ -27,17 +50,17 @@ pub fn dgeevx(balanc : String, jobvl : String, jobvr : String, sense : String, n
   let mut scl : Double = 0.0
   let mut smlnum : Double = 0.0
   let mut sn : Double = 0.0
-  let mut hswork : Int = 0
-  let mut i : Int = 0
-  let mut icond : Int = 0
-  let mut ierr : Int = 0
-  let mut itau : Int = 0
-  let mut iwrk : Int = 0
-  let mut k : Int = 0
-  let mut maxb : Int = 0
-  let mut maxwrk : Int = 0
-  let mut minwrk : Int = 0
-  let mut nout : Int = 0
+  let mut hswork : Int32 = 0
+  let mut i : Int32 = 0
+  let mut icond : Int32 = 0
+  let mut ierr : Int32 = 0
+  let mut itau : Int32 = 0
+  let mut iwrk : Int32 = 0
+  let mut k : Int32 = 0
+  let mut maxb : Int32 = 0
+  let mut maxwrk : Int32 = 0
+  let mut minwrk : Int32 = 0
+  let mut nout : Int32 = 0
   let mut job : String = " "
   let mut side : String = " "
   let mut lquery : Bool = false
@@ -53,67 +76,83 @@ pub fn dgeevx(balanc : String, jobvl : String, jobvr : String, sense : String, n
     match pc2 {
       0 => {
         info = 0
-        lquery = lwork == (-1)
+        lquery = lwork == -1
         wantvl = lsame(jobvl, "V")
         wantvr = lsame(jobvr, "V")
         wntsnn = lsame(sense, "N")
         wntsne = lsame(sense, "E")
         wntsnv = lsame(sense, "V")
         wntsnb = lsame(sense, "B")
-        if !(lsame(balanc, "N") || lsame(balanc, "S") || lsame(balanc, "P") || lsame(balanc, "B")) {
+        if !(lsame(balanc, "N") ||
+          lsame(balanc, "S") ||
+          lsame(balanc, "P") ||
+          lsame(balanc, "B")) {
           info = -1
-        } else if !wantvl && !(lsame(jobvl, "N")) {
+        } else if !wantvl && !lsame(jobvl, "N") {
           info = -2
-        } else if !wantvr && !(lsame(jobvr, "N")) {
+        } else if !wantvr && !lsame(jobvr, "N") {
           info = -3
-        } else if !(wntsnn || wntsne || wntsnb || wntsnv) || ((wntsne || wntsnb) && !(wantvl && wantvr)) {
+        } else if !(wntsnn || wntsne || wntsnb || wntsnv) ||
+          ((wntsne || wntsnb) && !(wantvl && wantvr)) {
           info = -4
         } else if n < 0 {
           info = -5
-        } else if lda < (i_max(1, n)) {
+        } else if lda < i_max(1, n) {
           info = -7
-        } else if (ldvl < 1) || (wantvl && (ldvl < n)) {
+        } else if ldvl < 1 || (wantvl && ldvl < n) {
           info = -11
-        } else if (ldvr < 1) || (wantvr && (ldvr < n)) {
+        } else if ldvr < 1 || (wantvr && ldvr < n) {
           info = -13
         }
         minwrk = 1
-        if (info == 0) && ((lwork >= 1) || lquery) {
-          maxwrk = n + (n * (ilaenv(1, "DGEHRD", " ", n, 1, n, 0)))
+        if info == 0 && (lwork >= 1 || lquery) {
+          maxwrk = n + n * ilaenv(1, "DGEHRD", " ", n, 1, n, 0)
           if !wantvl && !wantvr {
-            minwrk = i_max(1, (2 * n))
+            minwrk = i_max(1, 2 * n)
             if !wntsnn {
-              minwrk = i_max(minwrk, ((n * n) + (6 * n)))
+              minwrk = i_max(minwrk, n * n + 6 * n)
             }
-            maxb = i_max(ilaenv(8, "DHSEQR", "SN", n, 1, n, (-1)), 2)
+            maxb = i_max(ilaenv(8, "DHSEQR", "SN", n, 1, n, -1), 2)
             if wntsnn {
-              k = i_min(i_min(maxb, n), i_max(2, ilaenv(4, "DHSEQR", "EN", n, 1, n, (-1))))
+              k = i_min(
+                i_min(maxb, n),
+                i_max(2, ilaenv(4, "DHSEQR", "EN", n, 1, n, -1)),
+              )
             } else {
-              k = i_min(i_min(maxb, n), i_max(2, ilaenv(4, "DHSEQR", "SN", n, 1, n, (-1))))
+              k = i_min(
+                i_min(maxb, n),
+                i_max(2, ilaenv(4, "DHSEQR", "SN", n, 1, n, -1)),
+              )
             }
-            hswork = i_max((k * (k + 2)), (2 * n))
+            hswork = i_max(k * (k + 2), 2 * n)
             maxwrk = i_max(i_max(maxwrk, 1), hswork)
             if !wntsnn {
-              maxwrk = i_max(maxwrk, ((n * n) + (6 * n)))
+              maxwrk = i_max(maxwrk, n * n + 6 * n)
             }
           } else {
-            minwrk = i_max(1, (3 * n))
+            minwrk = i_max(1, 3 * n)
             if !wntsnn && !wntsne {
-              minwrk = i_max(minwrk, ((n * n) + (6 * n)))
+              minwrk = i_max(minwrk, n * n + 6 * n)
             }
-            maxb = i_max(ilaenv(8, "DHSEQR", "SN", n, 1, n, (-1)), 2)
-            k = i_min(i_min(maxb, n), i_max(2, ilaenv(4, "DHSEQR", "EN", n, 1, n, (-1))))
-            hswork = i_max((k * (k + 2)), (2 * n))
+            maxb = i_max(ilaenv(8, "DHSEQR", "SN", n, 1, n, -1), 2)
+            k = i_min(
+              i_min(maxb, n),
+              i_max(2, ilaenv(4, "DHSEQR", "EN", n, 1, n, -1)),
+            )
+            hswork = i_max(k * (k + 2), 2 * n)
             maxwrk = i_max(i_max(maxwrk, 1), hswork)
-            maxwrk = i_max(maxwrk, (n + ((n - 1) * (ilaenv(1, "DORGHR", " ", n, 1, n, (-1))))))
+            maxwrk = i_max(
+              maxwrk,
+              n + (n - 1) * ilaenv(1, "DORGHR", " ", n, 1, n, -1),
+            )
             if !wntsnn && !wntsne {
-              maxwrk = i_max(maxwrk, ((n * n) + (6 * n)))
+              maxwrk = i_max(maxwrk, n * n + 6 * n)
             }
-            maxwrk = i_max(i_max(maxwrk, (3 * n)), 1)
+            maxwrk = i_max(i_max(maxwrk, 3 * n), 1)
           }
           work[1 - 1] = maxwrk.to_double()
         }
-        if (lwork < minwrk) && !lquery {
+        if lwork < minwrk && !lquery {
           info = -21
         }
         if info != 0 {
@@ -131,12 +170,12 @@ pub fn dgeevx(balanc : String, jobvl : String, jobvr : String, sense : String, n
         let (mv3, mv4) = dlabad(smlnum, bignum)
         smlnum = mv3
         bignum = mv4
-        smlnum = (f_sqrt(smlnum)) / eps
+        smlnum = f_sqrt(smlnum) / eps
         bignum = dgeevx_one / smlnum
         icond = 0
         anrm = dlange("M", n, n, a, 0, lda, dum, 0)
         scalea = false
-        if (anrm > dgeevx_zero) && (anrm < smlnum) {
+        if anrm > dgeevx_zero && anrm < smlnum {
           scalea = true
           cscale = smlnum
         } else if anrm > bignum {
@@ -147,7 +186,9 @@ pub fn dgeevx(balanc : String, jobvl : String, jobvr : String, sense : String, n
           let mv5 = dlascl("G", 0, 0, anrm, cscale, n, n, a, 0, lda, ierr)
           ierr = mv5
         }
-        let (mv6, mv7, mv8) = dgebal(balanc, n, a, lda, ilo, ihi, scale, 0, ierr)
+        let (mv6, mv7, mv8) = dgebal(
+          balanc, n, a, lda, ilo, ihi, scale, 0, ierr,
+        )
         ilo = mv6
         ihi = mv7
         ierr = mv8
@@ -160,15 +201,55 @@ pub fn dgeevx(balanc : String, jobvl : String, jobvr : String, sense : String, n
         }
         itau = 1
         iwrk = itau + n
-        let mv10 = dgehrd(n, ilo, ihi, a, lda, work, itau - 1, work, iwrk - 1, ((lwork - iwrk) + 1), ierr)
+        let mv10 = dgehrd(
+          n,
+          ilo,
+          ihi,
+          a,
+          lda,
+          work,
+          itau - 1,
+          work,
+          iwrk - 1,
+          lwork - iwrk + 1,
+          ierr,
+        )
         ierr = mv10
         if wantvl {
           side = f2cl_string("L", 1)
           dlacpy("L", n, n, a, 0, lda, vl, 0, ldvl)
-          let mv11 = dorghr(n, ilo, ihi, vl, ldvl, work, itau - 1, work, iwrk - 1, ((lwork - iwrk) + 1), ierr)
+          let mv11 = dorghr(
+            n,
+            ilo,
+            ihi,
+            vl,
+            ldvl,
+            work,
+            itau - 1,
+            work,
+            iwrk - 1,
+            lwork - iwrk + 1,
+            ierr,
+          )
           ierr = mv11
           iwrk = itau
-          let mv12 = dhseqr("S", "V", n, ilo, ihi, a, lda, wr, wi, vl, ldvl, work, iwrk - 1, ((lwork - iwrk) + 1), info)
+          let mv12 = dhseqr(
+            "S",
+            "V",
+            n,
+            ilo,
+            ihi,
+            a,
+            lda,
+            wr,
+            wi,
+            vl,
+            ldvl,
+            work,
+            iwrk - 1,
+            lwork - iwrk + 1,
+            info,
+          )
           info = mv12
           if wantvr {
             side = f2cl_string("B", 1)
@@ -177,10 +258,38 @@ pub fn dgeevx(balanc : String, jobvl : String, jobvr : String, sense : String, n
         } else if wantvr {
           side = f2cl_string("R", 1)
           dlacpy("L", n, n, a, 0, lda, vr, 0, ldvr)
-          let mv13 = dorghr(n, ilo, ihi, vr, ldvr, work, itau - 1, work, iwrk - 1, ((lwork - iwrk) + 1), ierr)
+          let mv13 = dorghr(
+            n,
+            ilo,
+            ihi,
+            vr,
+            ldvr,
+            work,
+            itau - 1,
+            work,
+            iwrk - 1,
+            lwork - iwrk + 1,
+            ierr,
+          )
           ierr = mv13
           iwrk = itau
-          let mv14 = dhseqr("S", "V", n, ilo, ihi, a, lda, wr, wi, vr, ldvr, work, iwrk - 1, ((lwork - iwrk) + 1), info)
+          let mv14 = dhseqr(
+            "S",
+            "V",
+            n,
+            ilo,
+            ihi,
+            a,
+            lda,
+            wr,
+            wi,
+            vr,
+            ldvr,
+            work,
+            iwrk - 1,
+            lwork - iwrk + 1,
+            info,
+          )
           info = mv14
         } else {
           if wntsnn {
@@ -189,7 +298,23 @@ pub fn dgeevx(balanc : String, jobvl : String, jobvr : String, sense : String, n
             job = f2cl_string("S", 1)
           }
           iwrk = itau
-          let mv15 = dhseqr(job, "N", n, ilo, ihi, a, lda, wr, wi, vr, ldvr, work, iwrk - 1, ((lwork - iwrk) + 1), info)
+          let mv15 = dhseqr(
+            job,
+            "N",
+            n,
+            ilo,
+            ihi,
+            a,
+            lda,
+            wr,
+            wi,
+            vr,
+            ldvr,
+            work,
+            iwrk - 1,
+            lwork - iwrk + 1,
+            info,
+          )
           info = mv15
         }
         if info > 0 {
@@ -197,74 +322,160 @@ pub fn dgeevx(balanc : String, jobvl : String, jobvr : String, sense : String, n
           continue tb1~
         }
         if wantvl || wantvr {
-          let (mv16, mv17) = dtrevc(side, "B", select, n, a, lda, vl, ldvl, vr, ldvr, n, nout, work, iwrk - 1, ierr)
+          let (mv16, mv17) = dtrevc(
+            side,
+            "B",
+            select,
+            n,
+            a,
+            lda,
+            vl,
+            ldvl,
+            vr,
+            ldvr,
+            n,
+            nout,
+            work,
+            iwrk - 1,
+            ierr,
+          )
           nout = mv16
           ierr = mv17
         }
         if !wntsnn {
-          let (mv18, mv19) = dtrsna(sense, "A", select, n, a, lda, vl, ldvl, vr, ldvr, rconde, rcondv, n, nout, work, iwrk - 1, n, iwork, icond)
+          let (mv18, mv19) = dtrsna(
+            sense,
+            "A",
+            select,
+            n,
+            a,
+            lda,
+            vl,
+            ldvl,
+            vr,
+            ldvr,
+            rconde,
+            rcondv,
+            n,
+            nout,
+            work,
+            iwrk - 1,
+            n,
+            iwork,
+            icond,
+          )
           nout = mv18
           icond = mv19
         }
         if wantvl {
-          let mv20 = dgebak(balanc, "L", n, ilo, ihi, scale, 0, n, vl, ldvl, ierr)
+          let mv20 = dgebak(
+            balanc, "L", n, ilo, ihi, scale, 0, n, vl, ldvl, ierr,
+          )
           ierr = mv20
           let mut cnt21 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt21 > 0 {
             if wi[i - 1] == dgeevx_zero {
-              scl = dgeevx_one / (dnrm2(n, vl, (1 - 1) + ldvl * (i - 1), 1))
-              dscal(n, scl, vl, (1 - 1) + ldvl * (i - 1), 1)
+              scl = dgeevx_one / dnrm2(n, vl, 1 - 1 + ldvl * (i - 1), 1)
+              dscal(n, scl, vl, 1 - 1 + ldvl * (i - 1), 1)
             } else if wi[i - 1] > dgeevx_zero {
-              scl = dgeevx_one / (dlapy2(dnrm2(n, vl, (1 - 1) + ldvl * (i - 1), 1), dnrm2(n, vl, (1 - 1) + ldvl * ((i + 1) - 1), 1)))
-              dscal(n, scl, vl, (1 - 1) + ldvl * (i - 1), 1)
-              dscal(n, scl, vl, (1 - 1) + ldvl * ((i + 1) - 1), 1)
+              scl = dgeevx_one /
+                dlapy2(
+                  dnrm2(n, vl, 1 - 1 + ldvl * (i - 1), 1),
+                  dnrm2(n, vl, 1 - 1 + ldvl * (i + 1 - 1), 1),
+                )
+              dscal(n, scl, vl, 1 - 1 + ldvl * (i - 1), 1)
+              dscal(n, scl, vl, 1 - 1 + ldvl * (i + 1 - 1), 1)
               let mut cnt22 = i_max(0, (n - 1 + 1) / 1)
               k = 1
               while cnt22 > 0 {
-                work[k - 1] = (vl[(k - 1) + ldvl * (i - 1)] * vl[(k - 1) + ldvl * (i - 1)]) + (vl[(k - 1) + ldvl * ((i + 1) - 1)] * vl[(k - 1) + ldvl * ((i + 1) - 1)])
+                work[k - 1] = vl[k - 1 + ldvl * (i - 1)] *
+                  vl[k - 1 + ldvl * (i - 1)] +
+                  vl[k - 1 + ldvl * (i + 1 - 1)] *
+                  vl[k - 1 + ldvl * (i + 1 - 1)]
                 k = k + 1
                 cnt22 = cnt22 - 1
               }
               k = idamax(n, work, 0, 1)
-              let (mv23, mv24, mv25) = dlartg(vl[(k - 1) + ldvl * (i - 1)], vl[(k - 1) + ldvl * ((i + 1) - 1)], cs, sn, r)
+              let (mv23, mv24, mv25) = dlartg(
+                vl[k - 1 + ldvl * (i - 1)],
+                vl[k - 1 + ldvl * (i + 1 - 1)],
+                cs,
+                sn,
+                r,
+              )
               cs = mv23
               sn = mv24
               r = mv25
-              drot(n, vl, (1 - 1) + ldvl * (i - 1), 1, vl, (1 - 1) + ldvl * ((i + 1) - 1), 1, cs, sn)
-              vl[(k - 1) + ldvl * ((i + 1) - 1)] = dgeevx_zero
+              drot(
+                n,
+                vl,
+                1 - 1 + ldvl * (i - 1),
+                1,
+                vl,
+                1 - 1 + ldvl * (i + 1 - 1),
+                1,
+                cs,
+                sn,
+              )
+              vl[k - 1 + ldvl * (i + 1 - 1)] = dgeevx_zero
             }
             i = i + 1
             cnt21 = cnt21 - 1
           }
         }
         if wantvr {
-          let mv26 = dgebak(balanc, "R", n, ilo, ihi, scale, 0, n, vr, ldvr, ierr)
+          let mv26 = dgebak(
+            balanc, "R", n, ilo, ihi, scale, 0, n, vr, ldvr, ierr,
+          )
           ierr = mv26
           let mut cnt27 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt27 > 0 {
             if wi[i - 1] == dgeevx_zero {
-              scl = dgeevx_one / (dnrm2(n, vr, (1 - 1) + ldvr * (i - 1), 1))
-              dscal(n, scl, vr, (1 - 1) + ldvr * (i - 1), 1)
+              scl = dgeevx_one / dnrm2(n, vr, 1 - 1 + ldvr * (i - 1), 1)
+              dscal(n, scl, vr, 1 - 1 + ldvr * (i - 1), 1)
             } else if wi[i - 1] > dgeevx_zero {
-              scl = dgeevx_one / (dlapy2(dnrm2(n, vr, (1 - 1) + ldvr * (i - 1), 1), dnrm2(n, vr, (1 - 1) + ldvr * ((i + 1) - 1), 1)))
-              dscal(n, scl, vr, (1 - 1) + ldvr * (i - 1), 1)
-              dscal(n, scl, vr, (1 - 1) + ldvr * ((i + 1) - 1), 1)
+              scl = dgeevx_one /
+                dlapy2(
+                  dnrm2(n, vr, 1 - 1 + ldvr * (i - 1), 1),
+                  dnrm2(n, vr, 1 - 1 + ldvr * (i + 1 - 1), 1),
+                )
+              dscal(n, scl, vr, 1 - 1 + ldvr * (i - 1), 1)
+              dscal(n, scl, vr, 1 - 1 + ldvr * (i + 1 - 1), 1)
               let mut cnt28 = i_max(0, (n - 1 + 1) / 1)
               k = 1
               while cnt28 > 0 {
-                work[k - 1] = (vr[(k - 1) + ldvr * (i - 1)] * vr[(k - 1) + ldvr * (i - 1)]) + (vr[(k - 1) + ldvr * ((i + 1) - 1)] * vr[(k - 1) + ldvr * ((i + 1) - 1)])
+                work[k - 1] = vr[k - 1 + ldvr * (i - 1)] *
+                  vr[k - 1 + ldvr * (i - 1)] +
+                  vr[k - 1 + ldvr * (i + 1 - 1)] *
+                  vr[k - 1 + ldvr * (i + 1 - 1)]
                 k = k + 1
                 cnt28 = cnt28 - 1
               }
               k = idamax(n, work, 0, 1)
-              let (mv29, mv30, mv31) = dlartg(vr[(k - 1) + ldvr * (i - 1)], vr[(k - 1) + ldvr * ((i + 1) - 1)], cs, sn, r)
+              let (mv29, mv30, mv31) = dlartg(
+                vr[k - 1 + ldvr * (i - 1)],
+                vr[k - 1 + ldvr * (i + 1 - 1)],
+                cs,
+                sn,
+                r,
+              )
               cs = mv29
               sn = mv30
               r = mv31
-              drot(n, vr, (1 - 1) + ldvr * (i - 1), 1, vr, (1 - 1) + ldvr * ((i + 1) - 1), 1, cs, sn)
-              vr[(k - 1) + ldvr * ((i + 1) - 1)] = dgeevx_zero
+              drot(
+                n,
+                vr,
+                1 - 1 + ldvr * (i - 1),
+                1,
+                vr,
+                1 - 1 + ldvr * (i + 1 - 1),
+                1,
+                cs,
+                sn,
+              )
+              vr[k - 1 + ldvr * (i + 1 - 1)] = dgeevx_zero
             }
             i = i + 1
             cnt27 = cnt27 - 1
@@ -275,28 +486,76 @@ pub fn dgeevx(balanc : String, jobvl : String, jobvr : String, sense : String, n
       }
       1 => {
         if scalea {
-          let mv32 = dlascl("G", 0, 0, cscale, anrm, (n - info), 1, wr, (info + 1) - 1, i_max((n - info), 1), ierr)
+          let mv32 = dlascl(
+            "G",
+            0,
+            0,
+            cscale,
+            anrm,
+            n - info,
+            1,
+            wr,
+            info + 1 - 1,
+            i_max(n - info, 1),
+            ierr,
+          )
           ierr = mv32
-          let mv33 = dlascl("G", 0, 0, cscale, anrm, (n - info), 1, wi, (info + 1) - 1, i_max((n - info), 1), ierr)
+          let mv33 = dlascl(
+            "G",
+            0,
+            0,
+            cscale,
+            anrm,
+            n - info,
+            1,
+            wi,
+            info + 1 - 1,
+            i_max(n - info, 1),
+            ierr,
+          )
           ierr = mv33
           if info == 0 {
-            if (wntsnv || wntsnb) && (icond == 0) {
-              let mv34 = dlascl("G", 0, 0, cscale, anrm, n, 1, rcondv, 0, n, ierr)
+            if (wntsnv || wntsnb) && icond == 0 {
+              let mv34 = dlascl(
+                "G", 0, 0, cscale, anrm, n, 1, rcondv, 0, n, ierr,
+              )
               ierr = mv34
             }
           } else {
-            let mv35 = dlascl("G", 0, 0, cscale, anrm, (ilo - 1), 1, wr, 0, n, ierr)
+            let mv35 = dlascl(
+              "G",
+              0,
+              0,
+              cscale,
+              anrm,
+              ilo - 1,
+              1,
+              wr,
+              0,
+              n,
+              ierr,
+            )
             ierr = mv35
-            let mv36 = dlascl("G", 0, 0, cscale, anrm, (ilo - 1), 1, wi, 0, n, ierr)
+            let mv36 = dlascl(
+              "G",
+              0,
+              0,
+              cscale,
+              anrm,
+              ilo - 1,
+              1,
+              wi,
+              0,
+              n,
+              ierr,
+            )
             ierr = mv36
           }
         }
         work[1 - 1] = maxwrk.to_double()
         return (ilo, ihi, abnrm, info)
       }
-      2 => {
-        return (ilo, ihi, abnrm, info)
-      }
+      2 => return (ilo, ihi, abnrm, info)
       _ => panic()
     }
   }

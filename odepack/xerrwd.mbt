@@ -2,12 +2,22 @@
 // share/odepack/src/xerrwd.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine XERRWD (share/odepack/src/xerrwd.lisp).
-pub fn xerrwd(msg : String, nmes : Int, nerr : Int, level : Int, ni : Int, i1 : Int, i2 : Int, nr : Int, r1 : Double, r2 : Double) -> Unit {
-  let mut lunit : Int = 0
-  let mut mesflg : Int = 0
+pub fn xerrwd(
+  msg : String,
+  nmes : Int32,
+  nerr : Int32,
+  level : Int32,
+  ni : Int32,
+  i1 : Int32,
+  i2 : Int32,
+  nr : Int32,
+  r1 : Double,
+  r2 : Double,
+) -> Unit {
+  let mut lunit : Int32 = 0
+  let mut mesflg : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -24,24 +34,66 @@ pub fn xerrwd(msg : String, nmes : Int, nerr : Int, level : Int, ni : Int, i1 : 
         if ni == 1 {
           let fa4 : Array[FArg] = []
           fa4.push(AI(i1))
-          fformat(lunit, [Lit("~6@T"), Lit("In above message,  I1 ="), Rep(1, [Dir("~10D")]), Lit("~%")], fa4)
+          fformat(
+            lunit,
+            [
+              Lit("~6@T"),
+              Lit("In above message,  I1 ="),
+              Rep(1, [Dir("~10D")]),
+              Lit("~%"),
+            ],
+            fa4,
+          )
         }
         if ni == 2 {
           let fa5 : Array[FArg] = []
           fa5.push(AI(i1))
           fa5.push(AI(i2))
-          fformat(lunit, [Lit("~6@T"), Lit("In above message,  I1 ="), Rep(1, [Dir("~10D")]), Lit("~3@T"), Lit("I2 ="), Rep(1, [Dir("~10D")]), Lit("~%")], fa5)
+          fformat(
+            lunit,
+            [
+              Lit("~6@T"),
+              Lit("In above message,  I1 ="),
+              Rep(1, [Dir("~10D")]),
+              Lit("~3@T"),
+              Lit("I2 ="),
+              Rep(1, [Dir("~10D")]),
+              Lit("~%"),
+            ],
+            fa5,
+          )
         }
         if nr == 1 {
           let fa6 : Array[FArg] = []
           fa6.push(AD(r1))
-          fformat(lunit, [Lit("~6@T"), Lit("In above message,  R1 ="), Rep(1, [Dir("~21,13,2,0,'*,,'DE")]), Lit("~%")], fa6)
+          fformat(
+            lunit,
+            [
+              Lit("~6@T"),
+              Lit("In above message,  R1 ="),
+              Rep(1, [Dir("~21,13,2,0,'*,,'DE")]),
+              Lit("~%"),
+            ],
+            fa6,
+          )
         }
         if nr == 2 {
           let fa7 : Array[FArg] = []
           fa7.push(AD(r1))
           fa7.push(AD(r2))
-          fformat(lunit, [Lit("~6@T"), Lit("In above,  R1 ="), Rep(1, [Dir("~21,13,2,0,'*,,'DE")]), Lit("~3@T"), Lit("R2 ="), Rep(1, [Dir("~21,13,2,0,'*,,'DE")]), Lit("~%")], fa7)
+          fformat(
+            lunit,
+            [
+              Lit("~6@T"),
+              Lit("In above,  R1 ="),
+              Rep(1, [Dir("~21,13,2,0,'*,,'DE")]),
+              Lit("~3@T"),
+              Lit("R2 ="),
+              Rep(1, [Dir("~21,13,2,0,'*,,'DE")]),
+              Lit("~%"),
+            ],
+            fa7,
+          )
         }
         pc2 = 1
         continue tb1~
@@ -53,9 +105,7 @@ pub fn xerrwd(msg : String, nmes : Int, nerr : Int, level : Int, ni : Int, i1 : 
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

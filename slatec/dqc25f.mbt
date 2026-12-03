@@ -2,13 +2,33 @@
 // src/numerical/slatec/dqc25f.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let dqc25f_x : FixedArray[Double] = [0.9914448613738104, 0.9659258262890683, 0.9238795325112867, 0.8660254037844386, 0.7933533402912352, 0.7071067811865476, 0.6087614290087207, 0.5, 0.3826834323650898, 0.25881904510252074, 0.1305261922200516]
+let dqc25f_x : FixedArray[Double] = [
+  0.9914448613738104, 0.9659258262890683, 0.9238795325112867, 0.8660254037844386,
+  0.7933533402912352, 0.7071067811865476, 0.6087614290087207, 0.5, 0.3826834323650898,
+  0.25881904510252074, 0.1305261922200516,
+]
 
 ///|
 /// Translated from SLATEC routine DQC25F (numerical/slatec/dqc25f.lisp).
-pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Double, integr : Int, nrmom : Int, maxp1 : Int, ksave : Int, result : Double, abserr : Double, neval : Int, resabs : Double, resasc : Double, momcom : Int, chebmo : FixedArray[Double], chebmo_off : Int) -> (Double, Int, Double, Double, Int, Double, Double, Int) raise {
+pub fn dqc25f(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  omega : Double,
+  integr : Int32,
+  nrmom : Int32,
+  maxp1 : Int32,
+  ksave : Int32,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  resabs : Double,
+  resasc : Double,
+  momcom : Int32,
+  chebmo : FixedArray[Double],
+  chebmo_off : Int32,
+) -> (Double, Int32, Double, Double, Int32, Double, Double, Int32) raise {
   let mut omega = omega
   let mut integr = integr
   let mut result = result
@@ -24,14 +44,14 @@ pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
   let d2 : FixedArray[Double] = FixedArray::make(25, 0.0)
   let fval : FixedArray[Double] = FixedArray::make(25, 0.0)
   let v : FixedArray[Double] = FixedArray::make(28, 0.0)
-  let mut i : Int = 0
-  let mut iers : Int = 0
-  let mut isym : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut m : Int = 0
-  let mut noequ : Int = 0
-  let mut noeq1 : Int = 0
+  let mut i : Int32 = 0
+  let mut iers : Int32 = 0
+  let mut isym : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut m : Int32 = 0
+  let mut noequ : Int32 = 0
+  let mut noeq1 : Int32 = 0
   let mut ac : Double = 0.0
   let mut an : Double = 0.0
   let mut an2 : Double = 0.0
@@ -65,11 +85,13 @@ pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         centr = 0.5 * (b + a)
         hlgth = 0.5 * (b - a)
         parint = omega * hlgth
-        if (d_abs(parint)) > 2.0 {
+        if d_abs(parint) > 2.0 {
           pc2 = 1
           continue tb1~
         }
-        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = dqk15w(f, dqwgtf, omega, p2, p3, p4, integr, a, b, result, abserr, resabs, resasc)
+        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = dqk15w(
+          f, dqwgtf, omega, p2, p3, p4, integr, a, b, result, abserr, resabs, resasc,
+        )
         omega = mv3
         p2 = mv4
         p3 = mv5
@@ -84,11 +106,11 @@ pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         continue tb1~
       }
       1 => {
-        conc = hlgth * (f_cos((centr * omega)))
-        cons_ = hlgth * (f_sin((centr * omega)))
+        conc = hlgth * f_cos(centr * omega)
+        cons_ = hlgth * f_sin(centr * omega)
         resasc = oflow
         neval = 25
-        if (nrmom < momcom) || (ksave == 1) {
+        if nrmom < momcom || ksave == 1 {
           pc2 = 6
           continue tb1~
         }
@@ -97,12 +119,16 @@ pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         par22 = par2 + 2.0
         sinpar = f_sin(parint)
         cospar = f_cos(parint)
-        v[1 - 1] = (2.0 * sinpar) / parint
-        v[2 - 1] = ((8.0 * cospar) + ((((par2 + par2) - 8.0) * sinpar) / parint)) / par2
-        v[3 - 1] = (((32.0 * (par2 - 12.0)) * cospar) + (((2.0 * (((par2 - 80.0) * par2) + 192.0)) * sinpar) / parint)) / (par2 * par2)
+        v[1 - 1] = 2.0 * sinpar / parint
+        v[2 - 1] = (8.0 * cospar + (par2 + par2 - 8.0) * sinpar / parint) / par2
+        v[3 - 1] = (
+            32.0 * (par2 - 12.0) * cospar +
+            2.0 * ((par2 - 80.0) * par2 + 192.0) * sinpar / parint
+          ) /
+          (par2 * par2)
         ac = 8.0 * cospar
-        as_ = (24.0 * parint) * sinpar
-        if (d_abs(parint)) > 24.0 {
+        as_ = 24.0 * parint * sinpar
+        if d_abs(parint) > 24.0 {
           pc2 = 2
           continue tb1~
         }
@@ -113,21 +139,37 @@ pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         k = 1
         while cnt12 > 0 {
           an2 = an * an
-          d[k - 1] = ((-2.0) * (an2 - 4.0)) * ((par22 - an2) - an2)
-          d2[k - 1] = ((an - 1.0) * (an - 2.0)) * par2
-          d1[(k + 1) - 1] = ((an + 3.0) * (an + 4.0)) * par2
-          v[(k + 3) - 1] = as_ - ((an2 - 4.0) * ac)
+          d[k - 1] = -2.0 * (an2 - 4.0) * (par22 - an2 - an2)
+          d2[k - 1] = (an - 1.0) * (an - 2.0) * par2
+          d1[k + 1 - 1] = (an + 3.0) * (an + 4.0) * par2
+          v[k + 3 - 1] = as_ - (an2 - 4.0) * ac
           an = an + 2.0
           k = k + 1
           cnt12 = cnt12 - 1
         }
         an2 = an * an
-        d[noequ - 1] = ((-2.0) * (an2 - 4.0)) * ((par22 - an2) - an2)
-        v[(noequ + 3) - 1] = as_ - ((an2 - 4.0) * ac)
-        v[4 - 1] = v[4 - 1] + (((-56.0) * par2) * v[3 - 1])
+        d[noequ - 1] = -2.0 * (an2 - 4.0) * (par22 - an2 - an2)
+        v[noequ + 3 - 1] = as_ - (an2 - 4.0) * ac
+        v[4 - 1] = v[4 - 1] + -56.0 * par2 * v[3 - 1]
         ass = parint * sinpar
-        asap = ((((((((((((210.0 * par2) - 1.0) * cospar) - (((105.0 * par2) - 63.0) * ass)) / an2) - ((1.0 + (((-1.0) * 15.0) * par2)) * cospar)) + (15.0 * ass)) / an2) - cospar) + (3.0 * ass)) / an2) - cospar) / an2
-        v[(noequ + 3) - 1] = v[(noequ + 3) - 1] + (((((-2.0) * asap) * par2) * (an - 1.0)) * (an - 2.0))
+        asap = (
+            (
+              (
+                ((210.0 * par2 - 1.0) * cospar - (105.0 * par2 - 63.0) * ass) /
+                an2 -
+                (1.0 + -1.0 * 15.0 * par2) * cospar +
+                15.0 * ass
+              ) /
+              an2 -
+              cospar +
+              3.0 * ass
+            ) /
+            an2 -
+            cospar
+          ) /
+          an2
+        v[noequ + 3 - 1] = v[noequ + 3 - 1] +
+          -2.0 * asap * par2 * (an - 1.0) * (an - 2.0)
         let mv13 = dgtsl(noequ, d1, d, d2, v, 4 - 1, iers)
         iers = mv13
         pc2 = 3
@@ -139,7 +181,12 @@ pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         i = 4
         while cnt14 > 0 {
           an2 = an * an
-          v[i - 1] = ((((an2 - 4.0) * (((2.0 * ((par22 - an2) - an2)) * v[(i - 1) - 1]) - ac)) + as_) + ((((-par2) * (an + 1.0)) * (an + 2.0)) * v[(i - 2) - 1])) / ((par2 * (an - 1.0)) * (an - 2.0))
+          v[i - 1] = (
+              (an2 - 4.0) * (2.0 * (par22 - an2 - an2) * v[i - 1 - 1] - ac) +
+              as_ +
+              -par2 * (an + 1.0) * (an + 2.0) * v[i - 2 - 1]
+            ) /
+            (par2 * (an - 1.0) * (an - 2.0))
           an = an + 2.0
           i = i + 1
           cnt14 = cnt14 - 1
@@ -151,15 +198,16 @@ pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         let mut cnt15 = i_max(0, (13 - 1 + 1) / 1)
         j = 1
         while cnt15 > 0 {
-          chebmo[chebmo_off + ((m - 1) + maxp1 * (((2 * j) - 1) - 1))] = v[j - 1]
+          chebmo[chebmo_off + (m - 1 + maxp1 * (2 * j - 1 - 1))] = v[j - 1]
           j = j + 1
           cnt15 = cnt15 - 1
         }
-        v[1 - 1] = (2.0 * (sinpar - (parint * cospar))) / par2
-        v[2 - 1] = (((18.0 + ((-48.0) / par2)) * sinpar) / par2) + ((((48.0 / par2) - 2.0) * cospar) / parint)
-        ac = ((-24.0) * parint) * cospar
-        as_ = (-8.0) * sinpar
-        if (d_abs(parint)) > 24.0 {
+        v[1 - 1] = 2.0 * (sinpar - parint * cospar) / par2
+        v[2 - 1] = (18.0 + -48.0 / par2) * sinpar / par2 +
+          (48.0 / par2 - 2.0) * cospar / parint
+        ac = -24.0 * parint * cospar
+        as_ = -8.0 * sinpar
+        if d_abs(parint) > 24.0 {
           pc2 = 4
           continue tb1~
         }
@@ -168,21 +216,37 @@ pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         k = 1
         while cnt16 > 0 {
           an2 = an * an
-          d[k - 1] = ((-2.0) * (an2 - 4.0)) * ((par22 - an2) - an2)
-          d2[k - 1] = ((an - 1.0) * (an - 2.0)) * par2
-          d1[(k + 1) - 1] = ((an + 3.0) * (an + 4.0)) * par2
-          v[(k + 2) - 1] = ac + ((an2 - 4.0) * as_)
+          d[k - 1] = -2.0 * (an2 - 4.0) * (par22 - an2 - an2)
+          d2[k - 1] = (an - 1.0) * (an - 2.0) * par2
+          d1[k + 1 - 1] = (an + 3.0) * (an + 4.0) * par2
+          v[k + 2 - 1] = ac + (an2 - 4.0) * as_
           an = an + 2.0
           k = k + 1
           cnt16 = cnt16 - 1
         }
         an2 = an * an
-        d[noequ - 1] = ((-2.0) * (an2 - 4.0)) * ((par22 - an2) - an2)
-        v[(noequ + 2) - 1] = ac + ((an2 - 4.0) * as_)
-        v[3 - 1] = v[3 - 1] + (((-42.0) * par2) * v[2 - 1])
+        d[noequ - 1] = -2.0 * (an2 - 4.0) * (par22 - an2 - an2)
+        v[noequ + 2 - 1] = ac + (an2 - 4.0) * as_
+        v[3 - 1] = v[3 - 1] + -42.0 * par2 * v[2 - 1]
         ass = parint * cospar
-        asap = ((((((((((((105.0 * par2) - 63.0) * ass) + (((210.0 * par2) - 1.0) * sinpar)) / an2) + (((15.0 * par2) - 1.0) * sinpar)) - (15.0 * ass)) / an2) - (3.0 * ass)) - sinpar) / an2) - sinpar) / an2
-        v[(noequ + 2) - 1] = v[(noequ + 2) - 1] + (((((-2.0) * asap) * par2) * (an - 1.0)) * (an - 2.0))
+        asap = (
+            (
+              (
+                ((105.0 * par2 - 63.0) * ass + (210.0 * par2 - 1.0) * sinpar) /
+                an2 +
+                (15.0 * par2 - 1.0) * sinpar -
+                15.0 * ass
+              ) /
+              an2 -
+              3.0 * ass -
+              sinpar
+            ) /
+            an2 -
+            sinpar
+          ) /
+          an2
+        v[noequ + 2 - 1] = v[noequ + 2 - 1] +
+          -2.0 * asap * par2 * (an - 1.0) * (an - 2.0)
         let mv17 = dgtsl(noequ, d1, d, d2, v, 3 - 1, iers)
         iers = mv17
         pc2 = 5
@@ -194,7 +258,12 @@ pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         i = 3
         while cnt18 > 0 {
           an2 = an * an
-          v[i - 1] = ((((an2 - 4.0) * (((2.0 * ((par22 - an2) - an2)) * v[(i - 1) - 1]) + as_)) + ac) + ((((-par2) * (an + 1.0)) * (an + 2.0)) * v[(i - 2) - 1])) / ((par2 * (an - 1.0)) * (an - 2.0))
+          v[i - 1] = (
+              (an2 - 4.0) * (2.0 * (par22 - an2 - an2) * v[i - 1 - 1] + as_) +
+              ac +
+              -par2 * (an + 1.0) * (an + 2.0) * v[i - 2 - 1]
+            ) /
+            (par2 * (an - 1.0) * (an - 2.0))
           an = an + 2.0
           i = i + 1
           cnt18 = cnt18 - 1
@@ -206,7 +275,7 @@ pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         let mut cnt19 = i_max(0, (12 - 1 + 1) / 1)
         j = 1
         while cnt19 > 0 {
-          chebmo[chebmo_off + ((m - 1) + maxp1 * ((2 * j) - 1))] = v[j - 1]
+          chebmo[chebmo_off + (m - 1 + maxp1 * (2 * j - 1))] = v[j - 1]
           j = j + 1
           cnt19 = cnt19 - 1
         }
@@ -217,72 +286,76 @@ pub fn dqc25f(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         if nrmom < momcom {
           m = nrmom + 1
         }
-        if (momcom < (maxp1 - 1)) && (nrmom >= momcom) {
+        if momcom < maxp1 - 1 && nrmom >= momcom {
           momcom = momcom + 1
         }
-        fval[1 - 1] = 0.5 * (f((centr + hlgth)))
+        fval[1 - 1] = 0.5 * f(centr + hlgth)
         fval[13 - 1] = f(centr)
-        fval[25 - 1] = 0.5 * (f((centr - hlgth)))
+        fval[25 - 1] = 0.5 * f(centr - hlgth)
         let mut cnt20 = i_max(0, (12 - 2 + 1) / 1)
         i = 2
         while cnt20 > 0 {
           isym = 26 - i
-          fval[i - 1] = f(((hlgth * dqc25f_x[(i - 1) - 1]) + centr))
-          fval[isym - 1] = f((centr - (hlgth * dqc25f_x[(i - 1) - 1])))
+          fval[i - 1] = f(hlgth * dqc25f_x[i - 1 - 1] + centr)
+          fval[isym - 1] = f(centr - hlgth * dqc25f_x[i - 1 - 1])
           i = i + 1
           cnt20 = cnt20 - 1
         }
         dqcheb(dqc25f_x, fval, cheb12, cheb24)
-        resc12 = cheb12[13 - 1] * chebmo[chebmo_off + ((m - 1) + maxp1 * (13 - 1))]
+        resc12 = cheb12[13 - 1] *
+          chebmo[chebmo_off + (m - 1 + maxp1 * (13 - 1))]
         ress12 = 0.0
         k = 11
         let mut cnt21 = i_max(0, (6 - 1 + 1) / 1)
         j = 1
         while cnt21 > 0 {
-          resc12 = resc12 + (cheb12[k - 1] * chebmo[chebmo_off + ((m - 1) + maxp1 * (k - 1))])
-          ress12 = ress12 + (cheb12[(k + 1) - 1] * chebmo[chebmo_off + ((m - 1) + maxp1 * ((k + 1) - 1))])
+          resc12 = resc12 +
+            cheb12[k - 1] * chebmo[chebmo_off + (m - 1 + maxp1 * (k - 1))]
+          ress12 = ress12 +
+            cheb12[k + 1 - 1] *
+            chebmo[chebmo_off + (m - 1 + maxp1 * (k + 1 - 1))]
           k = k - 2
           j = j + 1
           cnt21 = cnt21 - 1
         }
-        resc24 = cheb24[25 - 1] * chebmo[chebmo_off + ((m - 1) + maxp1 * (25 - 1))]
+        resc24 = cheb24[25 - 1] *
+          chebmo[chebmo_off + (m - 1 + maxp1 * (25 - 1))]
         ress24 = 0.0
         resabs = d_abs(cheb24[25 - 1])
         k = 23
         let mut cnt22 = i_max(0, (12 - 1 + 1) / 1)
         j = 1
         while cnt22 > 0 {
-          resc24 = resc24 + (cheb24[k - 1] * chebmo[chebmo_off + ((m - 1) + maxp1 * (k - 1))])
-          ress24 = ress24 + (cheb24[(k + 1) - 1] * chebmo[chebmo_off + ((m - 1) + maxp1 * ((k + 1) - 1))])
-          resabs = (resabs + (d_abs(cheb24[k - 1]))) + (d_abs(cheb24[(k + 1) - 1]))
+          resc24 = resc24 +
+            cheb24[k - 1] * chebmo[chebmo_off + (m - 1 + maxp1 * (k - 1))]
+          ress24 = ress24 +
+            cheb24[k + 1 - 1] *
+            chebmo[chebmo_off + (m - 1 + maxp1 * (k + 1 - 1))]
+          resabs = resabs + d_abs(cheb24[k - 1]) + d_abs(cheb24[k + 1 - 1])
           k = k - 2
           j = j + 1
           cnt22 = cnt22 - 1
         }
-        estc = d_abs((resc24 - resc12))
-        ests = d_abs((ress24 - ress12))
-        resabs = resabs * (d_abs(hlgth))
+        estc = d_abs(resc24 - resc12)
+        ests = d_abs(ress24 - ress12)
+        resabs = resabs * d_abs(hlgth)
         if integr == 2 {
           pc2 = 7
           continue tb1~
         }
-        result = (conc * resc24) - (cons_ * ress24)
-        abserr = (d_abs((conc * estc))) + (d_abs((cons_ * ests)))
+        result = conc * resc24 - cons_ * ress24
+        abserr = d_abs(conc * estc) + d_abs(cons_ * ests)
         pc2 = 8
         continue tb1~
       }
       7 => {
-        result = (conc * ress24) + (cons_ * resc24)
-        abserr = (d_abs((conc * ests))) + (d_abs((cons_ * estc)))
+        result = conc * ress24 + cons_ * resc24
+        abserr = d_abs(conc * ests) + d_abs(cons_ * estc)
         pc2 = 8
         continue tb1~
       }
-      8 => {
-        return (omega, integr, result, abserr, neval, resabs, resasc, momcom)
-      }
-      9 => {
-        return (omega, integr, result, abserr, neval, resabs, resasc, momcom)
-      }
+      8 => return (omega, integr, result, abserr, neval, resabs, resasc, momcom)
+      9 => return (omega, integr, result, abserr, neval, resabs, resasc, momcom)
       _ => panic()
     }
   }

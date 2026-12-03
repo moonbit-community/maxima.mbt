@@ -19,7 +19,9 @@ fn d_ecrivain_sym(ppart : Value, lvar : Value) -> Value raise {
   } else if cdr(ppart) is Nil {
     ecrit_mon(cdar(ppart), lvar, caar(ppart))
   } else {
-    share_sym__fadd(mapcar(tpart => ecrit_mon(cdr(tpart), lvar, car(tpart)), ppart))
+    share_sym__fadd(
+      mapcar(tpart => ecrit_mon(cdr(tpart), lvar, car(tpart)), ppart),
+    )
   }
 }
 

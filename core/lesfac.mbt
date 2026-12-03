@@ -62,11 +62,7 @@ fn cd1(a : Value, b : Value, both : Value) -> Value raise {
   } else if eq(caar(a), caar(b)) {
     let mut b = b
     let base = pget(caar(a)) // CHECK FOR ALG. TRUNC.
-    let e = if both.truthy() {
-      num_add(cadar(a), cadar(b))
-    } else {
-      cadar(a)
-    }
+    let e = if both.truthy() { num_add(cadar(a), cadar(b)) } else { cadar(a) }
     rplaca(a, caddar(a)) |> ignore
     if both.truthy() {
       rplaca(b, caddar(b)) |> ignore
@@ -301,10 +297,7 @@ fn facrplus(x : Value, y : Value) -> Value raise {
   let mut y = y1
   b = b1
   d = d1
-  a = makprod(
-    pplus(pflatten(ptimeschk(a, d)), pflatten(ptimeschk(b, c))),
-    Nil,
-  )
+  a = makprod(pplus(pflatten(ptimeschk(a, d)), pflatten(ptimeschk(b, c))), Nil)
   b = ptimeschk(b, d)
   if symval(q_d_algebraic).truthy() {
     y = ptimeschk(y, b)

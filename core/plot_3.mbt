@@ -3,7 +3,11 @@
 ///|
 /// The plot object for the plot_format in OPTIONS ($plot2d's and $plot3d's
 /// CASE on the format); WHO names the caller in the error message.
-fn plot__make_plot(options : Value, who : String, geomview : Bool) -> PlotObj raise {
+fn plot__make_plot(
+  options : Value,
+  who : String,
+  geomview : Bool,
+) -> PlotObj raise {
   let fmt = getf(options, q_d_plot_format)
   if eq(fmt, q_d_xmaxima) {
     plot__make_instance(XmaximaPlot)
@@ -41,18 +45,23 @@ fn plot__make_plot(options : Value, who : String, geomview : Bool) -> PlotObj ra
 /// [ylabel, "x^2-1"], [plot_format, xmaxima]);
 ///
 /// plot2d ( x^2+y^2 = 1, [x, -2, 2], [y, -2 ,2]);
-fn d_plot2d(fun : Value, xrange? : Value = Nil, extra_options : Value) -> Value raise {
+fn d_plot2d(
+  fun : Value,
+  xrange~ : Value = Nil,
+  extra_options : Value,
+) -> Value raise {
   with_specials(
-    [
-      (q_d_display2d, Nil),
-      (q_ear_plot_realpart, symval(q_ear_plot_realpart)),
-    ],
+    [(q_d_display2d, Nil), (q_ear_plot_realpart, symval(q_ear_plot_realpart))],
     () => plot__plot2d(fun, xrange, extra_options),
   )
 }
 
 ///|
-fn plot__plot2d(fun0 : Value, xrange0 : Value, extra_options0 : Value) -> Value raise {
+fn plot__plot2d(
+  fun0 : Value,
+  xrange0 : Value,
+  extra_options0 : Value,
+) -> Value raise {
   let mut fun = fun0
   let mut xrange = xrange0
   let mut extra_options = extra_options0
@@ -288,19 +297,19 @@ fn check_range(range : Value) -> Value raise {
   let mut a : Value = Nil
   let mut b : Value = Nil
   let ok = d_listp(range).truthy() &&
-    {
+    ({
       tem = cdr(range)
       tem.truthy()
-    } &&
+    }) &&
     (symbolp(car(tem)) || d_subvarp(car(tem)).truthy()) &&
-    {
+    ({
       a = d_float(meval(second(tem)))
       numberp(a)
-    } &&
-    {
+    }) &&
+    ({
       b = d_float(meval(third(tem)))
       numberp(b)
-    } &&
+    }) &&
     num_lt(a, b)
   if !ok {
     if range.truthy() {
@@ -329,7 +338,7 @@ fn d_zero_fun(x : Value, y : Value) -> Value raise {
 
 ///|
 /// If m is supplied print blank line every m lines
-fn output_points(points : Value, m? : Value = Nil) -> Value raise {
+fn output_points(points : Value, m~ : Value = Nil) -> Value raise {
   let mut j = -1
   let n = length(points)
   let mut i = 0
@@ -396,9 +405,9 @@ fn d_contour_plot(expr : Value, optional_args : Value) -> Value raise {
 /// V: 1 / sqrt ( (x+1)^2+y^2 ) - 1 / sqrt( (x-1)^2+y^2 )$
 /// plot3d ( V, [x, -2, 2], [y, -2, 2], [z, -4, 4]);
 fn d_plot3d(fun : Value, extra_options : Value) -> Value raise {
-  with_special(q_ear_plot_realpart, symval(q_ear_plot_realpart), () => plot__plot3d(
-    fun, extra_options,
-  ))
+  with_special(q_ear_plot_realpart, symval(q_ear_plot_realpart), () => {
+    plot__plot3d(fun, extra_options)
+  })
 }
 
 ///|
@@ -461,12 +470,14 @@ fn plot__plot3d(fun0 : Value, extra_options0 : Value) -> Value raise {
           let lvars = list3(list1(q_mlist), second(xrange), second(yrange))
           // make sure that the 3 parametric equations depend only on the
           // two variables in lvars
-          let vars_of = (e : Value) => d_listofvars(
-            funcall(coerce_float_fun(e, list2(lvars, Str("plot3d"))), [
-              second(lvars),
-              third(lvars),
-            ]),
-          )
+          let vars_of = (e : Value) => {
+            d_listofvars(
+              funcall(coerce_float_fun(e, list2(lvars, Str("plot3d"))), [
+                second(lvars),
+                third(lvars),
+              ]),
+            )
+          }
           let vars1 = vars_of(second(exprn))
           let vars2 = vars_of(third(exprn))
           let vars3 = vars_of(fourth(exprn))
@@ -622,7 +633,7 @@ fn plot__plot3d(fun0 : Value, extra_options0 : Value) -> Value raise {
 
 ///|
 /// (last list n)
-fn plot__last_n(l : Value, n : Int) -> Value {
+fn plot__last_n(l : Value, n : Int32) -> Value {
   let len = length(l)
   if len <= n {
     l
@@ -641,11 +652,9 @@ fn plot__last_n(l : Value, n : Int) -> Value {
 /// empty Maxima list.
 fn check_list_plot3d(lis : Value) -> Value raise {
   // Makes sure list has the form ((mlist) $atom item1 item2)
-  if !(
-      d_listp(lis).truthy() &&
-      num_eq(d_length(lis), Fix(3L)) &&
-      !d_listp(second(lis)).truthy()
-    ) {
+  if !(d_listp(lis).truthy() &&
+    num_eq(d_length(lis), Fix(3L)) &&
+    !d_listp(second(lis)).truthy()) {
     return Nil
   }
   // we might have a function with domain or a parametric representation

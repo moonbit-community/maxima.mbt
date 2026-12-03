@@ -148,11 +148,19 @@ fn complex_dynamics__plot(
   let m = getf(options, q_d_iterations)
   let nx = {
     let v = car(getf(options, q_d_grid))
-    if v.truthy() { v } else { Fix(30L) }
+    if v.truthy() {
+      v
+    } else {
+      Fix(30L)
+    }
   }
   let ny = {
     let v = cadr(getf(options, q_d_grid))
-    if v.truthy() { v } else { Fix(30L) }
+    if v.truthy() {
+      v
+    } else {
+      Fix(30L)
+    }
   }
   let dx = num_div(rationalize(num_sub(xmax, xmin)), nx) // x incr. per pixel
   let dy = num_div(rationalize(num_sub(ymax, ymin)), ny) // y incr. per pixel
@@ -197,10 +205,7 @@ fn d_mandelbrot(extra_options : Value) -> Value raise {
     for l in 0..<to_int(m) {
       let c = complex_dynamics__mul(a, a)
       let d = complex_dynamics__mul(b, b)
-      let e = complex_dynamics__mul(
-        complex_dynamics__mul(CDRat(Fix(2L)), a),
-        b,
-      )
+      let e = complex_dynamics__mul(complex_dynamics__mul(CDRat(Fix(2L)), a), b)
       if complex_dynamics__gt4(complex_dynamics__add(c, d)) {
         num = int(l)
         break
@@ -225,10 +230,7 @@ fn d_julia(x : Value, y : Value, extra_options : Value) -> Value raise {
     for l in 0..<to_int(m) {
       let c = complex_dynamics__mul(a, a)
       let d = complex_dynamics__mul(b, b)
-      let e = complex_dynamics__mul(
-        complex_dynamics__mul(CDRat(Fix(2L)), a),
-        b,
-      )
+      let e = complex_dynamics__mul(complex_dynamics__mul(CDRat(Fix(2L)), a), b)
       if complex_dynamics__gt4(complex_dynamics__add(c, d)) {
         num = int(l)
         break
@@ -293,7 +295,12 @@ fn complex_dynamics__rk_step(fun : Value, r : Value, h : Value) -> Value raise {
 ///  initial: initial value for the variable (or list of initial values)
 ///  domain:  maxima list with four elements (name of the independent
 ///           variable, its initial and final values and its increment)
-fn d_rk(exprs : Value, vars : Value, initial : Value, domain : Value) -> Value raise {
+fn d_rk(
+  exprs : Value,
+  vars : Value,
+  initial : Value,
+  domain : Value,
+) -> Value raise {
   let it = mapcar(x => coerce_float(x), cddr(domain))
   let exprs = if d_listp(exprs).truthy() {
     exprs
@@ -326,10 +333,11 @@ fn d_rk(exprs : Value, vars : Value, initial : Value, domain : Value) -> Value r
   let mut m = 1
   while !num_gt(int(m), d) {
     // (ignore-errors ...): an error leaves r as it was
-    match errset(() => {
-      let xs = complex_dynamics__rk_step(fun, r, caddr(it))
-      cons(num_add(car(it), num_mul(int(m), caddr(it))), xs)
-    }) {
+    match
+      errset(() => {
+        let xs = complex_dynamics__rk_step(fun, r, caddr(it))
+        cons(num_add(car(it), num_mul(int(m), caddr(it))), xs)
+      }) {
       Some(nr) => {
         r = nr
         traj = cons(cons(list1(q_mlist), r), traj)

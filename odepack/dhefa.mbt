@@ -2,17 +2,25 @@
 // share/odepack/src/dhefa.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DHEFA (share/odepack/src/dhefa.lisp).
-pub fn dhefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : FixedArray[Int], ipvt_off : Int, info : Int, job : Int) -> Int {
+pub fn dhefa(
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  n : Int32,
+  ipvt : FixedArray[Int32],
+  ipvt_off : Int32,
+  info : Int32,
+  job : Int32,
+) -> Int32 {
   let mut info = info
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut km1 : Int = 0
-  let mut kp1 : Int = 0
-  let mut l : Int = 0
-  let mut nm1 : Int = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut km1 : Int32 = 0
+  let mut kp1 : Int32 = 0
+  let mut l : Int32 = 0
+  let mut nm1 : Int32 = 0
   let mut t_ : Double = 0.0
   let mut pc2 = 0
   tb1~: while true {
@@ -36,9 +44,9 @@ pub fn dhefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
             match pc5 {
               0 => {
                 kp1 = k + 1
-                l = ((idamax(2, a, a_off + ((k - 1) + lda * (k - 1)), 1)) + k) - 1
+                l = idamax(2, a, a_off + (k - 1 + lda * (k - 1)), 1) + k - 1
                 ipvt[ipvt_off + (k - 1)] = l
-                if a[a_off + ((l - 1) + lda * (k - 1))] == 0.0 {
+                if a[a_off + (l - 1 + lda * (k - 1))] == 0.0 {
                   pc5 = 2
                   continue tb4~
                 }
@@ -46,15 +54,18 @@ pub fn dhefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
                   pc5 = 1
                   continue tb4~
                 }
-                t_ = a[a_off + ((l - 1) + lda * (k - 1))]
-                a[a_off + ((l - 1) + lda * (k - 1))] = a[a_off + ((k - 1) + lda * (k - 1))]
-                a[a_off + ((k - 1) + lda * (k - 1))] = t_
+                t_ = a[a_off + (l - 1 + lda * (k - 1))]
+                a[a_off + (l - 1 + lda * (k - 1))] = a[a_off +
+                  (k - 1 + lda * (k - 1))]
+                a[a_off + (k - 1 + lda * (k - 1))] = t_
                 pc5 = 1
                 continue tb4~
               }
               1 => {
-                t_ = (-1.0) / a[a_off + ((k - 1) + lda * (k - 1))]
-                a[a_off + (((k + 1) - 1) + lda * (k - 1))] = a[a_off + (((k + 1) - 1) + lda * (k - 1))] * t_
+                t_ = -1.0 / a[a_off + (k - 1 + lda * (k - 1))]
+                a[a_off + (k + 1 - 1 + lda * (k - 1))] = a[a_off +
+                  (k + 1 - 1 + lda * (k - 1))] *
+                  t_
                 let mut cnt6 = i_max(0, (n - kp1 + 1) / 1)
                 j = kp1
                 while cnt6 > 0 {
@@ -62,18 +73,28 @@ pub fn dhefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
                   tb7~: while true {
                     match pc8 {
                       0 => {
-                        t_ = a[a_off + ((l - 1) + lda * (j - 1))]
+                        t_ = a[a_off + (l - 1 + lda * (j - 1))]
                         if l == k {
                           pc8 = 1
                           continue tb7~
                         }
-                        a[a_off + ((l - 1) + lda * (j - 1))] = a[a_off + ((k - 1) + lda * (j - 1))]
-                        a[a_off + ((k - 1) + lda * (j - 1))] = t_
+                        a[a_off + (l - 1 + lda * (j - 1))] = a[a_off +
+                          (k - 1 + lda * (j - 1))]
+                        a[a_off + (k - 1 + lda * (j - 1))] = t_
                         pc8 = 1
                         continue tb7~
                       }
                       1 => {
-                        daxpy((n - k), t_, a, a_off + (((k + 1) - 1) + lda * (k - 1)), 1, a, a_off + (((k + 1) - 1) + lda * (j - 1)), 1)
+                        daxpy(
+                          n - k,
+                          t_,
+                          a,
+                          a_off + (k + 1 - 1 + lda * (k - 1)),
+                          1,
+                          a,
+                          a_off + (k + 1 - 1 + lda * (j - 1)),
+                          1,
+                        )
                         break tb7~
                       }
                       _ => panic()
@@ -99,7 +120,7 @@ pub fn dhefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
       }
       1 => {
         ipvt[ipvt_off + (n - 1)] = n
-        if a[a_off + ((n - 1) + lda * (n - 1))] == 0.0 {
+        if a[a_off + (n - 1 + lda * (n - 1))] == 0.0 {
           info = n
         }
         return info
@@ -119,18 +140,21 @@ pub fn dhefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
               0 => {
                 km1 = k - 1
                 l = ipvt[ipvt_off + (km1 - 1)]
-                t_ = a[a_off + ((l - 1) + lda * (n - 1))]
+                t_ = a[a_off + (l - 1 + lda * (n - 1))]
                 if l == km1 {
                   pc11 = 1
                   continue tb10~
                 }
-                a[a_off + ((l - 1) + lda * (n - 1))] = a[a_off + ((km1 - 1) + lda * (n - 1))]
-                a[a_off + ((km1 - 1) + lda * (n - 1))] = t_
+                a[a_off + (l - 1 + lda * (n - 1))] = a[a_off +
+                  (km1 - 1 + lda * (n - 1))]
+                a[a_off + (km1 - 1 + lda * (n - 1))] = t_
                 pc11 = 1
                 continue tb10~
               }
               1 => {
-                a[a_off + ((k - 1) + lda * (n - 1))] = a[a_off + ((k - 1) + lda * (n - 1))] + (a[a_off + ((k - 1) + lda * (km1 - 1))] * t_)
+                a[a_off + (k - 1 + lda * (n - 1))] = a[a_off +
+                  (k - 1 + lda * (n - 1))] +
+                  a[a_off + (k - 1 + lda * (km1 - 1))] * t_
                 break tb10~
               }
               _ => panic()
@@ -144,9 +168,9 @@ pub fn dhefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
       }
       3 => {
         info = 0
-        l = ((idamax(2, a, a_off + ((nm1 - 1) + lda * (nm1 - 1)), 1)) + nm1) - 1
+        l = idamax(2, a, a_off + (nm1 - 1 + lda * (nm1 - 1)), 1) + nm1 - 1
         ipvt[ipvt_off + (nm1 - 1)] = l
-        if a[a_off + ((l - 1) + lda * (nm1 - 1))] == 0.0 {
+        if a[a_off + (l - 1 + lda * (nm1 - 1))] == 0.0 {
           pc2 = 6
           continue tb1~
         }
@@ -154,27 +178,31 @@ pub fn dhefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
           pc2 = 4
           continue tb1~
         }
-        t_ = a[a_off + ((l - 1) + lda * (nm1 - 1))]
-        a[a_off + ((l - 1) + lda * (nm1 - 1))] = a[a_off + ((nm1 - 1) + lda * (nm1 - 1))]
-        a[a_off + ((nm1 - 1) + lda * (nm1 - 1))] = t_
+        t_ = a[a_off + (l - 1 + lda * (nm1 - 1))]
+        a[a_off + (l - 1 + lda * (nm1 - 1))] = a[a_off +
+          (nm1 - 1 + lda * (nm1 - 1))]
+        a[a_off + (nm1 - 1 + lda * (nm1 - 1))] = t_
         pc2 = 4
         continue tb1~
       }
       4 => {
-        t_ = (-1.0) / a[a_off + ((nm1 - 1) + lda * (nm1 - 1))]
-        a[a_off + ((n - 1) + lda * (nm1 - 1))] = a[a_off + ((n - 1) + lda * (nm1 - 1))] * t_
-        t_ = a[a_off + ((l - 1) + lda * (n - 1))]
+        t_ = -1.0 / a[a_off + (nm1 - 1 + lda * (nm1 - 1))]
+        a[a_off + (n - 1 + lda * (nm1 - 1))] = a[a_off +
+          (n - 1 + lda * (nm1 - 1))] *
+          t_
+        t_ = a[a_off + (l - 1 + lda * (n - 1))]
         if l == nm1 {
           pc2 = 5
           continue tb1~
         }
-        a[a_off + ((l - 1) + lda * (n - 1))] = a[a_off + ((nm1 - 1) + lda * (n - 1))]
-        a[a_off + ((nm1 - 1) + lda * (n - 1))] = t_
+        a[a_off + (l - 1 + lda * (n - 1))] = a[a_off + (nm1 - 1 + lda * (n - 1))]
+        a[a_off + (nm1 - 1 + lda * (n - 1))] = t_
         pc2 = 5
         continue tb1~
       }
       5 => {
-        a[a_off + ((n - 1) + lda * (n - 1))] = a[a_off + ((n - 1) + lda * (n - 1))] + (t_ * a[a_off + ((n - 1) + lda * (nm1 - 1))])
+        a[a_off + (n - 1 + lda * (n - 1))] = a[a_off + (n - 1 + lda * (n - 1))] +
+          t_ * a[a_off + (n - 1 + lda * (nm1 - 1))]
         pc2 = 7
         continue tb1~
       }
@@ -185,14 +213,12 @@ pub fn dhefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
       }
       7 => {
         ipvt[ipvt_off + (n - 1)] = n
-        if a[a_off + ((n - 1) + lda * (n - 1))] == 0.0 {
+        if a[a_off + (n - 1 + lda * (n - 1))] == 0.0 {
           info = n
         }
         return info
       }
-      8 => {
-        return info
-      }
+      8 => return info
       _ => panic()
     }
   }

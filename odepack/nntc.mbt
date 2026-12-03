@@ -2,19 +2,48 @@
 // share/odepack/src/nntc.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine NNTC (share/odepack/src/nntc.lisp).
-pub fn nntc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_off : Int, il : FixedArray[Int], il_off : Int, jl : FixedArray[Int], jl_off : Int, ijl : FixedArray[Int], ijl_off : Int, l : FixedArray[Double], l_off : Int, d : FixedArray[Double], d_off : Int, iu : FixedArray[Int], iu_off : Int, ju : FixedArray[Int], ju_off : Int, iju : FixedArray[Int], iju_off : Int, u : FixedArray[Double], u_off : Int, z : FixedArray[Double], z_off : Int, b : FixedArray[Double], b_off : Int, tmp : FixedArray[Double], tmp_off : Int) -> Unit {
+pub fn nntc(
+  n : Int32,
+  r : FixedArray[Int32],
+  r_off : Int32,
+  c : FixedArray[Int32],
+  c_off : Int32,
+  il : FixedArray[Int32],
+  il_off : Int32,
+  jl : FixedArray[Int32],
+  jl_off : Int32,
+  ijl : FixedArray[Int32],
+  ijl_off : Int32,
+  l : FixedArray[Double],
+  l_off : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  iu : FixedArray[Int32],
+  iu_off : Int32,
+  ju : FixedArray[Int32],
+  ju_off : Int32,
+  iju : FixedArray[Int32],
+  iju_off : Int32,
+  u : FixedArray[Double],
+  u_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  tmp : FixedArray[Double],
+  tmp_off : Int32,
+) -> Unit {
   let mut tmpk : Double = 0.0
   let mut sum : Double = 0.0
-  let mut ml : Int = 0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut mu : Int = 0
-  let mut jmax : Int = 0
-  let mut jmin : Int = 0
-  let mut k : Int = 0
+  let mut ml : Int32 = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut mu : Int32 = 0
+  let mut jmax : Int32 = 0
+  let mut jmin : Int32 = 0
+  let mut k : Int32 = 0
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
   k = 1
   while cnt2 > 0 {
@@ -27,7 +56,7 @@ pub fn nntc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
   while cnt3 > 0 {
     tb4~: while true {
       jmin = iu[iu_off + (k - 1)]
-      jmax = iu[iu_off + ((k + 1) - 1)] - 1
+      jmax = iu[iu_off + (k + 1 - 1)] - 1
       tmpk = -tmp[tmp_off + (k - 1)]
       if jmin > jmax {
         break tb4~
@@ -36,7 +65,9 @@ pub fn nntc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
       let mut cnt5 = i_max(0, (jmax - jmin + 1) / 1)
       j = jmin
       while cnt5 > 0 {
-        tmp[tmp_off + (ju[ju_off + ((mu + j) - 1)] - 1)] = (tmp[tmp_off + (ju[ju_off + ((mu + j) - 1)] - 1)]) + (tmpk * u[u_off + (j - 1)])
+        tmp[tmp_off + (ju[ju_off + (mu + j - 1)] - 1)] = tmp[tmp_off +
+          (ju[ju_off + (mu + j - 1)] - 1)] +
+          tmpk * u[u_off + (j - 1)]
         j = j + 1
         cnt5 = cnt5 - 1
       }
@@ -55,7 +86,7 @@ pub fn nntc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
         0 => {
           sum = -tmp[tmp_off + (k - 1)]
           jmin = il[il_off + (k - 1)]
-          jmax = il[il_off + ((k + 1) - 1)] - 1
+          jmax = il[il_off + (k + 1 - 1)] - 1
           if jmin > jmax {
             pc8 = 1
             continue tb7~
@@ -64,7 +95,9 @@ pub fn nntc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
           let mut cnt9 = i_max(0, (jmax - jmin + 1) / 1)
           j = jmin
           while cnt9 > 0 {
-            sum = sum + (l[l_off + (j - 1)] * (tmp[tmp_off + (jl[jl_off + ((ml + j) - 1)] - 1)]))
+            sum = sum +
+              l[l_off + (j - 1)] *
+              tmp[tmp_off + (jl[jl_off + (ml + j - 1)] - 1)]
             j = j + 1
             cnt9 = cnt9 - 1
           }
@@ -72,7 +105,7 @@ pub fn nntc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
           continue tb7~
         }
         1 => {
-          tmp[tmp_off + (k - 1)] = (-sum) * d[d_off + (k - 1)]
+          tmp[tmp_off + (k - 1)] = -sum * d[d_off + (k - 1)]
           z[z_off + (r[r_off + (k - 1)] - 1)] = tmp[tmp_off + (k - 1)]
           k = k - 1
           break tb7~

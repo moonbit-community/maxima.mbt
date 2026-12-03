@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlapy2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlapy2_zero : Double = 0.0
 
@@ -24,7 +23,7 @@ pub fn dlapy2(x : Double, y : Double) -> Double {
   if z == dlapy2_zero {
     dlapy2_v = w
   } else {
-    dlapy2_v = w * (f_sqrt((dlapy2_one + (d_sq(z / w)))))
+    dlapy2_v = w * f_sqrt(dlapy2_one + d_sq(z / w))
   }
   dlapy2_v
 }

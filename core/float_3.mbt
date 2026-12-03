@@ -77,10 +77,7 @@ fn fpsinh(x : Value) -> Value raise {
     // x is positive.
     let d = fpexpm1(cdr(bigfloatp(x)))
     bcons(
-      fpquotient(
-        fpplus(d, fpquotient(d, fpplus(d, fpone()))),
-        intofp(Fix(2L)),
-      ),
+      fpquotient(fpplus(d, fpquotient(d, fpplus(d, fpone()))), intofp(Fix(2L))),
     )
   } else {
     // x is negative.
@@ -89,7 +86,7 @@ fn fpsinh(x : Value) -> Value raise {
 }
 
 ///|
-fn big_float_sinh(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_sinh(x : Value, y~ : Value = Nil) -> Value raise {
   // The rectform for sinh for complex args should be numerically accurate,
   // so return nil in that case.
   if y is Nil {
@@ -152,7 +149,7 @@ fn complex_asinh(x : Value, y : Value) -> (Value, Value) raise {
 }
 
 ///|
-fn big_float_asinh(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_asinh(x : Value, y~ : Value = Nil) -> Value raise {
   if y.truthy() {
     let (u, v) = complex_asinh(x, y)
     add2(u, mul2(q_d__pcti, v))
@@ -273,23 +270,25 @@ fn complex_asin(x0 : Value, y0 : Value) -> (Value, Value) raise {
   )
   // Realpart is atan(x/Re(sqrt(1-z)*sqrt(1+z)))
   // Imagpart is asinh(Im(conj(sqrt(1-z))*sqrt(1+z)))
-  let re = bcons({
-    let d = fpdifference(
-      fptimes_star(re_sqrt_1_z, re_sqrt_1_plusz),
-      fptimes_star(im_sqrt_1_z, im_sqrt_1_plusz),
-    )
-    // Check for division by zero.  If we would divide by zero, return pi/2
-    // or -pi/2 according to the sign of X.
-    if equal(d, float__fpzero()) {
-      if fplessp(x, float__fpzero()).truthy() {
-        fpminus(fpquotient(float__fppi(), intofp(Fix(2L))))
+  let re = bcons(
+    {
+      let d = fpdifference(
+        fptimes_star(re_sqrt_1_z, re_sqrt_1_plusz),
+        fptimes_star(im_sqrt_1_z, im_sqrt_1_plusz),
+      )
+      // Check for division by zero.  If we would divide by zero, return pi/2
+      // or -pi/2 according to the sign of X.
+      if equal(d, float__fpzero()) {
+        if fplessp(x, float__fpzero()).truthy() {
+          fpminus(fpquotient(float__fppi(), intofp(Fix(2L))))
+        } else {
+          fpquotient(float__fppi(), intofp(Fix(2L)))
+        }
       } else {
-        fpquotient(float__fppi(), intofp(Fix(2L)))
+        fpatan(fpquotient(x, d))
       }
-    } else {
-      fpatan(fpquotient(x, d))
-    }
-  })
+    },
+  )
   let im = fpasinh(
     bcons(
       fpdifference(
@@ -302,7 +301,7 @@ fn complex_asin(x0 : Value, y0 : Value) -> (Value, Value) raise {
 }
 
 ///|
-fn big_float_asin(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_asin(x : Value, y~ : Value = Nil) -> Value raise {
   if y.truthy() {
     let (u, v) = complex_asin(x, y)
     add2(u, mul2(q_d__pcti, v))
@@ -338,7 +337,7 @@ fn complex_tanh(x : Value, y : Value) -> (Value, Value) raise {
 }
 
 ///|
-fn big_float_tanh(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_tanh(x : Value, y~ : Value = Nil) -> Value raise {
   if y.truthy() {
     let (u, v) = complex_tanh(x, y)
     add2(u, mul2(q_d__pcti, v))
@@ -351,7 +350,7 @@ fn big_float_tanh(x : Value, y? : Value = Nil) -> Value raise {
 /// tan(z), z = x + %i*y, as -%i*tanh(%i*z), since the rectform() form of
 /// tan cancels near its poles. For real z it declines, leaving it to
 /// TANBIGFLOAT.
-fn big_float_tan(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_tan(x : Value, y~ : Value = Nil) -> Value raise {
   if y.truthy() {
     let (u, v) = complex_tanh(neg(y), x)
     add2(v, mul2(q_d__pcti, neg(u)))
@@ -427,7 +426,10 @@ fn complex_atanh(x0 : Value, y0 : Value) -> (Value, Value) raise {
   // eta = log(1+4*x/((1-x)^2+y^2))/4
   let eta = fpquotient(
     fplog1p(
-      fpquotient(fptimes_star(fp4, x), fpplus(fptimes_star(n1_x, n1_x), t1_hat2)),
+      fpquotient(
+        fptimes_star(fp4, x),
+        fpplus(fptimes_star(n1_x, n1_x), t1_hat2),
+      ),
     ),
     fp4,
   )
@@ -459,7 +461,7 @@ fn complex_atanh(x0 : Value, y0 : Value) -> (Value, Value) raise {
 }
 
 ///|
-fn big_float_atanh(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_atanh(x : Value, y~ : Value = Nil) -> Value raise {
   // The poles at +/-1.
   if (y is Nil || zerop1(y).truthy()) && onep1(ftake(q_mabs, [x])).truthy() {
     domain_error(x, q_atanh) |> ignore
@@ -510,7 +512,7 @@ fn complex_acos(x0 : Value, y0 : Value) -> (Value, Value) raise {
 }
 
 ///|
-fn big_float_acos(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_acos(x : Value, y~ : Value = Nil) -> Value raise {
   if y.truthy() {
     let (u, v) = complex_acos(x, y)
     add2(u, mul2(q_d__pcti, v))
@@ -551,7 +553,7 @@ fn kahan_acosh(
 }
 
 ///|
-fn big_float_acosh(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_acosh(x : Value, y~ : Value = Nil) -> Value raise {
   let y = if y.truthy() { y } else { bcons(intofp(Fix(0L))) }
   kahan_acosh(sub(x, Fix(1L)), y, add2(x, Fix(1L)), y)
 }
@@ -560,7 +562,7 @@ fn big_float_acosh(x : Value, y? : Value = Nil) -> Value raise {
 /// asech(z) = acosh(1/z), from 1/z-1 = (1-z)/z and 1/z+1 = (1+z)/z. These
 /// keep the digits that rounding 1/z would lose near z = 1 and z = -1. At 0
 /// decline.
-fn big_float_asech(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_asech(x : Value, y~ : Value = Nil) -> Value raise {
   let y = if y.truthy() { y } else { bcons(intofp(Fix(0L))) }
   let d = add2(mul2(x, x), mul2(y, y))
   if zerop1(d).truthy() {
@@ -611,21 +613,23 @@ fn complex_log(x0 : Value, y0 : Value) -> (Value, Value) raise {
 /// frac*2^fpprec, with 1/2 < frac <= 1 and x is frac*2^exp:
 /// log(x) = log(frac) + exp*log(2).
 fn float__pct_log(x : Value) -> Value raise {
-  cdr({
-    let extra = 8
-    with_special(q_fpprec, float__addi(float__prec(), extra), () => {
-      let log_frac = fplog(list([ash(car(x), extra), Fix(0L)]))
-      let log_exp = fptimes_star(intofp(second(x)), float__fplog2())
-      let result = bcons(fpplus(log_frac, log_exp))
-      with_special(q_fpprec, float__addi(float__prec(), -extra), () => bigfloatp(
-        result,
-      ))
-    })
-  })
+  cdr(
+    {
+      let extra = 8
+      with_special(q_fpprec, float__addi(float__prec(), extra), () => {
+        let log_frac = fplog(list([ash(car(x), extra), Fix(0L)]))
+        let log_exp = fptimes_star(intofp(second(x)), float__fplog2())
+        let result = bcons(fpplus(log_frac, log_exp))
+        with_special(q_fpprec, float__addi(float__prec(), -extra), () => {
+          bigfloatp(result)
+        })
+      })
+    },
+  )
 }
 
 ///|
-fn big_float_log(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_log(x : Value, y~ : Value = Nil) -> Value raise {
   if y.truthy() {
     let (u, v) = complex_log(x, y)
     add2(bcons(u), mul2(q_d__pcti, bcons(v)))
@@ -646,7 +650,7 @@ fn big_float_log(x : Value, y? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn big_float_sqrt(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_sqrt(x : Value, y~ : Value = Nil) -> Value raise {
   if y.truthy() {
     let (u, v) = complex_sqrt(x, y)
     add2(bcons(u), mul2(q_d__pcti, bcons(v)))

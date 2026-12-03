@@ -2,13 +2,17 @@
 // src/numerical/slatec/dqcheb.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQCHEB (numerical/slatec/dqcheb.lisp).
-pub fn dqcheb(x : FixedArray[Double], fval : FixedArray[Double], cheb12 : FixedArray[Double], cheb24 : FixedArray[Double]) -> Unit {
+pub fn dqcheb(
+  x : FixedArray[Double],
+  fval : FixedArray[Double],
+  cheb12 : FixedArray[Double],
+  cheb24 : FixedArray[Double],
+) -> Unit {
   let v : FixedArray[Double] = FixedArray::make(12, 0.0)
-  let mut i : Int = 0
-  let mut j : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
   let mut alam : Double = 0.0
   let mut alam1 : Double = 0.0
   let mut alam2 : Double = 0.0
@@ -25,38 +29,58 @@ pub fn dqcheb(x : FixedArray[Double], fval : FixedArray[Double], cheb12 : FixedA
     cnt2 = cnt2 - 1
   }
   alam1 = v[1 - 1] - v[9 - 1]
-  alam2 = x[6 - 1] * ((v[3 - 1] - v[7 - 1]) - v[11 - 1])
+  alam2 = x[6 - 1] * (v[3 - 1] - v[7 - 1] - v[11 - 1])
   cheb12[4 - 1] = alam1 + alam2
   cheb12[10 - 1] = alam1 - alam2
-  alam1 = (v[2 - 1] - v[8 - 1]) - v[10 - 1]
-  alam2 = (v[4 - 1] - v[6 - 1]) - v[12 - 1]
-  alam = (x[3 - 1] * alam1) + (x[9 - 1] * alam2)
+  alam1 = v[2 - 1] - v[8 - 1] - v[10 - 1]
+  alam2 = v[4 - 1] - v[6 - 1] - v[12 - 1]
+  alam = x[3 - 1] * alam1 + x[9 - 1] * alam2
   cheb24[4 - 1] = cheb12[4 - 1] + alam
   cheb24[22 - 1] = cheb12[4 - 1] - alam
-  alam = (x[9 - 1] * alam1) - (x[3 - 1] * alam2)
+  alam = x[9 - 1] * alam1 - x[3 - 1] * alam2
   cheb24[10 - 1] = cheb12[10 - 1] + alam
   cheb24[16 - 1] = cheb12[10 - 1] - alam
   part1 = x[4 - 1] * v[5 - 1]
   part2 = x[8 - 1] * v[9 - 1]
   part3 = x[6 - 1] * v[7 - 1]
-  alam1 = (v[1 - 1] + part1) + part2
-  alam2 = ((x[2 - 1] * v[3 - 1]) + part3) + (x[10 - 1] * v[11 - 1])
+  alam1 = v[1 - 1] + part1 + part2
+  alam2 = x[2 - 1] * v[3 - 1] + part3 + x[10 - 1] * v[11 - 1]
   cheb12[2 - 1] = alam1 + alam2
   cheb12[12 - 1] = alam1 - alam2
-  alam = (((((x[1 - 1] * v[2 - 1]) + (x[3 - 1] * v[4 - 1])) + (x[5 - 1] * v[6 - 1])) + (x[7 - 1] * v[8 - 1])) + (x[9 - 1] * v[10 - 1])) + (x[11 - 1] * v[12 - 1])
+  alam = x[1 - 1] * v[2 - 1] +
+    x[3 - 1] * v[4 - 1] +
+    x[5 - 1] * v[6 - 1] +
+    x[7 - 1] * v[8 - 1] +
+    x[9 - 1] * v[10 - 1] +
+    x[11 - 1] * v[12 - 1]
   cheb24[2 - 1] = cheb12[2 - 1] + alam
   cheb24[24 - 1] = cheb12[2 - 1] - alam
-  alam = (((((x[11 - 1] * v[2 - 1]) - (x[9 - 1] * v[4 - 1])) + (x[7 - 1] * v[6 - 1])) - (x[5 - 1] * v[8 - 1])) + (x[3 - 1] * v[10 - 1])) - (x[1 - 1] * v[12 - 1])
+  alam = x[11 - 1] * v[2 - 1] -
+    x[9 - 1] * v[4 - 1] +
+    x[7 - 1] * v[6 - 1] -
+    x[5 - 1] * v[8 - 1] +
+    x[3 - 1] * v[10 - 1] -
+    x[1 - 1] * v[12 - 1]
   cheb24[12 - 1] = cheb12[12 - 1] + alam
   cheb24[14 - 1] = cheb12[12 - 1] - alam
-  alam1 = (v[1 - 1] - part1) + part2
-  alam2 = ((x[10 - 1] * v[3 - 1]) - part3) + (x[2 - 1] * v[11 - 1])
+  alam1 = v[1 - 1] - part1 + part2
+  alam2 = x[10 - 1] * v[3 - 1] - part3 + x[2 - 1] * v[11 - 1]
   cheb12[6 - 1] = alam1 + alam2
   cheb12[8 - 1] = alam1 - alam2
-  alam = (((((x[5 - 1] * v[2 - 1]) - (x[9 - 1] * v[4 - 1])) - (x[1 - 1] * v[6 - 1])) - (x[11 - 1] * v[8 - 1])) + (x[3 - 1] * v[10 - 1])) + (x[7 - 1] * v[12 - 1])
+  alam = x[5 - 1] * v[2 - 1] -
+    x[9 - 1] * v[4 - 1] -
+    x[1 - 1] * v[6 - 1] -
+    x[11 - 1] * v[8 - 1] +
+    x[3 - 1] * v[10 - 1] +
+    x[7 - 1] * v[12 - 1]
   cheb24[6 - 1] = cheb12[6 - 1] + alam
   cheb24[20 - 1] = cheb12[6 - 1] - alam
-  alam = (((((x[7 - 1] * v[2 - 1]) - (x[3 - 1] * v[4 - 1])) - (x[11 - 1] * v[6 - 1])) + (x[1 - 1] * v[8 - 1])) - (x[9 - 1] * v[10 - 1])) - (x[5 - 1] * v[12 - 1])
+  alam = x[7 - 1] * v[2 - 1] -
+    x[3 - 1] * v[4 - 1] -
+    x[11 - 1] * v[6 - 1] +
+    x[1 - 1] * v[8 - 1] -
+    x[9 - 1] * v[10 - 1] -
+    x[5 - 1] * v[12 - 1]
   cheb24[8 - 1] = cheb12[8 - 1] + alam
   cheb24[18 - 1] = cheb12[8 - 1] - alam
   let mut cnt3 = i_max(0, (6 - 1 + 1) / 1)
@@ -68,18 +92,18 @@ pub fn dqcheb(x : FixedArray[Double], fval : FixedArray[Double], cheb12 : FixedA
     i = i + 1
     cnt3 = cnt3 - 1
   }
-  alam1 = v[1 - 1] + (x[8 - 1] * v[5 - 1])
+  alam1 = v[1 - 1] + x[8 - 1] * v[5 - 1]
   alam2 = x[4 - 1] * v[3 - 1]
   cheb12[3 - 1] = alam1 + alam2
   cheb12[11 - 1] = alam1 - alam2
   cheb12[7 - 1] = v[1 - 1] - v[5 - 1]
-  alam = ((x[2 - 1] * v[2 - 1]) + (x[6 - 1] * v[4 - 1])) + (x[10 - 1] * v[6 - 1])
+  alam = x[2 - 1] * v[2 - 1] + x[6 - 1] * v[4 - 1] + x[10 - 1] * v[6 - 1]
   cheb24[3 - 1] = cheb12[3 - 1] + alam
   cheb24[23 - 1] = cheb12[3 - 1] - alam
-  alam = x[6 - 1] * ((v[2 - 1] - v[4 - 1]) - v[6 - 1])
+  alam = x[6 - 1] * (v[2 - 1] - v[4 - 1] - v[6 - 1])
   cheb24[7 - 1] = cheb12[7 - 1] + alam
   cheb24[19 - 1] = cheb12[7 - 1] - alam
-  alam = ((x[10 - 1] * v[2 - 1]) - (x[6 - 1] * v[4 - 1])) + (x[2 - 1] * v[6 - 1])
+  alam = x[10 - 1] * v[2 - 1] - x[6 - 1] * v[4 - 1] + x[2 - 1] * v[6 - 1]
   cheb24[11 - 1] = cheb12[11 - 1] + alam
   cheb24[15 - 1] = cheb12[11 - 1] - alam
   let mut cnt4 = i_max(0, (3 - 1 + 1) / 1)
@@ -91,12 +115,12 @@ pub fn dqcheb(x : FixedArray[Double], fval : FixedArray[Double], cheb12 : FixedA
     i = i + 1
     cnt4 = cnt4 - 1
   }
-  cheb12[5 - 1] = v[1 - 1] + (x[8 - 1] * v[3 - 1])
-  cheb12[9 - 1] = fval[1 - 1] - (x[8 - 1] * fval[3 - 1])
+  cheb12[5 - 1] = v[1 - 1] + x[8 - 1] * v[3 - 1]
+  cheb12[9 - 1] = fval[1 - 1] - x[8 - 1] * fval[3 - 1]
   alam = x[4 - 1] * v[2 - 1]
   cheb24[5 - 1] = cheb12[5 - 1] + alam
   cheb24[21 - 1] = cheb12[5 - 1] - alam
-  alam = (x[8 - 1] * fval[2 - 1]) - fval[4 - 1]
+  alam = x[8 - 1] * fval[2 - 1] - fval[4 - 1]
   cheb24[9 - 1] = cheb12[9 - 1] + alam
   cheb24[17 - 1] = cheb12[9 - 1] - alam
   cheb12[1 - 1] = fval[1 - 1] + fval[3 - 1]
@@ -123,6 +147,6 @@ pub fn dqcheb(x : FixedArray[Double], fval : FixedArray[Double], cheb12 : FixedA
     i = i + 1
     cnt6 = cnt6 - 1
   }
-  cheb24[1 - 1] = (0.5 * alam) * cheb24[1 - 1]
-  cheb24[25 - 1] = (0.5 * alam) * cheb24[25 - 1]
+  cheb24[1 - 1] = 0.5 * alam * cheb24[1 - 1]
+  cheb24[25 - 1] = 0.5 * alam * cheb24[25 - 1]
 }

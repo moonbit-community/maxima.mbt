@@ -47,9 +47,7 @@ fn multi_pui(
       p__red1(
         car(multi_lpui),
         lgparts(
-          ch2repol(
-            mac2lisp(meval(list3(list1(q_d_cont2part), pc, car(llvar)))),
-          ),
+          ch2repol(mac2lisp(meval(list3(list1(q_d_cont2part), pc, car(llvar))))),
         ),
       )
     }
@@ -76,9 +74,7 @@ fn d_pui_init(valpi : Value, sym_ : Value, d_lvar : Value) -> Value raise {
       p__red1(
         valpi,
         lgparts(
-          ch2repol(
-            mac2lisp(meval(list3(list1(q_d_cont2part), sym_, d_lvar))),
-          ),
+          ch2repol(mac2lisp(meval(list3(list1(q_d_cont2part), sym_, d_lvar)))),
         ),
       )
     }

@@ -38,8 +38,16 @@ fn d_charsets_flatten(e : Value) -> Value raise {
 /// operator. ALIKE1 is used in order to ignore things like SIMP flags.
 fn same_op_p(x : Value, y : Value) -> Value raise {
   alike1(
-    if atom(car(x)) { list1(x) } else { x },
-    if atom(car(y)) { list1(y) } else { y },
+    if atom(car(x)) {
+      list1(x)
+    } else {
+      x
+    },
+    if atom(car(y)) {
+      list1(y)
+    } else {
+      y
+    },
   )
 }
 

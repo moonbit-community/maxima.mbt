@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dbdsdc.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dbdsdc_zero : Double = 0.0
 
@@ -14,7 +13,26 @@ let dbdsdc_two : Double = 2.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DBDSDC (share/lapack/{blas,lapack}/dbdsdc.lisp).
-pub fn dbdsdc(uplo : String, compq : String, n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : Int, u : FixedArray[Double], u_off : Int, ldu : Int, vt : FixedArray[Double], vt_off : Int, ldvt : Int, q : FixedArray[Double], iq : FixedArray[Int], work : FixedArray[Double], work_off : Int, iwork : FixedArray[Int], info : Int) -> Int {
+pub fn dbdsdc(
+  uplo : String,
+  compq : String,
+  n : Int32,
+  d : FixedArray[Double],
+  e : FixedArray[Double],
+  e_off : Int32,
+  u : FixedArray[Double],
+  u_off : Int32,
+  ldu : Int32,
+  vt : FixedArray[Double],
+  vt_off : Int32,
+  ldvt : Int32,
+  q : FixedArray[Double],
+  iq : FixedArray[Int32],
+  work : FixedArray[Double],
+  work_off : Int32,
+  iwork : FixedArray[Int32],
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut cs : Double = 0.0
   let mut eps : Double = 0.0
@@ -22,35 +40,35 @@ pub fn dbdsdc(uplo : String, compq : String, n : Int, d : FixedArray[Double], e 
   let mut p : Double = 0.0
   let mut r : Double = 0.0
   let mut sn : Double = 0.0
-  let mut difl : Int = 0
-  let mut difr : Int = 0
-  let mut givcol : Int = 0
-  let mut givnum : Int = 0
-  let mut givptr : Int = 0
-  let mut i : Int = 0
-  let mut ic : Int = 0
-  let mut icompq : Int = 0
-  let mut ierr : Int = 0
-  let mut ii : Int = 0
-  let mut is_ : Int = 0
-  let mut iu : Int = 0
-  let mut iuplo : Int = 0
-  let mut ivt : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut kk : Int = 0
-  let mut mlvl : Int = 0
-  let mut nm1 : Int = 0
-  let mut nsize : Int = 0
-  let mut perm : Int = 0
-  let mut poles : Int = 0
-  let mut qstart : Int = 0
-  let mut smlsiz : Int = 0
-  let mut smlszp : Int = 0
-  let mut sqre : Int = 0
-  let mut start : Int = 0
-  let mut wstart : Int = 0
-  let mut z : Int = 0
+  let mut difl : Int32 = 0
+  let mut difr : Int32 = 0
+  let mut givcol : Int32 = 0
+  let mut givnum : Int32 = 0
+  let mut givptr : Int32 = 0
+  let mut i : Int32 = 0
+  let mut ic : Int32 = 0
+  let mut icompq : Int32 = 0
+  let mut ierr : Int32 = 0
+  let mut ii : Int32 = 0
+  let mut is_ : Int32 = 0
+  let mut iu : Int32 = 0
+  let mut iuplo : Int32 = 0
+  let mut ivt : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut mlvl : Int32 = 0
+  let mut nm1 : Int32 = 0
+  let mut nsize : Int32 = 0
+  let mut perm : Int32 = 0
+  let mut poles : Int32 = 0
+  let mut qstart : Int32 = 0
+  let mut smlsiz : Int32 = 0
+  let mut smlszp : Int32 = 0
+  let mut sqre : Int32 = 0
+  let mut start : Int32 = 0
+  let mut wstart : Int32 = 0
+  let mut z : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -78,9 +96,9 @@ pub fn dbdsdc(uplo : String, compq : String, n : Int, d : FixedArray[Double], e 
           info = -2
         } else if n < 0 {
           info = -3
-        } else if (ldu < 1) || ((icompq == 2) && (ldu < n)) {
+        } else if ldu < 1 || (icompq == 2 && ldu < n) {
           info = -7
-        } else if (ldvt < 1) || ((icompq == 2) && (ldvt < n)) {
+        } else if ldvt < 1 || (icompq == 2 && ldvt < n) {
           info = -9
         }
         if info != 0 {
@@ -94,10 +112,10 @@ pub fn dbdsdc(uplo : String, compq : String, n : Int, d : FixedArray[Double], e 
         if n == 1 {
           if icompq == 1 {
             q[1 - 1] = d_sign(dbdsdc_one, d[1 - 1])
-            q[(1 + (smlsiz * n)) - 1] = dbdsdc_one
+            q[1 + smlsiz * n - 1] = dbdsdc_one
           } else if icompq == 2 {
-            u[u_off + ((1 - 1) + ldu * (1 - 1))] = d_sign(dbdsdc_one, d[1 - 1])
-            vt[vt_off + ((1 - 1) + ldvt * (1 - 1))] = dbdsdc_one
+            u[u_off + (1 - 1 + ldu * (1 - 1))] = d_sign(dbdsdc_one, d[1 - 1])
+            vt[vt_off + (1 - 1 + ldvt * (1 - 1))] = dbdsdc_one
           }
           d[1 - 1] = d_abs(d[1 - 1])
           return info
@@ -107,34 +125,63 @@ pub fn dbdsdc(uplo : String, compq : String, n : Int, d : FixedArray[Double], e 
         qstart = 3
         if icompq == 1 {
           dcopy(n, d, 0, 1, q, 1 - 1, 1)
-          dcopy((n - 1), e, e_off, 1, q, (n + 1) - 1, 1)
+          dcopy(n - 1, e, e_off, 1, q, n + 1 - 1, 1)
         }
         if iuplo == 2 {
           qstart = 5
-          wstart = (2 * n) - 1
-          let mut cnt3 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+          wstart = 2 * n - 1
+          let mut cnt3 = i_max(0, (n + -1 - 1 + 1) / 1)
           i = 1
           while cnt3 > 0 {
-            let (mv4, mv5, mv6) = dlartg(d[i - 1], e[e_off + (i - 1)], cs, sn, r)
+            let (mv4, mv5, mv6) = dlartg(
+              d[i - 1],
+              e[e_off + (i - 1)],
+              cs,
+              sn,
+              r,
+            )
             cs = mv4
             sn = mv5
             r = mv6
             d[i - 1] = r
-            e[e_off + (i - 1)] = sn * d[(i + 1) - 1]
-            d[(i + 1) - 1] = cs * d[(i + 1) - 1]
+            e[e_off + (i - 1)] = sn * d[i + 1 - 1]
+            d[i + 1 - 1] = cs * d[i + 1 - 1]
             if icompq == 1 {
-              q[(i + (2 * n)) - 1] = cs
-              q[(i + (3 * n)) - 1] = sn
+              q[i + 2 * n - 1] = cs
+              q[i + 3 * n - 1] = sn
             } else if icompq == 2 {
               work[work_off + (i - 1)] = cs
-              work[work_off + ((nm1 + i) - 1)] = -sn
+              work[work_off + (nm1 + i - 1)] = -sn
             }
             i = i + 1
             cnt3 = cnt3 - 1
           }
         }
         if icompq == 0 {
-          let mv7 = dlasdq("U", 0, n, 0, 0, 0, d, 0, e, e_off, vt, vt_off, ldvt, u, u_off, ldu, u, u_off, ldu, work, work_off + (wstart - 1), info)
+          let mv7 = dlasdq(
+            "U",
+            0,
+            n,
+            0,
+            0,
+            0,
+            d,
+            0,
+            e,
+            e_off,
+            vt,
+            vt_off,
+            ldvt,
+            u,
+            u_off,
+            ldu,
+            u,
+            u_off,
+            ldu,
+            work,
+            work_off + (wstart - 1),
+            info,
+          )
           info = mv7
           pc2 = 1
           continue tb1~
@@ -143,14 +190,78 @@ pub fn dbdsdc(uplo : String, compq : String, n : Int, d : FixedArray[Double], e 
           if icompq == 2 {
             dlaset("A", n, n, dbdsdc_zero, dbdsdc_one, u, u_off, ldu)
             dlaset("A", n, n, dbdsdc_zero, dbdsdc_one, vt, vt_off, ldvt)
-            let mv8 = dlasdq("U", 0, n, n, n, 0, d, 0, e, e_off, vt, vt_off, ldvt, u, u_off, ldu, u, u_off, ldu, work, work_off + (wstart - 1), info)
+            let mv8 = dlasdq(
+              "U",
+              0,
+              n,
+              n,
+              n,
+              0,
+              d,
+              0,
+              e,
+              e_off,
+              vt,
+              vt_off,
+              ldvt,
+              u,
+              u_off,
+              ldu,
+              u,
+              u_off,
+              ldu,
+              work,
+              work_off + (wstart - 1),
+              info,
+            )
             info = mv8
           } else if icompq == 1 {
             iu = 1
             ivt = iu + n
-            dlaset("A", n, n, dbdsdc_zero, dbdsdc_one, q, (iu + ((qstart + (-1)) * n)) - 1, n)
-            dlaset("A", n, n, dbdsdc_zero, dbdsdc_one, q, (ivt + ((qstart + (-1)) * n)) - 1, n)
-            let mv9 = dlasdq("U", 0, n, n, n, 0, d, 0, e, e_off, q, (ivt + ((qstart + (-1)) * n)) - 1, n, q, (iu + ((qstart + (-1)) * n)) - 1, n, q, (iu + ((qstart + (-1)) * n)) - 1, n, work, work_off + (wstart - 1), info)
+            dlaset(
+              "A",
+              n,
+              n,
+              dbdsdc_zero,
+              dbdsdc_one,
+              q,
+              iu + (qstart + -1) * n - 1,
+              n,
+            )
+            dlaset(
+              "A",
+              n,
+              n,
+              dbdsdc_zero,
+              dbdsdc_one,
+              q,
+              ivt + (qstart + -1) * n - 1,
+              n,
+            )
+            let mv9 = dlasdq(
+              "U",
+              0,
+              n,
+              n,
+              n,
+              0,
+              d,
+              0,
+              e,
+              e_off,
+              q,
+              ivt + (qstart + -1) * n - 1,
+              n,
+              q,
+              iu + (qstart + -1) * n - 1,
+              n,
+              q,
+              iu + (qstart + -1) * n - 1,
+              n,
+              work,
+              work_off + (wstart - 1),
+              info,
+            )
             info = mv9
           }
           pc2 = 1
@@ -166,21 +277,26 @@ pub fn dbdsdc(uplo : String, compq : String, n : Int, d : FixedArray[Double], e 
         }
         let mv10 = dlascl("G", 0, 0, orgnrm, dbdsdc_one, n, 1, d, 0, n, ierr)
         ierr = mv10
-        let mv11 = dlascl("G", 0, 0, orgnrm, dbdsdc_one, nm1, 1, e, e_off, nm1, ierr)
+        let mv11 = dlascl(
+          "G", 0, 0, orgnrm, dbdsdc_one, nm1, 1, e, e_off, nm1, ierr,
+        )
         ierr = mv11
         eps = dlamch("Epsilon")
-        mlvl = (f_int(((f_log(((n.to_double()) / ((smlsiz + 1).to_double())))) / (f_log(dbdsdc_two))))) + 1
+        mlvl = f_int(
+            f_log(n.to_double() / (smlsiz + 1).to_double()) / f_log(dbdsdc_two),
+          ) +
+          1
         smlszp = smlsiz + 1
         if icompq == 1 {
           iu = 1
           ivt = 1 + smlsiz
           difl = ivt + smlszp
           difr = difl + mlvl
-          z = difr + (mlvl * 2)
+          z = difr + mlvl * 2
           ic = z + mlvl
           is_ = ic + 1
           poles = is_ + 1
-          givnum = poles + (2 * mlvl)
+          givnum = poles + 2 * mlvl
           k = 1
           givptr = 2
           perm = 3
@@ -189,7 +305,7 @@ pub fn dbdsdc(uplo : String, compq : String, n : Int, d : FixedArray[Double], e 
         let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt12 > 0 {
-          if (d_abs(d[i - 1])) < eps {
+          if d_abs(d[i - 1]) < eps {
             d[i - 1] = d_sign(eps, d[i - 1])
           }
           i = i + 1
@@ -200,27 +316,89 @@ pub fn dbdsdc(uplo : String, compq : String, n : Int, d : FixedArray[Double], e 
         let mut cnt13 = i_max(0, (nm1 - 1 + 1) / 1)
         i = 1
         while cnt13 > 0 {
-          if ((d_abs(e[e_off + (i - 1)])) < eps) || (i == nm1) {
+          if d_abs(e[e_off + (i - 1)]) < eps || i == nm1 {
             if i < nm1 {
-              nsize = (i - start) + 1
-            } else if (d_abs(e[e_off + (i - 1)])) >= eps {
-              nsize = (n - start) + 1
+              nsize = i - start + 1
+            } else if d_abs(e[e_off + (i - 1)]) >= eps {
+              nsize = n - start + 1
             } else {
-              nsize = (i - start) + 1
+              nsize = i - start + 1
               if icompq == 2 {
-                u[u_off + ((n - 1) + ldu * (n - 1))] = d_sign(dbdsdc_one, d[n - 1])
-                vt[vt_off + ((n - 1) + ldvt * (n - 1))] = dbdsdc_one
+                u[u_off + (n - 1 + ldu * (n - 1))] = d_sign(
+                  dbdsdc_one,
+                  d[n - 1],
+                )
+                vt[vt_off + (n - 1 + ldvt * (n - 1))] = dbdsdc_one
               } else if icompq == 1 {
-                q[(n + ((qstart - 1) * n)) - 1] = d_sign(dbdsdc_one, d[n - 1])
-                q[(n + (((smlsiz + qstart) - 1) * n)) - 1] = dbdsdc_one
+                q[n + (qstart - 1) * n - 1] = d_sign(dbdsdc_one, d[n - 1])
+                q[n + (smlsiz + qstart - 1) * n - 1] = dbdsdc_one
               }
               d[n - 1] = d_abs(d[n - 1])
             }
             if icompq == 2 {
-              let mv14 = dlasd0(nsize, sqre, d, start - 1, e, e_off + (start - 1), u, u_off + ((start - 1) + ldu * (start - 1)), ldu, vt, vt_off + ((start - 1) + ldvt * (start - 1)), ldvt, smlsiz, iwork, work, work_off + (wstart - 1), info)
+              let mv14 = dlasd0(
+                nsize,
+                sqre,
+                d,
+                start - 1,
+                e,
+                e_off + (start - 1),
+                u,
+                u_off + (start - 1 + ldu * (start - 1)),
+                ldu,
+                vt,
+                vt_off + (start - 1 + ldvt * (start - 1)),
+                ldvt,
+                smlsiz,
+                iwork,
+                work,
+                work_off + (wstart - 1),
+                info,
+              )
               info = mv14
             } else {
-              let mv15 = dlasda(icompq, smlsiz, nsize, sqre, d, start - 1, e, e_off + (start - 1), q, (start + (((iu + qstart) + (-2)) * n)) - 1, n, q, (start + (((ivt + qstart) + (-2)) * n)) - 1, iq, (start + (k * n)) - 1, q, (start + (((difl + qstart) + (-2)) * n)) - 1, q, (start + (((difr + qstart) + (-2)) * n)) - 1, q, (start + (((z + qstart) + (-2)) * n)) - 1, q, (start + (((poles + qstart) + (-2)) * n)) - 1, iq, (start + (givptr * n)) - 1, iq, (start + (givcol * n)) - 1, n, iq, (start + (perm * n)) - 1, q, (start + (((givnum + qstart) + (-2)) * n)) - 1, q, (start + (((ic + qstart) + (-2)) * n)) - 1, q, (start + (((is_ + qstart) + (-2)) * n)) - 1, work, work_off + (wstart - 1), iwork, info)
+              let mv15 = dlasda(
+                icompq,
+                smlsiz,
+                nsize,
+                sqre,
+                d,
+                start - 1,
+                e,
+                e_off + (start - 1),
+                q,
+                start + (iu + qstart + -2) * n - 1,
+                n,
+                q,
+                start + (ivt + qstart + -2) * n - 1,
+                iq,
+                start + k * n - 1,
+                q,
+                start + (difl + qstart + -2) * n - 1,
+                q,
+                start + (difr + qstart + -2) * n - 1,
+                q,
+                start + (z + qstart + -2) * n - 1,
+                q,
+                start + (poles + qstart + -2) * n - 1,
+                iq,
+                start + givptr * n - 1,
+                iq,
+                start + givcol * n - 1,
+                n,
+                iq,
+                start + perm * n - 1,
+                q,
+                start + (givnum + qstart + -2) * n - 1,
+                q,
+                start + (ic + qstart + -2) * n - 1,
+                q,
+                start + (is_ + qstart + -2) * n - 1,
+                work,
+                work_off + (wstart - 1),
+                iwork,
+                info,
+              )
               info = mv15
               if info != 0 {
                 return info
@@ -259,8 +437,24 @@ pub fn dbdsdc(uplo : String, compq : String, n : Int, d : FixedArray[Double], e 
             if icompq == 1 {
               iq[i - 1] = kk
             } else if icompq == 2 {
-              dswap(n, u, u_off + ((1 - 1) + ldu * (i - 1)), 1, u, u_off + ((1 - 1) + ldu * (kk - 1)), 1)
-              dswap(n, vt, vt_off + ((i - 1) + ldvt * (1 - 1)), ldvt, vt, vt_off + ((kk - 1) + ldvt * (1 - 1)), ldvt)
+              dswap(
+                n,
+                u,
+                u_off + (1 - 1 + ldu * (i - 1)),
+                1,
+                u,
+                u_off + (1 - 1 + ldu * (kk - 1)),
+                1,
+              )
+              dswap(
+                n,
+                vt,
+                vt_off + (i - 1 + ldvt * (1 - 1)),
+                ldvt,
+                vt,
+                vt_off + (kk - 1 + ldvt * (1 - 1)),
+                ldvt,
+              )
             }
           } else if icompq == 1 {
             iq[i - 1] = i
@@ -275,14 +469,25 @@ pub fn dbdsdc(uplo : String, compq : String, n : Int, d : FixedArray[Double], e 
             iq[n - 1] = 0
           }
         }
-        if (iuplo == 2) && (icompq == 2) {
-          dlasr("L", "V", "B", n, n, work, work_off + (1 - 1), work, work_off + (n - 1), u, u_off, ldu)
+        if iuplo == 2 && icompq == 2 {
+          dlasr(
+            "L",
+            "V",
+            "B",
+            n,
+            n,
+            work,
+            work_off + (1 - 1),
+            work,
+            work_off + (n - 1),
+            u,
+            u_off,
+            ldu,
+          )
         }
         return info
       }
-      2 => {
-        return info
-      }
+      2 => return info
       _ => panic()
     }
   }

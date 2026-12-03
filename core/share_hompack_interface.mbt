@@ -50,9 +50,9 @@ fn share_hompack__to_doubles(v : Value) -> FixedArray[Double] raise {
 }
 
 ///|
-fn share_hompack__to_ints(v : Value) -> FixedArray[Int] raise {
+fn share_hompack__to_ints(v : Value) -> FixedArray[Int32] raise {
   let n = length(v)
-  let a : FixedArray[Int] = FixedArray::make(n, 0)
+  let a : FixedArray[Int32] = FixedArray::make(n, 0)
   for i in 0..<n {
     a[i] = to_int(aref1(v, i))
   }
@@ -62,12 +62,14 @@ fn share_hompack__to_ints(v : Value) -> FixedArray[Int] raise {
 ///|
 /// (make-array n :element-type ... :initial-contents l): the contents must
 /// have exactly n elements.
-fn share_hompack__check_contents(n : Int, l : Value) -> Unit raise {
+fn share_hompack__check_contents(n : Int32, l : Value) -> Unit raise {
   if length(l) != n {
     raise LispError::SimpleError(
-      "There are " + length(l).to_string() +
+      "There are " +
+      length(l).to_string() +
       " elements in the :INITIAL-CONTENTS, but the vector length is " +
-      n.to_string() + ".",
+      n.to_string() +
+      ".",
     )
   }
 }
@@ -243,12 +245,12 @@ fn convert_kdeg(kdeg : Value, numt : Value) -> Value raise {
 fn d_hompack_polsys(
   eqnlist : Value,
   varlist : Value,
-  iflg1? : Value = Fix(0L),
-  epsbig? : Value = Flo(0.0001),
-  epssml? : Value = Flo(1.0e-14),
-  numrr? : Value = Fix(10L),
-  iflg2? : Value = Nil,
-  sspar? : Value = Nil,
+  iflg1~ : Value = Fix(0L),
+  epsbig~ : Value = Flo(0.0001),
+  epssml~ : Value = Flo(1.0e-14),
+  numrr~ : Value = Fix(10L),
+  iflg2~ : Value = Nil,
+  sspar~ : Value = Nil,
 ) -> Value raise {
   let pretty_fname = mk(q_d_hompack_polsys, [
     share_hompack__q_eqnlist,
@@ -263,10 +265,11 @@ fn d_hompack_polsys(
   let b = bind(q_varlist, varlist)
   defer unbind(b)
   if !num_eq(d_length(eqnlist), d_length(symval(q_varlist))) {
-    merr(
-      "~M: Number of equations (~M) is not the number of variables (~M)",
-      [pretty_fname, int(length(eqnlist)), int(length(symval(q_varlist)))],
-    )
+    merr("~M: Number of equations (~M) is not the number of variables (~M)", [
+      pretty_fname,
+      int(length(eqnlist)),
+      int(length(symval(q_varlist))),
+    ])
     |> ignore
   }
   if !(listp(symval(q_varlist)) && eq(caar(symval(q_varlist)), q_mlist)) {
@@ -285,7 +288,10 @@ fn d_hompack_polsys(
       merr("~M: sspar must be a list not ~M", [pretty_fname, sspar]) |> ignore
     }
     if !num_eq(d_length(sspar), Fix(8L)) {
-      merr("~M: sspar must have length 8 not ~M", [pretty_fname, d_length(sspar)])
+      merr("~M: sspar must have length 8 not ~M", [
+        pretty_fname,
+        d_length(sspar),
+      ])
       |> ignore
     }
     // (every (lambda (x) (typep ($float x) 'double-float)) (cdr sspar)),
@@ -320,14 +326,14 @@ fn d_hompack_polsys(
   let lenwk = 21 + 61 * n + 10 * n * n + 7 * n * mmaxt + 4 * n * n * mmaxt
   let wk : FixedArray[Double] = FixedArray::make(lenwk, 0.0)
   let leniwk = 43 + 7 * n + n * (1 + n) * mmaxt
-  let iwk : FixedArray[Int] = FixedArray::make(lenwk, 0)
+  let iwk : FixedArray[Int32] = FixedArray::make(lenwk, 0)
   let lamda : FixedArray[Double] = FixedArray::make(tdeg, 0.0)
   let arclen : FixedArray[Double] = FixedArray::make(tdeg, 0.0)
-  let nfe : FixedArray[Int] = FixedArray::make(tdeg, 0)
+  let nfe : FixedArray[Int32] = FixedArray::make(tdeg, 0)
   let roots : FixedArray[Double] = FixedArray::make(2 * (1 + n) * tdeg, 0.0)
-  let iflg2_array : FixedArray[Int] = if iflg2.truthy() {
+  let iflg2_array : FixedArray[Int32] = if iflg2.truthy() {
     share_hompack__check_contents(tdeg, cdr(iflg2))
-    let a : FixedArray[Int] = FixedArray::make(tdeg, 0)
+    let a : FixedArray[Int32] = FixedArray::make(tdeg, 0)
     let mut i = 0
     for x in cdr(iflg2).iter() {
       a[i] = to_int(x)
@@ -352,7 +358,7 @@ fn d_hompack_polsys(
   }
   let coef_array = convert_coef(coef)
   let kdeg_array = convert_kdeg(kdeg, numt)
-  let numt_array : FixedArray[Int] = FixedArray::make(length(numt), 0)
+  let numt_array : FixedArray[Int32] = FixedArray::make(length(numt), 0)
   let mut i = 0
   for x in numt.iter() {
     numt_array[i] = to_int(x)
@@ -389,10 +395,10 @@ fn d_hompack_polsys(
   // Convert the roots into a list where each element of the list is a list
   // of the form [x1=r1, x2=r2, ..., xn=rn].
   let r = Collector::new()
-  for m in 1..=tdeg {
+  for m in 1..<=tdeg {
     let eqs = Collector::new()
     let mut vs = cdr(symval(q_varlist))
-    for j in 1..=n {
+    for j in 1..<=n {
       if !(vs is Cons(_)) {
         break
       }
@@ -419,7 +425,7 @@ fn d_hompack_polsys(
   } else {
     1
   }
-  let ints = (a : FixedArray[Int]) => {
+  let ints = (a : FixedArray[Int32]) => {
     let c = Collector::new()
     for x in a {
       c.add(int(x))
@@ -462,7 +468,7 @@ fn hompack_fjac(x : Value, v : Value, k : Value) -> (Value, Value, Value) raise 
 
 ///|
 /// The Lisp array a displaced array slice of A at offset OFF is.
-fn share_hompack__slice(a : FixedArray[Double], off : Int) -> Value raise {
+fn share_hompack__slice(a : FixedArray[Double], off : Int32) -> Value raise {
   let n = if a.length() > off { a.length() - off } else { 0 }
   let v = make_array([n], elt="double-float")
   for i in 0..<n {
@@ -476,7 +482,7 @@ fn share_hompack__slice(a : FixedArray[Double], off : Int) -> Value raise {
 fn share_hompack__unslice(
   v : Value,
   a : FixedArray[Double],
-  off : Int,
+  off : Int32,
 ) -> Unit raise {
   for i in 0..<length(v) {
     a[off + i] = share_f2cl__double(aref1(v, i))
@@ -520,11 +526,11 @@ fn share_hompack__map_into(v : Value, l : Value) -> Unit raise {
 fn d_hompack_fixpdf(
   fcns : Value,
   varlist : Value,
-  iflag? : Value = Fix(-1L),
-  arctol? : Value = Flo(-1.0),
-  eps? : Value = Flo(1.0e-05),
-  trace? : Value = Fix(0L),
-  inita? : Value = Nil,
+  iflag~ : Value = Fix(-1L),
+  arctol~ : Value = Flo(-1.0),
+  eps~ : Value = Flo(1.0e-05),
+  trace~ : Value = Fix(0L),
+  inita~ : Value = Nil,
 ) -> Value raise {
   let b = bind(q_varlist, varlist)
   defer unbind(b)
@@ -537,12 +543,12 @@ fn d_hompack_fixpdf(
   let qr : FixedArray[Double] = FixedArray::make(n * (n + 1), 0.0)
   let alpha : FixedArray[Double] = FixedArray::make(n, 0.0)
   let tz : FixedArray[Double] = FixedArray::make(n + 1, 0.0)
-  let pivot : FixedArray[Int] = FixedArray::make(n + 1, 0)
+  let pivot : FixedArray[Int32] = FixedArray::make(n + 1, 0)
   let wt : FixedArray[Double] = FixedArray::make(n + 1, 0.0)
   let phi : FixedArray[Double] = FixedArray::make(16 * (n + 1), 0.0)
   let p : FixedArray[Double] = FixedArray::make(n + 1, 0.0)
   let par : FixedArray[Double] = FixedArray::make(1, 0.0)
-  let ipar : FixedArray[Int] = FixedArray::make(1, 0)
+  let ipar : FixedArray[Int32] = FixedArray::make(1, 0)
   let arclen = 0.0
   let nfe = 0
   let fvs = coerce_float_fun(fcns, list([symval(q_varlist)]))

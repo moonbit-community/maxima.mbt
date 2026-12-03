@@ -2,17 +2,25 @@
 // share/{hompack/lisp,lapack/blas}/multds.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine MULTDS (share/{hompack/lisp,lapack/blas}/multds.lisp).
-pub fn multds(y : FixedArray[Double], y_off : Int, aa : FixedArray[Double], x : FixedArray[Double], x_off : Int, maxa : FixedArray[Int], nn : Int, lenaa : Int) -> Unit {
+pub fn multds(
+  y : FixedArray[Double],
+  y_off : Int32,
+  aa : FixedArray[Double],
+  x : FixedArray[Double],
+  x_off : Int32,
+  maxa : FixedArray[Int32],
+  nn : Int32,
+  lenaa : Int32,
+) -> Unit {
   let mut b : Double = 0.0
   let mut cc : Double = 0.0
-  let mut i : Int = 0
-  let mut ii : Int = 0
-  let mut kk : Int = 0
-  let mut kl : Int = 0
-  let mut ku : Int = 0
+  let mut i : Int32 = 0
+  let mut ii : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut kl : Int32 = 0
+  let mut ku : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -34,7 +42,7 @@ pub fn multds(y : FixedArray[Double], y_off : Int, aa : FixedArray[Double], x : 
         let mut cnt4 = i_max(0, (nn - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          y[y_off + (i - 1)] = (Float::from_double(0.0)).to_double()
+          y[y_off + (i - 1)] = Float::from_double(0.0).to_double()
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -42,14 +50,14 @@ pub fn multds(y : FixedArray[Double], y_off : Int, aa : FixedArray[Double], x : 
         i = 1
         while cnt5 > 0 {
           kl = maxa[i - 1]
-          ku = maxa[(i + 1) - 1] - 1
+          ku = maxa[i + 1 - 1] - 1
           ii = i + 1
           cc = x[x_off + (i - 1)]
           let mut cnt6 = i_max(0, (ku - kl + 1) / 1)
           kk = kl
           while cnt6 > 0 {
             ii = ii - 1
-            y[y_off + (ii - 1)] = y[y_off + (ii - 1)] + (aa[kk - 1] * cc)
+            y[y_off + (ii - 1)] = y[y_off + (ii - 1)] + aa[kk - 1] * cc
             kk = kk + 1
             cnt6 = cnt6 - 1
           }
@@ -67,7 +75,7 @@ pub fn multds(y : FixedArray[Double], y_off : Int, aa : FixedArray[Double], x : 
             match pc9 {
               0 => {
                 kl = maxa[i - 1] + 1
-                ku = maxa[(i + 1) - 1] - 1
+                ku = maxa[i + 1 - 1] - 1
                 let aif10 = ku - kl
                 if aif10 < 0 {
                   break tb8~
@@ -83,12 +91,12 @@ pub fn multds(y : FixedArray[Double], y_off : Int, aa : FixedArray[Double], x : 
               }
               1 => {
                 ii = i
-                b = (Float::from_double(0.0)).to_double()
+                b = Float::from_double(0.0).to_double()
                 let mut cnt11 = i_max(0, (ku - kl + 1) / 1)
                 kk = kl
                 while cnt11 > 0 {
                   ii = ii - 1
-                  b = b + (aa[kk - 1] * x[x_off + (ii - 1)])
+                  b = b + aa[kk - 1] * x[x_off + (ii - 1)]
                   kk = kk + 1
                   cnt11 = cnt11 - 1
                 }
@@ -103,9 +111,7 @@ pub fn multds(y : FixedArray[Double], y_off : Int, aa : FixedArray[Double], x : 
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

@@ -2,12 +2,16 @@
 // share/lapack/{blas,lapack}/dzasum.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DZASUM (share/lapack/{blas,lapack}/dzasum.lisp).
-pub fn dzasum(n : Int, zx : FixedArray[Complex], zx_off : Int, incx : Int) -> Double {
-  let mut i : Int = 0
-  let mut ix : Int = 0
+pub fn dzasum(
+  n : Int32,
+  zx : FixedArray[Complex],
+  zx_off : Int32,
+  incx : Int32,
+) -> Double {
+  let mut i : Int32 = 0
+  let mut ix : Int32 = 0
   let mut stemp : Double = 0.0
   let mut dzasum_v : Double = 0.0
   let mut pc2 = 0
@@ -16,7 +20,7 @@ pub fn dzasum(n : Int, zx : FixedArray[Complex], zx_off : Int, incx : Int) -> Do
       0 => {
         dzasum_v = 0.0
         stemp = 0.0
-        if (n <= 0) || (incx <= 0) {
+        if n <= 0 || incx <= 0 {
           return dzasum_v
         }
         if incx == 1 {
@@ -27,7 +31,7 @@ pub fn dzasum(n : Int, zx : FixedArray[Complex], zx_off : Int, incx : Int) -> Do
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          stemp = stemp + (dcabs1(zx[zx_off + (ix - 1)]))
+          stemp = stemp + dcabs1(zx[zx_off + (ix - 1)])
           ix = ix + incx
           i = i + 1
           cnt3 = cnt3 - 1
@@ -39,16 +43,14 @@ pub fn dzasum(n : Int, zx : FixedArray[Complex], zx_off : Int, incx : Int) -> Do
         let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          stemp = stemp + (dcabs1(zx[zx_off + (i - 1)]))
+          stemp = stemp + dcabs1(zx[zx_off + (i - 1)])
           i = i + 1
           cnt4 = cnt4 - 1
         }
         dzasum_v = stemp
         return dzasum_v
       }
-      2 => {
-        return dzasum_v
-      }
+      2 => return dzasum_v
       _ => panic()
     }
   }

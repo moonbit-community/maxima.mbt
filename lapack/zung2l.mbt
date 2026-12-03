@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zung2l.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zung2l_one : Complex = cplx(1.0, 0.0)
 
@@ -11,21 +10,33 @@ let zung2l_zero : Complex = cplx(0.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZUNG2L (share/lapack/{blas,lapack}/zung2l.lisp).
-pub fn zung2l(m : Int, n : Int, k : Int, a : FixedArray[Complex], a_off : Int, lda : Int, tau : FixedArray[Complex], tau_off : Int, work : FixedArray[Complex], work_off : Int, info : Int) -> (Int, Int) {
+pub fn zung2l(
+  m : Int32,
+  n : Int32,
+  k : Int32,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  tau : FixedArray[Complex],
+  tau_off : Int32,
+  work : FixedArray[Complex],
+  work_off : Int32,
+  info : Int32,
+) -> (Int32, Int32) {
   let mut lda = lda
   let mut info = info
-  let mut i : Int = 0
-  let mut ii : Int = 0
-  let mut j : Int = 0
-  let mut l : Int = 0
+  let mut i : Int32 = 0
+  let mut ii : Int32 = 0
+  let mut j : Int32 = 0
+  let mut l : Int32 = 0
   info = 0
   if m < 0 {
     info = -1
-  } else if (n < 0) || (n > m) {
+  } else if n < 0 || n > m {
     info = -2
-  } else if (k < 0) || (k > n) {
+  } else if k < 0 || k > n {
     info = -3
-  } else if lda < (i_max(1, m)) {
+  } else if lda < i_max(1, m) {
     info = -5
   }
   if info != 0 {
@@ -35,33 +46,55 @@ pub fn zung2l(m : Int, n : Int, k : Int, a : FixedArray[Complex], a_off : Int, l
   if n <= 0 {
     return (lda, info)
   }
-  let mut cnt2 = i_max(0, ((n + (-k)) - 1 + 1) / 1)
+  let mut cnt2 = i_max(0, (n + -k - 1 + 1) / 1)
   j = 1
   while cnt2 > 0 {
     let mut cnt3 = i_max(0, (m - 1 + 1) / 1)
     l = 1
     while cnt3 > 0 {
-      a[a_off + ((l - 1) + lda * (j - 1))] = zung2l_zero
+      a[a_off + (l - 1 + lda * (j - 1))] = zung2l_zero
       l = l + 1
       cnt3 = cnt3 - 1
     }
-    a[a_off + ((((m - n) + j) - 1) + lda * (j - 1))] = zung2l_one
+    a[a_off + (m - n + j - 1 + lda * (j - 1))] = zung2l_one
     j = j + 1
     cnt2 = cnt2 - 1
   }
   let mut cnt4 = i_max(0, (k - 1 + 1) / 1)
   i = 1
   while cnt4 > 0 {
-    ii = (n - k) + i
-    a[a_off + ((((m - n) + ii) - 1) + lda * (ii - 1))] = zung2l_one
-    let (_, _, mv5) = zlarf("Left", ((m - n) + ii), (ii - 1), a, a_off + ((1 - 1) + lda * (ii - 1)), 1, tau[tau_off + (i - 1)], a, a_off, lda, work, work_off)
+    ii = n - k + i
+    a[a_off + (m - n + ii - 1 + lda * (ii - 1))] = zung2l_one
+    let (_, _, mv5) = zlarf(
+      "Left",
+      m - n + ii,
+      ii - 1,
+      a,
+      a_off + (1 - 1 + lda * (ii - 1)),
+      1,
+      tau[tau_off + (i - 1)],
+      a,
+      a_off,
+      lda,
+      work,
+      work_off,
+    )
     lda = mv5
-    zscal((((m - n) + ii) - 1), c_neg(tau[tau_off + (i - 1)]), a, a_off + ((1 - 1) + lda * (ii - 1)), 1)
-    a[a_off + ((((m - n) + ii) - 1) + lda * (ii - 1))] = c_sub(zung2l_one, tau[tau_off + (i - 1)])
-    let mut cnt6 = i_max(0, (m - (((m + (-n)) + ii) + 1) + 1) / 1)
-    l = ((m + (-n)) + ii) + 1
+    zscal(
+      m - n + ii - 1,
+      c_neg(tau[tau_off + (i - 1)]),
+      a,
+      a_off + (1 - 1 + lda * (ii - 1)),
+      1,
+    )
+    a[a_off + (m - n + ii - 1 + lda * (ii - 1))] = c_sub(
+      zung2l_one,
+      tau[tau_off + (i - 1)],
+    )
+    let mut cnt6 = i_max(0, (m - (m + -n + ii + 1) + 1) / 1)
+    l = m + -n + ii + 1
     while cnt6 > 0 {
-      a[a_off + ((l - 1) + lda * (ii - 1))] = zung2l_zero
+      a[a_off + (l - 1 + lda * (ii - 1))] = zung2l_zero
       l = l + 1
       cnt6 = cnt6 - 1
     }

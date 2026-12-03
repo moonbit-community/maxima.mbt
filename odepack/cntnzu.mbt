@@ -2,27 +2,33 @@
 // share/odepack/src/cntnzu.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine CNTNZU (share/odepack/src/cntnzu.lisp).
-pub fn cntnzu(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_off : Int, nzsut : Int) -> Int {
+pub fn cntnzu(
+  n : Int32,
+  ia : FixedArray[Int32],
+  ia_off : Int32,
+  ja : FixedArray[Int32],
+  ja_off : Int32,
+  nzsut : Int32,
+) -> Int32 {
   let mut nzsut = nzsut
-  let mut ii : Int = 0
-  let mut jj : Int = 0
-  let mut j : Int = 0
-  let mut jmin : Int = 0
-  let mut jmax : Int = 0
-  let mut k : Int = 0
-  let mut kmin : Int = 0
-  let mut kmax : Int = 0
-  let mut num : Int = 0
+  let mut ii : Int32 = 0
+  let mut jj : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jmin : Int32 = 0
+  let mut jmax : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kmin : Int32 = 0
+  let mut kmax : Int32 = 0
+  let mut num : Int32 = 0
   num = 0
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
   ii = 1
   while cnt2 > 0 {
     tb3~: while true {
       jmin = ia[ia_off + (ii - 1)]
-      jmax = ia[ia_off + ((ii + 1) - 1)] - 1
+      jmax = ia[ia_off + (ii + 1 - 1)] - 1
       if jmin > jmax {
         break tb3~
       }
@@ -49,7 +55,7 @@ pub fn cntnzu(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int],
             1 => {
               jj = ja[ja_off + (j - 1)]
               kmin = ia[ia_off + (jj - 1)]
-              kmax = ia[ia_off + ((jj + 1) - 1)] - 1
+              kmax = ia[ia_off + (jj + 1 - 1)] - 1
               if kmin > kmax {
                 pc6 = 2
                 continue tb5~

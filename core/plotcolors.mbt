@@ -242,10 +242,7 @@ fn plotcolorp(clr : Value) -> Value raise {
 fn plotcolors__parse_hex(s : String) -> Value raise {
   match parse_integer(s, radix=16) {
     Some(v) => v
-    None =>
-      raise LispError::SimpleError(
-        "junk in string \"" + s + "\"",
-      )
+    None => raise LispError::SimpleError("junk in string \"" + s + "\"")
   }
 }
 
@@ -253,10 +250,12 @@ fn plotcolors__parse_hex(s : String) -> Value raise {
 /// Given a color in the #rrggbb notation, returns a list with red, green
 /// and blue values between 0.0 and 1.0
 fn hex_to_numeric_list(str : Value) -> Value raise {
-  let comp = (i : Int) => num_div(
-    plotcolors__parse_hex(lstring(subseq(str, i, end=i + 2))),
-    Flo(255.0),
-  )
+  let comp = (i : Int32) => {
+    num_div(
+      plotcolors__parse_hex(lstring(subseq(str, i, end=i + 2))),
+      Flo(255.0),
+    )
+  }
   let r = comp(1)
   let g = comp(3)
   let b = comp(5)

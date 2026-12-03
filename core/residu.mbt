@@ -35,9 +35,7 @@ fn residu__andmapcar(f : (Value) -> Value raise, l : Value) -> Value raise {
 ///
 /// Finally, the fourth part is NIL, unless *semirat* is T.
 fn polelist(d : Value, region : Value, region1 : Value) -> Value raise {
-  residu__polelist(symval(q_var), d, region, region1, fn(e) {
-    solvecase(e)
-  })
+  residu__polelist(symval(q_var), d, region, region1, fn(e) { solvecase(e) })
 }
 
 ///|
@@ -88,10 +86,7 @@ fn residu__polelist(
       // Push (pole (x - pole)^d) onto the list CF.
       cf = cons(
         pole,
-        cons(
-          power_star(add2_star(var1, mul2_star(Fix(-1L), pole)), d),
-          cf,
-        ),
+        cons(power_star(add2_star(var1, mul2_star(Fix(-1L), pole)), d), cf),
       )
     }
     // Don't change the order of clauses here.  We want to call REGION
@@ -211,10 +206,7 @@ fn res(n : Value, d : Value, region : Value, region1 : Value) -> Value raise {
     // Compute the sum of the residues of n/d for the roots not in
     // REGION nor REGION1.
     addn(
-      mapcar(
-        pole => d_residue(div_star(n, d), symval(q_var), pole),
-        caddr(pl),
-      ),
+      mapcar(pole => d_residue(div_star(n, d), symval(q_var), pole), caddr(pl)),
       Nil,
     )
   } else {
@@ -274,10 +266,7 @@ fn res_var(
     Fix(0L)
   }
   let c = if caddr(pl).truthy() {
-    addn(
-      mapcar(pole => d_residue(div_star(n, d), var1, pole), caddr(pl)),
-      Nil,
-    )
+    addn(mapcar(pole => d_residue(div_star(n, d), var1, pole), caddr(pl)), Nil)
   } else {
     Nil
   }
@@ -319,10 +308,7 @@ fn residue_var(
       pl,
     )
   } else {
-    mapcar(
-      j => resm1_var(var1, div_star(symval(q_zn), factors), car(j)),
-      pl,
-    )
+    mapcar(j => resm1_var(var1, div_star(symval(q_zn), factors), car(j)), pl)
   }
 }
 
@@ -468,8 +454,14 @@ fn resprog_var(var1 : Value, p1b : Value, p2b : Value) -> Value raise {
       ptimes(f2, psimp(car(p1b), cdddr(p1b))),
       ptimes(f1, ptimes(zeropolb, psimp(car(p2b), cdddr(p2b)))),
     )
-    coef1r = pdifference(ptimes(f2, coef1r), ptimes(ptimes(f1, coef2r), zeropolb))
-    coef1s = pdifference(ptimes(f2, coef1s), ptimes(ptimes(f1, coef2s), zeropolb))
+    coef1r = pdifference(
+      ptimes(f2, coef1r),
+      ptimes(ptimes(f1, coef2r), zeropolb),
+    )
+    coef1s = pdifference(
+      ptimes(f2, coef1s),
+      ptimes(ptimes(f1, coef2s), zeropolb),
+    )
   }
   Nil
 }

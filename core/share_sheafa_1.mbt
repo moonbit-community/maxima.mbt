@@ -32,7 +32,7 @@ let sheafa__q_compose_rmap : Value = sym("compose-rmap")
 // Structure helpers (defstructs of amacros.lisp)
 
 ///|
-fn sheafa__slot_set(x : Value, i : Int, v : Value) -> Value raise {
+fn sheafa__slot_set(x : Value, i : Int32, v : Value) -> Value raise {
   let cell = nthcdr(i, x)
   if cell is Nil {
     raise LispError::SimpleError(
@@ -46,11 +46,11 @@ fn sheafa__slot_set(x : Value, i : Int, v : Value) -> Value raise {
 ///|
 /// `(make-ldata :eqns :inequality :usedup :open-inequality :variables)`
 fn sheafa__make_ldata(
-  eqns? : Value = Nil,
-  inequality? : Value = Fix(1L),
-  usedup? : Value = Fix(0L),
-  open_inequality? : Value = Fix(1L),
-  variables? : Value = Nil,
+  eqns~ : Value = Nil,
+  inequality~ : Value = Fix(1L),
+  usedup~ : Value = Fix(0L),
+  open_inequality~ : Value = Fix(1L),
+  variables~ : Value = Nil,
 ) -> Value {
   list([q_ldata, eqns, inequality, usedup, open_inequality, variables])
 }
@@ -107,7 +107,7 @@ fn sheafa__set_ldata_variables(x : Value, v : Value) -> Value raise {
 
 ///|
 /// `(make-pre-ldata-sheaves :s-var :data)`
-fn sheafa__make_pls(s_var? : Value = Nil, data? : Value = Nil) -> Value {
+fn sheafa__make_pls(s_var~ : Value = Nil, data~ : Value = Nil) -> Value {
   list([q_pre_ldata_sheaves, s_var, data])
 }
 
@@ -133,7 +133,7 @@ fn sheafa__set_pls_data(x : Value, v : Value) -> Value raise {
 
 ///|
 /// `(make-s-var :zopens)`
-fn sheafa__make_s_var(zopens? : Value = Nil) -> Value {
+fn sheafa__make_s_var(zopens~ : Value = Nil) -> Value {
   list([q_s_var, zopens])
 }
 
@@ -149,7 +149,7 @@ fn sheafa__set_sv_zopens(x : Value, v : Value) -> Value raise {
 
 ///|
 /// `(make-rmap :fns :denom)`
-fn sheafa__make_rmap(fns? : Value = Nil, denom? : Value = Nil) -> Value {
+fn sheafa__make_rmap(fns~ : Value = Nil, denom~ : Value = Nil) -> Value {
   list([q_rmap, fns, denom])
 }
 
@@ -176,10 +176,10 @@ fn sheafa__set_rmap_denom(x : Value, v : Value) -> Value raise {
 ///|
 /// `(make-zopen :coord :inv :inequality :history)`
 fn sheafa__make_zopen(
-  coord? : Value = Nil,
-  inv? : Value = Nil,
-  inequality? : Value = Nil,
-  history? : Value = Nil,
+  coord~ : Value = Nil,
+  inv~ : Value = Nil,
+  inequality~ : Value = Nil,
+  history~ : Value = Nil,
 ) -> Value {
   list([q_zopen, coord, inv, inequality, history])
 }
@@ -226,7 +226,7 @@ fn sheafa__set_zopen_history(x : Value, v : Value) -> Value raise {
 
 ///|
 /// `(make-matrix :rows)`
-fn sheafa__make_matrix(rows? : Value = Nil) -> Value {
+fn sheafa__make_matrix(rows~ : Value = Nil) -> Value {
   list([q_matrix, rows])
 }
 
@@ -243,9 +243,9 @@ fn sheafa__set_matrix_rows(x : Value, v : Value) -> Value raise {
 ///|
 /// `(make-variable-correspondence :genvar :varlist :add-method)`
 fn sheafa__make_vc(
-  genvar? : Value = Nil,
-  varlist? : Value = Nil,
-  add_method? : Value = Nil,
+  genvar~ : Value = Nil,
+  varlist~ : Value = Nil,
+  add_method~ : Value = Nil,
 ) -> Value {
   make_struct("variable-correspondence", [genvar, varlist, add_method])
 }
@@ -274,10 +274,10 @@ fn sheafa__set_vc_varlist(x : Value, v : Value) -> Value raise {
 /// `(make-ideal :char-set :generators :localization
 /// :variable-correspondence)`
 fn sheafa__make_ideal(
-  char_set? : Value = Nil,
-  generators? : Value = Nil,
-  localization? : Value = Nil,
-  variable_correspondence? : Value = Nil,
+  char_set~ : Value = Nil,
+  generators~ : Value = Nil,
+  localization~ : Value = Nil,
+  variable_correspondence~ : Value = Nil,
 ) -> Value {
   make_struct("ideal", [
     char_set, generators, localization, variable_correspondence,

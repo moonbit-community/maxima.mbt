@@ -565,10 +565,7 @@ fn psquorem1(u : Value, v : Value, quop : Value) -> Value raise {
       u = if zerop(k) { u } else { pctimes1(pexpt(symval(q_lcv), k), u) }
       return list3(lc, nreverse(quo), u)
     } else if ratmac__gt(num_sub(k, Fix(1L)), m) {
-      u = pctimes1(
-        pexpt(symval(q_lcv), num_sub(num_sub(k, Fix(1L)), m)),
-        u,
-      )
+      u = pctimes1(pexpt(symval(q_lcv), num_sub(num_sub(k, Fix(1L)), m)), u)
     }
     k = m
   }
@@ -890,10 +887,7 @@ fn pgcdu1(u : Value, v : Value, pquo_star : Value) -> Value raise {
     }
     set(q_q_star, ptimes(invv, cadr(u))) |> ignore
     if pquo_star.truthy() {
-      set(
-        q_quo,
-        nconc(symval(q_quo), list2(symval(q_k), symval(q_q_star))),
-      )
+      set(q_quo, nconc(symval(q_quo), list2(symval(q_k), symval(q_q_star))))
       |> ignore
     }
     u = ptpt_subtract_powered_product(

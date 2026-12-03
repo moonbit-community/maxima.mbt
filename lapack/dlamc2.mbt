@@ -2,37 +2,45 @@
 // share/lapack/{blas,lapack}/dlamc2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dlamc2_lbeta : Ref[Int32] = { val: 0, }
 
 ///|
-let dlamc2_lbeta : Ref[Int] = { val: 0 }
+let dlamc2_lemax : Ref[Int32] = { val: 0, }
 
 ///|
-let dlamc2_lemax : Ref[Int] = { val: 0 }
+let dlamc2_lemin : Ref[Int32] = { val: 0, }
 
 ///|
-let dlamc2_lemin : Ref[Int] = { val: 0 }
+let dlamc2_leps : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamc2_leps : Ref[Double] = { val: 0.0 }
+let dlamc2_lrmax : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamc2_lrmax : Ref[Double] = { val: 0.0 }
+let dlamc2_lrmin : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlamc2_lrmin : Ref[Double] = { val: 0.0 }
+let dlamc2_lt_ : Ref[Int32] = { val: 0, }
 
 ///|
-let dlamc2_lt_ : Ref[Int] = { val: 0 }
+let dlamc2_first_ : Ref[Bool] = { val: true, }
 
 ///|
-let dlamc2_first_ : Ref[Bool] = { val: true }
-
-///|
-let dlamc2_iwarn : Ref[Bool] = { val: false }
+let dlamc2_iwarn : Ref[Bool] = { val: false, }
 
 ///|
 /// Translated from BLAS/LAPACK routine DLAMC2 (share/lapack/{blas,lapack}/dlamc2.lisp).
-pub fn dlamc2(beta : Int, t_ : Int, rnd : Bool, eps : Double, emin : Int, rmin : Double, emax : Int, rmax : Double) -> (Int, Int, Bool, Double, Int, Double, Int, Double) {
+pub fn dlamc2(
+  beta : Int32,
+  t_ : Int32,
+  rnd : Bool,
+  eps : Double,
+  emin : Int32,
+  rmin : Double,
+  emax : Int32,
+  rmax : Double,
+) -> (Int32, Int32, Bool, Double, Int32, Double, Int32, Double) {
   let mut beta = beta
   let mut t_ = t_
   let mut rnd = rnd
@@ -52,11 +60,11 @@ pub fn dlamc2(beta : Int, t_ : Int, rnd : Bool, eps : Double, emin : Int, rmin :
   let mut third_ : Double = 0.0
   let mut two : Double = 0.0
   let mut zero : Double = 0.0
-  let mut gnmin : Int = 0
-  let mut gpmin : Int = 0
-  let mut i : Int = 0
-  let mut ngnmin : Int = 0
-  let mut ngpmin : Int = 0
+  let mut gnmin : Int32 = 0
+  let mut gpmin : Int32 = 0
+  let mut i : Int32 = 0
+  let mut ngnmin : Int32 = 0
+  let mut ngpmin : Int32 = 0
   let mut ieee : Bool = false
   let mut lieee1 : Bool = false
   let mut lrnd : Bool = false
@@ -69,7 +77,12 @@ pub fn dlamc2(beta : Int, t_ : Int, rnd : Bool, eps : Double, emin : Int, rmin :
           zero = 0.0
           one = 1.0
           two = 2.0
-          let (mv4, mv5, mv6, mv7) = dlamc1(dlamc2_lbeta.val, dlamc2_lt_.val, lrnd, lieee1)
+          let (mv4, mv5, mv6, mv7) = dlamc1(
+            dlamc2_lbeta.val,
+            dlamc2_lt_.val,
+            lrnd,
+            lieee1,
+          )
           dlamc2_lbeta.val = mv4
           dlamc2_lt_.val = mv5
           lrnd = mv6
@@ -92,9 +105,12 @@ pub fn dlamc2(beta : Int, t_ : Int, rnd : Bool, eps : Double, emin : Int, rmin :
           continue tb2~
         }
         1 => {
-          if (dlamc2_leps.val > b) && (b > zero) {
+          if dlamc2_leps.val > b && b > zero {
             dlamc2_leps.val = b
-            c = dlamc3((half * dlamc2_leps.val), ((f_pow(two, 5.0)) * (dlamc2_leps.val * dlamc2_leps.val)))
+            c = dlamc3(
+              half * dlamc2_leps.val,
+              f_pow(two, 5.0) * (dlamc2_leps.val * dlamc2_leps.val),
+            )
             c = dlamc3(half, -c)
             b = dlamc3(half, c)
             c = dlamc3(half, -b)
@@ -105,12 +121,12 @@ pub fn dlamc2(beta : Int, t_ : Int, rnd : Bool, eps : Double, emin : Int, rmin :
           if a < dlamc2_leps.val {
             dlamc2_leps.val = a
           }
-          rbase = one / (dlamc2_lbeta.val.to_double())
+          rbase = one / dlamc2_lbeta.val.to_double()
           small = one
           let mut cnt8 = i_max(0, (3 - 1 + 1) / 1)
           i = 1
           while cnt8 > 0 {
-            small = dlamc3((small * rbase), zero)
+            small = dlamc3(small * rbase, zero)
             i = i + 1
             cnt8 = cnt8 - 1
           }
@@ -124,26 +140,26 @@ pub fn dlamc2(beta : Int, t_ : Int, rnd : Bool, eps : Double, emin : Int, rmin :
           let mv12 = dlamc4(gnmin, -a, dlamc2_lbeta.val)
           gnmin = mv12
           ieee = false
-          if (ngpmin == ngnmin) && (gpmin == gnmin) {
+          if ngpmin == ngnmin && gpmin == gnmin {
             if ngpmin == gpmin {
               dlamc2_lemin.val = ngpmin
-            } else if (gpmin + (-ngpmin)) == 3 {
-              dlamc2_lemin.val = (ngpmin - 1) + dlamc2_lt_.val
+            } else if gpmin + -ngpmin == 3 {
+              dlamc2_lemin.val = ngpmin - 1 + dlamc2_lt_.val
               ieee = true
             } else {
               dlamc2_lemin.val = i_min(ngpmin, gpmin)
               dlamc2_iwarn.val = true
             }
-          } else if (ngpmin == gpmin) && (ngnmin == gnmin) {
-            if (i_abs((ngpmin + (-ngnmin)))) == 1 {
+          } else if ngpmin == gpmin && ngnmin == gnmin {
+            if i_abs(ngpmin + -ngnmin) == 1 {
               dlamc2_lemin.val = i_max(ngpmin, ngnmin)
             } else {
               dlamc2_lemin.val = i_min(ngpmin, ngnmin)
               dlamc2_iwarn.val = true
             }
-          } else if ((i_abs((ngpmin + (-ngnmin)))) == 1) && (gpmin == gnmin) {
-            if (gpmin + (-(i_min(ngpmin, ngnmin)))) == 3 {
-              dlamc2_lemin.val = ((i_max(ngpmin, ngnmin)) - 1) + dlamc2_lt_.val
+          } else if i_abs(ngpmin + -ngnmin) == 1 && gpmin == gnmin {
+            if gpmin + -i_min(ngpmin, ngnmin) == 3 {
+              dlamc2_lemin.val = i_max(ngpmin, ngnmin) - 1 + dlamc2_lt_.val
             } else {
               dlamc2_lemin.val = i_min(ngpmin, ngnmin)
               dlamc2_iwarn.val = true
@@ -156,18 +172,45 @@ pub fn dlamc2(beta : Int, t_ : Int, rnd : Bool, eps : Double, emin : Int, rmin :
             dlamc2_first_.val = true
             let fa13 : Array[FArg] = []
             fa13.push(AI(dlamc2_lemin.val))
-            fformat(6, [Lit("~%"), Lit("~%"), Lit(" WARNING. The value EMIN may be incorrect:-"), Lit("  EMIN = "), Rep(1, [Dir("~8D")]), Lit("~%"), Lit(" If, after inspection, the value EMIN looks"), Lit(" acceptable please comment out "), Lit("~%"), Lit(" the IF block as marked within the code of routine"), Lit(" DLAMC2,"), Lit("~%"), Lit(" otherwise supply EMIN explicitly."), Lit("~%"), Lit("~%")], fa13)
+            fformat(
+              6,
+              [
+                Lit("~%"),
+                Lit("~%"),
+                Lit(" WARNING. The value EMIN may be incorrect:-"),
+                Lit("  EMIN = "),
+                Rep(1, [Dir("~8D")]),
+                Lit("~%"),
+                Lit(" If, after inspection, the value EMIN looks"),
+                Lit(" acceptable please comment out "),
+                Lit("~%"),
+                Lit(" the IF block as marked within the code of routine"),
+                Lit(" DLAMC2,"),
+                Lit("~%"),
+                Lit(" otherwise supply EMIN explicitly."),
+                Lit("~%"),
+                Lit("~%"),
+              ],
+              fa13,
+            )
           }
           ieee = ieee || lieee1
           dlamc2_lrmin.val = 1.0
-          let mut cnt14 = i_max(0, ((1 + (-dlamc2_lemin.val)) - 1 + 1) / 1)
+          let mut cnt14 = i_max(0, (1 + -dlamc2_lemin.val - 1 + 1) / 1)
           i = 1
           while cnt14 > 0 {
-            dlamc2_lrmin.val = dlamc3((dlamc2_lrmin.val * rbase), zero)
+            dlamc2_lrmin.val = dlamc3(dlamc2_lrmin.val * rbase, zero)
             i = i + 1
             cnt14 = cnt14 - 1
           }
-          let (mv15, mv16) = dlamc5(dlamc2_lbeta.val, dlamc2_lt_.val, dlamc2_lemin.val, ieee, dlamc2_lemax.val, dlamc2_lrmax.val)
+          let (mv15, mv16) = dlamc5(
+            dlamc2_lbeta.val,
+            dlamc2_lt_.val,
+            dlamc2_lemin.val,
+            ieee,
+            dlamc2_lemax.val,
+            dlamc2_lrmax.val,
+          )
           dlamc2_lemax.val = mv15
           dlamc2_lrmax.val = mv16
           break tb2~

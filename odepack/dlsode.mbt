@@ -2,33 +2,66 @@
 // share/odepack/src/dlsode.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dlsode_mord : FixedArray[Int32] = [12, 5]
 
 ///|
-let dlsode_mord : FixedArray[Int] = [12, 5]
+let dlsode_mxstp0 : Int32 = 500
 
 ///|
-let dlsode_mxstp0 : Int = 500
-
-///|
-let dlsode_mxhnl0 : Int = 10
+let dlsode_mxhnl0 : Int32 = 10
 
 ///|
 /// Translated from ODEPACK routine DLSODE (share/odepack/src/dlsode.lisp).
-pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, neq : FixedArray[Int], y : FixedArray[Double], t_ : Double, tout : Double, itol : Int, rtol : FixedArray[Double], atol : FixedArray[Double], itask : Int, istate : Int, iopt : Int, rwork : FixedArray[Double], lrw : Int, iwork : FixedArray[Int], liw : Int, jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise, mf : Int) -> (Double, Int) raise {
+pub fn dlsode(
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  t_ : Double,
+  tout : Double,
+  itol : Int32,
+  rtol : FixedArray[Double],
+  atol : FixedArray[Double],
+  itask : Int32,
+  istate : Int32,
+  iopt : Int32,
+  rwork : FixedArray[Double],
+  lrw : Int32,
+  iwork : FixedArray[Int32],
+  liw : Int32,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Unit raise,
+  mf : Int32,
+) -> (Double, Int32) raise {
   let mut t_ = t_
   let mut istate = istate
-  let mut mu : Int = 0
-  let mut ml : Int = 0
-  let mut lenwm : Int = 0
-  let mut lenrw : Int = 0
-  let mut leniw : Int = 0
-  let mut lf0 : Int = 0
-  let mut kgo : Int = 0
-  let mut imxer : Int = 0
-  let mut iflag : Int = 0
-  let mut i2 : Int = 0
-  let mut i1 : Int = 0
-  let mut i : Int = 0
+  let mut mu : Int32 = 0
+  let mut ml : Int32 = 0
+  let mut lenwm : Int32 = 0
+  let mut lenrw : Int32 = 0
+  let mut leniw : Int32 = 0
+  let mut lf0 : Int32 = 0
+  let mut kgo : Int32 = 0
+  let mut imxer : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i : Int32 = 0
   let mut w0 : Double = 0.0
   let mut sum : Double = 0.0
   let mut size : Double = 0.0
@@ -53,11 +86,11 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
   tb1~: while true {
     match pc2 {
       0 => {
-        if (istate < 1) || (istate > 3) {
+        if istate < 1 || istate > 3 {
           pc2 = 39
           continue tb1~
         }
-        if (itask < 1) || (itask > 5) {
+        if itask < 1 || itask > 5 {
           pc2 = 40
           continue tb1~
         }
@@ -102,21 +135,21 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
       }
       3 => {
         dls001_part_1[31] = neq[1 - 1]
-        if (itol < 1) || (itol > 4) {
+        if itol < 1 || itol > 4 {
           pc2 = 44
           continue tb1~
         }
-        if (iopt < 0) || (iopt > 1) {
+        if iopt < 0 || iopt > 1 {
           pc2 = 45
           continue tb1~
         }
         dls001_part_1[25] = mf / 10
-        dls001_part_1[26] = mf - (10 * dls001_part_1[25])
-        if (dls001_part_1[25] < 1) || (dls001_part_1[25] > 2) {
+        dls001_part_1[26] = mf - 10 * dls001_part_1[25]
+        if dls001_part_1[25] < 1 || dls001_part_1[25] > 2 {
           pc2 = 46
           continue tb1~
         }
-        if (dls001_part_1[26] < 0) || (dls001_part_1[26] > 5) {
+        if dls001_part_1[26] < 0 || dls001_part_1[26] > 5 {
           pc2 = 46
           continue tb1~
         }
@@ -126,11 +159,11 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         }
         ml = iwork[1 - 1]
         mu = iwork[2 - 1]
-        if (ml < 0) || (ml >= dls001_part_1[31]) {
+        if ml < 0 || ml >= dls001_part_1[31] {
           pc2 = 47
           continue tb1~
         }
-        if (mu < 0) || (mu >= dls001_part_1[31]) {
+        if mu < 0 || mu >= dls001_part_1[31] {
           pc2 = 48
           continue tb1~
         }
@@ -162,7 +195,10 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         if dls001_part_1[27] == 0 {
           dls001_part_1[27] = 100
         }
-        dls001_part_1[27] = i_min(dls001_part_1[27], dlsode_mord[dls001_part_1[25] - 1])
+        dls001_part_1[27] = i_min(
+          dls001_part_1[27],
+          dlsode_mord[dls001_part_1[25] - 1],
+        )
         dls001_part_1[1] = iwork[6 - 1]
         if dls001_part_1[1] < 0 {
           pc2 = 50
@@ -184,7 +220,7 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
           continue tb1~
         }
         h0 = rwork[5 - 1]
-        if ((tout - t_) * h0) < 0.0 {
+        if (tout - t_) * h0 < 0.0 {
           pc2 = 52
           continue tb1~
         }
@@ -214,27 +250,28 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         if istate == 1 {
           dls001_part_1[5] = dls001_part_1[31]
         }
-        dls001_part_1[23] = dls001_part_1[19] + ((dls001_part_1[27] + 1) * dls001_part_1[5])
+        dls001_part_1[23] = dls001_part_1[19] +
+          (dls001_part_1[27] + 1) * dls001_part_1[5]
         if dls001_part_1[26] == 0 {
           lenwm = 0
         }
-        if (dls001_part_1[26] == 1) || (dls001_part_1[26] == 2) {
-          lenwm = (dls001_part_1[31] * dls001_part_1[31]) + 2
+        if dls001_part_1[26] == 1 || dls001_part_1[26] == 2 {
+          lenwm = dls001_part_1[31] * dls001_part_1[31] + 2
         }
         if dls001_part_1[26] == 3 {
           lenwm = dls001_part_1[31] + 2
         }
         if dls001_part_1[26] >= 4 {
-          lenwm = ((((2 * ml) + mu) + 1) * dls001_part_1[31]) + 2
+          lenwm = (2 * ml + mu + 1) * dls001_part_1[31] + 2
         }
         dls001_part_1[20] = dls001_part_1[23] + lenwm
         dls001_part_1[22] = dls001_part_1[20] + dls001_part_1[31]
         dls001_part_1[21] = dls001_part_1[22] + dls001_part_1[31]
-        lenrw = (dls001_part_1[21] + dls001_part_1[31]) - 1
+        lenrw = dls001_part_1[21] + dls001_part_1[31] - 1
         iwork[17 - 1] = lenrw
         dls001_part_1[24] = 1
         leniw = 20 + dls001_part_1[31]
-        if (dls001_part_1[26] == 0) || (dls001_part_1[26] == 3) {
+        if dls001_part_1[26] == 0 || dls001_part_1[26] == 3 {
           leniw = 20
         }
         iwork[18 - 1] = leniw
@@ -254,7 +291,7 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
           if itol >= 3 {
             rtoli = rtol[i - 1]
           }
-          if (itol == 2) || (itol == 4) {
+          if itol == 2 || itol == 4 {
             atoli = atol[i - 1]
           }
           if rtoli < 0.0 {
@@ -280,7 +317,10 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         let mut cnt4 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          rwork[((i + dls001_part_1[22]) - 1) - 1] = rwork[((i + dls001_part_1[23]) - 1) - 1]
+          rwork[i + dls001_part_1[22] - 1 - 1] = rwork[i +
+            dls001_part_1[23] -
+            1 -
+            1]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -295,8 +335,8 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
           pc2 = 14
           continue tb1~
         }
-        i1 = dls001_part_1[19] + (dls001_part_1[18] * dls001_part_1[5])
-        i2 = (dls001_part_1[19] + ((dls001_part_1[27] + 1) * dls001_part_1[5])) - 1
+        i1 = dls001_part_1[19] + dls001_part_1[18] * dls001_part_1[5]
+        i2 = dls001_part_1[19] + (dls001_part_1[27] + 1) * dls001_part_1[5] - 1
         if i1 > i2 {
           pc2 = 14
           continue tb1~
@@ -314,16 +354,16 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
       9 => {
         dls001_part_0[217] = dumach()
         dls001_part_0[216] = t_
-        if (itask != 4) && (itask != 5) {
+        if itask != 4 && itask != 5 {
           pc2 = 10
           continue tb1~
         }
         tcrit = rwork[1 - 1]
-        if ((tcrit - tout) * (tout - t_)) < 0.0 {
+        if (tcrit - tout) * (tout - t_) < 0.0 {
           pc2 = 63
           continue tb1~
         }
-        if (h0 != 0.0) && ((((t_ + h0) - tcrit) * h0) > 0.0) {
+        if h0 != 0.0 && (t_ + h0 - tcrit) * h0 > 0.0 {
           h0 = tcrit - t_
         }
         pc2 = 10
@@ -350,21 +390,31 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         let mut cnt6 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt6 > 0 {
-          rwork[((i + dls001_part_1[19]) - 1) - 1] = y[i - 1]
+          rwork[i + dls001_part_1[19] - 1 - 1] = y[i - 1]
           i = i + 1
           cnt6 = cnt6 - 1
         }
         dls001_part_1[32] = 1
         dls001_part_0[211] = 1.0
-        dewset(dls001_part_1[31], itol, rtol, atol, rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1)
+        dewset(
+          dls001_part_1[31],
+          itol,
+          rtol,
+          atol,
+          rwork,
+          dls001_part_1[19] - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+        )
         let mut cnt7 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
-          if (rwork[((i + dls001_part_1[20]) - 1) - 1]) <= 0.0 {
+          if rwork[i + dls001_part_1[20] - 1 - 1] <= 0.0 {
             pc2 = 59
             continue tb1~
           }
-          rwork[((i + dls001_part_1[20]) - 1) - 1] = 1.0 / (rwork[((i + dls001_part_1[20]) - 1) - 1])
+          rwork[i + dls001_part_1[20] - 1 - 1] = 1.0 /
+            rwork[i + dls001_part_1[20] - 1 - 1]
           i = i + 1
           cnt7 = cnt7 - 1
         }
@@ -372,9 +422,9 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
           pc2 = 13
           continue tb1~
         }
-        tdist = d_abs((tout - t_))
+        tdist = d_abs(tout - t_)
         w0 = d_max(d_abs(t_), d_abs(tout))
-        if tdist < ((2.0 * dls001_part_0[217]) * w0) {
+        if tdist < 2.0 * dls001_part_0[217] * w0 {
           pc2 = 60
           continue tb1~
         }
@@ -402,12 +452,12 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         let mut cnt9 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
-          if (itol == 2) || (itol == 4) {
+          if itol == 2 || itol == 4 {
             atoli = atol[i - 1]
           }
           ayi = d_abs(y[i - 1])
           if ayi != 0.0 {
-            tol = d_max(tol, (atoli / ayi))
+            tol = d_max(tol, atoli / ayi)
           }
           i = i + 1
           cnt9 = cnt9 - 1
@@ -416,18 +466,24 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       12 => {
-        tol = d_max(tol, (100.0 * dls001_part_0[217]))
+        tol = d_max(tol, 100.0 * dls001_part_0[217])
         tol = d_min(tol, 0.001)
-        sum = dvnorm(dls001_part_1[31], rwork, lf0 - 1, rwork, dls001_part_1[20] - 1)
-        sum = (1.0 / ((tol * w0) * w0)) + (tol * (sum * sum))
-        h0 = 1.0 / (f_sqrt(sum))
+        sum = dvnorm(
+          dls001_part_1[31],
+          rwork,
+          lf0 - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+        )
+        sum = 1.0 / (tol * w0 * w0) + tol * (sum * sum)
+        h0 = 1.0 / f_sqrt(sum)
         h0 = d_min(h0, tdist)
-        h0 = d_sign(h0, (tout - t_))
+        h0 = d_sign(h0, tout - t_)
         pc2 = 13
         continue tb1~
       }
       13 => {
-        rh = (d_abs(h0)) * dls001_part_0[213]
+        rh = d_abs(h0) * dls001_part_0[213]
         if rh > 1.0 {
           h0 = h0 / rh
         }
@@ -435,7 +491,7 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         let mut cnt10 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt10 > 0 {
-          rwork[((i + lf0) - 1) - 1] = h0 * rwork[((i + lf0) - 1) - 1]
+          rwork[i + lf0 - 1 - 1] = h0 * rwork[i + lf0 - 1 - 1]
           i = i + 1
           cnt10 = cnt10 - 1
         }
@@ -471,11 +527,19 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       15 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 20
           continue tb1~
         }
-        let mv11 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv11 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv11
         if iflag != 0 {
           pc2 = 65
@@ -486,12 +550,13 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       16 => {
-        tp = dls001_part_0[216] - (dls001_part_0[214] * (1.0 + (100.0 * dls001_part_0[217])))
-        if ((tp - tout) * dls001_part_0[211]) > 0.0 {
+        tp = dls001_part_0[216] -
+          dls001_part_0[214] * (1.0 + 100.0 * dls001_part_0[217])
+        if (tp - tout) * dls001_part_0[211] > 0.0 {
           pc2 = 61
           continue tb1~
         }
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 20
           continue tb1~
         }
@@ -500,19 +565,27 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
       }
       17 => {
         tcrit = rwork[1 - 1]
-        if ((dls001_part_0[216] - tcrit) * dls001_part_0[211]) > 0.0 {
+        if (dls001_part_0[216] - tcrit) * dls001_part_0[211] > 0.0 {
           pc2 = 62
           continue tb1~
         }
-        if ((tcrit - tout) * dls001_part_0[211]) < 0.0 {
+        if (tcrit - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 63
           continue tb1~
         }
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 19
           continue tb1~
         }
-        let mv12 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv12 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv12
         if iflag != 0 {
           pc2 = 65
@@ -524,7 +597,7 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
       }
       18 => {
         tcrit = rwork[1 - 1]
-        if ((dls001_part_0[216] - tcrit) * dls001_part_0[211]) > 0.0 {
+        if (dls001_part_0[216] - tcrit) * dls001_part_0[211] > 0.0 {
           pc2 = 62
           continue tb1~
         }
@@ -532,18 +605,21 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       19 => {
-        hmx = (d_abs(dls001_part_0[216])) + (d_abs(dls001_part_0[211]))
-        ihit = (d_abs((dls001_part_0[216] - tcrit))) <= ((100.0 * dls001_part_0[217]) * hmx)
+        hmx = d_abs(dls001_part_0[216]) + d_abs(dls001_part_0[211])
+        ihit = d_abs(dls001_part_0[216] - tcrit) <=
+          100.0 * dls001_part_0[217] * hmx
         if ihit {
           pc2 = 30
           continue tb1~
         }
-        tnext = dls001_part_0[216] + (dls001_part_0[211] * (1.0 + (4.0 * dls001_part_0[217])))
-        if ((tnext - tcrit) * dls001_part_0[211]) <= 0.0 {
+        tnext = dls001_part_0[216] +
+          dls001_part_0[211] * (1.0 + 4.0 * dls001_part_0[217])
+        if (tnext - tcrit) * dls001_part_0[211] <= 0.0 {
           pc2 = 20
           continue tb1~
         }
-        dls001_part_0[211] = (tcrit - dls001_part_0[216]) * (1.0 - (4.0 * dls001_part_0[217]))
+        dls001_part_0[211] = (tcrit - dls001_part_0[216]) *
+          (1.0 - 4.0 * dls001_part_0[217])
         if istate == 2 {
           dls001_part_1[16] = -2
         }
@@ -551,19 +627,29 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       20 => {
-        if (dls001_part_1[33] - dls001_part_1[4]) >= dls001_part_1[1] {
+        if dls001_part_1[33] - dls001_part_1[4] >= dls001_part_1[1] {
           pc2 = 32
           continue tb1~
         }
-        dewset(dls001_part_1[31], itol, rtol, atol, rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1)
+        dewset(
+          dls001_part_1[31],
+          itol,
+          rtol,
+          atol,
+          rwork,
+          dls001_part_1[19] - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+        )
         let mut cnt13 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt13 > 0 {
-          if (rwork[((i + dls001_part_1[20]) - 1) - 1]) <= 0.0 {
+          if rwork[i + dls001_part_1[20] - 1 - 1] <= 0.0 {
             pc2 = 33
             continue tb1~
           }
-          rwork[((i + dls001_part_1[20]) - 1) - 1] = 1.0 / (rwork[((i + dls001_part_1[20]) - 1) - 1])
+          rwork[i + dls001_part_1[20] - 1 - 1] = 1.0 /
+            rwork[i + dls001_part_1[20] - 1 - 1]
           i = i + 1
           cnt13 = cnt13 - 1
         }
@@ -571,7 +657,14 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       21 => {
-        tolsf = dls001_part_0[217] * (dvnorm(dls001_part_1[31], rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1))
+        tolsf = dls001_part_0[217] *
+          dvnorm(
+            dls001_part_1[31],
+            rwork,
+            dls001_part_1[19] - 1,
+            rwork,
+            dls001_part_1[20] - 1,
+          )
         if tolsf <= 1.0 {
           pc2 = 22
           continue tb1~
@@ -585,7 +678,7 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       22 => {
-        if (dls001_part_0[216] + dls001_part_0[211]) != dls001_part_0[216] {
+        if dls001_part_0[216] + dls001_part_0[211] != dls001_part_0[216] {
           pc2 = 23
           continue tb1~
         }
@@ -594,25 +687,68 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
           pc2 = 23
           continue tb1~
         }
-        msg = f2cl_string("DLSODE-  Warning..internal T (=R1) and H (=R2) are", 80)
+        msg = f2cl_string(
+          "DLSODE-  Warning..internal T (=R1) and H (=R2) are", 80,
+        )
         xerrwd(msg, 50, 101, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      such that in the machine, T + H = T on the next step  ", 80)
+        msg = f2cl_string(
+          "      such that in the machine, T + H = T on the next step  ", 80,
+        )
         xerrwd(msg, 60, 101, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      (H = step size). Solver will continue anyway", 80)
-        xerrwd(msg, 50, 101, 0, 0, 0, 0, 2, dls001_part_0[216], dls001_part_0[211])
+        msg = f2cl_string(
+          "      (H = step size). Solver will continue anyway", 80,
+        )
+        xerrwd(
+          msg,
+          50,
+          101,
+          0,
+          0,
+          0,
+          0,
+          2,
+          dls001_part_0[216],
+          dls001_part_0[211],
+        )
         if dls001_part_1[3] < dls001_part_1[2] {
           pc2 = 23
           continue tb1~
         }
-        msg = f2cl_string("DLSODE-  Above warning has been issued I1 times.  ", 80)
+        msg = f2cl_string(
+          "DLSODE-  Above warning has been issued I1 times.  ", 80,
+        )
         xerrwd(msg, 50, 102, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      It will not be issued again for this problem", 80)
+        msg = f2cl_string(
+          "      It will not be issued again for this problem", 80,
+        )
         xerrwd(msg, 50, 102, 0, 1, dls001_part_1[2], 0, 0, 0.0, 0.0)
         pc2 = 23
         continue tb1~
       }
       23 => {
-        let mv14 = dstode(neq, y, rwork, dls001_part_1[19] - 1, dls001_part_1[5], rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1, rwork, dls001_part_1[22] - 1, rwork, dls001_part_1[21] - 1, rwork, dls001_part_1[23] - 1, iwork, dls001_part_1[24] - 1, f, jac, dprepj, dsolsy)
+        let mv14 = dstode(
+          neq,
+          y,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          rwork,
+          dls001_part_1[19] - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+          rwork,
+          dls001_part_1[22] - 1,
+          rwork,
+          dls001_part_1[21] - 1,
+          rwork,
+          dls001_part_1[23] - 1,
+          iwork,
+          dls001_part_1[24] - 1,
+          f,
+          jac,
+          dprepj,
+          dsolsy,
+        )
         dls001_part_1[5] = mv14
         kgo = 1 - dls001_part_1[17]
         match kgo {
@@ -662,18 +798,26 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       25 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 20
           continue tb1~
         }
-        let mv15 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv15 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv15
         t_ = tout
         pc2 = 31
         continue tb1~
       }
       26 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) >= 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] >= 0.0 {
           pc2 = 30
           continue tb1~
         }
@@ -681,36 +825,48 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       27 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 28
           continue tb1~
         }
-        let mv16 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv16 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv16
         t_ = tout
         pc2 = 31
         continue tb1~
       }
       28 => {
-        hmx = (d_abs(dls001_part_0[216])) + (d_abs(dls001_part_0[211]))
-        ihit = (d_abs((dls001_part_0[216] - tcrit))) <= ((100.0 * dls001_part_0[217]) * hmx)
+        hmx = d_abs(dls001_part_0[216]) + d_abs(dls001_part_0[211])
+        ihit = d_abs(dls001_part_0[216] - tcrit) <=
+          100.0 * dls001_part_0[217] * hmx
         if ihit {
           pc2 = 30
           continue tb1~
         }
-        tnext = dls001_part_0[216] + (dls001_part_0[211] * (1.0 + (4.0 * dls001_part_0[217])))
-        if ((tnext - tcrit) * dls001_part_0[211]) <= 0.0 {
+        tnext = dls001_part_0[216] +
+          dls001_part_0[211] * (1.0 + 4.0 * dls001_part_0[217])
+        if (tnext - tcrit) * dls001_part_0[211] <= 0.0 {
           pc2 = 20
           continue tb1~
         }
-        dls001_part_0[211] = (tcrit - dls001_part_0[216]) * (1.0 - (4.0 * dls001_part_0[217]))
+        dls001_part_0[211] = (tcrit - dls001_part_0[216]) *
+          (1.0 - 4.0 * dls001_part_0[217])
         dls001_part_1[16] = -2
         pc2 = 20
         continue tb1~
       }
       29 => {
-        hmx = (d_abs(dls001_part_0[216])) + (d_abs(dls001_part_0[211]))
-        ihit = (d_abs((dls001_part_0[216] - tcrit))) <= ((100.0 * dls001_part_0[217]) * hmx)
+        hmx = d_abs(dls001_part_0[216]) + d_abs(dls001_part_0[211])
+        ihit = d_abs(dls001_part_0[216] - tcrit) <=
+          100.0 * dls001_part_0[217] * hmx
         pc2 = 30
         continue tb1~
       }
@@ -718,12 +874,12 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         let mut cnt17 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt17 > 0 {
-          y[i - 1] = rwork[((i + dls001_part_1[19]) - 1) - 1]
+          y[i - 1] = rwork[i + dls001_part_1[19] - 1 - 1]
           i = i + 1
           cnt17 = cnt17 - 1
         }
         t_ = dls001_part_0[216]
-        if (itask != 4) && (itask != 5) {
+        if itask != 4 && itask != 5 {
           pc2 = 31
           continue tb1~
         }
@@ -746,26 +902,47 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         return (t_, istate)
       }
       32 => {
-        msg = f2cl_string("DLSODE-  At current T (=R1), MXSTEP (=I1) steps   ", 80)
+        msg = f2cl_string(
+          "DLSODE-  At current T (=R1), MXSTEP (=I1) steps   ", 80,
+        )
         xerrwd(msg, 50, 201, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      taken on this call before reaching TOUT     ", 80)
-        xerrwd(msg, 50, 201, 0, 1, dls001_part_1[1], 0, 1, dls001_part_0[216], 0.0)
+        msg = f2cl_string(
+          "      taken on this call before reaching TOUT     ", 80,
+        )
+        xerrwd(
+          msg,
+          50,
+          201,
+          0,
+          1,
+          dls001_part_1[1],
+          0,
+          1,
+          dls001_part_0[216],
+          0.0,
+        )
         istate = -1
         pc2 = 38
         continue tb1~
       }
       33 => {
-        ewti = rwork[((dls001_part_1[20] + i) - 1) - 1]
-        msg = f2cl_string("DLSODE-  At T (=R1), EWT(I1) has become R2  <=  0.", 80)
+        ewti = rwork[dls001_part_1[20] + i - 1 - 1]
+        msg = f2cl_string(
+          "DLSODE-  At T (=R1), EWT(I1) has become R2  <=  0.", 80,
+        )
         xerrwd(msg, 50, 202, 0, 1, i, 0, 2, dls001_part_0[216], ewti)
         istate = -6
         pc2 = 38
         continue tb1~
       }
       34 => {
-        msg = f2cl_string("DLSODE-  At T (=R1), too much accuracy requested  ", 80)
+        msg = f2cl_string(
+          "DLSODE-  At T (=R1), too much accuracy requested  ", 80,
+        )
         xerrwd(msg, 50, 203, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      for precision of machine..  see TOLSF (=R2) ", 80)
+        msg = f2cl_string(
+          "      for precision of machine..  see TOLSF (=R2) ", 80,
+        )
         xerrwd(msg, 50, 203, 0, 0, 0, 0, 2, dls001_part_0[216], tolsf)
         rwork[14 - 1] = tolsf
         istate = -2
@@ -773,21 +950,51 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       35 => {
-        msg = f2cl_string("DLSODE-  At T(=R1) and step size H(=R2), the error", 80)
+        msg = f2cl_string(
+          "DLSODE-  At T(=R1) and step size H(=R2), the error", 80,
+        )
         xerrwd(msg, 50, 204, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      test failed repeatedly or with ABS(H) = HMIN", 80)
-        xerrwd(msg, 50, 204, 0, 0, 0, 0, 2, dls001_part_0[216], dls001_part_0[211])
+        msg = f2cl_string(
+          "      test failed repeatedly or with ABS(H) = HMIN", 80,
+        )
+        xerrwd(
+          msg,
+          50,
+          204,
+          0,
+          0,
+          0,
+          0,
+          2,
+          dls001_part_0[216],
+          dls001_part_0[211],
+        )
         istate = -4
         pc2 = 37
         continue tb1~
       }
       36 => {
-        msg = f2cl_string("DLSODE-  At T (=R1) and step size H (=R2), the    ", 80)
+        msg = f2cl_string(
+          "DLSODE-  At T (=R1) and step size H (=R2), the    ", 80,
+        )
         xerrwd(msg, 50, 205, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      corrector convergence failed repeatedly     ", 80)
+        msg = f2cl_string(
+          "      corrector convergence failed repeatedly     ", 80,
+        )
         xerrwd(msg, 50, 205, 0, 0, 0, 0, 0, 0.0, 0.0)
         msg = f2cl_string("      or with ABS(H) = HMIN   ", 80)
-        xerrwd(msg, 30, 205, 0, 0, 0, 0, 2, dls001_part_0[216], dls001_part_0[211])
+        xerrwd(
+          msg,
+          30,
+          205,
+          0,
+          0,
+          0,
+          0,
+          2,
+          dls001_part_0[216],
+          dls001_part_0[211],
+        )
         istate = -5
         pc2 = 37
         continue tb1~
@@ -799,7 +1006,10 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         i = 1
         while cnt18 > 0 {
           tb19~: while true {
-            size = d_abs(((rwork[((i + dls001_part_1[21]) - 1) - 1]) * (rwork[((i + dls001_part_1[20]) - 1) - 1])))
+            size = d_abs(
+              rwork[i + dls001_part_1[21] - 1 - 1] *
+              rwork[i + dls001_part_1[20] - 1 - 1],
+            )
             if big >= size {
               break tb19~
             }
@@ -818,7 +1028,7 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         let mut cnt20 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt20 > 0 {
-          y[i - 1] = rwork[((i + dls001_part_1[19]) - 1) - 1]
+          y[i - 1] = rwork[i + dls001_part_1[19] - 1 - 1]
           i = i + 1
           cnt20 = cnt20 - 1
         }
@@ -850,7 +1060,9 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       41 => {
-        msg = f2cl_string("DLSODE-  ISTATE  >  1 but DLSODE not initialized ", 80)
+        msg = f2cl_string(
+          "DLSODE-  ISTATE  >  1 but DLSODE not initialized ", 80,
+        )
         xerrwd(msg, 50, 3, 0, 0, 0, 0, 0, 0.0, 0.0)
         pc2 = 66
         continue tb1~
@@ -862,7 +1074,9 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       43 => {
-        msg = f2cl_string("DLSODE-  ISTATE = 3 and NEQ increased (I1 to I2)  ", 80)
+        msg = f2cl_string(
+          "DLSODE-  ISTATE = 3 and NEQ increased (I1 to I2)  ", 80,
+        )
         xerrwd(msg, 50, 5, 0, 2, dls001_part_1[31], neq[1 - 1], 0, 0.0, 0.0)
         pc2 = 66
         continue tb1~
@@ -886,13 +1100,17 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       47 => {
-        msg = f2cl_string("DLSODE-  ML (=I1) illegal..  < 0 or  >= NEQ (=I2)", 80)
+        msg = f2cl_string(
+          "DLSODE-  ML (=I1) illegal..  < 0 or  >= NEQ (=I2)", 80,
+        )
         xerrwd(msg, 50, 9, 0, 2, ml, neq[1 - 1], 0, 0.0, 0.0)
         pc2 = 66
         continue tb1~
       }
       48 => {
-        msg = f2cl_string("DLSODE-  MU (=I1) illegal..  < 0 or  >= NEQ (=I2)", 80)
+        msg = f2cl_string(
+          "DLSODE-  MU (=I1) illegal..  < 0 or  >= NEQ (=I2)", 80,
+        )
         xerrwd(msg, 50, 10, 0, 2, mu, neq[1 - 1], 0, 0.0, 0.0)
         pc2 = 66
         continue tb1~
@@ -918,7 +1136,9 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
       52 => {
         msg = f2cl_string("DLSODE-  TOUT (=R1) behind T (=R2)      ", 80)
         xerrwd(msg, 40, 14, 0, 0, 0, 0, 2, tout, t_)
-        msg = f2cl_string("      Integration direction is given by H0 (=R1)  ", 80)
+        msg = f2cl_string(
+          "      Integration direction is given by H0 (=R1)  ", 80,
+        )
         xerrwd(msg, 50, 14, 0, 0, 0, 0, 1, h0, 0.0)
         pc2 = 66
         continue tb1~
@@ -936,13 +1156,17 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       55 => {
-        msg = f2cl_string("DLSODE-  RWORK length needed, LENRW (=I1), exceeds LRW (=I2)", 80)
+        msg = f2cl_string(
+          "DLSODE-  RWORK length needed, LENRW (=I1), exceeds LRW (=I2)", 80,
+        )
         xerrwd(msg, 60, 17, 0, 2, lenrw, lrw, 0, 0.0, 0.0)
         pc2 = 66
         continue tb1~
       }
       56 => {
-        msg = f2cl_string("DLSODE-  IWORK length needed, LENIW (=I1), exceeds LIW (=I2)", 80)
+        msg = f2cl_string(
+          "DLSODE-  IWORK length needed, LENIW (=I1), exceeds LIW (=I2)", 80,
+        )
         xerrwd(msg, 60, 18, 0, 2, leniw, liw, 0, 0.0, 0.0)
         pc2 = 66
         continue tb1~
@@ -960,47 +1184,61 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         continue tb1~
       }
       59 => {
-        ewti = rwork[((dls001_part_1[20] + i) - 1) - 1]
+        ewti = rwork[dls001_part_1[20] + i - 1 - 1]
         msg = f2cl_string("DLSODE-  EWT(I1) is R1  <=  0.0         ", 80)
         xerrwd(msg, 40, 21, 0, 1, i, 0, 1, ewti, 0.0)
         pc2 = 66
         continue tb1~
       }
       60 => {
-        msg = f2cl_string("DLSODE-  TOUT (=R1) too close to T(=R2) to start integration", 80)
+        msg = f2cl_string(
+          "DLSODE-  TOUT (=R1) too close to T(=R2) to start integration", 80,
+        )
         xerrwd(msg, 60, 22, 0, 0, 0, 0, 2, tout, t_)
         pc2 = 66
         continue tb1~
       }
       61 => {
-        msg = f2cl_string("DLSODE-  ITASK = I1 and TOUT (=R1) behind TCUR - HU (= R2)  ", 80)
+        msg = f2cl_string(
+          "DLSODE-  ITASK = I1 and TOUT (=R1) behind TCUR - HU (= R2)  ", 80,
+        )
         xerrwd(msg, 60, 23, 0, 1, itask, 0, 2, tout, tp)
         pc2 = 66
         continue tb1~
       }
       62 => {
-        msg = f2cl_string("DLSODE-  ITASK = 4 OR 5 and TCRIT (=R1) behind TCUR (=R2)   ", 80)
+        msg = f2cl_string(
+          "DLSODE-  ITASK = 4 OR 5 and TCRIT (=R1) behind TCUR (=R2)   ", 80,
+        )
         xerrwd(msg, 60, 24, 0, 0, 0, 0, 2, tcrit, dls001_part_0[216])
         pc2 = 66
         continue tb1~
       }
       63 => {
-        msg = f2cl_string("DLSODE-  ITASK = 4 or 5 and TCRIT (=R1) behind TOUT (=R2)   ", 80)
+        msg = f2cl_string(
+          "DLSODE-  ITASK = 4 or 5 and TCRIT (=R1) behind TOUT (=R2)   ", 80,
+        )
         xerrwd(msg, 60, 25, 0, 0, 0, 0, 2, tcrit, tout)
         pc2 = 66
         continue tb1~
       }
       64 => {
-        msg = f2cl_string("DLSODE-  At start of problem, too much accuracy   ", 80)
+        msg = f2cl_string(
+          "DLSODE-  At start of problem, too much accuracy   ", 80,
+        )
         xerrwd(msg, 50, 26, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      requested for precision of machine..  See TOLSF (=R1) ", 80)
+        msg = f2cl_string(
+          "      requested for precision of machine..  See TOLSF (=R1) ", 80,
+        )
         xerrwd(msg, 60, 26, 0, 0, 0, 0, 1, tolsf, 0.0)
         rwork[14 - 1] = tolsf
         pc2 = 66
         continue tb1~
       }
       65 => {
-        msg = f2cl_string("DLSODE-  Trouble in DINTDY.  ITASK = I1, TOUT = R1", 80)
+        msg = f2cl_string(
+          "DLSODE-  Trouble in DINTDY.  ITASK = I1, TOUT = R1", 80,
+        )
         xerrwd(msg, 50, 27, 0, 1, itask, 0, 1, tout, 0.0)
         pc2 = 66
         continue tb1~
@@ -1010,13 +1248,13 @@ pub fn dlsode(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[
         return (t_, istate)
       }
       67 => {
-        msg = f2cl_string("DLSODE-  Run aborted.. apparent infinite loop     ", 80)
+        msg = f2cl_string(
+          "DLSODE-  Run aborted.. apparent infinite loop     ", 80,
+        )
         xerrwd(msg, 50, 303, 2, 0, 0, 0, 0, 0.0, 0.0)
         return (t_, istate)
       }
-      68 => {
-        return (t_, istate)
-      }
+      68 => return (t_, istate)
       _ => panic()
     }
   }

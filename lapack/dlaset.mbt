@@ -2,20 +2,28 @@
 // share/lapack/{blas,lapack}/dlaset.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DLASET (share/lapack/{blas,lapack}/dlaset.lisp).
-pub fn dlaset(uplo : String, m : Int, n : Int, alpha : Double, beta : Double, a : FixedArray[Double], a_off : Int, lda : Int) -> Unit {
-  let mut i : Int = 0
-  let mut j : Int = 0
+pub fn dlaset(
+  uplo : String,
+  m : Int32,
+  n : Int32,
+  alpha : Double,
+  beta : Double,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
   if lsame(uplo, "U") {
     let mut cnt2 = i_max(0, (n - 2 + 1) / 1)
     j = 2
     while cnt2 > 0 {
-      let mut cnt3 = i_max(0, ((i_min((j + (-1)), m)) - 1 + 1) / 1)
+      let mut cnt3 = i_max(0, (i_min(j + -1, m) - 1 + 1) / 1)
       i = 1
       while cnt3 > 0 {
-        a[a_off + ((i - 1) + lda * (j - 1))] = alpha
+        a[a_off + (i - 1 + lda * (j - 1))] = alpha
         i = i + 1
         cnt3 = cnt3 - 1
       }
@@ -23,13 +31,13 @@ pub fn dlaset(uplo : String, m : Int, n : Int, alpha : Double, beta : Double, a 
       cnt2 = cnt2 - 1
     }
   } else if lsame(uplo, "L") {
-    let mut cnt4 = i_max(0, ((i_min(m, n)) - 1 + 1) / 1)
+    let mut cnt4 = i_max(0, (i_min(m, n) - 1 + 1) / 1)
     j = 1
     while cnt4 > 0 {
       let mut cnt5 = i_max(0, (m - (j + 1) + 1) / 1)
       i = j + 1
       while cnt5 > 0 {
-        a[a_off + ((i - 1) + lda * (j - 1))] = alpha
+        a[a_off + (i - 1 + lda * (j - 1))] = alpha
         i = i + 1
         cnt5 = cnt5 - 1
       }
@@ -43,7 +51,7 @@ pub fn dlaset(uplo : String, m : Int, n : Int, alpha : Double, beta : Double, a 
       let mut cnt7 = i_max(0, (m - 1 + 1) / 1)
       i = 1
       while cnt7 > 0 {
-        a[a_off + ((i - 1) + lda * (j - 1))] = alpha
+        a[a_off + (i - 1 + lda * (j - 1))] = alpha
         i = i + 1
         cnt7 = cnt7 - 1
       }
@@ -51,10 +59,10 @@ pub fn dlaset(uplo : String, m : Int, n : Int, alpha : Double, beta : Double, a 
       cnt6 = cnt6 - 1
     }
   }
-  let mut cnt8 = i_max(0, ((i_min(m, n)) - 1 + 1) / 1)
+  let mut cnt8 = i_max(0, (i_min(m, n) - 1 + 1) / 1)
   i = 1
   while cnt8 > 0 {
-    a[a_off + ((i - 1) + lda * (i - 1))] = beta
+    a[a_off + (i - 1 + lda * (i - 1))] = beta
     i = i + 1
     cnt8 = cnt8 - 1
   }

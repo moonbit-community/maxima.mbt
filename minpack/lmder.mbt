@@ -2,7 +2,6 @@
 // share/minpack/lisp/lmder.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let lmder_one : Double = 1.0
 
@@ -26,7 +25,49 @@ let lmder_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine LMDER (share/minpack/lisp/lmder.lisp).
-pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int, Int) -> (Int, Int, Int, Int) raise, m : Int, n : Int, x : FixedArray[Double], fvec : FixedArray[Double], fjac : FixedArray[Double], ldfjac : Int, ftol : Double, xtol : Double, gtol : Double, maxfev : Int, diag : FixedArray[Double], diag_off : Int, mode : Int, factor : Double, nprint : Int, info : Int, nfev : Int, njev : Int, ipvt : FixedArray[Int], qtf : FixedArray[Double], qtf_off : Int, wa1 : FixedArray[Double], wa1_off : Int, wa2 : FixedArray[Double], wa2_off : Int, wa3 : FixedArray[Double], wa3_off : Int, wa4 : FixedArray[Double], wa4_off : Int) -> (Int, Int, Int, Int, Int, Int) raise {
+pub fn lmder(
+  fcn : (
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+  ) -> (Int32, Int32, Int32, Int32) raise,
+  m : Int32,
+  n : Int32,
+  x : FixedArray[Double],
+  fvec : FixedArray[Double],
+  fjac : FixedArray[Double],
+  ldfjac : Int32,
+  ftol : Double,
+  xtol : Double,
+  gtol : Double,
+  maxfev : Int32,
+  diag : FixedArray[Double],
+  diag_off : Int32,
+  mode : Int32,
+  factor : Double,
+  nprint : Int32,
+  info : Int32,
+  nfev : Int32,
+  njev : Int32,
+  ipvt : FixedArray[Int32],
+  qtf : FixedArray[Double],
+  qtf_off : Int32,
+  wa1 : FixedArray[Double],
+  wa1_off : Int32,
+  wa2 : FixedArray[Double],
+  wa2_off : Int32,
+  wa3 : FixedArray[Double],
+  wa3_off : Int32,
+  wa4 : FixedArray[Double],
+  wa4_off : Int32,
+) -> (Int32, Int32, Int32, Int32, Int32, Int32) raise {
   let mut m = m
   let mut n = n
   let mut ldfjac = ldfjac
@@ -49,11 +90,11 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
   let mut temp1 : Double = 0.0
   let mut temp2 : Double = 0.0
   let mut xnorm : Double = 0.0
-  let mut i : Int = 0
-  let mut iflag : Int = 0
-  let mut iter : Int = 0
-  let mut j : Int = 0
-  let mut l : Int = 0
+  let mut i : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut iter : Int32 = 0
+  let mut j : Int32 = 0
+  let mut l : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -63,7 +104,14 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         iflag = 0
         nfev = 0
         njev = 0
-        if (n <= 0) || (m < n) || (ldfjac < m) || (ftol < lmder_zero) || (xtol < lmder_zero) || (gtol < lmder_zero) || (maxfev <= 0) || (factor <= lmder_zero) {
+        if n <= 0 ||
+          m < n ||
+          ldfjac < m ||
+          ftol < lmder_zero ||
+          xtol < lmder_zero ||
+          gtol < lmder_zero ||
+          maxfev <= 0 ||
+          factor <= lmder_zero {
           pc2 = 13
           continue tb1~
         }
@@ -86,7 +134,9 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
       }
       1 => {
         iflag = 1
-        let (mv4, mv5, mv6, mv7) = fcn(m, n, x, 0, fvec, 0, fjac, 0, ldfjac, iflag)
+        let (mv4, mv5, mv6, mv7) = fcn(
+          m, n, x, 0, fvec, 0, fjac, 0, ldfjac, iflag,
+        )
         m = mv4
         n = mv5
         ldfjac = mv6
@@ -104,7 +154,9 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
       }
       2 => {
         iflag = 2
-        let (mv8, mv9, mv10, mv11) = fcn(m, n, x, 0, fvec, 0, fjac, 0, ldfjac, iflag)
+        let (mv8, mv9, mv10, mv11) = fcn(
+          m, n, x, 0, fvec, 0, fjac, 0, ldfjac, iflag,
+        )
         m = mv8
         n = mv9
         ldfjac = mv10
@@ -119,8 +171,10 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
           continue tb1~
         }
         iflag = 0
-        if (i_mod((iter - 1), nprint)) == 0 {
-          let (mv12, mv13, mv14, mv15) = fcn(m, n, x, 0, fvec, 0, fjac, 0, ldfjac, iflag)
+        if i_mod(iter - 1, nprint) == 0 {
+          let (mv12, mv13, mv14, mv15) = fcn(
+            m, n, x, 0, fvec, 0, fjac, 0, ldfjac, iflag,
+          )
           m = mv12
           n = mv13
           ldfjac = mv14
@@ -134,7 +188,10 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         continue tb1~
       }
       3 => {
-        qrfac(m, n, fjac, 0, ldfjac, true, ipvt, n, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off)
+        qrfac(
+          m, n, fjac, 0, ldfjac, true, ipvt, n, wa1, wa1_off, wa2, wa2_off, wa3,
+          wa3_off,
+        )
         if iter != 1 {
           pc2 = 5
           continue tb1~
@@ -187,7 +244,7 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
           tb20~: while true {
             match pc21 {
               0 => {
-                if fjac[(j - 1) + ldfjac * (j - 1)] == lmder_zero {
+                if fjac[j - 1 + ldfjac * (j - 1)] == lmder_zero {
                   pc21 = 1
                   continue tb20~
                 }
@@ -195,15 +252,17 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
                 let mut cnt22 = i_max(0, (m - j + 1) / 1)
                 i = j
                 while cnt22 > 0 {
-                  sum = sum + (fjac[(i - 1) + ldfjac * (j - 1)] * wa4[wa4_off + (i - 1)])
+                  sum = sum +
+                    fjac[i - 1 + ldfjac * (j - 1)] * wa4[wa4_off + (i - 1)]
                   i = i + 1
                   cnt22 = cnt22 - 1
                 }
-                temp = (-sum) / fjac[(j - 1) + ldfjac * (j - 1)]
+                temp = -sum / fjac[j - 1 + ldfjac * (j - 1)]
                 let mut cnt23 = i_max(0, (m - j + 1) / 1)
                 i = j
                 while cnt23 > 0 {
-                  wa4[wa4_off + (i - 1)] = wa4[wa4_off + (i - 1)] + (fjac[(i - 1) + ldfjac * (j - 1)] * temp)
+                  wa4[wa4_off + (i - 1)] = wa4[wa4_off + (i - 1)] +
+                    fjac[i - 1 + ldfjac * (j - 1)] * temp
                   i = i + 1
                   cnt23 = cnt23 - 1
                 }
@@ -211,7 +270,7 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
                 continue tb20~
               }
               1 => {
-                fjac[(j - 1) + ldfjac * (j - 1)] = wa1[wa1_off + (j - 1)]
+                fjac[j - 1 + ldfjac * (j - 1)] = wa1[wa1_off + (j - 1)]
                 qtf[qtf_off + (j - 1)] = wa4[wa4_off + (j - 1)]
                 break tb20~
               }
@@ -238,11 +297,13 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
             let mut cnt26 = i_max(0, (j - 1 + 1) / 1)
             i = 1
             while cnt26 > 0 {
-              sum = sum + (fjac[(i - 1) + ldfjac * (j - 1)] * (qtf[qtf_off + (i - 1)] / fnorm))
+              sum = sum +
+                fjac[i - 1 + ldfjac * (j - 1)] *
+                (qtf[qtf_off + (i - 1)] / fnorm)
               i = i + 1
               cnt26 = cnt26 - 1
             }
-            gnorm = d_max(gnorm, d_abs((sum / wa2[wa2_off + (l - 1)])))
+            gnorm = d_max(gnorm, d_abs(sum / wa2[wa2_off + (l - 1)]))
             break tb25~
           }
           j = j + 1
@@ -266,7 +327,10 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         let mut cnt27 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt27 > 0 {
-          diag[diag_off + (j - 1)] = d_max(diag[diag_off + (j - 1)], wa2[wa2_off + (j - 1)])
+          diag[diag_off + (j - 1)] = d_max(
+            diag[diag_off + (j - 1)],
+            wa2[wa2_off + (j - 1)],
+          )
           j = j + 1
           cnt27 = cnt27 - 1
         }
@@ -278,14 +342,18 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         continue tb1~
       }
       8 => {
-        let mv28 = lmpar(n, fjac, 0, ldfjac, ipvt, diag, diag_off, qtf, qtf_off, delta, par, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off, wa4, wa4_off)
+        let mv28 = lmpar(
+          n, fjac, 0, ldfjac, ipvt, diag, diag_off, qtf, qtf_off, delta, par, wa1,
+          wa1_off, wa2, wa2_off, wa3, wa3_off, wa4, wa4_off,
+        )
         par = mv28
         let mut cnt29 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt29 > 0 {
           wa1[wa1_off + (j - 1)] = -wa1[wa1_off + (j - 1)]
           wa2[wa2_off + (j - 1)] = x[j - 1] + wa1[wa1_off + (j - 1)]
-          wa3[wa3_off + (j - 1)] = diag[diag_off + (j - 1)] * wa1[wa1_off + (j - 1)]
+          wa3[wa3_off + (j - 1)] = diag[diag_off + (j - 1)] *
+            wa1[wa1_off + (j - 1)]
           j = j + 1
           cnt29 = cnt29 - 1
         }
@@ -294,7 +362,9 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
           delta = d_min(delta, pnorm)
         }
         iflag = 1
-        let (mv30, mv31, mv32, mv33) = fcn(m, n, wa2, wa2_off, wa4, wa4_off, fjac, 0, ldfjac, iflag)
+        let (mv30, mv31, mv32, mv33) = fcn(
+          m, n, wa2, wa2_off, wa4, wa4_off, fjac, 0, ldfjac, iflag,
+        )
         m = mv30
         n = mv31
         ldfjac = mv32
@@ -306,8 +376,8 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         }
         fnorm1 = enorm(m, wa4, wa4_off)
         actred = -lmder_one
-        if (lmder_p1 * fnorm1) < fnorm {
-          actred = lmder_one - (d_sq(fnorm1 / fnorm))
+        if lmder_p1 * fnorm1 < fnorm {
+          actred = lmder_one - d_sq(fnorm1 / fnorm)
         }
         let mut cnt34 = i_max(0, (n - 1 + 1) / 1)
         j = 1
@@ -318,17 +388,18 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
           let mut cnt35 = i_max(0, (j - 1 + 1) / 1)
           i = 1
           while cnt35 > 0 {
-            wa3[wa3_off + (i - 1)] = wa3[wa3_off + (i - 1)] + (fjac[(i - 1) + ldfjac * (j - 1)] * temp)
+            wa3[wa3_off + (i - 1)] = wa3[wa3_off + (i - 1)] +
+              fjac[i - 1 + ldfjac * (j - 1)] * temp
             i = i + 1
             cnt35 = cnt35 - 1
           }
           j = j + 1
           cnt34 = cnt34 - 1
         }
-        temp1 = (enorm(n, wa3, wa3_off)) / fnorm
-        temp2 = ((f_sqrt(par)) * pnorm) / fnorm
-        prered = (temp1 * temp1) + ((temp2 * temp2) / lmder_p5)
-        dirder = -((temp1 * temp1) + (temp2 * temp2))
+        temp1 = enorm(n, wa3, wa3_off) / fnorm
+        temp2 = f_sqrt(par) * pnorm / fnorm
+        prered = temp1 * temp1 + temp2 * temp2 / lmder_p5
+        dirder = -(temp1 * temp1 + temp2 * temp2)
         ratio = lmder_zero
         if prered != lmder_zero {
           ratio = actred / prered
@@ -341,18 +412,18 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
           temp = lmder_p5
         }
         if actred < lmder_zero {
-          temp = (lmder_p5 * dirder) / (dirder + (lmder_p5 * actred))
+          temp = lmder_p5 * dirder / (dirder + lmder_p5 * actred)
         }
-        if ((lmder_p1 * fnorm1) >= fnorm) || (temp < lmder_p1) {
+        if lmder_p1 * fnorm1 >= fnorm || temp < lmder_p1 {
           temp = lmder_p1
         }
-        delta = temp * (d_min(delta, (pnorm / lmder_p1)))
+        delta = temp * d_min(delta, pnorm / lmder_p1)
         par = par / temp
         pc2 = 11
         continue tb1~
       }
       9 => {
-        if (par != lmder_zero) && (ratio < lmder_p75) {
+        if par != lmder_zero && ratio < lmder_p75 {
           pc2 = 10
           continue tb1~
         }
@@ -392,13 +463,18 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         continue tb1~
       }
       12 => {
-        if ((d_abs(actred)) <= ftol) && (prered <= ftol) && ((lmder_p5 * ratio) <= lmder_one) {
+        if d_abs(actred) <= ftol &&
+          prered <= ftol &&
+          lmder_p5 * ratio <= lmder_one {
           info = 1
         }
-        if delta <= (xtol * xnorm) {
+        if delta <= xtol * xnorm {
           info = 2
         }
-        if ((d_abs(actred)) <= ftol) && (prered <= ftol) && ((lmder_p5 * ratio) <= lmder_one) && (info == 2) {
+        if d_abs(actred) <= ftol &&
+          prered <= ftol &&
+          lmder_p5 * ratio <= lmder_one &&
+          info == 2 {
           info = 3
         }
         if info != 0 {
@@ -408,10 +484,12 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         if nfev >= maxfev {
           info = 5
         }
-        if ((d_abs(actred)) <= epsmch) && (prered <= epsmch) && ((lmder_p5 * ratio) <= lmder_one) {
+        if d_abs(actred) <= epsmch &&
+          prered <= epsmch &&
+          lmder_p5 * ratio <= lmder_one {
           info = 6
         }
-        if delta <= (epsmch * xnorm) {
+        if delta <= epsmch * xnorm {
           info = 7
         }
         if gnorm <= epsmch {
@@ -434,7 +512,9 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         }
         iflag = 0
         if nprint > 0 {
-          let (mv38, mv39, mv40, mv41) = fcn(m, n, x, 0, fvec, 0, fjac, 0, ldfjac, iflag)
+          let (mv38, mv39, mv40, mv41) = fcn(
+            m, n, x, 0, fvec, 0, fjac, 0, ldfjac, iflag,
+          )
           m = mv38
           n = mv39
           ldfjac = mv40
@@ -444,9 +524,7 @@ pub fn lmder(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         pc2 = 14
         continue tb1~
       }
-      14 => {
-        return (m, n, ldfjac, info, nfev, njev)
-      }
+      14 => return (m, n, ldfjac, info, nfev, njev)
       _ => panic()
     }
   }

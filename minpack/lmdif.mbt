@@ -2,7 +2,6 @@
 // share/minpack/lisp/lmdif.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let lmdif_one : Double = 1.0
 
@@ -26,7 +25,47 @@ let lmdif_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine LMDIF (share/minpack/lisp/lmdif.lisp).
-pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> (Int, Int, Int) raise, m : Int, n : Int, x : FixedArray[Double], fvec : FixedArray[Double], ftol : Double, xtol : Double, gtol : Double, maxfev : Int, epsfcn : Double, diag : FixedArray[Double], diag_off : Int, mode : Int, factor : Double, nprint : Int, info : Int, nfev : Int, fjac : FixedArray[Double], fjac_off : Int, ldfjac : Int, ipvt : FixedArray[Int], qtf : FixedArray[Double], qtf_off : Int, wa1 : FixedArray[Double], wa1_off : Int, wa2 : FixedArray[Double], wa2_off : Int, wa3 : FixedArray[Double], wa3_off : Int, wa4 : FixedArray[Double], wa4_off : Int) -> (Int, Int, Int, Int) raise {
+pub fn lmdif(
+  fcn : (
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> (Int32, Int32, Int32) raise,
+  m : Int32,
+  n : Int32,
+  x : FixedArray[Double],
+  fvec : FixedArray[Double],
+  ftol : Double,
+  xtol : Double,
+  gtol : Double,
+  maxfev : Int32,
+  epsfcn : Double,
+  diag : FixedArray[Double],
+  diag_off : Int32,
+  mode : Int32,
+  factor : Double,
+  nprint : Int32,
+  info : Int32,
+  nfev : Int32,
+  fjac : FixedArray[Double],
+  fjac_off : Int32,
+  ldfjac : Int32,
+  ipvt : FixedArray[Int32],
+  qtf : FixedArray[Double],
+  qtf_off : Int32,
+  wa1 : FixedArray[Double],
+  wa1_off : Int32,
+  wa2 : FixedArray[Double],
+  wa2_off : Int32,
+  wa3 : FixedArray[Double],
+  wa3_off : Int32,
+  wa4 : FixedArray[Double],
+  wa4_off : Int32,
+) -> (Int32, Int32, Int32, Int32) raise {
   let mut m = m
   let mut n = n
   let mut info = info
@@ -47,11 +86,11 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
   let mut temp1 : Double = 0.0
   let mut temp2 : Double = 0.0
   let mut xnorm : Double = 0.0
-  let mut i : Int = 0
-  let mut iflag : Int = 0
-  let mut iter : Int = 0
-  let mut j : Int = 0
-  let mut l : Int = 0
+  let mut i : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut iter : Int32 = 0
+  let mut j : Int32 = 0
+  let mut l : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -60,7 +99,14 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         info = 0
         iflag = 0
         nfev = 0
-        if (n <= 0) || (m < n) || (ldfjac < m) || (ftol < lmdif_zero) || (xtol < lmdif_zero) || (gtol < lmdif_zero) || (maxfev <= 0) || (factor <= lmdif_zero) {
+        if n <= 0 ||
+          m < n ||
+          ldfjac < m ||
+          ftol < lmdif_zero ||
+          xtol < lmdif_zero ||
+          gtol < lmdif_zero ||
+          maxfev <= 0 ||
+          factor <= lmdif_zero {
           pc2 = 13
           continue tb1~
         }
@@ -100,7 +146,9 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
       }
       2 => {
         iflag = 2
-        let (mv7, mv8, mv9) = fdjac2(fcn, m, n, x, fvec, fjac, fjac_off, ldfjac, iflag, epsfcn, wa4, wa4_off)
+        let (mv7, mv8, mv9) = fdjac2(
+          fcn, m, n, x, fvec, fjac, fjac_off, ldfjac, iflag, epsfcn, wa4, wa4_off,
+        )
         m = mv7
         n = mv8
         iflag = mv9
@@ -114,7 +162,7 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
           continue tb1~
         }
         iflag = 0
-        if (i_mod((iter - 1), nprint)) == 0 {
+        if i_mod(iter - 1, nprint) == 0 {
           let (mv10, mv11, mv12) = fcn(m, n, x, 0, fvec, 0, iflag)
           m = mv10
           n = mv11
@@ -128,7 +176,10 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         continue tb1~
       }
       3 => {
-        qrfac(m, n, fjac, fjac_off, ldfjac, true, ipvt, n, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off)
+        qrfac(
+          m, n, fjac, fjac_off, ldfjac, true, ipvt, n, wa1, wa1_off, wa2, wa2_off,
+          wa3, wa3_off,
+        )
         if iter != 1 {
           pc2 = 5
           continue tb1~
@@ -181,7 +232,7 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
           tb17~: while true {
             match pc18 {
               0 => {
-                if fjac[fjac_off + ((j - 1) + ldfjac * (j - 1))] == lmdif_zero {
+                if fjac[fjac_off + (j - 1 + ldfjac * (j - 1))] == lmdif_zero {
                   pc18 = 1
                   continue tb17~
                 }
@@ -189,15 +240,18 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
                 let mut cnt19 = i_max(0, (m - j + 1) / 1)
                 i = j
                 while cnt19 > 0 {
-                  sum = sum + (fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))] * wa4[wa4_off + (i - 1)])
+                  sum = sum +
+                    fjac[fjac_off + (i - 1 + ldfjac * (j - 1))] *
+                    wa4[wa4_off + (i - 1)]
                   i = i + 1
                   cnt19 = cnt19 - 1
                 }
-                temp = (-sum) / fjac[fjac_off + ((j - 1) + ldfjac * (j - 1))]
+                temp = -sum / fjac[fjac_off + (j - 1 + ldfjac * (j - 1))]
                 let mut cnt20 = i_max(0, (m - j + 1) / 1)
                 i = j
                 while cnt20 > 0 {
-                  wa4[wa4_off + (i - 1)] = wa4[wa4_off + (i - 1)] + (fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))] * temp)
+                  wa4[wa4_off + (i - 1)] = wa4[wa4_off + (i - 1)] +
+                    fjac[fjac_off + (i - 1 + ldfjac * (j - 1))] * temp
                   i = i + 1
                   cnt20 = cnt20 - 1
                 }
@@ -205,7 +259,8 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
                 continue tb17~
               }
               1 => {
-                fjac[fjac_off + ((j - 1) + ldfjac * (j - 1))] = wa1[wa1_off + (j - 1)]
+                fjac[fjac_off + (j - 1 + ldfjac * (j - 1))] = wa1[wa1_off +
+                  (j - 1)]
                 qtf[qtf_off + (j - 1)] = wa4[wa4_off + (j - 1)]
                 break tb17~
               }
@@ -232,11 +287,13 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
             let mut cnt23 = i_max(0, (j - 1 + 1) / 1)
             i = 1
             while cnt23 > 0 {
-              sum = sum + (fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))] * (qtf[qtf_off + (i - 1)] / fnorm))
+              sum = sum +
+                fjac[fjac_off + (i - 1 + ldfjac * (j - 1))] *
+                (qtf[qtf_off + (i - 1)] / fnorm)
               i = i + 1
               cnt23 = cnt23 - 1
             }
-            gnorm = d_max(gnorm, d_abs((sum / wa2[wa2_off + (l - 1)])))
+            gnorm = d_max(gnorm, d_abs(sum / wa2[wa2_off + (l - 1)]))
             break tb22~
           }
           j = j + 1
@@ -260,7 +317,10 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         let mut cnt24 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt24 > 0 {
-          diag[diag_off + (j - 1)] = d_max(diag[diag_off + (j - 1)], wa2[wa2_off + (j - 1)])
+          diag[diag_off + (j - 1)] = d_max(
+            diag[diag_off + (j - 1)],
+            wa2[wa2_off + (j - 1)],
+          )
           j = j + 1
           cnt24 = cnt24 - 1
         }
@@ -272,14 +332,18 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         continue tb1~
       }
       8 => {
-        let mv25 = lmpar(n, fjac, fjac_off, ldfjac, ipvt, diag, diag_off, qtf, qtf_off, delta, par, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off, wa4, wa4_off)
+        let mv25 = lmpar(
+          n, fjac, fjac_off, ldfjac, ipvt, diag, diag_off, qtf, qtf_off, delta, par,
+          wa1, wa1_off, wa2, wa2_off, wa3, wa3_off, wa4, wa4_off,
+        )
         par = mv25
         let mut cnt26 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt26 > 0 {
           wa1[wa1_off + (j - 1)] = -wa1[wa1_off + (j - 1)]
           wa2[wa2_off + (j - 1)] = x[j - 1] + wa1[wa1_off + (j - 1)]
-          wa3[wa3_off + (j - 1)] = diag[diag_off + (j - 1)] * wa1[wa1_off + (j - 1)]
+          wa3[wa3_off + (j - 1)] = diag[diag_off + (j - 1)] *
+            wa1[wa1_off + (j - 1)]
           j = j + 1
           cnt26 = cnt26 - 1
         }
@@ -299,8 +363,8 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         }
         fnorm1 = enorm(m, wa4, wa4_off)
         actred = -lmdif_one
-        if (lmdif_p1 * fnorm1) < fnorm {
-          actred = lmdif_one - (d_sq(fnorm1 / fnorm))
+        if lmdif_p1 * fnorm1 < fnorm {
+          actred = lmdif_one - d_sq(fnorm1 / fnorm)
         }
         let mut cnt30 = i_max(0, (n - 1 + 1) / 1)
         j = 1
@@ -311,17 +375,18 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
           let mut cnt31 = i_max(0, (j - 1 + 1) / 1)
           i = 1
           while cnt31 > 0 {
-            wa3[wa3_off + (i - 1)] = wa3[wa3_off + (i - 1)] + (fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))] * temp)
+            wa3[wa3_off + (i - 1)] = wa3[wa3_off + (i - 1)] +
+              fjac[fjac_off + (i - 1 + ldfjac * (j - 1))] * temp
             i = i + 1
             cnt31 = cnt31 - 1
           }
           j = j + 1
           cnt30 = cnt30 - 1
         }
-        temp1 = (enorm(n, wa3, wa3_off)) / fnorm
-        temp2 = ((f_sqrt(par)) * pnorm) / fnorm
-        prered = (temp1 * temp1) + ((temp2 * temp2) / lmdif_p5)
-        dirder = -((temp1 * temp1) + (temp2 * temp2))
+        temp1 = enorm(n, wa3, wa3_off) / fnorm
+        temp2 = f_sqrt(par) * pnorm / fnorm
+        prered = temp1 * temp1 + temp2 * temp2 / lmdif_p5
+        dirder = -(temp1 * temp1 + temp2 * temp2)
         ratio = lmdif_zero
         if prered != lmdif_zero {
           ratio = actred / prered
@@ -334,18 +399,18 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
           temp = lmdif_p5
         }
         if actred < lmdif_zero {
-          temp = (lmdif_p5 * dirder) / (dirder + (lmdif_p5 * actred))
+          temp = lmdif_p5 * dirder / (dirder + lmdif_p5 * actred)
         }
-        if ((lmdif_p1 * fnorm1) >= fnorm) || (temp < lmdif_p1) {
+        if lmdif_p1 * fnorm1 >= fnorm || temp < lmdif_p1 {
           temp = lmdif_p1
         }
-        delta = temp * (d_min(delta, (pnorm / lmdif_p1)))
+        delta = temp * d_min(delta, pnorm / lmdif_p1)
         par = par / temp
         pc2 = 11
         continue tb1~
       }
       9 => {
-        if (par != lmdif_zero) && (ratio < lmdif_p75) {
+        if par != lmdif_zero && ratio < lmdif_p75 {
           pc2 = 10
           continue tb1~
         }
@@ -385,13 +450,18 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         continue tb1~
       }
       12 => {
-        if ((d_abs(actred)) <= ftol) && (prered <= ftol) && ((lmdif_p5 * ratio) <= lmdif_one) {
+        if d_abs(actred) <= ftol &&
+          prered <= ftol &&
+          lmdif_p5 * ratio <= lmdif_one {
           info = 1
         }
-        if delta <= (xtol * xnorm) {
+        if delta <= xtol * xnorm {
           info = 2
         }
-        if ((d_abs(actred)) <= ftol) && (prered <= ftol) && ((lmdif_p5 * ratio) <= lmdif_one) && (info == 2) {
+        if d_abs(actred) <= ftol &&
+          prered <= ftol &&
+          lmdif_p5 * ratio <= lmdif_one &&
+          info == 2 {
           info = 3
         }
         if info != 0 {
@@ -401,10 +471,12 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         if nfev >= maxfev {
           info = 5
         }
-        if ((d_abs(actred)) <= epsmch) && (prered <= epsmch) && ((lmdif_p5 * ratio) <= lmdif_one) {
+        if d_abs(actred) <= epsmch &&
+          prered <= epsmch &&
+          lmdif_p5 * ratio <= lmdif_one {
           info = 6
         }
-        if delta <= (epsmch * xnorm) {
+        if delta <= epsmch * xnorm {
           info = 7
         }
         if gnorm <= epsmch {
@@ -436,9 +508,7 @@ pub fn lmdif(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, 
         pc2 = 14
         continue tb1~
       }
-      14 => {
-        return (m, n, info, nfev)
-      }
+      14 => return (m, n, info, nfev)
       _ => panic()
     }
   }

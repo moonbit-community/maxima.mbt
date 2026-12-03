@@ -90,7 +90,7 @@ fn le__range_ok(x : Value, lo : Value, hi : Value) -> Bool raise {
 ///|
 fn le__typep(x : Value, ty : Value) -> Bool raise {
   match ty {
-    Cons({ car: Sym(h), cdr: args }) =>
+    Cons({ car: Sym(h), cdr: args, }) =>
       match h.name {
         "or" => args.iter().any(t => le__typep(x, t) catch { _ => false })
         "and" => args.iter().all(t => le__typep(x, t) catch { _ => false })
@@ -99,7 +99,13 @@ fn le__typep(x : Value, ty : Value) -> Bool raise {
         "eql" => eql(x, car(args))
         "satisfies" => le__call1(car(args), x).truthy()
         "integer" => integerp(x) && le__range_ok(x, car(args), cadr(args))
-        "float" | "double-float" | "single-float" | "real" | "rational" | "short-float" | "long-float" =>
+        "float"
+        | "double-float"
+        | "single-float"
+        | "real"
+        | "rational"
+        | "short-float"
+        | "long-float" =>
           le__typep(x, Sym(h)) && le__range_ok(x, car(args), cadr(args))
         "mod" => integerp(x) && !minusp(x) && num_lt(x, car(args))
         "unsigned-byte" =>
@@ -117,16 +123,23 @@ fn le__typep(x : Value, ty : Value) -> Bool raise {
           })
         "cons" =>
           match x {
-            Cons({ car: a, cdr: d }) =>
-              (car(args) is Nil || le__type_name(car(args)) == "*" ||
-              le__typep(a, car(args))) &&
-              (cadr(args) is Nil || le__type_name(cadr(args)) == "*" ||
-              le__typep(d, cadr(args)))
+            Cons({ car: a, cdr: d, }) =>
+              (
+                car(args) is Nil ||
+                le__type_name(car(args)) == "*" ||
+                le__typep(a, car(args))
+              ) &&
+              (
+                cadr(args) is Nil ||
+                le__type_name(cadr(args)) == "*" ||
+                le__typep(d, cadr(args))
+              )
             _ => false
           }
         "complex" => complexp(x)
         "string" | "simple-string" | "base-string" => stringp(x)
-        "vector" | "simple-vector" | "array" | "simple-array" => arrayp(x) || stringp(x)
+        "vector" | "simple-vector" | "array" | "simple-array" =>
+          arrayp(x) || stringp(x)
         "function" => functionp(x)
         _ => le__typep(x, Sym(h))
       }
@@ -151,12 +164,17 @@ fn le__typep(x : Value, ty : Value) -> Bool raise {
         "unsigned-byte" => integerp(x) && !minusp(x)
         "signed-byte" => integerp(x)
         "ratio" => ratiop(x)
-        "float" | "double-float" | "single-float" | "short-float" | "long-float" | "flonum" =>
-          floatp(x)
+        "float"
+        | "double-float"
+        | "single-float"
+        | "short-float"
+        | "long-float"
+        | "flonum" => floatp(x)
         "complex" => complexp(x)
         "character" | "base-char" | "standard-char" => characterp(x)
         "string" | "simple-string" | "base-string" => stringp(x)
-        "vector" | "simple-vector" | "array" | "simple-array" => arrayp(x) || stringp(x)
+        "vector" | "simple-vector" | "array" | "simple-array" =>
+          arrayp(x) || stringp(x)
         "bit-vector" | "simple-bit-vector" => vectorp(x)
         "sequence" => x is (Nil | Cons(_) | Vec(_) | Str(_))
         "hash-table" => hash_table_p(x)
@@ -190,7 +208,12 @@ fn member_eql(x : Value, l : Value) -> Bool {
 fn le__type_of(x : Value) -> Value {
   match x {
     Nil => sym("null")
-    Sym(s) => if s.name.has_prefix(":") { sym("keyword") } else { sym("symbol") }
+    Sym(s) =>
+      if s.name.has_prefix(":") {
+        sym("keyword")
+      } else {
+        sym("symbol")
+      }
     Cons(_) => sym("cons")
     Fix(_) => sym("fixnum")
     Big(_) => sym("bignum")
@@ -281,9 +304,11 @@ fn le__condition_of_error(e : Error) -> Value? {
 fn le__error_of_condition(c : Value) -> LispError {
   let ty = le__condition_type(c)
   match c {
-    Struct(st) if ty == "simple-error" && st.slots[3] is Nil && st.slots[2] is Nil =>
-      LispError::SimpleError(le__condition_message(c))
-    Struct(st) if ty == "maxima-$error" => LispError::Condition(intern(ty), le__condition_message(c), st.slots[2])
+    Struct(st) if ty == "simple-error" &&
+      st.slots[3] is Nil &&
+      st.slots[2] is Nil => LispError::SimpleError(le__condition_message(c))
+    Struct(st) if ty == "maxima-$error" =>
+      LispError::Condition(intern(ty), le__condition_message(c), st.slots[2])
     _ => LispError::Condition(intern(ty), le__condition_message(c), c)
   }
 }
@@ -293,11 +318,11 @@ fn le__error_of_condition(c : Value) -> LispError {
 fn le__condition_matches(c : Value, ty : Value) -> Bool {
   match ty {
     Sym(s) => le__subtype_name(le__condition_type(c), s.name)
-    Cons({ car: Sym({ name: "or", .. }), cdr: tys }) =>
+    Cons({ car: Sym({ name: "or", .. }), cdr: tys, }) =>
       tys.iter().any(t => le__condition_matches(c, t))
-    Cons({ car: Sym({ name: "and", .. }), cdr: tys }) =>
+    Cons({ car: Sym({ name: "and", .. }), cdr: tys, }) =>
       tys.iter().all(t => le__condition_matches(c, t))
-    Cons({ car: Sym({ name: "not", .. }), cdr: tys }) =>
+    Cons({ car: Sym({ name: "not", .. }), cdr: tys, }) =>
       !le__condition_matches(c, car(tys))
     _ => false
   }
@@ -355,10 +380,7 @@ fn le__signal(c : Value) -> Unit raise {
 
 ///|
 /// Build a condition object from ERROR/SIGNAL/WARN arguments.
-fn le__coerce_condition(
-  a : Array[Value],
-  default_type : String,
-) -> Value raise {
+fn le__coerce_condition(a : Array[Value], default_type : String) -> Value raise {
   let d = le__arg(a, 0)
   match d {
     Str(fmt) => {
@@ -388,8 +410,7 @@ fn le__coerce_condition(
         Some(r) => {
           let text = match r {
             Str(_) => lstring(r)
-            _ =>
-              with_output_to_string(st => le__funcall(r, [c, st]) |> ignore)
+            _ => with_output_to_string(st => le__funcall(r, [c, st]) |> ignore)
           }
           match c {
             Struct(st) => st.slots[1] = Str(text)
@@ -401,7 +422,9 @@ fn le__coerce_condition(
             match c {
               Struct(st) =>
                 st.slots[1] = Str(
-                  "Condition of type " + string_upcase(s.name) + " was signalled.",
+                  "Condition of type " +
+                  string_upcase(s.name) +
+                  " was signalled.",
                 )
               _ => ()
             }
@@ -562,21 +585,29 @@ fn le__register_conditions() -> Unit {
   le__def("make-condition", a => le__coerce_condition(a, "simple-condition"))
   le__def("si::handler-case-fn", a => le__handler_case_fn(a))
   le__def("si::handler-bind-fn", a => le__handler_bind_fn(a))
-  le__def("simple-condition-format-control", a => match le__arg(a, 0) {
-    Struct(st) => getf(st.slots[3], sym(":format-control"))
-    _ => Nil
+  le__def("simple-condition-format-control", a => {
+    match le__arg(a, 0) {
+      Struct(st) => getf(st.slots[3], sym(":format-control"))
+      _ => Nil
+    }
   })
-  le__def("simple-condition-format-arguments", a => match le__arg(a, 0) {
-    Struct(st) => getf(st.slots[3], sym(":format-arguments"))
-    _ => Nil
+  le__def("simple-condition-format-arguments", a => {
+    match le__arg(a, 0) {
+      Struct(st) => getf(st.slots[3], sym(":format-arguments"))
+      _ => Nil
+    }
   })
-  le__def("type-error-datum", a => match le__arg(a, 0) {
-    Struct(st) => st.slots[2]
-    _ => Nil
+  le__def("type-error-datum", a => {
+    match le__arg(a, 0) {
+      Struct(st) => st.slots[2]
+      _ => Nil
+    }
   })
-  le__def("cell-error-name", a => match le__arg(a, 0) {
-    Struct(st) => st.slots[2]
-    _ => Nil
+  le__def("cell-error-name", a => {
+    match le__arg(a, 0) {
+      Struct(st) => st.slots[2]
+      _ => Nil
+    }
   })
   le__def("invoke-debugger", a => raise le__error_of_condition(le__arg(a, 0)))
   le__def("si::define-condition", a => {
@@ -594,9 +625,11 @@ fn le__register_conditions() -> Unit {
       slots.push((sname, initarg))
       for reader in caddr(sl).iter() {
         let ia = initarg
-        defun(reader, args => match le__arg(args, 0) {
-          Struct(st) => getf(st.slots[3], ia)
-          _ => Nil
+        defun(reader, args => {
+          match le__arg(args, 0) {
+            Struct(st) => getf(st.slots[3], ia)
+            _ => Nil
+          }
         })
       }
     }
@@ -628,7 +661,7 @@ fn le__struct_option(opts : Value, name : String) -> Value? {
   for o in opts.iter() {
     match o {
       Sym(s) if s.name == name => return Some(Nil)
-      Cons({ car: Sym(s), cdr: rest }) if s.name == name => return Some(rest)
+      Cons({ car: Sym(s), cdr: rest, }) if s.name == name => return Some(rest)
       _ => ()
     }
   }
@@ -639,12 +672,12 @@ fn le__struct_option(opts : Value, name : String) -> Value? {
 fn le__m_defstruct(form : Value, _env : LeEnv) -> Value raise {
   let spec = cadr(form)
   let (name, opts) = match spec {
-    Cons({ car: n, cdr: o }) => (n, o)
+    Cons({ car: n, cdr: o, }) => (n, o)
     _ => (spec, Nil)
   }
   let sname = le__type_name(name)
   let mut body = cddr(form)
-  if body is Cons({ car: Str(_), cdr: rest }) {
+  if body is Cons({ car: Str(_), cdr: rest, }) {
     body = rest
   }
   let conc = match le__struct_option(opts, ":conc-name") {
@@ -671,13 +704,14 @@ fn le__m_defstruct(form : Value, _env : LeEnv) -> Value raise {
           for x in ps {
             slots.push(x)
           }
-        None => le__error("defstruct: unknown included structure " + p) |> ignore
+        None =>
+          le__error("defstruct: unknown included structure " + p) |> ignore
       }
     None => ()
   }
   for sl in body.iter() {
     match sl {
-      Cons({ car: n, cdr: rest }) => slots.push((n, car(rest)))
+      Cons({ car: n, cdr: rest, }) => slots.push((n, car(rest)))
       _ => slots.push((sl, Nil))
     }
   }
@@ -704,7 +738,7 @@ fn le__m_defstruct(form : Value, _env : LeEnv) -> Value raise {
   let ctor_specs = []
   for o in opts.iter() {
     match o {
-      Cons({ car: Sym({ name: ":constructor", .. }), cdr: rest }) =>
+      Cons({ car: Sym({ name: ":constructor", .. }), cdr: rest, }) =>
         ctor_specs.push(rest)
       _ => ()
     }
@@ -714,15 +748,32 @@ fn le__m_defstruct(form : Value, _env : LeEnv) -> Value raise {
   }
   let build = (vals : Value) => {
     match rep_type {
-      "list" => cons(sym("list"), if named { cons(le__quote(name), vals) } else { vals })
-      "vector" => cons(sym("vector"), if named { cons(le__quote(name), vals) } else { vals })
-      _ => list3(sym("si::make-struct"), le__quote(name), cons(sym("list"), vals))
+      "list" =>
+        cons(
+          sym("list"),
+          if named {
+            cons(le__quote(name), vals)
+          } else {
+            vals
+          },
+        )
+      "vector" =>
+        cons(
+          sym("vector"),
+          if named {
+            cons(le__quote(name), vals)
+          } else {
+            vals
+          },
+        )
+      _ =>
+        list3(sym("si::make-struct"), le__quote(name), cons(sym("list"), vals))
     }
   }
   for cs in ctor_specs {
     match cs {
       Cons({ car: Nil, .. }) => ()
-      Cons({ car: cname, cdr: Cons({ car: boa, .. }) }) => {
+      Cons({ car: cname, cdr: Cons({ car: boa, .. }), }) => {
         // BOA constructor
         let vars = []
         le__loop_pattern_vars(boa, vars)
@@ -736,20 +787,29 @@ fn le__m_defstruct(form : Value, _env : LeEnv) -> Value raise {
             match x {
               Sym(_) if mode == "&optional" || mode == "&key" => {
                 let d = slots.iter().find_first(s => eq(s.0, x))
-                ll.add(list2(x, match d {
-                  Some(s) => s.1
-                  None => Nil
-                }))
+                ll.add(
+                  list2(
+                    x,
+                    match d {
+                      Some(s) => s.1
+                      None => Nil
+                    },
+                  ),
+                )
               }
               _ => ll.add(x)
             }
           }
         }
-        let vals = list(slots.map(s => if vars.iter().any(v => eq(v, s.0)) {
-          s.0
-        } else {
-          s.1
-        }))
+        let vals = list(
+          slots.map(s => {
+            if vars.iter().any(v => eq(v, s.0)) {
+              s.0
+            } else {
+              s.1
+            }
+          }),
+        )
         forms.add(list4(sym("defun"), cname, ll.result(), build(vals)))
       }
       _ => {
@@ -758,7 +818,9 @@ fn le__m_defstruct(form : Value, _env : LeEnv) -> Value raise {
           _ => sym("make-" + sname)
         }
         let ll = cons(sym("&key"), list(slots.map(s => list2(s.0, s.1))))
-        forms.add(list4(sym("defun"), cname, ll, build(list(slots.map(s => s.0)))))
+        forms.add(
+          list4(sym("defun"), cname, ll, build(list(slots.map(s => s.0)))),
+        )
       }
     }
   }
@@ -882,19 +944,20 @@ fn le__register_structs() -> Unit {
     }
     le__arg(a, 0)
   })
-  le__def("si::make-struct", a => make_struct(
-    le__type_name(le__arg(a, 0)),
-    list_to_array(le__arg(a, 1)),
-  ))
-  le__def("si::struct-ref", a => struct_ref(le__arg(a, 0), le__int(le__arg(a, 1))))
-  le__def("si::setslot", a => struct_set(
-    le__arg(a, 0),
-    le__int(le__arg(a, 1)),
-    le__arg(a, 2),
-  ))
-  le__def("si::copy-struct", a => match le__arg(a, 0) {
-    Struct(st) => Struct({ stype: st.stype, slots: st.slots.copy() })
-    x => x
+  le__def("si::make-struct", a => {
+    make_struct(le__type_name(le__arg(a, 0)), list_to_array(le__arg(a, 1)))
+  })
+  le__def("si::struct-ref", a => {
+    struct_ref(le__arg(a, 0), le__int(le__arg(a, 1)))
+  })
+  le__def("si::setslot", a => {
+    struct_set(le__arg(a, 0), le__int(le__arg(a, 1)), le__arg(a, 2))
+  })
+  le__def("si::copy-struct", a => {
+    match le__arg(a, 0) {
+      Struct(st) => Struct({ stype: st.stype, slots: st.slots.copy(), })
+      x => x
+    }
   })
   le__def("copy-structure", a => funcall(sym("si::copy-struct"), a))
   le__def("si::set-struct-printer", a => {
@@ -902,7 +965,9 @@ fn le__register_structs() -> Unit {
     let f = le__arg(a, 1)
     let obj_style = le__arg(a, 2).truthy()
     struct_print_functions[name] = if obj_style {
-      lfunc("print-object", args => le__funcall(f, [le__arg(args, 0), le__arg(args, 1)]))
+      lfunc("print-object", args => {
+        le__funcall(f, [le__arg(args, 0), le__arg(args, 1)])
+      })
     } else {
       f
     }
@@ -914,7 +979,7 @@ fn le__register_structs() -> Unit {
 // Arrays
 
 ///|
-fn le__dims_of(v : Value) -> Array[Int] raise {
+fn le__dims_of(v : Value) -> Array[Int32] raise {
   match v {
     Nil => []
     Cons(_) => list_to_array(v).map(x => to_int(x))
@@ -934,8 +999,14 @@ fn le__elt_type_name(ty : Value) -> String {
         "double-float" | "flonum" | "float" | "single-float" => "double-float"
         _ => "t"
       }
-    Cons({ car: Sym({ name: "unsigned-byte" | "signed-byte" | "integer" | "mod", .. }), .. }) =>
-      "fixnum"
+    Cons(
+      {
+        car: Sym(
+          { name: "unsigned-byte" | "signed-byte" | "integer" | "mod", .. },
+        ),
+        ..
+      },
+    ) => "fixnum"
     _ => "t"
   }
 }
@@ -957,7 +1028,7 @@ fn le__register_arrays() -> Unit {
         match arr {
           Vec(v) => {
             let data : Array[Value] = []
-            fn flat(x : Value, k : Int) -> Unit raise {
+            fn flat(x : Value, k : Int32) -> Unit raise {
               if k == dims.length() {
                 data.push(x)
               } else {
@@ -988,32 +1059,40 @@ fn le__register_arrays() -> Unit {
     }
   })
   le__def("svref", a => aref1(le__arg(a, 0), le__int(le__arg(a, 1))))
-  le__def("row-major-aref", a => match le__arg(a, 0) {
-    Vec(v) => v.data[le__int(le__arg(a, 1))]
-    _ => Nil
+  le__def("row-major-aref", a => {
+    match le__arg(a, 0) {
+      Vec(v) => v.data[le__int(le__arg(a, 1))]
+      _ => Nil
+    }
   })
   le__def("si::setaref", a => {
     let x = le__arg(a, 0)
     let v = a[a.length() - 1]
-    let idx = a[1:a.length() - 1].to_array().map(i => to_int(i) catch { _ => 0 })
+    let idx = a[1:a.length() - 1]
+      .to_array()
+      .map(i => to_int(i) catch { _ => 0 })
     aset(x, idx, v) |> ignore
     v
   })
   le__def("array-dimensions", a => array_dimensions(le__arg(a, 0)))
-  le__def("array-dimension", a => int(
-    array_dimension(le__arg(a, 0), le__int(le__arg(a, 1))),
-  ))
+  le__def("array-dimension", a => {
+    int(array_dimension(le__arg(a, 0), le__int(le__arg(a, 1))))
+  })
   le__def("array-rank", a => int(array_rank(le__arg(a, 0))))
   le__def("array-total-size", a => int(array_total_size(le__arg(a, 0))))
-  le__def("array-element-type", a => match le__arg(a, 0) {
-    Vec(v) => sym(v.elt)
-    Str(_) => sym("character")
-    _ => t
+  le__def("array-element-type", a => {
+    match le__arg(a, 0) {
+      Vec(v) => sym(v.elt)
+      Str(_) => sym("character")
+      _ => t
+    }
   })
   le__def("adjustable-array-p", a => le__bool(vectorp(le__arg(a, 0))))
-  le__def("array-has-fill-pointer-p", a => match le__arg(a, 0) {
-    Vec({ fill: Some(_), .. }) => t
-    _ => Nil
+  le__def("array-has-fill-pointer-p", a => {
+    match le__arg(a, 0) {
+      Vec({ fill: Some(_), .. }) => t
+      _ => Nil
+    }
   })
   le__def("fill-pointer", a => int(fill_pointer(le__arg(a, 0))))
   le__def("si::setfillptr", a => {
@@ -1033,9 +1112,9 @@ fn le__register_arrays() -> Unit {
       _ => Nil
     }
   })
-  le__def("vector-push-extend", a => int(
-    vector_push_extend(le__arg(a, 0), le__arg(a, 1)),
-  ))
+  le__def("vector-push-extend", a => {
+    int(vector_push_extend(le__arg(a, 0), le__arg(a, 1)))
+  })
   le__def("vector-pop", a => vector_pop(le__arg(a, 0)))
   le__def("adjust-array", a => {
     let x = le__arg(a, 0)
@@ -1050,9 +1129,13 @@ fn le__register_arrays() -> Unit {
     }
     r
   })
-  le__def("vectorp", a => le__bool(vectorp(le__arg(a, 0)) || stringp(le__arg(a, 0))))
+  le__def("vectorp", a => {
+    le__bool(vectorp(le__arg(a, 0)) || stringp(le__arg(a, 0)))
+  })
   le__def("simple-vector-p", a => le__bool(vectorp(le__arg(a, 0))))
-  le__def("arrayp", a => le__bool(arrayp(le__arg(a, 0)) || stringp(le__arg(a, 0))))
+  le__def("arrayp", a => {
+    le__bool(arrayp(le__arg(a, 0)) || stringp(le__arg(a, 0)))
+  })
   le__def("vector", a => vector(a))
   le__def("si::string-append-fill", a => {
     let target = le__arg(a, 0)
@@ -1114,7 +1197,9 @@ fn le__register_symbols() -> Unit {
   })
   le__def("si::in-package", a => {
     let p = string_downcase(le__str(le__arg(a, 0)))
-    @lisp.reader_package.val = if p == "cl-user" || p == "common-lisp-user" || p == "user" {
+    @lisp.reader_package.val = if p == "cl-user" ||
+      p == "common-lisp-user" ||
+      p == "user" {
       "maxima"
     } else {
       p
@@ -1143,7 +1228,11 @@ fn le__register_symbols() -> Unit {
       _ => Nil
     }
   })
-  for name in ["use-package", "export", "import", "shadow", "shadowing-import", "unexport", "unuse-package"] {
+  for
+    name in [
+      "use-package", "export", "import", "shadow", "shadowing-import", "unexport",
+      "unuse-package",
+    ] {
     le__def(name, _ => t)
   }
   le__def("intern", a => {
@@ -1161,7 +1250,12 @@ fn le__register_symbols() -> Unit {
     let name = le__str(le__arg(a, 0))
     match find_symbol(name) {
       Sym(_) as s => le__values([s, sym(":internal")])
-      _ => if name == "nil" { le__values([Nil, sym(":internal")]) } else { le__values([Nil, Nil]) }
+      _ =>
+        if name == "nil" {
+          le__values([Nil, sym(":internal")])
+        } else {
+          le__values([Nil, Nil])
+        }
     }
   })
   le__def("unintern", _ => t)
@@ -1197,10 +1291,12 @@ fn le__register_symbols() -> Unit {
   })
   le__def("fdefinition", a => funcall(sym("symbol-function"), a))
   // FBOUNDP's true value is the function (as SBCL returns it)
-  le__def("fboundp", a => match le__arg(a, 0) {
-    Sym({ func: Some(lf), .. }) => Func(lf)
-    Sym(s) if le__special_forms().contains(s.name) => t
-    s => if lisp_macro_p(s) { t } else { Nil }
+  le__def("fboundp", a => {
+    match le__arg(a, 0) {
+      Sym({ func: Some(lf), .. }) => Func(lf)
+      Sym(s) if le__special_forms().contains(s.name) => t
+      s => if lisp_macro_p(s) { t } else { Nil }
+    }
   })
   le__def("symbol-value", a => {
     let x = le__arg(a, 0)
@@ -1220,7 +1316,7 @@ fn le__register_symbols() -> Unit {
 let le__open_files : Array[(LStream, String, StringBuilder, String)] = []
 
 ///|
-fn le__stream_arg(a : Array[Value], i : Int) -> Value {
+fn le__stream_arg(a : Array[Value], i : Int32) -> Value {
   if i < a.length() {
     a[i]
   } else {
@@ -1244,7 +1340,8 @@ fn le__open(a : Array[Value]) -> Value raise {
   match dir {
     Sym({ name: ":output" | ":io", .. }) => {
       let if_exists = le__kwarg_or(a, 1, ":if-exists", Nil)
-      let prefix = if if_exists is Sym({ name: ":append", .. }) && probe_file(path) {
+      let prefix = if if_exists is Sym({ name: ":append", .. }) &&
+        probe_file(path) {
         read_file(path)
       } else {
         ""
@@ -1274,7 +1371,12 @@ fn le__open(a : Array[Value]) -> Value raise {
       le__open_files.push((st, path, buf, "open"))
       Stream(st)
     }
-    Sym({ name: ":probe", .. }) => if probe_file(path) { Str(path) } else { Nil }
+    Sym({ name: ":probe", .. }) =>
+      if probe_file(path) {
+        Str(path)
+      } else {
+        Nil
+      }
     _ =>
       if probe_file(path) {
         open_input_file(path)
@@ -1318,7 +1420,8 @@ fn le__path_parts(p : String) -> (String, String, String) {
     None => ("", p)
   }
   match base.rev_find(".") {
-    Some(i) if i > 0 => (dir, base.substring(end=i), base.substring(start=i + 1))
+    Some(i) if i > 0 =>
+      (dir, base.substring(end=i), base.substring(start=i + 1))
     _ => (dir, base, "")
   }
 }
@@ -1329,7 +1432,10 @@ fn le__register_streams() -> Unit {
   le__def("prin1", a => prin1(le__arg(a, 0), stream=le__stream_arg(a, 1)))
   le__def("princ", a => princ(le__arg(a, 0), stream=le__stream_arg(a, 1)))
   le__def("pprint", a => {
-    write_string("\n" + prin1_to_string(le__arg(a, 0)), stream=le__stream_arg(a, 1))
+    write_string(
+      "\n" + prin1_to_string(le__arg(a, 0)),
+      stream=le__stream_arg(a, 1),
+    )
     le__values([])
   })
   le__def("write", a => {
@@ -1353,7 +1459,10 @@ fn le__register_streams() -> Unit {
     let s = le__str(le__arg(a, 0))
     let cs = string_chars(s)
     let (st, en) = le__start_end(a, 2, cs.length())
-    write_string(chars_to_string(cs[st:en].to_array()), stream=le__stream_arg(a, 1))
+    write_string(
+      chars_to_string(cs[st:en].to_array()),
+      stream=le__stream_arg(a, 1),
+    )
     le__arg(a, 0)
   })
   le__def("write-line", a => {
@@ -1443,43 +1552,62 @@ fn le__register_streams() -> Unit {
     let eof_error = if a.length() > 1 { a[1].truthy() } else { true }
     let start = to_int(le__kwarg_or(a, 3, ":start", Fix(0L)))
     le__init_reader_hooks()
-    let (v, pos) = @lisp.lread_from_string(s, start~, eof_error~, eof_value=le__arg(a, 2))
+    let (v, pos) = @lisp.lread_from_string(
+      s,
+      start~,
+      eof_error~,
+      eof_value=le__arg(a, 2),
+    )
     le__values([v, int(pos)])
   })
   le__def("make-string-output-stream", _ => make_string_output_stream())
-  le__def("get-output-stream-string", a => Str(
-    get_output_stream_string(le__arg(a, 0)),
-  ))
+  le__def("get-output-stream-string", a => {
+    Str(get_output_stream_string(le__arg(a, 0)))
+  })
   le__def("make-string-input-stream", a => {
     let s = le__str(le__arg(a, 0))
     let cs = string_chars(s)
     let st = if a.length() > 1 { le__int(a[1]) } else { 0 }
-    let en = if a.length() > 2 && a[2].truthy() { le__int(a[2]) } else { cs.length() }
+    let en = if a.length() > 2 && a[2].truthy() {
+      le__int(a[2])
+    } else {
+      cs.length()
+    }
     make_string_input_stream(chars_to_string(cs[st:en].to_array()))
   })
   le__def("streamp", a => le__bool(streamp(le__arg(a, 0))))
-  le__def("input-stream-p", a => match le__arg(a, 0) {
-    Stream(st) => le__bool(st.is_input)
-    _ => Nil
+  le__def("input-stream-p", a => {
+    match le__arg(a, 0) {
+      Stream(st) => le__bool(st.is_input)
+      _ => Nil
+    }
   })
-  le__def("output-stream-p", a => match le__arg(a, 0) {
-    Stream(st) => le__bool(!st.is_input)
-    _ => Nil
+  le__def("output-stream-p", a => {
+    match le__arg(a, 0) {
+      Stream(st) => le__bool(!st.is_input)
+      _ => Nil
+    }
   })
-  le__def("open-stream-p", a => match le__arg(a, 0) {
-    Stream(st) => le__bool(!st.eof)
-    _ => Nil
+  le__def("open-stream-p", a => {
+    match le__arg(a, 0) {
+      Stream(st) => le__bool(!st.eof)
+      _ => Nil
+    }
   })
   le__def("interactive-stream-p", _ => Nil)
   le__def("open", a => le__open(a))
   le__def("close", a => le__close(le__arg(a, 0)))
-  le__def("file-length", a => match le__arg(a, 0) {
-    Stream(st) => int(string_length(st.input))
-    _ => Nil
+  le__def("file-length", a => {
+    match le__arg(a, 0) {
+      Stream(st) => int(string_length(st.input))
+      _ => Nil
+    }
   })
-  le__def("file-position", a => match le__arg(a, 0) {
-    Stream(st) => int(st.pos)
-    _ => Nil
+  le__def("file-position", a => {
+    match le__arg(a, 0) {
+      Stream(st) => int(st.pos)
+      _ => Nil
+    }
   })
   le__def("princ-to-string", a => Str(princ_to_string(le__arg(a, 0))))
   le__def("prin1-to-string", a => Str(prin1_to_string(le__arg(a, 0))))
@@ -1488,14 +1616,24 @@ fn le__register_streams() -> Unit {
       Some(v) => v.truthy()
       None => true
     }
-    Str(if esc { prin1_to_string(le__arg(a, 0)) } else { princ_to_string(le__arg(a, 0)) })
+    Str(
+      if esc {
+        prin1_to_string(le__arg(a, 0))
+      } else {
+        princ_to_string(le__arg(a, 0))
+      },
+    )
   })
   le__def("format", a => {
     let dest = le__arg(a, 0)
     let ctl = le__arg(a, 1)
     match ctl {
       Func(_) => {
-        le__funcall(ctl, [if dest is Nil { make_string_output_stream() } else { dest }] + a[2:].to_array())
+        le__funcall(
+          ctl,
+          [if dest is Nil { make_string_output_stream() } else { dest }] +
+          a[2:].to_array(),
+        )
         |> ignore
         Nil
       }
@@ -1518,7 +1656,9 @@ fn le__register_streams() -> Unit {
     let (_, n, ty) = le__path_parts(le__str(le__arg(a, 0)))
     Str(if ty == "" { n } else { n + "." + ty })
   })
-  le__def("directory-namestring", a => Str(le__path_parts(le__str(le__arg(a, 0))).0))
+  le__def("directory-namestring", a => {
+    Str(le__path_parts(le__str(le__arg(a, 0))).0)
+  })
   le__def("pathname-name", a => Str(le__path_parts(le__str(le__arg(a, 0))).1))
   le__def("pathname-type", a => {
     let ty = le__path_parts(le__str(le__arg(a, 0))).2
@@ -1533,7 +1673,11 @@ fn le__register_streams() -> Unit {
     if d == "" {
       return Nil
     }
-    let parts = d.split("/").to_array().map(x => x.to_string()).filter(x => x != "")
+    let parts = d
+      .split("/")
+      .to_array()
+      .map(x => x.to_string())
+      .filter(x => x != "")
     cons(
       sym(if d.has_prefix("/") { ":absolute" } else { ":relative" }),
       list(parts.map(p => Str(p))),
@@ -1545,7 +1689,7 @@ fn le__register_streams() -> Unit {
       Some(d) => le__path_parts(le__str(d))
     }
     let dir = match le__kwarg(a, 0, ":directory") {
-      Some(Cons({ car: kind, cdr: parts })) => {
+      Some(Cons({ car: kind, cdr: parts, })) => {
         let sb = StringBuilder::new()
         if kind is Sym({ name: ":absolute", .. }) {
           sb.write_string("/")
@@ -1582,9 +1726,11 @@ fn le__register_streams() -> Unit {
     let ty = if pt == "" { dt } else { pt }
     Str(dir + name + (if ty == "" { "" } else { "." + ty }))
   })
-  le__def("user-homedir-pathname", _ => match getenv("HOME") {
-    Some(h) => Str(if h.has_suffix("/") { h } else { h + "/" })
-    None => Str("/")
+  le__def("user-homedir-pathname", _ => {
+    match getenv("HOME") {
+      Some(h) => Str(if h.has_suffix("/") { h } else { h + "/" })
+      None => Str("/")
+    }
   })
   le__def("ensure-directories-exist", a => le__arg(a, 0))
   le__def("directory", a => {
@@ -1593,10 +1739,12 @@ fn le__register_streams() -> Unit {
     let dir = if d == "" { "." } else { d }
     list(list_directory(dir).map(f => Str(d + f)))
   })
-  le__def("file-write-date", a => if probe_file(le__str(le__arg(a, 0))) {
-    Fix(0L)
-  } else {
-    Nil
+  le__def("file-write-date", a => {
+    if probe_file(le__str(le__arg(a, 0))) {
+      Fix(0L)
+    } else {
+      Nil
+    }
   })
 }
 
@@ -1636,27 +1784,33 @@ fn le__register_eval() -> Unit {
     let (f, ex) = le__macroexpand(le__arg(a, 0), le__cur_env.val)
     le__values([f, le__bool(ex)])
   })
-  le__def("macro-function", a => match le__arg(a, 0) {
-    Sym(s) =>
-      match le__global_macro_or_library(s) {
-        Some(m) => m
-        None =>
-          match le__builtin_macros().get(s.name) {
-            Some(exp) => lfunc(s.name, args => exp(le__arg(args, 0), Top))
-            None => Nil
-          }
-      }
-    _ => Nil
+  le__def("macro-function", a => {
+    match le__arg(a, 0) {
+      Sym(s) =>
+        match le__global_macro_or_library(s) {
+          Some(m) => m
+          None =>
+            match le__builtin_macros().get(s.name) {
+              Some(exp) => lfunc(s.name, args => exp(le__arg(args, 0), Top))
+              None => Nil
+            }
+        }
+      _ => Nil
+    }
   })
-  le__def("special-operator-p", a => match le__arg(a, 0) {
-    Sym(s) => le__bool(le__special_forms().contains(s.name))
-    _ => Nil
+  le__def("special-operator-p", a => {
+    match le__arg(a, 0) {
+      Sym(s) => le__bool(le__special_forms().contains(s.name))
+      _ => Nil
+    }
   })
-  le__def("constantp", a => match le__arg(a, 0) {
-    Sym(s) => le__bool(s.constant || s.name == "t" || s.name.has_prefix(":"))
-    Cons({ car: Sym({ name: "quote", .. }), .. }) => t
-    Cons(_) => Nil
-    _ => t
+  le__def("constantp", a => {
+    match le__arg(a, 0) {
+      Sym(s) => le__bool(s.constant || s.name == "t" || s.name.has_prefix(":"))
+      Cons({ car: Sym({ name: "quote", .. }), .. }) => t
+      Cons(_) => Nil
+      _ => t
+    }
   })
   le__def("compile", a => {
     // the evaluator compiles on definition: return the function
@@ -1693,17 +1847,21 @@ fn le__register_eval() -> Unit {
   le__def("room", _ => Nil)
   le__def("gc", _ => Nil)
   le__def("decode-universal-time", a => le__decode_time(to_int64(le__arg(a, 0))))
-  le__def("get-decoded-time", _ => le__decode_time(
-    (wall_time_ms() / 1000UL).reinterpret_as_int64() + 2208988800L,
-  ))
+  le__def("get-decoded-time", _ => {
+    le__decode_time(
+      (wall_time_ms() / 1000UL).reinterpret_as_int64() + 2208988800L,
+    )
+  })
   le__def("get-universal-time", _ => {
     let ms = wall_time_ms()
     int64((ms / 1000UL).reinterpret_as_int64() + 2208988800L)
   })
-  le__def("get-internal-real-time", _ => int64(
-    wall_time_ms().reinterpret_as_int64() * 1000L,
-  ))
-  le__def("get-internal-run-time", _ => int64((cpu_time() * 1000000.0).to_int64()))
+  le__def("get-internal-real-time", _ => {
+    int64(wall_time_ms().reinterpret_as_int64() * 1000L)
+  })
+  le__def("get-internal-run-time", _ => {
+    int64((cpu_time() * 1000000.0).to_int64())
+  })
   le__def("machine-type", _ => Str("unknown"))
   le__def("machine-instance", _ => Str("unknown"))
   le__def("machine-version", _ => Str("unknown"))
@@ -1761,7 +1919,7 @@ let le__methods : Map[String, Array[(Array[Value], Value)]] = Map::new()
 ///|
 fn le__specializer_ok(x : Value, spec : Value) -> Bool raise {
   match spec {
-    Cons({ car: Sym({ name: "eql", .. }), cdr: Cons({ car: v, .. }) }) =>
+    Cons({ car: Sym({ name: "eql", .. }), cdr: Cons({ car: v, .. }), }) =>
       eql(x, le__eval_toplevel(v))
     _ => le__typep(x, spec)
   }
@@ -1819,7 +1977,9 @@ fn le__add_method(a : Array[Value]) -> Value raise {
       Some(f) => le__funcall(f, args)
       None =>
         le__error(
-          "no applicable method for " + prin1_to_string(name) + " on " +
+          "no applicable method for " +
+          prin1_to_string(name) +
+          " on " +
           prin1_to_string(list(args)),
         )
     }

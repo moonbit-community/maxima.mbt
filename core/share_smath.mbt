@@ -39,7 +39,7 @@ fn d_to_mx_display() -> Value raise {
 
 ///|
 /// Execute KILL(S), then re-LOAD smath and set display.
-fn d_smkill(s? : Value = Nil) -> Value raise {
+fn d_smkill(s~ : Value = Nil) -> Value raise {
   mfuncall(q_d_kill, list1(s)) |> ignore
   mfuncall(q_d_load, list1(Str("smath.mac"))) |> ignore
   d_to_sm_display()

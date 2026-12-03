@@ -2,7 +2,6 @@
 // src/numerical/slatec/dbsynu.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dbsynu_x1 : Double = 3.0
 
@@ -19,11 +18,19 @@ let dbsynu_rthpi : Double = 0.797884560802865
 let dbsynu_hpi : Double = 1.5707963267949
 
 ///|
-let dbsynu_cc : FixedArray[Double] = [0.577215664901533, -0.0420026350340952, -0.0421977345555443, 0.007218943246663, -0.0002152416741149, -2.01348547807e-05, 1.133027232e-06, 6.116095e-09]
+let dbsynu_cc : FixedArray[Double] = [
+  0.577215664901533, -0.0420026350340952, -0.0421977345555443, 0.007218943246663,
+  -0.0002152416741149, -2.01348547807e-05, 1.133027232e-06, 6.116095e-09,
+]
 
 ///|
 /// Translated from SLATEC routine DBSYNU (numerical/slatec/dbsynu.lisp).
-pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit {
+pub fn dbsynu(
+  x : Double,
+  fnu : Double,
+  n : Int32,
+  y : FixedArray[Double],
+) -> Unit {
   let a : FixedArray[Double] = FixedArray::make(120, 0.0)
   let rb : FixedArray[Double] = FixedArray::make(120, 0.0)
   let cb : FixedArray[Double] = FixedArray::make(120, 0.0)
@@ -85,12 +92,12 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
   let mut tol : Double = 0.0
   let mut t1 : Double = 0.0
   let mut t2 : Double = 0.0
-  let mut i : Int = 0
-  let mut inu : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut kk : Int = 0
-  let mut nn : Int = 0
+  let mut i : Int32 = 0
+  let mut inu : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut nn : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -110,14 +117,14 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
           continue tb1~
         }
         rx = 2.0 / x
-        inu = f_int((fnu + 0.5))
-        dnu = fnu - (inu.to_double())
-        if (d_abs(dnu)) == 0.5 {
+        inu = f_int(fnu + 0.5)
+        dnu = fnu - inu.to_double()
+        if d_abs(dnu) == 0.5 {
           pc2 = 19
           continue tb1~
         }
         dnu2 = 0.0
-        if (d_abs(dnu)) < tol {
+        if d_abs(dnu) < tol {
           pc2 = 1
           continue tb1~
         }
@@ -132,9 +139,9 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
         }
         a1 = 1.0 - dnu
         a2 = 1.0 + dnu
-        t1 = 1.0 / (dgamma(a1))
-        t2 = 1.0 / (dgamma(a2))
-        if (d_abs(dnu)) > 0.1 {
+        t1 = 1.0 / dgamma(a1)
+        t2 = 1.0 / dgamma(a2)
+        if d_abs(dnu) > 0.1 {
           pc2 = 3
           continue tb1~
         }
@@ -146,7 +153,7 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
           ak = ak * dnu2
           tm = dbsynu_cc[k - 1] * ak
           s = s + tm
-          if (d_abs(tm)) < tol {
+          if d_abs(tm) < tol {
             pc2 = 2
             continue tb1~
           }
@@ -177,27 +184,27 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
           pc2 = 5
           continue tb1~
         }
-        tm = (f_sin((dnu * dbsynu_hpi))) / dnu
-        tm = ((dnu + dnu) * tm) * tm
-        fc = dnu / (f_sin((dnu * dbsynu_pi_)))
+        tm = f_sin(dnu * dbsynu_hpi) / dnu
+        tm = (dnu + dnu) * tm * tm
+        fc = dnu / f_sin(dnu * dbsynu_pi_)
         if fmu != 0.0 {
-          smu = (f_sinh(fmu)) / fmu
+          smu = f_sinh(fmu) / fmu
         }
         pc2 = 5
         continue tb1~
       }
       5 => {
-        f = fc * ((g1 * (f_cosh(fmu))) + ((g2 * flrx) * smu))
+        f = fc * (g1 * f_cosh(fmu) + g2 * flrx * smu)
         fx = f_exp(fmu)
-        p = (fc * t1) * fx
-        q = (fc * t2) / fx
-        g = f + (tm * q)
+        p = fc * t1 * fx
+        q = fc * t2 / fx
+        g = f + tm * q
         ak = 1.0
         ck = 1.0
         bk = 1.0
         s1 = g
         s2 = p
-        if (inu > 0) || (n > 1) {
+        if inu > 0 || n > 1 {
           pc2 = 8
           continue tb1~
         }
@@ -205,21 +212,21 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
           pc2 = 7
           continue tb1~
         }
-        cx = (x * x) * 0.25
+        cx = x * x * 0.25
         pc2 = 6
         continue tb1~
       }
       6 => {
-        f = (((ak * f) + p) + q) / (bk - dnu2)
+        f = (ak * f + p + q) / (bk - dnu2)
         p = p / (ak - dnu)
         q = q / (ak + dnu)
-        g = f + (tm * q)
-        ck = ((-ck) * cx) / ak
+        g = f + tm * q
+        ck = -ck * cx / ak
         t1 = ck * g
         s1 = s1 + t1
-        bk = ((bk + ak) + ak) + 1.0
+        bk = bk + ak + ak + 1.0
         ak = ak + 1.0
-        s = (d_abs(t1)) / (1.0 + (d_abs(s1)))
+        s = d_abs(t1) / (1.0 + d_abs(s1))
         if s > tol {
           pc2 = 6
           continue tb1~
@@ -236,23 +243,23 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
           pc2 = 10
           continue tb1~
         }
-        cx = (x * x) * 0.25
+        cx = x * x * 0.25
         pc2 = 9
         continue tb1~
       }
       9 => {
-        f = (((ak * f) + p) + q) / (bk - dnu2)
+        f = (ak * f + p + q) / (bk - dnu2)
         p = p / (ak - dnu)
         q = q / (ak + dnu)
-        g = f + (tm * q)
-        ck = ((-ck) * cx) / ak
+        g = f + tm * q
+        ck = -ck * cx / ak
         t1 = ck * g
         s1 = s1 + t1
-        t2 = ck * (p - (ak * g))
+        t2 = ck * (p - ak * g)
         s2 = s2 + t2
-        bk = ((bk + ak) + ak) + 1.0
+        bk = bk + ak + ak + 1.0
         ak = ak + 1.0
-        s = ((d_abs(t1)) / (1.0 + (d_abs(s1)))) + ((d_abs(t2)) / (1.0 + (d_abs(s2))))
+        s = d_abs(t1) / (1.0 + d_abs(s1)) + d_abs(t2) / (1.0 + d_abs(s2))
         if s > tol {
           pc2 = 9
           continue tb1~
@@ -261,18 +268,18 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
         continue tb1~
       }
       10 => {
-        s2 = (-s2) * rx
+        s2 = -s2 * rx
         s1 = -s1
         pc2 = 14
         continue tb1~
       }
       11 => {
-        coef = dbsynu_rthpi / (f_sqrt(x))
+        coef = dbsynu_rthpi / f_sqrt(x)
         if x > dbsynu_x2 {
           pc2 = 17
           continue tb1~
         }
-        etest = (f_cos((dbsynu_pi_ * dnu))) / ((dbsynu_pi_ * x) * tol)
+        etest = f_cos(dbsynu_pi_ * dnu) / (dbsynu_pi_ * x * tol)
         fks = 1.0
         fhs = 0.25
         fk = 0.0
@@ -295,19 +302,19 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
         cbk = cck / pt
         rpt = rp2
         cpt = cp2
-        rp2 = ((rbk * rpt) - (cbk * cpt)) - (ak * rp1)
-        cp2 = ((cbk * rpt) + (rbk * cpt)) - (ak * cp1)
+        rp2 = rbk * rpt - cbk * cpt - ak * rp1
+        cp2 = cbk * rpt + rbk * cpt - ak * cp1
         rp1 = rpt
         cp1 = cpt
         rb[k - 1] = rbk
         cb[k - 1] = cbk
         a[k - 1] = ak
         rck = rck + 2.0
-        fks = ((fks + fk) + fk) + 1.0
-        fhs = (fhs + fk) + fk
+        fks = fks + fk + fk + 1.0
+        fhs = fhs + fk + fk
         pt = d_max(d_abs(rp1), d_abs(cp1))
-        fc = (d_sq(rp1 / pt)) + (d_sq(cp1 / pt))
-        pt = (pt * (f_sqrt(fc))) * fk
+        fc = d_sq(rp1 / pt) + d_sq(cp1 / pt)
+        pt = pt * f_sqrt(fc) * fk
         if etest > pt {
           pc2 = 12
           continue tb1~
@@ -324,8 +331,8 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
         while cnt4 > 0 {
           rpt = rp2
           cpt = cp2
-          rp2 = (((rb[kk - 1] * rpt) - (cb[kk - 1] * cpt)) - rp1) / a[kk - 1]
-          cp2 = (((cb[kk - 1] * rpt) + (rb[kk - 1] * cpt)) - cp1) / a[kk - 1]
+          rp2 = (rb[kk - 1] * rpt - cb[kk - 1] * cpt - rp1) / a[kk - 1]
+          cp2 = (cb[kk - 1] * rpt + rb[kk - 1] * cpt - cp1) / a[kk - 1]
           rp1 = rpt
           cp1 = cpt
           rs = rs + rp2
@@ -335,15 +342,15 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
           cnt4 = cnt4 - 1
         }
         pt = d_max(d_abs(rs), d_abs(cs))
-        fc = (d_sq(rs / pt)) + (d_sq(cs / pt))
-        pt = pt * (f_sqrt(fc))
-        rs1 = ((rp2 * (rs / pt)) + (cp2 * (cs / pt))) / pt
-        cs1 = ((cp2 * (rs / pt)) - (rp2 * (cs / pt))) / pt
-        fc = (dbsynu_hpi * (dnu - 0.5)) - x
+        fc = d_sq(rs / pt) + d_sq(cs / pt)
+        pt = pt * f_sqrt(fc)
+        rs1 = (rp2 * (rs / pt) + cp2 * (cs / pt)) / pt
+        cs1 = (cp2 * (rs / pt) - rp2 * (cs / pt)) / pt
+        fc = dbsynu_hpi * (dnu - 0.5) - x
         p = f_cos(fc)
         q = f_sin(fc)
-        s1 = ((cs1 * q) - (rs1 * p)) * coef
-        if (inu > 0) || (n > 1) {
+        s1 = (cs1 * q - rs1 * p) * coef
+        if inu > 0 || n > 1 {
           pc2 = 13
           continue tb1~
         }
@@ -352,18 +359,18 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
       }
       13 => {
         pt = d_max(d_abs(rp2), d_abs(cp2))
-        fc = (d_sq(rp2 / pt)) + (d_sq(cp2 / pt))
-        pt = pt * (f_sqrt(fc))
-        rpt = (dnu + 0.5) + ((-((rp1 * (rp2 / pt)) + (cp1 * (cp2 / pt)))) / pt)
-        cpt = x + ((-((cp1 * (rp2 / pt)) + (((-1.0) * rp1) * (cp2 / pt)))) / pt)
-        cs2 = (cs1 * cpt) - (rs1 * rpt)
-        rs2 = (rpt * cs1) + (rs1 * cpt)
-        s2 = (((rs2 * q) + (cs2 * p)) * coef) / x
+        fc = d_sq(rp2 / pt) + d_sq(cp2 / pt)
+        pt = pt * f_sqrt(fc)
+        rpt = dnu + 0.5 + -(rp1 * (rp2 / pt) + cp1 * (cp2 / pt)) / pt
+        cpt = x + -(cp1 * (rp2 / pt) + -1.0 * rp1 * (cp2 / pt)) / pt
+        cs2 = cs1 * cpt - rs1 * rpt
+        rs2 = rpt * cs1 + rs1 * cpt
+        s2 = (rs2 * q + cs2 * p) * coef / x
         pc2 = 14
         continue tb1~
       }
       14 => {
-        ck = ((dnu + dnu) + 2.0) / x
+        ck = (dnu + dnu + 2.0) / x
         if n == 1 {
           inu = inu - 1
         }
@@ -384,7 +391,7 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
         i = 1
         while cnt5 > 0 {
           st = s2
-          s2 = (ck * s2) - s1
+          s2 = ck * s2 - s1
           s1 = st
           ck = ck + rx
           i = i + 1
@@ -408,7 +415,7 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
         let mut cnt6 = i_max(0, (n - 3 + 1) / 1)
         i = 3
         while cnt6 > 0 {
-          y[i - 1] = (ck * y[(i - 1) - 1]) - y[(i - 2) - 1]
+          y[i - 1] = ck * y[i - 1 - 1] - y[i - 2 - 1]
           ck = ck + rx
           i = i + 1
           cnt6 = cnt6 - 1
@@ -417,12 +424,12 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
       }
       17 => {
         nn = 2
-        if (inu == 0) && (n == 1) {
+        if inu == 0 && n == 1 {
           nn = 1
         }
         dnu2 = dnu + dnu
         fmu = 0.0
-        if (d_abs(dnu2)) < tol {
+        if d_abs(dnu2) < tol {
           pc2 = 18
           continue tb1~
         }
@@ -431,7 +438,7 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
         continue tb1~
       }
       18 => {
-        arg = x - (dbsynu_hpi * (dnu + 0.5))
+        arg = x - dbsynu_hpi * (dnu + 0.5)
         sa = f_sin(arg)
         sb = f_cos(arg)
         etx = 8.0 * x
@@ -445,7 +452,7 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
                 s1 = s2
                 t2 = (fmu - 1.0) / etx
                 ss = t2
-                relb = tol * (d_abs(t2))
+                relb = tol * d_abs(t2)
                 t1 = etx
                 s = 1.0
                 fn_ = 1.0
@@ -456,14 +463,14 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
                   t1 = t1 + etx
                   ak = ak + 8.0
                   fn_ = fn_ + ak
-                  t2 = ((-t2) * (fmu - fn_)) / t1
+                  t2 = -t2 * (fmu - fn_) / t1
                   s = s + t2
                   t1 = t1 + etx
                   ak = ak + 8.0
                   fn_ = fn_ + ak
-                  t2 = (t2 * (fmu - fn_)) / t1
+                  t2 = t2 * (fmu - fn_) / t1
                   ss = ss + t2
-                  if (d_abs(t2)) <= relb {
+                  if d_abs(t2) <= relb {
                     pc9 = 1
                     continue tb8~
                   }
@@ -474,8 +481,8 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
                 continue tb8~
               }
               1 => {
-                s2 = coef * ((s * sa) + (ss * sb))
-                fmu = (fmu + (8.0 * dnu)) + 4.0
+                s2 = coef * (s * sa + ss * sb)
+                fmu = fmu + 8.0 * dnu + 4.0
                 tb = sa
                 sa = -sb
                 sb = tb
@@ -496,9 +503,9 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
         continue tb1~
       }
       19 => {
-        coef = dbsynu_rthpi / (f_sqrt(x))
-        s1 = coef * (f_sin(x))
-        s2 = (-coef) * (f_cos(x))
+        coef = dbsynu_rthpi / f_sqrt(x)
+        s1 = coef * f_sin(x)
+        s2 = -coef * f_cos(x)
         pc2 = 14
         continue tb1~
       }
@@ -514,9 +521,7 @@ pub fn dbsynu(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit
         xermsg("SLATEC", "DBSYNU", "N NOT GREATER THAN 0", 2, 1)
         return
       }
-      23 => {
-        return
-      }
+      23 => return
       _ => panic()
     }
   }

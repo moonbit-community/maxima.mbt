@@ -2,18 +2,30 @@
 // share/odepack/src/dsolbt.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DSOLBT (share/odepack/src/dsolbt.lisp).
-pub fn dsolbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedArray[Double], b_off : Int, c : FixedArray[Double], c_off : Int, y : FixedArray[Double], y_off : Int, ip : FixedArray[Int], ip_off : Int) -> Unit {
+pub fn dsolbt(
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  c : FixedArray[Double],
+  c_off : Int32,
+  y : FixedArray[Double],
+  y_off : Int32,
+  ip : FixedArray[Int32],
+  ip_off : Int32,
+) -> Unit {
   let mut dp : Double = 0.0
-  let mut nm1 : Int = 0
-  let mut nm2 : Int = 0
-  let mut i : Int = 0
-  let mut k : Int = 0
-  let mut kb : Int = 0
-  let mut km1 : Int = 0
-  let mut kp1 : Int = 0
+  let mut nm1 : Int32 = 0
+  let mut nm2 : Int32 = 0
+  let mut i : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kb : Int32 = 0
+  let mut km1 : Int32 = 0
+  let mut kp1 : Int32 = 0
   nm1 = n - 1
   nm2 = n - 2
   dgesl(a, a_off, m, m, ip, ip_off, y, y_off, 0)
@@ -24,24 +36,69 @@ pub fn dsolbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
     let mut cnt3 = i_max(0, (m - 1 + 1) / 1)
     i = 1
     while cnt3 > 0 {
-      dp = ddot(m, c, c_off + ((i - 1) + m * ((1 - 1) + m * (k - 1))), m, y, y_off + ((1 - 1) + m * (km1 - 1)), 1)
-      y[y_off + ((i - 1) + m * (k - 1))] = y[y_off + ((i - 1) + m * (k - 1))] - dp
+      dp = ddot(
+        m,
+        c,
+        c_off + (i - 1 + m * (1 - 1 + m * (k - 1))),
+        m,
+        y,
+        y_off + (1 - 1 + m * (km1 - 1)),
+        1,
+      )
+      y[y_off + (i - 1 + m * (k - 1))] = y[y_off + (i - 1 + m * (k - 1))] - dp
       i = i + 1
       cnt3 = cnt3 - 1
     }
-    dgesl(a, a_off + ((1 - 1) + m * ((1 - 1) + m * (k - 1))), m, m, ip, ip_off + ((1 - 1) + m * (k - 1)), y, y_off + ((1 - 1) + m * (k - 1)), 0)
+    dgesl(
+      a,
+      a_off + (1 - 1 + m * (1 - 1 + m * (k - 1))),
+      m,
+      m,
+      ip,
+      ip_off + (1 - 1 + m * (k - 1)),
+      y,
+      y_off + (1 - 1 + m * (k - 1)),
+      0,
+    )
     k = k + 1
     cnt2 = cnt2 - 1
   }
   let mut cnt4 = i_max(0, (m - 1 + 1) / 1)
   i = 1
   while cnt4 > 0 {
-    dp = (ddot(m, c, c_off + ((i - 1) + m * ((1 - 1) + m * (n - 1))), m, y, y_off + ((1 - 1) + m * (nm1 - 1)), 1)) + (ddot(m, b, b_off + ((i - 1) + m * ((1 - 1) + m * (n - 1))), m, y, y_off + ((1 - 1) + m * (nm2 - 1)), 1))
-    y[y_off + ((i - 1) + m * (n - 1))] = y[y_off + ((i - 1) + m * (n - 1))] - dp
+    dp = ddot(
+        m,
+        c,
+        c_off + (i - 1 + m * (1 - 1 + m * (n - 1))),
+        m,
+        y,
+        y_off + (1 - 1 + m * (nm1 - 1)),
+        1,
+      ) +
+      ddot(
+        m,
+        b,
+        b_off + (i - 1 + m * (1 - 1 + m * (n - 1))),
+        m,
+        y,
+        y_off + (1 - 1 + m * (nm2 - 1)),
+        1,
+      )
+    y[y_off + (i - 1 + m * (n - 1))] = y[y_off + (i - 1 + m * (n - 1))] - dp
     i = i + 1
     cnt4 = cnt4 - 1
   }
-  dgesl(a, a_off + ((1 - 1) + m * ((1 - 1) + m * (n - 1))), m, m, ip, ip_off + ((1 - 1) + m * (n - 1)), y, y_off + ((1 - 1) + m * (n - 1)), 0)
+  dgesl(
+    a,
+    a_off + (1 - 1 + m * (1 - 1 + m * (n - 1))),
+    m,
+    m,
+    ip,
+    ip_off + (1 - 1 + m * (n - 1)),
+    y,
+    y_off + (1 - 1 + m * (n - 1)),
+    0,
+  )
   let mut cnt5 = i_max(0, (nm1 - 1 + 1) / 1)
   kb = 1
   while cnt5 > 0 {
@@ -50,8 +107,16 @@ pub fn dsolbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
     let mut cnt6 = i_max(0, (m - 1 + 1) / 1)
     i = 1
     while cnt6 > 0 {
-      dp = ddot(m, b, b_off + ((i - 1) + m * ((1 - 1) + m * (k - 1))), m, y, y_off + ((1 - 1) + m * (kp1 - 1)), 1)
-      y[y_off + ((i - 1) + m * (k - 1))] = y[y_off + ((i - 1) + m * (k - 1))] - dp
+      dp = ddot(
+        m,
+        b,
+        b_off + (i - 1 + m * (1 - 1 + m * (k - 1))),
+        m,
+        y,
+        y_off + (1 - 1 + m * (kp1 - 1)),
+        1,
+      )
+      y[y_off + (i - 1 + m * (k - 1))] = y[y_off + (i - 1 + m * (k - 1))] - dp
       i = i + 1
       cnt6 = cnt6 - 1
     }
@@ -61,8 +126,16 @@ pub fn dsolbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
   let mut cnt7 = i_max(0, (m - 1 + 1) / 1)
   i = 1
   while cnt7 > 0 {
-    dp = ddot(m, c, c_off + ((i - 1) + m * ((1 - 1) + m * (1 - 1))), m, y, y_off + ((1 - 1) + m * (3 - 1)), 1)
-    y[y_off + ((i - 1) + m * (1 - 1))] = y[y_off + ((i - 1) + m * (1 - 1))] - dp
+    dp = ddot(
+      m,
+      c,
+      c_off + (i - 1 + m * (1 - 1 + m * (1 - 1))),
+      m,
+      y,
+      y_off + (1 - 1 + m * (3 - 1)),
+      1,
+    )
+    y[y_off + (i - 1 + m * (1 - 1))] = y[y_off + (i - 1 + m * (1 - 1))] - dp
     i = i + 1
     cnt7 = cnt7 - 1
   }

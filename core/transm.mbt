@@ -127,7 +127,14 @@ fn maset(val : Value, ar : Value, inds : Value) -> Value raise {
         list([
           q_setf,
           ar,
-          list2(q_make_equal_hash_table, if cdr(inds).truthy() { t } else { Nil }),
+          list2(
+            q_make_equal_hash_table,
+            if cdr(inds).truthy() {
+              t
+            } else {
+              Nil
+            },
+          ),
         ]),
       ]),
       list_star([q_maset1, val, ar, inds]),

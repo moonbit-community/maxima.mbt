@@ -17,9 +17,9 @@ fn share_dlsode__to_doubles(v : Value) -> FixedArray[Double] raise {
 }
 
 ///|
-fn share_dlsode__to_ints(v : Value) -> FixedArray[Int] raise {
+fn share_dlsode__to_ints(v : Value) -> FixedArray[Int32] raise {
   let n = length(v)
-  let a : FixedArray[Int] = FixedArray::make(n, 0)
+  let a : FixedArray[Int32] = FixedArray::make(n, 0)
   for i in 0..<n {
     a[i] = to_int(aref1(v, i))
   }
@@ -130,12 +130,12 @@ fn d_dlsode_step(
   let itol = if listp(atol) { 2 } else { 1 }
   let y_array = share_dlsode__double_array(cdr(d_float(init_y)))
   let fex = fn(
-    _neq : FixedArray[Int],
+    _neq : FixedArray[Int32],
     t_ : Double,
     y : FixedArray[Double],
-    y_off : Int,
+    y_off : Int32,
     ydot : FixedArray[Double],
-    ydot_off : Int,
+    ydot_off : Int32,
   ) -> Unit raise {
     let y_list = Collector::new()
     for i in y_off..<y.length() {
@@ -152,14 +152,14 @@ fn d_dlsode_step(
     }
   }
   let jex = fn(
-    _neq : FixedArray[Int],
+    _neq : FixedArray[Int32],
     t_ : Double,
     y : FixedArray[Double],
-    _ml : Int,
-    _mu : Int,
+    _ml : Int32,
+    _mu : Int32,
     pd : FixedArray[Double],
-    pd_off : Int,
-    nrpd : Int,
+    pd_off : Int32,
+    nrpd : Int32,
   ) -> Unit raise {
     let y_list = Collector::new()
     for v in y {

@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zlarfg.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zlarfg_one : Double = 1.0
 
@@ -11,7 +10,14 @@ let zlarfg_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine ZLARFG (share/lapack/{blas,lapack}/zlarfg.lisp).
-pub fn zlarfg(n : Int, alpha : Complex, x : FixedArray[Complex], x_off : Int, incx : Int, tau : Complex) -> (Complex, Complex) {
+pub fn zlarfg(
+  n : Int32,
+  alpha : Complex,
+  x : FixedArray[Complex],
+  x_off : Int32,
+  incx : Int32,
+  tau : Complex,
+) -> (Complex, Complex) {
   let mut alpha = alpha
   let mut tau = tau
   let mut alphi : Double = 0.0
@@ -20,23 +26,23 @@ pub fn zlarfg(n : Int, alpha : Complex, x : FixedArray[Complex], x_off : Int, in
   let mut rsafmn : Double = 0.0
   let mut safmin : Double = 0.0
   let mut xnorm : Double = 0.0
-  let mut j : Int = 0
-  let mut knt : Int = 0
+  let mut j : Int32 = 0
+  let mut knt : Int32 = 0
   if n <= 0 {
     tau = cplx(zlarfg_zero, 0.0)
     return (alpha, tau)
   }
-  xnorm = dznrm2((n - 1), x, x_off, incx)
+  xnorm = dznrm2(n - 1, x, x_off, incx)
   alphr = alpha.re
   alphi = alpha.im
-  if (xnorm == zlarfg_zero) && (alphi == zlarfg_zero) {
+  if xnorm == zlarfg_zero && alphi == zlarfg_zero {
     tau = cplx(zlarfg_zero, 0.0)
   } else {
-    beta = -(d_sign(dlapy3(alphr, alphi, xnorm), alphr))
-    safmin = (dlamch("S")) / (dlamch("E"))
+    beta = -d_sign(dlapy3(alphr, alphi, xnorm), alphr)
+    safmin = dlamch("S") / dlamch("E")
     rsafmn = zlarfg_one / safmin
     knt = 0
-    if (d_abs(beta)) < safmin {
+    if d_abs(beta) < safmin {
       let mut pc3 = 0
       tb2~: while true {
         match pc3 {
@@ -46,26 +52,26 @@ pub fn zlarfg(n : Int, alpha : Complex, x : FixedArray[Complex], x_off : Int, in
           }
           1 => {
             knt = knt + 1
-            zdscal((n - 1), rsafmn, x, x_off, incx)
+            zdscal(n - 1, rsafmn, x, x_off, incx)
             beta = beta * rsafmn
             alphi = alphi * rsafmn
             alphr = alphr * rsafmn
-            if (d_abs(beta)) < safmin {
+            if d_abs(beta) < safmin {
               pc3 = 1
               continue tb2~
             }
-            xnorm = dznrm2((n - 1), x, x_off, incx)
+            xnorm = dznrm2(n - 1, x, x_off, incx)
             alpha = cplx(alphr, alphi)
-            beta = -(d_sign(dlapy3(alphr, alphi, xnorm), alphr))
+            beta = -d_sign(dlapy3(alphr, alphi, xnorm), alphr)
             break tb2~
           }
           _ => panic()
         }
       }
     }
-    tau = cplx((beta - alphr) / beta, (-alphi) / beta)
+    tau = cplx((beta - alphr) / beta, -alphi / beta)
     alpha = zladiv(cplx(zlarfg_one, 0.0), c_sub(alpha, cplx(beta, 0.0)))
-    zscal((n - 1), alpha, x, x_off, incx)
+    zscal(n - 1, alpha, x, x_off, incx)
     let mut cnt4 = i_max(0, (knt - 1 + 1) / 1)
     j = 1
     while cnt4 > 0 {

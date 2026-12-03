@@ -27,9 +27,8 @@ fn d_eliminate(eqns : Value, vars : Value) -> Value raise {
     for v in cdr(vars).iter() {
       let mut teqns = list1(list1(q_mlist))
       let mut j = int(1)
-      while !(
-          num_gt(j, l) || !d_freeof(list2(v, simplify(d_first(eqns)))).truthy()
-        ) {
+      while !(num_gt(j, l) ||
+            !d_freeof(list2(v, simplify(d_first(eqns)))).truthy()) {
         teqns = d_cons(simplify(d_first(eqns)), teqns)
         eqns = simplify(d_rest(eqns))
         j = num_add(j, int(1))

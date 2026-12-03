@@ -39,15 +39,17 @@ fn mbuildq(substitutions : Value, expression : Value) -> Value raise {
   mbuildq_subst(
     // make a variable/value alist
     mapcar(
-      form => if symbolp(form) {
-        cons(form, meval(form))
-      } else if eq(caar(form), q_msetq) && symbolp(cadr(form)) {
-        cons(cadr(form), meval(caddr(form)))
-      } else {
-        merr(
-          "buildq: variable must be a symbol or an assignment to a symbol; found ~M",
-          [form],
-        )
+      form => {
+        if symbolp(form) {
+          cons(form, meval(form))
+        } else if eq(caar(form), q_msetq) && symbolp(cadr(form)) {
+          cons(cadr(form), meval(caddr(form)))
+        } else {
+          merr(
+            "buildq: variable must be a symbol or an assignment to a symbol; found ~M",
+            [form],
+          )
+        }
       },
       cdr(substitutions),
     ),
@@ -104,8 +106,7 @@ fn mbuildq_subst(alist : Value, expression : Value) -> Value raise {
     new_car = mbuildq_subst(alist, car(expression))
   }
   let new_cdr = mbuildq_subst(alist, cdr(expression))
-  if eq(new_car, car(expression)) &&
-    eq(new_cdr, cdr(expression)) {
+  if eq(new_car, car(expression)) && eq(new_cdr, cdr(expression)) {
     expression
   } else {
     cons(new_car, new_cdr)

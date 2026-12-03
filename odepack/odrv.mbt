@@ -2,29 +2,45 @@
 // share/odepack/src/odrv.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine ODRV (share/odepack/src/odrv.lisp).
-pub fn odrv(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_off : Int, a : FixedArray[Double], a_off : Int, p : FixedArray[Int], p_off : Int, ip : FixedArray[Int], ip_off : Int, nsp : Int, isp : FixedArray[Int], isp_off : Int, path : Int, flag : Int) -> Int {
+pub fn odrv(
+  n : Int32,
+  ia : FixedArray[Int32],
+  ia_off : Int32,
+  ja : FixedArray[Int32],
+  ja_off : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  p : FixedArray[Int32],
+  p_off : Int32,
+  ip : FixedArray[Int32],
+  ip_off : Int32,
+  nsp : Int32,
+  isp : FixedArray[Int32],
+  isp_off : Int32,
+  path : Int32,
+  flag : Int32,
+) -> Int32 {
   let mut flag = flag
   let mut dflag : Bool = false
-  let mut v : Int = 0
-  let mut l : Int = 0
-  let mut head : Int = 0
-  let mut tmp : Int = 0
-  let mut q : Int = 0
-  let mut next : Int = 0
-  let mut max_ : Int = 0
+  let mut v : Int32 = 0
+  let mut l : Int32 = 0
+  let mut head : Int32 = 0
+  let mut tmp : Int32 = 0
+  let mut q : Int32 = 0
+  let mut next : Int32 = 0
+  let mut max_ : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         flag = 0
-        if (path < 1) || (5 < path) {
+        if path < 1 || 5 < path {
           pc2 = 5
           continue tb1~
         }
-        if (((path - 1) * (path - 2)) * (path - 4)) != 0 {
+        if (path - 1) * (path - 2) * (path - 4) != 0 {
           pc2 = 1
           continue tb1~
         }
@@ -37,7 +53,27 @@ pub fn odrv(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], j
           pc2 = 4
           continue tb1~
         }
-        let mv3 = md(n, ia, ia_off, ja, ja_off, max_, isp, isp_off + (v - 1), isp, isp_off + (l - 1), isp, isp_off + (head - 1), p, p_off, ip, ip_off, isp, isp_off + (v - 1), flag)
+        let mv3 = md(
+          n,
+          ia,
+          ia_off,
+          ja,
+          ja_off,
+          max_,
+          isp,
+          isp_off + (v - 1),
+          isp,
+          isp_off + (l - 1),
+          isp,
+          isp_off + (head - 1),
+          p,
+          p_off,
+          ip,
+          ip_off,
+          isp,
+          isp_off + (v - 1),
+          flag,
+        )
         flag = mv3
         if flag != 0 {
           pc2 = 3
@@ -47,38 +83,47 @@ pub fn odrv(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], j
         continue tb1~
       }
       1 => {
-        if ((((path - 2) * (path - 3)) * (path - 4)) * (path - 5)) != 0 {
+        if (path - 2) * (path - 3) * (path - 4) * (path - 5) != 0 {
           pc2 = 2
           continue tb1~
         }
-        tmp = (nsp + 1) - n
-        q = tmp - (ia[ia_off + ((n + 1) - 1)] - 1)
+        tmp = nsp + 1 - n
+        q = tmp - (ia[ia_off + (n + 1 - 1)] - 1)
         if q < 1 {
           pc2 = 4
           continue tb1~
         }
-        dflag = (path == 4) || (path == 5)
-        sro(n, ip, ip_off, ia, ia_off, ja, ja_off, a, a_off, isp, isp_off + (tmp - 1), isp, isp_off + (q - 1), dflag)
+        dflag = path == 4 || path == 5
+        sro(
+          n,
+          ip,
+          ip_off,
+          ia,
+          ia_off,
+          ja,
+          ja_off,
+          a,
+          a_off,
+          isp,
+          isp_off + (tmp - 1),
+          isp,
+          isp_off + (q - 1),
+          dflag,
+        )
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return flag
-      }
-      3 => {
-        return flag
-      }
+      2 => return flag
+      3 => return flag
       4 => {
-        flag = (10 * n) + 1
+        flag = 10 * n + 1
         return flag
       }
       5 => {
-        flag = (11 * n) + 1
+        flag = 11 * n + 1
         return flag
       }
-      6 => {
-        return flag
-      }
+      6 => return flag
       _ => panic()
     }
   }

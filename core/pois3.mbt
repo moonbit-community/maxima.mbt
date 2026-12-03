@@ -39,10 +39,7 @@ fn poisco_star(r : Value, s : Value) -> Value raise {
 ///|
 /// HALVE DIVIDES A COEFFICIENT BY 2
 fn halve(r : Value) -> Value raise {
-  simplifya(
-    list3(list1(q_mtimes), list3(list1(q_rat), int(1), int(2)), r),
-    Nil,
-  )
+  simplifya(list3(list1(q_mtimes), list3(list1(q_rat), int(1), int(2)), r), Nil)
 }
 
 ///|
@@ -613,12 +610,12 @@ fn pois3__setllink(x : Value, v : Value) -> Unit {
 }
 
 ///|
-fn pois3__setbp(x : Value, v : Int) -> Unit {
+fn pois3__setbp(x : Value, v : Int32) -> Unit {
   rplaca(cddr(x), int(v)) |> ignore
 }
 
 ///|
-fn pois3__bp_is(x : Value, v : Int) -> Bool raise {
+fn pois3__bp_is(x : Value, v : Int32) -> Bool raise {
   num_eq(pois3__bp(x), int(v))
 }
 
@@ -649,9 +646,7 @@ fn avlinsert(k : Value, newrec : Value, head : Value) -> Value raise {
   let mut ss = pp
   let mut qq : Value = Nil
   let mut rr : Value = Nil
-  let new_node = fn() {
-    cons(k, cons(cons(Nil, Nil), cons(int(0), newrec)))
-  }
+  let new_node = fn() { cons(k, cons(cons(Nil, Nil), cons(int(0), newrec))) }
   let mut state = Pois3Avl::A2
   while true {
     match state {
@@ -1168,9 +1163,7 @@ fn sinint_star(h : Value, m : Value) -> Value raise {
     sinint_star(cddr(h), m)
   } else {
     let c = poisco_star(
-      intopoisco(
-        list3(list1(q_mexpt), num_neg(poisxcoef(car(h), m)), int(-1)),
-      ),
+      intopoisco(list3(list1(q_mexpt), num_neg(poisxcoef(car(h), m)), int(-1))),
       cadr(h),
     )
     tcons(car(h), cons(c, sinint_star(cddr(h), m)))
@@ -1228,19 +1221,19 @@ fn d_poissubst(
   aa : Value,
   bb : Value,
   cc : Value,
-  dd? : Value = Nil,
-  nn? : Value = Nil,
+  dd~ : Value = Nil,
+  nn~ : Value = Nil,
 ) -> Value raise {
   if dd.truthy() && nn.truthy() {
     fancypoissubst(aa, bb, intopois(cc), intopois(dd), nn)
   } else {
     let c = intopois(cc)
-    with_specials([(q_a_star, aa), (q_b_star, bb)], () => if pois3__trig_var(
-        symval(q_b_star),
-      ) {
-      poissubsta(symval(q_a_star), symval(q_b_star), c)
-    } else {
-      list3(car(c), poissubstco1(cadr(c)), poissubstco1(caddr(c)))
+    with_specials([(q_a_star, aa), (q_b_star, bb)], () => {
+      if pois3__trig_var(symval(q_b_star)) {
+        poissubsta(symval(q_a_star), symval(q_b_star), c)
+      } else {
+        list3(car(c), poissubstco1(cadr(c)), poissubstco1(caddr(c)))
+      }
     })
   }
 }
@@ -1372,10 +1365,7 @@ fn fancypac(c : Value) -> Value raise {
       )
       |> ignore
     } else {
-      set(
-        q_n_starcoef,
-        poisco_star(cadr(c), intopoisco(symval(q_n_starcoef))),
-      )
+      set(q_n_starcoef, poisco_star(cadr(c), intopoisco(symval(q_n_starcoef))))
       |> ignore
       if !poispzero(symval(q_n_starcoef)).truthy() {
         set(q_n_starargc, argsubst(car(c))) |> ignore
@@ -1427,10 +1417,7 @@ fn fancypas(c : Value) -> Value raise {
       )
       |> ignore
     } else {
-      set(
-        q_n_starcoef,
-        poisco_star(cadr(c), intopoisco(symval(q_n_starcoef))),
-      )
+      set(q_n_starcoef, poisco_star(cadr(c), intopoisco(symval(q_n_starcoef))))
       |> ignore
       if !poispzero(symval(q_n_starcoef)).truthy() {
         set(q_n_starargc, argsubst(car(c))) |> ignore
@@ -1472,8 +1459,11 @@ fn init_pois3() -> Unit raise {
   set(q_poisvals, list(vals)) |> ignore
   set(q_poistsm, expt(int(2), int(n - 1))) |> ignore
   let mut sum = int(0)
-  for i in 0..=5 {
-    sum = num_add(sum, num_mul(symval(q_poistsm), expt(symval(q_poists), int(i))))
+  for i in 0..<=5 {
+    sum = num_add(
+      sum,
+      num_mul(symval(q_poistsm), expt(symval(q_poists), int(i))),
+    )
   }
   set(q_poishift, sum) |> ignore
   set(q_d_poisz, list3(list2(q_mpois, q_simp), Nil, Nil)) |> ignore

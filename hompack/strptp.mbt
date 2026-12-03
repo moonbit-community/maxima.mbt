@@ -2,14 +2,23 @@
 // share/{hompack/lisp,lapack/blas}/strptp.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine STRPTP (share/{hompack/lisp,lapack/blas}/strptp.lisp).
-pub fn strptp(n : Int, icount : FixedArray[Int], icount_off : Int, ideg : FixedArray[Int], ideg_off : Int, r : FixedArray[Double], r_off : Int, x : FixedArray[Double], x_off : Int) -> Unit {
+pub fn strptp(
+  n : Int32,
+  icount : FixedArray[Int32],
+  icount_off : Int32,
+  ideg : FixedArray[Int32],
+  ideg_off : Int32,
+  r : FixedArray[Double],
+  r_off : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+) -> Unit {
   let xxxx : FixedArray[Double] = FixedArray::make(2, 0.0)
   let mut twopi : Double = 0.0
   let mut angle : Double = 0.0
-  let mut j : Int = 0
+  let mut j : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -31,22 +40,30 @@ pub fn strptp(n : Int, icount : FixedArray[Int], icount_off : Int, ideg : FixedA
         continue tb1~
       }
       1 => {
-        twopi = ((Float::from_double(8.0)) * (Float::from_double(f_atan((Float::from_double(1.0)).to_double())))).to_double()
+        twopi = (Float::from_double(8.0) *
+        Float::from_double(f_atan(Float::from_double(1.0).to_double()))).to_double()
         let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt4 > 0 {
-          angle = (twopi / (ideg[ideg_off + (j - 1)].to_double())) * (icount[icount_off + (j - 1)].to_double())
+          angle = twopi /
+            ideg[ideg_off + (j - 1)].to_double() *
+            icount[icount_off + (j - 1)].to_double()
           xxxx[1 - 1] = f_cos(angle)
           xxxx[2 - 1] = f_sin(angle)
-          mulp(xxxx, 0, r, r_off + ((1 - 1) + 2 * (j - 1)), x, x_off + ((1 - 1) + 2 * (j - 1)))
+          mulp(
+            xxxx,
+            0,
+            r,
+            r_off + (1 - 1 + 2 * (j - 1)),
+            x,
+            x_off + (1 - 1 + 2 * (j - 1)),
+          )
           j = j + 1
           cnt4 = cnt4 - 1
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

@@ -2,30 +2,33 @@
 // share/odepack/src/dsrcar.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dsrcar_lenrls : Int32 = 218
 
 ///|
-let dsrcar_lenrls : Int = 218
+let dsrcar_lenils : Int32 = 37
 
 ///|
-let dsrcar_lenils : Int = 37
+let dsrcar_lenrla : Int32 = 22
 
 ///|
-let dsrcar_lenrla : Int = 22
+let dsrcar_lenila : Int32 = 9
 
 ///|
-let dsrcar_lenila : Int = 9
+let dsrcar_lenrlr : Int32 = 5
 
 ///|
-let dsrcar_lenrlr : Int = 5
-
-///|
-let dsrcar_lenilr : Int = 9
+let dsrcar_lenilr : Int32 = 9
 
 ///|
 /// Translated from ODEPACK routine DSRCAR (share/odepack/src/dsrcar.lisp).
-pub fn dsrcar(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> Unit {
-  let mut ioff : Int = 0
-  let mut i : Int = 0
+pub fn dsrcar(
+  rsav : FixedArray[Double],
+  isav : FixedArray[Int32],
+  job : Int32,
+) -> Unit {
+  let mut ioff : Int32 = 0
+  let mut i : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -44,7 +47,7 @@ pub fn dsrcar(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt4 = i_max(0, (dsrcar_lenrla - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          rsav[(dsrcar_lenrls + i) - 1] = dlsa01_part_0[i - 1]
+          rsav[dsrcar_lenrls + i - 1] = dlsa01_part_0[i - 1]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -52,7 +55,7 @@ pub fn dsrcar(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt5 = i_max(0, (dsrcar_lenrlr - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          rsav[(ioff + i) - 1] = dlsr01_part_0[i - 1]
+          rsav[ioff + i - 1] = dlsr01_part_0[i - 1]
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -66,7 +69,7 @@ pub fn dsrcar(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt7 = i_max(0, (dsrcar_lenila - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
-          isav[(dsrcar_lenils + i) - 1] = dlsa01_part_1[i - 1]
+          isav[dsrcar_lenils + i - 1] = dlsa01_part_1[i - 1]
           i = i + 1
           cnt7 = cnt7 - 1
         }
@@ -74,7 +77,7 @@ pub fn dsrcar(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt8 = i_max(0, (dsrcar_lenilr - 1 + 1) / 1)
         i = 1
         while cnt8 > 0 {
-          isav[(ioff + i) - 1] = dlsr01_part_1[i - 1]
+          isav[ioff + i - 1] = dlsr01_part_1[i - 1]
           i = i + 1
           cnt8 = cnt8 - 1
         }
@@ -91,7 +94,7 @@ pub fn dsrcar(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt10 = i_max(0, (dsrcar_lenrla - 1 + 1) / 1)
         i = 1
         while cnt10 > 0 {
-          dlsa01_part_0[i - 1] = rsav[(dsrcar_lenrls + i) - 1]
+          dlsa01_part_0[i - 1] = rsav[dsrcar_lenrls + i - 1]
           i = i + 1
           cnt10 = cnt10 - 1
         }
@@ -99,7 +102,7 @@ pub fn dsrcar(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt11 = i_max(0, (dsrcar_lenrlr - 1 + 1) / 1)
         i = 1
         while cnt11 > 0 {
-          dlsr01_part_0[i - 1] = rsav[(ioff + i) - 1]
+          dlsr01_part_0[i - 1] = rsav[ioff + i - 1]
           i = i + 1
           cnt11 = cnt11 - 1
         }
@@ -113,7 +116,7 @@ pub fn dsrcar(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt13 = i_max(0, (dsrcar_lenila - 1 + 1) / 1)
         i = 1
         while cnt13 > 0 {
-          dlsa01_part_1[i - 1] = isav[(dsrcar_lenils + i) - 1]
+          dlsa01_part_1[i - 1] = isav[dsrcar_lenils + i - 1]
           i = i + 1
           cnt13 = cnt13 - 1
         }
@@ -121,15 +124,13 @@ pub fn dsrcar(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt14 = i_max(0, (dsrcar_lenilr - 1 + 1) / 1)
         i = 1
         while cnt14 > 0 {
-          dlsr01_part_1[i - 1] = isav[(ioff + i) - 1]
+          dlsr01_part_1[i - 1] = isav[ioff + i - 1]
           i = i + 1
           cnt14 = cnt14 - 1
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

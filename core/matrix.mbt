@@ -78,10 +78,10 @@ fn d_matrixp(x : Value) -> Value raise {
 fn d_charpoly(mat : Value, var_ : Value) -> Value raise {
   let mut mat = check(mat)
   if length(mat) != length(cadr(mat)) {
-    merr(
-      "charpoly: matrix must be square; found ~M rows, ~M columns.",
-      [int(length(mat)), int(length(cadr(mat)))],
-    )
+    merr("charpoly: matrix must be square; found ~M rows, ~M columns.", [
+      int(length(mat)),
+      int(length(cadr(mat))),
+    ])
     |> ignore
   }
   if !symval(q_d_ratmx).truthy() {
@@ -150,7 +150,9 @@ fn timex(mat1 : Value, mat2 : Value) -> Value raise {
     } else {
       symval(q_d_scalarmatrixp)
     }
-    with_special(q_d_scalarmatrixp, smp, () => simplifya(timex0(mat1, mat2), Nil))
+    with_special(q_d_scalarmatrixp, smp, () => {
+      simplifya(timex0(mat1, mat2), Nil)
+    })
   }
 }
 
@@ -213,11 +215,7 @@ fn addmatrix1(b : Value, c : Value) -> Value raise {
 ///|
 fn addrows(a : Value, b : Value) -> Value raise {
   if !symval(q_d_ratmx).truthy() {
-    mapcar2(
-      (i, j) => simplus(list3(list1(q_mplus), i, j), Fix(1L), Nil),
-      a,
-      b,
-    )
+    mapcar2((i, j) => simplus(list3(list1(q_mplus), i, j), Fix(1L), Nil), a, b)
   } else {
     mapcar2((x, y) => ratplus(x, y), a, b)
   }
@@ -234,10 +232,10 @@ fn d_determinant(mat : Value) -> Value raise {
   } else {
     let mat = check(mat)
     if length(mat) != length(cadr(mat)) {
-      merr(
-        "determinant: matrix must be square; found ~M rows, ~M columns.",
-        [int(length(cdr(mat))), int(length(cdadr(mat)))],
-      )
+      merr("determinant: matrix must be square; found ~M rows, ~M columns.", [
+        int(length(cdr(mat))),
+        int(length(cdadr(mat))),
+      ])
       |> ignore
     }
     if !symval(q_d_ratmx).truthy() {
@@ -461,33 +459,35 @@ fn d_invert_by_gausselim(k : Value) -> Value raise {
       (q_d_ratfac, Nil),
       (q_d_sparse, Nil),
     ],
-    () => if atom(k) {
-      d_nounify(q_d_inverx) |> ignore
-      list2(list1(q_p_inverx), k)
-    } else {
-      let mut k = check(k)
-      newvarmat1(k) |> ignore
-      k = invert1(replist1(mcx(cdr(k))))
-      k = if symval(q_d_detout).truthy() {
-        let d = symval(q_ear_det)
-        list3(
-          list1(q_mtimes),
+    () => {
+      if atom(k) {
+        d_nounify(q_d_inverx) |> ignore
+        list2(list1(q_p_inverx), k)
+      } else {
+        let mut k = check(k)
+        newvarmat1(k) |> ignore
+        k = invert1(replist1(mcx(cdr(k))))
+        k = if symval(q_d_detout).truthy() {
+          let d = symval(q_ear_det)
           list3(
-            list1(q_mexpt),
-            rdis(if d.truthy() { d } else { cons(Fix(1L), Fix(1L)) }),
-            Fix(-1L),
-          ),
-          cons(list1(q_d_matrix), mxc(disreplist1(k))),
-        )
-      } else {
-        cons(list1(q_d_matrix), mxc(disreplist1(k)))
-      }
-      if ratmx.truthy() && !symval(q_d_detout).truthy() {
-        fmapl1(lfunc("identity", args => arg(args, 0)), list1(k))
-      } else if !ratmx.truthy() {
-        d_totaldisrep(k)
-      } else {
-        k
+            list1(q_mtimes),
+            list3(
+              list1(q_mexpt),
+              rdis(if d.truthy() { d } else { cons(Fix(1L), Fix(1L)) }),
+              Fix(-1L),
+            ),
+            cons(list1(q_d_matrix), mxc(disreplist1(k))),
+          )
+        } else {
+          cons(list1(q_d_matrix), mxc(disreplist1(k)))
+        }
+        if ratmx.truthy() && !symval(q_d_detout).truthy() {
+          fmapl1(lfunc("identity", args => arg(args, 0)), list1(k))
+        } else if !ratmx.truthy() {
+          d_totaldisrep(k)
+        } else {
+          k
+        }
       }
     },
   )
@@ -499,12 +499,12 @@ fn diaginv(ax : Value, m : Value) -> Value raise {
   let m = to_int(m)
   if symval(q_d_detout).truthy() {
     set(q_ear_det, Fix(1L)) |> ignore
-    for i in 1..=m {
+    for i in 1..<=m {
       set(q_ear_det, plcm(symval(q_ear_det), car(aref(ax, [i, i])))) |> ignore
     }
     set(q_ear_det, cons(symval(q_ear_det), Fix(1L))) |> ignore
   }
-  for i in 1..=m {
+  for i in 1..<=m {
     let elm = aref(ax, [i, i])
     aset(
       ax,
@@ -561,8 +561,8 @@ fn diagp(ax : Value, m : Value) -> Value raise {
   let m = to_int(m)
   let ax = get_array_pointer(ax)
   let zero = cons(Fix(0L), Fix(1L))
-  for i in 1..=m {
-    for j in 1..=m {
+  for i in 1..<=m {
+    for j in 1..<=m {
       if i != j && equal(aref(ax, [i, j]), zero) {
         ()
       } else if i == j && !equal(aref(ax, [i, j]), zero) {
@@ -647,9 +647,9 @@ fn mtoa(name : Value, m : Value, n : Value, mat : Value) -> Value raise {
   set(name, make_array([m + 1, n + 1], initial=Fix(0L))) |> ignore
   let name = get_array_pointer(name)
   let mut mat = mat
-  for i in 1..=m {
+  for i in 1..<=m {
     let mut row = car(mat)
-    for j in 1..=n {
+    for j in 1..<=n {
       aset(name, [i, j], car(row)) |> ignore
       row = cdr(row)
     }
@@ -666,20 +666,17 @@ fn d_echelon(x : Value) -> Value raise {
     newvarmat1(x)
   })
   |> ignore
-  with_specials(
-    [(q_ear_ech, t), (q_d_algebraic, symval(q_d_algebraic))],
-    () => {
-      if !symval(q_d_algebraic).truthy() &&
-        some(v => algp(v).truthy(), symval(q_varlist)) {
-        set(q_d_algebraic, t) |> ignore
-      }
-      x = cons(
-        list1(q_d_matrix),
-        mxc(disreplist1(echelon1(replist1(mcx(cdr(x)))))),
-      )
-      x
-    },
-  )
+  with_specials([(q_ear_ech, t), (q_d_algebraic, symval(q_d_algebraic))], () => {
+    if !symval(q_d_algebraic).truthy() &&
+      some(v => algp(v).truthy(), symval(q_varlist)) {
+      set(q_d_algebraic, t) |> ignore
+    }
+    x = cons(
+      list1(q_d_matrix),
+      mxc(disreplist1(echelon1(replist1(mcx(cdr(x)))))),
+    )
+    x
+  })
   |> ignore
   if symval(q_d_ratmx).truthy() {
     x
@@ -930,13 +927,15 @@ fn multl(a : Value, b : Value) -> Value raise {
     mapply(
       getopr(symval(q_d_matrix_element_add)),
       mapcar2(
-        (u, v) => meval(
-          list3(
-            list1(getopr(symval(q_d_matrix_element_mult))),
-            matrix__quote(u),
-            matrix__quote(v),
-          ),
-        ),
+        (u, v) => {
+          meval(
+            list3(
+              list1(getopr(symval(q_d_matrix_element_mult))),
+              matrix__quote(u),
+              matrix__quote(v),
+            ),
+          )
+        },
         a,
         b,
       ),
@@ -964,13 +963,15 @@ fn powerx(mat : Value, x : Value) -> Value raise {
     if symval(q_d_detout).truthy() {
       let m = mat
       let xx = x
-      return with_special(q_ear_inv, q_d_detout, () => mul2_star(
-        power_star(cadr(m), xx),
-        fmapl1(
-          lfunc("identity", args => arg(args, 0)),
-          list1(powerx(caddr(m), xx)),
-        ),
-      ))
+      return with_special(q_ear_inv, q_d_detout, () => {
+        mul2_star(
+          power_star(cadr(m), xx),
+          fmapl1(
+            lfunc("identity", args => arg(args, 0)),
+            list1(powerx(caddr(m), xx)),
+          ),
+        )
+      })
     }
   }
   mat = check(mat)
@@ -986,9 +987,9 @@ fn powerx(mat : Value, x : Value) -> Value raise {
         Nil
       }
       let yy = y
-      return with_special(q_d_scalarmatrixp, smp, () => simplify(
-        cons(list2(q_d_matrix, q_mult), mxc(yy)),
-      ))
+      return with_special(q_d_scalarmatrixp, smp, () => {
+        simplify(cons(list2(q_d_matrix, q_mult), mxc(yy)))
+      })
     }
     y = multiplymatrices(y, mat)
     n = one_plus(n)
@@ -1062,10 +1063,7 @@ fn d_triangularize(x : Value) -> Value raise {
       some(v => algp(v).truthy(), symval(q_varlist)) {
       set(q_d_algebraic, t) |> ignore
     }
-    x = cons(
-      list1(q_d_matrix),
-      mxc(disreplist1(triang(replist1(mcx(cdr(x)))))),
-    )
+    x = cons(list1(q_d_matrix), mxc(disreplist1(triang(replist1(mcx(cdr(x)))))))
     x
   })
   |> ignore
@@ -1127,12 +1125,10 @@ fn d_setelmx(elm : Value, m : Value, n : Value, mat : Value) -> Value raise {
     merr("setelmx: indices must be integers; found: ~M, ~M", [m, n]) |> ignore
   } else if !d_matrixp(mat).truthy() {
     merr("setelmx: last argument must be a matrix; found: ~M", [mat]) |> ignore
-  } else if !(
-      num_gt(m, Fix(0L)) &&
-      num_gt(n, Fix(0L)) &&
-      num_gt(int(length(mat)), m) &&
-      num_gt(int(length(cadr(mat))), n)
-    ) {
+  } else if !(num_gt(m, Fix(0L)) &&
+    num_gt(n, Fix(0L)) &&
+    num_gt(int(length(mat)), m) &&
+    num_gt(int(length(cadr(mat))), n)) {
     merr("setelmx: no such element [~M, ~M]", [m, n]) |> ignore
   }
   rplaca(nthcdr(to_int(n), car(nthcdr(to_int(m), mat))), elm) |> ignore
@@ -1223,12 +1219,5 @@ fn d_list_matrix_entries(m : Value) -> Value raise {
   for row in cdr(m).iter() {
     entries.append_list(copy_list(cdr(row)))
   }
-  cons(
-    if cdr(m) is Nil {
-      list1(q_mlist)
-    } else {
-      caadr(m)
-    },
-    entries.result(),
-  )
+  cons(if cdr(m) is Nil { list1(q_mlist) } else { caadr(m) }, entries.result())
 }

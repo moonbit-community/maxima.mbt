@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlaev2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlaev2_one : Double = 1.0
 
@@ -17,7 +16,15 @@ let dlaev2_half : Double = 0.5
 
 ///|
 /// Translated from BLAS/LAPACK routine DLAEV2 (share/lapack/{blas,lapack}/dlaev2.lisp).
-pub fn dlaev2(a : Double, b : Double, c : Double, rt1 : Double, rt2 : Double, cs1 : Double, sn1 : Double) -> (Double, Double, Double, Double) {
+pub fn dlaev2(
+  a : Double,
+  b : Double,
+  c : Double,
+  rt1 : Double,
+  rt2 : Double,
+  cs1 : Double,
+  sn1 : Double,
+) -> (Double, Double, Double, Double) {
   let mut rt1 = rt1
   let mut rt2 = rt2
   let mut cs1 = cs1
@@ -34,14 +41,14 @@ pub fn dlaev2(a : Double, b : Double, c : Double, rt1 : Double, rt2 : Double, cs
   let mut sm : Double = 0.0
   let mut tb : Double = 0.0
   let mut tn : Double = 0.0
-  let mut sgn1 : Int = 0
-  let mut sgn2 : Int = 0
+  let mut sgn1 : Int32 = 0
+  let mut sgn2 : Int32 = 0
   sm = a + c
   df = a - c
   adf = d_abs(df)
   tb = b + b
   ab = d_abs(tb)
-  if (d_abs(a)) > (d_abs(c)) {
+  if d_abs(a) > d_abs(c) {
     acmx = a
     acmn = c
   } else {
@@ -49,23 +56,23 @@ pub fn dlaev2(a : Double, b : Double, c : Double, rt1 : Double, rt2 : Double, cs
     acmn = a
   }
   if adf > ab {
-    rt = adf * (f_sqrt((dlaev2_one + (d_sq(ab / adf)))))
+    rt = adf * f_sqrt(dlaev2_one + d_sq(ab / adf))
   } else if adf < ab {
-    rt = ab * (f_sqrt((dlaev2_one + (d_sq(adf / ab)))))
+    rt = ab * f_sqrt(dlaev2_one + d_sq(adf / ab))
   } else {
-    rt = ab * (f_sqrt(dlaev2_two))
+    rt = ab * f_sqrt(dlaev2_two)
   }
   if sm < dlaev2_zero {
     rt1 = dlaev2_half * (sm - rt)
     sgn1 = -1
-    rt2 = ((acmx / rt1) * acmn) - ((b / rt1) * b)
+    rt2 = acmx / rt1 * acmn - b / rt1 * b
   } else if sm > dlaev2_zero {
     rt1 = dlaev2_half * (sm + rt)
     sgn1 = 1
-    rt2 = ((acmx / rt1) * acmn) - ((b / rt1) * b)
+    rt2 = acmx / rt1 * acmn - b / rt1 * b
   } else {
     rt1 = dlaev2_half * rt
-    rt2 = (-dlaev2_half) * rt
+    rt2 = -dlaev2_half * rt
     sgn1 = 1
   }
   if df >= dlaev2_zero {
@@ -77,18 +84,16 @@ pub fn dlaev2(a : Double, b : Double, c : Double, rt1 : Double, rt2 : Double, cs
   }
   acs = d_abs(cs)
   if acs > ab {
-    ct = (-tb) / cs
-    sn1 = dlaev2_one / (f_sqrt((dlaev2_one + (ct * ct))))
+    ct = -tb / cs
+    sn1 = dlaev2_one / f_sqrt(dlaev2_one + ct * ct)
     cs1 = ct * sn1
+  } else if ab == dlaev2_zero {
+    cs1 = dlaev2_one
+    sn1 = dlaev2_zero
   } else {
-    if ab == dlaev2_zero {
-      cs1 = dlaev2_one
-      sn1 = dlaev2_zero
-    } else {
-      tn = (-cs) / tb
-      cs1 = dlaev2_one / (f_sqrt((dlaev2_one + (tn * tn))))
-      sn1 = tn * cs1
-    }
+    tn = -cs / tb
+    cs1 = dlaev2_one / f_sqrt(dlaev2_one + tn * tn)
+    sn1 = tn * cs1
   }
   if sgn1 == sgn2 {
     tn = cs1

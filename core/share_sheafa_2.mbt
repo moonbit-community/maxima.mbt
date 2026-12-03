@@ -31,7 +31,7 @@ fn sheafa__check_arg(ok : Bool, msg : String) -> Unit raise {
 
 ///|
 /// Case-insensitive `(search key string :test #'char-equal)`.
-fn sheafa__search_ci(key : String, s : String) -> Int? {
+fn sheafa__search_ci(key : String, s : String) -> Int32? {
   let kc = key.to_lower().to_array()
   let hc = s.to_lower().to_array()
   let n = kc.length()
@@ -39,7 +39,7 @@ fn sheafa__search_ci(key : String, s : String) -> Int? {
   if n > m {
     return None
   }
-  for i in 0..=(m - n) {
+  for i in 0..<=(m - n) {
     let mut ok = true
     for j in 0..<n {
       if hc[i + j] != kc[j] {
@@ -213,8 +213,8 @@ fn sheafa__list_tableaux(row_length : Value, dimension : Value) -> Value raise {
       let c = Collector::new()
       let mut j : Value = Fix(1L)
       while num_le(j, dimension) {
-        for u in
-          sheafa__list_tableaux(num_sub(row_length, Fix(1L)), dimension).iter() {
+        for
+          u in sheafa__list_tableaux(num_sub(row_length, Fix(1L)), dimension).iter() {
           if num_gt(j, car(last(u))) {
             c.add(append(u, list1(j)))
           }
@@ -278,8 +278,11 @@ fn d_plucker(vector_list : Value) -> Value raise {
   // (check-arg vector-list '$listp ...) asserts the quoted symbol: no check.
   let mat = cons(list1(q_d_matrix), cdr(vector_list))
   let c = Collector::new()
-  for u in
-    sheafa__list_tableaux(d_length(vector_list), d_length(second(vector_list))).iter() {
+  for
+    u in sheafa__list_tableaux(
+      d_length(vector_list),
+      d_length(second(vector_list)),
+    ).iter() {
     c.add(d_determinant(d_sub_matrix_columns(mat, u)))
   }
   cons(list1(q_mlist), c.result())
@@ -329,7 +332,7 @@ fn d_sort_solution_tree() -> Value raise {
 ///|
 /// `(type? a form &optional descrip)`: returns the macro expansion.  (FORM
 /// is never a function object at expansion time.)
-fn type_q(a : Value, form : Value, descrip? : Value = Nil) -> Value raise {
+fn type_q(a : Value, form : Value, descrip~ : Value = Nil) -> Value raise {
   let _ = a
   let mut ctrl = "not a ~A"
   let mut d = descrip
@@ -348,7 +351,7 @@ fn type_q(a : Value, form : Value, descrip? : Value = Nil) -> Value raise {
 fn d_dichotomy(
   polynomials : Value,
   dich : Value,
-  add_to_tree? : Value = Nil,
+  add_to_tree~ : Value = Nil,
 ) -> Value raise {
   let mut polynomials = polynomials
   let mut dich = dich
@@ -383,9 +386,11 @@ fn d_dichotomy(
       cdr(w),
     )
     tem.add(
-      with_special(q_d_nonzero_factors, nz, () => d_factor(
-        d_eliminate_nonzero_factors(d_simplify_relative(polynomials, v), Nil),
-      )),
+      with_special(q_d_nonzero_factors, nz, () => {
+        d_factor(
+          d_eliminate_nonzero_factors(d_simplify_relative(polynomials, v), Nil),
+        )
+      }),
     )
     w = cdr(w)
   }
@@ -415,8 +420,8 @@ fn constant_term(poly : Value) -> Value raise {
 ///|
 fn gone_prepared(
   poly : Value,
-  inequal? : Value = Fix(1L),
-  linear_variables? : Value = Nil,
+  inequal~ : Value = Fix(1L),
+  linear_variables~ : Value = Nil,
 ) -> Value raise {
   let mut linear_variables = linear_variables
   if linear_variables is Nil {
@@ -451,7 +456,7 @@ fn degree_one_variables(poly : Value) -> Value raise {
 }
 
 ///|
-fn one_prepared(poly : Value, linear_variables? : Value = Nil) -> Value raise {
+fn one_prepared(poly : Value, linear_variables~ : Value = Nil) -> Value raise {
   let mut linear_variables = linear_variables
   if linear_variables is Nil {
     linear_variables = degree_one_variables(poly)
@@ -476,9 +481,9 @@ fn one_prepared(poly : Value, linear_variables? : Value = Nil) -> Value raise {
 ///|
 fn gm_all_prepared(
   poly : Value,
-  m? : Value = Nil,
-  inequal? : Value = Fix(1L),
-  linear_variables? : Value = Nil,
+  m~ : Value = Nil,
+  inequal~ : Value = Fix(1L),
+  linear_variables~ : Value = Nil,
 ) -> Value raise {
   let mut linear_variables = linear_variables
   if linear_variables is Nil {
@@ -510,7 +515,7 @@ fn gm_all_prepared(
     }
   } else {
     linear_variables = degree_one_variables(poly)
-    for i in 1..=length(linear_variables) {
+    for i in 1..<=length(linear_variables) {
       let tem = gm_all_prepared(poly, linear_variables~, m=int(i), inequal~)
       if tem.truthy() {
         return tem
@@ -523,9 +528,9 @@ fn gm_all_prepared(
 ///|
 fn gm_prepared(
   poly : Value,
-  m? : Value = Nil,
-  inequal? : Value = Fix(1L),
-  linear_variables? : Value = Nil,
+  m~ : Value = Nil,
+  inequal~ : Value = Fix(1L),
+  linear_variables~ : Value = Nil,
 ) -> Value raise {
   let mut linear_variables = linear_variables
   if linear_variables is Nil {
@@ -581,8 +586,8 @@ fn gm_prepared(
 ///|
 fn m_prepared(
   poly : Value,
-  m? : Value = Nil,
-  linear_variables? : Value = Nil,
+  m~ : Value = Nil,
+  linear_variables~ : Value = Nil,
 ) -> Value raise {
   let mut linear_variables = linear_variables
   if linear_variables is Nil {
@@ -611,7 +616,7 @@ fn m_prepared(
       Nil
     }
   } else {
-    for i in 1..=length(linear_variables) {
+    for i in 1..<=length(linear_variables) {
       let answ = m_prepared(poly, m=int(i))
       if answ.truthy() {
         return answ
@@ -622,7 +627,7 @@ fn m_prepared(
 }
 
 ///|
-fn non_constant_factors(poly : Value, invert? : Value = Nil) -> Value raise {
+fn non_constant_factors(poly : Value, invert~ : Value = Nil) -> Value raise {
   // &aux (genvar *genvar*) binds the special GENVAR.
   with_special(q_genvar, symval(q_ear_genvar), () => {
     let tem = npfactor(poly)
@@ -661,7 +666,7 @@ fn sheafa__all_factors(v : Value, pred : (Value) -> Bool raise) -> Bool raise {
 }
 
 ///|
-fn find_good_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise {
+fn find_good_dichotomy(ldata : Value, open_g~ : Value = Fix(1L)) -> Value raise {
   let list_polys = sheafa__ldata_eqns(ldata)
   let gg = nplcm(sheafa__ldata_inequality(ldata), open_g)
   if memq(Nil, list_polys).truthy() {
@@ -713,12 +718,14 @@ fn find_good_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise 
     return Nil
   }
   set(q_ear_factored_list, list_factors) |> ignore
-  list_factors = sort_list(list_factors, (u, v) => if atom(u) {
-    true
-  } else if atom(v) {
-    false
-  } else {
-    length(u) < length(v)
+  list_factors = sort_list(list_factors, (u, v) => {
+    if atom(u) {
+      true
+    } else if atom(v) {
+      false
+    } else {
+      length(u) < length(v)
+    }
   })
   // grabs the shortest product a^2*b^3 where a,b are variables
   for v in list_factors.iter() {
@@ -727,11 +734,13 @@ fn find_good_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise 
     }
   }
   let nvars = length(list_variables(list_polys))
-  for i in 1..=nvars {
+  for i in 1..<=nvars {
     for v in list_factors.iter() {
-      if sheafa__all_factors(v, fac => atom(fac) ||
-        length(fac) < 4 ||
-        gm_prepared(fac, m=int(i), inequal=gg).truthy()) {
+      if sheafa__all_factors(v, fac => {
+          atom(fac) ||
+          length(fac) < 4 ||
+          gm_prepared(fac, m=int(i), inequal=gg).truthy()
+        }) {
         return v
       }
     }
@@ -798,8 +807,8 @@ fn order_dichotomy(dich : Value) -> Value raise {
 fn any_linearp(
   f : Value,
   g : Value,
-  variables_to_exclude? : Value = Nil,
-  among_variables? : Value = Nil,
+  variables_to_exclude~ : Value = Nil,
+  among_variables~ : Value = Nil,
 ) -> Value raise {
   let mut among_variables = among_variables
   if among_variables is Nil {
@@ -875,8 +884,8 @@ fn replace_functions(
   list_to_replace : Value,
   f : Value,
   var_ : Value,
-  general_leading_cof? : Value = Nil,
-  invertible_g? : Value = Fix(1L),
+  general_leading_cof~ : Value = Nil,
+  invertible_g~ : Value = Fix(1L),
 ) -> Value raise {
   let c = Collector::new()
   if general_leading_cof is Nil {
@@ -948,7 +957,7 @@ fn check_for_gm_prepared(list_eqns : Value, gg : Value) -> Value raise {
 fn check_containments(
   ldata : Value,
   lis_ldat : Value,
-  gg? : Value = Nil,
+  gg~ : Value = Nil,
 ) -> Value raise {
   list2(
     q_cond,
@@ -962,9 +971,9 @@ fn check_containments(
 ///|
 fn ldata_simplifications(
   ldata : Value,
-  open_g? : Value = Fix(1L),
-  error_check_containments? : Value = Nil,
-  recursive_p? : Value = Nil,
+  open_g~ : Value = Fix(1L),
+  error_check_containments~ : Value = Nil,
+  recursive_p~ : Value = Nil,
 ) -> Value raise {
   // &aux *clear-above* binds the special.
   let b = bind(q_ear_clear_above, Nil)

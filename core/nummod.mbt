@@ -85,7 +85,7 @@ fn[T] nummod__bind_fpprec(val : Value, f : () -> T raise) -> T raise {
 fn pretty_good_floor_or_ceiling(
   x : Value,
   fn_ : Value,
-  digits? : Value = Nil,
+  digits~ : Value = Nil,
 ) -> Value raise {
   with_specials([(q_d_float2bf, t), (q_d_algebraic, t)], () => {
     let mut x = x
@@ -98,7 +98,9 @@ fn pretty_good_floor_or_ceiling(
       // To handle ceiling(%i^%i), we need to apply rectform. If bfloat
       // is improved, it might be possible to remove this call to rectform.
       x = d_rectform(x)
-      if !d_freeof(list([q_d__pcti, q_d_minf, q_d_inf, q_d_und, q_d_infinity, x])).truthy() {
+      if !d_freeof(
+          list([q_d__pcti, q_d_minf, q_d_inf, q_d_und, q_d_infinity, x]),
+        ).truthy() {
         throw_tag(q_done, Nil) |> ignore
       }
       // When x doesn't evaluate to a bigfloat, bailout and return nil.
@@ -133,10 +135,7 @@ fn pretty_good_floor_or_ceiling(
         if fpgreaterp(cdr(sub(ub, lb)), cdr(d_bfloat(Fix(2L)))).truthy() {
           throw_tag(q_done, Nil) |> ignore
         }
-        n = sub(
-          take(list1(q_d_ceiling), [ub]),
-          take(list1(q_d_ceiling), [lb]),
-        )
+        n = sub(take(list1(q_d_ceiling), [ub]), take(list1(q_d_ceiling), [lb]))
       })
       f1 = take(list1(fn_), [f1])
       f2 = take(list1(fn_), [f2])
@@ -263,12 +262,7 @@ fn ceiling_integral(x : Value) -> Value raise {
 /// The limit of the argument with `*preserve-direction*` bound to t
 /// (keeps $zeroa and $zerob).
 fn nummod__arglim(arg : Value, var_ : Value, val : Value) -> Value raise {
-  with_special(q_ear_preserve_direction, t, () => limit(
-    arg,
-    var_,
-    val,
-    q_think,
-  ))
+  with_special(q_ear_preserve_direction, t, () => limit(arg, var_, val, q_think))
 }
 
 ///|
@@ -413,7 +407,11 @@ fn simp_nummod(e : Value, e1 : Value, z : Value) -> Value raise {
 ///|
 /// The function 'round' rounds a number to the nearest integer. For a
 /// tie, round to the nearest even integer.  (def-simplifier round (e))
-fn simp__pctround(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctround(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   if length(cdr(form)) != 1 {
     wna_err(
@@ -590,8 +588,7 @@ fn init_nummod() -> Unit raise {
   // $entier and $fix distributes over lists, matrices, and equations
   setf_get(q_d_entier, q_distribute_over, nummod__bags()) |> ignore
   setf_get(q_d_fix, q_distribute_over, nummod__bags()) |> ignore
-  putprop(q_d_floor, list2(list1(q_x), q_floor_integral), q_integral)
-  |> ignore
+  putprop(q_d_floor, list2(list1(q_x), q_floor_integral), q_integral) |> ignore
   putprop(q_d_ceiling, list2(list1(q_x), q_ceiling_integral), q_integral)
   |> ignore
   putprop(q_d_ceiling, q_simp_ceiling, q_operators) |> ignore

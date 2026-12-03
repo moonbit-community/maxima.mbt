@@ -2,7 +2,6 @@
 // share/minpack/lisp/lmdif1.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let lmdif1_factor : Double = 100.0
 
@@ -11,7 +10,26 @@ let lmdif1_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine LMDIF1 (share/minpack/lisp/lmdif1.lisp).
-pub fn lmdif1(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> (Int, Int, Int) raise, m : Int, n : Int, x : FixedArray[Double], fvec : FixedArray[Double], tol : Double, info : Int, iwa : FixedArray[Int], wa : FixedArray[Double], lwa : Int) -> (Int, Int, Int) raise {
+pub fn lmdif1(
+  fcn : (
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> (Int32, Int32, Int32) raise,
+  m : Int32,
+  n : Int32,
+  x : FixedArray[Double],
+  fvec : FixedArray[Double],
+  tol : Double,
+  info : Int32,
+  iwa : FixedArray[Int32],
+  wa : FixedArray[Double],
+  lwa : Int32,
+) -> (Int32, Int32, Int32) raise {
   let mut m = m
   let mut n = n
   let mut info = info
@@ -19,17 +37,17 @@ pub fn lmdif1(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int,
   let mut ftol : Double = 0.0
   let mut gtol : Double = 0.0
   let mut xtol : Double = 0.0
-  let mut maxfev : Int = 0
-  let mut mode : Int = 0
-  let mut mp5n : Int = 0
-  let mut nfev : Int = 0
-  let mut nprint : Int = 0
+  let mut maxfev : Int32 = 0
+  let mut mode : Int32 = 0
+  let mut mp5n : Int32 = 0
+  let mut nfev : Int32 = 0
+  let mut nprint : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         info = 0
-        if (n <= 0) || (m < n) || (tol < lmdif1_zero) || (lwa < (((m * n) + (5 * n)) + m)) {
+        if n <= 0 || m < n || tol < lmdif1_zero || lwa < m * n + 5 * n + m {
           pc2 = 1
           continue tb1~
         }
@@ -40,8 +58,40 @@ pub fn lmdif1(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int,
         epsfcn = lmdif1_zero
         mode = 1
         nprint = 0
-        mp5n = m + (5 * n)
-        let (mv3, mv4, mv5, mv6) = lmdif(fcn, m, n, x, fvec, ftol, xtol, gtol, maxfev, epsfcn, wa, 1 - 1, mode, lmdif1_factor, nprint, info, nfev, wa, (mp5n + 1) - 1, m, iwa, wa, (n + 1) - 1, wa, ((2 * n) + 1) - 1, wa, ((3 * n) + 1) - 1, wa, ((4 * n) + 1) - 1, wa, ((5 * n) + 1) - 1)
+        mp5n = m + 5 * n
+        let (mv3, mv4, mv5, mv6) = lmdif(
+          fcn,
+          m,
+          n,
+          x,
+          fvec,
+          ftol,
+          xtol,
+          gtol,
+          maxfev,
+          epsfcn,
+          wa,
+          1 - 1,
+          mode,
+          lmdif1_factor,
+          nprint,
+          info,
+          nfev,
+          wa,
+          mp5n + 1 - 1,
+          m,
+          iwa,
+          wa,
+          n + 1 - 1,
+          wa,
+          2 * n + 1 - 1,
+          wa,
+          3 * n + 1 - 1,
+          wa,
+          4 * n + 1 - 1,
+          wa,
+          5 * n + 1 - 1,
+        )
         m = mv3
         n = mv4
         info = mv5
@@ -57,9 +107,7 @@ pub fn lmdif1(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int,
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return (m, n, info)
-      }
+      2 => return (m, n, info)
       _ => panic()
     }
   }

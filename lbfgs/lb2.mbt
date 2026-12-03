@@ -2,23 +2,22 @@
 // share/lbfgs/lb2.lisp (f2cl translation of L-BFGS (Nocedal's LBFGS.F and MCSRCH.F)).
 // Do not edit by hand; regenerate instead.
 
-
 // Fortran COMMON /LB3/
 
 ///|
-let lb3_mp : Ref[Int] = { val: 0 }
+let lb3_mp : Ref[Int32] = { val: 0, }
 
 ///|
-let lb3_lp : Ref[Int] = { val: 0 }
+let lb3_lp : Ref[Int32] = { val: 0, }
 
 ///|
-let lb3_gtol : Ref[Double] = { val: 0.0 }
+let lb3_gtol : Ref[Double] = { val: 0.0, }
 
 ///|
-let lb3_stpmin : Ref[Double] = { val: 0.0 }
+let lb3_stpmin : Ref[Double] = { val: 0.0, }
 
 ///|
-let lb3_stpmax : Ref[Double] = { val: 0.0 }
+let lb3_stpmax : Ref[Double] = { val: 0.0, }
 
 ///|
 /// Translated from L-BFGS routine /BLOCKDATA-LB2/ (share/lbfgs/lb2.lisp).

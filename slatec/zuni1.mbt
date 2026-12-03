@@ -2,7 +2,6 @@
 // src/numerical/slatec/zuni1.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zuni1_zeror : Double = 0.0
 
@@ -14,7 +13,21 @@ let zuni1_coner : Double = 1.0
 
 ///|
 /// Translated from SLATEC routine ZUNI1 (numerical/slatec/zuni1.lisp).
-pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, nlast : Int, fnul : Double, tol : Double, elim : Double, alim : Double) -> (Int, Int) {
+pub fn zuni1(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  nlast : Int32,
+  fnul : Double,
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> (Int32, Int32) {
   let mut nz = nz
   let mut nlast = nlast
   let bry : FixedArray[Double] = FixedArray::make(3, 0.0)
@@ -24,15 +37,15 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
   let csrr : FixedArray[Double] = FixedArray::make(3, 0.0)
   let cyr : FixedArray[Double] = FixedArray::make(2, 0.0)
   let cyi : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let mut i : Int = 0
-  let mut iflag : Int = 0
-  let mut init_ : Int = 0
-  let mut k : Int = 0
-  let mut m : Int = 0
-  let mut nd : Int = 0
-  let mut nn : Int = 0
-  let mut nuf : Int = 0
-  let mut nw : Int = 0
+  let mut i : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut init_ : Int32 = 0
+  let mut k : Int32 = 0
+  let mut m : Int32 = 0
+  let mut nd : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut nuf : Int32 = 0
+  let mut nw : Int32 = 0
   let mut aphi : Double = 0.0
   let mut ascle : Double = 0.0
   let mut crsc : Double = 0.0
@@ -75,10 +88,13 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         csrr[1 - 1] = crsc
         csrr[2 - 1] = zuni1_coner
         csrr[3 - 1] = cscl
-        bry[1 - 1] = (1000.0 * (d1mach(1))) / tol
+        bry[1 - 1] = 1000.0 * d1mach(1) / tol
         fn_ = d_max(fnu, 1.0)
         init_ = 0
-        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = zunik(zr, zi, fn_, 1, 1, tol, init_, phir, phii, zeta1r, zeta1i, zeta2r, zeta2i, sumr, sumi, cwrkr, 0, cwrki, 0)
+        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = zunik(
+          zr, zi, fn_, 1, 1, tol, init_, phir, phii, zeta1r, zeta1i, zeta2r, zeta2i,
+          sumr, sumi, cwrkr, 0, cwrki, 0,
+        )
         init_ = mv3
         phir = mv4
         phii = mv5
@@ -94,9 +110,9 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         }
         str = zr + zeta2r
         sti = zi + zeta2i
-        rast = fn_ / (zabs(str, sti))
-        str = (str * rast) * rast
-        sti = ((-sti) * rast) * rast
+        rast = fn_ / zabs(str, sti)
+        str = str * rast * rast
+        sti = -sti * rast * rast
         s1r = str - zeta1r
         s1i = sti - zeta1i
         pc2 = 2
@@ -110,7 +126,7 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
       }
       2 => {
         rs1 = s1r
-        if (d_abs(rs1)) > elim {
+        if d_abs(rs1) > elim {
           pc2 = 7
           continue tb1~
         }
@@ -126,9 +142,12 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           tb13~: while true {
             match pc14 {
               0 => {
-                fn_ = fnu + ((nd - i).to_double())
+                fn_ = fnu + (nd - i).to_double()
                 init_ = 0
-                let (mv15, mv16, mv17, mv18, mv19, mv20, mv21, mv22, mv23) = zunik(zr, zi, fn_, 1, 0, tol, init_, phir, phii, zeta1r, zeta1i, zeta2r, zeta2i, sumr, sumi, cwrkr, 0, cwrki, 0)
+                let (mv15, mv16, mv17, mv18, mv19, mv20, mv21, mv22, mv23) = zunik(
+                  zr, zi, fn_, 1, 0, tol, init_, phir, phii, zeta1r, zeta1i, zeta2r,
+                  zeta2i, sumr, sumi, cwrkr, 0, cwrki, 0,
+                )
                 init_ = mv15
                 phir = mv16
                 phii = mv17
@@ -144,11 +163,11 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
                 }
                 str = zr + zeta2r
                 sti = zi + zeta2i
-                rast = fn_ / (zabs(str, sti))
-                str = (str * rast) * rast
-                sti = ((-sti) * rast) * rast
+                rast = fn_ / zabs(str, sti)
+                str = str * rast * rast
+                sti = -sti * rast * rast
                 s1r = str - zeta1r
-                s1i = (sti - zeta1i) + zi
+                s1i = sti - zeta1i + zi
                 pc14 = 2
                 continue tb13~
               }
@@ -160,20 +179,20 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
               }
               2 => {
                 rs1 = s1r
-                if (d_abs(rs1)) > elim {
+                if d_abs(rs1) > elim {
                   pc2 = 5
                   continue tb1~
                 }
                 if i == 1 {
                   iflag = 2
                 }
-                if (d_abs(rs1)) < alim {
+                if d_abs(rs1) < alim {
                   pc14 = 3
                   continue tb13~
                 }
                 aphi = zabs(phir, phii)
-                rs1 = rs1 + (f_log(aphi))
-                if (d_abs(rs1)) > elim {
+                rs1 = rs1 + f_log(aphi)
+                if d_abs(rs1) > elim {
                   pc2 = 5
                   continue tb1~
                 }
@@ -191,13 +210,13 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
                 continue tb13~
               }
               3 => {
-                s2r = (phir * sumr) - (phii * sumi)
-                s2i = (phir * sumi) + (phii * sumr)
-                str = (f_exp(s1r)) * cssr[iflag - 1]
-                s1r = str * (f_cos(s1i))
-                s1i = str * (f_sin(s1i))
-                str = (s2r * s1r) - (s2i * s1i)
-                s2i = (s2r * s1i) + (s2i * s1r)
+                s2r = phir * sumr - phii * sumi
+                s2i = phir * sumi + phii * sumr
+                str = f_exp(s1r) * cssr[iflag - 1]
+                s1r = str * f_cos(s1i)
+                s1i = str * f_sin(s1i)
+                str = s2r * s1r - s2i * s1i
+                s2i = s2r * s1i + s2i * s1r
                 s2r = str
                 if iflag != 1 {
                   pc14 = 4
@@ -215,7 +234,7 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
               4 => {
                 cyr[i - 1] = s2r
                 cyi[i - 1] = s2i
-                m = (nd - i) + 1
+                m = nd - i + 1
                 yr[m - 1] = s2r * csrr[iflag - 1]
                 yi[m - 1] = s2i * csrr[iflag - 1]
                 break tb13~
@@ -230,9 +249,9 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           pc2 = 4
           continue tb1~
         }
-        rast = 1.0 / (zabs(zr, zi))
+        rast = 1.0 / zabs(zr, zi)
         str = zr * rast
-        sti = (-zi) * rast
+        sti = -zi * rast
         rzr = (str + str) * rast
         rzi = (sti + sti) * rast
         bry[2 - 1] = 1.0 / bry[1 - 1]
@@ -251,8 +270,8 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           tb26~: while true {
             c2r = s2r
             c2i = s2i
-            s2r = s1r + ((fnu + fn_) * ((rzr * c2r) - (rzi * c2i)))
-            s2i = s1i + ((fnu + fn_) * ((rzr * c2i) + (rzi * c2r)))
+            s2r = s1r + (fnu + fn_) * (rzr * c2r - rzi * c2i)
+            s2i = s1i + (fnu + fn_) * (rzr * c2i + rzi * c2r)
             s1r = c2r
             s1i = c2i
             c2r = s2r * c1r
@@ -289,9 +308,7 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         pc2 = 4
         continue tb1~
       }
-      4 => {
-        return (nz, nlast)
-      }
+      4 => return (nz, nlast)
       5 => {
         if rs1 > 0.0 {
           pc2 = 6
@@ -317,7 +334,7 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           pc2 = 4
           continue tb1~
         }
-        fn_ = fnu + ((nd - 1).to_double())
+        fn_ = fnu + (nd - 1).to_double()
         if fn_ >= fnul {
           pc2 = 3
           continue tb1~
@@ -345,9 +362,7 @@ pub fn zuni1(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         }
         return (nz, nlast)
       }
-      8 => {
-        return (nz, nlast)
-      }
+      8 => return (nz, nlast)
       _ => panic()
     }
   }

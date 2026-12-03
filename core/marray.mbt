@@ -20,9 +20,7 @@ fn d_listarray(ary : Value) -> Value raise {
   } else if hash_table_p(ary) {
     let mut vals : Value = Nil
     maphash(
-      (x, _) => if !eq(x, q_dim1) {
-        vals = cons(gethash(x, ary), vals)
-      },
+      (x, _) => if !eq(x, q_dim1) { vals = cons(gethash(x, ary), vals) },
       ary,
     )
     reverse(vals)

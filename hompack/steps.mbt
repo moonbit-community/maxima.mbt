@@ -2,12 +2,16 @@
 // share/{hompack/lisp,lapack/blas}/steps.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let steps_two : FixedArray[Double] = [
+  2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0, 1024.0, 2048.0, 4096.0, 8192.0,
+]
 
 ///|
-let steps_two : FixedArray[Double] = [2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0, 1024.0, 2048.0, 4096.0, 8192.0]
-
-///|
-let steps_gstr : FixedArray[Double] = [0.5, 0.0833, 0.0417, 0.0264, 0.0188, 0.0143, 0.0114, 0.00936, 0.00789, 0.00679, 0.00592, 0.00524, 0.00468]
+let steps_gstr : FixedArray[Double] = [
+  0.5, 0.0833, 0.0417, 0.0264, 0.0188, 0.0143, 0.0114, 0.00936, 0.00789, 0.00679,
+  0.00592, 0.00524, 0.00468,
+]
 
 ///|
 let steps_psi : FixedArray[Double] = FixedArray::make(12, 0.0)
@@ -22,143 +26,208 @@ let steps_sig : FixedArray[Double] = FixedArray::make(13, 0.0)
 let steps_v : FixedArray[Double] = FixedArray::make(12, 0.0)
 
 ///|
-let steps_phase1 : Ref[Bool] = { val: false }
+let steps_phase1 : Ref[Bool] = { val: false, }
 
 ///|
-let steps_nornd : Ref[Bool] = { val: false }
+let steps_nornd : Ref[Bool] = { val: false, }
 
 ///|
-let steps_i : Ref[Int] = { val: 0 }
+let steps_i : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_ifail : Ref[Int] = { val: 0 }
+let steps_ifail : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_im1 : Ref[Int] = { val: 0 }
+let steps_im1 : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_ip1 : Ref[Int] = { val: 0 }
+let steps_ip1 : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_iq : Ref[Int] = { val: 0 }
+let steps_iq : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_j : Ref[Int] = { val: 0 }
+let steps_j : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_jv : Ref[Int] = { val: 0 }
+let steps_jv : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_km1 : Ref[Int] = { val: 0 }
+let steps_km1 : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_km2 : Ref[Int] = { val: 0 }
+let steps_km2 : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_knew : Ref[Int] = { val: 0 }
+let steps_knew : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_kp1 : Ref[Int] = { val: 0 }
+let steps_kp1 : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_kp2 : Ref[Int] = { val: 0 }
+let steps_kp2 : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_kprev : Ref[Int] = { val: 0 }
+let steps_kprev : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_l : Ref[Int] = { val: 0 }
+let steps_l : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_limit1 : Ref[Int] = { val: 0 }
+let steps_limit1 : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_limit2 : Ref[Int] = { val: 0 }
+let steps_limit2 : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_ns : Ref[Int] = { val: 0 }
+let steps_ns : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_nsm2 : Ref[Int] = { val: 0 }
+let steps_nsm2 : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_nsp1 : Ref[Int] = { val: 0 }
+let steps_nsp1 : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_nsp2 : Ref[Int] = { val: 0 }
+let steps_nsp2 : Ref[Int32] = { val: 0, }
 
 ///|
-let steps_absh : Ref[Double] = { val: 0.0 }
+let steps_absh : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_erk : Ref[Double] = { val: 0.0 }
+let steps_erk : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_erkm1 : Ref[Double] = { val: 0.0 }
+let steps_erkm1 : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_erkm2 : Ref[Double] = { val: 0.0 }
+let steps_erkm2 : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_erkp1 : Ref[Double] = { val: 0.0 }
+let steps_erkp1 : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_err : Ref[Double] = { val: 0.0 }
+let steps_err : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_fouru : Ref[Double] = { val: 0.0 }
+let steps_fouru : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_hnew : Ref[Double] = { val: 0.0 }
+let steps_hnew : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_p5eps : Ref[Double] = { val: 0.0 }
+let steps_p5eps : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_r : Ref[Double] = { val: 0.0 }
+let steps_r : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_reali : Ref[Double] = { val: 0.0 }
+let steps_reali : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_realns : Ref[Double] = { val: 0.0 }
+let steps_realns : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_rho : Ref[Double] = { val: 0.0 }
+let steps_rho : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_round_ : Ref[Double] = { val: 0.0 }
+let steps_round_ : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_sum : Ref[Double] = { val: 0.0 }
+let steps_sum : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_tau : Ref[Double] = { val: 0.0 }
+let steps_tau : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_temp1 : Ref[Double] = { val: 0.0 }
+let steps_temp1 : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_temp2 : Ref[Double] = { val: 0.0 }
+let steps_temp2 : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_temp3 : Ref[Double] = { val: 0.0 }
+let steps_temp3 : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_temp4 : Ref[Double] = { val: 0.0 }
+let steps_temp4 : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_temp5 : Ref[Double] = { val: 0.0 }
+let steps_temp5 : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_temp6 : Ref[Double] = { val: 0.0 }
+let steps_temp6 : Ref[Double] = { val: 0.0, }
 
 ///|
-let steps_twou : Ref[Double] = { val: 0.0 }
+let steps_twou : Ref[Double] = { val: 0.0, }
 
 ///|
 /// Translated from HOMPACK routine STEPS (share/{hompack/lisp,lapack/blas}/steps.lisp).
-pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Int], Int, Int, Int, FixedArray[Double], FixedArray[Int]) -> (Int, Int) raise, neqn : Int, y : FixedArray[Double], x : Double, h : Double, eps : Double, wt : FixedArray[Double], start : Bool, hold : Double, k : Int, kold : Int, crash : Bool, phi : FixedArray[Double], p : FixedArray[Double], yp : FixedArray[Double], alpha : FixedArray[Double], w : FixedArray[Double], g : FixedArray[Double], ksteps : Int, xold : Double, ivc : Int, iv : FixedArray[Int], kgi : Int, gi : FixedArray[Double], fpwa1 : FixedArray[Double], fpwa2 : FixedArray[Double], fpwa3 : FixedArray[Double], fpwa4 : FixedArray[Double], fpwa5 : FixedArray[Double], ifpwa1 : FixedArray[Int], ifpc1 : Int, ifpc2 : Int, par : FixedArray[Double], ipar : FixedArray[Int]) -> (Double, Double, Double, Bool, Double, Int, Int, Bool, Int, Double, Int, Int, Int, Int) raise {
+pub fn steps(
+  f_v : (
+    Double,
+    FixedArray[Double],
+    FixedArray[Double],
+    FixedArray[Double],
+    FixedArray[Double],
+    FixedArray[Double],
+    FixedArray[Double],
+    FixedArray[Double],
+    FixedArray[Int32],
+    Int32,
+    Int32,
+    Int32,
+    FixedArray[Double],
+    FixedArray[Int32],
+  ) -> (Int32, Int32) raise,
+  neqn : Int32,
+  y : FixedArray[Double],
+  x : Double,
+  h : Double,
+  eps : Double,
+  wt : FixedArray[Double],
+  start : Bool,
+  hold : Double,
+  k : Int32,
+  kold : Int32,
+  crash : Bool,
+  phi : FixedArray[Double],
+  p : FixedArray[Double],
+  yp : FixedArray[Double],
+  alpha : FixedArray[Double],
+  w : FixedArray[Double],
+  g : FixedArray[Double],
+  ksteps : Int32,
+  xold : Double,
+  ivc : Int32,
+  iv : FixedArray[Int32],
+  kgi : Int32,
+  gi : FixedArray[Double],
+  fpwa1 : FixedArray[Double],
+  fpwa2 : FixedArray[Double],
+  fpwa3 : FixedArray[Double],
+  fpwa4 : FixedArray[Double],
+  fpwa5 : FixedArray[Double],
+  ifpwa1 : FixedArray[Int32],
+  ifpc1 : Int32,
+  ifpc2 : Int32,
+  par : FixedArray[Double],
+  ipar : FixedArray[Int32],
+) -> (
+  Double,
+  Double,
+  Double,
+  Bool,
+  Double,
+  Int32,
+  Int32,
+  Bool,
+  Int32,
+  Double,
+  Int32,
+  Int32,
+  Int32,
+  Int32,
+) raise {
   let mut x = x
   let mut h = h
   let mut eps = eps
@@ -177,73 +246,103 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
   tb1~: while true {
     match pc2 {
       0 => {
-        steps_twou.val = ((Float::from_double(2.0)).to_double()) * (d1mach(4))
+        steps_twou.val = Float::from_double(2.0).to_double() * d1mach(4)
         steps_fouru.val = steps_twou.val + steps_twou.val
         crash = true
-        if (d_abs(h)) >= (steps_fouru.val * (d_abs(x))) {
+        if d_abs(h) >= steps_fouru.val * d_abs(x) {
           pc2 = 1
           continue tb1~
         }
-        h = d_sign((steps_fouru.val * (d_abs(x))), h)
-        return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2)
+        h = d_sign(steps_fouru.val * d_abs(x), h)
+        return (
+          x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+          ifpc2,
+        )
       }
       1 => {
-        steps_p5eps.val = ((Float::from_double(0.5)).to_double()) * eps
-        steps_round_.val = (Float::from_double(0.0)).to_double()
+        steps_p5eps.val = Float::from_double(0.5).to_double() * eps
+        steps_round_.val = Float::from_double(0.0).to_double()
         let mut cnt3 = i_max(0, (neqn - 1 + 1) / 1)
         steps_l.val = 1
         while cnt3 > 0 {
-          steps_round_.val = steps_round_.val + (d_sq(y[steps_l.val - 1] / wt[steps_l.val - 1]))
+          steps_round_.val = steps_round_.val +
+            d_sq(y[steps_l.val - 1] / wt[steps_l.val - 1])
           steps_l.val = steps_l.val + 1
           cnt3 = cnt3 - 1
         }
-        steps_round_.val = steps_twou.val * (f_sqrt(steps_round_.val))
+        steps_round_.val = steps_twou.val * f_sqrt(steps_round_.val)
         if steps_p5eps.val >= steps_round_.val {
           pc2 = 2
           continue tb1~
         }
-        eps = (((Float::from_double(2.0)).to_double()) * steps_round_.val) * (((Float::from_double(1.0)).to_double()) + steps_fouru.val)
-        return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2)
+        eps = Float::from_double(2.0).to_double() *
+          steps_round_.val *
+          (Float::from_double(1.0).to_double() + steps_fouru.val)
+        return (
+          x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+          ifpc2,
+        )
       }
       2 => {
         crash = false
-        g[1 - 1] = (Float::from_double(1.0)).to_double()
-        g[2 - 1] = (Float::from_double(0.5)).to_double()
-        steps_sig[1 - 1] = (Float::from_double(1.0)).to_double()
+        g[1 - 1] = Float::from_double(1.0).to_double()
+        g[2 - 1] = Float::from_double(0.5).to_double()
+        steps_sig[1 - 1] = Float::from_double(1.0).to_double()
         if !start {
           pc2 = 3
           continue tb1~
         }
-        let (mv4, mv5) = f_v(x, y, yp, fpwa1, fpwa2, fpwa3, fpwa4, fpwa5, ifpwa1, ifpc1, (neqn - 1), ifpc2, par, ipar)
+        let (mv4, mv5) = f_v(
+          x,
+          y,
+          yp,
+          fpwa1,
+          fpwa2,
+          fpwa3,
+          fpwa4,
+          fpwa5,
+          ifpwa1,
+          ifpc1,
+          neqn - 1,
+          ifpc2,
+          par,
+          ipar,
+        )
         ifpc1 = mv4
         ifpc2 = mv5
         if ifpc2 > 0 {
-          return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2)
+          return (
+            x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+            ifpc2,
+          )
         }
-        steps_sum.val = (Float::from_double(0.0)).to_double()
+        steps_sum.val = Float::from_double(0.0).to_double()
         let mut cnt6 = i_max(0, (neqn - 1 + 1) / 1)
         steps_l.val = 1
         while cnt6 > 0 {
-          phi[(steps_l.val - 1) + neqn * (1 - 1)] = yp[steps_l.val - 1]
-          phi[(steps_l.val - 1) + neqn * (2 - 1)] = (Float::from_double(0.0)).to_double()
-          steps_sum.val = steps_sum.val + (d_sq(yp[steps_l.val - 1] / wt[steps_l.val - 1]))
+          phi[steps_l.val - 1 + neqn * (1 - 1)] = yp[steps_l.val - 1]
+          phi[steps_l.val - 1 + neqn * (2 - 1)] = Float::from_double(0.0).to_double()
+          steps_sum.val = steps_sum.val +
+            d_sq(yp[steps_l.val - 1] / wt[steps_l.val - 1])
           steps_l.val = steps_l.val + 1
           cnt6 = cnt6 - 1
         }
         steps_sum.val = f_sqrt(steps_sum.val)
         steps_absh.val = d_abs(h)
-        if eps < (((((Float::from_double(16.0)).to_double()) * steps_sum.val) * h) * h) {
-          steps_absh.val = ((Float::from_double(0.25)).to_double()) * (f_sqrt((eps / steps_sum.val)))
+        if eps < Float::from_double(16.0).to_double() * steps_sum.val * h * h {
+          steps_absh.val = Float::from_double(0.25).to_double() *
+            f_sqrt(eps / steps_sum.val)
         }
-        h = d_sign(d_max(steps_absh.val, (steps_fouru.val * (d_abs(x)))), h)
-        hold = (Float::from_double(0.0)).to_double()
+        h = d_sign(d_max(steps_absh.val, steps_fouru.val * d_abs(x)), h)
+        hold = Float::from_double(0.0).to_double()
         k = 1
         kold = 0
         steps_kprev.val = 0
         start = false
         steps_phase1.val = true
         steps_nornd.val = true
-        if steps_p5eps.val > (((Float::from_double(100.0)).to_double()) * steps_round_.val) {
+        if steps_p5eps.val >
+          Float::from_double(100.0).to_double() * steps_round_.val {
           pc2 = 3
           continue tb1~
         }
@@ -251,7 +350,7 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         let mut cnt7 = i_max(0, (neqn - 1 + 1) / 1)
         steps_l.val = 1
         while cnt7 > 0 {
-          phi[(steps_l.val - 1) + neqn * (15 - 1)] = (Float::from_double(0.0)).to_double()
+          phi[steps_l.val - 1 + neqn * (15 - 1)] = Float::from_double(0.0).to_double()
           steps_l.val = steps_l.val + 1
           cnt7 = cnt7 - 1
         }
@@ -279,11 +378,12 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
           pc2 = 12
           continue tb1~
         }
-        steps_beta[steps_ns.val - 1] = (Float::from_double(1.0)).to_double()
+        steps_beta[steps_ns.val - 1] = Float::from_double(1.0).to_double()
         steps_realns.val = steps_ns.val.to_double()
-        alpha[steps_ns.val - 1] = ((Float::from_double(1.0)).to_double()) / steps_realns.val
+        alpha[steps_ns.val - 1] = Float::from_double(1.0).to_double() /
+          steps_realns.val
         steps_temp1.val = h * steps_realns.val
-        steps_sig[steps_nsp1.val - 1] = (Float::from_double(1.0)).to_double()
+        steps_sig[steps_nsp1.val - 1] = Float::from_double(1.0).to_double()
         if k < steps_nsp1.val {
           pc2 = 5
           continue tb1~
@@ -294,11 +394,15 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
           steps_im1.val = steps_i.val - 1
           steps_temp2.val = steps_psi[steps_im1.val - 1]
           steps_psi[steps_im1.val - 1] = steps_temp1.val
-          steps_beta[steps_i.val - 1] = (steps_beta[steps_im1.val - 1] * steps_psi[steps_im1.val - 1]) / steps_temp2.val
+          steps_beta[steps_i.val - 1] = steps_beta[steps_im1.val - 1] *
+            steps_psi[steps_im1.val - 1] /
+            steps_temp2.val
           steps_temp1.val = steps_temp2.val + h
           alpha[steps_i.val - 1] = h / steps_temp1.val
           steps_reali.val = steps_i.val.to_double()
-          steps_sig[(steps_i.val + 1) - 1] = (steps_reali.val * alpha[steps_i.val - 1]) * steps_sig[steps_i.val - 1]
+          steps_sig[steps_i.val + 1 - 1] = steps_reali.val *
+            alpha[steps_i.val - 1] *
+            steps_sig[steps_i.val - 1]
           steps_i.val = steps_i.val + 1
           cnt8 = cnt8 - 1
         }
@@ -315,7 +419,8 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         steps_iq.val = 1
         while cnt9 > 0 {
           steps_temp3.val = (steps_iq.val * (steps_iq.val + 1)).to_double()
-          steps_v[steps_iq.val - 1] = ((Float::from_double(1.0)).to_double()) / steps_temp3.val
+          steps_v[steps_iq.val - 1] = Float::from_double(1.0).to_double() /
+            steps_temp3.val
           w[steps_iq.val - 1] = steps_v[steps_iq.val - 1]
           steps_iq.val = steps_iq.val + 1
           cnt9 = cnt9 - 1
@@ -348,7 +453,7 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
       7 => {
         steps_jv.val = 1
         steps_temp4.val = (k * steps_kp1.val).to_double()
-        steps_v[k - 1] = ((Float::from_double(1.0)).to_double()) / steps_temp4.val
+        steps_v[k - 1] = Float::from_double(1.0).to_double() / steps_temp4.val
         w[k - 1] = steps_v[k - 1]
         if k != 2 {
           pc2 = 8
@@ -369,7 +474,8 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         steps_j.val = steps_jv.val
         while cnt10 > 0 {
           steps_i.val = k - steps_j.val
-          steps_v[steps_i.val - 1] = steps_v[steps_i.val - 1] - (alpha[(steps_j.val + 1) - 1] * steps_v[(steps_i.val + 1) - 1])
+          steps_v[steps_i.val - 1] = steps_v[steps_i.val - 1] -
+            alpha[steps_j.val + 1 - 1] * steps_v[steps_i.val + 1 - 1]
           w[steps_i.val - 1] = steps_v[steps_i.val - 1]
           steps_j.val = steps_j.val + 1
           cnt10 = cnt10 - 1
@@ -389,7 +495,8 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         let mut cnt11 = i_max(0, (steps_limit1.val - 1 + 1) / 1)
         steps_iq.val = 1
         while cnt11 > 0 {
-          steps_v[steps_iq.val - 1] = steps_v[steps_iq.val - 1] - (steps_temp5.val * steps_v[(steps_iq.val + 1) - 1])
+          steps_v[steps_iq.val - 1] = steps_v[steps_iq.val - 1] -
+            steps_temp5.val * steps_v[steps_iq.val + 1 - 1]
           w[steps_iq.val - 1] = steps_v[steps_iq.val - 1]
           steps_iq.val = steps_iq.val + 1
           cnt11 = cnt11 - 1
@@ -405,7 +512,7 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         continue tb1~
       }
       10 => {
-        w[(steps_limit1.val + 1) - 1] = steps_v[(steps_limit1.val + 1) - 1]
+        w[steps_limit1.val + 1 - 1] = steps_v[steps_limit1.val + 1 - 1]
         if k >= kold {
           pc2 = 11
           continue tb1~
@@ -426,11 +533,12 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         steps_i.val = steps_nsp2.val
         while cnt12 > 0 {
           steps_limit2.val = steps_kp2.val - steps_i.val
-          steps_temp6.val = alpha[(steps_i.val - 1) - 1]
+          steps_temp6.val = alpha[steps_i.val - 1 - 1]
           let mut cnt13 = i_max(0, (steps_limit2.val - 1 + 1) / 1)
           steps_iq.val = 1
           while cnt13 > 0 {
-            w[steps_iq.val - 1] = w[steps_iq.val - 1] - (steps_temp6.val * w[(steps_iq.val + 1) - 1])
+            w[steps_iq.val - 1] = w[steps_iq.val - 1] -
+              steps_temp6.val * w[steps_iq.val + 1 - 1]
             steps_iq.val = steps_iq.val + 1
             cnt13 = cnt13 - 1
           }
@@ -454,7 +562,8 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
           let mut cnt15 = i_max(0, (neqn - 1 + 1) / 1)
           steps_l.val = 1
           while cnt15 > 0 {
-            phi[(steps_l.val - 1) + neqn * (steps_i.val - 1)] = steps_temp1.val * phi[(steps_l.val - 1) + neqn * (steps_i.val - 1)]
+            phi[steps_l.val - 1 + neqn * (steps_i.val - 1)] = steps_temp1.val *
+              phi[steps_l.val - 1 + neqn * (steps_i.val - 1)]
             steps_l.val = steps_l.val + 1
             cnt15 = cnt15 - 1
           }
@@ -468,9 +577,13 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         let mut cnt16 = i_max(0, (neqn - 1 + 1) / 1)
         steps_l.val = 1
         while cnt16 > 0 {
-          phi[(steps_l.val - 1) + neqn * (steps_kp2.val - 1)] = phi[(steps_l.val - 1) + neqn * (steps_kp1.val - 1)]
-          phi[(steps_l.val - 1) + neqn * (steps_kp1.val - 1)] = (Float::from_double(0.0)).to_double()
-          p[steps_l.val - 1] = (Float::from_double(0.0)).to_double()
+          phi[steps_l.val - 1 + neqn * (steps_kp2.val - 1)] = phi[steps_l.val -
+            1 +
+            neqn * (steps_kp1.val - 1)]
+          phi[steps_l.val - 1 + neqn * (steps_kp1.val - 1)] = Float::from_double(
+            0.0,
+          ).to_double()
+          p[steps_l.val - 1] = Float::from_double(0.0).to_double()
           steps_l.val = steps_l.val + 1
           cnt16 = cnt16 - 1
         }
@@ -483,8 +596,12 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
           let mut cnt18 = i_max(0, (neqn - 1 + 1) / 1)
           steps_l.val = 1
           while cnt18 > 0 {
-            p[steps_l.val - 1] = p[steps_l.val - 1] + (steps_temp2.val * phi[(steps_l.val - 1) + neqn * (steps_i.val - 1)])
-            phi[(steps_l.val - 1) + neqn * (steps_i.val - 1)] = phi[(steps_l.val - 1) + neqn * (steps_i.val - 1)] + phi[(steps_l.val - 1) + neqn * (steps_ip1.val - 1)]
+            p[steps_l.val - 1] = p[steps_l.val - 1] +
+              steps_temp2.val * phi[steps_l.val - 1 + neqn * (steps_i.val - 1)]
+            phi[steps_l.val - 1 + neqn * (steps_i.val - 1)] = phi[steps_l.val -
+              1 +
+              neqn * (steps_i.val - 1)] +
+              phi[steps_l.val - 1 + neqn * (steps_ip1.val - 1)]
             steps_l.val = steps_l.val + 1
             cnt18 = cnt18 - 1
           }
@@ -498,9 +615,12 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         let mut cnt19 = i_max(0, (neqn - 1 + 1) / 1)
         steps_l.val = 1
         while cnt19 > 0 {
-          steps_tau.val = (h * p[steps_l.val - 1]) - phi[(steps_l.val - 1) + neqn * (15 - 1)]
+          steps_tau.val = h * p[steps_l.val - 1] -
+            phi[steps_l.val - 1 + neqn * (15 - 1)]
           p[steps_l.val - 1] = y[steps_l.val - 1] + steps_tau.val
-          phi[(steps_l.val - 1) + neqn * (16 - 1)] = (p[steps_l.val - 1] - y[steps_l.val - 1]) - steps_tau.val
+          phi[steps_l.val - 1 + neqn * (16 - 1)] = p[steps_l.val - 1] -
+            y[steps_l.val - 1] -
+            steps_tau.val
           steps_l.val = steps_l.val + 1
           cnt19 = cnt19 - 1
         }
@@ -511,7 +631,7 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         let mut cnt20 = i_max(0, (neqn - 1 + 1) / 1)
         steps_l.val = 1
         while cnt20 > 0 {
-          p[steps_l.val - 1] = y[steps_l.val - 1] + (h * p[steps_l.val - 1])
+          p[steps_l.val - 1] = y[steps_l.val - 1] + h * p[steps_l.val - 1]
           steps_l.val = steps_l.val + 1
           cnt20 = cnt20 - 1
         }
@@ -522,15 +642,33 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         xold = x
         x = x + h
         steps_absh.val = d_abs(h)
-        let (mv21, mv22) = f_v(x, p, yp, fpwa1, fpwa2, fpwa3, fpwa4, fpwa5, ifpwa1, ifpc1, (neqn - 1), ifpc2, par, ipar)
+        let (mv21, mv22) = f_v(
+          x,
+          p,
+          yp,
+          fpwa1,
+          fpwa2,
+          fpwa3,
+          fpwa4,
+          fpwa5,
+          ifpwa1,
+          ifpc1,
+          neqn - 1,
+          ifpc2,
+          par,
+          ipar,
+        )
         ifpc1 = mv21
         ifpc2 = mv22
         if ifpc2 > 0 {
-          return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2)
+          return (
+            x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+            ifpc2,
+          )
         }
-        steps_erkm2.val = (Float::from_double(0.0)).to_double()
-        steps_erkm1.val = (Float::from_double(0.0)).to_double()
-        steps_erk.val = (Float::from_double(0.0)).to_double()
+        steps_erkm2.val = Float::from_double(0.0).to_double()
+        steps_erkm1.val = Float::from_double(0.0).to_double()
+        steps_erk.val = Float::from_double(0.0).to_double()
         let mut cnt23 = i_max(0, (neqn - 1 + 1) / 1)
         steps_l.val = 1
         while cnt23 > 0 {
@@ -538,8 +676,10 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
           tb24~: while true {
             match pc25 {
               0 => {
-                steps_temp3.val = ((Float::from_double(1.0)).to_double()) / wt[steps_l.val - 1]
-                steps_temp4.val = yp[steps_l.val - 1] - phi[(steps_l.val - 1) + neqn * (1 - 1)]
+                steps_temp3.val = Float::from_double(1.0).to_double() /
+                  wt[steps_l.val - 1]
+                steps_temp4.val = yp[steps_l.val - 1] -
+                  phi[steps_l.val - 1 + neqn * (1 - 1)]
                 let aif26 = steps_km2.val
                 if aif26 < 0 {
                   pc25 = 3
@@ -555,17 +695,29 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
                 continue tb24~
               }
               1 => {
-                steps_erkm2.val = steps_erkm2.val + (d_sq((phi[(steps_l.val - 1) + neqn * (steps_km1.val - 1)] + steps_temp4.val) * steps_temp3.val))
+                steps_erkm2.val = steps_erkm2.val +
+                  d_sq(
+                    (
+                      phi[steps_l.val - 1 + neqn * (steps_km1.val - 1)] +
+                      steps_temp4.val
+                    ) *
+                    steps_temp3.val,
+                  )
                 pc25 = 2
                 continue tb24~
               }
               2 => {
-                steps_erkm1.val = steps_erkm1.val + (d_sq((phi[(steps_l.val - 1) + neqn * (k - 1)] + steps_temp4.val) * steps_temp3.val))
+                steps_erkm1.val = steps_erkm1.val +
+                  d_sq(
+                    (phi[steps_l.val - 1 + neqn * (k - 1)] + steps_temp4.val) *
+                    steps_temp3.val,
+                  )
                 pc25 = 3
                 continue tb24~
               }
               3 => {
-                steps_erk.val = steps_erk.val + (d_sq(steps_temp4.val * steps_temp3.val))
+                steps_erk.val = steps_erk.val +
+                  d_sq(steps_temp4.val * steps_temp3.val)
                 break tb24~
               }
               _ => panic()
@@ -589,19 +741,27 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         continue tb1~
       }
       16 => {
-        steps_erkm2.val = ((steps_absh.val * steps_sig[steps_km1.val - 1]) * steps_gstr[steps_km2.val - 1]) * (f_sqrt(steps_erkm2.val))
+        steps_erkm2.val = steps_absh.val *
+          steps_sig[steps_km1.val - 1] *
+          steps_gstr[steps_km2.val - 1] *
+          f_sqrt(steps_erkm2.val)
         pc2 = 17
         continue tb1~
       }
       17 => {
-        steps_erkm1.val = ((steps_absh.val * steps_sig[k - 1]) * steps_gstr[steps_km1.val - 1]) * (f_sqrt(steps_erkm1.val))
+        steps_erkm1.val = steps_absh.val *
+          steps_sig[k - 1] *
+          steps_gstr[steps_km1.val - 1] *
+          f_sqrt(steps_erkm1.val)
         pc2 = 18
         continue tb1~
       }
       18 => {
-        steps_temp5.val = steps_absh.val * (f_sqrt(steps_erk.val))
+        steps_temp5.val = steps_absh.val * f_sqrt(steps_erk.val)
         steps_err.val = steps_temp5.val * (g[k - 1] - g[steps_kp1.val - 1])
-        steps_erk.val = (steps_temp5.val * steps_sig[steps_kp1.val - 1]) * steps_gstr[k - 1]
+        steps_erk.val = steps_temp5.val *
+          steps_sig[steps_kp1.val - 1] *
+          steps_gstr[k - 1]
         steps_knew.val = k
         let aif28 = steps_km2.val
         if aif28 < 0 {
@@ -618,14 +778,15 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         continue tb1~
       }
       19 => {
-        if (d_max(steps_erkm1.val, steps_erkm2.val)) <= steps_erk.val {
+        if d_max(steps_erkm1.val, steps_erkm2.val) <= steps_erk.val {
           steps_knew.val = steps_km1.val
         }
         pc2 = 21
         continue tb1~
       }
       20 => {
-        if steps_erkm1.val <= (((Float::from_double(0.5)).to_double()) * steps_erk.val) {
+        if steps_erkm1.val <=
+          Float::from_double(0.5).to_double() * steps_erk.val {
           steps_knew.val = steps_km1.val
         }
         pc2 = 21
@@ -641,12 +802,17 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         let mut cnt29 = i_max(0, (k - 1 + 1) / 1)
         steps_i.val = 1
         while cnt29 > 0 {
-          steps_temp1.val = ((Float::from_double(1.0)).to_double()) / steps_beta[steps_i.val - 1]
+          steps_temp1.val = Float::from_double(1.0).to_double() /
+            steps_beta[steps_i.val - 1]
           steps_ip1.val = steps_i.val + 1
           let mut cnt30 = i_max(0, (neqn - 1 + 1) / 1)
           steps_l.val = 1
           while cnt30 > 0 {
-            phi[(steps_l.val - 1) + neqn * (steps_i.val - 1)] = steps_temp1.val * (phi[(steps_l.val - 1) + neqn * (steps_i.val - 1)] - phi[(steps_l.val - 1) + neqn * (steps_ip1.val - 1)])
+            phi[steps_l.val - 1 + neqn * (steps_i.val - 1)] = steps_temp1.val *
+              (
+                phi[steps_l.val - 1 + neqn * (steps_i.val - 1)] -
+                phi[steps_l.val - 1 + neqn * (steps_ip1.val - 1)]
+              )
             steps_l.val = steps_l.val + 1
             cnt30 = cnt30 - 1
           }
@@ -660,7 +826,7 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         let mut cnt31 = i_max(0, (k - 2 + 1) / 1)
         steps_i.val = 2
         while cnt31 > 0 {
-          steps_psi[(steps_i.val - 1) - 1] = steps_psi[steps_i.val - 1] - h
+          steps_psi[steps_i.val - 1 - 1] = steps_psi[steps_i.val - 1] - h
           steps_i.val = steps_i.val + 1
           cnt31 = cnt31 - 1
         }
@@ -669,7 +835,7 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
       }
       22 => {
         steps_ifail.val = steps_ifail.val + 1
-        steps_temp2.val = (Float::from_double(0.5)).to_double()
+        steps_temp2.val = Float::from_double(0.5).to_double()
         let aif32 = steps_ifail.val - 3
         if aif32 < 0 {
           pc2 = 25
@@ -685,8 +851,9 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         continue tb1~
       }
       23 => {
-        if steps_p5eps.val < (((Float::from_double(0.25)).to_double()) * steps_erk.val) {
-          steps_temp2.val = f_sqrt((steps_p5eps.val / steps_erk.val))
+        if steps_p5eps.val <
+          Float::from_double(0.25).to_double() * steps_erk.val {
+          steps_temp2.val = f_sqrt(steps_p5eps.val / steps_erk.val)
         }
         pc2 = 24
         continue tb1~
@@ -700,14 +867,17 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         h = steps_temp2.val * h
         k = steps_knew.val
         steps_ns.val = 0
-        if (d_abs(h)) >= (steps_fouru.val * (d_abs(x))) {
+        if d_abs(h) >= steps_fouru.val * d_abs(x) {
           pc2 = 26
           continue tb1~
         }
         crash = true
-        h = d_sign((steps_fouru.val * (d_abs(x))), h)
+        h = d_sign(steps_fouru.val * d_abs(x), h)
         eps = eps + eps
-        return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2)
+        return (
+          x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+          ifpc2,
+        )
       }
       26 => {
         pc2 = 4
@@ -725,9 +895,13 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         steps_l.val = 1
         while cnt33 > 0 {
           steps_temp3.val = y[steps_l.val - 1]
-          steps_rho.val = (steps_temp1.val * (yp[steps_l.val - 1] - phi[(steps_l.val - 1) + neqn * (1 - 1)])) - phi[(steps_l.val - 1) + neqn * (16 - 1)]
+          steps_rho.val = steps_temp1.val *
+            (yp[steps_l.val - 1] - phi[steps_l.val - 1 + neqn * (1 - 1)]) -
+            phi[steps_l.val - 1 + neqn * (16 - 1)]
           y[steps_l.val - 1] = p[steps_l.val - 1] + steps_rho.val
-          phi[(steps_l.val - 1) + neqn * (15 - 1)] = (y[steps_l.val - 1] - p[steps_l.val - 1]) - steps_rho.val
+          phi[steps_l.val - 1 + neqn * (15 - 1)] = y[steps_l.val - 1] -
+            p[steps_l.val - 1] -
+            steps_rho.val
           p[steps_l.val - 1] = steps_temp3.val
           steps_l.val = steps_l.val + 1
           cnt33 = cnt33 - 1
@@ -740,7 +914,9 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         steps_l.val = 1
         while cnt34 > 0 {
           steps_temp3.val = y[steps_l.val - 1]
-          y[steps_l.val - 1] = p[steps_l.val - 1] + (steps_temp1.val * (yp[steps_l.val - 1] - phi[(steps_l.val - 1) + neqn * (1 - 1)]))
+          y[steps_l.val - 1] = p[steps_l.val - 1] +
+            steps_temp1.val *
+            (yp[steps_l.val - 1] - phi[steps_l.val - 1 + neqn * (1 - 1)])
           p[steps_l.val - 1] = steps_temp3.val
           steps_l.val = steps_l.val + 1
           cnt34 = cnt34 - 1
@@ -749,17 +925,39 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         continue tb1~
       }
       29 => {
-        let (mv35, mv36) = f_v(x, y, yp, fpwa1, fpwa2, fpwa3, fpwa4, fpwa5, ifpwa1, ifpc1, (neqn - 1), ifpc2, par, ipar)
+        let (mv35, mv36) = f_v(
+          x,
+          y,
+          yp,
+          fpwa1,
+          fpwa2,
+          fpwa3,
+          fpwa4,
+          fpwa5,
+          ifpwa1,
+          ifpc1,
+          neqn - 1,
+          ifpc2,
+          par,
+          ipar,
+        )
         ifpc1 = mv35
         ifpc2 = mv36
         if ifpc2 > 0 {
-          return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2)
+          return (
+            x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+            ifpc2,
+          )
         }
         let mut cnt37 = i_max(0, (neqn - 1 + 1) / 1)
         steps_l.val = 1
         while cnt37 > 0 {
-          phi[(steps_l.val - 1) + neqn * (steps_kp1.val - 1)] = yp[steps_l.val - 1] - phi[(steps_l.val - 1) + neqn * (1 - 1)]
-          phi[(steps_l.val - 1) + neqn * (steps_kp2.val - 1)] = phi[(steps_l.val - 1) + neqn * (steps_kp1.val - 1)] - phi[(steps_l.val - 1) + neqn * (steps_kp2.val - 1)]
+          phi[steps_l.val - 1 + neqn * (steps_kp1.val - 1)] = yp[steps_l.val - 1] -
+            phi[steps_l.val - 1 + neqn * (1 - 1)]
+          phi[steps_l.val - 1 + neqn * (steps_kp2.val - 1)] = phi[steps_l.val -
+            1 +
+            neqn * (steps_kp1.val - 1)] -
+            phi[steps_l.val - 1 + neqn * (steps_kp2.val - 1)]
           steps_l.val = steps_l.val + 1
           cnt37 = cnt37 - 1
         }
@@ -769,15 +967,18 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
           let mut cnt39 = i_max(0, (neqn - 1 + 1) / 1)
           steps_l.val = 1
           while cnt39 > 0 {
-            phi[(steps_l.val - 1) + neqn * (steps_i.val - 1)] = phi[(steps_l.val - 1) + neqn * (steps_i.val - 1)] + phi[(steps_l.val - 1) + neqn * (steps_kp1.val - 1)]
+            phi[steps_l.val - 1 + neqn * (steps_i.val - 1)] = phi[steps_l.val -
+              1 +
+              neqn * (steps_i.val - 1)] +
+              phi[steps_l.val - 1 + neqn * (steps_kp1.val - 1)]
             steps_l.val = steps_l.val + 1
             cnt39 = cnt39 - 1
           }
           steps_i.val = steps_i.val + 1
           cnt38 = cnt38 - 1
         }
-        steps_erkp1.val = (Float::from_double(0.0)).to_double()
-        if (steps_knew.val == steps_km1.val) || (k == 12) {
+        steps_erkp1.val = Float::from_double(0.0).to_double()
+        if steps_knew.val == steps_km1.val || k == 12 {
           steps_phase1.val = false
         }
         if steps_phase1.val {
@@ -795,16 +996,23 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         let mut cnt40 = i_max(0, (neqn - 1 + 1) / 1)
         steps_l.val = 1
         while cnt40 > 0 {
-          steps_erkp1.val = steps_erkp1.val + (d_sq(phi[(steps_l.val - 1) + neqn * (steps_kp2.val - 1)] / wt[steps_l.val - 1]))
+          steps_erkp1.val = steps_erkp1.val +
+            d_sq(
+              phi[steps_l.val - 1 + neqn * (steps_kp2.val - 1)] /
+              wt[steps_l.val - 1],
+            )
           steps_l.val = steps_l.val + 1
           cnt40 = cnt40 - 1
         }
-        steps_erkp1.val = (steps_absh.val * steps_gstr[steps_kp1.val - 1]) * (f_sqrt(steps_erkp1.val))
+        steps_erkp1.val = steps_absh.val *
+          steps_gstr[steps_kp1.val - 1] *
+          f_sqrt(steps_erkp1.val)
         if k > 1 {
           pc2 = 30
           continue tb1~
         }
-        if steps_erkp1.val >= (((Float::from_double(0.5)).to_double()) * steps_erk.val) {
+        if steps_erkp1.val >=
+          Float::from_double(0.5).to_double() * steps_erk.val {
           pc2 = 33
           continue tb1~
         }
@@ -812,11 +1020,11 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
         continue tb1~
       }
       30 => {
-        if steps_erkm1.val <= (d_min(steps_erk.val, steps_erkp1.val)) {
+        if steps_erkm1.val <= d_min(steps_erk.val, steps_erkp1.val) {
           pc2 = 32
           continue tb1~
         }
-        if (steps_erkp1.val >= steps_erk.val) || (k == 12) {
+        if steps_erkp1.val >= steps_erk.val || k == 12 {
           pc2 = 33
           continue tb1~
         }
@@ -841,7 +1049,7 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
           pc2 = 34
           continue tb1~
         }
-        if steps_p5eps.val >= (steps_erk.val * steps_two[(k + 1) - 1]) {
+        if steps_p5eps.val >= steps_erk.val * steps_two[k + 1 - 1] {
           pc2 = 34
           continue tb1~
         }
@@ -851,19 +1059,30 @@ pub fn steps(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[D
           continue tb1~
         }
         steps_temp2.val = (k + 1).to_double()
-        steps_r.val = f_pow((steps_p5eps.val / steps_erk.val), (((Float::from_double(1.0)).to_double()) / steps_temp2.val))
-        steps_hnew.val = steps_absh.val * (d_max(0.5, d_min(0.9, steps_r.val)))
-        steps_hnew.val = d_sign(d_max(steps_hnew.val, (steps_fouru.val * (d_abs(x)))), h)
+        steps_r.val = f_pow(
+          steps_p5eps.val / steps_erk.val,
+          Float::from_double(1.0).to_double() / steps_temp2.val,
+        )
+        steps_hnew.val = steps_absh.val * d_max(0.5, d_min(0.9, steps_r.val))
+        steps_hnew.val = d_sign(
+          d_max(steps_hnew.val, steps_fouru.val * d_abs(x)),
+          h,
+        )
         pc2 = 34
         continue tb1~
       }
       34 => {
         h = steps_hnew.val
-        return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2)
+        return (
+          x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+          ifpc2,
+        )
       }
-      35 => {
-        return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2)
-      }
+      35 =>
+        return (
+          x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+          ifpc2,
+        )
       _ => panic()
     }
   }

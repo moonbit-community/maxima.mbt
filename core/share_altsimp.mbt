@@ -170,11 +170,7 @@ fn add_expr_taylor(x : Value, l : Value) -> Value raise {
 
 ///|
 fn add_expr_mlist(x : Value, l : Value) -> Value raise {
-  let l = if cdr(l).truthy() {
-    share_altsimp__reduce_addmx(l)
-  } else {
-    car(l)
-  }
+  let l = if cdr(l).truthy() { share_altsimp__reduce_addmx(l) } else { car(l) }
   fapply(q_mlist, mapcar(s => add2(x, s), cdr(l)))
 }
 
@@ -185,11 +181,7 @@ fn add_expr_mlist(x : Value, l : Value) -> Value raise {
 ///  (b) if p > q then interval(p,q) --> standardized empty interval?
 fn add_expr_interval(x : Value, l : Value) -> Value raise {
   let l = mapcar(s => cons(list1(q_mlist), cdr(s)), l)
-  let l = if cdr(l).truthy() {
-    share_altsimp__reduce_addmx(l)
-  } else {
-    car(l)
-  }
+  let l = if cdr(l).truthy() { share_altsimp__reduce_addmx(l) } else { car(l) }
   fapply(q_d_interval, mapcar(s => add2(x, s), cdr(l)))
 }
 
@@ -233,9 +225,9 @@ fn share_altsimp__errcatch(f : () -> Value raise) -> Value? raise {
 /// Add expression x to a CL list of matrices l.
 fn add_expr_matrix(x : Value, l : Value) -> Value raise {
   let l = if cdr(l).truthy() {
-    let r = with_special(q_d_errormsg, Nil, () => share_altsimp__errcatch(() => share_altsimp__reduce_addmx(
-      l,
-    )))
+    let r = with_special(q_d_errormsg, Nil, () => {
+      share_altsimp__errcatch(() => share_altsimp__reduce_addmx(l))
+    })
     match r {
       Some(v) => v
       None => merror(Str("Attempt to add noncomformable matrices"), Nil)
@@ -484,8 +476,16 @@ fn init_share_altsimp() -> Unit raise {
   // The binary64 value of %e.
   defvar_init(q_p_e_float64, lexp(Flo(1.0)))
   // The redefinitions of SIMPLUS, PLS and PLUSIN.
-  defun(q_pls, args => share_altsimp__pls(arg(args, 0), arg(args, 1)), name="pls")
-  defun(q_plusin, args => share_altsimp__plusin(arg(args, 0), arg(args, 1)), name="plusin")
+  defun(
+    q_pls,
+    args => share_altsimp__pls(arg(args, 0), arg(args, 1)),
+    name="pls",
+  )
+  defun(
+    q_plusin,
+    args => share_altsimp__plusin(arg(args, 0), arg(args, 1)),
+    name="plusin",
+  )
   defun(
     q_simplus,
     args => share_altsimp__simplus(arg(args, 0), arg(args, 1), arg(args, 2)),

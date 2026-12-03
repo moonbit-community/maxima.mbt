@@ -47,10 +47,9 @@ fn neg(x : Value) -> Value raise {
   if numberp(x) {
     num_neg(x)
   } else {
-    with_special(q_d_negdistrib, t, () => simplifya(
-      mk(q_mtimes, [Fix(-1L), x]),
-      t,
-    ))
+    with_special(q_d_negdistrib, t, () => {
+      simplifya(mk(q_mtimes, [Fix(-1L), x]), t)
+    })
   }
 }
 

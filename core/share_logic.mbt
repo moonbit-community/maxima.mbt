@@ -300,9 +300,9 @@ fn x_not_x(args : Value) -> Value raise {
     args,
   )
   lbool(
-    intersection(mapcar(x => cadr(x), car(neg)), cadr(neg), pred2=(a, b) => equal(
-      a, b,
-    )).truthy(),
+    intersection(mapcar(x => cadr(x), car(neg)), cadr(neg), pred2=(a, b) => {
+      equal(a, b)
+    }).truthy(),
   )
 }
 
@@ -321,7 +321,10 @@ fn simp_and(args : Value) -> Value raise {
   } else if x_not_x(args).truthy() {
     Nil
   } else {
-    cons(list([share_logic__op(share_logic__q_and_op), q_simp]), sort_symbols(args))
+    cons(
+      list([share_logic__op(share_logic__q_and_op), q_simp]),
+      sort_symbols(args),
+    )
   }
 }
 
@@ -340,7 +343,10 @@ fn simp_or(args : Value) -> Value raise {
   } else if x_not_x(args).truthy() {
     t
   } else {
-    cons(list([share_logic__op(share_logic__q_or_op), q_simp]), sort_symbols(args))
+    cons(
+      list([share_logic__op(share_logic__q_or_op), q_simp]),
+      sort_symbols(args),
+    )
   }
 }
 
@@ -392,7 +398,11 @@ fn apply_op(op : Value, args : Value) -> Value raise {
 ///|
 fn logic_simp(expr : Value) -> Value raise {
   let op = get_maxima_operator(expr)
-  let args = if op.truthy() { mapcar(e => logic_simp(e), cdr(expr)) } else { Nil }
+  let args = if op.truthy() {
+    mapcar(e => logic_simp(e), cdr(expr))
+  } else {
+    Nil
+  }
   if op.truthy() {
     apply_op(op, args)
   } else {
@@ -598,7 +608,10 @@ fn d_monotonic(expr : Value, args : Value) -> Value raise {
 ///|
 fn d_linear(expr : Value) -> Value raise {
   lbool(
-    !contains_operator(d_zhegalkin_form(expr), share_logic__op(share_logic__q_and_op)).truthy(),
+    !contains_operator(
+      d_zhegalkin_form(expr),
+      share_logic__op(share_logic__q_and_op),
+    ).truthy(),
   )
 }
 
@@ -759,7 +772,11 @@ fn d_boolean_form(expr : Value) -> Value raise {
 /// De Morgan's rules
 fn d_demorgan(expr : Value) -> Value raise {
   let op = get_maxima_operator(expr)
-  let args = if op.truthy() { mapcar(e => d_demorgan(e), cdr(expr)) } else { Nil }
+  let args = if op.truthy() {
+    mapcar(e => d_demorgan(e), cdr(expr))
+  } else {
+    Nil
+  }
   if eq(op, share_logic__op(q_ear_not_op)) {
     let op_op = get_maxima_operator(car(args))
     if eq(op_op, share_logic__op(share_logic__q_and_op)) {
@@ -805,7 +822,14 @@ fn pdnf_pcnf(expr : Value, b : Value) -> Value raise {
     while vals.truthy() {
       if eq(logic_simp(subst_recursive(expr, car(vals))), b) {
         let ecd = elementary_conjunct_disjunct(car(vals), b)
-        result = cons(if b.truthy() { simp_and(ecd) } else { simp_or(ecd) }, result)
+        result = cons(
+          if b.truthy() {
+            simp_and(ecd)
+          } else {
+            simp_or(ecd)
+          },
+          result,
+        )
       }
       vals = cdr(vals)
     }

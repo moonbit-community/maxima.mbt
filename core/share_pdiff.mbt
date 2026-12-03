@@ -3,7 +3,7 @@
 
 ///|
 /// (make-list n :initial-element x)
-fn share_pdiff__make_list(n : Int, x : Value) -> Value {
+fn share_pdiff__make_list(n : Int32, x : Value) -> Value {
   let mut r : Value = Nil
   for _ in 0..<n {
     r = cons(x, r)
@@ -177,14 +177,14 @@ fn sdiffgrad_pdiff(e : Value, x : Value) -> Value raise {
     )
   }
 
-  fn incf_ith(i : Int, e : Value) -> Value raise {
+  fn incf_ith(i : Int32, e : Value) -> Value raise {
     let k = nth(i, e)
     let q = copy_list(e)
     rplaca(nthcdr(i, q), add2(Fix(1L), k)) |> ignore
     q
   }
 
-  fn i_list(i : Int, n : Int) -> Value raise {
+  fn i_list(i : Int32, n : Int32) -> Value raise {
     incf_ith(i, share_pdiff__make_list(n, Fix(0L)))
   }
 
@@ -214,7 +214,9 @@ fn sdiffgrad_pdiff(e : Value, x : Value) -> Value raise {
     !d_subvarp(cadr(e)).truthy() &&
     !memq(
       fun,
-      list([q_mlessp, q_mleqp, q_mequal, q_mgeqp, q_mgreaterp, q_mcond, q_lambda]),
+      list([
+        q_mlessp, q_mleqp, q_mequal, q_mgeqp, q_mgreaterp, q_mcond, q_lambda,
+      ]),
     ).truthy() {
     let args = cdr(e)
     let fun = caar(e)
@@ -223,10 +225,7 @@ fn sdiffgrad_pdiff(e : Value, x : Value) -> Value raise {
     for i in 0..<n {
       de = add2(
         de,
-        mul2(
-          d_diff(list([nth(i, args), x])),
-          pderivop(fun, args, i_list(i, n)),
-        ),
+        mul2(d_diff(list([nth(i, args), x])), pderivop(fun, args, i_list(i, n))),
       )
     }
     de

@@ -24,8 +24,7 @@ fn mformat(n : Value) -> Value raise {
   let count = args.length()
   if !(count > 1) {
     // make error message without new symbols.
-    maxima_error(Str("MFORMAT: expected two or more arguments."), Nil)
-    |> ignore
+    maxima_error(Str("MFORMAT: expected two or more arguments."), Nil) |> ignore
   }
   let mut stream = args[0]
   let mut sstring = exploden(args[1])
@@ -44,10 +43,7 @@ fn mformat(n : Value) -> Value raise {
   let mut post_pct_p = false
   let pop_mformat_arg = fn() -> Value raise {
     if arg_index == count {
-      maxima_error(
-        Str("POP-MFORMAT-ARG: ran out of mformat args ~a"),
-        list1(n),
-      )
+      maxima_error(Str("POP-MFORMAT-ARG: ran out of mformat args ~a"), list1(n))
     } else {
       arg_index += 1
       args[arg_index - 1]
@@ -174,10 +170,7 @@ fn mformat(n : Value) -> Value raise {
   }
   // (leftover-mformat-args?)
   if arg_index != count {
-    maxima_error(
-      Str("LEFTOVER-MFORMAT-ARGS?: extra mformat args ~a"),
-      list1(n),
-    )
+    maxima_error(Str("LEFTOVER-MFORMAT-ARGS?: extra mformat args ~a"), list1(n))
     |> ignore
   }
   output_text()
@@ -199,9 +192,11 @@ fn aformat(
     mformat(list_star([destination, control_string, arguments]))
   } else {
     Str(
-      with_output_to_string(st => with_special(standard_output, st, fn() raise {
-        mformat(list_star([t, control_string, arguments])) |> ignore
-      })),
+      with_output_to_string(st => {
+        with_special(standard_output, st, fn() raise {
+          mformat(list_star([t, control_string, arguments])) |> ignore
+        })
+      }),
     )
   }
 }
@@ -300,10 +295,9 @@ fn init_mformt() -> Unit raise {
   setf_get(sym(""), q_mformat_state_vars, Nil) |> ignore
   putprop(
     q_text_string,
-    lfunc("text-string-dimension", args => mformt__text_string_dimension(
-      arg(args, 0),
-      arg(args, 1),
-    )),
+    lfunc("text-string-dimension", args => {
+      mformt__text_string_dimension(arg(args, 0), arg(args, 1))
+    }),
     q_dimension,
   )
   |> ignore

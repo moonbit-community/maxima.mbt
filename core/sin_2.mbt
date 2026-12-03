@@ -38,7 +38,10 @@ fn chebyf(expr : Value, var2 : Value) -> Value raise {
         ),
       ),
       integrator(
-        subliss(w, sin__pv("((mexpt) @var2 ((mplus) r1 ((mtimes) q r2)))", var2)),
+        subliss(
+          w,
+          sin__pv("((mexpt) @var2 ((mplus) r1 ((mtimes) q r2)))", var2),
+        ),
         var2,
       ),
     )
@@ -61,23 +64,23 @@ fn chebyf(expr : Value, var2 : Value) -> Value raise {
   let mut d2 : Value = Nil
   let mut n1 : Value = Nil
   let mut n2 : Value = Nil
-  let ok = {
-    d1 = denomfind(r1)
-    d1.truthy()
-  } &&
-    {
+  let ok = ({
+      d1 = denomfind(r1)
+      d1.truthy()
+    }) &&
+    ({
       d2 = denomfind(r2)
       d2.truthy()
-    } &&
-    {
+    }) &&
+    ({
       n1 = integerp2(timesk(r1, d1))
       n1.truthy()
-    } &&
-    {
+    }) &&
+    ({
       n2 = integerp2(timesk(r2, d2))
       n2.truthy()
-    } &&
-    {
+    }) &&
+    ({
       // Exact r1 and r2, so that a float
       // exponent such as 2.0 becomes 2.
       let e1 = cons(q_d1, d1)
@@ -90,7 +93,7 @@ fn chebyf(expr : Value, var2 : Value) -> Value raise {
       let e6 = cons(q_r2, r2)
       w = list_star([e1, e2, e3, e4, e5, e6, w])
       w.truthy()
-    }
+    })
   if !ok {
     return Nil
   }
@@ -350,7 +353,13 @@ fn monstertrig(expr : Value, var2 : Value, trigarg : Value) -> Value raise {
     let new_var = make_new_var(Str("monstertrig"), expr=trigarg)
     let w = subst2s(expr, trigarg, new_var)
     let b = cdras(q_b, m2_b_starx_plusa(trigarg, var2))
-    let a = substint(trigarg, new_var, trigint(div_star(w, b), new_var), var2, expr)
+    let a = substint(
+      trigarg,
+      new_var,
+      trigint(div_star(w, b), new_var),
+      var2,
+      expr,
+    )
     return if isinop(a, q_p_integrate).truthy() {
       mk(q_p_integrate, [expr, var2])
     } else {
@@ -506,16 +515,7 @@ fn supersinx(n : Value) -> Value raise {
 /// cos(n*x) for integer n /= 0.  Result not simplified.
 fn supercosnx(n : Value) -> Value raise {
   d_expand(
-    cosnx(
-      timesk(
-        if num_lt(n, Fix(0L)) {
-          Fix(-1L)
-        } else {
-          Fix(1L)
-        },
-        n,
-      ),
-    ),
+    cosnx(timesk(if num_lt(n, Fix(0L)) { Fix(-1L) } else { Fix(1L) }, n)),
   )
 }
 
@@ -567,7 +567,7 @@ fn rat1(
   aa : Value,
   bb : Value,
   cc : Value,
-  offset? : Value = Fix(1L),
+  offset~ : Value = Fix(1L),
 ) -> Value raise {
   let bnd = bind(q_ear_notsame, Nil)
   defer unbind(bnd)
@@ -625,7 +625,7 @@ fn f3(y : Value, cc : Value, offset : Value) -> Value raise {
 }
 
 ///|
-fn odd1(n : Value, cc : Value, offset? : Value = Fix(1L)) -> Value raise {
+fn odd1(n : Value, cc : Value, offset~ : Value = Fix(1L)) -> Value raise {
   if !numberp(n) {
     Nil
   } else if !zerop(num_rem(n, Fix(2L))) {
@@ -739,13 +739,7 @@ fn trigint(expr : Value, var2 : Value) -> Value raise {
     return mul3(
       bz,
       half,
-      substint(
-        subst_expr,
-        new_var,
-        integrator(integrand, new_var),
-        var2,
-        expr,
-      ),
+      substint(subst_expr, new_var, integrator(integrand, new_var), var2, expr),
     )
   }
   // l1
@@ -766,26 +760,22 @@ fn trigint(expr : Value, var2 : Value) -> Value raise {
   // target: 0 = getout, 1 = get3, 2 = get1, 3 = get2
   let target = if m2(
       y,
-      sin__lit(
-        "((coeffpt) (c rat1 sin* cos* -1) ((mexpt) cos* (n odd1 -1)))",
-      ),
+      sin__lit("((coeffpt) (c rat1 sin* cos* -1) ((mexpt) cos* (n odd1 -1)))"),
     ).truthy() &&
-    {
+    ({
       repl = mk(q_p_sin, [var2])
       repl.truthy()
-    } {
+    }) {
     // The case cos^(2*n+1)*Elem(cos^2,sin).  Use the substitution z = sin.
     0
   } else if m2(
       y,
-      sin__lit(
-        "((coeffpt) (c rat1 cos* sin* -1) ((mexpt) sin* (n odd1 -1)))",
-      ),
+      sin__lit("((coeffpt) (c rat1 cos* sin* -1) ((mexpt) sin* (n odd1 -1)))"),
     ).truthy() &&
-    {
+    ({
       repl = mk(q_p_cos, [var2])
       repl.truthy()
-    } {
+    }) {
     // The case sin^(2*n+1)*Elem(sin^2,cos).  Use the substitution z = cos.
     1
   } else {
@@ -796,14 +786,16 @@ fn trigint(expr : Value, var2 : Value) -> Value raise {
       format(t, "~& Case V:~%", []) |> ignore
     }
     y = subliss(
-      sin__lit("((sin* (mtimes) tan* ((mexpt) sec* -1)) (cos* (mexpt) sec* -1))"),
+      sin__lit(
+        "((sin* (mtimes) tan* ((mexpt) sec* -1)) (cos* (mexpt) sec* -1))",
+      ),
       y2,
     )
     if rat1(y, q_tan_star, q_sec_star, Fix(1L)).truthy() &&
-      {
+      ({
         repl = mk(q_p_tan, [var2])
         repl.truthy()
-      } {
+      }) {
       2
     } else if m2(
         y,
@@ -811,10 +803,10 @@ fn trigint(expr : Value, var2 : Value) -> Value raise {
           "((coeffpt) (c rat1 sec* tan* 1 -1) ((mexpt) tan* (n odd1 1 -1)))",
         ),
       ).truthy() &&
-      {
+      ({
         repl = mk(q_p_sec, [var2])
         repl.truthy()
-      } {
+      }) {
       set(q_ear_yy, mk(q_mquotient, [symval(q_ear_yy), q_x])) |> ignore
       0
     } else {
@@ -871,13 +863,15 @@ fn trigint(expr : Value, var2 : Value) -> Value raise {
   let newvar = make_new_var(Str("trigint"), expr=repl)
   let yv = y
   let replv = repl
-  with_special(q_d_triginverses, q_d_all, () => substint(
-    replv,
-    newvar,
-    integrator(maxima_substitute(newvar, q_x, yv), newvar),
-    var2,
-    expr,
-  ))
+  with_special(q_d_triginverses, q_d_all, () => {
+    substint(
+      replv,
+      newvar,
+      integrator(maxima_substitute(newvar, q_x, yv), newvar),
+      var2,
+      expr,
+    )
+  })
 }
 
 ///|
@@ -953,10 +947,9 @@ fn sinint(expr : Value, var2 : Value) -> Value raise {
       Fix(0L)
     } else {
       let ans = simplify(
-        with_specials(
-          [(q_d_opsubst, Nil), (q_varlist, Nil), (q_genvar, Nil)],
-          () => integrator(expr, var2, stack=Nil),
-        ),
+        with_specials([(q_d_opsubst, Nil), (q_varlist, Nil), (q_genvar, Nil)], () => {
+          integrator(expr, var2, stack=Nil)
+        }),
       )
       if sum_of_intsp(ans, var2).truthy() {
         mk(q_p_integrate, [expr, var2])
@@ -1142,40 +1135,47 @@ fn partial_integration(form : Value, var2 : Value) -> Value raise {
     Nil // we return nil
   } else {
     // Build the result: g(x)*f(x)-integrate(g'(x)*f(x))
-    add2(
-      mul2(f, g),
-      mul2(Fix(-1L), integrator(mul2(f, sdiff(g, var2)), var2)),
-    )
+    add2(mul2(f, g), mul2(Fix(-1L), integrator(mul2(f, sdiff(g, var2)), var2)))
   }
 }
 
 ///|
 /// returns t if argument of every trig operation in y matches arg,
 /// optionally filtering by occurrence of VAR
-fn every_trigarg_alike(y : Value, arg : Value, var_? : Value = Nil) -> Value raise {
-  with_special(q_var, var_, () => if atom(y) {
-    t
-  } else if optrig(caar(y)).truthy() {
-    lbool(
-      (var_.truthy() && freevar2(cadr(y), var_).truthy()) ||
-      alike1(arg, cadr(y)).truthy(),
-    )
-  } else {
-    lbool(every(expr => every_trigarg_alike(expr, arg, var_=var_).truthy(), cdr(y)))
+fn every_trigarg_alike(
+  y : Value,
+  arg : Value,
+  var_~ : Value = Nil,
+) -> Value raise {
+  with_special(q_var, var_, () => {
+    if atom(y) {
+      t
+    } else if optrig(caar(y)).truthy() {
+      lbool(
+        (var_.truthy() && freevar2(cadr(y), var_).truthy()) ||
+        alike1(arg, cadr(y)).truthy(),
+      )
+    } else {
+      lbool(
+        every(expr => every_trigarg_alike(expr, arg, var_~).truthy(), cdr(y)),
+      )
+    }
   })
 }
 
 ///|
 /// return argument of first trig operation encountered in y,
 /// optionally filtering by occurrence of VAR
-fn find_first_trigarg(y : Value, var_? : Value = Nil) -> Value raise {
-  with_special(q_var, var_, () => if atom(y) {
-    Nil
-  } else if optrig(caar(y)).truthy() &&
-    !(var_.truthy() && freevar2(cadr(y), var_).truthy()) {
-    cadr(y)
-  } else {
-    some_value(expr => find_first_trigarg(expr, var_=var_), cdr(y))
+fn find_first_trigarg(y : Value, var_~ : Value = Nil) -> Value raise {
+  with_special(q_var, var_, () => {
+    if atom(y) {
+      Nil
+    } else if optrig(caar(y)).truthy() &&
+      !(var_.truthy() && freevar2(cadr(y), var_).truthy()) {
+      cadr(y)
+    } else {
+      some_value(expr => find_first_trigarg(expr, var_~), cdr(y))
+    }
   })
 }
 
@@ -1187,7 +1187,9 @@ fn matchsum(alist : Value, blist : Value, var2 : Value) -> Value raise {
   // find coeff for first term of alist
   let s = m2(
     car(alist),
-    sin__pv("((mtimes) ((coefftt) (a freevar2 @var2)) ((coefftt) (c true)))", var2),
+    sin__pv(
+      "((mtimes) ((coefftt) (a freevar2 @var2)) ((coefftt) (c true)))", var2,
+    ),
   )
   let cc = sin__as(q_c, s)
   // find coeff for first term of blist
@@ -1195,11 +1197,14 @@ fn matchsum(alist : Value, blist : Value, var2 : Value) -> Value raise {
     car(blist),
     cons(
       list1(q_mtimes),
-      cons(sin__pv("((coefftt) (b free12 @var2))", var2), if mtimesp(cc).truthy() {
-        cdr(cc)
-      } else {
-        list1(cc)
-      }),
+      cons(
+        sin__pv("((coefftt) (b free12 @var2))", var2),
+        if mtimesp(cc).truthy() {
+          cdr(cc)
+        } else {
+          list1(cc)
+        },
+      ),
     ),
   )
   if r is Nil {
@@ -1230,7 +1235,12 @@ fn expands(arg1 : Value, arg2 : Value) -> Value raise {
 /// possibly a bug: For var2 = x and dd =3, we have
 /// expand(?subst10(x^9 * (x+x^6))) --> x^5+x^4, but
 /// ?subst10(expand(x^9 * (x+x^6))) --> x^5+x^3. (Barton Willis)
-fn subst10(ex : Value, var2 : Value, dd : Value, new_var : Value) -> Value raise {
+fn subst10(
+  ex : Value,
+  var2 : Value,
+  dd : Value,
+  new_var : Value,
+) -> Value raise {
   if atom(ex) {
     ex
   } else if eq(caar(ex), q_mexpt) && eq(cadr(ex), var2) {
@@ -1405,14 +1415,14 @@ fn diffdiv(expr : Value, var2 : Value) -> Value raise {
     let mut v : Value = Nil
     let w = if x.truthy() &&
       mplusp(x).truthy() &&
-      {
+      ({
         dd = sin__remove1(y, cdr(expr))
         dd.truthy()
-      } &&
-      {
+      }) &&
+      ({
         v = car(dd)
         v.truthy()
-      } &&
+      }) &&
       mplusp(v).truthy() &&
       cdr(dd) is Nil {
       dd = matchsum(cdr(x), cdr(v), var2)

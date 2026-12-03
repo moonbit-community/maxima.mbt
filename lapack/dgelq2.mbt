@@ -2,23 +2,33 @@
 // share/lapack/{blas,lapack}/dgelq2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dgelq2_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DGELQ2 (share/lapack/{blas,lapack}/dgelq2.lisp).
-pub fn dgelq2(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, tau : FixedArray[Double], tau_off : Int, work : FixedArray[Double], work_off : Int, info : Int) -> Int {
+pub fn dgelq2(
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  tau : FixedArray[Double],
+  tau_off : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut aii : Double = 0.0
-  let mut i : Int = 0
-  let mut k : Int = 0
+  let mut i : Int32 = 0
+  let mut k : Int32 = 0
   info = 0
   if m < 0 {
     info = -1
   } else if n < 0 {
     info = -2
-  } else if lda < (i_max(1, m)) {
+  } else if lda < i_max(1, m) {
     info = -4
   }
   if info != 0 {
@@ -29,14 +39,34 @@ pub fn dgelq2(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, 
   let mut cnt2 = i_max(0, (k - 1 + 1) / 1)
   i = 1
   while cnt2 > 0 {
-    let (mv3, mv4) = dlarfg(((n - i) + 1), a[a_off + ((i - 1) + lda * (i - 1))], a, a_off + ((i - 1) + lda * ((i_min((i + 1), n)) - 1)), lda, tau[tau_off + (i - 1)])
-    a[a_off + ((i - 1) + lda * (i - 1))] = mv3
+    let (mv3, mv4) = dlarfg(
+      n - i + 1,
+      a[a_off + (i - 1 + lda * (i - 1))],
+      a,
+      a_off + (i - 1 + lda * (i_min(i + 1, n) - 1)),
+      lda,
+      tau[tau_off + (i - 1)],
+    )
+    a[a_off + (i - 1 + lda * (i - 1))] = mv3
     tau[tau_off + (i - 1)] = mv4
     if i < m {
-      aii = a[a_off + ((i - 1) + lda * (i - 1))]
-      a[a_off + ((i - 1) + lda * (i - 1))] = dgelq2_one
-      dlarf("Right", (m - i), ((n - i) + 1), a, a_off + ((i - 1) + lda * (i - 1)), lda, tau[tau_off + (i - 1)], a, a_off + (((i + 1) - 1) + lda * (i - 1)), lda, work, work_off)
-      a[a_off + ((i - 1) + lda * (i - 1))] = aii
+      aii = a[a_off + (i - 1 + lda * (i - 1))]
+      a[a_off + (i - 1 + lda * (i - 1))] = dgelq2_one
+      dlarf(
+        "Right",
+        m - i,
+        n - i + 1,
+        a,
+        a_off + (i - 1 + lda * (i - 1)),
+        lda,
+        tau[tau_off + (i - 1)],
+        a,
+        a_off + (i + 1 - 1 + lda * (i - 1)),
+        lda,
+        work,
+        work_off,
+      )
+      a[a_off + (i - 1 + lda * (i - 1))] = aii
     }
     i = i + 1
     cnt2 = cnt2 - 1

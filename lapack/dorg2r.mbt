@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dorg2r.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dorg2r_one : Double = 1.0
 
@@ -11,19 +10,31 @@ let dorg2r_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DORG2R (share/lapack/{blas,lapack}/dorg2r.lisp).
-pub fn dorg2r(m : Int, n : Int, k : Int, a : FixedArray[Double], a_off : Int, lda : Int, tau : FixedArray[Double], tau_off : Int, work : FixedArray[Double], work_off : Int, info : Int) -> Int {
+pub fn dorg2r(
+  m : Int32,
+  n : Int32,
+  k : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  tau : FixedArray[Double],
+  tau_off : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut l : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut l : Int32 = 0
   info = 0
   if m < 0 {
     info = -1
-  } else if (n < 0) || (n > m) {
+  } else if n < 0 || n > m {
     info = -2
-  } else if (k < 0) || (k > n) {
+  } else if k < 0 || k > n {
     info = -3
-  } else if lda < (i_max(1, m)) {
+  } else if lda < i_max(1, m) {
     info = -5
   }
   if info != 0 {
@@ -39,11 +50,11 @@ pub fn dorg2r(m : Int, n : Int, k : Int, a : FixedArray[Double], a_off : Int, ld
     let mut cnt3 = i_max(0, (m - 1 + 1) / 1)
     l = 1
     while cnt3 > 0 {
-      a[a_off + ((l - 1) + lda * (j - 1))] = dorg2r_zero
+      a[a_off + (l - 1 + lda * (j - 1))] = dorg2r_zero
       l = l + 1
       cnt3 = cnt3 - 1
     }
-    a[a_off + ((j - 1) + lda * (j - 1))] = dorg2r_one
+    a[a_off + (j - 1 + lda * (j - 1))] = dorg2r_one
     j = j + 1
     cnt2 = cnt2 - 1
   }
@@ -51,21 +62,40 @@ pub fn dorg2r(m : Int, n : Int, k : Int, a : FixedArray[Double], a_off : Int, ld
   i = k
   while cnt4 > 0 {
     if i < n {
-      a[a_off + ((i - 1) + lda * (i - 1))] = dorg2r_one
-      dlarf("Left", ((m - i) + 1), (n - i), a, a_off + ((i - 1) + lda * (i - 1)), 1, tau[tau_off + (i - 1)], a, a_off + ((i - 1) + lda * ((i + 1) - 1)), lda, work, work_off)
+      a[a_off + (i - 1 + lda * (i - 1))] = dorg2r_one
+      dlarf(
+        "Left",
+        m - i + 1,
+        n - i,
+        a,
+        a_off + (i - 1 + lda * (i - 1)),
+        1,
+        tau[tau_off + (i - 1)],
+        a,
+        a_off + (i - 1 + lda * (i + 1 - 1)),
+        lda,
+        work,
+        work_off,
+      )
     }
     if i < m {
-      dscal((m - i), -tau[tau_off + (i - 1)], a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1)
+      dscal(
+        m - i,
+        -tau[tau_off + (i - 1)],
+        a,
+        a_off + (i + 1 - 1 + lda * (i - 1)),
+        1,
+      )
     }
-    a[a_off + ((i - 1) + lda * (i - 1))] = dorg2r_one - tau[tau_off + (i - 1)]
-    let mut cnt5 = i_max(0, ((i + (-1)) - 1 + 1) / 1)
+    a[a_off + (i - 1 + lda * (i - 1))] = dorg2r_one - tau[tau_off + (i - 1)]
+    let mut cnt5 = i_max(0, (i + -1 - 1 + 1) / 1)
     l = 1
     while cnt5 > 0 {
-      a[a_off + ((l - 1) + lda * (i - 1))] = dorg2r_zero
+      a[a_off + (l - 1 + lda * (i - 1))] = dorg2r_zero
       l = l + 1
       cnt5 = cnt5 - 1
     }
-    i = i + (-1)
+    i = i + -1
     cnt4 = cnt4 - 1
   }
   info

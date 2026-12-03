@@ -2,7 +2,6 @@
 // src/numerical/slatec/dbsknu.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dbsknu_x1 : Double = 2.0
 
@@ -16,11 +15,21 @@ let dbsknu_pi_ : Double = 3.14159265358979
 let dbsknu_rthpi : Double = 1.2533141373155
 
 ///|
-let dbsknu_cc : FixedArray[Double] = [0.577215664901533, -0.0420026350340952, -0.0421977345555443, 0.007218943246663, -0.0002152416741149, -2.01348547807e-05, 1.133027232e-06, 6.116095e-09]
+let dbsknu_cc : FixedArray[Double] = [
+  0.577215664901533, -0.0420026350340952, -0.0421977345555443, 0.007218943246663,
+  -0.0002152416741149, -2.01348547807e-05, 1.133027232e-06, 6.116095e-09,
+]
 
 ///|
 /// Translated from SLATEC routine DBSKNU (numerical/slatec/dbsknu.lisp).
-pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Double], nz : Int) -> Int {
+pub fn dbsknu(
+  x : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  y : FixedArray[Double],
+  nz : Int32,
+) -> Int32 {
   let mut nz = nz
   let a : FixedArray[Double] = FixedArray::make(160, 0.0)
   let b : FixedArray[Double] = FixedArray::make(160, 0.0)
@@ -62,20 +71,20 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
   let mut tol : Double = 0.0
   let mut t1 : Double = 0.0
   let mut t2 : Double = 0.0
-  let mut i : Int = 0
-  let mut iflag : Int = 0
-  let mut inu : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut kk : Int = 0
-  let mut koded : Int = 0
-  let mut nn : Int = 0
+  let mut i : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut inu : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut koded : Int32 = 0
+  let mut nn : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        kk = -(i1mach(15))
-        elim = 2.303 * (((kk.to_double()) * (d1mach(5))) - 3.0)
+        kk = -i1mach(15)
+        elim = 2.303 * (kk.to_double() * d1mach(5) - 3.0)
         ak = d1mach(3)
         tol = d_max(ak, 1.0e-15)
         if x <= 0.0 {
@@ -86,7 +95,7 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
           pc2 = 27
           continue tb1~
         }
-        if (kode < 1) || (kode > 2) {
+        if kode < 1 || kode > 2 {
           pc2 = 28
           continue tb1~
         }
@@ -98,14 +107,14 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         iflag = 0
         koded = kode
         rx = 2.0 / x
-        inu = f_int((fnu + 0.5))
-        dnu = fnu - (inu.to_double())
-        if (d_abs(dnu)) == 0.5 {
+        inu = f_int(fnu + 0.5)
+        dnu = fnu - inu.to_double()
+        if d_abs(dnu) == 0.5 {
           pc2 = 11
           continue tb1~
         }
         dnu2 = 0.0
-        if (d_abs(dnu)) < tol {
+        if d_abs(dnu) < tol {
           pc2 = 1
           continue tb1~
         }
@@ -120,9 +129,9 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         }
         a1 = 1.0 - dnu
         a2 = 1.0 + dnu
-        t1 = 1.0 / (dgamma(a1))
-        t2 = 1.0 / (dgamma(a2))
-        if (d_abs(dnu)) > 0.1 {
+        t1 = 1.0 / dgamma(a1)
+        t2 = 1.0 / dgamma(a2)
+        if d_abs(dnu) > 0.1 {
           pc2 = 3
           continue tb1~
         }
@@ -134,7 +143,7 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
           ak = ak * dnu2
           tm = dbsknu_cc[k - 1] * ak
           s = s + tm
-          if (d_abs(tm)) < tol {
+          if d_abs(tm) < tol {
             pc2 = 2
             continue tb1~
           }
@@ -165,24 +174,24 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
           continue tb1~
         }
         fc = dnu * dbsknu_pi_
-        fc = fc / (f_sin(fc))
+        fc = fc / f_sin(fc)
         if fmu != 0.0 {
-          smu = (f_sinh(fmu)) / fmu
+          smu = f_sinh(fmu) / fmu
         }
         pc2 = 5
         continue tb1~
       }
       5 => {
-        f = fc * ((g1 * (f_cosh(fmu))) + ((g2 * flrx) * smu))
+        f = fc * (g1 * f_cosh(fmu) + g2 * flrx * smu)
         fc = f_exp(fmu)
-        p = (0.5 * fc) / t2
+        p = 0.5 * fc / t2
         q = 0.5 / (fc * t1)
         ak = 1.0
         ck = 1.0
         bk = 1.0
         s1 = f
         s2 = p
-        if (inu > 0) || (n > 1) {
+        if inu > 0 || n > 1 {
           pc2 = 8
           continue tb1~
         }
@@ -190,20 +199,20 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
           pc2 = 7
           continue tb1~
         }
-        cx = (x * x) * 0.25
+        cx = x * x * 0.25
         pc2 = 6
         continue tb1~
       }
       6 => {
-        f = (((ak * f) + p) + q) / (bk - dnu2)
+        f = (ak * f + p + q) / (bk - dnu2)
         p = p / (ak - dnu)
         q = q / (ak + dnu)
-        ck = (ck * cx) / ak
+        ck = ck * cx / ak
         t1 = ck * f
         s1 = s1 + t1
-        bk = ((bk + ak) + ak) + 1.0
+        bk = bk + ak + ak + 1.0
         ak = ak + 1.0
-        s = (d_abs(t1)) / (1.0 + (d_abs(s1)))
+        s = d_abs(t1) / (1.0 + d_abs(s1))
         if s > tol {
           pc2 = 6
           continue tb1~
@@ -216,7 +225,7 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         if koded == 1 {
           return nz
         }
-        y[1 - 1] = s1 * (f_exp(x))
+        y[1 - 1] = s1 * f_exp(x)
         return nz
       }
       8 => {
@@ -224,22 +233,22 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
           pc2 = 10
           continue tb1~
         }
-        cx = (x * x) * 0.25
+        cx = x * x * 0.25
         pc2 = 9
         continue tb1~
       }
       9 => {
-        f = (((ak * f) + p) + q) / (bk - dnu2)
+        f = (ak * f + p + q) / (bk - dnu2)
         p = p / (ak - dnu)
         q = q / (ak + dnu)
-        ck = (ck * cx) / ak
+        ck = ck * cx / ak
         t1 = ck * f
         s1 = s1 + t1
-        t2 = ck * (p - (ak * f))
+        t2 = ck * (p - ak * f)
         s2 = s2 + t2
-        bk = ((bk + ak) + ak) + 1.0
+        bk = bk + ak + ak + 1.0
         ak = ak + 1.0
-        s = ((d_abs(t1)) / (1.0 + (d_abs(s1)))) + ((d_abs(t2)) / (1.0 + (d_abs(s2))))
+        s = d_abs(t1) / (1.0 + d_abs(s1)) + d_abs(t2) / (1.0 + d_abs(s2))
         if s > tol {
           pc2 = 9
           continue tb1~
@@ -260,7 +269,7 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         continue tb1~
       }
       11 => {
-        coef = dbsknu_rthpi / (f_sqrt(x))
+        coef = dbsknu_rthpi / f_sqrt(x)
         if koded == 2 {
           pc2 = 12
           continue tb1~
@@ -269,12 +278,12 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
           pc2 = 24
           continue tb1~
         }
-        coef = coef * (f_exp(-x))
+        coef = coef * f_exp(-x)
         pc2 = 12
         continue tb1~
       }
       12 => {
-        if (d_abs(dnu)) == 0.5 {
+        if d_abs(dnu) == 0.5 {
           pc2 = 25
           continue tb1~
         }
@@ -282,11 +291,11 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
           pc2 = 22
           continue tb1~
         }
-        etest = (f_cos((dbsknu_pi_ * dnu))) / ((dbsknu_pi_ * x) * tol)
+        etest = f_cos(dbsknu_pi_ * dnu) / (dbsknu_pi_ * x * tol)
         fks = 1.0
         fhs = 0.25
         fk = 0.0
-        ck = (x + x) + 2.0
+        ck = x + x + 2.0
         p1 = 0.0
         p2 = 1.0
         k = 0
@@ -299,14 +308,14 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         ak = (fhs - dnu2) / (fks + fk)
         bk = ck / (fk + 1.0)
         pt = p2
-        p2 = (bk * p2) - (ak * p1)
+        p2 = bk * p2 - ak * p1
         p1 = pt
         a[k - 1] = ak
         b[k - 1] = bk
         ck = ck + 2.0
-        fks = ((fks + fk) + fk) + 1.0
-        fhs = (fhs + fk) + fk
-        if etest > (fk * p1) {
+        fks = fks + fk + fk + 1.0
+        fhs = fhs + fk + fk
+        if etest > fk * p1 {
           pc2 = 13
           continue tb1~
         }
@@ -318,7 +327,7 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         i = 1
         while cnt4 > 0 {
           pt = p2
-          p2 = ((b[kk - 1] * p2) - p1) / a[kk - 1]
+          p2 = (b[kk - 1] * p2 - p1) / a[kk - 1]
           p1 = pt
           s = s + p2
           kk = kk - 1
@@ -326,7 +335,7 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
           cnt4 = cnt4 - 1
         }
         s1 = coef * (p2 / s)
-        if (inu > 0) || (n > 1) {
+        if inu > 0 || n > 1 {
           pc2 = 14
           continue tb1~
         }
@@ -334,12 +343,12 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         continue tb1~
       }
       14 => {
-        s2 = (s1 * (((x + dnu) + 0.5) + ((-p1) / p2))) / x
+        s2 = s1 * (x + dnu + 0.5 + -p1 / p2) / x
         pc2 = 15
         continue tb1~
       }
       15 => {
-        ck = ((dnu + dnu) + 2.0) / x
+        ck = (dnu + dnu + 2.0) / x
         if n == 1 {
           inu = inu - 1
         }
@@ -360,7 +369,7 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         i = 1
         while cnt5 > 0 {
           st = s2
-          s2 = (ck * s2) + s1
+          s2 = ck * s2 + s1
           s1 = st
           ck = ck + rx
           i = i + 1
@@ -388,7 +397,7 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         let mut cnt6 = i_max(0, (n - 3 + 1) / 1)
         i = 3
         while cnt6 > 0 {
-          y[i - 1] = (ck * y[(i - 1) - 1]) + y[(i - 2) - 1]
+          y[i - 1] = ck * y[i - 1 - 1] + y[i - 2 - 1]
           ck = ck + rx
           i = i + 1
           cnt6 = cnt6 - 1
@@ -396,10 +405,10 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         return nz
       }
       18 => {
-        s = (f_log(s1)) - x
+        s = f_log(s1) - x
         y[1 - 1] = 0.0
         nz = 1
-        if s < (-elim) {
+        if s < -elim {
           pc2 = 19
           continue tb1~
         }
@@ -412,10 +421,10 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         if n == 1 {
           return nz
         }
-        s = (f_log(s2)) - x
+        s = f_log(s2) - x
         y[2 - 1] = 0.0
         nz = nz + 1
-        if s < (-elim) {
+        if s < -elim {
           pc2 = 20
           continue tb1~
         }
@@ -439,13 +448,13 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
           tb8~: while true {
             kk = i
             st = s2
-            s2 = (ck * s2) + s1
+            s2 = ck * s2 + s1
             s1 = st
             ck = ck + rx
-            s = (f_log(s2)) - x
+            s = f_log(s2) - x
             nz = nz + 1
             y[i - 1] = 0.0
-            if s < (-elim) {
+            if s < -elim {
               break tb8~
             }
             y[i - 1] = f_exp(s)
@@ -463,10 +472,10 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         if kk == n {
           return nz
         }
-        s2 = (s2 * ck) + s1
+        s2 = s2 * ck + s1
         ck = ck + rx
         kk = kk + 1
-        y[kk - 1] = f_exp(((f_log(s2)) - x))
+        y[kk - 1] = f_exp(f_log(s2) - x)
         if kk == n {
           return nz
         }
@@ -474,7 +483,7 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         let mut cnt9 = i_max(0, (n - kk + 1) / 1)
         i = kk
         while cnt9 > 0 {
-          y[i - 1] = (ck * y[(i - 1) - 1]) + y[(i - 2) - 1]
+          y[i - 1] = ck * y[i - 1 - 1] + y[i - 2 - 1]
           ck = ck + rx
           i = i + 1
           cnt9 = cnt9 - 1
@@ -483,12 +492,12 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
       }
       22 => {
         nn = 2
-        if (inu == 0) && (n == 1) {
+        if inu == 0 && n == 1 {
           nn = 1
         }
         dnu2 = dnu + dnu
         fmu = 0.0
-        if (d_abs(dnu2)) < tol {
+        if d_abs(dnu2) < tol {
           pc2 = 23
           continue tb1~
         }
@@ -515,12 +524,12 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
                 let mut cnt13 = i_max(0, (30 - 1 + 1) / 1)
                 j = 1
                 while cnt13 > 0 {
-                  ck = (ck * (fmu - sqk)) / dk
+                  ck = ck * (fmu - sqk) / dk
                   s = s + ck
                   dk = dk + ex
                   ak = ak + 8.0
                   sqk = sqk + ak
-                  if (d_abs(ck)) < tol {
+                  if d_abs(ck) < tol {
                     pc12 = 1
                     continue tb11~
                   }
@@ -532,7 +541,7 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
               }
               1 => {
                 s2 = s * coef
-                fmu = (fmu + (8.0 * dnu)) + 4.0
+                fmu = fmu + 8.0 * dnu + 4.0
                 break tb11~
               }
               _ => panic()
@@ -577,9 +586,7 @@ pub fn dbsknu(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doub
         xermsg("SLATEC", "DBSKNU", "N NOT GREATER THAN 0", 2, 1)
         return nz
       }
-      30 => {
-        return nz
-      }
+      30 => return nz
       _ => panic()
     }
   }

@@ -91,7 +91,11 @@ fn multi_orbit_init(d_p : Value, llvar : Value) -> Value raise {
 /// On se deplace en largeur dans l'arbre ie. on fait agir tout S_i avant
 /// de passer a S_(i+1). On calcul l'orbite du polynome P sous
 /// S_1 x ... x S_i et on en deduit son orbite sous S_1 x ... x S_(i+1).
-fn multi_orbit(lpoli : Value, lpoli_plus1 : Value, llvar : Value) -> Value raise {
+fn multi_orbit(
+  lpoli : Value,
+  lpoli_plus1 : Value,
+  llvar : Value,
+) -> Value raise {
   let mut lpoli = lpoli
   let mut lpoli_plus1 = lpoli_plus1
   let mut llvar = llvar
@@ -151,23 +155,21 @@ fn dans(l2 : Value, d_pol : Value) -> Value raise {
 // 1_ l'appel et la boucle principale; on retire le degre en tete
 
 ///|
-fn d_pui_direct_init(d_or : Value, d_llvar : Value, d_ldegre : Value) -> Value raise {
+fn d_pui_direct_init(
+  d_or : Value,
+  d_llvar : Value,
+  d_ldegre : Value,
+) -> Value raise {
   cons(
     list1(q_mlist),
-    cdr(
-      pui_direct(
-        cdr(d_or),
-        mapcar(x => cdr(x), cdr(d_llvar)),
-        cdr(d_ldegre),
-      ),
-    ),
+    cdr(pui_direct(cdr(d_or), mapcar(x => cdr(x), cdr(d_llvar)), cdr(d_ldegre))),
   )
 }
 
 ///|
 /// ldegre_arite = ((degre arite) ...) and the degree of P_*(P1,...,Pp)
 fn share_sym_direct__degre_resol(
-  n : Int,
+  n : Int32,
   ldegre : Value,
   llvar : Value,
 ) -> (Value, Value) raise {
@@ -334,10 +336,9 @@ fn garde_que_partition(d_pol_dist : Value, degre_arite : Value) -> Value raise {
 ///|
 fn distribu(multipartition : Value, pol_part : Value) -> Value raise {
   mapcar(
-    coe_partition => cons(
-      car(coe_partition),
-      cons(cdr(coe_partition), multipartition),
-    ),
+    coe_partition => {
+      cons(car(coe_partition), cons(cdr(coe_partition), multipartition))
+    },
     pol_part,
   )
 }
@@ -464,9 +465,11 @@ fn multi_ele2pui(multi_lelem : Value) -> Value raise {
   cons(
     list1(q_mlist),
     mapcar(
-      lelem => meval(
-        list3(list1(q_d_ele2pui), car(lelem), cons(list1(q_mlist), lelem)),
-      ),
+      lelem => {
+        meval(
+          list3(list1(q_d_ele2pui), car(lelem), cons(list1(q_mlist), lelem)),
+        )
+      },
       multi_lelem,
     ),
   )

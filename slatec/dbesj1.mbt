@@ -2,21 +2,26 @@
 // src/numerical/slatec/dbesj1.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dbesj1_ntj1 : Ref[Int32] = { val: 0, }
 
 ///|
-let dbesj1_ntj1 : Ref[Int] = { val: 0 }
+let dbesj1_xsml : Ref[Double] = { val: 0.0, }
 
 ///|
-let dbesj1_xsml : Ref[Double] = { val: 0.0 }
+let dbesj1_xmin : Ref[Double] = { val: 0.0, }
 
 ///|
-let dbesj1_xmin : Ref[Double] = { val: 0.0 }
+let dbesj1_bj1cs : FixedArray[Double] = [
+  -0.11726141513332787, -0.2536152183079064, 0.050127080984469566, -0.004631514809625082,
+  0.000247996229415914, -8.678948686278825e-06, 2.1429391714379368e-07, -3.93609307918318e-09,
+  5.59118231794688e-11, -6.327616404661393e-13, 5.840991610857247e-15, -4.4825338187012584e-17,
+  2.9053844926250247e-19, -1.6117321978414417e-21, 7.739478819392746e-24, -3.2486937821119987e-26,
+  1.2022376772274103e-28, -3.952012212651349e-31, 1.1616780822664534e-33,
+]
 
 ///|
-let dbesj1_bj1cs : FixedArray[Double] = [-0.11726141513332787, -0.2536152183079064, 0.050127080984469566, -0.004631514809625082, 0.000247996229415914, -8.678948686278825e-06, 2.1429391714379368e-07, -3.93609307918318e-09, 5.59118231794688e-11, -6.327616404661393e-13, 5.840991610857247e-15, -4.4825338187012584e-17, 2.9053844926250247e-19, -1.6117321978414417e-21, 7.739478819392746e-24, -3.2486937821119987e-26, 1.2022376772274103e-28, -3.952012212651349e-31, 1.1616780822664534e-33]
-
-///|
-let dbesj1_first_ : Ref[Bool] = { val: true }
+let dbesj1_first_ : Ref[Bool] = { val: true, }
 
 ///|
 /// Translated from SLATEC routine DBESJ1 (numerical/slatec/dbesj1.lisp).
@@ -30,9 +35,13 @@ pub fn dbesj1(x : Double) -> Double {
     match pc2 {
       0 => {
         if dbesj1_first_.val {
-          dbesj1_ntj1.val = initds(dbesj1_bj1cs, 19, ((Float::from_double(0.1)) * (Float::from_double(d1mach(3)))))
-          dbesj1_xsml.val = f_sqrt((8.0 * (d1mach(3))))
-          dbesj1_xmin.val = 2.0 * (d1mach(1))
+          dbesj1_ntj1.val = initds(
+            dbesj1_bj1cs,
+            19,
+            Float::from_double(0.1) * Float::from_double(d1mach(3)),
+          )
+          dbesj1_xsml.val = f_sqrt(8.0 * d1mach(3))
+          dbesj1_xmin.val = 2.0 * d1mach(1)
         }
         dbesj1_first_.val = false
         y = d_abs(x)
@@ -51,7 +60,8 @@ pub fn dbesj1(x : Double) -> Double {
           dbesj1_v = 0.5 * x
         }
         if y > dbesj1_xsml.val {
-          dbesj1_v = x * (0.25 + (dcsevl((((0.125 * y) * y) - 1.0), dbesj1_bj1cs, dbesj1_ntj1.val)))
+          dbesj1_v = x *
+            (0.25 + dcsevl(0.125 * y * y - 1.0, dbesj1_bj1cs, dbesj1_ntj1.val))
         }
         return dbesj1_v
       }
@@ -59,12 +69,10 @@ pub fn dbesj1(x : Double) -> Double {
         let (mv3, mv4) = d9b1mp(y, ampl, theta)
         ampl = mv3
         theta = mv4
-        dbesj1_v = (d_sign(ampl, x)) * (f_cos(theta))
+        dbesj1_v = d_sign(ampl, x) * f_cos(theta)
         return dbesj1_v
       }
-      2 => {
-        return dbesj1_v
-      }
+      2 => return dbesj1_v
       _ => panic()
     }
   }

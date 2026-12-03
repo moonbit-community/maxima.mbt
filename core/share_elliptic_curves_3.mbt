@@ -37,7 +37,11 @@ fn d_ec_mueller_10_1(l : Value) -> Value raise { // l < p, test function
   ec__with_gf_char(p, () => {
     let j = ec_j_invariant(a, b, p)
     let res = ec_mueller_10_1(l, j, a, b, p)
-    list3(list2(q_mlist, q_simp), car(res), cons(list2(q_mlist, q_simp), cadr(res)))
+    list3(
+      list2(q_mlist, q_simp),
+      car(res),
+      cons(list2(q_mlist, q_simp), cadr(res)),
+    )
   })
 }
 
@@ -516,7 +520,11 @@ fn zn_naddrows(row : Value, c : Value, piv : Value, p : Value) -> Value raise {
 //
 
 ///|
-fn ec_champions(cost : Value, profit : Value, atkin_bound : Value) -> Value raise {
+fn ec_champions(
+  cost : Value,
+  profit : Value,
+  atkin_bound : Value,
+) -> Value raise {
   if num_eq(atkin_bound, Fix(0L)) {
     return Nil
   }
@@ -534,7 +542,7 @@ fn ec_champions(cost : Value, profit : Value, atkin_bound : Value) -> Value rais
     _ => 0
   }
   let kv = ec__i(k)
-  let s = if 256 > (1 << k) { 256 } else { 1 << k }
+  let s = if 256 > 1 << k { 256 } else { 1 << k }
   let a = ec__vec(s, init=Fix(0L))
   let aq = ec__vec(s, init=Fix(0L))
   let mut n = 2
@@ -698,7 +706,10 @@ fn ec__sqrt_bound(k : Double, p : Value) -> Value raise {
 fn ec_mueller_10_4(elkies : Value, atkin : Value, p : Value) -> Value raise {
   // elkies should always be non-null: (trace mod 2) is an elkies
   let cm3 = if elkies.truthy() {
-    solve_congruences(mapcar(x => caadr(x), elkies), mapcar(x => car(x), elkies))
+    solve_congruences(
+      mapcar(x => caadr(x), elkies),
+      mapcar(x => car(x), elkies),
+    )
   } else {
     list2(Fix(0L), Fix(1L))
   }
@@ -876,8 +887,10 @@ fn ec__mueller_10_4_bsgs(
     }
   }
   if !done {
-    ec__sort_vec(babies, (a, b) => num_lt(car(a), car(b)) ||
-      (num_eq(car(a), car(b)) && num_lt(cadr(a), cadr(b))))
+    ec__sort_vec(babies, (a, b) => {
+      num_lt(car(a), car(b)) ||
+      (num_eq(car(a), car(b)) && num_lt(cadr(a), cadr(b)))
+    })
     |> ignore
   }
   // steps 6-14:
@@ -915,7 +928,11 @@ fn ec__mueller_10_4_bsgs(
       h = num_sum([c3, num_prod([r1q, m2, m3]), num_prod([r2q0, m1, m3])])
     } else {
       let tmp = ec_add(pt2, q3)
-      let r1q = if tmp.truthy() { ec_binary_pt_search(tmp, babies) } else { Nil }
+      let r1q = if tmp.truthy() {
+        ec_binary_pt_search(tmp, babies)
+      } else {
+        Nil
+      }
       if r1q.truthy() {
         h = num_sum([
           c3,
@@ -1037,11 +1054,9 @@ fn ec_mult_table(pt : Value, range : Value) -> Value raise {
 ///|
 fn d_ec_mueller_10_5() -> Value raise { // test function
   ec_set_q(Str("ec_mueller_10_5")) |> ignore
-  ec__with_gf_char(symval(q_ear_ec_p), () => ec_mueller_10_5(
-    symval(q_ear_ec_a),
-    symval(q_ear_ec_b),
-    symval(q_ear_ec_p),
-  ))
+  ec__with_gf_char(symval(q_ear_ec_p), () => {
+    ec_mueller_10_5(symval(q_ear_ec_a), symval(q_ear_ec_b), symval(q_ear_ec_p))
+  })
 }
 
 ///|
@@ -1151,8 +1166,9 @@ fn ec_mueller_10_5(a : Value, b : Value, p : Value) -> Value raise {
               pattern = ash(pattern, -1)
             }
             if atkin1.truthy() {
-              atkin1 = sort_list(atkin1, (a, b) => length(cadr(a)) <
-                length(cadr(b)))
+              atkin1 = sort_list(atkin1, (a, b) => {
+                length(cadr(a)) < length(cadr(b))
+              })
             }
             let tr = ec_mueller_10_4(elkies1, atkin1, p)
             if tr.truthy() {
@@ -1232,11 +1248,9 @@ fn ec_trace_naive(a : Value, b : Value, p : Value) -> Value raise {
 ///|
 fn d_ec_shanks_mestre() -> Value raise { // test function
   ec_set_q(Str("ec_shanks_mestre")) |> ignore
-  ec__with_gf_char(symval(q_ear_ec_p), () => ec_shanks_mestre(
-    symval(q_ear_ec_a),
-    symval(q_ear_ec_b),
-    symval(q_ear_ec_p),
-  ))
+  ec__with_gf_char(symval(q_ear_ec_p), () => {
+    ec_shanks_mestre(symval(q_ear_ec_a), symval(q_ear_ec_b), symval(q_ear_ec_p))
+  })
 }
 
 ///|

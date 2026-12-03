@@ -2,7 +2,6 @@
 // src/numerical/slatec/zlog.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zlog_dpi : Double = 3.141592653589793
 
@@ -11,7 +10,13 @@ let zlog_dhpi : Double = 1.5707963267948966
 
 ///|
 /// Translated from SLATEC routine ZLOG (numerical/slatec/zlog.lisp).
-pub fn zlog(ar : Double, ai : Double, br : Double, bi : Double, ierr : Int) -> (Double, Double, Int) {
+pub fn zlog(
+  ar : Double,
+  ai : Double,
+  br : Double,
+  bi : Double,
+  ierr : Int32,
+) -> (Double, Double, Int32) {
   let mut br = br
   let mut bi = bi
   let mut ierr = ierr
@@ -30,7 +35,7 @@ pub fn zlog(ar : Double, ai : Double, br : Double, bi : Double, ierr : Int) -> (
           pc2 = 2
           continue tb1~
         }
-        dtheta = f_atan((ai / ar))
+        dtheta = f_atan(ai / ar)
         if dtheta <= 0.0 {
           pc2 = 4
           continue tb1~
@@ -84,9 +89,7 @@ pub fn zlog(ar : Double, ai : Double, br : Double, bi : Double, ierr : Int) -> (
         ierr = 1
         return (br, bi, ierr)
       }
-      7 => {
-        return (br, bi, ierr)
-      }
+      7 => return (br, bi, ierr)
       _ => panic()
     }
   }

@@ -26,11 +26,7 @@ fn rpart__simp_arg(
 /// WITH-DEFAULT-QUOTIENT-DISPFLAGS around NUM-DENOM-SPLIT.
 fn rpart__num_denom_split(e : Value) -> (Value, Value) raise {
   with_specials(
-    [
-      (q_d_exptdispflag, t),
-      (q_d_pfeformat, Nil),
-      (q_d__pctedispflag, Nil),
-    ],
+    [(q_d_exptdispflag, t), (q_d_pfeformat, Nil), (q_d__pctedispflag, Nil)],
     () => num_denom_split(e),
   )
 }
@@ -38,9 +34,9 @@ fn rpart__num_denom_split(e : Value) -> (Value, Value) raise {
 ///|
 /// `(let ((sign-imag-errp nil)) (catch 'sign-imag-err ($sign x)))`
 fn rpart__sign_catch(x : Value) -> Value raise {
-  with_special(q_sign_imag_errp, Nil, () => catch_tag(q_sign_imag_err, () => d_sign(
-    x,
-  )))
+  with_special(q_sign_imag_errp, Nil, () => {
+    catch_tag(q_sign_imag_err, () => d_sign(x))
+  })
 }
 
 ///|
@@ -91,9 +87,7 @@ fn risplit_signum(x : Value) -> Value raise {
     cons(take(list1(q_p_signum), [a]), Fix(0L))
   } else if eq(t, mnqp(a, Fix(0L))) || eq(t, mnqp(b, Fix(0L))) {
     // signum(a + %i b) --> a/sqrt(a^2+b^2) + %i b/sqrt(a^2+b^2)
-    let r = take(list1(q_p_sqrt), [
-      add2(power(a, Fix(2L)), power(b, Fix(2L))),
-    ])
+    let r = take(list1(q_p_sqrt), [add2(power(a, Fix(2L)), power(b, Fix(2L)))])
     cons(div(a, r), div(b, r))
   } else {
     // nothing known
@@ -108,7 +102,11 @@ fn d_realpart(xx : Value) -> Value raise {
 }
 
 ///|
-fn simp__pctrealpart(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctrealpart(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   let z = rpart__simp_arg(form, q_p_realpart, q_d_z, p__pctsimpflag)
   let give_up = () => eqtest(cons(list1(q_p_realpart), list1(z)), form)
@@ -138,7 +136,11 @@ fn d_imagpart(xx : Value) -> Value raise {
 }
 
 ///|
-fn simp__pctimagpart(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctimagpart(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   let z = rpart__simp_arg(form, q_p_imagpart, q_d_z, p__pctsimpflag)
   let give_up = () => eqtest(cons(list1(q_p_imagpart), list1(z)), form)
@@ -183,10 +185,9 @@ fn d_polarform(xx : Value) -> Value raise {
     cons(car(xx), mapcar(x => d_polarform(x), cdr(xx)))
   } else {
     let aas = absarg(xx)
-    with_special(q_d__pctemode, Nil, () => mul2(
-      car(aas),
-      powers(q_d__pcte, mul2(q_d__pcti, cdr(aas))),
-    ))
+    with_special(q_d__pctemode, Nil, () => {
+      mul2(car(aas), powers(q_d__pcte, mul2(q_d__pcti, cdr(aas))))
+    })
   }
 }
 
@@ -200,7 +201,11 @@ fn cabs(xx : Value) -> Value raise {
 }
 
 ///|
-fn simp__pctcabs(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctcabs(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   let z = rpart__simp_arg(form, q_p_cabs, q_d_z, p__pctsimpflag)
   if is_op(z, q_mabs) {
@@ -233,7 +238,11 @@ fn rpart__carg(xx : Value) -> Value raise {
 
 ///|
 /// Carg gives the complex argument.
-fn simp__pctcarg(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctcarg(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   let z = rpart__simp_arg(form, q_p_carg, q_d_z, p__pctsimpflag)
   if eq(z, q_d__pcti) {
@@ -330,7 +339,7 @@ fn risplit_times(l : Value) -> Value raise {
       // made, the real and imaginary parts would not each be over a common
       // denominator.
       eq(caadr(sp), q_mtimes) &&
-      {
+      ({
         let mut nr = nreverse(cdar(sp))
         let mut ni = nreverse(cddr(sp))
         if equal(car(nr), car(ni)) {
@@ -347,7 +356,7 @@ fn risplit_times(l : Value) -> Value raise {
           ignore(ni)
           false
         }
-      } {
+      }) {
       ()
     } else {
       compl = cons(sp, compl)
@@ -485,10 +494,7 @@ fn risplit_expt_general_form(
     powers(q_d__pcte, muln_([Fix(-1L), theta, beta])),
     powers(r, alpha),
   )
-  let post = add2(
-    mul2(beta, take(list1(q_p_log), [r])),
-    mul2(alpha, theta),
-  )
+  let post = add2(mul2(beta, take(list1(q_p_log), [r])), mul2(alpha, theta))
   cons(
     mul2(pre, take(list1(q_p_cos), [post])),
     mul2(pre, take(list1(q_p_sin), [post])),
@@ -548,7 +554,11 @@ fn risplit_expt_real_hatrat(base : Value, power_ : Value) -> Value raise {
 /// Split BASE^POWER into real and imaginary parts. SP is (RISPLIT BASE). We
 /// assume that POWER is a rational number. Moreover, we assume that the
 /// denominator of POWER is 2.
-fn risplit_expt_sqrt_pow(base : Value, sp : Value, power_ : Value) -> Value raise {
+fn risplit_expt_sqrt_pow(
+  base : Value,
+  sp : Value,
+  power_ : Value,
+) -> Value raise {
   // n = abs(2*power) is a non-negative integer
   let real = car(sp)
   let imag = cdr(sp)
@@ -604,10 +614,10 @@ fn absarg1(arg0 : Value) -> Value raise {
     let mut arg1 = arg0
     if (
         free(arg, q_d__pcti).truthy() ||
-        {
+        ({
           arg1 = sratsimp(arg)
           free(arg1, q_d__pcti).truthy()
-        }
+        })
       ) &&
       !eq(csign(arg1), t) {
       arg = arg1
@@ -740,15 +750,9 @@ fn rpart__risplit1(l : Value) -> Value raise {
       let n2im = mul2(cdr(sp), Fix(2L))
       let denom = inv(
         if eq(op, q_p_tan) {
-          add2(
-            take(list1(q_p_cosh), [n2im]),
-            take(list1(q_p_cos), [n2rl]),
-          )
+          add2(take(list1(q_p_cosh), [n2im]), take(list1(q_p_cos), [n2rl]))
         } else {
-          add2(
-            take(list1(q_p_cos), [n2im]),
-            take(list1(q_p_cosh), [n2rl]),
-          )
+          add2(take(list1(q_p_cos), [n2im]), take(list1(q_p_cosh), [n2rl]))
         },
       )
       if eq(op, q_p_tan) {
@@ -916,7 +920,8 @@ fn coversinemyfoot(l : Value) -> Value raise {
   if memq(
       caar(l),
       list([q_p_csc, q_p_sec, q_p_cot, q_p_csch, q_p_sech, q_p_coth]),
-    ) is Nil {
+    )
+    is Nil {
     Nil
   } else {
     let recip = get(caar(l), q_recip)
@@ -1251,7 +1256,7 @@ fn absarg_product_arg(args : Value) -> Value raise {
 /// The function of Absflag is to communicate that only the absolute value
 /// part of the result is wanted.  This allows Absarg to avoid asking
 /// questions irrelevant to the absolute value.
-fn absarg(l : Value, absflag? : Value = Nil) -> Value raise {
+fn absarg(l : Value, absflag~ : Value = Nil) -> Value raise {
   if atom(l) {
     if eq(l, q_d__pcti) {
       cons(
@@ -1315,57 +1320,57 @@ fn absarg(l : Value, absflag? : Value = Nil) -> Value raise {
     let aa = absarg(cadr(l), absflag=Nil)
     // (realpart(a) . imagpart(a))
     let sp = risplit(caddr(l))
-    with_special(q_d_radexpand, Nil, () => if (
-        integerp(caddr(l)) || odd_root_exponent_p(caddr(l)).truthy()
-      ) &&
-      eq0(cdr(risplit(cadr(l)))) {
-      // An integer power or real root of a real z, see
-      // ODD-ROOT-EXPONENT-P. Its argument is that of z for an odd
-      // numerator, 0 for an even one, and that of the real z^a itself for
-      // an integer numerator of unknown parity.
-      let p = power(car(aa), caddr(l))
-      let parity = evod(rpart__num_denom_split(caddr(l)).0)
-      cons(
-        p,
-        if eq(parity, q_d_odd) {
-          cdr(aa)
-        } else if eq(parity, q_d_even) {
-          Fix(0L)
-        } else {
-          ftake(q_p_atan2, [Fix(0L), l])
-        },
-      )
-    } else if zerop1(cdr(sp)).truthy() &&
-      eq(d_sign(sub(Fix(1L), take(list1(q_mabs), [car(sp)]))), q_d_pos) {
-      // Special case: a is real and abs(a) < 1.  This simplifies e.g.
-      // carg(sqrt(z)) -> carg(z)/2
-      cons(
-        mul2(
-          power(car(aa), car(sp)),
-          power(q_d__pcte, neg(mul2(cdr(aa), cdr(sp)))),
-        ),
-        mul2(caddr(l), cdr(aa)),
-      )
-    } else {
-      // General case for z and a
-      let arg = add2(
-        mul2(cdr(sp), take(list1(q_p_log), [car(aa)])),
-        mul2(cdr(aa), car(sp)),
-      )
-      cons(
-        mul2(
-          power(car(aa), car(sp)),
-          power(q_d__pcte, neg(mul2(cdr(aa), cdr(sp)))),
-        ),
-        if symval(q_generate_atan2).truthy() {
-          take(list1(q_p_atan2), [
-            take(list1(q_p_sin), [arg]),
-            take(list1(q_p_cos), [arg]),
-          ])
-        } else {
-          take(list1(q_p_atan), [take(list1(q_p_tan), [arg])])
-        },
-      )
+    with_special(q_d_radexpand, Nil, () => {
+      if (integerp(caddr(l)) || odd_root_exponent_p(caddr(l)).truthy()) &&
+        eq0(cdr(risplit(cadr(l)))) {
+        // An integer power or real root of a real z, see
+        // ODD-ROOT-EXPONENT-P. Its argument is that of z for an odd
+        // numerator, 0 for an even one, and that of the real z^a itself for
+        // an integer numerator of unknown parity.
+        let p = power(car(aa), caddr(l))
+        let parity = evod(rpart__num_denom_split(caddr(l)).0)
+        cons(
+          p,
+          if eq(parity, q_d_odd) {
+            cdr(aa)
+          } else if eq(parity, q_d_even) {
+            Fix(0L)
+          } else {
+            ftake(q_p_atan2, [Fix(0L), l])
+          },
+        )
+      } else if zerop1(cdr(sp)).truthy() &&
+        eq(d_sign(sub(Fix(1L), take(list1(q_mabs), [car(sp)]))), q_d_pos) {
+        // Special case: a is real and abs(a) < 1.  This simplifies e.g.
+        // carg(sqrt(z)) -> carg(z)/2
+        cons(
+          mul2(
+            power(car(aa), car(sp)),
+            power(q_d__pcte, neg(mul2(cdr(aa), cdr(sp)))),
+          ),
+          mul2(caddr(l), cdr(aa)),
+        )
+      } else {
+        // General case for z and a
+        let arg = add2(
+          mul2(cdr(sp), take(list1(q_p_log), [car(aa)])),
+          mul2(cdr(aa), car(sp)),
+        )
+        cons(
+          mul2(
+            power(car(aa), car(sp)),
+            power(q_d__pcte, neg(mul2(cdr(aa), cdr(sp)))),
+          ),
+          if symval(q_generate_atan2).truthy() {
+            take(list1(q_p_atan2), [
+              take(list1(q_p_sin), [arg]),
+              take(list1(q_p_cos), [arg]),
+            ])
+          } else {
+            take(list1(q_p_atan), [take(list1(q_p_tan), [arg])])
+          },
+        )
+      }
     })
   } else if (eq(caar(l), q_p_tan) || eq(caar(l), q_p_tanh)) &&
     !eq0(cdr(risplit(cadr(l)))) {
@@ -1443,10 +1448,9 @@ fn hypotenuse(re : Value, im : Value) -> Value raise {
     let re = d_expand(re, expop=Fix(1L), expon=Fix(0L))
     let im = d_expand(im, expop=Fix(1L), expon=Fix(0L))
     match
-      errset(() => ftake(q_mexpt, [
-        add2(mul2(re, re), mul2(im, im)),
-        symval(q_n1_sl_sl2),
-      ])) {
+      errset(() => {
+        ftake(q_mexpt, [add2(mul2(re, re), mul2(im, im)), symval(q_n1_sl_sl2)])
+      }) {
       Some(v) if v.truthy() => v
       _ => ftake(q_mabs, [add2(re, mul2(q_d__pcti, im))])
     }
@@ -1485,10 +1489,10 @@ fn absarg_mabs(l : Value) -> Value raise {
       // mabs and not %cabs as noun form
       mk_simp(q_mabs, [l])
     }
-  } else if {
+  } else if ({
       let s = d_csign(l)
       eq(s, q_d_complex) || eq(s, q_d_imaginary)
-    } {
+    }) {
     // Do not try to simplify a complex expression at this point, this would
     // cause an endless loop. Return a noun form.
     mk_simp(q_mabs, [l])

@@ -5,13 +5,7 @@ fn d_zeroequiv(exp_ : Value, var_ : Value) -> Value raise {
   // VAR is special here; S and V are declared special; VARLIST and GENVAR
   // are global specials.
   with_specials(
-    [
-      (q_var, var_),
-      (q_s, Nil),
-      (q_v, Nil),
-      (q_varlist, Nil),
-      (q_genvar, Nil),
-    ],
+    [(q_var, var_), (q_s, Nil), (q_v, Nil), (q_varlist, Nil), (q_genvar, Nil)],
     () => {
       let exp = specrepcheck(exp_)
       let r = with_special(q_d_listconstvars, Nil, () => d_listofvars(exp))

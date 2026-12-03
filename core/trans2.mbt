@@ -44,7 +44,15 @@ fn maset1(val : Value, ar : Value, inds : Value) -> Value raise {
   if arrayp(ar) && n == array_rank(ar) {
     aset(ar, list_to_array(inds).map(i => to_int(i)), val)
   } else if hash_table_p(ar) {
-    sethash(if cdr(inds).truthy() { copy_list(inds) } else { car(inds) }, ar, val)
+    sethash(
+      if cdr(inds).truthy() {
+        copy_list(inds)
+      } else {
+        car(inds)
+      },
+      ar,
+      val,
+    )
   } else if symbolp(ar) {
     raise LispError::SimpleError(
       "MASET1: first argument must not be a symbol; found: " +
@@ -58,7 +66,9 @@ fn maset1(val : Value, ar : Value, inds : Value) -> Value raise {
     |> ignore
     val
   } else {
-    raise LispError::SimpleError("MASET1: invalid array reference: " + princ_to_string(ar))
+    raise LispError::SimpleError(
+      "MASET1: invalid array reference: " + princ_to_string(ar),
+    )
   }
 }
 

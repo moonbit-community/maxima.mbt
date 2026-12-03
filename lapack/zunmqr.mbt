@@ -2,34 +2,51 @@
 // share/lapack/{blas,lapack}/zunmqr.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let zunmqr_nbmax : Int32 = 64
 
 ///|
-let zunmqr_nbmax : Int = 64
-
-///|
-let zunmqr_ldt : Int = 65
+let zunmqr_ldt : Int32 = 65
 
 ///|
 /// Translated from BLAS/LAPACK routine ZUNMQR (share/lapack/{blas,lapack}/zunmqr.lisp).
-pub fn zunmqr(side : String, trans : String, m : Int, n : Int, k : Int, a : FixedArray[Complex], a_off : Int, lda : Int, tau : FixedArray[Complex], tau_off : Int, c : FixedArray[Complex], c_off : Int, ldc : Int, work : FixedArray[Complex], work_off : Int, lwork : Int, info : Int) -> Int {
+pub fn zunmqr(
+  side : String,
+  trans : String,
+  m : Int32,
+  n : Int32,
+  k : Int32,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  tau : FixedArray[Complex],
+  tau_off : Int32,
+  c : FixedArray[Complex],
+  c_off : Int32,
+  ldc : Int32,
+  work : FixedArray[Complex],
+  work_off : Int32,
+  lwork : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
-  let mut i : Int = 0
-  let mut i1 : Int = 0
-  let mut i2 : Int = 0
-  let mut i3 : Int = 0
-  let mut ib : Int = 0
-  let mut ic : Int = 0
-  let mut iinfo : Int = 0
-  let mut iws : Int = 0
-  let mut jc : Int = 0
-  let mut ldwork : Int = 0
-  let mut lwkopt : Int = 0
-  let mut mi : Int = 0
-  let mut nb : Int = 0
-  let mut nbmin : Int = 0
-  let mut ni : Int = 0
-  let mut nq : Int = 0
-  let mut nw : Int = 0
+  let mut i : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut i3 : Int32 = 0
+  let mut ib : Int32 = 0
+  let mut ic : Int32 = 0
+  let mut iinfo : Int32 = 0
+  let mut iws : Int32 = 0
+  let mut jc : Int32 = 0
+  let mut ldwork : Int32 = 0
+  let mut lwkopt : Int32 = 0
+  let mut mi : Int32 = 0
+  let mut nb : Int32 = 0
+  let mut nbmin : Int32 = 0
+  let mut ni : Int32 = 0
+  let mut nq : Int32 = 0
+  let mut nw : Int32 = 0
   let mut left : Bool = false
   let mut lquery : Bool = false
   let mut notran : Bool = false
@@ -37,7 +54,7 @@ pub fn zunmqr(side : String, trans : String, m : Int, n : Int, k : Int, a : Fixe
   info = 0
   left = lsame(side, "L")
   notran = lsame(trans, "N")
-  lquery = lwork == (-1)
+  lquery = lwork == -1
   if left {
     nq = m
     nw = n
@@ -45,26 +62,26 @@ pub fn zunmqr(side : String, trans : String, m : Int, n : Int, k : Int, a : Fixe
     nq = n
     nw = m
   }
-  if !left && !(lsame(side, "R")) {
+  if !left && !lsame(side, "R") {
     info = -1
-  } else if !notran && !(lsame(trans, "C")) {
+  } else if !notran && !lsame(trans, "C") {
     info = -2
   } else if m < 0 {
     info = -3
   } else if n < 0 {
     info = -4
-  } else if (k < 0) || (k > nq) {
+  } else if k < 0 || k > nq {
     info = -5
-  } else if lda < (i_max(1, nq)) {
+  } else if lda < i_max(1, nq) {
     info = -7
-  } else if ldc < (i_max(1, m)) {
+  } else if ldc < i_max(1, m) {
     info = -10
-  } else if (lwork < (i_max(1, nw))) && !lquery {
+  } else if lwork < i_max(1, nw) && !lquery {
     info = -12
   }
   if info == 0 {
-    nb = i_min(zunmqr_nbmax, ilaenv(1, "ZUNMQR", (side + trans), m, n, k, (-1)))
-    lwkopt = (i_max(1, nw)) * nb
+    nb = i_min(zunmqr_nbmax, ilaenv(1, "ZUNMQR", side + trans, m, n, k, -1))
+    lwkopt = i_max(1, nw) * nb
     work[work_off + (1 - 1)] = cplx(lwkopt.to_double(), 0.0)
   }
   if info != 0 {
@@ -73,23 +90,26 @@ pub fn zunmqr(side : String, trans : String, m : Int, n : Int, k : Int, a : Fixe
   } else if lquery {
     return info
   }
-  if (m == 0) || (n == 0) || (k == 0) {
+  if m == 0 || n == 0 || k == 0 {
     work[work_off + (1 - 1)] = cplx(1.0, 0.0)
     return info
   }
   nbmin = 2
   ldwork = nw
-  if (nb > 1) && (nb < k) {
+  if nb > 1 && nb < k {
     iws = nw * nb
     if lwork < iws {
       nb = lwork / ldwork
-      nbmin = i_max(2, ilaenv(2, "ZUNMQR", (side + trans), m, n, k, (-1)))
+      nbmin = i_max(2, ilaenv(2, "ZUNMQR", side + trans, m, n, k, -1))
     }
   } else {
     iws = nw
   }
-  if (nb < nbmin) || (nb >= k) {
-    let mv2 = zunm2r(side, trans, m, n, k, a, a_off, lda, tau, tau_off, c, c_off, ldc, work, work_off, iinfo)
+  if nb < nbmin || nb >= k {
+    let mv2 = zunm2r(
+      side, trans, m, n, k, a, a_off, lda, tau, tau_off, c, c_off, ldc, work, work_off,
+      iinfo,
+    )
     iinfo = mv2
   } else {
     if (left && !notran) || (!left && notran) {
@@ -97,7 +117,7 @@ pub fn zunmqr(side : String, trans : String, m : Int, n : Int, k : Int, a : Fixe
       i2 = k
       i3 = nb
     } else {
-      i1 = (((k - 1) / nb) * nb) + 1
+      i1 = (k - 1) / nb * nb + 1
       i2 = 1
       i3 = -nb
     }
@@ -112,16 +132,49 @@ pub fn zunmqr(side : String, trans : String, m : Int, n : Int, k : Int, a : Fixe
     let mut cnt3 = i_max(0, (i2 - i1 + step4) / step4)
     i = i1
     while cnt3 > 0 {
-      ib = i_min(nb, ((k - i) + 1))
-      zlarft("Forward", "Columnwise", ((nq - i) + 1), ib, a, a_off + ((i - 1) + lda * (i - 1)), lda, tau, tau_off + (i - 1), t_, 0, zunmqr_ldt)
+      ib = i_min(nb, k - i + 1)
+      zlarft(
+        "Forward",
+        "Columnwise",
+        nq - i + 1,
+        ib,
+        a,
+        a_off + (i - 1 + lda * (i - 1)),
+        lda,
+        tau,
+        tau_off + (i - 1),
+        t_,
+        0,
+        zunmqr_ldt,
+      )
       if left {
-        mi = (m - i) + 1
+        mi = m - i + 1
         ic = i
       } else {
-        ni = (n - i) + 1
+        ni = n - i + 1
         jc = i
       }
-      zlarfb(side, trans, "Forward", "Columnwise", mi, ni, ib, a, a_off + ((i - 1) + lda * (i - 1)), lda, t_, 0, zunmqr_ldt, c, c_off + ((ic - 1) + ldc * (jc - 1)), ldc, work, work_off, ldwork)
+      zlarfb(
+        side,
+        trans,
+        "Forward",
+        "Columnwise",
+        mi,
+        ni,
+        ib,
+        a,
+        a_off + (i - 1 + lda * (i - 1)),
+        lda,
+        t_,
+        0,
+        zunmqr_ldt,
+        c,
+        c_off + (ic - 1 + ldc * (jc - 1)),
+        ldc,
+        work,
+        work_off,
+        ldwork,
+      )
       i = i + i3
       cnt3 = cnt3 - 1
     }

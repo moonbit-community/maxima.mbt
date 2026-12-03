@@ -9,7 +9,10 @@ fn macdes__read_topic(st : Value) -> Value raise {
   // skip whitespace
   while true {
     match peek_char(stream=st, eof_value=Nil) {
-      Char(c) if c == ' ' || c == '\t' || c == '\n' || c == '\r' ||
+      Char(c) if c == ' ' ||
+        c == '\t' ||
+        c == '\n' ||
+        c == '\r' ||
         c == '\u{0C}' => read_char(stream=st) |> ignore
       _ => break
     }
@@ -17,17 +20,15 @@ fn macdes__read_topic(st : Value) -> Value raise {
   let tok = StringBuilder::new()
   while true {
     match peek_char(stream=st, eof_value=Nil) {
-      Char(c) if !(
-          c == ' ' ||
-          c == '\t' ||
-          c == '\n' ||
-          c == '\r' ||
-          c == '(' ||
-          c == ')' ||
-          c == ';' ||
-          c == '"' ||
-          c == '\''
-        ) => {
+      Char(c) if !(c == ' ' ||
+        c == '\t' ||
+        c == '\n' ||
+        c == '\r' ||
+        c == '(' ||
+        c == ')' ||
+        c == ';' ||
+        c == '"' ||
+        c == '\'') => {
         read_char(stream=st) |> ignore
         tok.write_char(c)
       }
@@ -51,9 +52,7 @@ fn d_example(l : Value) -> Value raise {
     example = Str(char_list_to_string(exploden(stripdollar(example))))
   }
   if !stringp(example) {
-    merr("example: argument must be a symbol or a string; found: ~M", [
-      example,
-    ])
+    merr("example: argument must be a symbol or a string; found: ~M", [example])
     |> ignore
   }
   // Downcase the string. $example is not case sensitive.
@@ -131,9 +130,9 @@ fn d_example(l : Value) -> Value raise {
     if !symval(q_d_nolabels).truthy() {
       set(c_tag, nth(2, tem)) |> ignore
     }
-    with_special(q_d_display2d, Nil, () => displa(
-      list([list1(q_mlabel), c_tag, nth(2, tem)]),
-    ))
+    with_special(q_d_display2d, Nil, () => {
+      displa(list([list1(q_mlabel), c_tag, nth(2, tem)]))
+    })
     |> ignore
     set(q_d_op_pct, meval_star(nth(2, tem))) |> ignore
     let d_tag = makelabel(symval(q_d_outchar))
@@ -439,9 +438,10 @@ fn set_output_format_for_help(assign_var : Value, val : Value) -> Value raise {
       )
     }
   } else {
-    merr("output_format_for_help should be one of text, html, or frontend: ~M", [
-      val,
-    ])
+    merr(
+      "output_format_for_help should be one of text, html, or frontend: ~M",
+      [val],
+    )
   }
 }
 

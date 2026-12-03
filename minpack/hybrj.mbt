@@ -2,7 +2,6 @@
 // share/minpack/lisp/hybrj.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let hybrj_one : Double = 1.0
 
@@ -23,7 +22,47 @@ let hybrj_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine HYBRJ (share/minpack/lisp/hybrj.lisp).
-pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int, Int) -> (Int, Int, Int) raise, n : Int, x : FixedArray[Double], fvec : FixedArray[Double], fjac : FixedArray[Double], ldfjac : Int, xtol : Double, maxfev : Int, diag : FixedArray[Double], diag_off : Int, mode : Int, factor : Double, nprint : Int, info : Int, nfev : Int, njev : Int, r : FixedArray[Double], r_off : Int, lr : Int, qtf : FixedArray[Double], qtf_off : Int, wa1 : FixedArray[Double], wa1_off : Int, wa2 : FixedArray[Double], wa2_off : Int, wa3 : FixedArray[Double], wa3_off : Int, wa4 : FixedArray[Double], wa4_off : Int) -> (Int, Int, Int, Int, Int) raise {
+pub fn hybrj(
+  fcn : (
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+  ) -> (Int32, Int32, Int32) raise,
+  n : Int32,
+  x : FixedArray[Double],
+  fvec : FixedArray[Double],
+  fjac : FixedArray[Double],
+  ldfjac : Int32,
+  xtol : Double,
+  maxfev : Int32,
+  diag : FixedArray[Double],
+  diag_off : Int32,
+  mode : Int32,
+  factor : Double,
+  nprint : Int32,
+  info : Int32,
+  nfev : Int32,
+  njev : Int32,
+  r : FixedArray[Double],
+  r_off : Int32,
+  lr : Int32,
+  qtf : FixedArray[Double],
+  qtf_off : Int32,
+  wa1 : FixedArray[Double],
+  wa1_off : Int32,
+  wa2 : FixedArray[Double],
+  wa2_off : Int32,
+  wa3 : FixedArray[Double],
+  wa3_off : Int32,
+  wa4 : FixedArray[Double],
+  wa4_off : Int32,
+) -> (Int32, Int32, Int32, Int32, Int32) raise {
   let mut n = n
   let mut ldfjac = ldfjac
   let mut info = info
@@ -42,17 +81,17 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
   let mut xnorm : Double = 0.0
   let mut jeval : Bool = false
   let mut sing : Bool = false
-  let iwa : FixedArray[Int] = FixedArray::make(1, 0)
-  let mut i : Int = 0
-  let mut iflag : Int = 0
-  let mut iter : Int = 0
-  let mut j : Int = 0
-  let mut jm1 : Int = 0
-  let mut l : Int = 0
-  let mut ncfail : Int = 0
-  let mut ncsuc : Int = 0
-  let mut nslow1 : Int = 0
-  let mut nslow2 : Int = 0
+  let iwa : FixedArray[Int32] = FixedArray::make(1, 0)
+  let mut i : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut iter : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jm1 : Int32 = 0
+  let mut l : Int32 = 0
+  let mut ncfail : Int32 = 0
+  let mut ncsuc : Int32 = 0
+  let mut nslow1 : Int32 = 0
+  let mut nslow2 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -62,7 +101,12 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
         iflag = 0
         nfev = 0
         njev = 0
-        if (n <= 0) || (ldfjac < n) || (xtol < hybrj_zero) || (maxfev <= 0) || (factor <= hybrj_zero) || (lr < ((n * (n + 1)) / 2)) {
+        if n <= 0 ||
+          ldfjac < n ||
+          xtol < hybrj_zero ||
+          maxfev <= 0 ||
+          factor <= hybrj_zero ||
+          lr < n * (n + 1) / 2 {
           pc2 = 12
           continue tb1~
         }
@@ -115,7 +159,10 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
           pc2 = 12
           continue tb1~
         }
-        qrfac(n, n, fjac, 0, ldfjac, false, iwa, 1, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off)
+        qrfac(
+          n, n, fjac, 0, ldfjac, false, iwa, 1, wa1, wa1_off, wa2, wa2_off, wa3,
+          wa3_off,
+        )
         if iter != 1 {
           pc2 = 4
           continue tb1~
@@ -165,22 +212,24 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
         j = 1
         while cnt13 > 0 {
           tb14~: while true {
-            if fjac[(j - 1) + ldfjac * (j - 1)] == hybrj_zero {
+            if fjac[j - 1 + ldfjac * (j - 1)] == hybrj_zero {
               break tb14~
             }
             sum = hybrj_zero
             let mut cnt15 = i_max(0, (n - j + 1) / 1)
             i = j
             while cnt15 > 0 {
-              sum = sum + (fjac[(i - 1) + ldfjac * (j - 1)] * qtf[qtf_off + (i - 1)])
+              sum = sum +
+                fjac[i - 1 + ldfjac * (j - 1)] * qtf[qtf_off + (i - 1)]
               i = i + 1
               cnt15 = cnt15 - 1
             }
-            temp = (-sum) / fjac[(j - 1) + ldfjac * (j - 1)]
+            temp = -sum / fjac[j - 1 + ldfjac * (j - 1)]
             let mut cnt16 = i_max(0, (n - j + 1) / 1)
             i = j
             while cnt16 > 0 {
-              qtf[qtf_off + (i - 1)] = qtf[qtf_off + (i - 1)] + (fjac[(i - 1) + ldfjac * (j - 1)] * temp)
+              qtf[qtf_off + (i - 1)] = qtf[qtf_off + (i - 1)] +
+                fjac[i - 1 + ldfjac * (j - 1)] * temp
               i = i + 1
               cnt16 = cnt16 - 1
             }
@@ -206,8 +255,8 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
                 let mut cnt20 = i_max(0, (jm1 - 1 + 1) / 1)
                 i = 1
                 while cnt20 > 0 {
-                  r[r_off + (l - 1)] = fjac[(i - 1) + ldfjac * (j - 1)]
-                  l = (l + n) - i
+                  r[r_off + (l - 1)] = fjac[i - 1 + ldfjac * (j - 1)]
+                  l = l + n - i
                   i = i + 1
                   cnt20 = cnt20 - 1
                 }
@@ -235,7 +284,10 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
         let mut cnt21 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt21 > 0 {
-          diag[diag_off + (j - 1)] = d_max(diag[diag_off + (j - 1)], wa2[wa2_off + (j - 1)])
+          diag[diag_off + (j - 1)] = d_max(
+            diag[diag_off + (j - 1)],
+            wa2[wa2_off + (j - 1)],
+          )
           j = j + 1
           cnt21 = cnt21 - 1
         }
@@ -252,7 +304,7 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
           continue tb1~
         }
         iflag = 0
-        if (i_mod((iter - 1), nprint)) == 0 {
+        if i_mod(iter - 1, nprint) == 0 {
           let (mv22, mv23, mv24) = fcn(n, x, 0, fvec, 0, fjac, 0, ldfjac, iflag)
           n = mv22
           ldfjac = mv23
@@ -266,13 +318,17 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
         continue tb1~
       }
       7 => {
-        dogleg(n, r, r_off, lr, diag, diag_off, qtf, qtf_off, delta, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off)
+        dogleg(
+          n, r, r_off, lr, diag, diag_off, qtf, qtf_off, delta, wa1, wa1_off, wa2,
+          wa2_off, wa3, wa3_off,
+        )
         let mut cnt25 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt25 > 0 {
           wa1[wa1_off + (j - 1)] = -wa1[wa1_off + (j - 1)]
           wa2[wa2_off + (j - 1)] = x[j - 1] + wa1[wa1_off + (j - 1)]
-          wa3[wa3_off + (j - 1)] = diag[diag_off + (j - 1)] * wa1[wa1_off + (j - 1)]
+          wa3[wa3_off + (j - 1)] = diag[diag_off + (j - 1)] *
+            wa1[wa1_off + (j - 1)]
           j = j + 1
           cnt25 = cnt25 - 1
         }
@@ -281,7 +337,9 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
           delta = d_min(delta, pnorm)
         }
         iflag = 1
-        let (mv26, mv27, mv28) = fcn(n, wa2, wa2_off, wa4, wa4_off, fjac, 0, ldfjac, iflag)
+        let (mv26, mv27, mv28) = fcn(
+          n, wa2, wa2_off, wa4, wa4_off, fjac, 0, ldfjac, iflag,
+        )
         n = mv26
         ldfjac = mv27
         iflag = mv28
@@ -293,7 +351,7 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
         fnorm1 = enorm(n, wa4, wa4_off)
         actred = -hybrj_one
         if fnorm1 < fnorm {
-          actred = hybrj_one - (d_sq(fnorm1 / fnorm))
+          actred = hybrj_one - d_sq(fnorm1 / fnorm)
         }
         l = 1
         let mut cnt29 = i_max(0, (n - 1 + 1) / 1)
@@ -303,7 +361,7 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
           let mut cnt30 = i_max(0, (n - i + 1) / 1)
           j = i
           while cnt30 > 0 {
-            sum = sum + (r[r_off + (l - 1)] * wa1[wa1_off + (j - 1)])
+            sum = sum + r[r_off + (l - 1)] * wa1[wa1_off + (j - 1)]
             l = l + 1
             j = j + 1
             cnt30 = cnt30 - 1
@@ -315,7 +373,7 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
         temp = enorm(n, wa3, wa3_off)
         prered = hybrj_zero
         if temp < fnorm {
-          prered = hybrj_one - (d_sq(temp / fnorm))
+          prered = hybrj_one - d_sq(temp / fnorm)
         }
         ratio = hybrj_zero
         if prered > hybrj_zero {
@@ -334,10 +392,10 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
       8 => {
         ncfail = 0
         ncsuc = ncsuc + 1
-        if (ratio >= hybrj_p5) || (ncsuc > 1) {
-          delta = d_max(delta, (pnorm / hybrj_p5))
+        if ratio >= hybrj_p5 || ncsuc > 1 {
+          delta = d_max(delta, pnorm / hybrj_p5)
         }
-        if (d_abs((ratio - hybrj_one))) <= hybrj_p1 {
+        if d_abs(ratio - hybrj_one) <= hybrj_p1 {
           delta = pnorm / hybrj_p5
         }
         pc2 = 9
@@ -374,7 +432,7 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
         if actred >= hybrj_p1 {
           nslow2 = 0
         }
-        if (delta <= (xtol * xnorm)) || (fnorm == hybrj_zero) {
+        if delta <= xtol * xnorm || fnorm == hybrj_zero {
           info = 1
         }
         if info != 0 {
@@ -384,7 +442,7 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
         if nfev >= maxfev {
           info = 2
         }
-        if (hybrj_p1 * (d_max((hybrj_p1 * delta), pnorm))) <= (epsmch * xnorm) {
+        if hybrj_p1 * d_max(hybrj_p1 * delta, pnorm) <= epsmch * xnorm {
           info = 3
         }
         if nslow2 == 5 {
@@ -408,19 +466,22 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
           let mut cnt33 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt33 > 0 {
-            sum = sum + (fjac[(i - 1) + ldfjac * (j - 1)] * wa4[wa4_off + (i - 1)])
+            sum = sum + fjac[i - 1 + ldfjac * (j - 1)] * wa4[wa4_off + (i - 1)]
             i = i + 1
             cnt33 = cnt33 - 1
           }
           wa2[wa2_off + (j - 1)] = (sum - wa3[wa3_off + (j - 1)]) / pnorm
-          wa1[wa1_off + (j - 1)] = diag[diag_off + (j - 1)] * ((diag[diag_off + (j - 1)] * wa1[wa1_off + (j - 1)]) / pnorm)
+          wa1[wa1_off + (j - 1)] = diag[diag_off + (j - 1)] *
+            (diag[diag_off + (j - 1)] * wa1[wa1_off + (j - 1)] / pnorm)
           if ratio >= hybrj_p0001 {
             qtf[qtf_off + (j - 1)] = sum
           }
           j = j + 1
           cnt32 = cnt32 - 1
         }
-        let mv34 = r1updt(n, n, r, r_off, lr, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off, sing)
+        let mv34 = r1updt(
+          n, n, r, r_off, lr, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off, sing,
+        )
         sing = mv34
         r1mpyq(n, n, fjac, 0, ldfjac, wa2, wa2_off, wa3, wa3_off)
         r1mpyq(1, n, qtf, qtf_off, 1, wa2, wa2_off, wa3, wa3_off)
@@ -447,9 +508,7 @@ pub fn hybrj(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Fixed
         pc2 = 13
         continue tb1~
       }
-      13 => {
-        return (n, ldfjac, info, nfev, njev)
-      }
+      13 => return (n, ldfjac, info, nfev, njev)
       _ => panic()
     }
   }

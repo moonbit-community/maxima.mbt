@@ -2,29 +2,66 @@
 // src/numerical/slatec/dqag.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAG (numerical/slatec/dqag.lisp).
-pub fn dqag(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Double, epsrel : Double, key : Int, result : Double, abserr : Double, neval : Int, ier : Int, limit : Int, lenw : Int, last_ : Int, iwork : FixedArray[Int], work : FixedArray[Double]) -> (Double, Double, Int, Int, Int) raise {
+pub fn dqag(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  epsabs : Double,
+  epsrel : Double,
+  key : Int32,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  limit : Int32,
+  lenw : Int32,
+  last_ : Int32,
+  iwork : FixedArray[Int32],
+  work : FixedArray[Double],
+) -> (Double, Double, Int32, Int32, Int32) raise {
   let mut result = result
   let mut abserr = abserr
   let mut neval = neval
   let mut ier = ier
   let mut last_ = last_
-  let mut lvl : Int = 0
-  let mut l1 : Int = 0
-  let mut l2 : Int = 0
-  let mut l3 : Int = 0
+  let mut lvl : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut l3 : Int32 = 0
   ier = 6
   neval = 0
   last_ = 0
   result = 0.0
   abserr = 0.0
-  if (limit >= 1) && (lenw >= (limit * 4)) {
+  if limit >= 1 && lenw >= limit * 4 {
     l1 = limit + 1
     l2 = limit + l1
     l3 = limit + l2
-    let (mv2, mv3, mv4, mv5, mv6) = dqage(f, a, b, epsabs, epsrel, key, limit, result, abserr, neval, ier, work, 1 - 1, work, l1 - 1, work, l2 - 1, work, l3 - 1, iwork, last_)
+    let (mv2, mv3, mv4, mv5, mv6) = dqage(
+      f,
+      a,
+      b,
+      epsabs,
+      epsrel,
+      key,
+      limit,
+      result,
+      abserr,
+      neval,
+      ier,
+      work,
+      1 - 1,
+      work,
+      l1 - 1,
+      work,
+      l2 - 1,
+      work,
+      l3 - 1,
+      iwork,
+      last_,
+    )
     result = mv2
     abserr = mv3
     neval = mv4

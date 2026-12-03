@@ -2,20 +2,29 @@
 // share/minpack/lisp/r1mpyq.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let r1mpyq_one : Double = 1.0
 
 ///|
 /// Translated from MINPACK routine R1MPYQ (share/minpack/lisp/r1mpyq.lisp).
-pub fn r1mpyq(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, v : FixedArray[Double], v_off : Int, w : FixedArray[Double], w_off : Int) -> Unit {
+pub fn r1mpyq(
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  w : FixedArray[Double],
+  w_off : Int32,
+) -> Unit {
   let mut cos : Double = 0.0
   let mut sin : Double = 0.0
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut nmj : Int = 0
-  let mut nm1 : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut nmj : Int32 = 0
+  let mut nm1 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -29,24 +38,27 @@ pub fn r1mpyq(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, 
         nmj = 1
         while cnt3 > 0 {
           j = n - nmj
-          if (d_abs(v[v_off + (j - 1)])) > r1mpyq_one {
+          if d_abs(v[v_off + (j - 1)]) > r1mpyq_one {
             cos = r1mpyq_one / v[v_off + (j - 1)]
           }
-          if (d_abs(v[v_off + (j - 1)])) > r1mpyq_one {
-            sin = f_sqrt((r1mpyq_one - (cos * cos)))
+          if d_abs(v[v_off + (j - 1)]) > r1mpyq_one {
+            sin = f_sqrt(r1mpyq_one - cos * cos)
           }
-          if (d_abs(v[v_off + (j - 1)])) <= r1mpyq_one {
+          if d_abs(v[v_off + (j - 1)]) <= r1mpyq_one {
             sin = v[v_off + (j - 1)]
           }
-          if (d_abs(v[v_off + (j - 1)])) <= r1mpyq_one {
-            cos = f_sqrt((r1mpyq_one - (sin * sin)))
+          if d_abs(v[v_off + (j - 1)]) <= r1mpyq_one {
+            cos = f_sqrt(r1mpyq_one - sin * sin)
           }
           let mut cnt4 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt4 > 0 {
-            temp = (cos * a[a_off + ((i - 1) + lda * (j - 1))]) - (sin * a[a_off + ((i - 1) + lda * (n - 1))])
-            a[a_off + ((i - 1) + lda * (n - 1))] = (sin * a[a_off + ((i - 1) + lda * (j - 1))]) + (cos * a[a_off + ((i - 1) + lda * (n - 1))])
-            a[a_off + ((i - 1) + lda * (j - 1))] = temp
+            temp = cos * a[a_off + (i - 1 + lda * (j - 1))] -
+              sin * a[a_off + (i - 1 + lda * (n - 1))]
+            a[a_off + (i - 1 + lda * (n - 1))] = sin *
+              a[a_off + (i - 1 + lda * (j - 1))] +
+              cos * a[a_off + (i - 1 + lda * (n - 1))]
+            a[a_off + (i - 1 + lda * (j - 1))] = temp
             i = i + 1
             cnt4 = cnt4 - 1
           }
@@ -56,24 +68,27 @@ pub fn r1mpyq(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, 
         let mut cnt5 = i_max(0, (nm1 - 1 + 1) / 1)
         j = 1
         while cnt5 > 0 {
-          if (d_abs(w[w_off + (j - 1)])) > r1mpyq_one {
+          if d_abs(w[w_off + (j - 1)]) > r1mpyq_one {
             cos = r1mpyq_one / w[w_off + (j - 1)]
           }
-          if (d_abs(w[w_off + (j - 1)])) > r1mpyq_one {
-            sin = f_sqrt((r1mpyq_one - (cos * cos)))
+          if d_abs(w[w_off + (j - 1)]) > r1mpyq_one {
+            sin = f_sqrt(r1mpyq_one - cos * cos)
           }
-          if (d_abs(w[w_off + (j - 1)])) <= r1mpyq_one {
+          if d_abs(w[w_off + (j - 1)]) <= r1mpyq_one {
             sin = w[w_off + (j - 1)]
           }
-          if (d_abs(w[w_off + (j - 1)])) <= r1mpyq_one {
-            cos = f_sqrt((r1mpyq_one - (sin * sin)))
+          if d_abs(w[w_off + (j - 1)]) <= r1mpyq_one {
+            cos = f_sqrt(r1mpyq_one - sin * sin)
           }
           let mut cnt6 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt6 > 0 {
-            temp = (cos * a[a_off + ((i - 1) + lda * (j - 1))]) + (sin * a[a_off + ((i - 1) + lda * (n - 1))])
-            a[a_off + ((i - 1) + lda * (n - 1))] = ((-sin) * a[a_off + ((i - 1) + lda * (j - 1))]) + (cos * a[a_off + ((i - 1) + lda * (n - 1))])
-            a[a_off + ((i - 1) + lda * (j - 1))] = temp
+            temp = cos * a[a_off + (i - 1 + lda * (j - 1))] +
+              sin * a[a_off + (i - 1 + lda * (n - 1))]
+            a[a_off + (i - 1 + lda * (n - 1))] = -sin *
+              a[a_off + (i - 1 + lda * (j - 1))] +
+              cos * a[a_off + (i - 1 + lda * (n - 1))]
+            a[a_off + (i - 1 + lda * (j - 1))] = temp
             i = i + 1
             cnt6 = cnt6 - 1
           }
@@ -88,9 +103,7 @@ pub fn r1mpyq(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, 
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

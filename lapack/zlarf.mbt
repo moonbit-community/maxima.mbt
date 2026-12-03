@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zlarf.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zlarf_one : Complex = cplx(1.0, 0.0)
 
@@ -11,13 +10,26 @@ let zlarf_zero : Complex = cplx(0.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZLARF (share/lapack/{blas,lapack}/zlarf.lisp).
-pub fn zlarf(side : String, m : Int, n : Int, v : FixedArray[Complex], v_off : Int, incv : Int, tau : Complex, c : FixedArray[Complex], c_off : Int, ldc : Int, work : FixedArray[Complex], work_off : Int) -> (Int, Int, Int) {
+pub fn zlarf(
+  side : String,
+  m : Int32,
+  n : Int32,
+  v : FixedArray[Complex],
+  v_off : Int32,
+  incv : Int32,
+  tau : Complex,
+  c : FixedArray[Complex],
+  c_off : Int32,
+  ldc : Int32,
+  work : FixedArray[Complex],
+  work_off : Int32,
+) -> (Int32, Int32, Int32) {
   let mut m = m
   let mut n = n
   let mut ldc = ldc
-  let mut i : Int = 0
-  let mut lastv : Int = 0
-  let mut lastc : Int = 0
+  let mut i : Int32 = 0
+  let mut lastv : Int32 = 0
+  let mut lastc : Int32 = 0
   let mut applyleft : Bool = false
   applyleft = lsame(side, "L")
   lastv = 0
@@ -33,7 +45,7 @@ pub fn zlarf(side : String, m : Int, n : Int, v : FixedArray[Complex], v_off : I
             lastv = n
           }
           if incv > 0 {
-            i = 1 + ((lastv - 1) * incv)
+            i = 1 + (lastv - 1) * incv
           } else {
             i = 1
           }
@@ -41,7 +53,7 @@ pub fn zlarf(side : String, m : Int, n : Int, v : FixedArray[Complex], v_off : I
           continue tb2~
         }
         1 => {
-          if !((lastv > 0) && (c_eq(v[v_off + (i - 1)], zlarf_zero))) {
+          if !(lastv > 0 && c_eq(v[v_off + (i - 1)], zlarf_zero)) {
             pc3 = 2
             continue tb2~
           }
@@ -64,14 +76,44 @@ pub fn zlarf(side : String, m : Int, n : Int, v : FixedArray[Complex], v_off : I
   }
   if applyleft {
     if lastv > 0 {
-      zgemv("Conjugate transpose", lastv, lastc, zlarf_one, c, c_off, ldc, v, v_off, incv, zlarf_zero, work, work_off, 1)
-      zgerc(lastv, lastc, c_neg(tau), v, v_off, incv, work, work_off, 1, c, c_off, ldc)
+      zgemv(
+        "Conjugate transpose", lastv, lastc, zlarf_one, c, c_off, ldc, v, v_off,
+        incv, zlarf_zero, work, work_off, 1,
+      )
+      zgerc(
+        lastv,
+        lastc,
+        c_neg(tau),
+        v,
+        v_off,
+        incv,
+        work,
+        work_off,
+        1,
+        c,
+        c_off,
+        ldc,
+      )
     }
-  } else {
-    if lastv > 0 {
-      zgemv("No transpose", lastc, lastv, zlarf_one, c, c_off, ldc, v, v_off, incv, zlarf_zero, work, work_off, 1)
-      zgerc(lastc, lastv, c_neg(tau), work, work_off, 1, v, v_off, incv, c, c_off, ldc)
-    }
+  } else if lastv > 0 {
+    zgemv(
+      "No transpose", lastc, lastv, zlarf_one, c, c_off, ldc, v, v_off, incv, zlarf_zero,
+      work, work_off, 1,
+    )
+    zgerc(
+      lastc,
+      lastv,
+      c_neg(tau),
+      work,
+      work_off,
+      1,
+      v,
+      v_off,
+      incv,
+      c,
+      c_off,
+      ldc,
+    )
   }
   (m, n, ldc)
 }

@@ -36,7 +36,7 @@ fn reconstitute_tilde_m(param : Value) -> Value raise {
 ///|
 fn generate_tilde_m_placeholder() -> Value raise {
   let sb = StringBuilder::new()
-  for _ in 1..=6 {
+  for _ in 1..<=6 {
     let code = if eq(d_random(int(2)), int(0)) {
       num_add(d_random(int(92 - 33)), int(33))
     } else {
@@ -78,7 +78,11 @@ fn d_printf(stream : Value, ctrls : Value, args : Value) -> Value raise {
         let mut ps = symval(q_ear_tilde_m_params)
         let mut hs = symval(q_ear_tilde_m_placeholders)
         while consp(ps) && consp(hs) {
-          third_pass = ssubst(reconstitute_tilde_m(car(ps)), car(hs), third_pass)
+          third_pass = ssubst(
+            reconstitute_tilde_m(car(ps)),
+            car(hs),
+            third_pass,
+          )
           ps = cdr(ps)
           hs = cdr(hs)
         }
@@ -94,17 +98,21 @@ fn d_printf(stream : Value, ctrls : Value, args : Value) -> Value raise {
 // -- string helpers on code points ----------------------------------------
 
 ///|
-fn share_printf__len(s : Value) -> Int {
+fn share_printf__len(s : Value) -> Int32 {
   string_length(lstring(s))
 }
 
 ///|
 /// (subseq s a b)
-fn share_printf__sub(s : Value, a : Int, b? : Int) -> Value raise {
-  share_stringproc__subseq(s, int(a), match b {
-    Some(b) => int(b)
-    None => Nil
-  })
+fn share_printf__sub(s : Value, a : Int32, b? : Int32) -> Value raise {
+  share_stringproc__subseq(
+    s,
+    int(a),
+    match b {
+      Some(b) => int(b)
+      None => Nil
+    },
+  )
 }
 
 ///|
@@ -112,9 +120,9 @@ fn share_printf__sub(s : Value, a : Int, b? : Int) -> Value raise {
 fn share_printf__search(
   needle : Value,
   hay : Value,
-  start? : Int = 0,
-  ci? : Bool = false,
-) -> Int? raise {
+  start~ : Int32 = 0,
+  ci~ : Bool = false,
+) -> Int32? raise {
   let r = share_stringproc__search(
     share_stringproc__chars(needle),
     share_stringproc__chars(hay),
@@ -133,7 +141,11 @@ fn share_printf__search(
 }
 
 ///|
-fn share_printf__in(spec : Value, set_ : String, ci? : Bool = false) -> Bool raise {
+fn share_printf__in(
+  spec : Value,
+  set_ : String,
+  ci~ : Bool = false,
+) -> Bool raise {
   share_printf__search(spec, Str(set_), ci~) is Some(_)
 }
 
@@ -153,10 +165,7 @@ fn share_printf__parse_integer(s : Value) -> Value raise {
   let str = string_trim(" \t\n", lstring(s))
   match parse_integer(str) {
     Some(v) => v
-    None =>
-      raise LispError::SimpleError(
-        "junk in string " + prin1_to_string(s),
-      )
+    None => raise LispError::SimpleError("junk in string " + prin1_to_string(s))
   }
 }
 
@@ -170,13 +179,13 @@ fn prepare_args(
   ctrls : Value,
   todo_ : Value,
   done : Value,
-  loop_? : Value = Nil,
+  loop_~ : Value = Nil,
 ) -> Value raise {
   let mut ctrls = ctrls
   let mut todo = todo_
   let mut done = done
   let mut start = 0
-  let mut pos1 : Int? = None
+  let mut pos1 : Int32? = None
   let mut pos2 = 0
   let mut pos1a = 0
   let mut params : Value = Str("")
@@ -328,9 +337,13 @@ fn prepare_args(
               start = pos2
               lbl = 1
               continue
-            } else if ps == "v" || string_chars(ps).iter().all(c => c >= '0' && c <= '9') {
+            } else if ps == "v" ||
+              string_chars(ps).iter().all(c => c >= '0' && c <= '9') {
               // 0- vs. 1-based indexing
-              gf_merror(Str("`printf': not supported directive ~~~m["), list([params]))
+              gf_merror(
+                Str("`printf': not supported directive ~~~m["),
+                list([params]),
+              )
               |> ignore
             }
           } else if lstring(spec) == "?" {
@@ -342,7 +355,10 @@ fn prepare_args(
               done = cons(arg, done)
               todo = cdr(todo)
               arg = car(todo)
-              done = cons(prepare_args(ind_ctrls, share_printf__cdr(arg), Nil, loop_=Nil), done)
+              done = cons(
+                prepare_args(ind_ctrls, share_printf__cdr(arg), Nil, loop_=Nil),
+                done,
+              )
               index += 1
               lbl = 2
               continue
@@ -356,13 +372,19 @@ fn prepare_args(
               lbl = 3
               continue
             } else {
-              gf_merror(Str("`printf': illegal directive ~~~m?"), list([params]))
+              gf_merror(
+                Str("`printf': illegal directive ~~~m?"),
+                list([params]),
+              )
               |> ignore
             }
           } else if lstring(spec) == "^" {
             // ~^
             if share_printf__search(Str("@"), params) is Some(_) {
-              gf_merror(Str("`printf': illegal directive ~~~m^"), list([params]))
+              gf_merror(
+                Str("`printf': illegal directive ~~~m^"),
+                list([params]),
+              )
               |> ignore
             }
             skip = to_int(count_v(params))
@@ -439,12 +461,20 @@ fn prepare_args(
               pos2 = to_int(cadr(iter_positions(ctrls, int(p1))))
               subctrls = share_printf__sub(ctrls, pos1a, b=pos2 - 2)
               loops = Nil
-              done = cons(prepare_args(subctrls, share_printf__cdr(arg), Nil, loop_=t), done)
+              done = cons(
+                prepare_args(subctrls, share_printf__cdr(arg), Nil, loop_=t),
+                done,
+              )
             } else if ps == ":" {
               pos2 = to_int(cadr(iter_positions(ctrls, int(p1))))
-              subctrls = Str("~{" + lstring(share_printf__sub(ctrls, pos1a, b=pos2)))
+              subctrls = Str(
+                "~{" + lstring(share_printf__sub(ctrls, pos1a, b=pos2)),
+              )
               loops = Nil
-              done = cons(prepare_args(subctrls, share_printf__cdr(arg), Nil, loop_=t), done)
+              done = cons(
+                prepare_args(subctrls, share_printf__cdr(arg), Nil, loop_=t),
+                done,
+              )
             } else if ps == "@" || ps == ":@" {
               pos2 = to_int(cadr(iter_positions(ctrls, int(p1))))
               subctrls = if ps == "@" {
@@ -467,10 +497,19 @@ fn prepare_args(
                 todo
               }
               let prepared = car(
-                prepare_args(subctrls, list1(cons(list1(q_mlist), items)), Nil, loop_=Nil),
+                prepare_args(
+                  subctrls,
+                  list1(cons(list1(q_mlist), items)),
+                  Nil,
+                  loop_=Nil,
+                ),
               )
               done = append(reverse(prepared), done)
-              todo = if loops.truthy() { nthcdr(to_int(loops), todo) } else { Nil }
+              todo = if loops.truthy() {
+                nthcdr(to_int(loops), todo)
+              } else {
+                Nil
+              }
               arg = car(todo)
               start = pos2
               if loops.truthy() {
@@ -688,7 +727,7 @@ fn prepare_arg(params : Value, spec : Value, arg : Value) -> Value raise {
       } else if d_constantp(arg).truthy() &&
         !(eq(arg, t) || arg is Nil) &&
         !d_listp(arg).truthy() &&
-        {
+        ({
           let would_be_arg = d_float(arg)
           if d_numberp(would_be_arg).truthy() {
             arg = would_be_arg
@@ -696,7 +735,7 @@ fn prepare_arg(params : Value, spec : Value, arg : Value) -> Value raise {
           } else {
             false
           }
-        } {
+        }) {
         ()
       } else {
         gf_merror(
@@ -792,7 +831,7 @@ fn bprintf(
   pc : Value,
   at : Value,
 ) -> Value raise {
-  let ms = fn(len : Int, c : Char) { c.to_string().repeat(len.max(0)) }
+  let ms = fn(len : Int32, c : Char) { c.to_string().repeat(len.max(0)) }
   let mut bf = bf
   let mut xp = xp
   // keep old fpprec in case it differs to current fpprec
@@ -893,7 +932,10 @@ fn bprintf(
     s = s + "b" + (if minusp(xp) { "-" } else { "+" }) + xps
   }
   let len = string_length(s)
-  if wd.truthy() && ov.truthy() && share_printf__len(ov) == 1 && len > to_int(wd) {
+  if wd.truthy() &&
+    ov.truthy() &&
+    share_printf__len(ov) == 1 &&
+    len > to_int(wd) {
     s = ms(to_int(wd), share_stringproc__chars(ov)[0])
   }
   if wd.truthy() && to_int(wd) > len {
@@ -917,7 +959,7 @@ priv suberror SharePrintfEscape {
 ///|
 priv enum SharePrintfRaw {
   RNone
-  RInt(Int)
+  RInt(Int32)
   RChar(Char)
   RArg
   RRemaining
@@ -925,7 +967,7 @@ priv enum SharePrintfRaw {
 
 ///|
 priv struct SharePrintfDir {
-  next : Int
+  next : Int32
   params : Array[SharePrintfRaw]
   colon : Bool
   at : Bool
@@ -937,7 +979,7 @@ priv struct SharePrintfDir {
 /// Output with column tracking (SBCL charpos).
 priv struct SharePrintfOut {
   sb : StringBuilder
-  mut col : Int
+  mut col : Int32
 }
 
 ///|
@@ -963,7 +1005,7 @@ fn SharePrintfOut::putc(self : SharePrintfOut, c : Char) -> Unit {
 }
 
 ///|
-fn SharePrintfOut::putn(self : SharePrintfOut, n : Int, c : Char) -> Unit {
+fn SharePrintfOut::putn(self : SharePrintfOut, n : Int32, c : Char) -> Unit {
   for _ in 0..<n {
     self.putc(c)
   }
@@ -973,7 +1015,7 @@ fn SharePrintfOut::putn(self : SharePrintfOut, n : Int, c : Char) -> Unit {
 /// The state of one argument list.
 priv struct SharePrintfArgs {
   all : Array[Value]
-  mut i : Int
+  mut i : Int32
   /// inside ~:{ : are the outside args (remaining sublists) empty?
   outside_empty : Bool?
 }
@@ -989,7 +1031,7 @@ fn SharePrintfArgs::next(self : SharePrintfArgs) -> Value raise {
 }
 
 ///|
-fn SharePrintfArgs::remaining(self : SharePrintfArgs) -> Int {
+fn SharePrintfArgs::remaining(self : SharePrintfArgs) -> Int32 {
   self.all.length() - self.i
 }
 
@@ -1000,7 +1042,10 @@ fn share_printf__error(msg : String) -> LispError {
 
 ///|
 /// Parse the directive starting at the ~ at index i.
-fn share_printf__parse_dir(ctl : Array[Char], i : Int) -> SharePrintfDir raise {
+fn share_printf__parse_dir(
+  ctl : Array[Char],
+  i : Int32,
+) -> SharePrintfDir raise {
   let n = ctl.length()
   let mut j = i + 1
   let params : Array[SharePrintfRaw] = []
@@ -1011,7 +1056,12 @@ fn share_printf__parse_dir(ctl : Array[Char], i : Int) -> SharePrintfDir raise {
     let c = ctl[j]
     let mut p : SharePrintfRaw? = None
     if (c >= '0' && c <= '9') ||
-      ((c == '+' || c == '-') && j + 1 < n && ctl[j + 1] >= '0' && ctl[j + 1] <= '9') {
+      (
+        (c == '+' || c == '-') &&
+        j + 1 < n &&
+        ctl[j + 1] >= '0' &&
+        ctl[j + 1] <= '9'
+      ) {
       let sb = StringBuilder::new()
       sb.write_char(c)
       j += 1
@@ -1020,7 +1070,13 @@ fn share_printf__parse_dir(ctl : Array[Char], i : Int) -> SharePrintfDir raise {
         j += 1
       }
       let s = sb.to_string()
-      let v = parse_integer(if s.has_prefix("+") { s.substring(start=1) } else { s })
+      let v = parse_integer(
+        if s.has_prefix("+") {
+          s.substring(start=1)
+        } else {
+          s
+        },
+      )
       p = Some(
         match v {
           Some(Fix(k)) => RInt(k.to_int())
@@ -1066,7 +1122,7 @@ fn share_printf__parse_dir(ctl : Array[Char], i : Int) -> SharePrintfDir raise {
   }
   let ch = ctl[j]
   let ch = if ch.to_int() < 128 { char_downcase(ch) } else { ch }
-  { next: j + 1, params, colon, at, ch }
+  { next: j + 1, params, colon, at, ch, }
 }
 
 ///|
@@ -1075,10 +1131,10 @@ fn share_printf__parse_dir(ctl : Array[Char], i : Int) -> SharePrintfDir raise {
 /// directive with its start index.
 fn share_printf__find_close(
   ctl : Array[Char],
-  from : Int,
+  from : Int32,
   close : Char,
-) -> (Array[(Int, SharePrintfDir)], Int, SharePrintfDir) raise {
-  let seps : Array[(Int, SharePrintfDir)] = []
+) -> (Array[(Int32, SharePrintfDir)], Int32, SharePrintfDir) raise {
+  let seps : Array[(Int32, SharePrintfDir)] = []
   let mut i = from
   while i < ctl.length() {
     if ctl[i] != '~' {
@@ -1117,7 +1173,10 @@ fn share_printf__find_close(
 ///|
 /// Resolve the parameters of a directive (v consumes an argument, #
 /// counts the remaining ones).
-fn share_printf__params(d : SharePrintfDir, a : SharePrintfArgs) -> Array[Value?] raise {
+fn share_printf__params(
+  d : SharePrintfDir,
+  a : SharePrintfArgs,
+) -> Array[Value?] raise {
   let r : Array[Value?] = []
   for p in d.params {
     r.push(
@@ -1141,7 +1200,11 @@ fn share_printf__params(d : SharePrintfDir, a : SharePrintfArgs) -> Array[Value?
 }
 
 ///|
-fn share_printf__pint(p : Array[Value?], i : Int, default : Int?) -> Int? raise {
+fn share_printf__pint(
+  p : Array[Value?],
+  i : Int32,
+  default : Int32?,
+) -> Int32? raise {
   match p.get(i) {
     Some(Some(Fix(n))) => Some(n.to_int())
     Some(Some(v)) =>
@@ -1153,7 +1216,11 @@ fn share_printf__pint(p : Array[Value?], i : Int, default : Int?) -> Int? raise 
 }
 
 ///|
-fn share_printf__pchar(p : Array[Value?], i : Int, default : Char?) -> Char? raise {
+fn share_printf__pchar(
+  p : Array[Value?],
+  i : Int32,
+  default : Char?,
+) -> Char? raise {
   match p.get(i) {
     Some(Some(Char(c))) => Some(c)
     Some(Some(v)) =>
@@ -1165,33 +1232,24 @@ fn share_printf__pchar(p : Array[Value?], i : Int, default : Char?) -> Char? rai
 }
 
 ///|
-fn share_printf__max_params(p : Array[Value?], n : Int) -> Unit raise {
+fn share_printf__max_params(p : Array[Value?], n : Int32) -> Unit raise {
   if p.length() > n {
-    raise share_printf__error(
-      "Too many parameters, expected no more than \{n}",
-    )
+    raise share_printf__error("Too many parameters, expected no more than \{n}")
   }
 }
 
 // -- printing objects ------------------------------------------------------
 
 ///|
-fn share_printf__princ(v : Value, base? : Int = 10) -> String {
+fn share_printf__princ(v : Value, base~ : Int32 = 10) -> String {
   match v {
     Str(s) => s
     Char(c) => c.to_string()
     Fix(_) | Big(_) =>
-      string_upcase(
-        (try to_big(v) catch { _ => 0N }).to_string(radix=base),
-      )
+      string_upcase((to_big(v) catch { _ => 0N }).to_string(radix=base))
     Flo(d) => float_to_string(d)
     Nil => "NIL"
-    Sym(s) =>
-      if s.name == "t" {
-        "T"
-      } else {
-        invert_case(s.name)
-      }
+    Sym(s) => if s.name == "t" { "T" } else { invert_case(s.name) }
     Cons(_) => {
       let sb = StringBuilder::new()
       sb.write_char('(')
@@ -1228,8 +1286,8 @@ fn share_printf__char_name(c : Char) -> String? {
   let n = c.to_int()
   let names = [
     "Nul", "Soh", "Stx", "Etx", "Eot", "Enq", "Ack", "Bel", "Backspace", "Tab", "Newline",
-    "Vt", "Page", "Return", "So", "Si", "Dle", "Dc1", "Dc2", "Dc3", "Dc4", "Nak", "Syn",
-    "Etb", "Can", "Em", "Sub", "Esc", "Fs", "Gs", "Rs", "Us",
+    "Vt", "Page", "Return", "So", "Si", "Dle", "Dc1", "Dc2", "Dc3", "Dc4", "Nak",
+    "Syn", "Etb", "Can", "Em", "Sub", "Esc", "Fs", "Gs", "Rs", "Us",
   ]
   if n < 32 {
     Some(names[n])
@@ -1299,9 +1357,9 @@ fn share_printf__prin1(v : Value) -> String {
 fn share_printf__write_field(
   out : SharePrintfOut,
   s : String,
-  mincol : Int,
-  colinc : Int,
-  minpad : Int,
+  mincol : Int32,
+  colinc : Int32,
+  minpad : Int32,
   padchar : Char,
   padleft : Bool,
 ) -> Unit raise {
@@ -1326,7 +1384,11 @@ fn share_printf__write_field(
 }
 
 ///|
-fn share_printf__add_commas(s : String, commachar : Char, interval : Int) -> String {
+fn share_printf__add_commas(
+  s : String,
+  commachar : Char,
+  interval : Int32,
+) -> String {
   let cs = string_chars(s)
   let l = cs.length()
   let commas = (l - 1) / interval
@@ -1354,11 +1416,11 @@ fn share_printf__print_integer(
   number : Value,
   commas : Bool,
   sign : Bool,
-  radix : Int,
-  mincol : Int,
+  radix : Int32,
+  mincol : Int32,
   padchar : Char,
   commachar : Char,
-  interval : Int,
+  interval : Int32,
 ) -> Unit raise {
   if integerp(number) {
     let text = share_printf__princ(num_abs(number), base=radix)
@@ -1400,7 +1462,8 @@ let share_printf__teens : Array[String] = [
 
 ///|
 let share_printf__ordinal_ones : Array[String] = [
-  "", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth",
+  "", "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth",
+  "ninth",
 ]
 
 ///|
@@ -1418,7 +1481,7 @@ let share_printf__periods : Array[String] = [
 ]
 
 ///|
-fn share_printf__small_cardinal(out : SharePrintfOut, n : Int) -> Unit {
+fn share_printf__small_cardinal(out : SharePrintfOut, n : Int32) -> Unit {
   let hundreds = n / 100
   let rem = n % 100
   if hundreds > 0 {
@@ -1449,7 +1512,7 @@ fn share_printf__small_cardinal(out : SharePrintfOut, n : Int) -> Unit {
 fn share_printf__cardinal_aux(
   out : SharePrintfOut,
   n : BigInt,
-  period : Int,
+  period : Int32,
   err : Value,
 ) -> Unit raise {
   let thousand = BigInt::from_int(1000)
@@ -1526,11 +1589,21 @@ fn share_printf__ordinal(out : SharePrintfOut, n : Value) -> Unit raise {
 fn share_printf__old_roman(out : SharePrintfOut, n : Value) -> Unit raise {
   if !(num_gt(n, int(0)) && num_lt(n, int(5000))) {
     raise share_printf__error(
-      "Number too large to print in old Roman numerals: " + share_printf__princ(n),
+      "Number too large to print in old Roman numerals: " +
+      share_printf__princ(n),
     )
   }
   let mut i = to_int(n)
-  for p in [('M', 1000), ('D', 500), ('C', 100), ('L', 50), ('X', 10), ('V', 5), ('I', 1)] {
+  for
+    p in [
+      ('M', 1000),
+      ('D', 500),
+      ('C', 100),
+      ('L', 50),
+      ('X', 10),
+      ('V', 5),
+      ('I', 1),
+    ] {
     while i >= p.1 {
       out.putc(p.0)
       i -= p.1
@@ -1576,7 +1649,7 @@ fn share_printf__roman(out : SharePrintfOut, n : Value) -> Unit raise {
 
 ///|
 /// (integer-decode-float x) of a double, or of x coerced to single-float.
-fn share_printf__decode(x : Double, single : Bool) -> (BigInt, Int) {
+fn share_printf__decode(x : Double, single : Bool) -> (BigInt, Int32) {
   if single {
     let bits = Float::from_double(x).reinterpret_as_uint()
     let ex = ((bits >> 23) & 0xffU).reinterpret_as_int()
@@ -1599,12 +1672,12 @@ fn share_printf__decode(x : Double, single : Bool) -> (BigInt, Int) {
 }
 
 ///|
-fn share_printf__pow(b : Int, n : Int) -> BigInt {
+fn share_printf__pow(b : Int32, n : Int32) -> BigInt {
   BigInt::from_int(b).pow(BigInt::from_int(n))
 }
 
 ///|
-fn share_printf__integer_length(f : BigInt) -> Int {
+fn share_printf__integer_length(f : BigInt) -> Int32 {
   let mut n = 0
   let mut x = f
   let two = BigInt::from_int(2)
@@ -1665,9 +1738,9 @@ fn share_printf__generate(
 fn share_printf__flonum_to_digits(
   x : Double,
   single : Bool,
-  position? : Int? = None,
-  relativep? : Bool = false,
-) -> (Int, String) raise {
+  position~ : Int32? = None,
+  relativep~ : Bool = false,
+) -> (Int32, String) raise {
   if x == 0.0 {
     return (0, "0")
   }
@@ -1682,7 +1755,12 @@ fn share_printf__flonum_to_digits(
     if f != hidden {
       (f * share_printf__pow(2, e + 1), BigInt::from_int(2), be, be)
     } else {
-      (f * share_printf__pow(2, e + 2), BigInt::from_int(4), share_printf__pow(2, e + 1), be)
+      (
+        f * share_printf__pow(2, e + 2),
+        BigInt::from_int(4),
+        share_printf__pow(2, e + 1),
+        be,
+      )
     }
   } else if e == min_e || f != hidden {
     (f * BigInt::from_int(2), share_printf__pow(2, 1 - e), 1N, 1N)
@@ -1699,7 +1777,10 @@ fn share_printf__flonum_to_digits(
       // scale: estimate k with a logarithm, then fixup
       let log10_2 = 0.30102999566398114
       let eps = (1.0e-10 : Float).to_double()
-      let est = ((e + share_printf__integer_length(f) - 1).to_double() * log10_2 - eps).ceil().to_int()
+      let est = ((e + share_printf__integer_length(f) - 1).to_double() * log10_2 -
+        eps)
+        .ceil()
+        .to_int()
       if est >= 0 {
         s = s * share_printf__pow(10, est)
       } else {
@@ -1779,7 +1860,7 @@ fn share_printf__flonum_to_digits(
 
 ///|
 /// SBCL FLONUM-EXPONENT.
-fn share_printf__flonum_exponent(x : Double, single : Bool) -> Int raise {
+fn share_printf__flonum_exponent(x : Double, single : Bool) -> Int32 raise {
   if x == 0.0 {
     1
   } else {
@@ -1793,12 +1874,12 @@ fn share_printf__flonum_exponent(x : Double, single : Bool) -> Int raise {
 fn share_printf__flonum_to_string(
   x : Double,
   single : Bool,
-  width? : Int? = None,
-  fdigits? : Int? = None,
-  scale? : Int? = None,
-  fmin? : Int? = None,
-  exponent_zero? : Int? = None,
-) -> (String, Int, Bool, Bool, Int) raise {
+  width~ : Int32? = None,
+  fdigits~ : Int32? = None,
+  scale~ : Int32? = None,
+  fmin~ : Int32? = None,
+  exponent_zero~ : Int32? = None,
+) -> (String, Int32, Bool, Bool, Int32) raise {
   let sc = scale.unwrap_or(0)
   let fm = fmin.unwrap_or(0)
   let (e0, string) = match fdigits {
@@ -1813,7 +1894,12 @@ fn share_printf__flonum_to_string(
             x,
             single,
             position=Some(
-              (w - 1 + (match scale { Some(s) if s < 0 => s; _ => 0 })).max(1),
+              (w -
+              1 +
+              (match scale {
+                Some(s) if s < 0 => s
+                _ => 0
+              })).max(1),
             ),
             relativep=true,
           )
@@ -1918,9 +2004,9 @@ fn share_printf__fixed_aux(
   out : SharePrintfOut,
   x : Double,
   single : Bool,
-  w : Int?,
-  d : Int?,
-  k : Int?,
+  w : Int32?,
+  d : Int32?,
+  k : Int32?,
   ovf : Char?,
   pad : Char,
   atsign : Bool,
@@ -2008,10 +2094,10 @@ fn share_printf__exp_aux(
   out : SharePrintfOut,
   x : Double,
   single : Bool,
-  w : Int?,
-  d : Int?,
-  e : Int?,
-  k : Int,
+  w : Int32?,
+  d : Int32?,
+  e : Int32?,
+  k : Int32,
   ovf : Char?,
   pad : Char,
   marker : Char?,
@@ -2029,7 +2115,7 @@ fn share_printf__exp_aux(
     Some(en) => estr.length().max(en)
     None => estr.length()
   }
-  let mut spaceleft : Int? = None
+  let mut spaceleft : Int32? = None
   match w {
     Some(wn) => {
       let mut sl = wn - 2 - elen
@@ -2125,10 +2211,10 @@ fn share_printf__general_aux(
   out : SharePrintfOut,
   x : Double,
   single : Bool,
-  w : Int?,
-  d : Int?,
-  e : Int?,
-  k : Int?,
+  w : Int32?,
+  d : Int32?,
+  e : Int32?,
+  k : Int32?,
   ovf : Char?,
   pad : Char,
   marker : Char?,
@@ -2155,14 +2241,36 @@ fn share_printf__general_aux(
   let ww = w.map(wn => wn - ee)
   let dd = d - n
   if 0 <= dd && dd <= d {
-    let char = if share_printf__fixed_aux(out, x, single, ww, Some(dd), None, ovf, pad, atsign) {
+    let char = if share_printf__fixed_aux(
+        out,
+        x,
+        single,
+        ww,
+        Some(dd),
+        None,
+        ovf,
+        pad,
+        atsign,
+      ) {
       ovf.unwrap_or(' ')
     } else {
       ' '
     }
     out.putn(ee, char)
   } else {
-    share_printf__exp_aux(out, x, single, w, Some(d), e, k.unwrap_or(1), ovf, pad, marker, atsign)
+    share_printf__exp_aux(
+      out,
+      x,
+      single,
+      w,
+      Some(d),
+      e,
+      k.unwrap_or(1),
+      ovf,
+      pad,
+      marker,
+      atsign,
+    )
   }
 }
 
@@ -2171,9 +2279,9 @@ fn share_printf__general_aux(
 fn share_printf__dollars(
   out : SharePrintfOut,
   number : Value,
-  d : Int,
-  n : Int,
-  w : Int,
+  d : Int32,
+  n : Int32,
+  w : Int32,
   pad : Char,
   colon : Bool,
   atsign : Bool,
@@ -2256,8 +2364,8 @@ fn share_printf__case(s : String, colon : Bool, at : Bool) -> String {
 /// Interpret the directives ctl[from:to] with the arguments A.
 fn share_printf__interpret(
   ctl : Array[Char],
-  from : Int,
-  to : Int,
+  from : Int32,
+  to : Int32,
   a : SharePrintfArgs,
   out : SharePrintfOut,
 ) -> Unit raise {
@@ -2278,11 +2386,11 @@ fn share_printf__interpret(
 /// it (after the closing directive for compound ones).
 fn share_printf__directive(
   ctl : Array[Char],
-  start : Int,
+  start : Int32,
   d : SharePrintfDir,
   a : SharePrintfArgs,
   out : SharePrintfOut,
-) -> Int raise {
+) -> Int32 raise {
   ignore(start)
   match d.ch {
     'a' | 's' | 'w' => {
@@ -2431,7 +2539,8 @@ fn share_printf__directive(
       let arg = a.next()
       match share_printf__as_float(arg) {
         Some((x, single)) =>
-          share_printf__fixed_aux(out, x, single, w, dd, k, ovf, pad, d.at) |> ignore
+          share_printf__fixed_aux(out, x, single, w, dd, k, ovf, pad, d.at)
+          |> ignore
         None =>
           share_printf__write_field(
             out,
@@ -2459,9 +2568,33 @@ fn share_printf__directive(
       match share_printf__as_float(arg) {
         Some((x, single)) =>
           if d.ch == 'e' {
-            share_printf__exp_aux(out, x, single, w, dd, e, k.unwrap_or(1), ovf, pad, mark, d.at)
+            share_printf__exp_aux(
+              out,
+              x,
+              single,
+              w,
+              dd,
+              e,
+              k.unwrap_or(1),
+              ovf,
+              pad,
+              mark,
+              d.at,
+            )
           } else {
-            share_printf__general_aux(out, x, single, w, dd, e, k, ovf, pad, mark, d.at)
+            share_printf__general_aux(
+              out,
+              x,
+              single,
+              w,
+              dd,
+              e,
+              k,
+              ovf,
+              pad,
+              mark,
+              d.at,
+            )
           }
         None =>
           share_printf__write_field(
@@ -2537,7 +2670,12 @@ fn share_printf__directive(
       }
       if !d.colon {
         while j < ctl.length() &&
-              (ctl[j] == ' ' || ctl[j] == '\t' || ctl[j] == '\r' || ctl[j] == '\u{0C}') {
+              (
+                ctl[j] == ' ' ||
+                ctl[j] == '\t' ||
+                ctl[j] == '\r' ||
+                ctl[j] == '\u{0C}'
+              ) {
           j += 1
         }
       }
@@ -2587,7 +2725,7 @@ fn share_printf__directive(
         }
       } else {
         let subargs = list_to_array(a.next())
-        let a2 = { all: subargs, i: 0, outside_empty: None }
+        let a2 = { all: subargs, i: 0, outside_empty: None, }
         share_printf__interpret(sc, 0, sc.length(), a2, out) catch {
           UpAndOut | UpUpAndOut => ()
           e => raise e
@@ -2619,7 +2757,7 @@ fn share_printf__directive(
         _ => pi(0) <= pi(1) && pi(1) <= pi(2)
       }
       if test_ {
-        raise (if d.colon { UpUpAndOut } else { UpAndOut })
+        raise if d.colon { UpUpAndOut } else { UpAndOut }
       }
       d.next
     }
@@ -2627,7 +2765,7 @@ fn share_printf__directive(
       let p = share_printf__params(d, a)
       share_printf__max_params(p, 0)
       let (_, ci, cd) = share_printf__find_close(ctl, d.next, ')')
-      let sub = { sb: StringBuilder::new(), col: out.col }
+      let sub = { sb: StringBuilder::new(), col: out.col, }
       let flush = fn() {
         let s = share_printf__case(sub.sb.to_string(), d.colon, d.at)
         out.put(s)
@@ -2645,7 +2783,7 @@ fn share_printf__directive(
       let (seps, ci, cd) = share_printf__find_close(ctl, d.next, ']')
       // clauses in source order
       let starts = [d.next]
-      let ends : Array[Int] = []
+      let ends : Array[Int32] = []
       let mut last_semi_colon = false
       for k, sp in seps {
         ends.push(sp.0)
@@ -2699,7 +2837,8 @@ fn share_printf__directive(
           Big(_) => if last_semi_colon { starts.length() - 1 } else { -1 }
           _ =>
             raise share_printf__error(
-              "The argument to ~[ is not an integer: " + share_printf__princ(index),
+              "The argument to ~[ is not an integer: " +
+              share_printf__princ(index),
             )
         }
         if k >= 0 {
@@ -2777,7 +2916,11 @@ fn share_printf__directive(
         catcher(a)
       } else {
         let arg = a.next()
-        let la = { all: list_to_array(arg), i: 0, outside_empty: a.outside_empty }
+        let la = {
+          all: list_to_array(arg),
+          i: 0,
+          outside_empty: a.outside_empty,
+        }
         catcher(la)
       }
       cd.next
@@ -2791,7 +2934,7 @@ fn share_printf__directive(
       let minpad = share_printf__pint(p, 2, Some(0)).unwrap_or(0)
       let padchar = share_printf__pchar(p, 3, Some(' ')).unwrap_or(' ')
       let starts = [d.next]
-      let ends : Array[Int] = []
+      let ends : Array[Int32] = []
       for sp in seps {
         ends.push(sp.0)
         starts.push(sp.1.next)
@@ -2802,8 +2945,8 @@ fn share_printf__directive(
       let mut extra_space = 0
       let mut line_len = 72
       let mut first = 0
-      let segment = fn(k : Int) raise {
-        let sub = { sb: StringBuilder::new(), col: 0 }
+      let segment = fn(k : Int32) raise {
+        let sub = { sb: StringBuilder::new(), col: 0, }
         share_printf__interpret(ctl, starts[k], ends[k], a, sub)
         sub.sb.to_string()
       }
@@ -2841,10 +2984,7 @@ fn share_printf__directive(
       }
       let mut padding = width - chars + gaps * minpad
       match newline_string {
-        Some(ns) =>
-          if out.col + width + extra_space > line_len {
-            out.put(ns)
-          }
+        Some(ns) => if out.col + width + extra_space > line_len { out.put(ns) }
         None => ()
       }
       let do_padding = fn() {
@@ -2871,23 +3011,25 @@ fn share_printf__directive(
     ';' | ')' | ']' | '}' | '>' =>
       raise share_printf__error("Unexpected directive ~" + d.ch.to_string())
     _ =>
-      raise share_printf__error(
-        "Unknown format directive ~" + d.ch.to_string(),
-      )
+      raise share_printf__error("Unknown format directive ~" + d.ch.to_string())
   }
 }
 
 ///|
 /// (format dest ctl args...): DEST nil returns a string, t writes to
 /// *standard-output*, otherwise to the stream.
-fn share_printf__format(dest : Value, ctl : String, args : Array[Value]) -> Value raise {
+fn share_printf__format(
+  dest : Value,
+  ctl : String,
+  args : Array[Value],
+) -> Value raise {
   let start_col = match dest {
     Nil => 0
     Stream(_) => stream_column(stream=dest)
     _ => stream_column()
   }
-  let out = { sb: StringBuilder::new(), col: start_col }
-  let a = { all: args, i: 0, outside_empty: None }
+  let out = { sb: StringBuilder::new(), col: start_col, }
+  let a = { all: args, i: 0, outside_empty: None, }
   let cs = string_chars(ctl)
   share_printf__interpret(cs, 0, cs.length(), a, out) catch {
     UpAndOut | UpUpAndOut => ()

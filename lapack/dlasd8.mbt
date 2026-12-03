@@ -2,13 +2,33 @@
 // share/lapack/{blas,lapack}/dlasd8.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasd8_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASD8 (share/lapack/{blas,lapack}/dlasd8.lisp).
-pub fn dlasd8(icompq : Int, k : Int, d : FixedArray[Double], d_off : Int, z : FixedArray[Double], z_off : Int, vf : FixedArray[Double], vf_off : Int, vl : FixedArray[Double], vl_off : Int, difl : FixedArray[Double], difl_off : Int, difr : FixedArray[Double], difr_off : Int, lddifr : Int, dsigma : FixedArray[Double], dsigma_off : Int, work : FixedArray[Double], work_off : Int, info : Int) -> Int {
+pub fn dlasd8(
+  icompq : Int32,
+  k : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  vf : FixedArray[Double],
+  vf_off : Int32,
+  vl : FixedArray[Double],
+  vl_off : Int32,
+  difl : FixedArray[Double],
+  difl_off : Int32,
+  difr : FixedArray[Double],
+  difr_off : Int32,
+  lddifr : Int32,
+  dsigma : FixedArray[Double],
+  dsigma_off : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut diflj : Double = 0.0
   let mut difrj : Double = 0.0
@@ -17,15 +37,15 @@ pub fn dlasd8(icompq : Int, k : Int, d : FixedArray[Double], d_off : Int, z : Fi
   let mut dsigjp : Double = 0.0
   let mut rho : Double = 0.0
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut iwk1 : Int = 0
-  let mut iwk2 : Int = 0
-  let mut iwk2i : Int = 0
-  let mut iwk3 : Int = 0
-  let mut iwk3i : Int = 0
-  let mut j : Int = 0
+  let mut i : Int32 = 0
+  let mut iwk1 : Int32 = 0
+  let mut iwk2 : Int32 = 0
+  let mut iwk2i : Int32 = 0
+  let mut iwk3 : Int32 = 0
+  let mut iwk3i : Int32 = 0
+  let mut j : Int32 = 0
   info = 0
-  if (icompq < 0) || (icompq > 1) {
+  if icompq < 0 || icompq > 1 {
     info = -1
   } else if k < 1 {
     info = -2
@@ -41,14 +61,18 @@ pub fn dlasd8(icompq : Int, k : Int, d : FixedArray[Double], d_off : Int, z : Fi
     difl[difl_off + (1 - 1)] = d[d_off + (1 - 1)]
     if icompq == 1 {
       difl[difl_off + (2 - 1)] = dlasd8_one
-      difr[difr_off + ((1 - 1) + lddifr * (2 - 1))] = dlasd8_one
+      difr[difr_off + (1 - 1 + lddifr * (2 - 1))] = dlasd8_one
     }
     return info
   }
   let mut cnt2 = i_max(0, (k - 1 + 1) / 1)
   i = 1
   while cnt2 > 0 {
-    dsigma[dsigma_off + (i - 1)] = (dlamc3(dsigma[dsigma_off + (i - 1)], dsigma[dsigma_off + (i - 1)])) - dsigma[dsigma_off + (i - 1)]
+    dsigma[dsigma_off + (i - 1)] = dlamc3(
+        dsigma[dsigma_off + (i - 1)],
+        dsigma[dsigma_off + (i - 1)],
+      ) -
+      dsigma[dsigma_off + (i - 1)]
     i = i + 1
     cnt2 = cnt2 - 1
   }
@@ -65,26 +89,50 @@ pub fn dlasd8(icompq : Int, k : Int, d : FixedArray[Double], d_off : Int, z : Fi
   let mut cnt4 = i_max(0, (k - 1 + 1) / 1)
   j = 1
   while cnt4 > 0 {
-    let (mv5, mv6) = dlasd4(k, j, dsigma, dsigma_off, z, z_off, work, work_off + (iwk1 - 1), rho, d[d_off + (j - 1)], work, work_off + (iwk2 - 1), info)
+    let (mv5, mv6) = dlasd4(
+      k,
+      j,
+      dsigma,
+      dsigma_off,
+      z,
+      z_off,
+      work,
+      work_off + (iwk1 - 1),
+      rho,
+      d[d_off + (j - 1)],
+      work,
+      work_off + (iwk2 - 1),
+      info,
+    )
     d[d_off + (j - 1)] = mv5
     info = mv6
     if info != 0 {
       return info
     }
-    work[work_off + ((iwk3i + j) - 1)] = (work[work_off + ((iwk3i + j) - 1)] * work[work_off + (j - 1)]) * work[work_off + ((iwk2i + j) - 1)]
+    work[work_off + (iwk3i + j - 1)] = work[work_off + (iwk3i + j - 1)] *
+      work[work_off + (j - 1)] *
+      work[work_off + (iwk2i + j - 1)]
     difl[difl_off + (j - 1)] = -work[work_off + (j - 1)]
-    difr[difr_off + ((j - 1) + lddifr * (1 - 1))] = -work[work_off + ((j + 1) - 1)]
-    let mut cnt7 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
+    difr[difr_off + (j - 1 + lddifr * (1 - 1))] = -work[work_off + (j + 1 - 1)]
+    let mut cnt7 = i_max(0, (j + -1 - 1 + 1) / 1)
     i = 1
     while cnt7 > 0 {
-      work[work_off + ((iwk3i + i) - 1)] = (((work[work_off + ((iwk3i + i) - 1)] * work[work_off + (i - 1)]) * work[work_off + ((iwk2i + i) - 1)]) / (dsigma[dsigma_off + (i - 1)] - dsigma[dsigma_off + (j - 1)])) / (dsigma[dsigma_off + (i - 1)] + dsigma[dsigma_off + (j - 1)])
+      work[work_off + (iwk3i + i - 1)] = work[work_off + (iwk3i + i - 1)] *
+        work[work_off + (i - 1)] *
+        work[work_off + (iwk2i + i - 1)] /
+        (dsigma[dsigma_off + (i - 1)] - dsigma[dsigma_off + (j - 1)]) /
+        (dsigma[dsigma_off + (i - 1)] + dsigma[dsigma_off + (j - 1)])
       i = i + 1
       cnt7 = cnt7 - 1
     }
     let mut cnt8 = i_max(0, (k - (j + 1) + 1) / 1)
     i = j + 1
     while cnt8 > 0 {
-      work[work_off + ((iwk3i + i) - 1)] = (((work[work_off + ((iwk3i + i) - 1)] * work[work_off + (i - 1)]) * work[work_off + ((iwk2i + i) - 1)]) / (dsigma[dsigma_off + (i - 1)] - dsigma[dsigma_off + (j - 1)])) / (dsigma[dsigma_off + (i - 1)] + dsigma[dsigma_off + (j - 1)])
+      work[work_off + (iwk3i + i - 1)] = work[work_off + (iwk3i + i - 1)] *
+        work[work_off + (i - 1)] *
+        work[work_off + (iwk2i + i - 1)] /
+        (dsigma[dsigma_off + (i - 1)] - dsigma[dsigma_off + (j - 1)]) /
+        (dsigma[dsigma_off + (i - 1)] + dsigma[dsigma_off + (j - 1)])
       i = i + 1
       cnt8 = cnt8 - 1
     }
@@ -94,7 +142,10 @@ pub fn dlasd8(icompq : Int, k : Int, d : FixedArray[Double], d_off : Int, z : Fi
   let mut cnt9 = i_max(0, (k - 1 + 1) / 1)
   i = 1
   while cnt9 > 0 {
-    z[z_off + (i - 1)] = d_sign(f_sqrt(d_abs(work[work_off + ((iwk3i + i) - 1)])), z[z_off + (i - 1)])
+    z[z_off + (i - 1)] = d_sign(
+      f_sqrt(d_abs(work[work_off + (iwk3i + i - 1)])),
+      z[z_off + (i - 1)],
+    )
     i = i + 1
     cnt9 = cnt9 - 1
   }
@@ -105,29 +156,37 @@ pub fn dlasd8(icompq : Int, k : Int, d : FixedArray[Double], d_off : Int, z : Fi
     dj = d[d_off + (j - 1)]
     dsigj = -dsigma[dsigma_off + (j - 1)]
     if j < k {
-      difrj = -difr[difr_off + ((j - 1) + lddifr * (1 - 1))]
-      dsigjp = -dsigma[dsigma_off + ((j + 1) - 1)]
+      difrj = -difr[difr_off + (j - 1 + lddifr * (1 - 1))]
+      dsigjp = -dsigma[dsigma_off + (j + 1 - 1)]
     }
-    work[work_off + (j - 1)] = ((-z[z_off + (j - 1)]) / diflj) / (dsigma[dsigma_off + (j - 1)] + dj)
-    let mut cnt11 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
+    work[work_off + (j - 1)] = -z[z_off + (j - 1)] /
+      diflj /
+      (dsigma[dsigma_off + (j - 1)] + dj)
+    let mut cnt11 = i_max(0, (j + -1 - 1 + 1) / 1)
     i = 1
     while cnt11 > 0 {
-      work[work_off + (i - 1)] = (z[z_off + (i - 1)] / ((dlamc3(dsigma[dsigma_off + (i - 1)], dsigj)) - diflj)) / (dsigma[dsigma_off + (i - 1)] + dj)
+      work[work_off + (i - 1)] = z[z_off + (i - 1)] /
+        (dlamc3(dsigma[dsigma_off + (i - 1)], dsigj) - diflj) /
+        (dsigma[dsigma_off + (i - 1)] + dj)
       i = i + 1
       cnt11 = cnt11 - 1
     }
     let mut cnt12 = i_max(0, (k - (j + 1) + 1) / 1)
     i = j + 1
     while cnt12 > 0 {
-      work[work_off + (i - 1)] = (z[z_off + (i - 1)] / ((dlamc3(dsigma[dsigma_off + (i - 1)], dsigjp)) + difrj)) / (dsigma[dsigma_off + (i - 1)] + dj)
+      work[work_off + (i - 1)] = z[z_off + (i - 1)] /
+        (dlamc3(dsigma[dsigma_off + (i - 1)], dsigjp) + difrj) /
+        (dsigma[dsigma_off + (i - 1)] + dj)
       i = i + 1
       cnt12 = cnt12 - 1
     }
     temp = dnrm2(k, work, work_off, 1)
-    work[work_off + ((iwk2i + j) - 1)] = (ddot(k, work, work_off, 1, vf, vf_off, 1)) / temp
-    work[work_off + ((iwk3i + j) - 1)] = (ddot(k, work, work_off, 1, vl, vl_off, 1)) / temp
+    work[work_off + (iwk2i + j - 1)] = ddot(k, work, work_off, 1, vf, vf_off, 1) /
+      temp
+    work[work_off + (iwk3i + j - 1)] = ddot(k, work, work_off, 1, vl, vl_off, 1) /
+      temp
     if icompq == 1 {
-      difr[difr_off + ((j - 1) + lddifr * (2 - 1))] = temp
+      difr[difr_off + (j - 1 + lddifr * (2 - 1))] = temp
     }
     j = j + 1
     cnt10 = cnt10 - 1

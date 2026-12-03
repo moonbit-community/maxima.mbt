@@ -18,7 +18,12 @@ fn get_array_pointer(symbol : Value) -> Value raise {
 }
 
 ///|
-fn solcoef(m : Value, n_starc : Value, varl : Value, flag : Value) -> Value raise {
+fn solcoef(
+  m : Value,
+  n_starc : Value,
+  varl : Value,
+  flag : Value,
+) -> Value raise {
   with_special(q_n_starc, n_starc, () => {
     let cc = cdr(ratrep_star(n_starc))
     if atom(car(cc)) ||
@@ -175,7 +180,7 @@ fn ith(x : Value, n : Value) -> Value raise {
 ///|
 fn polyize(ax : Value, r : Value, m : Value, mul : Value) -> Value raise {
   let m = to_int(m)
-  for c in 1..=m {
+  for c in 1..<=m {
     let mut d = mat__aref2(ax, r, int(c))
     d = if equal(mul, Fix(1L)) {
       car(d)
@@ -212,9 +217,9 @@ fn tfgeli(ax : Value, n : Value, m : Value) -> Value raise {
     set(q_mul_star, Fix(1L)) |> ignore
     let nn = to_int(n)
     let mm = to_int(m)
-    for r in 1..=nn {
+    for r in 1..<=nn {
       let mut mul : Value = Fix(1L)
-      for c in 1..=mm {
+      for c in 1..<=mm {
         let d = cdr(aref(ax, [r, c]))
         if !equal(Fix(1L), d) {
           mul = ptimes(mul, pquotient(d, pgcd(mul, d)))
@@ -240,29 +245,29 @@ fn tfgeli(ax : Value, n : Value, m : Value) -> Value raise {
 // pivoting.
 
 ///|
-fn mat__iv(s : Value) -> Int raise {
+fn mat__iv(s : Value) -> Int32 raise {
   to_int(symval(s))
 }
 
 ///|
 /// `(aref *row* i)` etc.
-fn mat__vref(s : Value, i : Int) -> Int raise {
+fn mat__vref(s : Value, i : Int32) -> Int32 raise {
   to_int(aref1(symval(s), i))
 }
 
 ///|
-fn mat__vset(s : Value, i : Int, v : Int) -> Unit raise {
+fn mat__vset(s : Value, i : Int32, v : Int32) -> Unit raise {
   aset1(symval(s), i, int(v)) |> ignore
 }
 
 ///|
 /// `(aref ax (aref *row* i) (aref *col* j))` with the special AX.
-fn mat__axrc(i : Int, j : Int) -> Value raise {
+fn mat__axrc(i : Int32, j : Int32) -> Value raise {
   aref(symval(q_ax), [mat__vref(q_ear_row, i), mat__vref(q_ear_col, j)])
 }
 
 ///|
-fn mat__set_axrc(i : Int, j : Int, v : Value) -> Unit raise {
+fn mat__set_axrc(i : Int32, j : Int32, v : Value) -> Unit raise {
   aset(symval(q_ax), [mat__vref(q_ear_row, i), mat__vref(q_ear_col, j)], v)
   |> ignore
 }
@@ -308,10 +313,10 @@ fn tfgeli1(ax : Value, ear_n : Value, ear_m : Value) -> Value raise {
         },
       )
       |> ignore
-      for i in 1..=n {
+      for i in 1..<=n {
         mat__vset(q_ear_row, i, i)
       }
-      for i in 1..=m {
+      for i in 1..<=m {
         mat__vset(q_ear_col, i, i)
         mat__vset(q_ear_colinv, i, i)
       }
@@ -372,8 +377,8 @@ fn forward(n_starcpivot : Value) -> Value raise {
       let nrow = mat__iv(q_nrow)
       let m = mat__iv(q_ear_m)
       let delta = symval(q_delta)
-      for i in (k + 1)..=nrow {
-        for j in (k + 1)..=m {
+      for i in (k + 1)..<=nrow {
+        for j in (k + 1)..<=m {
           mat__set_axrc(
             i,
             j,
@@ -387,7 +392,7 @@ fn forward(n_starcpivot : Value) -> Value raise {
           )
         }
       }
-      for i in (k + 1)..=nrow {
+      for i in (k + 1)..<=nrow {
         mat__set_axrc(i, k, Fix(0L))
       }
       set(q_delta, mat__axrc(k, k)) |> ignore
@@ -396,7 +401,7 @@ fn forward(n_starcpivot : Value) -> Value raise {
   })
   // UNDOES COLUMN HACK IN PIVOT.
   if !n_starcpivot.truthy() {
-    for i in 1..=mat__iv(q_ear_m) {
+    for i in 1..<=mat__iv(q_ear_m) {
       mat__vset(q_ear_col, i, i)
     }
   }
@@ -410,9 +415,9 @@ fn backward() -> Value raise {
   let m = mat__iv(q_ear_m)
   let mut i = rank - 1
   while i >= 1 {
-    for l in (rank + 1)..=m {
+    for l in (rank + 1)..<=m {
       let mut sum : Value = Fix(0L)
-      for j in (i + 1)..=rank {
+      for j in (i + 1)..<=rank {
         sum = pplus(sum, ptimes(mat__axrc(i, j), mat__axrc(j, l)))
       }
       let mess1 = pdifference(
@@ -443,14 +448,14 @@ fn backward() -> Value raise {
       }
       mat__set_axrc(i, l, v)
     }
-    for l in (i + 1)..=rank {
+    for l in (i + 1)..<=rank {
       mat__set_axrc(i, l, Fix(0L))
     }
     i = i - 1
   }
   // PUT DELTA INTO THE DIAGONAL MATRIX
   set(q_delta, mat__axrc(rank, rank)) |> ignore
-  for i in 1..=rank {
+  for i in 1..<=rank {
     mat__set_axrc(i, i, symval(q_delta))
   }
   Nil
@@ -466,7 +471,7 @@ fn mat__sort_rows() -> Unit raise {
   let rank = mat__iv(q_rank)
   let n = mat__iv(q_ear_n)
   let m = mat__iv(q_ear_m)
-  for i in (rank + 1)..=n {
+  for i in (rank + 1)..<=n {
     if equal(mat__axrc(i, m), Fix(0L)) {
       mat__push(q_dependentrows, int(mat__vref(q_ear_row, i)))
     } else {
@@ -486,7 +491,7 @@ fn recoverorder1() -> Value raise {
   mat__sort_rows()
   let n = mat__iv(q_ear_n)
   let ax = symval(q_ax)
-  for i in 1..=n {
+  for i in 1..<=n {
     if mat__vref(q_ear_row, mat__vref(q_ear_colinv, i)) != i {
       moverow(ax, symval(q_ear_n), symval(q_ear_m), int(i), Fix(0L)) |> ignore
       let mut l = i
@@ -518,7 +523,7 @@ fn recoverorder2() -> Value raise {
   mat__sort_rows()
   let n = mat__iv(q_ear_n)
   let ax = symval(q_ax)
-  for i in 1..=n {
+  for i in 1..<=n {
     if mat__vref(q_ear_row, i) != i {
       moverow(ax, symval(q_ear_n), symval(q_ear_m), int(i), Fix(0L)) |> ignore
       let mut l = i
@@ -537,7 +542,7 @@ fn recoverorder2() -> Value raise {
       }
     }
   }
-  for i in 1..=mat__iv(q_nvar) {
+  for i in 1..<=mat__iv(q_nvar) {
     if mat__vref(q_ear_col, i) != i {
       movecol(ax, symval(q_ear_n), symval(q_ear_m), int(i), Fix(0L)) |> ignore
       let mut l = i
@@ -570,7 +575,7 @@ fn moverow(
 ) -> Value raise {
   let i = to_int(i)
   let j = to_int(j)
-  for k in 1..=to_int(ear_m) {
+  for k in 1..<=to_int(ear_m) {
     aset(ax, [j, k], aref(ax, [i, k])) |> ignore
   }
   Nil
@@ -586,7 +591,7 @@ fn movecol(
 ) -> Value raise {
   let i = to_int(i)
   let j = to_int(j)
-  for k in 1..=to_int(ear_n) {
+  for k in 1..<=to_int(ear_n) {
     aset(ax, [k, j], aref(ax, [k, i])) |> ignore
   }
   Nil
@@ -600,7 +605,7 @@ fn movecol(
 //     SUM(C(N)*X^E(N), FOR N=0,1 ... M)     X IS THE VARIABLE
 
 ///|
-fn mat__complexity(exp_ : Value) -> Int {
+fn mat__complexity(exp_ : Value) -> Int32 {
   if exp_ is Nil {
     0
   } else if equal(exp_, Fix(0L)) {
@@ -618,9 +623,14 @@ fn complexity(exp_ : Value) -> Value raise {
 }
 
 ///|
-fn mat__complexity_row(ax : Value, i : Int, j1 : Int, j2 : Int) -> Int raise {
+fn mat__complexity_row(
+  ax : Value,
+  i : Int32,
+  j1 : Int32,
+  j2 : Int32,
+) -> Int32 raise {
   let mut sum = 0
-  for j in j1..=j2 {
+  for j in j1..<=j2 {
     sum = sum +
       mat__complexity(
         aref(ax, [mat__vref(q_ear_row, i), mat__vref(q_ear_col, j)]),
@@ -630,9 +640,14 @@ fn mat__complexity_row(ax : Value, i : Int, j1 : Int, j2 : Int) -> Int raise {
 }
 
 ///|
-fn mat__complexity_col(ax : Value, j : Int, i1 : Int, i2 : Int) -> Int raise {
+fn mat__complexity_col(
+  ax : Value,
+  j : Int32,
+  i1 : Int32,
+  i2 : Int32,
+) -> Int32 raise {
   let mut sum = 0
-  for i in i1..=i2 {
+  for i in i1..<=i2 {
     sum = sum +
       mat__complexity(
         aref(ax, [mat__vref(q_ear_row, i), mat__vref(q_ear_col, j)]),
@@ -642,19 +657,32 @@ fn mat__complexity_col(ax : Value, j : Int, i1 : Int, i2 : Int) -> Int raise {
 }
 
 ///|
-fn complexity_slrow(ax : Value, i : Value, j1 : Value, j2 : Value) -> Value raise {
+fn complexity_slrow(
+  ax : Value,
+  i : Value,
+  j1 : Value,
+  j2 : Value,
+) -> Value raise {
   int(mat__complexity_row(ax, to_int(i), to_int(j1), to_int(j2)))
 }
 
 ///|
-fn complexity_slcol(ax : Value, j : Value, i1 : Value, i2 : Value) -> Value raise {
+fn complexity_slcol(
+  ax : Value,
+  j : Value,
+  i1 : Value,
+  i2 : Value,
+) -> Value raise {
   int(mat__complexity_col(ax, to_int(j), to_int(i1), to_int(i2)))
 }
 
 ///|
-fn mat__zerop_row(ax : Value, i : Int, j1 : Int, j2 : Int) -> Bool raise {
-  for j in j1..=j2 {
-    if !equal(aref(ax, [mat__vref(q_ear_row, i), mat__vref(q_ear_col, j)]), Fix(0L)) {
+fn mat__zerop_row(ax : Value, i : Int32, j1 : Int32, j2 : Int32) -> Bool raise {
+  for j in j1..<=j2 {
+    if !equal(
+        aref(ax, [mat__vref(q_ear_row, i), mat__vref(q_ear_col, j)]),
+        Fix(0L),
+      ) {
       return false
     }
   }
@@ -703,7 +731,7 @@ fn pivot(ax : Value, k : Value, n_starcpivot : Value) -> Value raise {
   // BUT IF *CPIVOT IS T, IT IS UNNECESSARY BECAUSE WE CAN DO THE COLUMN
   // PIVOT.
   while true {
-    for i in k..=mat__iv(q_nrow) {
+    for i in k..<=mat__iv(q_nrow) {
       if n_starcpivot.truthy() ||
         !equal(
           aref(ax, [mat__vref(q_ear_row, i), mat__vref(q_ear_col, k)]),
@@ -745,7 +773,7 @@ fn pivot(ax : Value, k : Value, n_starcpivot : Value) -> Value raise {
   let mut complexity_det_min = 1000000
   complexity_j_min = 1000000
   let n = mat__iv(q_ear_n)
-  for j in k..=mat__iv(q_nvar) {
+  for j in k..<=mat__iv(q_nvar) {
     let a = aref(ax, [mat__vref(q_ear_row, k), mat__vref(q_ear_col, j)])
     if !equal(a, Fix(0L)) {
       let complexity_det = mat__complexity(a)

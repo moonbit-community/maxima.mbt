@@ -187,10 +187,10 @@ fn simp_once_monomial(monom : Value) -> Value raise {
     }
     Nil
   } else if symval(q_d_dot_eps).truthy() &&
-    {
+    ({
       let tem = memq(q_d_eps, monom)
       tem.truthy() && memq(q_d_eps, cdr(tem)).truthy()
-    } {
+    }) {
     Fix(0L)
   } else {
     let mut tail = cdr(symval(q_d_dot_simplifications))
@@ -233,7 +233,7 @@ fn ndotsimp__d_dotsimp(expr : Value) -> Value raise {
 fn d_dot_factor(
   form : Value,
   variables : Value,
-  slot? : Value = Fix(1L),
+  slot~ : Value = Fix(1L),
 ) -> Value raise {
   // (check-arg variables $listp "macsyma list")
   if !d_listp(variables).truthy() {

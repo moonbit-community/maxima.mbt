@@ -62,7 +62,11 @@ fn psmake(p : Value, tpf : Value) -> Value raise {
 }
 
 ///|
-fn d_pade(taylor_form : Value, n__bound : Value, d__bound : Value) -> Value raise {
+fn d_pade(
+  taylor_form : Value,
+  n__bound : Value,
+  d__bound : Value,
+) -> Value raise {
   if !(d_ratp(taylor_form).truthy() && memq(q_trunc, car(taylor_form)).truthy()) {
     merr("pade: first argument must be a Taylor series; found: ~M", [
       taylor_form,
@@ -72,17 +76,19 @@ fn d_pade(taylor_form : Value, n__bound : Value, d__bound : Value) -> Value rais
   let hd = car(taylor_form)
   with_specials(
     [(q_varlist, third(hd)), (q_genvar, fourth(hd)), (q_tlist, fifth(hd))],
-    () => if psp(cdr(taylor_form)).truthy() {
-      cons(
-        list1(q_mlist),
-        pade(
-          cdr(taylor_form),
-          cons(car(tay_order(n__bound)), car(tay_order(d__bound))),
-          orig_trunc(car(mrat_tlist(taylor_form))),
-        ),
-      )
-    } else {
-      list2(list1(q_mlist), srdis(cdr(taylor_form)))
+    () => {
+      if psp(cdr(taylor_form)).truthy() {
+        cons(
+          list1(q_mlist),
+          pade(
+            cdr(taylor_form),
+            cons(car(tay_order(n__bound)), car(tay_order(d__bound))),
+            orig_trunc(car(mrat_tlist(taylor_form))),
+          ),
+        )
+      } else {
+        list2(list1(q_mlist), srdis(cdr(taylor_form)))
+      }
     },
   )
 }
@@ -110,7 +116,7 @@ fn pade(tpf : Value, bounds : Value, trunc : Value) -> Value raise {
     list1(r2)
   }
   while !(e0_q(pade_lexp(num(r2))).truthy() ||
-      e_gt_eq(pade_lexp(denom(r2)), denom(bounds)).truthy()) {
+        e_gt_eq(pade_lexp(denom(r2)), denom(bounds)).truthy()) {
     r1 = pade1(r1, r2)
     let tmp = r1
     r1 = r2
@@ -126,13 +132,15 @@ fn pade(tpf : Value, bounds : Value, trunc : Value) -> Value raise {
     }
   }
   mapcar(
-    r => d_ratsimp(
-      div_star(
-        srdis(psmake(eshift(num(r), ord), tpf)),
-        srdis(psmake(denom(r), tpf)),
-      ),
-      Nil,
-    ),
+    r => {
+      d_ratsimp(
+        div_star(
+          srdis(psmake(eshift(num(r), ord), tpf)),
+          srdis(psmake(denom(r), tpf)),
+        ),
+        Nil,
+      )
+    },
     ans,
   )
 }

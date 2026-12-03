@@ -55,27 +55,28 @@ fn solve__errcatch(f : () -> Value raise) -> Value raise {
     let body = () => {
       // WITH-ERRCATCH-TAG-$ERRORS
       let mut result : Value? = None
-      catch_tag(q_macsyma_quit, () => catch_tag(q_errorsw, () => {
-        // RAT-ERROR-TO-MERROR
-        let mut error_p = true
-        let error_args = catch_tag(q_rat_err, () => {
-          result = Some(f())
-          error_p = false
+      catch_tag(q_macsyma_quit, () => {
+        catch_tag(q_errorsw, () => {
+          // RAT-ERROR-TO-MERROR
+          let mut error_p = true
+          let error_args = catch_tag(q_rat_err, () => {
+            result = Some(f())
+            error_p = false
+            Nil
+          })
+          if error_p {
+            merror(car(error_args), cdr(error_args)) |> ignore
+          }
           Nil
         })
-        if error_p {
-          merror(car(error_args), cdr(error_args)) |> ignore
-        }
-        Nil
-      }))
+      })
       |> ignore
       match result {
         Some(v) => list1(v)
         None =>
-          with_special(q_ear_merror_signals__dolerror_p, t, () => merr(
-            "An error was caught by errcatch.",
-            [],
-          ))
+          with_special(q_ear_merror_signals__dolerror_p, t, () => {
+            merr("An error was caught by errcatch.", [])
+          })
       }
     }
     body() catch {
@@ -107,7 +108,11 @@ fn solve__errcatch(f : () -> Value raise) -> Value raise {
 fn allroot(exp_ : Value) -> Value raise {
   set(
     q_n_starfailures,
-    list_star([mk_simp(q_mequal, [exp_, exp_]), Fix(1L), symval(q_n_starfailures)]),
+    list_star([
+      mk_simp(q_mequal, [exp_, exp_]),
+      Fix(1L),
+      symval(q_n_starfailures),
+    ]),
   )
 }
 
@@ -150,9 +155,9 @@ fn d_solve(n_stareql : Value, varl? : Value) -> Value raise {
       if !varl_p {
         // If the variable list wasn't supplied we have to supply it
         // ourselves. Also remove constants like $%pi from the list.
-        varl = with_special(q_d_listconstvars, Nil, () => cdr(
-          d_listofvars(n_stareql),
-        ))
+        varl = with_special(q_d_listconstvars, Nil, () => {
+          cdr(d_listofvars(n_stareql))
+        })
         if varl.truthy() {
           varl = remc(varl)
         }
@@ -194,12 +199,7 @@ fn d_solve(n_stareql : Value, varl? : Value) -> Value raise {
       } else if varl_p || length(varl) == length(eql) {
         // We were given a variable list, or there are same # of eqns
         // as unknowns: SOLVEX.
-        eql = solvex(
-          eql,
-          varl,
-          lbool(!symval(q_d_programmode).truthy()),
-          t,
-        )
+        eql = solvex(eql, varl, lbool(!symval(q_d_programmode).truthy()), t)
         return if cdr(eql).truthy() && !d_listp(cadr(eql)).truthy() {
           list2(list1(q_mlist), eql)
         } else {
@@ -426,10 +426,10 @@ fn solve(n_starexp : Value, n_starvar : Value, mult : Value) -> Value raise {
         solve1a(exp_, solve__mult()) |> ignore
       } else if !pcoefp(exp_).truthy() &&
         cddr(exp_).truthy() &&
-        {
+        ({
           set(q_n_starg, solventhp(cdddr(exp_), cadr(exp_))) |> ignore
           !equal(Fix(1L), symval(q_n_starg))
-        } &&
+        }) &&
         solventh_p(exp_, symval(q_n_starg)).truthy() {
         ()
       } else if symval(q_d_solvefactors).truthy() {
@@ -473,34 +473,40 @@ fn float2rat(exp_ : Value) -> Value raise {
 /// is an expression that can be undefined or infinity for certain values of
 /// the variable in question.
 /// Passes multiplicity to recursive calls to solve.
-fn easy_cases(n_starexp : Value, n_starvar : Value, mult : Value) -> Value raise {
+fn easy_cases(
+  n_starexp : Value,
+  n_starvar : Value,
+  mult : Value,
+) -> Value raise {
   with_specials(
     [(q_n_starexp, n_starexp), (q_n_starvar, n_starvar), (q_mult, mult)],
-    () => if atom(n_starexp) || atom(car(n_starexp)) {
-      Nil
-    } else if eq(caar(n_starexp), q_mtimes) {
-      for term in cdr(n_starexp).iter() {
-        solve(term, n_starvar, mult) |> ignore
-      }
-      q_mtimes
-    } else if memq(caar(n_starexp), list2(q_mabs, q_p_signum)).truthy() {
-      // abs(x) = 0, signum(x) = 0  <=>  x = 0
-      solve(cadr(n_starexp), n_starvar, mult) |> ignore
-      caar(n_starexp)
-    } else if eq(caar(n_starexp), q_mexpt) {
-      if freeof(n_starvar, cadr(n_starexp)).truthy() &&
-        !zerop1(cadr(n_starexp)).truthy() {
-        // no solutions: c^x is never zero
-        q_mexpt
-      } else if integerp(caddr(n_starexp)) && plusp(caddr(n_starexp)) {
-        solve(cadr(n_starexp), n_starvar, muln_star([mult, caddr(n_starexp)]))
-        |> ignore
-        q_mexprat
+    () => {
+      if atom(n_starexp) || atom(car(n_starexp)) {
+        Nil
+      } else if eq(caar(n_starexp), q_mtimes) {
+        for term in cdr(n_starexp).iter() {
+          solve(term, n_starvar, mult) |> ignore
+        }
+        q_mtimes
+      } else if memq(caar(n_starexp), list2(q_mabs, q_p_signum)).truthy() {
+        // abs(x) = 0, signum(x) = 0  <=>  x = 0
+        solve(cadr(n_starexp), n_starvar, mult) |> ignore
+        caar(n_starexp)
+      } else if eq(caar(n_starexp), q_mexpt) {
+        if freeof(n_starvar, cadr(n_starexp)).truthy() &&
+          !zerop1(cadr(n_starexp)).truthy() {
+          // no solutions: c^x is never zero
+          q_mexpt
+        } else if integerp(caddr(n_starexp)) && plusp(caddr(n_starexp)) {
+          solve(cadr(n_starexp), n_starvar, muln_star([mult, caddr(n_starexp)]))
+          |> ignore
+          q_mexprat
+        } else {
+          Nil
+        }
       } else {
         Nil
       }
-    } else {
-      Nil
     },
   )
 }
@@ -575,7 +581,11 @@ fn extend_(f : Value, l1 : Value, l2 : Value, s : Value) -> Value raise {
   for j in 0..<n {
     let a = cdr(assoc_equal(nth(j, s), l1))
     let b = cdr(assoc_equal(nth(j, s), l2))
-    let r = if eq(f, q_n_plusmset) { n_plusmset(a, b) } else { funcall(f, [a, b]) }
+    let r = if eq(f, q_n_plusmset) {
+      n_plusmset(a, b)
+    } else {
+      funcall(f, [a, b])
+    }
     value = cons(cons(nth(j, s), r), value)
   }
   value
@@ -584,11 +594,18 @@ fn extend_(f : Value, l1 : Value, l2 : Value, s : Value) -> Value raise {
 ///|
 /// For the case where the value of assoc is NIL, we will need a special "+"
 fn n_plusmset(a : Value, b : Value) -> Value raise {
-  num_add(if a.truthy() { a } else { Fix(0L) }, if b.truthy() {
-    b
-  } else {
-    Fix(0L)
-  })
+  num_add(
+    if a.truthy() {
+      a
+    } else {
+      Fix(0L)
+    },
+    if b.truthy() {
+      b
+    } else {
+      Fix(0L)
+    },
+  )
 }
 
 ///|
@@ -792,10 +809,10 @@ fn solve1a(exp_ : Value, mult : Value) -> Value raise {
         solve_a_starf_ltx_gt_hatn_plusb(exp_, t)
       } else if equal(cadr(exp_), Fix(2L)) {
         solvequad(exp_)
-      } else if {
+      } else if ({
           set(q_n_starg, solventhp(cdddr(exp_), cadr(exp_))) |> ignore
           !equal(Fix(1L), symval(q_n_starg))
-        } &&
+        }) &&
         solventh_p(exp_, symval(q_n_starg)).truthy() {
         t
       } else if equal(cadr(exp_), Fix(3L)) {
@@ -824,10 +841,10 @@ fn solve_simplist(list_of_things : Value) -> Value raise {
 fn solve_by_decomposition(poly : Value, n_star_dolvar : Value) -> Value raise {
   let mut decomp : Value = Nil
   if !symval(q_d_solvedecomposes).truthy() ||
-    {
+    ({
       decomp = polydecomp(poly, car(poly))
       length(decomp) == 1
-    } {
+    }) {
     cons(Nil, list2(mk(q_mequal, [Fix(0L), pdis(poly)]), Fix(1L)))
   } else {
     decomp_trace(
@@ -954,27 +971,33 @@ fn solventhp(l : Value, gcd_ : Value) -> Value raise {
 /// looked for is where R vanishes - and such a point is a root only if
 /// *VARB vanishes there as well.
 fn solventh_invert(root : Value, mult : Value) -> Value raise {
-  with_special(q_mult, mult, () => if broken_freeof(solve__var(), caddr(root)).truthy() {
-    solve(root, symval(q_n_starmyvar), mult)
-  } else {
-    let found = with_specials(
-      [(q_n_starroots, Nil), (q_n_starfailures, Nil)],
-      () => {
-        solve(mk(q_mequal, [caddr(root), Fix(0L)]), symval(q_n_starmyvar), mult)
-        |> ignore
-        symval(q_n_starroots)
-      },
-    )
-    let mut l = found
-    while l is Cons(_) {
-      let r = car(l)
-      let m = cadr(l)
-      if zerop1(no_err_sub_var(caddr(r), symval(q_n_starvarb), solve__var())).truthy() {
-        set(q_n_starroots, list_star([r, m, symval(q_n_starroots)])) |> ignore
+  with_special(q_mult, mult, () => {
+    if broken_freeof(solve__var(), caddr(root)).truthy() {
+      solve(root, symval(q_n_starmyvar), mult)
+    } else {
+      let found = with_specials(
+        [(q_n_starroots, Nil), (q_n_starfailures, Nil)],
+        () => {
+          solve(
+            mk(q_mequal, [caddr(root), Fix(0L)]),
+            symval(q_n_starmyvar),
+            mult,
+          )
+          |> ignore
+          symval(q_n_starroots)
+        },
+      )
+      let mut l = found
+      while l is Cons(_) {
+        let r = car(l)
+        let m = cadr(l)
+        if zerop1(no_err_sub_var(caddr(r), symval(q_n_starvarb), solve__var())).truthy() {
+          set(q_n_starroots, list_star([r, m, symval(q_n_starroots)])) |> ignore
+        }
+        l = cddr(l)
       }
-      l = cddr(l)
+      Nil
     }
-    Nil
   })
 }
 
@@ -990,18 +1013,20 @@ fn solventh(exp_ : Value, n_starg : Value) -> Value raise {
       let wins = car(rts)
       with_special(q_n_starpower, mk(q_mexpt, [varb, n_starg]), () => {
         solve__map2c(
-          (w, z) => if atom(symval(q_n_starvarb)) {
-            solve(
-              mk(q_mequal, [symval(q_n_starpower), caddr(w)]),
-              symval(q_n_starvarb),
-              z,
-            )
-          } else {
-            let rts = re_solve_full(
-              mk(q_mequal, [symval(q_n_starpower), caddr(w)]),
-              symval(q_n_starvarb),
-            )
-            solve__map2c((a, b) => solventh_invert(a, b), car(rts))
+          (w, z) => {
+            if atom(symval(q_n_starvarb)) {
+              solve(
+                mk(q_mequal, [symval(q_n_starpower), caddr(w)]),
+                symval(q_n_starvarb),
+                z,
+              )
+            } else {
+              let rts = re_solve_full(
+                mk(q_mequal, [symval(q_n_starpower), caddr(w)]),
+                symval(q_n_starvarb),
+              )
+              solve__map2c((a, b) => solventh_invert(a, b), car(rts))
+            }
           },
           wins,
         )
@@ -1034,10 +1059,8 @@ fn solventh_p(exp_ : Value, n_starg : Value) -> Value raise {
     let failures = symval(q_n_starfailures)
     solventh(exp_, n_starg) |> ignore
     lbool(
-      !(
-        physical_equal_value(roots, symval(q_n_starroots)) &&
-        physical_equal_value(failures, symval(q_n_starfailures))
-      ),
+      !(physical_equal_value(roots, symval(q_n_starroots)) &&
+      physical_equal_value(failures, symval(q_n_starfailures))),
     )
   })
 }
@@ -1052,27 +1075,31 @@ fn solventh3(w : Value, n_starpower : Value, n_starvarb : Value) -> Value raise 
       (q_genvar, Nil),
       (q_n_starflg, Nil),
     ],
-    () => if broken_freeof(n_starvarb, w).truthy() {
-      w
-    } else {
-      let w1 = ratf(cadr(w))
-      let w2 = ratf(caddr(w))
-      set(
-        q_varlist,
-        mapcar(
-          h => if symval(q_n_starflg).truthy() {
-            h
-          } else if alike1(h, n_starvarb).truthy() {
-            set(q_n_starflg, t) |> ignore
-            n_starpower
-          } else {
-            h
-          },
-          symval(q_varlist),
-        ),
-      )
-      |> ignore
-      list3(car(w), rdis(cdr(w1)), rdis(cdr(w2)))
+    () => {
+      if broken_freeof(n_starvarb, w).truthy() {
+        w
+      } else {
+        let w1 = ratf(cadr(w))
+        let w2 = ratf(caddr(w))
+        set(
+          q_varlist,
+          mapcar(
+            h => {
+              if symval(q_n_starflg).truthy() {
+                h
+              } else if alike1(h, n_starvarb).truthy() {
+                set(q_n_starflg, t) |> ignore
+                n_starpower
+              } else {
+                h
+              }
+            },
+            symval(q_varlist),
+          ),
+        )
+        |> ignore
+        list3(car(w), rdis(cdr(w1)), rdis(cdr(w2)))
+      }
     },
   )
 }
@@ -1246,24 +1273,26 @@ fn solvequad(exp_ : Value) -> Value raise {
   b = pdis(pminus(b))
   a = pdis(ptimes(Fix(2L), a))
   // At this point, everything is back in general representation.
-  with_special(q_varlist, Nil, () => if equal(Fix(0L), discrim) {
-    solve3(
-      fullratsimp(mk(q_mquotient, [b, a])),
-      num_mul(Fix(2L), solve__mult()),
-    )
-  } else {
-    discrim = simpnrt(discrim, Fix(2L))
-    solve3(
-      fullratsimp(mk(q_mquotient, [mk(q_mplus, [b, discrim]), a])),
-      solve__mult(),
-    )
-    |> ignore
-    solve3(
-      fullratsimp(
-        mk(q_mquotient, [mk(q_mplus, [b, mk(q_mminus, [discrim])]), a]),
-      ),
-      solve__mult(),
-    )
+  with_special(q_varlist, Nil, () => {
+    if equal(Fix(0L), discrim) {
+      solve3(
+        fullratsimp(mk(q_mquotient, [b, a])),
+        num_mul(Fix(2L), solve__mult()),
+      )
+    } else {
+      discrim = simpnrt(discrim, Fix(2L))
+      solve3(
+        fullratsimp(mk(q_mquotient, [mk(q_mplus, [b, discrim]), a])),
+        solve__mult(),
+      )
+      |> ignore
+      solve3(
+        fullratsimp(
+          mk(q_mquotient, [mk(q_mplus, [b, mk(q_mminus, [discrim])]), a]),
+        ),
+        solve__mult(),
+      )
+    }
   })
 }
 
@@ -1271,7 +1300,7 @@ fn solvequad(exp_ : Value) -> Value raise {
 /// `(delete z l :count 1 :test #'equal)`
 fn solve__delete1_equal(z : Value, l : Value) -> Value {
   match l {
-    Cons({ car, cdr }) =>
+    Cons({ car, cdr, }) =>
       if equal(car, z) {
         cdr
       } else {
@@ -1304,13 +1333,15 @@ fn varsort(v : Value) -> Value raise {
 fn usolve(exp_ : Value, op : Value) -> Value raise {
   let myvar = symval(q_n_starmyvar)
   let var_ = solve__var()
-  let fail = () => set(
-    q_n_starfailures,
-    cons(
-      simplify(mk(q_mequal, [symval(q_n_starmyvar), exp_])),
-      cons(solve__mult(), symval(q_n_starfailures)),
-    ),
-  )
+  let fail = () => {
+    set(
+      q_n_starfailures,
+      cons(
+        simplify(mk(q_mequal, [symval(q_n_starmyvar), exp_])),
+        cons(solve__mult(), symval(q_n_starfailures)),
+      ),
+    )
+  }
   let inverse = if eq(op, q_mexpt) {
     if broken_freeof(var_, cadr(myvar)).truthy() {
       if equal(exp_, Fix(0L)) {
@@ -1334,9 +1365,7 @@ fn usolve(exp_ : Value, op : Value) -> Value raise {
       } else {
         mk(q_mplus, [
           cadr(myvar),
-          mk(q_mminus, [
-            mk(q_mexpt, [exp_, div_star(Fix(1L), caddr(myvar))]),
-          ]),
+          mk(q_mminus, [mk(q_mexpt, [exp_, div_star(Fix(1L), caddr(myvar))])]),
         ])
       }
     } else {
@@ -1550,7 +1579,7 @@ fn solvex(eql_ : Value, varl : Value, ind : Value, flag : Value) -> Value raise 
         return list1(list2(q_mlist, q_simp))
       }
       let xm = to_int(symval(q_xm_star))
-      for j in 0..=xm {
+      for j in 0..<=xm {
         // I put this in the value cell--wfs
         aset(symval(q_xa_star), [0, j], Nil) |> ignore
       }
@@ -1577,10 +1606,9 @@ fn linsort(meq_list : Value, var_list : Value) -> Value raise {
   let head = caar(meq_list)
   mapcar(
     x => cons(head, x),
-    sort_list(mapcar(x => cdr(x), meq_list), (x, y) => member_equal(
-      car(y),
-      member_equal(car(x), var_list),
-    ).truthy()),
+    sort_list(mapcar(x => cdr(x), meq_list), (x, y) => {
+      member_equal(car(y), member_equal(car(x), var_list)).truthy()
+    }),
   )
 }
 

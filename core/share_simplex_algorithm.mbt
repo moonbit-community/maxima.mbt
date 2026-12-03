@@ -13,20 +13,27 @@
 ///|
 /// `(maref ar i ...)`: the MAREF macro (transm.lisp) expands to MAREF1
 /// (trans2.lisp).
-fn share_simplex_algorithm__maref(ar : Value, inds : Array[Int]) -> Value raise {
+fn share_simplex_algorithm__maref(
+  ar : Value,
+  inds : Array[Int32],
+) -> Value raise {
   maref1(ar, list(inds.map(i => int(i))))
 }
 
 ///|
-fn share_simplex_algorithm__aref(tab : Value, i : Int, j : Int) -> Value raise {
+fn share_simplex_algorithm__aref(
+  tab : Value,
+  i : Int32,
+  j : Int32,
+) -> Value raise {
   aref(tab, [i, j])
 }
 
 ///|
 fn share_simplex_algorithm__aset(
   tab : Value,
-  i : Int,
-  j : Int,
+  i : Int32,
+  j : Int32,
   v : Value,
 ) -> Unit raise {
   aset(tab, [i, j], v) |> ignore
@@ -41,8 +48,7 @@ fn lp_rat_mlist_p(x : Value) -> Value raise {
 ///|
 fn lp_rat_matrix_p(x : Value) -> Value raise {
   lbool(
-    d_matrixp(x).truthy() &&
-    cdr(x).iter().all(e => lp_rat_mlist_p(e).truthy()),
+    d_matrixp(x).truthy() && cdr(x).iter().all(e => lp_rat_mlist_p(e).truthy()),
   )
 }
 
@@ -363,7 +369,8 @@ fn pivot_sx(
   |> ignore
   if meqp(symval(q_d_pivot_count_sx), symval(q_d_pivot_max_sx)).truthy() {
     d_print(list1(Str("Maximum number of pivots reached."))) |> ignore
-    d_print(list1(Str("Try setting a bigger value for pivot_max_sx."))) |> ignore
+    d_print(list1(Str("Try setting a bigger value for pivot_max_sx.")))
+    |> ignore
     d_print(list1(Str("Try setting scale_lp to true."))) |> ignore
     d_print(list1(Str(""))) |> ignore
     d_error(list1(Str("linear_program: maximum number of pivots reached.")))
@@ -413,7 +420,7 @@ fn run_out_of_basis_sx(
 ) -> Value raise {
   let nn = to_int(n)
   let ii = to_int(i)
-  let mut jp : Int? = None
+  let mut jp : Int32? = None
   let mut j = 0
   while !(j == nn || jp is Some(_)) {
     // if Tab[i,j]#0 then column j is not in the basis

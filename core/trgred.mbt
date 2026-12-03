@@ -55,7 +55,7 @@ fn trgred__trig12() -> Value {
 ///|
 /// Without the check for the value of $simp, trigreduce can enter an endless
 /// loop--for example trigreduce((-1)*x).
-fn d_trigreduce(exp_ : Value, var_? : Value = q_n_starnovar) -> Value raise {
+fn d_trigreduce(exp_ : Value, var_~ : Value = q_n_starnovar) -> Value raise {
   with_specials(
     [
       (q_var, var_),
@@ -106,8 +106,8 @@ fn sp1(e : Value) -> Value raise {
   } else if memq(
       caar(e),
       list([
-        q_p_asin, q_p_acos, q_p_atan, q_p_acot, q_p_asec, q_p_acsc, q_p_asinh,
-        q_p_acosh, q_p_atanh, q_p_acoth, q_p_asech, q_p_acsch,
+        q_p_asin, q_p_acos, q_p_atan, q_p_acot, q_p_asec, q_p_acsc, q_p_asinh, q_p_acosh,
+        q_p_atanh, q_p_acoth, q_p_asech, q_p_acsch,
       ]),
     ).truthy() {
     sp1atrig(caar(e), with_special(q_n_starnoexpand, t, () => sp1(cadr(e))))
@@ -177,7 +177,11 @@ fn gcdred(e : Value) -> Value raise {
 ///|
 fn sp1times(e : Value) -> Value raise {
   with_specials(
-    [(q_ear_trigbuckets, Nil), (q_ear_hyperbuckets, Nil), (q_n_starlin, list1(Fix(0L)))],
+    [
+      (q_ear_trigbuckets, Nil),
+      (q_ear_hyperbuckets, Nil),
+      (q_n_starlin, list1(Fix(0L))),
+    ],
     () => {
       let mut fr : Value = Nil
       let mut g = list1(Fix(1L))
@@ -200,10 +204,9 @@ fn sp1times(e : Value) -> Value raise {
       mapc(q => sp1sincos(q, Nil) |> ignore, symval(q_ear_hyperbuckets))
       |> ignore
       fr = cons(
-        with_special(q_d_float, Nil, () => power_star(
-          symval(q_n1_sl_sl2),
-          trgred__m_plus_l(symval(q_n_starlin)),
-        )),
+        with_special(q_d_float, Nil, () => {
+          power_star(symval(q_n1_sl_sl2), trgred__m_plus_l(symval(q_n_starlin)))
+        }),
         fr,
       )
       set(q_n_starlin, Nil) |> ignore
@@ -223,10 +226,9 @@ fn sp1times(e : Value) -> Value raise {
       let b2 = sp1tplus(symval(q_n_starlin), Nil)
       g = nconc_n([b1, b2, g])
       g = d_expand(
-        with_special(q_d_keepfloat, t, () => d_ratsimp(
-          cons(list1(q_mtimes), g),
-          Nil,
-        )),
+        with_special(q_d_keepfloat, t, () => {
+          d_ratsimp(cons(list1(q_mtimes), g), Nil)
+        }),
       )
       if mtimesp(g).truthy() {
         g = mapcar(x => sp1(x), cdr(g))
@@ -254,10 +256,10 @@ fn sp1tlin(l : Value, trig : Value) -> Value raise {
     integerp(caddr(cadr(l))) &&
     !atom(cadadr(l)) &&
     memq(caaadr(cadr(l)), ops).truthy() {
-    let a = funcall(
-      cdr(assq(caaadr(cadr(l)), symval(q_ear_sc_hatndisp))),
-      [caddr(cadr(l)), cadadr(cadr(l))],
-    )
+    let a = funcall(cdr(assq(caaadr(cadr(l)), symval(q_ear_sc_hatndisp))), [
+      caddr(cadr(l)),
+      cadadr(cadr(l)),
+    ])
     cons(a, sp1tlin(rplacd(l, cddr(l)), trig))
   } else if memq(caaadr(l), ops).truthy() {
     set(q_n_starlin, cons(cadr(l), symval(q_n_starlin))) |> ignore
@@ -270,7 +272,11 @@ fn sp1tlin(l : Value, trig : Value) -> Value raise {
 ///|
 /// multiply-sc-terms of SP1TPLUS: rewrites a*sc as a sum of sines and
 /// cosines, returning the list of terms of that sum.
-fn trgred__multiply_sc_terms(term : Value, sc : Value, trig : Value) -> Value raise {
+fn trgred__multiply_sc_terms(
+  term : Value,
+  sc : Value,
+  trig : Value,
+) -> Value raise {
   let coefficient = if mtimesp(term).truthy() { cadr(term) } else { Nil }
   let term_sc = if mtimesp(term).truthy() { caddr(term) } else { term }
   let expanded = sp1sintcos(term_sc, sc, trig)
@@ -516,20 +522,22 @@ fn sp1great(x : Value, y : Value) -> Value raise {
 ///|
 fn sp1untrep(b : Value) -> Value raise {
   mapcan(
-    buc => mapcar(
-      term => {
-        let bas = simplifya(
-          list2(list1(car(term)), mul2_star(car(b), car(buc))),
-          t,
-        )
-        if equal(cdr(term), Fix(1L)) {
-          bas
-        } else {
-          power_star(bas, cdr(term))
-        }
-      },
-      cdr(buc),
-    ),
+    buc => {
+      mapcar(
+        term => {
+          let bas = simplifya(
+            list2(list1(car(term)), mul2_star(car(b), car(buc))),
+            t,
+          )
+          if equal(cdr(term), Fix(1L)) {
+            bas
+          } else {
+            power_star(bas, cdr(term))
+          }
+        },
+        cdr(buc),
+      )
+    },
     cdr(b),
   )
 }
@@ -655,7 +663,9 @@ fn sp1expt(b : Value, e : Value) -> Value raise {
     sp1expt2(e)
   } else if !eq(var_, q_n_starnovar) && free(b, var_).truthy() {
     sp1expt2(mul2_star(list2(list1(q_p_log), b), e))
-  } else if consp(b) && consp(car(b)) && memq(caar(b), trgred__trig12()).truthy() {
+  } else if consp(b) &&
+    consp(car(b)) &&
+    memq(caar(b), trgred__trig12()).truthy() {
     if num_eq(signum1(e), Fix(-1L)) {
       sp1expt(list2(list1(zl_get(caar(b), q_recip)), cadr(b)), neg(e))
     } else if numberp(e) &&
@@ -704,7 +714,7 @@ fn non_negative_split(terms : Value) -> (Value, Value) raise {
 ///|
 /// Try to expand a logarithm for use in a power series in VAR by splitting
 /// up products.
-fn sp1log(e : Value, no_recurse? : Value = Nil) -> Value raise {
+fn sp1log(e : Value, no_recurse~ : Value = Nil) -> Value raise {
   let var_ = symval(q_var)
   if symval(q_n_startrigred).truthy() || atom(e) || free(e, var_).truthy() {
     // If E is free of VAR, is an atom, or we're supposed to be reducing
@@ -714,14 +724,14 @@ fn sp1log(e : Value, no_recurse? : Value = Nil) -> Value raise {
     // The logarithm of a sum doesn't simplify very nicely, but call $factor
     // to see if we can pull out one or more terms and then recurse.
     let exp_ = add2_star(Fix(-1L), e)
-    with_specials([(q_n_stara, Nil), (q_n_starn, Nil)], () => if smono(
-        exp_, var_,
-      ).truthy() {
-      list2(list1(q_p_log), e)
-    } else if no_recurse is Nil {
-      sp1log(d_factor(e), no_recurse=t)
-    } else {
-      sp1log2(e)
+    with_specials([(q_n_stara, Nil), (q_n_starn, Nil)], () => {
+      if smono(exp_, var_).truthy() {
+        list2(list1(q_p_log), e)
+      } else if no_recurse is Nil {
+        sp1log(d_factor(e), no_recurse=t)
+      } else {
+        sp1log2(e)
+      }
     })
   } else if eq(caar(e), q_mtimes) {
     // A product is much more promising: log(ab) => log(a)+log(b), pulling
@@ -813,8 +823,14 @@ fn expand_trig_of_sum(trigfun : Value, a : Value, b : Value) -> Value raise {
     f3 : Value,
     f4 : Value,
   ) -> Value raise {
-    let x = mul2_star(sp1trig(list2(list1(f1), a)), sp1trig(list2(list1(f2), b)))
-    let y = mul2_star(sp1trig(list2(list1(f3), a)), sp1trig(list2(list1(f4), b)))
+    let x = mul2_star(
+      sp1trig(list2(list1(f1), a)),
+      sp1trig(list2(list1(f2), b)),
+    )
+    let y = mul2_star(
+      sp1trig(list2(list1(f3), a)),
+      sp1trig(list2(list1(f4), b)),
+    )
     if plus {
       add2_star(x, y)
     } else {
@@ -832,7 +848,8 @@ fn expand_trig_of_sum(trigfun : Value, a : Value, b : Value) -> Value raise {
     expand_it(false, q_p_cosh, q_p_cosh, q_p_sinh, q_p_sinh)
   } else {
     raise LispError::SimpleError(
-      "ECASE: " + prin1_to_string(trigfun) +
+      "ECASE: " +
+      prin1_to_string(trigfun) +
       " fell through ECASE expression; wanted one of (%SIN %COS %SINH %COSH)",
     )
   }
@@ -903,10 +920,7 @@ fn sp1atrig(fn_ : Value, exp_ : Value) -> Value raise {
 fn sp1atrig2(fn_ : Value, exp_ : Value) -> Value raise {
   let mut fn_ = fn_
   let mut exp_ = exp_
-  if memq(
-      fn_,
-      list([q_p_cot, q_p_sec, q_p_csc, q_p_coth, q_p_sech, q_p_csch]),
-    ).truthy() {
+  if memq(fn_, list([q_p_cot, q_p_sec, q_p_csc, q_p_coth, q_p_sech, q_p_csch])).truthy() {
     exp_ = sp1(inv_star(exp_))
     fn_ = cdr(
       assq(
@@ -1012,15 +1026,20 @@ fn sc_hatn(
         q_trig_var,
         dosum(
           addn(
-            list1(muln_star([
-              Fix(2L),
-              mk(q_p_binomial, [p_n, q_k]),
-              coef,
-              list2(
-                fn_,
-                mul2_star(q_trig_var, add2_star(p_n, mul2_star(Fix(-2L), q_k))),
-              ),
-            ])),
+            list1(
+              muln_star([
+                Fix(2L),
+                mk(q_p_binomial, [p_n, q_k]),
+                coef,
+                list2(
+                  fn_,
+                  mul2_star(
+                    q_trig_var,
+                    add2_star(p_n, mul2_star(Fix(-2L), q_k)),
+                  ),
+                ),
+              ]),
+            ),
             Nil,
           ),
           q_k,
@@ -1038,37 +1057,40 @@ fn init_trgred() -> Unit raise {
   defvar_init(
     q_ear_trans_list_plus,
     lread(
-      #|((((mplus) ((coeffpt) (c true) ((mexpt) ((%tan) (var* (uvar) x true)) 2))
-      #|   (var* (uvar) c))
-      #|  ((mtimes) c ((mexpt) ((%sec) x) 2)))
-      #| (((mplus) ((coeffpt) (c true) ((mexpt) ((%cot) (var* (uvar) x true)) 2))
-      #|   (var* (uvar) c))
-      #|  ((mtimes) c ((mexpt) ((%csc) x) 2)))
-      #| (((mplus) ((coeffpt) (c true) ((mexpt) ((%tanh) (var* (uvar) x true)) 2))
-      #|   ((mtimes) -1 (var* (uvar) c)))
-      #|  ((mtimes) -1 c ((mexpt) ((%sech) x) 2)))
-      #| (((mplus) ((coeffpt) (c true) ((mexpt) ((%coth) (var* (uvar) x true)) 2))
-      #|   ((mtimes) -1 (var* (uvar) c)))
-      #|  ((mtimes) c ((mexpt) ((%csch) x) 2))))
-      ,
+      (
+        #|((((mplus) ((coeffpt) (c true) ((mexpt) ((%tan) (var* (uvar) x true)) 2))
+        #|   (var* (uvar) c))
+        #|  ((mtimes) c ((mexpt) ((%sec) x) 2)))
+        #| (((mplus) ((coeffpt) (c true) ((mexpt) ((%cot) (var* (uvar) x true)) 2))
+        #|   (var* (uvar) c))
+        #|  ((mtimes) c ((mexpt) ((%csc) x) 2)))
+        #| (((mplus) ((coeffpt) (c true) ((mexpt) ((%tanh) (var* (uvar) x true)) 2))
+        #|   ((mtimes) -1 (var* (uvar) c)))
+        #|  ((mtimes) -1 c ((mexpt) ((%sech) x) 2)))
+        #| (((mplus) ((coeffpt) (c true) ((mexpt) ((%coth) (var* (uvar) x true)) 2))
+        #|   ((mtimes) -1 (var* (uvar) c)))
+        #|  ((mtimes) c ((mexpt) ((%csch) x) 2))))
+      ),
     ),
   )
   defvar_init(
     q_ear_triglaws,
     lread(
-      #|(* %sin (* %cot %cos %sec %tan) %cos (* %tan %sin %csc %cot)
-      #|   %tan (* %cos %sin %csc %sec) %cot (* %sin %cos %sec %csc)
-      #|   %sec (* %sin %tan %cot %csc) %csc (* %cos %cot %tan %sec))
-      ,
+      (
+        #|(* %sin (* %cot %cos %sec %tan) %cos (* %tan %sin %csc %cot)
+        #|   %tan (* %cos %sin %csc %sec) %cot (* %sin %cos %sec %csc)
+        #|   %sec (* %sin %tan %cot %csc) %csc (* %cos %cot %tan %sec))
+      ),
     ),
   )
   defvar_init(
     q_ear_hyperlaws,
     lread(
-      #|(* %sinh (* %coth %cosh %sech %tanh) %cosh (* %tanh %sinh %csch %coth)
-      #|   %tanh (* %cosh %sinh %csch %sech) %coth (* %sinh %cosh %sech %csch)
-      #|   %sech (* %sinh %tanh %coth %csch) %csch (* %cosh %coth %tanh %sech))
-      ,
+      (
+        #|(* %sinh (* %coth %cosh %sech %tanh) %cosh (* %tanh %sinh %csch %coth)
+        #|   %tanh (* %cosh %sinh %csch %sech) %coth (* %sinh %cosh %sech %csch)
+        #|   %sech (* %sinh %tanh %coth %csch) %csch (* %cosh %coth %tanh %sech))
+      ),
     ),
   )
   defvar_init(

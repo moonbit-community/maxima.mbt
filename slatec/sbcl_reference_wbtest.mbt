@@ -8,7 +8,7 @@
 
 ///|
 test "sbcl reference 0: dbesj0" {
-  let r = dbesj0((-30.0))
+  let r = dbesj0(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -17,7 +17,7 @@ test "sbcl reference 0: dbesj0" {
 
 ///|
 test "sbcl reference 1: dbesj0" {
-  let r = dbesj0((-7.5))
+  let r = dbesj0(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -26,7 +26,7 @@ test "sbcl reference 1: dbesj0" {
 
 ///|
 test "sbcl reference 2: dbesj0" {
-  let r = dbesj0((-2.3))
+  let r = dbesj0(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -35,7 +35,7 @@ test "sbcl reference 2: dbesj0" {
 
 ///|
 test "sbcl reference 3: dbesj0" {
-  let r = dbesj0((-1.0))
+  let r = dbesj0(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -44,7 +44,7 @@ test "sbcl reference 3: dbesj0" {
 
 ///|
 test "sbcl reference 4: dbesj0" {
-  let r = dbesj0((-0.5))
+  let r = dbesj0(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -53,7 +53,7 @@ test "sbcl reference 4: dbesj0" {
 
 ///|
 test "sbcl reference 5: dbesj0" {
-  let r = dbesj0((-0.001))
+  let r = dbesj0(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -179,7 +179,7 @@ test "sbcl reference 18: dbesj0" {
 
 ///|
 test "sbcl reference 19: dbesj1" {
-  let r = dbesj1((-30.0))
+  let r = dbesj1(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -188,7 +188,7 @@ test "sbcl reference 19: dbesj1" {
 
 ///|
 test "sbcl reference 20: dbesj1" {
-  let r = dbesj1((-7.5))
+  let r = dbesj1(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -197,7 +197,7 @@ test "sbcl reference 20: dbesj1" {
 
 ///|
 test "sbcl reference 21: dbesj1" {
-  let r = dbesj1((-2.3))
+  let r = dbesj1(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -206,7 +206,7 @@ test "sbcl reference 21: dbesj1" {
 
 ///|
 test "sbcl reference 22: dbesj1" {
-  let r = dbesj1((-1.0))
+  let r = dbesj1(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -215,7 +215,7 @@ test "sbcl reference 22: dbesj1" {
 
 ///|
 test "sbcl reference 23: dbesj1" {
-  let r = dbesj1((-0.5))
+  let r = dbesj1(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -224,7 +224,7 @@ test "sbcl reference 23: dbesj1" {
 
 ///|
 test "sbcl reference 24: dbesj1" {
-  let r = dbesj1((-0.001))
+  let r = dbesj1(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -350,7 +350,7 @@ test "sbcl reference 37: dbesj1" {
 
 ///|
 test "sbcl reference 38: dbesi0" {
-  let r = dbesi0((-30.0))
+  let r = dbesi0(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -359,7 +359,7 @@ test "sbcl reference 38: dbesi0" {
 
 ///|
 test "sbcl reference 39: dbesi0" {
-  let r = dbesi0((-7.5))
+  let r = dbesi0(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -368,7 +368,7 @@ test "sbcl reference 39: dbesi0" {
 
 ///|
 test "sbcl reference 40: dbesi0" {
-  let r = dbesi0((-2.3))
+  let r = dbesi0(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -377,7 +377,7 @@ test "sbcl reference 40: dbesi0" {
 
 ///|
 test "sbcl reference 41: dbesi0" {
-  let r = dbesi0((-1.0))
+  let r = dbesi0(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -386,7 +386,7 @@ test "sbcl reference 41: dbesi0" {
 
 ///|
 test "sbcl reference 42: dbesi0" {
-  let r = dbesi0((-0.5))
+  let r = dbesi0(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -395,7 +395,7 @@ test "sbcl reference 42: dbesi0" {
 
 ///|
 test "sbcl reference 43: dbesi0" {
-  let r = dbesi0((-0.001))
+  let r = dbesi0(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -512,7 +512,7 @@ test "sbcl reference 55: dbesi0" {
 
 ///|
 test "sbcl reference 56: dbesi1" {
-  let r = dbesi1((-30.0))
+  let r = dbesi1(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -521,7 +521,7 @@ test "sbcl reference 56: dbesi1" {
 
 ///|
 test "sbcl reference 57: dbesi1" {
-  let r = dbesi1((-7.5))
+  let r = dbesi1(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -530,7 +530,7 @@ test "sbcl reference 57: dbesi1" {
 
 ///|
 test "sbcl reference 58: dbesi1" {
-  let r = dbesi1((-2.3))
+  let r = dbesi1(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -539,7 +539,7 @@ test "sbcl reference 58: dbesi1" {
 
 ///|
 test "sbcl reference 59: dbesi1" {
-  let r = dbesi1((-1.0))
+  let r = dbesi1(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -548,7 +548,7 @@ test "sbcl reference 59: dbesi1" {
 
 ///|
 test "sbcl reference 60: dbesi1" {
-  let r = dbesi1((-0.5))
+  let r = dbesi1(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -557,7 +557,7 @@ test "sbcl reference 60: dbesi1" {
 
 ///|
 test "sbcl reference 61: dbesi1" {
-  let r = dbesi1((-0.001))
+  let r = dbesi1(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -674,7 +674,7 @@ test "sbcl reference 73: dbesi1" {
 
 ///|
 test "sbcl reference 74: dbsi0e" {
-  let r = dbsi0e((-30.0))
+  let r = dbsi0e(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -683,7 +683,7 @@ test "sbcl reference 74: dbsi0e" {
 
 ///|
 test "sbcl reference 75: dbsi0e" {
-  let r = dbsi0e((-7.5))
+  let r = dbsi0e(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -692,7 +692,7 @@ test "sbcl reference 75: dbsi0e" {
 
 ///|
 test "sbcl reference 76: dbsi0e" {
-  let r = dbsi0e((-2.3))
+  let r = dbsi0e(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -701,7 +701,7 @@ test "sbcl reference 76: dbsi0e" {
 
 ///|
 test "sbcl reference 77: dbsi0e" {
-  let r = dbsi0e((-1.0))
+  let r = dbsi0e(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -710,7 +710,7 @@ test "sbcl reference 77: dbsi0e" {
 
 ///|
 test "sbcl reference 78: dbsi0e" {
-  let r = dbsi0e((-0.5))
+  let r = dbsi0e(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -719,7 +719,7 @@ test "sbcl reference 78: dbsi0e" {
 
 ///|
 test "sbcl reference 79: dbsi0e" {
-  let r = dbsi0e((-0.001))
+  let r = dbsi0e(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -845,7 +845,7 @@ test "sbcl reference 92: dbsi0e" {
 
 ///|
 test "sbcl reference 93: dbsi1e" {
-  let r = dbsi1e((-30.0))
+  let r = dbsi1e(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -854,7 +854,7 @@ test "sbcl reference 93: dbsi1e" {
 
 ///|
 test "sbcl reference 94: dbsi1e" {
-  let r = dbsi1e((-7.5))
+  let r = dbsi1e(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -863,7 +863,7 @@ test "sbcl reference 94: dbsi1e" {
 
 ///|
 test "sbcl reference 95: dbsi1e" {
-  let r = dbsi1e((-2.3))
+  let r = dbsi1e(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -872,7 +872,7 @@ test "sbcl reference 95: dbsi1e" {
 
 ///|
 test "sbcl reference 96: dbsi1e" {
-  let r = dbsi1e((-1.0))
+  let r = dbsi1e(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -881,7 +881,7 @@ test "sbcl reference 96: dbsi1e" {
 
 ///|
 test "sbcl reference 97: dbsi1e" {
-  let r = dbsi1e((-0.5))
+  let r = dbsi1e(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -890,7 +890,7 @@ test "sbcl reference 97: dbsi1e" {
 
 ///|
 test "sbcl reference 98: dbsi1e" {
-  let r = dbsi1e((-0.001))
+  let r = dbsi1e(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1016,7 +1016,7 @@ test "sbcl reference 111: dbsi1e" {
 
 ///|
 test "sbcl reference 112: derf" {
-  let r = derf((-30.0))
+  let r = derf(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1025,7 +1025,7 @@ test "sbcl reference 112: derf" {
 
 ///|
 test "sbcl reference 113: derf" {
-  let r = derf((-7.5))
+  let r = derf(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1034,7 +1034,7 @@ test "sbcl reference 113: derf" {
 
 ///|
 test "sbcl reference 114: derf" {
-  let r = derf((-2.3))
+  let r = derf(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1043,7 +1043,7 @@ test "sbcl reference 114: derf" {
 
 ///|
 test "sbcl reference 115: derf" {
-  let r = derf((-1.0))
+  let r = derf(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1052,7 +1052,7 @@ test "sbcl reference 115: derf" {
 
 ///|
 test "sbcl reference 116: derf" {
-  let r = derf((-0.5))
+  let r = derf(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1061,7 +1061,7 @@ test "sbcl reference 116: derf" {
 
 ///|
 test "sbcl reference 117: derf" {
-  let r = derf((-0.001))
+  let r = derf(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1187,7 +1187,7 @@ test "sbcl reference 130: derf" {
 
 ///|
 test "sbcl reference 131: dspenc" {
-  let r = dspenc((-30.0))
+  let r = dspenc(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1196,7 +1196,7 @@ test "sbcl reference 131: dspenc" {
 
 ///|
 test "sbcl reference 132: dspenc" {
-  let r = dspenc((-7.5))
+  let r = dspenc(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1205,7 +1205,7 @@ test "sbcl reference 132: dspenc" {
 
 ///|
 test "sbcl reference 133: dspenc" {
-  let r = dspenc((-2.3))
+  let r = dspenc(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1214,7 +1214,7 @@ test "sbcl reference 133: dspenc" {
 
 ///|
 test "sbcl reference 134: dspenc" {
-  let r = dspenc((-1.0))
+  let r = dspenc(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1223,7 +1223,7 @@ test "sbcl reference 134: dspenc" {
 
 ///|
 test "sbcl reference 135: dspenc" {
-  let r = dspenc((-0.5))
+  let r = dspenc(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1232,7 +1232,7 @@ test "sbcl reference 135: dspenc" {
 
 ///|
 test "sbcl reference 136: dspenc" {
-  let r = dspenc((-0.001))
+  let r = dspenc(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1358,7 +1358,7 @@ test "sbcl reference 149: dspenc" {
 
 ///|
 test "sbcl reference 150: dai" {
-  let r = dai((-30.0))
+  let r = dai(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1367,7 +1367,7 @@ test "sbcl reference 150: dai" {
 
 ///|
 test "sbcl reference 151: dai" {
-  let r = dai((-7.5))
+  let r = dai(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1376,7 +1376,7 @@ test "sbcl reference 151: dai" {
 
 ///|
 test "sbcl reference 152: dai" {
-  let r = dai((-2.3))
+  let r = dai(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1385,7 +1385,7 @@ test "sbcl reference 152: dai" {
 
 ///|
 test "sbcl reference 153: dai" {
-  let r = dai((-1.0))
+  let r = dai(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1394,7 +1394,7 @@ test "sbcl reference 153: dai" {
 
 ///|
 test "sbcl reference 154: dai" {
-  let r = dai((-0.5))
+  let r = dai(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1403,7 +1403,7 @@ test "sbcl reference 154: dai" {
 
 ///|
 test "sbcl reference 155: dai" {
-  let r = dai((-0.001))
+  let r = dai(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1529,7 +1529,7 @@ test "sbcl reference 168: dai" {
 
 ///|
 test "sbcl reference 169: daie" {
-  let r = daie((-30.0))
+  let r = daie(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1538,7 +1538,7 @@ test "sbcl reference 169: daie" {
 
 ///|
 test "sbcl reference 170: daie" {
-  let r = daie((-7.5))
+  let r = daie(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1547,7 +1547,7 @@ test "sbcl reference 170: daie" {
 
 ///|
 test "sbcl reference 171: daie" {
-  let r = daie((-2.3))
+  let r = daie(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1556,7 +1556,7 @@ test "sbcl reference 171: daie" {
 
 ///|
 test "sbcl reference 172: daie" {
-  let r = daie((-1.0))
+  let r = daie(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1565,7 +1565,7 @@ test "sbcl reference 172: daie" {
 
 ///|
 test "sbcl reference 173: daie" {
-  let r = daie((-0.5))
+  let r = daie(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1574,7 +1574,7 @@ test "sbcl reference 173: daie" {
 
 ///|
 test "sbcl reference 174: daie" {
-  let r = daie((-0.001))
+  let r = daie(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1700,7 +1700,7 @@ test "sbcl reference 187: daie" {
 
 ///|
 test "sbcl reference 188: dbi" {
-  let r = dbi((-30.0))
+  let r = dbi(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1709,7 +1709,7 @@ test "sbcl reference 188: dbi" {
 
 ///|
 test "sbcl reference 189: dbi" {
-  let r = dbi((-7.5))
+  let r = dbi(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1718,7 +1718,7 @@ test "sbcl reference 189: dbi" {
 
 ///|
 test "sbcl reference 190: dbi" {
-  let r = dbi((-2.3))
+  let r = dbi(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1727,7 +1727,7 @@ test "sbcl reference 190: dbi" {
 
 ///|
 test "sbcl reference 191: dbi" {
-  let r = dbi((-1.0))
+  let r = dbi(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1736,7 +1736,7 @@ test "sbcl reference 191: dbi" {
 
 ///|
 test "sbcl reference 192: dbi" {
-  let r = dbi((-0.5))
+  let r = dbi(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -1745,7 +1745,7 @@ test "sbcl reference 192: dbi" {
 
 ///|
 test "sbcl reference 193: dbi" {
-  let r = dbi((-0.001))
+  let r = dbi(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2276,7 +2276,7 @@ test "sbcl reference 251: dbesk1" {
 
 ///|
 test "sbcl reference 252: de1" {
-  let r = de1((-30.0))
+  let r = de1(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2285,7 +2285,7 @@ test "sbcl reference 252: de1" {
 
 ///|
 test "sbcl reference 253: de1" {
-  let r = de1((-7.5))
+  let r = de1(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2294,7 +2294,7 @@ test "sbcl reference 253: de1" {
 
 ///|
 test "sbcl reference 254: de1" {
-  let r = de1((-2.3))
+  let r = de1(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2303,7 +2303,7 @@ test "sbcl reference 254: de1" {
 
 ///|
 test "sbcl reference 255: de1" {
-  let r = de1((-1.0))
+  let r = de1(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2312,7 +2312,7 @@ test "sbcl reference 255: de1" {
 
 ///|
 test "sbcl reference 256: de1" {
-  let r = de1((-0.5))
+  let r = de1(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2321,7 +2321,7 @@ test "sbcl reference 256: de1" {
 
 ///|
 test "sbcl reference 257: de1" {
-  let r = de1((-0.001))
+  let r = de1(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2438,7 +2438,7 @@ test "sbcl reference 269: de1" {
 
 ///|
 test "sbcl reference 270: dgamma" {
-  let r = dgamma((-7.5))
+  let r = dgamma(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2447,7 +2447,7 @@ test "sbcl reference 270: dgamma" {
 
 ///|
 test "sbcl reference 271: dgamma" {
-  let r = dgamma((-2.3))
+  let r = dgamma(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2456,7 +2456,7 @@ test "sbcl reference 271: dgamma" {
 
 ///|
 test "sbcl reference 272: dgamma" {
-  let r = dgamma((-0.5))
+  let r = dgamma(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2627,7 +2627,7 @@ test "sbcl reference 290: d9lgmc" {
 
 ///|
 test "sbcl reference 291: djairy" {
-  let r = djairy((-5.0), 2.23606797749979, 7.453559924999299, 0.0, 0.0)
+  let r = djairy(-5.0, 2.23606797749979, 7.453559924999299, 0.0, 0.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2636,16 +2636,19 @@ test "sbcl reference 291: djairy" {
 
 ///|
 test "sbcl reference 292: dyairy" {
-  let r = dyairy((-5.0), 2.23606797749979, 7.453559924999299, 0.0, 0.0)
+  let r = dyairy(-5.0, 2.23606797749979, 7.453559924999299, 0.0, 0.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4612217596255138984 d4620077980852590534 d-4629218743089180967 d4605186529486940749")
+  assert_eq(
+    s.to_string(),
+    " = d4612217596255138984 d4620077980852590534 d-4629218743089180967 d4605186529486940749",
+  )
 }
 
 ///|
 test "sbcl reference 293: djairy" {
-  let r = djairy((-1.2), 1.0954451150103321, 0.8763560920082657, 0.0, 0.0)
+  let r = djairy(-1.2, 1.0954451150103321, 0.8763560920082657, 0.0, 0.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -2654,11 +2657,14 @@ test "sbcl reference 293: djairy" {
 
 ///|
 test "sbcl reference 294: dyairy" {
-  let r = dyairy((-1.2), 1.0954451150103321, 0.8763560920082657, 0.0, 0.0)
+  let r = dyairy(-1.2, 1.0954451150103321, 0.8763560920082657, 0.0, 0.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4607612265384412274 d4606068733484100999 d-4643154615966800112 d4603594942826917224")
+  assert_eq(
+    s.to_string(),
+    " = d4607612265384412274 d4606068733484100999 d-4643154615966800112 d4603594942826917224",
+  )
 }
 
 ///|
@@ -2694,7 +2700,10 @@ test "sbcl reference 298: dyairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4605711183112745720 d4600705185914210606 d4606942184689120258 d4604069584052741836")
+  assert_eq(
+    s.to_string(),
+    " = d4605711183112745720 d4600705185914210606 d4606942184689120258 d4604069584052741836",
+  )
 }
 
 ///|
@@ -2712,7 +2721,10 @@ test "sbcl reference 300: dyairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4610479282544200874 d4614982882171571373 d4624091931741049977 d4627145247605947973")
+  assert_eq(
+    s.to_string(),
+    " = d4610479282544200874 d4614982882171571373 d4624091931741049977 d4627145247605947973",
+  )
 }
 
 ///|
@@ -2730,7 +2742,10 @@ test "sbcl reference 302: dyairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4613937818241073152 d4625759767262920706 d4716529289582039523 d4723832906164686088")
+  assert_eq(
+    s.to_string(),
+    " = d4613937818241073152 d4625759767262920706 d4716529289582039523 d4723832906164686088",
+  )
 }
 
 ///|
@@ -2807,7 +2822,10 @@ test "sbcl reference 309: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4606628204093652789 d4597896661376200919 d4584478230601675843 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4606628204093652789 d4597896661376200919 d4584478230601675843 = i0",
+  )
 }
 
 ///|
@@ -2818,7 +2836,10 @@ test "sbcl reference 310: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4621692679326549854 d-4614066295162813217 d-4605559579508717227 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4621692679326549854 d-4614066295162813217 d-4605559579508717227 =",
+  )
 }
 
 ///|
@@ -2829,7 +2850,10 @@ test "sbcl reference 311: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4607468322484832254 d4598317430708543573 d4584758981725320494 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4607468322484832254 d4598317430708543573 d4584758981725320494 = i0",
+  )
 }
 
 ///|
@@ -2840,7 +2864,10 @@ test "sbcl reference 312: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4606501646314706608 d4610138766783454946 d4620186769384374712 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4606501646314706608 d4610138766783454946 d4620186769384374712 = i0",
+  )
 }
 
 ///|
@@ -2851,7 +2878,10 @@ test "sbcl reference 313: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603985180752547654 d4594803673658026478 d4581235072281389816 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603985180752547654 d4594803673658026478 d4581235072281389816 = i0",
+  )
 }
 
 ///|
@@ -2862,7 +2892,10 @@ test "sbcl reference 314: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4609542797634490167 d4613332105952141312 d4623197302514612711 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4609542797634490167 d4613332105952141312 d4623197302514612711 = i0",
+  )
 }
 
 ///|
@@ -2939,7 +2972,10 @@ test "sbcl reference 321: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4604482605295481726 d4594124321129694711 d4579845163585966249 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4604482605295481726 d4594124321129694711 d4579845163585966249 = i0",
+  )
 }
 
 ///|
@@ -2950,7 +2986,10 @@ test "sbcl reference 322: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4617918572402352803 d-4611789706690184990 d-4601850026961950531 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4617918572402352803 d-4611789706690184990 d-4601850026961950531 =",
+  )
 }
 
 ///|
@@ -2961,7 +3000,10 @@ test "sbcl reference 323: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4605119335434419643 d4594401149276599546 d4580170764040739716 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4605119335434419643 d4594401149276599546 d4580170764040739716 = i0",
+  )
 }
 
 ///|
@@ -2972,7 +3014,10 @@ test "sbcl reference 324: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4606970516550681914 d4612609767231079015 d4623794877077976333 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4606970516550681914 d4612609767231079015 d4623794877077976333 = i0",
+  )
 }
 
 ///|
@@ -2983,7 +3028,10 @@ test "sbcl reference 325: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4602095258300631963 d4591012527015722481 d4576628825761892613 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4602095258300631963 d4591012527015722481 d4576628825761892613 = i0",
+  )
 }
 
 ///|
@@ -2994,7 +3042,10 @@ test "sbcl reference 326: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4609929315800115504 d4616130603601809648 d4626962693842510639 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4609929315800115504 d4616130603601809648 d4626962693842510639 = i0",
+  )
 }
 
 ///|
@@ -3071,7 +3122,10 @@ test "sbcl reference 333: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4576478048381194298 d4559248587234820645 d4540569142893848137 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4576478048381194298 d4559248587234820645 d4540569142893848137 = i0",
+  )
 }
 
 ///|
@@ -3082,7 +3136,10 @@ test "sbcl reference 334: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4599223124187197275 d-4584282177339658037 d-4567169178233551166 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4599223124187197275 d-4584282177339658037 d-4567169178233551166 =",
+  )
 }
 
 ///|
@@ -3093,7 +3150,10 @@ test "sbcl reference 335: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4576671644635344861 d4559420671401274805 d4540694294407143241 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4576671644635344861 d4559420671401274805 d4540694294407143241 = i0",
+  )
 }
 
 ///|
@@ -3104,7 +3164,10 @@ test "sbcl reference 336: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4626442598666130640 d4641504217418926809 d4658651007860510504 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4626442598666130640 d4641504217418926809 d4658651007860510504 = i0",
+  )
 }
 
 ///|
@@ -3115,7 +3178,10 @@ test "sbcl reference 337: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4573343722237928474 d4556255405400320280 d4537377333330846875 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4573343722237928474 d4556255405400320280 d4537377333330846875 = i0",
+  )
 }
 
 ///|
@@ -3126,7 +3192,10 @@ test "sbcl reference 338: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4629936380670340646 d4644725614406363262 d4662024790977757770 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4629936380670340646 d4644725614406363262 d4662024790977757770 = i0",
+  )
 }
 
 ///|
@@ -3203,7 +3272,10 @@ test "sbcl reference 345: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4401428288344573538 d4376584003629897835 d4351073025568942064 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4401428288344573538 d4376584003629897835 d4351073025568942064 = i0",
+  )
 }
 
 ///|
@@ -3214,7 +3286,10 @@ test "sbcl reference 346: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4434013621622623130 d-4409295122552116727 d-4384624546076863937 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4434013621622623130 d-4409295122552116727 d-4384624546076863937 =",
+  )
 }
 
 ///|
@@ -3225,7 +3300,10 @@ test "sbcl reference 347: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4401491822137444583 d4376664046162844614 d4351119765714918237 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4401491822137444583 d4376664046162844614 d4351119765714918237 = i0",
+  )
 }
 
 ///|
@@ -3236,7 +3314,10 @@ test "sbcl reference 348: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4792393737460511546 d4816626038951325611 d4841827546077364057 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4792393737460511546 d4816626038951325611 d4841827546077364057 = i0",
+  )
 }
 
 ///|
@@ -3247,7 +3328,10 @@ test "sbcl reference 349: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4398262027893998737 d4373448454330615681 d4347712606334402619 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4398262027893998737 d4373448454330615681 d4347712606334402619 = i0",
+  )
 }
 
 ///|
@@ -3258,7 +3342,10 @@ test "sbcl reference 350: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4795681024530297195 d4819938516178844716 d4845046206685704681 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4795681024530297195 d4819938516178844716 d4845046206685704681 = i0",
+  )
 }
 
 ///|
@@ -3335,7 +3422,10 @@ test "sbcl reference 357: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3523131883624675329 d3490307108787808582 d3456614038294428520 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3523131883624675329 d3490307108787808582 d3456614038294428520 = i0",
+  )
 }
 
 ///|
@@ -3346,7 +3436,10 @@ test "sbcl reference 358: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-3564290493923669276 d-3530955495796975741 d-3498088209635914962 =")
+  assert_eq(
+    s.to_string(),
+    " | d-3564290493923669276 d-3530955495796975741 d-3498088209635914962 =",
+  )
 }
 
 ///|
@@ -3357,7 +3450,10 @@ test "sbcl reference 359: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3523149569951571592 d3490320520220309409 d3456633907083018879 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3523149569951571592 d3490320520220309409 d3456633907083018879 = i0",
+  )
 }
 
 ///|
@@ -3368,7 +3464,10 @@ test "sbcl reference 360: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5662051529570306880 d5694994166883541309 d5728517205109264890 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5662051529570306880 d5694994166883541309 d5728517205109264890 = i0",
+  )
 }
 
 ///|
@@ -3379,7 +3478,10 @@ test "sbcl reference 361: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3519889877910729282 d3486783027679641562 d3453595443330516968 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3519889877910729282 d3486783027679641562 d3453595443330516968 = i0",
+  )
 }
 
 ///|
@@ -3390,7 +3492,10 @@ test "sbcl reference 362: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5665583773678187662 d5698277452744155619 d5731449591475100891 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5665583773678187662 d5698277452744155619 d5731449591475100891 = i0",
+  )
 }
 
 ///|
@@ -3467,7 +3572,10 @@ test "sbcl reference 369: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4625015737388096621 d4599779563115002065 d4602428261598076617 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4625015737388096621 d4599779563115002065 d4602428261598076617 = i0",
+  )
 }
 
 ///|
@@ -3478,7 +3586,10 @@ test "sbcl reference 370: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4600460346176578602 d4599520434391942242 d-4628424983345610116 =")
+  assert_eq(
+    s.to_string(),
+    " | d4600460346176578602 d4599520434391942242 d-4628424983345610116 =",
+  )
 }
 
 ///|
@@ -3489,7 +3600,10 @@ test "sbcl reference 371: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4617181302345131504 d4616084617118993412 d4612238187756187273 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4617181302345131504 d4616084617118993412 d4612238187756187273 = i0",
+  )
 }
 
 ///|
@@ -3500,7 +3614,10 @@ test "sbcl reference 372: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4585167311244085087 d4585947972660289290 d4589025412327081659 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4585167311244085087 d4585947972660289290 d4589025412327081659 = i0",
+  )
 }
 
 ///|
@@ -3511,7 +3628,10 @@ test "sbcl reference 373: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4597923030726168187 d4596259449991833692 d4592719201932699430 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4597923030726168187 d4596259449991833692 d4592719201932699430 = i0",
+  )
 }
 
 ///|
@@ -3522,7 +3642,10 @@ test "sbcl reference 374: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4604460097291163882 d4605440097522393726 d4608242884037963082 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4604460097291163882 d4605440097522393726 d4608242884037963082 = i0",
+  )
 }
 
 ///|
@@ -3599,7 +3722,10 @@ test "sbcl reference 381: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4633861383246313752 d4601592327607112948 d4601747791484876293 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4633861383246313752 d4601592327607112948 d4601747791484876293 = i0",
+  )
 }
 
 ///|
@@ -3610,7 +3736,10 @@ test "sbcl reference 382: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4601848527970289809 d4595932990082944168 d-4624454995794529788 =")
+  assert_eq(
+    s.to_string(),
+    " | d4601848527970289809 d4595932990082944168 d-4624454995794529788 =",
+  )
 }
 
 ///|
@@ -3621,7 +3750,10 @@ test "sbcl reference 383: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4617065846380957898 d4614952660328106182 d4610729712338239681 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4617065846380957898 d4614952660328106182 d4610729712338239681 = i0",
+  )
 }
 
 ///|
@@ -3632,7 +3764,10 @@ test "sbcl reference 384: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4585233334432104014 d4586551192397954544 d4589969838284922434 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4585233334432104014 d4586551192397954544 d4589969838284922434 = i0",
+  )
 }
 
 ///|
@@ -3643,7 +3778,10 @@ test "sbcl reference 385: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4597739087878750942 d4595357741029635767 d4591077706558488701 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4597739087878750942 d4595357741029635767 d4591077706558488701 = i0",
+  )
 }
 
 ///|
@@ -3654,7 +3792,10 @@ test "sbcl reference 386: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4604542979239960177 d4606197347041998165 d4609338954268568217 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4604542979239960177 d4606197347041998165 d4609338954268568217 = i0",
+  )
 }
 
 ///|
@@ -3731,7 +3872,10 @@ test "sbcl reference 393: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4601106342906992888 d4596738817650524055 d4590255916386763997 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4601106342906992888 d4596738817650524055 d4590255916386763997 = i0",
+  )
 }
 
 ///|
@@ -3742,7 +3886,10 @@ test "sbcl reference 394: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4623052370159090322 d-4618873079118119277 d-4614977534819963654 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4623052370159090322 d-4618873079118119277 d-4614977534819963654 =",
+  )
 }
 
 ///|
@@ -3753,7 +3900,10 @@ test "sbcl reference 395: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4609503301340063623 d4603344610735388557 d4595516226522155799 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4609503301340063623 d4603344610735388557 d4595516226522155799 = i0",
+  )
 }
 
 ///|
@@ -3764,7 +3914,10 @@ test "sbcl reference 396: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4590721627556527542 d4595946323242631682 d4602886380462336226 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4590721627556527542 d4595946323242631682 d4602886380462336226 = i0",
+  )
 }
 
 ///|
@@ -3775,7 +3928,10 @@ test "sbcl reference 397: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4590100756027076031 d4583893024051699028 d4576210559023725175 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4590100756027076031 d4583893024051699028 d4576210559023725175 = i0",
+  )
 }
 
 ///|
@@ -3786,7 +3942,10 @@ test "sbcl reference 398: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4610282709966898265 d4615691534688822493 d4622103755339176118 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4610282709966898265 d4615691534688822493 d4622103755339176118 = i0",
+  )
 }
 
 ///|
@@ -3863,7 +4022,10 @@ test "sbcl reference 405: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4524846575944897816 d4511657776171165827 d4497803733343600671 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4524846575944897816 d4511657776171165827 d4497803733343600671 = i0",
+  )
 }
 
 ///|
@@ -3874,7 +4036,10 @@ test "sbcl reference 406: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4556943858743407059 d-4544100094117526813 d-4530946721930661174 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4556943858743407059 d-4544100094117526813 d-4530946721930661174 =",
+  )
 }
 
 ///|
@@ -3885,7 +4050,10 @@ test "sbcl reference 407: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4527296728039300070 d4513845781901403583 d4499949940331654331 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4527296728039300070 d4513845781901403583 d4499949940331654331 = i0",
+  )
 }
 
 ///|
@@ -3896,7 +4064,10 @@ test "sbcl reference 408: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4666363116188804255 d4679414159337423924 d4692888288032932012 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4666363116188804255 d4679414159337423924 d4692888288032932012 = i0",
+  )
 }
 
 ///|
@@ -3907,7 +4078,10 @@ test "sbcl reference 409: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4508126428665222027 d4494663308065802324 d4480609944442091194 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4508126428665222027 d4494663308065802324 d4480609944442091194 = i0",
+  )
 }
 
 ///|
@@ -3918,7 +4092,10 @@ test "sbcl reference 410: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4685689355544746741 d4698623001879314656 d4712087766987238471 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4685689355544746741 d4698623001879314656 d4712087766987238471 = i0",
+  )
 }
 
 ///|
@@ -3995,7 +4172,10 @@ test "sbcl reference 417: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3990891050966199669 d3969240061432442113 d3947565202333142643 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3990891050966199669 d3969240061432442113 d3947565202333142643 = i0",
+  )
 }
 
 ///|
@@ -4006,7 +4186,10 @@ test "sbcl reference 418: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4031808512354386679 d-4010587057005397928 d-3989015166758279956 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4031808512354386679 d-4010587057005397928 d-3989015166758279956 =",
+  )
 }
 
 ///|
@@ -4017,7 +4200,10 @@ test "sbcl reference 419: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3991491811910850857 d3969923377109500149 d3948324427132499009 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3991491811910850857 d3969923377109500149 d3948324427132499009 = i0",
+  )
 }
 
 ///|
@@ -4028,7 +4214,10 @@ test "sbcl reference 420: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5193692761343640259 d5215316157916406495 d5236674883923736378 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5193692761343640259 d5215316157916406495 d5236674883923736378 = i0",
+  )
 }
 
 ///|
@@ -4039,7 +4228,10 @@ test "sbcl reference 421: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3972296404084159999 d3950534821542575417 d3928748930822808988 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3972296404084159999 d3950534821542575417 d3928748930822808988 = i0",
+  )
 }
 
 ///|
@@ -4050,7 +4242,10 @@ test "sbcl reference 422: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5213123306692145022 d5234518270282310272 d5256215861136619787 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5213123306692145022 d5234518270282310272 d5256215861136619787 = i0",
+  )
 }
 
 ///|
@@ -4127,7 +4322,10 @@ test "sbcl reference 429: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4625343246827118990 d4586425904026093878 d4598258631861224103 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4625343246827118990 d4586425904026093878 d4598258631861224103 = i0",
+  )
 }
 
 ///|
@@ -4138,7 +4336,10 @@ test "sbcl reference 430: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4588183881779272804 d4598139746463878971 d-4649956576262664592 =")
+  assert_eq(
+    s.to_string(),
+    " | d4588183881779272804 d4598139746463878971 d-4649956576262664592 =",
+  )
 }
 
 ///|
@@ -4149,7 +4350,10 @@ test "sbcl reference 431: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4658410241420764187 d4658091980468868867 d4657235528341734887 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4658410241420764187 d4658091980468868867 d4657235528341734887 = i0",
+  )
 }
 
 ///|
@@ -4160,7 +4364,10 @@ test "sbcl reference 432: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4535868973281294211 d4536125371553779921 d4536969802565106400 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4535868973281294211 d4536125371553779921 d4536969802565106400 = i0",
+  )
 }
 
 ///|
@@ -4171,7 +4378,10 @@ test "sbcl reference 433: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4593773701647453418 d4593402317730316703 d4592128203963570560 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4593773701647453418 d4593402317730316703 d4592128203963570560 = i0",
+  )
 }
 
 ///|
@@ -4182,7 +4392,10 @@ test "sbcl reference 434: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4600726633653886129 d4601071332614991722 d4602206576193303290 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4600726633653886129 d4601071332614991722 d4602206576193303290 = i0",
+  )
 }
 
 ///|
@@ -4259,7 +4472,10 @@ test "sbcl reference 441: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4627192120354553276 d4594391978164198396 d4597538145547374905 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4627192120354553276 d4594391978164198396 d4597538145547374905 = i0",
+  )
 }
 
 ///|
@@ -4270,7 +4486,10 @@ test "sbcl reference 442: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594947829395181831 d4596647379689879283 d-4631037264869976873 =")
+  assert_eq(
+    s.to_string(),
+    " | d4594947829395181831 d4596647379689879283 d-4631037264869976873 =",
+  )
 }
 
 ///|
@@ -4281,7 +4500,10 @@ test "sbcl reference 443: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4658380875357463805 d4657882358119043368 d4656908250165680345 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4658380875357463805 d4657882358119043368 d4656908250165680345 = i0",
+  )
 }
 
 ///|
@@ -4292,7 +4514,10 @@ test "sbcl reference 444: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4535891565289345223 d4536309343621891189 d4537370476096009998 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4535891565289345223 d4536309343621891189 d4537370476096009998 = i0",
+  )
 }
 
 ///|
@@ -4303,7 +4528,10 @@ test "sbcl reference 445: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4593751858216664494 d4593090469918549214 d4591641323709023154 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4593751858216664494 d4593090469918549214 d4591641323709023154 = i0",
+  )
 }
 
 ///|
@@ -4314,7 +4542,10 @@ test "sbcl reference 446: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4600757006096059690 d4601318662599455387 d4602712028182954732 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4600757006096059690 d4601318662599455387 d4602712028182954732 = i0",
+  )
 }
 
 ///|
@@ -4391,7 +4622,10 @@ test "sbcl reference 453: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4596253388877562056 d-4631526842689016254 d-4624901097280402512 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4596253388877562056 d-4631526842689016254 d-4624901097280402512 = i0",
+  )
 }
 
 ///|
@@ -4402,7 +4636,10 @@ test "sbcl reference 454: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4628288863447311562 d-4625538231154975663 d-4651893321275285440 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4628288863447311562 d-4625538231154975663 d-4651893321275285440 =",
+  )
 }
 
 ///|
@@ -4413,7 +4650,10 @@ test "sbcl reference 455: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4656636308901729574 d4654253170308004900 d4651900505923422540 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4656636308901729574 d4654253170308004900 d4651900505923422540 = i0",
+  )
 }
 
 ///|
@@ -4424,7 +4664,10 @@ test "sbcl reference 456: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4537684505831828360 d4539811550487803030 d4541937173118643654 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4537684505831828360 d4539811550487803030 d4541937173118643654 = i0",
+  )
 }
 
 ///|
@@ -4435,7 +4678,10 @@ test "sbcl reference 457: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4591300516990855016 d4589527861173833706 d4586624196976238319 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4591300516990855016 d4589527861173833706 d4586624196976238319 = i0",
+  )
 }
 
 ///|
@@ -4446,7 +4692,10 @@ test "sbcl reference 458: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4602923117209888183 d4604476001032524362 d4607258041525489576 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4602923117209888183 d4604476001032524362 d4607258041525489576 = i0",
+  )
 }
 
 ///|
@@ -4523,7 +4772,10 @@ test "sbcl reference 465: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594440868206907082 d4590312316490744031 d4585501581843377999 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4594440868206907082 d4590312316490744031 d4585501581843377999 = i0",
+  )
 }
 
 ///|
@@ -4534,7 +4786,10 @@ test "sbcl reference 466: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4621282411673135149 d-4619024536695022581 d-4615576150679124713 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4621282411673135149 d-4619024536695022581 d-4615576150679124713 =",
+  )
 }
 
 ///|
@@ -4545,7 +4800,10 @@ test "sbcl reference 467: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4622609832586117150 d4616461751268437645 d4609339676031291338 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4622609832586117150 d4616461751268437645 d4609339676031291338 = i0",
+  )
 }
 
 ///|
@@ -4556,7 +4814,10 @@ test "sbcl reference 468: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4569045961474837398 d4575476225977365730 d4581682993013843984 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4569045961474837398 d4575476225977365730 d4581682993013843984 = i0",
+  )
 }
 
 ///|
@@ -4567,7 +4828,10 @@ test "sbcl reference 469: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4557914787171004770 d4551236714128868976 d4544582985860586245 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4557914787171004770 d4551236714128868976 d4544582985860586245 = i0",
+  )
 }
 
 ///|
@@ -4578,7 +4842,10 @@ test "sbcl reference 470: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4634338248316558043 d4640136941265788879 d4646808595937344658 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4634338248316558043 d4640136941265788879 d4646808595937344658 = i0",
+  )
 }
 
 ///|
@@ -4655,7 +4922,10 @@ test "sbcl reference 477: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4301723147130414265 d4288134282525649947 d4274421431338360939 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4301723147130414265 d4288134282525649947 d4274421431338360939 = i0",
+  )
 }
 
 ///|
@@ -4666,7 +4936,10 @@ test "sbcl reference 478: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4342451546778002236 d-4329030793053370563 d-4315407326185343698 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4342451546778002236 d-4329030793053370563 d-4315407326185343698 =",
+  )
 }
 
 ///|
@@ -4677,7 +4950,10 @@ test "sbcl reference 479: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4309839476889340089 d4295948504648698654 d4281885555287903290 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4309839476889340089 d4295948504648698654 d4281885555287903290 = i0",
+  )
 }
 
 ///|
@@ -4688,7 +4964,10 @@ test "sbcl reference 480: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4875431308832163897 d4889087742547416380 d4902924115568309610 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4875431308832163897 d4889087742547416380 d4902924115568309610 = i0",
+  )
 }
 
 ///|
@@ -4699,7 +4978,10 @@ test "sbcl reference 481: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4244508721413076293 d4230715137250558030 d4216793630925544397 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4244508721413076293 d4230715137250558030 d4216793630925544397 = i0",
+  )
 }
 
 ///|
@@ -4710,7 +4992,10 @@ test "sbcl reference 482: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4940677515155579294 d4954286208955620241 d4968015856947581267 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4940677515155579294 d4954286208955620241 d4968015856947581267 = i0",
+  )
 }
 
 ///|
@@ -4787,7 +5072,10 @@ test "sbcl reference 489: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4632484147092853855 d-4630150700330009715 d4590317428704481875 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4632484147092853855 d-4630150700330009715 d4590317428704481875 = i0",
+  )
 }
 
 ///|
@@ -4798,7 +5086,10 @@ test "sbcl reference 490: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4630255567975351523 d4590747924160329498 d4593522035779235256 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4630255567975351523 d4590747924160329498 d4593522035779235256 =",
+  )
 }
 
 ///|
@@ -4809,7 +5100,10 @@ test "sbcl reference 491: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4784722664103870283 d4784615019103084197 d4784302943139671087 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4784722664103870283 d4784615019103084197 d4784302943139671087 = i0",
+  )
 }
 
 ///|
@@ -4820,7 +5114,10 @@ test "sbcl reference 492: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4402271327259515560 d4402383053246933506 d4402729315055070854 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4402271327259515560 d4402383053246933506 d4402729315055070854 = i0",
+  )
 }
 
 ///|
@@ -4831,7 +5128,10 @@ test "sbcl reference 493: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4589935141580301989 d4589846538418139693 d4589589667063303671 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4589935141580301989 d4589846538418139693 d4589589667063303671 = i0",
+  )
 }
 
 ///|
@@ -4842,7 +5142,10 @@ test "sbcl reference 494: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4597378502709351945 d4597514239896489820 d4597934917349748905 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4597378502709351945 d4597514239896489820 d4597934917349748905 = i0",
+  )
 }
 
 ///|
@@ -4919,7 +5222,10 @@ test "sbcl reference 501: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4629516281270042002 d-4633737600656796415 d4593609156571877772 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4629516281270042002 d-4633737600656796415 d4593609156571877772 = i0",
+  )
 }
 
 ///|
@@ -4930,7 +5236,10 @@ test "sbcl reference 502: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4633988004330688790 d4593793250372946937 d4590185739071705014 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4633988004330688790 d4593793250372946937 d4590185739071705014 =",
+  )
 }
 
 ///|
@@ -4941,7 +5250,10 @@ test "sbcl reference 503: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4784712900252203696 d4784541813384466072 d4784173607494358312 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4784712900252203696 d4784541813384466072 d4784173607494358312 = i0",
+  )
 }
 
 ///|
@@ -4952,7 +5264,10 @@ test "sbcl reference 504: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4402281308524407103 d4402461207932707956 d4402883466064729438 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4402281308524407103 d4402461207932707956 d4402883466064729438 = i0",
+  )
 }
 
 ///|
@@ -4963,7 +5278,10 @@ test "sbcl reference 505: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4589927104903018086 d4589786282408937567 d4589483210218384457 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4589927104903018086 d4589786282408937567 d4589483210218384457 = i0",
+  )
 }
 
 ///|
@@ -4974,7 +5292,10 @@ test "sbcl reference 506: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4597390629062868857 d4597609190923138471 d4598122197184361121 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4597390629062868857 d4597609190923138471 d4598122197184361121 = i0",
+  )
 }
 
 ///|
@@ -5051,7 +5372,10 @@ test "sbcl reference 513: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594255389428712199 d4587482125585854035 d-4629543723524817086 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4594255389428712199 d4587482125585854035 d-4629543723524817086 = i0",
+  )
 }
 
 ///|
@@ -5062,7 +5386,10 @@ test "sbcl reference 514: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4585462581730894992 d-4629266296911542342 d-4633752466672801514 =")
+  assert_eq(
+    s.to_string(),
+    " | d4585462581730894992 d-4629266296911542342 d-4633752466672801514 =",
+  )
 }
 
 ///|
@@ -5073,7 +5400,10 @@ test "sbcl reference 515: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4784079196575229574 d4783523034992316948 d4782864969493044746 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4784079196575229574 d4783523034992316948 d4782864969493044746 = i0",
+  )
 }
 
 ///|
@@ -5084,7 +5414,10 @@ test "sbcl reference 516: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4403000293808368992 d4403773127034162952 d4404724018605755573 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4403000293808368992 d4403773127034162952 d4404724018605755573 = i0",
+  )
 }
 
 ///|
@@ -5095,7 +5428,10 @@ test "sbcl reference 517: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4589405500097929553 d4588727420900086233 d4587644106603655595 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4589405500097929553 d4588727420900086233 d4587644106603655595 = i0",
+  )
 }
 
 ///|
@@ -5106,7 +5442,10 @@ test "sbcl reference 518: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4598219676049543615 d4598689138036948311 d4599390430277320173 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4598219676049543615 d4598689138036948311 d4599390430277320173 = i0",
+  )
 }
 
 ///|
@@ -5183,7 +5522,10 @@ test "sbcl reference 525: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4639358750138664052 d4593754467161161530 d4593789957013084764 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4639358750138664052 d4593754467161161530 d4593789957013084764 = i0",
+  )
 }
 
 ///|
@@ -5194,7 +5536,10 @@ test "sbcl reference 526: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594495773115407176 d4590620401105612960 d-4632697775286976840 =")
+  assert_eq(
+    s.to_string(),
+    " | d4594495773115407176 d4590620401105612960 d-4632697775286976840 =",
+  )
 }
 
 ///|
@@ -5205,7 +5550,10 @@ test "sbcl reference 527: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4772321483505043480 d4769993929962883198 d4767241543865090147 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4772321483505043480 d4769993929962883198 d4767241543865090147 = i0",
+  )
 }
 
 ///|
@@ -5216,7 +5564,10 @@ test "sbcl reference 528: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4414448768485160586 d4416798238679888306 d4419271940826635942 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4414448768485160586 d4416798238679888306 d4419271940826635942 = i0",
+  )
 }
 
 ///|
@@ -5227,7 +5578,10 @@ test "sbcl reference 529: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4577337675300486602 d4575186486247099808 d4572359687199684114 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4577337675300486602 d4575186486247099808 d4572359687199684114 = i0",
+  )
 }
 
 ///|
@@ -5238,7 +5592,10 @@ test "sbcl reference 530: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4609269390038921315 d4611904903414235154 d4614161242232244450 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4609269390038921315 d4611904903414235154 d4614161242232244450 = i0",
+  )
 }
 
 ///|
@@ -5315,7 +5672,10 @@ test "sbcl reference 537: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4554284180977444279 d4548976318167668602 d4543159011166684599 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4554284180977444279 d4548976318167668602 d4543159011166684599 = i0",
+  )
 }
 
 ///|
@@ -5326,7 +5686,10 @@ test "sbcl reference 538: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4592694745411194083 d-4587619942374581898 d-4582227168331224344 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4592694745411194083 d-4587619942374581898 d-4582227168331224344 =",
+  )
 }
 
 ///|
@@ -5337,7 +5700,10 @@ test "sbcl reference 539: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4626117742989982938 d4618761965211963233 d4611708086926249264 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4626117742989982938 d4618761965211963233 d4611708086926249264 = i0",
+  )
 }
 
 ///|
@@ -5348,7 +5714,10 @@ test "sbcl reference 540: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4557909701856518597 d4564841551210845278 d4572189458750974958 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4557909701856518597 d4564841551210845278 d4572189458750974958 = i0",
+  )
 }
 
 ///|
@@ -5359,7 +5728,10 @@ test "sbcl reference 541: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4431464744282582146 d4423855483192405968 d4416474237322205513 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4431464744282582146 d4423855483192405968 d4416474237322205513 = i0",
+  )
 }
 
 ///|
@@ -5370,7 +5742,10 @@ test "sbcl reference 542: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4752589716549329105 d4760043424698653038 d4767034731364859667 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4752589716549329105 d4760043424698653038 d4767034731364859667 = i0",
+  )
 }
 
 ///|
@@ -5383,7 +5758,10 @@ test "sbcl reference 543: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4606628204093652789 d4597896661376200919 d4584478230601675843 | d4368650129439321895 d4359794963554709010 d4346335108629257577 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4606628204093652789 d4597896661376200919 d4584478230601675843 | d4368650129439321895 d4359794963554709010 d4346335108629257577 = i0 i0",
+  )
 }
 
 ///|
@@ -5396,7 +5774,10 @@ test "sbcl reference 544: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4607468322484832254 d4598317430708543573 d4584758981725320494 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4607468322484832254 d4598317430708543573 d4584758981725320494 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5409,7 +5790,10 @@ test "sbcl reference 545: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4606501646314706606 d4610138766783454944 d4620186769384374710 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4606501646314706606 d4610138766783454944 d4620186769384374710 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5426,7 +5810,10 @@ test "sbcl reference 546: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4621692679326549854 d-4614066295162813216 d-4605559579508717227 | d0 d0 d0 | d4606628204093652786 d4597896661376200917 d4584478230601675855 | d4601679357528225954 d4609305741691962592 d4617812457346058581 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4621692679326549854 d-4614066295162813216 d-4605559579508717227 | d0 d0 d0 | d4606628204093652786 d4597896661376200917 d4584478230601675855 | d4601679357528225954 d4609305741691962592 d4617812457346058581 = i0 i0",
+  )
 }
 
 ///|
@@ -5439,7 +5826,10 @@ test "sbcl reference 547: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4606628204093652786 d4597896661376200917 d4584478230601675855 | d-4621692679326549854 d-4614066295162813216 d-4605559579508717227 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4606628204093652786 d4597896661376200917 d4584478230601675855 | d-4621692679326549854 d-4614066295162813216 d-4605559579508717227 = i0 i0",
+  )
 }
 
 ///|
@@ -5452,7 +5842,10 @@ test "sbcl reference 548: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4606628204093652786 d4597896661376200917 d4584478230601675855 | d4601679357528225954 d4609305741691962592 d4617812457346058581 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4606628204093652786 d4597896661376200917 d4584478230601675855 | d4601679357528225954 d4609305741691962592 d4617812457346058581 = i0 i0",
+  )
 }
 
 ///|
@@ -5465,7 +5858,10 @@ test "sbcl reference 549: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4606628204093652789 d4597896661376200919 d4584478230601675843 | d4368650129439321895 d4359794963554709010 d4346335108629257577 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4606628204093652789 d4597896661376200919 d4584478230601675843 | d4368650129439321895 d4359794963554709010 d4346335108629257577 = i0 i0",
+  )
 }
 
 ///|
@@ -5478,7 +5874,10 @@ test "sbcl reference 550: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603985180752547654 d4594803673658026478 d4581235072281389816 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603985180752547654 d4594803673658026478 d4581235072281389816 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5491,7 +5890,10 @@ test "sbcl reference 551: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4609542797634490165 d4613332105952141310 d4623197302514612709 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4609542797634490165 d4613332105952141310 d4623197302514612709 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5508,7 +5910,10 @@ test "sbcl reference 552: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4621692679326549857 d-4614066295162813216 d-4605559579508717226 | d0 d0 d0 | d4603673854422445879 d-4620822004947314866 d-4610375753340688523 | d4605741521658700035 d4609017582496319214 d4617078993986882253 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4621692679326549857 d-4614066295162813216 d-4605559579508717226 | d0 d0 d0 | d4603673854422445879 d-4620822004947314866 d-4610375753340688523 | d4605741521658700035 d4609017582496319214 d4617078993986882253 = i0 i0",
+  )
 }
 
 ///|
@@ -5521,7 +5926,10 @@ test "sbcl reference 553: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603673854422445879 d-4620822004947314866 d-4610375753340688523 | d-4617630515196075773 d-4614354454358456594 d-4606293042867893555 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603673854422445879 d-4620822004947314866 d-4610375753340688523 | d-4617630515196075773 d-4614354454358456594 d-4606293042867893555 = i0 i0",
+  )
 }
 
 ///|
@@ -5534,7 +5942,10 @@ test "sbcl reference 554: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603673854422445879 d-4620822004947314866 d-4610375753340688523 | d4605741521658700035 d4609017582496319214 d4617078993986882253 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603673854422445879 d-4620822004947314866 d-4610375753340688523 | d4605741521658700035 d4609017582496319214 d4617078993986882253 = i0 i0",
+  )
 }
 
 ///|
@@ -5547,7 +5958,10 @@ test "sbcl reference 555: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603047878262809112 d4591272224507378124 d4576478048381194303 | d4363988038922010624 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603047878262809112 d4591272224507378124 d4576478048381194303 | d4363988038922010624 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5560,7 +5974,10 @@ test "sbcl reference 556: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603471390438407914 d4591611023044542520 d4576671644635344865 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603471390438407914 d4591611023044542520 d4576671644635344865 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5573,7 +5990,10 @@ test "sbcl reference 557: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4607520403159174698 d4614444794779809087 d4626442598666130642 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4607520403159174698 d4614444794779809087 d4626442598666130642 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5590,7 +6010,10 @@ test "sbcl reference 558: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4616277475354960660 d-4610511782398105862 d-4599223124187197271 | d0 d0 d0 | d4603047878262809108 d4591272224507378144 d4576478048381195264 | d4607094561499815148 d4612860254456669946 d4624148912667578537 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4616277475354960660 d-4610511782398105862 d-4599223124187197271 | d0 d0 d0 | d4603047878262809108 d4591272224507378144 d4576478048381195264 | d4607094561499815148 d4612860254456669946 d4624148912667578537 = i0 i0",
+  )
 }
 
 ///|
@@ -5603,7 +6026,10 @@ test "sbcl reference 559: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603047878262809108 d4591272224507378144 d4576478048381195264 | d-4616277475354960660 d-4610511782398105862 d-4599223124187197271 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603047878262809108 d4591272224507378144 d4576478048381195264 | d-4616277475354960660 d-4610511782398105862 d-4599223124187197271 = i0 i0",
+  )
 }
 
 ///|
@@ -5616,7 +6042,10 @@ test "sbcl reference 560: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603047878262809108 d4591272224507378144 d4576478048381195264 | d4607094561499815148 d4612860254456669946 d4624148912667578537 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603047878262809108 d4591272224507378144 d4576478048381195264 | d4607094561499815148 d4612860254456669946 d4624148912667578537 = i0 i0",
+  )
 }
 
 ///|
@@ -5629,7 +6058,10 @@ test "sbcl reference 561: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603047878262809112 d4591272224507378124 d4576478048381194303 | d4363988038922010624 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603047878262809112 d4591272224507378124 d4576478048381194303 | d4363988038922010624 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5642,7 +6074,10 @@ test "sbcl reference 562: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4600096199969429708 d4588587475686071034 d4573343722237928477 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4600096199969429708 d4588587475686071034 d4573343722237928477 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5655,7 +6090,10 @@ test "sbcl reference 563: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4610661241675116395 d4617672835304240016 d4629936380670340647 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4610661241675116395 d4617672835304240016 d4629936380670340647 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5672,7 +6110,10 @@ test "sbcl reference 564: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4616277475354960659 d-4610511782398105861 d-4599223124187197272 | d0 d0 d0 | d0 d-4615611449685664917 d-4604063366432691936 | d4607760587169110892 d4612264186796481388 d4623177049049896372 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4616277475354960659 d-4610511782398105861 d-4599223124187197272 | d0 d0 d0 | d0 d-4615611449685664917 d-4604063366432691936 | d4607760587169110892 d4612264186796481388 d4623177049049896372 = i0 i0",
+  )
 }
 
 ///|
@@ -5685,7 +6126,10 @@ test "sbcl reference 565: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d0 d-4615611449685664917 d-4604063366432691936 | d-4615611449685664916 d-4611107850058294420 d-4600194987804879436 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d0 d-4615611449685664917 d-4604063366432691936 | d-4615611449685664916 d-4611107850058294420 d-4600194987804879436 = i0 i0",
+  )
 }
 
 ///|
@@ -5698,7 +6142,10 @@ test "sbcl reference 566: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d0 d-4615611449685664917 d-4604063366432691936 | d4607760587169110892 d4612264186796481388 d4623177049049896372 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d0 d-4615611449685664917 d-4604063366432691936 | d4607760587169110892 d4612264186796481388 d4623177049049896372 = i0 i0",
+  )
 }
 
 ///|
@@ -5711,7 +6158,10 @@ test "sbcl reference 567: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4580558623681681158 d4563702815959853472 d4545347999105207467 | d-4877398396442247168 d-4895412794951729152 d-4915678993274896384 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4580558623681681158 d4563702815959853472 d4545347999105207467 | d-4877398396442247168 d-4895412794951729152 d-4915678993274896384 = i0 i0",
+  )
 }
 
 ///|
@@ -5724,7 +6174,10 @@ test "sbcl reference 568: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4580750813544628614 d4563883698847851822 d4545485813884604651 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4580750813544628614 d4563883698847851822 d4545485813884604651 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5737,7 +6190,10 @@ test "sbcl reference 569: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4623069230731458489 d4637598456264315237 d4654185719373937937 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4623069230731458489 d4637598456264315237 d4654185719373937937 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5754,7 +6210,10 @@ test "sbcl reference 570: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4602340425674609532 d-4588356079105927155 d-4571598723358913438 | d0 d0 d0 | d4580558623681681280 d4563702815959875584 d4545347999114461184 | d4621031611180166276 d4635015957748848653 d4651773313495862370 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4602340425674609532 d-4588356079105927155 d-4571598723358913438 | d0 d0 d0 | d4580558623681681280 d4563702815959875584 d4545347999114461184 | d4621031611180166276 d4635015957748848653 d4651773313495862370 = i0 i0",
+  )
 }
 
 ///|
@@ -5767,7 +6226,10 @@ test "sbcl reference 571: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4580558623681681280 d4563702815959875584 d4545347999114461184 | d-4602340425674609532 d-4588356079105927155 d-4571598723358913438 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4580558623681681280 d4563702815959875584 d4545347999114461184 | d-4602340425674609532 d-4588356079105927155 d-4571598723358913438 = i0 i0",
+  )
 }
 
 ///|
@@ -5780,7 +6242,10 @@ test "sbcl reference 572: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4580558623681681280 d4563702815959875584 d4545347999114461184 | d4621031611180166276 d4635015957748848653 d4651773313495862370 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4580558623681681280 d4563702815959875584 d4545347999114461184 | d4621031611180166276 d4635015957748848653 d4651773313495862370 = i0 i0",
+  )
 }
 
 ///|
@@ -5793,7 +6258,10 @@ test "sbcl reference 573: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4580558623681681158 d4563702815959853472 d4545347999105207467 | d-4877398396442247168 d-4895412794951729152 d-4915678993274896384 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4580558623681681158 d4563702815959853472 d4545347999105207467 | d-4877398396442247168 d-4895412794951729152 d-4915678993274896384 = i0 i0",
+  )
 }
 
 ///|
@@ -5806,7 +6274,10 @@ test "sbcl reference 574: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4577332461378412049 d4560709788484525476 d4542230197391457378 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4577332461378412049 d4560709788484525476 d4542230197391457378 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5819,7 +6290,10 @@ test "sbcl reference 575: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4626364499559255736 d4640714849282233024 d4657552773546756441 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4626364499559255736 d4640714849282233024 d4657552773546756441 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5836,7 +6310,10 @@ test "sbcl reference 576: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4602340425674609532 d-4588356079105927155 d-4571598723358913436 | d0 d0 d0 | d-4607060070389051039 d-4593078569808647517 d-4576454645279241980 | d4620193695021255453 d4634365287192074460 d4650725163760299216 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4602340425674609532 d-4588356079105927155 d-4571598723358913436 | d0 d0 d0 | d-4607060070389051039 d-4593078569808647517 d-4576454645279241980 | d4620193695021255453 d4634365287192074460 d4650725163760299216 = i0 i0",
+  )
 }
 
 ///|
@@ -5849,7 +6326,10 @@ test "sbcl reference 577: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4607060070389051039 d-4593078569808647517 d-4576454645279241980 | d-4603178341833520355 d-4589006749662701348 d-4572646873094476592 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4607060070389051039 d-4593078569808647517 d-4576454645279241980 | d-4603178341833520355 d-4589006749662701348 d-4572646873094476592 = i0 i0",
+  )
 }
 
 ///|
@@ -5862,7 +6342,10 @@ test "sbcl reference 578: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4607060070389051039 d-4593078569808647517 d-4576454645279241980 | d4620193695021255453 d4634365287192074460 d4650725163760299216 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4607060070389051039 d-4593078569808647517 d-4576454645279241980 | d4620193695021255453 d4634365287192074460 d4650725163760299216 = i0 i0",
+  )
 }
 
 ///|
@@ -5875,7 +6358,10 @@ test "sbcl reference 579: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4394038231800555564 d4369011515385488727 d4343151305976360981 | d-5053212960047838109 d-5078672937552856408 d-5104332572673131104 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4394038231800555564 d4369011515385488727 d4343151305976360981 | d-5053212960047838109 d-5078672937552856408 d-5104332572673131104 = i0 i0",
+  )
 }
 
 ///|
@@ -5888,7 +6374,10 @@ test "sbcl reference 580: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4394117102240662758 d4369060051017790101 d4343206775248924008 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4394117102240662758 d4369060051017790101 d4343206775248924008 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5901,7 +6390,10 @@ test "sbcl reference 581: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4799574255929849860 d4824178797817793793 d4849364175593573729 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4799574255929849860 d4824178797817793793 d4849364175593573729 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5918,7 +6410,10 @@ test "sbcl reference 582: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4426549875525117804 d-4402163721046418664 d-4376859639396574336 | d0 d0 d0 | d4554899272308624686 d4579761241815398160 d4604627876148835530 | d4796822161329658004 d4821208315808357144 d4846512397458201472 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4426549875525117804 d-4402163721046418664 d-4376859639396574336 | d0 d0 d0 | d4554899272308624686 d4579761241815398160 d4604627876148835530 | d4796822161329658004 d4821208315808357144 d4846512397458201472 = i0 i0",
+  )
 }
 
 ///|
@@ -5931,7 +6426,10 @@ test "sbcl reference 583: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4554899272308624686 d4579761241815398160 d4604627876148835530 | d-4426549875525117804 d-4402163721046418664 d-4376859639396574336 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4554899272308624686 d4579761241815398160 d4604627876148835530 | d-4426549875525117804 d-4402163721046418664 d-4376859639396574336 = i0 i0",
+  )
 }
 
 ///|
@@ -5944,7 +6442,10 @@ test "sbcl reference 584: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4554899272308624686 d4579761241815398160 d4604627876148835530 | d4796822161329658004 d4821208315808357144 d4846512397458201472 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4554899272308624686 d4579761241815398160 d4604627876148835530 | d4796822161329658004 d4821208315808357144 d4846512397458201472 = i0 i0",
+  )
 }
 
 ///|
@@ -5957,7 +6458,10 @@ test "sbcl reference 585: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4394038231800555564 d4369011515385488727 d4343151305976360981 | d-5053212960047838109 d-5078672937552856408 d-5104332572673131104 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4394038231800555564 d4369011515385488727 d4343151305976360981 | d-5053212960047838109 d-5078672937552856408 d-5104332572673131104 = i0 i0",
+  )
 }
 
 ///|
@@ -5970,7 +6474,10 @@ test "sbcl reference 586: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4391122381444695902 d4365637100979687293 d4340032749436665499 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4391122381444695902 d4365637100979687293 d4340032749436665499 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -5983,7 +6490,10 @@ test "sbcl reference 587: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4802717659984653360 d4827634663520888964 d4852463612941748881 | d0 d0 d0 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4802717659984653360 d4827634663520888964 d4852463612941748881 | d0 d0 d0 = i0 i0",
+  )
 }
 
 ///|
@@ -6000,7 +6510,10 @@ test "sbcl reference 588: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4426549875525117803 d-4402163721046418660 d-4376859639396574334 | d0 d0 d0 | d-4431258897068670523 d-4406949615211044656 d-4381574859623216445 | d4796088465170883700 d4820368493725572991 d4845882829298051553 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4426549875525117803 d-4402163721046418660 d-4376859639396574334 | d0 d0 d0 | d-4431258897068670523 d-4406949615211044656 d-4381574859623216445 | d4796088465170883700 d4820368493725572991 d4845882829298051553 = i0 i0",
+  )
 }
 
 ///|
@@ -6013,7 +6526,10 @@ test "sbcl reference 589: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4431258897068670523 d-4406949615211044656 d-4381574859623216445 | d-4427283571683892108 d-4403003543129202817 d-4377489207556724255 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4431258897068670523 d-4406949615211044656 d-4381574859623216445 | d-4427283571683892108 d-4403003543129202817 d-4377489207556724255 = i0 i0",
+  )
 }
 
 ///|
@@ -6026,7 +6542,10 @@ test "sbcl reference 590: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4431258897068670523 d-4406949615211044656 d-4381574859623216445 | d4796088465170883700 d4820368493725572991 d4845882829298051553 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4431258897068670523 d-4406949615211044656 d-4381574859623216445 | d4796088465170883700 d4820368493725572991 d4845882829298051553 = i0 i0",
+  )
 }
 
 ///|
@@ -6111,7 +6630,10 @@ test "sbcl reference 599: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4605814722307925658 d4609935261374408564 d4595656782991040040 | d-4612816218564391678 d4600845085305669070 d4606362603455559093 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4605814722307925658 d4609935261374408564 d4595656782991040040 | d-4612816218564391678 d4600845085305669070 d4606362603455559093 = i0 i0",
+  )
 }
 
 ///|
@@ -6124,7 +6646,10 @@ test "sbcl reference 600: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4593898185729453298 d-4628718200069943486 d-4620709327372741267 | d4607684582594385001 d4607629119267263635 d4602434636145019159 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4593898185729453298 d-4628718200069943486 d-4620709327372741267 | d4607684582594385001 d4607629119267263635 d4602434636145019159 = i0 i0",
+  )
 }
 
 ///|
@@ -6137,7 +6662,10 @@ test "sbcl reference 601: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4629517214206949922 d-4628368052780971669 d-4624726979702564123 | d-4630648548455081628 d-4631023836518635616 d-4634656719145034531 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4629517214206949922 d-4628368052780971669 d-4624726979702564123 | d-4630648548455081628 d-4631023836518635616 d-4634656719145034531 = i0 i0",
+  )
 }
 
 ///|
@@ -6154,7 +6682,10 @@ test "sbcl reference 602: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4610622768506340202 d-4621222719051088952 d-4616424439056408817 | d4605237123742036746 d4609827387849899592 d4598698790031610209 | d4610029522652351698 d4614384924239524574 d4601943171381862517 | d-4608279143829043146 d4606000801182048459 d4611158700254333538 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4610622768506340202 d-4621222719051088952 d-4616424439056408817 | d4605237123742036746 d4609827387849899592 d4598698790031610209 | d4610029522652351698 d4614384924239524574 d4601943171381862517 | d-4608279143829043146 d4606000801182048459 d4611158700254333538 = i0 i0",
+  )
 }
 
 ///|
@@ -6167,7 +6698,10 @@ test "sbcl reference 603: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4589285209190276222 d4582561126976998132 d-4631576461137802957 | d4579723249423430708 d-4633490686199539737 d-4634027661449147701 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4589285209190276222 d4582561126976998132 d-4631576461137802957 | d4579723249423430708 d-4633490686199539737 d-4634027661449147701 = i0 i0",
+  )
 }
 
 ///|
@@ -6180,7 +6714,10 @@ test "sbcl reference 604: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4610029522652351698 d4614384924239524574 d4601943171381862517 | d-4608279143829043146 d4606000801182048459 d4611158700254333538 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4610029522652351698 d4614384924239524574 d4601943171381862517 | d-4608279143829043146 d4606000801182048459 d4611158700254333538 = i0 i0",
+  )
 }
 
 ///|
@@ -6193,7 +6730,10 @@ test "sbcl reference 605: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4592935574824525086 d4597024441575859602 d4582682489711847615 | d-4625675729311012268 d4587927404796122138 d4593528756026884860 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4592935574824525086 d4597024441575859602 d4582682489711847615 | d-4625675729311012268 d4587927404796122138 d4593528756026884860 = i0 i0",
+  )
 }
 
 ///|
@@ -6206,7 +6746,10 @@ test "sbcl reference 606: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4584100761983738448 d-4638315011367311916 d-4630682883174199300 | d4598103514642195999 d4598004510313692358 d4592485593519721192 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4584100761983738448 d-4638315011367311916 d-4630682883174199300 | d4598103514642195999 d4598004510313692358 d4592485593519721192 = i0 i0",
+  )
 }
 
 ///|
@@ -6219,7 +6762,10 @@ test "sbcl reference 607: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4604465766224951248 d4604810403248296970 d4604991875116344472 | d-4623908238170522483 d-4621391731667942880 d-4616124871973304226 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4604465766224951248 d4604810403248296970 d4604991875116344472 | d-4623908238170522483 d-4621391731667942880 d-4616124871973304226 = i0 i0",
+  )
 }
 
 ///|
@@ -6236,7 +6782,10 @@ test "sbcl reference 608: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4597768793355276881 d-4634118289613344499 d-4629455167382077527 | d4592310219100431989 d4596907648823914376 d4585603648965528866 | d4602496175985588561 d-4632462663598408039 d-4625204369352271024 | d4595894898706017477 d4601599943000534513 d4590429813810497540 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4597768793355276881 d-4634118289613344499 d-4629455167382077527 | d4592310219100431989 d4596907648823914376 d4585603648965528866 | d4602496175985588561 d-4632462663598408039 d-4625204369352271024 | d4595894898706017477 d4601599943000534513 d4590429813810497540 = i0 i0",
+  )
 }
 
 ///|
@@ -6249,7 +6798,10 @@ test "sbcl reference 609: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594323297217685040 d-4620503131144574966 d-4620419174311865369 | d-4621325957323147908 d-4626479926522472297 d4604439517692676870 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4594323297217685040 d-4620503131144574966 d-4620419174311865369 | d-4621325957323147908 d-4626479926522472297 d4604439517692676870 = i0 i0",
+  )
 }
 
 ///|
@@ -6262,7 +6814,10 @@ test "sbcl reference 610: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4602496175985588561 d-4632462663598408039 d-4625204369352271024 | d4595894898706017477 d4601599943000534513 d4590429813810497540 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4602496175985588561 d-4632462663598408039 d-4625204369352271024 | d4595894898706017477 d4601599943000534513 d4590429813810497540 = i0 i0",
+  )
 }
 
 ///|
@@ -6275,7 +6830,10 @@ test "sbcl reference 611: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4610567854027770261 d4606126624485147910 d-4627089751214686759 | d-4618611530137802881 d4606794481853766845 d4603333026836809401 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4610567854027770261 d4606126624485147910 d-4627089751214686759 | d-4618611530137802881 d4606794481853766845 d4603333026836809401 = i0 i0",
+  )
 }
 
 ///|
@@ -6288,7 +6846,10 @@ test "sbcl reference 612: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4590630077906337616 d-4622535824723555962 d-4621795882268864134 | d4607927444916735672 d4605755665051726911 d4595569326135105326 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4590630077906337616 d-4622535824723555962 d-4621795882268864134 | d4607927444916735672 d4605755665051726911 d4595569326135105326 = i0 i0",
+  )
 }
 
 ///|
@@ -6301,7 +6862,10 @@ test "sbcl reference 613: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4629240846378030906 d-4626770746854975517 d-4622926371747272460 | d-4630714249451828920 d-4631972270353455316 d4581373469802562256 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4629240846378030906 d-4626770746854975517 d-4622926371747272460 | d-4630714249451828920 d-4631972270353455316 d4581373469802562256 = i0 i0",
+  )
 }
 
 ///|
@@ -6318,7 +6882,10 @@ test "sbcl reference 614: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4604447179649631587 d-4615996612205444415 d-4620070178458408705 | d4610303175941135180 d4606413170732453642 d-4638412717147385700 | d4614939114611823216 d4610773497236171273 d-4625890126546787840 | d-4614264594044103055 d4611685055803576608 d4607821042243958748 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4604447179649631587 d-4615996612205444415 d-4620070178458408705 | d4610303175941135180 d4606413170732453642 d-4638412717147385700 | d4614939114611823216 d4610773497236171273 d-4625890126546787840 | d-4614264594044103055 d4611685055803576608 d4607821042243958748 = i0 i0",
+  )
 }
 
 ///|
@@ -6331,7 +6898,10 @@ test "sbcl reference 615: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4588630519808116984 d-4638626475862089690 d-4628289375882585678 | d-4638197982741519939 d-4632516027032582622 d4570125543279540672 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4588630519808116984 d-4638626475862089690 d-4628289375882585678 | d-4638197982741519939 d-4632516027032582622 d4570125543279540672 = i0 i0",
+  )
 }
 
 ///|
@@ -6344,7 +6914,10 @@ test "sbcl reference 616: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4614939114611823216 d4610773497236171273 d-4625890126546787840 | d-4614264594044103055 d4611685055803576608 d4607821042243958748 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4614939114611823216 d4610773497236171273 d-4625890126546787840 | d-4614264594044103055 d4611685055803576608 d4607821042243958748 = i0 i0",
+  )
 }
 
 ///|
@@ -6357,7 +6930,10 @@ test "sbcl reference 617: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4597709338423188450 d4593273265780497009 d-4640012326517533800 | d-4631577842555003045 d4593833981513776274 d4590248687148600789 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4597709338423188450 d4593273265780497009 d-4640012326517533800 | d-4631577842555003045 d4593833981513776274 d4590248687148600789 = i0 i0",
+  )
 }
 
 ///|
@@ -6370,7 +6946,10 @@ test "sbcl reference 618: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4580981693632662984 d-4632313069759791162 d-4631652655846127123 | d4598356126729256705 d4595933724369938400 d4585874118628826281 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4580981693632662984 d-4632313069759791162 d-4631652655846127123 | d4598356126729256705 d4595933724369938400 d4585874118628826281 = i0 i0",
+  )
 }
 
 ///|
@@ -6383,7 +6962,10 @@ test "sbcl reference 619: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4604561157547252004 d4605072032587410051 d4603764192484605451 | d-4623314478934894300 d-4619194035587642339 d-4613625261501542314 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4604561157547252004 d4605072032587410051 d4603764192484605451 | d-4623314478934894300 d-4619194035587642339 d-4613625261501542314 = i0 i0",
+  )
 }
 
 ///|
@@ -6400,7 +6982,10 @@ test "sbcl reference 620: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4591454960640538060 d-4629119085104738620 d-4633157095223897432 | d4597422776152618183 d4593583504320813084 d-4651526765286445572 | d4597298849084877798 d-4625147152812038157 d-4628570978375519986 | d4601802448712248299 d4598387500618624499 d-4641886637366567252 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4591454960640538060 d-4629119085104738620 d-4633157095223897432 | d4597422776152618183 d4593583504320813084 d-4651526765286445572 | d4597298849084877798 d-4625147152812038157 d-4628570978375519986 | d4601802448712248299 d4598387500618624499 d-4641886637366567252 = i0 i0",
+  )
 }
 
 ///|
@@ -6413,7 +6998,10 @@ test "sbcl reference 621: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4626073187769898016 d-4619342620577572885 d-4634520986003588224 | d-4621569588142527517 d4595997916477783013 d4608136231459409512 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4626073187769898016 d-4619342620577572885 d-4634520986003588224 | d-4621569588142527517 d4595997916477783013 d4608136231459409512 = i0 i0",
+  )
 }
 
 ///|
@@ -6426,7 +7014,10 @@ test "sbcl reference 622: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4597298849084877798 d-4625147152812038157 d-4628570978375519986 | d4601802448712248299 d4598387500618624499 d-4641886637366567252 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4597298849084877798 d-4625147152812038157 d-4628570978375519986 | d4601802448712248299 d4598387500618624499 d-4641886637366567252 = i0 i0",
+  )
 }
 
 ///|
@@ -6439,7 +7030,10 @@ test "sbcl reference 623: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4635537020503355988 d-4625254395786455731 d-4633689889779163098 | d4604973885175845722 d4593751672395445915 d-4637495399735682291 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4635537020503355988 d-4625254395786455731 d-4633689889779163098 | d4604973885175845722 d4593751672395445915 d-4637495399735682291 = i0 i0",
+  )
 }
 
 ///|
@@ -6452,7 +7046,10 @@ test "sbcl reference 624: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4620956892886594966 d-4626225730604054396 d-4638675655490187227 | d4599420567362170443 d-4635697692895017603 d-4634544551945733626 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4620956892886594966 d-4626225730604054396 d-4638675655490187227 | d4599420567362170443 d-4635697692895017603 d-4634544551945733626 = i0 i0",
+  )
 }
 
 ///|
@@ -6465,7 +7062,10 @@ test "sbcl reference 625: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4623897038256810418 d-4620071714271765254 d-4620526994674231304 | d-4639758971327056516 d4599659146306008710 d4610219751558886515 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4623897038256810418 d-4620071714271765254 d-4620526994674231304 | d-4639758971327056516 d4599659146306008710 d4610219751558886515 = i0 i0",
+  )
 }
 
 ///|
@@ -6482,7 +7082,10 @@ test "sbcl reference 626: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4618058949456939427 d4592330745667675279 d4605825511020563398 | d4590408786616582529 d-4635653448487039072 d-4622804071816441352 | d4583286294590843552 d-4624280885631484773 d-4621549640213329408 | d4609647085914211548 d4581661138229666472 d-4617189287329006218 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4618058949456939427 d4592330745667675279 d4605825511020563398 | d4590408786616582529 d-4635653448487039072 d-4622804071816441352 | d4583286294590843552 d-4624280885631484773 d-4621549640213329408 | d4609647085914211548 d4581661138229666472 d-4617189287329006218 = i0 i0",
+  )
 }
 
 ///|
@@ -6495,7 +7098,10 @@ test "sbcl reference 627: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4629413284758625235 d-4627143837619441306 d4599313533435222511 | d-4637783980267130845 d4597584834897701092 d4605468272515357205 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4629413284758625235 d-4627143837619441306 d4599313533435222511 | d-4637783980267130845 d4597584834897701092 d4605468272515357205 = i0 i0",
+  )
 }
 
 ///|
@@ -6508,7 +7114,10 @@ test "sbcl reference 628: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4583286294590843552 d-4624280885631484773 d-4621549640213329408 | d4609647085914211548 d4581661138229666472 d-4617189287329006218 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4583286294590843552 d-4624280885631484773 d-4621549640213329408 | d4609647085914211548 d4581661138229666472 d-4617189287329006218 = i0 i0",
+  )
 }
 
 ///|
@@ -6521,7 +7130,10 @@ test "sbcl reference 629: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4648413299527866872 d-4638366417967694336 d-4646785811671862742 | d4592025215373117896 d4580619860255433194 d-4650533601992599521 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4648413299527866872 d-4638366417967694336 d-4646785811671862742 | d4592025215373117896 d4580619860255433194 d-4650533601992599521 = i0 i0",
+  )
 }
 
 ///|
@@ -6534,7 +7146,10 @@ test "sbcl reference 630: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4630903840505212916 d-4636090430922956302 d-4648625852280879235 | d4589795474918859525 d-4645512440780510627 d-4644483238681760842 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4630903840505212916 d-4636090430922956302 d-4648625852280879235 | d4589795474918859525 d-4645512440780510627 d-4644483238681760842 = i0 i0",
+  )
 }
 
 ///|
@@ -6547,7 +7162,10 @@ test "sbcl reference 631: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4604600162196918436 d-4624417171029162378 d-4605092014671567080 | d-4615012595733535956 d-4609572305447763600 d-4605791181074785702 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4604600162196918436 d-4624417171029162378 d-4605092014671567080 | d-4615012595733535956 d-4609572305447763600 d-4605791181074785702 = i0 i0",
+  )
 }
 
 ///|
@@ -6564,7 +7182,10 @@ test "sbcl reference 632: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4630979573251357158 d4579453815908008108 d4592947255572369784 | d4577372944927617650 d-4648539354041054220 d-4635744665257616356 | d-4626687625977186742 d-4650159511220721720 d4593000196533987814 | d4580956486412380220 d-4637387022344031179 d-4633693054482608900 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4630979573251357158 d4579453815908008108 d4592947255572369784 | d4577372944927617650 d-4648539354041054220 d-4635744665257616356 | d-4626687625977186742 d-4650159511220721720 d4593000196533987814 | d4580956486412380220 d-4637387022344031179 d-4633693054482608900 = i0 i0",
+  )
 }
 
 ///|
@@ -6577,7 +7198,10 @@ test "sbcl reference 633: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4623448192886643774 d4609972106705608409 d4618589549220572462 | d4606825502720408005 d4609733405042243914 d-4612203191982574510 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4623448192886643774 d4609972106705608409 d4618589549220572462 | d4606825502720408005 d4609733405042243914 d-4612203191982574510 = i0 i0",
+  )
 }
 
 ///|
@@ -6590,7 +7214,10 @@ test "sbcl reference 634: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4626687625977186742 d-4650159511220721720 d4593000196533987814 | d4580956486412380220 d-4637387022344031179 d-4633693054482608900 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4626687625977186742 d-4650159511220721720 d4593000196533987814 | d4580956486412380220 d-4637387022344031179 d-4633693054482608900 = i0 i0",
+  )
 }
 
 ///|
@@ -6603,7 +7230,10 @@ test "sbcl reference 635: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4715224309617893582 d4468193862601357753 d4478013813138715246 | d-4717349186460103966 d-4728533861445486456 d-4747348615031561291 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4715224309617893582 d4468193862601357753 d4478013813138715246 | d-4717349186460103966 d-4728533861445486456 d-4747348615031561291 = i0 i0",
+  )
 }
 
 ///|
@@ -6616,7 +7246,10 @@ test "sbcl reference 636: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4717675405304875458 d4485285814107497530 d4478370643990552685 | d-4715944275269537930 d-4729175991992795866 d-4750415217239496662 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4717675405304875458 d4485285814107497530 d4478370643990552685 | d-4715944275269537930 d-4729175991992795866 d-4750415217239496662 = i0 i0",
+  )
 }
 
 ///|
@@ -6629,7 +7262,10 @@ test "sbcl reference 637: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4541919867483845785 d4690250946792044195 d4713048649570755622 | d4683669870462658645 d4698655171756284926 d4707276354219700479 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4541919867483845785 d4690250946792044195 d4713048649570755622 | d4683669870462658645 d4698655171756284926 d4707276354219700479 = i0 i0",
+  )
 }
 
 ///|
@@ -6646,7 +7282,10 @@ test "sbcl reference 638: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4680018623973396472 d4659297291034302206 d-4514637739129878372 | d-4545497533582050514 d-4527923093985454416 d-4516461934636647950 | d-4545497533582017421 d-4527923093985454421 d-4516461934636647953 | d-4543353412881366736 d-4564074745820404602 d4708734297724897433 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4680018623973396472 d4659297291034302206 d-4514637739129878372 | d-4545497533582050514 d-4527923093985454416 d-4516461934636647950 | d-4545497533582017421 d-4527923093985454421 d-4516461934636647953 | d-4543353412881366736 d-4564074745820404602 d4708734297724897433 = i0 i0",
+  )
 }
 
 ///|
@@ -6659,7 +7298,10 @@ test "sbcl reference 639: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4677874503272692202 d4695448942869321396 d4706910102218127860 | d4680018623973383873 d4659297291034233207 d-4514637739129878370 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4677874503272692202 d4695448942869321396 d4706910102218127860 | d4680018623973383873 d4659297291034233207 d-4514637739129878370 = i0 i0",
+  )
 }
 
 ///|
@@ -6672,7 +7314,10 @@ test "sbcl reference 640: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4545497533582017421 d-4527923093985454421 d-4516461934636647953 | d-4543353412881366736 d-4564074745820404602 d4708734297724897433 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4545497533582017421 d-4527923093985454421 d-4516461934636647953 | d-4543353412881366736 d-4564074745820404602 d4708734297724897433 = i0 i0",
+  )
 }
 
 ///|
@@ -6685,7 +7330,10 @@ test "sbcl reference 641: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4728359061297545055 d4455106945259251636 d4464994095914263216 | d-4730287259949947328 d-4741651973562666058 d-4760232670314370665 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4728359061297545055 d4455106945259251636 d4464994095914263216 | d-4730287259949947328 d-4741651973562666058 d-4760232670314370665 = i0 i0",
+  )
 }
 
 ///|
@@ -6698,7 +7346,10 @@ test "sbcl reference 642: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4727392033228463269 d4475342707752716990 d4468686731687154684 | d-4725846963940372788 d-4739108676235286027 d-4760001299170074299 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4727392033228463269 d4475342707752716990 d4468686731687154684 | d-4725846963940372788 d-4739108676235286027 d-4760001299170074299 = i0 i0",
+  )
 }
 
 ///|
@@ -6711,7 +7362,10 @@ test "sbcl reference 643: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4533658333874490278 d-4514840153364740155 d-4502127664965802549 | d-4529621170659396546 d-4526360387354218574 d4720896933509474673 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4533658333874490278 d-4514840153364740155 d-4502127664965802549 | d-4529621170659396546 d-4526360387354218574 d4720896933509474673 = i0 i0",
+  )
 }
 
 ///|
@@ -6728,7 +7382,10 @@ test "sbcl reference 644: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4666944570246078946 d4646371789656585816 d-4527571722815972997 | d-4558376500245381991 d-4540838437448603070 d-4529546746940673936 | d4666637621291042014 d-4558303014948935409 d-4527196065821757351 | d-4557615481275676034 d-4540855851761567420 d-4530095005395919371 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4666944570246078946 d4646371789656585816 d-4527571722815972997 | d-4558376500245381991 d-4540838437448603070 d-4529546746940673936 | d4666637621291042014 d-4558303014948935409 d-4527196065821757351 | d-4557615481275676034 d-4540855851761567420 d-4530095005395919371 = i0 i0",
+  )
 }
 
 ///|
@@ -6741,7 +7398,10 @@ test "sbcl reference 645: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4693363444990288424 d4691679648957845691 d-4502012458959278223 | d-4533278223822705828 d-4514980746149012276 d-4502900714343947161 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4693363444990288424 d4691679648957845691 d-4502012458959278223 | d-4533278223822705828 d-4514980746149012276 d-4502900714343947161 = i0 i0",
+  )
 }
 
 ///|
@@ -6754,7 +7414,10 @@ test "sbcl reference 646: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4666637621291042014 d-4558303014948935409 d-4527196065821757351 | d-4557615481275676034 d-4540855851761567420 d-4530095005395919371 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4666637621291042014 d-4558303014948935409 d-4527196065821757351 | d-4557615481275676034 d-4540855851761567420 d-4530095005395919371 = i0 i0",
+  )
 }
 
 ///|
@@ -6763,7 +7426,10 @@ test "sbcl reference 647: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4629487200472667781 d-4636530245014550407 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4629487200472667781 d-4636530245014550407 i0 i0",
+  )
 }
 
 ///|
@@ -6781,7 +7447,10 @@ test "sbcl reference 649: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4597011627792603732 d-4636571811027160434 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4597011627792603732 d-4636571811027160434 i0 i0",
+  )
 }
 
 ///|
@@ -6817,7 +7486,10 @@ test "sbcl reference 653: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4623364512272762136 d-4633591079751591480 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4623364512272762136 d-4633591079751591480 i0 i0",
+  )
 }
 
 ///|
@@ -6833,39 +7505,48 @@ test "sbcl reference 654: zbiry" {
 test "sbcl reference 655: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-3.0), 0.7, 0.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(-3.0, 0.7, 0.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4623309928887340364 d-4622789621238478794 d4603182958202820041 | d4598089764818717557 d-4624654969751010071 d-4644173295770648672 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4623309928887340364 d-4622789621238478794 d4603182958202820041 | d4598089764818717557 d-4624654969751010071 d-4644173295770648672 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 656: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-3.0), 0.7, 0.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(-3.0, 0.7, 0.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4616231701627118626 d-4608993931496624737 d4610216905096640348 | d-4610361982134878109 d4612421511709116186 d-4613539652117016478 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4616231701627118626 d-4608993931496624737 d4610216905096640348 | d-4610361982134878109 d4612421511709116186 d-4613539652117016478 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 657: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-3.0), 0.7, 0.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(-3.0, 0.7, 0.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4602618767103560560 d-4603426687255721517 d-4606108315284838664 | d-4600056041030549514 d-4601514461423574678 d-4605818779448794125 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4602618767103560560 d-4603426687255721517 d-4606108315284838664 | d-4600056041030549514 d-4601514461423574678 d-4605818779448794125 = i0 i0",
+  )
 }
 
 ///|
@@ -6874,7 +7555,7 @@ test "sbcl reference 658: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-3.0), 0.7, 0.0, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-3.0, 0.7, 0.0, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -6882,72 +7563,90 @@ test "sbcl reference 658: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4635790344533247316 d4594220805611050286 d-4629939455625850092 | d-4621409522374112388 d-4620037133901133350 d4605396496709480882 | d-4617856126003355880 d-4616581736051937803 d4608793327083520958 | d4599060101092713744 d-4622128577090752640 d4592426941316041503 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4635790344533247316 d4594220805611050286 d-4629939455625850092 | d-4621409522374112388 d-4620037133901133350 d4605396496709480882 | d-4617856126003355880 d-4616581736051937803 d4608793327083520958 | d4599060101092713744 d-4622128577090752640 d4592426941316041503 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 659: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 0.0, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 0.0, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4592266046716076828 d4595985162527217404 d-4625349862537597020 | d4596234546997284042 d-4629165907513035611 d-4629317116324917884 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4592266046716076828 d4595985162527217404 d-4625349862537597020 | d4596234546997284042 d-4629165907513035611 d-4629317116324917884 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 660: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 0.0, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 0.0, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4617856126003355880 d-4616581736051937803 d4608793327083520958 | d4599060101092713744 d-4622128577090752640 d4592426941316041503 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4617856126003355880 d-4616581736051937803 d4608793327083520958 | d4599060101092713744 d-4622128577090752640 d4592426941316041503 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 661: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-3.0), 0.7, 0.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(-3.0, 0.7, 0.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4627857171665338402 d-4627340417401588567 d4598645158763034493 | d4593525235096918271 d-4629193026717132964 d-4648731838674782896 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4627857171665338402 d-4627340417401588567 d4598645158763034493 | d4593525235096918271 d-4629193026717132964 d-4648731838674782896 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 662: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-3.0), 0.7, 0.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(-3.0, 0.7, 0.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4596410139978332032 d-4628471982346264059 d4590669207851336032 | d-4629561762036782789 d4593011271122393473 d-4633009135265782893 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4596410139978332032 d-4628471982346264059 d4590669207851336032 | d-4629561762036782789 d4593011271122393473 d-4633009135265782893 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 663: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-3.0), 0.7, 0.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(-3.0, 0.7, 0.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4591677404869435443 d4586442511155822738 d-4641516893611773008 | d-4618512971488337400 d-4619624253085395764 d-4623263333821230684 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4591677404869435443 d4586442511155822738 d-4641516893611773008 | d-4618512971488337400 d-4619624253085395764 d-4623263333821230684 = i0 i0",
+  )
 }
 
 ///|
@@ -6956,7 +7655,7 @@ test "sbcl reference 664: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-3.0), 0.7, 0.0, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-3.0, 0.7, 0.0, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -6964,72 +7663,90 @@ test "sbcl reference 664: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4640344624202705468 d4589682698529926227 d-4634502936462501023 | d-4625969743773941430 d-4624575971031247994 d4600843580146602805 | d4601266833111643095 d4601611618431998811 d-4619252838692960710 | d-4632226742772639901 d4598601512883062320 d-4628867982101825255 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4640344624202705468 d4589682698529926227 d-4634502936462501023 | d-4625969743773941430 d-4624575971031247994 d4600843580146602805 | d4601266833111643095 d4601611618431998811 d-4619252838692960710 | d-4632226742772639901 d4598601512883062320 d-4628867982101825255 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 665: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 0.0, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 0.0, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4624907680777904047 d-4623620956241435306 d4602935320870815317 | d-4623196561906865254 d4599662257659002376 d4596394364392068333 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4624907680777904047 d-4623620956241435306 d4602935320870815317 | d-4623196561906865254 d4599662257659002376 d4596394364392068333 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 666: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 0.0, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 0.0, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4601266833111643095 d4601611618431998811 d-4619252838692960710 | d-4632226742772639901 d4598601512883062320 d-4628867982101825255 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4601266833111643095 d4601611618431998811 d-4619252838692960710 | d-4632226742772639901 d4598601512883062320 d-4628867982101825255 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 667: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-3.0), 0.7, 0.5, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(-3.0, 0.7, 0.5, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4623424825304520976 d4593830283367474218 d4592090174839546300 | d4586062305096352836 d-4620206917556808489 d4601882598195125426 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4623424825304520976 d4593830283367474218 d4592090174839546300 | d4586062305096352836 d-4620206917556808489 d4601882598195125426 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 668: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-3.0), 0.7, 0.5, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(-3.0, 0.7, 0.5, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4612881035039314135 d-4611711554251873655 d4607975721128325045 | d4615733582500689164 d-4610727038480989166 d4607432576971105050 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4612881035039314135 d-4611711554251873655 d4607975721128325045 | d4615733582500689164 d-4610727038480989166 d4607432576971105050 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 669: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-3.0), 0.7, 0.5, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(-3.0, 0.7, 0.5, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4602763771546299126 d-4604591487001401058 d-4608019080342777589 | d-4600452618104053838 d-4603139417772293595 d-4608620872992805310 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4602763771546299126 d-4604591487001401058 d-4608019080342777589 | d-4600452618104053838 d-4603139417772293595 d-4608620872992805310 = i0 i0",
+  )
 }
 
 ///|
@@ -7038,7 +7755,7 @@ test "sbcl reference 670: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-3.0), 0.7, 0.5, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-3.0, 0.7, 0.5, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -7046,72 +7763,90 @@ test "sbcl reference 670: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4580343052468873262 d4599101558935041299 d-4624804147805704828 | d-4620092067313397805 d4594104344716431616 d4600338829936187371 | d-4616954271497223350 d4598470913669323413 d4602195268480282714 | d4582774358469091424 d-4617491948048240800 d4604728843249468699 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4580343052468873262 d4599101558935041299 d-4624804147805704828 | d-4620092067313397805 d4594104344716431616 d4600338829936187371 | d-4616954271497223350 d4598470913669323413 d4602195268480282714 | d4582774358469091424 d-4617491948048240800 d4604728843249468699 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 671: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 0.5, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 0.5, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4597035837010243950 d-4647952051534456112 d-4624889645462683780 | d4588405220626577502 d-4625150556448623462 d4595797438582644317 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4597035837010243950 d-4647952051534456112 d-4624889645462683780 | d4588405220626577502 d-4625150556448623462 d4595797438582644317 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 672: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 0.5, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 0.5, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4616954271497223350 d4598470913669323413 d4602195268480282714 | d4582774358469091424 d-4617491948048240800 d4604728843249468699 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4616954271497223350 d4598470913669323413 d4602195268480282714 | d4582774358469091424 d-4617491948048240800 d4604728843249468699 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 673: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-3.0), 0.7, 0.5, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(-3.0, 0.7, 0.5, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4627971283409798760 d4589294843315999174 d4587535861822911778 | d4581518401918489068 d-4624744595167712504 d4597322922574970849 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4627971283409798760 d4589294843315999174 d4587535861822911778 | d4581518401918489068 d-4624744595167712504 d4597322922574970849 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 674: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-3.0), 0.7, 0.5, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(-3.0, 0.7, 0.5, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4593707498631464796 d-4631552885131462704 d4588599772069561450 | d4595979818239177682 d-4630004709865078211 d4587734442300309684 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4593707498631464796 d-4631552885131462704 d4588599772069561450 | d4595979818239177682 d-4630004709865078211 d4587734442300309684 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 675: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-3.0), 0.7, 0.5, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(-3.0, 0.7, 0.5, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4590549021004234681 d4570270333721764971 d-4638963427811706776 | d-4618807208595277728 d-4620852479511128645 d-4625399671046367596 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4590549021004234681 d4570270333721764971 d-4638963427811706776 | d-4618807208595277728 d-4620852479511128645 d-4625399671046367596 = i0 i0",
+  )
 }
 
 ///|
@@ -7120,7 +7855,7 @@ test "sbcl reference 676: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-3.0), 0.7, 0.5, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-3.0, 0.7, 0.5, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -7128,72 +7863,90 @@ test "sbcl reference 676: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4575807451462390306 d4594560876123321426 d-4629341185976352181 | d-4624630529281683281 d4589567032992458162 d4595789697315274271 | d4601807122408237340 d-4627325428938570526 d-4627660359802358767 | d4587653326895006448 d4600910964195335712 d-4622659366719229737 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4575807451462390306 d4594560876123321426 d-4629341185976352181 | d-4624630529281683281 d4589567032992458162 d4595789697315274271 | d4601807122408237340 d-4627325428938570526 d-4627660359802358767 | d4587653326895006448 d4600910964195335712 d-4622659366719229737 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 677: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 0.5, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 0.5, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4621564914446538474 d4590929090055292610 d4602320397576256526 | d-4635718709959769352 d4602691049896892940 d-4621725083671909487 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4621564914446538474 d4590929090055292610 d4602320397576256526 | d-4635718709959769352 d4602691049896892940 d-4621725083671909487 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 678: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 0.5, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 0.5, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4601807122408237340 d-4627325428938570526 d-4627660359802358767 | d4587653326895006448 d4600910964195335712 d-4622659366719229737 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4601807122408237340 d-4627325428938570526 d-4627660359802358767 | d4587653326895006448 d4600910964195335712 d-4622659366719229737 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 679: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-3.0), 0.7, 2.25, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(-3.0, 0.7, 2.25, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4601062544954701982 d-4624692423986786556 d4593132087666922026 | d4599372282566442916 d-4632178874247859989 d4569088586340667392 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4601062544954701982 d-4624692423986786556 d4593132087666922026 | d4599372282566442916 d-4632178874247859989 d4569088586340667392 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 680: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-3.0), 0.7, 2.25, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(-3.0, 0.7, 2.25, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4611350319626289310 d-4618144414213251749 d4598028245175024135 | d-4640525507506512736 d4594479962879418290 d-4631689877010973299 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4611350319626289310 d-4618144414213251749 d4598028245175024135 | d-4640525507506512736 d4594479962879418290 d-4631689877010973299 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 681: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-3.0), 0.7, 2.25, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(-3.0, 0.7, 2.25, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4606884081255519006 d-4611230869598181477 d-4621836720524547369 | d-4606944870962519067 d-4614151179330350485 d-4628067368343467277 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4606884081255519006 d-4611230869598181477 d-4621836720524547369 | d-4606944870962519067 d-4614151179330350485 d-4628067368343467277 = i0 i0",
+  )
 }
 
 ///|
@@ -7202,7 +7955,7 @@ test "sbcl reference 682: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-3.0), 0.7, 2.25, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-3.0, 0.7, 2.25, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -7210,72 +7963,90 @@ test "sbcl reference 682: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4624219595217560124 d4600702251613020396 d-4618120415469812277 | d4604571656680298500 d-4619787390168974246 d4599738417330444449 | d4607724768999356970 d-4617283393693932580 d4601855334081383724 | d4603765961729199796 d-4621037599755817689 d4605278739212363355 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4624219595217560124 d4600702251613020396 d-4618120415469812277 | d4604571656680298500 d-4619787390168974246 d4599738417330444449 | d4607724768999356970 d-4617283393693932580 d4601855334081383724 | d4603765961729199796 d-4621037599755817689 d4605278739212363355 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 683: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 2.25, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 2.25, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4624298467703621783 d4599482481248872878 d-4626304255241041876 | d4578188531516324896 d4599070066127082674 d-4618147533297212101 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4624298467703621783 d4599482481248872878 d-4626304255241041876 | d4578188531516324896 d4599070066127082674 d-4618147533297212101 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 684: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 2.25, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 2.25, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4607724768999356970 d-4617283393693932580 d4601855334081383724 | d4603765961729199796 d-4621037599755817689 d4605278739212363355 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4607724768999356970 d-4617283393693932580 d4601855334081383724 | d4603765961729199796 d-4621037599755817689 d4605278739212363355 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 685: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-3.0), 0.7, 2.25, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(-3.0, 0.7, 2.25, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4596508469799929236 d-4629230225163235648 d4588570659018724856 | d4594829750876807594 d-4636727061215954870 d4564537575952384288 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4596508469799929236 d-4629230225163235648 d4588570659018724856 | d4594829750876807594 d-4636727061215954870 d4564537575952384288 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 686: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-3.0), 0.7, 2.25, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(-3.0, 0.7, 2.25, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4591572078038164246 d-4637593320217211507 d4578211615734312461 | d-4660002260901139488 d4575112935716527092 d-4651131732135105015 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4591572078038164246 d-4637593320217211507 d4578211615734312461 | d-4660002260901139488 d4575112935716527092 d-4651131732135105015 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 687: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-3.0), 0.7, 2.25, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(-3.0, 0.7, 2.25, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4639833092999903822 d-4637840866831995653 d-4645785419044797096 | d-4624347532435279600 d-4629666361876523306 d-4641809897042133207 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4639833092999903822 d-4637840866831995653 d-4645785419044797096 | d-4624347532435279600 d-4629666361876523306 d-4641809897042133207 = i0 i0",
+  )
 }
 
 ///|
@@ -7284,7 +8055,7 @@ test "sbcl reference 688: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-3.0), 0.7, 2.25, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-3.0, 0.7, 2.25, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -7292,72 +8063,90 @@ test "sbcl reference 688: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4628760625527220398 d4596150637042863296 d-4622672342622247659 | d4600024373273661108 d-4624327932897039539 d4595193385162828191 | d-4620627269461276549 d4600845272928855065 d-4628148736699734244 | d-4622788980644691719 d4599039512796401999 d-4622142513678943518 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4628760625527220398 d4596150637042863296 d-4622672342622247659 | d4600024373273661108 d-4624327932897039539 d4595193385162828191 | d-4620627269461276549 d4600845272928855065 d-4628148736699734244 | d-4622788980644691719 d4599039512796401999 d-4622142513678943518 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 689: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 2.25, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 2.25, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603528645445754801 d-4618637483153560315 d4604115731885920802 | d-4630813995641557465 d-4620641313544102274 d4609424925664336451 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603528645445754801 d-4618637483153560315 d4604115731885920802 | d-4630813995641557465 d-4620641313544102274 d4609424925664336451 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 690: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 2.25, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 2.25, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4620627269461276549 d4600845272928855065 d-4628148736699734244 | d-4622788980644691719 d4599039512796401999 d-4622142513678943518 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4620627269461276549 d4600845272928855065 d-4628148736699734244 | d-4622788980644691719 d4599039512796401999 d-4622142513678943518 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 691: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-3.0), 0.7, 11.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(-3.0, 0.7, 11.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4521308034734134039 d-4714459623771473160 d4495651313474016916 | d4520067071540965984 d-4718844555100443134 d4486464128293832263 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4521308034734134039 d-4714459623771473160 d4495651313474016916 | d4520067071540965984 d-4718844555100443134 d4486464128293832263 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 692: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-3.0), 0.7, 11.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(-3.0, 0.7, 11.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4524144008006825357 d-4711892232816667660 d4497814875642386409 | d4520919230162616534 d-4719210745215901641 d4481989165647353845 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4524144008006825357 d-4711892232816667660 d4497814875642386409 | d4520919230162616534 d-4719210745215901641 d4481989165647353845 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 693: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-3.0), 0.7, 11.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(-3.0, 0.7, 11.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4667289611469044808 d-4542566593269420532 d4694508846319259240 | d-4559747656782911057 d4673162467977074191 d-4545566446127935223 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4667289611469044808 d-4542566593269420532 d4694508846319259240 | d-4559747656782911057 d4673162467977074191 d-4545566446127935223 = i0 i0",
+  )
 }
 
 ///|
@@ -7366,7 +8155,7 @@ test "sbcl reference 694: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-3.0), 0.7, 11.0, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-3.0, 0.7, 11.0, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -7374,72 +8163,90 @@ test "sbcl reference 694: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4557070109309565715 d4679990734431803808 d-4529603650931857558 | d4665747082291310321 d-4547558489245846742 d4684891763999089496 | d4665747082292323275 d-4547558489245808085 d4684891763999090762 | d4666301927546078580 d-4543381302422962121 d4693768385922918326 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4557070109309565715 d4679990734431803808 d-4529603650931857558 | d4665747082291310321 d-4547558489245846742 d4684891763999089496 | d4665747082292323275 d-4547558489245808085 d4684891763999090762 | d4666301927546078580 d-4543381302422962121 d4693768385922918326 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 695: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 11.0, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 11.0, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4557624954564478441 d4675813547608890410 d-4538480272855687577 | d-4557070109310434202 d4679990734431793928 d-4529603650931857634 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4557624954564478441 d4675813547608890410 d-4538480272855687577 | d-4557070109310434202 d4679990734431793928 d-4529603650931857634 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 696: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 11.0, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 11.0, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4665747082292323275 d-4547558489245808085 d4684891763999090762 | d4666301927546078580 d-4543381302422962121 d4693768385922918326 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4665747082292323275 d-4547558489245808085 d4684891763999090762 | d4666301927546078580 d-4543381302422962121 d4693768385922918326 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 697: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-3.0), 0.7, 11.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(-3.0, 0.7, 11.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4516745011142084335 d-4718999506497304802 d4491109725453864865 | d4515512522973537700 d-4723385248258652032 d4481923769468194635 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4516745011142084335 d-4718999506497304802 d4491109725453864865 | d4515512522973537700 d-4723385248258652032 d4481923769468194635 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 698: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-3.0), 0.7, 11.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(-3.0, 0.7, 11.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4504698930393816790 d-4731509513681741756 d4478228945784816659 | d4501214031367223639 d-4738724098772377611 d4462680978670223855 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4504698930393816790 d-4731509513681741756 d4478228945784816659 | d4501214031367223639 d-4738724098772377611 d4462680978670223855 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 699: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-3.0), 0.7, 11.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(-3.0, 0.7, 11.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4648676890978768442 d-4561998707992711191 d4673845014850216285 | d4637774200842062705 d-4567728060742350801 d4671579165501232541 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4648676890978768442 d-4561998707992711191 d4673845014850216285 | d4637774200842062705 d-4567728060742350801 d4671579165501232541 = i0 i0",
+  )
 }
 
 ///|
@@ -7448,7 +8255,7 @@ test "sbcl reference 700: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-3.0), 0.7, 11.0, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-3.0, 0.7, 11.0, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -7456,47 +8263,59 @@ test "sbcl reference 700: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4561608377071925894 d4675451250982927622 d-4534144956821918173 | d4661199593241376310 d-4552100201895854817 d4680349566345195290 | d-4563685276771840892 d4669254217026011005 d-4548215880199102191 | d-4561025119383521813 d4675790114813236181 d-4534001800588341844 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4561608377071925894 d4675451250982927622 d-4534144956821918173 | d4661199593241376310 d-4552100201895854817 d4680349566345195290 | d-4563685276771840892 d4669254217026011005 d-4548215880199102191 | d-4561025119383521813 d4675790114813236181 d-4534001800588341844 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 701: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 11.0, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 11.0, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4670957508750433003 d-4541579570571725438 d4692515301395051742 | d4670060838338112343 d-4539291000801197239 d4698053553093787911 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4670957508750433003 d-4541579570571725438 d4692515301395051742 | d4670060838338112343 d-4539291000801197239 d4698053553093787911 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 702: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-3.0), 0.7, 11.0, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-3.0, 0.7, 11.0, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4563685276771840892 d4669254217026011005 d-4548215880199102191 | d-4561025119383521813 d4675790114813236181 d-4534001800588341844 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4563685276771840892 d4669254217026011005 d-4548215880199102191 | d-4561025119383521813 d4675790114813236181 d-4534001800588341844 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 703: zairy" {
-  let r = zairy((-3.0), 0.7, 0, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(-3.0, 0.7, 0, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4619022372601880720 d4599197548089988347 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4619022372601880720 d4599197548089988347 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 704: zbiry" {
-  let r = zbiry((-3.0), 0.7, 0, 1, 0.0, 0.0, 0)
+  let r = zbiry(-3.0, 0.7, 0, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -7505,16 +8324,19 @@ test "sbcl reference 704: zbiry" {
 
 ///|
 test "sbcl reference 705: zairy" {
-  let r = zairy((-3.0), 0.7, 0, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(-3.0, 0.7, 0, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4595445909665175932 d-4629201863007616240 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4595445909665175932 d-4629201863007616240 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 706: zbiry" {
-  let r = zbiry((-3.0), 0.7, 0, 2, 0.0, 0.0, 0)
+  let r = zbiry(-3.0, 0.7, 0, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -7523,7 +8345,7 @@ test "sbcl reference 706: zbiry" {
 
 ///|
 test "sbcl reference 707: zairy" {
-  let r = zairy((-3.0), 0.7, 1, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(-3.0, 0.7, 1, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -7532,7 +8354,7 @@ test "sbcl reference 707: zairy" {
 
 ///|
 test "sbcl reference 708: zbiry" {
-  let r = zbiry((-3.0), 0.7, 1, 1, 0.0, 0.0, 0)
+  let r = zbiry(-3.0, 0.7, 1, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -7541,16 +8363,19 @@ test "sbcl reference 708: zbiry" {
 
 ///|
 test "sbcl reference 709: zairy" {
-  let r = zairy((-3.0), 0.7, 1, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(-3.0, 0.7, 1, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4624705178463484915 d-4626201949616862532 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4624705178463484915 d-4626201949616862532 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 710: zbiry" {
-  let r = zbiry((-3.0), 0.7, 1, 2, 0.0, 0.0, 0)
+  let r = zbiry(-3.0, 0.7, 1, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -7561,39 +8386,48 @@ test "sbcl reference 710: zbiry" {
 test "sbcl reference 711: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj(0.1, (-0.2), 0.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(0.1, -0.2, 0.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4607216146310242379 d4587465813481585038 d-4652595604368644361 | d4576939857577950492 d-4631492921004273136 d-4650928567648281928 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4607216146310242379 d4587465813481585038 d-4652595604368644361 | d4576939857577950492 d-4631492921004273136 d-4650928567648281928 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 712: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi(0.1, (-0.2), 0.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(0.1, -0.2, 0.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4607114766746439938 d4587267655143329582 d-4652561977359571289 | d-4646475413806976964 d-4631510935185421408 d-4650986213681478664 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4607114766746439938 d4587267655143329582 d-4652561977359571289 | d-4646475413806976964 d-4631510935185421408 d-4650986213681478664 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 713: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk(0.1, (-0.2), 0.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(0.1, -0.2, 0.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4609907953510810472 d4610720897436543826 d-4595781731384739044 | d4607510333878844789 d4616365732552396565 d4629695940608223377 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4609907953510810472 d4610720897436543826 d-4595781731384739044 | d4607510333878844789 d4616365732552396565 d4629695940608223377 = i0 i0",
+  )
 }
 
 ///|
@@ -7602,7 +8436,7 @@ test "sbcl reference 714: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy(0.1, (-0.2), 0.0, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(0.1, -0.2, 0.0, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -7610,72 +8444,90 @@ test "sbcl reference 714: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4616042085114951464 d-4614332558113480413 d4624612842220724784 | d-4618650154338627989 d-4610678536865061676 d-4596947532011314042 | d4598727602526544983 d-4610792677372027154 d-4596946478543301369 | d4607375156706987602 d4608588560292086786 d-4598756365802482269 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4616042085114951464 d-4614332558113480413 d4624612842220724784 | d-4618650154338627989 d-4610678536865061676 d-4596947532011314042 | d4598727602526544983 d-4610792677372027154 d-4596946478543301369 | d4607375156706987602 d4608588560292086786 d-4598756365802482269 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 715: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 0.0, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 0.0, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4610489477795678081 d4612807640496679611 d4626423451375449093 | d-4616087290082114723 d-4613881639664271804 d4624610013389156029 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4610489477795678081 d4612807640496679611 d4626423451375449093 | d-4616087290082114723 d-4613881639664271804 d4624610013389156029 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 716: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 0.0, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 0.0, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4598727602526544983 d-4610792677372027154 d-4596946478543301369 | d4607375156706987602 d4608588560292086786 d-4598756365802482269 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4598727602526544983 d-4610792677372027154 d-4596946478543301369 | d4607375156706987602 d4608588560292086786 d-4598756365802482269 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 717: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj(0.1, (-0.2), 0.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(0.1, -0.2, 0.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4605604918073925814 d4586141643002165540 d-4654159959774990268 | d4575890990972533712 d-4632800723367653760 d-4651978741432627553 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4605604918073925814 d4586141643002165540 d-4654159959774990268 | d4575890990972533712 d-4632800723367653760 d-4651978741432627553 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 718: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi(0.1, (-0.2), 0.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(0.1, -0.2, 0.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4606264056353187807 d4586591350460066433 d-4653386431422730169 | d-4647021932635743315 d-4632195789931541967 d-4651532047316137126 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4606264056353187807 d4586591350460066433 d-4653386431422730169 | d-4647021932635743315 d-4632195789931541967 d-4651532047316137126 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 719: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk(0.1, (-0.2), 0.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(0.1, -0.2, 0.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4611569816145813292 d4613592760915466109 d-4597184970015640255 | d4605467134616302637 d4616313372190164859 d4630829601421597003 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4611569816145813292 d4613592760915466109 d-4597184970015640255 | d4605467134616302637 d4616313372190164859 d4630829601421597003 = i0 i0",
+  )
 }
 
 ///|
@@ -7684,7 +8536,7 @@ test "sbcl reference 720: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy(0.1, (-0.2), 0.0, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(0.1, -0.2, 0.0, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -7692,72 +8544,90 @@ test "sbcl reference 720: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4617580766770717981 d-4615485550083416652 d4623085970719504714 | d-4619836863005210112 d-4611677526402044100 d-4597986438118942682 | d4596875848672911344 d-4609270404062240378 d-4596226023850944267 | d4608540409683032036 d4608544761005059563 d-4596859741231332984 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4617580766770717981 d-4615485550083416652 d4623085970719504714 | d-4619836863005210112 d-4611677526402044100 d-4597986438118942682 | d4596875848672911344 d-4609270404062240378 d-4596226023850944267 | d4608540409683032036 d4608544761005059563 d-4596859741231332984 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 721: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 0.0, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 0.0, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4608665224824257990 d4611287130281376646 d4625705425792716966 | d-4616415632155373363 d-4614224656308866232 d4622112472548989677 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4608665224824257990 d4611287130281376646 d4625705425792716966 | d-4616415632155373363 d-4614224656308866232 d4622112472548989677 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 722: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 0.0, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 0.0, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4596875848672911344 d-4609270404062240378 d-4596226023850944267 | d4608540409683032036 d4608544761005059563 d-4596859741231332984 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4596875848672911344 d-4609270404062240378 d-4596226023850944267 | d4608540409683032036 d4608544761005059563 d-4596859741231332984 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 723: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj(0.1, (-0.2), 0.5, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(0.1, -0.2, 0.5, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4599506062364245316 d-4655643606227368796 d-4660324140177572859 | d-4627099103203211914 d-4639614834770842708 d-4666186696956555593 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4599506062364245316 d-4655643606227368796 d-4660324140177572859 | d-4627099103203211914 d-4639614834770842708 d-4666186696956555593 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 724: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi(0.1, (-0.2), 0.5, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(0.1, -0.2, 0.5, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4599400602204920164 d-4655161883068739397 d-4660335181485172326 | d-4627016390108071345 d-4639669095274148767 d-4666346414711518390 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4599400602204920164 d-4655161883068739397 d-4660335181485172326 | d-4627016390108071345 d-4639669095274148767 d-4666346414711518390 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 725: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk(0.1, (-0.2), 0.5, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(0.1, -0.2, 0.5, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4610555130579177093 d-4614760929919528773 d-4583919337786455464 | d4610069124668194579 d4622899138318853863 d4633267436841403403 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4610555130579177093 d-4614760929919528773 d-4583919337786455464 | d4610069124668194579 d4622899138318853863 d4633267436841403403 = i0 i0",
+  )
 }
 
 ///|
@@ -7766,7 +8636,7 @@ test "sbcl reference 726: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy(0.1, (-0.2), 0.5, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(0.1, -0.2, 0.5, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -7774,72 +8644,90 @@ test "sbcl reference 726: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4614212637418872514 d4602813887702178040 d4636282318477932626 | d-4616827264701225178 d-4603335078554595110 d-4592912539179605161 | d-4619744485924394876 d-4603332352964701998 d-4592912374229843860 | d4608271285265774736 d-4620305024756488112 d-4587089685762263966 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4614212637418872514 d4602813887702178040 d4636282318477932626 | d-4616827264701225178 d-4603335078554595110 d-4592912539179605161 | d-4619744485924394876 d-4603332352964701998 d-4592912374229843860 | d4608271285265774736 d-4620305024756488112 d-4587089685762263966 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 727: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 0.5, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 0.5, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4608322206088368868 d4620034232710287586 d4630459332725409346 | d-4613324523248743955 d4602442707439489856 d4636282285863353410 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4608322206088368868 d4620034232710287586 d4630459332725409346 | d-4613324523248743955 d4602442707439489856 d4636282285863353410 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 728: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 0.5, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 0.5, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4619744485924394876 d-4603332352964701998 d-4592912374229843860 | d4608271285265774736 d-4620305024756488112 d-4587089685762263966 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4619744485924394876 d-4603332352964701998 d-4592912374229843860 | d4608271285265774736 d-4620305024756488112 d-4587089685762263966 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 729: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj(0.1, (-0.2), 0.5, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(0.1, -0.2, 0.5, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4598448457375787515 d-4656655452632166812 d-4661382213333368995 | d-4628387005497611731 d-4641083112167975156 d-4667736497583318603 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4598448457375787515 d-4656655452632166812 d-4661382213333368995 | d-4628387005497611731 d-4641083112167975156 d-4667736497583318603 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 730: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi(0.1, (-0.2), 0.5, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(0.1, -0.2, 0.5, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4598855417458461637 d-4655738923391750791 d-4660848491542278348 | d-4627700383199833435 d-4640434746779495777 d-4667144828631363024 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4598855417458461637 d-4655738923391750791 d-4660848491542278348 | d-4627700383199833435 d-4640434746779495777 d-4667144828631363024 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 731: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk(0.1, (-0.2), 0.5, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(0.1, -0.2, 0.5, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4612259317936949632 d4608038644201607280 d-4583925960159038837 | d4608954211620805156 d4623619789359749962 d4636376065615546100 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4612259317936949632 d4608038644201607280 d-4583925960159038837 | d4608954211620805156 d4623619789359749962 d4636376065615546100 = i0 i0",
+  )
 }
 
 ///|
@@ -7848,7 +8736,7 @@ test "sbcl reference 732: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy(0.1, (-0.2), 0.5, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(0.1, -0.2, 0.5, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -7856,72 +8744,90 @@ test "sbcl reference 732: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4615387367322810692 d4601267260464663748 d4635089222142269314 | d-4618344407199601259 d-4604848847136427314 d-4594061382654657437 | d-4617206739485771916 d-4602143591105942772 d-4593384439370574271 | d4609142927918420836 d-4613646240614358060 d-4585351722577537734 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4615387367322810692 d4601267260464663748 d4635089222142269314 | d-4618344407199601259 d-4604848847136427314 d-4594061382654657437 | d-4617206739485771916 d-4602143591105942772 d-4593384439370574271 | d4609142927918420836 d-4613646240614358060 d-4585351722577537734 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 733: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 0.5, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 0.5, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4606165297369003893 d4618531619442650213 d4630559835888434122 | d-4614229108936354972 d-4626659210516587312 d4634847203701598402 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4606165297369003893 d4618531619442650213 d4630559835888434122 | d-4614229108936354972 d-4626659210516587312 d4634847203701598402 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 734: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 0.5, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 0.5, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4617206739485771916 d-4602143591105942772 d-4593384439370574271 | d4609142927918420836 d-4613646240614358060 d-4585351722577537734 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4617206739485771916 d-4602143591105942772 d-4593384439370574271 | d4609142927918420836 d-4613646240614358060 d-4585351722577537734 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 735: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj(0.1, (-0.2), 2.25, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(0.1, -0.2, 2.25, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4656023095515415019 d-4677265005984776152 d-4730866248617926208 | d-4657760266360031095 d4541452548405183502 d4523177521258160772 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4656023095515415019 d-4677265005984776152 d-4730866248617926208 | d-4657760266360031095 d4541452548405183502 d4523177521258160772 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 736: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi(0.1, (-0.2), 2.25, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(0.1, -0.2, 2.25, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4656022743071480562 d-4677302739079254277 d-4734388845557055166 | d-4657860847307407627 d4541490944889666308 d4523160372925615191 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4656022743071480562 d-4677302739079254277 d-4734388845557055166 | d-4657860847307407627 d4541490944889666308 d4523160372925615191 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 737: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk(0.1, (-0.2), 2.25, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(0.1, -0.2, 2.25, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4589291176737866358 d-4569424068382730793 d-4582818694564730526 | d4631844492281103356 d-4573967363346870061 d-4546823232215222474 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4589291176737866358 d-4569424068382730793 d-4582818694564730526 | d4631844492281103356 d-4573967363346870061 d-4546823232215222474 = i0 i0",
+  )
 }
 
 ///|
@@ -7930,7 +8836,7 @@ test "sbcl reference 738: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy(0.1, (-0.2), 2.25, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(0.1, -0.2, 2.25, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -7938,72 +8844,90 @@ test "sbcl reference 738: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4630717599183473126 d4651129287651137508 d4643871945663911968 | d-4594138206105710285 d4646400517746592095 d4673733608390264450 | d-4594137571032612989 d4646400516201971944 d4673733608390258155 | d-4592654194478321854 d-4572242749580800020 d-4579500091236067200 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4630717599183473126 d4651129287651137508 d4643871945663911968 | d-4594138206105710285 d4646400517746592095 d4673733608390264450 | d-4594137571032612989 d4646400516201971944 d4673733608390258155 | d-4592654194478321854 d-4572242749580800020 d-4579500091236067200 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 739: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 2.25, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 2.25, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4629233195675968227 d-4576971517563563562 d-4549638428464505064 | d4630717355990492297 d4651129288028299228 d4643871945709115328 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4629233195675968227 d-4576971517563563562 d-4549638428464505064 | d4630717355990492297 d4651129288028299228 d4643871945709115328 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 740: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 2.25, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 2.25, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4594137571032612989 d4646400516201971944 d4673733608390258155 | d-4592654194478321854 d-4572242749580800020 d-4579500091236067200 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4594137571032612989 d4646400516201971944 d4673733608390258155 | d-4592654194478321854 d-4572242749580800020 d-4579500091236067200 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 741: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj(0.1, (-0.2), 2.25, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(0.1, -0.2, 2.25, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4657210289664414976 d-4678439378102607684 d-4732120733204262976 | d-4659204791489483282 d4540305526705669202 d4522077743515499794 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4657210289664414976 d-4678439378102607684 d-4732120733204262976 | d-4659204791489483282 d4540305526705669202 d4522077743515499794 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 742: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi(0.1, (-0.2), 2.25, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(0.1, -0.2, 2.25, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4656517861733921537 d-4677915669220775367 d-4735140778604621852 | d-4658609621393511611 d4540885128461232852 d4522584644379467025 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4656517861733921537 d-4677915669220775367 d-4735140778604621852 | d-4658609621393511611 d4540885128461232852 d4522584644379467025 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 743: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk(0.1, (-0.2), 2.25, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(0.1, -0.2, 2.25, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4590012135054656584 d-4568225908480593957 d-4556491919939272461 | d4634275907922475071 d-4576721937008426208 d-4546303559527356460 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4590012135054656584 d-4568225908480593957 d-4556491919939272461 | d4634275907922475071 d-4576721937008426208 d-4546303559527356460 = i0 i0",
+  )
 }
 
 ///|
@@ -8012,7 +8936,7 @@ test "sbcl reference 744: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy(0.1, (-0.2), 2.25, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(0.1, -0.2, 2.25, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -8020,72 +8944,90 @@ test "sbcl reference 744: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4629716851210757178 d4649693984733048122 d4642660407280240200 | d-4595686356604606237 d4645006031275075430 d4672282657839068430 | d-4593658342747533386 d4648851314088081453 d4675101606892534915 | d-4590944766911009344 d-4571080313918058624 d4659242130957908764 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4629716851210757178 d4649693984733048122 d4642660407280240200 | d-4595686356604606237 d4645006031275075430 d4672282657839068430 | d-4593658342747533386 d4648851314088081453 d4675101606892534915 | d-4590944766911009344 d-4571080313918058624 d4659242130957908764 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 745: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 2.25, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 2.25, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4628552690806474786 d-4579691864163859773 d-4551128714488085966 | d4628989697050149318 d4649975994410011068 d4657978320626764464 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4628552690806474786 d-4579691864163859773 d-4551128714488085966 | d4628989697050149318 d4649975994410011068 d4657978320626764464 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 746: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 2.25, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 2.25, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4593658342747533386 d4648851314088081453 d4675101606892534915 | d-4590944766911009344 d-4571080313918058624 d4659242130957908764 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4593658342747533386 d4648851314088081453 d4675101606892534915 | d-4590944766911009344 d-4571080313918058624 d4659242130957908764 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 747: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj(0.1, (-0.2), 11.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(0.1, -0.2, 11.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4336179102510367632 d4304406539988059877 d-4957083543671050114 | d4330185767455681314 d-4919964665328411346 d-4948318471270500428 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4336179102510367632 d4304406539988059877 d-4957083543671050114 | d4330185767455681314 d-4919964665328411346 d-4948318471270500428 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 748: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi(0.1, (-0.2), 11.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(0.1, -0.2, 11.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4336174424130453820 d4304386621016283642 d-4957057649334884212 | d4330149985424547091 d-4919960463849005048 d-4948326616748151241 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4336174424130453820 d4304386621016283642 d-4957057649334884212 | d4330149985424547091 d-4919960463849005048 d-4948326616748151241 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 749: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk(0.1, (-0.2), 11.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(0.1, -0.2, 11.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4856537681484404931 d4885083934645432692 d-4314751555231703783 | d-4372480886027998770 d4884143530639683324 d4917216866538797629 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4856537681484404931 d4885083934645432692 d-4314751555231703783 | d-4372480886027998770 d4884143530639683324 d4917216866538797629 = i0 i0",
+  )
 }
 
 ///|
@@ -8094,7 +9036,7 @@ test "sbcl reference 750: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy(0.1, (-0.2), 11.0, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(0.1, -0.2, 11.0, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -8102,72 +9044,90 @@ test "sbcl reference 750: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4369672710922383506 d-4341079753528040148 d4905415504883468950 | d4847780394969018567 d-4341918553402836601 d-4309173078471165665 | d4847780394969018568 d-4341918553402836602 d-4309173078471165665 | d4853699325932392302 d4882292283326735660 d-4317956531971306858 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4369672710922383506 d-4341079753528040148 d4905415504883468950 | d4847780394969018567 d-4341918553402836601 d-4309173078471165665 | d4847780394969018568 d-4341918553402836602 d-4309173078471165665 | d4853699325932392302 d4882292283326735660 d-4317956531971306858 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 751: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 11.0, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 11.0, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4375591641885757242 d4881453483451939208 d4914198958383610143 | d-4369672710922383506 d-4341079753528040148 d4905415504883468949 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4375591641885757242 d4881453483451939208 d4914198958383610143 | d-4369672710922383506 d-4341079753528040148 d4905415504883468949 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 752: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 11.0, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 11.0, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4847780394969018568 d-4341918553402836602 d-4309173078471165665 | d4853699325932392302 d4882292283326735660 d-4317956531971306858 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4847780394969018568 d-4341918553402836602 d-4309173078471165665 | d4853699325932392302 d4882292283326735660 d-4317956531971306858 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 753: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj(0.1, (-0.2), 11.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(0.1, -0.2, 11.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4334689094568274579 d4302961371736926167 d-4958149995186957771 | d4328965802732610852 d-4921228715064945292 d-4949341032633889231 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4334689094568274579 d4302961371736926167 d-4958149995186957771 | d4328965802732610852 d-4921228715064945292 d-4949341032633889231 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 754: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi(0.1, (-0.2), 11.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(0.1, -0.2, 11.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4335392646178388647 d4303629833302817401 d-4957619978357078891 | d4329512934445947240 d-4920624463476251980 d-4948862665037165870 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4335392646178388647 d4303629833302817401 d-4957619978357078891 | d4329512934445947240 d-4920624463476251980 d-4948862665037165870 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 755: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk(0.1, (-0.2), 11.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(0.1, -0.2, 11.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4856499024237498355 d4886804750004158801 d-4323886233135726824 | d-4369358277293829669 d4883016864198995486 d4918157473186315944 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4856499024237498355 d4886804750004158801 d-4323886233135726824 | d-4369358277293829669 d4883016864198995486 d4918157473186315944 = i0 i0",
+  )
 }
 
 ///|
@@ -8176,7 +9136,7 @@ test "sbcl reference 756: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy(0.1, (-0.2), 11.0, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(0.1, -0.2, 11.0, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -8184,38 +9144,47 @@ test "sbcl reference 756: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4371091347048552440 d-4342463688651067704 d4904417376393239470 | d4846618314888272080 d-4343469980084178476 d-4310313836267118328 | d4847252058682588288 d-4340176205960347029 d-4308204924087986194 | d4855327775923121996 d4882824131768874980 d-4314323983730325129 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4371091347048552440 d-4342463688651067704 d4904417376393239470 | d4846618314888272080 d-4343469980084178476 d-4310313836267118328 | d4847252058682588288 d-4340176205960347029 d-4308204924087986194 | d4855327775923121996 d4882824131768874980 d-4314323983730325129 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 757: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 11.0, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 11.0, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4375500580292946525 d4879067029443382658 d4913239785068977900 | d-4371385356412288302 d-4341804164326630271 d4900922864365679662 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4375500580292946525 d4879067029443382658 d4913239785068977900 | d-4371385356412288302 d-4341804164326630271 d4900922864365679662 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 758: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh(0.1, (-0.2), 11.0, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(0.1, -0.2, 11.0, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4847252058682588288 d-4340176205960347029 d-4308204924087986194 | d4855327775923121996 d4882824131768874980 d-4314323983730325129 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4847252058682588288 d-4340176205960347029 d-4308204924087986194 | d4855327775923121996 d4882824131768874980 d-4314323983730325129 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 759: zairy" {
-  let r = zairy(0.1, (-0.2), 0, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(0.1, -0.2, 0, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -8224,7 +9193,7 @@ test "sbcl reference 759: zairy" {
 
 ///|
 test "sbcl reference 760: zbiry" {
-  let r = zbiry(0.1, (-0.2), 0, 1, 0.0, 0.0, 0)
+  let r = zbiry(0.1, -0.2, 0, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -8233,7 +9202,7 @@ test "sbcl reference 760: zbiry" {
 
 ///|
 test "sbcl reference 761: zairy" {
-  let r = zairy(0.1, (-0.2), 0, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(0.1, -0.2, 0, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -8242,7 +9211,7 @@ test "sbcl reference 761: zairy" {
 
 ///|
 test "sbcl reference 762: zbiry" {
-  let r = zbiry(0.1, (-0.2), 0, 2, 0.0, 0.0, 0)
+  let r = zbiry(0.1, -0.2, 0, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -8251,16 +9220,19 @@ test "sbcl reference 762: zbiry" {
 
 ///|
 test "sbcl reference 763: zairy" {
-  let r = zairy(0.1, (-0.2), 1, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(0.1, -0.2, 1, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4624959182355257644 d-4648342058901248927 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4624959182355257644 d-4648342058901248927 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 764: zbiry" {
-  let r = zbiry(0.1, (-0.2), 1, 1, 0.0, 0.0, 0)
+  let r = zbiry(0.1, -0.2, 1, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -8269,16 +9241,19 @@ test "sbcl reference 764: zbiry" {
 
 ///|
 test "sbcl reference 765: zairy" {
-  let r = zairy(0.1, (-0.2), 1, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(0.1, -0.2, 1, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4624991581119408584 d4577576139011369310 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4624991581119408584 d4577576139011369310 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 766: zbiry" {
-  let r = zbiry(0.1, (-0.2), 1, 2, 0.0, 0.0, 0)
+  let r = zbiry(0.1, -0.2, 1, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -8295,7 +9270,10 @@ test "sbcl reference 767: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4619035077390947930 d-4598918204696054482 d-4602566750404581730 | d4624706389779420927 d4619543750844848484 d-4599712599324166456 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4619035077390947930 d-4598918204696054482 d-4602566750404581730 | d4624706389779420927 d4619543750844848484 d-4599712599324166456 = i0 i0",
+  )
 }
 
 ///|
@@ -8308,7 +9286,10 @@ test "sbcl reference 768: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4654598001206986012 d4655574546310078563 d4657369847533732359 | d-4552665817501151160 d-4552851827157281653 d-4553611302021732952 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4654598001206986012 d4655574546310078563 d4657369847533732359 | d-4552665817501151160 d-4552851827157281653 d-4553611302021732952 = i0 i0",
+  )
 }
 
 ///|
@@ -8321,7 +9302,10 @@ test "sbcl reference 769: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4517237987614767835 d4517526950271418746 d4518475522995729552 | d4521468965892202408 d4521663451846315892 d4522042513614007906 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4517237987614767835 d4517526950271418746 d4518475522995729552 | d4521468965892202408 d4521663451846315892 d4522042513614007906 = i0 i0",
+  )
 }
 
 ///|
@@ -8338,7 +9322,10 @@ test "sbcl reference 770: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4598664811046206560 d-4603828205435241982 d4623660318040121089 | d4619035055608257148 d-4598919053103818630 d-4602566884163736388 | d4623538666126973035 d-4594415029272566060 d-4598063217656788563 | d4629210407421365584 d4624047390759561651 d-4595208559442040092 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4598664811046206560 d-4603828205435241982 d4623660318040121089 | d4619035055608257148 d-4598919053103818630 d-4602566884163736388 | d4623538666126973035 d-4594415029272566060 d-4598063217656788563 | d4629210407421365584 d4624047390759561651 d-4595208559442040092 = i0 i0",
+  )
 }
 
 ///|
@@ -8351,7 +9338,10 @@ test "sbcl reference 771: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4536331426826907892 d-4658779057551929766 d-4670473972878241748 | d-4658880463172789288 d-4678463069886749556 d4564855956819094162 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4536331426826907892 d-4658779057551929766 d-4670473972878241748 | d-4658880463172789288 d-4678463069886749556 d4564855956819094162 = i0 i0",
+  )
 }
 
 ///|
@@ -8364,7 +9354,10 @@ test "sbcl reference 772: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4623538666126973035 d-4594415029272566060 d-4598063217656788563 | d4629210407421365584 d4624047390759561651 d-4595208559442040092 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4623538666126973035 d-4594415029272566060 d-4598063217656788563 | d4629210407421365584 d4624047390759561651 d-4595208559442040092 = i0 i0",
+  )
 }
 
 ///|
@@ -8377,7 +9370,10 @@ test "sbcl reference 773: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4586499069968865974 d-4631580085104046489 d-4635249582791448714 | d4592009771893127915 d4586937779059710605 d-4632265216483320306 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4586499069968865974 d-4631580085104046489 d-4635249582791448714 | d4592009771893127915 d4586937779059710605 d-4632265216483320306 = i0 i0",
+  )
 }
 
 ///|
@@ -8390,7 +9386,10 @@ test "sbcl reference 774: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4576696886689889135 d4577483331860790574 d4579450871275357289 | d-4630691310855077924 d-4630990910730888266 d-4631833991734705226 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4576696886689889135 d4577483331860790574 d4579450871275357289 | d-4630691310855077924 d-4630990910730888266 d-4631833991734705226 = i0 i0",
+  )
 }
 
 ///|
@@ -8403,7 +9402,10 @@ test "sbcl reference 775: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4599763380144198646 d4599959485586812097 d4600577897962303822 | d-4633921829380080082 d-4633405510274021453 d-4631680615363639884 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4599763380144198646 d4599959485586812097 d4600577897962303822 | d-4633921829380080082 d-4633405510274021453 d-4631680615363639884 = i0 i0",
+  )
 }
 
 ///|
@@ -8420,7 +9422,10 @@ test "sbcl reference 776: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4631361543922276236 d-4636434188302846413 d4591107579773237554 | d4586499051182227128 d-4631580816819444690 d-4635249813514544962 | d4595783804542341886 d-4630315393789966555 d-4627387816516642833 | d4593660908857632268 d4595851660223639260 d-4632106021138004057 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4631361543922276236 d-4636434188302846413 d4591107579773237554 | d4586499051182227128 d-4631580816819444690 d-4635249813514544962 | d4595783804542341886 d-4630315393789966555 d-4627387816516642833 | d4593660908857632268 d4595851660223639260 d-4632106021138004057 = i0 i0",
+  )
 }
 
 ///|
@@ -8433,7 +9438,10 @@ test "sbcl reference 777: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4593360839170633604 d-4627609104223375905 d-4628644286275642280 | d-4627558502677767333 d-4629557100693117496 d4595543848629681230 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4593360839170633604 d-4627609104223375905 d-4628644286275642280 | d-4627558502677767333 d-4629557100693117496 d4595543848629681230 = i0 i0",
+  )
 }
 
 ///|
@@ -8446,7 +9454,10 @@ test "sbcl reference 778: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4595783804542341886 d-4630315393789966555 d-4627387816516642833 | d4593660908857632268 d4595851660223639260 d-4632106021138004057 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4595783804542341886 d-4630315393789966555 d-4627387816516642833 | d4593660908857632268 d4595851660223639260 d-4632106021138004057 = i0 i0",
+  )
 }
 
 ///|
@@ -8459,7 +9470,10 @@ test "sbcl reference 779: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4605017245063243111 d-4598578176563117128 d4612257317016607766 | d4624811580513168578 d-4606440127881936923 d-4598765412576727862 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4605017245063243111 d-4598578176563117128 d4612257317016607766 | d4624811580513168578 d-4606440127881936923 d-4598765412576727862 = i0 i0",
+  )
 }
 
 ///|
@@ -8472,7 +9486,10 @@ test "sbcl reference 780: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4654850303593510261 d4656677344602049630 d4658074195753457443 | d-4552712875552218249 d-4553076125305251088 d-4554331539483235904 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4654850303593510261 d4656677344602049630 d4658074195753457443 | d-4552712875552218249 d-4553076125305251088 d-4554331539483235904 = i0 i0",
+  )
 }
 
 ///|
@@ -8485,7 +9502,10 @@ test "sbcl reference 781: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4517309010913207810 d4517906879089065078 d4519273857782778494 | d4521529528678082681 d4521819000661261972 d4522339577783366728 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4517309010913207810 d4517906879089065078 d4519273857782778494 | d4521529528678082681 d4521819000661261972 d4522339577783366728 = i0 i0",
+  )
 }
 
 ///|
@@ -8502,7 +9522,10 @@ test "sbcl reference 782: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4598559850100944450 d4616933018359809057 d4624607407737462253 | d-4605018406190679120 d-4598578841963353458 d4612255364797386195 | d-4600514225999590619 d-4594074909635864797 d4616759940534367476 | d4629315483260870464 d-4601935973561081341 d-4594261421219650212 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4598559850100944450 d4616933018359809057 d4624607407737462253 | d-4605018406190679120 d-4598578841963353458 d4612255364797386195 | d-4600514225999590619 d-4594074909635864797 d4616759940534367476 | d4629315483260870464 d-4601935973561081341 d-4594261421219650212 = i0 i0",
+  )
 }
 
 ///|
@@ -8515,7 +9538,10 @@ test "sbcl reference 783: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4660973235977934730 d-4660278255219824332 d4561135513203121750 | d-4660762890446346385 d4562186871928767977 d4564060922420937587 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4660973235977934730 d-4660278255219824332 d4561135513203121750 | d-4660762890446346385 d4562186871928767977 d4564060922420937587 = i0 i0",
+  )
 }
 
 ///|
@@ -8528,7 +9554,10 @@ test "sbcl reference 784: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4600514225999590619 d-4594074909635864797 d4616759940534367476 | d4629315483260870464 d-4601935973561081341 d-4594261421219650212 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4600514225999590619 d-4594074909635864797 d4616759940534367476 | d4629315483260870464 d-4601935973561081341 d-4594261421219650212 = i0 i0",
+  )
 }
 
 ///|
@@ -8541,7 +9570,10 @@ test "sbcl reference 785: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4637459684109986750 d-4631286825387191466 d4579907386954593072 | d4592100494400492598 d-4638686859664325084 d-4631448308438203199 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4637459684109986750 d-4631286825387191466 d4579907386954593072 | d4592100494400492598 d-4638686859664325084 d-4631448308438203199 = i0 i0",
+  )
 }
 
 ///|
@@ -8554,7 +9586,10 @@ test "sbcl reference 786: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4576900074430896215 d4578371453042753844 d4580373081866739237 | d-4630767105771045552 d-4631352180670707903 d-4632414023595709431 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4576900074430896215 d4578371453042753844 d4580373081866739237 | d-4630767105771045552 d-4631352180670707903 d-4632414023595709431 = i0 i0",
+  )
 }
 
 ///|
@@ -8567,7 +9602,10 @@ test "sbcl reference 787: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4599811944919805522 d4600211611044189520 d4601072215399170232 | d-4633795356190091198 d-4632719890982657895 d-4630197974088911769 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4599811944919805522 d4600211611044189520 d4601072215399170232 | d-4633795356190091198 d-4632719890982657895 d-4630197974088911769 = i0 i0",
+  )
 }
 
 ///|
@@ -8584,7 +9622,10 @@ test "sbcl reference 788: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4631271019597649033 d4584686133989248356 d4591924404116797828 | d-4637460685532722495 d-4631287399266426737 d4579904019543483812 | d4586415304723750234 d-4626728243162068373 d-4632763327389828164 | d4596986124900480166 d4588450787580777266 d-4627490919646233075 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4631271019597649033 d4584686133989248356 d4591924404116797828 | d-4637460685532722495 d-4631287399266426737 d4579904019543483812 | d4586415304723750234 d-4626728243162068373 d-4632763327389828164 | d4596986124900480166 d4588450787580777266 d-4627490919646233075 = i0 i0",
+  )
 }
 
 ///|
@@ -8597,7 +9638,10 @@ test "sbcl reference 789: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4636956732131025704 d-4626043580746523072 d-4656036501710915040 | d-4626385911954295794 d4584095223070281288 d4597935104455178936 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4636956732131025704 d-4626043580746523072 d-4656036501710915040 | d-4626385911954295794 d4584095223070281288 d4597935104455178936 = i0 i0",
+  )
 }
 
 ///|
@@ -8610,7 +9654,10 @@ test "sbcl reference 790: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4586415304723750234 d-4626728243162068373 d-4632763327389828164 | d4596986124900480166 d4588450787580777266 d-4627490919646233075 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4586415304723750234 d-4626728243162068373 d-4632763327389828164 | d4596986124900480166 d4588450787580777266 d-4627490919646233075 = i0 i0",
+  )
 }
 
 ///|
@@ -8623,7 +9670,10 @@ test "sbcl reference 791: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4609325654376426106 d4623569344056606982 d4620709403924521574 | d-4598701325113427454 d-4605422801100387740 d4621806175819377436 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4609325654376426106 d4623569344056606982 d4620709403924521574 | d-4598701325113427454 d-4605422801100387740 d4621806175819377436 = i0 i0",
+  )
 }
 
 ///|
@@ -8636,7 +9686,10 @@ test "sbcl reference 792: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4657723277995578507 d4659005951785800617 d4659650789951944179 | d-4553958126112668057 d-4555568134955790125 d-4557320582717912892 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4657723277995578507 d4659005951785800617 d4659650789951944179 | d-4553958126112668057 d-4555568134955790125 d-4557320582717912892 = i0 i0",
+  )
 }
 
 ///|
@@ -8649,7 +9702,10 @@ test "sbcl reference 793: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4518842762422145564 d4521038113039541676 d4523294808306880967 | d4522181449659980234 d4522938236165701670 d4524060507464648252 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4518842762422145564 d4521038113039541676 d4523294808306880967 | d4522181449659980234 d4522938236165701670 d4524060507464648252 = i0 i0",
+  )
 }
 
 ///|
@@ -8666,7 +9722,10 @@ test "sbcl reference 794: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4624671598474703285 d4617949204564024274 d-4601564776932021967 | d-4609324915640355590 d4623568355160931873 d4620709135194224131 | d-4604821685381020350 d4628072449236139924 d4625212869186743348 | d-4594197282119379492 d-4600919217068199140 d4626310317498436134 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4624671598474703285 d4617949204564024274 d-4601564776932021967 | d-4609324915640355590 d4623568355160931873 d4620709135194224131 | d-4604821685381020350 d4628072449236139924 d4625212869186743348 | d-4594197282119379492 d-4600919217068199140 d4626310317498436134 = i0 i0",
+  )
 }
 
 ///|
@@ -8679,7 +9738,10 @@ test "sbcl reference 795: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4554687349533841051 d4565743856269445373 d4557441378030789264 | d4564906942542534720 d-4684574444992933760 d-4656848239096323676 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4554687349533841051 d4565743856269445373 d4557441378030789264 | d4564906942542534720 d-4684574444992933760 d-4656848239096323676 = i0 i0",
+  )
 }
 
 ///|
@@ -8692,7 +9754,10 @@ test "sbcl reference 796: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4604821685381020350 d4628072449236139924 d4625212869186743348 | d-4594197282119379492 d-4600919217068199140 d4626310317498436134 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4604821685381020350 d4628072449236139924 d4625212869186743348 | d-4594197282119379492 d-4600919217068199140 d4626310317498436134 = i0 i0",
+  )
 }
 
 ///|
@@ -8705,7 +9770,10 @@ test "sbcl reference 797: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4641794940442415778 d4591029118604698191 d4587957064911040425 | d-4631393035743032134 d-4637809458840667028 d4589508461435683966 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4641794940442415778 d4591029118604698191 d4587957064911040425 | d-4631393035743032134 d-4637809458840667028 d4589508461435683966 = i0 i0",
+  )
 }
 
 ///|
@@ -8718,7 +9786,10 @@ test "sbcl reference 798: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4580020130552963911 d4581123456867109432 d4581642767096786024 | d-4632113301037065573 d-4633409896223270674 d-4635438388120924558 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4580020130552963911 d4581123456867109432 d4581642767096786024 | d-4632113301037065573 d-4633409896223270674 d-4635438388120924558 = i0 i0",
+  )
 }
 
 ///|
@@ -8731,7 +9802,10 @@ test "sbcl reference 799: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4600808007544001420 d4602095758549781782 d4603402165636657759 | d-4631001808986886695 d-4628270198520574976 d-4624784595850251466 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4600808007544001420 d4602095758549781782 d4603402165636657759 | d-4631001808986886695 d-4628270198520574976 d-4624784595850251466 = i0 i0",
+  )
 }
 
 ///|
@@ -8748,7 +9822,10 @@ test "sbcl reference 800: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4591979765881324198 d4585562551113754459 d-4633862640426312097 | d-4641794303314161133 d4591028265724487437 d4587956601374272117 | d-4629030060916956608 d4592507022777838998 d4595056800068012014 | d-4628825410103806698 d-4628509979503634121 d4588146793029227589 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4591979765881324198 d4585562551113754459 d-4633862640426312097 | d-4641794303314161133 d4591028265724487437 d4587956601374272117 | d-4629030060916956608 d4592507022777838998 d4595056800068012014 | d-4628825410103806698 d-4628509979503634121 d4588146793029227589 = i0 i0",
+  )
 }
 
 ///|
@@ -8761,7 +9838,10 @@ test "sbcl reference 801: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4632629548518655319 d4597173796365296203 d4596847222397926623 | d4597216714237320304 d4594083032719859331 d-4626884217570458696 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4632629548518655319 d4597173796365296203 d4596847222397926623 | d4597216714237320304 d4594083032719859331 d-4626884217570458696 = i0 i0",
+  )
 }
 
 ///|
@@ -8774,7 +9854,10 @@ test "sbcl reference 802: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4629030060916956608 d4592507022777838998 d4595056800068012014 | d-4628825410103806698 d-4628509979503634121 d4588146793029227589 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4629030060916956608 d4592507022777838998 d4595056800068012014 | d-4628825410103806698 d-4628509979503634121 d4588146793029227589 = i0 i0",
+  )
 }
 
 ///|
@@ -8787,7 +9870,10 @@ test "sbcl reference 803: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603497137224151313 d-4620044584961750609 d-4619067700099370422 | d4612050729742058472 d4608293094986687374 d4600312005169946181 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603497137224151313 d-4620044584961750609 d-4619067700099370422 | d4612050729742058472 d4608293094986687374 d4600312005169946181 = i0 i0",
+  )
 }
 
 ///|
@@ -8800,7 +9886,10 @@ test "sbcl reference 804: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4642719596361476136 d4636783095843782827 d4630206814755050768 | d4631484545966965746 d4632115311678260499 d4629752691289190048 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4642719596361476136 d4636783095843782827 d4630206814755050768 | d4631484545966965746 d4632115311678260499 d4629752691289190048 = i0 i0",
+  )
 }
 
 ///|
@@ -8813,7 +9902,10 @@ test "sbcl reference 805: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4548004210270138000 d4551733171791498025 d4555076696858110796 | d-4680886018323077726 d-4673241665173611782 d-4666006613515148406 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4548004210270138000 d4551733171791498025 d4555076696858110796 | d-4680886018323077726 d-4673241665173611782 d-4666006613515148406 = i0 i0",
+  )
 }
 
 ///|
@@ -8830,7 +9922,10 @@ test "sbcl reference 806: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4611296016431917338 d-4615056050695306306 d-4623366840098625761 | d4603556796317268923 d-4620228036013979615 d-4619353175825836625 | d4608030566398080614 d-4615632710860494616 d-4614706838335233027 | d4616566974709828967 d4612808140200448934 d4604662200590418610 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4611296016431917338 d-4615056050695306306 d-4623366840098625761 | d4603556796317268923 d-4620228036013979615 d-4619353175825836625 | d4608030566398080614 d-4615632710860494616 d-4614706838335233027 | d4616566974709828967 d4612808140200448934 d4604662200590418610 = i0 i0",
+  )
 }
 
 ///|
@@ -8843,7 +9938,10 @@ test "sbcl reference 807: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4649085650782038701 d-4641844381775023649 d-4638643604195522116 | d-4645744000788923130 d-4650861874468868208 d4580566156029162083 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4649085650782038701 d-4641844381775023649 d-4638643604195522116 | d-4645744000788923130 d-4650861874468868208 d4580566156029162083 = i0 i0",
+  )
 }
 
 ///|
@@ -8856,7 +9954,10 @@ test "sbcl reference 808: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4608030566398080614 d-4615632710860494616 d-4614706838335233027 | d4616566974709828967 d4612808140200448934 d4604662200590418610 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4608030566398080614 d-4615632710860494616 d-4614706838335233027 | d4616566974709828967 d4612808140200448934 d4604662200590418610 = i0 i0",
+  )
 }
 
 ///|
@@ -8869,7 +9970,10 @@ test "sbcl reference 809: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4571239948458163583 d-4652338454396020480 d-4651435913336224820 | d4579551041583303817 d4575995694468829702 d4567873470703177225 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4571239948458163583 d-4652338454396020480 d-4651435913336224820 | d4579551041583303817 d4575995694468829702 d4567873470703177225 = i0 i0",
+  )
 }
 
 ///|
@@ -8882,7 +9986,10 @@ test "sbcl reference 810: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4564500710555900712 d4558843146834085364 d4552201468602246638 | d4553699346582284608 d4554207323782771329 d4551470026284655412 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4564500710555900712 d4558843146834085364 d4552201468602246638 | d4553699346582284608 d4554207323782771329 d4551470026284655412 = i0 i0",
+  )
 }
 
 ///|
@@ -8895,7 +10002,10 @@ test "sbcl reference 811: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4610460220406196405 d-4598252454106172382 d-4590049241630141271 | d-4597044021508049310 d-4592593419153292572 d-4588299430643543512 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4610460220406196405 d-4598252454106172382 d-4590049241630141271 | d-4597044021508049310 d-4592593419153292572 d-4588299430643543512 = i0 i0",
+  )
 }
 
 ///|
@@ -8912,7 +10022,10 @@ test "sbcl reference 812: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4643777371011170892 d-4647356599728800136 d-4655763175281970657 | d4571291401873515899 d-4652654891763532931 d-4651682123936475022 | d4582122221786936774 d4568241893340435419 d-4651010373269968396 | d4581523506401462232 d4580922481943384215 d4576284518917541536 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4643777371011170892 d-4647356599728800136 d-4655763175281970657 | d4571291401873515899 d-4652654891763532931 d-4651682123936475022 | d4582122221786936774 d4568241893340435419 d-4651010373269968396 | d4581523506401462232 d4580922481943384215 d4576284518917541536 = i0 i0",
+  )
 }
 
 ///|
@@ -8925,7 +10038,10 @@ test "sbcl reference 813: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4589339572520709912 d-4611357273353826147 d-4605689897411720080 | d-4611982996442352382 d-4611103926524095267 d-4622657382524657005 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4589339572520709912 d-4611357273353826147 d-4605689897411720080 | d-4611982996442352382 d-4611103926524095267 d-4622657382524657005 = i0 i0",
+  )
 }
 
 ///|
@@ -8938,7 +10054,10 @@ test "sbcl reference 814: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4582122221786936774 d4568241893340435419 d-4651010373269968396 | d4581523506401462232 d4580922481943384215 d4576284518917541536 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4582122221786936774 d4568241893340435419 d-4651010373269968396 | d4581523506401462232 d4580922481943384215 d4576284518917541536 = i0 i0",
+  )
 }
 
 ///|
@@ -8965,7 +10084,10 @@ test "sbcl reference 817: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4594485391901118775 d-4643897861902300762 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4594485391901118775 d-4643897861902300762 i0 i0",
+  )
 }
 
 ///|
@@ -8983,7 +10105,10 @@ test "sbcl reference 819: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4806615224340367760 d-4789043897675645624 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4806615224340367760 d-4789043897675645624 i0 i0",
+  )
 }
 
 ///|
@@ -9001,7 +10126,10 @@ test "sbcl reference 821: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4620382475135018957 d-4635715384688975764 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4620382475135018957 d-4635715384688975764 i0 i0",
+  )
 }
 
 ///|
@@ -9017,39 +10145,48 @@ test "sbcl reference 822: zbiry" {
 test "sbcl reference 823: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-20.0), (-1.0), 0.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(-20.0, -1.0, 0.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4598278152826846821 d-4630939428466130929 d-4625412805871569506 | d-4632942263731590636 d-4627303941214249472 d4591767602680662260 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4598278152826846821 d-4630939428466130929 d-4625412805871569506 | d-4632942263731590636 d-4627303941214249472 d4591767602680662260 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 824: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-20.0), (-1.0), 0.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(-20.0, -1.0, 0.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4717325488307649499 d-4506224673879195470 d4716641812951047699 | d4720103687397832448 d-4503386299958951327 d4719525763671432145 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4717325488307649499 d-4506224673879195470 d4716641812951047699 | d4720103687397832448 d-4503386299958951327 d4719525763671432145 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 825: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-20.0), (-1.0), 0.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(-20.0, -1.0, 0.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4496005019488710796 d-4496190295704008524 d-4496719104786887785 | d4724924839838204480 d4724784940529542801 d4724387882468769331 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4496005019488710796 d-4496190295704008524 d-4496719104786887785 | d4724924839838204480 d4724784940529542801 d4724387882468769331 = i0 i0",
+  )
 }
 
 ///|
@@ -9058,7 +10195,7 @@ test "sbcl reference 826: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-20.0), (-1.0), 0.0, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-20.0, -1.0, 0.0, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -9066,72 +10203,90 @@ test "sbcl reference 826: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4634776704876770144 d-4629519866284675822 d4589769138574606586 | d-4623978021449875815 d4593882916238138181 d4599147177327015655 | d-4634284315194555997 d4582303638087326185 d4588800437537988803 | d-4641522427490693358 d-4634347515537275977 d4583651077832646630 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4634776704876770144 d-4629519866284675822 d4589769138574606586 | d-4623978021449875815 d4593882916238138181 d4599147177327015655 | d-4634284315194555997 d4582303638087326185 d4588800437537988803 | d-4641522427490693358 d-4634347515537275977 d4583651077832646630 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 827: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 0.0, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 0.0, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4603339683743243903 d-4625605026753897652 d-4620261235931776805 | d-4629212712598677454 d-4623908304122092151 d4595271970255004919 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4603339683743243903 d-4625605026753897652 d-4620261235931776805 | d-4629212712598677454 d-4623908304122092151 d4595271970255004919 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 828: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 0.0, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 0.0, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4634284315194555997 d4582303638087326185 d4588800437537988803 | d-4641522427490693358 d-4634347515537275977 d4583651077832646630 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4634284315194555997 d4582303638087326185 d4588800437537988803 | d-4641522427490693358 d-4634347515537275977 d4583651077832646630 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 829: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-20.0), (-1.0), 0.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(-20.0, -1.0, 0.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4591443015672281077 d-4637495702700252532 d-4632239404837930539 | d-4639230996881757282 d-4633630824464019877 d4585387050298066346 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4591443015672281077 d-4637495702700252532 d-4632239404837930539 | d-4639230996881757282 d-4633630824464019877 d4585387050298066346 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 830: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-20.0), (-1.0), 0.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(-20.0, -1.0, 0.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4587420250417974340 d-4636148895195597530 d4586663713436996734 | d4590014567663324911 d-4633487990082444303 d4589511518476932693 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4587420250417974340 d-4636148895195597530 d4586663713436996734 | d4590014567663324911 d-4633487990082444303 d4589511518476932693 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 831: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-20.0), (-1.0), 0.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(-20.0, -1.0, 0.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4574873597574459679 d4574249807344365457 d4572536085565737376 | d4598747755597995364 d4598619673885643030 d4598254776382478466 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4574873597574459679 d4574249807344365457 d4572536085565737376 | d4598747755597995364 d4598619673885643030 d4598254776382478466 = i0 i0",
+  )
 }
 
 ///|
@@ -9140,7 +10295,7 @@ test "sbcl reference 832: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-20.0), (-1.0), 0.0, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-20.0, -1.0, 0.0, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -9148,72 +10303,90 @@ test "sbcl reference 832: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4641509049102401686 d-4636318405470144309 d4583168904498819984 | d-4630287009575941426 d4587098874181336826 d4592721800662226688 | d-4629914567605899800 d-4629626476607394666 d4594043699889123821 | d4593847726150566532 d-4629684176901716905 d-4630204256873480075 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4641509049102401686 d-4636318405470144309 d4583168904498819984 | d-4630287009575941426 d4587098874181336826 d4592721800662226688 | d-4629914567605899800 d-4629626476607394666 d4594043699889123821 | d4593847726150566532 d-4629684176901716905 d-4630204256873480075 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 833: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 0.0, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 0.0, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4593945629406192433 d4589863786090662870 d-4629190165208752759 | d4595356720247552522 d-4629576931375300163 d-4628489837238108838 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4593945629406192433 d4589863786090662870 d-4629190165208752759 | d4595356720247552522 d-4629576931375300163 d-4628489837238108838 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 834: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 0.0, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 0.0, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4629914567605899800 d-4629626476607394666 d4594043699889123821 | d4593847726150566532 d-4629684176901716905 d-4630204256873480075 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4629914567605899800 d-4629626476607394666 d4594043699889123821 | d4593847726150566532 d-4629684176901716905 d-4630204256873480075 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 835: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-20.0), (-1.0), 0.5, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(-20.0, -1.0, 0.5, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4590372033298400885 d-4627093305047493602 d-4636153811462201556 | d-4625138474348601738 d-4631888379129727102 d4598462047515284136 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4590372033298400885 d-4627093305047493602 d-4636153811462201556 | d-4625138474348601738 d-4631888379129727102 d4598462047515284136 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 836: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-20.0), (-1.0), 0.5, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(-20.0, -1.0, 0.5, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4720073922406076961 d-4503529647144071446 d4719052915394028588 | d-4506091546347355563 d4716931573223988913 d-4507082626793215354 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4720073922406076961 d-4503529647144071446 d4719052915394028588 | d-4506091546347355563 d4716931573223988913 d-4507082626793215354 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 837: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-20.0), (-1.0), 0.5, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(-20.0, -1.0, 0.5, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4496051774228427395 d-4496415464935851595 d-4497090478955526186 | d4724889498648547500 d4724615459654962905 d4723946202661529887 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4496051774228427395 d-4496415464935851595 d-4497090478955526186 | d4724889498648547500 d4724615459654962905 d4723946202661529887 = i0 i0",
+  )
 }
 
 ///|
@@ -9222,7 +10395,7 @@ test "sbcl reference 838: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-20.0), (-1.0), 0.5, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-20.0, -1.0, 0.5, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -9230,72 +10403,90 @@ test "sbcl reference 838: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4627212886696311110 d-4633716683801915065 d4596462963870182527 | d-4630964032447191705 d4598321398799910056 d4589587755707209841 | d-4639570931009618993 d4588916206024840386 d4581235752871043950 | d-4634680194584553268 d-4640401596757600019 d4589236243893383587 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4627212886696311110 d-4633716683801915065 d4596462963870182527 | d-4630964032447191705 d4598321398799910056 d4589587755707209841 | d-4639570931009618993 d4588916206024840386 d4581235752871043950 | d-4634680194584553268 d-4640401596757600019 d4589236243893383587 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 839: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 0.5, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 0.5, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4595893618480362989 d-4621495282296492361 d-4630255578969176058 | d-4621642909414637100 d-4628298931838450587 d4602109519305107688 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4595893618480362989 d-4621495282296492361 d-4630255578969176058 | d-4621642909414637100 d-4628298931838450587 d4602109519305107688 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 840: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 0.5, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 0.5, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4639570931009618993 d4588916206024840386 d4581235752871043950 | d-4634680194584553268 d-4640401596757600019 d4589236243893383587 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4639570931009618993 d4588916206024840386 d4581235752871043950 | d-4634680194584553268 d-4640401596757600019 d4589236243893383587 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 841: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-20.0), (-1.0), 0.5, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(-20.0, -1.0, 0.5, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4584056074795118598 d-4633475847033386588 d-4642522267504565754 | d-4631994636631497718 d-4638193901579898592 d4591713619973147941 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4584056074795118598 d-4633475847033386588 d-4642522267504565754 | d-4631994636631497718 d-4638193901579898592 d4591713619973147941 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 842: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-20.0), (-1.0), 0.5, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(-20.0, -1.0, 0.5, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4589981630514451434 d-4633646614268054050 d4589249897808004805 | d-4636001579806720899 d4586984354454668917 d-4637098283090196735 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4589981630514451434 d-4633646614268054050 d4589249897808004805 | d-4636001579806720899 d4586984354454668917 d-4637098283090196735 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 843: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-20.0), (-1.0), 0.5, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(-20.0, -1.0, 0.5, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4574715069264113921 d4573507826553529055 d4571394273760635856 | d4598715422804404588 d4598464175818447298 d4597823048036344529 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4574715069264113921 d4573507826553529055 d4571394273760635856 | d4598715422804404588 d4598464175818447298 d4597823048036344529 = i0 i0",
+  )
 }
 
 ///|
@@ -9304,7 +10495,7 @@ test "sbcl reference 844: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-20.0), (-1.0), 0.5, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-20.0, -1.0, 0.5, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -9312,72 +10503,90 @@ test "sbcl reference 844: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4633563830293669277 d-4640370569772568878 d4590031740198080484 | d-4637513805297858991 d4591506652889894752 d4582901996387236024 | d-4627782047273301082 d4571752376834629296 d4595614356276831040 | d4571784390609259232 d-4627758029942688426 d4582099066562249684 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4633563830293669277 d-4640370569772568878 d4590031740198080484 | d-4637513805297858991 d4591506652889894752 d4582901996387236024 | d-4627782047273301082 d4571752376834629296 d4595614356276831040 | d4571784390609259232 d-4627758029942688426 d4582099066562249684 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 845: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 0.5, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 0.5, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4595589989581474743 d-4644532869277672896 d-4627901784561620680 | d-4651587646245516736 d-4627806064603913725 d4584570460959382108 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4595589989581474743 d-4644532869277672896 d-4627901784561620680 | d-4651587646245516736 d-4627806064603913725 d4584570460959382108 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 846: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 0.5, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 0.5, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4627782047273301082 d4571752376834629296 d4595614356276831040 | d4571784390609259232 d-4627758029942688426 d4582099066562249684 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4627782047273301082 d4571752376834629296 d4595614356276831040 | d4571784390609259232 d-4627758029942688426 d4582099066562249684 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 847: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-20.0), (-1.0), 2.25, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(-20.0, -1.0, 2.25, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4627915826483662106 d4595991302558332472 d4592707187438842521 | d4596787737576384043 d4591422201886215896 d-4625599500164282956 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4627915826483662106 d4595991302558332472 d4592707187438842521 | d4596787737576384043 d4591422201886215896 d-4625599500164282956 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 848: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-20.0), (-1.0), 2.25, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(-20.0, -1.0, 2.25, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4720303901341847059 d-4503867122789010767 d4717972901799624647 | d4709752585692691020 d-4514415531968442222 d4707985573451399832 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4720303901341847059 d-4503867122789010767 d4717972901799624647 | d4709752585692691020 d-4514415531968442222 d4707985573451399832 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 849: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-20.0), (-1.0), 2.25, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(-20.0, -1.0, 2.25, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4496897079369998155 d-4497746502682555189 d-4498732125786915400 | d4724234035906410013 d4722977301010291047 d4721545271639869224 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4496897079369998155 d-4497746502682555189 d-4498732125786915400 | d4724234035906410013 d4722977301010291047 d4721545271639869224 = i0 i0",
+  )
 }
 
 ///|
@@ -9386,7 +10595,7 @@ test "sbcl reference 850: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-20.0), (-1.0), 2.25, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-20.0, -1.0, 2.25, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -9394,72 +10603,90 @@ test "sbcl reference 850: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594992399993008092 d4588384320498413568 d-4627856386264659055 | d4597025606382542762 d-4625367056088156088 d-4629244605156815876 | d4586438405081510667 d-4635156502985832388 d-4640210591289666185 | d4587342171369298243 d4585452884019277237 d-4634193843990858684 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4594992399993008092 d4588384320498413568 d-4627856386264659055 | d4597025606382542762 d-4625367056088156088 d-4629244605156815876 | d4586438405081510667 d-4635156502985832388 d-4640210591289666185 | d4587342171369298243 d4585452884019277237 d-4634193843990858684 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 851: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 2.25, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 2.25, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4622627528850577079 d4601501741289846592 d4598148815085798730 | d4600393668412066564 d4594602785767715693 d-4622224343587100510 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4622627528850577079 d4601501741289846592 d4598148815085798730 | d4600393668412066564 d4594602785767715693 d-4622224343587100510 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 852: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 2.25, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 2.25, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4586438405081510667 d-4635156502985832388 d-4640210591289666185 | d4587342171369298243 d4585452884019277237 d-4634193843990858684 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4586438405081510667 d-4635156502985832388 d-4640210591289666185 | d4587342171369298243 d4585452884019277237 d-4634193843990858684 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 853: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-20.0), (-1.0), 2.25, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(-20.0, -1.0, 2.25, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4634081024485964993 d4589684711198429307 d4586078358129611465 | d4590270695337169666 d4585132918595584144 d-4632376766822077183 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4634081024485964993 d4589684711198429307 d4586078358129611465 | d4590270695337169666 d4585132918595584144 d-4632376766822077183 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 854: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-20.0), (-1.0), 2.25, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(-20.0, -1.0, 2.25, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4590236119093096076 d-4633872054187620108 d4588136660983213326 | d4580000205708456210 d-4644252753010827668 d4578044876920504112 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4590236119093096076 d-4633872054187620108 d4588136660983213326 | d4580000205708456210 d-4644252753010827668 d4578044876920504112 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 855: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-20.0), (-1.0), 2.25, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(-20.0, -1.0, 2.25, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4571982348308821328 d4567867251730646047 d4554759013239511552 | d4598089177420933466 d4596922546435710128 d4595576690196103923 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4571982348308821328 d4567867251730646047 d4554759013239511552 | d4598089177420933466 d4596922546435710128 d4595576690196103923 = i0 i0",
+  )
 }
 
 ///|
@@ -9468,7 +10695,7 @@ test "sbcl reference 856: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-20.0), (-1.0), 2.25, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-20.0, -1.0, 2.25, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -9476,72 +10703,90 @@ test "sbcl reference 856: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4588731499236258174 d4581707734181987888 d-4634037290816865092 | d4590445709424133240 d-4632205744028418856 d-4635913353830570956 | d4595364309142891460 d4584053341301061020 d-4627562694485292730 | d-4635598639587588982 d4595632847307133272 d-4651100476742160992 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4588731499236258174 d4581707734181987888 d-4634037290816865092 | d4590445709424133240 d-4632205744028418856 d-4635913353830570956 | d4595364309142891460 d4584053341301061020 d-4627562694485292730 | d-4635598639587588982 d4595632847307133272 d-4651100476742160992 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 857: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 2.25, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 2.25, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4627565130995668111 d4579564939849695132 d4595537997234433311 | d-4633242381293126826 d4595243466319260932 d4581829564777543596 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4627565130995668111 d4579564939849695132 d4595537997234433311 | d-4633242381293126826 d4595243466319260932 d4581829564777543596 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 858: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 2.25, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 2.25, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4595364309142891460 d4584053341301061020 d-4627562694485292730 | d-4635598639587588982 d4595632847307133272 d-4651100476742160992 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4595364309142891460 d4584053341301061020 d-4627562694485292730 | d-4635598639587588982 d4595632847307133272 d-4651100476742160992 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 859: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-20.0), (-1.0), 11.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesj(-20.0, -1.0, 11.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4632374283218289278 d-4628587107147861883 d4598458046844498456 | d-4628043851690251570 d4594469494702429107 d-4643867794455965261 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4632374283218289278 d-4628587107147861883 d4598458046844498456 | d-4628043851690251570 d4594469494702429107 d-4643867794455965261 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 860: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-20.0), (-1.0), 11.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesi(-20.0, -1.0, 11.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4527180594007057317 d4692355380788574975 d-4535260022004471356 | d-4522376866783640796 d4697529852000196445 d-4529819493219671064 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4527180594007057317 d4692355380788574975 d-4535260022004471356 | d-4522376866783640796 d4697529852000196445 d-4529819493219671064 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 861: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-20.0), (-1.0), 11.0, 1, 3, a5, a6, 0, 0)
+  let r = zbesk(-20.0, -1.0, 11.0, 1, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4515138921972650762 d-4518610726589700336 d-4522287629835458991 | d4703493795592035126 d4699514478744748809 d4695215266178851897 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4515138921972650762 d-4518610726589700336 d-4522287629835458991 | d4703493795592035126 d4699514478744748809 d4695215266178851897 = i0 i0",
+  )
 }
 
 ///|
@@ -9550,7 +10795,7 @@ test "sbcl reference 862: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-20.0), (-1.0), 11.0, 1, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-20.0, -1.0, 11.0, 1, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -9558,72 +10803,90 @@ test "sbcl reference 862: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4632231699285366704 d4590315285386826296 d-4642894946141909622 | d4592651393915619932 d4596826760078385260 d-4623204440803950669 | d4582271782524957542 d4588328142521679768 d-4631869419366304151 | d-4632863203349877428 d4589616504763290925 d4567302894490822041 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4632231699285366704 d4590315285386826296 d-4642894946141909622 | d4592651393915619932 d4596826760078385260 d-4623204440803950669 | d4582271782524957542 d4588328142521679768 d-4631869419366304151 | d-4632863203349877428 d4589616504763290925 d4567302894490822041 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 863: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 11.0, 1, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 11.0, 1, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4627043863451352081 d-4623062592334755719 d4603816421075032294 | d-4625001355273314437 d4597294927064259791 d-4638719635833031072 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4627043863451352081 d-4623062592334755719 d4603816421075032294 | d-4625001355273314437 d4597294927064259791 d-4638719635833031072 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 864: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 11.0, 1, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 11.0, 1, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4582271782524957542 d4588328142521679768 d-4631869419366304151 | d-4632863203349877428 d4589616504763290925 d4567302894490822041 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4582271782524957542 d4588328142521679768 d-4631869419366304151 | d-4632863203349877428 d4589616504763290925 d4567302894490822041 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 865: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesj((-20.0), (-1.0), 11.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesj(-20.0, -1.0, 11.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4638551409829024937 d-4634945833830149635 d4591707732915016153 | d-4634175220168876974 d4587962034811923027 d-4650577971408502455 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4638551409829024937 d-4634945833830149635 d4591707732915016153 | d-4634175220168876974 d4587962034811923027 d-4650577971408502455 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 866: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesi((-20.0), (-1.0), 11.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesi(-20.0, -1.0, 11.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4656938339319844881 d4562407599883547908 d-4665324052756267930 | d-4652160520772143935 d4567434781497561759 d-4659858475059910448 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4656938339319844881 d4562407599883547908 d-4665324052756267930 | d-4652160520772143935 d4567434781497561759 d-4659858475059910448 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 867: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesk((-20.0), (-1.0), 11.0, 2, 3, a5, a6, 0, 0)
+  let r = zbesk(-20.0, -1.0, 11.0, 2, 3, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4657997513114569146 d-4660372159132101448 d-4663279313820624964 | d4579048125636946368 d4575659616470853297 d4571571455722949456 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4657997513114569146 d-4660372159132101448 d-4663279313820624964 | d4579048125636946368 d4575659616470853297 d4571571455722949456 = i0 i0",
+  )
 }
 
 ///|
@@ -9632,7 +10895,7 @@ test "sbcl reference 868: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesy((-20.0), (-1.0), 11.0, 2, 3, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-20.0, -1.0, 11.0, 2, 3, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -9640,47 +10903,59 @@ test "sbcl reference 868: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4638446502433897770 d4583972569235127778 d-4649629491396142429 | d4586037307549323241 d4590299406489628304 d-4629424544424957688 | d-4627869321701020763 d4597577637224329706 d-4631522018424347681 | d-4628910593439822069 d-4634066688213784638 d4597742374888992044 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4638446502433897770 d4583972569235127778 d-4649629491396142429 | d4586037307549323241 d4590299406489628304 d-4629424544424957688 | d-4627869321701020763 d4597577637224329706 d-4631522018424347681 | d-4628910593439822069 d-4634066688213784638 d4597742374888992044 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 869: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 11.0, 2, 1, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 11.0, 2, 1, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4588486730369837039 d-4629481557286120661 d4592194770027049999 | d-4631076300545964436 d-4632230365800005840 d4596577695747549009 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4588486730369837039 d-4629481557286120661 d4592194770027049999 | d-4631076300545964436 d-4632230365800005840 d4596577695747549009 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 870: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(3, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let r = zbesh((-20.0), (-1.0), 11.0, 2, 2, 3, a6, a7, 0, 0)
+  let r = zbesh(-20.0, -1.0, 11.0, 2, 2, 3, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4627869321701020763 d4597577637224329706 d-4631522018424347681 | d-4628910593439822069 d-4634066688213784638 d4597742374888992044 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4627869321701020763 d4597577637224329706 d-4631522018424347681 | d-4628910593439822069 d-4634066688213784638 d4597742374888992044 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 871: zairy" {
-  let r = zairy((-20.0), (-1.0), 0, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(-20.0, -1.0, 0, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4603425349324216458 d-4602066224403937455 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4603425349324216458 d-4602066224403937455 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 872: zbiry" {
-  let r = zbiry((-20.0), (-1.0), 0, 1, 0.0, 0.0, 0)
+  let r = zbiry(-20.0, -1.0, 0, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -9689,7 +10964,7 @@ test "sbcl reference 872: zbiry" {
 
 ///|
 test "sbcl reference 873: zairy" {
-  let r = zairy((-20.0), (-1.0), 0, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(-20.0, -1.0, 0, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -9698,7 +10973,7 @@ test "sbcl reference 873: zairy" {
 
 ///|
 test "sbcl reference 874: zbiry" {
-  let r = zbiry((-20.0), (-1.0), 0, 2, 0.0, 0.0, 0)
+  let r = zbiry(-20.0, -1.0, 0, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -9707,16 +10982,19 @@ test "sbcl reference 874: zbiry" {
 
 ///|
 test "sbcl reference 875: zairy" {
-  let r = zairy((-20.0), (-1.0), 1, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(-20.0, -1.0, 1, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4631022013831635661 d-4593697737922015267 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4631022013831635661 d-4593697737922015267 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 876: zbiry" {
-  let r = zbiry((-20.0), (-1.0), 1, 1, 0.0, 0.0, 0)
+  let r = zbiry(-20.0, -1.0, 1, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -9725,16 +11003,19 @@ test "sbcl reference 876: zbiry" {
 
 ///|
 test "sbcl reference 877: zairy" {
-  let r = zairy((-20.0), (-1.0), 1, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(-20.0, -1.0, 1, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4622016538889609889 d4601188408162441865 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4622016538889609889 d4601188408162441865 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 878: zbiry" {
-  let r = zbiry((-20.0), (-1.0), 1, 2, 0.0, 0.0, 0)
+  let r = zbiry(-20.0, -1.0, 1, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -9751,7 +11032,10 @@ test "sbcl reference 879: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4640135887373176915 d-9223372036854775808 d-4584945099730855899 | d0 d4639694154068180708 d-9223372036854775808 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4640135887373176915 d-9223372036854775808 d-4584945099730855899 | d0 d4639694154068180708 d-9223372036854775808 = i0 i0",
+  )
 }
 
 ///|
@@ -9764,7 +11048,10 @@ test "sbcl reference 880: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4599077367481479844 d-4883833098273233760 d4599101469838154282 | d-4856802562320337486 d-4651323086806018545 d-4856770972601359251 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4599077367481479844 d-4883833098273233760 d4599101469838154282 | d-4856802562320337486 d-4651323086806018545 d-4856770972601359251 = i0 i0",
+  )
 }
 
 ///|
@@ -9777,7 +11064,10 @@ test "sbcl reference 881: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4586035210105500165 d4575130638259896392 d-4631856742180367156 | d-4621209088520427506 d-4621135856959035372 d-4621171228627096196 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4586035210105500165 d4575130638259896392 d-4631856742180367156 | d-4621209088520427506 d-4621135856959035372 d-4621171228627096196 = i0 i0",
+  )
 }
 
 ///|
@@ -9794,7 +11084,10 @@ test "sbcl reference 882: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4669747798073020807 d-4583677882786595100 d4555148158838900568 | d4640135887373176915 d4553969343844210445 d-4584945099730855899 | d4644639487000547411 d4553969343844210445 d-4580441500103485403 | d4553624238781755001 d4644197753695551204 d-4668223878015875240 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4669747798073020807 d-4583677882786595100 d4555148158838900568 | d4640135887373176915 d4553969343844210445 d-4584945099730855899 | d4644639487000547411 d4553969343844210445 d-4580441500103485403 | d4553624238781755001 d4644197753695551204 d-4668223878015875240 = i0 i0",
+  )
 }
 
 ///|
@@ -9807,7 +11100,10 @@ test "sbcl reference 883: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d0 d-4669402693010565363 d0 | d-4669747798073020807 d0 d4555148158838900568 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d0 d-4669402693010565363 d0 | d-4669747798073020807 d0 d4555148158838900568 = i0 i0",
+  )
 }
 
 ///|
@@ -9820,7 +11116,10 @@ test "sbcl reference 884: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4644639487000547411 d4553969343844210445 d-4580441500103485403 | d4553624238781755001 d4644197753695551204 d-4668223878015875240 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4644639487000547411 d4553969343844210445 d-4580441500103485403 | d4553624238781755001 d4644197753695551204 d-4668223878015875240 = i0 i0",
+  )
 }
 
 ///|
@@ -9833,7 +11132,10 @@ test "sbcl reference 885: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594707006287507971 d-9223372036854775808 d-4630559078457857702 | d0 d4594294530245871277 d-9223372036854775808 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4594707006287507971 d-9223372036854775808 d-4630559078457857702 | d0 d4594294530245871277 d-9223372036854775808 = i0 i0",
+  )
 }
 
 ///|
@@ -9846,7 +11148,10 @@ test "sbcl reference 886: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4599077367481479844 d-4883833098273233760 d4599101469838154282 | d-4856802562320337486 d-4651323086806018545 d-4856770972601359251 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4599077367481479844 d-4883833098273233760 d4599101469838154282 | d-4856802562320337486 d-4651323086806018545 d-4856770972601359251 = i0 i0",
+  )
 }
 
 ///|
@@ -9859,7 +11164,10 @@ test "sbcl reference 887: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4599803898288146204 d4599398320353527337 d4597792700444826674 | d-4623781209663151713 d-4623330632911038580 d-4622145009538688451 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4599803898288146204 d4599398320353527337 d4597792700444826674 | d-4623781209663151713 d-4623330632911038580 d-4622145009538688451 = i0 i0",
+  )
 }
 
 ///|
@@ -9876,7 +11184,10 @@ test "sbcl reference 888: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4715114204631003348 d-4629077506608904531 d4509680818686039696 | d4594707006287507971 d4508580079988431335 d-4630559078457857702 | d4599210605914878467 d4508580079988431334 d-4626055478830487206 | d4508257832223772460 d4598798129873241773 d-4713691218168736113 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4715114204631003348 d-4629077506608904531 d4509680818686039696 | d4594707006287507971 d4508580079988431335 d-4630559078457857702 | d4599210605914878467 d4508580079988431334 d-4626055478830487206 | d4508257832223772460 d4598798129873241773 d-4713691218168736113 = i0 i0",
+  )
 }
 
 ///|
@@ -9889,7 +11200,10 @@ test "sbcl reference 889: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d0 d-4623988371595942084 d0 | d-4624357955243041854 d0 d4600646094566284755 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d0 d-4623988371595942084 d0 | d-4624357955243041854 d0 d4600646094566284755 = i0 i0",
+  )
 }
 
 ///|
@@ -9902,7 +11216,10 @@ test "sbcl reference 890: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4599210605914878467 d4508580079988431334 d-4626055478830487206 | d4508257832223772460 d4598798129873241773 d-4713691218168736113 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4599210605914878467 d4508580079988431334 d-4626055478830487206 | d4508257832223772460 d4598798129873241773 d-4713691218168736113 = i0 i0",
+  )
 }
 
 ///|
@@ -9915,7 +11232,10 @@ test "sbcl reference 891: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4637928276317558689 d-4586619155336758542 d-4588466245357708853 | d4637928276317558688 d4636752881518017267 d-4588466245357708853 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4637928276317558689 d-4586619155336758542 d-4588466245357708853 | d4637928276317558688 d4636752881518017267 d-4588466245357708853 = i0 i0",
+  )
 }
 
 ///|
@@ -9928,7 +11248,10 @@ test "sbcl reference 892: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594215589890161155 d4594239102880394153 d4596388911000100610 | d4594215589890161154 d-4629132933974381654 d4596388911000100609 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4594215589890161155 d4594239102880394153 d4596388911000100610 | d4594215589890161154 d-4629132933974381654 d4596388911000100609 = i0 i0",
+  )
 }
 
 ///|
@@ -9941,7 +11264,10 @@ test "sbcl reference 893: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4584839245388459252 d-4638159918079741354 d-4628004722547467781 | d-4621186910106453150 d-4621103366814441278 d-4621457515342483865 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4584839245388459252 d-4638159918079741354 d-4628004722547467781 | d-4621186910106453150 d-4621103366814441278 d-4621457515342483865 = i0 i0",
+  )
 }
 
 ///|
@@ -9958,7 +11284,10 @@ test "sbcl reference 894: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4585443746853802999 d-4586619170974946109 d4634905811882561462 | d4637928290000972810 d-4586619170974946110 d-4588466224972214345 | d4642431882786636245 d-4582115563528481830 d-4583962635537591103 | d4642431882786636244 d4641256473326293979 d-4583962635537591104 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4585443746853802999 d-4586619170974946109 d4634905811882561462 | d4637928290000972810 d-4586619170974946110 d-4588466224972214345 | d4642431882786636245 d-4582115563528481830 d-4583962635537591103 | d4642431882786636244 d4641256473326293979 d-4583962635537591104 = i0 i0",
+  )
 }
 
 ///|
@@ -9971,7 +11300,10 @@ test "sbcl reference 895: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4672065963014892493 d-4671041098754456370 d4553979558716475022 | d-4672065963014892492 d4552330938100319437 d4553979558716475023 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4672065963014892493 d-4671041098754456370 d4553979558716475022 | d-4672065963014892492 d4552330938100319437 d4553979558716475023 = i0 i0",
+  )
 }
 
 ///|
@@ -9984,7 +11316,10 @@ test "sbcl reference 896: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4642431882786636245 d-4582115563528481830 d-4583962635537591103 | d4642431882786636244 d4641256473326293979 d-4583962635537591104 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4642431882786636245 d-4582115563528481830 d-4583962635537591103 | d4642431882786636244 d4641256473326293979 d-4583962635537591104 = i0 i0",
+  )
 }
 
 ///|
@@ -9997,7 +11332,10 @@ test "sbcl reference 897: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4592347325325558442 d-4632122256561008356 d-4633847008513761306 | d4592347325325558441 d4591249780293767453 d-4633847008513761307 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4592347325325558442 d-4632122256561008356 d-4633847008513761306 | d4592347325325558441 d4591249780293767453 d-4633847008513761307 = i0 i0",
+  )
 }
 
 ///|
@@ -10010,7 +11348,10 @@ test "sbcl reference 898: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594215589890161155 d4594239102880394153 d4596388911000100610 | d4594215589890161154 d-4629132933974381654 d4596388911000100609 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4594215589890161155 d4594239102880394153 d4596388911000100610 | d4594215589890161154 d-4629132933974381654 d4596388911000100609 = i0 i0",
+  )
 }
 
 ///|
@@ -10023,7 +11364,10 @@ test "sbcl reference 899: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4599705764146871669 d4598843743542733705 d4595325310320092311 | d-4623666272707904139 d-4622804252103766175 d-4621449648297263660 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4599705764146871669 d4598843743542733705 d4595325310320092311 | d-4623666272707904139 d-4622804252103766175 d-4621449648297263660 = i0 i0",
+  )
 }
 
 ///|
@@ -10040,7 +11384,10 @@ test "sbcl reference 900: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4631024698752094997 d-4632122271163433920 d4589525047376319257 | d4592347338102680812 d-4632122271163433921 d-4633846989478456550 | d4596850931341490123 d-4627618664234850642 d-4629343399368738432 | d4596850931341490122 d4595753372619925167 d-4629343399368738433 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4631024698752094997 d-4632122271163433920 d4589525047376319257 | d4592347338102680812 d-4632122271163433921 d-4633846989478456550 | d4596850931341490123 d-4627618664234850642 d-4629343399368738432 | d4596850931341490122 d4595753372619925167 d-4629343399368738433 = i0 i0",
+  )
 }
 
 ///|
@@ -10053,7 +11400,10 @@ test "sbcl reference 901: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4626521105513285724 d-4625423546791720771 d4599394604680351739 | d-4626521105513285723 d4597948490063055036 d4599394604680351740 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4626521105513285724 d-4625423546791720771 d4599394604680351739 | d-4626521105513285723 d4597948490063055036 d4599394604680351740 = i0 i0",
+  )
 }
 
 ///|
@@ -10066,7 +11416,10 @@ test "sbcl reference 902: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4596850931341490123 d-4627618664234850642 d-4629343399368738432 | d4596850931341490122 d4595753372619925167 d-4629343399368738433 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4596850931341490123 d-4627618664234850642 d-4629343399368738432 | d4596850931341490122 d4595753372619925167 d-4629343399368738433 = i0 i0",
+  )
 }
 
 ///|
@@ -10079,7 +11432,10 @@ test "sbcl reference 903: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4586233311373052694 d4628865418463591169 d4630913338203007671 | d-4592013122984488640 d-4588739260427645364 d4625428938649489481 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4586233311373052694 d4628865418463591169 d4630913338203007671 | d-4592013122984488640 d-4588739260427645364 d4625428938649489481 = i0 i0",
+  )
 }
 
 ///|
@@ -10092,7 +11448,10 @@ test "sbcl reference 904: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4598781540490311809 d-4638352728002018262 d4596664958697054728 | d4593130814278124156 d4590529134253333332 d4590875087791676996 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4598781540490311809 d-4638352728002018262 d4596664958697054728 | d4593130814278124156 d4590529134253333332 d4590875087791676996 = i0 i0",
+  )
 }
 
 ///|
@@ -10105,7 +11464,10 @@ test "sbcl reference 905: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4629464137287533916 d-4624076255421028534 d-4620771171278287875 | d-4621278279142172536 d-4622636548915085048 d-4627804612361408194 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4629464137287533916 d-4624076255421028534 d-4620771171278287875 | d-4621278279142172536 d-4622636548915085048 d-4627804612361408194 = i0 i0",
+  )
 }
 
 ///|
@@ -10122,7 +11484,10 @@ test "sbcl reference 906: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4631358963121494505 d4634632761785587363 d-4597942868410998949 | d-4586233301172793672 d4628865277072343645 d4630913385794962865 | d-4581729706645552687 d4633368947395337903 d4635416961626355764 | d-4587509498731514476 d-4584235668121046408 d4629932653174003666 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4631358963121494505 d4634632761785587363 d-4597942868410998949 | d-4586233301172793672 d4628865277072343645 d4630913385794962865 | d-4581729706645552687 d4633368947395337903 d4635416961626355764 | d-4587509498731514476 d-4584235668121046408 d4629932653174003666 = i0 i0",
+  )
 }
 
 ///|
@@ -10135,7 +11500,10 @@ test "sbcl reference 907: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4549479897418663936 d4557772331670429722 d-4668498440459404791 | d4555091077892481315 d-4671563627498938189 d-4662702914374410071 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4549479897418663936 d4557772331670429722 d-4668498440459404791 | d4555091077892481315 d-4671563627498938189 d-4662702914374410071 = i0 i0",
+  )
 }
 
 ///|
@@ -10148,7 +11516,10 @@ test "sbcl reference 908: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4581729706645552687 d4633368947395337903 d4635416961626355764 | d-4587509498731514476 d-4584235668121046408 d4629932653174003666 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4581729706645552687 d4633368947395337903 d4635416961626355764 | d-4587509498731514476 d-4584235668121046408 d4629932653174003666 = i0 i0",
+  )
 }
 
 ///|
@@ -10161,7 +11532,10 @@ test "sbcl reference 909: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4631761968149338406 d4583288153900206050 d4585498720359704359 | d-4637457252581822586 d-4634101941012807406 d4579997742959236106 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4631761968149338406 d4583288153900206050 d4585498720359704359 | d-4637457252581822586 d-4634101941012807406 d4579997742959236106 = i0 i0",
+  )
 }
 
 ///|
@@ -10174,7 +11548,10 @@ test "sbcl reference 910: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4598781540490311809 d-4638352728002018262 d4596664958697054728 | d4593130814278124156 d4590529134253333332 d4590875087791676996 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4598781540490311809 d-4638352728002018262 d4596664958697054728 | d4593130814278124156 d4590529134253333332 d4590875087791676996 = i0 i0",
+  )
 }
 
 ///|
@@ -10187,7 +11564,10 @@ test "sbcl reference 911: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4596661077945869657 d4582069998685978944 d-4625070799905802464 | d-4621793929684887078 d-4620686584924026947 d-4621421759575028975 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4596661077945869657 d4582069998685978944 d-4625070799905802464 | d-4621793929684887078 d-4620686584924026947 d-4621421759575028975 = i0 i0",
+  )
 }
 
 ///|
@@ -10204,7 +11584,10 @@ test "sbcl reference 912: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4585914830262111883 d4589270082170176701 d-4643373864746834019 | d-4631761958624671786 d4583288021873706256 d4585498764799507901 | d-4627258363759634600 d4587791687514326649 d4590002342206976626 | d-4632953629959872759 d-4629598348221332760 d4584501557160959443 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4585914830262111883 d4589270082170176701 d-4643373864746834019 | d-4631761958624671786 d4583288021873706256 d4585498764799507901 | d-4627258363759634600 d4587791687514326649 d4590002342206976626 | d-4632953629959872759 d-4629598348221332760 d4584501557160959443 = i0 i0",
+  )
 }
 
 ///|
@@ -10217,7 +11600,10 @@ test "sbcl reference 913: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594895222731480918 d4603136958116351961 d-4623019979670945785 | d4600584964821599374 d-4625983138927883617 d-4617132816184511088 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4594895222731480918 d4603136958116351961 d-4623019979670945785 | d4600584964821599374 d-4625983138927883617 d-4617132816184511088 = i0 i0",
+  )
 }
 
 ///|
@@ -10230,7 +11616,10 @@ test "sbcl reference 914: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4627258363759634600 d4587791687514326649 d4590002342206976626 | d-4632953629959872759 d-4629598348221332760 d4584501557160959443 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4627258363759634600 d4587791687514326649 d4590002342206976626 | d-4632953629959872759 d-4629598348221332760 d4584501557160959443 = i0 i0",
+  )
 }
 
 ///|
@@ -10243,7 +11632,10 @@ test "sbcl reference 915: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4876757892372846234 d4580723917659490038 d4329113679663692913 | d-4634044147206764541 d-4885320306237668210 d4571779405896603542 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4876757892372846234 d4580723917659490038 d4329113679663692913 | d-4634044147206764541 d-4885320306237668210 d4571779405896603542 = i0 i0",
+  )
 }
 
 ///|
@@ -10256,7 +11648,10 @@ test "sbcl reference 916: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4351276838345168808 d4568269865421207750 d-4887571634776837234 | d-4647413752242377115 d4343725256675287047 d4560243263385754405 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4351276838345168808 d4568269865421207750 d-4887571634776837234 | d-4647413752242377115 d4343725256675287047 d4560243263385754405 = i0 i0",
+  )
 }
 
 ///|
@@ -10269,7 +11664,10 @@ test "sbcl reference 917: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4578700768508013944 d4626158717927205735 d-4660149713897759552 | d4619733750385261714 d-4651912673897797984 d-4589811757048450350 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4578700768508013944 d4626158717927205735 d-4660149713897759552 | d4619733750385261714 d-4651912673897797984 d-4589811757048450350 = i0 i0",
+  )
 }
 
 ///|
@@ -10286,7 +11684,10 @@ test "sbcl reference 918: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4589327889648011267 d-4614825734120675553 d-4651592630958172266 | d-4622908666592476536 d4580723917659490038 d4617139774448015353 | d-4622908666592476536 d4585227517286860545 d4617139774448015354 | d-4629540547579394046 d4608546302734100255 d4576283005523973867 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4589327889648011267 d-4614825734120675553 d-4651592630958172266 | d-4622908666592476536 d4580723917659490038 d4617139774448015353 | d-4622908666592476536 d4585227517286860545 d4617139774448015354 | d-4629540547579394046 d4608546302734100255 d4576283005523973867 = i0 i0",
+  )
 }
 
 ///|
@@ -10299,7 +11700,10 @@ test "sbcl reference 919: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4600463370262299272 d4365956647853825444 d-4606232262406760456 | d4357968973804542937 d-4614825734120675553 d-4848864557608659895 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4600463370262299272 d4365956647853825444 d-4606232262406760456 | d4357968973804542937 d-4614825734120675553 d-4848864557608659895 = i0 i0",
+  )
 }
 
 ///|
@@ -10312,7 +11716,10 @@ test "sbcl reference 920: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4622908666592476536 d4585227517286860545 d4617139774448015354 | d-4629540547579394046 d4608546302734100255 d4576283005523973867 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4622908666592476536 d4585227517286860545 d4617139774448015354 | d-4629540547579394046 d4608546302734100255 d4576283005523973867 = i0 i0",
+  )
 }
 
 ///|
@@ -10325,7 +11732,10 @@ test "sbcl reference 921: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4922134597383933764 d4535352339565479788 d4283702935350646434 | d-4679538023967596128 d-4930726470660450848 d4526403675830265668 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4922134597383933764 d4535352339565479788 d4283702935350646434 | d-4679538023967596128 d-4930726470660450848 d4526403675830265668 = i0 i0",
+  )
 }
 
 ///|
@@ -10338,7 +11748,10 @@ test "sbcl reference 922: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4351276838345168808 d4568269865421207750 d-4887571634776837234 | d-4647413752242377115 d4343725256675287047 d4560243263385754405 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4351276838345168808 d4568269865421207750 d-4887571634776837234 | d-4647413752242377115 d4343725256675287047 d4560243263385754405 = i0 i0",
+  )
 }
 
 ///|
@@ -10351,7 +11764,10 @@ test "sbcl reference 923: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4606409879292959115 d4624432066775329651 d4630691371719731722 | d4617762906017502633 d4623369368490466986 d-4591869874447836830 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4606409879292959115 d4624432066775329651 d4630691371719731722 | d4617762906017502633 d4623369368490466986 d-4591869874447836830 = i0 i0",
+  )
 }
 
 ///|
@@ -10368,7 +11784,10 @@ test "sbcl reference 924: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4543834012887179680 d-4660250350654327924 d-4696968361024510140 | d-4668394499965287454 d4535352339565479788 d4571742560275661345 | d-4668394499965287453 d4539855939192850295 d4571742560275661344 | d-4675034424340225634 d4563121686200447883 d4530907275457636004 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4543834012887179680 d-4660250350654327924 d-4696968361024510140 | d-4668394499965287454 d4535352339565479788 d4571742560275661345 | d-4668394499965287453 d4539855939192850295 d4571742560275661344 | d-4675034424340225634 d4563121686200447883 d4530907275457636004 = i0 i0",
+  )
 }
 
 ///|
@@ -10381,7 +11800,10 @@ test "sbcl reference 925: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4645981110948866399 d4411451723179934048 d-4560809426753098081 | d4403536364888239307 d-4569373552433791476 d-4803401852828698777 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4645981110948866399 d4411451723179934048 d-4560809426753098081 | d4403536364888239307 d-4569373552433791476 d-4803401852828698777 = i0 i0",
+  )
 }
 
 ///|
@@ -10394,7 +11816,10 @@ test "sbcl reference 926: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4668394499965287453 d4539855939192850295 d4571742560275661344 | d-4675034424340225634 d4563121686200447883 d4530907275457636004 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4668394499965287453 d4539855939192850295 d4571742560275661344 | d-4675034424340225634 d4563121686200447883 d4530907275457636004 = i0 i0",
+  )
 }
 
 ///|
@@ -10403,7 +11828,10 @@ test "sbcl reference 927: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4571137645952433938 d-4578957790194472932 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4571137645952433938 d-4578957790194472932 i0 i0",
+  )
 }
 
 ///|
@@ -10421,7 +11849,10 @@ test "sbcl reference 929: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4594973795357916108 d-4633955233651198786 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4594973795357916108 d-4633955233651198786 i0 i0",
+  )
 }
 
 ///|
@@ -10457,7 +11888,10 @@ test "sbcl reference 933: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4622087538849373264 d-4628002363231893245 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4622087538849373264 d-4628002363231893245 i0 i0",
+  )
 }
 
 ///|
@@ -10479,7 +11913,10 @@ test "sbcl reference 935: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4575705704685214357 d4594288682137774091 d-4662945993235375940 | d-4633974982812162415 d4567056868795267046 d4589398325588920476 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4575705704685214357 d4594288682137774091 d-4662945993235375940 | d-4633974982812162415 d4567056868795267046 d4589398325588920476 = i0 i0",
+  )
 }
 
 ///|
@@ -10492,7 +11929,10 @@ test "sbcl reference 936: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4847927365171470294 d4847844321989975636 d4847601501335985805 | d4843924299463568812 d4843837594593229376 d4843583866319590091 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4847927365171470294 d4847844321989975636 d4847601501335985805 | d4843924299463568812 d4843837594593229376 d4843583866319590091 = i0 i0",
+  )
 }
 
 ///|
@@ -10505,7 +11945,10 @@ test "sbcl reference 937: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4335581543660112589 d4335675574438296848 d4335964625781831072 | d-4891464856031878177 d-4891357519499072643 d-4891027335224833865 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4335581543660112589 d4335675574438296848 d4335964625781831072 | d-4891464856031878177 d-4891357519499072643 d-4891027335224833865 = i0 i0",
+  )
 }
 
 ///|
@@ -10522,7 +11965,10 @@ test "sbcl reference 938: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594285097036193581 d-4649664009650443846 d-4629077392572232848 | d4568952282017431634 d4589398483975222744 d4554845860486223556 | d4577407169557994154 d4596655713793802999 d-4666373009356940620 | d-4626720623128857994 d4575910235873616599 d4596661596745420734 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4594285097036193581 d-4649664009650443846 d-4629077392572232848 | d4568952282017431634 d4589398483975222744 d4554845860486223556 | d4577407169557994154 d4596655713793802999 d-4666373009356940620 | d-4626720623128857994 d4575910235873616599 d4596661596745420734 = i0 i0",
+  )
 }
 
 ///|
@@ -10535,7 +11981,10 @@ test "sbcl reference 939: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4572351258216445186 d4590171681045584447 d-4660533244571414001 | d4590165940775032777 d-4652119232784921145 d-4633188273133351355 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4572351258216445186 d4590171681045584447 d-4660533244571414001 | d4590165940775032777 d-4652119232784921145 d-4633188273133351355 = i0 i0",
+  )
 }
 
 ///|
@@ -10548,7 +11997,10 @@ test "sbcl reference 940: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4577407169557994154 d4596655713793802999 d-4666373009356940620 | d-4626720623128857994 d4575910235873616599 d4596661596745420734 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4577407169557994154 d4596655713793802999 d-4666373009356940620 | d-4626720623128857994 d4575910235873616599 d4596661596745420734 = i0 i0",
+  )
 }
 
 ///|
@@ -10561,7 +12013,10 @@ test "sbcl reference 941: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4572171977847537588 d4590876097479906889 d-4665897053305023200 | d-4637470241327351563 d4563599495328926914 d4585903337991065225 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4572171977847537588 d4590876097479906889 d-4665897053305023200 | d-4637470241327351563 d4563599495328926914 d4585903337991065225 = i0 i0",
+  )
 }
 
 ///|
@@ -10574,7 +12029,10 @@ test "sbcl reference 942: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4588190836311234374 d4588089149541451908 d4587791814498450457 | d4584300142843301358 d4584193972318153646 d4583883280843134471 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4588190836311234374 d4588089149541451908 d4587791814498450457 | d4584300142843301358 d4584193972318153646 d4583883280843134471 = i0 i0",
+  )
 }
 
 ///|
@@ -10587,7 +12045,10 @@ test "sbcl reference 943: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4596285298397353260 d4596373701246898017 d4596645497503046192 | d-4660070339701948096 d-4659859438097454818 d-4659200532339920454 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4596285298397353260 d4596373701246898017 d4596645497503046192 | d-4660070339701948096 d-4659859438097454818 d-4659200532339920454 = i0 i0",
+  )
 }
 
 ///|
@@ -10604,7 +12065,10 @@ test "sbcl reference 944: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4590871748531853362 d-4652663821409212844 d-4632488706927668990 | d4565898747793061624 d4585903530123362031 d4551665422114358592 | d4591112210794411167 d-4632381087421734009 d-4631947628008425105 | d4591072034919151223 d4591191789637064041 d-4632630272859968780 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4590871748531853362 d-4652663821409212844 d-4632488706927668990 | d4565898747793061624 d4585903530123362031 d4551665422114358592 | d4591112210794411167 d-4632381087421734009 d-4631947628008425105 | d4591072034919151223 d4591191789637064041 d-4632630272859968780 = i0 i0",
+  )
 }
 
 ///|
@@ -10617,7 +12081,10 @@ test "sbcl reference 945: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4591031133982783585 d-4632298457662688879 d-4632016464853945529 | d-4632220430057031130 d-4632258360126147697 d4590833199469697102 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4591031133982783585 d-4632298457662688879 d-4632016464853945529 | d-4632220430057031130 d-4632258360126147697 d4590833199469697102 = i0 i0",
+  )
 }
 
 ///|
@@ -10630,7 +12097,10 @@ test "sbcl reference 946: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4591112210794411167 d-4632381087421734009 d-4631947628008425105 | d4591072034919151223 d4591191789637064041 d-4632630272859968780 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4591112210794411167 d-4632381087421734009 d-4631947628008425105 | d4591072034919151223 d4591191789637064041 d-4632630272859968780 = i0 i0",
+  )
 }
 
 ///|
@@ -10643,7 +12113,10 @@ test "sbcl reference 947: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4592282184923722584 d4591712094037727200 d-4631621535758326578 | d-4636797497329826582 d4586969140564746022 d4587071871393938762 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4592282184923722584 d4591712094037727200 d-4631621535758326578 | d-4636797497329826582 d4586969140564746022 d4587071871393938762 = i0 i0",
+  )
 }
 
 ///|
@@ -10656,7 +12129,10 @@ test "sbcl reference 948: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4847906504194635280 d4847742007821333137 d4847425430894306077 | d4843902521886600118 d4843730721243665486 d4843399694610526889 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4847906504194635280 d4847742007821333137 d4847425430894306077 | d4843902521886600118 d4843730721243665486 d4843399694610526889 = i0 i0",
+  )
 }
 
 ///|
@@ -10669,7 +12145,10 @@ test "sbcl reference 949: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4335604944252868011 d4335794732431129034 d4336188439114620728 | d-4891438147656488389 d-4891221446778966582 d-4890840317262146624 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4335604944252868011 d4335794732431129034 d4336188439114620728 | d-4891438147656488389 d-4891221446778966582 d-4890840317262146624 = i0 i0",
+  )
 }
 
 ///|
@@ -10686,7 +12165,10 @@ test "sbcl reference 950: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4591522681670409583 d-4631262371093521512 d-4631294134683551106 | d4587134218836157834 d4586744561490896602 d-4636745479065271015 | d4594720251870905103 d4594337792091592102 d-4629044542159170643 | d-4629171456438329358 d4594592722721818006 d4594602523634101393 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4591522681670409583 d-4631262371093521512 d-4631294134683551106 | d4587134218836157834 d4586744561490896602 d-4636745479065271015 | d4594720251870905103 d4594337792091592102 d-4629044542159170643 | d-4629171456438329358 d4594592722721818006 d4594602523634101393 = i0 i0",
+  )
 }
 
 ///|
@@ -10699,7 +12181,10 @@ test "sbcl reference 951: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4588422951756546343 d4587672427329816805 d-4635504791706123134 | d4587463624561128948 d-4635129045151754230 d-4635295303161006154 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4588422951756546343 d4587672427329816805 d-4635504791706123134 | d4587463624561128948 d-4635129045151754230 d-4635295303161006154 = i0 i0",
+  )
 }
 
 ///|
@@ -10712,7 +12197,10 @@ test "sbcl reference 952: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594720251870905103 d4594337792091592102 d-4629044542159170643 | d-4629171456438329358 d4594592722721818006 d4594602523634101393 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4594720251870905103 d4594337792091592102 d-4629044542159170643 | d-4629171456438329358 d4594592722721818006 d4594602523634101393 = i0 i0",
+  )
 }
 
 ///|
@@ -10725,7 +12213,10 @@ test "sbcl reference 953: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4589284828245656284 d4588710080998419261 d-4634615365739027956 | d-4639934581633475528 d4583916130479282762 d4584040749274488958 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4589284828245656284 d4588710080998419261 d-4634615365739027956 | d-4639934581633475528 d4583916130479282762 d4584040749274488958 = i0 i0",
+  )
 }
 
 ///|
@@ -10738,7 +12229,10 @@ test "sbcl reference 954: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4588165291946113972 d4587963865356465531 d4587576215407154381 | d4584273476096967972 d4584063105394495583 d4583657761711486588 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4588165291946113972 d4587963865356465531 d4587576215407154381 | d4584273476096967972 d4584063105394495583 d4583657761711486588 = i0 i0",
+  )
 }
 
 ///|
@@ -10751,7 +12245,10 @@ test "sbcl reference 955: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4596307297732903142 d4596485737844338310 d4596855995848441163 | d-4660018015086931582 d-4659589730936912757 d-4658679636875651666 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4596307297732903142 d4596485737844338310 d4596855995848441163 | d-4660018015086931582 d-4659589730936912757 d-4658679636875651666 = i0 i0",
+  )
 }
 
 ///|
@@ -10768,7 +12265,10 @@ test "sbcl reference 956: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4588480312182205499 d-4634191846770544484 d-4634218208159279560 | d4584116380545010030 d4583643702291643683 d-4639871480288839522 | d4560410947519304832 d-4629661141494621344 d-4646315463603070864 | d4593713025470764575 d4571194139784588840 d-4629673918275884580 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4588480312182205499 d-4634191846770544484 d-4634218208159279560 | d4584116380545010030 d4583643702291643683 d-4639871480288839522 | d4560410947519304832 d-4629661141494621344 d-4646315463603070864 | d4593713025470764575 d4571194139784588840 d-4629673918275884580 = i0 i0",
+  )
 }
 
 ///|
@@ -10781,7 +12281,10 @@ test "sbcl reference 957: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4662961089335471232 d-4629656881273401131 d-4647215910244556032 | d-4629659011384011238 d-4655773241190518080 d4593710899242551861 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4662961089335471232 d-4629656881273401131 d-4647215910244556032 | d-4629659011384011238 d-4655773241190518080 d4593710899242551861 = i0 i0",
+  )
 }
 
 ///|
@@ -10794,7 +12297,10 @@ test "sbcl reference 958: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4560410947519304832 d-4629661141494621344 d-4646315463603070864 | d4593713025470764575 d4571194139784588840 d-4629673918275884580 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4560410947519304832 d-4629661141494621344 d-4646315463603070864 | d4593713025470764575 d4571194139784588840 d-4629673918275884580 = i0 i0",
+  )
 }
 
 ///|
@@ -10807,7 +12313,10 @@ test "sbcl reference 959: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4635509590683969401 d-4629328758027063533 d4584688247732042939 | d4588971593580175974 d-4642027324389542090 d-4634091014335479484 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4635509590683969401 d-4629328758027063533 d4584688247732042939 | d4588971593580175974 d-4642027324389542090 d-4634091014335479484 = i0 i0",
+  )
 }
 
 ///|
@@ -10820,7 +12329,10 @@ test "sbcl reference 960: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4847517722561162490 d4847101860180655601 d4846580085102487310 | d4843496253247122264 d4843060797536301837 d4842513039550775910 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4847517722561162490 d4847101860180655601 d4846580085102487310 | d4843496253247122264 d4843060797536301837 d4842513039550775910 = i0 i0",
+  )
 }
 
 ///|
@@ -10833,7 +12345,10 @@ test "sbcl reference 961: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4336069552771154834 d4336634905415588574 d4337217881827470698 | d-4890908293832400305 d-4890584792111379908 d-4890106246249268567 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4336069552771154834 d4336634905415588574 d4337217881827470698 | d-4890908293832400305 d-4890584792111379908 d-4890106246249268567 = i0 i0",
+  )
 }
 
 ///|
@@ -10850,7 +12365,10 @@ test "sbcl reference 962: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4629452111443661238 d4586540939175127933 d4594174498019354935 | d-4640793138505805268 d-4634198162210051977 d4579083770964471998 | d-4633126384388968241 d-4627074031036284081 d4586670785027897579 | d4596122618547209955 d-4634095684357741684 d-4626889237907355174 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4629452111443661238 d4586540939175127933 d4594174498019354935 | d-4640793138505805268 d-4634198162210051977 d4579083770964471998 | d-4633126384388968241 d-4627074031036284081 d4586670785027897579 | d4596122618547209955 d-4634095684357741684 d-4626889237907355174 = i0 i0",
+  )
 }
 
 ///|
@@ -10863,7 +12381,10 @@ test "sbcl reference 963: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4639233242116874523 d-4633466553098816080 d4580747000209211672 | d-4633609192222643359 d4582729966630281157 d4590060774264672553 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4639233242116874523 d-4633466553098816080 d4580747000209211672 | d-4633609192222643359 d4582729966630281157 d4590060774264672553 = i0 i0",
+  )
 }
 
 ///|
@@ -10876,7 +12397,10 @@ test "sbcl reference 964: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4633126384388968241 d-4627074031036284081 d4586670785027897579 | d4596122618547209955 d-4634095684357741684 d-4626889237907355174 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4633126384388968241 d-4627074031036284081 d4586670785027897579 | d4596122618547209955 d-4634095684357741684 d-4626889237907355174 = i0 i0",
+  )
 }
 
 ///|
@@ -10889,7 +12413,10 @@ test "sbcl reference 965: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4638539944044983164 d-4632793628637963834 d4581149267610176326 | d4585504824719716124 d-4645319139668129290 d-4637610994680121490 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4638539944044983164 d-4632793628637963834 d4581149267610176326 | d4585504824719716124 d-4645319139668129290 d-4637610994680121490 = i0 i0",
+  )
 }
 
 ///|
@@ -10902,7 +12429,10 @@ test "sbcl reference 966: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4587689226991146640 d4587180001532937141 d4586541085473882494 | d4583775998220171100 d4583242780636021762 d4582572048383618057 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4587689226991146640 d4587180001532937141 d4586541085473882494 | d4583775998220171100 d4583242780636021762 d4582572048383618057 = i0 i0",
+  )
 }
 
 ///|
@@ -10915,7 +12445,10 @@ test "sbcl reference 967: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4596744177346932836 d4597276015717961880 d4598061392003124643 | d-4658957472988182749 d-4657613716210522728 d-4656126587927877832 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4596744177346932836 d4597276015717961880 d4598061392003124643 | d-4658957472988182749 d-4657613716210522728 d-4656126587927877832 = i0 i0",
+  )
 }
 
 ///|
@@ -10932,7 +12465,10 @@ test "sbcl reference 968: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4632943263896257460 d4583396695936612926 d4590737585142559938 | d-4643821996511587448 d-4637740971622224009 d4575963500396891987 | d-4635154560553190974 d4592517129783851782 d4589959314626418327 | d-4630558742231925092 d-4634128661969193325 d4592053382482578400 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4632943263896257460 d4583396695936612926 d4590737585142559938 | d-4643821996511587448 d-4637740971622224009 d4575963500396891987 | d-4635154560553190974 d4592517129783851782 d4589959314626418327 | d-4630558742231925092 d-4634128661969193325 d4592053382482578400 = i0 i0",
+  )
 }
 
 ///|
@@ -10945,7 +12481,10 @@ test "sbcl reference 969: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4635347699804539094 d4592599655707617429 d4589894580481759092 | d4592875491112670764 d4589149366938582166 d-4631210635074064384 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4635347699804539094 d4592599655707617429 d4589894580481759092 | d4592875491112670764 d4589149366938582166 d-4631210635074064384 = i0 i0",
+  )
 }
 
 ///|
@@ -10958,7 +12497,10 @@ test "sbcl reference 970: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4635154560553190974 d4592517129783851782 d4589959314626418327 | d-4630558742231925092 d-4634128661969193325 d4592053382482578400 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4635154560553190974 d4592517129783851782 d4589959314626418327 | d-4630558742231925092 d-4634128661969193325 d4592053382482578400 = i0 i0",
+  )
 }
 
 ///|
@@ -10971,7 +12513,10 @@ test "sbcl reference 971: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4643549924480607503 d-4629101653463021271 d-4633676137308007532 | d4589275563351665983 d4578449663048003773 d-4635236212637215380 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4643549924480607503 d-4629101653463021271 d-4633676137308007532 | d4589275563351665983 d4578449663048003773 d-4635236212637215380 = i0 i0",
+  )
 }
 
 ///|
@@ -10984,7 +12529,10 @@ test "sbcl reference 972: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4838030344273569296 d4836349285611360438 d4834065054979238285 | d4834240255649101105 d4832678031894670798 d4830463274349760794 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4838030344273569296 d4836349285611360438 d4834065054979238285 | d4834240255649101105 d4832678031894670798 d4830463274349760794 = i0 i0",
+  )
 }
 
 ///|
@@ -10997,7 +12545,10 @@ test "sbcl reference 973: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4345295025951084507 d4346971287634592392 d4348910520710510090 | d-4881588774818090991 d-4879992615255475846 d-4877659081864966015 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4345295025951084507 d4346971287634592392 d4348910520710510090 | d-4881588774818090991 d-4879992615255475846 d-4877659081864966015 = i0 i0",
+  )
 }
 
 ///|
@@ -11014,7 +12565,10 @@ test "sbcl reference 974: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4629051426987751772 d-4640003368014269896 d4593725397615228612 | d-4649866117276329272 d-4634188497177312146 d-4638675020792508121 | d-4641666595793603543 d-4626842093955871904 d-4631408039794770903 | d4596626181211274564 d4585840555068573003 d-4627652888444105697 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4629051426987751772 d-4640003368014269896 d4593725397615228612 | d-4649866117276329272 d-4634188497177312146 d-4638675020792508121 | d-4641666595793603543 d-4626842093955871904 d-4631408039794770903 | d4596626181211274564 d4585840555068573003 d-4627652888444105697 = i0 i0",
+  )
 }
 
 ///|
@@ -11027,7 +12581,10 @@ test "sbcl reference 975: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4646977873192989302 d-4633022009003471387 d-4637684453078247932 | d-4633013579727134710 d-4644091561476508746 d4589791673721668306 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4646977873192989302 d-4633022009003471387 d-4637684453078247932 | d-4633013579727134710 d-4644091561476508746 d4589791673721668306 = i0 i0",
+  )
 }
 
 ///|
@@ -11040,7 +12597,10 @@ test "sbcl reference 976: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4641666595793603543 d-4626842093955871904 d-4631408039794770903 | d4596626181211274564 d4585840555068573003 d-4627652888444105697 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4641666595793603543 d-4626842093955871904 d-4631408039794770903 | d4596626181211274564 d4585840555068573003 d-4627652888444105697 = i0 i0",
+  )
 }
 
 ///|
@@ -11053,7 +12613,10 @@ test "sbcl reference 977: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4646960709755567649 d-4632518136875859223 d-4637107723405777126 | d4585754419869565698 d4575500567599550922 d-4638374131877934493 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4646960709755567649 d-4632518136875859223 d-4637107723405777126 | d4585754419869565698 d4575500567599550922 d-4638374131877934493 = i0 i0",
+  )
 }
 
 ///|
@@ -11066,7 +12629,10 @@ test "sbcl reference 978: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4578094046232214970 d4576351941409072966 d4574249610161949153 | d4574464144213528331 d4572551193813432307 d4570850292176655412 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4578094046232214970 d4576351941409072966 d4574249610161949153 | d4574464144213528331 d4572551193813432307 d4570850292176655412 = i0 i0",
+  )
 }
 
 ///|
@@ -11079,7 +12645,10 @@ test "sbcl reference 979: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4606030091290852762 d4607876897522833501 d4609723533798719842 | d-4641593894930632840 d-4638598172525137303 d-4636136018083501514 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4606030091290852762 d4607876897522833501 d4609723533798719842 | d-4641593894930632840 d-4638598172525137303 d-4636136018083501514 = i0 i0",
+  )
 }
 
 ///|
@@ -11096,7 +12665,10 @@ test "sbcl reference 980: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4632457209081498725 d-4643037586148031897 d4590192798813776043 | d-4652908990352535284 d-4637729247344856336 d-4642212132722367864 | d-4632578077550536160 d4589337054320474487 d4593538588267841617 | d-4631990340817091674 d-4630904631857182174 d4583661929055691753 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4632457209081498725 d-4643037586148031897 d4590192798813776043 | d-4652908990352535284 d-4637729247344856336 d-4642212132722367864 | d-4632578077550536160 d4589337054320474487 d4593538588267841617 | d-4631990340817091674 d-4630904631857182174 d4583661929055691753 = i0 i0",
+  )
 }
 
 ///|
@@ -11109,7 +12681,10 @@ test "sbcl reference 981: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4632432893159075824 d4589668322102772736 d4593836694375733732 | d4591730294686825506 d4592766128566453859 d-4638742287062709915 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4632432893159075824 d4589668322102772736 d4593836694375733732 | d4591730294686825506 d4592766128566453859 d-4638742287062709915 = i0 i0",
+  )
 }
 
 ///|
@@ -11122,7 +12697,10 @@ test "sbcl reference 982: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4632578077550536160 d4589337054320474487 d4593538588267841617 | d-4631990340817091674 d-4630904631857182174 d4583661929055691753 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4632578077550536160 d4589337054320474487 d4593538588267841617 | d-4631990340817091674 d-4630904631857182174 d4583661929055691753 = i0 i0",
+  )
 }
 
 ///|
@@ -11131,7 +12709,10 @@ test "sbcl reference 983: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-5726536298360350301 d3472762878805732526 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-5726536298360350301 d3472762878805732526 i0 i0",
+  )
 }
 
 ///|
@@ -11149,7 +12730,10 @@ test "sbcl reference 985: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4592743669635808472 d-4668289200355428688 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4592743669635808472 d-4668289200355428688 i0 i0",
+  )
 }
 
 ///|
@@ -11167,7 +12751,10 @@ test "sbcl reference 987: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d3508981570005486648 d-5740759395666110672 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d3508981570005486648 d-5740759395666110672 i0 i0",
+  )
 }
 
 ///|
@@ -11185,7 +12772,10 @@ test "sbcl reference 989: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4618803065804718263 d-4656128446512922628 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4618803065804718263 d-4656128446512922628 i0 i0",
+  )
 }
 
 ///|
@@ -11199,7 +12789,7 @@ test "sbcl reference 990: zbiry" {
 
 ///|
 test "sbcl reference 991: dei" {
-  let r = dei((-30.0))
+  let r = dei(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11208,7 +12798,7 @@ test "sbcl reference 991: dei" {
 
 ///|
 test "sbcl reference 992: derfc" {
-  let r = derfc((-30.0))
+  let r = derfc(-30.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11217,7 +12807,7 @@ test "sbcl reference 992: derfc" {
 
 ///|
 test "sbcl reference 993: dei" {
-  let r = dei((-7.5))
+  let r = dei(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11226,7 +12816,7 @@ test "sbcl reference 993: dei" {
 
 ///|
 test "sbcl reference 994: derfc" {
-  let r = derfc((-7.5))
+  let r = derfc(-7.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11235,7 +12825,7 @@ test "sbcl reference 994: derfc" {
 
 ///|
 test "sbcl reference 995: dei" {
-  let r = dei((-2.3))
+  let r = dei(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11244,7 +12834,7 @@ test "sbcl reference 995: dei" {
 
 ///|
 test "sbcl reference 996: derfc" {
-  let r = derfc((-2.3))
+  let r = derfc(-2.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11253,7 +12843,7 @@ test "sbcl reference 996: derfc" {
 
 ///|
 test "sbcl reference 997: dei" {
-  let r = dei((-1.0))
+  let r = dei(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11262,7 +12852,7 @@ test "sbcl reference 997: dei" {
 
 ///|
 test "sbcl reference 998: derfc" {
-  let r = derfc((-1.0))
+  let r = derfc(-1.0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11271,7 +12861,7 @@ test "sbcl reference 998: derfc" {
 
 ///|
 test "sbcl reference 999: dei" {
-  let r = dei((-0.5))
+  let r = dei(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11280,7 +12870,7 @@ test "sbcl reference 999: dei" {
 
 ///|
 test "sbcl reference 1000: derfc" {
-  let r = derfc((-0.5))
+  let r = derfc(-0.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11289,7 +12879,7 @@ test "sbcl reference 1000: derfc" {
 
 ///|
 test "sbcl reference 1001: dei" {
-  let r = dei((-0.001))
+  let r = dei(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11298,7 +12888,7 @@ test "sbcl reference 1001: dei" {
 
 ///|
 test "sbcl reference 1002: derfc" {
-  let r = derfc((-0.001))
+  let r = derfc(-0.001)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11856,7 +13446,7 @@ test "sbcl reference 1063: dbsk1e" {
 
 ///|
 test "sbcl reference 1064: dlngam" {
-  let r = dlngam((-20.5))
+  let r = dlngam(-20.5)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11865,7 +13455,7 @@ test "sbcl reference 1064: dlngam" {
 
 ///|
 test "sbcl reference 1065: dlngam" {
-  let r = dlngam((-3.7))
+  let r = dlngam(-3.7)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -11874,7 +13464,7 @@ test "sbcl reference 1065: dlngam" {
 
 ///|
 test "sbcl reference 1066: dlngam" {
-  let r = dlngam((-0.3))
+  let r = dlngam(-0.3)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -12090,7 +13680,10 @@ test "sbcl reference 1088: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4314817800691445609 d4285350870931250906 d4255987456648213938 d4225558295682572404 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4314817800691445609 d4285350870931250906 d4255987456648213938 d4225558295682572404 = i0",
+  )
 }
 
 ///|
@@ -12101,7 +13694,10 @@ test "sbcl reference 1089: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4348195478769511137 d-4319125519711262977 d-4290223661886480499 d-4260219253575906043 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4348195478769511137 d-4319125519711262977 d-4290223661886480499 d-4260219253575906043 =",
+  )
 }
 
 ///|
@@ -12112,7 +13708,10 @@ test "sbcl reference 1090: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4314834070984662886 d4285372415042668588 d4256000800097363075 d4225573822604728177 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4314834070984662886 d4285372415042668588 d4256000800097363075 d4225573822604728177 = i0",
+  )
 }
 
 ///|
@@ -12123,7 +13722,10 @@ test "sbcl reference 1091: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4878203194118073634 d4906829451907245882 d4936302983402263617 d4965806760255419079 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4878203194118073634 d4906829451907245882 d4936302983402263617 d4965806760255419079 = i0",
+  )
 }
 
 ///|
@@ -12134,7 +13736,10 @@ test "sbcl reference 1092: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4312685301535284876 d4283570383991511587 d4253714053496136430 d4223816018727470458 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4312685301535284876 d4283570383991511587 d4253714053496136430 d4223816018727470458 = i0",
+  )
 }
 
 ///|
@@ -12145,7 +13750,10 @@ test "sbcl reference 1093: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4880060383668709795 d4909085819867308157 d4938003784011673070 d4967923181035364815 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4880060383668709795 d4909085819867308157 d4938003784011673070 d4967923181035364815 = i0",
+  )
 }
 
 ///|
@@ -12222,7 +13830,10 @@ test "sbcl reference 1100: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3743390046877847161 d3708597457161266852 d3673834784621011808 d3638969501007532235 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3743390046877847161 d3708597457161266852 d3673834784621011808 d3638969501007532235 = i0",
+  )
 }
 
 ///|
@@ -12233,7 +13844,10 @@ test "sbcl reference 1101: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-3782470292642898001 d-3748034892473696678 d-3713489725219078773 d-3678499433545463656 =")
+  assert_eq(
+    s.to_string(),
+    " | d-3782470292642898001 d-3748034892473696678 d-3713489725219078773 d-3678499433545463656 =",
+  )
 }
 
 ///|
@@ -12244,7 +13858,10 @@ test "sbcl reference 1102: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3743397831874572949 d3708606726738721013 d3673845489937485295 d3638975502236013941 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3743397831874572949 d3708606726738721013 d3673845489937485295 d3638975502236013941 = i0",
+  )
 }
 
 ///|
@@ -12255,7 +13872,10 @@ test "sbcl reference 1103: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5443776046412736470 d5478121667311702446 d5512987198415028973 d5547968698283015775 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5443776046412736470 d5478121667311702446 d5512987198415028973 d5547968698283015775 = i0",
+  )
 }
 
 ///|
@@ -12266,7 +13886,10 @@ test "sbcl reference 1104: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3741499953381363212 d3706883729542757976 d3671793964228898371 d3636673271547414717 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3741499953381363212 d3706883729542757976 d3671793964228898371 d3636673271547414717 = i0",
+  )
 }
 
 ///|
@@ -12277,7 +13900,10 @@ test "sbcl reference 1105: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5445701414863262629 d5480307627144278669 d5514766179421466474 d5549695819036458652 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5445701414863262629 d5480307627144278669 d5514766179421466474 d5549695819036458652 = i0",
+  )
 }
 
 ///|
@@ -12354,7 +13980,10 @@ test "sbcl reference 1112: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d2025652250531473476 d1985151412427546362 d1944546144417439483 d1903840564290377706 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d2025652250531473476 d1985151412427546362 d1944546144417439483 d1903840564290377706 = i0",
+  )
 }
 
 ///|
@@ -12365,7 +13994,10 @@ test "sbcl reference 1113: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-2070713640230279401 d-2030273446306491848 d-1989761982876631221 d-1949181001751120113 =")
+  assert_eq(
+    s.to_string(),
+    " | d-2070713640230279401 d-2030273446306491848 d-1989761982876631221 d-1949181001751120113 =",
+  )
 }
 
 ///|
@@ -12376,7 +14008,10 @@ test "sbcl reference 1114: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d2025656981109430333 d1985156100277700682 d1944550730747270450 d1903844994858062035 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d2025656981109430333 d1985156100277700682 d1944550730747270450 d1903844994858062035 = i0",
+  )
 }
 
 ///|
@@ -12387,7 +14022,10 @@ test "sbcl reference 1115: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d7155761666983660064 d7196149386625686043 d7236648986269471356 d7277257718479073711 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d7155761666983660064 d7196149386625686043 d7236648986269471356 d7277257718479073711 = i0",
+  )
 }
 
 ///|
@@ -12398,7 +14036,10 @@ test "sbcl reference 1116: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d2023572032669037112 d1983062983512401520 d1942476527223913216 d1901815717708098557 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d2023572032669037112 d1983062983512401520 d1942476527223913216 d1901815717708098557 = i0",
+  )
 }
 
 ///|
@@ -12409,7 +14050,10 @@ test "sbcl reference 1117: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d7157486219117223249 d7197920968999297952 d7238431229984255883 d7279015147746794566 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d7157486219117223249 d7197920968999297952 d7238431229984255883 d7279015147746794566 = i0",
+  )
 }
 
 ///|
@@ -12486,7 +14130,10 @@ test "sbcl reference 1124: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4468316552797798473 d4451306340714361883 d4433969818785525272 d4416207197913066343 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4468316552797798473 d4451306340714361883 d4433969818785525272 d4416207197913066343 = i0",
+  )
 }
 
 ///|
@@ -12497,7 +14144,10 @@ test "sbcl reference 1125: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4501723430655002918 d-4485139577939896688 d-4468276011464628443 d-4451078593175835699 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4501723430655002918 d-4485139577939896688 d-4468276011464628443 d-4451078593175835699 =",
+  )
 }
 
 ///|
@@ -12508,7 +14158,10 @@ test "sbcl reference 1126: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4469154803839134033 d4452231224274482264 d4434924466220771182 d4417132858892131407 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4469154803839134033 d4452231224274482264 d4434924466220771182 d4417132858892131407 = i0",
+  )
 }
 
 ///|
@@ -12519,7 +14172,10 @@ test "sbcl reference 1127: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4723690386365578371 d4739907962178469997 d4756920139688051673 d4774433303690970365 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4723690386365578371 d4739907962178469997 d4756920139688051673 d4774433303690970365 = i0",
+  )
 }
 
 ///|
@@ -12530,7 +14186,10 @@ test "sbcl reference 1128: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4456147339295957180 d4439313951113342877 d4422065702375952418 d4404292515926965633 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4456147339295957180 d4439313951113342877 d4422065702375952418 d4404292515926965633 = i0",
+  )
 }
 
 ///|
@@ -12541,7 +14200,10 @@ test "sbcl reference 1129: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4736558046397019826 d4752912841943384560 d4770001557053892825 d4787552999327410311 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4736558046397019826 d4752912841943384560 d4770001557053892825 d4787552999327410311 = i0",
+  )
 }
 
 ///|
@@ -12618,7 +14280,10 @@ test "sbcl reference 1136: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4116323173294456637 d4093918674757482849 d4071368939269598771 d4048626382903274520 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4116323173294456637 d4093918674757482849 d4071368939269598771 d4048626382903274520 = i0",
+  )
 }
 
 ///|
@@ -12629,7 +14294,10 @@ test "sbcl reference 1137: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4155291222648184687 d-4133109709736869260 d-4110731160018611459 d-4088175297773001598 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4155291222648184687 d-4133109709736869260 d-4110731160018611459 d-4088175297773001598 =",
+  )
 }
 
 ///|
@@ -12640,7 +14308,10 @@ test "sbcl reference 1138: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4116623015769571615 d4094216190172245179 d4071655267516923980 d4048948740279744980 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4116623015769571615 d4094216190172245179 d4071655267516923980 d4048948740279744980 = i0",
+  )
 }
 
 ///|
@@ -12651,7 +14322,10 @@ test "sbcl reference 1139: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5070898966754515353 d5092942264142059969 d5115272541721697212 d5137862710560804777 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5070898966754515353 d5092942264142059969 d5115272541721697212 d5137862710560804777 = i0",
+  )
 }
 
 ///|
@@ -12662,7 +14336,10 @@ test "sbcl reference 1140: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4103512114295029919 d4081114480695176565 d4058550008943406011 d4035827893693025264 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4103512114295029919 d4081114480695176565 d4058550008943406011 d4035827893693025264 = i0",
+  )
 }
 
 ///|
@@ -12673,7 +14350,10 @@ test "sbcl reference 1141: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5083733680942562731 d5105813230271060183 d5128157843691889425 d5150742500999699661 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5083733680942562731 d5105813230271060183 d5128157843691889425 d5150742500999699661 = i0",
+  )
 }
 
 ///|
@@ -12750,7 +14430,10 @@ test "sbcl reference 1148: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d2956046270629926106 d2928014351200370465 d2899864737436364530 d2871264260521031647 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d2956046270629926106 d2928014351200370465 d2899864737436364530 d2871264260521031647 = i0",
+  )
 }
 
 ///|
@@ -12761,7 +14444,10 @@ test "sbcl reference 1149: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-3001327395938442863 d-2973035606432935828 d-2944869775800680374 d-2916797044941662455 =")
+  assert_eq(
+    s.to_string(),
+    " | d-3001327395938442863 d-2973035606432935828 d-2944869775800680374 d-2916797044941662455 =",
+  )
 }
 
 ///|
@@ -12772,7 +14458,10 @@ test "sbcl reference 1150: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d2956210195336926926 d2928149721187695648 d2900085467969879444 d2871441955428162115 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d2956210195336926926 d2928149721187695648 d2900085467969879444 d2871441955428162115 = i0",
+  )
 }
 
 ///|
@@ -12783,7 +14472,10 @@ test "sbcl reference 1151: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d6224882236796034151 d6252877285508928470 d6281147197000748564 d6309661749843064313 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d6224882236796034151 d6252877285508928470 d6281147197000748564 d6309661749843064313 = i0",
+  )
 }
 
 ///|
@@ -12794,7 +14486,10 @@ test "sbcl reference 1152: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d2943224630539119762 d2915078259736393371 d2887053763184740922 d2858522549094388165 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d2943224630539119762 d2915078259736393371 d2887053763184740922 d2858522549094388165 = i0",
+  )
 }
 
 ///|
@@ -12805,7 +14500,10 @@ test "sbcl reference 1153: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d6237979796935146678 d6265900505158030880 d6294075085442538898 d6322585233472950136 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d6237979796935146678 d6265900505158030880 d6294075085442538898 d6322585233472950136 = i0",
+  )
 }
 
 ///|
@@ -12882,7 +14580,10 @@ test "sbcl reference 1160: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4564312221433285877 d4556043864599422915 d4547216622577667316 d4537836654112889437 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4564312221433285877 d4556043864599422915 d4547216622577667316 d4537836654112889437 = i0",
+  )
 }
 
 ///|
@@ -12893,7 +14594,10 @@ test "sbcl reference 1161: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4596674163258607236 d-4588829533025261922 d-4580580291843976962 d-4571871648863439385 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4596674163258607236 d-4588829533025261922 d-4580580291843976962 d-4571871648863439385 =",
+  )
 }
 
 ///|
@@ -12904,7 +14608,10 @@ test "sbcl reference 1162: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4576295364837413808 d4567179245880752416 d4557757837561977844 d4547604698106641523 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4576295364837413808 d4567179245880752416 d4557757837561977844 d4547604698106641523 = i0",
+  )
 }
 
 ///|
@@ -12915,7 +14622,10 @@ test "sbcl reference 1163: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4615989682038246962 d4624667182062692604 d4633922065126682433 d4643490971972185754 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4615989682038246962 d4624667182062692604 d4633922065126682433 d4643490971972185754 = i0",
+  )
 }
 
 ///|
@@ -12926,7 +14636,10 @@ test "sbcl reference 1164: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4530918816178309301 d4521809911285808528 d4512225047816753058 d4502040410354499935 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4530918816178309301 d4521809911285808528 d4512225047816753058 d4502040410354499935 = i0",
+  )
 }
 
 ///|
@@ -12937,7 +14650,10 @@ test "sbcl reference 1165: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4661437999516547224 d4670268656237962912 d4679408481605022334 d4688866255587912372 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4661437999516547224 d4670268656237962912 d4679408481605022334 d4688866255587912372 = i0",
+  )
 }
 
 ///|
@@ -13014,7 +14730,10 @@ test "sbcl reference 1172: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4360013406349449712 d4346035360556427024 d4331475645709323088 d4316772737208550150 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4360013406349449712 d4346035360556427024 d4331475645709323088 d4316772737208550150 = i0",
+  )
 }
 
 ///|
@@ -13025,7 +14744,10 @@ test "sbcl reference 1173: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4398940480409189596 d-4385066030050423844 d-4370952535054589100 d-4356540969787393735 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4398940480409189596 d-4385066030050423844 d-4370952535054589100 d-4356540969787393735 =",
+  )
 }
 
 ///|
@@ -13036,7 +14758,10 @@ test "sbcl reference 1174: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4364996055421256224 d4350853397781655841 d4336337910520306838 d4321429813911180623 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4364996055421256224 d4350853397781655841 d4336337910520306838 d4321429813911180623 = i0",
+  )
 }
 
 ///|
@@ -13047,7 +14772,10 @@ test "sbcl reference 1175: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4821933030551943045 d4836165159806881286 d4850567702214833346 d4864855953044699745 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4821933030551943045 d4836165159806881286 d4850567702214833346 d4864855953044699745 = i0",
+  )
 }
 
 ///|
@@ -13058,7 +14786,10 @@ test "sbcl reference 1176: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4319595009008181917 d4305494201185801058 d4290746971000157342 d4275931421425924206 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4319595009008181917 d4305494201185801058 d4290746971000157342 d4275931421425924206 = i0",
+  )
 }
 
 ///|
@@ -13069,7 +14800,10 @@ test "sbcl reference 1177: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4867507039135473392 d4881790332944365524 d4895936683441728504 d4910280079574809548 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4867507039135473392 d4881790332944365524 d4895936683441728504 d4910280079574809548 = i0",
+  )
 }
 
 ///|
@@ -13146,7 +14880,10 @@ test "sbcl reference 1184: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3569670590765501333 d3549704865190995417 d3529593949446412894 d3509360824890140213 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3569670590765501333 d3549704865190995417 d3529593949446412894 d3509360824890140213 = i0",
+  )
 }
 
 ///|
@@ -13157,7 +14894,10 @@ test "sbcl reference 1185: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-3614889809193077280 d-3594802300378173696 d-3574856277175247293 d-3554743964276991552 =")
+  assert_eq(
+    s.to_string(),
+    " | d-3614889809193077280 d-3594802300378173696 d-3574856277175247293 d-3554743964276991552 =",
+  )
 }
 
 ///|
@@ -13168,7 +14908,10 @@ test "sbcl reference 1186: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3571894777807238066 d3551702204515939946 d3531632740565622766 d3511367774043927628 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3571894777807238066 d3551702204515939946 d3531632740565622766 d3511367774043927628 = i0",
+  )
 }
 
 ///|
@@ -13179,7 +14922,10 @@ test "sbcl reference 1187: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5609266212052975165 d5629581903472022439 d5649288352513875695 d5669730975991120584 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5609266212052975165 d5629581903472022439 d5649288352513875695 d5669730975991120584 = i0",
+  )
 }
 
 ///|
@@ -13190,7 +14936,10 @@ test "sbcl reference 1188: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3526524711367235597 d3506178118520790456 d3486244767447051748 d3465830576181429879 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3526524711367235597 d3506178118520790456 d3486244767447051748 d3465830576181429879 = i0",
+  )
 }
 
 ///|
@@ -13201,7 +14950,10 @@ test "sbcl reference 1189: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5654783706273366695 d5674943186273720216 d5694769653845247964 d5715226220220396188 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5654783706273366695 d5674943186273720216 d5694769653845247964 d5715226220220396188 = i0",
+  )
 }
 
 ///|
@@ -13278,7 +15030,10 @@ test "sbcl reference 1196: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4634518537252186380 d-4629157161957532820 d-4636330743027935886 d4591907648291718352 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4634518537252186380 d-4629157161957532820 d-4636330743027935886 d4591907648291718352 = i0",
+  )
 }
 
 ///|
@@ -13289,7 +15044,10 @@ test "sbcl reference 1197: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4629670868572501730 d4576548212595869712 d4593961264625131291 d4591933187422928904 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4629670868572501730 d4576548212595869712 d4593961264625131291 d4591933187422928904 =",
+  )
 }
 
 ///|
@@ -13300,7 +15058,10 @@ test "sbcl reference 1198: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4802183323038293823 d4799926167264700376 d4797283831269716023 d4794480959683951650 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4802183323038293823 d4799926167264700376 d4797283831269716023 d4794480959683951650 = i0",
+  )
 }
 
 ///|
@@ -13311,7 +15072,10 @@ test "sbcl reference 1199: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4383469787629980258 d4386047072012724928 d4388285088396311339 d4391245908153581568 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4383469787629980258 d4386047072012724928 d4388285088396311339 d4391245908153581568 = i0",
+  )
 }
 
 ///|
@@ -13322,7 +15086,10 @@ test "sbcl reference 1200: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4574955372991853216 d4572397432423223140 d4569889691215362404 d4567225391865894304 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4574955372991853216 d4572397432423223140 d4569889691215362404 d4567225391865894304 = i0",
+  )
 }
 
 ///|
@@ -13333,7 +15100,10 @@ test "sbcl reference 1201: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4611089874799657683 d4613203209087845798 d4616032556264133266 d4618362899092150098 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4611089874799657683 d4613203209087845798 d4616032556264133266 d4618362899092150098 = i0",
+  )
 }
 
 ///|
@@ -13410,7 +15180,10 @@ test "sbcl reference 1208: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4593707165958909137 d4595913326028280655 d4596674063439563911 d4596255279784571265 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4593707165958909137 d4595913326028280655 d4596674063439563911 d4596255279784571265 = i0",
+  )
 }
 
 ///|
@@ -13421,7 +15194,10 @@ test "sbcl reference 1209: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4594215360913916614 d4589262205155167764 d-4640177408259322616 d-4630637240531298136 =")
+  assert_eq(
+    s.to_string(),
+    " | d4594215360913916614 d4589262205155167764 d-4640177408259322616 d-4630637240531298136 =",
+  )
 }
 
 ///|
@@ -13432,7 +15208,10 @@ test "sbcl reference 1210: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4735230357414109043 d4730072987174293106 d4724871911103765631 d4719550422792757166 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4735230357414109043 d4730072987174293106 d4724871911103765631 d4719550422792757166 = i0",
+  )
 }
 
 ///|
@@ -13443,7 +15222,10 @@ test "sbcl reference 1211: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4449248639454943074 d4454328598982353240 d4459408320846002647 d4464684739521717491 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4449248639454943074 d4454328598982353240 d4459408320846002647 d4464684739521717491 = i0",
+  )
 }
 
 ///|
@@ -13454,7 +15236,10 @@ test "sbcl reference 1212: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4508178968940236799 d4502822896843719371 d4497329029875009610 d4491821790090738963 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4508178968940236799 d4502822896843719371 d4497329029875009610 d4491821790090738963 = i0",
+  )
 }
 
 ///|
@@ -13465,7 +15250,10 @@ test "sbcl reference 1213: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4676360079530808686 d4681458788117269748 d4686773949777252590 d4692366190943208386 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4676360079530808686 d4681458788117269748 d4686773949777252590 d4692366190943208386 = i0",
+  )
 }
 
 ///|
@@ -13542,7 +15330,10 @@ test "sbcl reference 1220: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4333512882033407594 d4324327013424707777 d4315071804598020886 d4305758567338185665 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4333512882033407594 d4324327013424707777 d4315071804598020886 d4305758567338185665 = i0",
+  )
 }
 
 ///|
@@ -13553,7 +15344,10 @@ test "sbcl reference 1221: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4377608473509200558 d-4368474715996821670 d-4359325802829157004 d-4350101610914998755 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4377608473509200558 d-4368474715996821670 d-4359325802829157004 d-4350101610914998755 =",
+  )
 }
 
 ///|
@@ -13564,7 +15358,10 @@ test "sbcl reference 1222: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4385751890555084019 d4375688740243880622 d4365686819394782229 d4355760133949373937 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4385751890555084019 d4375688740243880622 d4365686819394782229 d4355760133949373937 = i0",
+  )
 }
 
 ///|
@@ -13575,7 +15372,10 @@ test "sbcl reference 1223: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4794886422173664166 d4804909221502021013 d4814766615488345012 d4824569182829812906 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4794886422173664166 d4804909221502021013 d4814766615488345012 d4824569182829812906 = i0",
+  )
 }
 
 ///|
@@ -13586,7 +15386,10 @@ test "sbcl reference 1224: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4158177641119876826 d4148420829562436126 d4138606911194155510 d4128294238250139912 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4158177641119876826 d4148420829562436126 d4138606911194155510 d4128294238250139912 = i0",
+  )
 }
 
 ///|
@@ -13597,7 +15400,10 @@ test "sbcl reference 1225: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5022334743609107168 d5032057261947336876 d5041958122989292163 d5052085727776907931 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5022334743609107168 d5032057261947336876 d5041958122989292163 d5052085727776907931 = i0",
+  )
 }
 
 ///|
@@ -13674,7 +15480,10 @@ test "sbcl reference 1232: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4589690935788614739 d-4644172118203758964 d-4633454798966693348 d-4652789015268954728 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4589690935788614739 d-4644172118203758964 d-4633454798966693348 d-4652789015268954728 = i0",
+  )
 }
 
 ///|
@@ -13685,7 +15494,10 @@ test "sbcl reference 1233: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4641478725956693074 d-4633539434038546580 d4572988924361286656 d4589928346651656576 =")
+  assert_eq(
+    s.to_string(),
+    " | d-4641478725956693074 d-4633539434038546580 d4572988924361286656 d4589928346651656576 =",
+  )
 }
 
 ///|
@@ -13696,7 +15508,10 @@ test "sbcl reference 1234: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5360736451019086417 d5360123610911412361 d5359534128876310578 d5358665815484418912 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5360736451019086417 d5360123610911412361 d5359534128876310578 d5358665815484418912 = i0",
+  )
 }
 
 ///|
@@ -13707,7 +15522,10 @@ test "sbcl reference 1235: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3817270445921204495 d3818091883851387869 d3819066707363986730 d3819663991151235254 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3817270445921204495 d3818091883851387869 d3819066707363986730 d3819663991151235254 = i0",
+  )
 }
 
 ///|
@@ -13718,7 +15536,10 @@ test "sbcl reference 1236: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4581125393016910088 d4580562794475752963 d4579882457117727682 d4578855299376015219 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4581125393016910088 d4580562794475752963 d4579882457117727682 d4578855299376015219 = i0",
+  )
 }
 
 ///|
@@ -13729,7 +15550,10 @@ test "sbcl reference 1237: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4597038407827770738 d4597933202379754021 d4598592896671560669 d4599243519511315116 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4597038407827770738 d4597933202379754021 d4598592896671560669 d4599243519511315116 = i0",
+  )
 }
 
 ///|
@@ -13806,7 +15630,10 @@ test "sbcl reference 1244: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4589953299907797112 d4583801201693239386 d-4634754285528887698 d-4634593625645648298 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4589953299907797112 d4583801201693239386 d-4634754285528887698 d-4634593625645648298 = i0",
+  )
 }
 
 ///|
@@ -13817,7 +15644,10 @@ test "sbcl reference 1245: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4576768686888035188 d-4633769526560599414 d-4636663606176598995 d4586517660115036834 =")
+  assert_eq(
+    s.to_string(),
+    " | d4576768686888035188 d-4633769526560599414 d-4636663606176598995 d4586517660115036834 =",
+  )
 }
 
 ///|
@@ -13828,7 +15658,10 @@ test "sbcl reference 1246: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5340386709774330564 d5338560891793293539 d5337106015510462712 d5335148864195969212 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5340386709774330564 d5338560891793293539 d5337106015510462712 d5335148864195969212 = i0",
+  )
 }
 
 ///|
@@ -13839,7 +15672,10 @@ test "sbcl reference 1247: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3837727356292563980 d3839210887096311394 d3841189650148824032 d3842709020821865199 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3837727356292563980 d3839210887096311394 d3841189650148824032 d3842709020821865199 = i0",
+  )
 }
 
 ///|
@@ -13850,7 +15686,10 @@ test "sbcl reference 1248: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4560597894765871510 d4558921760127020178 d4557529490741708648 d4555420243790188022 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4560597894765871510 d4558921760127020178 d4557529490741708648 d4555420243790188022 = i0",
+  )
 }
 
 ///|
@@ -13861,7 +15700,10 @@ test "sbcl reference 1249: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4617311257504884053 d4618927271609073558 d4620887980609570447 d4622335614518812702 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4617311257504884053 d4618927271609073558 d4620887980609570447 d4622335614518812702 = i0",
+  )
 }
 
 ///|
@@ -13938,7 +15780,10 @@ test "sbcl reference 1256: dbesj" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4590564903580702894 d4588891214497909485 d-4651364301334058992 d-4633909895725193848 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4590564903580702894 d4588891214497909485 d-4651364301334058992 d-4633909895725193848 = i0",
+  )
 }
 
 ///|
@@ -13949,7 +15794,10 @@ test "sbcl reference 1257: dbesy" {
   render_array(s, a3)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4577453319784038248 d-4635039490533560993 d-4632710679071782282 d-4635890853544844541 =")
+  assert_eq(
+    s.to_string(),
+    " | d4577453319784038248 d-4635039490533560993 d-4632710679071782282 d-4635890853544844541 =",
+  )
 }
 
 ///|
@@ -13960,7 +15808,10 @@ test "sbcl reference 1258: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5215012291925512175 d5211023195326449844 d5206961648463661486 d5202899870632436857 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d5215012291925512175 d5211023195326449844 d5206961648463661486 d5202899870632436857 = i0",
+  )
 }
 
 ///|
@@ -13971,7 +15822,10 @@ test "sbcl reference 1259: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3962435884570709407 d3966168278361398063 d3970020456283881660 d3973973079650198341 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d3962435884570709407 d3966168278361398063 d3970020456283881660 d3973973079650198341 = i0",
+  )
 }
 
 ///|
@@ -13982,7 +15836,10 @@ test "sbcl reference 1260: dbesi" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4435163927856039184 d4431461693625323479 d4427404076456452386 d4423306077400667328 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4435163927856039184 d4431461693625323479 d4427404076456452386 d4423306077400667328 = i0",
+  )
 }
 
 ///|
@@ -13993,7 +15850,10 @@ test "sbcl reference 1261: dbesk" {
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4742294022153079383 d4745961159715292836 d4749755163923267124 d4753658583624014293 = i0")
+  assert_eq(
+    s.to_string(),
+    " | d4742294022153079383 d4745961159715292836 d4749755163923267124 d4753658583624014293 = i0",
+  )
 }
 
 ///|
@@ -14006,7 +15866,10 @@ test "sbcl reference 1262: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4168733110971376190 d4141742159559194374 | d4168387084580937157 d4151671889898201970 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4168733110971376190 d4141742159559194374 | d4168387084580937157 d4151671889898201970 = i0 i0",
+  )
 }
 
 ///|
@@ -14019,7 +15882,10 @@ test "sbcl reference 1263: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4167855997381478515 d4132621778920355402 | d4170181244122003701 d4152404247179653335 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4167855997381478515 d4132621778920355402 | d4170181244122003701 d4152404247179653335 = i0 i0",
+  )
 }
 
 ///|
@@ -14032,7 +15898,10 @@ test "sbcl reference 1264: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5011780697104538123 d5013859883449277642 | d-4209690934849668653 d-4189191558363149137 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d5011780697104538123 d5013859883449277642 | d-4209690934849668653 d-4189191558363149137 = i0 i0",
+  )
 }
 
 ///|
@@ -14049,7 +15918,10 @@ test "sbcl reference 1265: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4212842592657447974 d-4201383493065367132 | d5010129259632423710 d5031482454053959816 | d5010129259632423711 d5031482454053959816 | d5010529444197327834 d5021988543789408675 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4212842592657447974 d-4201383493065367132 | d5010129259632423710 d5031482454053959816 | d5010129259632423711 d5031482454053959816 | d5010529444197327834 d5021988543789408675 = i0 i0",
+  )
 }
 
 ///|
@@ -14062,7 +15934,10 @@ test "sbcl reference 1266: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4213242777222352098 d-4191889582800815992 | d-4212842592657447974 d-4201383493065367130 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4213242777222352098 d-4191889582800815992 | d-4212842592657447974 d-4201383493065367130 = i0 i0",
+  )
 }
 
 ///|
@@ -14075,7 +15950,10 @@ test "sbcl reference 1267: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5010129259632423711 d5031482454053959816 | d5010529444197327834 d5021988543789408675 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d5010129259632423711 d5031482454053959816 | d5010529444197327834 d5021988543789408675 = i0 i0",
+  )
 }
 
 ///|
@@ -14088,7 +15966,10 @@ test "sbcl reference 1268: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4155834744203494897 d4128846326701141196 | d4155460107567035623 d4138830195777019207 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4155834744203494897 d4128846326701141196 | d4155460107567035623 d4138830195777019207 = i0 i0",
+  )
 }
 
 ///|
@@ -14101,7 +15982,10 @@ test "sbcl reference 1269: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4148513363635495723 d4113117522408257538 | d4150365639130578607 d4132608374746948143 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4148513363635495723 d4113117522408257538 | d4150365639130578607 d4132608374746948143 = i0 i0",
+  )
 }
 
 ///|
@@ -14114,7 +15998,10 @@ test "sbcl reference 1270: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5030150656989218558 d5053098694258380845 | d5033710185510700713 d5048714016377676686 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d5030150656989218558 d5053098694258380845 | d5033710185510700713 d5048714016377676686 = i0 i0",
+  )
 }
 
 ///|
@@ -14131,7 +16018,10 @@ test "sbcl reference 1271: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4225772113862705062 d-4214482653416854801 | d4997166650260564979 d5018423536071598266 | d-4225203083084231820 d-4204817550513839862 | d-4226861282885089241 d-4220895483976083824 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4225772113862705062 d-4214482653416854801 | d4997166650260564979 d5018423536071598266 | d-4225203083084231820 d-4204817550513839862 | d-4226861282885089241 d-4220895483976083824 = i0 i0",
+  )
 }
 
 ///|
@@ -14144,7 +16034,10 @@ test "sbcl reference 1272: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5022156105061662764 d5044363134390301191 | d5024302557372928452 d5037922559843410246 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d5022156105061662764 d5044363134390301191 | d5024302557372928452 d5037922559843410246 = i0 i0",
+  )
 }
 
 ///|
@@ -14157,7 +16050,10 @@ test "sbcl reference 1273: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4225203083084231820 d-4204817550513839862 | d-4226861282885089241 d-4220895483976083824 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4225203083084231820 d-4204817550513839862 | d-4226861282885089241 d-4220895483976083824 = i0 i0",
+  )
 }
 
 ///|
@@ -14170,7 +16066,10 @@ test "sbcl reference 1274: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-6352069422271379193 d-6377620001184298270 | d2861721443751179158 d-6384168000012416210 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-6352069422271379193 d-6377620001184298270 | d2861721443751179158 d-6384168000012416210 = i0 i0",
+  )
 }
 
 ///|
@@ -14183,7 +16082,10 @@ test "sbcl reference 1275: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-6351782243778450711 d-6377620333024603536 | d2859996442917831482 d-6382875467580563321 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-6351782243778450711 d-6377620333024603536 | d2859996442917831482 d-6382875467580563321 = i0 i0",
+  )
 }
 
 ///|
@@ -14196,7 +16098,10 @@ test "sbcl reference 1280: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-6365000349621929786 d-6390518586300892854 | d2848743059130044688 d-6397146335749477257 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-6365000349621929786 d-6390518586300892854 | d2848743059130044688 d-6397146335749477257 = i0 i0",
+  )
 }
 
 ///|
@@ -14209,7 +16114,10 @@ test "sbcl reference 1281: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-6371281600181507762 d-6397360423233681012 | d2840274890066919293 d-6402462690394979711 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-6371281600181507762 d-6397360423233681012 | d2840274890066919293 d-6402462690394979711 = i0 i0",
+  )
 }
 
 ///|
@@ -14222,7 +16130,10 @@ test "sbcl reference 1286: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d953271541504970618 d923324934608996046 | d-8290942250120484696 d919849038888272791 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d953271541504970618 d923324934608996046 | d-8290942250120484696 d919849038888272791 = i0 i0",
+  )
 }
 
 ///|
@@ -14235,7 +16146,10 @@ test "sbcl reference 1287: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d953394757937168237 d923287557155444948 | d-8311270366517606960 d920277091938237499 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d953394757937168237 d923287557155444948 | d-8311270366517606960 d920277091938237499 = i0 i0",
+  )
 }
 
 ///|
@@ -14248,7 +16162,10 @@ test "sbcl reference 1292: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d940382151093971112 d910193697815225890 | d-8304065412753646512 d906802774982171215 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d940382151093971112 d910193697815225890 | d-8304065412753646512 d906802774982171215 = i0 i0",
+  )
 }
 
 ///|
@@ -14261,46 +16178,58 @@ test "sbcl reference 1293: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d933826567392094696 d903470474045845736 | d-8330683827269286392 d901032820505666384 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d933826567392094696 d903470474045845736 | d-8330683827269286392 d901032820505666384 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1298: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-50.0), 10.0, 33.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesj(-50.0, 10.0, 33.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4638263490935359371 d-4588672196007400954 | d4618289741840398240 d4635013054284639243 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4638263490935359371 d-4588672196007400954 | d4618289741840398240 d4635013054284639243 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1299: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-50.0), 10.0, 33.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesi(-50.0, 10.0, 33.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4841430518349004978 d-4387159221389123683 | d-4380663850823590303 d4839137086749305081 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4841430518349004978 d-4387159221389123683 | d-4380663850823590303 d4839137086749305081 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1300: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesk((-50.0), 10.0, 33.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesk(-50.0, 10.0, 33.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4848539528400067700 d4843427227774594494 | d-4372910395464713001 d-4376681611033368109 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4848539528400067700 d4843427227774594494 | d-4372910395464713001 d-4376681611033368109 = i0 i0",
+  )
 }
 
 ///|
@@ -14309,7 +16238,7 @@ test "sbcl reference 1301: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-50.0), 10.0, 33.5, 1, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-50.0, 10.0, 33.5, 1, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -14317,72 +16246,90 @@ test "sbcl reference 1301: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4605082274599215410 d-4588358987571132359 | d4638263495317403402 d-4588672193832265428 | d4642767092753751882 d-4584168595292462695 | d4622793351675349816 d4639516651411511842 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4605082274599215410 d-4588358987571132359 | d4638263495317403402 d-4588672193832265428 | d4642767092753751882 d-4584168595292462695 | d4622793351675349816 d4639516651411511842 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1302: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 33.5, 1, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 33.5, 1, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4679148706262472335 d4539686414581714020 | d-4687399099451843252 d4544872348555272455 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4679148706262472335 d4539686414581714020 | d-4687399099451843252 d4544872348555272455 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1303: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 33.5, 1, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 33.5, 1, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4642767092753751882 d-4584168595292462695 | d4622793351675349816 d4639516651411511842 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4642767092753751882 d-4584168595292462695 | d4622793351675349816 d4639516651411511842 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1304: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-50.0), 10.0, 33.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesj(-50.0, 10.0, 33.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4573019514458904707 d-4653788146864297972 | d4553547687404528384 d4570049846626821163 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4573019514458904707 d-4653788146864297972 | d4553547687404528384 d4570049846626821163 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1305: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-50.0), 10.0, 33.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesi(-50.0, 10.0, 33.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4516418194668338542 d-4712163352449268193 | d-4705443992985470345 d4514273790140660819 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4516418194668338542 d-4712163352449268193 | d-4705443992985470345 d4514273790140660819 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1306: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesk((-50.0), 10.0, 33.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesk(-50.0, 10.0, 33.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4696744593930425656 d-4701117890236715184 | d4519528141389889781 d4517488547482610876 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4696744593930425656 d-4701117890236715184 | d4519528141389889781 d4517488547482610876 = i0 i0",
+  )
 }
 
 ///|
@@ -14391,7 +16338,7 @@ test "sbcl reference 1307: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-50.0), 10.0, 33.5, 2, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-50.0, 10.0, 33.5, 2, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -14399,59 +16346,74 @@ test "sbcl reference 1307: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4669824334264787354 d-4653322197667760544 | d4573019517718411252 d-4653788143628425199 | d4577219416796825796 d-4647593133189567008 | d4570016198180048429 d4572325149467515770 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4669824334264787354 d-4653322197667760544 | d4573019517718411252 d-4653788143628425199 | d4577219416796825796 d-4647593133189567008 | d4570016198180048429 d4572325149467515770 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1308: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 33.5, 2, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 33.5, 2, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4614260361632794395 d4607487379817555158 | d-4640361134387069600 d4608677193470292395 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4614260361632794395 d4607487379817555158 | d-4640361134387069600 d4608677193470292395 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1309: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 33.5, 2, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 33.5, 2, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4577219416796825796 d-4647593133189567008 | d4570016198180048429 d4572325149467515770 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4577219416796825796 d-4647593133189567008 | d4570016198180048429 d4572325149467515770 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1310: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-50.0), 10.0, 90.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesj(-50.0, 10.0, 90.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4383234420876646535 d-4849723699828841216 | d-4840300364885192858 d4376626610786070410 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4383234420876646535 d-4849723699828841216 | d-4840300364885192858 d4376626610786070410 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1311: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-50.0), 10.0, 90.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesi(-50.0, 10.0, 90.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4470790921891550930 d-4761374514510980845 | d-4787169334688566819 d4450753477651398841 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4470790921891550930 d-4761374514510980845 | d-4787169334688566819 d4450753477651398841 = i0 i0",
+  )
 }
 
 ///|
@@ -14460,7 +16422,7 @@ test "sbcl reference 1313: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-50.0), 10.0, 90.5, 1, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-50.0, 10.0, 90.5, 1, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -14468,59 +16430,74 @@ test "sbcl reference 1313: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4432200361411322124 d4797153931826688462 | d-4433722186974766032 d4798863002928872937 | d-4433722186974766032 d4798863002928872937 | d4791171675443453684 d-4426218105028087346 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4432200361411322124 d4797153931826688462 | d-4433722186974766032 d4798863002928872937 | d-4433722186974766032 d4798863002928872937 | d4791171675443453684 d-4426218105028087346 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1314: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 90.5, 1, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 90.5, 1, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4789649849880009777 d-4424509033925902871 | d-4432200361411322124 d4797153931826688462 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4789649849880009777 d-4424509033925902871 | d-4432200361411322124 d4797153931826688462 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1315: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 90.5, 1, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 90.5, 1, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4433722186974766032 d4798863002928872937 | d4791171675443453684 d-4426218105028087346 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4433722186974766032 d4798863002928872937 | d4791171675443453684 d-4426218105028087346 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1316: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-50.0), 10.0, 90.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesj(-50.0, 10.0, 90.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4318477469002743952 d-4914762953400456480 | d-4905136683688332755 d4311492300089416855 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4318477469002743952 d-4914762953400456480 | d-4905136683688332755 d4311492300089416855 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1317: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-50.0), 10.0, 90.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesi(-50.0, 10.0, 90.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4145842999092944165 d-5086341502606923813 | d-5112102656229001890 d4125985957197226616 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4145842999092944165 d-5086341502606923813 | d-5112102656229001890 d4125985957197226616 = i0 i0",
+  )
 }
 
 ///|
@@ -14529,7 +16506,7 @@ test "sbcl reference 1319: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-50.0), 10.0, 90.5, 2, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-50.0, 10.0, 90.5, 2, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -14537,59 +16514,74 @@ test "sbcl reference 1319: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4497389466075367851 d4732196230372128814 | d-4498521449311523046 d4734010981913103650 | d-4497069967895666014 d4734866739581636103 | d4724432617940229515 d-4494198444831064005 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4497389466075367851 d4732196230372128814 | d-4498521449311523046 d4734010981913103650 | d-4497069967895666014 d4734866739581636103 | d4724432617940229515 d-4494198444831064005 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1320: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 90.5, 2, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 90.5, 2, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4851784924523558509 d-4361245731757591197 | d-4366375721802386110 d4864077724422929238 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4851784924523558509 d-4361245731757591197 | d-4366375721802386110 d4864077724422929238 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1321: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 90.5, 2, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 90.5, 2, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4497069967895666014 d4734866739581636103 | d4724432617940229515 d-4494198444831064005 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4497069967895666014 d4734866739581636103 | d4724432617940229515 d-4494198444831064005 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1322: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-50.0), 10.0, 160.25, 1, 2, a5, a6, 0, 0)
+  let r = zbesj(-50.0, 10.0, 160.25, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-5539798294713749198 d3668892933856336388 | d3685954332952660550 d-5548234766203485577 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-5539798294713749198 d3668892933856336388 | d3685954332952660550 d-5548234766203485577 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1323: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-50.0), 10.0, 160.25, 1, 2, a5, a6, 0, 0)
+  let r = zbesi(-50.0, 10.0, 160.25, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3732084671766994959 d-5505614744174460044 | d-5489099136856432406 d3722781822230488942 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d3732084671766994959 d-5505614744174460044 | d-5489099136856432406 d3722781822230488942 = i0 i0",
+  )
 }
 
 ///|
@@ -14598,7 +16590,7 @@ test "sbcl reference 1325: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-50.0), 10.0, 160.25, 1, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-50.0, 10.0, 160.25, 1, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -14606,59 +16598,74 @@ test "sbcl reference 1325: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5482698539528945072 d-3731383852497437844 | d5485432944572189568 d-3725651635612401140 | d5485432944572189568 d-3725651635612401140 | d-3740673497325830736 d5491988184357337963 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d5482698539528945072 d-3731383852497437844 | d5485432944572189568 d-3725651635612401140 | d5485432944572189568 d-3725651635612401140 | d-3740673497325830736 d5491988184357337963 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1326: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 160.25, 1, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 160.25, 1, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-3737939092282586241 d5497720401242374667 | d5482698539528945073 d-3731383852497437843 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-3737939092282586241 d5497720401242374667 | d5482698539528945073 d-3731383852497437843 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1327: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 160.25, 1, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 160.25, 1, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5485432944572189568 d-3725651635612401140 | d-3740673497325830736 d5491988184357337963 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d5485432944572189568 d-3725651635612401140 | d-3740673497325830736 d5491988184357337963 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1328: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-50.0), 10.0, 160.25, 2, 2, a5, a6, 0, 0)
+  let r = zbesj(-50.0, 10.0, 160.25, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-5605061066769076122 d3603929880244047530 | d3621235406865927376 d-5613494992509026758 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-5605061066769076122 d3603929880244047530 | d3621235406865927376 d-5613494992509026758 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1329: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-50.0), 10.0, 160.25, 2, 2, a5, a6, 0, 0)
+  let r = zbesi(-50.0, 10.0, 160.25, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3407147085194785283 d-5830479513320404960 | d-5813830253341610990 d3397870599869011120 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d3407147085194785283 d-5830479513320404960 | d-5813830253341610990 d3397870599869011120 = i0 i0",
+  )
 }
 
 ///|
@@ -14667,7 +16674,7 @@ test "sbcl reference 1331: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-50.0), 10.0, 160.25, 2, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-50.0, 10.0, 160.25, 2, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -14675,72 +16682,90 @@ test "sbcl reference 1331: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5418028809074058948 d-3796125936343152187 | d5420098897367437946 d-3790708451331847360 | d5421095343733918477 d-3790268148251686040 | d-3809027915141486308 d5420058140671049622 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d5418028809074058948 d-3796125936343152187 | d5420098897367437946 d-3790708451331847360 | d5421095343733918477 d-3790268148251686040 | d-3809027915141486308 d5420058140671049622 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1332: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 160.25, 2, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 160.25, 2, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-3674650261255039543 d5561934604315553054 | d5549637193621539967 d-3663387379444111254 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-3674650261255039543 d5561934604315553054 | d5549637193621539967 d-3663387379444111254 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1333: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-50.0), 10.0, 160.25, 2, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-50.0, 10.0, 160.25, 2, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5421095343733918477 d-3790268148251686040 | d-3809027915141486308 d5420058140671049622 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d5421095343733918477 d-3790268148251686040 | d-3809027915141486308 d5420058140671049622 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1334: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj(100.0, (-30.0), 33.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesj(100.0, -30.0, 33.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4467921289123746928 d4769596197571351405 | d4770536660237278854 d4764143883086776662 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4467921289123746928 d4769596197571351405 | d4770536660237278854 d4764143883086776662 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1335: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi(100.0, (-30.0), 33.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesi(100.0, -30.0, 33.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5202243211429620450 d5200114885382875234 | d5180897227566448894 d-4042553176728019580 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d5202243211429620450 d5200114885382875234 | d5180897227566448894 d-4042553176728019580 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1336: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesk(100.0, (-30.0), 33.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesk(100.0, -30.0, 33.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3976736930845246045 d3978225288743074986 | d3967092493396819501 d3971071564967720038 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d3976736930845246045 d3978225288743074986 | d3967092493396819501 d3971071564967720038 = i0 i0",
+  )
 }
 
 ///|
@@ -14749,7 +16774,7 @@ test "sbcl reference 1337: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy(100.0, (-30.0), 33.5, 1, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(100.0, -30.0, 33.5, 1, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -14757,72 +16782,90 @@ test "sbcl reference 1337: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4770536660237278854 d4764143883086776664 | d4755450747731028880 d-4453775839283424402 | d4396213502032267537 d4406345564112689972 | d-4817754278194533066 d-4832601704203651808 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4770536660237278854 d4764143883086776664 | d4755450747731028880 d-4453775839283424402 | d4396213502032267537 d4406345564112689972 | d-4817754278194533066 d-4832601704203651808 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1338: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 33.5, 1, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 33.5, 1, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4463417689496376432 d4774099797198721902 | d4775040259864649350 d4768647482714147160 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4463417689496376432 d4774099797198721902 | d4775040259864649350 d4768647482714147160 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1339: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 33.5, 1, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 33.5, 1, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4396213502032267537 d4406345564112689972 | d-4817754278194533066 d-4832601704203651808 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4396213502032267537 d4406345564112689972 | d-4817754278194533066 d-4832601704203651808 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1340: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj(100.0, (-30.0), 33.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesj(100.0, -30.0, 33.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4663107405295136664 d4574531735031033135 | d4575868577950215287 d4569013323179388644 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4663107405295136664 d4574531735031033135 | d4575868577950215287 d4569013323179388644 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1341: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi(100.0, (-30.0), 33.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesi(100.0, -30.0, 33.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4552576140899421850 d4550324620500323924 | d4531311992457073214 d-4692125058391225907 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4552576140899421850 d4550324620500323924 | d4531311992457073214 d-4692125058391225907 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1342: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesk(100.0, (-30.0), 33.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesk(100.0, -30.0, 33.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4614189126760586836 d-4606772649846495350 | d4626322370071698988 d4628266463994115938 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4614189126760586836 d-4606772649846495350 | d4626322370071698988 d4628266463994115938 = i0 i0",
+  )
 }
 
 ///|
@@ -14831,7 +16874,7 @@ test "sbcl reference 1343: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy(100.0, (-30.0), 33.5, 2, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(100.0, -30.0, 33.5, 2, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -14839,59 +16882,74 @@ test "sbcl reference 1343: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4575868577950215288 d4569013323179388645 | d4560264631559639148 d-4648840301823742673 | d-4630376885414471150 d4599964735977185966 | d-4623032319255038340 d-4625269082125443377 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4575868577950215288 d4569013323179388645 | d4560264631559639148 d-4648840301823742673 | d-4630376885414471150 d4599964735977185966 | d-4623032319255038340 d-4625269082125443377 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1344: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 33.5, 2, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 33.5, 2, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4646675384711973784 d4576211590265329398 | d4578834205412413922 d4578105379388872025 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4646675384711973784 d4576211590265329398 | d4578834205412413922 d4578105379388872025 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1345: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 33.5, 2, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 33.5, 2, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4630376885414471150 d4599964735977185966 | d-4623032319255038340 d-4625269082125443377 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4630376885414471150 d4599964735977185966 | d-4623032319255038340 d-4625269082125443377 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1346: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj(100.0, (-30.0), 90.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesj(100.0, -30.0, 90.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4532544806488615855 d-4539395340053438210 | d4685787408264033248 d4688488576921060778 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4532544806488615855 d-4539395340053438210 | d4685787408264033248 d4688488576921060778 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1347: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi(100.0, (-30.0), 90.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesi(100.0, -30.0, 90.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4228451963816903049 d-4231631089399201656 | d-4223810793556223494 d-4229580478964411681 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4228451963816903049 d-4231631089399201656 | d-4223810793556223494 d-4229580478964411681 = i0 i0",
+  )
 }
 
 ///|
@@ -14900,7 +16958,7 @@ test "sbcl reference 1349: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy(100.0, (-30.0), 90.5, 1, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(100.0, -30.0, 90.5, 1, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -14908,59 +16966,74 @@ test "sbcl reference 1349: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4685787408264033527 d4688488576921060998 | d4690827230366159890 d4683976696801337716 | d-4742282873005601818 d4480389895485939002 | d-4737341274377450480 d-4734545100520892499 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4685787408264033527 d4688488576921060998 | d4690827230366159890 d4683976696801337716 | d-4742282873005601818 d4480389895485939002 | d-4737341274377450480 d-4734545100520892499 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1350: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 90.5, 1, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 90.5, 1, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4528041206861245390 d-4534891740426067655 | d4690291007891403882 d4692992176548431384 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4528041206861245390 d-4534891740426067655 | d4690291007891403882 d4692992176548431384 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1351: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 90.5, 1, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 90.5, 1, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4742282873005601818 d4480389895485939002 | d-4737341274377450480 d-4734545100520892499 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4742282873005601818 d4480389895485939002 | d-4737341274377450480 d-4734545100520892499 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1352: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj(100.0, (-30.0), 90.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesj(100.0, -30.0, 90.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4727452645488590086 d-4734492829020078914 | d4490974424220221962 d4493396438895043663 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4727452645488590086 d-4734492829020078914 | d4490974424220221962 d4493396438895043663 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1353: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi(100.0, (-30.0), 90.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesi(100.0, -30.0, 90.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4878222896424129193 d-4881215456214619936 | d-4873491038318547367 d-4879514260232632336 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4878222896424129193 d-4881215456214619936 | d-4873491038318547367 d-4879514260232632336 = i0 i0",
+  )
 }
 
 ///|
@@ -14969,7 +17042,7 @@ test "sbcl reference 1355: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy(100.0, (-30.0), 90.5, 2, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(100.0, -30.0, 90.5, 2, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -14977,59 +17050,74 @@ test "sbcl reference 1355: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4490974424220222195 d4493396438895044023 | d4495919391366185670 d4488879207834697084 | d-4543227944272456492 d-4547965372756671655 | d-4545544594477573404 d-4539435424607344414 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4490974424220222195 d4493396438895044023 | d4495919391366185670 d4488879207834697084 | d-4543227944272456492 d-4547965372756671655 | d-4545544594477573404 d-4539435424607344414 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1356: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 90.5, 2, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 90.5, 2, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4722387352651867286 d-4725965880396749301 | d-4737260053402705096 d4494850369372418266 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4722387352651867286 d-4725965880396749301 | d-4737260053402705096 d4494850369372418266 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1357: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 90.5, 2, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 90.5, 2, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4543227944272456492 d-4547965372756671655 | d-4545544594477573404 d-4539435424607344414 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4543227944272456492 d-4547965372756671655 | d-4545544594477573404 d-4539435424607344414 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1358: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj(100.0, (-30.0), 160.25, 1, 2, a5, a6, 0, 0)
+  let r = zbesj(100.0, -30.0, 160.25, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4356737638442260826 d4354789877224744326 | d4364059876215721986 d4355736807921795545 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4356737638442260826 d4354789877224744326 | d4364059876215721986 d4355736807921795545 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1359: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi(100.0, (-30.0), 160.25, 1, 2, a5, a6, 0, 0)
+  let r = zbesi(100.0, -30.0, 160.25, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4539914514690147387 d4535460748408057986 | d4546722965926874478 d4538146376307546925 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4539914514690147387 d4535460748408057986 | d4546722965926874478 d4538146376307546925 = i0 i0",
+  )
 }
 
 ///|
@@ -15038,7 +17126,7 @@ test "sbcl reference 1361: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy(100.0, (-30.0), 160.25, 1, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(100.0, -30.0, 160.25, 1, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -15046,59 +17134,74 @@ test "sbcl reference 1361: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4425145556947651392 d-4410795931799840849 | d4810426142913308140 d4816061902709355893 | d4810426142913308141 d4816061902709355893 | d4798226479907124415 d4812576105054934959 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4425145556947651392 d-4410795931799840849 | d4810426142913308140 d4816061902709355893 | d4810426142913308141 d4816061902709355893 | d4798226479907124415 d4812576105054934959 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1362: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 160.25, 1, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 160.25, 1, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4412945893941467668 d-4407310134145419915 | d-4425145556947651392 d-4410795931799840849 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4412945893941467668 d-4407310134145419915 | d-4425145556947651392 d-4410795931799840849 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1363: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 160.25, 1, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 160.25, 1, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4810426142913308141 d4816061902709355893 | d4798226479907124415 d4812576105054934959 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4810426142913308141 d4816061902709355893 | d4798226479907124415 d4812576105054934959 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1364: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj(100.0, (-30.0), 160.25, 2, 2, a5, a6, 0, 0)
+  let r = zbesj(100.0, -30.0, 160.25, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4161975422673533905 d4159575546985363035 | d4168858187726596820 d4160977212003253170 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4161975422673533905 d4159575546985363035 | d4168858187726596820 d4160977212003253170 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1365: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi(100.0, (-30.0), 160.25, 2, 2, a5, a6, 0, 0)
+  let r = zbesi(100.0, -30.0, 160.25, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3890049977006015672 d3885629061330041767 | d3896995742800775073 d3888345779308196862 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d3890049977006015672 d3885629061330041767 | d3896995742800775073 d3888345779308196862 = i0 i0",
+  )
 }
 
 ///|
@@ -15107,7 +17210,7 @@ test "sbcl reference 1367: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy(100.0, (-30.0), 160.25, 2, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(100.0, -30.0, 160.25, 2, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -15115,33 +17218,42 @@ test "sbcl reference 1367: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4619931844201028240 d-4605730603040102558 | d4615553959447108380 d4621307275324158184 | d5004815078778878938 d5012238436254982786 | d-4224298457441497044 d-4246956880610694400 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4619931844201028240 d-4605730603040102558 | d4615553959447108380 d4621307275324158184 | d5004815078778878938 d5012238436254982786 | d-4224298457441497044 d-4246956880610694400 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1368: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 160.25, 2, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 160.25, 2, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4609637180935522551 d-4605875531267438234 | d-4610815536089537345 d-4602023279455433459 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4609637180935522551 d-4605875531267438234 | d-4610815536089537345 d-4602023279455433459 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1369: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh(100.0, (-30.0), 160.25, 2, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(100.0, -30.0, 160.25, 2, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5004815078778878938 d5012238436254982786 | d-4224298457441497044 d-4246956880610694400 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d5004815078778878938 d5012238436254982786 | d-4224298457441497044 d-4246956880610694400 = i0 i0",
+  )
 }
 
 ///|
@@ -15154,7 +17266,10 @@ test "sbcl reference 1370: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-3897307927460831340 d-3890588454370684385 | d5334410412087118018 d-3899121118322076584 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-3897307927460831340 d-3890588454370684385 | d5334410412087118018 d-3899121118322076584 = i0 i0",
+  )
 }
 
 ///|
@@ -15167,7 +17282,10 @@ test "sbcl reference 1371: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4578340767156661868 d-4643134476861797850 | d-4635255780238986196 d-4634986253816862206 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4578340767156661868 d-4643134476861797850 | d-4635255780238986196 d-4634986253816862206 = i0 i0",
+  )
 }
 
 ///|
@@ -15180,7 +17298,10 @@ test "sbcl reference 1372: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4589790332647443859 d4589849719679546636 | d4578393207498181536 d-4647532046402155752 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4589790332647443859 d4589849719679546636 | d4578393207498181536 d-4647532046402155752 = i0 i0",
+  )
 }
 
 ///|
@@ -15197,7 +17318,10 @@ test "sbcl reference 1373: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-3888961624767657790 d5324250918532699226 | d-3897307927460831338 d-3890588454370684384 | d-3892804327833460842 d-3886084854743313888 | d5338914011714488514 d-3894617518694706086 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-3888961624767657790 d5324250918532699226 | d-3897307927460831338 d-3890588454370684384 | d-3892804327833460842 d-3886084854743313888 | d5338914011714488514 d-3894617518694706086 = i0 i0",
+  )
 }
 
 ///|
@@ -15210,7 +17334,10 @@ test "sbcl reference 1374: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-5383384229609069167 d3833348241330238109 | d3831594915025313094 d3841973229473038421 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-5383384229609069167 d3833348241330238109 | d3831594915025313094 d3841973229473038421 = i0 i0",
+  )
 }
 
 ///|
@@ -15223,7 +17350,10 @@ test "sbcl reference 1375: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-3892804327833460842 d-3886084854743313888 | d5338914011714488514 d-3894617518694706086 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-3892804327833460842 d-3886084854743313888 | d5338914011714488514 d-3894617518694706086 = i0 i0",
+  )
 }
 
 ///|
@@ -15236,7 +17366,10 @@ test "sbcl reference 1376: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4677030189744585760 d-4670123165375023914 | d4554742331111249661 d-4678694732454180265 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4677030189744585760 d-4670123165375023914 | d4554742331111249661 d-4678694732454180265 = i0 i0",
+  )
 }
 
 ///|
@@ -15249,7 +17382,10 @@ test "sbcl reference 1377: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4575368470205918792 d-4646662183506929500 | d-4638386000228345474 d-4638222524189724548 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4575368470205918792 d-4646662183506929500 | d-4638386000228345474 d-4638222524189724548 = i0 i0",
+  )
 }
 
 ///|
@@ -15262,7 +17398,10 @@ test "sbcl reference 1378: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4590678950812999053 d4592185708285782676 | d4590786045981812678 d4588515546514763935 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4590678950812999053 d4592185708285782676 | d4590786045981812678 d4588515546514763935 = i0 i0",
+  )
 }
 
 ///|
@@ -15279,7 +17418,10 @@ test "sbcl reference 1379: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4668629705743526146 d4544677304400595544 | d-4677030189744585761 d-4670123165375023914 | d-4665935198822442915 d-4667849682511602171 | d4557693716679278196 d-4668097591026602762 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4668629705743526146 d4544677304400595544 | d-4677030189744585761 d-4670123165375023914 | d-4665935198822442915 d-4667849682511602171 | d4557693716679278196 d-4668097591026602762 = i0 i0",
+  )
 }
 
 ///|
@@ -15292,7 +17434,10 @@ test "sbcl reference 1380: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4605638070606916222 d4619338401706597186 | d4617484584896456751 d4619685546058995563 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4605638070606916222 d4619338401706597186 | d4617484584896456751 d4619685546058995563 = i0 i0",
+  )
 }
 
 ///|
@@ -15305,7 +17450,10 @@ test "sbcl reference 1381: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4665935198822442915 d-4667849682511602171 | d4557693716679278196 d-4668097591026602762 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4665935198822442915 d-4667849682511602171 | d4557693716679278196 d-4668097591026602762 = i0 i0",
+  )
 }
 
 ///|
@@ -15318,7 +17466,10 @@ test "sbcl reference 1382: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4071597283063600091 d5135074339320705236 | d-4083658856968003850 d-4076172084532373691 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4071597283063600091 d5135074339320705236 | d-4083658856968003850 d-4076172084532373691 = i0 i0",
+  )
 }
 
 ///|
@@ -15331,7 +17482,10 @@ test "sbcl reference 1383: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4637089243962793745 d4589366903253458803 | d-4633856852809495923 d-4633745630950340190 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4637089243962793745 d4589366903253458803 | d-4633856852809495923 d-4633745630950340190 = i0 i0",
+  )
 }
 
 ///|
@@ -15344,7 +17498,10 @@ test "sbcl reference 1384: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4591868095359940021 d4590433789746597294 | d4580938763973144862 d-4634051308596492625 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4591868095359940021 d4590433789746597294 | d4580938763973144862 d-4634051308596492625 = i0 i0",
+  )
 }
 
 ///|
@@ -15357,7 +17514,10 @@ test "sbcl reference 1388: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4851430304835780042 d4355502807098147364 | d-4863241476448938348 d-4855999269069023162 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4851430304835780042 d4355502807098147364 | d-4863241476448938348 d-4855999269069023162 = i0 i0",
+  )
 }
 
 ///|
@@ -15370,7 +17530,10 @@ test "sbcl reference 1389: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4640288488189000894 d4585865220771350732 | d-4637326942390453136 d-4637192023455236956 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4640288488189000894 d4585865220771350732 | d-4637326942390453136 d-4637192023455236956 = i0 i0",
+  )
 }
 
 ///|
@@ -15383,7 +17546,10 @@ test "sbcl reference 1390: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4593070367013265566 d4595268960670070187 | d4593332683140895494 d-4646397547632222226 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4593070367013265566 d4595268960670070187 | d4593332683140895494 d-4646397547632222226 = i0 i0",
+  )
 }
 
 ///|
@@ -15396,7 +17562,10 @@ test "sbcl reference 1394: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4738664204452747430 d4726549363046171745 | d-4489516452442547933 d4731398352940176754 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4738664204452747430 d4726549363046171745 | d-4489516452442547933 d4731398352940176754 = i0 i0",
+  )
 }
 
 ///|
@@ -15409,7 +17578,10 @@ test "sbcl reference 1395: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4445387070382484793 d4421613689697441520 | d-4797216954422209304 d4440153460597091450 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4445387070382484793 d4421613689697441520 | d-4797216954422209304 d4440153460597091450 = i0 i0",
+  )
 }
 
 ///|
@@ -15422,7 +17594,10 @@ test "sbcl reference 1396: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4733820301179692760 d4720045473753501116 | d4713865047613581968 d-4484507955433805675 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4733820301179692760 d4720045473753501116 | d4713865047613581968 d-4484507955433805675 = i0 i0",
+  )
 }
 
 ///|
@@ -15435,7 +17610,10 @@ test "sbcl reference 1400: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d3959100326653275102 d3946871042524227807 | d-5269055324203439632 d3951691716797505434 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d3959100326653275102 d3946871042524227807 | d-5269055324203439632 d3951691716797505434 = i0 i0",
+  )
 }
 
 ///|
@@ -15448,7 +17626,10 @@ test "sbcl reference 1401: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4441914226858919867 d4418432075020498188 | d-4800413439528325768 d4436765127992386654 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4441914226858919867 d4418432075020498188 | d-4800413439528325768 d4436765127992386654 = i0 i0",
+  )
 }
 
 ///|
@@ -15461,46 +17642,58 @@ test "sbcl reference 1402: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4735318566468913277 d4739026337852637430 | d4733923846356987514 d-4482883085398769791 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4735318566468913277 d4739026337852637430 | d4733923846356987514 d-4482883085398769791 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1406: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-4.0), (-0.001), 33.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesj(-4.0, -0.001, 33.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-5061459510079780736 d4143688120419003712 | d4193128948855992628 d-5048643597218327200 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-5061459510079780736 d4143688120419003712 | d4193128948855992628 d-5048643597218327200 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1407: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-4.0), (-0.001), 33.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesi(-4.0, -0.001, 33.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-5060041649105169255 d4145002025166418145 | d4194376744077340278 d-5047464742419531475 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-5060041649105169255 d4145002025166418145 | d4194376744077340278 d-5047464742419531475 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1408: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesk((-4.0), (-0.001), 33.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesk(-4.0, -0.001, 33.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4262521678803949171 d4979427151540352216 | d-4231506152321560299 d5010203830064072843 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4262521678803949171 d4979427151540352216 | d-4231506152321560299 d5010203830064072843 = i0 i0",
+  )
 }
 
 ///|
@@ -15509,7 +17702,7 @@ test "sbcl reference 1409: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-4.0), (-0.001), 33.5, 1, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-4.0, -0.001, 33.5, 1, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -15517,72 +17710,90 @@ test "sbcl reference 1409: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4959488881623235296 d-4245456204238800640 | d4990680920916022624 d-4214453224214280229 | d4990680920916022624 d-4214453224214280229 | d-4263883155231540480 d4977915832615975168 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4959488881623235296 d-4245456204238800640 | d4990680920916022624 d-4214453224214280229 | d4990680920916022624 d-4214453224214280229 | d-4263883155231540480 d4977915832615975168 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1410: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 33.5, 1, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 33.5, 1, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4232691115938753185 d5008918812640495579 | d4959488881623235264 d-4245456204238800640 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4232691115938753185 d5008918812640495579 | d4959488881623235264 d-4245456204238800640 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1411: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 33.5, 1, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 33.5, 1, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4990680920916022624 d-4214453224214280229 | d-4263883155231540480 d4977915832615975168 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4990680920916022624 d-4214453224214280229 | d-4263883155231540480 d4977915832615975168 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1412: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-4.0), (-0.001), 33.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesj(-4.0, -0.001, 33.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-5061464597606305536 d4143683242795356448 | d4193124169950442192 d-5048652491554736583 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-5061464597606305536 d4143683242795356448 | d4193124169950442192 d-5048652491554736583 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1413: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-4.0), (-0.001), 33.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesi(-4.0, -0.001, 33.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-5085942575248189311 d4119047034130829774 | d4168393361077491816 d-5073526485628901453 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-5085942575248189311 d4119047034130829774 | d4168393361077491816 d-5073526485628901453 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1414: zbesk" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesk((-4.0), (-0.001), 33.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesk(-4.0, -0.001, 33.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4287413049461739547 d4954327278456204138 | d-4257428986348853899 d4984336705781512368 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4287413049461739547 d4954327278456204138 | d-4257428986348853899 d4984336705781512368 = i0 i0",
+  )
 }
 
 ///|
@@ -15591,7 +17802,7 @@ test "sbcl reference 1415: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-4.0), (-0.001), 33.5, 2, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-4.0, -0.001, 33.5, 2, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -15599,59 +17810,74 @@ test "sbcl reference 1415: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4959483355095444416 d-4245462143112867232 | d4990675727379806661 d-4214458641132001810 | d-4235656663328875100 d5006017350849826334 | d4988910478328838748 d-4216104323432231761 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4959483355095444416 d-4245462143112867232 | d4990675727379806661 d-4214458641132001810 | d-4235656663328875100 d5006017350849826334 | d4988910478328838748 d-4216104323432231761 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1416: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 33.5, 2, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 33.5, 2, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4987832556086687381 d-4217228330880639650 | d4988781805166329412 d-4216242100106800759 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4987832556086687381 d-4217228330880639650 | d4988781805166329412 d-4216242100106800759 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1417: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 33.5, 2, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 33.5, 2, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4235656663328875100 d5006017350849826334 | d4988910478328838748 d-4216104323432231761 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4235656663328875100 d5006017350849826334 | d4988910478328838748 d-4216104323432231761 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1418: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-4.0), (-0.001), 90.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesj(-4.0, -0.001, 90.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d2907738018604198592 d-6340322099916733664 | d-6290903983147684915 d2907495522648435366 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d2907738018604198592 d-6340322099916733664 | d-6290903983147684915 d2907495522648435366 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1419: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-4.0), (-0.001), 90.5, 1, 2, a5, a6, 0, 0)
+  let r = zbesi(-4.0, -0.001, 90.5, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d2908431613151719163 d-6339837023740829907 | d-6290435427963501833 d2908143893734655359 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d2908431613151719163 d-6339837023740829907 | d-6290435427963501833 d2908143893734655359 = i0 i0",
+  )
 }
 
 ///|
@@ -15660,7 +17886,7 @@ test "sbcl reference 1421: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-4.0), (-0.001), 90.5, 1, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-4.0, -0.001, 90.5, 1, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -15668,59 +17894,74 @@ test "sbcl reference 1421: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-3003249845006590248 d6244851606626424736 | d-2978760964117431240 d6269542577604698382 | d-2978760964117431240 d6269542577604698382 | d6220122191848185568 d-2978520430228351040 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-3003249845006590248 d6244851606626424736 | d-2978760964117431240 d6269542577604698382 | d-2978760964117431240 d6269542577604698382 | d6220122191848185568 d-2978520430228351040 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1422: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 90.5, 1, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 90.5, 1, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d6244611072737344568 d-2953829459250077426 | d-3003249845006590256 d6244851606626424704 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d6244611072737344568 d-2953829459250077426 | d-3003249845006590256 d6244851606626424704 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1423: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 90.5, 1, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 90.5, 1, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-2978760964117431240 d6269542577604698382 | d6220122191848185568 d-2978520430228351040 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-2978760964117431240 d6269542577604698382 | d6220122191848185568 d-2978520430228351040 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1424: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-4.0), (-0.001), 90.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesj(-4.0, -0.001, 90.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d2907730602454314176 d-6340327347067769040 | d-6290909108880307606 d2907488348873299082 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d2907730602454314176 d-6340327347067769040 | d-6290909108880307606 d2907488348873299082 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1425: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-4.0), (-0.001), 90.5, 2, 2, a5, a6, 0, 0)
+  let r = zbesi(-4.0, -0.001, 90.5, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d2882555460372318622 d-6365871075026657072 | d-6316493242993303709 d2882386827894103656 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d2882555460372318622 d-6365871075026657072 | d-6316493242993303709 d2882386827894103656 = i0 i0",
+  )
 }
 
 ///|
@@ -15729,7 +17970,7 @@ test "sbcl reference 1427: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-4.0), (-0.001), 90.5, 2, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-4.0, -0.001, 90.5, 2, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -15737,59 +17978,74 @@ test "sbcl reference 1427: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-3003254997136172952 d6244844244185540256 | d-2978768086144653314 d6269537544625675224 | d6242025708345653055 d-2956953512762761620 | d-2980383096936688706 d6267783473018343069 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-3003254997136172952 d6244844244185540256 | d-2978768086144653314 d6269537544625675224 | d6242025708345653055 d-2956953512762761620 | d-2980383096936688706 d6267783473018343069 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1428: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 90.5, 2, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 90.5, 2, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-2981111825178783700 d6266753777338224822 | d-2980604466167128235 d6267467303166461105 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-2981111825178783700 d6266753777338224822 | d-2980604466167128235 d6267467303166461105 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1429: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 90.5, 2, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 90.5, 2, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d6242025708345653055 d-2956953512762761620 | d-2980383096936688706 d6267783473018343069 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d6242025708345653055 d-2956953512762761620 | d-2980383096936688706 d6267783473018343069 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1430: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-4.0), (-0.001), 160.25, 1, 2, a5, a6, 0, 0)
+  let r = zbesj(-4.0, -0.001, 160.25, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d1059284474430722032 d-8192411646699277304 | d-8164506909924867439 d1030290378099339716 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d1059284474430722032 d-8192411646699277304 | d-8164506909924867439 d1030290378099339716 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1431: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-4.0), (-0.001), 160.25, 1, 2, a5, a6, 0, 0)
+  let r = zbesi(-4.0, -0.001, 160.25, 1, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d1059561413858522245 d-8192011155173211918 | d-8164251572864201268 d1030693142249642554 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d1059561413858522245 d-8192011155173211918 | d-8164251572864201268 d1030693142249642554 = i0 i0",
+  )
 }
 
 ///|
@@ -15798,7 +18054,7 @@ test "sbcl reference 1433: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-4.0), (-0.001), 160.25, 1, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-4.0, -0.001, 160.25, 1, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -15806,59 +18062,74 @@ test "sbcl reference 1433: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-1113206662736992962 d8138627831605831090 | d-1113837716041937008 d8138230404085376836 | d-1113837716041937008 d8138230404085376836 | d8110165374117782846 d-1084744205248944718 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-1113206662736992962 d8138627831605831090 | d-1113837716041937008 d8138230404085376836 | d-1113837716041937008 d8138230404085376836 | d8110165374117782846 d-1084744205248944718 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1434: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 160.25, 1, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 160.25, 1, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d8109534320812838801 d-1085141632769398972 | d-1113206662736992963 d8138627831605831090 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d8109534320812838801 d-1085141632769398972 | d-1113206662736992963 d8138627831605831090 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1435: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 160.25, 1, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 160.25, 1, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-1113837716041937008 d8138230404085376836 | d8110165374117782846 d-1084744205248944718 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-1113837716041937008 d8138230404085376836 | d8110165374117782846 d-1084744205248944718 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1436: zbesj" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesj((-4.0), (-0.001), 160.25, 2, 2, a5, a6, 0, 0)
+  let r = zbesj(-4.0, -0.001, 160.25, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d1059279034989270148 d-8192420285653822309 | d-8164511930228422395 d1030282408821956466 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d1059279034989270148 d-8192420285653822309 | d-8164511930228422395 d1030282408821956466 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1437: zbesi" {
   let a5 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesi((-4.0), (-0.001), 160.25, 2, 2, a5, a6, 0, 0)
+  let r = zbesi(-4.0, -0.001, 160.25, 2, 2, a5, a6, 0, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d1033524650379356891 d-8218250932206180330 | d-8190364268302578290 d1004708310327783311 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d1033524650379356891 d-8218250932206180330 | d-8190364268302578290 d1004708310327783311 = i0 i0",
+  )
 }
 
 ///|
@@ -15867,7 +18138,7 @@ test "sbcl reference 1439: zbesy" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a8 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a9 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesy((-4.0), (-0.001), 160.25, 2, 2, a5, a6, 0, a8, a9, 0)
+  let r = zbesy(-4.0, -0.001, 160.25, 2, 2, a5, a6, 0, a8, a9, 0)
   let s = StringBuilder()
   render_array(s, a5)
   render_array(s, a6)
@@ -15875,33 +18146,42 @@ test "sbcl reference 1439: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-1113214848288013482 d8138622707263854515 | d-1113845270855074098 d8138225676972273164 | d-1125369200785912332 d8126305733948546064 | d-1111350433318159916 d8140438309452206924 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-1113214848288013482 d8138622707263854515 | d-1113845270855074098 d8138225676972273164 | d-1125369200785912332 d8126305733948546064 | d-1111350433318159916 d8140438309452206924 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1440: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 160.25, 2, 1, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 160.25, 2, 1, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-1111328989948315293 d8140465405750884860 | d-1133540550166389896 d8118275203088787744 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-1111328989948315293 d8140465405750884860 | d-1133540550166389896 d8118275203088787744 = i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1441: zbesh" {
   let a6 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let a7 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let r = zbesh((-4.0), (-0.001), 160.25, 2, 2, 2, a6, a7, 0, 0)
+  let r = zbesh(-4.0, -0.001, 160.25, 2, 2, 2, a6, a7, 0, 0)
   let s = StringBuilder()
   render_array(s, a6)
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-1125369200785912332 d8126305733948546064 | d-1111350433318159916 d8140438309452206924 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-1125369200785912332 d8126305733948546064 | d-1111350433318159916 d8140438309452206924 = i0 i0",
+  )
 }
 
 ///|
@@ -15914,7 +18194,10 @@ test "sbcl reference 1442: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4109282527167708520 d-4110184377396820861 | d5113299973404689921 d-4111681108348992840 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4109282527167708520 d-4110184377396820861 | d5113299973404689921 d-4111681108348992840 = i0 i0",
+  )
 }
 
 ///|
@@ -15927,7 +18210,10 @@ test "sbcl reference 1443: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d5116261507408480194 d5114658367152206226 | d-4125371874577925664 d5102037967403171808 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d5116261507408480194 d5114658367152206226 | d-4125371874577925664 d5102037967403171808 = i0 i0",
+  )
 }
 
 ///|
@@ -15940,7 +18226,10 @@ test "sbcl reference 1444: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4060358196010904895 d4060395666919282588 | d-5164292715033846360 d-5161421061878202806 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4060358196010904895 d4060395666919282588 | d-5164292715033846360 d-5161421061878202806 = i0 i0",
+  )
 }
 
 ///|
@@ -15957,7 +18246,10 @@ test "sbcl reference 1445: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4110072063450085887 d5111690928505782969 | d-4109282527167708520 d-4110184377396820861 | d-4104778927540338024 d-4105680777769450365 | d5117803573032060417 d-4107177508721622343 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4110072063450085887 d5111690928505782969 | d-4109282527167708520 d-4110184377396820861 | d-4104778927540338024 d-4105680777769450365 | d5117803573032060417 d-4107177508721622343 = i0 i0",
+  )
 }
 
 ///|
@@ -15970,7 +18262,10 @@ test "sbcl reference 1446: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-5164299137924900754 d-5178042094220924208 | d4044334430949523300 d4060382464860156853 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-5164299137924900754 d-5178042094220924208 | d4044334430949523300 d4060382464860156853 = i0 i0",
+  )
 }
 
 ///|
@@ -15983,7 +18278,10 @@ test "sbcl reference 1447: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4104778927540338024 d-4105680777769450365 | d5117803573032060417 d-4107177508721622343 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4104778927540338024 d-4105680777769450365 | d5117803573032060417 d-4107177508721622343 = i0 i0",
+  )
 }
 
 ///|
@@ -15996,7 +18294,10 @@ test "sbcl reference 1448: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4661198218628502281 d-4662337076333849893 | d4561180202511907482 d-4664272616752263518 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4661198218628502281 d-4662337076333849893 | d4561180202511907482 d-4664272616752263518 = i0 i0",
+  )
 }
 
 ///|
@@ -16009,7 +18310,10 @@ test "sbcl reference 1449: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4563689635894533598 d4562541635372867247 | d-4677967899707399216 d4549606559037314150 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4563689635894533598 d4562541635372867247 | d-4677967899707399216 d4549606559037314150 = i0 i0",
+  )
 }
 
 ///|
@@ -16022,7 +18326,10 @@ test "sbcl reference 1450: zbesk" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4609975830290835008 d-4609556310820000429 | d4609630716395897916 d4612839188072029750 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4609975830290835008 d-4609556310820000429 | d4609630716395897916 d4612839188072029750 = i0 i0",
+  )
 }
 
 ///|
@@ -16039,7 +18346,10 @@ test "sbcl reference 1451: zbesy" {
   render_array(s, a9)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4662191834342868328 d4559099420102512288 | d-4661198218628502281 d-4662337076333849894 | d4567314538700233134 d4564365756877559288 | d-4659409457424118824 d4564900148280482533 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4662191834342868328 d4559099420102512288 | d-4661198218628502281 d-4662337076333849894 | d4567314538700233134 d4564365756877559288 | d-4659409457424118824 d4564900148280482533 = i0 i0",
+  )
 }
 
 ///|
@@ -16052,7 +18362,10 @@ test "sbcl reference 1452: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4611402646930814602 d-4627170472074586712 | d-4620266974789844331 d-4610657139851826178 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4611402646930814602 d-4627170472074586712 | d-4620266974789844331 d-4610657139851826178 = i0 i0",
+  )
 }
 
 ///|
@@ -16065,7 +18378,10 @@ test "sbcl reference 1453: zbesh" {
   render_array(s, a7)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4567314538700233134 d4564365756877559288 | d-4659409457424118824 d4564900148280482533 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4567314538700233134 d4564365756877559288 | d-4659409457424118824 d4564900148280482533 = i0 i0",
+  )
 }
 
 ///|
@@ -16078,7 +18394,10 @@ test "sbcl reference 1454: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4248446021891977398 d-4257867579039063492 | d-4268240139102518576 d-4252752648602335914 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4248446021891977398 d-4257867579039063492 | d-4268240139102518576 d-4252752648602335914 = i0 i0",
+  )
 }
 
 ///|
@@ -16091,7 +18410,10 @@ test "sbcl reference 1455: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4972993154705848077 d4964306670464688798 | d4972491470640663662 d4970867458135256336 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4972993154705848077 d4964306670464688798 | d4972491470640663662 d4970867458135256336 = i0 i0",
+  )
 }
 
 ///|
@@ -16104,7 +18426,10 @@ test "sbcl reference 1460: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4800520074472339972 d-4809795193104026937 | d-4820518838792979632 d-4804896313520424052 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4800520074472339972 d-4809795193104026937 | d-4820518838792979632 d-4804896313520424052 = i0 i0",
+  )
 }
 
 ///|
@@ -16117,7 +18442,10 @@ test "sbcl reference 1461: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4420669557190364235 d4412077099723837594 | d4420020790099639672 d4418636122664667370 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d4420669557190364235 d4412077099723837594 | d4420020790099639672 d4418636122664667370 = i0 i0",
+  )
 }
 
 ///|
@@ -16130,7 +18458,10 @@ test "sbcl reference 1466: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4609277945655309349 d-4619459913206223930 | d-4628925728525554716 d-4616939368528428549 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4609277945655309349 d-4619459913206223930 | d-4628925728525554716 d-4616939368528428549 = i0 i0",
+  )
 }
 
 ///|
@@ -16143,7 +18474,10 @@ test "sbcl reference 1467: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-4609677820803005758 d-4619763347543298588 | d-4616012815433425563 d-4616736620186384058 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-4609677820803005758 d-4619763347543298588 | d-4616012815433425563 d-4616736620186384058 = i0 i0",
+  )
 }
 
 ///|
@@ -16156,7 +18490,10 @@ test "sbcl reference 1472: zbesj" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-5161194345471397152 d-5171720729931879514 | d-5181321001661174832 d-5169296793873678157 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-5161194345471397152 d-5171720729931879514 | d-5181321001661174832 d-5169296793873678157 = i0 i0",
+  )
 }
 
 ///|
@@ -16169,7 +18506,10 @@ test "sbcl reference 1473: zbesi" {
   render_array(s, a6)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d-5161711455450022370 d-5172113124719258790 | d-5168583375880365504 d-5169165698966399298 = i0 i0")
+  assert_eq(
+    s.to_string(),
+    " | d-5161711455450022370 d-5172113124719258790 | d-5168583375880365504 d-5169165698966399298 = i0 i0",
+  )
 }
 
 ///|
@@ -16178,7 +18518,10 @@ test "sbcl reference 1478: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-5169865627619761821 d-5171592166731876093 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-5169865627619761821 d-5171592166731876093 i0 i0",
+  )
 }
 
 ///|
@@ -16196,7 +18539,10 @@ test "sbcl reference 1480: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4593699516199721303 d-4652606126443222404 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4593699516199721303 d-4652606126443222404 i0 i0",
+  )
 }
 
 ///|
@@ -16232,7 +18578,10 @@ test "sbcl reference 1484: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4619501138233094128 d-4642308454527659110 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4619501138233094128 d-4642308454527659110 i0 i0",
+  )
 }
 
 ///|
@@ -16246,7 +18595,7 @@ test "sbcl reference 1485: zbiry" {
 
 ///|
 test "sbcl reference 1486: zairy" {
-  let r = zairy((-25.0), 3.0, 0, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(-25.0, 3.0, 0, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16255,7 +18604,7 @@ test "sbcl reference 1486: zairy" {
 
 ///|
 test "sbcl reference 1487: zbiry" {
-  let r = zbiry((-25.0), 3.0, 0, 1, 0.0, 0.0, 0)
+  let r = zbiry(-25.0, 3.0, 0, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16264,16 +18613,19 @@ test "sbcl reference 1487: zbiry" {
 
 ///|
 test "sbcl reference 1488: zairy" {
-  let r = zairy((-25.0), 3.0, 0, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(-25.0, 3.0, 0, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4591265497496072595 d-4632479266097950908 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4591265497496072595 d-4632479266097950908 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1489: zbiry" {
-  let r = zbiry((-25.0), 3.0, 0, 2, 0.0, 0.0, 0)
+  let r = zbiry(-25.0, 3.0, 0, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16282,16 +18634,19 @@ test "sbcl reference 1489: zbiry" {
 
 ///|
 test "sbcl reference 1490: zairy" {
-  let r = zairy((-25.0), 3.0, 1, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(-25.0, 3.0, 1, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4695023286421304000 d-4522336794595690525 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4695023286421304000 d-4522336794595690525 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1491: zbiry" {
-  let r = zbiry((-25.0), 3.0, 1, 1, 0.0, 0.0, 0)
+  let r = zbiry(-25.0, 3.0, 1, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16300,16 +18655,19 @@ test "sbcl reference 1491: zbiry" {
 
 ///|
 test "sbcl reference 1492: zairy" {
-  let r = zairy((-25.0), 3.0, 1, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(-25.0, 3.0, 1, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4621424892825898386 d-4621887078290419913 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4621424892825898386 d-4621887078290419913 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1493: zbiry" {
-  let r = zbiry((-25.0), 3.0, 1, 2, 0.0, 0.0, 0)
+  let r = zbiry(-25.0, 3.0, 1, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16318,16 +18676,19 @@ test "sbcl reference 1493: zbiry" {
 
 ///|
 test "sbcl reference 1494: zairy" {
-  let r = zairy(6.0, (-9.0), 0, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(6.0, -9.0, 0, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4571795314244934333 d-4643490287763037745 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4571795314244934333 d-4643490287763037745 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1495: zbiry" {
-  let r = zbiry(6.0, (-9.0), 0, 1, 0.0, 0.0, 0)
+  let r = zbiry(6.0, -9.0, 0, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16336,7 +18697,7 @@ test "sbcl reference 1495: zbiry" {
 
 ///|
 test "sbcl reference 1496: zairy" {
-  let r = zairy(6.0, (-9.0), 0, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(6.0, -9.0, 0, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16345,7 +18706,7 @@ test "sbcl reference 1496: zairy" {
 
 ///|
 test "sbcl reference 1497: zbiry" {
-  let r = zbiry(6.0, (-9.0), 0, 2, 0.0, 0.0, 0)
+  let r = zbiry(6.0, -9.0, 0, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16354,7 +18715,7 @@ test "sbcl reference 1497: zbiry" {
 
 ///|
 test "sbcl reference 1498: zairy" {
-  let r = zairy(6.0, (-9.0), 1, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(6.0, -9.0, 1, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16363,7 +18724,7 @@ test "sbcl reference 1498: zairy" {
 
 ///|
 test "sbcl reference 1499: zbiry" {
-  let r = zbiry(6.0, (-9.0), 1, 1, 0.0, 0.0, 0)
+  let r = zbiry(6.0, -9.0, 1, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16372,16 +18733,19 @@ test "sbcl reference 1499: zbiry" {
 
 ///|
 test "sbcl reference 1500: zairy" {
-  let r = zairy(6.0, (-9.0), 1, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(6.0, -9.0, 1, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4620747969808323876 d4593489870069979010 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4620747969808323876 d4593489870069979010 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1501: zbiry" {
-  let r = zbiry(6.0, (-9.0), 1, 2, 0.0, 0.0, 0)
+  let r = zbiry(6.0, -9.0, 1, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16390,16 +18754,19 @@ test "sbcl reference 1501: zbiry" {
 
 ///|
 test "sbcl reference 1502: zairy" {
-  let r = zairy((-0.001), 0.0002, 0, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(-0.001, 0.0002, 0, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4600071899237630494 d-4680608216779641347 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4600071899237630494 d-4680608216779641347 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1503: zbiry" {
-  let r = zbiry((-0.001), 0.0002, 0, 1, 0.0, 0.0, 0)
+  let r = zbiry(-0.001, 0.0002, 0, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16408,16 +18775,19 @@ test "sbcl reference 1503: zbiry" {
 
 ///|
 test "sbcl reference 1504: zairy" {
-  let r = zairy((-0.001), 0.0002, 0, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(-0.001, 0.0002, 0, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4600071858671127508 d-4679519466870176083 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4600071858671127508 d-4679519466870176083 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1505: zbiry" {
-  let r = zbiry((-0.001), 0.0002, 0, 2, 0.0, 0.0, 0)
+  let r = zbiry(-0.001, 0.0002, 0, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16426,16 +18796,19 @@ test "sbcl reference 1505: zbiry" {
 
 ///|
 test "sbcl reference 1506: zairy" {
-  let r = zairy((-0.001), 0.0002, 1, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(-0.001, 0.0002, 1, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4625037944126223478 d-4723410717457599251 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4625037944126223478 d-4723410717457599251 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1507: zbiry" {
-  let r = zbiry((-0.001), 0.0002, 1, 1, 0.0, 0.0, 0)
+  let r = zbiry(-0.001, 0.0002, 1, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16444,16 +18817,19 @@ test "sbcl reference 1507: zbiry" {
 
 ///|
 test "sbcl reference 1508: zairy" {
-  let r = zairy((-0.001), 0.0002, 1, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(-0.001, 0.0002, 1, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4625037973663959482 d4527875476162690091 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4625037973663959482 d4527875476162690091 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1509: zbiry" {
-  let r = zbiry((-0.001), 0.0002, 1, 2, 0.0, 0.0, 0)
+  let r = zbiry(-0.001, 0.0002, 1, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16520,7 +18896,10 @@ test "sbcl reference 1516: zairy" {
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4616303943823809867 d-9223372036854775808 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4616303943823809867 d-9223372036854775808 i0 i0",
+  )
 }
 
 ///|
@@ -16534,16 +18913,19 @@ test "sbcl reference 1517: zbiry" {
 
 ///|
 test "sbcl reference 1518: zairy" {
-  let r = zairy((-150.0), 1.0, 0, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(-150.0, 1.0, 0, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4662010799093994802 d-4553295630841152411 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4662010799093994802 d-4553295630841152411 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1519: zbiry" {
-  let r = zbiry((-150.0), 1.0, 0, 1, 0.0, 0.0, 0)
+  let r = zbiry(-150.0, 1.0, 0, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16552,16 +18934,19 @@ test "sbcl reference 1519: zbiry" {
 
 ///|
 test "sbcl reference 1520: zairy" {
-  let r = zairy((-150.0), 1.0, 0, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(-150.0, 1.0, 0, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4588388226438480683 d-4635010259200384495 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4588388226438480683 d-4635010259200384495 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1521: zbiry" {
-  let r = zbiry((-150.0), 1.0, 0, 2, 0.0, 0.0, 0)
+  let r = zbiry(-150.0, 1.0, 0, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16570,16 +18955,19 @@ test "sbcl reference 1521: zbiry" {
 
 ///|
 test "sbcl reference 1522: zairy" {
-  let r = zairy((-150.0), 1.0, 1, 1, 0.0, 0.0, 0, 0)
+  let r = zairy(-150.0, 1.0, 1, 1, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4537350544313735072 d-4545129065636259389 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4537350544313735072 d-4545129065636259389 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1523: zbiry" {
-  let r = zbiry((-150.0), 1.0, 1, 1, 0.0, 0.0, 0)
+  let r = zbiry(-150.0, 1.0, 1, 1, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16588,16 +18976,19 @@ test "sbcl reference 1523: zbiry" {
 
 ///|
 test "sbcl reference 1524: zairy" {
-  let r = zairy((-150.0), 1.0, 1, 2, 0.0, 0.0, 0, 0)
+  let r = zairy(-150.0, 1.0, 1, 2, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4618899102567489768 d-4618919063203027702 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = d-4618899102567489768 d-4618919063203027702 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1525: zbiry" {
-  let r = zbiry((-150.0), 1.0, 1, 2, 0.0, 0.0, 0)
+  let r = zbiry(-150.0, 1.0, 1, 2, 0.0, 0.0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
@@ -16606,827 +18997,2176 @@ test "sbcl reference 1525: zbiry" {
 
 ///|
 test "sbcl reference 1526: dqags" {
-  let a12 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a13 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqags(x => (x * x), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a12, a13)
+  let r = dqags(
+    x => x * x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4599676419421066582 d4391197286670707373 i21 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4599676419421066582 d4391197286670707373 i21 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1527: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (x * x), 0.0, 1.0, 0.0, 1.0e-08, 1, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => x * x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    1,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4599676419421066581 d4391197286670707372 i15 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4599676419421066581 d4391197286670707372 i15 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1528: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (x * x), 0.0, 1.0, 0.0, 1.0e-08, 2, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => x * x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    2,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4599676419421066582 d4391197286670707373 i21 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4599676419421066582 d4391197286670707373 i21 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1529: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (x * x), 0.0, 1.0, 0.0, 1.0e-08, 3, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => x * x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    3,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4599676419421066582 d4391197286670707373 i31 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4599676419421066582 d4391197286670707373 i31 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1530: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (x * x), 0.0, 1.0, 0.0, 1.0e-08, 4, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => x * x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    4,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4599676419421066581 d4391197286670707372 i41 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4599676419421066581 d4391197286670707372 i41 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1531: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (x * x), 0.0, 1.0, 0.0, 1.0e-08, 5, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => x * x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    5,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4599676419421066582 d4391197286670707373 i51 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4599676419421066582 d4391197286670707373 i51 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1532: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (x * x), 0.0, 1.0, 0.0, 1.0e-08, 6, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => x * x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    6,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4599676419421066581 d4391197286670707372 i61 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4599676419421066581 d4391197286670707372 i61 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1533: dqng" {
-  let r = dqng(x => (x * x), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
+  let r = dqng(x => x * x, 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4599676419421066582 d4391197286670707373 i21 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4599676419421066582 d4391197286670707373 i21 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1534: dqags" {
-  let a12 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a13 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqags(x => (1.0 / x.sqrt()), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a12, a13)
+  let r = dqags(
+    x => 1.0 / x.sqrt(),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4611686018427387897 d4393824386453340160 i231 i0 i6")
+  assert_eq(
+    s.to_string(),
+    " = d4611686018427387897 d4393824386453340160 i231 i0 i6",
+  )
 }
 
 ///|
 test "sbcl reference 1535: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x.sqrt()), 0.0, 1.0, 0.0, 1.0e-08, 1, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x.sqrt(),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    1,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4611686018423052737 d4491535308606401522 i1545 i0 i52")
+  assert_eq(
+    s.to_string(),
+    " = d4611686018423052737 d4491535308606401522 i1545 i0 i52",
+  )
 }
 
 ///|
 test "sbcl reference 1536: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x.sqrt()), 0.0, 1.0, 0.0, 1.0e-08, 2, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x.sqrt(),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    2,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4611686018425208590 d4489662682161756134 i2205 i0 i53")
+  assert_eq(
+    s.to_string(),
+    " = d4611686018425208590 d4489662682161756134 i2205 i0 i53",
+  )
 }
 
 ///|
 test "sbcl reference 1537: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x.sqrt()), 0.0, 1.0, 0.0, 1.0e-08, 3, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x.sqrt(),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    3,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4611686018425909096 d4489783660123797084 i3255 i0 i53")
+  assert_eq(
+    s.to_string(),
+    " = d4611686018425909096 d4489783660123797084 i3255 i0 i53",
+  )
 }
 
 ///|
 test "sbcl reference 1538: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x.sqrt()), 0.0, 1.0, 0.0, 1.0e-08, 4, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x.sqrt(),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    4,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4611686018426271042 d4489866131342139504 i4305 i0 i53")
+  assert_eq(
+    s.to_string(),
+    " = d4611686018426271042 d4489866131342139504 i4305 i0 i53",
+  )
 }
 
 ///|
 test "sbcl reference 1539: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x.sqrt()), 0.0, 1.0, 0.0, 1.0e-08, 5, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x.sqrt(),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    5,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4611686018426489544 d4489910115429870284 i5355 i0 i53")
+  assert_eq(
+    s.to_string(),
+    " = d4611686018426489544 d4489910115429870284 i5355 i0 i53",
+  )
 }
 
 ///|
 test "sbcl reference 1540: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x.sqrt()), 0.0, 1.0, 0.0, 1.0e-08, 6, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x.sqrt(),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    6,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4611686018426637144 d4489935737900712926 i6405 i0 i53")
+  assert_eq(
+    s.to_string(),
+    " = d4611686018426637144 d4489935737900712926 i6405 i0 i53",
+  )
 }
 
 ///|
 test "sbcl reference 1541: dqng" {
-  let r = dqng(x => (1.0 / x.sqrt()), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
+  let r = dqng(x => 1.0 / x.sqrt(), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4611665096564418202 d4606756259051616433 i87 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4611665096564418202 d4606756259051616433 i87 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1542: dqags" {
-  let a12 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a13 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqags(x => (f_log(x)), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a12, a13)
+  let r = dqags(
+    x => f_log(x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4616189618054758401 d4383128337338335232 i231 i0 i6")
+  assert_eq(
+    s.to_string(),
+    " = d-4616189618054758401 d4383128337338335232 i231 i0 i6",
+  )
 }
 
 ///|
 test "sbcl reference 1543: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log(x)), 0.0, 1.0, 0.0, 1.0e-08, 1, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log(x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    1,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4616189618054871991 d4483194036652076846 i825 i0 i28")
+  assert_eq(
+    s.to_string(),
+    " = d-4616189618054871991 d4483194036652076846 i825 i0 i28",
+  )
 }
 
 ///|
 test "sbcl reference 1544: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log(x)), 0.0, 1.0, 0.0, 1.0e-08, 2, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log(x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    2,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4616189618054815674 d4483195536367488774 i1155 i0 i28")
+  assert_eq(
+    s.to_string(),
+    " = d-4616189618054815674 d4483195536367488774 i1155 i0 i28",
+  )
 }
 
 ///|
 test "sbcl reference 1545: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log(x)), 0.0, 1.0, 0.0, 1.0e-08, 3, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log(x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    3,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4616189618054811177 d4482862356785089524 i1643 i0 i27")
+  assert_eq(
+    s.to_string(),
+    " = d-4616189618054811177 d4482862356785089524 i1643 i0 i27",
+  )
 }
 
 ///|
 test "sbcl reference 1546: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log(x)), 0.0, 1.0, 0.0, 1.0e-08, 4, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log(x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    4,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4616189618054878748 d4486514942590959434 i2009 i0 i25")
+  assert_eq(
+    s.to_string(),
+    " = d-4616189618054878748 d4486514942590959434 i2009 i0 i25",
+  )
 }
 
 ///|
 test "sbcl reference 1547: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log(x)), 0.0, 1.0, 0.0, 1.0e-08, 5, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log(x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    5,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4616189618054914164 d4486724354085825720 i2397 i0 i24")
+  assert_eq(
+    s.to_string(),
+    " = d-4616189618054914164 d4486724354085825720 i2397 i0 i24",
+  )
 }
 
 ///|
 test "sbcl reference 1548: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log(x)), 0.0, 1.0, 0.0, 1.0e-08, 6, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log(x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    6,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4616189618054867162 d4483174776702920886 i2867 i0 i24")
+  assert_eq(
+    s.to_string(),
+    " = d-4616189618054867162 d4483174776702920886 i2867 i0 i24",
+  )
 }
 
 ///|
 test "sbcl reference 1549: dqng" {
-  let r = dqng(x => (f_log(x)), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
+  let r = dqng(x => f_log(x), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4616189769017062084 d4570447248655534649 i87 i1")
+  assert_eq(
+    s.to_string(),
+    " = d-4616189769017062084 d4570447248655534649 i87 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1550: dqags" {
-  let a12 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a13 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqags(x => (f_sin(1.0 / x)), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a12, a13)
+  let r = dqags(
+    x => f_sin(1.0 / x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4602715844284897692 d4540289094997622784 i8379 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4602715844284897692 d4540289094997622784 i8379 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1551: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_sin(1.0 / x)), 0.0, 1.0, 0.0, 1.0e-08, 1, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_sin(1.0 / x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    1,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4602715678473373979 d4557160683314433610 i5985 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4602715678473373979 d4557160683314433610 i5985 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1552: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_sin(1.0 / x)), 0.0, 1.0, 0.0, 1.0e-08, 2, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_sin(1.0 / x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    2,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4602715496592484243 d4554072154660689185 i8379 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4602715496592484243 d4554072154660689185 i8379 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1553: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_sin(1.0 / x)), 0.0, 1.0, 0.0, 1.0e-08, 3, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_sin(1.0 / x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    3,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4602715448393135666 d4550390798523873800 i12369 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4602715448393135666 d4550390798523873800 i12369 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1554: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_sin(1.0 / x)), 0.0, 1.0, 0.0, 1.0e-08, 4, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_sin(1.0 / x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    4,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4602715503178719816 d4548008101745372790 i16359 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4602715503178719816 d4548008101745372790 i16359 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1555: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_sin(1.0 / x)), 0.0, 1.0, 0.0, 1.0e-08, 5, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_sin(1.0 / x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    5,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4602715459938076993 d4546420494632770502 i20349 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4602715459938076993 d4546420494632770502 i20349 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1556: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_sin(1.0 / x)), 0.0, 1.0, 0.0, 1.0e-08, 6, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_sin(1.0 / x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    6,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4602715447485147546 d4545356177387323153 i24339 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4602715447485147546 d4545356177387323153 i24339 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1557: dqng" {
-  let r = dqng(x => (f_sin(1.0 / x)), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
+  let r = dqng(x => f_sin(1.0 / x), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4602740065781780038 d4602418015054859270 i87 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4602740065781780038 d4602418015054859270 i87 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1558: dqags" {
-  let a12 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a13 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqags(x => (f_exp(-(x * x))), (-3.0), 2.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a12, a13)
+  let r = dqags(
+    x => f_exp(-(x * x)),
+    -3.0,
+    2.0,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4610642483678789579 d4405940897217249280 i63 i0 i2")
+  assert_eq(
+    s.to_string(),
+    " = d4610642483678789579 d4405940897217249280 i63 i0 i2",
+  )
 }
 
 ///|
 test "sbcl reference 1559: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_exp(-(x * x))), (-3.0), 2.0, 0.0, 1.0e-08, 1, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_exp(-(x * x)),
+    -3.0,
+    2.0,
+    0.0,
+    1.0e-08,
+    1,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4610642483678789579 d4428573479265239040 i105 i0 i4")
+  assert_eq(
+    s.to_string(),
+    " = d4610642483678789579 d4428573479265239040 i105 i0 i4",
+  )
 }
 
 ///|
 test "sbcl reference 1560: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_exp(-(x * x))), (-3.0), 2.0, 0.0, 1.0e-08, 2, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_exp(-(x * x)),
+    -3.0,
+    2.0,
+    0.0,
+    1.0e-08,
+    2,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4610642483678789579 d4405940897217249280 i63 i0 i2")
+  assert_eq(
+    s.to_string(),
+    " = d4610642483678789579 d4405940897217249280 i63 i0 i2",
+  )
 }
 
 ///|
 test "sbcl reference 1561: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_exp(-(x * x))), (-3.0), 2.0, 0.0, 1.0e-08, 3, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_exp(-(x * x)),
+    -3.0,
+    2.0,
+    0.0,
+    1.0e-08,
+    3,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4610642483678789578 d4440716338517444567 i31 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4610642483678789578 d4440716338517444567 i31 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1562: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_exp(-(x * x))), (-3.0), 2.0, 0.0, 1.0e-08, 4, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_exp(-(x * x)),
+    -3.0,
+    2.0,
+    0.0,
+    1.0e-08,
+    4,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4610642483678789580 d4401734849209028057 i41 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4610642483678789580 d4401734849209028057 i41 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1563: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_exp(-(x * x))), (-3.0), 2.0, 0.0, 1.0e-08, 5, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_exp(-(x * x)),
+    -3.0,
+    2.0,
+    0.0,
+    1.0e-08,
+    5,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4610642483678789578 d4401734849209028056 i51 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4610642483678789578 d4401734849209028056 i51 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1564: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_exp(-(x * x))), (-3.0), 2.0, 0.0, 1.0e-08, 6, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_exp(-(x * x)),
+    -3.0,
+    2.0,
+    0.0,
+    1.0e-08,
+    6,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4610642483678789580 d4401734849209028057 i61 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4610642483678789580 d4401734849209028057 i61 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1565: dqng" {
-  let r = dqng(x => (f_exp(-(x * x))), (-3.0), 2.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
+  let r = dqng(x => f_exp(-(x * x)), -3.0, 2.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4610642483678789578 d4401734849209027739 i43 i0")
+  assert_eq(
+    s.to_string(),
+    " = d4610642483678789578 d4401734849209027739 i43 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1566: dqags" {
-  let a12 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a13 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqags(x => (1.0 / x), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a12, a13)
+  let r = dqags(
+    x => 1.0 / x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4639328582281022107 d4621453515581281616 i8379 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4639328582281022107 d4621453515581281616 i8379 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1567: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x), 0.0, 1.0, 0.0, 1.0e-08, 1, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    1,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4639304627780400471 d4620781158875664710 i5985 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4639304627780400471 d4620781158875664710 i5985 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1568: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x), 0.0, 1.0, 0.0, 1.0e-08, 2, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    2,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4639328582281022107 d4621453515581281616 i8379 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4639328582281022107 d4621453515581281616 i8379 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1569: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x), 0.0, 1.0, 0.0, 1.0e-08, 3, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    3,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4639355881631984719 d4622216147261093636 i12369 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4639355881631984719 d4622216147261093636 i12369 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1570: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x), 0.0, 1.0, 0.0, 1.0e-08, 4, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    4,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4639375622310722600 d4622774088089507723 i16359 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4639375622310722600 d4622774088089507723 i16359 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1571: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x), 0.0, 1.0, 0.0, 1.0e-08, 5, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    5,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4639390946866260634 d4623210250309719737 i20349 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4639390946866260634 d4623210250309719737 i20349 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1572: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (1.0 / x), 0.0, 1.0, 0.0, 1.0e-08, 6, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => 1.0 / x,
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    6,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4639403572081188969 d4623571169568316343 i24339 i1 i200")
+  assert_eq(
+    s.to_string(),
+    " = d4639403572081188969 d4623571169568316343 i24339 i1 i200",
+  )
 }
 
 ///|
 test "sbcl reference 1573: dqng" {
-  let r = dqng(x => (1.0 / x), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
+  let r = dqng(x => 1.0 / x, 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4622706696289479774 d4621453515581280820 i87 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4622706696289479774 d4621453515581280820 i87 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1574: dqags" {
-  let a12 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a13 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqags(x => (f_log((x - 0.3).abs())), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a12, a13)
+  let r = dqags(
+    x => f_log((x - 0.3).abs()),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4613438529811650041 d4386536617350541893 i357 i0 i9")
+  assert_eq(
+    s.to_string(),
+    " = d-4613438529811650041 d4386536617350541893 i357 i0 i9",
+  )
 }
 
 ///|
 test "sbcl reference 1575: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log((x - 0.3).abs())), 0.0, 1.0, 0.0, 1.0e-08, 1, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log((x - 0.3).abs()),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    1,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4613438529810689092 d4488816725342386129 i945 i0 i32")
+  assert_eq(
+    s.to_string(),
+    " = d-4613438529810689092 d4488816725342386129 i945 i0 i32",
+  )
 }
 
 ///|
 test "sbcl reference 1576: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log((x - 0.3).abs())), 0.0, 1.0, 0.0, 1.0e-08, 2, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log((x - 0.3).abs()),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    2,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4613438529813582528 d4488845674073075472 i1113 i0 i27")
+  assert_eq(
+    s.to_string(),
+    " = d-4613438529813582528 d4488845674073075472 i1113 i0 i27",
+  )
 }
 
 ///|
 test "sbcl reference 1577: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log((x - 0.3).abs())), 0.0, 1.0, 0.0, 1.0e-08, 3, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log((x - 0.3).abs()),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    3,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4613438529813216726 d4488861489083518920 i1643 i0 i27")
+  assert_eq(
+    s.to_string(),
+    " = d-4613438529813216726 d4488861489083518920 i1643 i0 i27",
+  )
 }
 
 ///|
 test "sbcl reference 1578: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log((x - 0.3).abs())), 0.0, 1.0, 0.0, 1.0e-08, 4, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log((x - 0.3).abs()),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    4,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4613438529812966839 d4488887661093533334 i2173 i0 i27")
+  assert_eq(
+    s.to_string(),
+    " = d-4613438529812966839 d4488887661093533334 i2173 i0 i27",
+  )
 }
 
 ///|
 test "sbcl reference 1579: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log((x - 0.3).abs())), 0.0, 1.0, 0.0, 1.0e-08, 5, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log((x - 0.3).abs()),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    5,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4613438529812771948 d4488924732065555066 i2703 i0 i27")
+  assert_eq(
+    s.to_string(),
+    " = d-4613438529812771948 d4488924732065555066 i2703 i0 i27",
+  )
 }
 
 ///|
 test "sbcl reference 1580: dqag" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqag(x => (f_log((x - 0.3).abs())), 0.0, 1.0, 0.0, 1.0e-08, 6, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqag(
+    x => f_log((x - 0.3).abs()),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    6,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4613438529826976475 d4488733279580210464 i2745 i0 i23")
+  assert_eq(
+    s.to_string(),
+    " = d-4613438529826976475 d4488733279580210464 i2745 i0 i23",
+  )
 }
 
 ///|
 test "sbcl reference 1581: dqng" {
-  let r = dqng(x => (f_log((x - 0.3).abs())), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0)
+  let r = dqng(
+    x => f_log((x - 0.3).abs()),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d-4613264996073552156 d4605093941281772462 i87 i1")
+  assert_eq(
+    s.to_string(),
+    " = d-4613264996073552156 d4605093941281772462 i87 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1582: dqags" {
-  let a12 : FixedArray[Int] = FixedArray::make(3, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(3, 0)
   let a13 : FixedArray[Double] = FixedArray::make(12, 0.0)
-  let r = dqags(x => (f_sin(1.0 / x)), 0.0, 1.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 3, 12, 0, a12, a13)
+  let r = dqags(
+    x => f_sin(1.0 / x),
+    0.0,
+    1.0,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    3,
+    12,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   render_array(s, a12)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | i1 i2 i3 = d4602657742561250389 d4595001474254336116 i105 i1 i3")
+  assert_eq(
+    s.to_string(),
+    " | i1 i2 i3 = d4602657742561250389 d4595001474254336116 i105 i1 i3",
+  )
 }
 
 ///|
 test "sbcl reference 1583: dqagi" {
-  let a12 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a13 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqagi(x => (f_exp(-x)), 0.0, 1, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a12, a13)
+  let r = dqagi(
+    x => f_exp(-x),
+    0.0,
+    1,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4607182418800017409 d4454076929855076352 i135 i0 i5")
+  assert_eq(
+    s.to_string(),
+    " = d4607182418800017409 d4454076929855076352 i135 i0 i5",
+  )
 }
 
 ///|
 test "sbcl reference 1584: dqagi" {
-  let a12 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a13 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqagi(x => (f_exp(-(x * x))), 0.0, 2, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a12, a13)
+  let r = dqagi(
+    x => f_exp(-(x * x)),
+    0.0,
+    2,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4610661241675116394 d4489666596389189880 i270 i0 i5")
+  assert_eq(
+    s.to_string(),
+    " = d4610661241675116394 d4489666596389189880 i270 i0 i5",
+  )
 }
 
 ///|
 test "sbcl reference 1585: dqagi" {
-  let a12 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a13 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqagi(x => (1.0 / (1.0 + x * x)), 1.0, -1, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a12, a13)
+  let r = dqagi(
+    x => 1.0 / (1.0 + x * x),
+    1.0,
+    -1,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4612488097114038731 d4461668404831525888 i105 i0 i4")
+  assert_eq(
+    s.to_string(),
+    " = d4612488097114038731 d4461668404831525888 i105 i0 i4",
+  )
 }
 
 ///|
 test "sbcl reference 1586: dqagi" {
-  let a12 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a12 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a13 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqagi(x => (1.0 / (1.0 + x * x)), 0.0, 2, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a12, a13)
+  let r = dqagi(
+    x => 1.0 / (1.0 + x * x),
+    0.0,
+    2,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a12,
+    a13,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4614256656552045848 d4468053404687007744 i90 i0 i2")
+  assert_eq(
+    s.to_string(),
+    " = d4614256656552045848 d4468053404687007744 i90 i0 i2",
+  )
 }
 
 ///|
 test "sbcl reference 1587: dqawc" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqawc(_x => 1.0, (-1.0), 1.0, 0.5, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqawc(
+    _x => 1.0,
+    -1.0,
+    1.0,
+    0.5,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4602678819172646912 d-4615745507788258549 d0 i25 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4602678819172646912 d-4615745507788258549 d0 i25 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1588: dqawc" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqawc(x => (f_exp(-x)), 0.0, 5.0, 2.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqawc(
+    x => f_exp(-x),
+    0.0,
+    5.0,
+    2.0,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d4611686018427387904 d-4619141740075191391 d4478210159591555072 i25 i0 i1")
+  assert_eq(
+    s.to_string(),
+    " = d4611686018427387904 d-4619141740075191391 d4478210159591555072 i25 i0 i1",
+  )
 }
 
 ///|
 test "sbcl reference 1589: dqawc" {
-  let a13 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a13 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a14 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqawc(x => (1.0 / (1.0 + x * x)), (-1.0), 5.0, 0.0, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a13, a14)
+  let r = dqawc(
+    x => 1.0 / (1.0 + x * x),
+    -1.0,
+    5.0,
+    0.0,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a13,
+    a14,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d0 d4599561665907786632 d4444140911418421248 i265 i0 i7")
+  assert_eq(
+    s.to_string(),
+    " = d0 d4599561665907786632 d4444140911418421248 i265 i0 i7",
+  )
 }
 
 ///|
 test "sbcl reference 1590: dqawf" {
-  let a14 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a14 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a15 : FixedArray[Double] = FixedArray::make(2900, 0.0)
-  let r = dqawf(x => (f_exp(-x)), 0.0, 1.0, 1, 1.0e-10, 0.0, 0.0, 0, 0, 10, 0, 200, 100, 2900, a14, a15)
+  let r = dqawf(
+    x => f_exp(-x),
+    0.0,
+    1.0,
+    1,
+    1.0e-10,
+    0.0,
+    0.0,
+    0,
+    0,
+    10,
+    0,
+    200,
+    100,
+    2900,
+    a14,
+    a15,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = i1 d4602678819172646906 d4432461270482655811 i200 i0 i6")
+  assert_eq(
+    s.to_string(),
+    " = i1 d4602678819172646906 d4432461270482655811 i200 i0 i6",
+  )
 }
 
 ///|
 test "sbcl reference 1591: dqawf" {
-  let a14 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a14 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a15 : FixedArray[Double] = FixedArray::make(2900, 0.0)
-  let r = dqawf(x => (f_exp(-x)), 0.0, 3.0, 2, 1.0e-10, 0.0, 0.0, 0, 0, 10, 0, 200, 100, 2900, a14, a15)
+  let r = dqawf(
+    x => f_exp(-x),
+    0.0,
+    3.0,
+    2,
+    1.0e-10,
+    0.0,
+    0.0,
+    0,
+    0,
+    10,
+    0,
+    200,
+    100,
+    2900,
+    a14,
+    a15,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = i2 d4599075939470750515 d4453939830618291306 i175 i0 i5")
+  assert_eq(
+    s.to_string(),
+    " = i2 d4599075939470750515 d4453939830618291306 i175 i0 i5",
+  )
 }
 
 ///|
 test "sbcl reference 1592: dqawf" {
-  let a14 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a14 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a15 : FixedArray[Double] = FixedArray::make(2900, 0.0)
-  let r = dqawf(x => (1.0 / (1.0 + x * x)), 0.0, 1.0, 1, 1.0e-10, 0.0, 0.0, 0, 0, 10, 0, 200, 100, 2900, a14, a15)
+  let r = dqawf(
+    x => 1.0 / (1.0 + x * x),
+    0.0,
+    1.0,
+    1,
+    1.0e-10,
+    0.0,
+    0.0,
+    0,
+    0,
+    10,
+    0,
+    200,
+    100,
+    2900,
+    a14,
+    a15,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = i1 d4603380152806073896 d4553852887115807470 i390 i1 i10")
+  assert_eq(
+    s.to_string(),
+    " = i1 d4603380152806073896 d4553852887115807470 i390 i1 i10",
+  )
 }
 
 ///|
 test "sbcl reference 1593: dqawo" {
-  let a15 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a15 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a16 : FixedArray[Double] = FixedArray::make(2900, 0.0)
-  let r = dqawo(x => (f_exp(-x)), 0.0, 2.0, 10.0, 1, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 100, 2900, 0, a15, a16)
+  let r = dqawo(
+    x => f_exp(-x),
+    0.0,
+    2.0,
+    10.0,
+    1,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    100,
+    2900,
+    0,
+    a15,
+    a16,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = i1 d4581879313719217540 d4392285978051700712 i25 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = i1 d4581879313719217540 d4392285978051700712 i25 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1594: dqawo" {
-  let a15 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a15 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a16 : FixedArray[Double] = FixedArray::make(2900, 0.0)
-  let r = dqawo(x => (f_exp(-(x * x))), (-1.0), 3.0, 25.0, 2, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 100, 2900, 0, a15, a16)
+  let r = dqawo(
+    x => f_exp(-(x * x)),
+    -1.0,
+    3.0,
+    25.0,
+    2,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    100,
+    2900,
+    0,
+    a15,
+    a16,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = i2 d4579442041097663369 d4434618022284136192 i125 i0 i3")
+  assert_eq(
+    s.to_string(),
+    " = i2 d4579442041097663369 d4434618022284136192 i125 i0 i3",
+  )
 }
 
 ///|
 test "sbcl reference 1595: dqawo" {
-  let a15 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a15 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a16 : FixedArray[Double] = FixedArray::make(2900, 0.0)
-  let r = dqawo(_x => 1.0, 0.0, 1.0, 0.5, 1, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 100, 2900, 0, a15, a16)
+  let r = dqawo(
+    _x => 1.0,
+    0.0,
+    1.0,
+    0.5,
+    1,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    100,
+    2900,
+    0,
+    a15,
+    a16,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = i1 d4606811782253315568 d4397756951301889189 i15 i0 i0")
+  assert_eq(
+    s.to_string(),
+    " = i1 d4606811782253315568 d4397756951301889189 i15 i0 i0",
+  )
 }
 
 ///|
 test "sbcl reference 1596: dqaws" {
-  let a15 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a15 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a16 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqaws(_x => 1.0, 0.0, 1.0, (-0.5), (-0.5), 1, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a15, a16)
+  let r = dqaws(
+    _x => 1.0,
+    0.0,
+    1.0,
+    -0.5,
+    -0.5,
+    1,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a15,
+    a16,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d0 d4607182418800017408 d-4620693217682128896 d-4620693217682128896 i1 d4614256656552045850 d4412542472404598784 i50 i0 i2")
+  assert_eq(
+    s.to_string(),
+    " = d0 d4607182418800017408 d-4620693217682128896 d-4620693217682128896 i1 d4614256656552045850 d4412542472404598784 i50 i0 i2",
+  )
 }
 
 ///|
 test "sbcl reference 1597: dqaws" {
-  let a15 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a15 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a16 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqaws(x => (f_exp(-x)), 0.0, 2.0, 0.5, 1.5, 2, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a15, a16)
+  let r = dqaws(
+    x => f_exp(-x),
+    0.0,
+    2.0,
+    0.5,
+    1.5,
+    2,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a15,
+    a16,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d0 d4611686018427387904 d4602678819172646912 d4609434218613702656 i2 d-4619102143819382647 d4395443856642280619 i50 i0 i2")
+  assert_eq(
+    s.to_string(),
+    " = d0 d4611686018427387904 d4602678819172646912 d4609434218613702656 i2 d-4619102143819382647 d4395443856642280619 i50 i0 i2",
+  )
 }
 
 ///|
 test "sbcl reference 1598: dqaws" {
-  let a15 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a15 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a16 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqaws(x => (x * x), 0.0, 1.0, (-0.3), 0.2, 3, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a15, a16)
+  let r = dqaws(
+    x => x * x,
+    0.0,
+    1.0,
+    -0.3,
+    0.2,
+    3,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a15,
+    a16,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d0 d4607182418800017408 d-4624296097384025293 d4596373779694328218 i3 d-4622389599441867610 d4382448766174541915 i50 i0 i2")
+  assert_eq(
+    s.to_string(),
+    " = d0 d4607182418800017408 d-4624296097384025293 d4596373779694328218 i3 d-4622389599441867610 d4382448766174541915 i50 i0 i2",
+  )
 }
 
 ///|
 test "sbcl reference 1599: dqaws" {
-  let a15 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a15 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a16 : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let r = dqaws(x => (1.0 / (1.0 + x * x)), 0.0, 1.0, 0.0, 0.0, 4, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 800, 0, a15, a16)
+  let r = dqaws(
+    x => 1.0 / (1.0 + x * x),
+    0.0,
+    1.0,
+    0.0,
+    0.0,
+    4,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    800,
+    0,
+    a15,
+    a16,
+  )
   let s = StringBuilder()
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " = d0 d4607182418800017408 d0 d0 i4 d4598727766294935423 d4408352049920391624 i50 i0 i2")
+  assert_eq(
+    s.to_string(),
+    " = d0 d4607182418800017408 d0 d0 i4 d4598727766294935423 d4408352049920391624 i50 i0 i2",
+  )
 }
 
 ///|
 test "sbcl reference 1600: dqagp" {
   let a4 : FixedArray[Double] = [0.3, 0.0, 0.0]
-  let a14 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a14 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a15 : FixedArray[Double] = FixedArray::make(397, 0.0)
-  let r = dqagp(x => (f_log((x - 0.3).abs())), 0.0, 1.0, 3, a4, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 397, 0, a14, a15)
+  let r = dqagp(
+    x => f_log((x - 0.3).abs()),
+    0.0,
+    1.0,
+    3,
+    a4,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    397,
+    0,
+    a14,
+    a15,
+  )
   let s = StringBuilder()
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d4599075939470750515 d0 d0 = d-4613438529811650046 d4386536617350541890 i462 i0 i12")
+  assert_eq(
+    s.to_string(),
+    " | d4599075939470750515 d0 d0 = d-4613438529811650046 d4386536617350541890 i462 i0 i12",
+  )
 }
 
 ///|
 test "sbcl reference 1601: dqagp" {
   let a4 : FixedArray[Double] = [0.0, 1.0, 0.0, 0.0]
-  let a14 : FixedArray[Int] = FixedArray::make(200, 0)
+  let a14 : FixedArray[Int32] = FixedArray::make(200, 0)
   let a15 : FixedArray[Double] = FixedArray::make(396, 0.0)
-  let r = dqagp(x => (1.0 / x), (-1.0), 2.0, 4, a4, 0.0, 1.0e-08, 0.0, 0.0, 0, 0, 200, 396, 0, a14, a15)
+  let r = dqagp(
+    x => 1.0 / x,
+    -1.0,
+    2.0,
+    4,
+    a4,
+    0.0,
+    1.0e-08,
+    0.0,
+    0.0,
+    0,
+    0,
+    200,
+    396,
+    0,
+    a14,
+    a15,
+  )
   let s = StringBuilder()
   render_array(s, a4)
   s.write_string(" =")
   render(s, r)
-  assert_eq(s.to_string(), " | d0 d4607182418800017408 d0 d0 = d-4589395558152543862 d4625957115208651508 i4053 i1 i98")
+  assert_eq(
+    s.to_string(),
+    " | d0 d4607182418800017408 d0 d0 = d-4589395558152543862 d4625957115208651508 i4053 i1 i98",
+  )
 }

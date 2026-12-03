@@ -2,10 +2,39 @@
 // src/numerical/slatec/dqagpe.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAGPE (numerical/slatec/dqagpe.lisp).
-pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int, points : FixedArray[Double], epsabs : Double, epsrel : Double, limit : Int, result : Double, abserr : Double, neval : Int, ier : Int, alist : FixedArray[Double], alist_off : Int, blist : FixedArray[Double], blist_off : Int, rlist : FixedArray[Double], rlist_off : Int, elist : FixedArray[Double], elist_off : Int, pts : FixedArray[Double], pts_off : Int, iord : FixedArray[Int], iord_off : Int, level : FixedArray[Int], level_off : Int, ndin : FixedArray[Int], ndin_off : Int, last_ : Int) -> (Double, Double, Int, Int, Int) raise {
+pub fn dqagpe(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  npts2 : Int32,
+  points : FixedArray[Double],
+  epsabs : Double,
+  epsrel : Double,
+  limit : Int32,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  alist : FixedArray[Double],
+  alist_off : Int32,
+  blist : FixedArray[Double],
+  blist_off : Int32,
+  rlist : FixedArray[Double],
+  rlist_off : Int32,
+  elist : FixedArray[Double],
+  elist_off : Int32,
+  pts : FixedArray[Double],
+  pts_off : Int32,
+  iord : FixedArray[Int32],
+  iord_off : Int32,
+  level : FixedArray[Int32],
+  level_off : Int32,
+  ndin : FixedArray[Int32],
+  ndin_off : Int32,
+  last_ : Int32,
+) -> (Double, Double, Int32, Int32, Int32) raise {
   let mut result = result
   let mut abserr = abserr
   let mut neval = neval
@@ -15,29 +44,29 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
   let rlist2 : FixedArray[Double] = FixedArray::make(52, 0.0)
   let mut extrap : Bool = false
   let mut noext : Bool = false
-  let mut i : Int = 0
-  let mut id : Int = 0
-  let mut ierro : Int = 0
-  let mut ind1 : Int = 0
-  let mut ind2 : Int = 0
-  let mut ip1 : Int = 0
-  let mut iroff1 : Int = 0
-  let mut iroff2 : Int = 0
-  let mut iroff3 : Int = 0
-  let mut j : Int = 0
-  let mut jlow : Int = 0
-  let mut jupbnd : Int = 0
-  let mut k : Int = 0
-  let mut ksgn : Int = 0
-  let mut ktmin : Int = 0
-  let mut levcur : Int = 0
-  let mut levmax : Int = 0
-  let mut maxerr : Int = 0
-  let mut nintp1 : Int = 0
-  let mut npts : Int = 0
-  let mut nres : Int = 0
-  let mut nrmax : Int = 0
-  let mut numrl2 : Int = 0
+  let mut i : Int32 = 0
+  let mut id : Int32 = 0
+  let mut ierro : Int32 = 0
+  let mut ind1 : Int32 = 0
+  let mut ind2 : Int32 = 0
+  let mut ip1 : Int32 = 0
+  let mut iroff1 : Int32 = 0
+  let mut iroff2 : Int32 = 0
+  let mut iroff3 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jlow : Int32 = 0
+  let mut jupbnd : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ksgn : Int32 = 0
+  let mut ktmin : Int32 = 0
+  let mut levcur : Int32 = 0
+  let mut levmax : Int32 = 0
+  let mut maxerr : Int32 = 0
+  let mut nintp1 : Int32 = 0
+  let mut npts : Int32 = 0
+  let mut nres : Int32 = 0
+  let mut nrmax : Int32 = 0
+  let mut numrl2 : Int32 = 0
   let mut abseps : Double = 0.0
   let mut area : Double = 0.0
   let mut area1 : Double = 0.0
@@ -69,7 +98,7 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
   let mut sign_ : Double = 0.0
   let mut temp : Double = 0.0
   let mut uflow : Double = 0.0
-  let mut nint_ : Int = 0
+  let mut nint_ : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -87,7 +116,9 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         iord[iord_off + (1 - 1)] = 0
         level[level_off + (1 - 1)] = 0
         npts = npts2 - 2
-        if (npts2 < 2) || (limit <= npts) || ((epsabs <= 0.0) && (epsrel < (d_max((50.0 * epmach), 5.0e-29)))) {
+        if npts2 < 2 ||
+          limit <= npts ||
+          (epsabs <= 0.0 && epsrel < d_max(50.0 * epmach, 5.0e-29)) {
           ier = 6
         }
         if ier == 6 {
@@ -106,7 +137,7 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         let mut cnt3 = i_max(0, (npts - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          pts[pts_off + ((i + 1) - 1)] = points[i - 1]
+          pts[pts_off + (i + 1 - 1)] = points[i - 1]
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -114,7 +145,7 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         continue tb1~
       }
       1 => {
-        pts[pts_off + ((npts + 2) - 1)] = d_max(a, b)
+        pts[pts_off + (npts + 2 - 1)] = d_max(a, b)
         nint_ = npts + 1
         a1 = pts[pts_off + (1 - 1)]
         if npts == 0 {
@@ -148,7 +179,8 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         continue tb1~
       }
       2 => {
-        if (pts[pts_off + (1 - 1)] != (d_min(a, b))) || (pts[pts_off + (nintp1 - 1)] != (d_max(a, b))) {
+        if pts[pts_off + (1 - 1)] != d_min(a, b) ||
+          pts[pts_off + (nintp1 - 1)] != d_max(a, b) {
           ier = 6
         }
         if ier == 6 {
@@ -163,8 +195,10 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         let mut cnt7 = i_max(0, (nint_ - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
-          b1 = pts[pts_off + ((i + 1) - 1)]
-          let (mv8, mv9, mv10, mv11) = dqk21(f, a1, b1, area1, error1, defabs, resa)
+          b1 = pts[pts_off + (i + 1 - 1)]
+          let (mv8, mv9, mv10, mv11) = dqk21(
+            f, a1, b1, area1, error1, defabs, resa,
+          )
           area1 = mv8
           error1 = mv9
           defabs = mv10
@@ -172,7 +206,7 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
           abserr = abserr + error1
           result = result + area1
           ndin[ndin_off + (i - 1)] = 0
-          if (error1 == resa) && (error1 != 0.0) {
+          if error1 == resa && error1 != 0.0 {
             ndin[ndin_off + (i - 1)] = 1
           }
           resabs = resabs + defabs
@@ -200,8 +234,8 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         last_ = nint_
         neval = 21 * nint_
         dres = d_abs(result)
-        errbnd = d_max(epsabs, (epsrel * dres))
-        if (abserr <= ((100.0 * epmach) * resabs)) && (abserr > errbnd) {
+        errbnd = d_max(epsabs, epsrel * dres)
+        if abserr <= 100.0 * epmach * resabs && abserr > errbnd {
           ier = 2
         }
         if nint_ == 1 {
@@ -246,7 +280,7 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         continue tb1~
       }
       4 => {
-        if (ier != 0) || (abserr <= errbnd) {
+        if ier != 0 || abserr <= errbnd {
           pc2 = 10
           continue tb1~
         }
@@ -271,7 +305,7 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         oflow = d1mach(2)
         abserr = oflow
         ksgn = -1
-        if dres >= ((1.0 - (50.0 * epmach)) * resabs) {
+        if dres >= (1.0 - 50.0 * epmach) * resabs {
           ksgn = 1
         }
         let mut cnt17 = i_max(0, (limit - npts2 + 1) / 1)
@@ -283,16 +317,24 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
               0 => {
                 levcur = level[level_off + (maxerr - 1)] + 1
                 a1 = alist[alist_off + (maxerr - 1)]
-                b1 = 0.5 * (alist[alist_off + (maxerr - 1)] + blist[blist_off + (maxerr - 1)])
+                b1 = 0.5 *
+                  (
+                    alist[alist_off + (maxerr - 1)] +
+                    blist[blist_off + (maxerr - 1)]
+                  )
                 a2 = b1
                 b2 = blist[blist_off + (maxerr - 1)]
                 erlast = errmax
-                let (mv20, mv21, mv22, mv23) = dqk21(f, a1, b1, area1, error1, resa, defab1)
+                let (mv20, mv21, mv22, mv23) = dqk21(
+                  f, a1, b1, area1, error1, resa, defab1,
+                )
                 area1 = mv20
                 error1 = mv21
                 resa = mv22
                 defab1 = mv23
-                let (mv24, mv25, mv26, mv27) = dqk21(f, a2, b2, area2, error2, resa, defab2)
+                let (mv24, mv25, mv26, mv27) = dqk21(
+                  f, a2, b2, area2, error2, resa, defab2,
+                )
                 area2 = mv24
                 error2 = mv25
                 resa = mv26
@@ -300,13 +342,15 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
                 neval = neval + 42
                 area12 = area1 + area2
                 erro12 = error1 + error2
-                errsum = (errsum + erro12) - errmax
-                area = (area + area12) - rlist[rlist_off + (maxerr - 1)]
-                if (defab1 == error1) || (defab2 == error2) {
+                errsum = errsum + erro12 - errmax
+                area = area + area12 - rlist[rlist_off + (maxerr - 1)]
+                if defab1 == error1 || defab2 == error2 {
                   pc19 = 2
                   continue tb18~
                 }
-                if ((d_abs((rlist[rlist_off + (maxerr - 1)] - area12))) > ((1.0e-05) * (d_abs(area12)))) || (erro12 < (0.99 * errmax)) {
+                if d_abs(rlist[rlist_off + (maxerr - 1)] - area12) >
+                  1.0e-05 * d_abs(area12) ||
+                  erro12 < 0.99 * errmax {
                   pc19 = 1
                   continue tb18~
                 }
@@ -320,7 +364,7 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
                 continue tb18~
               }
               1 => {
-                if (last_ > 10) && (erro12 > errmax) {
+                if last_ > 10 && erro12 > errmax {
                   iroff3 = iroff3 + 1
                 }
                 pc19 = 2
@@ -331,8 +375,8 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
                 level[level_off + (last_ - 1)] = levcur
                 rlist[rlist_off + (maxerr - 1)] = area1
                 rlist[rlist_off + (last_ - 1)] = area2
-                errbnd = d_max(epsabs, (epsrel * (d_abs(area))))
-                if ((iroff1 + iroff2) >= 10) || (iroff3 >= 20) {
+                errbnd = d_max(epsabs, epsrel * d_abs(area))
+                if iroff1 + iroff2 >= 10 || iroff3 >= 20 {
                   ier = 2
                 }
                 if iroff2 >= 5 {
@@ -341,7 +385,8 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
                 if last_ == limit {
                   ier = 1
                 }
-                if (d_max(d_abs(a1), d_abs(b2))) <= ((1.0 + (100.0 * epmach)) * ((d_abs(a2)) + (1000.0 * uflow))) {
+                if d_max(d_abs(a1), d_abs(b2)) <=
+                  (1.0 + 100.0 * epmach) * (d_abs(a2) + 1000.0 * uflow) {
                   ier = 4
                 }
                 if error2 > error1 {
@@ -368,7 +413,10 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
                 continue tb18~
               }
               4 => {
-                let (mv28, mv29, mv30) = dqpsrt(limit, last_, maxerr, errmax, elist, elist_off, iord, iord_off, nrmax)
+                let (mv28, mv29, mv30) = dqpsrt(
+                  limit, last_, maxerr, errmax, elist, elist_off, iord, iord_off,
+                  nrmax,
+                )
                 maxerr = mv28
                 errmax = mv29
                 nrmax = mv30
@@ -384,14 +432,14 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
                   break tb18~
                 }
                 erlarg = erlarg - erlast
-                if (levcur + 1) <= levmax {
+                if levcur + 1 <= levmax {
                   erlarg = erlarg + erro12
                 }
                 if extrap {
                   pc19 = 5
                   continue tb18~
                 }
-                if (level[level_off + (maxerr - 1)] + 1) <= levmax {
+                if level[level_off + (maxerr - 1)] + 1 <= levmax {
                   break tb18~
                 }
                 extrap = true
@@ -400,21 +448,21 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
                 continue tb18~
               }
               5 => {
-                if (ierro == 3) || (erlarg <= ertest) {
+                if ierro == 3 || erlarg <= ertest {
                   pc19 = 6
                   continue tb18~
                 }
                 id = nrmax
                 jupbnd = last_
-                if last_ > (2 + (limit / 2)) {
-                  jupbnd = (limit + 3) - last_
+                if last_ > 2 + limit / 2 {
+                  jupbnd = limit + 3 - last_
                 }
                 let mut cnt31 = i_max(0, (jupbnd - id + 1) / 1)
                 k = id
                 while cnt31 > 0 {
                   maxerr = iord[iord_off + (nrmax - 1)]
                   errmax = elist[elist_off + (maxerr - 1)]
-                  if (level[level_off + (maxerr - 1)] + 1) <= levmax {
+                  if level[level_off + (maxerr - 1)] + 1 <= levmax {
                     break tb18~
                   }
                   nrmax = nrmax + 1
@@ -431,13 +479,15 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
                   pc19 = 8
                   continue tb18~
                 }
-                let (mv32, mv33, mv34, mv35) = dqelg(numrl2, rlist2, reseps, abseps, res3la, nres)
+                let (mv32, mv33, mv34, mv35) = dqelg(
+                  numrl2, rlist2, reseps, abseps, res3la, nres,
+                )
                 numrl2 = mv32
                 reseps = mv33
                 abseps = mv34
                 nres = mv35
                 ktmin = ktmin + 1
-                if (ktmin > 5) && (abserr < (0.001 * errsum)) {
+                if ktmin > 5 && abserr < 0.001 * errsum {
                   ier = 5
                 }
                 if abseps >= abserr {
@@ -448,7 +498,7 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
                 abserr = abseps
                 result = reseps
                 correc = erlarg
-                ertest = d_max(epsabs, (epsrel * (d_abs(reseps))))
+                ertest = d_max(epsabs, epsrel * d_abs(reseps))
                 if abserr < ertest {
                   pc2 = 5
                   continue tb1~
@@ -490,7 +540,7 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
           pc2 = 8
           continue tb1~
         }
-        if (ier + ierro) == 0 {
+        if ier + ierro == 0 {
           pc2 = 7
           continue tb1~
         }
@@ -500,7 +550,7 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         if ier == 0 {
           ier = 3
         }
-        if (result != 0.0) && (area != 0.0) {
+        if result != 0.0 && area != 0.0 {
           pc2 = 6
           continue tb1~
         }
@@ -516,7 +566,7 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         continue tb1~
       }
       6 => {
-        if (abserr / (d_abs(result))) > (errsum / (d_abs(area))) {
+        if abserr / d_abs(result) > errsum / d_abs(area) {
           pc2 = 8
           continue tb1~
         }
@@ -524,11 +574,11 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         continue tb1~
       }
       7 => {
-        if (ksgn == (-1)) && ((d_max(d_abs(result), d_abs(area))) <= (resabs * 0.01)) {
+        if ksgn == -1 && d_max(d_abs(result), d_abs(area)) <= resabs * 0.01 {
           pc2 = 9
           continue tb1~
         }
-        if (0.01 > (result / area)) || ((result / area) > 100.0) || (errsum > (d_abs(area))) {
+        if 0.01 > result / area || result / area > 100.0 || errsum > d_abs(area) {
           ier = 6
         }
         pc2 = 9
@@ -555,12 +605,8 @@ pub fn dqagpe(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int,
         pc2 = 10
         continue tb1~
       }
-      10 => {
-        return (result, abserr, neval, ier, last_)
-      }
-      11 => {
-        return (result, abserr, neval, ier, last_)
-      }
+      10 => return (result, abserr, neval, ier, last_)
+      11 => return (result, abserr, neval, ier, last_)
       _ => panic()
     }
   }

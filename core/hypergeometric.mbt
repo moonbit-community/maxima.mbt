@@ -42,7 +42,7 @@ fn hyp__ceiling_digits(n : Value) -> Value raise {
 ///|
 /// The functions `$second`, `$third` of comm.lisp (defined there by the
 /// `make-nth` macrolet).
-fn hyp__mnth(e : Value, i : Int, name : Value) -> Value raise {
+fn hyp__mnth(e : Value, i : Int32, name : Value) -> Value raise {
   let e = format1(e)
   atomchk(e, name, Nil) |> ignore
   if length(margs(e)) < i {
@@ -53,9 +53,7 @@ fn hyp__mnth(e : Value, i : Int, name : Value) -> Value raise {
 
 ///|
 /// Lisp `ignore-errors` around a two-valued call: on error, `(nil, nil)`.
-fn hyp__ignore_errors2(
-  f : () -> (Value, Value) raise,
-) -> (Value, Value) raise {
+fn hyp__ignore_errors2(f : () -> (Value, Value) raise) -> (Value, Value) raise {
   f() catch {
     LispError::Throw(_, _) as e => raise e
     LispError::ReturnFrom(_, _) as e => raise e
@@ -81,7 +79,10 @@ fn argument_length_check(l : Value, n : Value) -> Value raise {
 fn simp_multiple_values(e : Value, yy : Value, z : Value) -> Value raise {
   ignore(yy)
   if symval(q_d_multiple_value_return).truthy() {
-    cons(list2(q_d_multiple_values, q_simp), mapcar(s => simpcheck(s, z), cdr(e)))
+    cons(
+      list2(q_d_multiple_values, q_simp),
+      mapcar(s => simpcheck(s, z), cdr(e)),
+    )
   } else {
     simpcheck(cadr(e), z)
   }
@@ -113,14 +114,18 @@ fn classify_hypergeometric(a : Value, b : Value, x : Value) -> Value raise {
   // are non-nil and ah >= bh, and each member of a and b are numbers.
   if every(s => d_numberp(s).truthy(), a) &&
     every(s => d_numberp(s).truthy(), b) &&
-    ((ah is Nil && bh.truthy()) ||
-    (ah.truthy() && bh.truthy() && num_ge(bh, ah))) {
+    (
+      (ah is Nil && bh.truthy()) ||
+      (ah.truthy() && bh.truthy() && num_ge(bh, ah))
+    ) {
     q_undefined
   } else if ah.truthy() ||
     zerop1(d_ratdisrep(x)).truthy() ||
-    (d_taylorp(x).truthy() &&
-    eql(Fix(0L), hyp__mnth(d_first(d_taylorinfo(x)), 2, q_d_second)) &&
-    integerp(hyp__mnth(d_first(d_taylorinfo(x)), 3, q_d_third))) {
+    (
+      d_taylorp(x).truthy() &&
+      eql(Fix(0L), hyp__mnth(d_first(d_taylorinfo(x)), 2, q_d_second)) &&
+      integerp(hyp__mnth(d_first(d_taylorinfo(x)), 3, q_d_third))
+    ) {
     q_polynomial
   } else {
     q_nonpolynomial
@@ -155,7 +160,10 @@ fn conjugate_hypergeometric(l : Value) -> Value raise {
       take(list1(q_d_conjugate), [x]),
     ])
   } else {
-    list2(list2(q_d_conjugate, q_simp), take(list1(q_p_hypergeometric), [a, b, x]))
+    list2(
+      list2(q_d_conjugate, q_simp),
+      take(list1(q_p_hypergeometric), [a, b, x]),
+    )
   }
 }
 
@@ -218,7 +226,9 @@ fn simp__pcthypergeometric(
   if !(d_listp(a).truthy() && d_listp(b).truthy()) {
     mtell(
       list1(
-        Str("warning: The first two arguments to 'hypergeometric' must be lists.~%"),
+        Str(
+          "warning: The first two arguments to 'hypergeometric' must be lists.~%",
+        ),
       ),
     )
     |> ignore
@@ -378,9 +388,11 @@ fn hypergeometric_1f1(
   if use_float_hypergeometric_numerical_eval(list1(a), list1(b), x).truthy() {
     Nil
   } else if (!eq(hg_type, q_polynomial) && great(neg(x), x).truthy()) ||
-    (!eq(hg_type, q_polynomial) &&
-    integerp(sub(b, a)) &&
-    num_lt(sub(b, a), Fix(0L))) {
+    (
+      !eq(hg_type, q_polynomial) &&
+      integerp(sub(b, a)) &&
+      num_lt(sub(b, a), Fix(0L))
+    ) {
     mul2(
       take(list1(q_mexpt), [q_d__pcte, x]),
       take(list1(q_p_hypergeometric), [
@@ -423,7 +435,12 @@ fn number_coerce(x : Value, z : Value) -> Value raise {
 /// 2F1(a,b;c, x) -->  gamma(c) gamma(c - a - b) / (gamma(c-a) gamma (c-b))
 /// (Chu-Vandermonde identity, A & S 15.1.20) provided real_part(c-a-b) > 0
 /// and c # 0,-1,-2, ...
-fn hypergeometric_2f1(a : Value, b : Value, c : Value, x : Value) -> Value raise {
+fn hypergeometric_2f1(
+  a : Value,
+  b : Value,
+  c : Value,
+  x : Value,
+) -> Value raise {
   let z = sub(c, add2(a, b))
   if onep1(x).truthy() &&
     complex_number_p(z, ntypep=q_d_numberp).truthy() &&
@@ -598,14 +615,7 @@ fn bf_2f1_numeric(
       },
     ),
     (Str("15.3.6"), bf_abs(bf_sub(Fix(1L), x))),
-    (
-      Str("15.3.7"),
-      if bf_zerop(x) {
-        Nil
-      } else {
-        bf_abs(bf_div(Fix(1L), x))
-      },
-    ),
+    (Str("15.3.7"), if bf_zerop(x) { Nil } else { bf_abs(bf_div(Fix(1L), x)) }),
     (
       Str("15.3.8"),
       if bf_eq(x, Fix(1L)) {
@@ -717,7 +727,10 @@ fn bf_hypergeometric_by_series(
   let mut es : Value = Fix(0L)
   let mut ez : Value = Fix(1L)
   let stop : Value = Fix(20000L)
-  let n = bf_mul(Fix(2L), bf_op_plus(list3(int(length(a)), int(length(b)), Fix(1L))))
+  let n = bf_mul(
+    Fix(2L),
+    bf_op_plus(list3(int(length(a)), int(length(b)), Fix(1L))),
+  )
   while bf_lt(k, stop) && !bf_eq(s, s0) {
     s = s0
     let p = hyp__bf_shifted_product(a, k) // p adds and p-1 multiplications
@@ -734,14 +747,14 @@ fn bf_hypergeometric_by_series(
   } else {
     // estimate number of correct digits:
     let dig = bf_floor(
-      bf_mul(
-        bf_sub(
-          bf_log(bf_max(bf_abs(s), list1(bf_epsilon(x)))),
-          bf_log(bf_mul(es, bf_epsilon(x))),
+        bf_mul(
+          bf_sub(
+            bf_log(bf_max(bf_abs(s), list1(bf_epsilon(x)))),
+            bf_log(bf_mul(es, bf_epsilon(x))),
+          ),
+          Flo(hyp__log10_2_single().to_double()),
         ),
-        Flo(hyp__log10_2_single().to_double()),
-      ),
-    ).0
+      ).0
     (s, dig)
   }
 }
@@ -769,7 +782,7 @@ fn bf_hypergeometric_float_eval(
   mb : Value,
   mx : Value,
   digits : Value,
-  adjust_params? : Value = t,
+  adjust_params~ : Value = t,
 ) -> (Value, Value) raise {
   let a_len = length(ma)
   let b_len = length(mb)
@@ -798,11 +811,9 @@ fn bf_hypergeometric_float_eval(
     num_lt(first(a), Fix(0L)) &&
     b_len == 1 {
     // special case 1f1
-    hyp__bind_fpprec(local_fpprec, () => bf_1f1_downward_recursion(
-      first(a),
-      first(b),
-      x,
-    ))
+    hyp__bind_fpprec(local_fpprec, () => {
+      bf_1f1_downward_recursion(first(a), first(b), x)
+    })
   } else if adjust_params.truthy() &&
     a_len == 1 &&
     b_len == 1 &&
@@ -826,7 +837,7 @@ fn bf_hypergeometric_float_eval(
     // recurse on local-fpprec; bailout when local-fpprec exceeds
     // $max_fpprec.
     while (f is Nil || bf_lt(d, digits)) &&
-      bf_lt(local_fpprec, symval(q_d_max_fpprec)) {
+          bf_lt(local_fpprec, symval(q_d_max_fpprec)) {
       hyp__bind_fpprec(local_fpprec, () => {
         let (f1, d1) = bf_hypergeometric_by_series(a, b, x)
         f = f1
@@ -966,20 +977,16 @@ fn use_float_hypergeometric_numerical_eval(
   if every(s => complex_number_p(s, ntypep=q_d_numberp).truthy(), a) &&
     every(s => complex_number_p(s, ntypep=q_d_numberp).truthy(), b) &&
     complex_number_p(x, ntypep=q_d_numberp).truthy() &&
-    (symval(q_d_numer).truthy() ||
-    !every(s => complex_number_p(s, ntypep=q_d_ratnump).truthy(), a) ||
-    !every(s => complex_number_p(s, ntypep=q_d_ratnump).truthy(), b) ||
-    !complex_number_p(x, ntypep=q_d_ratnump).truthy()) {
+    (
+      symval(q_d_numer).truthy() ||
+      !every(s => complex_number_p(s, ntypep=q_d_ratnump).truthy(), a) ||
+      !every(s => complex_number_p(s, ntypep=q_d_ratnump).truthy(), b) ||
+      !complex_number_p(x, ntypep=q_d_ratnump).truthy()
+    ) {
     // When everybody is a float or rational, the return type is float;
     // otherwise bigfloat.
-    if every(
-        s => complex_number_p(s, ntypep=q_float_or_rational_p).truthy(),
-        a,
-      ) &&
-      every(
-        s => complex_number_p(s, ntypep=q_float_or_rational_p).truthy(),
-        b,
-      ) &&
+    if every(s => complex_number_p(s, ntypep=q_float_or_rational_p).truthy(), a) &&
+      every(s => complex_number_p(s, ntypep=q_float_or_rational_p).truthy(), b) &&
       complex_number_p(x, ntypep=q_float_or_rational_p).truthy() {
       q_float
     } else {
@@ -1002,9 +1009,9 @@ fn hypergeometric_float_eval(
   digits : Value,
   return_type : Value,
 ) -> Value raise {
-  let (x, d) = hyp__ignore_errors2(() => bf_hypergeometric_float_eval(
-    a, b, z, digits,
-  ))
+  let (x, d) = hyp__ignore_errors2(() => {
+    bf_hypergeometric_float_eval(a, b, z, digits)
+  })
   if x is Nil && eq(return_type, q_float) {
     number_coerce(
       hypergeometric_float_eval(
@@ -1061,19 +1068,31 @@ fn hypergeometric_poly_case(a : Value, b : Value, x : Value) -> Value raise {
   //  (3) x is a CRE expression.
   if integerp(n) &&
     (
-      (complex_number_p(x, ntypep=q_d_numberp).truthy() &&
-      every(s => complex_number_p(s, ntypep=q_d_numberp).truthy(), a) &&
-      every(s => complex_number_p(s, ntypep=q_d_numberp).truthy(), b)) ||
-      (symval(q_d_expand_hypergeometric).truthy() ||
-      num_lt(n, symval(q_d_expop))) ||
+      (
+        complex_number_p(x, ntypep=q_d_numberp).truthy() &&
+        every(s => complex_number_p(s, ntypep=q_d_numberp).truthy(), a) &&
+        every(s => complex_number_p(s, ntypep=q_d_numberp).truthy(), b)
+      ) ||
+      (
+        symval(q_d_expand_hypergeometric).truthy() ||
+        num_lt(n, symval(q_d_expop))
+      ) ||
       d_ratp(x).truthy()
     ) {
     let nn = to_int(n)
     for k in 0..<nn {
       let pl = mapcar(s => add2(s, int(k)), a)
-      let p = if pl is Nil { muln_([]) } else { reduce((u, v) => mul2(u, v), pl) }
+      let p = if pl is Nil {
+        muln_([])
+      } else {
+        reduce((u, v) => mul2(u, v), pl)
+      }
       let ql = mapcar(s => add2(s, int(k)), b)
-      let q = if ql is Nil { muln_([]) } else { reduce((u, v) => mul2(u, v), ql) }
+      let q = if ql is Nil {
+        muln_([])
+      } else {
+        reduce((u, v) => mul2(u, v), ql)
+      }
 
       // Maxima should (I think) return a rectangular form for complex
       // number multiplication and division. But it doesn't.
@@ -1091,7 +1110,12 @@ fn hypergeometric_poly_case(a : Value, b : Value, x : Value) -> Value raise {
 }
 
 ///|
-fn diff_hypergeometric(a : Value, b : Value, z : Value, x : Value) -> Value raise {
+fn diff_hypergeometric(
+  a : Value,
+  b : Value,
+  z : Value,
+  x : Value,
+) -> Value raise {
   if d_freeof(list2(x, a)).truthy() && d_freeof(list2(x, b)).truthy() {
     let a = margs(a)
     let b = margs(b)

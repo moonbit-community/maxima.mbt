@@ -44,7 +44,7 @@ fn assso(a : Value, l1 : Value, l2 : Value) -> Value raise {
 }
 
 ///|
-fn factor__count0(l : Value) -> Int raise {
+fn factor__count0(l : Value) -> Int32 raise {
   count_if(x => eql(x, Fix(0L)), l)
 }
 
@@ -180,11 +180,9 @@ fn polysubst(a : Value, b : Value) -> Value raise {
     let d = pcsubsty(a, b, lc)
     if !equal(Fix(0L), d) {
       let aa = a
-      let d = with_special(q_modulus, Nil, () => pcsubsty(
-        aa,
-        b,
-        symval(q_ear_p),
-      ))
+      let d = with_special(q_modulus, Nil, () => {
+        pcsubsty(aa, b, symval(q_ear_p))
+      })
       if sqfrp(pmod(d), car(d)).truthy() {
         set(q_ear_p, d) |> ignore
         return a
@@ -250,14 +248,13 @@ fn incrlimk(ear_p : Value) -> Value raise {
   }
   let v = butlast(pdegreevector(ear_p))
   let factors = mapcar2(
-    (a, b) => if equal(b, Fix(0L)) {
-      Fix(1L)
-    } else {
-      let h = ash(a, -1)
-      num_max(
-        num_mul(ftake(q_p_binomial, [a, h]), expt(b, h)),
-        expt(b, a),
-      )
+    (a, b) => {
+      if equal(b, Fix(0L)) {
+        Fix(1L)
+      } else {
+        let h = ash(a, -1)
+        num_max(num_mul(ftake(q_p_binomial, [a, h]), expt(b, h)), expt(b, a))
+      }
     },
     v,
     symval(q_valist),
@@ -349,10 +346,9 @@ fn trufac(
         cons(v, factor)
       } else {
         let o = olc
-        let first_ = with_special(q_modulus, symval(q_plim), () => ptimes(
-          o,
-          cadr(olfact),
-        ))
+        let first_ = with_special(q_modulus, symval(q_plim), () => {
+          ptimes(o, cadr(olfact))
+        })
         nconc(factor, nprod(lc, v, cons(first_, cddr(olfact))))
       }
     } else if cdr(lp) is Nil && (cdr(olfact) is Nil || cddr(olfact) is Nil) {
@@ -360,20 +356,18 @@ fn trufac(
     }
     let af = car(lp)
     let vv = v
-    let qnt = with_special(q_modulus, symval(q_modulu_star), () => testdivide(
-      vv,
-      af,
-    ))
+    let qnt = with_special(q_modulus, symval(q_modulu_star), () => {
+      testdivide(vv, af)
+    })
     if qnt.truthy() {
       factor = cons(af, factor)
       lc = ptimes(lc, caddr(af))
       v = qnt
       let o = olc
       let lf = lfunct
-      olc = with_special(q_modulus, symval(q_plim), () => ptimes(
-        caddr(cadr(lf)),
-        o,
-      ))
+      olc = with_special(q_modulus, symval(q_plim), () => {
+        ptimes(caddr(cadr(lf)), o)
+      })
       rplacd(lfunct, cddr(lfunct)) |> ignore
     } else {
       lfunct = cdr(lfunct)
@@ -567,10 +561,10 @@ fn nprod(lc : Value, u : Value, lfunct : Value) -> Value raise {
         lf = cdr(lf)
         if member_equal(l, tuple) is Nil &&
           !num_gt(num_add(cadr(f), cadr(funct)), d2) &&
-          {
+          ({
             l = orde(l, tuple)
             !gethash(nprod_tuple_key(l), seen).truthy()
-          } {
+          }) {
           set_modulus(symval(q_plim)) |> ignore
           let af0 = ptimes(pmod(f), pmod(funct))
           let mut af = af0
@@ -792,8 +786,10 @@ fn fact5(poly : Value) -> Value raise {
   let minpoly = symval(q_minpoly_star)
   let splitcase = algfac &&
     minpoly.truthy() &&
-    (symval(q_d_nalgfac).truthy() ||
-    equal(cdr(minpoly), list([Fix(4L), Fix(1L), Fix(0L), Fix(1L)])))
+    (
+      symval(q_d_nalgfac).truthy() ||
+      equal(cdr(minpoly), list([Fix(4L), Fix(1L), Fix(0L), Fix(1L)]))
+    )
   let mut lc : Value = Nil
   if splitcase {
     ql = q_splitcase
@@ -977,7 +973,10 @@ fn fact2z(u : Value, f : Value, g : Value, limk : Value) -> Value raise {
       let a1 = npctimes(mpk, pplus(ptimes(car(ql), f), ptimes(b, c)))
       let b1 = npctimes(mpk, cdr(ql))
       let (nr, nf, ng) = with_special(q_modulus, symval(q_plim), () => {
-        let nr = pplus(pplus(r, ptimes(a1, b1)), pplus(ptimes(a1, g), ptimes(b1, f)))
+        let nr = pplus(
+          pplus(r, ptimes(a1, b1)),
+          pplus(ptimes(a1, g), ptimes(b1, f)),
+        )
         let nf = pplus(f, a1)
         let ng = pplus(g, b1)
         (nr, nf, ng)
@@ -1062,7 +1061,12 @@ fn npctimes1(c : Value, ear_p : Value) -> Value raise {
 }
 
 ///|
-fn x_star_starq1(term : Value, u : Value, m : Value, ear_p : Value) -> Value raise {
+fn x_star_starq1(
+  term : Value,
+  u : Value,
+  m : Value,
+  ear_p : Value,
+) -> Value raise {
   let mut term = term
   let mut i : Value = Fix(1L)
   set(q_trl_star, list1(term)) |> ignore
@@ -1095,10 +1099,7 @@ fn cptomf(ear_p : Value, u : Value, n : Value) -> Value raise {
     if symval(q_ind).truthy() {
       i = p // sa
     } else if p * j > n_1 {
-      set(
-        q_n_starxn,
-        mapcar(x => num_neg(x), p2cpol(cddr(u), int(n_1))),
-      )
+      set(q_n_starxn, mapcar(x => num_neg(x), p2cpol(cddr(u), int(n_1))))
       |> ignore
       s = copy_tree(symval(q_n_starxn))
       set(q_ind, t) |> ignore
@@ -1175,25 +1176,25 @@ fn cmnullf(n : Value) -> Value raise {
   let afixn = symval(q_ear_afixn)
   let fa = symval(q_ear_fctcfixn)
   let ia = symval(q_ear_invcfixn)
-  for i in 0..=n_1 {
+  for i in 0..<=n_1 {
     aset1(fa, i, Fix(-1L)) |> ignore
     aset1(ia, i, Fix(-1L)) |> ignore
   }
-  let ga = (r : Int, c : Int) => aref(afixn, [r, c])
-  let sa = (r : Int, c : Int, v : Value) => aset(afixn, [r, c], v)
+  let ga = (r : Int32, c : Int32) => aref(afixn, [r, c])
+  let sa = (r : Int32, c : Int32, v : Value) => aset(afixn, [r, c], v)
   let mut nullsp = list1(Fix(1L))
   let mut k = 1
   while k <= n_1 {
     let mut j = 0
     // n3a
     while j <= n_1 &&
-      (num_eq(ga(k, j), Fix(0L)) || num_gt(aref1(fa, j), Fix(-1L))) {
+          (num_eq(ga(k, j), Fix(0L)) || num_gt(aref1(fa, j), Fix(-1L))) {
       j += 1
     }
     if j > n_1 {
       // null
       let mut nullv : Value = Nil
-      for s in 0..=n_1 {
+      for s in 0..<=n_1 {
         if s == k {
           nullv = cons(int(s), cons(Fix(1L), nullv))
         } else if num_gt(aref1(ia, s), Fix(-1L)) {
@@ -1213,15 +1214,15 @@ fn cmnullf(n : Value) -> Value raise {
       aset1(ia, k, int(j)) |> ignore
       aset1(fa, j, int(k)) |> ignore
       let m = crecip(ctimes(mone, ga(k, j)))
-      for s in k..=n_1 {
+      for s in k..<=n_1 {
         sa(s, j, ctimes(m, ga(s, j))) |> ignore
       }
       // go through columns
-      for s in 0..=n_1 {
+      for s in 0..<=n_1 {
         // go through rows in each column
         if s != j {
           let aks = ga(k, s)
-          for i in k..=n_1 {
+          for i in k..<=n_1 {
             sa(i, s, cplus(ga(i, s), ctimes(ga(i, j), aks))) |> ignore
           }
         }
@@ -1261,13 +1262,19 @@ fn choozp(v : Value) -> Value raise {
     let modulus = symval(q_modulus)
     let u = pmod(v)
     let mut skip = zerop(num_rem(symval(q_sharpcont), modulus)) ||
-      (!symval(q_monic_star).truthy() &&
-      (pcoefp(u).truthy() || num_gt(deg, cadr(u))))
+      (
+        !symval(q_monic_star).truthy() &&
+        (pcoefp(u).truthy() || num_gt(deg, cadr(u)))
+      )
     if !skip &&
-      (!sqfrp(u, symval(q_var)).truthy() ||
-      (algfac &&
-      !symval(q_gauss).truthy() &&
-      !iredup(pmod(symval(q_minpoly_star))).truthy())) {
+      (
+        !sqfrp(u, symval(q_var)).truthy() ||
+        (
+          algfac &&
+          !symval(q_gauss).truthy() &&
+          !iredup(pmod(symval(q_minpoly_star))).truthy()
+        )
+      ) {
       algcont += 1
       skip = true
     }

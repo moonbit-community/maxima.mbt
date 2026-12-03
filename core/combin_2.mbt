@@ -221,10 +221,9 @@ fn cfquot(a : Value, b : Value) -> Value raise {
 fn cfexpt(b : Value, e : Value) -> Value raise {
   let mut b = cfmak(b)
   if !integerp(e) {
-    return merr(
-      "cf: can't raise continued fraction to non-integral power ~M",
-      [e],
-    )
+    return merr("cf: can't raise continued fraction to non-integral power ~M", [
+      e,
+    ])
   }
   let n0 = num_abs(e)
   let mut n = ash(n0, -1)
@@ -287,7 +286,10 @@ fn cf_convergents_p_q(cf : Value, n? : Value) -> Value raise {
     0 => int(1)
     1 => list1(int(1))
     _ => {
-      let mut pp = list2(num_add(num_mul(first(cf), second(cf)), int(1)), car(cf))
+      let mut pp = list2(
+        num_add(num_mul(first(cf), second(cf)), int(1)),
+        car(cf),
+      )
       let mut qq = list2(second(cf), int(1))
       format(t, "~%The value of ~A is ~A", [sym("pp"), pp]) |> ignore
       format(t, "~%The value of ~A is ~A", [sym("qq"), qq]) |> ignore
@@ -653,10 +655,10 @@ fn simpsum2(exp_ : Value, i : Value, lo : Value, hi : Value) -> Value raise {
 ///|
 /// The closure variables COMBIN-SUM and COMBIN-USUM shared by ADSUM,
 /// ADUSUM, FPOLYSUM, FBINO, ISUM and SUMSUM.
-let combin__sum : Ref[Value] = { val: Nil }
+let combin__sum : Ref[Value] = { val: Nil, }
 
 ///|
-let combin__usum : Ref[Value] = { val: Nil }
+let combin__usum : Ref[Value] = { val: Nil, }
 
 ///|
 fn adsum(e : Value) -> Value raise {
@@ -678,20 +680,22 @@ fn adusum(e : Value) -> Value raise {
 fn fpolysum(e : Value, lo : Value, hi : Value, poly_var : Value) -> Value raise {
   let e = d_expand(d_ratdisrep(d_rat(e, list1(poly_var))))
   let a = combin__fpoly1(e, lo, poly_var)
-  with_special(q_d_prederror, Nil, () => if a is Nil {
-    int(0)
-  } else if eql(lo, int(0)) || eql(lo, int(1)) {
-    maxima_substitute(hi, q_foo, a)
-  } else {
-    list3(
-      list1(q_mplus),
-      maxima_substitute(hi, q_foo, a),
+  with_special(q_d_prederror, Nil, () => {
+    if a is Nil {
+      int(0)
+    } else if eql(lo, int(0)) || eql(lo, int(1)) {
+      maxima_substitute(hi, q_foo, a)
+    } else {
       list3(
-        list1(q_mtimes),
-        int(-1),
-        maxima_substitute(list3(list1(q_mplus), lo, int(-1)), q_foo, a),
-      ),
-    )
+        list1(q_mplus),
+        maxima_substitute(hi, q_foo, a),
+        list3(
+          list1(q_mtimes),
+          int(-1),
+          maxima_substitute(list3(list1(q_mplus), lo, int(-1)), q_foo, a),
+        ),
+      )
+    }
   })
 }
 
@@ -714,14 +718,7 @@ fn combin__fpoly2(a : Value, n : Value, e : Value, lo : Value) -> Value raise {
     int(0)
   } else if equal(n, int(0)) {
     m_star(
-      list2(
-        if numberp(lo) && zerop(lo) {
-          m1_plus(q_foo)
-        } else {
-          q_foo
-        },
-        a,
-      ),
+      list2(if numberp(lo) && zerop(lo) { m1_plus(q_foo) } else { q_foo }, a),
     )
   } else {
     d_ratsimp(
@@ -746,7 +743,13 @@ fn combin__fpoly2(a : Value, n : Value, e : Value, lo : Value) -> Value raise {
 ///  b) sum(binomial(n-k,k,k,0,n) -> fib(n+1)
 ///  c) sum(binomial(n,2k),k,0,n) -> 2^(n-1)
 ///  d) sum(binomial(a+k,b),k,l,h) -> binomial(h+a+1,b+1) - binomial(l+a,b+1)
-fn fbino(e : Value, y : Value, lo : Value, hi : Value, poly_var : Value) -> Value raise {
+fn fbino(
+  e : Value,
+  y : Value,
+  lo : Value,
+  hi : Value,
+  poly_var : Value,
+) -> Value raise {
   // check that n and d are linear in poly-var
   let mut n = m2(cadr(e), list3(q_n, q_linear_star, poly_var))
   if n is Nil {
@@ -765,10 +768,7 @@ fn fbino(e : Value, y : Value, lo : Value, hi : Value, poly_var : Value) -> Valu
   let mut l = lo
   let mut h = hi
   if numberp(cdr(d)) &&
-    (
-      minusp(cdr(d)) ||
-      (zerop(cdr(d)) && numberp(cdr(n)) && minusp(cdr(n)))
-    ) {
+    (minusp(cdr(d)) || (zerop(cdr(d)) && numberp(cdr(n)) && minusp(cdr(n)))) {
     // substitute k with -k in sum(binomial(a+b*k, c-d*k)) and
     // sum(binomial(a-b*k,c))
     rplacd(d, num_neg(cdr(d))) |> ignore
@@ -789,7 +789,10 @@ fn fbino(e : Value, y : Value, lo : Value, hi : Value, poly_var : Value) -> Valu
         list2(
           y,
           m_(
-            binom(m_plus(list3(h, car(n), int(1))), m_plus(list2(car(d), int(1)))),
+            binom(
+              m_plus(list3(h, car(n), int(1))),
+              m_plus(list2(car(d), int(1))),
+            ),
             a2=binom(m_plus(list2(l, car(n))), m_plus(list2(car(d), int(1)))),
           ),
         ),
@@ -1008,15 +1011,17 @@ fn combin__ipoly2(
     throw_tag(q_isumout, q_divergent) |> ignore
   }
   if !equal(lo, int(1)) {
-    with_special(q_d_simpsum, t, () => adsum(
-      list([
-        list1(q_p_sum),
-        list4(list1(q_mtimes), a, int(-1), list3(list1(q_mexpt), poly_var, n)),
-        poly_var,
-        int(1),
-        list3(list1(q_mplus), int(-1), lo),
-      ]),
-    ))
+    with_special(q_d_simpsum, t, () => {
+      adsum(
+        list([
+          list1(q_p_sum),
+          list4(list1(q_mtimes), a, int(-1), list3(list1(q_mexpt), poly_var, n)),
+          poly_var,
+          int(1),
+          list3(list1(q_mplus), int(-1), lo),
+        ]),
+      )
+    })
     |> ignore
   }
   if eq(sign, q_d_negative) {
@@ -1043,9 +1048,7 @@ fn combin__isgeo(e : Value, lo : Value, poly_var : Value) -> Value raise {
     combin__isgeo1(
       maxima_substitute(lo, poly_var, e),
       r,
-      asksign(
-        simplify(list3(list1(q_mplus), list2(list1(q_mabs), r), int(-1))),
-      ),
+      asksign(simplify(list3(list1(q_mplus), list2(list1(q_mabs), r), int(-1)))),
     )
   } else {
     Nil
@@ -1217,15 +1220,24 @@ fn combin__fsgeo(
 fn d_product(l : Value) -> Value raise {
   arg_count_check(int(4), l) |> ignore
   let l = cdr(l)
-  dosum(car(l), cadr(l), meval(caddr(l)), meval(cadddr(l)), Nil, evaluate_summand=t)
+  dosum(
+    car(l),
+    cadr(l),
+    meval(caddr(l)),
+    meval(cadddr(l)),
+    Nil,
+    evaluate_summand=t,
+  )
 }
 
 ///|
 fn simpprod(x : Value, y : Value, z : Value) -> Value raise {
-  let y = with_special(q_d_ratsimpexpons, t, () => if equal(y, int(1)) {
-    maybe_simplifya(cadr(x), z)
-  } else {
-    simptimes(list3(list1(q_mexpt), cadr(x), y), int(1), z)
+  let y = with_special(q_d_ratsimpexpons, t, () => {
+    if equal(y, int(1)) {
+      maybe_simplifya(cadr(x), z)
+    } else {
+      simptimes(list3(list1(q_mexpt), cadr(x), y), int(1), z)
+    }
   })
   simpprod1(
     y,
@@ -1400,7 +1412,11 @@ fn combin__polydecomp_loop(p : Value, poly_var : Value) -> Unit raise {
           l,
           cons(
             ratplus(
-              rattimes(cadr(l), cons(ptterm(cdr(caadr(a)), int(1)), cdadr(a)), t),
+              rattimes(
+                cadr(l),
+                cons(ptterm(cdr(caadr(a)), int(1)), cdadr(a)),
+                t,
+              ),
               cons(ptterm(cdr(caadr(a)), int(0)), cdadr(a)),
             ),
             cddr(l),
@@ -1429,8 +1445,7 @@ fn d_polydecomp(e : Value, v : Value) -> Value raise {
     () => {
       let mut p = cdr(ratf(ratdisrep(e)))
       let mut poly_var = cdr(ratf(v))
-      if cdr(poly_var) is Nil ||
-        !equal(cdar(poly_var), list2(int(1), int(1))) {
+      if cdr(poly_var) is Nil || !equal(cdar(poly_var), list2(int(1), int(1))) {
         merr("polydecomp: second argument must be an atom; found ~M", [v])
         |> ignore
       } else {
@@ -1441,10 +1456,7 @@ fn d_polydecomp(e : Value, v : Value) -> Value raise {
         den = cdr(p)
         p = car(p)
       } else {
-        merr(
-          "polydecomp: cannot apply 'polydecomp' to a rational function.",
-          [],
-        )
+        merr("polydecomp: cannot apply 'polydecomp' to a rational function.", [])
         |> ignore
       }
       cons(
@@ -1469,14 +1481,15 @@ fn d_polydecomp(e : Value, v : Value) -> Value raise {
 /// POLYDECOMP is like $POLYDECOMP except it takes a poly in *POLY* format
 /// (numerator of a RAT form) and returns a list of headerless rat forms.
 fn polydecomp(p : Value, poly_var : Value) -> Value raise {
-  with_specials([(q_d_factorflag, Nil), (q_d_ratfac, Nil)], () => if pcoefp(p).truthy() ||
-    !eq(car(p), poly_var) {
-    cons(p, Nil)
-  } else {
-    let mut p = pdecomp(p, poly_var)
-    p = mapcar(q => cons(q, int(1)), p)
-    combin__polydecomp_loop(p, poly_var)
-    cons(cons(caar(p), cdar(p)), cdr(p))
+  with_specials([(q_d_factorflag, Nil), (q_d_ratfac, Nil)], () => {
+    if pcoefp(p).truthy() || !eq(car(p), poly_var) {
+      cons(p, Nil)
+    } else {
+      let mut p = pdecomp(p, poly_var)
+      p = mapcar(q => cons(q, int(1)), p)
+      combin__polydecomp_loop(p, poly_var)
+      cons(cons(caar(p), cdar(p)), cdr(p))
+    }
   })
 }
 
@@ -1559,7 +1572,11 @@ fn combin__pdecomp1(
 }
 
 ///|
-fn combin__pdecomp_star(poly : Value, poly_var : Value, poly_x : Value) -> Value raise {
+fn combin__pdecomp_star(
+  poly : Value,
+  poly_var : Value,
+  poly_x : Value,
+) -> Value raise {
   let l = pdecgdfrm(pfactor(pquotient(poly, poly_x)))
   if pdecprimep(cadr(poly)).truthy() {
     return list1(poly)
@@ -1611,7 +1628,10 @@ fn pdecpow(p : Value, poly_var : Value) -> Value raise {
     list2(
       ratplus(
         rattimes(cons(list3(poly_var, cadr(p), int(1)), int(1)), a, t),
-        ratdif(cons(p, int(1)), rattimes(a, cons(pexpt(lin, cadr(p)), int(1)), t)),
+        ratdif(
+          cons(p, int(1)),
+          rattimes(a, cons(pexpt(lin, cadr(p)), int(1)), t),
+        ),
       ),
       cons(lin, int(1)),
     )
@@ -1624,31 +1644,28 @@ fn pdecpow(p : Value, poly_var : Value) -> Value raise {
 fn init_combin_2() -> Unit {
   // Functions nested in top-level LETs are not in the generated registry.
   defun(sym("getfactorial"), args => getfactorial(arg(args, 0)))
-  defun(sym("factplus1"), args => factplus1(arg(args, 0), arg(args, 1), arg(args, 2)))
+  defun(sym("factplus1"), args => {
+    factplus1(arg(args, 0), arg(args, 1), arg(args, 2))
+  })
   defun(sym("factpluscomb"), args => factpluscomb(arg(args, 0)))
   defun(sym("ffib"), args => ffib(arg(args, 0)))
   defun(sym("adsum"), args => adsum(arg(args, 0)))
   defun(sym("adusum"), args => adusum(arg(args, 0)))
-  defun(sym("fpolysum"), args => fpolysum(
-    arg(args, 0),
-    arg(args, 1),
-    arg(args, 2),
-    arg(args, 3),
-  ))
-  defun(sym("fbino"), args => fbino(
-    arg(args, 0),
-    arg(args, 1),
-    arg(args, 2),
-    arg(args, 3),
-    arg(args, 4),
-  ))
+  defun(sym("fpolysum"), args => {
+    fpolysum(arg(args, 0), arg(args, 1), arg(args, 2), arg(args, 3))
+  })
+  defun(sym("fbino"), args => {
+    fbino(arg(args, 0), arg(args, 1), arg(args, 2), arg(args, 3), arg(args, 4))
+  })
   defun(sym("isum"), args => isum(arg(args, 0), arg(args, 1), arg(args, 2)))
-  defun(sym("sumsum"), args => sumsum(
-    arg(args, 0),
-    arg(args, 1),
-    arg(args, 2),
-    arg(args, 3),
-    arg(args, 4),
-    arg(args, 5),
-  ))
+  defun(sym("sumsum"), args => {
+    sumsum(
+      arg(args, 0),
+      arg(args, 1),
+      arg(args, 2),
+      arg(args, 3),
+      arg(args, 4),
+      arg(args, 5),
+    )
+  })
 }

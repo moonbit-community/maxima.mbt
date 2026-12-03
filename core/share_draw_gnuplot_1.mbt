@@ -18,9 +18,7 @@ fn extrema_over_finite_floats_list(x : Value) -> (Value, Value) raise {
   let mut xmax = share_draw__most_negative
   let mut xmin = share_draw__most_positive
   for x1 in x.iter() {
-    if realp(x1) &&
-      !float_inf_p(x1).truthy() &&
-      !float_nan_p(x1).truthy() {
+    if realp(x1) && !float_inf_p(x1).truthy() && !float_nan_p(x1).truthy() {
       if num_lt(x1, xmin) {
         xmin = x1
       }
@@ -41,13 +39,18 @@ fn finite_real_p(x : Value) -> Value raise {
 fn write_font_type() -> Value raise {
   if lstring(get_option(q_d_font)) == "" &&
     !eql(get_option(q_d_font_size), Fix(10L)) {
-    mwarning(list1(Str("Cannot set the gnuplot font size without a font name.")))
+    mwarning(
+      list1(Str("Cannot set the gnuplot font size without a font name.")),
+    )
     |> ignore
   }
   if eq(get_option(q_d_font), Nil) || lstring(get_option(q_d_font)) == "" {
     Str("")
   } else {
-    format(Nil, "font '~a,~a'", [get_option(q_d_font), get_option(q_d_font_size)])
+    format(Nil, "font '~a,~a'", [
+      get_option(q_d_font),
+      get_option(q_d_font_size),
+    ])
   }
 }
 
@@ -92,7 +95,11 @@ fn d_multiplot_mode(term : Value) -> Value raise {
 /// Macro UPDATE-RANGE: ranges are computed automatically unless the user
 /// selected them (a list of length 2); nil or a list of length 3 (with a
 /// dummy 0) can be changed by the object constructors.
-fn share_draw__update_range_of(axi : Value, vmin : Value, vmax : Value) -> Unit raise {
+fn share_draw__update_range_of(
+  axi : Value,
+  vmin : Value,
+  vmax : Value,
+) -> Unit raise {
   let cur = get_option(axi)
   match length(cur) {
     0 => share_draw__set_option(axi, list([vmin, vmax, Fix(0L)])) |> ignore
@@ -348,7 +355,7 @@ fn share_draw__fillstyle() -> Value raise {
 fn share_draw__check_args(
   name : String,
   req : Array[String],
-  nopt : Int,
+  nopt : Int32,
   rest : String?,
   args : Array[Value],
 ) -> Unit raise {
@@ -409,7 +416,7 @@ fn share_draw__check_args(
 
 ///|
 /// The argument I of ARGS, or nil.
-fn share_draw__argn(args : Array[Value], i : Int) -> Value {
+fn share_draw__argn(args : Array[Value], i : Int32) -> Value {
   if i < args.length() {
     args[i]
   } else {
@@ -436,8 +443,7 @@ fn share_draw__errors(arg : Value) -> Value raise {
     merr("draw (errors object): lists of different sizes", []) |> ignore
   }
   // create plot command
-  let with_ = if eql(etype, q_d_x) &&
-    (element_size == 3 || element_size == 4) {
+  let with_ = if eql(etype, q_d_x) && (element_size == 3 || element_size == 4) {
     if joined is Nil {
       "xerrorbars"
     } else {
@@ -598,7 +604,7 @@ fn points_array_2d(arg : Value) -> Value raise {
 let share_draw__lit_groups_2_0 : Value = list1(list2(Fix(2L), Fix(0L)))
 
 ///|
-fn points_array_1d(arg1 : Value, arg2? : Value = Nil) -> Value raise {
+fn points_array_1d(arg1 : Value, arg2~ : Value = Nil) -> Value raise {
   let ext = ShareDrawExt::new()
   let dim = array_dimensions(arg1)
   let mut n = 0
@@ -608,7 +614,7 @@ fn points_array_1d(arg1 : Value, arg2? : Value = Nil) -> Value raise {
     // y format
     n = to_int(car(dim))
     let xs : Array[Value] = []
-    for k in 1..=n {
+    for k in 1..<=n {
       xs.push(d_float(int(k)))
     }
     x = vector(xs)
@@ -680,16 +686,16 @@ fn share_draw__interleave(ls : Array[Value]) -> Value {
 
 ///|
 /// (loop for xx from 1 to n collect ($float xx))
-fn share_draw__float_range(n : Int) -> Value raise {
+fn share_draw__float_range(n : Int32) -> Value raise {
   let col = Collector::new()
-  for xx in 1..=n {
+  for xx in 1..<=n {
     col.add(d_float(int(xx)))
   }
   col.result()
 }
 
 ///|
-fn points_list(arg1 : Value, arg2? : Value = Nil) -> Value raise {
+fn points_list(arg1 : Value, arg2~ : Value = Nil) -> Value raise {
   let mut x : Value = Nil
   let mut y : Value = Nil
   if d_listp(arg1).truthy() &&
@@ -834,7 +840,11 @@ fn share_draw__float_array_seq(arr : Value) -> Value raise {
 }
 
 ///|
-fn share_draw__points3d(arg1 : Value, arg2 : Value, arg3 : Value) -> Value raise {
+fn share_draw__points3d(
+  arg1 : Value,
+  arg2 : Value,
+  arg3 : Value,
+) -> Value raise {
   let mut x : Value = Nil
   let mut y : Value = Nil
   let mut z : Value = Nil
@@ -878,14 +888,19 @@ fn share_draw__points3d(arg1 : Value, arg2 : Value, arg3 : Value) -> Value raise
   } else if arrayp(arg1) {
     // array input
     let dim = array_dimensions(arg1)
-    let row_or_col = (row : Bool, i : Int, n : Int) => {
+    let row_or_col = (row : Bool, i : Int32, n : Int32) => {
       let col = Collector::new()
       for k in 0..<n {
-        col.add(d_float(if row { aref(arg1, [i, k]) } else { aref(arg1, [k, i]) }))
+        col.add(
+          d_float(if row { aref(arg1, [i, k]) } else { aref(arg1, [k, i]) }),
+        )
       }
       col.result()
     }
-    if length(dim) == 2 && eql(first(dim), Fix(3L)) && arg2 is Nil && arg3 is Nil {
+    if length(dim) == 2 &&
+      eql(first(dim), Fix(3L)) &&
+      arg2 is Nil &&
+      arg3 is Nil {
       // three-row array
       let n = to_int(second(dim))
       x = row_or_col(true, 0, n)
@@ -926,7 +941,7 @@ fn share_draw__points3d(arg1 : Value, arg2 : Value, arg3 : Value) -> Value raise
     pts = share_draw__vec(share_draw__interleave([x, y, z]))
   } else if num_eq(e3type, Fix(1L)) {
     let col = Collector::new()
-    for k in 1..=length(x) {
+    for k in 1..<=length(x) {
       col.add(funcall(e3fun, [int(k)]))
     }
     ncols = 4
@@ -1065,7 +1080,7 @@ fn share_draw__vertex_list(vs : Array[(Value, Value)]) -> Value {
 
 ///|
 /// Checks that each of VS is a Maxima list of length N.
-fn share_draw__vertices_ok(vs : Array[Value], n : Int) -> Bool raise {
+fn share_draw__vertices_ok(vs : Array[Value], n : Int32) -> Bool raise {
   for v in vs {
     if !d_listp(v).truthy() || share_draw__mlength(v) != n {
       return false
@@ -1080,7 +1095,11 @@ fn share_draw__vertices_ok(vs : Array[Value], n : Int) -> Bool raise {
 //     triangle([x1,y1], [x2,y2], [x3,y3])
 
 ///|
-fn share_draw__triangle(arg1 : Value, arg2 : Value, arg3 : Value) -> Value raise {
+fn share_draw__triangle(
+  arg1 : Value,
+  arg2 : Value,
+  arg3 : Value,
+) -> Value raise {
   if !share_draw__vertices_ok([arg1, arg2, arg3], 2) {
     merr("draw2d (triangle): vertices are not correct", []) |> ignore
   }
@@ -1422,12 +1441,8 @@ fn share_draw__bars(boxes : Value) -> Value raise {
   if n == 0 {
     merr("draw2d (bars): no arguments in object bars", []) |> ignore
   }
-  if !every(
-      z => d_listp(z).truthy() && share_draw__mlength(z) == 3,
-      boxes,
-    ) {
-    merr("draw2d (bars): arguments must be lists of length three", [])
-    |> ignore
+  if !every(z => d_listp(z).truthy() && share_draw__mlength(z) == 3, boxes) {
+    merr("draw2d (bars): arguments must be lists of length three", []) |> ignore
   }
   let result : Array[Value] = Array::make(3 * n, Flo(0.0))
   let mut count = -1
@@ -1557,9 +1572,7 @@ fn share_draw__vect3d(arg1 : Value, arg2 : Value) -> Value raise {
   let mut dy = d_float(caddr(arg2))
   let mut dz = d_float(cadddr(arg2))
   if get_option(q_d_unit_vectors).truthy() &&
-    (
-      !num_eq(dx, Fix(0L)) || !num_eq(dy, Fix(0L)) || !num_eq(dz, Fix(0L))
-    ) {
+    (!num_eq(dx, Fix(0L)) || !num_eq(dy, Fix(0L)) || !num_eq(dz, Fix(0L))) {
     let module = lsqrt(
       num_sum([num_mul(dx, dx), num_mul(dy, dy), num_mul(dz, dz)]),
     )
@@ -1624,7 +1637,10 @@ fn share_draw__explicit(
   maxval : Value,
 ) -> Value raise {
   with_specials(
-    [(q_d_numer, t), (share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart))],
+    [
+      (q_d_numer, t),
+      (share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart)),
+    ],
     () => share_draw__explicit_body(fcn, var_, minval, maxval),
   )
 }
@@ -1640,7 +1656,10 @@ fn share_draw__explicit_body(
   let depth = get_option(q_d_adapt_depth)
   let mut xmin = d_float(minval)
   let mut xmax = d_float(maxval)
-  let mut x_step = num_div(num_div(num_sub(xmax, xmin), d_float(nticks)), Fix(2L))
+  let mut x_step = num_div(
+    num_div(num_sub(xmax, xmin), d_float(nticks)),
+    Fix(2L),
+  )
   let ext = ShareDrawExt::new()
   let mut result : Value = Nil
   if num_lt(xmax, xmin) {
@@ -1895,27 +1914,24 @@ fn share_draw__region(
     merr("draw2d (region): non defined variable", []) |> ignore
   }
   // evaluates boolean expression
-  let fun = (xx : Value, yy : Value) => with_special(q_d_prederror, t, () => {
-    d_is_boole_eval(
-      simplify(
-        d_substitute(
-          list([
-            list1(q_mlist),
-            list([list1(q_mequal), x_var, xx]),
-            list([list1(q_mequal), y_var, yy]),
-          ]),
-          ineq,
+  let fun = (xx : Value, yy : Value) => {
+    with_special(q_d_prederror, t, () => {
+      d_is_boole_eval(
+        simplify(
+          d_substitute(
+            list([
+              list1(q_mlist),
+              list([list1(q_mequal), x_var, xx]),
+              list([list1(q_mequal), y_var, yy]),
+            ]),
+            ineq,
+          ),
         ),
-      ),
-    )
-  })
+      )
+    })
+  }
   // bipartition, (xx1, yy1) => T, (xx2, yy2) => NIL
-  fn bipart(
-    xx1 : Value,
-    yy1 : Value,
-    xx2 : Value,
-    yy2 : Value,
-  ) -> Value raise {
+  fn bipart(xx1 : Value, yy1 : Value, xx2 : Value, yy2 : Value) -> Value raise {
     let xm = num_mul(Flo(0.5), num_add(xx1, xx2))
     let ym = num_mul(Flo(0.5), num_add(yy1, yy2))
     if num_lt(
@@ -1933,8 +1949,8 @@ fn share_draw__region(
     }
   }
   // fill arrays
-  for i in 0..=nx {
-    for j in 0..=ny {
+  for i in 0..<=nx {
+    for j in 0..<=ny {
       let x = num_add(xmin, num_mul(int(i), dx))
       let y = num_add(ymin, num_mul(int(j), dy))
       aset(xarr, [i, j], x) |> ignore
@@ -1942,9 +1958,7 @@ fn share_draw__region(
       aset(barr, [i, j], fun(x, y)) |> ignore
     }
   }
-  let build_polygon = (coord : Array[Value]) => {
-    pts = cons(vector(coord), pts)
-  }
+  let build_polygon = (coord : Array[Value]) => pts = cons(vector(coord), pts)
   // check vertices of rectangles and cuts
   for i in 0..<nx {
     for j in 0..<ny {
@@ -1966,35 +1980,115 @@ fn share_draw__region(
       } else if b1 && b2 && b3 {
         let pa = bipart(x3, y3, x4, y4)
         let pb = bipart(x1, y1, x4, y4)
-        build_polygon([x1, y1, x2, y2, x3, y3, first(pa), second(pa), first(pb), second(pb)])
+        build_polygon([
+          x1,
+          y1,
+          x2,
+          y2,
+          x3,
+          y3,
+          first(pa),
+          second(pa),
+          first(pb),
+          second(pb),
+        ])
       } else if b4 && b1 && b2 {
         let pa = bipart(x2, y2, x3, y3)
         let pb = bipart(x4, y4, x3, y3)
-        build_polygon([x4, y4, x1, y1, x2, y2, first(pa), second(pa), first(pb), second(pb)])
+        build_polygon([
+          x4,
+          y4,
+          x1,
+          y1,
+          x2,
+          y2,
+          first(pa),
+          second(pa),
+          first(pb),
+          second(pb),
+        ])
       } else if b3 && b4 && b1 {
         let pa = bipart(x1, y1, x2, y2)
         let pb = bipart(x3, y3, x2, y2)
-        build_polygon([x3, y3, x4, y4, x1, y1, first(pa), second(pa), first(pb), second(pb)])
+        build_polygon([
+          x3,
+          y3,
+          x4,
+          y4,
+          x1,
+          y1,
+          first(pa),
+          second(pa),
+          first(pb),
+          second(pb),
+        ])
       } else if b2 && b3 && b4 {
         let pa = bipart(x4, y4, x1, y1)
         let pb = bipart(x2, y2, x1, y1)
-        build_polygon([x2, y2, x3, y3, x4, y4, first(pa), second(pa), first(pb), second(pb)])
+        build_polygon([
+          x2,
+          y2,
+          x3,
+          y3,
+          x4,
+          y4,
+          first(pa),
+          second(pa),
+          first(pb),
+          second(pb),
+        ])
       } else if b2 && b3 {
         let pa = bipart(x3, y3, x4, y4)
         let pb = bipart(x2, y2, x1, y1)
-        build_polygon([x2, y2, x3, y3, first(pa), second(pa), first(pb), second(pb)])
+        build_polygon([
+          x2,
+          y2,
+          x3,
+          y3,
+          first(pa),
+          second(pa),
+          first(pb),
+          second(pb),
+        ])
       } else if b4 && b1 {
         let pa = bipart(x1, y1, x2, y2)
         let pb = bipart(x4, y4, x3, y3)
-        build_polygon([x4, y4, x1, y1, first(pa), second(pa), first(pb), second(pb)])
+        build_polygon([
+          x4,
+          y4,
+          x1,
+          y1,
+          first(pa),
+          second(pa),
+          first(pb),
+          second(pb),
+        ])
       } else if b3 && b4 {
         let pa = bipart(x4, y4, x1, y1)
         let pb = bipart(x3, y3, x2, y2)
-        build_polygon([x3, y3, x4, y4, first(pa), second(pa), first(pb), second(pb)])
+        build_polygon([
+          x3,
+          y3,
+          x4,
+          y4,
+          first(pa),
+          second(pa),
+          first(pb),
+          second(pb),
+        ])
       } else if b1 && b2 {
         let pa = bipart(x2, y2, x3, y3)
         let pb = bipart(x1, y1, x4, y4)
-        build_polygon([x1, y1, x2, y2, first(pa), second(pa), first(pb), second(pb)])
+        build_polygon([
+          x1,
+          y1,
+          x2,
+          y2,
+          first(pa),
+          second(pa),
+          first(pb),
+          second(pb),
+        ])
       } else if b1 {
         let pa = bipart(x1, y1, x2, y2)
         let pb = bipart(x1, y1, x3, y4)
@@ -2117,13 +2211,11 @@ fn y_elements(list_ : Value) -> Value raise {
 fn contains_zeros(i : Value, j : Value, sample : Value) -> Value raise {
   let i = to_int(i)
   let j = to_int(j)
-  let s = (a : Int, b : Int) => aref(sample, [a, b])
+  let s = (a : Int32, b : Int32) => aref(sample, [a, b])
   lbool(
-    !(
-      num_gt(num_mul(s(i, j), s(i + 1, j)), Fix(0L)) &&
-      num_gt(num_mul(s(i, j), s(i, j + 1)), Fix(0L)) &&
-      num_gt(num_mul(s(i, j), s(i + 1, j + 1)), Fix(0L))
-    ),
+    !(num_gt(num_mul(s(i, j), s(i + 1, j)), Fix(0L)) &&
+    num_gt(num_mul(s(i, j), s(i, j + 1)), Fix(0L)) &&
+    num_gt(num_mul(s(i, j), s(i + 1, j + 1)), Fix(0L))),
   )
 }
 
@@ -2177,9 +2269,9 @@ fn draw_print_segment(
 ) -> Value raise {
   let point1 = car(points)
   let point2 = cadr(points)
-  let coord = (a : Value, b : Value, m : Value, d : Value) => lfloat(
-    num_add(m, num_div(num_mul(d, num_add(a, b)), Fix(2L))),
-  )
+  let coord = (a : Value, b : Value, m : Value, d : Value) => {
+    lfloat(num_add(m, num_div(num_mul(d, num_add(a, b)), Fix(2L))))
+  }
   let x1 = coord(car(point1), caddr(point1), xmin, xdelta)
   let y1 = coord(cadr(point1), cadddr(point1), ymin, ydelta)
   let x2 = coord(car(point2), caddr(point2), xmin, xdelta)
@@ -2200,7 +2292,7 @@ fn draw_print_square(
   let ydelta = num_div(num_sub(ymax, ymin), funcall(q_d_second, [grid]))
   let ni = to_int(d_first(grid))
   let nj = to_int(funcall(q_d_second, [grid]))
-  let s = (a : Int, b : Int) => aref(sample, [a, b])
+  let s = (a : Int32, b : Int32) => aref(sample, [a, b])
   for i in 0..<ni {
     for j in 0..<nj {
       if contains_zeros(int(i), int(j), sample).truthy() {

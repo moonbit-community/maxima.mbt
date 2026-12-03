@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlarfx.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlarfx_zero : Double = 0.0
 
@@ -11,7 +10,18 @@ let dlarfx_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLARFX (share/lapack/{blas,lapack}/dlarfx.lisp).
-pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Double, c : FixedArray[Double], c_off : Int, ldc : Int, work : FixedArray[Double], work_off : Int) -> Unit {
+pub fn dlarfx(
+  side : String,
+  m : Int32,
+  n : Int32,
+  v : FixedArray[Double],
+  tau : Double,
+  c : FixedArray[Double],
+  c_off : Int32,
+  ldc : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+) -> Unit {
   let mut sum : Double = 0.0
   let mut t1 : Double = 0.0
   let mut t10 : Double = 0.0
@@ -33,7 +43,7 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
   let mut v7 : Double = 0.0
   let mut v8 : Double = 0.0
   let mut v9 : Double = 0.0
-  let mut j : Int = 0
+  let mut j : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -89,17 +99,21 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                   }
                   _ => ()
                 }
-                dgemv("Transpose", m, n, dlarfx_one, c, c_off, ldc, v, 0, 1, dlarfx_zero, work, work_off, 1)
+                dgemv(
+                  "Transpose", m, n, dlarfx_one, c, c_off, ldc, v, 0, 1, dlarfx_zero,
+                  work, work_off, 1,
+                )
                 dger(m, n, -tau, v, 0, 1, work, work_off, 1, c, c_off, ldc)
                 pc2 = 1
                 continue tb1~
               }
               1 => {
-                t1 = dlarfx_one + (((-tau) * v[1 - 1]) * v[1 - 1])
+                t1 = dlarfx_one + -tau * v[1 - 1] * v[1 - 1]
                 let mut cnt5 = i_max(0, (n - 1 + 1) / 1)
                 j = 1
                 while cnt5 > 0 {
-                  c[c_off + ((1 - 1) + ldc * (j - 1))] = t1 * c[c_off + ((1 - 1) + ldc * (j - 1))]
+                  c[c_off + (1 - 1 + ldc * (j - 1))] = t1 *
+                    c[c_off + (1 - 1 + ldc * (j - 1))]
                   j = j + 1
                   cnt5 = cnt5 - 1
                 }
@@ -114,9 +128,14 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
                 j = 1
                 while cnt6 > 0 {
-                  sum = (v1 * c[c_off + ((1 - 1) + ldc * (j - 1))]) + (v2 * c[c_off + ((2 - 1) + ldc * (j - 1))])
-                  c[c_off + ((1 - 1) + ldc * (j - 1))] = c[c_off + ((1 - 1) + ldc * (j - 1))] - (sum * t1)
-                  c[c_off + ((2 - 1) + ldc * (j - 1))] = c[c_off + ((2 - 1) + ldc * (j - 1))] - (sum * t2)
+                  sum = v1 * c[c_off + (1 - 1 + ldc * (j - 1))] +
+                    v2 * c[c_off + (2 - 1 + ldc * (j - 1))]
+                  c[c_off + (1 - 1 + ldc * (j - 1))] = c[c_off +
+                    (1 - 1 + ldc * (j - 1))] -
+                    sum * t1
+                  c[c_off + (2 - 1 + ldc * (j - 1))] = c[c_off +
+                    (2 - 1 + ldc * (j - 1))] -
+                    sum * t2
                   j = j + 1
                   cnt6 = cnt6 - 1
                 }
@@ -133,10 +152,18 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt7 = i_max(0, (n - 1 + 1) / 1)
                 j = 1
                 while cnt7 > 0 {
-                  sum = ((v1 * c[c_off + ((1 - 1) + ldc * (j - 1))]) + (v2 * c[c_off + ((2 - 1) + ldc * (j - 1))])) + (v3 * c[c_off + ((3 - 1) + ldc * (j - 1))])
-                  c[c_off + ((1 - 1) + ldc * (j - 1))] = c[c_off + ((1 - 1) + ldc * (j - 1))] - (sum * t1)
-                  c[c_off + ((2 - 1) + ldc * (j - 1))] = c[c_off + ((2 - 1) + ldc * (j - 1))] - (sum * t2)
-                  c[c_off + ((3 - 1) + ldc * (j - 1))] = c[c_off + ((3 - 1) + ldc * (j - 1))] - (sum * t3)
+                  sum = v1 * c[c_off + (1 - 1 + ldc * (j - 1))] +
+                    v2 * c[c_off + (2 - 1 + ldc * (j - 1))] +
+                    v3 * c[c_off + (3 - 1 + ldc * (j - 1))]
+                  c[c_off + (1 - 1 + ldc * (j - 1))] = c[c_off +
+                    (1 - 1 + ldc * (j - 1))] -
+                    sum * t1
+                  c[c_off + (2 - 1 + ldc * (j - 1))] = c[c_off +
+                    (2 - 1 + ldc * (j - 1))] -
+                    sum * t2
+                  c[c_off + (3 - 1 + ldc * (j - 1))] = c[c_off +
+                    (3 - 1 + ldc * (j - 1))] -
+                    sum * t3
                   j = j + 1
                   cnt7 = cnt7 - 1
                 }
@@ -155,11 +182,22 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
                 j = 1
                 while cnt8 > 0 {
-                  sum = (((v1 * c[c_off + ((1 - 1) + ldc * (j - 1))]) + (v2 * c[c_off + ((2 - 1) + ldc * (j - 1))])) + (v3 * c[c_off + ((3 - 1) + ldc * (j - 1))])) + (v4 * c[c_off + ((4 - 1) + ldc * (j - 1))])
-                  c[c_off + ((1 - 1) + ldc * (j - 1))] = c[c_off + ((1 - 1) + ldc * (j - 1))] - (sum * t1)
-                  c[c_off + ((2 - 1) + ldc * (j - 1))] = c[c_off + ((2 - 1) + ldc * (j - 1))] - (sum * t2)
-                  c[c_off + ((3 - 1) + ldc * (j - 1))] = c[c_off + ((3 - 1) + ldc * (j - 1))] - (sum * t3)
-                  c[c_off + ((4 - 1) + ldc * (j - 1))] = c[c_off + ((4 - 1) + ldc * (j - 1))] - (sum * t4)
+                  sum = v1 * c[c_off + (1 - 1 + ldc * (j - 1))] +
+                    v2 * c[c_off + (2 - 1 + ldc * (j - 1))] +
+                    v3 * c[c_off + (3 - 1 + ldc * (j - 1))] +
+                    v4 * c[c_off + (4 - 1 + ldc * (j - 1))]
+                  c[c_off + (1 - 1 + ldc * (j - 1))] = c[c_off +
+                    (1 - 1 + ldc * (j - 1))] -
+                    sum * t1
+                  c[c_off + (2 - 1 + ldc * (j - 1))] = c[c_off +
+                    (2 - 1 + ldc * (j - 1))] -
+                    sum * t2
+                  c[c_off + (3 - 1 + ldc * (j - 1))] = c[c_off +
+                    (3 - 1 + ldc * (j - 1))] -
+                    sum * t3
+                  c[c_off + (4 - 1 + ldc * (j - 1))] = c[c_off +
+                    (4 - 1 + ldc * (j - 1))] -
+                    sum * t4
                   j = j + 1
                   cnt8 = cnt8 - 1
                 }
@@ -180,12 +218,26 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt9 = i_max(0, (n - 1 + 1) / 1)
                 j = 1
                 while cnt9 > 0 {
-                  sum = ((((v1 * c[c_off + ((1 - 1) + ldc * (j - 1))]) + (v2 * c[c_off + ((2 - 1) + ldc * (j - 1))])) + (v3 * c[c_off + ((3 - 1) + ldc * (j - 1))])) + (v4 * c[c_off + ((4 - 1) + ldc * (j - 1))])) + (v5 * c[c_off + ((5 - 1) + ldc * (j - 1))])
-                  c[c_off + ((1 - 1) + ldc * (j - 1))] = c[c_off + ((1 - 1) + ldc * (j - 1))] - (sum * t1)
-                  c[c_off + ((2 - 1) + ldc * (j - 1))] = c[c_off + ((2 - 1) + ldc * (j - 1))] - (sum * t2)
-                  c[c_off + ((3 - 1) + ldc * (j - 1))] = c[c_off + ((3 - 1) + ldc * (j - 1))] - (sum * t3)
-                  c[c_off + ((4 - 1) + ldc * (j - 1))] = c[c_off + ((4 - 1) + ldc * (j - 1))] - (sum * t4)
-                  c[c_off + ((5 - 1) + ldc * (j - 1))] = c[c_off + ((5 - 1) + ldc * (j - 1))] - (sum * t5)
+                  sum = v1 * c[c_off + (1 - 1 + ldc * (j - 1))] +
+                    v2 * c[c_off + (2 - 1 + ldc * (j - 1))] +
+                    v3 * c[c_off + (3 - 1 + ldc * (j - 1))] +
+                    v4 * c[c_off + (4 - 1 + ldc * (j - 1))] +
+                    v5 * c[c_off + (5 - 1 + ldc * (j - 1))]
+                  c[c_off + (1 - 1 + ldc * (j - 1))] = c[c_off +
+                    (1 - 1 + ldc * (j - 1))] -
+                    sum * t1
+                  c[c_off + (2 - 1 + ldc * (j - 1))] = c[c_off +
+                    (2 - 1 + ldc * (j - 1))] -
+                    sum * t2
+                  c[c_off + (3 - 1 + ldc * (j - 1))] = c[c_off +
+                    (3 - 1 + ldc * (j - 1))] -
+                    sum * t3
+                  c[c_off + (4 - 1 + ldc * (j - 1))] = c[c_off +
+                    (4 - 1 + ldc * (j - 1))] -
+                    sum * t4
+                  c[c_off + (5 - 1 + ldc * (j - 1))] = c[c_off +
+                    (5 - 1 + ldc * (j - 1))] -
+                    sum * t5
                   j = j + 1
                   cnt9 = cnt9 - 1
                 }
@@ -208,13 +260,30 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
                 j = 1
                 while cnt10 > 0 {
-                  sum = (((((v1 * c[c_off + ((1 - 1) + ldc * (j - 1))]) + (v2 * c[c_off + ((2 - 1) + ldc * (j - 1))])) + (v3 * c[c_off + ((3 - 1) + ldc * (j - 1))])) + (v4 * c[c_off + ((4 - 1) + ldc * (j - 1))])) + (v5 * c[c_off + ((5 - 1) + ldc * (j - 1))])) + (v6 * c[c_off + ((6 - 1) + ldc * (j - 1))])
-                  c[c_off + ((1 - 1) + ldc * (j - 1))] = c[c_off + ((1 - 1) + ldc * (j - 1))] - (sum * t1)
-                  c[c_off + ((2 - 1) + ldc * (j - 1))] = c[c_off + ((2 - 1) + ldc * (j - 1))] - (sum * t2)
-                  c[c_off + ((3 - 1) + ldc * (j - 1))] = c[c_off + ((3 - 1) + ldc * (j - 1))] - (sum * t3)
-                  c[c_off + ((4 - 1) + ldc * (j - 1))] = c[c_off + ((4 - 1) + ldc * (j - 1))] - (sum * t4)
-                  c[c_off + ((5 - 1) + ldc * (j - 1))] = c[c_off + ((5 - 1) + ldc * (j - 1))] - (sum * t5)
-                  c[c_off + ((6 - 1) + ldc * (j - 1))] = c[c_off + ((6 - 1) + ldc * (j - 1))] - (sum * t6)
+                  sum = v1 * c[c_off + (1 - 1 + ldc * (j - 1))] +
+                    v2 * c[c_off + (2 - 1 + ldc * (j - 1))] +
+                    v3 * c[c_off + (3 - 1 + ldc * (j - 1))] +
+                    v4 * c[c_off + (4 - 1 + ldc * (j - 1))] +
+                    v5 * c[c_off + (5 - 1 + ldc * (j - 1))] +
+                    v6 * c[c_off + (6 - 1 + ldc * (j - 1))]
+                  c[c_off + (1 - 1 + ldc * (j - 1))] = c[c_off +
+                    (1 - 1 + ldc * (j - 1))] -
+                    sum * t1
+                  c[c_off + (2 - 1 + ldc * (j - 1))] = c[c_off +
+                    (2 - 1 + ldc * (j - 1))] -
+                    sum * t2
+                  c[c_off + (3 - 1 + ldc * (j - 1))] = c[c_off +
+                    (3 - 1 + ldc * (j - 1))] -
+                    sum * t3
+                  c[c_off + (4 - 1 + ldc * (j - 1))] = c[c_off +
+                    (4 - 1 + ldc * (j - 1))] -
+                    sum * t4
+                  c[c_off + (5 - 1 + ldc * (j - 1))] = c[c_off +
+                    (5 - 1 + ldc * (j - 1))] -
+                    sum * t5
+                  c[c_off + (6 - 1 + ldc * (j - 1))] = c[c_off +
+                    (6 - 1 + ldc * (j - 1))] -
+                    sum * t6
                   j = j + 1
                   cnt10 = cnt10 - 1
                 }
@@ -239,14 +308,34 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt11 = i_max(0, (n - 1 + 1) / 1)
                 j = 1
                 while cnt11 > 0 {
-                  sum = ((((((v1 * c[c_off + ((1 - 1) + ldc * (j - 1))]) + (v2 * c[c_off + ((2 - 1) + ldc * (j - 1))])) + (v3 * c[c_off + ((3 - 1) + ldc * (j - 1))])) + (v4 * c[c_off + ((4 - 1) + ldc * (j - 1))])) + (v5 * c[c_off + ((5 - 1) + ldc * (j - 1))])) + (v6 * c[c_off + ((6 - 1) + ldc * (j - 1))])) + (v7 * c[c_off + ((7 - 1) + ldc * (j - 1))])
-                  c[c_off + ((1 - 1) + ldc * (j - 1))] = c[c_off + ((1 - 1) + ldc * (j - 1))] - (sum * t1)
-                  c[c_off + ((2 - 1) + ldc * (j - 1))] = c[c_off + ((2 - 1) + ldc * (j - 1))] - (sum * t2)
-                  c[c_off + ((3 - 1) + ldc * (j - 1))] = c[c_off + ((3 - 1) + ldc * (j - 1))] - (sum * t3)
-                  c[c_off + ((4 - 1) + ldc * (j - 1))] = c[c_off + ((4 - 1) + ldc * (j - 1))] - (sum * t4)
-                  c[c_off + ((5 - 1) + ldc * (j - 1))] = c[c_off + ((5 - 1) + ldc * (j - 1))] - (sum * t5)
-                  c[c_off + ((6 - 1) + ldc * (j - 1))] = c[c_off + ((6 - 1) + ldc * (j - 1))] - (sum * t6)
-                  c[c_off + ((7 - 1) + ldc * (j - 1))] = c[c_off + ((7 - 1) + ldc * (j - 1))] - (sum * t7)
+                  sum = v1 * c[c_off + (1 - 1 + ldc * (j - 1))] +
+                    v2 * c[c_off + (2 - 1 + ldc * (j - 1))] +
+                    v3 * c[c_off + (3 - 1 + ldc * (j - 1))] +
+                    v4 * c[c_off + (4 - 1 + ldc * (j - 1))] +
+                    v5 * c[c_off + (5 - 1 + ldc * (j - 1))] +
+                    v6 * c[c_off + (6 - 1 + ldc * (j - 1))] +
+                    v7 * c[c_off + (7 - 1 + ldc * (j - 1))]
+                  c[c_off + (1 - 1 + ldc * (j - 1))] = c[c_off +
+                    (1 - 1 + ldc * (j - 1))] -
+                    sum * t1
+                  c[c_off + (2 - 1 + ldc * (j - 1))] = c[c_off +
+                    (2 - 1 + ldc * (j - 1))] -
+                    sum * t2
+                  c[c_off + (3 - 1 + ldc * (j - 1))] = c[c_off +
+                    (3 - 1 + ldc * (j - 1))] -
+                    sum * t3
+                  c[c_off + (4 - 1 + ldc * (j - 1))] = c[c_off +
+                    (4 - 1 + ldc * (j - 1))] -
+                    sum * t4
+                  c[c_off + (5 - 1 + ldc * (j - 1))] = c[c_off +
+                    (5 - 1 + ldc * (j - 1))] -
+                    sum * t5
+                  c[c_off + (6 - 1 + ldc * (j - 1))] = c[c_off +
+                    (6 - 1 + ldc * (j - 1))] -
+                    sum * t6
+                  c[c_off + (7 - 1 + ldc * (j - 1))] = c[c_off +
+                    (7 - 1 + ldc * (j - 1))] -
+                    sum * t7
                   j = j + 1
                   cnt11 = cnt11 - 1
                 }
@@ -273,15 +362,38 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
                 j = 1
                 while cnt12 > 0 {
-                  sum = (((((((v1 * c[c_off + ((1 - 1) + ldc * (j - 1))]) + (v2 * c[c_off + ((2 - 1) + ldc * (j - 1))])) + (v3 * c[c_off + ((3 - 1) + ldc * (j - 1))])) + (v4 * c[c_off + ((4 - 1) + ldc * (j - 1))])) + (v5 * c[c_off + ((5 - 1) + ldc * (j - 1))])) + (v6 * c[c_off + ((6 - 1) + ldc * (j - 1))])) + (v7 * c[c_off + ((7 - 1) + ldc * (j - 1))])) + (v8 * c[c_off + ((8 - 1) + ldc * (j - 1))])
-                  c[c_off + ((1 - 1) + ldc * (j - 1))] = c[c_off + ((1 - 1) + ldc * (j - 1))] - (sum * t1)
-                  c[c_off + ((2 - 1) + ldc * (j - 1))] = c[c_off + ((2 - 1) + ldc * (j - 1))] - (sum * t2)
-                  c[c_off + ((3 - 1) + ldc * (j - 1))] = c[c_off + ((3 - 1) + ldc * (j - 1))] - (sum * t3)
-                  c[c_off + ((4 - 1) + ldc * (j - 1))] = c[c_off + ((4 - 1) + ldc * (j - 1))] - (sum * t4)
-                  c[c_off + ((5 - 1) + ldc * (j - 1))] = c[c_off + ((5 - 1) + ldc * (j - 1))] - (sum * t5)
-                  c[c_off + ((6 - 1) + ldc * (j - 1))] = c[c_off + ((6 - 1) + ldc * (j - 1))] - (sum * t6)
-                  c[c_off + ((7 - 1) + ldc * (j - 1))] = c[c_off + ((7 - 1) + ldc * (j - 1))] - (sum * t7)
-                  c[c_off + ((8 - 1) + ldc * (j - 1))] = c[c_off + ((8 - 1) + ldc * (j - 1))] - (sum * t8)
+                  sum = v1 * c[c_off + (1 - 1 + ldc * (j - 1))] +
+                    v2 * c[c_off + (2 - 1 + ldc * (j - 1))] +
+                    v3 * c[c_off + (3 - 1 + ldc * (j - 1))] +
+                    v4 * c[c_off + (4 - 1 + ldc * (j - 1))] +
+                    v5 * c[c_off + (5 - 1 + ldc * (j - 1))] +
+                    v6 * c[c_off + (6 - 1 + ldc * (j - 1))] +
+                    v7 * c[c_off + (7 - 1 + ldc * (j - 1))] +
+                    v8 * c[c_off + (8 - 1 + ldc * (j - 1))]
+                  c[c_off + (1 - 1 + ldc * (j - 1))] = c[c_off +
+                    (1 - 1 + ldc * (j - 1))] -
+                    sum * t1
+                  c[c_off + (2 - 1 + ldc * (j - 1))] = c[c_off +
+                    (2 - 1 + ldc * (j - 1))] -
+                    sum * t2
+                  c[c_off + (3 - 1 + ldc * (j - 1))] = c[c_off +
+                    (3 - 1 + ldc * (j - 1))] -
+                    sum * t3
+                  c[c_off + (4 - 1 + ldc * (j - 1))] = c[c_off +
+                    (4 - 1 + ldc * (j - 1))] -
+                    sum * t4
+                  c[c_off + (5 - 1 + ldc * (j - 1))] = c[c_off +
+                    (5 - 1 + ldc * (j - 1))] -
+                    sum * t5
+                  c[c_off + (6 - 1 + ldc * (j - 1))] = c[c_off +
+                    (6 - 1 + ldc * (j - 1))] -
+                    sum * t6
+                  c[c_off + (7 - 1 + ldc * (j - 1))] = c[c_off +
+                    (7 - 1 + ldc * (j - 1))] -
+                    sum * t7
+                  c[c_off + (8 - 1 + ldc * (j - 1))] = c[c_off +
+                    (8 - 1 + ldc * (j - 1))] -
+                    sum * t8
                   j = j + 1
                   cnt12 = cnt12 - 1
                 }
@@ -310,16 +422,42 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt13 = i_max(0, (n - 1 + 1) / 1)
                 j = 1
                 while cnt13 > 0 {
-                  sum = ((((((((v1 * c[c_off + ((1 - 1) + ldc * (j - 1))]) + (v2 * c[c_off + ((2 - 1) + ldc * (j - 1))])) + (v3 * c[c_off + ((3 - 1) + ldc * (j - 1))])) + (v4 * c[c_off + ((4 - 1) + ldc * (j - 1))])) + (v5 * c[c_off + ((5 - 1) + ldc * (j - 1))])) + (v6 * c[c_off + ((6 - 1) + ldc * (j - 1))])) + (v7 * c[c_off + ((7 - 1) + ldc * (j - 1))])) + (v8 * c[c_off + ((8 - 1) + ldc * (j - 1))])) + (v9 * c[c_off + ((9 - 1) + ldc * (j - 1))])
-                  c[c_off + ((1 - 1) + ldc * (j - 1))] = c[c_off + ((1 - 1) + ldc * (j - 1))] - (sum * t1)
-                  c[c_off + ((2 - 1) + ldc * (j - 1))] = c[c_off + ((2 - 1) + ldc * (j - 1))] - (sum * t2)
-                  c[c_off + ((3 - 1) + ldc * (j - 1))] = c[c_off + ((3 - 1) + ldc * (j - 1))] - (sum * t3)
-                  c[c_off + ((4 - 1) + ldc * (j - 1))] = c[c_off + ((4 - 1) + ldc * (j - 1))] - (sum * t4)
-                  c[c_off + ((5 - 1) + ldc * (j - 1))] = c[c_off + ((5 - 1) + ldc * (j - 1))] - (sum * t5)
-                  c[c_off + ((6 - 1) + ldc * (j - 1))] = c[c_off + ((6 - 1) + ldc * (j - 1))] - (sum * t6)
-                  c[c_off + ((7 - 1) + ldc * (j - 1))] = c[c_off + ((7 - 1) + ldc * (j - 1))] - (sum * t7)
-                  c[c_off + ((8 - 1) + ldc * (j - 1))] = c[c_off + ((8 - 1) + ldc * (j - 1))] - (sum * t8)
-                  c[c_off + ((9 - 1) + ldc * (j - 1))] = c[c_off + ((9 - 1) + ldc * (j - 1))] - (sum * t9)
+                  sum = v1 * c[c_off + (1 - 1 + ldc * (j - 1))] +
+                    v2 * c[c_off + (2 - 1 + ldc * (j - 1))] +
+                    v3 * c[c_off + (3 - 1 + ldc * (j - 1))] +
+                    v4 * c[c_off + (4 - 1 + ldc * (j - 1))] +
+                    v5 * c[c_off + (5 - 1 + ldc * (j - 1))] +
+                    v6 * c[c_off + (6 - 1 + ldc * (j - 1))] +
+                    v7 * c[c_off + (7 - 1 + ldc * (j - 1))] +
+                    v8 * c[c_off + (8 - 1 + ldc * (j - 1))] +
+                    v9 * c[c_off + (9 - 1 + ldc * (j - 1))]
+                  c[c_off + (1 - 1 + ldc * (j - 1))] = c[c_off +
+                    (1 - 1 + ldc * (j - 1))] -
+                    sum * t1
+                  c[c_off + (2 - 1 + ldc * (j - 1))] = c[c_off +
+                    (2 - 1 + ldc * (j - 1))] -
+                    sum * t2
+                  c[c_off + (3 - 1 + ldc * (j - 1))] = c[c_off +
+                    (3 - 1 + ldc * (j - 1))] -
+                    sum * t3
+                  c[c_off + (4 - 1 + ldc * (j - 1))] = c[c_off +
+                    (4 - 1 + ldc * (j - 1))] -
+                    sum * t4
+                  c[c_off + (5 - 1 + ldc * (j - 1))] = c[c_off +
+                    (5 - 1 + ldc * (j - 1))] -
+                    sum * t5
+                  c[c_off + (6 - 1 + ldc * (j - 1))] = c[c_off +
+                    (6 - 1 + ldc * (j - 1))] -
+                    sum * t6
+                  c[c_off + (7 - 1 + ldc * (j - 1))] = c[c_off +
+                    (7 - 1 + ldc * (j - 1))] -
+                    sum * t7
+                  c[c_off + (8 - 1 + ldc * (j - 1))] = c[c_off +
+                    (8 - 1 + ldc * (j - 1))] -
+                    sum * t8
+                  c[c_off + (9 - 1 + ldc * (j - 1))] = c[c_off +
+                    (9 - 1 + ldc * (j - 1))] -
+                    sum * t9
                   j = j + 1
                   cnt13 = cnt13 - 1
                 }
@@ -350,17 +488,46 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt14 = i_max(0, (n - 1 + 1) / 1)
                 j = 1
                 while cnt14 > 0 {
-                  sum = (((((((((v1 * c[c_off + ((1 - 1) + ldc * (j - 1))]) + (v2 * c[c_off + ((2 - 1) + ldc * (j - 1))])) + (v3 * c[c_off + ((3 - 1) + ldc * (j - 1))])) + (v4 * c[c_off + ((4 - 1) + ldc * (j - 1))])) + (v5 * c[c_off + ((5 - 1) + ldc * (j - 1))])) + (v6 * c[c_off + ((6 - 1) + ldc * (j - 1))])) + (v7 * c[c_off + ((7 - 1) + ldc * (j - 1))])) + (v8 * c[c_off + ((8 - 1) + ldc * (j - 1))])) + (v9 * c[c_off + ((9 - 1) + ldc * (j - 1))])) + (v10 * c[c_off + ((10 - 1) + ldc * (j - 1))])
-                  c[c_off + ((1 - 1) + ldc * (j - 1))] = c[c_off + ((1 - 1) + ldc * (j - 1))] - (sum * t1)
-                  c[c_off + ((2 - 1) + ldc * (j - 1))] = c[c_off + ((2 - 1) + ldc * (j - 1))] - (sum * t2)
-                  c[c_off + ((3 - 1) + ldc * (j - 1))] = c[c_off + ((3 - 1) + ldc * (j - 1))] - (sum * t3)
-                  c[c_off + ((4 - 1) + ldc * (j - 1))] = c[c_off + ((4 - 1) + ldc * (j - 1))] - (sum * t4)
-                  c[c_off + ((5 - 1) + ldc * (j - 1))] = c[c_off + ((5 - 1) + ldc * (j - 1))] - (sum * t5)
-                  c[c_off + ((6 - 1) + ldc * (j - 1))] = c[c_off + ((6 - 1) + ldc * (j - 1))] - (sum * t6)
-                  c[c_off + ((7 - 1) + ldc * (j - 1))] = c[c_off + ((7 - 1) + ldc * (j - 1))] - (sum * t7)
-                  c[c_off + ((8 - 1) + ldc * (j - 1))] = c[c_off + ((8 - 1) + ldc * (j - 1))] - (sum * t8)
-                  c[c_off + ((9 - 1) + ldc * (j - 1))] = c[c_off + ((9 - 1) + ldc * (j - 1))] - (sum * t9)
-                  c[c_off + ((10 - 1) + ldc * (j - 1))] = c[c_off + ((10 - 1) + ldc * (j - 1))] - (sum * t10)
+                  sum = v1 * c[c_off + (1 - 1 + ldc * (j - 1))] +
+                    v2 * c[c_off + (2 - 1 + ldc * (j - 1))] +
+                    v3 * c[c_off + (3 - 1 + ldc * (j - 1))] +
+                    v4 * c[c_off + (4 - 1 + ldc * (j - 1))] +
+                    v5 * c[c_off + (5 - 1 + ldc * (j - 1))] +
+                    v6 * c[c_off + (6 - 1 + ldc * (j - 1))] +
+                    v7 * c[c_off + (7 - 1 + ldc * (j - 1))] +
+                    v8 * c[c_off + (8 - 1 + ldc * (j - 1))] +
+                    v9 * c[c_off + (9 - 1 + ldc * (j - 1))] +
+                    v10 * c[c_off + (10 - 1 + ldc * (j - 1))]
+                  c[c_off + (1 - 1 + ldc * (j - 1))] = c[c_off +
+                    (1 - 1 + ldc * (j - 1))] -
+                    sum * t1
+                  c[c_off + (2 - 1 + ldc * (j - 1))] = c[c_off +
+                    (2 - 1 + ldc * (j - 1))] -
+                    sum * t2
+                  c[c_off + (3 - 1 + ldc * (j - 1))] = c[c_off +
+                    (3 - 1 + ldc * (j - 1))] -
+                    sum * t3
+                  c[c_off + (4 - 1 + ldc * (j - 1))] = c[c_off +
+                    (4 - 1 + ldc * (j - 1))] -
+                    sum * t4
+                  c[c_off + (5 - 1 + ldc * (j - 1))] = c[c_off +
+                    (5 - 1 + ldc * (j - 1))] -
+                    sum * t5
+                  c[c_off + (6 - 1 + ldc * (j - 1))] = c[c_off +
+                    (6 - 1 + ldc * (j - 1))] -
+                    sum * t6
+                  c[c_off + (7 - 1 + ldc * (j - 1))] = c[c_off +
+                    (7 - 1 + ldc * (j - 1))] -
+                    sum * t7
+                  c[c_off + (8 - 1 + ldc * (j - 1))] = c[c_off +
+                    (8 - 1 + ldc * (j - 1))] -
+                    sum * t8
+                  c[c_off + (9 - 1 + ldc * (j - 1))] = c[c_off +
+                    (9 - 1 + ldc * (j - 1))] -
+                    sum * t9
+                  c[c_off + (10 - 1 + ldc * (j - 1))] = c[c_off +
+                    (10 - 1 + ldc * (j - 1))] -
+                    sum * t10
                   j = j + 1
                   cnt14 = cnt14 - 1
                 }
@@ -418,17 +585,21 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                   }
                   _ => ()
                 }
-                dgemv("No transpose", m, n, dlarfx_one, c, c_off, ldc, v, 0, 1, dlarfx_zero, work, work_off, 1)
+                dgemv(
+                  "No transpose", m, n, dlarfx_one, c, c_off, ldc, v, 0, 1, dlarfx_zero,
+                  work, work_off, 1,
+                )
                 dger(m, n, -tau, work, work_off, 1, v, 0, 1, c, c_off, ldc)
                 pc2 = 1
                 continue tb1~
               }
               1 => {
-                t1 = dlarfx_one + (((-tau) * v[1 - 1]) * v[1 - 1])
+                t1 = dlarfx_one + -tau * v[1 - 1] * v[1 - 1]
                 let mut cnt17 = i_max(0, (m - 1 + 1) / 1)
                 j = 1
                 while cnt17 > 0 {
-                  c[c_off + ((j - 1) + ldc * (1 - 1))] = t1 * c[c_off + ((j - 1) + ldc * (1 - 1))]
+                  c[c_off + (j - 1 + ldc * (1 - 1))] = t1 *
+                    c[c_off + (j - 1 + ldc * (1 - 1))]
                   j = j + 1
                   cnt17 = cnt17 - 1
                 }
@@ -443,9 +614,14 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt18 = i_max(0, (m - 1 + 1) / 1)
                 j = 1
                 while cnt18 > 0 {
-                  sum = (v1 * c[c_off + ((j - 1) + ldc * (1 - 1))]) + (v2 * c[c_off + ((j - 1) + ldc * (2 - 1))])
-                  c[c_off + ((j - 1) + ldc * (1 - 1))] = c[c_off + ((j - 1) + ldc * (1 - 1))] - (sum * t1)
-                  c[c_off + ((j - 1) + ldc * (2 - 1))] = c[c_off + ((j - 1) + ldc * (2 - 1))] - (sum * t2)
+                  sum = v1 * c[c_off + (j - 1 + ldc * (1 - 1))] +
+                    v2 * c[c_off + (j - 1 + ldc * (2 - 1))]
+                  c[c_off + (j - 1 + ldc * (1 - 1))] = c[c_off +
+                    (j - 1 + ldc * (1 - 1))] -
+                    sum * t1
+                  c[c_off + (j - 1 + ldc * (2 - 1))] = c[c_off +
+                    (j - 1 + ldc * (2 - 1))] -
+                    sum * t2
                   j = j + 1
                   cnt18 = cnt18 - 1
                 }
@@ -462,10 +638,18 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt19 = i_max(0, (m - 1 + 1) / 1)
                 j = 1
                 while cnt19 > 0 {
-                  sum = ((v1 * c[c_off + ((j - 1) + ldc * (1 - 1))]) + (v2 * c[c_off + ((j - 1) + ldc * (2 - 1))])) + (v3 * c[c_off + ((j - 1) + ldc * (3 - 1))])
-                  c[c_off + ((j - 1) + ldc * (1 - 1))] = c[c_off + ((j - 1) + ldc * (1 - 1))] - (sum * t1)
-                  c[c_off + ((j - 1) + ldc * (2 - 1))] = c[c_off + ((j - 1) + ldc * (2 - 1))] - (sum * t2)
-                  c[c_off + ((j - 1) + ldc * (3 - 1))] = c[c_off + ((j - 1) + ldc * (3 - 1))] - (sum * t3)
+                  sum = v1 * c[c_off + (j - 1 + ldc * (1 - 1))] +
+                    v2 * c[c_off + (j - 1 + ldc * (2 - 1))] +
+                    v3 * c[c_off + (j - 1 + ldc * (3 - 1))]
+                  c[c_off + (j - 1 + ldc * (1 - 1))] = c[c_off +
+                    (j - 1 + ldc * (1 - 1))] -
+                    sum * t1
+                  c[c_off + (j - 1 + ldc * (2 - 1))] = c[c_off +
+                    (j - 1 + ldc * (2 - 1))] -
+                    sum * t2
+                  c[c_off + (j - 1 + ldc * (3 - 1))] = c[c_off +
+                    (j - 1 + ldc * (3 - 1))] -
+                    sum * t3
                   j = j + 1
                   cnt19 = cnt19 - 1
                 }
@@ -484,11 +668,22 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt20 = i_max(0, (m - 1 + 1) / 1)
                 j = 1
                 while cnt20 > 0 {
-                  sum = (((v1 * c[c_off + ((j - 1) + ldc * (1 - 1))]) + (v2 * c[c_off + ((j - 1) + ldc * (2 - 1))])) + (v3 * c[c_off + ((j - 1) + ldc * (3 - 1))])) + (v4 * c[c_off + ((j - 1) + ldc * (4 - 1))])
-                  c[c_off + ((j - 1) + ldc * (1 - 1))] = c[c_off + ((j - 1) + ldc * (1 - 1))] - (sum * t1)
-                  c[c_off + ((j - 1) + ldc * (2 - 1))] = c[c_off + ((j - 1) + ldc * (2 - 1))] - (sum * t2)
-                  c[c_off + ((j - 1) + ldc * (3 - 1))] = c[c_off + ((j - 1) + ldc * (3 - 1))] - (sum * t3)
-                  c[c_off + ((j - 1) + ldc * (4 - 1))] = c[c_off + ((j - 1) + ldc * (4 - 1))] - (sum * t4)
+                  sum = v1 * c[c_off + (j - 1 + ldc * (1 - 1))] +
+                    v2 * c[c_off + (j - 1 + ldc * (2 - 1))] +
+                    v3 * c[c_off + (j - 1 + ldc * (3 - 1))] +
+                    v4 * c[c_off + (j - 1 + ldc * (4 - 1))]
+                  c[c_off + (j - 1 + ldc * (1 - 1))] = c[c_off +
+                    (j - 1 + ldc * (1 - 1))] -
+                    sum * t1
+                  c[c_off + (j - 1 + ldc * (2 - 1))] = c[c_off +
+                    (j - 1 + ldc * (2 - 1))] -
+                    sum * t2
+                  c[c_off + (j - 1 + ldc * (3 - 1))] = c[c_off +
+                    (j - 1 + ldc * (3 - 1))] -
+                    sum * t3
+                  c[c_off + (j - 1 + ldc * (4 - 1))] = c[c_off +
+                    (j - 1 + ldc * (4 - 1))] -
+                    sum * t4
                   j = j + 1
                   cnt20 = cnt20 - 1
                 }
@@ -509,12 +704,26 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt21 = i_max(0, (m - 1 + 1) / 1)
                 j = 1
                 while cnt21 > 0 {
-                  sum = ((((v1 * c[c_off + ((j - 1) + ldc * (1 - 1))]) + (v2 * c[c_off + ((j - 1) + ldc * (2 - 1))])) + (v3 * c[c_off + ((j - 1) + ldc * (3 - 1))])) + (v4 * c[c_off + ((j - 1) + ldc * (4 - 1))])) + (v5 * c[c_off + ((j - 1) + ldc * (5 - 1))])
-                  c[c_off + ((j - 1) + ldc * (1 - 1))] = c[c_off + ((j - 1) + ldc * (1 - 1))] - (sum * t1)
-                  c[c_off + ((j - 1) + ldc * (2 - 1))] = c[c_off + ((j - 1) + ldc * (2 - 1))] - (sum * t2)
-                  c[c_off + ((j - 1) + ldc * (3 - 1))] = c[c_off + ((j - 1) + ldc * (3 - 1))] - (sum * t3)
-                  c[c_off + ((j - 1) + ldc * (4 - 1))] = c[c_off + ((j - 1) + ldc * (4 - 1))] - (sum * t4)
-                  c[c_off + ((j - 1) + ldc * (5 - 1))] = c[c_off + ((j - 1) + ldc * (5 - 1))] - (sum * t5)
+                  sum = v1 * c[c_off + (j - 1 + ldc * (1 - 1))] +
+                    v2 * c[c_off + (j - 1 + ldc * (2 - 1))] +
+                    v3 * c[c_off + (j - 1 + ldc * (3 - 1))] +
+                    v4 * c[c_off + (j - 1 + ldc * (4 - 1))] +
+                    v5 * c[c_off + (j - 1 + ldc * (5 - 1))]
+                  c[c_off + (j - 1 + ldc * (1 - 1))] = c[c_off +
+                    (j - 1 + ldc * (1 - 1))] -
+                    sum * t1
+                  c[c_off + (j - 1 + ldc * (2 - 1))] = c[c_off +
+                    (j - 1 + ldc * (2 - 1))] -
+                    sum * t2
+                  c[c_off + (j - 1 + ldc * (3 - 1))] = c[c_off +
+                    (j - 1 + ldc * (3 - 1))] -
+                    sum * t3
+                  c[c_off + (j - 1 + ldc * (4 - 1))] = c[c_off +
+                    (j - 1 + ldc * (4 - 1))] -
+                    sum * t4
+                  c[c_off + (j - 1 + ldc * (5 - 1))] = c[c_off +
+                    (j - 1 + ldc * (5 - 1))] -
+                    sum * t5
                   j = j + 1
                   cnt21 = cnt21 - 1
                 }
@@ -537,13 +746,30 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt22 = i_max(0, (m - 1 + 1) / 1)
                 j = 1
                 while cnt22 > 0 {
-                  sum = (((((v1 * c[c_off + ((j - 1) + ldc * (1 - 1))]) + (v2 * c[c_off + ((j - 1) + ldc * (2 - 1))])) + (v3 * c[c_off + ((j - 1) + ldc * (3 - 1))])) + (v4 * c[c_off + ((j - 1) + ldc * (4 - 1))])) + (v5 * c[c_off + ((j - 1) + ldc * (5 - 1))])) + (v6 * c[c_off + ((j - 1) + ldc * (6 - 1))])
-                  c[c_off + ((j - 1) + ldc * (1 - 1))] = c[c_off + ((j - 1) + ldc * (1 - 1))] - (sum * t1)
-                  c[c_off + ((j - 1) + ldc * (2 - 1))] = c[c_off + ((j - 1) + ldc * (2 - 1))] - (sum * t2)
-                  c[c_off + ((j - 1) + ldc * (3 - 1))] = c[c_off + ((j - 1) + ldc * (3 - 1))] - (sum * t3)
-                  c[c_off + ((j - 1) + ldc * (4 - 1))] = c[c_off + ((j - 1) + ldc * (4 - 1))] - (sum * t4)
-                  c[c_off + ((j - 1) + ldc * (5 - 1))] = c[c_off + ((j - 1) + ldc * (5 - 1))] - (sum * t5)
-                  c[c_off + ((j - 1) + ldc * (6 - 1))] = c[c_off + ((j - 1) + ldc * (6 - 1))] - (sum * t6)
+                  sum = v1 * c[c_off + (j - 1 + ldc * (1 - 1))] +
+                    v2 * c[c_off + (j - 1 + ldc * (2 - 1))] +
+                    v3 * c[c_off + (j - 1 + ldc * (3 - 1))] +
+                    v4 * c[c_off + (j - 1 + ldc * (4 - 1))] +
+                    v5 * c[c_off + (j - 1 + ldc * (5 - 1))] +
+                    v6 * c[c_off + (j - 1 + ldc * (6 - 1))]
+                  c[c_off + (j - 1 + ldc * (1 - 1))] = c[c_off +
+                    (j - 1 + ldc * (1 - 1))] -
+                    sum * t1
+                  c[c_off + (j - 1 + ldc * (2 - 1))] = c[c_off +
+                    (j - 1 + ldc * (2 - 1))] -
+                    sum * t2
+                  c[c_off + (j - 1 + ldc * (3 - 1))] = c[c_off +
+                    (j - 1 + ldc * (3 - 1))] -
+                    sum * t3
+                  c[c_off + (j - 1 + ldc * (4 - 1))] = c[c_off +
+                    (j - 1 + ldc * (4 - 1))] -
+                    sum * t4
+                  c[c_off + (j - 1 + ldc * (5 - 1))] = c[c_off +
+                    (j - 1 + ldc * (5 - 1))] -
+                    sum * t5
+                  c[c_off + (j - 1 + ldc * (6 - 1))] = c[c_off +
+                    (j - 1 + ldc * (6 - 1))] -
+                    sum * t6
                   j = j + 1
                   cnt22 = cnt22 - 1
                 }
@@ -568,14 +794,34 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt23 = i_max(0, (m - 1 + 1) / 1)
                 j = 1
                 while cnt23 > 0 {
-                  sum = ((((((v1 * c[c_off + ((j - 1) + ldc * (1 - 1))]) + (v2 * c[c_off + ((j - 1) + ldc * (2 - 1))])) + (v3 * c[c_off + ((j - 1) + ldc * (3 - 1))])) + (v4 * c[c_off + ((j - 1) + ldc * (4 - 1))])) + (v5 * c[c_off + ((j - 1) + ldc * (5 - 1))])) + (v6 * c[c_off + ((j - 1) + ldc * (6 - 1))])) + (v7 * c[c_off + ((j - 1) + ldc * (7 - 1))])
-                  c[c_off + ((j - 1) + ldc * (1 - 1))] = c[c_off + ((j - 1) + ldc * (1 - 1))] - (sum * t1)
-                  c[c_off + ((j - 1) + ldc * (2 - 1))] = c[c_off + ((j - 1) + ldc * (2 - 1))] - (sum * t2)
-                  c[c_off + ((j - 1) + ldc * (3 - 1))] = c[c_off + ((j - 1) + ldc * (3 - 1))] - (sum * t3)
-                  c[c_off + ((j - 1) + ldc * (4 - 1))] = c[c_off + ((j - 1) + ldc * (4 - 1))] - (sum * t4)
-                  c[c_off + ((j - 1) + ldc * (5 - 1))] = c[c_off + ((j - 1) + ldc * (5 - 1))] - (sum * t5)
-                  c[c_off + ((j - 1) + ldc * (6 - 1))] = c[c_off + ((j - 1) + ldc * (6 - 1))] - (sum * t6)
-                  c[c_off + ((j - 1) + ldc * (7 - 1))] = c[c_off + ((j - 1) + ldc * (7 - 1))] - (sum * t7)
+                  sum = v1 * c[c_off + (j - 1 + ldc * (1 - 1))] +
+                    v2 * c[c_off + (j - 1 + ldc * (2 - 1))] +
+                    v3 * c[c_off + (j - 1 + ldc * (3 - 1))] +
+                    v4 * c[c_off + (j - 1 + ldc * (4 - 1))] +
+                    v5 * c[c_off + (j - 1 + ldc * (5 - 1))] +
+                    v6 * c[c_off + (j - 1 + ldc * (6 - 1))] +
+                    v7 * c[c_off + (j - 1 + ldc * (7 - 1))]
+                  c[c_off + (j - 1 + ldc * (1 - 1))] = c[c_off +
+                    (j - 1 + ldc * (1 - 1))] -
+                    sum * t1
+                  c[c_off + (j - 1 + ldc * (2 - 1))] = c[c_off +
+                    (j - 1 + ldc * (2 - 1))] -
+                    sum * t2
+                  c[c_off + (j - 1 + ldc * (3 - 1))] = c[c_off +
+                    (j - 1 + ldc * (3 - 1))] -
+                    sum * t3
+                  c[c_off + (j - 1 + ldc * (4 - 1))] = c[c_off +
+                    (j - 1 + ldc * (4 - 1))] -
+                    sum * t4
+                  c[c_off + (j - 1 + ldc * (5 - 1))] = c[c_off +
+                    (j - 1 + ldc * (5 - 1))] -
+                    sum * t5
+                  c[c_off + (j - 1 + ldc * (6 - 1))] = c[c_off +
+                    (j - 1 + ldc * (6 - 1))] -
+                    sum * t6
+                  c[c_off + (j - 1 + ldc * (7 - 1))] = c[c_off +
+                    (j - 1 + ldc * (7 - 1))] -
+                    sum * t7
                   j = j + 1
                   cnt23 = cnt23 - 1
                 }
@@ -602,15 +848,38 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt24 = i_max(0, (m - 1 + 1) / 1)
                 j = 1
                 while cnt24 > 0 {
-                  sum = (((((((v1 * c[c_off + ((j - 1) + ldc * (1 - 1))]) + (v2 * c[c_off + ((j - 1) + ldc * (2 - 1))])) + (v3 * c[c_off + ((j - 1) + ldc * (3 - 1))])) + (v4 * c[c_off + ((j - 1) + ldc * (4 - 1))])) + (v5 * c[c_off + ((j - 1) + ldc * (5 - 1))])) + (v6 * c[c_off + ((j - 1) + ldc * (6 - 1))])) + (v7 * c[c_off + ((j - 1) + ldc * (7 - 1))])) + (v8 * c[c_off + ((j - 1) + ldc * (8 - 1))])
-                  c[c_off + ((j - 1) + ldc * (1 - 1))] = c[c_off + ((j - 1) + ldc * (1 - 1))] - (sum * t1)
-                  c[c_off + ((j - 1) + ldc * (2 - 1))] = c[c_off + ((j - 1) + ldc * (2 - 1))] - (sum * t2)
-                  c[c_off + ((j - 1) + ldc * (3 - 1))] = c[c_off + ((j - 1) + ldc * (3 - 1))] - (sum * t3)
-                  c[c_off + ((j - 1) + ldc * (4 - 1))] = c[c_off + ((j - 1) + ldc * (4 - 1))] - (sum * t4)
-                  c[c_off + ((j - 1) + ldc * (5 - 1))] = c[c_off + ((j - 1) + ldc * (5 - 1))] - (sum * t5)
-                  c[c_off + ((j - 1) + ldc * (6 - 1))] = c[c_off + ((j - 1) + ldc * (6 - 1))] - (sum * t6)
-                  c[c_off + ((j - 1) + ldc * (7 - 1))] = c[c_off + ((j - 1) + ldc * (7 - 1))] - (sum * t7)
-                  c[c_off + ((j - 1) + ldc * (8 - 1))] = c[c_off + ((j - 1) + ldc * (8 - 1))] - (sum * t8)
+                  sum = v1 * c[c_off + (j - 1 + ldc * (1 - 1))] +
+                    v2 * c[c_off + (j - 1 + ldc * (2 - 1))] +
+                    v3 * c[c_off + (j - 1 + ldc * (3 - 1))] +
+                    v4 * c[c_off + (j - 1 + ldc * (4 - 1))] +
+                    v5 * c[c_off + (j - 1 + ldc * (5 - 1))] +
+                    v6 * c[c_off + (j - 1 + ldc * (6 - 1))] +
+                    v7 * c[c_off + (j - 1 + ldc * (7 - 1))] +
+                    v8 * c[c_off + (j - 1 + ldc * (8 - 1))]
+                  c[c_off + (j - 1 + ldc * (1 - 1))] = c[c_off +
+                    (j - 1 + ldc * (1 - 1))] -
+                    sum * t1
+                  c[c_off + (j - 1 + ldc * (2 - 1))] = c[c_off +
+                    (j - 1 + ldc * (2 - 1))] -
+                    sum * t2
+                  c[c_off + (j - 1 + ldc * (3 - 1))] = c[c_off +
+                    (j - 1 + ldc * (3 - 1))] -
+                    sum * t3
+                  c[c_off + (j - 1 + ldc * (4 - 1))] = c[c_off +
+                    (j - 1 + ldc * (4 - 1))] -
+                    sum * t4
+                  c[c_off + (j - 1 + ldc * (5 - 1))] = c[c_off +
+                    (j - 1 + ldc * (5 - 1))] -
+                    sum * t5
+                  c[c_off + (j - 1 + ldc * (6 - 1))] = c[c_off +
+                    (j - 1 + ldc * (6 - 1))] -
+                    sum * t6
+                  c[c_off + (j - 1 + ldc * (7 - 1))] = c[c_off +
+                    (j - 1 + ldc * (7 - 1))] -
+                    sum * t7
+                  c[c_off + (j - 1 + ldc * (8 - 1))] = c[c_off +
+                    (j - 1 + ldc * (8 - 1))] -
+                    sum * t8
                   j = j + 1
                   cnt24 = cnt24 - 1
                 }
@@ -639,16 +908,42 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt25 = i_max(0, (m - 1 + 1) / 1)
                 j = 1
                 while cnt25 > 0 {
-                  sum = ((((((((v1 * c[c_off + ((j - 1) + ldc * (1 - 1))]) + (v2 * c[c_off + ((j - 1) + ldc * (2 - 1))])) + (v3 * c[c_off + ((j - 1) + ldc * (3 - 1))])) + (v4 * c[c_off + ((j - 1) + ldc * (4 - 1))])) + (v5 * c[c_off + ((j - 1) + ldc * (5 - 1))])) + (v6 * c[c_off + ((j - 1) + ldc * (6 - 1))])) + (v7 * c[c_off + ((j - 1) + ldc * (7 - 1))])) + (v8 * c[c_off + ((j - 1) + ldc * (8 - 1))])) + (v9 * c[c_off + ((j - 1) + ldc * (9 - 1))])
-                  c[c_off + ((j - 1) + ldc * (1 - 1))] = c[c_off + ((j - 1) + ldc * (1 - 1))] - (sum * t1)
-                  c[c_off + ((j - 1) + ldc * (2 - 1))] = c[c_off + ((j - 1) + ldc * (2 - 1))] - (sum * t2)
-                  c[c_off + ((j - 1) + ldc * (3 - 1))] = c[c_off + ((j - 1) + ldc * (3 - 1))] - (sum * t3)
-                  c[c_off + ((j - 1) + ldc * (4 - 1))] = c[c_off + ((j - 1) + ldc * (4 - 1))] - (sum * t4)
-                  c[c_off + ((j - 1) + ldc * (5 - 1))] = c[c_off + ((j - 1) + ldc * (5 - 1))] - (sum * t5)
-                  c[c_off + ((j - 1) + ldc * (6 - 1))] = c[c_off + ((j - 1) + ldc * (6 - 1))] - (sum * t6)
-                  c[c_off + ((j - 1) + ldc * (7 - 1))] = c[c_off + ((j - 1) + ldc * (7 - 1))] - (sum * t7)
-                  c[c_off + ((j - 1) + ldc * (8 - 1))] = c[c_off + ((j - 1) + ldc * (8 - 1))] - (sum * t8)
-                  c[c_off + ((j - 1) + ldc * (9 - 1))] = c[c_off + ((j - 1) + ldc * (9 - 1))] - (sum * t9)
+                  sum = v1 * c[c_off + (j - 1 + ldc * (1 - 1))] +
+                    v2 * c[c_off + (j - 1 + ldc * (2 - 1))] +
+                    v3 * c[c_off + (j - 1 + ldc * (3 - 1))] +
+                    v4 * c[c_off + (j - 1 + ldc * (4 - 1))] +
+                    v5 * c[c_off + (j - 1 + ldc * (5 - 1))] +
+                    v6 * c[c_off + (j - 1 + ldc * (6 - 1))] +
+                    v7 * c[c_off + (j - 1 + ldc * (7 - 1))] +
+                    v8 * c[c_off + (j - 1 + ldc * (8 - 1))] +
+                    v9 * c[c_off + (j - 1 + ldc * (9 - 1))]
+                  c[c_off + (j - 1 + ldc * (1 - 1))] = c[c_off +
+                    (j - 1 + ldc * (1 - 1))] -
+                    sum * t1
+                  c[c_off + (j - 1 + ldc * (2 - 1))] = c[c_off +
+                    (j - 1 + ldc * (2 - 1))] -
+                    sum * t2
+                  c[c_off + (j - 1 + ldc * (3 - 1))] = c[c_off +
+                    (j - 1 + ldc * (3 - 1))] -
+                    sum * t3
+                  c[c_off + (j - 1 + ldc * (4 - 1))] = c[c_off +
+                    (j - 1 + ldc * (4 - 1))] -
+                    sum * t4
+                  c[c_off + (j - 1 + ldc * (5 - 1))] = c[c_off +
+                    (j - 1 + ldc * (5 - 1))] -
+                    sum * t5
+                  c[c_off + (j - 1 + ldc * (6 - 1))] = c[c_off +
+                    (j - 1 + ldc * (6 - 1))] -
+                    sum * t6
+                  c[c_off + (j - 1 + ldc * (7 - 1))] = c[c_off +
+                    (j - 1 + ldc * (7 - 1))] -
+                    sum * t7
+                  c[c_off + (j - 1 + ldc * (8 - 1))] = c[c_off +
+                    (j - 1 + ldc * (8 - 1))] -
+                    sum * t8
+                  c[c_off + (j - 1 + ldc * (9 - 1))] = c[c_off +
+                    (j - 1 + ldc * (9 - 1))] -
+                    sum * t9
                   j = j + 1
                   cnt25 = cnt25 - 1
                 }
@@ -679,17 +974,46 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
                 let mut cnt26 = i_max(0, (m - 1 + 1) / 1)
                 j = 1
                 while cnt26 > 0 {
-                  sum = (((((((((v1 * c[c_off + ((j - 1) + ldc * (1 - 1))]) + (v2 * c[c_off + ((j - 1) + ldc * (2 - 1))])) + (v3 * c[c_off + ((j - 1) + ldc * (3 - 1))])) + (v4 * c[c_off + ((j - 1) + ldc * (4 - 1))])) + (v5 * c[c_off + ((j - 1) + ldc * (5 - 1))])) + (v6 * c[c_off + ((j - 1) + ldc * (6 - 1))])) + (v7 * c[c_off + ((j - 1) + ldc * (7 - 1))])) + (v8 * c[c_off + ((j - 1) + ldc * (8 - 1))])) + (v9 * c[c_off + ((j - 1) + ldc * (9 - 1))])) + (v10 * c[c_off + ((j - 1) + ldc * (10 - 1))])
-                  c[c_off + ((j - 1) + ldc * (1 - 1))] = c[c_off + ((j - 1) + ldc * (1 - 1))] - (sum * t1)
-                  c[c_off + ((j - 1) + ldc * (2 - 1))] = c[c_off + ((j - 1) + ldc * (2 - 1))] - (sum * t2)
-                  c[c_off + ((j - 1) + ldc * (3 - 1))] = c[c_off + ((j - 1) + ldc * (3 - 1))] - (sum * t3)
-                  c[c_off + ((j - 1) + ldc * (4 - 1))] = c[c_off + ((j - 1) + ldc * (4 - 1))] - (sum * t4)
-                  c[c_off + ((j - 1) + ldc * (5 - 1))] = c[c_off + ((j - 1) + ldc * (5 - 1))] - (sum * t5)
-                  c[c_off + ((j - 1) + ldc * (6 - 1))] = c[c_off + ((j - 1) + ldc * (6 - 1))] - (sum * t6)
-                  c[c_off + ((j - 1) + ldc * (7 - 1))] = c[c_off + ((j - 1) + ldc * (7 - 1))] - (sum * t7)
-                  c[c_off + ((j - 1) + ldc * (8 - 1))] = c[c_off + ((j - 1) + ldc * (8 - 1))] - (sum * t8)
-                  c[c_off + ((j - 1) + ldc * (9 - 1))] = c[c_off + ((j - 1) + ldc * (9 - 1))] - (sum * t9)
-                  c[c_off + ((j - 1) + ldc * (10 - 1))] = c[c_off + ((j - 1) + ldc * (10 - 1))] - (sum * t10)
+                  sum = v1 * c[c_off + (j - 1 + ldc * (1 - 1))] +
+                    v2 * c[c_off + (j - 1 + ldc * (2 - 1))] +
+                    v3 * c[c_off + (j - 1 + ldc * (3 - 1))] +
+                    v4 * c[c_off + (j - 1 + ldc * (4 - 1))] +
+                    v5 * c[c_off + (j - 1 + ldc * (5 - 1))] +
+                    v6 * c[c_off + (j - 1 + ldc * (6 - 1))] +
+                    v7 * c[c_off + (j - 1 + ldc * (7 - 1))] +
+                    v8 * c[c_off + (j - 1 + ldc * (8 - 1))] +
+                    v9 * c[c_off + (j - 1 + ldc * (9 - 1))] +
+                    v10 * c[c_off + (j - 1 + ldc * (10 - 1))]
+                  c[c_off + (j - 1 + ldc * (1 - 1))] = c[c_off +
+                    (j - 1 + ldc * (1 - 1))] -
+                    sum * t1
+                  c[c_off + (j - 1 + ldc * (2 - 1))] = c[c_off +
+                    (j - 1 + ldc * (2 - 1))] -
+                    sum * t2
+                  c[c_off + (j - 1 + ldc * (3 - 1))] = c[c_off +
+                    (j - 1 + ldc * (3 - 1))] -
+                    sum * t3
+                  c[c_off + (j - 1 + ldc * (4 - 1))] = c[c_off +
+                    (j - 1 + ldc * (4 - 1))] -
+                    sum * t4
+                  c[c_off + (j - 1 + ldc * (5 - 1))] = c[c_off +
+                    (j - 1 + ldc * (5 - 1))] -
+                    sum * t5
+                  c[c_off + (j - 1 + ldc * (6 - 1))] = c[c_off +
+                    (j - 1 + ldc * (6 - 1))] -
+                    sum * t6
+                  c[c_off + (j - 1 + ldc * (7 - 1))] = c[c_off +
+                    (j - 1 + ldc * (7 - 1))] -
+                    sum * t7
+                  c[c_off + (j - 1 + ldc * (8 - 1))] = c[c_off +
+                    (j - 1 + ldc * (8 - 1))] -
+                    sum * t8
+                  c[c_off + (j - 1 + ldc * (9 - 1))] = c[c_off +
+                    (j - 1 + ldc * (9 - 1))] -
+                    sum * t9
+                  c[c_off + (j - 1 + ldc * (10 - 1))] = c[c_off +
+                    (j - 1 + ldc * (10 - 1))] -
+                    sum * t10
                   j = j + 1
                   cnt26 = cnt26 - 1
                 }
@@ -703,12 +1027,8 @@ pub fn dlarfx(side : String, m : Int, n : Int, v : FixedArray[Double], tau : Dou
         pc2 = 1
         continue tb1~
       }
-      1 => {
-        return
-      }
-      2 => {
-        return
-      }
+      1 => return
+      2 => return
       _ => panic()
     }
   }

@@ -14,7 +14,9 @@ fn make_expt(base : Value, exponent : Value) -> Value raise {
 /// there (scifac__acceptable_power) and cannot be called.
 fn acceptable_power(x : Value) -> Value raise {
   ignore(x)
-  lisp_error("ACCEPTABLE-POWER is a macro expanded inline in FACTOROUT-MONOMIAL")
+  lisp_error(
+    "ACCEPTABLE-POWER is a macro expanded inline in FACTOROUT-MONOMIAL",
+  )
 }
 
 ///|
@@ -105,7 +107,7 @@ fn factorout_monomial(exp_ : Value) -> Value raise {
   let lead_term = cadr(exp)
   let mut alone = true
   let mut minuslogic = length(exp) > 3 &&
-    {
+    ({
       let minusobj = car(last(exp))
       if integerp(minusobj) {
         minusp(minusobj)
@@ -114,7 +116,7 @@ fn factorout_monomial(exp_ : Value) -> Value raise {
       } else {
         false
       }
-    }
+    })
   let mut rem_prod : Value = if d_mapatom(lead_term).truthy() ||
     eq(caar(lead_term), q_mexpt) {
     list1(lead_term)
@@ -244,15 +246,13 @@ fn factorout_monomial(exp_ : Value) -> Value raise {
       let number = d_numberp(minpow.val).truthy()
       let mut ge = cddr(exp)
       let expon_sign = truth &&
-        (
-          if number {
-            mnegp(minpow.val).truthy()
-          } else if mtimesp(minpow.val).truthy() {
-            equal(Fix(-1L), cadr(minpow.val))
-          } else {
-            false
-          }
-        )
+        (if number {
+          mnegp(minpow.val).truthy()
+        } else if mtimesp(minpow.val).truthy() {
+          equal(Fix(-1L), cadr(minpow.val))
+        } else {
+          false
+        })
       let nstate = integerp(minpow.val)
       let mut returned = false
       while ge.truthy() {
@@ -343,11 +343,14 @@ fn factorout_monomial(exp_ : Value) -> Value raise {
           minpow.val = mul2(Fix(-1L), minpow.val)
         }
         let minpow = minpow.val
-        monomials = scifac__snoc(monomials, if equal(minpow, Fix(1L)) {
-          var_
-        } else {
-          make_expt(cadr(potentl_mon), minpow)
-        })
+        monomials = scifac__snoc(
+          monomials,
+          if equal(minpow, Fix(1L)) {
+            var_
+          } else {
+            make_expt(cadr(potentl_mon), minpow)
+          },
+        )
         let mut deflate = cdr(exp)
         let mut d_follow = exp
         let mut pl = place
@@ -371,7 +374,15 @@ fn factorout_monomial(exp_ : Value) -> Value raise {
             } else if next {
               rplaca(deflate, cadar(deflate)) |> ignore
             } else {
-              rplaca(cddar(deflate), if nstate { num_sub(pownum, minpow) } else { sub(pownum, minpow) }) |> ignore
+              rplaca(
+                cddar(deflate),
+                if nstate {
+                  num_sub(pownum, minpow)
+                } else {
+                  sub(pownum, minpow)
+                },
+              )
+              |> ignore
             }
           } else {
             let term = car(deflate)
@@ -407,7 +418,15 @@ fn factorout_monomial(exp_ : Value) -> Value raise {
             } else if next {
               rplaca(point, cadar(point)) |> ignore
             } else {
-              rplaca(cddar(point), if nstate { num_sub(pownum, minpow) } else { sub(pownum, minpow) }) |> ignore
+              rplaca(
+                cddar(point),
+                if nstate {
+                  num_sub(pownum, minpow)
+                } else {
+                  sub(pownum, minpow)
+                },
+              )
+              |> ignore
             }
           }
           d_follow = deflate
@@ -424,10 +443,9 @@ fn factorout_monomial(exp_ : Value) -> Value raise {
   if monomials is Nil {
     exp
   } else {
-    with_special(q_d_negdistrib, Nil, () => muln(
-      append(monomials, list1(addn(cdr(exp), Nil))),
-      Nil,
-    ))
+    with_special(q_d_negdistrib, Nil, () => {
+      muln(append(monomials, list1(addn(cdr(exp), Nil))), Nil)
+    })
   }
 }
 

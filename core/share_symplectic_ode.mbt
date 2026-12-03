@@ -53,7 +53,9 @@ fn expr_to_compiled_fun(e : Value, ntype : Value, args : Value) -> Value raise {
   let mut ntype = ntype
   if !list_member(
       ntype,
-      list([q_d_any, q_d_boolean, q_d_fixnum, q_d_number, q_d_rational, q_d_float]),
+      list([
+        q_d_any, q_d_boolean, q_d_fixnum, q_d_number, q_d_rational, q_d_float,
+      ]),
     ).truthy() {
     mtell(
       list([
@@ -116,10 +118,12 @@ fn d_poisson_bracket(f : Value, g : Value, p : Value, q : Value) -> Value raise 
     |> ignore
   }
   let terms = mapcar2(
-    (pk, qk) => sub(
-      mul2(d_diff(list([f, qk])), d_diff(list([g, pk]))),
-      mul2(d_diff(list([f, pk])), d_diff(list([g, qk]))),
-    ),
+    (pk, qk) => {
+      sub(
+        mul2(d_diff(list([f, qk])), d_diff(list([g, pk]))),
+        mul2(d_diff(list([f, pk])), d_diff(list([g, qk]))),
+      )
+    },
     p,
     q,
   )
@@ -153,8 +157,8 @@ fn d_symplectic_ode(
   qo : Value,
   dt : Value,
   nn : Value,
-  sym_method? : Value = q_d_symplectic_euler,
-  ntype? : Value = q_d_float,
+  sym_method~ : Value = q_d_symplectic_euler,
+  ntype~ : Value = q_d_float,
 ) -> Value raise {
   let mut p = p
   let mut q = q
@@ -198,24 +202,31 @@ fn d_symplectic_ode(
   }
   let mut args = append(p, append(q, list1(ddt)))
   let update_p = mapcar2(
-    (pk, qk) => expr_to_compiled_fun(
-      sub(pk, mult(ddt, d_diff(list([ham, qk])))),
-      ntype,
-      args,
-    ),
+    (pk, qk) => {
+      expr_to_compiled_fun(
+        sub(pk, mult(ddt, d_diff(list([ham, qk])))),
+        ntype,
+        args,
+      )
+    },
     p,
     q,
   )
   let update_q = mapcar2(
-    (pk, qk) => expr_to_compiled_fun(
-      add2(qk, mult(ddt, d_diff(list([ham, pk])))),
-      ntype,
-      args,
-    ),
+    (pk, qk) => {
+      expr_to_compiled_fun(
+        add2(qk, mult(ddt, d_diff(list([ham, pk])))),
+        ntype,
+        args,
+      )
+    },
     p,
     q,
   )
-  let mut cfs = gethash(sym_method, symval(q_ear_symplectic_method_coefficients))
+  let mut cfs = gethash(
+    sym_method,
+    symval(q_ear_symplectic_method_coefficients),
+  )
   if !cfs.truthy() {
     // build a list of all methods
     let mut all_methods : Value = Nil
@@ -231,10 +242,9 @@ fn d_symplectic_ode(
     |> ignore
   }
   cfs = mapcar(
-    x => cons(
-      mcoerce(mul2(dt, car(x)), ntype),
-      mcoerce(mul2(dt, cdr(x)), ntype),
-    ),
+    x => {
+      cons(mcoerce(mul2(dt, car(x)), ntype), mcoerce(mul2(dt, cdr(x)), ntype))
+    },
     cfs,
   )
   let mut poo = car(po)
@@ -290,10 +300,7 @@ fn init_share_symplectic_ode() -> Unit raise {
   sethash(
     q_d_verlet,
     coeffs,
-    list([
-      cons(int(0), div(int(1), int(2))),
-      cons(int(1), div(int(1), int(2))),
-    ]),
+    list([cons(int(0), div(int(1), int(2))), cons(int(1), div(int(1), int(2)))]),
   )
   |> ignore
   sethash(q_d_verlet, digits, q_d_inf) |> ignore

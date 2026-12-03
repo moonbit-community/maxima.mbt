@@ -2,44 +2,88 @@
 // share/odepack/src/dlsodar.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dlsodar_mord : FixedArray[Int32] = [12, 5]
 
 ///|
-let dlsodar_mord : FixedArray[Int] = [12, 5]
+let dlsodar_mxstp0 : Int32 = 500
 
 ///|
-let dlsodar_mxstp0 : Int = 500
-
-///|
-let dlsodar_mxhnl0 : Int = 10
+let dlsodar_mxhnl0 : Int32 = 10
 
 ///|
 /// Translated from ODEPACK routine DLSODAR (share/odepack/src/dlsodar.lisp).
-pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, neq : FixedArray[Int], y : FixedArray[Double], t_ : Double, tout : Double, itol : Int, rtol : FixedArray[Double], atol : FixedArray[Double], itask : Int, istate : Int, iopt : Int, rwork : FixedArray[Double], lrw : Int, iwork : FixedArray[Int], liw : Int, jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise, jt : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int) -> Unit raise, ng : Int, jroot : FixedArray[Int]) -> (Double, Int) raise {
+pub fn dlsodar(
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  t_ : Double,
+  tout : Double,
+  itol : Int32,
+  rtol : FixedArray[Double],
+  atol : FixedArray[Double],
+  itask : Int32,
+  istate : Int32,
+  iopt : Int32,
+  rwork : FixedArray[Double],
+  lrw : Int32,
+  iwork : FixedArray[Int32],
+  liw : Int32,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Unit raise,
+  jt : Int32,
+  g : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  ng : Int32,
+  jroot : FixedArray[Int32],
+) -> (Double, Int32) raise {
   let mut t_ = t_
   let mut istate = istate
-  let mut mu : Int = 0
-  let mut ml : Int = 0
-  let mut lf0 : Int = 0
-  let mut lenwm : Int = 0
-  let mut lenrw : Int = 0
-  let mut leniw : Int = 0
-  let mut kgo : Int = 0
-  let mut imxer : Int = 0
-  let mut iflag : Int = 0
-  let mut i2 : Int = 0
-  let mut i1 : Int = 0
-  let mut i : Int = 0
-  let mut lenrwc : Int = 0
-  let mut leniwc : Int = 0
-  let mut len2 : Int = 0
-  let mut len1s : Int = 0
-  let mut len1n : Int = 0
-  let mut len1c : Int = 0
-  let mut len1 : Int = 0
-  let mut lyhnew : Int = 0
-  let mut lenyh : Int = 0
-  let mut irt : Int = 0
-  let mut irfp : Int = 0
+  let mut mu : Int32 = 0
+  let mut ml : Int32 = 0
+  let mut lf0 : Int32 = 0
+  let mut lenwm : Int32 = 0
+  let mut lenrw : Int32 = 0
+  let mut leniw : Int32 = 0
+  let mut kgo : Int32 = 0
+  let mut imxer : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i : Int32 = 0
+  let mut lenrwc : Int32 = 0
+  let mut leniwc : Int32 = 0
+  let mut len2 : Int32 = 0
+  let mut len1s : Int32 = 0
+  let mut len1n : Int32 = 0
+  let mut len1c : Int32 = 0
+  let mut len1 : Int32 = 0
+  let mut lyhnew : Int32 = 0
+  let mut lenyh : Int32 = 0
+  let mut irt : Int32 = 0
+  let mut irfp : Int32 = 0
   let mut w0 : Double = 0.0
   let mut sum : Double = 0.0
   let mut size : Double = 0.0
@@ -64,11 +108,11 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
   tb1~: while true {
     match pc2 {
       0 => {
-        if (istate < 1) || (istate > 3) {
+        if istate < 1 || istate > 3 {
           pc2 = 49
           continue tb1~
         }
-        if (itask < 1) || (itask > 5) {
+        if itask < 1 || itask > 5 {
           pc2 = 50
           continue tb1~
         }
@@ -114,15 +158,15 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
       }
       3 => {
         dls001_part_1[31] = neq[1 - 1]
-        if (itol < 1) || (itol > 4) {
+        if itol < 1 || itol > 4 {
           pc2 = 54
           continue tb1~
         }
-        if (iopt < 0) || (iopt > 1) {
+        if iopt < 0 || iopt > 1 {
           pc2 = 55
           continue tb1~
         }
-        if (jt == 3) || (jt < 1) || (jt > 5) {
+        if jt == 3 || jt < 1 || jt > 5 {
           pc2 = 56
           continue tb1~
         }
@@ -133,11 +177,11 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         }
         ml = iwork[1 - 1]
         mu = iwork[2 - 1]
-        if (ml < 0) || (ml >= dls001_part_1[31]) {
+        if ml < 0 || ml >= dls001_part_1[31] {
           pc2 = 57
           continue tb1~
         }
-        if (mu < 0) || (mu >= dls001_part_1[31]) {
+        if mu < 0 || mu >= dls001_part_1[31] {
           pc2 = 58
           continue tb1~
         }
@@ -153,7 +197,7 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           pc2 = 5
           continue tb1~
         }
-        if (dlsr01_part_1[5] == 0) && (ng != dlsr01_part_1[7]) {
+        if dlsr01_part_1[5] == 0 && ng != dlsr01_part_1[7] {
           pc2 = 79
           continue tb1~
         }
@@ -183,7 +227,7 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
       }
       6 => {
         dlsa01_part_1[2] = iwork[5 - 1]
-        if (dlsa01_part_1[2] < 0) || (dlsa01_part_1[2] > 1) {
+        if dlsa01_part_1[2] < 0 || dlsa01_part_1[2] > 1 {
           pc2 = 59
           continue tb1~
         }
@@ -226,7 +270,7 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           dlsa01_part_1[8] = 100
         }
         dlsa01_part_1[8] = i_min(dlsa01_part_1[8], dlsodar_mord[2 - 1])
-        if ((tout - t_) * h0) < 0.0 {
+        if (tout - t_) * h0 < 0.0 {
           pc2 = 62
           continue tb1~
         }
@@ -270,7 +314,7 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           continue tb1~
         }
         lenyh = dls001_part_1[18] * dls001_part_1[5]
-        if lrw < ((lyhnew - 1) + lenyh) {
+        if lrw < lyhnew - 1 + lenyh {
           pc2 = 9
           continue tb1~
         }
@@ -284,14 +328,14 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       9 => {
-        len1n = (lyhnew - 1) + ((dlsa01_part_1[7] + 1) * dls001_part_1[5])
-        len1s = (lyhnew - 1) + ((dlsa01_part_1[8] + 1) * dls001_part_1[5])
+        len1n = lyhnew - 1 + (dlsa01_part_1[7] + 1) * dls001_part_1[5]
+        len1s = lyhnew - 1 + (dlsa01_part_1[8] + 1) * dls001_part_1[5]
         dls001_part_1[23] = len1s + 1
         if jt <= 2 {
-          lenwm = (dls001_part_1[31] * dls001_part_1[31]) + 2
+          lenwm = dls001_part_1[31] * dls001_part_1[31] + 2
         }
         if jt >= 4 {
-          lenwm = ((((2 * ml) + mu) + 1) * dls001_part_1[31]) + 2
+          lenwm = (2 * ml + mu + 1) * dls001_part_1[31] + 2
         }
         len1s = len1s + lenwm
         len1c = len1n
@@ -310,19 +354,19 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           leniwc = leniw
         }
         iwork[18 - 1] = leniw
-        if (istate == 1) && (lrw < lenrwc) {
+        if istate == 1 && lrw < lenrwc {
           pc2 = 65
           continue tb1~
         }
-        if (istate == 1) && (liw < leniwc) {
+        if istate == 1 && liw < leniwc {
           pc2 = 66
           continue tb1~
         }
-        if (istate == 3) && (lrw < lenrwc) {
+        if istate == 3 && lrw < lenrwc {
           pc2 = 45
           continue tb1~
         }
-        if (istate == 3) && (liw < leniwc) {
+        if istate == 3 && liw < leniwc {
           pc2 = 46
           continue tb1~
         }
@@ -334,11 +378,17 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         }
         dlsa01_part_1[0] = 2
         dls001_part_1[20] = len1c + 1
-        msg = f2cl_string("DLSODAR-  Warning.. RWORK length is sufficient for now, but ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  Warning.. RWORK length is sufficient for now, but ", 60,
+        )
         xerrwd(msg, 60, 103, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      may not be later.  Integration will proceed anyway.   ", 60)
+        msg = f2cl_string(
+          "      may not be later.  Integration will proceed anyway.   ", 60,
+        )
         xerrwd(msg, 60, 103, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      Length needed is LENRW = I1, while LRW = I2.", 60)
+        msg = f2cl_string(
+          "      Length needed is LENRW = I1, while LRW = I2.", 60,
+        )
         xerrwd(msg, 50, 103, 0, 2, lenrw, lrw, 0, 0.0, 0.0)
         pc2 = 10
         continue tb1~
@@ -352,11 +402,17 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           continue tb1~
         }
         dlsa01_part_1[1] = 2
-        msg = f2cl_string("DLSODAR-  Warning.. IWORK length is sufficient for now, but ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  Warning.. IWORK length is sufficient for now, but ", 60,
+        )
         xerrwd(msg, 60, 104, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      may not be later.  Integration will proceed anyway.   ", 60)
+        msg = f2cl_string(
+          "      may not be later.  Integration will proceed anyway.   ", 60,
+        )
         xerrwd(msg, 60, 104, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      Length needed is LENIW = I1, while LIW = I2.", 60)
+        msg = f2cl_string(
+          "      Length needed is LENIW = I1, while LIW = I2.", 60,
+        )
         xerrwd(msg, 50, 104, 0, 2, leniw, liw, 0, 0.0, 0.0)
         pc2 = 11
         continue tb1~
@@ -370,7 +426,7 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           if itol >= 3 {
             rtoli = rtol[i - 1]
           }
-          if (itol == 2) || (itol == 4) {
+          if itol == 2 || itol == 4 {
             atoli = atol[i - 1]
           }
           if rtoli < 0.0 {
@@ -393,8 +449,8 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           pc2 = 17
           continue tb1~
         }
-        i1 = dls001_part_1[19] + (dls001_part_1[18] * dls001_part_1[5])
-        i2 = (dls001_part_1[19] + ((dls001_part_1[27] + 1) * dls001_part_1[5])) - 1
+        i1 = dls001_part_1[19] + dls001_part_1[18] * dls001_part_1[5]
+        i2 = dls001_part_1[19] + (dls001_part_1[27] + 1) * dls001_part_1[5] - 1
         if i1 > i2 {
           pc2 = 17
           continue tb1~
@@ -414,16 +470,16 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         dls001_part_0[216] = t_
         dlsa01_part_0[0] = t_
         dls001_part_1[27] = dlsa01_part_1[7]
-        if (itask != 4) && (itask != 5) {
+        if itask != 4 && itask != 5 {
           pc2 = 13
           continue tb1~
         }
         tcrit = rwork[1 - 1]
-        if ((tcrit - tout) * (tout - t_)) < 0.0 {
+        if (tcrit - tout) * (tout - t_) < 0.0 {
           pc2 = 73
           continue tb1~
         }
-        if (h0 != 0.0) && ((((t_ + h0) - tcrit) * h0) > 0.0) {
+        if h0 != 0.0 && (t_ + h0 - tcrit) * h0 > 0.0 {
           h0 = tcrit - t_
         }
         pc2 = 13
@@ -449,21 +505,31 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         let mut cnt5 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          rwork[((i + dls001_part_1[19]) - 1) - 1] = y[i - 1]
+          rwork[i + dls001_part_1[19] - 1 - 1] = y[i - 1]
           i = i + 1
           cnt5 = cnt5 - 1
         }
         dls001_part_1[32] = 1
         dls001_part_0[211] = 1.0
-        dewset(dls001_part_1[31], itol, rtol, atol, rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1)
+        dewset(
+          dls001_part_1[31],
+          itol,
+          rtol,
+          atol,
+          rwork,
+          dls001_part_1[19] - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+        )
         let mut cnt6 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt6 > 0 {
-          if (rwork[((i + dls001_part_1[20]) - 1) - 1]) <= 0.0 {
+          if rwork[i + dls001_part_1[20] - 1 - 1] <= 0.0 {
             pc2 = 69
             continue tb1~
           }
-          rwork[((i + dls001_part_1[20]) - 1) - 1] = 1.0 / (rwork[((i + dls001_part_1[20]) - 1) - 1])
+          rwork[i + dls001_part_1[20] - 1 - 1] = 1.0 /
+            rwork[i + dls001_part_1[20] - 1 - 1]
           i = i + 1
           cnt6 = cnt6 - 1
         }
@@ -471,9 +537,9 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           pc2 = 16
           continue tb1~
         }
-        tdist = d_abs((tout - t_))
+        tdist = d_abs(tout - t_)
         w0 = d_max(d_abs(t_), d_abs(tout))
-        if tdist < ((2.0 * dls001_part_0[217]) * w0) {
+        if tdist < 2.0 * dls001_part_0[217] * w0 {
           pc2 = 70
           continue tb1~
         }
@@ -501,12 +567,12 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         let mut cnt8 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt8 > 0 {
-          if (itol == 2) || (itol == 4) {
+          if itol == 2 || itol == 4 {
             atoli = atol[i - 1]
           }
           ayi = d_abs(y[i - 1])
           if ayi != 0.0 {
-            tol = d_max(tol, (atoli / ayi))
+            tol = d_max(tol, atoli / ayi)
           }
           i = i + 1
           cnt8 = cnt8 - 1
@@ -515,18 +581,24 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       15 => {
-        tol = d_max(tol, (100.0 * dls001_part_0[217]))
+        tol = d_max(tol, 100.0 * dls001_part_0[217])
         tol = d_min(tol, 0.001)
-        sum = dmnorm(dls001_part_1[31], rwork, lf0 - 1, rwork, dls001_part_1[20] - 1)
-        sum = (1.0 / ((tol * w0) * w0)) + (tol * (sum * sum))
-        h0 = 1.0 / (f_sqrt(sum))
+        sum = dmnorm(
+          dls001_part_1[31],
+          rwork,
+          lf0 - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+        )
+        sum = 1.0 / (tol * w0 * w0) + tol * (sum * sum)
+        h0 = 1.0 / f_sqrt(sum)
         h0 = d_min(h0, tdist)
-        h0 = d_sign(h0, (tout - t_))
+        h0 = d_sign(h0, tout - t_)
         pc2 = 16
         continue tb1~
       }
       16 => {
-        rh = (d_abs(h0)) * dls001_part_0[213]
+        rh = d_abs(h0) * dls001_part_0[213]
         if rh > 1.0 {
           h0 = h0 / rh
         }
@@ -534,7 +606,7 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         let mut cnt9 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
-          rwork[((i + lf0) - 1) - 1] = h0 * rwork[((i + lf0) - 1) - 1]
+          rwork[i + lf0 - 1 - 1] = h0 * rwork[i + lf0 - 1 - 1]
           i = i + 1
           cnt9 = cnt9 - 1
         }
@@ -544,7 +616,23 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           pc2 = 26
           continue tb1~
         }
-        let mv10 = drchek(1, g, neq, y, rwork, dls001_part_1[19] - 1, dls001_part_1[5], rwork, dlsr01_part_1[0] - 1, rwork, dlsr01_part_1[1] - 1, rwork, dlsr01_part_1[2] - 1, jroot, irt)
+        let mv10 = drchek(
+          1,
+          g,
+          neq,
+          y,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          rwork,
+          dlsr01_part_1[0] - 1,
+          rwork,
+          dlsr01_part_1[1] - 1,
+          rwork,
+          dlsr01_part_1[2] - 1,
+          jroot,
+          irt,
+        )
         irt = mv10
         if irt == 0 {
           pc2 = 26
@@ -560,10 +648,26 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           pc2 = 18
           continue tb1~
         }
-        if (itask == 1) || (itask == 4) {
+        if itask == 1 || itask == 4 {
           dlsr01_part_0[4] = tout
         }
-        let mv11 = drchek(2, g, neq, y, rwork, dls001_part_1[19] - 1, dls001_part_1[5], rwork, dlsr01_part_1[0] - 1, rwork, dlsr01_part_1[1] - 1, rwork, dlsr01_part_1[2] - 1, jroot, irt)
+        let mv11 = drchek(
+          2,
+          g,
+          neq,
+          y,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          rwork,
+          dlsr01_part_1[0] - 1,
+          rwork,
+          dlsr01_part_1[1] - 1,
+          rwork,
+          dlsr01_part_1[2] - 1,
+          jroot,
+          irt,
+        )
         irt = mv11
         if irt != 1 {
           pc2 = 18
@@ -577,7 +681,7 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
       }
       18 => {
         dlsr01_part_1[5] = 0
-        if (irfp == 1) && (dlsr01_part_0[3] != dls001_part_0[216]) && (itask == 2) {
+        if irfp == 1 && dlsr01_part_0[3] != dls001_part_0[216] && itask == 2 {
           pc2 = 37
           continue tb1~
         }
@@ -608,11 +712,19 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       19 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 24
           continue tb1~
         }
-        let mv12 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv12 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv12
         if iflag != 0 {
           pc2 = 75
@@ -623,12 +735,13 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       20 => {
-        tp = dls001_part_0[216] - (dls001_part_0[214] * (1.0 + (100.0 * dls001_part_0[217])))
-        if ((tp - tout) * dls001_part_0[211]) > 0.0 {
+        tp = dls001_part_0[216] -
+          dls001_part_0[214] * (1.0 + 100.0 * dls001_part_0[217])
+        if (tp - tout) * dls001_part_0[211] > 0.0 {
           pc2 = 71
           continue tb1~
         }
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 24
           continue tb1~
         }
@@ -638,19 +751,27 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
       }
       21 => {
         tcrit = rwork[1 - 1]
-        if ((dls001_part_0[216] - tcrit) * dls001_part_0[211]) > 0.0 {
+        if (dls001_part_0[216] - tcrit) * dls001_part_0[211] > 0.0 {
           pc2 = 72
           continue tb1~
         }
-        if ((tcrit - tout) * dls001_part_0[211]) < 0.0 {
+        if (tcrit - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 73
           continue tb1~
         }
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 23
           continue tb1~
         }
-        let mv13 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv13 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv13
         if iflag != 0 {
           pc2 = 75
@@ -662,7 +783,7 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
       }
       22 => {
         tcrit = rwork[1 - 1]
-        if ((dls001_part_0[216] - tcrit) * dls001_part_0[211]) > 0.0 {
+        if (dls001_part_0[216] - tcrit) * dls001_part_0[211] > 0.0 {
           pc2 = 72
           continue tb1~
         }
@@ -670,12 +791,13 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       23 => {
-        hmx = (d_abs(dls001_part_0[216])) + (d_abs(dls001_part_0[211]))
-        ihit = (d_abs((dls001_part_0[216] - tcrit))) <= ((100.0 * dls001_part_0[217]) * hmx)
+        hmx = d_abs(dls001_part_0[216]) + d_abs(dls001_part_0[211])
+        ihit = d_abs(dls001_part_0[216] - tcrit) <=
+          100.0 * dls001_part_0[217] * hmx
         if ihit {
           t_ = tcrit
         }
-        if (irfp == 1) && (dlsr01_part_0[3] != dls001_part_0[216]) && (itask == 5) {
+        if irfp == 1 && dlsr01_part_0[3] != dls001_part_0[216] && itask == 5 {
           pc2 = 37
           continue tb1~
         }
@@ -683,13 +805,15 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           pc2 = 37
           continue tb1~
         }
-        tnext = dls001_part_0[216] + (dls001_part_0[211] * (1.0 + (4.0 * dls001_part_0[217])))
-        if ((tnext - tcrit) * dls001_part_0[211]) <= 0.0 {
+        tnext = dls001_part_0[216] +
+          dls001_part_0[211] * (1.0 + 4.0 * dls001_part_0[217])
+        if (tnext - tcrit) * dls001_part_0[211] <= 0.0 {
           pc2 = 24
           continue tb1~
         }
-        dls001_part_0[211] = (tcrit - dls001_part_0[216]) * (1.0 - (4.0 * dls001_part_0[217]))
-        if (istate == 2) && (dls001_part_1[16] >= 0) {
+        dls001_part_0[211] = (tcrit - dls001_part_0[216]) *
+          (1.0 - 4.0 * dls001_part_0[217])
+        if istate == 2 && dls001_part_1[16] >= 0 {
           dls001_part_1[16] = -2
         }
         pc2 = 24
@@ -712,19 +836,29 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       25 => {
-        if (dls001_part_1[33] - dls001_part_1[4]) >= dls001_part_1[1] {
+        if dls001_part_1[33] - dls001_part_1[4] >= dls001_part_1[1] {
           pc2 = 40
           continue tb1~
         }
-        dewset(dls001_part_1[31], itol, rtol, atol, rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1)
+        dewset(
+          dls001_part_1[31],
+          itol,
+          rtol,
+          atol,
+          rwork,
+          dls001_part_1[19] - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+        )
         let mut cnt14 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt14 > 0 {
-          if (rwork[((i + dls001_part_1[20]) - 1) - 1]) <= 0.0 {
+          if rwork[i + dls001_part_1[20] - 1 - 1] <= 0.0 {
             pc2 = 41
             continue tb1~
           }
-          rwork[((i + dls001_part_1[20]) - 1) - 1] = 1.0 / (rwork[((i + dls001_part_1[20]) - 1) - 1])
+          rwork[i + dls001_part_1[20] - 1 - 1] = 1.0 /
+            rwork[i + dls001_part_1[20] - 1 - 1]
           i = i + 1
           cnt14 = cnt14 - 1
         }
@@ -732,7 +866,14 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       26 => {
-        tolsf = dls001_part_0[217] * (dmnorm(dls001_part_1[31], rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1))
+        tolsf = dls001_part_0[217] *
+          dmnorm(
+            dls001_part_1[31],
+            rwork,
+            dls001_part_1[19] - 1,
+            rwork,
+            dls001_part_1[20] - 1,
+          )
         if tolsf <= 1.0 {
           pc2 = 27
           continue tb1~
@@ -746,7 +887,7 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       27 => {
-        if (dls001_part_0[216] + dls001_part_0[211]) != dls001_part_0[216] {
+        if dls001_part_0[216] + dls001_part_0[211] != dls001_part_0[216] {
           pc2 = 28
           continue tb1~
         }
@@ -755,25 +896,68 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           pc2 = 28
           continue tb1~
         }
-        msg = f2cl_string("DLSODAR: Warning: Internal T(=R1) and H(=R2) are ", 60)
+        msg = f2cl_string(
+          "DLSODAR: Warning: Internal T(=R1) and H(=R2) are ", 60,
+        )
         xerrwd(msg, 50, 101, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      such that in the machine, T + H = T on the next step  ", 60)
+        msg = f2cl_string(
+          "      such that in the machine, T + H = T on the next step  ", 60,
+        )
         xerrwd(msg, 60, 101, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("     (H = step size). Solver will continue anyway.", 60)
-        xerrwd(msg, 50, 101, 0, 0, 0, 0, 2, dls001_part_0[216], dls001_part_0[211])
+        msg = f2cl_string(
+          "     (H = step size). Solver will continue anyway.", 60,
+        )
+        xerrwd(
+          msg,
+          50,
+          101,
+          0,
+          0,
+          0,
+          0,
+          2,
+          dls001_part_0[216],
+          dls001_part_0[211],
+        )
         if dls001_part_1[3] < dls001_part_1[2] {
           pc2 = 28
           continue tb1~
         }
-        msg = f2cl_string("DLSODAR-  Above warning has been issued I1 times. ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  Above warning has been issued I1 times. ", 60,
+        )
         xerrwd(msg, 50, 102, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("     It will not be issued again for this problem.", 60)
+        msg = f2cl_string(
+          "     It will not be issued again for this problem.", 60,
+        )
         xerrwd(msg, 50, 102, 0, 1, dls001_part_1[2], 0, 0, 0.0, 0.0)
         pc2 = 28
         continue tb1~
       }
       28 => {
-        let mv15 = dstoda(neq, y, rwork, dls001_part_1[19] - 1, dls001_part_1[5], rwork, dls001_part_1[19] - 1, rwork, dls001_part_1[20] - 1, rwork, dls001_part_1[22] - 1, rwork, dls001_part_1[21] - 1, rwork, dls001_part_1[23] - 1, iwork, dls001_part_1[24] - 1, f, jac, dprja, dsolsy)
+        let mv15 = dstoda(
+          neq,
+          y,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          rwork,
+          dls001_part_1[19] - 1,
+          rwork,
+          dls001_part_1[20] - 1,
+          rwork,
+          dls001_part_1[22] - 1,
+          rwork,
+          dls001_part_1[21] - 1,
+          rwork,
+          dls001_part_1[23] - 1,
+          iwork,
+          dls001_part_1[24] - 1,
+          f,
+          jac,
+          dprja,
+          dsolsy,
+        )
         dls001_part_1[5] = mv15
         kgo = 1 - dls001_part_1[17]
         match kgo {
@@ -816,15 +1000,32 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           continue tb1~
         }
         if dls001_part_1[25] == 2 {
-          msg = f2cl_string("DLSODAR- A switch to the BDF (stiff) method has occurred    ", 60)
+          msg = f2cl_string(
+            "DLSODAR- A switch to the BDF (stiff) method has occurred    ", 60,
+          )
           xerrwd(msg, 60, 105, 0, 0, 0, 0, 0, 0.0, 0.0)
         }
         if dls001_part_1[25] == 1 {
-          msg = f2cl_string("DLSODAR- A switch to the Adams (nonstiff) method occurred   ", 60)
+          msg = f2cl_string(
+            "DLSODAR- A switch to the Adams (nonstiff) method occurred   ", 60,
+          )
           xerrwd(msg, 60, 106, 0, 0, 0, 0, 0, 0.0, 0.0)
         }
-        msg = f2cl_string("     at T = R1,  tentative step size H = R2,  step NST = I1 ", 60)
-        xerrwd(msg, 60, 107, 0, 1, dls001_part_1[33], 0, 2, dls001_part_0[216], dls001_part_0[211])
+        msg = f2cl_string(
+          "     at T = R1,  tentative step size H = R2,  step NST = I1 ", 60,
+        )
+        xerrwd(
+          msg,
+          60,
+          107,
+          0,
+          1,
+          dls001_part_1[33],
+          0,
+          2,
+          dls001_part_0[216],
+          dls001_part_0[211],
+        )
         pc2 = 30
         continue tb1~
       }
@@ -833,7 +1034,23 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
           pc2 = 31
           continue tb1~
         }
-        let mv16 = drchek(3, g, neq, y, rwork, dls001_part_1[19] - 1, dls001_part_1[5], rwork, dlsr01_part_1[0] - 1, rwork, dlsr01_part_1[1] - 1, rwork, dlsr01_part_1[2] - 1, jroot, irt)
+        let mv16 = drchek(
+          3,
+          g,
+          neq,
+          y,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          rwork,
+          dlsr01_part_1[0] - 1,
+          rwork,
+          dlsr01_part_1[1] - 1,
+          rwork,
+          dlsr01_part_1[2] - 1,
+          jroot,
+          irt,
+        )
         irt = mv16
         if irt != 1 {
           pc2 = 31
@@ -873,18 +1090,26 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       32 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 24
           continue tb1~
         }
-        let mv17 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv17 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv17
         t_ = tout
         pc2 = 38
         continue tb1~
       }
       33 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) >= 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] >= 0.0 {
           pc2 = 37
           continue tb1~
         }
@@ -892,29 +1117,40 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       34 => {
-        if ((dls001_part_0[216] - tout) * dls001_part_0[211]) < 0.0 {
+        if (dls001_part_0[216] - tout) * dls001_part_0[211] < 0.0 {
           pc2 = 35
           continue tb1~
         }
-        let mv18 = dintdy(tout, 0, rwork, dls001_part_1[19] - 1, dls001_part_1[5], y, iflag)
+        let mv18 = dintdy(
+          tout,
+          0,
+          rwork,
+          dls001_part_1[19] - 1,
+          dls001_part_1[5],
+          y,
+          iflag,
+        )
         iflag = mv18
         t_ = tout
         pc2 = 38
         continue tb1~
       }
       35 => {
-        hmx = (d_abs(dls001_part_0[216])) + (d_abs(dls001_part_0[211]))
-        ihit = (d_abs((dls001_part_0[216] - tcrit))) <= ((100.0 * dls001_part_0[217]) * hmx)
+        hmx = d_abs(dls001_part_0[216]) + d_abs(dls001_part_0[211])
+        ihit = d_abs(dls001_part_0[216] - tcrit) <=
+          100.0 * dls001_part_0[217] * hmx
         if ihit {
           pc2 = 37
           continue tb1~
         }
-        tnext = dls001_part_0[216] + (dls001_part_0[211] * (1.0 + (4.0 * dls001_part_0[217])))
-        if ((tnext - tcrit) * dls001_part_0[211]) <= 0.0 {
+        tnext = dls001_part_0[216] +
+          dls001_part_0[211] * (1.0 + 4.0 * dls001_part_0[217])
+        if (tnext - tcrit) * dls001_part_0[211] <= 0.0 {
           pc2 = 24
           continue tb1~
         }
-        dls001_part_0[211] = (tcrit - dls001_part_0[216]) * (1.0 - (4.0 * dls001_part_0[217]))
+        dls001_part_0[211] = (tcrit - dls001_part_0[216]) *
+          (1.0 - 4.0 * dls001_part_0[217])
         if dls001_part_1[16] >= 0 {
           dls001_part_1[16] = -2
         }
@@ -922,8 +1158,9 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       36 => {
-        hmx = (d_abs(dls001_part_0[216])) + (d_abs(dls001_part_0[211]))
-        ihit = (d_abs((dls001_part_0[216] - tcrit))) <= ((100.0 * dls001_part_0[217]) * hmx)
+        hmx = d_abs(dls001_part_0[216]) + d_abs(dls001_part_0[211])
+        ihit = d_abs(dls001_part_0[216] - tcrit) <=
+          100.0 * dls001_part_0[217] * hmx
         pc2 = 37
         continue tb1~
       }
@@ -931,12 +1168,12 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         let mut cnt19 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt19 > 0 {
-          y[i - 1] = rwork[((i + dls001_part_1[19]) - 1) - 1]
+          y[i - 1] = rwork[i + dls001_part_1[19] - 1 - 1]
           i = i + 1
           cnt19 = cnt19 - 1
         }
         t_ = dls001_part_0[216]
-        if (itask != 4) && (itask != 5) {
+        if itask != 4 && itask != 5 {
           pc2 = 38
           continue tb1~
         }
@@ -968,26 +1205,47 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         return (t_, istate)
       }
       40 => {
-        msg = f2cl_string("DLSODAR-  At current T (=R1), MXSTEP (=I1) steps  ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  At current T (=R1), MXSTEP (=I1) steps  ", 60,
+        )
         xerrwd(msg, 50, 201, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      taken on this call before reaching TOUT     ", 60)
-        xerrwd(msg, 50, 201, 0, 1, dls001_part_1[1], 0, 1, dls001_part_0[216], 0.0)
+        msg = f2cl_string(
+          "      taken on this call before reaching TOUT     ", 60,
+        )
+        xerrwd(
+          msg,
+          50,
+          201,
+          0,
+          1,
+          dls001_part_1[1],
+          0,
+          1,
+          dls001_part_0[216],
+          0.0,
+        )
         istate = -1
         pc2 = 48
         continue tb1~
       }
       41 => {
-        ewti = rwork[((dls001_part_1[20] + i) - 1) - 1]
-        msg = f2cl_string("DLSODAR-  At T(=R1), EWT(I1) has become R2  <=  0.", 60)
+        ewti = rwork[dls001_part_1[20] + i - 1 - 1]
+        msg = f2cl_string(
+          "DLSODAR-  At T(=R1), EWT(I1) has become R2  <=  0.", 60,
+        )
         xerrwd(msg, 50, 202, 0, 1, i, 0, 2, dls001_part_0[216], ewti)
         istate = -6
         pc2 = 48
         continue tb1~
       }
       42 => {
-        msg = f2cl_string("DLSODAR-  At T (=R1), too much accuracy requested ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  At T (=R1), too much accuracy requested ", 60,
+        )
         xerrwd(msg, 50, 203, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      for precision of machine..  See TOLSF (=R2) ", 60)
+        msg = f2cl_string(
+          "      for precision of machine..  See TOLSF (=R2) ", 60,
+        )
         xerrwd(msg, 50, 203, 0, 0, 0, 0, 2, dls001_part_0[216], tolsf)
         rwork[14 - 1] = tolsf
         istate = -2
@@ -995,38 +1253,76 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       43 => {
-        msg = f2cl_string("DLSODAR-  At T(=R1), step size H(=R2), the error  ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  At T(=R1), step size H(=R2), the error  ", 60,
+        )
         xerrwd(msg, 50, 204, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      test failed repeatedly or with ABS(H) = HMIN", 60)
-        xerrwd(msg, 50, 204, 0, 0, 0, 0, 2, dls001_part_0[216], dls001_part_0[211])
+        msg = f2cl_string(
+          "      test failed repeatedly or with ABS(H) = HMIN", 60,
+        )
+        xerrwd(
+          msg,
+          50,
+          204,
+          0,
+          0,
+          0,
+          0,
+          2,
+          dls001_part_0[216],
+          dls001_part_0[211],
+        )
         istate = -4
         pc2 = 47
         continue tb1~
       }
       44 => {
-        msg = f2cl_string("DLSODAR-  At T (=R1) and step size H (=R2), the   ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  At T (=R1) and step size H (=R2), the   ", 60,
+        )
         xerrwd(msg, 50, 205, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      corrector convergence failed repeatedly     ", 60)
+        msg = f2cl_string(
+          "      corrector convergence failed repeatedly     ", 60,
+        )
         xerrwd(msg, 50, 205, 0, 0, 0, 0, 0, 0.0, 0.0)
         msg = f2cl_string("      or with ABS(H) = HMIN   ", 60)
-        xerrwd(msg, 30, 205, 0, 0, 0, 0, 2, dls001_part_0[216], dls001_part_0[211])
+        xerrwd(
+          msg,
+          30,
+          205,
+          0,
+          0,
+          0,
+          0,
+          2,
+          dls001_part_0[216],
+          dls001_part_0[211],
+        )
         istate = -5
         pc2 = 47
         continue tb1~
       }
       45 => {
-        msg = f2cl_string("DLSODAR- At current T(=R1), RWORK length too small", 60)
+        msg = f2cl_string(
+          "DLSODAR- At current T(=R1), RWORK length too small", 60,
+        )
         xerrwd(msg, 50, 206, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      to proceed.  The integration was otherwise successful.", 60)
+        msg = f2cl_string(
+          "      to proceed.  The integration was otherwise successful.", 60,
+        )
         xerrwd(msg, 60, 206, 0, 0, 0, 0, 1, dls001_part_0[216], 0.0)
         istate = -7
         pc2 = 48
         continue tb1~
       }
       46 => {
-        msg = f2cl_string("DLSODAR- At current T(=R1), IWORK length too small", 60)
+        msg = f2cl_string(
+          "DLSODAR- At current T(=R1), IWORK length too small", 60,
+        )
         xerrwd(msg, 50, 207, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      to proceed.  The integration was otherwise successful.", 60)
+        msg = f2cl_string(
+          "      to proceed.  The integration was otherwise successful.", 60,
+        )
         xerrwd(msg, 60, 207, 0, 0, 0, 0, 1, dls001_part_0[216], 0.0)
         istate = -7
         pc2 = 48
@@ -1039,7 +1335,10 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         i = 1
         while cnt20 > 0 {
           tb21~: while true {
-            size = d_abs(((rwork[((i + dls001_part_1[21]) - 1) - 1]) * (rwork[((i + dls001_part_1[20]) - 1) - 1])))
+            size = d_abs(
+              rwork[i + dls001_part_1[21] - 1 - 1] *
+              rwork[i + dls001_part_1[20] - 1 - 1],
+            )
             if big >= size {
               break tb21~
             }
@@ -1058,7 +1357,7 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         let mut cnt22 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt22 > 0 {
-          y[i - 1] = rwork[((i + dls001_part_1[19]) - 1) - 1]
+          y[i - 1] = rwork[i + dls001_part_1[19] - 1 - 1]
           i = i + 1
           cnt22 = cnt22 - 1
         }
@@ -1095,7 +1394,9 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       51 => {
-        msg = f2cl_string("DLSODAR-  ISTATE > 1 but DLSODAR not initialized.", 60)
+        msg = f2cl_string(
+          "DLSODAR-  ISTATE > 1 but DLSODAR not initialized.", 60,
+        )
         xerrwd(msg, 50, 3, 0, 0, 0, 0, 0, 0.0, 0.0)
         pc2 = 81
         continue tb1~
@@ -1107,7 +1408,9 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       53 => {
-        msg = f2cl_string("DLSODAR-  ISTATE = 3 and NEQ increased (I1 to I2).", 60)
+        msg = f2cl_string(
+          "DLSODAR-  ISTATE = 3 and NEQ increased (I1 to I2).", 60,
+        )
         xerrwd(msg, 50, 5, 0, 2, dls001_part_1[31], neq[1 - 1], 0, 0.0, 0.0)
         pc2 = 81
         continue tb1~
@@ -1131,13 +1434,17 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       57 => {
-        msg = f2cl_string("DLSODAR-  ML (=I1) illegal:  < 0 or  >= NEQ (=I2)", 60)
+        msg = f2cl_string(
+          "DLSODAR-  ML (=I1) illegal:  < 0 or  >= NEQ (=I2)", 60,
+        )
         xerrwd(msg, 50, 9, 0, 2, ml, neq[1 - 1], 0, 0.0, 0.0)
         pc2 = 81
         continue tb1~
       }
       58 => {
-        msg = f2cl_string("DLSODAR-  MU (=I1) illegal:  < 0 or  >= NEQ (=I2)", 60)
+        msg = f2cl_string(
+          "DLSODAR-  MU (=I1) illegal:  < 0 or  >= NEQ (=I2)", 60,
+        )
         xerrwd(msg, 50, 10, 0, 2, mu, neq[1 - 1], 0, 0.0, 0.0)
         pc2 = 81
         continue tb1~
@@ -1163,7 +1470,9 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
       62 => {
         msg = f2cl_string("DLSODAR-  TOUT (=R1) behind T (=R2)     ", 60)
         xerrwd(msg, 40, 14, 0, 0, 0, 0, 2, tout, t_)
-        msg = f2cl_string("      Integration direction is given by H0 (=R1)  ", 60)
+        msg = f2cl_string(
+          "      Integration direction is given by H0 (=R1)  ", 60,
+        )
         xerrwd(msg, 50, 14, 0, 0, 0, 0, 1, h0, 0.0)
         pc2 = 81
         continue tb1~
@@ -1181,13 +1490,17 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       65 => {
-        msg = f2cl_string("DLSODAR-  RWORK length needed, LENRW(=I1), exceeds LRW(=I2) ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  RWORK length needed, LENRW(=I1), exceeds LRW(=I2) ", 60,
+        )
         xerrwd(msg, 60, 17, 0, 2, lenrw, lrw, 0, 0.0, 0.0)
         pc2 = 81
         continue tb1~
       }
       66 => {
-        msg = f2cl_string("DLSODAR-  IWORK length needed, LENIW(=I1), exceeds LIW(=I2) ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  IWORK length needed, LENIW(=I1), exceeds LIW(=I2) ", 60,
+        )
         xerrwd(msg, 60, 18, 0, 2, leniw, liw, 0, 0.0, 0.0)
         pc2 = 81
         continue tb1~
@@ -1205,47 +1518,61 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       69 => {
-        ewti = rwork[((dls001_part_1[20] + i) - 1) - 1]
+        ewti = rwork[dls001_part_1[20] + i - 1 - 1]
         msg = f2cl_string("DLSODAR-  EWT(I1) is R1  <=  0.0        ", 60)
         xerrwd(msg, 40, 21, 0, 1, i, 0, 1, ewti, 0.0)
         pc2 = 81
         continue tb1~
       }
       70 => {
-        msg = f2cl_string("DLSODAR- TOUT(=R1) too close to T(=R2) to start integration.", 60)
+        msg = f2cl_string(
+          "DLSODAR- TOUT(=R1) too close to T(=R2) to start integration.", 60,
+        )
         xerrwd(msg, 60, 22, 0, 0, 0, 0, 2, tout, t_)
         pc2 = 81
         continue tb1~
       }
       71 => {
-        msg = f2cl_string("DLSODAR-  ITASK = I1 and TOUT (=R1) behind TCUR - HU (= R2) ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  ITASK = I1 and TOUT (=R1) behind TCUR - HU (= R2) ", 60,
+        )
         xerrwd(msg, 60, 23, 0, 1, itask, 0, 2, tout, tp)
         pc2 = 81
         continue tb1~
       }
       72 => {
-        msg = f2cl_string("DLSODAR-  ITASK = 4 or 5 and TCRIT (=R1) behind TCUR (=R2)  ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  ITASK = 4 or 5 and TCRIT (=R1) behind TCUR (=R2)  ", 60,
+        )
         xerrwd(msg, 60, 24, 0, 0, 0, 0, 2, tcrit, dls001_part_0[216])
         pc2 = 81
         continue tb1~
       }
       73 => {
-        msg = f2cl_string("DLSODAR-  ITASK = 4 or 5 and TCRIT (=R1) behind TOUT (=R2)  ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  ITASK = 4 or 5 and TCRIT (=R1) behind TOUT (=R2)  ", 60,
+        )
         xerrwd(msg, 60, 25, 0, 0, 0, 0, 2, tcrit, tout)
         pc2 = 81
         continue tb1~
       }
       74 => {
-        msg = f2cl_string("DLSODAR-  At start of problem, too much accuracy  ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  At start of problem, too much accuracy  ", 60,
+        )
         xerrwd(msg, 50, 26, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      requested for precision of machine..  See TOLSF (=R1) ", 60)
+        msg = f2cl_string(
+          "      requested for precision of machine..  See TOLSF (=R1) ", 60,
+        )
         xerrwd(msg, 60, 26, 0, 0, 0, 0, 1, tolsf, 0.0)
         rwork[14 - 1] = tolsf
         pc2 = 81
         continue tb1~
       }
       75 => {
-        msg = f2cl_string("DLSODAR-  Trouble in DINTDY. ITASK = I1, TOUT = R1", 60)
+        msg = f2cl_string(
+          "DLSODAR-  Trouble in DINTDY. ITASK = I1, TOUT = R1", 60,
+        )
         xerrwd(msg, 50, 27, 0, 1, itask, 0, 1, tout, 0.0)
         pc2 = 81
         continue tb1~
@@ -1269,15 +1596,21 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         continue tb1~
       }
       79 => {
-        msg = f2cl_string("DLSODAR-  NG changed (from I1 to I2) illegally,   ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  NG changed (from I1 to I2) illegally,   ", 60,
+        )
         xerrwd(msg, 50, 31, 0, 0, 0, 0, 0, 0.0, 0.0)
-        msg = f2cl_string("      i.e. not immediately after a root was found.", 60)
+        msg = f2cl_string(
+          "      i.e. not immediately after a root was found.", 60,
+        )
         xerrwd(msg, 50, 31, 0, 2, dlsr01_part_1[7], ng, 0, 0.0, 0.0)
         pc2 = 81
         continue tb1~
       }
       80 => {
-        msg = f2cl_string("DLSODAR-  One or more components of g has a root  ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  One or more components of g has a root  ", 60,
+        )
         xerrwd(msg, 50, 32, 0, 0, 0, 0, 0, 0.0, 0.0)
         msg = f2cl_string("      too near to the initial point.    ", 60)
         xerrwd(msg, 40, 32, 0, 0, 0, 0, 0, 0.0, 0.0)
@@ -1289,13 +1622,13 @@ pub fn dlsodar(f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray
         return (t_, istate)
       }
       82 => {
-        msg = f2cl_string("DLSODAR-  Run aborted.. apparent infinite loop.   ", 60)
+        msg = f2cl_string(
+          "DLSODAR-  Run aborted.. apparent infinite loop.   ", 60,
+        )
         xerrwd(msg, 50, 303, 2, 0, 0, 0, 0, 0.0, 0.0)
         return (t_, istate)
       }
-      83 => {
-        return (t_, istate)
-      }
+      83 => return (t_, istate)
       _ => panic()
     }
   }

@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlasd6.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasd6_one : Double = 1.0
 
@@ -11,7 +10,47 @@ let dlasd6_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASD6 (share/lapack/{blas,lapack}/dlasd6.lisp).
-pub fn dlasd6(icompq : Int, nl : Int, nr : Int, sqre : Int, d : FixedArray[Double], d_off : Int, vf : FixedArray[Double], vf_off : Int, vl : FixedArray[Double], vl_off : Int, alpha : Double, beta : Double, idxq : FixedArray[Int], idxq_off : Int, perm : FixedArray[Int], perm_off : Int, givptr : Int, givcol : FixedArray[Int], givcol_off : Int, ldgcol : Int, givnum : FixedArray[Double], givnum_off : Int, ldgnum : Int, poles : FixedArray[Double], poles_off : Int, difl : FixedArray[Double], difl_off : Int, difr : FixedArray[Double], difr_off : Int, z : FixedArray[Double], z_off : Int, k : Int, c : Double, s : Double, work : FixedArray[Double], work_off : Int, iwork : FixedArray[Int], iwork_off : Int, info : Int) -> (Double, Double, Int, Int, Double, Double, Int) {
+pub fn dlasd6(
+  icompq : Int32,
+  nl : Int32,
+  nr : Int32,
+  sqre : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  vf : FixedArray[Double],
+  vf_off : Int32,
+  vl : FixedArray[Double],
+  vl_off : Int32,
+  alpha : Double,
+  beta : Double,
+  idxq : FixedArray[Int32],
+  idxq_off : Int32,
+  perm : FixedArray[Int32],
+  perm_off : Int32,
+  givptr : Int32,
+  givcol : FixedArray[Int32],
+  givcol_off : Int32,
+  ldgcol : Int32,
+  givnum : FixedArray[Double],
+  givnum_off : Int32,
+  ldgnum : Int32,
+  poles : FixedArray[Double],
+  poles_off : Int32,
+  difl : FixedArray[Double],
+  difl_off : Int32,
+  difr : FixedArray[Double],
+  difr_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  k : Int32,
+  c : Double,
+  s : Double,
+  work : FixedArray[Double],
+  work_off : Int32,
+  iwork : FixedArray[Int32],
+  iwork_off : Int32,
+  info : Int32,
+) -> (Double, Double, Int32, Int32, Double, Double, Int32) {
   let mut alpha = alpha
   let mut beta = beta
   let mut givptr = givptr
@@ -20,28 +59,28 @@ pub fn dlasd6(icompq : Int, nl : Int, nr : Int, sqre : Int, d : FixedArray[Doubl
   let mut s = s
   let mut info = info
   let mut orgnrm : Double = 0.0
-  let mut i : Int = 0
-  let mut idx : Int = 0
-  let mut idxc : Int = 0
-  let mut idxp : Int = 0
-  let mut isigma : Int = 0
-  let mut ivfw : Int = 0
-  let mut ivlw : Int = 0
-  let mut iw : Int = 0
-  let mut m : Int = 0
-  let mut n : Int = 0
-  let mut n1 : Int = 0
-  let mut n2 : Int = 0
+  let mut i : Int32 = 0
+  let mut idx : Int32 = 0
+  let mut idxc : Int32 = 0
+  let mut idxp : Int32 = 0
+  let mut isigma : Int32 = 0
+  let mut ivfw : Int32 = 0
+  let mut ivlw : Int32 = 0
+  let mut iw : Int32 = 0
+  let mut m : Int32 = 0
+  let mut n : Int32 = 0
+  let mut n1 : Int32 = 0
+  let mut n2 : Int32 = 0
   info = 0
-  n = (nl + nr) + 1
+  n = nl + nr + 1
   m = n + sqre
-  if (icompq < 0) || (icompq > 1) {
+  if icompq < 0 || icompq > 1 {
     info = -1
   } else if nl < 1 {
     info = -2
   } else if nr < 1 {
     info = -3
-  } else if (sqre < 0) || (sqre > 1) {
+  } else if sqre < 0 || sqre > 1 {
     info = -4
   } else if ldgcol < n {
     info = -14
@@ -60,11 +99,11 @@ pub fn dlasd6(icompq : Int, nl : Int, nr : Int, sqre : Int, d : FixedArray[Doubl
   idxc = idx + n
   idxp = idxc + n
   orgnrm = d_max(d_abs(alpha), d_abs(beta))
-  d[d_off + ((nl + 1) - 1)] = dlasd6_zero
+  d[d_off + (nl + 1 - 1)] = dlasd6_zero
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
   i = 1
   while cnt2 > 0 {
-    if (d_abs(d[d_off + (i - 1)])) > orgnrm {
+    if d_abs(d[d_off + (i - 1)]) > orgnrm {
       orgnrm = d_abs(d[d_off + (i - 1)])
     }
     i = i + 1
@@ -74,22 +113,93 @@ pub fn dlasd6(icompq : Int, nl : Int, nr : Int, sqre : Int, d : FixedArray[Doubl
   info = mv3
   alpha = alpha / orgnrm
   beta = beta / orgnrm
-  let (mv4, mv5, mv6, mv7, mv8) = dlasd7(icompq, nl, nr, sqre, k, d, d_off, z, z_off, work, work_off + (iw - 1), vf, vf_off, work, work_off + (ivfw - 1), vl, vl_off, work, work_off + (ivlw - 1), alpha, beta, work, work_off + (isigma - 1), iwork, iwork_off + (idx - 1), iwork, iwork_off + (idxp - 1), idxq, idxq_off, perm, perm_off, givptr, givcol, givcol_off, ldgcol, givnum, givnum_off, ldgnum, c, s, info)
+  let (mv4, mv5, mv6, mv7, mv8) = dlasd7(
+    icompq,
+    nl,
+    nr,
+    sqre,
+    k,
+    d,
+    d_off,
+    z,
+    z_off,
+    work,
+    work_off + (iw - 1),
+    vf,
+    vf_off,
+    work,
+    work_off + (ivfw - 1),
+    vl,
+    vl_off,
+    work,
+    work_off + (ivlw - 1),
+    alpha,
+    beta,
+    work,
+    work_off + (isigma - 1),
+    iwork,
+    iwork_off + (idx - 1),
+    iwork,
+    iwork_off + (idxp - 1),
+    idxq,
+    idxq_off,
+    perm,
+    perm_off,
+    givptr,
+    givcol,
+    givcol_off,
+    ldgcol,
+    givnum,
+    givnum_off,
+    ldgnum,
+    c,
+    s,
+    info,
+  )
   k = mv4
   givptr = mv5
   c = mv6
   s = mv7
   info = mv8
-  let mv9 = dlasd8(icompq, k, d, d_off, z, z_off, vf, vf_off, vl, vl_off, difl, difl_off, difr, difr_off, ldgnum, work, work_off + (isigma - 1), work, work_off + (iw - 1), info)
+  let mv9 = dlasd8(
+    icompq,
+    k,
+    d,
+    d_off,
+    z,
+    z_off,
+    vf,
+    vf_off,
+    vl,
+    vl_off,
+    difl,
+    difl_off,
+    difr,
+    difr_off,
+    ldgnum,
+    work,
+    work_off + (isigma - 1),
+    work,
+    work_off + (iw - 1),
+    info,
+  )
   info = mv9
   if icompq == 1 {
-    dcopy(k, d, d_off, 1, poles, poles_off + ((1 - 1) + ldgnum * (1 - 1)), 1)
-    dcopy(k, work, work_off + (isigma - 1), 1, poles, poles_off + ((1 - 1) + ldgnum * (2 - 1)), 1)
+    dcopy(k, d, d_off, 1, poles, poles_off + (1 - 1 + ldgnum * (1 - 1)), 1)
+    dcopy(
+      k,
+      work,
+      work_off + (isigma - 1),
+      1,
+      poles,
+      poles_off + (1 - 1 + ldgnum * (2 - 1)),
+      1,
+    )
   }
   let mv10 = dlascl("G", 0, 0, dlasd6_one, orgnrm, n, 1, d, d_off, n, info)
   info = mv10
   n1 = k
   n2 = n - k
-  dlamrg(n1, n2, d, d_off, 1, (-1), idxq, idxq_off)
+  dlamrg(n1, n2, d, d_off, 1, -1, idxq, idxq_off)
   (alpha, beta, givptr, k, c, s, info)
 }

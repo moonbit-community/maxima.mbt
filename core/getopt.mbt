@@ -48,7 +48,10 @@ fn getopt_is_long_option(arg : Value) -> Value raise {
 
 ///|
 /// Returns base-name,argument
-fn getopt_decompose_arg(arg : Value, option_type : Value) -> (Value, Value) raise {
+fn getopt_decompose_arg(
+  arg : Value,
+  option_type : Value,
+) -> (Value, Value) raise {
   let start = if eq(option_type, getopt__k_long) {
     2
   } else if eq(option_type, getopt__k_short) {
@@ -60,7 +63,7 @@ fn getopt_decompose_arg(arg : Value, option_type : Value) -> (Value, Value) rais
     )
   }
   let cs = getopt__chars(arg)
-  let mut name_end : Int? = None
+  let mut name_end : Int32? = None
   for i, c in cs {
     if c == '=' {
       name_end = Some(i)
@@ -100,7 +103,7 @@ fn getopt_analyze_arg(arg : Value) -> (Value, Value, Value) raise {
 fn getopt_find_option(
   name : Value,
   options : Value,
-  allow_exact_match? : Value = Nil,
+  allow_exact_match~ : Value = Nil,
 ) -> Value raise {
   let option_names = mapcar(o => car(o), options)
   let pos = getopt_match_unique_abbreviation(
@@ -121,7 +124,7 @@ fn getopt_find_option(
 fn getopt_match_option(
   arg : Value,
   options : Value,
-  allow_exact_match? : Value = Nil,
+  allow_exact_match~ : Value = Nil,
 ) -> (Value, Value, Value, Value) raise {
   let (option_type, base_name, argument) = getopt_analyze_arg(arg)
   let match_ = getopt_find_option(base_name, options, allow_exact_match~)
@@ -143,7 +146,7 @@ fn getopt_match_option(
 fn getopt_match_unique_abbreviation(
   abbr : Value,
   strings : Value,
-  allow_exact_match? : Value = Nil,
+  allow_exact_match~ : Value = Nil,
 ) -> Value raise {
   let a = lstring(abbr)
   let len = string_length(a)
@@ -187,7 +190,7 @@ fn getopt_match_unique_abbreviation(
 fn getopt_getopt(
   args : Value,
   options : Value,
-  allow_exact_match? : Value = Nil,
+  allow_exact_match~ : Value = Nil,
 ) -> (Value, Value, Value) raise {
   let mut pos = args
   let mut finished_options = false
@@ -213,8 +216,7 @@ fn getopt_getopt(
           } else {
             out_opts = cons(cons(base_name, argument), out_opts)
           }
-        } else if eq(getopt__k_required, second(option_list)) &&
-          cdr(pos) is Nil {
+        } else if eq(getopt__k_required, second(option_list)) && cdr(pos) is Nil {
           errors = cons(base_name, errors)
         } else {
           let kind = second(option_list)

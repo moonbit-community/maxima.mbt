@@ -4,17 +4,17 @@
 // the old displa.lisp) and TeX output.
 
 ///|
-fn share_inference_result__i(s : Value) -> Int raise {
+fn share_inference_result__i(s : Value) -> Int32 raise {
   to_int(symval(s))
 }
 
 ///|
-fn share_inference_result__set(s : Value, n : Int) -> Unit {
+fn share_inference_result__set(s : Value, n : Int32) -> Unit {
   set(s, int(n)) |> ignore
 }
 
 ///|
-fn share_inference_result__max(a : Int, b : Int) -> Int {
+fn share_inference_result__max(a : Int32, b : Int32) -> Int32 {
   if a > b {
     a
   } else {
@@ -28,27 +28,37 @@ fn share_inference_result__max(a : Int, b : Int) -> Int {
 ///    val: Maxima list, the elements of which are lists of
 ///         the form: ["Value's name", value]
 ///    selection: Maxima list numbering the values to be displayed
-fn d_inference_result(title : Value, val : Value, selection : Value) -> Value raise {
+fn d_inference_result(
+  title : Value,
+  val : Value,
+  selection : Value,
+) -> Value raise {
   list([list1(q_d_inference_result), title, val, selection])
 }
 
 ///|
 /// Left and right characters of the display.
-fn d__matrixz(linear_q : Value, direction : Value, h : Value, d : Value) -> Value raise {
+fn d__matrixz(
+  linear_q : Value,
+  direction : Value,
+  h : Value,
+  d : Value,
+) -> Value raise {
   d__vbar(
     linear_q,
     h,
     d,
-    char_body=if eq(direction, q_right) {
-      Char(' ')
-    } else {
-      Char('|')
-    },
+    char_body=if eq(direction, q_right) { Char(' ') } else { Char('|') },
   )
 }
 
 ///|
-fn matoutz(dmstr : Value, cstr : Value, rstr : Value, result : Value) -> Value raise {
+fn matoutz(
+  dmstr : Value,
+  cstr : Value,
+  rstr : Value,
+  result : Value,
+) -> Value raise {
   let mut result = cons(
     list([q_d__matrixz, q_left, symval(q_height), symval(q_depth)]),
     result,
@@ -241,8 +251,7 @@ fn dim__dolinference_result(form : Value, result : Value) -> Value raise {
       }
     _ => ()
   }
-  if !consp_ &&
-    checkfit(int(2 + share_inference_result__i(q_width))).truthy() {
+  if !consp_ && checkfit(int(2 + share_inference_result__i(q_width))).truthy() {
     matoutz(dmstr, cstr, rstr, result)
   } else if !consp_ && share_inference_result__i(q_level) <= 2 {
     coloutz(dmstr, cstr, result)
@@ -273,7 +282,10 @@ fn dimension_inference(form : Value, result : Value) -> Value raise {
     )
   }
   output = append(
-    list([list2(q_d_inference_result, q_simp), list([list2(q_mlist, q_simp), title])]),
+    list([
+      list2(q_d_inference_result, q_simp),
+      list([list2(q_mlist, q_simp), title]),
+    ]),
     output,
   )
   dim__dolinference_result(output, result)
@@ -292,12 +304,14 @@ fn tex_inference_result(x : Value, l : Value, r : Value) -> Value raise {
         list([Str("\\hbox{"), cadr(x), Str("} \\cr \\matrix{")]),
         append(
           mapcan(
-            y => tex_list(
-              list1(list([list1(q_mequal), cadr(y), caddr(y)])),
-              Nil,
-              list1(Str("\\cr ")),
-              Str("&"),
-            ),
+            y => {
+              tex_list(
+                list1(list([list1(q_mequal), cadr(y), caddr(y)])),
+                Nil,
+                list1(Str("\\cr ")),
+                Str("&"),
+              )
+            },
             cdar(butlast(cddr(x))),
           ),
           append(list1(Str("}} \\right .")), r),

@@ -62,7 +62,11 @@ fn sniffer_match(initial_bytes : Value, signature_bytes : Value) -> Value raise 
 
 ///|
 /// (mapcar f l1 l2)
-fn share_unicode_sniffer__mapcar2(f : (Value, Value) -> Value raise, l1 : Value, l2 : Value) -> Value raise {
+fn share_unicode_sniffer__mapcar2(
+  f : (Value, Value) -> Value raise,
+  l1 : Value,
+  l2 : Value,
+) -> Value raise {
   let c = Collector::new()
   let mut a = l1
   let mut b = l2
@@ -197,7 +201,7 @@ fn share_unicode_sniffer__keyword_exists(pn : String) -> Bool {
 fn init_share_unicode_sniffer() -> Unit raise {
   // Sort signatures in order of decreasing length, so longer signatures
   // are tested first (stable sort).
-  let sigs : Array[(Array[Int], String)] = [
+  let sigs : Array[(Array[Int32], String)] = [
     ([0xEF, 0xBB, 0xBF], "utf-8"),
     ([0xFE, 0xFF], "utf-16be"),
     ([0xFF, 0xFE], "utf-16le"),
@@ -214,7 +218,7 @@ fn init_share_unicode_sniffer() -> Unit raise {
     ([0xFB, 0xEE, 0x28], "bocu-1"),
     ([0x84, 0x31, 0x95, 0x33], "cp936"),
   ]
-  let sorted : Array[(Array[Int], String)] = []
+  let sorted : Array[(Array[Int32], String)] = []
   for len = 5; len >= 1; len = len - 1 {
     for s in sigs {
       if s.0.length() == len {

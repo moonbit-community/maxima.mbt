@@ -2,10 +2,31 @@
 // src/numerical/slatec/dqagie.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAGIE (numerical/slatec/dqagie.lisp).
-pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : Double, epsrel : Double, limit : Int, result : Double, abserr : Double, neval : Int, ier : Int, alist : FixedArray[Double], alist_off : Int, blist : FixedArray[Double], blist_off : Int, rlist : FixedArray[Double], rlist_off : Int, elist : FixedArray[Double], elist_off : Int, iord : FixedArray[Int], iord_off : Int, last_ : Int) -> (Double, Double, Int, Int, Int) raise {
+pub fn dqagie(
+  f : (Double) -> Double raise,
+  bound : Double,
+  inf : Int32,
+  epsabs : Double,
+  epsrel : Double,
+  limit : Int32,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  alist : FixedArray[Double],
+  alist_off : Int32,
+  blist : FixedArray[Double],
+  blist_off : Int32,
+  rlist : FixedArray[Double],
+  rlist_off : Int32,
+  elist : FixedArray[Double],
+  elist_off : Int32,
+  iord : FixedArray[Int32],
+  iord_off : Int32,
+  last_ : Int32,
+) -> (Double, Double, Int32, Int32, Int32) raise {
   let mut result = result
   let mut abserr = abserr
   let mut neval = neval
@@ -15,19 +36,19 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
   let rlist2 : FixedArray[Double] = FixedArray::make(52, 0.0)
   let mut extrap : Bool = false
   let mut noext : Bool = false
-  let mut id : Int = 0
-  let mut ierro : Int = 0
-  let mut iroff1 : Int = 0
-  let mut iroff2 : Int = 0
-  let mut iroff3 : Int = 0
-  let mut jupbnd : Int = 0
-  let mut k : Int = 0
-  let mut ksgn : Int = 0
-  let mut ktmin : Int = 0
-  let mut maxerr : Int = 0
-  let mut nres : Int = 0
-  let mut nrmax : Int = 0
-  let mut numrl2 : Int = 0
+  let mut id : Int32 = 0
+  let mut ierro : Int32 = 0
+  let mut iroff1 : Int32 = 0
+  let mut iroff2 : Int32 = 0
+  let mut iroff3 : Int32 = 0
+  let mut jupbnd : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ksgn : Int32 = 0
+  let mut ktmin : Int32 = 0
+  let mut maxerr : Int32 = 0
+  let mut nres : Int32 = 0
+  let mut nrmax : Int32 = 0
+  let mut numrl2 : Int32 = 0
   let mut abseps : Double = 0.0
   let mut area : Double = 0.0
   let mut area1 : Double = 0.0
@@ -73,7 +94,7 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
         rlist[rlist_off + (1 - 1)] = 0.0
         elist[elist_off + (1 - 1)] = 0.0
         iord[iord_off + (1 - 1)] = 0
-        if (epsabs <= 0.0) && (epsrel < (d_max((50.0 * epmach), 5.0e-29))) {
+        if epsabs <= 0.0 && epsrel < d_max(50.0 * epmach, 5.0e-29) {
           ier = 6
         }
         if ier == 6 {
@@ -84,7 +105,9 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
         if inf == 2 {
           boun = 0.0
         }
-        let (mv3, mv4, mv5, mv6) = dqk15i(f, boun, inf, 0.0, 1.0, result, abserr, defabs, resabs)
+        let (mv3, mv4, mv5, mv6) = dqk15i(
+          f, boun, inf, 0.0, 1.0, result, abserr, defabs, resabs,
+        )
         result = mv3
         abserr = mv4
         defabs = mv5
@@ -94,14 +117,14 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
         elist[elist_off + (1 - 1)] = abserr
         iord[iord_off + (1 - 1)] = 1
         dres = d_abs(result)
-        errbnd = d_max(epsabs, (epsrel * dres))
-        if (abserr <= ((100.0 * epmach) * defabs)) && (abserr > errbnd) {
+        errbnd = d_max(epsabs, epsrel * dres)
+        if abserr <= 100.0 * epmach * defabs && abserr > errbnd {
           ier = 2
         }
         if limit == 1 {
           ier = 1
         }
-        if (ier != 0) || ((abserr <= errbnd) && (abserr != resabs)) || (abserr == 0.0) {
+        if ier != 0 || (abserr <= errbnd && abserr != resabs) || abserr == 0.0 {
           pc2 = 5
           continue tb1~
         }
@@ -124,7 +147,7 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
         iroff2 = 0
         iroff3 = 0
         ksgn = -1
-        if dres >= ((1.0 - (50.0 * epmach)) * defabs) {
+        if dres >= (1.0 - 50.0 * epmach) * defabs {
           ksgn = 1
         }
         let mut cnt7 = i_max(0, (limit - 2 + 1) / 1)
@@ -135,29 +158,39 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
             match pc9 {
               0 => {
                 a1 = alist[alist_off + (maxerr - 1)]
-                b1 = 0.5 * (alist[alist_off + (maxerr - 1)] + blist[blist_off + (maxerr - 1)])
+                b1 = 0.5 *
+                  (
+                    alist[alist_off + (maxerr - 1)] +
+                    blist[blist_off + (maxerr - 1)]
+                  )
                 a2 = b1
                 b2 = blist[blist_off + (maxerr - 1)]
                 erlast = errmax
-                let (mv10, mv11, mv12, mv13) = dqk15i(f, boun, inf, a1, b1, area1, error1, resabs, defab1)
+                let (mv10, mv11, mv12, mv13) = dqk15i(
+                  f, boun, inf, a1, b1, area1, error1, resabs, defab1,
+                )
                 area1 = mv10
                 error1 = mv11
                 resabs = mv12
                 defab1 = mv13
-                let (mv14, mv15, mv16, mv17) = dqk15i(f, boun, inf, a2, b2, area2, error2, resabs, defab2)
+                let (mv14, mv15, mv16, mv17) = dqk15i(
+                  f, boun, inf, a2, b2, area2, error2, resabs, defab2,
+                )
                 area2 = mv14
                 error2 = mv15
                 resabs = mv16
                 defab2 = mv17
                 area12 = area1 + area2
                 erro12 = error1 + error2
-                errsum = (errsum + erro12) - errmax
-                area = (area + area12) - rlist[rlist_off + (maxerr - 1)]
-                if (defab1 == error1) || (defab2 == error2) {
+                errsum = errsum + erro12 - errmax
+                area = area + area12 - rlist[rlist_off + (maxerr - 1)]
+                if defab1 == error1 || defab2 == error2 {
                   pc9 = 2
                   continue tb8~
                 }
-                if ((d_abs((rlist[rlist_off + (maxerr - 1)] - area12))) > ((1.0e-05) * (d_abs(area12)))) || (erro12 < (0.99 * errmax)) {
+                if d_abs(rlist[rlist_off + (maxerr - 1)] - area12) >
+                  1.0e-05 * d_abs(area12) ||
+                  erro12 < 0.99 * errmax {
                   pc9 = 1
                   continue tb8~
                 }
@@ -171,7 +204,7 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
                 continue tb8~
               }
               1 => {
-                if (last_ > 10) && (erro12 > errmax) {
+                if last_ > 10 && erro12 > errmax {
                   iroff3 = iroff3 + 1
                 }
                 pc9 = 2
@@ -180,8 +213,8 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
               2 => {
                 rlist[rlist_off + (maxerr - 1)] = area1
                 rlist[rlist_off + (last_ - 1)] = area2
-                errbnd = d_max(epsabs, (epsrel * (d_abs(area))))
-                if ((iroff1 + iroff2) >= 10) || (iroff3 >= 20) {
+                errbnd = d_max(epsabs, epsrel * d_abs(area))
+                if iroff1 + iroff2 >= 10 || iroff3 >= 20 {
                   ier = 2
                 }
                 if iroff2 >= 5 {
@@ -190,7 +223,8 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
                 if last_ == limit {
                   ier = 1
                 }
-                if (d_max(d_abs(a1), d_abs(b2))) <= ((1.0 + (100.0 * epmach)) * ((d_abs(a2)) + (1000.0 * uflow))) {
+                if d_max(d_abs(a1), d_abs(b2)) <=
+                  (1.0 + 100.0 * epmach) * (d_abs(a2) + 1000.0 * uflow) {
                   ier = 4
                 }
                 if error2 > error1 {
@@ -217,7 +251,10 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
                 continue tb8~
               }
               4 => {
-                let (mv18, mv19, mv20) = dqpsrt(limit, last_, maxerr, errmax, elist, elist_off, iord, iord_off, nrmax)
+                let (mv18, mv19, mv20) = dqpsrt(
+                  limit, last_, maxerr, errmax, elist, elist_off, iord, iord_off,
+                  nrmax,
+                )
                 maxerr = mv18
                 errmax = mv19
                 nrmax = mv20
@@ -237,14 +274,18 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
                   break tb8~
                 }
                 erlarg = erlarg - erlast
-                if (d_abs((b1 - a1))) > small {
+                if d_abs(b1 - a1) > small {
                   erlarg = erlarg + erro12
                 }
                 if extrap {
                   pc9 = 5
                   continue tb8~
                 }
-                if (d_abs((blist[blist_off + (maxerr - 1)] - alist[alist_off + (maxerr - 1)]))) > small {
+                if d_abs(
+                    blist[blist_off + (maxerr - 1)] -
+                    alist[alist_off + (maxerr - 1)],
+                  ) >
+                  small {
                   break tb8~
                 }
                 extrap = true
@@ -253,21 +294,25 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
                 continue tb8~
               }
               5 => {
-                if (ierro == 3) || (erlarg <= ertest) {
+                if ierro == 3 || erlarg <= ertest {
                   pc9 = 6
                   continue tb8~
                 }
                 id = nrmax
                 jupbnd = last_
-                if last_ > (2 + (limit / 2)) {
-                  jupbnd = (limit + 3) - last_
+                if last_ > 2 + limit / 2 {
+                  jupbnd = limit + 3 - last_
                 }
                 let mut cnt21 = i_max(0, (jupbnd - id + 1) / 1)
                 k = id
                 while cnt21 > 0 {
                   maxerr = iord[iord_off + (nrmax - 1)]
                   errmax = elist[elist_off + (maxerr - 1)]
-                  if (d_abs((blist[blist_off + (maxerr - 1)] - alist[alist_off + (maxerr - 1)]))) > small {
+                  if d_abs(
+                      blist[blist_off + (maxerr - 1)] -
+                      alist[alist_off + (maxerr - 1)],
+                    ) >
+                    small {
                     break tb8~
                   }
                   nrmax = nrmax + 1
@@ -280,13 +325,15 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
               6 => {
                 numrl2 = numrl2 + 1
                 rlist2[numrl2 - 1] = area
-                let (mv22, mv23, mv24, mv25) = dqelg(numrl2, rlist2, reseps, abseps, res3la, nres)
+                let (mv22, mv23, mv24, mv25) = dqelg(
+                  numrl2, rlist2, reseps, abseps, res3la, nres,
+                )
                 numrl2 = mv22
                 reseps = mv23
                 abseps = mv24
                 nres = mv25
                 ktmin = ktmin + 1
-                if (ktmin > 5) && (abserr < (0.001 * errsum)) {
+                if ktmin > 5 && abserr < 0.001 * errsum {
                   ier = 5
                 }
                 if abseps >= abserr {
@@ -297,7 +344,7 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
                 abserr = abseps
                 result = reseps
                 correc = erlarg
-                ertest = d_max(epsabs, (epsrel * (d_abs(reseps))))
+                ertest = d_max(epsabs, epsrel * d_abs(reseps))
                 if abserr <= ertest {
                   pc2 = 1
                   continue tb1~
@@ -342,7 +389,7 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
           pc2 = 4
           continue tb1~
         }
-        if (ier + ierro) == 0 {
+        if ier + ierro == 0 {
           pc2 = 3
           continue tb1~
         }
@@ -352,7 +399,7 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
         if ier == 0 {
           ier = 3
         }
-        if (result != 0.0) && (area != 0.0) {
+        if result != 0.0 && area != 0.0 {
           pc2 = 2
           continue tb1~
         }
@@ -368,7 +415,7 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
         continue tb1~
       }
       2 => {
-        if (abserr / (d_abs(result))) > (errsum / (d_abs(area))) {
+        if abserr / d_abs(result) > errsum / d_abs(area) {
           pc2 = 4
           continue tb1~
         }
@@ -376,11 +423,11 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
         continue tb1~
       }
       3 => {
-        if (ksgn == (-1)) && ((d_max(d_abs(result), d_abs(area))) <= (defabs * 0.01)) {
+        if ksgn == -1 && d_max(d_abs(result), d_abs(area)) <= defabs * 0.01 {
           pc2 = 5
           continue tb1~
         }
-        if (0.01 > (result / area)) || ((result / area) > 100.0) || (errsum > (d_abs(area))) {
+        if 0.01 > result / area || result / area > 100.0 || errsum > d_abs(area) {
           ier = 6
         }
         pc2 = 5
@@ -400,7 +447,7 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
         continue tb1~
       }
       5 => {
-        neval = (30 * last_) - 15
+        neval = 30 * last_ - 15
         if inf == 2 {
           neval = 2 * neval
         }
@@ -410,12 +457,8 @@ pub fn dqagie(f : (Double) -> Double raise, bound : Double, inf : Int, epsabs : 
         pc2 = 6
         continue tb1~
       }
-      6 => {
-        return (result, abserr, neval, ier, last_)
-      }
-      7 => {
-        return (result, abserr, neval, ier, last_)
-      }
+      6 => return (result, abserr, neval, ier, last_)
+      7 => return (result, abserr, neval, ier, last_)
       _ => panic()
     }
   }

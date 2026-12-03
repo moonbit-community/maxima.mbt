@@ -2,36 +2,41 @@
 // share/fftpack5/lisp/rffti1.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let rffti1_ntryh : FixedArray[Int] = [4, 2, 3, 5]
+let rffti1_ntryh : FixedArray[Int32] = [4, 2, 3, 5]
 
 ///|
 /// Translated from FFTPACK5 routine RFFTI1 (share/fftpack5/lisp/rffti1.lisp).
-pub fn rffti1(n : Int, wa : FixedArray[Double], wa_off : Int, fac : FixedArray[Double], fac_off : Int) -> Unit {
+pub fn rffti1(
+  n : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+  fac : FixedArray[Double],
+  fac_off : Int32,
+) -> Unit {
   let mut tpi : Double = 0.0
   let mut argh : Double = 0.0
   let mut argld : Double = 0.0
   let mut arg : Double = 0.0
-  let mut ii : Int = 0
+  let mut ii : Int32 = 0
   let mut fi : Double = 0.0
-  let mut ipm : Int = 0
-  let mut ido : Int = 0
-  let mut l2 : Int = 0
-  let mut ld : Int = 0
-  let mut ip : Int = 0
-  let mut k1 : Int = 0
-  let mut l1 : Int = 0
-  let mut nfm1 : Int = 0
-  let mut is_ : Int = 0
-  let mut ib : Int = 0
-  let mut i : Int = 0
-  let mut nr : Int = 0
-  let mut nq : Int = 0
-  let mut ntry : Int = 0
-  let mut j : Int = 0
-  let mut nf : Int = 0
-  let mut nl : Int = 0
+  let mut ipm : Int32 = 0
+  let mut ido : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut ld : Int32 = 0
+  let mut ip : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut nfm1 : Int32 = 0
+  let mut is_ : Int32 = 0
+  let mut ib : Int32 = 0
+  let mut i : Int32 = 0
+  let mut nr : Int32 = 0
+  let mut nq : Int32 = 0
+  let mut ntry : Int32 = 0
+  let mut j : Int32 = 0
+  let mut nf : Int32 = 0
+  let mut nl : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -70,7 +75,7 @@ pub fn rffti1(n : Int, wa : FixedArray[Double], wa_off : Int, fac : FixedArray[D
       }
       4 => {
         nq = nl / ntry
-        nr = nl - (ntry * nq)
+        nr = nl - ntry * nq
         let aif4 = nr
         if aif4 < 0 {
           pc2 = 1
@@ -87,7 +92,7 @@ pub fn rffti1(n : Int, wa : FixedArray[Double], wa_off : Int, fac : FixedArray[D
       }
       5 => {
         nf = nf + 1
-        fac[fac_off + ((nf + 2) - 1)] = ntry.to_double()
+        fac[fac_off + (nf + 2 - 1)] = ntry.to_double()
         nl = nq
         if ntry != 2 {
           pc2 = 6
@@ -100,8 +105,8 @@ pub fn rffti1(n : Int, wa : FixedArray[Double], wa_off : Int, fac : FixedArray[D
         let mut cnt5 = i_max(0, (nf - 2 + 1) / 1)
         i = 2
         while cnt5 > 0 {
-          ib = (nf - i) + 2
-          fac[fac_off + ((ib + 2) - 1)] = fac[fac_off + ((ib + 1) - 1)]
+          ib = nf - i + 2
+          fac[fac_off + (ib + 2 - 1)] = fac[fac_off + (ib + 1 - 1)]
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -116,8 +121,8 @@ pub fn rffti1(n : Int, wa : FixedArray[Double], wa_off : Int, fac : FixedArray[D
         }
         fac[fac_off + (1 - 1)] = n.to_double()
         fac[fac_off + (2 - 1)] = nf.to_double()
-        tpi = 8.0 * (f_atan(1.0))
-        argh = tpi / ((Float::from_int(n)).to_double())
+        tpi = 8.0 * f_atan(1.0)
+        argh = tpi / Float::from_int(n).to_double()
         is_ = 0
         nfm1 = nf - 1
         l1 = 1
@@ -127,7 +132,7 @@ pub fn rffti1(n : Int, wa : FixedArray[Double], wa_off : Int, fac : FixedArray[D
         let mut cnt6 = i_max(0, (nfm1 - 1 + 1) / 1)
         k1 = 1
         while cnt6 > 0 {
-          ip = f_int(fac[fac_off + ((k1 + 2) - 1)])
+          ip = f_int(fac[fac_off + (k1 + 2 - 1)])
           ld = 0
           l2 = l1 * ip
           ido = n / l2
@@ -137,7 +142,7 @@ pub fn rffti1(n : Int, wa : FixedArray[Double], wa_off : Int, fac : FixedArray[D
           while cnt7 > 0 {
             ld = ld + l1
             i = is_
-            argld = ((Float::from_int(ld)).to_double()) * argh
+            argld = Float::from_int(ld).to_double() * argh
             fi = 0.0
             let mut cnt8 = i_max(0, (ido - 3 + 2) / 2)
             ii = 3
@@ -145,7 +150,7 @@ pub fn rffti1(n : Int, wa : FixedArray[Double], wa_off : Int, fac : FixedArray[D
               i = i + 2
               fi = fi + 1.0
               arg = fi * argld
-              wa[wa_off + ((i - 1) - 1)] = f_cos(arg)
+              wa[wa_off + (i - 1 - 1)] = f_cos(arg)
               wa[wa_off + (i - 1)] = f_sin(arg)
               ii = ii + 2
               cnt8 = cnt8 - 1
@@ -160,9 +165,7 @@ pub fn rffti1(n : Int, wa : FixedArray[Double], wa_off : Int, fac : FixedArray[D
         }
         return
       }
-      7 => {
-        return
-      }
+      7 => return
       _ => panic()
     }
   }

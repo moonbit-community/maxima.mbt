@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlarft.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlarft_one : Double = 1.0
 
@@ -11,10 +10,23 @@ let dlarft_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLARFT (share/lapack/{blas,lapack}/dlarft.lisp).
-pub fn dlarft(direct : String, storev : String, n : Int, k : Int, v : FixedArray[Double], v_off : Int, ldv : Int, tau : FixedArray[Double], tau_off : Int, t_ : FixedArray[Double], t__off : Int, ldt : Int) -> Unit {
+pub fn dlarft(
+  direct : String,
+  storev : String,
+  n : Int32,
+  k : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  ldv : Int32,
+  tau : FixedArray[Double],
+  tau_off : Int32,
+  t_ : FixedArray[Double],
+  t__off : Int32,
+  ldt : Int32,
+) -> Unit {
   let mut vii : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
   if n == 0 {
     return
   }
@@ -26,21 +38,62 @@ pub fn dlarft(direct : String, storev : String, n : Int, k : Int, v : FixedArray
         let mut cnt3 = i_max(0, (i - 1 + 1) / 1)
         j = 1
         while cnt3 > 0 {
-          t_[t__off + ((j - 1) + ldt * (i - 1))] = dlarft_zero
+          t_[t__off + (j - 1 + ldt * (i - 1))] = dlarft_zero
           j = j + 1
           cnt3 = cnt3 - 1
         }
       } else {
-        vii = v[v_off + ((i - 1) + ldv * (i - 1))]
-        v[v_off + ((i - 1) + ldv * (i - 1))] = dlarft_one
+        vii = v[v_off + (i - 1 + ldv * (i - 1))]
+        v[v_off + (i - 1 + ldv * (i - 1))] = dlarft_one
         if lsame(storev, "C") {
-          dgemv("Transpose", ((n - i) + 1), (i - 1), -tau[tau_off + (i - 1)], v, v_off + ((i - 1) + ldv * (1 - 1)), ldv, v, v_off + ((i - 1) + ldv * (i - 1)), 1, dlarft_zero, t_, t__off + ((1 - 1) + ldt * (i - 1)), 1)
+          dgemv(
+            "Transpose",
+            n - i + 1,
+            i - 1,
+            -tau[tau_off + (i - 1)],
+            v,
+            v_off + (i - 1 + ldv * (1 - 1)),
+            ldv,
+            v,
+            v_off + (i - 1 + ldv * (i - 1)),
+            1,
+            dlarft_zero,
+            t_,
+            t__off + (1 - 1 + ldt * (i - 1)),
+            1,
+          )
         } else {
-          dgemv("No transpose", (i - 1), ((n - i) + 1), -tau[tau_off + (i - 1)], v, v_off + ((1 - 1) + ldv * (i - 1)), ldv, v, v_off + ((i - 1) + ldv * (i - 1)), ldv, dlarft_zero, t_, t__off + ((1 - 1) + ldt * (i - 1)), 1)
+          dgemv(
+            "No transpose",
+            i - 1,
+            n - i + 1,
+            -tau[tau_off + (i - 1)],
+            v,
+            v_off + (1 - 1 + ldv * (i - 1)),
+            ldv,
+            v,
+            v_off + (i - 1 + ldv * (i - 1)),
+            ldv,
+            dlarft_zero,
+            t_,
+            t__off + (1 - 1 + ldt * (i - 1)),
+            1,
+          )
         }
-        v[v_off + ((i - 1) + ldv * (i - 1))] = vii
-        dtrmv("Upper", "No transpose", "Non-unit", (i - 1), t_, t__off, ldt, t_, t__off + ((1 - 1) + ldt * (i - 1)), 1)
-        t_[t__off + ((i - 1) + ldt * (i - 1))] = tau[tau_off + (i - 1)]
+        v[v_off + (i - 1 + ldv * (i - 1))] = vii
+        dtrmv(
+          "Upper",
+          "No transpose",
+          "Non-unit",
+          i - 1,
+          t_,
+          t__off,
+          ldt,
+          t_,
+          t__off + (1 - 1 + ldt * (i - 1)),
+          1,
+        )
+        t_[t__off + (i - 1 + ldt * (i - 1))] = tau[tau_off + (i - 1)]
       }
       i = i + 1
       cnt2 = cnt2 - 1
@@ -53,28 +106,69 @@ pub fn dlarft(direct : String, storev : String, n : Int, k : Int, v : FixedArray
         let mut cnt5 = i_max(0, (k - i + 1) / 1)
         j = i
         while cnt5 > 0 {
-          t_[t__off + ((j - 1) + ldt * (i - 1))] = dlarft_zero
+          t_[t__off + (j - 1 + ldt * (i - 1))] = dlarft_zero
           j = j + 1
           cnt5 = cnt5 - 1
         }
       } else {
         if i < k {
           if lsame(storev, "C") {
-            vii = v[v_off + ((((n - k) + i) - 1) + ldv * (i - 1))]
-            v[v_off + ((((n - k) + i) - 1) + ldv * (i - 1))] = dlarft_one
-            dgemv("Transpose", ((n - k) + i), (k - i), -tau[tau_off + (i - 1)], v, v_off + ((1 - 1) + ldv * ((i + 1) - 1)), ldv, v, v_off + ((1 - 1) + ldv * (i - 1)), 1, dlarft_zero, t_, t__off + (((i + 1) - 1) + ldt * (i - 1)), 1)
-            v[v_off + ((((n - k) + i) - 1) + ldv * (i - 1))] = vii
+            vii = v[v_off + (n - k + i - 1 + ldv * (i - 1))]
+            v[v_off + (n - k + i - 1 + ldv * (i - 1))] = dlarft_one
+            dgemv(
+              "Transpose",
+              n - k + i,
+              k - i,
+              -tau[tau_off + (i - 1)],
+              v,
+              v_off + (1 - 1 + ldv * (i + 1 - 1)),
+              ldv,
+              v,
+              v_off + (1 - 1 + ldv * (i - 1)),
+              1,
+              dlarft_zero,
+              t_,
+              t__off + (i + 1 - 1 + ldt * (i - 1)),
+              1,
+            )
+            v[v_off + (n - k + i - 1 + ldv * (i - 1))] = vii
           } else {
-            vii = v[v_off + ((i - 1) + ldv * (((n - k) + i) - 1))]
-            v[v_off + ((i - 1) + ldv * (((n - k) + i) - 1))] = dlarft_one
-            dgemv("No transpose", (k - i), ((n - k) + i), -tau[tau_off + (i - 1)], v, v_off + (((i + 1) - 1) + ldv * (1 - 1)), ldv, v, v_off + ((i - 1) + ldv * (1 - 1)), ldv, dlarft_zero, t_, t__off + (((i + 1) - 1) + ldt * (i - 1)), 1)
-            v[v_off + ((i - 1) + ldv * (((n - k) + i) - 1))] = vii
+            vii = v[v_off + (i - 1 + ldv * (n - k + i - 1))]
+            v[v_off + (i - 1 + ldv * (n - k + i - 1))] = dlarft_one
+            dgemv(
+              "No transpose",
+              k - i,
+              n - k + i,
+              -tau[tau_off + (i - 1)],
+              v,
+              v_off + (i + 1 - 1 + ldv * (1 - 1)),
+              ldv,
+              v,
+              v_off + (i - 1 + ldv * (1 - 1)),
+              ldv,
+              dlarft_zero,
+              t_,
+              t__off + (i + 1 - 1 + ldt * (i - 1)),
+              1,
+            )
+            v[v_off + (i - 1 + ldv * (n - k + i - 1))] = vii
           }
-          dtrmv("Lower", "No transpose", "Non-unit", (k - i), t_, t__off + (((i + 1) - 1) + ldt * ((i + 1) - 1)), ldt, t_, t__off + (((i + 1) - 1) + ldt * (i - 1)), 1)
+          dtrmv(
+            "Lower",
+            "No transpose",
+            "Non-unit",
+            k - i,
+            t_,
+            t__off + (i + 1 - 1 + ldt * (i + 1 - 1)),
+            ldt,
+            t_,
+            t__off + (i + 1 - 1 + ldt * (i - 1)),
+            1,
+          )
         }
-        t_[t__off + ((i - 1) + ldt * (i - 1))] = tau[tau_off + (i - 1)]
+        t_[t__off + (i - 1 + ldt * (i - 1))] = tau[tau_off + (i - 1)]
       }
-      i = i + (-1)
+      i = i + -1
       cnt4 = cnt4 - 1
     }
   }

@@ -2,7 +2,6 @@
 // src/numerical/slatec/zunik.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zunik_zeror : Double = 0.0
 
@@ -19,11 +18,60 @@ let zunik_conei : Double = 0.0
 let zunik_con : FixedArray[Double] = [0.3989422804014327, 1.2533141373155003]
 
 ///|
-let zunik_c : FixedArray[Double] = [1.0, -0.20833333333333334, 0.125, 0.3342013888888889, -0.4010416666666667, 0.0703125, -1.0258125964506173, 1.8464626736111112, -0.8912109375, 0.0732421875, 4.669584423426247, -11.207002616222994, 8.78912353515625, -2.3640869140625, 0.112152099609375, -28.212072558200244, 84.63621767460073, -91.81824154324002, 42.53499874538846, -7.368794359479632, 0.22710800170898438, 212.57013003921713, -765.2524681411817, 1059.9904525279999, -699.5796273761325, 218.1905117442116, -26.491430486951554, 0.5725014209747314, -1919.457662318407, 8061.722181737309, -13586.550006434138, 11655.393336864534, -5305.646978613403, 1200.9029132163525, -108.09091978839466, 1.7277275025844574, 20204.29133096615, -96980.59838863752, 192547.00123253153, -203400.17728041555, 122200.46498301746, -41192.65496889755, 7109.514302489364, -493.915304773088, 6.074042001273483, -242919.18790055133, 1311763.6146629772, -2998015.9185381066, 3763271.297656404, -2813563.226586534, 1268365.2733216248, -331645.1724845636, 45218.76898136273, -2499.8304818112097, 24.380529699556064, 3284469.853072038, -19706819.118432228, 50952602.49266464, -74105148.21153265, 66344512.27472903, -37567176.66076335, 13288767.166421818, -2785618.1280864547, 308186.4046126624, -13886.08975371704, 110.01714026924674, -49329253.66450996, 325573074.18576574, -939462359.6815784, 1553596899.57058, -1621080552.1083372, 1106842816.8230145, -495889784.2750303, 142062907.7975331, -24474062.72573873, 2243768.1779224495, -84005.43360302408, 551.3358961220206, 814789096.1183121, -5866481492.051847, 18688207509.295826, -34632043388.158775, 41280185579.753975, -33026599749.800724, 17954213731.1556, -6563293792.619285, 1559279864.8792574, -225105661.88941526, 17395107.553978164, -549842.3275722887, 3038.090510922384, -14679261247.695616, 114498237732.0258, -399096175224.4665, 819218669548.5773, -1098375156081.2233, 1008158106865.3821, -645364869245.3765, 287900649906.1506, -87867072178.02327, 17634730606.83497, -2167164983.223795, 143157876.71888897, -3871833.442572613, 18257.755474293175, 286464035717.679, -2406297900028.504, 9109341185239.898, -20516899410934.438, 30565125519935.32, -31667088584785.16, 23348364044581.84, -12320491305598.287, 4612725780849.132, -1196552880196.1816, 205914503232.41, -21822927757.529224, 1247009293.5127103, -29188388.122220814, 118838.42625678325]
+let zunik_c : FixedArray[Double] = [
+  1.0, -0.20833333333333334, 0.125, 0.3342013888888889, -0.4010416666666667, 0.0703125,
+  -1.0258125964506173, 1.8464626736111112, -0.8912109375, 0.0732421875, 4.669584423426247,
+  -11.207002616222994, 8.78912353515625, -2.3640869140625, 0.112152099609375, -28.212072558200244,
+  84.63621767460073, -91.81824154324002, 42.53499874538846, -7.368794359479632, 0.22710800170898438,
+  212.57013003921713, -765.2524681411817, 1059.9904525279999, -699.5796273761325,
+  218.1905117442116, -26.491430486951554, 0.5725014209747314, -1919.457662318407,
+  8061.722181737309, -13586.550006434138, 11655.393336864534, -5305.646978613403,
+  1200.9029132163525, -108.09091978839466, 1.7277275025844574, 20204.29133096615,
+  -96980.59838863752, 192547.00123253153, -203400.17728041555, 122200.46498301746,
+  -41192.65496889755, 7109.514302489364, -493.915304773088, 6.074042001273483, -242919.18790055133,
+  1311763.6146629772, -2998015.9185381066, 3763271.297656404, -2813563.226586534,
+  1268365.2733216248, -331645.1724845636, 45218.76898136273, -2499.8304818112097,
+  24.380529699556064, 3284469.853072038, -19706819.118432228, 50952602.49266464,
+  -74105148.21153265, 66344512.27472903, -37567176.66076335, 13288767.166421818,
+  -2785618.1280864547, 308186.4046126624, -13886.08975371704, 110.01714026924674,
+  -49329253.66450996, 325573074.18576574, -939462359.6815784, 1553596899.57058, -1621080552.1083372,
+  1106842816.8230145, -495889784.2750303, 142062907.7975331, -24474062.72573873,
+  2243768.1779224495, -84005.43360302408, 551.3358961220206, 814789096.1183121, -5866481492.051847,
+  18688207509.295826, -34632043388.158775, 41280185579.753975, -33026599749.800724,
+  17954213731.1556, -6563293792.619285, 1559279864.8792574, -225105661.88941526,
+  17395107.553978164, -549842.3275722887, 3038.090510922384, -14679261247.695616,
+  114498237732.0258, -399096175224.4665, 819218669548.5773, -1098375156081.2233,
+  1008158106865.3821, -645364869245.3765, 287900649906.1506, -87867072178.02327,
+  17634730606.83497, -2167164983.223795, 143157876.71888897, -3871833.442572613,
+  18257.755474293175, 286464035717.679, -2406297900028.504, 9109341185239.898, -20516899410934.438,
+  30565125519935.32, -31667088584785.16, 23348364044581.84, -12320491305598.287,
+  4612725780849.132, -1196552880196.1816, 205914503232.41, -21822927757.529224, 1247009293.5127103,
+  -29188388.122220814, 118838.42625678325,
+]
 
 ///|
 /// Translated from SLATEC routine ZUNIK (numerical/slatec/zunik.lisp).
-pub fn zunik(zrr : Double, zri : Double, fnu : Double, ikflg : Int, ipmtr : Int, tol : Double, init_ : Int, phir : Double, phii : Double, zeta1r : Double, zeta1i : Double, zeta2r : Double, zeta2i : Double, sumr : Double, sumi : Double, cwrkr : FixedArray[Double], cwrkr_off : Int, cwrki : FixedArray[Double], cwrki_off : Int) -> (Int, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn zunik(
+  zrr : Double,
+  zri : Double,
+  fnu : Double,
+  ikflg : Int32,
+  ipmtr : Int32,
+  tol : Double,
+  init_ : Int32,
+  phir : Double,
+  phii : Double,
+  zeta1r : Double,
+  zeta1i : Double,
+  zeta2r : Double,
+  zeta2i : Double,
+  sumr : Double,
+  sumi : Double,
+  cwrkr : FixedArray[Double],
+  cwrkr_off : Int32,
+  cwrki : FixedArray[Double],
+  cwrki_off : Int32,
+) -> (Int32, Double, Double, Double, Double, Double, Double, Double, Double) {
   let mut init_ = init_
   let mut phir = phir
   let mut phii = phii
@@ -33,11 +81,11 @@ pub fn zunik(zrr : Double, zri : Double, fnu : Double, ikflg : Int, ipmtr : Int,
   let mut zeta2i = zeta2i
   let mut sumr = sumr
   let mut sumi = sumi
-  let mut i : Int = 0
-  let mut idum : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut l : Int = 0
+  let mut i : Int32 = 0
+  let mut idum : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut l : Int32 = 0
   let mut ac : Double = 0.0
   let mut crfni : Double = 0.0
   let mut crfnr : Double = 0.0
@@ -64,13 +112,13 @@ pub fn zunik(zrr : Double, zri : Double, fnu : Double, ikflg : Int, ipmtr : Int,
           continue tb1~
         }
         rfn = 1.0 / fnu
-        test_ = (d1mach(1)) * 1000.0
+        test_ = d1mach(1) * 1000.0
         ac = fnu * test_
-        if ((d_abs(zrr)) > ac) || ((d_abs(zri)) > ac) {
+        if d_abs(zrr) > ac || d_abs(zri) > ac {
           pc2 = 1
           continue tb1~
         }
-        zeta1r = (2.0 * (d_abs(f_log(test_)))) + fnu
+        zeta1r = 2.0 * d_abs(f_log(test_)) + fnu
         zeta1i = 0.0
         zeta2r = fnu
         zeta2i = 0.0
@@ -81,8 +129,8 @@ pub fn zunik(zrr : Double, zri : Double, fnu : Double, ikflg : Int, ipmtr : Int,
       1 => {
         tr = zrr * rfn
         ti = zri * rfn
-        sr = zunik_coner + ((tr * tr) - (ti * ti))
-        si = zunik_conei + ((tr * ti) + (ti * tr))
+        sr = zunik_coner + (tr * tr - ti * ti)
+        si = zunik_conei + (tr * ti + ti * tr)
         let (mv3, mv4) = zsqrt_(sr, si, srr, sri)
         srr = mv3
         sri = mv4
@@ -104,7 +152,12 @@ pub fn zunik(zrr : Double, zri : Double, fnu : Double, ikflg : Int, ipmtr : Int,
         ti = mv11
         srr = tr * rfn
         sri = ti * rfn
-        let (mv12, mv13) = zsqrt_(srr, sri, cwrkr[cwrkr_off + (16 - 1)], cwrki[cwrki_off + (16 - 1)])
+        let (mv12, mv13) = zsqrt_(
+          srr,
+          sri,
+          cwrkr[cwrkr_off + (16 - 1)],
+          cwrki[cwrki_off + (16 - 1)],
+        )
         cwrkr[cwrkr_off + (16 - 1)] = mv12
         cwrki[cwrki_off + (16 - 1)] = mv13
         phir = cwrkr[cwrkr_off + (16 - 1)] * zunik_con[ikflg - 1]
@@ -130,20 +183,21 @@ pub fn zunik(zrr : Double, zri : Double, fnu : Double, ikflg : Int, ipmtr : Int,
           j = 1
           while cnt17 > 0 {
             l = l + 1
-            str = ((sr * t2r) - (si * t2i)) + zunik_c[l - 1]
-            si = (sr * t2i) + (si * t2r)
+            str = sr * t2r - si * t2i + zunik_c[l - 1]
+            si = sr * t2i + si * t2r
             sr = str
             j = j + 1
             cnt17 = cnt17 - 1
           }
-          str = (crfnr * srr) - (crfni * sri)
-          crfni = (crfnr * sri) + (crfni * srr)
+          str = crfnr * srr - crfni * sri
+          crfni = crfnr * sri + crfni * srr
           crfnr = str
-          cwrkr[cwrkr_off + (k - 1)] = (crfnr * sr) - (crfni * si)
-          cwrki[cwrki_off + (k - 1)] = (crfnr * si) + (crfni * sr)
+          cwrkr[cwrkr_off + (k - 1)] = crfnr * sr - crfni * si
+          cwrki[cwrki_off + (k - 1)] = crfnr * si + crfni * sr
           ac = ac * rfn
-          test_ = (d_abs(cwrkr[cwrkr_off + (k - 1)])) + (d_abs(cwrki[cwrki_off + (k - 1)]))
-          if (ac < tol) && (test_ < tol) {
+          test_ = d_abs(cwrkr[cwrkr_off + (k - 1)]) +
+            d_abs(cwrki[cwrki_off + (k - 1)])
+          if ac < tol && test_ < tol {
             pc2 = 2
             continue tb1~
           }
@@ -187,8 +241,8 @@ pub fn zunik(zrr : Double, zri : Double, fnu : Double, ikflg : Int, ipmtr : Int,
         let mut cnt19 = i_max(0, (init_ - 1 + 1) / 1)
         i = 1
         while cnt19 > 0 {
-          sr = sr + (tr * cwrkr[cwrkr_off + (i - 1)])
-          si = si + (tr * cwrki[cwrki_off + (i - 1)])
+          sr = sr + tr * cwrkr[cwrkr_off + (i - 1)]
+          si = si + tr * cwrki[cwrki_off + (i - 1)]
           tr = -tr
           i = i + 1
           cnt19 = cnt19 - 1
@@ -199,9 +253,8 @@ pub fn zunik(zrr : Double, zri : Double, fnu : Double, ikflg : Int, ipmtr : Int,
         phii = cwrki[cwrki_off + (16 - 1)] * zunik_con[2 - 1]
         return (init_, phir, phii, zeta1r, zeta1i, zeta2r, zeta2i, sumr, sumi)
       }
-      5 => {
+      5 =>
         return (init_, phir, phii, zeta1r, zeta1i, zeta2r, zeta2i, sumr, sumi)
-      }
       _ => panic()
     }
   }

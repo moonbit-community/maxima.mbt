@@ -121,12 +121,16 @@ fn ini_sound_options() -> Value raise {
   |> ignore
   share_sound__set_option(q_d_envelope, q_d_none) |> ignore
   share_sound__set_option(q_d_noise_generator, q_d_none) |> ignore
-  share_sound__set_option(q_d_attenuation_coef, list([list1(q_mlist), Flo(1.0)]))
+  share_sound__set_option(
+    q_d_attenuation_coef,
+    list([list1(q_mlist), Flo(1.0)]),
+  )
   |> ignore
   share_sound__set_option(q_d_normalize, q_d_auto) |> ignore
   share_sound__set_option(q_d_player, q_d_none) |> ignore
   share_sound__set_option(q_d_player_options, q_d_none) |> ignore
-  share_sound__set_option(q_d_draw_wave_options, list1(list1(q_mlist))) |> ignore
+  share_sound__set_option(q_d_draw_wave_options, list1(list1(q_mlist)))
+  |> ignore
   share_sound__set_option(q_d_draw_wave, Nil)
 }
 
@@ -167,7 +171,8 @@ fn update_sound_option(opt : Value, val : Value) -> Value raise {
     if equal(d_op(val), q_d_sine) {
       let param = share_sound__float_args(val)
       if !every(
-          z => floatp(z) ||
+          z => {
+            floatp(z) ||
             (
               d_listp(z).truthy() &&
               num_eq(d_length(z), Fix(2L)) &&
@@ -176,7 +181,8 @@ fn update_sound_option(opt : Value, val : Value) -> Value raise {
               floatp(caddr(z)) &&
               num_le(Flo(0.0), caddr(z)) &&
               num_le(caddr(z), Flo(1.0))
-            ),
+            )
+          },
           param,
         ) {
         merr("sound: incorrect argument(s) in sine oscillator", []) |> ignore
@@ -184,11 +190,7 @@ fn update_sound_option(opt : Value, val : Value) -> Value raise {
       share_sound__set_option(opt, cons(list([q_d_sine, q_simp]), param))
     } else if memq(d_op(val), list([sym("$rectangle"), sym("$triangle")])).truthy() {
       let param = d_float(cadr(val))
-      if !(
-          floatp(param) &&
-          num_gt(param, Flo(0.0)) &&
-          num_lt(param, Flo(1.0))
-        ) {
+      if !(floatp(param) && num_gt(param, Flo(0.0)) && num_lt(param, Flo(1.0))) {
         merr("sound: incorrect argument in ~M oscillator", [d_op(val)])
         |> ignore
       }
@@ -204,10 +206,12 @@ fn update_sound_option(opt : Value, val : Value) -> Value raise {
     } else if equal(d_op(val), sym("$pairs")) {
       let param = share_sound__float_args(val)
       if some(
-          z => !d_listp(z).truthy() ||
+          z => {
+            !d_listp(z).truthy() ||
             !num_eq(d_length(z), Fix(2L)) ||
             !floatp(cadr(z)) ||
-            !floatp(caddr(z)),
+            !floatp(caddr(z))
+          },
           param,
         ) {
         merr("sound: incorrect arguments to pairs envelope", []) |> ignore
@@ -268,7 +272,10 @@ fn update_sound_option(opt : Value, val : Value) -> Value raise {
         merr("sound: gaussian noise generator is not correctly defined", [])
         |> ignore
       }
-      share_sound__set_option(opt, cons(list([sym("$gaussian"), q_simp]), param))
+      share_sound__set_option(
+        opt,
+        cons(list([sym("$gaussian"), q_simp]), param),
+      )
     } else if equal(d_op(val), sym("$uniform")) {
       let param = share_sound__float_args(val)
       if length(param) != 2 ||
@@ -397,9 +404,7 @@ fn d_save_sound_wav() -> Value raise {
   write16(1L) // compression code
   write16(nc) // number of channels
   write32(share_sound__int64(round1(rate))) // sample rate
-  write32(
-    share_sound__int64(round1(num_mul(num_mul(Flo(2.0), rate), Fix(nc)))),
-  ) // average bytes per second
+  write32(share_sound__int64(round1(num_mul(num_mul(Flo(2.0), rate), Fix(nc))))) // average bytes per second
   write16(2L * nc) // block align
   write16(16L) // significant bits per sample
   write32(0x61746164L) // string "data"
@@ -425,11 +430,11 @@ fn share_sound__int64(x : Value) -> Int64 raise {
 /// A binary input file read whole: (read-byte in) and (file-position in).
 struct ShareSoundIn {
   data : Bytes
-  mut pos : Int
+  mut pos : Int32
 }
 
 ///|
-fn ShareSoundIn::read_byte(self : ShareSoundIn) -> Int raise {
+fn ShareSoundIn::read_byte(self : ShareSoundIn) -> Int32 raise {
   if self.pos >= self.data.length() {
     raise LispError::Condition(
       intern("end-of-file"),
@@ -459,7 +464,7 @@ fn ShareSoundIn::read32(self : ShareSoundIn) -> Int64 raise {
 }
 
 ///|
-fn d_load_sound_wav(fname : Value, verbose? : Value = t) -> Value raise {
+fn d_load_sound_wav(fname : Value, verbose~ : Value = t) -> Value raise {
   let path = match fname {
     Str(s) => s
     _ =>
@@ -467,7 +472,7 @@ fn d_load_sound_wav(fname : Value, verbose? : Value = t) -> Value raise {
         "The value " + prin1_to_string(fname) + " is not of type SIMPLE-STRING",
       )
   }
-  let in_ : ShareSoundIn = { data: read_file_bytes(path), pos: 0 }
+  let in_ : ShareSoundIn = { data: read_file_bytes(path), pos: 0, }
   let mut num_channels = 0L
   let mut n_samples_per_sec = 0L
   let mut n_bits_per_sample = 0L
@@ -508,9 +513,7 @@ fn d_load_sound_wav(fname : Value, verbose? : Value = t) -> Value raise {
   let total_num_samples = num_div(Fix(8L * total_bytes), Fix(n_bits_per_sample))
   let num_samples = num_div(total_num_samples, Fix(num_channels))
   if verbose.truthy() {
-    print(
-      Str(format_to_string("Number of channels.: ~a", [Fix(num_channels)])),
-    )
+    print(Str(format_to_string("Number of channels.: ~a", [Fix(num_channels)])))
     |> ignore
     print(
       Str(format_to_string("Samples per second.: ~a", [Fix(n_samples_per_sec)])),
@@ -520,9 +523,7 @@ fn d_load_sound_wav(fname : Value, verbose? : Value = t) -> Value raise {
       Str(format_to_string("Bits per sample....: ~a", [Fix(n_bits_per_sample)])),
     )
     |> ignore
-    print(
-      Str(format_to_string("Number of samples..: ~a", [total_num_samples])),
-    )
+    print(Str(format_to_string("Number of samples..: ~a", [total_num_samples])))
     |> ignore
   }
   let n_total = to_int(total_num_samples)
@@ -581,9 +582,7 @@ fn save_sound() -> Value raise {
 // Draw & play functions
 
 ///|
-fn share_sound__gr2d_objects(
-  options : (Int) -> Value raise,
-) -> Value raise {
+fn share_sound__gr2d_objects(options : (Int32) -> Value raise) -> Value raise {
   let samp = share_sound__sample_array()
   let num_chn = array_dimension(samp, 0)
   let num_sam = array_dimension(samp, 1)
@@ -634,9 +633,9 @@ fn share_sound__gr2d_objects(
 
 ///|
 fn d_draw_sound() -> Value raise {
-  let objs = share_sound__gr2d_objects(_ => get_sound_option(
-    q_d_draw_wave_options,
-  ))
+  let objs = share_sound__gr2d_objects(_ => {
+    get_sound_option(q_d_draw_wave_options)
+  })
   d_apply(q_d_draw, objs)
 }
 
@@ -657,10 +656,8 @@ fn d_wxdraw_sound() -> Value raise {
 
 ///|
 fn d_play_sound() -> Value raise {
-  if !(
-      equal(get_sound_option(q_d_file_format), sym("$wav")) &&
-      !equal(get_sound_option(q_d_player), q_d_none)
-    ) {
+  if !(equal(get_sound_option(q_d_file_format), sym("$wav")) &&
+    !equal(get_sound_option(q_d_player), q_d_none)) {
     return Nil
   }
   let str = get_sound_option(q_d_player)
@@ -678,9 +675,7 @@ fn d_play_sound() -> Value raise {
     }
   } else {
     res1 = d_ssearch(Str("/"), str, Nil)
-    res1 = if res1.truthy() &&
-      num_gt(res1, Fix(1L)) &&
-      !num_eq(res1, Fix(1L)) {
+    res1 = if res1.truthy() && num_gt(res1, Fix(1L)) && !num_eq(res1, Fix(1L)) {
       Fix(1L)
     } else {
       Nil
@@ -713,9 +708,7 @@ fn d_play_sound() -> Value raise {
       ),
     )
   } else {
-    d_system(
-      list1(format(Nil, "\"~a\" ~a \"~a.wav\"", [str, res2, wav])),
-    )
+    d_system(list1(format(Nil, "\"~a\" ~a \"~a.wav\"", [str, res2, wav])))
   }
 }
 
@@ -736,14 +729,15 @@ fn pairs_envelope(samp : Value) -> Value raise {
   args = sort_list(args, (p1, p2) => num_le(car(p1), car(p2)))
   // is args a list of pairs in [0, 1]^2 ?
   if some(
-      z => num_lt(car(z), Flo(0.0)) ||
+      z => {
+        num_lt(car(z), Flo(0.0)) ||
         num_gt(car(z), Flo(1.0)) ||
         num_lt(cadr(z), Flo(0.0)) ||
-        num_gt(cadr(z), Flo(1.0)),
+        num_gt(cadr(z), Flo(1.0))
+      },
       args,
     ) {
-    merr("sound: arguments in pairs envelope must be in [0, 1]^2", [])
-    |> ignore
+    merr("sound: arguments in pairs envelope must be in [0, 1]^2", []) |> ignore
   }
   // add extremes x=0 and y=0 if not already present
   args = append(
@@ -893,15 +887,7 @@ fn apply_oscillator_model(
       aset(
         samp,
         [k],
-        Flo(
-          to_double(
-            if xx < param {
-              num_neg(ampl)
-            } else {
-              ampl
-            },
-          ),
-        ),
+        Flo(to_double(if xx < param { num_neg(ampl) } else { ampl })),
       )
       |> ignore
       xx = xx + d
@@ -985,15 +971,18 @@ fn share_sound__wave_initials(sample_positions : Value) -> Value raise {
   } else {
     sample_positions
   }
-  let sorted = sort_list(mapcar(z => d_float(z), positions), (a, b) => num_lt(
-    a, b,
-  ))
+  let sorted = sort_list(mapcar(z => d_float(z), positions), (a, b) => {
+    num_lt(a, b)
+  })
   let rate = symval(q_d_sound_sample_rate)
   mapcar(z => ceiling1(num_mul(z, rate)), sorted)
 }
 
 ///|
-fn share_sound__finish_wave(samples : Value, wave_initials : Value) -> Value raise {
+fn share_sound__finish_wave(
+  samples : Value,
+  wave_initials : Value,
+) -> Value raise {
   apply_noise(samples) |> ignore
   apply_envelope(samples) |> ignore
   share_sound__make_a_wave(
@@ -1050,10 +1039,7 @@ fn note(
     let tot_samples = to_int(round1(num_mul(rate, fdur)))
     let samples = make_array([tot_samples], initial=Flo(0.0))
     if num_lt(num_mul(ffreq, fdur), Fix(1L)) {
-      merr(
-        "sound (note): frequence times duration must be greater than 1",
-        [],
-      )
+      merr("sound (note): frequence times duration must be greater than 1", [])
       |> ignore
     }
     let wave_initials = share_sound__wave_initials(sample_positions)
@@ -1108,7 +1094,12 @@ fn sample(data : Value, sample_positions : Value) -> Value raise {
 /// Adds another wave to the complete sample.
 /// guest: data array; chn: channel number; att: attenuation coefficient;
 /// ini: starting point
-fn add_wave(guest : Value, chn : Value, att : Value, ini : Value) -> Value raise {
+fn add_wave(
+  guest : Value,
+  chn : Value,
+  att : Value,
+  ini : Value,
+) -> Value raise {
   let chn_1 = to_int(chn) - 1
   let ini = to_int(ini)
   let samp = share_sound__sample_array()
@@ -1156,7 +1147,9 @@ fn sound_normalize() -> Value raise {
         aset(
           samp,
           [c, s],
-          Flo(to_double(num_mul(fa, num_div(aref(samp, [c, s]), max_abs_sample)))),
+          Flo(
+            to_double(num_mul(fa, num_div(aref(samp, [c, s]), max_abs_sample))),
+          ),
         )
         |> ignore
       }
@@ -1181,13 +1174,7 @@ fn d_play(args : Value) -> Value raise {
       // create sound
       let op = caar(x)
       let w = if eq(op, q_d_wave) {
-        wave(
-          nth(1, x),
-          nth(2, x),
-          nth(3, x),
-          nth(4, x),
-          nthcdr(5, x),
-        )
+        wave(nth(1, x), nth(2, x), nth(3, x), nth(4, x), nthcdr(5, x))
       } else if eq(op, q_d_note) {
         note(nth(1, x), nth(2, x), nth(3, x), nthcdr(4, x))
       } else if eq(op, q_d_sample) {
@@ -1198,7 +1185,9 @@ fn d_play(args : Value) -> Value raise {
       wave_storage = cons(w, wave_storage)
       // adjust total number of samples
       let first = car(wave_storage)
-      let latest_wave_sample = to_int(car(last(share_sound__a_wave_repeat_at(first)))) +
+      let latest_wave_sample = to_int(
+          car(last(share_sound__a_wave_repeat_at(first))),
+        ) +
         array_dimension(share_sound__a_wave_sample(first), 0)
       if total_samples < latest_wave_sample {
         total_samples = latest_wave_sample

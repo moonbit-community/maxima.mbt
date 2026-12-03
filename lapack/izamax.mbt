@@ -2,20 +2,24 @@
 // share/lapack/{blas,lapack}/izamax.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine IZAMAX (share/lapack/{blas,lapack}/izamax.lisp).
-pub fn izamax(n : Int, zx : FixedArray[Complex], zx_off : Int, incx : Int) -> Int {
-  let mut i : Int = 0
-  let mut ix : Int = 0
+pub fn izamax(
+  n : Int32,
+  zx : FixedArray[Complex],
+  zx_off : Int32,
+  incx : Int32,
+) -> Int32 {
+  let mut i : Int32 = 0
+  let mut ix : Int32 = 0
   let mut smax : Double = 0.0
-  let mut izamax_v : Int = 0
+  let mut izamax_v : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         izamax_v = 0
-        if (n < 1) || (incx <= 0) {
+        if n < 1 || incx <= 0 {
           return izamax_v
         }
         izamax_v = 1
@@ -36,7 +40,7 @@ pub fn izamax(n : Int, zx : FixedArray[Complex], zx_off : Int, incx : Int) -> In
           tb4~: while true {
             match pc5 {
               0 => {
-                if (dcabs1(zx[zx_off + (ix - 1)])) <= smax {
+                if dcabs1(zx[zx_off + (ix - 1)]) <= smax {
                   pc5 = 1
                   continue tb4~
                 }
@@ -63,7 +67,7 @@ pub fn izamax(n : Int, zx : FixedArray[Complex], zx_off : Int, incx : Int) -> In
         i = 2
         while cnt6 > 0 {
           tb7~: while true {
-            if (dcabs1(zx[zx_off + (i - 1)])) <= smax {
+            if dcabs1(zx[zx_off + (i - 1)]) <= smax {
               break tb7~
             }
             izamax_v = i
@@ -75,9 +79,7 @@ pub fn izamax(n : Int, zx : FixedArray[Complex], zx_off : Int, incx : Int) -> In
         }
         return izamax_v
       }
-      2 => {
-        return izamax_v
-      }
+      2 => return izamax_v
       _ => panic()
     }
   }

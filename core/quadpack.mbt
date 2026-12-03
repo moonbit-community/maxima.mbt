@@ -75,7 +75,7 @@ fn quadpack__flo(v : Value) -> Double raise {
 
 ///|
 /// A Lisp integer argument passed to an f2cl INTEGER4 parameter.
-fn quadpack__int4(v : Value) -> Int raise {
+fn quadpack__int4(v : Value) -> Int32 raise {
   match v {
     Fix(_) => to_int(v)
     _ =>
@@ -87,7 +87,7 @@ fn quadpack__int4(v : Value) -> Int raise {
 
 ///|
 /// The size argument of MAKE-ARRAY.
-fn quadpack__array_size(n : Int) -> Int raise {
+fn quadpack__array_size(n : Int32) -> Int32 raise {
   if n < 0 {
     raise LispError::SimpleError(
       "The value " + n.to_string() + " is not of type (MOD 4611686018427387901)",
@@ -99,7 +99,7 @@ fn quadpack__array_size(n : Int) -> Int raise {
 ///|
 /// `(* k limit)` for the work array sizes (a Lisp error if LIMIT is not an
 /// integer).
-fn quadpack__times(k : Int, limit : Value) -> Int raise {
+fn quadpack__times(k : Int32, limit : Value) -> Int32 raise {
   match limit {
     Fix(_) => k * to_int(limit)
     _ =>
@@ -118,7 +118,7 @@ fn quadpack__times(k : Int, limit : Value) -> Int raise {
 /// which SBCL signals and the @slatec routines do not, are detected by a
 /// non-finite result.
 fn quadpack__handler_case(
-  body : () -> (Double, Double, Int, Int) raise,
+  body : () -> (Double, Double, Int32, Int32) raise,
   noun : () -> Value,
 ) -> Value raise {
   let r = body() catch {
@@ -127,10 +127,8 @@ fn quadpack__handler_case(
     LispError::Go(_) as e => raise e
     e => {
       if is_maxima_error(e) &&
-        !(
-          symval(q_ear_merror_signals__dolerror_p).truthy() ||
-          (!symval(q_ear_mdebug).truthy() && symval(q_errcatch).truthy())
-        ) {
+        !(symval(q_ear_merror_signals__dolerror_p).truthy() ||
+        (!symval(q_ear_mdebug).truthy() && symval(q_errcatch).truthy())) {
         raise e
       }
       if symval(q_ear_debug_quadpack).truthy() {
@@ -140,10 +138,7 @@ fn quadpack__handler_case(
     }
   }
   let (result, abserr, neval, ier) = r
-  if result.is_nan() ||
-    result.is_inf() ||
-    abserr.is_nan() ||
-    abserr.is_inf() {
+  if result.is_nan() || result.is_inf() || abserr.is_nan() || abserr.is_inf() {
     if symval(q_ear_debug_quadpack).truthy() {
       write_string("arithmetic error FLOATING-POINT-OVERFLOW signalled")
     }
@@ -165,9 +160,9 @@ fn d_quad_qag(
   a : Value,
   b : Value,
   key : Value,
-  epsrel? : Value = Flo(1.0e-08),
-  limit? : Value = Fix(200L),
-  epsabs? : Value = Flo(0.0),
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  epsabs~ : Value = Flo(0.0),
 ) -> Value raise {
   let pretty_fname = quadpack__pretty_fname(q_d_quad_qag)
   quad_argument_check(pretty_fname, fun, var_, a, b) |> ignore
@@ -177,7 +172,7 @@ fn d_quad_qag(
   }
   let lenw = quadpack__array_size(quadpack__times(4, limit))
   let work : FixedArray[Double] = FixedArray::make(lenw, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(
+  let iwork : FixedArray[Int32] = FixedArray::make(
     quadpack__array_size(quadpack__times(1, limit)),
     0,
   )
@@ -202,16 +197,18 @@ fn d_quad_qag(
       )
       (result, abserr, neval, ier)
     },
-    () => mk(q_d_quad_qag, [
-      fun,
-      var_,
-      a,
-      b,
-      key,
-      quadpack__opt(q_d_epsrel, epsrel),
-      quadpack__opt(q_d_epsabs, epsabs),
-      quadpack__opt(q_d_limit, limit),
-    ]),
+    () => {
+      mk(q_d_quad_qag, [
+        fun,
+        var_,
+        a,
+        b,
+        key,
+        quadpack__opt(q_d_epsrel, epsrel),
+        quadpack__opt(q_d_epsabs, epsabs),
+        quadpack__opt(q_d_limit, limit),
+      ])
+    },
   )
 }
 
@@ -221,15 +218,15 @@ fn d_quad_qags(
   var_ : Value,
   a : Value,
   b : Value,
-  epsrel? : Value = Flo(1.0e-08),
-  limit? : Value = Fix(200L),
-  epsabs? : Value = Flo(0.0),
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  epsabs~ : Value = Flo(0.0),
 ) -> Value raise {
   let pretty_fname = quadpack__pretty_fname(q_d_quad_qags)
   quad_argument_check(pretty_fname, fun, var_, a, b) |> ignore
   let lenw = quadpack__array_size(quadpack__times(4, limit))
   let work : FixedArray[Double] = FixedArray::make(lenw, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(
+  let iwork : FixedArray[Int32] = FixedArray::make(
     quadpack__array_size(quadpack__times(1, limit)),
     0,
   )
@@ -253,15 +250,17 @@ fn d_quad_qags(
       )
       (result, abserr, neval, ier)
     },
-    () => mk(q_d_quad_qags, [
-      fun,
-      var_,
-      a,
-      b,
-      quadpack__opt(q_d_epsrel, epsrel),
-      quadpack__opt(q_d_epsabs, epsabs),
-      quadpack__opt(q_d_limit, limit),
-    ]),
+    () => {
+      mk(q_d_quad_qags, [
+        fun,
+        var_,
+        a,
+        b,
+        quadpack__opt(q_d_epsrel, epsrel),
+        quadpack__opt(q_d_epsabs, epsabs),
+        quadpack__opt(q_d_limit, limit),
+      ])
+    },
   )
 }
 
@@ -271,9 +270,9 @@ fn d_quad_qagi(
   var_ : Value,
   a : Value,
   b : Value,
-  epsrel? : Value = Flo(1.0e-08),
-  limit? : Value = Fix(200L),
-  epsabs? : Value = Flo(0.0),
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  epsabs~ : Value = Flo(0.0),
 ) -> Value raise {
   let pretty_fname = quadpack__pretty_fname(q_d_quad_qagi)
   quad_argument_check(pretty_fname, fun, var_, a, b) |> ignore
@@ -293,9 +292,7 @@ fn d_quad_qagi(
       (bnd, d_limit(list1(high)))
     } else {
       merr("~M: Unexpected limits of integration: ~M, ~M~%", [
-        pretty_fname,
-        low,
-        high,
+        pretty_fname, low, high,
       ])
       |> ignore
       (Nil, Nil)
@@ -304,7 +301,7 @@ fn d_quad_qagi(
   let (bound, inf_type) = fixup(a, b)
   let lenw = quadpack__array_size(quadpack__times(4, limit))
   let work : FixedArray[Double] = FixedArray::make(lenw, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(
+  let iwork : FixedArray[Int32] = FixedArray::make(
     quadpack__array_size(quadpack__times(1, limit)),
     0,
   )
@@ -343,15 +340,17 @@ fn d_quad_qagi(
       )
       (result, abserr, neval, ier)
     },
-    () => mk(q_d_quad_qagi, [
-      fun,
-      var_,
-      a,
-      b,
-      quadpack__opt(q_d_epsrel, epsrel),
-      quadpack__opt(q_d_epsabs, epsabs),
-      quadpack__opt(q_d_limit, limit),
-    ]),
+    () => {
+      mk(q_d_quad_qagi, [
+        fun,
+        var_,
+        a,
+        b,
+        quadpack__opt(q_d_epsrel, epsrel),
+        quadpack__opt(q_d_epsabs, epsabs),
+        quadpack__opt(q_d_limit, limit),
+      ])
+    },
   )
 }
 
@@ -362,15 +361,15 @@ fn d_quad_qawc(
   c : Value,
   a : Value,
   b : Value,
-  epsrel? : Value = Flo(1.0e-08),
-  limit? : Value = Fix(200L),
-  epsabs? : Value = Flo(0.0),
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  epsabs~ : Value = Flo(0.0),
 ) -> Value raise {
   let pretty_fname = quadpack__pretty_fname(q_d_quad_qawc)
   quad_argument_check(pretty_fname, fun, var_, a, b) |> ignore
   let lenw = quadpack__array_size(quadpack__times(4, limit))
   let work : FixedArray[Double] = FixedArray::make(lenw, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(
+  let iwork : FixedArray[Int32] = FixedArray::make(
     quadpack__array_size(quadpack__times(1, limit)),
     0,
   )
@@ -395,16 +394,18 @@ fn d_quad_qawc(
       )
       (result, abserr, neval, ier)
     },
-    () => mk(q_d_quad_qawc, [
-      fun,
-      var_,
-      c,
-      a,
-      b,
-      quadpack__opt(q_d_epsrel, epsrel),
-      quadpack__opt(q_d_epsabs, epsabs),
-      quadpack__opt(q_d_limit, limit),
-    ]),
+    () => {
+      mk(q_d_quad_qawc, [
+        fun,
+        var_,
+        c,
+        a,
+        b,
+        quadpack__opt(q_d_epsrel, epsrel),
+        quadpack__opt(q_d_epsabs, epsabs),
+        quadpack__opt(q_d_limit, limit),
+      ])
+    },
   )
 }
 
@@ -415,16 +416,16 @@ fn d_quad_qawf(
   a : Value,
   omega : Value,
   trig : Value,
-  epsabs? : Value = Flo(1.0e-10),
-  limit? : Value = Fix(200L),
-  maxp1? : Value = Fix(100L),
-  limlst? : Value = Fix(10L),
+  epsabs~ : Value = Flo(1.0e-10),
+  limit~ : Value = Fix(200L),
+  maxp1~ : Value = Fix(100L),
+  limlst~ : Value = Fix(10L),
 ) -> Value raise {
   let pretty_fname = quadpack__pretty_fname(q_d_quad_qawf)
   let leniw = quadpack__times(1, limit)
   let lenw = quadpack__array_size(2 * leniw + quadpack__times(25, maxp1))
   let work : FixedArray[Double] = FixedArray::make(lenw, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(
+  let iwork : FixedArray[Int32] = FixedArray::make(
     quadpack__array_size(leniw),
     0,
   )
@@ -434,8 +435,7 @@ fn d_quad_qawf(
     2
   } else {
     merr("~M: the name of the trig function should be sin or cos, not ~M.", [
-      pretty_fname,
-      trig,
+      pretty_fname, trig,
     ])
     |> ignore
     0
@@ -462,17 +462,19 @@ fn d_quad_qawf(
       )
       (result, abserr, neval, ier)
     },
-    () => mk(q_d_quad_qawf, [
-      fun,
-      var_,
-      a,
-      omega,
-      trig,
-      quadpack__opt(q_d_epsabs, epsabs),
-      quadpack__opt(q_d_limit, limit),
-      quadpack__opt(q_d_maxp1, maxp1),
-      quadpack__opt(q_d_limlst, limlst),
-    ]),
+    () => {
+      mk(q_d_quad_qawf, [
+        fun,
+        var_,
+        a,
+        omega,
+        trig,
+        quadpack__opt(q_d_epsabs, epsabs),
+        quadpack__opt(q_d_limit, limit),
+        quadpack__opt(q_d_maxp1, maxp1),
+        quadpack__opt(q_d_limlst, limlst),
+      ])
+    },
   )
 }
 
@@ -484,17 +486,17 @@ fn d_quad_qawo(
   b : Value,
   omega : Value,
   trig_name : Value,
-  epsrel? : Value = Flo(1.0e-08),
-  limit? : Value = Fix(200L),
-  maxp1? : Value = Fix(100L),
-  epsabs? : Value = Flo(0.0),
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  maxp1~ : Value = Fix(100L),
+  epsabs~ : Value = Flo(0.0),
 ) -> Value raise {
   let pretty_fname = quadpack__pretty_fname(q_d_quad_qawo)
   quad_argument_check(pretty_fname, fun, var_, a, b) |> ignore
   let leniw = quadpack__times(1, limit)
   let lenw = quadpack__array_size(2 * leniw + quadpack__times(25, maxp1))
   let work : FixedArray[Double] = FixedArray::make(lenw, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(
+  let iwork : FixedArray[Int32] = FixedArray::make(
     quadpack__array_size(leniw),
     0,
   )
@@ -504,8 +506,7 @@ fn d_quad_qawo(
     2
   } else {
     merr("~M: the name of the trig function should be sin or cos, not ~M.", [
-      pretty_fname,
-      trig_name,
+      pretty_fname, trig_name,
     ])
     |> ignore
     0
@@ -533,18 +534,20 @@ fn d_quad_qawo(
       )
       (result, abserr, neval, ier)
     },
-    () => mk(q_d_quad_qawo, [
-      fun,
-      var_,
-      a,
-      b,
-      omega,
-      trig_name,
-      quadpack__opt(q_d_epsrel, epsrel),
-      quadpack__opt(q_d_epsabs, epsabs),
-      quadpack__opt(q_d_limit, limit),
-      quadpack__opt(q_d_maxp1, maxp1),
-    ]),
+    () => {
+      mk(q_d_quad_qawo, [
+        fun,
+        var_,
+        a,
+        b,
+        omega,
+        trig_name,
+        quadpack__opt(q_d_epsrel, epsrel),
+        quadpack__opt(q_d_epsabs, epsabs),
+        quadpack__opt(q_d_limit, limit),
+        quadpack__opt(q_d_maxp1, maxp1),
+      ])
+    },
   )
 }
 
@@ -557,15 +560,15 @@ fn d_quad_qaws(
   alfa : Value,
   beta : Value,
   wfun : Value,
-  epsrel? : Value = Flo(1.0e-08),
-  limit? : Value = Fix(200L),
-  epsabs? : Value = Flo(0.0),
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  epsabs~ : Value = Flo(0.0),
 ) -> Value raise {
   let pretty_fname = quadpack__pretty_fname(q_d_quad_qaws)
   quad_argument_check(pretty_fname, fun, var_, a, b) |> ignore
   let lenw = quadpack__array_size(quadpack__times(4, limit))
   let work : FixedArray[Double] = FixedArray::make(lenw, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(
+  let iwork : FixedArray[Int32] = FixedArray::make(
     quadpack__array_size(quadpack__times(1, limit)),
     0,
   )
@@ -592,18 +595,20 @@ fn d_quad_qaws(
       )
       (result, abserr, neval, ier)
     },
-    () => mk(q_d_quad_qaws, [
-      fun,
-      var_,
-      a,
-      b,
-      alfa,
-      beta,
-      wfun,
-      quadpack__opt(q_d_epsrel, epsrel),
-      quadpack__opt(q_d_epsabs, epsabs),
-      quadpack__opt(q_d_limit, limit),
-    ]),
+    () => {
+      mk(q_d_quad_qaws, [
+        fun,
+        var_,
+        a,
+        b,
+        alfa,
+        beta,
+        wfun,
+        quadpack__opt(q_d_epsrel, epsrel),
+        quadpack__opt(q_d_epsabs, epsabs),
+        quadpack__opt(q_d_limit, limit),
+      ])
+    },
   )
 }
 
@@ -614,9 +619,9 @@ fn d_quad_qagp(
   a : Value,
   b : Value,
   points : Value,
-  epsrel? : Value = Flo(1.0e-08),
-  epsabs? : Value = Flo(0.0),
-  limit? : Value = Fix(200L),
+  epsrel~ : Value = Flo(1.0e-08),
+  epsabs~ : Value = Flo(0.0),
+  limit~ : Value = Fix(200L),
 ) -> Value raise {
   let pretty_fname = quadpack__pretty_fname(q_d_quad_qagp)
   quad_argument_check(pretty_fname, fun, var_, a, b) |> ignore
@@ -638,7 +643,7 @@ fn d_quad_qagp(
   }
   let lenw = quadpack__array_size(2 * leniw - npts2)
   let work : FixedArray[Double] = FixedArray::make(lenw, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(
+  let iwork : FixedArray[Int32] = FixedArray::make(
     quadpack__array_size(quadpack__times(1, limit)),
     0,
   )
@@ -693,35 +698,23 @@ fn d_quad_qagp(
         )
       }
       let (result, abserr, neval, ier, _last) = @slatec.dqagp(
-        f,
-        fa,
-        fb,
-        npts2,
-        p,
-        fepsabs,
-        fepsrel,
-        0.0,
-        0.0,
-        0,
-        0,
-        leniw,
-        lenw,
-        0,
-        iwork,
+        f, fa, fb, npts2, p, fepsabs, fepsrel, 0.0, 0.0, 0, 0, leniw, lenw, 0, iwork,
         work,
       )
       (result, abserr, neval, ier)
     },
-    () => mk(q_d_quad_qagp, [
-      fun,
-      var_,
-      a,
-      b,
-      points,
-      quadpack__opt(q_d_epsrel, epsrel),
-      quadpack__opt(q_d_epsabs, epsabs),
-      quadpack__opt(q_d_limit, limit),
-    ]),
+    () => {
+      mk(q_d_quad_qagp, [
+        fun,
+        var_,
+        a,
+        b,
+        points,
+        quadpack__opt(q_d_epsrel, epsrel),
+        quadpack__opt(q_d_epsabs, epsabs),
+        quadpack__opt(q_d_limit, limit),
+      ])
+    },
   )
 }
 
@@ -752,7 +745,7 @@ fn quad_argument_check(
 }
 
 ///|
-fn quad_control(parameter : Value, new_value? : Value = Nil) -> Value raise {
+fn quad_control(parameter : Value, new_value~ : Value = Nil) -> Value raise {
   let which = if eq(parameter, q_d_current_error) {
     1
   } else if eq(parameter, q_d_control) {
@@ -785,7 +778,9 @@ fn d_quad_control(parameter : Value, new_value : Value) -> Value raise {
 ///|
 /// Required parameters and keyword parameters (with their default values)
 /// of each defmfun, in lambda-list order.
-fn quadpack__lambda_list(name : Value) -> (Array[String], Array[(String, Value)]) {
+fn quadpack__lambda_list(
+  name : Value,
+) -> (Array[String], Array[(String, Value)]) {
   let qag_keys : Array[(String, Value)] = [
     ("epsrel", Flo(1.0e-08)),
     ("limit", Fix(200L)),
@@ -887,89 +882,89 @@ fn quadpack__defmfun(
 
 ///|
 fn init_quadpack() -> Unit raise {
-  quadpack__defmfun(q_d_quad_qag, (r, k) => d_quad_qag(
-    r[0],
-    r[1],
-    r[2],
-    r[3],
-    r[4],
-    epsrel?=k[0],
-    limit?=k[1],
-    epsabs?=k[2],
-  ))
-  quadpack__defmfun(q_d_quad_qags, (r, k) => d_quad_qags(
-    r[0],
-    r[1],
-    r[2],
-    r[3],
-    epsrel?=k[0],
-    limit?=k[1],
-    epsabs?=k[2],
-  ))
-  quadpack__defmfun(q_d_quad_qagi, (r, k) => d_quad_qagi(
-    r[0],
-    r[1],
-    r[2],
-    r[3],
-    epsrel?=k[0],
-    limit?=k[1],
-    epsabs?=k[2],
-  ))
-  quadpack__defmfun(q_d_quad_qawc, (r, k) => d_quad_qawc(
-    r[0],
-    r[1],
-    r[2],
-    r[3],
-    r[4],
-    epsrel?=k[0],
-    limit?=k[1],
-    epsabs?=k[2],
-  ))
-  quadpack__defmfun(q_d_quad_qawf, (r, k) => d_quad_qawf(
-    r[0],
-    r[1],
-    r[2],
-    r[3],
-    r[4],
-    epsabs?=k[0],
-    limit?=k[1],
-    maxp1?=k[2],
-    limlst?=k[3],
-  ))
-  quadpack__defmfun(q_d_quad_qawo, (r, k) => d_quad_qawo(
-    r[0],
-    r[1],
-    r[2],
-    r[3],
-    r[4],
-    r[5],
-    epsrel?=k[0],
-    limit?=k[1],
-    maxp1?=k[2],
-    epsabs?=k[3],
-  ))
-  quadpack__defmfun(q_d_quad_qaws, (r, k) => d_quad_qaws(
-    r[0],
-    r[1],
-    r[2],
-    r[3],
-    r[4],
-    r[5],
-    r[6],
-    epsrel?=k[0],
-    limit?=k[1],
-    epsabs?=k[2],
-  ))
-  quadpack__defmfun(q_d_quad_qagp, (r, k) => d_quad_qagp(
-    r[0],
-    r[1],
-    r[2],
-    r[3],
-    r[4],
-    epsrel?=k[0],
-    epsabs?=k[1],
-    limit?=k[2],
-  ))
+  quadpack__defmfun(q_d_quad_qag, (r, k) => {
+    d_quad_qag(
+      r[0],
+      r[1],
+      r[2],
+      r[3],
+      r[4],
+      epsrel?=k[0],
+      limit?=k[1],
+      epsabs?=k[2],
+    )
+  })
+  quadpack__defmfun(q_d_quad_qags, (r, k) => {
+    d_quad_qags(r[0], r[1], r[2], r[3], epsrel?=k[0], limit?=k[1], epsabs?=k[2])
+  })
+  quadpack__defmfun(q_d_quad_qagi, (r, k) => {
+    d_quad_qagi(r[0], r[1], r[2], r[3], epsrel?=k[0], limit?=k[1], epsabs?=k[2])
+  })
+  quadpack__defmfun(q_d_quad_qawc, (r, k) => {
+    d_quad_qawc(
+      r[0],
+      r[1],
+      r[2],
+      r[3],
+      r[4],
+      epsrel?=k[0],
+      limit?=k[1],
+      epsabs?=k[2],
+    )
+  })
+  quadpack__defmfun(q_d_quad_qawf, (r, k) => {
+    d_quad_qawf(
+      r[0],
+      r[1],
+      r[2],
+      r[3],
+      r[4],
+      epsabs?=k[0],
+      limit?=k[1],
+      maxp1?=k[2],
+      limlst?=k[3],
+    )
+  })
+  quadpack__defmfun(q_d_quad_qawo, (r, k) => {
+    d_quad_qawo(
+      r[0],
+      r[1],
+      r[2],
+      r[3],
+      r[4],
+      r[5],
+      epsrel?=k[0],
+      limit?=k[1],
+      maxp1?=k[2],
+      epsabs?=k[3],
+    )
+  })
+  quadpack__defmfun(q_d_quad_qaws, (r, k) => {
+    d_quad_qaws(
+      r[0],
+      r[1],
+      r[2],
+      r[3],
+      r[4],
+      r[5],
+      r[6],
+      epsrel?=k[0],
+      limit?=k[1],
+      epsabs?=k[2],
+    )
+  })
+  quadpack__defmfun(q_d_quad_qagp, (r, k) => {
+    d_quad_qagp(
+      r[0],
+      r[1],
+      r[2],
+      r[3],
+      r[4],
+      epsrel?=k[0],
+      epsabs?=k[1],
+      limit?=k[2],
+    )
+  })
   // defmfun $quad_control (parameter &rest new-value)
   let control_pretty = mk(q_d_quad_control, [
     sym("$parameter"),

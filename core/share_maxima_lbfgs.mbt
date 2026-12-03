@@ -31,7 +31,7 @@ fn share_f2cl__install_output() -> Unit {
 
 ///|
 /// The stream cached for Fortran unit 6 (NIL until the first write).
-let share_f2cl__lun6 : Ref[Value] = { val: Nil }
+let share_f2cl__lun6 : Ref[Value] = { val: Nil, }
 
 ///|
 /// (coerce-float-fun expr lvars)
@@ -66,7 +66,7 @@ fn d_lbfgs(
   let diag : FixedArray[Double] = FixedArray::make(n, 0.0)
   let g : FixedArray[Double] = FixedArray::make(n, 0.0)
   let x : FixedArray[Double] = FixedArray::make(n, 0.0)
-  let iprint : FixedArray[Int] = FixedArray::make(2, 0)
+  let iprint : FixedArray[Int32] = FixedArray::make(2, 0)
   let mut return_value : Value = list1(list1(q_mlist))
   let mut f : Value = Flo(0.0)
   let mut fom_function : Value = Nil

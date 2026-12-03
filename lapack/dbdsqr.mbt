@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dbdsqr.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dbdsqr_zero : Double = 0.0
 
@@ -25,11 +24,33 @@ let dbdsqr_hndrd : Double = 100.0
 let dbdsqr_meigth : Double = -0.125
 
 ///|
-let dbdsqr_maxitr : Int = 6
+let dbdsqr_maxitr : Int32 = 6
 
 ///|
 /// Translated from BLAS/LAPACK routine DBDSQR (share/lapack/{blas,lapack}/dbdsqr.lisp).
-pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : FixedArray[Double], d_off : Int, e : FixedArray[Double], e_off : Int, vt : FixedArray[Double], vt_off : Int, ldvt : Int, u : FixedArray[Double], u_off : Int, ldu : Int, c : FixedArray[Double], c_off : Int, ldc : Int, work : FixedArray[Double], work_off : Int, info : Int) -> Int {
+pub fn dbdsqr(
+  uplo : String,
+  n : Int32,
+  ncvt : Int32,
+  nru : Int32,
+  ncc : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  e : FixedArray[Double],
+  e_off : Int32,
+  vt : FixedArray[Double],
+  vt_off : Int32,
+  ldvt : Int32,
+  u : FixedArray[Double],
+  u_off : Int32,
+  ldu : Int32,
+  c : FixedArray[Double],
+  c_off : Int32,
+  ldc : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut abse : Double = 0.0
   let mut abss : Double = 0.0
@@ -60,20 +81,20 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
   let mut tol : Double = 0.0
   let mut tolmul : Double = 0.0
   let mut unfl : Double = 0.0
-  let mut i : Int = 0
-  let mut idir : Int = 0
-  let mut isub : Int = 0
-  let mut iter : Int = 0
-  let mut j : Int = 0
-  let mut ll : Int = 0
-  let mut lll : Int = 0
-  let mut m : Int = 0
-  let mut maxit : Int = 0
-  let mut nm1 : Int = 0
-  let mut nm12 : Int = 0
-  let mut nm13 : Int = 0
-  let mut oldll : Int = 0
-  let mut oldm : Int = 0
+  let mut i : Int32 = 0
+  let mut idir : Int32 = 0
+  let mut isub : Int32 = 0
+  let mut iter : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ll : Int32 = 0
+  let mut lll : Int32 = 0
+  let mut m : Int32 = 0
+  let mut maxit : Int32 = 0
+  let mut nm1 : Int32 = 0
+  let mut nm12 : Int32 = 0
+  let mut nm13 : Int32 = 0
+  let mut oldll : Int32 = 0
+  let mut oldm : Int32 = 0
   let mut lower : Bool = false
   let mut rotate : Bool = false
   let mut pc2 = 0
@@ -82,7 +103,7 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
       0 => {
         info = 0
         lower = lsame(uplo, "L")
-        if !(lsame(uplo, "U")) && !lower {
+        if !lsame(uplo, "U") && !lower {
           info = -1
         } else if n < 0 {
           info = -2
@@ -92,11 +113,11 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
           info = -4
         } else if ncc < 0 {
           info = -5
-        } else if ((ncvt == 0) && (ldvt < 1)) || ((ncvt > 0) && (ldvt < (i_max(1, n)))) {
+        } else if (ncvt == 0 && ldvt < 1) || (ncvt > 0 && ldvt < i_max(1, n)) {
           info = -9
-        } else if ldu < (i_max(1, nru)) {
+        } else if ldu < i_max(1, nru) {
           info = -11
-        } else if ((ncc == 0) && (ldc < 1)) || ((ncc > 0) && (ldc < (i_max(1, n)))) {
+        } else if (ncc == 0 && ldc < 1) || (ncc > 0 && ldc < i_max(1, n)) {
           info = -13
         }
         if info != 0 {
@@ -110,7 +131,7 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
           pc2 = 4
           continue tb1~
         }
-        rotate = (ncvt > 0) || (nru > 0) || (ncc > 0)
+        rotate = ncvt > 0 || nru > 0 || ncc > 0
         if !rotate {
           let mv3 = dlasq1(n, d, d_off, e, e_off, work, work_off, info)
           info = mv3
@@ -123,29 +144,64 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
         eps = dlamch("Epsilon")
         unfl = dlamch("Safe minimum")
         if lower {
-          let mut cnt4 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+          let mut cnt4 = i_max(0, (n + -1 - 1 + 1) / 1)
           i = 1
           while cnt4 > 0 {
-            let (mv5, mv6, mv7) = dlartg(d[d_off + (i - 1)], e[e_off + (i - 1)], cs, sn, r)
+            let (mv5, mv6, mv7) = dlartg(
+              d[d_off + (i - 1)],
+              e[e_off + (i - 1)],
+              cs,
+              sn,
+              r,
+            )
             cs = mv5
             sn = mv6
             r = mv7
             d[d_off + (i - 1)] = r
-            e[e_off + (i - 1)] = sn * d[d_off + ((i + 1) - 1)]
-            d[d_off + ((i + 1) - 1)] = cs * d[d_off + ((i + 1) - 1)]
+            e[e_off + (i - 1)] = sn * d[d_off + (i + 1 - 1)]
+            d[d_off + (i + 1 - 1)] = cs * d[d_off + (i + 1 - 1)]
             work[work_off + (i - 1)] = cs
-            work[work_off + ((nm1 + i) - 1)] = sn
+            work[work_off + (nm1 + i - 1)] = sn
             i = i + 1
             cnt4 = cnt4 - 1
           }
           if nru > 0 {
-            dlasr("R", "V", "F", nru, n, work, work_off + (1 - 1), work, work_off + (n - 1), u, u_off, ldu)
+            dlasr(
+              "R",
+              "V",
+              "F",
+              nru,
+              n,
+              work,
+              work_off + (1 - 1),
+              work,
+              work_off + (n - 1),
+              u,
+              u_off,
+              ldu,
+            )
           }
           if ncc > 0 {
-            dlasr("L", "V", "F", n, ncc, work, work_off + (1 - 1), work, work_off + (n - 1), c, c_off, ldc)
+            dlasr(
+              "L",
+              "V",
+              "F",
+              n,
+              ncc,
+              work,
+              work_off + (1 - 1),
+              work,
+              work_off + (n - 1),
+              c,
+              c_off,
+              ldc,
+            )
           }
         }
-        tolmul = d_max(dbdsqr_ten, d_min(dbdsqr_hndrd, f_pow(eps, dbdsqr_meigth)))
+        tolmul = d_max(
+          dbdsqr_ten,
+          d_min(dbdsqr_hndrd, f_pow(eps, dbdsqr_meigth)),
+        )
         tol = tolmul * eps
         smax = dbdsqr_zero
         let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
@@ -155,7 +211,7 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
           i = i + 1
           cnt8 = cnt8 - 1
         }
-        let mut cnt9 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+        let mut cnt9 = i_max(0, (n + -1 - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
           smax = d_max(smax, d_abs(e[e_off + (i - 1)]))
@@ -177,7 +233,8 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
                 let mut cnt12 = i_max(0, (n - 2 + 1) / 1)
                 i = 2
                 while cnt12 > 0 {
-                  mu = (d_abs(d[d_off + (i - 1)])) * (mu / (mu + (d_abs(e[e_off + ((i - 1) - 1)]))))
+                  mu = d_abs(d[d_off + (i - 1)]) *
+                    (mu / (mu + d_abs(e[e_off + (i - 1 - 1)])))
                   sminoa = d_min(sminoa, mu)
                   if sminoa == dbdsqr_zero {
                     pc11 = 1
@@ -190,17 +247,23 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
                 continue tb10~
               }
               1 => {
-                sminoa = sminoa / (f_sqrt(n.to_double()))
-                thresh = d_max((tol * sminoa), ((((dbdsqr_maxitr * n) * n).to_double()) * unfl))
+                sminoa = sminoa / f_sqrt(n.to_double())
+                thresh = d_max(
+                  tol * sminoa,
+                  (dbdsqr_maxitr * n * n).to_double() * unfl,
+                )
                 break tb10~
               }
               _ => panic()
             }
           }
         } else {
-          thresh = d_max(((d_abs(tol)) * smax), ((((dbdsqr_maxitr * n) * n).to_double()) * unfl))
+          thresh = d_max(
+            d_abs(tol) * smax,
+            (dbdsqr_maxitr * n * n).to_double() * unfl,
+          )
         }
-        maxit = (dbdsqr_maxitr * n) * n
+        maxit = dbdsqr_maxitr * n * n
         iter = 0
         oldll = -1
         oldm = -1
@@ -217,18 +280,18 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
           pc2 = 5
           continue tb1~
         }
-        if (tol < dbdsqr_zero) && ((d_abs(d[d_off + (m - 1)])) <= thresh) {
+        if tol < dbdsqr_zero && d_abs(d[d_off + (m - 1)]) <= thresh {
           d[d_off + (m - 1)] = dbdsqr_zero
         }
         smax = d_abs(d[d_off + (m - 1)])
         smin = smax
-        let mut cnt13 = i_max(0, ((m + (-1)) - 1 + 1) / 1)
+        let mut cnt13 = i_max(0, (m + -1 - 1 + 1) / 1)
         lll = 1
         while cnt13 > 0 {
           ll = m - lll
           abss = d_abs(d[d_off + (ll - 1)])
           abse = d_abs(e[e_off + (ll - 1)])
-          if (tol < dbdsqr_zero) && (abss <= thresh) {
+          if tol < dbdsqr_zero && abss <= thresh {
             d[d_off + (ll - 1)] = dbdsqr_zero
           }
           if abse <= thresh {
@@ -246,7 +309,7 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
       }
       2 => {
         e[e_off + (ll - 1)] = dbdsqr_zero
-        if ll == (m + (-1)) {
+        if ll == m + -1 {
           m = m - 1
           pc2 = 1
           continue tb1~
@@ -256,63 +319,108 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
       }
       3 => {
         ll = ll + 1
-        if ll == (m + (-1)) {
-          let (mv14, mv15, mv16, mv17, mv18, mv19) = dlasv2(d[d_off + ((m - 1) - 1)], e[e_off + ((m - 1) - 1)], d[d_off + (m - 1)], sigmn, sigmx, sinr, cosr, sinl, cosl)
+        if ll == m + -1 {
+          let (mv14, mv15, mv16, mv17, mv18, mv19) = dlasv2(
+            d[d_off + (m - 1 - 1)],
+            e[e_off + (m - 1 - 1)],
+            d[d_off + (m - 1)],
+            sigmn,
+            sigmx,
+            sinr,
+            cosr,
+            sinl,
+            cosl,
+          )
           sigmn = mv14
           sigmx = mv15
           sinr = mv16
           cosr = mv17
           sinl = mv18
           cosl = mv19
-          d[d_off + ((m - 1) - 1)] = sigmx
-          e[e_off + ((m - 1) - 1)] = dbdsqr_zero
+          d[d_off + (m - 1 - 1)] = sigmx
+          e[e_off + (m - 1 - 1)] = dbdsqr_zero
           d[d_off + (m - 1)] = sigmn
           if ncvt > 0 {
-            drot(ncvt, vt, vt_off + (((m + (-1)) - 1) + ldvt * (1 - 1)), ldvt, vt, vt_off + ((m - 1) + ldvt * (1 - 1)), ldvt, cosr, sinr)
+            drot(
+              ncvt,
+              vt,
+              vt_off + (m + -1 - 1 + ldvt * (1 - 1)),
+              ldvt,
+              vt,
+              vt_off + (m - 1 + ldvt * (1 - 1)),
+              ldvt,
+              cosr,
+              sinr,
+            )
           }
           if nru > 0 {
-            drot(nru, u, u_off + ((1 - 1) + ldu * ((m - 1) - 1)), 1, u, u_off + ((1 - 1) + ldu * (m - 1)), 1, cosl, sinl)
+            drot(
+              nru,
+              u,
+              u_off + (1 - 1 + ldu * (m - 1 - 1)),
+              1,
+              u,
+              u_off + (1 - 1 + ldu * (m - 1)),
+              1,
+              cosl,
+              sinl,
+            )
           }
           if ncc > 0 {
-            drot(ncc, c, c_off + (((m + (-1)) - 1) + ldc * (1 - 1)), ldc, c, c_off + ((m - 1) + ldc * (1 - 1)), ldc, cosl, sinl)
+            drot(
+              ncc,
+              c,
+              c_off + (m + -1 - 1 + ldc * (1 - 1)),
+              ldc,
+              c,
+              c_off + (m - 1 + ldc * (1 - 1)),
+              ldc,
+              cosl,
+              sinl,
+            )
           }
           m = m - 2
           pc2 = 1
           continue tb1~
         }
-        if (ll > oldm) || (m < oldll) {
-          if (d_abs(d[d_off + (ll - 1)])) >= (d_abs(d[d_off + (m - 1)])) {
+        if ll > oldm || m < oldll {
+          if d_abs(d[d_off + (ll - 1)]) >= d_abs(d[d_off + (m - 1)]) {
             idir = 1
           } else {
             idir = 2
           }
         }
         if idir == 1 {
-          if ((d_abs(e[e_off + ((m + (-1)) - 1)])) <= ((d_abs(tol)) * (d_abs(d[d_off + (m - 1)])))) || ((tol < dbdsqr_zero) && ((d_abs(e[e_off + ((m + (-1)) - 1)])) <= thresh)) {
-            e[e_off + ((m - 1) - 1)] = dbdsqr_zero
+          if d_abs(e[e_off + (m + -1 - 1)]) <=
+            d_abs(tol) * d_abs(d[d_off + (m - 1)]) ||
+            (tol < dbdsqr_zero && d_abs(e[e_off + (m + -1 - 1)]) <= thresh) {
+            e[e_off + (m - 1 - 1)] = dbdsqr_zero
             pc2 = 1
             continue tb1~
           }
           if tol >= dbdsqr_zero {
             mu = d_abs(d[d_off + (ll - 1)])
             sminl = mu
-            let mut cnt20 = i_max(0, ((m + (-1)) - ll + 1) / 1)
+            let mut cnt20 = i_max(0, (m + -1 - ll + 1) / 1)
             lll = ll
             while cnt20 > 0 {
-              if (d_abs(e[e_off + (lll - 1)])) <= (tol * mu) {
+              if d_abs(e[e_off + (lll - 1)]) <= tol * mu {
                 e[e_off + (lll - 1)] = dbdsqr_zero
                 pc2 = 1
                 continue tb1~
               }
               sminlo = sminl
-              mu = (d_abs(d[d_off + ((lll + 1) - 1)])) * (mu / (mu + (d_abs(e[e_off + (lll - 1)]))))
+              mu = d_abs(d[d_off + (lll + 1 - 1)]) *
+                (mu / (mu + d_abs(e[e_off + (lll - 1)])))
               sminl = d_min(sminl, mu)
               lll = lll + 1
               cnt20 = cnt20 - 1
             }
           }
         } else {
-          if ((d_abs(e[e_off + (ll - 1)])) <= ((d_abs(tol)) * (d_abs(d[d_off + (ll - 1)])))) || ((tol < dbdsqr_zero) && ((d_abs(e[e_off + (ll - 1)])) <= thresh)) {
+          if d_abs(e[e_off + (ll - 1)]) <=
+            d_abs(tol) * d_abs(d[d_off + (ll - 1)]) ||
+            (tol < dbdsqr_zero && d_abs(e[e_off + (ll - 1)]) <= thresh) {
             e[e_off + (ll - 1)] = dbdsqr_zero
             pc2 = 1
             continue tb1~
@@ -320,222 +428,427 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
           if tol >= dbdsqr_zero {
             mu = d_abs(d[d_off + (m - 1)])
             sminl = mu
-            let mut cnt21 = i_max(0, (ll - (m + (-1)) + -1) / -1)
-            lll = m + (-1)
+            let mut cnt21 = i_max(0, (ll - (m + -1) + -1) / -1)
+            lll = m + -1
             while cnt21 > 0 {
-              if (d_abs(e[e_off + (lll - 1)])) <= (tol * mu) {
+              if d_abs(e[e_off + (lll - 1)]) <= tol * mu {
                 e[e_off + (lll - 1)] = dbdsqr_zero
                 pc2 = 1
                 continue tb1~
               }
               sminlo = sminl
-              mu = (d_abs(d[d_off + (lll - 1)])) * (mu / (mu + (d_abs(e[e_off + (lll - 1)]))))
+              mu = d_abs(d[d_off + (lll - 1)]) *
+                (mu / (mu + d_abs(e[e_off + (lll - 1)])))
               sminl = d_min(sminl, mu)
-              lll = lll + (-1)
+              lll = lll + -1
               cnt21 = cnt21 - 1
             }
           }
         }
         oldll = ll
         oldm = m
-        if (tol >= dbdsqr_zero) && ((((n.to_double()) * tol) * (sminl / smax)) <= (d_max(eps, (dbdsqr_hndrth * tol)))) {
+        if tol >= dbdsqr_zero &&
+          n.to_double() * tol * (sminl / smax) <=
+          d_max(eps, dbdsqr_hndrth * tol) {
           shift = dbdsqr_zero
         } else {
           if idir == 1 {
             sll = d_abs(d[d_off + (ll - 1)])
-            let (mv22, mv23) = dlas2(d[d_off + ((m - 1) - 1)], e[e_off + ((m - 1) - 1)], d[d_off + (m - 1)], shift, r)
+            let (mv22, mv23) = dlas2(
+              d[d_off + (m - 1 - 1)],
+              e[e_off + (m - 1 - 1)],
+              d[d_off + (m - 1)],
+              shift,
+              r,
+            )
             shift = mv22
             r = mv23
           } else {
             sll = d_abs(d[d_off + (m - 1)])
-            let (mv24, mv25) = dlas2(d[d_off + (ll - 1)], e[e_off + (ll - 1)], d[d_off + ((ll + 1) - 1)], shift, r)
+            let (mv24, mv25) = dlas2(
+              d[d_off + (ll - 1)],
+              e[e_off + (ll - 1)],
+              d[d_off + (ll + 1 - 1)],
+              shift,
+              r,
+            )
             shift = mv24
             r = mv25
           }
           if sll > dbdsqr_zero {
-            if (d_sq(shift / sll)) < eps {
+            if d_sq(shift / sll) < eps {
               shift = dbdsqr_zero
             }
           }
         }
-        iter = (iter + m) - ll
+        iter = iter + m - ll
         if shift == dbdsqr_zero {
           if idir == 1 {
             cs = dbdsqr_one
             oldcs = dbdsqr_one
-            let mut cnt26 = i_max(0, ((m + (-1)) - ll + 1) / 1)
+            let mut cnt26 = i_max(0, (m + -1 - ll + 1) / 1)
             i = ll
             while cnt26 > 0 {
-              let (mv27, mv28, mv29) = dlartg((d[d_off + (i - 1)] * cs), e[e_off + (i - 1)], cs, sn, r)
+              let (mv27, mv28, mv29) = dlartg(
+                d[d_off + (i - 1)] * cs,
+                e[e_off + (i - 1)],
+                cs,
+                sn,
+                r,
+              )
               cs = mv27
               sn = mv28
               r = mv29
               if i > ll {
-                e[e_off + ((i - 1) - 1)] = oldsn * r
+                e[e_off + (i - 1 - 1)] = oldsn * r
               }
-              let (mv30, mv31, mv32) = dlartg((oldcs * r), (d[d_off + ((i + 1) - 1)] * sn), oldcs, oldsn, d[d_off + (i - 1)])
+              let (mv30, mv31, mv32) = dlartg(
+                oldcs * r,
+                d[d_off + (i + 1 - 1)] * sn,
+                oldcs,
+                oldsn,
+                d[d_off + (i - 1)],
+              )
               oldcs = mv30
               oldsn = mv31
               d[d_off + (i - 1)] = mv32
-              work[work_off + (((i - ll) + 1) - 1)] = cs
-              work[work_off + ((((i - ll) + 1) + nm1) - 1)] = sn
-              work[work_off + ((((i - ll) + 1) + nm12) - 1)] = oldcs
-              work[work_off + ((((i - ll) + 1) + nm13) - 1)] = oldsn
+              work[work_off + (i - ll + 1 - 1)] = cs
+              work[work_off + (i - ll + 1 + nm1 - 1)] = sn
+              work[work_off + (i - ll + 1 + nm12 - 1)] = oldcs
+              work[work_off + (i - ll + 1 + nm13 - 1)] = oldsn
               i = i + 1
               cnt26 = cnt26 - 1
             }
             h = d[d_off + (m - 1)] * cs
             d[d_off + (m - 1)] = h * oldcs
-            e[e_off + ((m - 1) - 1)] = h * oldsn
+            e[e_off + (m - 1 - 1)] = h * oldsn
             if ncvt > 0 {
-              dlasr("L", "V", "F", ((m - ll) + 1), ncvt, work, work_off + (1 - 1), work, work_off + (n - 1), vt, vt_off + ((ll - 1) + ldvt * (1 - 1)), ldvt)
+              dlasr(
+                "L",
+                "V",
+                "F",
+                m - ll + 1,
+                ncvt,
+                work,
+                work_off + (1 - 1),
+                work,
+                work_off + (n - 1),
+                vt,
+                vt_off + (ll - 1 + ldvt * (1 - 1)),
+                ldvt,
+              )
             }
             if nru > 0 {
-              dlasr("R", "V", "F", nru, ((m - ll) + 1), work, work_off + ((nm12 + 1) - 1), work, work_off + ((nm13 + 1) - 1), u, u_off + ((1 - 1) + ldu * (ll - 1)), ldu)
+              dlasr(
+                "R",
+                "V",
+                "F",
+                nru,
+                m - ll + 1,
+                work,
+                work_off + (nm12 + 1 - 1),
+                work,
+                work_off + (nm13 + 1 - 1),
+                u,
+                u_off + (1 - 1 + ldu * (ll - 1)),
+                ldu,
+              )
             }
             if ncc > 0 {
-              dlasr("L", "V", "F", ((m - ll) + 1), ncc, work, work_off + ((nm12 + 1) - 1), work, work_off + ((nm13 + 1) - 1), c, c_off + ((ll - 1) + ldc * (1 - 1)), ldc)
+              dlasr(
+                "L",
+                "V",
+                "F",
+                m - ll + 1,
+                ncc,
+                work,
+                work_off + (nm12 + 1 - 1),
+                work,
+                work_off + (nm13 + 1 - 1),
+                c,
+                c_off + (ll - 1 + ldc * (1 - 1)),
+                ldc,
+              )
             }
-            if (d_abs(e[e_off + ((m - 1) - 1)])) <= thresh {
-              e[e_off + ((m - 1) - 1)] = dbdsqr_zero
+            if d_abs(e[e_off + (m - 1 - 1)]) <= thresh {
+              e[e_off + (m - 1 - 1)] = dbdsqr_zero
             }
           } else {
             cs = dbdsqr_one
             oldcs = dbdsqr_one
-            let mut cnt33 = i_max(0, ((ll + 1) - m + -1) / -1)
+            let mut cnt33 = i_max(0, (ll + 1 - m + -1) / -1)
             i = m
             while cnt33 > 0 {
-              let (mv34, mv35, mv36) = dlartg((d[d_off + (i - 1)] * cs), e[e_off + ((i - 1) - 1)], cs, sn, r)
+              let (mv34, mv35, mv36) = dlartg(
+                d[d_off + (i - 1)] * cs,
+                e[e_off + (i - 1 - 1)],
+                cs,
+                sn,
+                r,
+              )
               cs = mv34
               sn = mv35
               r = mv36
               if i < m {
                 e[e_off + (i - 1)] = oldsn * r
               }
-              let (mv37, mv38, mv39) = dlartg((oldcs * r), (d[d_off + ((i - 1) - 1)] * sn), oldcs, oldsn, d[d_off + (i - 1)])
+              let (mv37, mv38, mv39) = dlartg(
+                oldcs * r,
+                d[d_off + (i - 1 - 1)] * sn,
+                oldcs,
+                oldsn,
+                d[d_off + (i - 1)],
+              )
               oldcs = mv37
               oldsn = mv38
               d[d_off + (i - 1)] = mv39
-              work[work_off + ((i - ll) - 1)] = cs
-              work[work_off + (((i - ll) + nm1) - 1)] = -sn
-              work[work_off + (((i - ll) + nm12) - 1)] = oldcs
-              work[work_off + (((i - ll) + nm13) - 1)] = -oldsn
-              i = i + (-1)
+              work[work_off + (i - ll - 1)] = cs
+              work[work_off + (i - ll + nm1 - 1)] = -sn
+              work[work_off + (i - ll + nm12 - 1)] = oldcs
+              work[work_off + (i - ll + nm13 - 1)] = -oldsn
+              i = i + -1
               cnt33 = cnt33 - 1
             }
             h = d[d_off + (ll - 1)] * cs
             d[d_off + (ll - 1)] = h * oldcs
             e[e_off + (ll - 1)] = h * oldsn
             if ncvt > 0 {
-              dlasr("L", "V", "B", ((m - ll) + 1), ncvt, work, work_off + ((nm12 + 1) - 1), work, work_off + ((nm13 + 1) - 1), vt, vt_off + ((ll - 1) + ldvt * (1 - 1)), ldvt)
+              dlasr(
+                "L",
+                "V",
+                "B",
+                m - ll + 1,
+                ncvt,
+                work,
+                work_off + (nm12 + 1 - 1),
+                work,
+                work_off + (nm13 + 1 - 1),
+                vt,
+                vt_off + (ll - 1 + ldvt * (1 - 1)),
+                ldvt,
+              )
             }
             if nru > 0 {
-              dlasr("R", "V", "B", nru, ((m - ll) + 1), work, work_off + (1 - 1), work, work_off + (n - 1), u, u_off + ((1 - 1) + ldu * (ll - 1)), ldu)
+              dlasr(
+                "R",
+                "V",
+                "B",
+                nru,
+                m - ll + 1,
+                work,
+                work_off + (1 - 1),
+                work,
+                work_off + (n - 1),
+                u,
+                u_off + (1 - 1 + ldu * (ll - 1)),
+                ldu,
+              )
             }
             if ncc > 0 {
-              dlasr("L", "V", "B", ((m - ll) + 1), ncc, work, work_off + (1 - 1), work, work_off + (n - 1), c, c_off + ((ll - 1) + ldc * (1 - 1)), ldc)
+              dlasr(
+                "L",
+                "V",
+                "B",
+                m - ll + 1,
+                ncc,
+                work,
+                work_off + (1 - 1),
+                work,
+                work_off + (n - 1),
+                c,
+                c_off + (ll - 1 + ldc * (1 - 1)),
+                ldc,
+              )
             }
-            if (d_abs(e[e_off + (ll - 1)])) <= thresh {
+            if d_abs(e[e_off + (ll - 1)]) <= thresh {
               e[e_off + (ll - 1)] = dbdsqr_zero
             }
           }
+        } else if idir == 1 {
+          f = (d_abs(d[d_off + (ll - 1)]) - shift) *
+            (
+              d_sign(dbdsqr_one, d[d_off + (ll - 1)]) +
+              shift / d[d_off + (ll - 1)]
+            )
+          g = e[e_off + (ll - 1)]
+          let mut cnt40 = i_max(0, (m + -1 - ll + 1) / 1)
+          i = ll
+          while cnt40 > 0 {
+            let (mv41, mv42, mv43) = dlartg(f, g, cosr, sinr, r)
+            cosr = mv41
+            sinr = mv42
+            r = mv43
+            if i > ll {
+              e[e_off + (i - 1 - 1)] = r
+            }
+            f = cosr * d[d_off + (i - 1)] + sinr * e[e_off + (i - 1)]
+            e[e_off + (i - 1)] = cosr * e[e_off + (i - 1)] -
+              sinr * d[d_off + (i - 1)]
+            g = sinr * d[d_off + (i + 1 - 1)]
+            d[d_off + (i + 1 - 1)] = cosr * d[d_off + (i + 1 - 1)]
+            let (mv44, mv45, mv46) = dlartg(f, g, cosl, sinl, r)
+            cosl = mv44
+            sinl = mv45
+            r = mv46
+            d[d_off + (i - 1)] = r
+            f = cosl * e[e_off + (i - 1)] + sinl * d[d_off + (i + 1 - 1)]
+            d[d_off + (i + 1 - 1)] = cosl * d[d_off + (i + 1 - 1)] -
+              sinl * e[e_off + (i - 1)]
+            if i < m + -1 {
+              g = sinl * e[e_off + (i + 1 - 1)]
+              e[e_off + (i + 1 - 1)] = cosl * e[e_off + (i + 1 - 1)]
+            }
+            work[work_off + (i - ll + 1 - 1)] = cosr
+            work[work_off + (i - ll + 1 + nm1 - 1)] = sinr
+            work[work_off + (i - ll + 1 + nm12 - 1)] = cosl
+            work[work_off + (i - ll + 1 + nm13 - 1)] = sinl
+            i = i + 1
+            cnt40 = cnt40 - 1
+          }
+          e[e_off + (m - 1 - 1)] = f
+          if ncvt > 0 {
+            dlasr(
+              "L",
+              "V",
+              "F",
+              m - ll + 1,
+              ncvt,
+              work,
+              work_off + (1 - 1),
+              work,
+              work_off + (n - 1),
+              vt,
+              vt_off + (ll - 1 + ldvt * (1 - 1)),
+              ldvt,
+            )
+          }
+          if nru > 0 {
+            dlasr(
+              "R",
+              "V",
+              "F",
+              nru,
+              m - ll + 1,
+              work,
+              work_off + (nm12 + 1 - 1),
+              work,
+              work_off + (nm13 + 1 - 1),
+              u,
+              u_off + (1 - 1 + ldu * (ll - 1)),
+              ldu,
+            )
+          }
+          if ncc > 0 {
+            dlasr(
+              "L",
+              "V",
+              "F",
+              m - ll + 1,
+              ncc,
+              work,
+              work_off + (nm12 + 1 - 1),
+              work,
+              work_off + (nm13 + 1 - 1),
+              c,
+              c_off + (ll - 1 + ldc * (1 - 1)),
+              ldc,
+            )
+          }
+          if d_abs(e[e_off + (m - 1 - 1)]) <= thresh {
+            e[e_off + (m - 1 - 1)] = dbdsqr_zero
+          }
         } else {
-          if idir == 1 {
-            f = ((d_abs(d[d_off + (ll - 1)])) - shift) * ((d_sign(dbdsqr_one, d[d_off + (ll - 1)])) + (shift / d[d_off + (ll - 1)]))
-            g = e[e_off + (ll - 1)]
-            let mut cnt40 = i_max(0, ((m + (-1)) - ll + 1) / 1)
-            i = ll
-            while cnt40 > 0 {
-              let (mv41, mv42, mv43) = dlartg(f, g, cosr, sinr, r)
-              cosr = mv41
-              sinr = mv42
-              r = mv43
-              if i > ll {
-                e[e_off + ((i - 1) - 1)] = r
-              }
-              f = (cosr * d[d_off + (i - 1)]) + (sinr * e[e_off + (i - 1)])
-              e[e_off + (i - 1)] = (cosr * e[e_off + (i - 1)]) - (sinr * d[d_off + (i - 1)])
-              g = sinr * d[d_off + ((i + 1) - 1)]
-              d[d_off + ((i + 1) - 1)] = cosr * d[d_off + ((i + 1) - 1)]
-              let (mv44, mv45, mv46) = dlartg(f, g, cosl, sinl, r)
-              cosl = mv44
-              sinl = mv45
-              r = mv46
-              d[d_off + (i - 1)] = r
-              f = (cosl * e[e_off + (i - 1)]) + (sinl * d[d_off + ((i + 1) - 1)])
-              d[d_off + ((i + 1) - 1)] = (cosl * d[d_off + ((i + 1) - 1)]) - (sinl * e[e_off + (i - 1)])
-              if i < (m + (-1)) {
-                g = sinl * e[e_off + ((i + 1) - 1)]
-                e[e_off + ((i + 1) - 1)] = cosl * e[e_off + ((i + 1) - 1)]
-              }
-              work[work_off + (((i - ll) + 1) - 1)] = cosr
-              work[work_off + ((((i - ll) + 1) + nm1) - 1)] = sinr
-              work[work_off + ((((i - ll) + 1) + nm12) - 1)] = cosl
-              work[work_off + ((((i - ll) + 1) + nm13) - 1)] = sinl
-              i = i + 1
-              cnt40 = cnt40 - 1
+          f = (d_abs(d[d_off + (m - 1)]) - shift) *
+            (
+              d_sign(dbdsqr_one, d[d_off + (m - 1)]) +
+              shift / d[d_off + (m - 1)]
+            )
+          g = e[e_off + (m - 1 - 1)]
+          let mut cnt47 = i_max(0, (ll + 1 - m + -1) / -1)
+          i = m
+          while cnt47 > 0 {
+            let (mv48, mv49, mv50) = dlartg(f, g, cosr, sinr, r)
+            cosr = mv48
+            sinr = mv49
+            r = mv50
+            if i < m {
+              e[e_off + (i - 1)] = r
             }
-            e[e_off + ((m - 1) - 1)] = f
-            if ncvt > 0 {
-              dlasr("L", "V", "F", ((m - ll) + 1), ncvt, work, work_off + (1 - 1), work, work_off + (n - 1), vt, vt_off + ((ll - 1) + ldvt * (1 - 1)), ldvt)
+            f = cosr * d[d_off + (i - 1)] + sinr * e[e_off + (i - 1 - 1)]
+            e[e_off + (i - 1 - 1)] = cosr * e[e_off + (i - 1 - 1)] -
+              sinr * d[d_off + (i - 1)]
+            g = sinr * d[d_off + (i - 1 - 1)]
+            d[d_off + (i - 1 - 1)] = cosr * d[d_off + (i - 1 - 1)]
+            let (mv51, mv52, mv53) = dlartg(f, g, cosl, sinl, r)
+            cosl = mv51
+            sinl = mv52
+            r = mv53
+            d[d_off + (i - 1)] = r
+            f = cosl * e[e_off + (i - 1 - 1)] + sinl * d[d_off + (i - 1 - 1)]
+            d[d_off + (i - 1 - 1)] = cosl * d[d_off + (i - 1 - 1)] -
+              sinl * e[e_off + (i - 1 - 1)]
+            if i > ll + 1 {
+              g = sinl * e[e_off + (i - 2 - 1)]
+              e[e_off + (i - 2 - 1)] = cosl * e[e_off + (i - 2 - 1)]
             }
-            if nru > 0 {
-              dlasr("R", "V", "F", nru, ((m - ll) + 1), work, work_off + ((nm12 + 1) - 1), work, work_off + ((nm13 + 1) - 1), u, u_off + ((1 - 1) + ldu * (ll - 1)), ldu)
-            }
-            if ncc > 0 {
-              dlasr("L", "V", "F", ((m - ll) + 1), ncc, work, work_off + ((nm12 + 1) - 1), work, work_off + ((nm13 + 1) - 1), c, c_off + ((ll - 1) + ldc * (1 - 1)), ldc)
-            }
-            if (d_abs(e[e_off + ((m - 1) - 1)])) <= thresh {
-              e[e_off + ((m - 1) - 1)] = dbdsqr_zero
-            }
-          } else {
-            f = ((d_abs(d[d_off + (m - 1)])) - shift) * ((d_sign(dbdsqr_one, d[d_off + (m - 1)])) + (shift / d[d_off + (m - 1)]))
-            g = e[e_off + ((m - 1) - 1)]
-            let mut cnt47 = i_max(0, ((ll + 1) - m + -1) / -1)
-            i = m
-            while cnt47 > 0 {
-              let (mv48, mv49, mv50) = dlartg(f, g, cosr, sinr, r)
-              cosr = mv48
-              sinr = mv49
-              r = mv50
-              if i < m {
-                e[e_off + (i - 1)] = r
-              }
-              f = (cosr * d[d_off + (i - 1)]) + (sinr * e[e_off + ((i - 1) - 1)])
-              e[e_off + ((i - 1) - 1)] = (cosr * e[e_off + ((i - 1) - 1)]) - (sinr * d[d_off + (i - 1)])
-              g = sinr * d[d_off + ((i - 1) - 1)]
-              d[d_off + ((i - 1) - 1)] = cosr * d[d_off + ((i - 1) - 1)]
-              let (mv51, mv52, mv53) = dlartg(f, g, cosl, sinl, r)
-              cosl = mv51
-              sinl = mv52
-              r = mv53
-              d[d_off + (i - 1)] = r
-              f = (cosl * e[e_off + ((i - 1) - 1)]) + (sinl * d[d_off + ((i - 1) - 1)])
-              d[d_off + ((i - 1) - 1)] = (cosl * d[d_off + ((i - 1) - 1)]) - (sinl * e[e_off + ((i - 1) - 1)])
-              if i > (ll + 1) {
-                g = sinl * e[e_off + ((i - 2) - 1)]
-                e[e_off + ((i - 2) - 1)] = cosl * e[e_off + ((i - 2) - 1)]
-              }
-              work[work_off + ((i - ll) - 1)] = cosr
-              work[work_off + (((i - ll) + nm1) - 1)] = -sinr
-              work[work_off + (((i - ll) + nm12) - 1)] = cosl
-              work[work_off + (((i - ll) + nm13) - 1)] = -sinl
-              i = i + (-1)
-              cnt47 = cnt47 - 1
-            }
-            e[e_off + (ll - 1)] = f
-            if (d_abs(e[e_off + (ll - 1)])) <= thresh {
-              e[e_off + (ll - 1)] = dbdsqr_zero
-            }
-            if ncvt > 0 {
-              dlasr("L", "V", "B", ((m - ll) + 1), ncvt, work, work_off + ((nm12 + 1) - 1), work, work_off + ((nm13 + 1) - 1), vt, vt_off + ((ll - 1) + ldvt * (1 - 1)), ldvt)
-            }
-            if nru > 0 {
-              dlasr("R", "V", "B", nru, ((m - ll) + 1), work, work_off + (1 - 1), work, work_off + (n - 1), u, u_off + ((1 - 1) + ldu * (ll - 1)), ldu)
-            }
-            if ncc > 0 {
-              dlasr("L", "V", "B", ((m - ll) + 1), ncc, work, work_off + (1 - 1), work, work_off + (n - 1), c, c_off + ((ll - 1) + ldc * (1 - 1)), ldc)
-            }
+            work[work_off + (i - ll - 1)] = cosr
+            work[work_off + (i - ll + nm1 - 1)] = -sinr
+            work[work_off + (i - ll + nm12 - 1)] = cosl
+            work[work_off + (i - ll + nm13 - 1)] = -sinl
+            i = i + -1
+            cnt47 = cnt47 - 1
+          }
+          e[e_off + (ll - 1)] = f
+          if d_abs(e[e_off + (ll - 1)]) <= thresh {
+            e[e_off + (ll - 1)] = dbdsqr_zero
+          }
+          if ncvt > 0 {
+            dlasr(
+              "L",
+              "V",
+              "B",
+              m - ll + 1,
+              ncvt,
+              work,
+              work_off + (nm12 + 1 - 1),
+              work,
+              work_off + (nm13 + 1 - 1),
+              vt,
+              vt_off + (ll - 1 + ldvt * (1 - 1)),
+              ldvt,
+            )
+          }
+          if nru > 0 {
+            dlasr(
+              "R",
+              "V",
+              "B",
+              nru,
+              m - ll + 1,
+              work,
+              work_off + (1 - 1),
+              work,
+              work_off + (n - 1),
+              u,
+              u_off + (1 - 1 + ldu * (ll - 1)),
+              ldu,
+            )
+          }
+          if ncc > 0 {
+            dlasr(
+              "L",
+              "V",
+              "B",
+              m - ll + 1,
+              ncc,
+              work,
+              work_off + (1 - 1),
+              work,
+              work_off + (n - 1),
+              c,
+              c_off + (ll - 1 + ldc * (1 - 1)),
+              ldc,
+            )
           }
         }
         pc2 = 1
@@ -548,18 +861,24 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
           if d[d_off + (i - 1)] < dbdsqr_zero {
             d[d_off + (i - 1)] = -d[d_off + (i - 1)]
             if ncvt > 0 {
-              dscal(ncvt, dbdsqr_negone, vt, vt_off + ((i - 1) + ldvt * (1 - 1)), ldvt)
+              dscal(
+                ncvt,
+                dbdsqr_negone,
+                vt,
+                vt_off + (i - 1 + ldvt * (1 - 1)),
+                ldvt,
+              )
             }
           }
           i = i + 1
           cnt54 = cnt54 - 1
         }
-        let mut cnt55 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+        let mut cnt55 = i_max(0, (n + -1 - 1 + 1) / 1)
         i = 1
         while cnt55 > 0 {
           isub = 1
           smin = d[d_off + (1 - 1)]
-          let mut cnt56 = i_max(0, (((n + 1) + (-i)) - 2 + 1) / 1)
+          let mut cnt56 = i_max(0, (n + 1 + -i - 2 + 1) / 1)
           j = 2
           while cnt56 > 0 {
             if d[d_off + (j - 1)] <= smin {
@@ -569,17 +888,41 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
             j = j + 1
             cnt56 = cnt56 - 1
           }
-          if isub != ((n + 1) + (-i)) {
-            d[d_off + (isub - 1)] = d[d_off + (((n + 1) - i) - 1)]
-            d[d_off + (((n + 1) - i) - 1)] = smin
+          if isub != n + 1 + -i {
+            d[d_off + (isub - 1)] = d[d_off + (n + 1 - i - 1)]
+            d[d_off + (n + 1 - i - 1)] = smin
             if ncvt > 0 {
-              dswap(ncvt, vt, vt_off + ((isub - 1) + ldvt * (1 - 1)), ldvt, vt, vt_off + ((((n + 1) + (-i)) - 1) + ldvt * (1 - 1)), ldvt)
+              dswap(
+                ncvt,
+                vt,
+                vt_off + (isub - 1 + ldvt * (1 - 1)),
+                ldvt,
+                vt,
+                vt_off + (n + 1 + -i - 1 + ldvt * (1 - 1)),
+                ldvt,
+              )
             }
             if nru > 0 {
-              dswap(nru, u, u_off + ((1 - 1) + ldu * (isub - 1)), 1, u, u_off + ((1 - 1) + ldu * (((n + 1) - i) - 1)), 1)
+              dswap(
+                nru,
+                u,
+                u_off + (1 - 1 + ldu * (isub - 1)),
+                1,
+                u,
+                u_off + (1 - 1 + ldu * (n + 1 - i - 1)),
+                1,
+              )
             }
             if ncc > 0 {
-              dswap(ncc, c, c_off + ((isub - 1) + ldc * (1 - 1)), ldc, c, c_off + ((((n + 1) + (-i)) - 1) + ldc * (1 - 1)), ldc)
+              dswap(
+                ncc,
+                c,
+                c_off + (isub - 1 + ldc * (1 - 1)),
+                ldc,
+                c,
+                c_off + (n + 1 + -i - 1 + ldc * (1 - 1)),
+                ldc,
+              )
             }
           }
           i = i + 1
@@ -590,7 +933,7 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
       }
       5 => {
         info = 0
-        let mut cnt57 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+        let mut cnt57 = i_max(0, (n + -1 - 1 + 1) / 1)
         i = 1
         while cnt57 > 0 {
           if e[e_off + (i - 1)] != dbdsqr_zero {
@@ -602,12 +945,8 @@ pub fn dbdsqr(uplo : String, n : Int, ncvt : Int, nru : Int, ncc : Int, d : Fixe
         pc2 = 6
         continue tb1~
       }
-      6 => {
-        return info
-      }
-      7 => {
-        return info
-      }
+      6 => return info
+      7 => return info
       _ => panic()
     }
   }

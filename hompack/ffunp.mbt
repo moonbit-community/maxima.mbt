@@ -2,38 +2,72 @@
 // share/{hompack/lisp,lapack/blas}/ffunp.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine FFUNP (share/{hompack/lisp,lapack/blas}/ffunp.lisp).
-pub fn ffunp(n : Int, numt : FixedArray[Int], numt_off : Int, mmaxt : Int, kdeg : FixedArray[Int], kdeg_off : Int, coef : FixedArray[Double], coef_off : Int, cl : FixedArray[Double], cl_off : Int, x : FixedArray[Double], x_off : Int, xx : FixedArray[Double], xx_off : Int, trm : FixedArray[Double], trm_off : Int, dtrm : FixedArray[Double], dtrm_off : Int, clx : FixedArray[Double], clx_off : Int, dxnp1 : FixedArray[Double], dxnp1_off : Int, f_v : FixedArray[Double], f_v_off : Int, df : FixedArray[Double], df_off : Int) -> Unit {
+pub fn ffunp(
+  n : Int32,
+  numt : FixedArray[Int32],
+  numt_off : Int32,
+  mmaxt : Int32,
+  kdeg : FixedArray[Int32],
+  kdeg_off : Int32,
+  coef : FixedArray[Double],
+  coef_off : Int32,
+  cl : FixedArray[Double],
+  cl_off : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  xx : FixedArray[Double],
+  xx_off : Int32,
+  trm : FixedArray[Double],
+  trm_off : Int32,
+  dtrm : FixedArray[Double],
+  dtrm_off : Int32,
+  clx : FixedArray[Double],
+  clx_off : Int32,
+  dxnp1 : FixedArray[Double],
+  dxnp1_off : Int32,
+  f_v : FixedArray[Double],
+  f_v_off : Int32,
+  df : FixedArray[Double],
+  df_off : Int32,
+) -> Unit {
   let temp1 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let temp2 : FixedArray[Double] = FixedArray::make(2, 0.0)
   let xnp1 : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let mut i : Int = 0
-  let mut ierr : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut l : Int = 0
-  let mut m : Int = 0
-  let mut nnnn : Int = 0
-  let mut np1 : Int = 0
+  let mut i : Int32 = 0
+  let mut ierr : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut l : Int32 = 0
+  let mut m : Int32 = 0
+  let mut nnnn : Int32 = 0
+  let mut np1 : Int32 = 0
   np1 = n + 1
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
   j = 1
   while cnt2 > 0 {
-    mulp(cl, cl_off + ((1 - 1) + 2 * (j - 1)), x, x_off + ((1 - 1) + 2 * (j - 1)), clx, clx_off + ((1 - 1) + 2 * (j - 1)))
+    mulp(
+      cl,
+      cl_off + (1 - 1 + 2 * (j - 1)),
+      x,
+      x_off + (1 - 1 + 2 * (j - 1)),
+      clx,
+      clx_off + (1 - 1 + 2 * (j - 1)),
+    )
     j = j + 1
     cnt2 = cnt2 - 1
   }
   let mut cnt3 = i_max(0, (2 - 1 + 1) / 1)
   i = 1
   while cnt3 > 0 {
-    xnp1[i - 1] = cl[cl_off + ((i - 1) + 2 * (np1 - 1))]
+    xnp1[i - 1] = cl[cl_off + (i - 1 + 2 * (np1 - 1))]
     let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
     j = 1
     while cnt4 > 0 {
-      xnp1[i - 1] = xnp1[i - 1] + clx[clx_off + ((i - 1) + 2 * (j - 1))]
-      dxnp1[dxnp1_off + ((i - 1) + 2 * (j - 1))] = cl[cl_off + ((i - 1) + 2 * (j - 1))]
+      xnp1[i - 1] = xnp1[i - 1] + clx[clx_off + (i - 1 + 2 * (j - 1))]
+      dxnp1[dxnp1_off + (i - 1 + 2 * (j - 1))] = cl[cl_off +
+        (i - 1 + 2 * (j - 1))]
       j = j + 1
       cnt4 = cnt4 - 1
     }
@@ -46,11 +80,23 @@ pub fn ffunp(n : Int, numt : FixedArray[Int], numt_off : Int, mmaxt : Int, kdeg 
     let mut cnt6 = i_max(0, (numt[numt_off + (j - 1)] - 1 + 1) / 1)
     k = 1
     while cnt6 > 0 {
-      powp(kdeg[kdeg_off + ((j - 1) + n * ((np1 - 1) + (n + 1) * (k - 1)))], xnp1, 0, xx, xx_off + ((1 - 1) + 2 * ((j - 1) + n * ((np1 - 1) + (n + 1) * (k - 1)))))
+      powp(
+        kdeg[kdeg_off + (j - 1 + n * (np1 - 1 + (n + 1) * (k - 1)))],
+        xnp1,
+        0,
+        xx,
+        xx_off + (1 - 1 + 2 * (j - 1 + n * (np1 - 1 + (n + 1) * (k - 1)))),
+      )
       let mut cnt7 = i_max(0, (n - 1 + 1) / 1)
       l = 1
       while cnt7 > 0 {
-        powp(kdeg[kdeg_off + ((j - 1) + n * ((l - 1) + (n + 1) * (k - 1)))], x, x_off + ((1 - 1) + 2 * (l - 1)), xx, xx_off + ((1 - 1) + 2 * ((j - 1) + n * ((l - 1) + (n + 1) * (k - 1)))))
+        powp(
+          kdeg[kdeg_off + (j - 1 + n * (l - 1 + (n + 1) * (k - 1)))],
+          x,
+          x_off + (1 - 1 + 2 * (l - 1)),
+          xx,
+          xx_off + (1 - 1 + 2 * (j - 1 + n * (l - 1 + (n + 1) * (k - 1)))),
+        )
         l = l + 1
         cnt7 = cnt7 - 1
       }
@@ -66,14 +112,24 @@ pub fn ffunp(n : Int, numt : FixedArray[Int], numt_off : Int, mmaxt : Int, kdeg 
     let mut cnt9 = i_max(0, (numt[numt_off + (j - 1)] - 1 + 1) / 1)
     k = 1
     while cnt9 > 0 {
-      trm[trm_off + ((1 - 1) + 2 * ((j - 1) + n * (k - 1)))] = coef[coef_off + ((j - 1) + n * (k - 1))]
-      trm[trm_off + ((2 - 1) + 2 * ((j - 1) + n * (k - 1)))] = (Float::from_double(0.0)).to_double()
+      trm[trm_off + (1 - 1 + 2 * (j - 1 + n * (k - 1)))] = coef[coef_off +
+        (j - 1 + n * (k - 1))]
+      trm[trm_off + (2 - 1 + 2 * (j - 1 + n * (k - 1)))] = Float::from_double(
+        0.0,
+      ).to_double()
       let mut cnt10 = i_max(0, (np1 - 1 + 1) / 1)
       l = 1
       while cnt10 > 0 {
-        mulp(xx, xx_off + ((1 - 1) + 2 * ((j - 1) + n * ((l - 1) + (n + 1) * (k - 1)))), trm, trm_off + ((1 - 1) + 2 * ((j - 1) + n * (k - 1))), temp1, 0)
-        trm[trm_off + ((1 - 1) + 2 * ((j - 1) + n * (k - 1)))] = temp1[1 - 1]
-        trm[trm_off + ((2 - 1) + 2 * ((j - 1) + n * (k - 1)))] = temp1[2 - 1]
+        mulp(
+          xx,
+          xx_off + (1 - 1 + 2 * (j - 1 + n * (l - 1 + (n + 1) * (k - 1)))),
+          trm,
+          trm_off + (1 - 1 + 2 * (j - 1 + n * (k - 1))),
+          temp1,
+          0,
+        )
+        trm[trm_off + (1 - 1 + 2 * (j - 1 + n * (k - 1)))] = temp1[1 - 1]
+        trm[trm_off + (2 - 1 + 2 * (j - 1 + n * (k - 1)))] = temp1[2 - 1]
         l = l + 1
         cnt10 = cnt10 - 1
       }
@@ -86,15 +142,17 @@ pub fn ffunp(n : Int, numt : FixedArray[Int], numt_off : Int, mmaxt : Int, kdeg 
   let mut cnt11 = i_max(0, (n - 1 + 1) / 1)
   j = 1
   while cnt11 > 0 {
-    f_v[f_v_off + ((1 - 1) + 2 * (j - 1))] = (Float::from_double(0.0)).to_double()
-    f_v[f_v_off + ((2 - 1) + 2 * (j - 1))] = (Float::from_double(0.0)).to_double()
+    f_v[f_v_off + (1 - 1 + 2 * (j - 1))] = Float::from_double(0.0).to_double()
+    f_v[f_v_off + (2 - 1 + 2 * (j - 1))] = Float::from_double(0.0).to_double()
     let mut cnt12 = i_max(0, (2 - 1 + 1) / 1)
     i = 1
     while cnt12 > 0 {
       let mut cnt13 = i_max(0, (numt[numt_off + (j - 1)] - 1 + 1) / 1)
       k = 1
       while cnt13 > 0 {
-        f_v[f_v_off + ((i - 1) + 2 * (j - 1))] = f_v[f_v_off + ((i - 1) + 2 * (j - 1))] + trm[trm_off + ((i - 1) + 2 * ((j - 1) + n * (k - 1)))]
+        f_v[f_v_off + (i - 1 + 2 * (j - 1))] = f_v[f_v_off +
+          (i - 1 + 2 * (j - 1))] +
+          trm[trm_off + (i - 1 + 2 * (j - 1 + n * (k - 1)))]
         k = k + 1
         cnt13 = cnt13 - 1
       }
@@ -113,24 +171,59 @@ pub fn ffunp(n : Int, numt : FixedArray[Int], numt_off : Int, mmaxt : Int, kdeg 
       let mut cnt16 = i_max(0, (np1 - 1 + 1) / 1)
       m = 1
       while cnt16 > 0 {
-        if kdeg[kdeg_off + ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1)))] == 0 {
-          dtrm[dtrm_off + ((1 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))] = (Float::from_double(0.0)).to_double()
-          dtrm[dtrm_off + ((2 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))] = (Float::from_double(0.0)).to_double()
+        if kdeg[kdeg_off + (j - 1 + n * (m - 1 + (n + 1) * (k - 1)))] == 0 {
+          dtrm[dtrm_off +
+          (1 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))] = Float::from_double(
+            0.0,
+          ).to_double()
+          dtrm[dtrm_off +
+          (2 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))] = Float::from_double(
+            0.0,
+          ).to_double()
         } else {
           if m <= n {
-            let mv17 = divp(trm, trm_off + ((1 - 1) + 2 * ((j - 1) + n * (k - 1))), x, x_off + ((1 - 1) + 2 * (m - 1)), dtrm, dtrm_off + ((1 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1)))), ierr)
+            let mv17 = divp(
+              trm,
+              trm_off + (1 - 1 + 2 * (j - 1 + n * (k - 1))),
+              x,
+              x_off + (1 - 1 + 2 * (m - 1)),
+              dtrm,
+              dtrm_off + (1 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1)))),
+              ierr,
+            )
             ierr = mv17
           }
           if m == np1 {
-            let mv18 = divp(trm, trm_off + ((1 - 1) + 2 * ((j - 1) + n * (k - 1))), xnp1, 0, dtrm, dtrm_off + ((1 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1)))), ierr)
+            let mv18 = divp(
+              trm,
+              trm_off + (1 - 1 + 2 * (j - 1 + n * (k - 1))),
+              xnp1,
+              0,
+              dtrm,
+              dtrm_off + (1 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1)))),
+              ierr,
+            )
             ierr = mv18
           }
           if ierr == 0 {
-            dtrm[dtrm_off + ((1 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))] = (kdeg[kdeg_off + ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1)))].to_double()) * dtrm[dtrm_off + ((1 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))]
-            dtrm[dtrm_off + ((2 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))] = (kdeg[kdeg_off + ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1)))].to_double()) * dtrm[dtrm_off + ((2 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))]
+            dtrm[dtrm_off +
+            (1 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))] = kdeg[kdeg_off +
+              (j - 1 + n * (m - 1 + (n + 1) * (k - 1)))].to_double() *
+              dtrm[dtrm_off +
+              (1 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))]
+            dtrm[dtrm_off +
+            (2 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))] = kdeg[kdeg_off +
+              (j - 1 + n * (m - 1 + (n + 1) * (k - 1)))].to_double() *
+              dtrm[dtrm_off +
+              (2 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))]
           } else {
-            dtrm[dtrm_off + ((1 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))] = coef[coef_off + ((j - 1) + n * (k - 1))]
-            dtrm[dtrm_off + ((2 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))] = (Float::from_double(0.0)).to_double()
+            dtrm[dtrm_off +
+            (1 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))] = coef[coef_off +
+              (j - 1 + n * (k - 1))]
+            dtrm[dtrm_off +
+            (2 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))] = Float::from_double(
+              0.0,
+            ).to_double()
             let mut cnt19 = i_max(0, (np1 - 1 + 1) / 1)
             l = 1
             while cnt19 > 0 {
@@ -138,24 +231,53 @@ pub fn ffunp(n : Int, numt : FixedArray[Int], numt_off : Int, mmaxt : Int, kdeg 
                 if l == m {
                   break tb20~
                 }
-                mulp(xx, xx_off + ((1 - 1) + 2 * ((j - 1) + n * ((l - 1) + (n + 1) * (k - 1)))), dtrm, dtrm_off + ((1 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1)))), temp1, 0)
-                dtrm[dtrm_off + ((1 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))] = temp1[1 - 1]
-                dtrm[dtrm_off + ((2 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))] = temp1[2 - 1]
+                mulp(
+                  xx,
+                  xx_off +
+                  (1 - 1 + 2 * (j - 1 + n * (l - 1 + (n + 1) * (k - 1)))),
+                  dtrm,
+                  dtrm_off +
+                  (1 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1)))),
+                  temp1,
+                  0,
+                )
+                dtrm[dtrm_off +
+                (1 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))] = temp1[1 -
+                  1]
+                dtrm[dtrm_off +
+                (2 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))] = temp1[2 -
+                  1]
                 break tb20~
               }
               l = l + 1
               cnt19 = cnt19 - 1
             }
-            nnnn = kdeg[kdeg_off + ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1)))] - 1
+            nnnn = kdeg[kdeg_off + (j - 1 + n * (m - 1 + (n + 1) * (k - 1)))] -
+              1
             if m <= n {
-              powp(nnnn, x, x_off + ((1 - 1) + 2 * (m - 1)), temp2, 0)
+              powp(nnnn, x, x_off + (1 - 1 + 2 * (m - 1)), temp2, 0)
             }
             if m == np1 {
               powp(nnnn, xnp1, 0, temp2, 0)
             }
-            mulp(temp2, 0, temp1, 0, dtrm, dtrm_off + ((1 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1)))))
-            dtrm[dtrm_off + ((1 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))] = (kdeg[kdeg_off + ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1)))].to_double()) * dtrm[dtrm_off + ((1 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))]
-            dtrm[dtrm_off + ((2 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))] = (kdeg[kdeg_off + ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1)))].to_double()) * dtrm[dtrm_off + ((2 - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))]
+            mulp(
+              temp2,
+              0,
+              temp1,
+              0,
+              dtrm,
+              dtrm_off + (1 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1)))),
+            )
+            dtrm[dtrm_off +
+            (1 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))] = kdeg[kdeg_off +
+              (j - 1 + n * (m - 1 + (n + 1) * (k - 1)))].to_double() *
+              dtrm[dtrm_off +
+              (1 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))]
+            dtrm[dtrm_off +
+            (2 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))] = kdeg[kdeg_off +
+              (j - 1 + n * (m - 1 + (n + 1) * (k - 1)))].to_double() *
+              dtrm[dtrm_off +
+              (2 - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))]
           }
         }
         m = m + 1
@@ -173,15 +295,18 @@ pub fn ffunp(n : Int, numt : FixedArray[Int], numt_off : Int, mmaxt : Int, kdeg 
     let mut cnt22 = i_max(0, (np1 - 1 + 1) / 1)
     m = 1
     while cnt22 > 0 {
-      df[df_off + ((1 - 1) + 2 * ((j - 1) + n * (m - 1)))] = (Float::from_double(0.0)).to_double()
-      df[df_off + ((2 - 1) + 2 * ((j - 1) + n * (m - 1)))] = (Float::from_double(0.0)).to_double()
+      df[df_off + (1 - 1 + 2 * (j - 1 + n * (m - 1)))] = Float::from_double(0.0).to_double()
+      df[df_off + (2 - 1 + 2 * (j - 1 + n * (m - 1)))] = Float::from_double(0.0).to_double()
       let mut cnt23 = i_max(0, (2 - 1 + 1) / 1)
       i = 1
       while cnt23 > 0 {
         let mut cnt24 = i_max(0, (numt[numt_off + (j - 1)] - 1 + 1) / 1)
         k = 1
         while cnt24 > 0 {
-          df[df_off + ((i - 1) + 2 * ((j - 1) + n * (m - 1)))] = df[df_off + ((i - 1) + 2 * ((j - 1) + n * (m - 1)))] + dtrm[dtrm_off + ((i - 1) + 2 * ((j - 1) + n * ((m - 1) + (n + 1) * (k - 1))))]
+          df[df_off + (i - 1 + 2 * (j - 1 + n * (m - 1)))] = df[df_off +
+            (i - 1 + 2 * (j - 1 + n * (m - 1)))] +
+            dtrm[dtrm_off +
+            (i - 1 + 2 * (j - 1 + n * (m - 1 + (n + 1) * (k - 1))))]
           k = k + 1
           cnt24 = cnt24 - 1
         }
@@ -200,11 +325,20 @@ pub fn ffunp(n : Int, numt : FixedArray[Int], numt_off : Int, mmaxt : Int, kdeg 
     let mut cnt26 = i_max(0, (n - 1 + 1) / 1)
     k = 1
     while cnt26 > 0 {
-      mulp(df, df_off + ((1 - 1) + 2 * ((j - 1) + n * (np1 - 1))), dxnp1, dxnp1_off + ((1 - 1) + 2 * (k - 1)), temp1, 0)
+      mulp(
+        df,
+        df_off + (1 - 1 + 2 * (j - 1 + n * (np1 - 1))),
+        dxnp1,
+        dxnp1_off + (1 - 1 + 2 * (k - 1)),
+        temp1,
+        0,
+      )
       let mut cnt27 = i_max(0, (2 - 1 + 1) / 1)
       i = 1
       while cnt27 > 0 {
-        df[df_off + ((i - 1) + 2 * ((j - 1) + n * (k - 1)))] = df[df_off + ((i - 1) + 2 * ((j - 1) + n * (k - 1)))] + temp1[i - 1]
+        df[df_off + (i - 1 + 2 * (j - 1 + n * (k - 1)))] = df[df_off +
+          (i - 1 + 2 * (j - 1 + n * (k - 1)))] +
+          temp1[i - 1]
         i = i + 1
         cnt27 = cnt27 - 1
       }

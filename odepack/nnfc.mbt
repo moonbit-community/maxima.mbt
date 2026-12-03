@@ -2,33 +2,79 @@
 // share/odepack/src/nnfc.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine NNFC (share/odepack/src/nnfc.lisp).
-pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_off : Int, ic : FixedArray[Int], ic_off : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_off : Int, a : FixedArray[Double], a_off : Int, z : FixedArray[Double], z_off : Int, b : FixedArray[Double], b_off : Int, lmax : Int, il : FixedArray[Int], il_off : Int, jl : FixedArray[Int], jl_off : Int, ijl : FixedArray[Int], ijl_off : Int, l : FixedArray[Double], l_off : Int, d : FixedArray[Double], d_off : Int, umax : Int, iu : FixedArray[Int], iu_off : Int, ju : FixedArray[Int], ju_off : Int, iju : FixedArray[Int], iju_off : Int, u : FixedArray[Double], u_off : Int, row : FixedArray[Double], row_off : Int, tmp : FixedArray[Double], tmp_off : Int, irl : FixedArray[Int], irl_off : Int, jrl : FixedArray[Int], jrl_off : Int, flag : Int) -> Int {
+pub fn nnfc(
+  n : Int32,
+  r : FixedArray[Int32],
+  r_off : Int32,
+  c : FixedArray[Int32],
+  c_off : Int32,
+  ic : FixedArray[Int32],
+  ic_off : Int32,
+  ia : FixedArray[Int32],
+  ia_off : Int32,
+  ja : FixedArray[Int32],
+  ja_off : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  lmax : Int32,
+  il : FixedArray[Int32],
+  il_off : Int32,
+  jl : FixedArray[Int32],
+  jl_off : Int32,
+  ijl : FixedArray[Int32],
+  ijl_off : Int32,
+  l : FixedArray[Double],
+  l_off : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  umax : Int32,
+  iu : FixedArray[Int32],
+  iu_off : Int32,
+  ju : FixedArray[Int32],
+  ju_off : Int32,
+  iju : FixedArray[Int32],
+  iju_off : Int32,
+  u : FixedArray[Double],
+  u_off : Int32,
+  row : FixedArray[Double],
+  row_off : Int32,
+  tmp : FixedArray[Double],
+  tmp_off : Int32,
+  irl : FixedArray[Int32],
+  irl_off : Int32,
+  jrl : FixedArray[Int32],
+  jrl_off : Int32,
+  flag : Int32,
+) -> Int32 {
   let mut flag = flag
   let mut lki : Double = 0.0
   let mut sum : Double = 0.0
   let mut dk : Double = 0.0
-  let mut rk : Int = 0
-  let mut ijlb : Int = 0
-  let mut mu : Int = 0
-  let mut j : Int = 0
-  let mut jmax : Int = 0
-  let mut jmin : Int = 0
-  let mut i2 : Int = 0
-  let mut i : Int = 0
-  let mut i1 : Int = 0
-  let mut k : Int = 0
+  let mut rk : Int32 = 0
+  let mut ijlb : Int32 = 0
+  let mut mu : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jmax : Int32 = 0
+  let mut jmin : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut i : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut k : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        if (il[il_off + ((n + 1) - 1)] - 1) > lmax {
+        if il[il_off + (n + 1 - 1)] - 1 > lmax {
           pc2 = 1
           continue tb1~
         }
-        if (iu[iu_off + ((n + 1) - 1)] - 1) > umax {
+        if iu[iu_off + (n + 1 - 1)] - 1 > umax {
           pc2 = 2
           continue tb1~
         }
@@ -72,7 +118,10 @@ pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
               }
               2 => {
                 jmin = iju[iju_off + (k - 1)]
-                jmax = ((jmin + iu[iu_off + ((k + 1) - 1)]) - iu[iu_off + (k - 1)]) - 1
+                jmax = jmin +
+                  iu[iu_off + (k + 1 - 1)] -
+                  iu[iu_off + (k - 1)] -
+                  1
                 if jmin > jmax {
                   pc6 = 3
                   continue tb5~
@@ -90,11 +139,12 @@ pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
               3 => {
                 rk = r[r_off + (k - 1)]
                 jmin = ia[ia_off + (rk - 1)]
-                jmax = ia[ia_off + ((rk + 1) - 1)] - 1
+                jmax = ia[ia_off + (rk + 1 - 1)] - 1
                 let mut cnt8 = i_max(0, (jmax - jmin + 1) / 1)
                 j = jmin
                 while cnt8 > 0 {
-                  row[row_off + ((ic[ic_off + (ja[ja_off + (j - 1)] - 1)]) - 1)] = a[a_off + (j - 1)]
+                  row[row_off + (ic[ic_off + (ja[ja_off + (j - 1)] - 1)] - 1)] = a[a_off +
+                    (j - 1)]
                   j = j + 1
                   cnt8 = cnt8 - 1
                 }
@@ -110,9 +160,9 @@ pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
               4 => {
                 lki = -row[row_off + (i - 1)]
                 l[l_off + (irl[irl_off + (i - 1)] - 1)] = -lki
-                sum = sum + (lki * tmp[tmp_off + (i - 1)])
+                sum = sum + lki * tmp[tmp_off + (i - 1)]
                 jmin = iu[iu_off + (i - 1)]
-                jmax = iu[iu_off + ((i + 1) - 1)] - 1
+                jmax = iu[iu_off + (i + 1 - 1)] - 1
                 if jmin > jmax {
                   pc6 = 5
                   continue tb5~
@@ -121,7 +171,9 @@ pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
                 let mut cnt9 = i_max(0, (jmax - jmin + 1) / 1)
                 j = jmin
                 while cnt9 > 0 {
-                  row[row_off + (ju[ju_off + ((mu + j) - 1)] - 1)] = (row[row_off + (ju[ju_off + ((mu + j) - 1)] - 1)]) + (lki * u[u_off + (j - 1)])
+                  row[row_off + (ju[ju_off + (mu + j - 1)] - 1)] = row[row_off +
+                    (ju[ju_off + (mu + j - 1)] - 1)] +
+                    lki * u[u_off + (j - 1)]
                   j = j + 1
                   cnt9 = cnt9 - 1
                 }
@@ -149,7 +201,7 @@ pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
                   break tb5~
                 }
                 jmin = iu[iu_off + (k - 1)]
-                jmax = iu[iu_off + ((k + 1) - 1)] - 1
+                jmax = iu[iu_off + (k + 1 - 1)] - 1
                 if jmin > jmax {
                   pc6 = 7
                   continue tb5~
@@ -158,7 +210,9 @@ pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
                 let mut cnt10 = i_max(0, (jmax - jmin + 1) / 1)
                 j = jmin
                 while cnt10 > 0 {
-                  u[u_off + (j - 1)] = (row[row_off + (ju[ju_off + ((mu + j) - 1)] - 1)]) * dk
+                  u[u_off + (j - 1)] = row[row_off +
+                    (ju[ju_off + (mu + j - 1)] - 1)] *
+                    dk
                   j = j + 1
                   cnt10 = cnt10 - 1
                 }
@@ -177,11 +231,13 @@ pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
               8 => {
                 irl[irl_off + (i - 1)] = irl[irl_off + (i - 1)] + 1
                 i1 = jrl[jrl_off + (i - 1)]
-                if irl[irl_off + (i - 1)] >= il[il_off + ((i + 1) - 1)] {
+                if irl[irl_off + (i - 1)] >= il[il_off + (i + 1 - 1)] {
                   pc6 = 11
                   continue tb5~
                 }
-                ijlb = (irl[irl_off + (i - 1)] - il[il_off + (i - 1)]) + ijl[ijl_off + (i - 1)]
+                ijlb = irl[irl_off + (i - 1)] -
+                  il[il_off + (i - 1)] +
+                  ijl[ijl_off + (i - 1)]
                 j = jl[jl_off + (ijlb - 1)]
                 pc6 = 9
                 continue tb5~
@@ -211,7 +267,7 @@ pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
                 continue tb5~
               }
               12 => {
-                if irl[irl_off + (k - 1)] >= il[il_off + ((k + 1) - 1)] {
+                if irl[irl_off + (k - 1)] >= il[il_off + (k + 1 - 1)] {
                   break tb5~
                 }
                 j = jl[jl_off + (ijl[ijl_off + (k - 1)] - 1)]
@@ -235,7 +291,7 @@ pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
               0 => {
                 sum = tmp[tmp_off + (k - 1)]
                 jmin = iu[iu_off + (k - 1)]
-                jmax = iu[iu_off + ((k + 1) - 1)] - 1
+                jmax = iu[iu_off + (k + 1 - 1)] - 1
                 if jmin > jmax {
                   pc13 = 1
                   continue tb12~
@@ -244,7 +300,9 @@ pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
                 let mut cnt14 = i_max(0, (jmax - jmin + 1) / 1)
                 j = jmin
                 while cnt14 > 0 {
-                  sum = sum - (u[u_off + (j - 1)] * (tmp[tmp_off + (ju[ju_off + ((mu + j) - 1)] - 1)]))
+                  sum = sum -
+                    u[u_off + (j - 1)] *
+                    tmp[tmp_off + (ju[ju_off + (mu + j - 1)] - 1)]
                   j = j + 1
                   cnt14 = cnt14 - 1
                 }
@@ -267,20 +325,18 @@ pub fn nnfc(n : Int, r : FixedArray[Int], r_off : Int, c : FixedArray[Int], c_of
         return flag
       }
       1 => {
-        flag = (4 * n) + 1
+        flag = 4 * n + 1
         return flag
       }
       2 => {
-        flag = (7 * n) + 1
+        flag = 7 * n + 1
         return flag
       }
       3 => {
-        flag = (8 * n) + k
+        flag = 8 * n + k
         return flag
       }
-      4 => {
-        return flag
-      }
+      4 => return flag
       _ => panic()
     }
   }

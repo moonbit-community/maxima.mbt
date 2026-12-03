@@ -2,7 +2,6 @@
 // src/numerical/slatec/zasyi.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zasyi_pi_ : Double = 3.141592653589793
 
@@ -23,18 +22,31 @@ let zasyi_conei : Double = 0.0
 
 ///|
 /// Translated from SLATEC routine ZASYI (numerical/slatec/zasyi.lisp).
-pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, rl : Double, tol : Double, elim : Double, alim : Double) -> Int {
+pub fn zasyi(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  rl : Double,
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> Int32 {
   let mut nz = nz
-  let mut i : Int = 0
-  let mut ib : Int = 0
-  let mut il : Int = 0
-  let mut inu : Int = 0
-  let mut j : Int = 0
-  let mut jl : Int = 0
-  let mut k : Int = 0
-  let mut koded : Int = 0
-  let mut m : Int = 0
-  let mut nn : Int = 0
+  let mut i : Int32 = 0
+  let mut ib : Int32 = 0
+  let mut il : Int32 = 0
+  let mut inu : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jl : Int32 = 0
+  let mut k : Int32 = 0
+  let mut koded : Int32 = 0
+  let mut m : Int32 = 0
+  let mut nn : Int32 = 0
   let mut aa : Double = 0.0
   let mut aez : Double = 0.0
   let mut ak : Double = 0.0
@@ -82,15 +94,15 @@ pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
       0 => {
         nz = 0
         az = zabs(zr, zi)
-        arm = 1000.0 * (d1mach(1))
+        arm = 1000.0 * d1mach(1)
         rtr1 = f_sqrt(arm)
         il = i_min(2, n)
-        dfnu = fnu + ((n - il).to_double())
+        dfnu = fnu + (n - il).to_double()
         raz = 1.0 / az
         str = zr * raz
-        sti = (-zi) * raz
-        ak1r = (zasyi_rtpi * str) * raz
-        ak1i = (zasyi_rtpi * sti) * raz
+        sti = -zi * raz
+        ak1r = zasyi_rtpi * str * raz
+        ak1i = zasyi_rtpi * sti * raz
         let (mv3, mv4) = zsqrt_(ak1r, ak1i, ak1r, ak1i)
         ak1r = mv3
         ak1i = mv4
@@ -106,13 +118,13 @@ pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         continue tb1~
       }
       1 => {
-        if (d_abs(czr)) > elim {
+        if d_abs(czr) > elim {
           pc2 = 4
           continue tb1~
         }
         dnu2 = dfnu + dfnu
         koded = 1
-        if ((d_abs(czr)) > alim) && (n > 2) {
+        if d_abs(czr) > alim && n > 2 {
           pc2 = 2
           continue tb1~
         }
@@ -135,7 +147,7 @@ pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         ezi = zi * 8.0
         aez = 8.0 * az
         s = tol / aez
-        jl = f_int(((rl + rl) + 2.0))
+        jl = f_int(rl + rl + 2.0)
         p1r = zasyi_zeror
         p1i = zasyi_zeroi
         if zi == 0.0 {
@@ -143,16 +155,16 @@ pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           continue tb1~
         }
         inu = f_int(fnu)
-        arg = (fnu - (inu.to_double())) * zasyi_pi_
-        inu = (inu + n) - il
-        ak = -(f_sin(arg))
+        arg = (fnu - inu.to_double()) * zasyi_pi_
+        inu = inu + n - il
+        ak = -f_sin(arg)
         bk = f_cos(arg)
         if zi < 0.0 {
           bk = -bk
         }
         p1r = ak
         p1i = bk
-        if (i_mod(inu, 2)) == 0 {
+        if i_mod(inu, 2) == 0 {
           pc2 = 3
           continue tb1~
         }
@@ -170,7 +182,7 @@ pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
             match pc11 {
               0 => {
                 sqk = fdn - 1.0
-                atol = s * (d_abs(sqk))
+                atol = s * d_abs(sqk)
                 sgn = 1.0
                 cs1r = zasyi_coner
                 cs1i = zasyi_conei
@@ -194,11 +206,11 @@ pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
                   cs2r = cs2r + ckr
                   cs2i = cs2i + cki
                   sgn = -sgn
-                  cs1r = cs1r + (ckr * sgn)
-                  cs1i = cs1i + (cki * sgn)
+                  cs1r = cs1r + ckr * sgn
+                  cs1i = cs1i + cki * sgn
                   dkr = dkr + ezr
                   dki = dki + ezi
-                  aa = (aa * (d_abs(sqk))) / bb
+                  aa = aa * d_abs(sqk) / bb
                   bb = bb + aez
                   ak = ak + 8.0
                   sqk = sqk - ak
@@ -215,7 +227,7 @@ pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
               1 => {
                 s2r = cs1r
                 s2i = cs1i
-                if (zr + zr) >= elim {
+                if zr + zr >= elim {
                   pc11 = 2
                   continue tb10~
                 }
@@ -236,12 +248,12 @@ pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
                 continue tb10~
               }
               2 => {
-                fdn = (fdn + (8.0 * dfnu)) + 4.0
+                fdn = fdn + 8.0 * dfnu + 4.0
                 p1r = -p1r
                 p1i = -p1i
-                m = (n - il) + k
-                yr[m - 1] = (s2r * ak1r) - (s2i * ak1i)
-                yi[m - 1] = (s2r * ak1i) + (s2i * ak1r)
+                m = n - il + k
+                yr[m - 1] = s2r * ak1r - s2i * ak1i
+                yi[m - 1] = s2r * ak1i + s2i * ak1r
                 break tb10~
               }
               _ => panic()
@@ -257,15 +269,17 @@ pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         k = nn - 2
         ak = k.to_double()
         str = zr * raz
-        sti = (-zi) * raz
+        sti = -zi * raz
         rzr = (str + str) * raz
         rzi = (sti + sti) * raz
         ib = 3
         let mut cnt21 = i_max(0, (nn - ib + 1) / 1)
         i = ib
         while cnt21 > 0 {
-          yr[k - 1] = ((ak + fnu) * ((rzr * yr[(k + 1) - 1]) - (rzi * yi[(k + 1) - 1]))) + yr[(k + 2) - 1]
-          yi[k - 1] = ((ak + fnu) * ((rzr * yi[(k + 1) - 1]) + (rzi * yr[(k + 1) - 1]))) + yi[(k + 2) - 1]
+          yr[k - 1] = (ak + fnu) * (rzr * yr[k + 1 - 1] - rzi * yi[k + 1 - 1]) +
+            yr[k + 2 - 1]
+          yi[k - 1] = (ak + fnu) * (rzr * yi[k + 1 - 1] + rzi * yr[k + 1 - 1]) +
+            yi[k + 2 - 1]
           ak = ak - 1.0
           k = k - 1
           i = i + 1
@@ -280,8 +294,8 @@ pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         let mut cnt24 = i_max(0, (nn - 1 + 1) / 1)
         i = 1
         while cnt24 > 0 {
-          str = (yr[i - 1] * ckr) - (yi[i - 1] * cki)
-          yi[i - 1] = (yr[i - 1] * cki) + (yi[i - 1] * ckr)
+          str = yr[i - 1] * ckr - yi[i - 1] * cki
+          yi[i - 1] = yr[i - 1] * cki + yi[i - 1] * ckr
           yr[i - 1] = str
           i = i + 1
           cnt24 = cnt24 - 1
@@ -296,9 +310,7 @@ pub fn zasyi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         nz = -2
         return nz
       }
-      6 => {
-        return nz
-      }
+      6 => return nz
       _ => panic()
     }
   }

@@ -24,7 +24,7 @@ fn slv__d(x : Value, param : String) -> Double raise {
 }
 
 ///|
-fn slv__i(x : Value, param : String) -> Int raise {
+fn slv__i(x : Value, param : String) -> Int32 raise {
   match x {
     Fix(n) if n >= -2147483648L && n <= 2147483647L => n.to_int()
     _ => raise slv__type_error(x, "(SIGNED-BYTE 32)", param)
@@ -63,17 +63,21 @@ fn slv__s(x : Value, param : String) -> String raise {
 /// The Lisp arrays of one call and their native copies.
 priv struct SlvArrays {
   ds : Array[(LArray, FixedArray[Double])]
-  is_ : Array[(LArray, FixedArray[Int])]
+  is_ : Array[(LArray, FixedArray[Int32])]
 }
 
 ///|
 fn SlvArrays::new() -> SlvArrays {
-  { ds: [], is_: [] }
+  { ds: [], is_: [], }
 }
 
 ///|
 /// The native copy of a Lisp (vector double-float).
-fn SlvArrays::d(self : SlvArrays, x : Value, param : String) -> FixedArray[Double] raise {
+fn SlvArrays::d(
+  self : SlvArrays,
+  x : Value,
+  param : String,
+) -> FixedArray[Double] raise {
   match x {
     Vec(a) if a.elt == "double-float" && a.dims.length() == 1 => {
       for p in self.ds {
@@ -97,7 +101,11 @@ fn SlvArrays::d(self : SlvArrays, x : Value, param : String) -> FixedArray[Doubl
 
 ///|
 /// The native copy of a Lisp (vector (signed-byte 32)).
-fn SlvArrays::i(self : SlvArrays, x : Value, param : String) -> FixedArray[Int] raise {
+fn SlvArrays::i(
+  self : SlvArrays,
+  x : Value,
+  param : String,
+) -> FixedArray[Int32] raise {
   match x {
     Vec(a) if (a.elt == "fixnum" || a.elt == "integer") && a.dims.length() == 1 => {
       for p in self.is_ {
@@ -105,7 +113,7 @@ fn SlvArrays::i(self : SlvArrays, x : Value, param : String) -> FixedArray[Int] 
           return p.1
         }
       }
-      let fa : FixedArray[Int] = FixedArray::make(a.data.length(), 0)
+      let fa : FixedArray[Int32] = FixedArray::make(a.data.length(), 0)
       for i, v in a.data {
         fa[i] = match v {
           Fix(n) if n >= -2147483648L && n <= 2147483647L => n.to_int()
@@ -158,7 +166,7 @@ fn slv__call_values(f : Value, args : Array[Value]) -> Array[Value] raise {
 ///|
 /// Value K of a function argument's values, as f2cl's
 /// (when var-k (setf <arg> var-k)) uses it: NIL keeps the argument.
-fn slv__slot_d(vs : Array[Value], k : Int, arg : Double) -> Double raise {
+fn slv__slot_d(vs : Array[Value], k : Int32, arg : Double) -> Double raise {
   if k >= vs.length() {
     return arg
   }
@@ -182,25 +190,48 @@ fn slv__value_d(vs : Array[Value]) -> Double raise {
   }
 }
 
-
 ///|
 /// SUBROUTINE slatec::d9aimp (numerical/slatec/d9aimp.lisp)
-fn slatec_d9aimp(x : Value, ampl : Value, theta : Value) -> (Value, Value, Value) raise {
-  let r = @slatec.d9aimp(slv__d(x, "X"), slv__d(ampl, "AMPL"), slv__d(theta, "THETA"))
+fn slatec_d9aimp(
+  x : Value,
+  ampl : Value,
+  theta : Value,
+) -> (Value, Value, Value) raise {
+  let r = @slatec.d9aimp(
+    slv__d(x, "X"),
+    slv__d(ampl, "AMPL"),
+    slv__d(theta, "THETA"),
+  )
   (Nil, Flo(r.0), Flo(r.1))
 }
 
 ///|
 /// SUBROUTINE slatec::d9b0mp (numerical/slatec/d9b0mp.lisp)
-fn slatec_d9b0mp(x : Value, ampl : Value, theta : Value) -> (Value, Value, Value) raise {
-  let r = @slatec.d9b0mp(slv__d(x, "X"), slv__d(ampl, "AMPL"), slv__d(theta, "THETA"))
+fn slatec_d9b0mp(
+  x : Value,
+  ampl : Value,
+  theta : Value,
+) -> (Value, Value, Value) raise {
+  let r = @slatec.d9b0mp(
+    slv__d(x, "X"),
+    slv__d(ampl, "AMPL"),
+    slv__d(theta, "THETA"),
+  )
   (Nil, Flo(r.0), Flo(r.1))
 }
 
 ///|
 /// SUBROUTINE slatec::d9b1mp (numerical/slatec/d9b1mp.lisp)
-fn slatec_d9b1mp(x : Value, ampl : Value, theta : Value) -> (Value, Value, Value) raise {
-  let r = @slatec.d9b1mp(slv__d(x, "X"), slv__d(ampl, "AMPL"), slv__d(theta, "THETA"))
+fn slatec_d9b1mp(
+  x : Value,
+  ampl : Value,
+  theta : Value,
+) -> (Value, Value, Value) raise {
+  let r = @slatec.d9b1mp(
+    slv__d(x, "X"),
+    slv__d(ampl, "AMPL"),
+    slv__d(theta, "THETA"),
+  )
   (Nil, Flo(r.0), Flo(r.1))
 }
 
@@ -213,7 +244,11 @@ fn slatec_d9lgmc(x : Value) -> (Value, Value) raise {
 
 ///|
 /// SUBROUTINE slatec::d9upak (numerical/slatec/d9upak.lisp)
-fn slatec_d9upak(x : Value, y : Value, n : Value) -> (Value, Value, Value) raise {
+fn slatec_d9upak(
+  x : Value,
+  y : Value,
+  n : Value,
+) -> (Value, Value, Value) raise {
   let r = @slatec.d9upak(slv__d(x, "X"), slv__d(y, "Y"), slv__i(n, "N"))
   (Nil, Flo(r.0), Fix(r.1.to_int64()))
 }
@@ -234,29 +269,74 @@ fn slatec_daie(x : Value) -> (Value, Value) raise {
 
 ///|
 /// SUBROUTINE slatec::dasyik (numerical/slatec/dasyik.lisp)
-fn slatec_dasyik(x : Value, fnu : Value, kode : Value, flgik : Value, ra : Value, arg : Value, in_ : Value, y : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dasyik(
+  x : Value,
+  fnu : Value,
+  kode : Value,
+  flgik : Value,
+  ra : Value,
+  arg : Value,
+  in_ : Value,
+  y : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dasyik(slv__d(x, "X"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__d(flgik, "FLGIK"), slv__d(ra, "RA"), slv__d(arg, "ARG"), slv__i(in_, "IN"), arrs.d(y, "Y"), 0)
+  let r = @slatec.dasyik(
+    slv__d(x, "X"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__d(flgik, "FLGIK"),
+    slv__d(ra, "RA"),
+    slv__d(arg, "ARG"),
+    slv__i(in_, "IN"),
+    arrs.d(y, "Y"),
+    0,
+  )
   (Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::dasyjy (numerical/slatec/dasyjy.lisp)
-fn slatec_dasyjy(funjy : Value, x : Value, fnu : Value, flgjy : Value, in_ : Value, y : Value, wk : Value, iflw : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dasyjy(
+  funjy : Value,
+  x : Value,
+  fnu : Value,
+  flgjy : Value,
+  in_ : Value,
+  y : Value,
+  wk : Value,
+  iflw : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   let funjy_err : Ref[Error?] = Ref(None)
-  let funjy_fn = fn(a0 : Double, a1 : Double, a2 : Double, a3 : Double, a4 : Double) -> (Double, Double, Double, Double) {
+  let funjy_fn = fn(
+    a0 : Double,
+    a1 : Double,
+    a2 : Double,
+    a3 : Double,
+    a4 : Double,
+  ) -> (Double, Double, Double, Double) {
     if funjy_err.val is Some(_) {
       return (a1, a2, a3, a4)
     }
-    let vs = slv__call_values(funjy, [Flo(a0), Flo(a1), Flo(a2), Flo(a3), Flo(a4)]) catch {
+    let vs = slv__call_values(funjy, [
+      Flo(a0),
+      Flo(a1),
+      Flo(a2),
+      Flo(a3),
+      Flo(a4),
+    ]) catch {
       e => {
         funjy_err.val = Some(e)
         return (a1, a2, a3, a4)
       }
     }
-    (slv__slot_d(vs, 1, a1), slv__slot_d(vs, 2, a2), slv__slot_d(vs, 3, a3), slv__slot_d(vs, 4, a4)) catch {
+    (
+      slv__slot_d(vs, 1, a1),
+      slv__slot_d(vs, 2, a2),
+      slv__slot_d(vs, 3, a3),
+      slv__slot_d(vs, 4, a4),
+    ) catch {
       e => {
         funjy_err.val = Some(e)
         (a1, a2, a3, a4)
@@ -264,7 +344,17 @@ fn slatec_dasyjy(funjy : Value, x : Value, fnu : Value, flgjy : Value, in_ : Val
     }
   }
   defer arrs.back()
-  let r = @slatec.dasyjy(funjy_fn, slv__d(x, "X"), slv__d(fnu, "FNU"), slv__d(flgjy, "FLGJY"), slv__i(in_, "IN"), arrs.d(y, "Y"), 0, arrs.d(wk, "WK"), slv__i(iflw, "IFLW"))
+  let r = @slatec.dasyjy(
+    funjy_fn,
+    slv__d(x, "X"),
+    slv__d(fnu, "FNU"),
+    slv__d(flgjy, "FLGJY"),
+    slv__i(in_, "IN"),
+    arrs.d(y, "Y"),
+    0,
+    arrs.d(wk, "WK"),
+    slv__i(iflw, "IFLW"),
+  )
   if funjy_err.val is Some(e) {
     raise e
   }
@@ -273,10 +363,24 @@ fn slatec_dasyjy(funjy : Value, x : Value, fnu : Value, flgjy : Value, in_ : Val
 
 ///|
 /// SUBROUTINE slatec::dbesi (numerical/slatec/dbesi.lisp)
-fn slatec_dbesi(x : Value, alpha : Value, kode : Value, n : Value, y : Value, nz : Value) -> (Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dbesi(
+  x : Value,
+  alpha : Value,
+  kode : Value,
+  n : Value,
+  y : Value,
+  nz : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dbesi(slv__d(x, "X"), slv__d(alpha, "ALPHA"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(y, "Y"), slv__i(nz, "NZ"))
+  let r = @slatec.dbesi(
+    slv__d(x, "X"),
+    slv__d(alpha, "ALPHA"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(y, "Y"),
+    slv__i(nz, "NZ"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()))
 }
 
@@ -296,10 +400,22 @@ fn slatec_dbesi1(x : Value) -> (Value, Value) raise {
 
 ///|
 /// SUBROUTINE slatec::dbesj (numerical/slatec/dbesj.lisp)
-fn slatec_dbesj(x : Value, alpha : Value, n : Value, y : Value, nz : Value) -> (Value, Value, Value, Value, Value) raise {
+fn slatec_dbesj(
+  x : Value,
+  alpha : Value,
+  n : Value,
+  y : Value,
+  nz : Value,
+) -> (Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dbesj(slv__d(x, "X"), slv__d(alpha, "ALPHA"), slv__i(n, "N"), arrs.d(y, "Y"), slv__i(nz, "NZ"))
+  let r = @slatec.dbesj(
+    slv__d(x, "X"),
+    slv__d(alpha, "ALPHA"),
+    slv__i(n, "N"),
+    arrs.d(y, "Y"),
+    slv__i(nz, "NZ"),
+  )
   (Nil, Nil, Nil, Nil, Fix(r.to_int64()))
 }
 
@@ -319,10 +435,24 @@ fn slatec_dbesj1(x : Value) -> (Value, Value) raise {
 
 ///|
 /// SUBROUTINE slatec::dbesk (numerical/slatec/dbesk.lisp)
-fn slatec_dbesk(x : Value, fnu : Value, kode : Value, n : Value, y : Value, nz : Value) -> (Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dbesk(
+  x : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  y : Value,
+  nz : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dbesk(slv__d(x, "X"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(y, "Y"), slv__i(nz, "NZ"))
+  let r = @slatec.dbesk(
+    slv__d(x, "X"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(y, "Y"),
+    slv__i(nz, "NZ"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()))
 }
 
@@ -342,10 +472,20 @@ fn slatec_dbesk1(x : Value) -> (Value, Value) raise {
 
 ///|
 /// SUBROUTINE slatec::dbesy (numerical/slatec/dbesy.lisp)
-fn slatec_dbesy(x : Value, fnu : Value, n : Value, y : Value) -> (Value, Value, Value, Value) raise {
+fn slatec_dbesy(
+  x : Value,
+  fnu : Value,
+  n : Value,
+  y : Value,
+) -> (Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  @slatec.dbesy(slv__d(x, "X"), slv__d(fnu, "FNU"), slv__i(n, "N"), arrs.d(y, "Y"))
+  @slatec.dbesy(
+    slv__d(x, "X"),
+    slv__d(fnu, "FNU"),
+    slv__i(n, "N"),
+    arrs.d(y, "Y"),
+  )
   (Nil, Nil, Nil, Nil)
 }
 
@@ -407,25 +547,53 @@ fn slatec_dbsk1e(x : Value) -> (Value, Value) raise {
 
 ///|
 /// SUBROUTINE slatec::dbsknu (numerical/slatec/dbsknu.lisp)
-fn slatec_dbsknu(x : Value, fnu : Value, kode : Value, n : Value, y : Value, nz : Value) -> (Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dbsknu(
+  x : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  y : Value,
+  nz : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dbsknu(slv__d(x, "X"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(y, "Y"), slv__i(nz, "NZ"))
+  let r = @slatec.dbsknu(
+    slv__d(x, "X"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(y, "Y"),
+    slv__i(nz, "NZ"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()))
 }
 
 ///|
 /// SUBROUTINE slatec::dbsynu (numerical/slatec/dbsynu.lisp)
-fn slatec_dbsynu(x : Value, fnu : Value, n : Value, y : Value) -> (Value, Value, Value, Value) raise {
+fn slatec_dbsynu(
+  x : Value,
+  fnu : Value,
+  n : Value,
+  y : Value,
+) -> (Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  @slatec.dbsynu(slv__d(x, "X"), slv__d(fnu, "FNU"), slv__i(n, "N"), arrs.d(y, "Y"))
+  @slatec.dbsynu(
+    slv__d(x, "X"),
+    slv__d(fnu, "FNU"),
+    slv__i(n, "N"),
+    arrs.d(y, "Y"),
+  )
   (Nil, Nil, Nil, Nil)
 }
 
 ///|
 /// FUNCTION slatec::dcsevl (numerical/slatec/dcsevl.lisp)
-fn slatec_dcsevl(x : Value, cs : Value, n : Value) -> (Value, Value, Value, Value) raise {
+fn slatec_dcsevl(
+  x : Value,
+  cs : Value,
+  n : Value,
+) -> (Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
   let r = @slatec.dcsevl(slv__d(x, "X"), arrs.d(cs, "CS"), slv__i(n, "N"))
@@ -483,17 +651,44 @@ fn slatec_dgamma(x : Value) -> (Value, Value) raise {
 
 ///|
 /// SUBROUTINE slatec::dgtsl (numerical/slatec/dgtsl.lisp)
-fn slatec_dgtsl(n : Value, c : Value, d : Value, e : Value, b : Value, info : Value) -> (Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dgtsl(
+  n : Value,
+  c : Value,
+  d : Value,
+  e : Value,
+  b : Value,
+  info : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dgtsl(slv__i(n, "N"), arrs.d(c, "C"), arrs.d(d, "D"), arrs.d(e, "E"), arrs.d(b, "B"), 0, slv__i(info, "INFO"))
+  let r = @slatec.dgtsl(
+    slv__i(n, "N"),
+    arrs.d(c, "C"),
+    arrs.d(d, "D"),
+    arrs.d(e, "E"),
+    arrs.d(b, "B"),
+    0,
+    slv__i(info, "INFO"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()))
 }
 
 ///|
 /// SUBROUTINE slatec::djairy (numerical/slatec/djairy.lisp)
-fn slatec_djairy(x : Value, rx : Value, c : Value, ai : Value, dai : Value) -> (Value, Value, Value, Value, Value) raise {
-  let r = @slatec.djairy(slv__d(x, "X"), slv__d(rx, "RX"), slv__d(c, "C"), slv__d(ai, "AI"), slv__d(dai, "DAI"))
+fn slatec_djairy(
+  x : Value,
+  rx : Value,
+  c : Value,
+  ai : Value,
+  dai : Value,
+) -> (Value, Value, Value, Value, Value) raise {
+  let r = @slatec.djairy(
+    slv__d(x, "X"),
+    slv__d(rx, "RX"),
+    slv__d(c, "C"),
+    slv__d(ai, "AI"),
+    slv__d(dai, "DAI"),
+  )
   (Nil, Nil, Nil, Flo(r.0), Flo(r.1))
 }
 
@@ -506,214 +701,1690 @@ fn slatec_dlngam(x : Value) -> (Value, Value) raise {
 
 ///|
 /// SUBROUTINE slatec::dqag (numerical/slatec/dqag.lisp)
-fn slatec_dqag(f : Value, a : Value, b : Value, epsabs : Value, epsrel : Value, key : Value, result : Value, abserr : Value, neval : Value, ier : Value, limit : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqag(
+  f : Value,
+  a : Value,
+  b : Value,
+  epsabs : Value,
+  epsrel : Value,
+  key : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limit : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqag(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__i(key, "KEY"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), slv__i(limit, "LIMIT"), slv__i(lenw, "LENW"), slv__i(last_dol, "LAST$"), arrs.i(iwork, "IWORK"), arrs.d(work, "WORK"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()), Fix(r.3.to_int64()), Nil, Nil, Fix(r.4.to_int64()), Nil, Nil)
+  let r = @slatec.dqag(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__i(key, "KEY"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    slv__i(limit, "LIMIT"),
+    slv__i(lenw, "LENW"),
+    slv__i(last_dol, "LAST$"),
+    arrs.i(iwork, "IWORK"),
+    arrs.d(work, "WORK"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Fix(r.2.to_int64()),
+    Fix(r.3.to_int64()),
+    Nil,
+    Nil,
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqage (numerical/slatec/dqage.lisp)
-fn slatec_dqage(f : Value, a : Value, b : Value, epsabs : Value, epsrel : Value, key : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqage(
+  f : Value,
+  a : Value,
+  b : Value,
+  epsabs : Value,
+  epsrel : Value,
+  key : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqage(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__i(key, "KEY"), slv__i(limit, "LIMIT"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), arrs.d(alist, "ALIST"), 0, arrs.d(blist, "BLIST"), 0, arrs.d(rlist, "RLIST"), 0, arrs.d(elist, "ELIST"), 0, arrs.i(iord, "IORD"), slv__i(last_dol, "LAST$"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()), Fix(r.3.to_int64()), Nil, Nil, Nil, Nil, Nil, Fix(r.4.to_int64()))
+  let r = @slatec.dqage(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__i(key, "KEY"),
+    slv__i(limit, "LIMIT"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    arrs.d(alist, "ALIST"),
+    0,
+    arrs.d(blist, "BLIST"),
+    0,
+    arrs.d(rlist, "RLIST"),
+    0,
+    arrs.d(elist, "ELIST"),
+    0,
+    arrs.i(iord, "IORD"),
+    slv__i(last_dol, "LAST$"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Fix(r.2.to_int64()),
+    Fix(r.3.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.4.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqagi (numerical/slatec/dqagi.lisp)
-fn slatec_dqagi(f : Value, bound : Value, inf : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, limit : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqagi(
+  f : Value,
+  bound : Value,
+  inf : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limit : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqagi(slv__integrand(f), slv__d(bound, "BOUND"), slv__i(inf, "INF"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), slv__i(limit, "LIMIT"), slv__i(lenw, "LENW"), slv__i(last_dol, "LAST$"), arrs.i(iwork, "IWORK"), arrs.d(work, "WORK"))
-  (Nil, Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()), Fix(r.3.to_int64()), Nil, Nil, Fix(r.4.to_int64()), Nil, Nil)
+  let r = @slatec.dqagi(
+    slv__integrand(f),
+    slv__d(bound, "BOUND"),
+    slv__i(inf, "INF"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    slv__i(limit, "LIMIT"),
+    slv__i(lenw, "LENW"),
+    slv__i(last_dol, "LAST$"),
+    arrs.i(iwork, "IWORK"),
+    arrs.d(work, "WORK"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Fix(r.2.to_int64()),
+    Fix(r.3.to_int64()),
+    Nil,
+    Nil,
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqagie (numerical/slatec/dqagie.lisp)
-fn slatec_dqagie(f : Value, bound : Value, inf : Value, epsabs : Value, epsrel : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqagie(
+  f : Value,
+  bound : Value,
+  inf : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqagie(slv__integrand(f), slv__d(bound, "BOUND"), slv__i(inf, "INF"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__i(limit, "LIMIT"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), arrs.d(alist, "ALIST"), 0, arrs.d(blist, "BLIST"), 0, arrs.d(rlist, "RLIST"), 0, arrs.d(elist, "ELIST"), 0, arrs.i(iord, "IORD"), 0, slv__i(last_dol, "LAST$"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()), Fix(r.3.to_int64()), Nil, Nil, Nil, Nil, Nil, Fix(r.4.to_int64()))
+  let r = @slatec.dqagie(
+    slv__integrand(f),
+    slv__d(bound, "BOUND"),
+    slv__i(inf, "INF"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__i(limit, "LIMIT"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    arrs.d(alist, "ALIST"),
+    0,
+    arrs.d(blist, "BLIST"),
+    0,
+    arrs.d(rlist, "RLIST"),
+    0,
+    arrs.d(elist, "ELIST"),
+    0,
+    arrs.i(iord, "IORD"),
+    0,
+    slv__i(last_dol, "LAST$"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Fix(r.2.to_int64()),
+    Fix(r.3.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.4.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqagp (numerical/slatec/dqagp.lisp)
-fn slatec_dqagp(f : Value, a : Value, b : Value, npts2 : Value, points : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, leniw : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqagp(
+  f : Value,
+  a : Value,
+  b : Value,
+  npts2 : Value,
+  points : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  leniw : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqagp(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__i(npts2, "NPTS2"), arrs.d(points, "POINTS"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), slv__i(leniw, "LENIW"), slv__i(lenw, "LENW"), slv__i(last_dol, "LAST$"), arrs.i(iwork, "IWORK"), arrs.d(work, "WORK"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()), Fix(r.3.to_int64()), Nil, Nil, Fix(r.4.to_int64()), Nil, Nil)
+  let r = @slatec.dqagp(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__i(npts2, "NPTS2"),
+    arrs.d(points, "POINTS"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    slv__i(leniw, "LENIW"),
+    slv__i(lenw, "LENW"),
+    slv__i(last_dol, "LAST$"),
+    arrs.i(iwork, "IWORK"),
+    arrs.d(work, "WORK"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Fix(r.2.to_int64()),
+    Fix(r.3.to_int64()),
+    Nil,
+    Nil,
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqagpe (numerical/slatec/dqagpe.lisp)
-fn slatec_dqagpe(f : Value, a : Value, b : Value, npts2 : Value, points : Value, epsabs : Value, epsrel : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, pts : Value, iord : Value, level : Value, ndin : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqagpe(
+  f : Value,
+  a : Value,
+  b : Value,
+  npts2 : Value,
+  points : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  pts : Value,
+  iord : Value,
+  level : Value,
+  ndin : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqagpe(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__i(npts2, "NPTS2"), arrs.d(points, "POINTS"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__i(limit, "LIMIT"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), arrs.d(alist, "ALIST"), 0, arrs.d(blist, "BLIST"), 0, arrs.d(rlist, "RLIST"), 0, arrs.d(elist, "ELIST"), 0, arrs.d(pts, "PTS"), 0, arrs.i(iord, "IORD"), 0, arrs.i(level, "LEVEL"), 0, arrs.i(ndin, "NDIN"), 0, slv__i(last_dol, "LAST$"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()), Fix(r.3.to_int64()), Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.4.to_int64()))
+  let r = @slatec.dqagpe(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__i(npts2, "NPTS2"),
+    arrs.d(points, "POINTS"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__i(limit, "LIMIT"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    arrs.d(alist, "ALIST"),
+    0,
+    arrs.d(blist, "BLIST"),
+    0,
+    arrs.d(rlist, "RLIST"),
+    0,
+    arrs.d(elist, "ELIST"),
+    0,
+    arrs.d(pts, "PTS"),
+    0,
+    arrs.i(iord, "IORD"),
+    0,
+    arrs.i(level, "LEVEL"),
+    0,
+    arrs.i(ndin, "NDIN"),
+    0,
+    slv__i(last_dol, "LAST$"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Fix(r.2.to_int64()),
+    Fix(r.3.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.4.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqags (numerical/slatec/dqags.lisp)
-fn slatec_dqags(f : Value, a : Value, b : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, limit : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqags(
+  f : Value,
+  a : Value,
+  b : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limit : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqags(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), slv__i(limit, "LIMIT"), slv__i(lenw, "LENW"), slv__i(last_dol, "LAST$"), arrs.i(iwork, "IWORK"), arrs.d(work, "WORK"))
-  (Nil, Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()), Fix(r.3.to_int64()), Nil, Nil, Fix(r.4.to_int64()), Nil, Nil)
+  let r = @slatec.dqags(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    slv__i(limit, "LIMIT"),
+    slv__i(lenw, "LENW"),
+    slv__i(last_dol, "LAST$"),
+    arrs.i(iwork, "IWORK"),
+    arrs.d(work, "WORK"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Fix(r.2.to_int64()),
+    Fix(r.3.to_int64()),
+    Nil,
+    Nil,
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqagse (numerical/slatec/dqagse.lisp)
-fn slatec_dqagse(f : Value, a : Value, b : Value, epsabs : Value, epsrel : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqagse(
+  f : Value,
+  a : Value,
+  b : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqagse(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__i(limit, "LIMIT"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), arrs.d(alist, "ALIST"), 0, arrs.d(blist, "BLIST"), 0, arrs.d(rlist, "RLIST"), 0, arrs.d(elist, "ELIST"), 0, arrs.i(iord, "IORD"), slv__i(last_dol, "LAST$"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()), Fix(r.3.to_int64()), Nil, Nil, Nil, Nil, Nil, Fix(r.4.to_int64()))
+  let r = @slatec.dqagse(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__i(limit, "LIMIT"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    arrs.d(alist, "ALIST"),
+    0,
+    arrs.d(blist, "BLIST"),
+    0,
+    arrs.d(rlist, "RLIST"),
+    0,
+    arrs.d(elist, "ELIST"),
+    0,
+    arrs.i(iord, "IORD"),
+    slv__i(last_dol, "LAST$"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Fix(r.2.to_int64()),
+    Fix(r.3.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.4.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqawc (numerical/slatec/dqawc.lisp)
-fn slatec_dqawc(f : Value, a : Value, b : Value, c : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, limit : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqawc(
+  f : Value,
+  a : Value,
+  b : Value,
+  c : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limit : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqawc(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(c, "C"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), slv__i(limit, "LIMIT"), slv__i(lenw, "LENW"), slv__i(last_dol, "LAST$"), arrs.i(iwork, "IWORK"), arrs.d(work, "WORK"))
-  (Nil, Nil, Nil, Flo(r.0), Nil, Nil, Flo(r.1), Flo(r.2), Fix(r.3.to_int64()), Fix(r.4.to_int64()), Nil, Nil, Fix(r.5.to_int64()), Nil, Nil)
+  let r = @slatec.dqawc(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(c, "C"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    slv__i(limit, "LIMIT"),
+    slv__i(lenw, "LENW"),
+    slv__i(last_dol, "LAST$"),
+    arrs.i(iwork, "IWORK"),
+    arrs.d(work, "WORK"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Nil,
+    Nil,
+    Flo(r.1),
+    Flo(r.2),
+    Fix(r.3.to_int64()),
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+    Fix(r.5.to_int64()),
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqawce (numerical/slatec/dqawce.lisp)
-fn slatec_dqawce(f : Value, a : Value, b : Value, c : Value, epsabs : Value, epsrel : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqawce(
+  f : Value,
+  a : Value,
+  b : Value,
+  c : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqawce(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(c, "C"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__i(limit, "LIMIT"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), arrs.d(alist, "ALIST"), 0, arrs.d(blist, "BLIST"), 0, arrs.d(rlist, "RLIST"), 0, arrs.d(elist, "ELIST"), 0, arrs.i(iord, "IORD"), slv__i(last_dol, "LAST$"))
-  (Nil, Nil, Nil, Flo(r.0), Nil, Nil, Nil, Flo(r.1), Flo(r.2), Fix(r.3.to_int64()), Fix(r.4.to_int64()), Nil, Nil, Nil, Nil, Nil, Fix(r.5.to_int64()))
+  let r = @slatec.dqawce(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(c, "C"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__i(limit, "LIMIT"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    arrs.d(alist, "ALIST"),
+    0,
+    arrs.d(blist, "BLIST"),
+    0,
+    arrs.d(rlist, "RLIST"),
+    0,
+    arrs.d(elist, "ELIST"),
+    0,
+    arrs.i(iord, "IORD"),
+    slv__i(last_dol, "LAST$"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.1),
+    Flo(r.2),
+    Fix(r.3.to_int64()),
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.5.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqawf (numerical/slatec/dqawf.lisp)
-fn slatec_dqawf(f : Value, a : Value, omega : Value, integr : Value, epsabs : Value, result : Value, abserr : Value, neval : Value, ier : Value, limlst : Value, lst : Value, leniw : Value, maxp1 : Value, lenw : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqawf(
+  f : Value,
+  a : Value,
+  omega : Value,
+  integr : Value,
+  epsabs : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limlst : Value,
+  lst : Value,
+  leniw : Value,
+  maxp1 : Value,
+  lenw : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqawf(slv__integrand(f), slv__d(a, "A"), slv__d(omega, "OMEGA"), slv__i(integr, "INTEGR"), slv__d(epsabs, "EPSABS"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), slv__i(limlst, "LIMLST"), slv__i(lst, "LST"), slv__i(leniw, "LENIW"), slv__i(maxp1, "MAXP1"), slv__i(lenw, "LENW"), arrs.i(iwork, "IWORK"), arrs.d(work, "WORK"))
-  (Nil, Nil, Nil, Fix(r.0.to_int64()), Nil, Flo(r.1), Flo(r.2), Fix(r.3.to_int64()), Fix(r.4.to_int64()), Nil, Fix(r.5.to_int64()), Nil, Nil, Nil, Nil, Nil)
+  let r = @slatec.dqawf(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(omega, "OMEGA"),
+    slv__i(integr, "INTEGR"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    slv__i(limlst, "LIMLST"),
+    slv__i(lst, "LST"),
+    slv__i(leniw, "LENIW"),
+    slv__i(maxp1, "MAXP1"),
+    slv__i(lenw, "LENW"),
+    arrs.i(iwork, "IWORK"),
+    arrs.d(work, "WORK"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.0.to_int64()),
+    Nil,
+    Flo(r.1),
+    Flo(r.2),
+    Fix(r.3.to_int64()),
+    Fix(r.4.to_int64()),
+    Nil,
+    Fix(r.5.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqawfe (numerical/slatec/dqawfe.lisp)
-fn slatec_dqawfe(f : Value, a : Value, omega : Value, integr : Value, epsabs : Value, limlst : Value, limit : Value, maxp1 : Value, result : Value, abserr : Value, neval : Value, ier : Value, rslst : Value, erlst : Value, ierlst : Value, lst : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, nnlog : Value, chebmo : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqawfe(
+  f : Value,
+  a : Value,
+  omega : Value,
+  integr : Value,
+  epsabs : Value,
+  limlst : Value,
+  limit : Value,
+  maxp1 : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  rslst : Value,
+  erlst : Value,
+  ierlst : Value,
+  lst : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  nnlog : Value,
+  chebmo : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqawfe(slv__integrand(f), slv__d(a, "A"), slv__d(omega, "OMEGA"), slv__i(integr, "INTEGR"), slv__d(epsabs, "EPSABS"), slv__i(limlst, "LIMLST"), slv__i(limit, "LIMIT"), slv__i(maxp1, "MAXP1"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), arrs.d(rslst, "RSLST"), 0, arrs.d(erlst, "ERLST"), 0, arrs.i(ierlst, "IERLST"), 0, slv__i(lst, "LST"), arrs.d(alist, "ALIST"), 0, arrs.d(blist, "BLIST"), 0, arrs.d(rlist, "RLIST"), 0, arrs.d(elist, "ELIST"), 0, arrs.i(iord, "IORD"), 0, arrs.i(nnlog, "NNLOG"), 0, arrs.d(chebmo, "CHEBMO"), 0)
-  (Nil, Nil, Nil, Fix(r.0.to_int64()), Nil, Nil, Nil, Nil, Flo(r.1), Flo(r.2), Fix(r.3.to_int64()), Fix(r.4.to_int64()), Nil, Nil, Nil, Fix(r.5.to_int64()), Nil, Nil, Nil, Nil, Nil, Nil, Nil)
+  let r = @slatec.dqawfe(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(omega, "OMEGA"),
+    slv__i(integr, "INTEGR"),
+    slv__d(epsabs, "EPSABS"),
+    slv__i(limlst, "LIMLST"),
+    slv__i(limit, "LIMIT"),
+    slv__i(maxp1, "MAXP1"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    arrs.d(rslst, "RSLST"),
+    0,
+    arrs.d(erlst, "ERLST"),
+    0,
+    arrs.i(ierlst, "IERLST"),
+    0,
+    slv__i(lst, "LST"),
+    arrs.d(alist, "ALIST"),
+    0,
+    arrs.d(blist, "BLIST"),
+    0,
+    arrs.d(rlist, "RLIST"),
+    0,
+    arrs.d(elist, "ELIST"),
+    0,
+    arrs.i(iord, "IORD"),
+    0,
+    arrs.i(nnlog, "NNLOG"),
+    0,
+    arrs.d(chebmo, "CHEBMO"),
+    0,
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.0.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.1),
+    Flo(r.2),
+    Fix(r.3.to_int64()),
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.5.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqawo (numerical/slatec/dqawo.lisp)
-fn slatec_dqawo(f : Value, a : Value, b : Value, omega : Value, integr : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, leniw : Value, maxp1 : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqawo(
+  f : Value,
+  a : Value,
+  b : Value,
+  omega : Value,
+  integr : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  leniw : Value,
+  maxp1 : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqawo(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(omega, "OMEGA"), slv__i(integr, "INTEGR"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), slv__i(leniw, "LENIW"), slv__i(maxp1, "MAXP1"), slv__i(lenw, "LENW"), slv__i(last_dol, "LAST$"), arrs.i(iwork, "IWORK"), arrs.d(work, "WORK"))
-  (Nil, Nil, Nil, Nil, Fix(r.0.to_int64()), Nil, Nil, Flo(r.1), Flo(r.2), Fix(r.3.to_int64()), Fix(r.4.to_int64()), Nil, Nil, Nil, Fix(r.5.to_int64()), Nil, Nil)
+  let r = @slatec.dqawo(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(omega, "OMEGA"),
+    slv__i(integr, "INTEGR"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    slv__i(leniw, "LENIW"),
+    slv__i(maxp1, "MAXP1"),
+    slv__i(lenw, "LENW"),
+    slv__i(last_dol, "LAST$"),
+    arrs.i(iwork, "IWORK"),
+    arrs.d(work, "WORK"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.0.to_int64()),
+    Nil,
+    Nil,
+    Flo(r.1),
+    Flo(r.2),
+    Fix(r.3.to_int64()),
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.5.to_int64()),
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqawoe (numerical/slatec/dqawoe.lisp)
-fn slatec_dqawoe(f : Value, a : Value, b : Value, omega : Value, integr : Value, epsabs : Value, epsrel : Value, limit : Value, icall : Value, maxp1 : Value, result : Value, abserr : Value, neval : Value, ier : Value, last_dol : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, nnlog : Value, momcom : Value, chebmo : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqawoe(
+  f : Value,
+  a : Value,
+  b : Value,
+  omega : Value,
+  integr : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  icall : Value,
+  maxp1 : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  last_dol : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  nnlog : Value,
+  momcom : Value,
+  chebmo : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqawoe(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(omega, "OMEGA"), slv__i(integr, "INTEGR"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__i(limit, "LIMIT"), slv__i(icall, "ICALL"), slv__i(maxp1, "MAXP1"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), slv__i(last_dol, "LAST$"), arrs.d(alist, "ALIST"), 0, arrs.d(blist, "BLIST"), 0, arrs.d(rlist, "RLIST"), 0, arrs.d(elist, "ELIST"), 0, arrs.i(iord, "IORD"), 0, arrs.i(nnlog, "NNLOG"), 0, slv__i(momcom, "MOMCOM"), arrs.d(chebmo, "CHEBMO"), 0)
-  (Nil, Nil, Nil, Nil, Fix(r.0.to_int64()), Nil, Nil, Nil, Nil, Nil, Flo(r.1), Flo(r.2), Fix(r.3.to_int64()), Fix(r.4.to_int64()), Fix(r.5.to_int64()), Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.6.to_int64()), Nil)
+  let r = @slatec.dqawoe(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(omega, "OMEGA"),
+    slv__i(integr, "INTEGR"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__i(limit, "LIMIT"),
+    slv__i(icall, "ICALL"),
+    slv__i(maxp1, "MAXP1"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    slv__i(last_dol, "LAST$"),
+    arrs.d(alist, "ALIST"),
+    0,
+    arrs.d(blist, "BLIST"),
+    0,
+    arrs.d(rlist, "RLIST"),
+    0,
+    arrs.d(elist, "ELIST"),
+    0,
+    arrs.i(iord, "IORD"),
+    0,
+    arrs.i(nnlog, "NNLOG"),
+    0,
+    slv__i(momcom, "MOMCOM"),
+    arrs.d(chebmo, "CHEBMO"),
+    0,
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.0.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.1),
+    Flo(r.2),
+    Fix(r.3.to_int64()),
+    Fix(r.4.to_int64()),
+    Fix(r.5.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.6.to_int64()),
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqaws (numerical/slatec/dqaws.lisp)
-fn slatec_dqaws(f : Value, a : Value, b : Value, alfa : Value, beta : Value, integr : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, limit : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqaws(
+  f : Value,
+  a : Value,
+  b : Value,
+  alfa : Value,
+  beta : Value,
+  integr : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limit : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqaws(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(alfa, "ALFA"), slv__d(beta, "BETA"), slv__i(integr, "INTEGR"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), slv__i(limit, "LIMIT"), slv__i(lenw, "LENW"), slv__i(last_dol, "LAST$"), arrs.i(iwork, "IWORK"), arrs.d(work, "WORK"))
-  (Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3), Fix(r.4.to_int64()), Nil, Nil, Flo(r.5), Flo(r.6), Fix(r.7.to_int64()), Fix(r.8.to_int64()), Nil, Nil, Fix(r.9.to_int64()), Nil, Nil)
+  let r = @slatec.dqaws(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(alfa, "ALFA"),
+    slv__d(beta, "BETA"),
+    slv__i(integr, "INTEGR"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    slv__i(limit, "LIMIT"),
+    slv__i(lenw, "LENW"),
+    slv__i(last_dol, "LAST$"),
+    arrs.i(iwork, "IWORK"),
+    arrs.d(work, "WORK"),
+  )
+  (
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Flo(r.2),
+    Flo(r.3),
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+    Flo(r.5),
+    Flo(r.6),
+    Fix(r.7.to_int64()),
+    Fix(r.8.to_int64()),
+    Nil,
+    Nil,
+    Fix(r.9.to_int64()),
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqawse (numerical/slatec/dqawse.lisp)
-fn slatec_dqawse(f : Value, a : Value, b : Value, alfa : Value, beta : Value, integr : Value, epsabs : Value, epsrel : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqawse(
+  f : Value,
+  a : Value,
+  b : Value,
+  alfa : Value,
+  beta : Value,
+  integr : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqawse(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(alfa, "ALFA"), slv__d(beta, "BETA"), slv__i(integr, "INTEGR"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__i(limit, "LIMIT"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"), arrs.d(alist, "ALIST"), 0, arrs.d(blist, "BLIST"), 0, arrs.d(rlist, "RLIST"), 0, arrs.d(elist, "ELIST"), 0, arrs.i(iord, "IORD"), slv__i(last_dol, "LAST$"))
-  (Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3), Fix(r.4.to_int64()), Nil, Nil, Nil, Flo(r.5), Flo(r.6), Fix(r.7.to_int64()), Fix(r.8.to_int64()), Nil, Nil, Nil, Nil, Nil, Fix(r.9.to_int64()))
+  let r = @slatec.dqawse(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(alfa, "ALFA"),
+    slv__d(beta, "BETA"),
+    slv__i(integr, "INTEGR"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__i(limit, "LIMIT"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+    arrs.d(alist, "ALIST"),
+    0,
+    arrs.d(blist, "BLIST"),
+    0,
+    arrs.d(rlist, "RLIST"),
+    0,
+    arrs.d(elist, "ELIST"),
+    0,
+    arrs.i(iord, "IORD"),
+    slv__i(last_dol, "LAST$"),
+  )
+  (
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Flo(r.2),
+    Flo(r.3),
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.5),
+    Flo(r.6),
+    Fix(r.7.to_int64()),
+    Fix(r.8.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.9.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqc25c (numerical/slatec/dqc25c.lisp)
-fn slatec_dqc25c(f : Value, a : Value, b : Value, c : Value, result : Value, abserr : Value, krul : Value, neval : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqc25c(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(c, "C"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(krul, "KRUL"), slv__i(neval, "NEVAL"))
-  (Nil, Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Fix(r.3.to_int64()), Fix(r.4.to_int64()))
+fn slatec_dqc25c(
+  f : Value,
+  a : Value,
+  b : Value,
+  c : Value,
+  result : Value,
+  abserr : Value,
+  krul : Value,
+  neval : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqc25c(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(c, "C"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(krul, "KRUL"),
+    slv__i(neval, "NEVAL"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Flo(r.2),
+    Fix(r.3.to_int64()),
+    Fix(r.4.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqc25f (numerical/slatec/dqc25f.lisp)
-fn slatec_dqc25f(f : Value, a : Value, b : Value, omega : Value, integr : Value, nrmom : Value, maxp1 : Value, ksave : Value, result : Value, abserr : Value, neval : Value, resabs : Value, resasc : Value, momcom : Value, chebmo : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqc25f(
+  f : Value,
+  a : Value,
+  b : Value,
+  omega : Value,
+  integr : Value,
+  nrmom : Value,
+  maxp1 : Value,
+  ksave : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  resabs : Value,
+  resasc : Value,
+  momcom : Value,
+  chebmo : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqc25f(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(omega, "OMEGA"), slv__i(integr, "INTEGR"), slv__i(nrmom, "NRMOM"), slv__i(maxp1, "MAXP1"), slv__i(ksave, "KSAVE"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__d(resabs, "RESABS"), slv__d(resasc, "RESASC"), slv__i(momcom, "MOMCOM"), arrs.d(chebmo, "CHEBMO"), 0)
-  (Nil, Nil, Nil, Flo(r.0), Fix(r.1.to_int64()), Nil, Nil, Nil, Flo(r.2), Flo(r.3), Fix(r.4.to_int64()), Flo(r.5), Flo(r.6), Fix(r.7.to_int64()), Nil)
+  let r = @slatec.dqc25f(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(omega, "OMEGA"),
+    slv__i(integr, "INTEGR"),
+    slv__i(nrmom, "NRMOM"),
+    slv__i(maxp1, "MAXP1"),
+    slv__i(ksave, "KSAVE"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__d(resabs, "RESABS"),
+    slv__d(resasc, "RESASC"),
+    slv__i(momcom, "MOMCOM"),
+    arrs.d(chebmo, "CHEBMO"),
+    0,
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Fix(r.1.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.2),
+    Flo(r.3),
+    Fix(r.4.to_int64()),
+    Flo(r.5),
+    Flo(r.6),
+    Fix(r.7.to_int64()),
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqc25s (numerical/slatec/dqc25s.lisp)
-fn slatec_dqc25s(f : Value, a : Value, b : Value, bl : Value, br : Value, alfa : Value, beta : Value, ri : Value, rj : Value, rg : Value, rh : Value, result : Value, abserr : Value, resasc : Value, integr : Value, nev : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqc25s(
+  f : Value,
+  a : Value,
+  b : Value,
+  bl : Value,
+  br : Value,
+  alfa : Value,
+  beta : Value,
+  ri : Value,
+  rj : Value,
+  rg : Value,
+  rh : Value,
+  result : Value,
+  abserr : Value,
+  resasc : Value,
+  integr : Value,
+  nev : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqc25s(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(bl, "BL"), slv__d(br, "BR"), slv__d(alfa, "ALFA"), slv__d(beta, "BETA"), arrs.d(ri, "RI"), arrs.d(rj, "RJ"), arrs.d(rg, "RG"), arrs.d(rh, "RH"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__d(resasc, "RESASC"), slv__i(integr, "INTEGR"), slv__i(nev, "NEV"))
-  (Nil, Flo(r.0), Flo(r.1), Nil, Nil, Flo(r.2), Flo(r.3), Nil, Nil, Nil, Nil, Flo(r.4), Flo(r.5), Flo(r.6), Fix(r.7.to_int64()), Fix(r.8.to_int64()))
+  let r = @slatec.dqc25s(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(bl, "BL"),
+    slv__d(br, "BR"),
+    slv__d(alfa, "ALFA"),
+    slv__d(beta, "BETA"),
+    arrs.d(ri, "RI"),
+    arrs.d(rj, "RJ"),
+    arrs.d(rg, "RG"),
+    arrs.d(rh, "RH"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__d(resasc, "RESASC"),
+    slv__i(integr, "INTEGR"),
+    slv__i(nev, "NEV"),
+  )
+  (
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Nil,
+    Nil,
+    Flo(r.2),
+    Flo(r.3),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.4),
+    Flo(r.5),
+    Flo(r.6),
+    Fix(r.7.to_int64()),
+    Fix(r.8.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqcheb (numerical/slatec/dqcheb.lisp)
-fn slatec_dqcheb(x : Value, fval : Value, cheb12 : Value, cheb24 : Value) -> (Value, Value, Value, Value) raise {
+fn slatec_dqcheb(
+  x : Value,
+  fval : Value,
+  cheb12 : Value,
+  cheb24 : Value,
+) -> (Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  @slatec.dqcheb(arrs.d(x, "X"), arrs.d(fval, "FVAL"), arrs.d(cheb12, "CHEB12"), arrs.d(cheb24, "CHEB24"))
+  @slatec.dqcheb(
+    arrs.d(x, "X"),
+    arrs.d(fval, "FVAL"),
+    arrs.d(cheb12, "CHEB12"),
+    arrs.d(cheb24, "CHEB24"),
+  )
   (Nil, Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::dqelg (numerical/slatec/dqelg.lisp)
-fn slatec_dqelg(n : Value, epstab : Value, result : Value, abserr : Value, res3la : Value, nres : Value) -> (Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqelg(
+  n : Value,
+  epstab : Value,
+  result : Value,
+  abserr : Value,
+  res3la : Value,
+  nres : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqelg(slv__i(n, "N"), arrs.d(epstab, "EPSTAB"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), arrs.d(res3la, "RES3LA"), slv__i(nres, "NRES"))
+  let r = @slatec.dqelg(
+    slv__i(n, "N"),
+    arrs.d(epstab, "EPSTAB"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    arrs.d(res3la, "RES3LA"),
+    slv__i(nres, "NRES"),
+  )
   (Fix(r.0.to_int64()), Nil, Flo(r.1), Flo(r.2), Nil, Fix(r.3.to_int64()))
 }
 
 ///|
 /// SUBROUTINE slatec::dqk15 (numerical/slatec/dqk15.lisp)
-fn slatec_dqk15(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqk15(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__d(resabs, "RESABS"), slv__d(resasc, "RESASC"))
+fn slatec_dqk15(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqk15(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__d(resabs, "RESABS"),
+    slv__d(resasc, "RESASC"),
+  )
   (Nil, Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3))
 }
 
 ///|
 /// SUBROUTINE slatec::dqk15i (numerical/slatec/dqk15i.lisp)
-fn slatec_dqk15i(f : Value, boun : Value, inf : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqk15i(slv__integrand(f), slv__d(boun, "BOUN"), slv__i(inf, "INF"), slv__d(a, "A"), slv__d(b, "B"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__d(resabs, "RESABS"), slv__d(resasc, "RESASC"))
+fn slatec_dqk15i(
+  f : Value,
+  boun : Value,
+  inf : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqk15i(
+    slv__integrand(f),
+    slv__d(boun, "BOUN"),
+    slv__i(inf, "INF"),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__d(resabs, "RESABS"),
+    slv__d(resasc, "RESASC"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3))
 }
 
 ///|
 /// SUBROUTINE slatec::dqk15w (numerical/slatec/dqk15w.lisp)
-fn slatec_dqk15w(f : Value, w : Value, p1 : Value, p2 : Value, p3 : Value, p4 : Value, kp : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqk15w(
+  f : Value,
+  w : Value,
+  p1 : Value,
+  p2 : Value,
+  p3 : Value,
+  p4 : Value,
+  kp : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let w_err : Ref[Error?] = Ref(None)
-  let w_fn = fn(a0 : Double, a1 : Double, a2 : Double, a3 : Double, a4 : Double, a5 : Int) -> Double {
+  let w_fn = fn(
+    a0 : Double,
+    a1 : Double,
+    a2 : Double,
+    a3 : Double,
+    a4 : Double,
+    a5 : Int32,
+  ) -> Double {
     if w_err.val is Some(_) {
       return 0.0
     }
-    let vs = slv__call_values(w, [Flo(a0), Flo(a1), Flo(a2), Flo(a3), Flo(a4), Fix(a5.to_int64())]) catch {
+    let vs = slv__call_values(w, [
+      Flo(a0),
+      Flo(a1),
+      Flo(a2),
+      Flo(a3),
+      Flo(a4),
+      Fix(a5.to_int64()),
+    ]) catch {
       e => {
         w_err.val = Some(e)
         return 0.0
@@ -726,91 +2397,305 @@ fn slatec_dqk15w(f : Value, w : Value, p1 : Value, p2 : Value, p3 : Value, p4 : 
       }
     }
   }
-  let r = @slatec.dqk15w(slv__integrand(f), w_fn, slv__d(p1, "P1"), slv__d(p2, "P2"), slv__d(p3, "P3"), slv__d(p4, "P4"), slv__i(kp, "KP"), slv__d(a, "A"), slv__d(b, "B"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__d(resabs, "RESABS"), slv__d(resasc, "RESASC"))
+  let r = @slatec.dqk15w(
+    slv__integrand(f),
+    w_fn,
+    slv__d(p1, "P1"),
+    slv__d(p2, "P2"),
+    slv__d(p3, "P3"),
+    slv__d(p4, "P4"),
+    slv__i(kp, "KP"),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__d(resabs, "RESABS"),
+    slv__d(resasc, "RESASC"),
+  )
   if w_err.val is Some(e) {
     raise e
   }
-  (Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3), Fix(r.4.to_int64()), Nil, Nil, Flo(r.5), Flo(r.6), Flo(r.7), Flo(r.8))
+  (
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Flo(r.2),
+    Flo(r.3),
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+    Flo(r.5),
+    Flo(r.6),
+    Flo(r.7),
+    Flo(r.8),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqk21 (numerical/slatec/dqk21.lisp)
-fn slatec_dqk21(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqk21(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__d(resabs, "RESABS"), slv__d(resasc, "RESASC"))
+fn slatec_dqk21(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqk21(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__d(resabs, "RESABS"),
+    slv__d(resasc, "RESASC"),
+  )
   (Nil, Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3))
 }
 
 ///|
 /// SUBROUTINE slatec::dqk31 (numerical/slatec/dqk31.lisp)
-fn slatec_dqk31(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqk31(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__d(resabs, "RESABS"), slv__d(resasc, "RESASC"))
+fn slatec_dqk31(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqk31(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__d(resabs, "RESABS"),
+    slv__d(resasc, "RESASC"),
+  )
   (Nil, Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3))
 }
 
 ///|
 /// SUBROUTINE slatec::dqk41 (numerical/slatec/dqk41.lisp)
-fn slatec_dqk41(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqk41(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__d(resabs, "RESABS"), slv__d(resasc, "RESASC"))
+fn slatec_dqk41(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqk41(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__d(resabs, "RESABS"),
+    slv__d(resasc, "RESASC"),
+  )
   (Nil, Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3))
 }
 
 ///|
 /// SUBROUTINE slatec::dqk51 (numerical/slatec/dqk51.lisp)
-fn slatec_dqk51(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqk51(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__d(resabs, "RESABS"), slv__d(resasc, "RESASC"))
+fn slatec_dqk51(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqk51(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__d(resabs, "RESABS"),
+    slv__d(resasc, "RESASC"),
+  )
   (Nil, Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3))
 }
 
 ///|
 /// SUBROUTINE slatec::dqk61 (numerical/slatec/dqk61.lisp)
-fn slatec_dqk61(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqk61(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__d(resabs, "RESABS"), slv__d(resasc, "RESASC"))
+fn slatec_dqk61(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqk61(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__d(resabs, "RESABS"),
+    slv__d(resasc, "RESASC"),
+  )
   (Nil, Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3))
 }
 
 ///|
 /// SUBROUTINE slatec::dqmomo (numerical/slatec/dqmomo.lisp)
-fn slatec_dqmomo(alfa : Value, beta : Value, ri : Value, rj : Value, rg : Value, rh : Value, integr : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqmomo(
+  alfa : Value,
+  beta : Value,
+  ri : Value,
+  rj : Value,
+  rg : Value,
+  rh : Value,
+  integr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  @slatec.dqmomo(slv__d(alfa, "ALFA"), slv__d(beta, "BETA"), arrs.d(ri, "RI"), arrs.d(rj, "RJ"), arrs.d(rg, "RG"), arrs.d(rh, "RH"), slv__i(integr, "INTEGR"))
+  @slatec.dqmomo(
+    slv__d(alfa, "ALFA"),
+    slv__d(beta, "BETA"),
+    arrs.d(ri, "RI"),
+    arrs.d(rj, "RJ"),
+    arrs.d(rg, "RG"),
+    arrs.d(rh, "RH"),
+    slv__i(integr, "INTEGR"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::dqng (numerical/slatec/dqng.lisp)
-fn slatec_dqng(f : Value, a : Value, b : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqng(slv__integrand(f), slv__d(a, "A"), slv__d(b, "B"), slv__d(epsabs, "EPSABS"), slv__d(epsrel, "EPSREL"), slv__d(result, "RESULT"), slv__d(abserr, "ABSERR"), slv__i(neval, "NEVAL"), slv__i(ier, "IER"))
-  (Nil, Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()), Fix(r.3.to_int64()))
+fn slatec_dqng(
+  f : Value,
+  a : Value,
+  b : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqng(
+    slv__integrand(f),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(epsabs, "EPSABS"),
+    slv__d(epsrel, "EPSREL"),
+    slv__d(result, "RESULT"),
+    slv__d(abserr, "ABSERR"),
+    slv__i(neval, "NEVAL"),
+    slv__i(ier, "IER"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Fix(r.2.to_int64()),
+    Fix(r.3.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::dqpsrt (numerical/slatec/dqpsrt.lisp)
-fn slatec_dqpsrt(limit : Value, last_dol : Value, maxerr : Value, ermax : Value, elist : Value, iord : Value, nrmax : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_dqpsrt(
+  limit : Value,
+  last_dol : Value,
+  maxerr : Value,
+  ermax : Value,
+  elist : Value,
+  iord : Value,
+  nrmax : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.dqpsrt(slv__i(limit, "LIMIT"), slv__i(last_dol, "LAST$"), slv__i(maxerr, "MAXERR"), slv__d(ermax, "ERMAX"), arrs.d(elist, "ELIST"), 0, arrs.i(iord, "IORD"), 0, slv__i(nrmax, "NRMAX"))
+  let r = @slatec.dqpsrt(
+    slv__i(limit, "LIMIT"),
+    slv__i(last_dol, "LAST$"),
+    slv__i(maxerr, "MAXERR"),
+    slv__d(ermax, "ERMAX"),
+    arrs.d(elist, "ELIST"),
+    0,
+    arrs.i(iord, "IORD"),
+    0,
+    slv__i(nrmax, "NRMAX"),
+  )
   (Nil, Nil, Fix(r.0.to_int64()), Flo(r.1), Nil, Nil, Fix(r.2.to_int64()))
 }
 
 ///|
 /// FUNCTION slatec::dqwgtc (numerical/slatec/dqwgtc.lisp)
-fn slatec_dqwgtc(x : Value, c : Value, p2 : Value, p3 : Value, p4 : Value, kp : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqwgtc(slv__d(x, "X"), slv__d(c, "C"), slv__d(p2, "P2"), slv__d(p3, "P3"), slv__d(p4, "P4"), slv__i(kp, "KP"))
+fn slatec_dqwgtc(
+  x : Value,
+  c : Value,
+  p2 : Value,
+  p3 : Value,
+  p4 : Value,
+  kp : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqwgtc(
+    slv__d(x, "X"),
+    slv__d(c, "C"),
+    slv__d(p2, "P2"),
+    slv__d(p3, "P3"),
+    slv__d(p4, "P4"),
+    slv__i(kp, "KP"),
+  )
   (Flo(r), Nil, Nil, Nil, Nil, Nil, Nil)
 }
 
 ///|
 /// FUNCTION slatec::dqwgtf (numerical/slatec/dqwgtf.lisp)
-fn slatec_dqwgtf(x : Value, omega : Value, p2 : Value, p3 : Value, p4 : Value, integr : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqwgtf(slv__d(x, "X"), slv__d(omega, "OMEGA"), slv__d(p2, "P2"), slv__d(p3, "P3"), slv__d(p4, "P4"), slv__i(integr, "INTEGR"))
+fn slatec_dqwgtf(
+  x : Value,
+  omega : Value,
+  p2 : Value,
+  p3 : Value,
+  p4 : Value,
+  integr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqwgtf(
+    slv__d(x, "X"),
+    slv__d(omega, "OMEGA"),
+    slv__d(p2, "P2"),
+    slv__d(p3, "P3"),
+    slv__d(p4, "P4"),
+    slv__i(integr, "INTEGR"),
+  )
   (Flo(r), Nil, Nil, Nil, Nil, Nil, Nil)
 }
 
 ///|
 /// FUNCTION slatec::dqwgts (numerical/slatec/dqwgts.lisp)
-fn slatec_dqwgts(x : Value, a : Value, b : Value, alfa : Value, beta : Value, integr : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dqwgts(slv__d(x, "X"), slv__d(a, "A"), slv__d(b, "B"), slv__d(alfa, "ALFA"), slv__d(beta, "BETA"), slv__i(integr, "INTEGR"))
+fn slatec_dqwgts(
+  x : Value,
+  a : Value,
+  b : Value,
+  alfa : Value,
+  beta : Value,
+  integr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dqwgts(
+    slv__d(x, "X"),
+    slv__d(a, "A"),
+    slv__d(b, "B"),
+    slv__d(alfa, "ALFA"),
+    slv__d(beta, "BETA"),
+    slv__i(integr, "INTEGR"),
+  )
   (Flo(r), Nil, Nil, Nil, Nil, Nil, Nil)
 }
 
@@ -823,8 +2708,20 @@ fn slatec_dspenc(x : Value) -> (Value, Value) raise {
 
 ///|
 /// SUBROUTINE slatec::dyairy (numerical/slatec/dyairy.lisp)
-fn slatec_dyairy(x : Value, rx : Value, c : Value, bi : Value, dbi : Value) -> (Value, Value, Value, Value, Value) raise {
-  let r = @slatec.dyairy(slv__d(x, "X"), slv__d(rx, "RX"), slv__d(c, "C"), slv__d(bi, "BI"), slv__d(dbi, "DBI"))
+fn slatec_dyairy(
+  x : Value,
+  rx : Value,
+  c : Value,
+  bi : Value,
+  dbi : Value,
+) -> (Value, Value, Value, Value, Value) raise {
+  let r = @slatec.dyairy(
+    slv__d(x, "X"),
+    slv__d(rx, "RX"),
+    slv__d(c, "C"),
+    slv__d(bi, "BI"),
+    slv__d(dbi, "DBI"),
+  )
   (Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3))
 }
 
@@ -837,24 +2734,54 @@ fn slatec_fdump() -> Value raise {
 
 ///|
 /// FUNCTION slatec::initds (numerical/slatec/initds.lisp)
-fn slatec_initds(os : Value, nos : Value, eta : Value) -> (Value, Value, Value, Value) raise {
+fn slatec_initds(
+  os : Value,
+  nos : Value,
+  eta : Value,
+) -> (Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.initds(arrs.d(os, "OS"), slv__i(nos, "NOS"), slv__f(eta, "ETA"))
+  let r = @slatec.initds(
+    arrs.d(os, "OS"),
+    slv__i(nos, "NOS"),
+    slv__f(eta, "ETA"),
+  )
   (Fix(r.to_int64()), Nil, Nil, Nil)
 }
 
 ///|
 /// FUNCTION slatec::j4save (numerical/slatec/j4save.lisp)
-fn slatec_j4save(iwhich : Value, ivalue : Value, iset : Value) -> (Value, Value, Value, Value) raise {
-  let r = @slatec.j4save(slv__i(iwhich, "IWHICH"), slv__i(ivalue, "IVALUE"), slv__b(iset, "ISET"))
+fn slatec_j4save(
+  iwhich : Value,
+  ivalue : Value,
+  iset : Value,
+) -> (Value, Value, Value, Value) raise {
+  let r = @slatec.j4save(
+    slv__i(iwhich, "IWHICH"),
+    slv__i(ivalue, "IVALUE"),
+    slv__b(iset, "ISET"),
+  )
   (Fix(r.to_int64()), Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::xercnt (numerical/slatec/xercnt.lisp)
-fn slatec_xercnt(librar : Value, subrou : Value, messg : Value, nerr : Value, level : Value, kontrl : Value) -> (Value, Value, Value, Value, Value, Value) raise {
-  @slatec.xercnt(slv__s(librar, "LIBRAR"), slv__s(subrou, "SUBROU"), slv__s(messg, "MESSG"), slv__i(nerr, "NERR"), slv__i(level, "LEVEL"), slv__i(kontrl, "KONTRL"))
+fn slatec_xercnt(
+  librar : Value,
+  subrou : Value,
+  messg : Value,
+  nerr : Value,
+  level : Value,
+  kontrl : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise {
+  @slatec.xercnt(
+    slv__s(librar, "LIBRAR"),
+    slv__s(subrou, "SUBROU"),
+    slv__s(messg, "MESSG"),
+    slv__i(nerr, "NERR"),
+    slv__i(level, "LEVEL"),
+    slv__i(kontrl, "KONTRL"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil)
 }
 
@@ -867,15 +2794,37 @@ fn slatec_xerhlt(messg : Value) -> Value raise {
 
 ///|
 /// SUBROUTINE slatec::xermsg (numerical/slatec/xerror.lisp)
-fn slatec_xermsg(librar : Value, subrou : Value, messg : Value, nerr : Value, level : Value) -> (Value, Value, Value, Value, Value) raise {
-  @slatec.xermsg(slv__s(librar, "LIBRAR"), slv__s(subrou, "SUBROU"), slv__s(messg, "MESSG"), slv__i(nerr, "NERR"), slv__i(level, "LEVEL"))
+fn slatec_xermsg(
+  librar : Value,
+  subrou : Value,
+  messg : Value,
+  nerr : Value,
+  level : Value,
+) -> (Value, Value, Value, Value, Value) raise {
+  @slatec.xermsg(
+    slv__s(librar, "LIBRAR"),
+    slv__s(subrou, "SUBROU"),
+    slv__s(messg, "MESSG"),
+    slv__i(nerr, "NERR"),
+    slv__i(level, "LEVEL"),
+  )
   (Nil, Nil, Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::xerprn (numerical/slatec/xerror.lisp)
-fn slatec_xerprn(prefix : Value, npref : Value, messg : Value, nwrap : Value) -> (Value, Value, Value, Value) raise {
-  @slatec.xerprn(slv__s(prefix, "PREFIX"), slv__i(npref, "NPREF"), slv__s(messg, "MESSG"), slv__i(nwrap, "NWRAP"))
+fn slatec_xerprn(
+  prefix : Value,
+  npref : Value,
+  messg : Value,
+  nwrap : Value,
+) -> (Value, Value, Value, Value) raise {
+  @slatec.xerprn(
+    slv__s(prefix, "PREFIX"),
+    slv__i(npref, "NPREF"),
+    slv__s(messg, "MESSG"),
+    slv__i(nwrap, "NWRAP"),
+  )
   (Nil, Nil, Nil, Nil)
 }
 
@@ -897,284 +2846,1475 @@ fn slatec_zabs(zr : Value, zi : Value) -> (Value, Value, Value) raise {
 
 ///|
 /// SUBROUTINE slatec::zacai (numerical/slatec/zacai.lisp)
-fn slatec_zacai(zr : Value, zi : Value, fnu : Value, kode : Value, mr : Value, n : Value, yr : Value, yi : Value, nz : Value, rl : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zacai(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  mr : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  rl : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zacai(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(mr, "MR"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__d(rl, "RL"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil, Nil)
+  let r = @slatec.zacai(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(mr, "MR"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__d(rl, "RL"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zacon (numerical/slatec/zacon.lisp)
-fn slatec_zacon(zr : Value, zi : Value, fnu : Value, kode : Value, mr : Value, n : Value, yr : Value, yi : Value, nz : Value, rl : Value, fnul : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zacon(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  mr : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  rl : Value,
+  fnul : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zacon(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(mr, "MR"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__d(rl, "RL"), slv__d(fnul, "FNUL"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil, Nil, Nil)
+  let r = @slatec.zacon(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(mr, "MR"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__d(rl, "RL"),
+    slv__d(fnul, "FNUL"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zairy (numerical/slatec/zairy.lisp)
-fn slatec_zairy(zr : Value, zi : Value, id : Value, kode : Value, air : Value, aii : Value, nz : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.zairy(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__i(id, "ID"), slv__i(kode, "KODE"), slv__d(air, "AIR"), slv__d(aii, "AII"), slv__i(nz, "NZ"), slv__i(ierr, "IERR"))
-  (Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()), Fix(r.3.to_int64()))
+fn slatec_zairy(
+  zr : Value,
+  zi : Value,
+  id : Value,
+  kode : Value,
+  air : Value,
+  aii : Value,
+  nz : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.zairy(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__i(id, "ID"),
+    slv__i(kode, "KODE"),
+    slv__d(air, "AIR"),
+    slv__d(aii, "AII"),
+    slv__i(nz, "NZ"),
+    slv__i(ierr, "IERR"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Fix(r.2.to_int64()),
+    Fix(r.3.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zasyi (numerical/slatec/zasyi.lisp)
-fn slatec_zasyi(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, rl : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zasyi(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  rl : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zasyi(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__d(rl, "RL"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
+  let r = @slatec.zasyi(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__d(rl, "RL"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::zbesh (numerical/slatec/zbesh.lisp)
-fn slatec_zbesh(zr : Value, zi : Value, fnu : Value, kode : Value, m : Value, n : Value, cyr : Value, cyi : Value, nz : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zbesh(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  m : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zbesh(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(m, "M"), slv__i(n, "N"), arrs.d(cyr, "CYR"), arrs.d(cyi, "CYI"), slv__i(nz, "NZ"), slv__i(ierr, "IERR"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.0.to_int64()), Fix(r.1.to_int64()))
+  let r = @slatec.zbesh(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(m, "M"),
+    slv__i(n, "N"),
+    arrs.d(cyr, "CYR"),
+    arrs.d(cyi, "CYI"),
+    slv__i(nz, "NZ"),
+    slv__i(ierr, "IERR"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.0.to_int64()),
+    Fix(r.1.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zbesi (numerical/slatec/zbesi.lisp)
-fn slatec_zbesi(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, cyr : Value, cyi : Value, nz : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zbesi(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zbesi(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(cyr, "CYR"), arrs.d(cyi, "CYI"), slv__i(nz, "NZ"), slv__i(ierr, "IERR"))
+  let r = @slatec.zbesi(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(cyr, "CYR"),
+    arrs.d(cyi, "CYI"),
+    slv__i(nz, "NZ"),
+    slv__i(ierr, "IERR"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.0.to_int64()), Fix(r.1.to_int64()))
 }
 
 ///|
 /// SUBROUTINE slatec::zbesj (numerical/slatec/zbesj.lisp)
-fn slatec_zbesj(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, cyr : Value, cyi : Value, nz : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zbesj(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zbesj(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(cyr, "CYR"), arrs.d(cyi, "CYI"), slv__i(nz, "NZ"), slv__i(ierr, "IERR"))
+  let r = @slatec.zbesj(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(cyr, "CYR"),
+    arrs.d(cyi, "CYI"),
+    slv__i(nz, "NZ"),
+    slv__i(ierr, "IERR"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.0.to_int64()), Fix(r.1.to_int64()))
 }
 
 ///|
 /// SUBROUTINE slatec::zbesk (numerical/slatec/zbesk.lisp)
-fn slatec_zbesk(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, cyr : Value, cyi : Value, nz : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zbesk(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zbesk(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(cyr, "CYR"), arrs.d(cyi, "CYI"), slv__i(nz, "NZ"), slv__i(ierr, "IERR"))
+  let r = @slatec.zbesk(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(cyr, "CYR"),
+    arrs.d(cyi, "CYI"),
+    slv__i(nz, "NZ"),
+    slv__i(ierr, "IERR"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.0.to_int64()), Fix(r.1.to_int64()))
 }
 
 ///|
 /// SUBROUTINE slatec::zbesy (numerical/slatec/zbesy.lisp)
-fn slatec_zbesy(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, cyr : Value, cyi : Value, nz : Value, cwrkr : Value, cwrki : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zbesy(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  cwrkr : Value,
+  cwrki : Value,
+  ierr : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zbesy(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(cyr, "CYR"), arrs.d(cyi, "CYI"), slv__i(nz, "NZ"), arrs.d(cwrkr, "CWRKR"), arrs.d(cwrki, "CWRKI"), slv__i(ierr, "IERR"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.0.to_int64()), Nil, Nil, Fix(r.1.to_int64()))
+  let r = @slatec.zbesy(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(cyr, "CYR"),
+    arrs.d(cyi, "CYI"),
+    slv__i(nz, "NZ"),
+    arrs.d(cwrkr, "CWRKR"),
+    arrs.d(cwrki, "CWRKI"),
+    slv__i(ierr, "IERR"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.0.to_int64()),
+    Nil,
+    Nil,
+    Fix(r.1.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zbinu (numerical/slatec/zbinu.lisp)
-fn slatec_zbinu(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, cyr : Value, cyi : Value, nz : Value, rl : Value, fnul : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zbinu(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  rl : Value,
+  fnul : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zbinu(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(cyr, "CYR"), arrs.d(cyi, "CYI"), slv__i(nz, "NZ"), slv__d(rl, "RL"), slv__d(fnul, "FNUL"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil, Nil, Nil)
+  let r = @slatec.zbinu(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(cyr, "CYR"),
+    arrs.d(cyi, "CYI"),
+    slv__i(nz, "NZ"),
+    slv__d(rl, "RL"),
+    slv__d(fnul, "FNUL"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zbiry (numerical/slatec/zbiry.lisp)
-fn slatec_zbiry(zr : Value, zi : Value, id : Value, kode : Value, bir : Value, bii : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.zbiry(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__i(id, "ID"), slv__i(kode, "KODE"), slv__d(bir, "BIR"), slv__d(bii, "BII"), slv__i(ierr, "IERR"))
+fn slatec_zbiry(
+  zr : Value,
+  zi : Value,
+  id : Value,
+  kode : Value,
+  bir : Value,
+  bii : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.zbiry(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__i(id, "ID"),
+    slv__i(kode, "KODE"),
+    slv__d(bir, "BIR"),
+    slv__d(bii, "BII"),
+    slv__i(ierr, "IERR"),
+  )
   (Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()))
 }
 
 ///|
 /// SUBROUTINE slatec::zbknu (numerical/slatec/zbknu.lisp)
-fn slatec_zbknu(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zbknu(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zbknu(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
+  let r = @slatec.zbknu(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::zbuni (numerical/slatec/zbuni.lisp)
-fn slatec_zbuni(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, nui : Value, nlast : Value, fnul : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zbuni(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  nui : Value,
+  nlast : Value,
+  fnul : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zbuni(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__i(nui, "NUI"), slv__i(nlast, "NLAST"), slv__d(fnul, "FNUL"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.0.to_int64()), Nil, Fix(r.1.to_int64()), Nil, Nil, Nil, Nil)
+  let r = @slatec.zbuni(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__i(nui, "NUI"),
+    slv__i(nlast, "NLAST"),
+    slv__d(fnul, "FNUL"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.0.to_int64()),
+    Nil,
+    Fix(r.1.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zbunk (numerical/slatec/zbunk.lisp)
-fn slatec_zbunk(zr : Value, zi : Value, fnu : Value, kode : Value, mr : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zbunk(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  mr : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zbunk(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(mr, "MR"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
+  let r = @slatec.zbunk(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(mr, "MR"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::zdiv (numerical/slatec/zdiv.lisp)
-fn slatec_zdiv(ar : Value, ai : Value, br : Value, bi : Value, cr : Value, ci : Value) -> (Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.zdiv(slv__d(ar, "AR"), slv__d(ai, "AI"), slv__d(br, "BR"), slv__d(bi, "BI"), slv__d(cr, "CR"), slv__d(ci, "CI"))
+fn slatec_zdiv(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+  cr : Value,
+  ci : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.zdiv(
+    slv__d(ar, "AR"),
+    slv__d(ai, "AI"),
+    slv__d(br, "BR"),
+    slv__d(bi, "BI"),
+    slv__d(cr, "CR"),
+    slv__d(ci, "CI"),
+  )
   (Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1))
 }
 
 ///|
 /// SUBROUTINE slatec::zexp (numerical/slatec/zexp.lisp)
-fn slatec_zexp(ar : Value, ai : Value, br : Value, bi : Value) -> (Value, Value, Value, Value) raise {
-  let r = @slatec.zexp(slv__d(ar, "AR"), slv__d(ai, "AI"), slv__d(br, "BR"), slv__d(bi, "BI"))
+fn slatec_zexp(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+) -> (Value, Value, Value, Value) raise {
+  let r = @slatec.zexp(
+    slv__d(ar, "AR"),
+    slv__d(ai, "AI"),
+    slv__d(br, "BR"),
+    slv__d(bi, "BI"),
+  )
   (Nil, Nil, Flo(r.0), Flo(r.1))
 }
 
 ///|
 /// SUBROUTINE slatec::zkscl (numerical/slatec/zkscl.lisp)
-fn slatec_zkscl(zrr : Value, zri : Value, fnu : Value, n : Value, yr : Value, yi : Value, nz : Value, rzr : Value, rzi : Value, ascle : Value, tol : Value, elim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zkscl(
+  zrr : Value,
+  zri : Value,
+  fnu : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  rzr : Value,
+  rzi : Value,
+  ascle : Value,
+  tol : Value,
+  elim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zkscl(slv__d(zrr, "ZRR"), slv__d(zri, "ZRI"), slv__d(fnu, "FNU"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__d(rzr, "RZR"), slv__d(rzi, "RZI"), slv__d(ascle, "ASCLE"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"))
+  let r = @slatec.zkscl(
+    slv__d(zrr, "ZRR"),
+    slv__d(zri, "ZRI"),
+    slv__d(fnu, "FNU"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__d(rzr, "RZR"),
+    slv__d(rzi, "RZI"),
+    slv__d(ascle, "ASCLE"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::zlog (numerical/slatec/zlog.lisp)
-fn slatec_zlog(ar : Value, ai : Value, br : Value, bi : Value, ierr : Value) -> (Value, Value, Value, Value, Value) raise {
-  let r = @slatec.zlog(slv__d(ar, "AR"), slv__d(ai, "AI"), slv__d(br, "BR"), slv__d(bi, "BI"), slv__i(ierr, "IERR"))
+fn slatec_zlog(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value) raise {
+  let r = @slatec.zlog(
+    slv__d(ar, "AR"),
+    slv__d(ai, "AI"),
+    slv__d(br, "BR"),
+    slv__d(bi, "BI"),
+    slv__i(ierr, "IERR"),
+  )
   (Nil, Nil, Flo(r.0), Flo(r.1), Fix(r.2.to_int64()))
 }
 
 ///|
 /// SUBROUTINE slatec::zmlri (numerical/slatec/zmlri.lisp)
-fn slatec_zmlri(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zmlri(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zmlri(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__d(tol, "TOL"))
+  let r = @slatec.zmlri(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__d(tol, "TOL"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::zmlt (numerical/slatec/zmlt.lisp)
-fn slatec_zmlt(ar : Value, ai : Value, br : Value, bi : Value, cr : Value, ci : Value) -> (Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.zmlt(slv__d(ar, "AR"), slv__d(ai, "AI"), slv__d(br, "BR"), slv__d(bi, "BI"), slv__d(cr, "CR"), slv__d(ci, "CI"))
+fn slatec_zmlt(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+  cr : Value,
+  ci : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.zmlt(
+    slv__d(ar, "AR"),
+    slv__d(ai, "AI"),
+    slv__d(br, "BR"),
+    slv__d(bi, "BI"),
+    slv__d(cr, "CR"),
+    slv__d(ci, "CI"),
+  )
   (Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1))
 }
 
 ///|
 /// SUBROUTINE slatec::zrati (numerical/slatec/zrati.lisp)
-fn slatec_zrati(zr : Value, zi : Value, fnu : Value, n : Value, cyr : Value, cyi : Value, tol : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zrati(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  tol : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  @slatec.zrati(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(n, "N"), arrs.d(cyr, "CYR"), arrs.d(cyi, "CYI"), slv__d(tol, "TOL"))
+  @slatec.zrati(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(n, "N"),
+    arrs.d(cyr, "CYR"),
+    arrs.d(cyi, "CYI"),
+    slv__d(tol, "TOL"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::zs1s2 (numerical/slatec/zs1s2.lisp)
-fn slatec_zs1s2(zrr : Value, zri : Value, s1r : Value, s1i : Value, s2r : Value, s2i : Value, nz : Value, ascle : Value, alim : Value, iuf : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.zs1s2(slv__d(zrr, "ZRR"), slv__d(zri, "ZRI"), slv__d(s1r, "S1R"), slv__d(s1i, "S1I"), slv__d(s2r, "S2R"), slv__d(s2i, "S2I"), slv__i(nz, "NZ"), slv__d(ascle, "ASCLE"), slv__d(alim, "ALIM"), slv__i(iuf, "IUF"))
-  (Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3), Fix(r.4.to_int64()), Nil, Nil, Fix(r.5.to_int64()))
+fn slatec_zs1s2(
+  zrr : Value,
+  zri : Value,
+  s1r : Value,
+  s1i : Value,
+  s2r : Value,
+  s2i : Value,
+  nz : Value,
+  ascle : Value,
+  alim : Value,
+  iuf : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.zs1s2(
+    slv__d(zrr, "ZRR"),
+    slv__d(zri, "ZRI"),
+    slv__d(s1r, "S1R"),
+    slv__d(s1i, "S1I"),
+    slv__d(s2r, "S2R"),
+    slv__d(s2i, "S2I"),
+    slv__i(nz, "NZ"),
+    slv__d(ascle, "ASCLE"),
+    slv__d(alim, "ALIM"),
+    slv__i(iuf, "IUF"),
+  )
+  (
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Flo(r.2),
+    Flo(r.3),
+    Fix(r.4.to_int64()),
+    Nil,
+    Nil,
+    Fix(r.5.to_int64()),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zseri (numerical/slatec/zseri.lisp)
-fn slatec_zseri(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zseri(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zseri(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
+  let r = @slatec.zseri(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::zshch (numerical/slatec/zshch.lisp)
-fn slatec_zshch(zr : Value, zi : Value, cshr : Value, cshi : Value, cchr : Value, cchi : Value) -> (Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.zshch(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(cshr, "CSHR"), slv__d(cshi, "CSHI"), slv__d(cchr, "CCHR"), slv__d(cchi, "CCHI"))
+fn slatec_zshch(
+  zr : Value,
+  zi : Value,
+  cshr : Value,
+  cshi : Value,
+  cchr : Value,
+  cchi : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise {
+  let r = @slatec.zshch(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(cshr, "CSHR"),
+    slv__d(cshi, "CSHI"),
+    slv__d(cchr, "CCHR"),
+    slv__d(cchi, "CCHI"),
+  )
   (Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3))
 }
 
 ///|
 /// SUBROUTINE slatec::zsqrt$ (numerical/slatec/zsqrt.lisp)
-fn slatec_zsqrt_dol(ar : Value, ai : Value, br : Value, bi : Value) -> (Value, Value, Value, Value) raise {
-  let r = @slatec.zsqrt_(slv__d(ar, "AR"), slv__d(ai, "AI"), slv__d(br, "BR"), slv__d(bi, "BI"))
+fn slatec_zsqrt_dol(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+) -> (Value, Value, Value, Value) raise {
+  let r = @slatec.zsqrt_(
+    slv__d(ar, "AR"),
+    slv__d(ai, "AI"),
+    slv__d(br, "BR"),
+    slv__d(bi, "BI"),
+  )
   (Nil, Nil, Flo(r.0), Flo(r.1))
 }
 
 ///|
 /// SUBROUTINE slatec::zuchk (numerical/slatec/zuchk.lisp)
-fn slatec_zuchk(yr : Value, yi : Value, nz : Value, ascle : Value, tol : Value) -> (Value, Value, Value, Value, Value) raise {
-  let r = @slatec.zuchk(slv__d(yr, "YR"), slv__d(yi, "YI"), slv__i(nz, "NZ"), slv__d(ascle, "ASCLE"), slv__d(tol, "TOL"))
+fn slatec_zuchk(
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  ascle : Value,
+  tol : Value,
+) -> (Value, Value, Value, Value, Value) raise {
+  let r = @slatec.zuchk(
+    slv__d(yr, "YR"),
+    slv__d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__d(ascle, "ASCLE"),
+    slv__d(tol, "TOL"),
+  )
   (Nil, Nil, Fix(r.to_int64()), Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::zunhj (numerical/slatec/zunhj.lisp)
-fn slatec_zunhj(zr : Value, zi : Value, fnu : Value, ipmtr : Value, tol : Value, phir : Value, phii : Value, argr : Value, argi : Value, zeta1r : Value, zeta1i : Value, zeta2r : Value, zeta2i : Value, asumr : Value, asumi : Value, bsumr : Value, bsumi : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
-  let r = @slatec.zunhj(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(ipmtr, "IPMTR"), slv__d(tol, "TOL"), slv__d(phir, "PHIR"), slv__d(phii, "PHII"), slv__d(argr, "ARGR"), slv__d(argi, "ARGI"), slv__d(zeta1r, "ZETA1R"), slv__d(zeta1i, "ZETA1I"), slv__d(zeta2r, "ZETA2R"), slv__d(zeta2i, "ZETA2I"), slv__d(asumr, "ASUMR"), slv__d(asumi, "ASUMI"), slv__d(bsumr, "BSUMR"), slv__d(bsumi, "BSUMI"))
-  (Nil, Nil, Nil, Nil, Nil, Flo(r.0), Flo(r.1), Flo(r.2), Flo(r.3), Flo(r.4), Flo(r.5), Flo(r.6), Flo(r.7), Flo(r.8), Flo(r.9), Flo(r.10), Flo(r.11))
+fn slatec_zunhj(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  ipmtr : Value,
+  tol : Value,
+  phir : Value,
+  phii : Value,
+  argr : Value,
+  argi : Value,
+  zeta1r : Value,
+  zeta1i : Value,
+  zeta2r : Value,
+  zeta2i : Value,
+  asumr : Value,
+  asumi : Value,
+  bsumr : Value,
+  bsumi : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
+  let r = @slatec.zunhj(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(ipmtr, "IPMTR"),
+    slv__d(tol, "TOL"),
+    slv__d(phir, "PHIR"),
+    slv__d(phii, "PHII"),
+    slv__d(argr, "ARGR"),
+    slv__d(argi, "ARGI"),
+    slv__d(zeta1r, "ZETA1R"),
+    slv__d(zeta1i, "ZETA1I"),
+    slv__d(zeta2r, "ZETA2R"),
+    slv__d(zeta2i, "ZETA2I"),
+    slv__d(asumr, "ASUMR"),
+    slv__d(asumi, "ASUMI"),
+    slv__d(bsumr, "BSUMR"),
+    slv__d(bsumi, "BSUMI"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Flo(r.0),
+    Flo(r.1),
+    Flo(r.2),
+    Flo(r.3),
+    Flo(r.4),
+    Flo(r.5),
+    Flo(r.6),
+    Flo(r.7),
+    Flo(r.8),
+    Flo(r.9),
+    Flo(r.10),
+    Flo(r.11),
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zuni1 (numerical/slatec/zuni1.lisp)
-fn slatec_zuni1(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, nlast : Value, fnul : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zuni1(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  nlast : Value,
+  fnul : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zuni1(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__i(nlast, "NLAST"), slv__d(fnul, "FNUL"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.0.to_int64()), Fix(r.1.to_int64()), Nil, Nil, Nil, Nil)
+  let r = @slatec.zuni1(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__i(nlast, "NLAST"),
+    slv__d(fnul, "FNUL"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.0.to_int64()),
+    Fix(r.1.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zuni2 (numerical/slatec/zuni2.lisp)
-fn slatec_zuni2(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, nlast : Value, fnul : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zuni2(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  nlast : Value,
+  fnul : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zuni2(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__i(nlast, "NLAST"), slv__d(fnul, "FNUL"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.0.to_int64()), Fix(r.1.to_int64()), Nil, Nil, Nil, Nil)
+  let r = @slatec.zuni2(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__i(nlast, "NLAST"),
+    slv__d(fnul, "FNUL"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.0.to_int64()),
+    Fix(r.1.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zunik (numerical/slatec/zunik.lisp)
-fn slatec_zunik(zrr : Value, zri : Value, fnu : Value, ikflg : Value, ipmtr : Value, tol : Value, init_ : Value, phir : Value, phii : Value, zeta1r : Value, zeta1i : Value, zeta2r : Value, zeta2i : Value, sumr : Value, sumi : Value, cwrkr : Value, cwrki : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zunik(
+  zrr : Value,
+  zri : Value,
+  fnu : Value,
+  ikflg : Value,
+  ipmtr : Value,
+  tol : Value,
+  init_ : Value,
+  phir : Value,
+  phii : Value,
+  zeta1r : Value,
+  zeta1i : Value,
+  zeta2r : Value,
+  zeta2i : Value,
+  sumr : Value,
+  sumi : Value,
+  cwrkr : Value,
+  cwrki : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zunik(slv__d(zrr, "ZRR"), slv__d(zri, "ZRI"), slv__d(fnu, "FNU"), slv__i(ikflg, "IKFLG"), slv__i(ipmtr, "IPMTR"), slv__d(tol, "TOL"), slv__i(init_, "INIT"), slv__d(phir, "PHIR"), slv__d(phii, "PHII"), slv__d(zeta1r, "ZETA1R"), slv__d(zeta1i, "ZETA1I"), slv__d(zeta2r, "ZETA2R"), slv__d(zeta2i, "ZETA2I"), slv__d(sumr, "SUMR"), slv__d(sumi, "SUMI"), arrs.d(cwrkr, "CWRKR"), 0, arrs.d(cwrki, "CWRKI"), 0)
-  (Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.0.to_int64()), Flo(r.1), Flo(r.2), Flo(r.3), Flo(r.4), Flo(r.5), Flo(r.6), Flo(r.7), Flo(r.8), Nil, Nil)
+  let r = @slatec.zunik(
+    slv__d(zrr, "ZRR"),
+    slv__d(zri, "ZRI"),
+    slv__d(fnu, "FNU"),
+    slv__i(ikflg, "IKFLG"),
+    slv__i(ipmtr, "IPMTR"),
+    slv__d(tol, "TOL"),
+    slv__i(init_, "INIT"),
+    slv__d(phir, "PHIR"),
+    slv__d(phii, "PHII"),
+    slv__d(zeta1r, "ZETA1R"),
+    slv__d(zeta1i, "ZETA1I"),
+    slv__d(zeta2r, "ZETA2R"),
+    slv__d(zeta2i, "ZETA2I"),
+    slv__d(sumr, "SUMR"),
+    slv__d(sumi, "SUMI"),
+    arrs.d(cwrkr, "CWRKR"),
+    0,
+    arrs.d(cwrki, "CWRKI"),
+    0,
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.0.to_int64()),
+    Flo(r.1),
+    Flo(r.2),
+    Flo(r.3),
+    Flo(r.4),
+    Flo(r.5),
+    Flo(r.6),
+    Flo(r.7),
+    Flo(r.8),
+    Nil,
+    Nil,
+  )
 }
 
 ///|
 /// SUBROUTINE slatec::zunk1 (numerical/slatec/zunk1.lisp)
-fn slatec_zunk1(zr : Value, zi : Value, fnu : Value, kode : Value, mr : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zunk1(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  mr : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zunk1(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(mr, "MR"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
+  let r = @slatec.zunk1(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(mr, "MR"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::zunk2 (numerical/slatec/zunk2.lisp)
-fn slatec_zunk2(zr : Value, zi : Value, fnu : Value, kode : Value, mr : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zunk2(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  mr : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zunk2(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(mr, "MR"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
+  let r = @slatec.zunk2(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(mr, "MR"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::zuoik (numerical/slatec/zuoik.lisp)
-fn slatec_zuoik(zr : Value, zi : Value, fnu : Value, kode : Value, ikflg : Value, n : Value, yr : Value, yi : Value, nuf : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zuoik(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  ikflg : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nuf : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zuoik(slv__d(zr, "ZR"), slv__d(zi, "ZI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(ikflg, "IKFLG"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nuf, "NUF"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
+  let r = @slatec.zuoik(
+    slv__d(zr, "ZR"),
+    slv__d(zi, "ZI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(ikflg, "IKFLG"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nuf, "NUF"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
   (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil)
 }
 
 ///|
 /// SUBROUTINE slatec::zwrsk (numerical/slatec/zwrsk.lisp)
-fn slatec_zwrsk(zrr : Value, zri : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, cwr : Value, cwi : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
+fn slatec_zwrsk(
+  zrr : Value,
+  zri : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  cwr : Value,
+  cwi : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise {
   let arrs = SlvArrays::new()
   defer arrs.back()
-  let r = @slatec.zwrsk(slv__d(zrr, "ZRR"), slv__d(zri, "ZRI"), slv__d(fnu, "FNU"), slv__i(kode, "KODE"), slv__i(n, "N"), arrs.d(yr, "YR"), arrs.d(yi, "YI"), slv__i(nz, "NZ"), arrs.d(cwr, "CWR"), arrs.d(cwi, "CWI"), slv__d(tol, "TOL"), slv__d(elim, "ELIM"), slv__d(alim, "ALIM"))
-  (Nil, Nil, Nil, Nil, Nil, Nil, Nil, Fix(r.to_int64()), Nil, Nil, Nil, Nil, Nil)
+  let r = @slatec.zwrsk(
+    slv__d(zrr, "ZRR"),
+    slv__d(zri, "ZRI"),
+    slv__d(fnu, "FNU"),
+    slv__i(kode, "KODE"),
+    slv__i(n, "N"),
+    arrs.d(yr, "YR"),
+    arrs.d(yi, "YI"),
+    slv__i(nz, "NZ"),
+    arrs.d(cwr, "CWR"),
+    arrs.d(cwi, "CWI"),
+    slv__d(tol, "TOL"),
+    slv__d(elim, "ELIM"),
+    slv__d(alim, "ALIM"),
+  )
+  (
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Fix(r.to_int64()),
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+    Nil,
+  )
 }

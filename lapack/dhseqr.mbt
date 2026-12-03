@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dhseqr.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dhseqr_zero : Double = 0.0
 
@@ -16,14 +15,30 @@ let dhseqr_two : Double = 2.0
 let dhseqr_const : Double = 1.5
 
 ///|
-let dhseqr_nsmax : Int = 15
+let dhseqr_nsmax : Int32 = 15
 
 ///|
-let dhseqr_lds : Int = 15
+let dhseqr_lds : Int32 = 15
 
 ///|
 /// Translated from BLAS/LAPACK routine DHSEQR (share/lapack/{blas,lapack}/dhseqr.lisp).
-pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : FixedArray[Double], ldh : Int, wr : FixedArray[Double], wi : FixedArray[Double], z : FixedArray[Double], ldz : Int, work : FixedArray[Double], work_off : Int, lwork : Int, info : Int) -> Int {
+pub fn dhseqr(
+  job : String,
+  compz : String,
+  n : Int32,
+  ilo : Int32,
+  ihi : Int32,
+  h : FixedArray[Double],
+  ldh : Int32,
+  wr : FixedArray[Double],
+  wi : FixedArray[Double],
+  z : FixedArray[Double],
+  ldz : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  lwork : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let s : FixedArray[Double] = FixedArray::make(225, 0.0)
   let v : FixedArray[Double] = FixedArray::make(16, 0.0)
@@ -36,22 +51,22 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
   let mut tst1 : Double = 0.0
   let mut ulp : Double = 0.0
   let mut unfl : Double = 0.0
-  let mut i : Int = 0
-  let mut i1 : Int = 0
-  let mut i2 : Int = 0
-  let mut ierr : Int = 0
-  let mut ii : Int = 0
-  let mut itemp : Int = 0
-  let mut itn : Int = 0
-  let mut its : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut l : Int = 0
-  let mut maxb : Int = 0
-  let mut nh : Int = 0
-  let mut nr : Int = 0
-  let mut ns : Int = 0
-  let mut nv : Int = 0
+  let mut i : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut ierr : Int32 = 0
+  let mut ii : Int32 = 0
+  let mut itemp : Int32 = 0
+  let mut itn : Int32 = 0
+  let mut its : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut l : Int32 = 0
+  let mut maxb : Int32 = 0
+  let mut nh : Int32 = 0
+  let mut nr : Int32 = 0
+  let mut ns : Int32 = 0
+  let mut nv : Int32 = 0
   let mut initz : Bool = false
   let mut lquery : Bool = false
   let mut wantt : Bool = false
@@ -64,23 +79,23 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
         initz = lsame(compz, "I")
         wantz = initz || lsame(compz, "V")
         info = 0
-        work[work_off + (1 - 1)] = (i_max(1, n)).to_double()
-        lquery = lwork == (-1)
-        if !(lsame(job, "E")) && !wantt {
+        work[work_off + (1 - 1)] = i_max(1, n).to_double()
+        lquery = lwork == -1
+        if !lsame(job, "E") && !wantt {
           info = -1
-        } else if !(lsame(compz, "N")) && !wantz {
+        } else if !lsame(compz, "N") && !wantz {
           info = -2
         } else if n < 0 {
           info = -3
-        } else if (ilo < 1) || (ilo > (i_max(1, n))) {
+        } else if ilo < 1 || ilo > i_max(1, n) {
           info = -4
-        } else if (ihi < (i_min(ilo, n))) || (ihi > n) {
+        } else if ihi < i_min(ilo, n) || ihi > n {
           info = -5
-        } else if ldh < (i_max(1, n)) {
+        } else if ldh < i_max(1, n) {
           info = -7
-        } else if (ldz < 1) || (wantz && (ldz < (i_max(1, n)))) {
+        } else if ldz < 1 || (wantz && ldz < i_max(1, n)) {
           info = -11
-        } else if (lwork < (i_max(1, n))) && !lquery {
+        } else if lwork < i_max(1, n) && !lquery {
           info = -13
         }
         if info != 0 {
@@ -92,10 +107,10 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
         if initz {
           dlaset("Full", n, n, dhseqr_zero, dhseqr_one, z, 0, ldz)
         }
-        let mut cnt3 = i_max(0, ((ilo + (-1)) - 1 + 1) / 1)
+        let mut cnt3 = i_max(0, (ilo + -1 - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          wr[i - 1] = h[(i - 1) + ldh * (i - 1)]
+          wr[i - 1] = h[i - 1 + ldh * (i - 1)]
           wi[i - 1] = dhseqr_zero
           i = i + 1
           cnt3 = cnt3 - 1
@@ -103,7 +118,7 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
         let mut cnt4 = i_max(0, (n - (ihi + 1) + 1) / 1)
         i = ihi + 1
         while cnt4 > 0 {
-          wr[i - 1] = h[(i - 1) + ldh * (i - 1)]
+          wr[i - 1] = h[i - 1 + ldh * (i - 1)]
           wi[i - 1] = dhseqr_zero
           i = i + 1
           cnt4 = cnt4 - 1
@@ -112,28 +127,30 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
           return info
         }
         if ilo == ihi {
-          wr[ilo - 1] = h[(ilo - 1) + ldh * (ilo - 1)]
+          wr[ilo - 1] = h[ilo - 1 + ldh * (ilo - 1)]
           wi[ilo - 1] = dhseqr_zero
           return info
         }
-        let mut cnt5 = i_max(0, ((ihi + (-2)) - ilo + 1) / 1)
+        let mut cnt5 = i_max(0, (ihi + -2 - ilo + 1) / 1)
         j = ilo
         while cnt5 > 0 {
           let mut cnt6 = i_max(0, (n - (j + 2) + 1) / 1)
           i = j + 2
           while cnt6 > 0 {
-            h[(i - 1) + ldh * (j - 1)] = dhseqr_zero
+            h[i - 1 + ldh * (j - 1)] = dhseqr_zero
             i = i + 1
             cnt6 = cnt6 - 1
           }
           j = j + 1
           cnt5 = cnt5 - 1
         }
-        nh = (ihi - ilo) + 1
-        ns = ilaenv(4, "DHSEQR", (job + compz), n, ilo, ihi, (-1))
-        maxb = ilaenv(8, "DHSEQR", (job + compz), n, ilo, ihi, (-1))
-        if (ns <= 2) || (ns > nh) || (maxb >= nh) {
-          let mv7 = dlahqr(wantt, wantz, n, ilo, ihi, h, ldh, wr, 0, wi, 0, ilo, ihi, z, ldz, info)
+        nh = ihi - ilo + 1
+        ns = ilaenv(4, "DHSEQR", job + compz, n, ilo, ihi, -1)
+        maxb = ilaenv(8, "DHSEQR", job + compz, n, ilo, ihi, -1)
+        if ns <= 2 || ns > nh || maxb >= nh {
+          let mv7 = dlahqr(
+            wantt, wantz, n, ilo, ihi, h, ldh, wr, 0, wi, 0, ilo, ihi, z, ldz, info,
+          )
           info = mv7
           return info
         }
@@ -145,7 +162,7 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
         unfl = mv8
         ovfl = mv9
         ulp = dlamch("Precision")
-        smlnum = unfl * ((nh.to_double()) / ulp)
+        smlnum = unfl * (nh.to_double() / ulp)
         if wantt {
           i1 = 1
           i2 = n
@@ -168,18 +185,28 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
           tb11~: while true {
             match pc12 {
               0 => {
-                let mut cnt13 = i_max(0, ((l + 1) - i + -1) / -1)
+                let mut cnt13 = i_max(0, (l + 1 - i + -1) / -1)
                 k = i
                 while cnt13 > 0 {
-                  tst1 = (d_abs(h[((k - 1) - 1) + ldh * ((k - 1) - 1)])) + (d_abs(h[(k - 1) + ldh * (k - 1)]))
+                  tst1 = d_abs(h[k - 1 - 1 + ldh * (k - 1 - 1)]) +
+                    d_abs(h[k - 1 + ldh * (k - 1)])
                   if tst1 == dhseqr_zero {
-                    tst1 = dlanhs("1", ((i - l) + 1), h, (l - 1) + ldh * (l - 1), ldh, work, work_off)
+                    tst1 = dlanhs(
+                      "1",
+                      i - l + 1,
+                      h,
+                      l - 1 + ldh * (l - 1),
+                      ldh,
+                      work,
+                      work_off,
+                    )
                   }
-                  if (d_abs(h[(k - 1) + ldh * ((k - 1) - 1)])) <= (d_max((ulp * tst1), smlnum)) {
+                  if d_abs(h[k - 1 + ldh * (k - 1 - 1)]) <=
+                    d_max(ulp * tst1, smlnum) {
                     pc12 = 1
                     continue tb11~
                   }
-                  k = k + (-1)
+                  k = k + -1
                   cnt13 = cnt13 - 1
                 }
                 pc12 = 1
@@ -188,9 +215,9 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
               1 => {
                 l = k
                 if l > ilo {
-                  h[(l - 1) + ldh * ((l - 1) - 1)] = dhseqr_zero
+                  h[l - 1 + ldh * (l - 1 - 1)] = dhseqr_zero
                 }
-                if l >= ((i - maxb) + 1) {
+                if l >= i - maxb + 1 {
                   pc2 = 2
                   continue tb1~
                 }
@@ -198,32 +225,63 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
                   i1 = l
                   i2 = i
                 }
-                if (its == 20) || (its == 30) {
-                  let mut cnt14 = i_max(0, (i - ((i + (-ns)) + 1) + 1) / 1)
-                  ii = (i + (-ns)) + 1
+                if its == 20 || its == 30 {
+                  let mut cnt14 = i_max(0, (i - (i + -ns + 1) + 1) / 1)
+                  ii = i + -ns + 1
                   while cnt14 > 0 {
-                    wr[ii - 1] = dhseqr_const * ((d_abs(h[(ii - 1) + ldh * ((ii - 1) - 1)])) + (d_abs(h[(ii - 1) + ldh * (ii - 1)])))
+                    wr[ii - 1] = dhseqr_const *
+                      (
+                        d_abs(h[ii - 1 + ldh * (ii - 1 - 1)]) +
+                        d_abs(h[ii - 1 + ldh * (ii - 1)])
+                      )
                     wi[ii - 1] = dhseqr_zero
                     ii = ii + 1
                     cnt14 = cnt14 - 1
                   }
                 } else {
-                  dlacpy("Full", ns, ns, h, (((i + (-ns)) + 1) - 1) + ldh * (((i - ns) + 1) - 1), ldh, s, 0, dhseqr_lds)
-                  let mv15 = dlahqr(false, false, ns, 1, ns, s, dhseqr_lds, wr, ((i + (-ns)) + 1) - 1, wi, ((i + (-ns)) + 1) - 1, 1, ns, z, ldz, ierr)
+                  dlacpy(
+                    "Full",
+                    ns,
+                    ns,
+                    h,
+                    i + -ns + 1 - 1 + ldh * (i - ns + 1 - 1),
+                    ldh,
+                    s,
+                    0,
+                    dhseqr_lds,
+                  )
+                  let mv15 = dlahqr(
+                    false,
+                    false,
+                    ns,
+                    1,
+                    ns,
+                    s,
+                    dhseqr_lds,
+                    wr,
+                    i + -ns + 1 - 1,
+                    wi,
+                    i + -ns + 1 - 1,
+                    1,
+                    ns,
+                    z,
+                    ldz,
+                    ierr,
+                  )
                   ierr = mv15
                   if ierr > 0 {
                     let mut cnt16 = i_max(0, (ierr - 1 + 1) / 1)
                     ii = 1
                     while cnt16 > 0 {
-                      wr[((i - ns) + ii) - 1] = s[(ii - 1) + dhseqr_lds * (ii - 1)]
-                      wi[((i - ns) + ii) - 1] = dhseqr_zero
+                      wr[i - ns + ii - 1] = s[ii - 1 + dhseqr_lds * (ii - 1)]
+                      wi[i - ns + ii - 1] = dhseqr_zero
                       ii = ii + 1
                       cnt16 = cnt16 - 1
                     }
                   }
                 }
                 v[1 - 1] = dhseqr_one
-                let mut cnt17 = i_max(0, ((ns + 1) - 2 + 1) / 1)
+                let mut cnt17 = i_max(0, (ns + 1 - 2 + 1) / 1)
                 ii = 2
                 while cnt17 > 0 {
                   v[ii - 1] = dhseqr_zero
@@ -231,23 +289,68 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
                   cnt17 = cnt17 - 1
                 }
                 nv = 1
-                let mut cnt18 = i_max(0, (i - ((i + (-ns)) + 1) + 1) / 1)
-                j = (i + (-ns)) + 1
+                let mut cnt18 = i_max(0, (i - (i + -ns + 1) + 1) / 1)
+                j = i + -ns + 1
                 while cnt18 > 0 {
                   if wi[j - 1] >= dhseqr_zero {
                     if wi[j - 1] == dhseqr_zero {
-                      dcopy((nv + 1), v, 0, 1, vv, 0, 1)
-                      dgemv("No transpose", (nv + 1), nv, dhseqr_one, h, (l - 1) + ldh * (l - 1), ldh, vv, 0, 1, -wr[j - 1], v, 0, 1)
+                      dcopy(nv + 1, v, 0, 1, vv, 0, 1)
+                      dgemv(
+                        "No transpose",
+                        nv + 1,
+                        nv,
+                        dhseqr_one,
+                        h,
+                        l - 1 + ldh * (l - 1),
+                        ldh,
+                        vv,
+                        0,
+                        1,
+                        -wr[j - 1],
+                        v,
+                        0,
+                        1,
+                      )
                       nv = nv + 1
                     } else if wi[j - 1] > dhseqr_zero {
-                      dcopy((nv + 1), v, 0, 1, vv, 0, 1)
-                      dgemv("No transpose", (nv + 1), nv, dhseqr_one, h, (l - 1) + ldh * (l - 1), ldh, v, 0, 1, ((-dhseqr_two) * wr[j - 1]), vv, 0, 1)
-                      itemp = idamax((nv + 1), vv, 0, 1)
-                      temp = dhseqr_one / (d_max(d_abs(vv[itemp - 1]), smlnum))
-                      dscal((nv + 1), temp, vv, 0, 1)
+                      dcopy(nv + 1, v, 0, 1, vv, 0, 1)
+                      dgemv(
+                        "No transpose",
+                        nv + 1,
+                        nv,
+                        dhseqr_one,
+                        h,
+                        l - 1 + ldh * (l - 1),
+                        ldh,
+                        v,
+                        0,
+                        1,
+                        -dhseqr_two * wr[j - 1],
+                        vv,
+                        0,
+                        1,
+                      )
+                      itemp = idamax(nv + 1, vv, 0, 1)
+                      temp = dhseqr_one / d_max(d_abs(vv[itemp - 1]), smlnum)
+                      dscal(nv + 1, temp, vv, 0, 1)
                       absw = dlapy2(wr[j - 1], wi[j - 1])
-                      temp = (temp * absw) * absw
-                      dgemv("No transpose", (nv + 2), (nv + 1), dhseqr_one, h, (l - 1) + ldh * (l - 1), ldh, vv, 0, 1, temp, v, 0, 1)
+                      temp = temp * absw * absw
+                      dgemv(
+                        "No transpose",
+                        nv + 2,
+                        nv + 1,
+                        dhseqr_one,
+                        h,
+                        l - 1 + ldh * (l - 1),
+                        ldh,
+                        vv,
+                        0,
+                        1,
+                        temp,
+                        v,
+                        0,
+                        1,
+                      )
                       nv = nv + 2
                     }
                     itemp = idamax(nv, v, 0, 1)
@@ -263,37 +366,70 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
                       }
                     } else {
                       temp = d_max(temp, smlnum)
-                      dscal(nv, (dhseqr_one / temp), v, 0, 1)
+                      dscal(nv, dhseqr_one / temp, v, 0, 1)
                     }
                   }
                   j = j + 1
                   cnt18 = cnt18 - 1
                 }
-                let mut cnt20 = i_max(0, ((i + (-1)) - l + 1) / 1)
+                let mut cnt20 = i_max(0, (i + -1 - l + 1) / 1)
                 k = l
                 while cnt20 > 0 {
-                  nr = i_min((ns + 1), ((i - k) + 1))
+                  nr = i_min(ns + 1, i - k + 1)
                   if k > l {
-                    dcopy(nr, h, (k - 1) + ldh * ((k - 1) - 1), 1, v, 0, 1)
+                    dcopy(nr, h, k - 1 + ldh * (k - 1 - 1), 1, v, 0, 1)
                   }
                   let (mv21, mv22) = dlarfg(nr, v[1 - 1], v, 2 - 1, 1, tau)
                   v[1 - 1] = mv21
                   tau = mv22
                   if k > l {
-                    h[(k - 1) + ldh * ((k - 1) - 1)] = v[1 - 1]
+                    h[k - 1 + ldh * (k - 1 - 1)] = v[1 - 1]
                     let mut cnt23 = i_max(0, (i - (k + 1) + 1) / 1)
                     ii = k + 1
                     while cnt23 > 0 {
-                      h[(ii - 1) + ldh * ((k - 1) - 1)] = dhseqr_zero
+                      h[ii - 1 + ldh * (k - 1 - 1)] = dhseqr_zero
                       ii = ii + 1
                       cnt23 = cnt23 - 1
                     }
                   }
                   v[1 - 1] = dhseqr_one
-                  dlarfx("Left", nr, ((i2 - k) + 1), v, tau, h, (k - 1) + ldh * (k - 1), ldh, work, work_off)
-                  dlarfx("Right", (((i_min((k + nr), i)) - i1) + 1), nr, v, tau, h, (i1 - 1) + ldh * (k - 1), ldh, work, work_off)
+                  dlarfx(
+                    "Left",
+                    nr,
+                    i2 - k + 1,
+                    v,
+                    tau,
+                    h,
+                    k - 1 + ldh * (k - 1),
+                    ldh,
+                    work,
+                    work_off,
+                  )
+                  dlarfx(
+                    "Right",
+                    i_min(k + nr, i) - i1 + 1,
+                    nr,
+                    v,
+                    tau,
+                    h,
+                    i1 - 1 + ldh * (k - 1),
+                    ldh,
+                    work,
+                    work_off,
+                  )
                   if wantz {
-                    dlarfx("Right", nh, nr, v, tau, z, (ilo - 1) + ldz * (k - 1), ldz, work, work_off)
+                    dlarfx(
+                      "Right",
+                      nh,
+                      nr,
+                      v,
+                      tau,
+                      z,
+                      ilo - 1 + ldz * (k - 1),
+                      ldz,
+                      work,
+                      work_off,
+                    )
                   }
                   k = k + 1
                   cnt20 = cnt20 - 1
@@ -310,7 +446,9 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
         return info
       }
       2 => {
-        let mv24 = dlahqr(wantt, wantz, n, l, i, h, ldh, wr, 0, wi, 0, ilo, ihi, z, ldz, info)
+        let mv24 = dlahqr(
+          wantt, wantz, n, l, i, h, ldh, wr, 0, wi, 0, ilo, ihi, z, ldz, info,
+        )
         info = mv24
         if info > 0 {
           return info
@@ -321,12 +459,10 @@ pub fn dhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
         continue tb1~
       }
       3 => {
-        work[work_off + (1 - 1)] = (i_max(1, n)).to_double()
+        work[work_off + (1 - 1)] = i_max(1, n).to_double()
         return info
       }
-      4 => {
-        return info
-      }
+      4 => return info
       _ => panic()
     }
   }

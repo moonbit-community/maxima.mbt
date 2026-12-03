@@ -90,14 +90,16 @@ fn trans4__tr_matchdeclare(form : Value) -> Value raise {
     l = cddr(l)
   }
   let defs = mapcar(
-    var_ => dtranslate(
-      list4(
-        list1(q_d_define_variable),
-        var_,
-        list2(list1(q_mquote), var_),
-        q_d_any,
-      ),
-    ),
+    var_ => {
+      dtranslate(
+        list4(
+          list1(q_d_define_variable),
+          var_,
+          list2(list1(q_mquote), var_),
+          q_d_any,
+        ),
+      )
+    },
     vars,
   )
   let sub = dtranslate(cons(list1(q_sub__dolmatchdeclare), cdr(form)))
@@ -125,11 +127,9 @@ fn patch_up_meval_in_fset(form : Value) -> Value raise {
   let mut definition = cadr(cadr(caddr(form)))
   if !eq(car(definition), q_lambda) {
     barfo(
-      format(
-        Nil,
-        "PATCH-UP-MEVAL-IN-FSET: not a lambda expression: ~A",
-        [definition],
-      ),
+      format(Nil, "PATCH-UP-MEVAL-IN-FSET: not a lambda expression: ~A", [
+        definition,
+      ]),
     )
     |> ignore
   }
@@ -295,18 +295,15 @@ fn init_trans4() -> Unit raise {
   transl__deftr(q_mfactorial, trans4__tr_mfactorial)
   transl__deftr(q_d_matchdeclare, trans4__tr_matchdeclare)
   transl__deftr(q_sub__dolmatchdeclare, trans4__tr_sub_matchdeclare)
-  transl__deftr(q_d_defmatch, form => yuk_su_meta_prop(
-    q_proc__doldefmatch,
-    form,
-  ))
-  transl__deftr(q_d_tellsimp, form => yuk_su_meta_prop(
-    q_proc__doltellsimp,
-    form,
-  ))
-  transl__deftr(q_d_tellsimpafter, form => yuk_su_meta_prop(
-    q_proc__doltellsimpafter,
-    form,
-  ))
+  transl__deftr(q_d_defmatch, form => {
+    yuk_su_meta_prop(q_proc__doldefmatch, form)
+  })
+  transl__deftr(q_d_tellsimp, form => {
+    yuk_su_meta_prop(q_proc__doltellsimp, form)
+  })
+  transl__deftr(q_d_tellsimpafter, form => {
+    yuk_su_meta_prop(q_proc__doltellsimpafter, form)
+  })
   transl__deftr(q_d_defrule, form => yuk_su_meta_prop(q_proc__doldefrule, form))
   let deftl = fn(name : Value, f : (Value) -> Value raise) raise {
     putprop(

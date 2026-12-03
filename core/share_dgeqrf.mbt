@@ -44,7 +44,11 @@ fn dgeqrf_unpack(
 }
 
 ///|
-fn dgeqrf_unpack_r(a_nrow : Value, a_ncol : Value, a_mat : Value) -> Value raise {
+fn dgeqrf_unpack_r(
+  a_nrow : Value,
+  a_ncol : Value,
+  a_mat : Value,
+) -> Value raise {
   let nr = to_int(a_nrow)
   let nc = to_int(a_ncol)
   let r_nrow = nr
@@ -83,7 +87,12 @@ fn dgeqrf_unpack_q(
 }
 
 ///|
-fn dgeqrf_h(i : Value, tau : Value, a_nrow : Value, a_mat : Value) -> Value raise {
+fn dgeqrf_h(
+  i : Value,
+  tau : Value,
+  a_nrow : Value,
+  a_mat : Value,
+) -> Value raise {
   let nr = to_int(a_nrow)
   let h_mat = make_array([nr * nr], initial=Flo(0.0))
   for j in 0..<nr {
@@ -91,7 +100,11 @@ fn dgeqrf_h(i : Value, tau : Value, a_nrow : Value, a_mat : Value) -> Value rais
       let v_j = dgeqrf_v(i, int(j), a_nrow, a_mat)
       let v_k = dgeqrf_v(i, int(k), a_nrow, a_mat)
       let foo = num_mul(num_mul(aref1(tau, to_int(i)), v_j), v_k)
-      let bar = if j == k { num_add(num_neg(foo), Fix(1L)) } else { num_neg(foo) }
+      let bar = if j == k {
+        num_add(num_neg(foo), Fix(1L))
+      } else {
+        num_neg(foo)
+      }
       aset1(h_mat, k * nr + j, bar) |> ignore
     }
   }
@@ -140,7 +153,10 @@ fn dgeqrf_inner_product(
   let jj = to_int(j)
   let mut sum : Value = Fix(0L)
   for k in 0..<nn {
-    sum = num_add(sum, num_mul(aref1(mat_1, k * nn + ii), aref1(mat_2, jj * nn + k)))
+    sum = num_add(
+      sum,
+      num_mul(aref1(mat_1, k * nn + ii), aref1(mat_2, jj * nn + k)),
+    )
   }
   sum
 }

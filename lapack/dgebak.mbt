@@ -2,18 +2,29 @@
 // share/lapack/{blas,lapack}/dgebak.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dgebak_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DGEBAK (share/lapack/{blas,lapack}/dgebak.lisp).
-pub fn dgebak(job : String, side : String, n : Int, ilo : Int, ihi : Int, scale : FixedArray[Double], scale_off : Int, m : Int, v : FixedArray[Double], ldv : Int, info : Int) -> Int {
+pub fn dgebak(
+  job : String,
+  side : String,
+  n : Int32,
+  ilo : Int32,
+  ihi : Int32,
+  scale : FixedArray[Double],
+  scale_off : Int32,
+  m : Int32,
+  v : FixedArray[Double],
+  ldv : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut s : Double = 0.0
-  let mut i : Int = 0
-  let mut ii : Int = 0
-  let mut k : Int = 0
+  let mut i : Int32 = 0
+  let mut ii : Int32 = 0
+  let mut k : Int32 = 0
   let mut leftv : Bool = false
   let mut rightv : Bool = false
   let mut pc2 = 0
@@ -23,19 +34,22 @@ pub fn dgebak(job : String, side : String, n : Int, ilo : Int, ihi : Int, scale 
         rightv = lsame(side, "R")
         leftv = lsame(side, "L")
         info = 0
-        if !(lsame(job, "N")) && !(lsame(job, "P")) && !(lsame(job, "S")) && !(lsame(job, "B")) {
+        if !lsame(job, "N") &&
+          !lsame(job, "P") &&
+          !lsame(job, "S") &&
+          !lsame(job, "B") {
           info = -1
         } else if !rightv && !leftv {
           info = -2
         } else if n < 0 {
           info = -3
-        } else if (ilo < 1) || (ilo > (i_max(1, n))) {
+        } else if ilo < 1 || ilo > i_max(1, n) {
           info = -4
-        } else if (ihi < (i_min(ilo, n))) || (ihi > n) {
+        } else if ihi < i_min(ilo, n) || ihi > n {
           info = -5
         } else if m < 0 {
           info = -7
-        } else if ldv < (i_max(1, n)) {
+        } else if ldv < i_max(1, n) {
           info = -9
         }
         if info != 0 {
@@ -61,7 +75,7 @@ pub fn dgebak(job : String, side : String, n : Int, ilo : Int, ihi : Int, scale 
             i = ilo
             while cnt3 > 0 {
               s = scale[scale_off + (i - 1)]
-              dscal(m, s, v, (i - 1) + ldv * (1 - 1), ldv)
+              dscal(m, s, v, i - 1 + ldv * (1 - 1), ldv)
               i = i + 1
               cnt3 = cnt3 - 1
             }
@@ -71,7 +85,7 @@ pub fn dgebak(job : String, side : String, n : Int, ilo : Int, ihi : Int, scale 
             i = ilo
             while cnt4 > 0 {
               s = dgebak_one / scale[scale_off + (i - 1)]
-              dscal(m, s, v, (i - 1) + ldv * (1 - 1), ldv)
+              dscal(m, s, v, i - 1 + ldv * (1 - 1), ldv)
               i = i + 1
               cnt4 = cnt4 - 1
             }
@@ -88,7 +102,7 @@ pub fn dgebak(job : String, side : String, n : Int, ilo : Int, ihi : Int, scale 
             while cnt5 > 0 {
               tb6~: while true {
                 i = ii
-                if (i >= ilo) && (i <= ihi) {
+                if i >= ilo && i <= ihi {
                   break tb6~
                 }
                 if i < ilo {
@@ -98,7 +112,15 @@ pub fn dgebak(job : String, side : String, n : Int, ilo : Int, ihi : Int, scale 
                 if k == i {
                   break tb6~
                 }
-                dswap(m, v, (i - 1) + ldv * (1 - 1), ldv, v, (k - 1) + ldv * (1 - 1), ldv)
+                dswap(
+                  m,
+                  v,
+                  i - 1 + ldv * (1 - 1),
+                  ldv,
+                  v,
+                  k - 1 + ldv * (1 - 1),
+                  ldv,
+                )
                 break tb6~
               }
               ii = ii + 1
@@ -111,7 +133,7 @@ pub fn dgebak(job : String, side : String, n : Int, ilo : Int, ihi : Int, scale 
             while cnt7 > 0 {
               tb8~: while true {
                 i = ii
-                if (i >= ilo) && (i <= ihi) {
+                if i >= ilo && i <= ihi {
                   break tb8~
                 }
                 if i < ilo {
@@ -121,7 +143,15 @@ pub fn dgebak(job : String, side : String, n : Int, ilo : Int, ihi : Int, scale 
                 if k == i {
                   break tb8~
                 }
-                dswap(m, v, (i - 1) + ldv * (1 - 1), ldv, v, (k - 1) + ldv * (1 - 1), ldv)
+                dswap(
+                  m,
+                  v,
+                  i - 1 + ldv * (1 - 1),
+                  ldv,
+                  v,
+                  k - 1 + ldv * (1 - 1),
+                  ldv,
+                )
                 break tb8~
               }
               ii = ii + 1
@@ -131,9 +161,7 @@ pub fn dgebak(job : String, side : String, n : Int, ilo : Int, ihi : Int, scale 
         }
         return info
       }
-      2 => {
-        return info
-      }
+      2 => return info
       _ => panic()
     }
   }

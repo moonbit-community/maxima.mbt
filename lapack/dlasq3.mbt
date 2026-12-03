@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlasq3.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasq3_cbias : Double = 1.5
 
@@ -25,29 +24,43 @@ let dlasq3_two : Double = 2.0
 let dlasq3_hundrd : Double = 100.0
 
 ///|
-let dlasq3_tau : Ref[Double] = { val: 0.0 }
+let dlasq3_tau : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlasq3_dn2 : Ref[Double] = { val: 0.0 }
+let dlasq3_dn2 : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlasq3_dn1 : Ref[Double] = { val: 0.0 }
+let dlasq3_dn1 : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlasq3_dn : Ref[Double] = { val: 0.0 }
+let dlasq3_dn : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlasq3_dmin2 : Ref[Double] = { val: 0.0 }
+let dlasq3_dmin2 : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlasq3_dmin1_ : Ref[Double] = { val: 0.0 }
+let dlasq3_dmin1_ : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlasq3_ttype : Ref[Int] = { val: 0 }
+let dlasq3_ttype : Ref[Int32] = { val: 0, }
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASQ3 (share/lapack/{blas,lapack}/dlasq3.lisp).
-pub fn dlasq3(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int, dmin : Double, sigma : Double, desig : Double, qmax : Double, nfail : Int, iter : Int, ndiv : Int, ieee : Bool) -> (Int, Double, Double, Double, Double, Int, Int, Int) {
+pub fn dlasq3(
+  i0 : Int32,
+  n0 : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  pp : Int32,
+  dmin : Double,
+  sigma : Double,
+  desig : Double,
+  qmax : Double,
+  nfail : Int32,
+  iter : Int32,
+  ndiv : Int32,
+  ieee : Bool,
+) -> (Int32, Double, Double, Double, Double, Int32, Int32, Int32) {
   let mut n0 = n0
   let mut dmin = dmin
   let mut sigma = sigma
@@ -63,10 +76,10 @@ pub fn dlasq3(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
   let mut temp : Double = 0.0
   let mut tol : Double = 0.0
   let mut tol2 : Double = 0.0
-  let mut ipn4 : Int = 0
-  let mut j4 : Int = 0
-  let mut n0in : Int = 0
-  let mut nn : Int = 0
+  let mut ipn4 : Int32 = 0
+  let mut j4 : Int32 = 0
+  let mut n0in : Int32 = 0
+  let mut nn : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -87,12 +100,13 @@ pub fn dlasq3(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
           pc2 = 2
           continue tb1~
         }
-        nn = (4 * n0) + pp
-        if n0 == (i0 + 1) {
+        nn = 4 * n0 + pp
+        if n0 == i0 + 1 {
           pc2 = 4
           continue tb1~
         }
-        if (z[z_off + ((nn - 5) - 1)] > (tol2 * (sigma + z[z_off + ((nn - 3) - 1)]))) && (z[z_off + (((nn + ((-2) * pp)) - 4) - 1)] > (tol2 * z[z_off + ((nn - 7) - 1)])) {
+        if z[z_off + (nn - 5 - 1)] > tol2 * (sigma + z[z_off + (nn - 3 - 1)]) &&
+          z[z_off + (nn + -2 * pp - 4 - 1)] > tol2 * z[z_off + (nn - 7 - 1)] {
           pc2 = 3
           continue tb1~
         }
@@ -100,13 +114,14 @@ pub fn dlasq3(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
         continue tb1~
       }
       2 => {
-        z[z_off + (((4 * n0) - 3) - 1)] = z[z_off + ((((4 * n0) + pp) - 3) - 1)] + sigma
+        z[z_off + (4 * n0 - 3 - 1)] = z[z_off + (4 * n0 + pp - 3 - 1)] + sigma
         n0 = n0 - 1
         pc2 = 1
         continue tb1~
       }
       3 => {
-        if (z[z_off + ((nn - 9) - 1)] > (tol2 * sigma)) && (z[z_off + (((nn + ((-2) * pp)) - 8) - 1)] > (tol2 * z[z_off + ((nn - 11) - 1)])) {
+        if z[z_off + (nn - 9 - 1)] > tol2 * sigma &&
+          z[z_off + (nn + -2 * pp - 8 - 1)] > tol2 * z[z_off + (nn - 11 - 1)] {
           pc2 = 5
           continue tb1~
         }
@@ -114,97 +129,166 @@ pub fn dlasq3(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
         continue tb1~
       }
       4 => {
-        if z[z_off + ((nn + (-3)) - 1)] > z[z_off + ((nn + (-7)) - 1)] {
-          s = z[z_off + ((nn - 3) - 1)]
-          z[z_off + ((nn - 3) - 1)] = z[z_off + ((nn - 7) - 1)]
-          z[z_off + ((nn - 7) - 1)] = s
+        if z[z_off + (nn + -3 - 1)] > z[z_off + (nn + -7 - 1)] {
+          s = z[z_off + (nn - 3 - 1)]
+          z[z_off + (nn - 3 - 1)] = z[z_off + (nn - 7 - 1)]
+          z[z_off + (nn - 7 - 1)] = s
         }
-        if z[z_off + ((nn + (-5)) - 1)] > (z[z_off + ((nn + (-3)) - 1)] * tol2) {
-          t_ = dlasq3_half * ((z[z_off + ((nn - 7) - 1)] - z[z_off + ((nn - 3) - 1)]) + z[z_off + ((nn - 5) - 1)])
-          s = z[z_off + ((nn - 3) - 1)] * (z[z_off + ((nn - 5) - 1)] / t_)
+        if z[z_off + (nn + -5 - 1)] > z[z_off + (nn + -3 - 1)] * tol2 {
+          t_ = dlasq3_half *
+            (
+              z[z_off + (nn - 7 - 1)] -
+              z[z_off + (nn - 3 - 1)] +
+              z[z_off + (nn - 5 - 1)]
+            )
+          s = z[z_off + (nn - 3 - 1)] * (z[z_off + (nn - 5 - 1)] / t_)
           if s <= t_ {
-            s = z[z_off + ((nn - 3) - 1)] * (z[z_off + ((nn - 5) - 1)] / (t_ * (dlasq3_one + (f_sqrt((dlasq3_one + (s / t_)))))))
+            s = z[z_off + (nn - 3 - 1)] *
+              (
+                z[z_off + (nn - 5 - 1)] /
+                (t_ * (dlasq3_one + f_sqrt(dlasq3_one + s / t_)))
+              )
           } else {
-            s = z[z_off + ((nn - 3) - 1)] * (z[z_off + ((nn - 5) - 1)] / (t_ + ((f_sqrt(t_)) * (f_sqrt((t_ + s))))))
+            s = z[z_off + (nn - 3 - 1)] *
+              (z[z_off + (nn - 5 - 1)] / (t_ + f_sqrt(t_) * f_sqrt(t_ + s)))
           }
-          t_ = z[z_off + ((nn - 7) - 1)] + (s + z[z_off + ((nn - 5) - 1)])
-          z[z_off + ((nn - 3) - 1)] = z[z_off + ((nn - 3) - 1)] * (z[z_off + ((nn - 7) - 1)] / t_)
-          z[z_off + ((nn - 7) - 1)] = t_
+          t_ = z[z_off + (nn - 7 - 1)] + (s + z[z_off + (nn - 5 - 1)])
+          z[z_off + (nn - 3 - 1)] = z[z_off + (nn - 3 - 1)] *
+            (z[z_off + (nn - 7 - 1)] / t_)
+          z[z_off + (nn - 7 - 1)] = t_
         }
-        z[z_off + (((4 * n0) - 7) - 1)] = z[z_off + ((nn - 7) - 1)] + sigma
-        z[z_off + (((4 * n0) - 3) - 1)] = z[z_off + ((nn - 3) - 1)] + sigma
+        z[z_off + (4 * n0 - 7 - 1)] = z[z_off + (nn - 7 - 1)] + sigma
+        z[z_off + (4 * n0 - 3 - 1)] = z[z_off + (nn - 3 - 1)] + sigma
         n0 = n0 - 2
         pc2 = 1
         continue tb1~
       }
       5 => {
-        if (dmin <= dlasq3_zero) || (n0 < n0in) {
-          if (dlasq3_cbias * z[z_off + ((((4 * i0) + pp) + (-3)) - 1)]) < z[z_off + ((((4 * n0) + pp) + (-3)) - 1)] {
+        if dmin <= dlasq3_zero || n0 < n0in {
+          if dlasq3_cbias * z[z_off + (4 * i0 + pp + -3 - 1)] <
+            z[z_off + (4 * n0 + pp + -3 - 1)] {
             ipn4 = 4 * (i0 + n0)
-            let mut cnt3 = i_max(0, ((2 * ((i0 + n0) + (-1))) - (4 * i0) + 4) / 4)
+            let mut cnt3 = i_max(0, (2 * (i0 + n0 + -1) - 4 * i0 + 4) / 4)
             j4 = 4 * i0
             while cnt3 > 0 {
-              temp = z[z_off + ((j4 - 3) - 1)]
-              z[z_off + ((j4 - 3) - 1)] = z[z_off + (((ipn4 - j4) - 3) - 1)]
-              z[z_off + (((ipn4 - j4) - 3) - 1)] = temp
-              temp = z[z_off + ((j4 - 2) - 1)]
-              z[z_off + ((j4 - 2) - 1)] = z[z_off + (((ipn4 - j4) - 2) - 1)]
-              z[z_off + (((ipn4 - j4) - 2) - 1)] = temp
-              temp = z[z_off + ((j4 - 1) - 1)]
-              z[z_off + ((j4 - 1) - 1)] = z[z_off + (((ipn4 - j4) - 5) - 1)]
-              z[z_off + (((ipn4 - j4) - 5) - 1)] = temp
+              temp = z[z_off + (j4 - 3 - 1)]
+              z[z_off + (j4 - 3 - 1)] = z[z_off + (ipn4 - j4 - 3 - 1)]
+              z[z_off + (ipn4 - j4 - 3 - 1)] = temp
+              temp = z[z_off + (j4 - 2 - 1)]
+              z[z_off + (j4 - 2 - 1)] = z[z_off + (ipn4 - j4 - 2 - 1)]
+              z[z_off + (ipn4 - j4 - 2 - 1)] = temp
+              temp = z[z_off + (j4 - 1 - 1)]
+              z[z_off + (j4 - 1 - 1)] = z[z_off + (ipn4 - j4 - 5 - 1)]
+              z[z_off + (ipn4 - j4 - 5 - 1)] = temp
               temp = z[z_off + (j4 - 1)]
-              z[z_off + (j4 - 1)] = z[z_off + (((ipn4 - j4) - 4) - 1)]
-              z[z_off + (((ipn4 - j4) - 4) - 1)] = temp
+              z[z_off + (j4 - 1)] = z[z_off + (ipn4 - j4 - 4 - 1)]
+              z[z_off + (ipn4 - j4 - 4 - 1)] = temp
               j4 = j4 + 4
               cnt3 = cnt3 - 1
             }
-            if (n0 + (-i0)) <= 4 {
-              z[z_off + ((((4 * n0) + pp) - 1) - 1)] = z[z_off + ((((4 * i0) + pp) - 1) - 1)]
-              z[z_off + (((4 * n0) - pp) - 1)] = z[z_off + (((4 * i0) - pp) - 1)]
+            if n0 + -i0 <= 4 {
+              z[z_off + (4 * n0 + pp - 1 - 1)] = z[z_off + (4 * i0 + pp - 1 - 1)]
+              z[z_off + (4 * n0 - pp - 1)] = z[z_off + (4 * i0 - pp - 1)]
             }
-            dlasq3_dmin2.val = d_min(dlasq3_dmin2.val, z[z_off + ((((4 * n0) + pp) - 1) - 1)])
-            z[z_off + ((((4 * n0) + pp) - 1) - 1)] = d_min(d_min(z[z_off + ((((4 * n0) + pp) - 1) - 1)], z[z_off + ((((4 * i0) + pp) - 1) - 1)]), z[z_off + ((((4 * i0) + pp) + 3) - 1)])
-            z[z_off + (((4 * n0) - pp) - 1)] = d_min(d_min(z[z_off + (((4 * n0) - pp) - 1)], z[z_off + (((4 * i0) - pp) - 1)]), z[z_off + ((((4 * i0) - pp) + 4) - 1)])
-            qmax = d_max(d_max(qmax, z[z_off + ((((4 * i0) + pp) - 3) - 1)]), z[z_off + ((((4 * i0) + pp) + 1) - 1)])
+            dlasq3_dmin2.val = d_min(
+              dlasq3_dmin2.val,
+              z[z_off + (4 * n0 + pp - 1 - 1)],
+            )
+            z[z_off + (4 * n0 + pp - 1 - 1)] = d_min(
+              d_min(
+                z[z_off + (4 * n0 + pp - 1 - 1)],
+                z[z_off + (4 * i0 + pp - 1 - 1)],
+              ),
+              z[z_off + (4 * i0 + pp + 3 - 1)],
+            )
+            z[z_off + (4 * n0 - pp - 1)] = d_min(
+              d_min(z[z_off + (4 * n0 - pp - 1)], z[z_off + (4 * i0 - pp - 1)]),
+              z[z_off + (4 * i0 - pp + 4 - 1)],
+            )
+            qmax = d_max(
+              d_max(qmax, z[z_off + (4 * i0 + pp - 3 - 1)]),
+              z[z_off + (4 * i0 + pp + 1 - 1)],
+            )
             dmin = -dlasq3_zero
           }
         }
-        if (dmin < dlasq3_zero) || ((safmin * qmax) < (d_min(d_min(z[z_off + ((((4 * n0) + pp) + (-1)) - 1)], z[z_off + ((((4 * n0) + pp) + (-9)) - 1)]), (dlasq3_dmin2.val + z[z_off + (((4 * n0) + (-pp)) - 1)])))) {
+        if dmin < dlasq3_zero ||
+          safmin * qmax <
+          d_min(
+            d_min(
+              z[z_off + (4 * n0 + pp + -1 - 1)],
+              z[z_off + (4 * n0 + pp + -9 - 1)],
+            ),
+            dlasq3_dmin2.val + z[z_off + (4 * n0 + -pp - 1)],
+          ) {
           let mut pc5 = 0
           tb4~: while true {
             match pc5 {
               0 => {
-                let (mv6, mv7) = dlasq4(i0, n0, z, z_off, pp, n0in, dmin, dlasq3_dmin1_.val, dlasq3_dmin2.val, dlasq3_dn.val, dlasq3_dn1.val, dlasq3_dn2.val, dlasq3_tau.val, dlasq3_ttype.val)
+                let (mv6, mv7) = dlasq4(
+                  i0,
+                  n0,
+                  z,
+                  z_off,
+                  pp,
+                  n0in,
+                  dmin,
+                  dlasq3_dmin1_.val,
+                  dlasq3_dmin2.val,
+                  dlasq3_dn.val,
+                  dlasq3_dn1.val,
+                  dlasq3_dn2.val,
+                  dlasq3_tau.val,
+                  dlasq3_ttype.val,
+                )
                 dlasq3_tau.val = mv6
                 dlasq3_ttype.val = mv7
                 pc5 = 1
                 continue tb4~
               }
               1 => {
-                let (mv8, mv9, mv10, mv11, mv12, mv13) = dlasq5(i0, n0, z, z_off, pp, dlasq3_tau.val, dmin, dlasq3_dmin1_.val, dlasq3_dmin2.val, dlasq3_dn.val, dlasq3_dn1.val, dlasq3_dn2.val, ieee)
+                let (mv8, mv9, mv10, mv11, mv12, mv13) = dlasq5(
+                  i0,
+                  n0,
+                  z,
+                  z_off,
+                  pp,
+                  dlasq3_tau.val,
+                  dmin,
+                  dlasq3_dmin1_.val,
+                  dlasq3_dmin2.val,
+                  dlasq3_dn.val,
+                  dlasq3_dn1.val,
+                  dlasq3_dn2.val,
+                  ieee,
+                )
                 dmin = mv8
                 dlasq3_dmin1_.val = mv9
                 dlasq3_dmin2.val = mv10
                 dlasq3_dn.val = mv11
                 dlasq3_dn1.val = mv12
                 dlasq3_dn2.val = mv13
-                ndiv = ndiv + ((n0 - i0) + 2)
+                ndiv = ndiv + (n0 - i0 + 2)
                 iter = iter + 1
-                if (dmin >= dlasq3_zero) && (dlasq3_dmin1_.val > dlasq3_zero) {
+                if dmin >= dlasq3_zero && dlasq3_dmin1_.val > dlasq3_zero {
                   pc2 = 7
                   continue tb1~
-                } else if (dmin < dlasq3_zero) && (dlasq3_dmin1_.val > dlasq3_zero) && (z[z_off + (((4 * (n0 + (-1))) + (-pp)) - 1)] < (tol * (sigma + dlasq3_dn1.val))) && ((d_abs(dlasq3_dn.val)) < (tol * sigma)) {
-                  z[z_off + ((((4 * (n0 - 1)) - pp) + 2) - 1)] = dlasq3_zero
+                } else if dmin < dlasq3_zero &&
+                  dlasq3_dmin1_.val > dlasq3_zero &&
+                  z[z_off + (4 * (n0 + -1) + -pp - 1)] <
+                  tol * (sigma + dlasq3_dn1.val) &&
+                  d_abs(dlasq3_dn.val) < tol * sigma {
+                  z[z_off + (4 * (n0 - 1) - pp + 2 - 1)] = dlasq3_zero
                   dmin = dlasq3_zero
                   pc2 = 7
                   continue tb1~
                 } else if dmin < dlasq3_zero {
                   nfail = nfail + 1
-                  if dlasq3_ttype.val < (-22) {
+                  if dlasq3_ttype.val < -22 {
                     dlasq3_tau.val = dlasq3_zero
                   } else if dlasq3_dmin1_.val > dlasq3_zero {
-                    dlasq3_tau.val = (dlasq3_tau.val + dmin) * (dlasq3_one - (dlasq3_two * eps))
+                    dlasq3_tau.val = (dlasq3_tau.val + dmin) *
+                      (dlasq3_one - dlasq3_two * eps)
                     dlasq3_ttype.val = dlasq3_ttype.val - 11
                   } else {
                     dlasq3_tau.val = dlasq3_qurtr * dlasq3_tau.val
@@ -230,14 +314,26 @@ pub fn dlasq3(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
         continue tb1~
       }
       6 => {
-        let (mv14, mv15, mv16, mv17, mv18, mv19) = dlasq6(i0, n0, z, z_off, pp, dmin, dlasq3_dmin1_.val, dlasq3_dmin2.val, dlasq3_dn.val, dlasq3_dn1.val, dlasq3_dn2.val)
+        let (mv14, mv15, mv16, mv17, mv18, mv19) = dlasq6(
+          i0,
+          n0,
+          z,
+          z_off,
+          pp,
+          dmin,
+          dlasq3_dmin1_.val,
+          dlasq3_dmin2.val,
+          dlasq3_dn.val,
+          dlasq3_dn1.val,
+          dlasq3_dn2.val,
+        )
         dmin = mv14
         dlasq3_dmin1_.val = mv15
         dlasq3_dmin2.val = mv16
         dlasq3_dn.val = mv17
         dlasq3_dn1.val = mv18
         dlasq3_dn2.val = mv19
-        ndiv = ndiv + ((n0 - i0) + 2)
+        ndiv = ndiv + (n0 - i0 + 2)
         iter = iter + 1
         dlasq3_tau.val = dlasq3_zero
         pc2 = 7
@@ -250,14 +346,12 @@ pub fn dlasq3(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
           desig = desig - (t_ - sigma)
         } else {
           t_ = sigma + dlasq3_tau.val
-          desig = (sigma - (t_ - dlasq3_tau.val)) + desig
+          desig = sigma - (t_ - dlasq3_tau.val) + desig
         }
         sigma = t_
         return (n0, dmin, sigma, desig, qmax, nfail, iter, ndiv)
       }
-      8 => {
-        return (n0, dmin, sigma, desig, qmax, nfail, iter, ndiv)
-      }
+      8 => return (n0, dmin, sigma, desig, qmax, nfail, iter, ndiv)
       _ => panic()
     }
   }

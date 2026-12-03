@@ -47,7 +47,7 @@ fn share_graphs__codes_string(prefix : String, codes : Value) -> Value raise {
 
 ///|
 /// `(subseq s start end)` on a string (`end` = -1: to the end).
-fn share_graphs__subseq(s : String, start : Int, end : Int) -> String raise {
+fn share_graphs__subseq(s : String, start : Int32, end : Int32) -> String raise {
   let chars = string_chars(s)
   let end = if end < 0 { chars.length() } else { end }
   if start < 0 || start > end || end > chars.length() {
@@ -94,7 +94,10 @@ fn share_graphs__export(
 ///|
 /// The lines of the file `fl`, read with `read-line`, decoded and collected
 /// in reverse order.
-fn share_graphs__import(fl : Value, decode : (Value) -> Value raise) -> Value raise {
+fn share_graphs__import(
+  fl : Value,
+  decode : (Value) -> Value raise,
+) -> Value raise {
   let name = match fl {
     Str(s) => s
     _ => ""

@@ -39,18 +39,22 @@ fn bf_find_root_subr_mv(
   // Try to convert to a BIGFLOAT type.  If that fails, just return the
   // argument.  Set the flags errset, errcatch, $errormsg and *mdebug* so we
   // can catch the error, but disable printing of any error messages.
-  let convert = (s : Value) => with_specials(
-    [
-      (q_errset, Nil),
-      (q_errcatch, t),
-      (q_d_errormsg, Nil),
-      (q_ear_mdebug, Nil),
-    ],
-    () => match errset(() => bf_to(s)) {
-      Some(v) if v.truthy() => v
-      _ => s
-    },
-  )
+  let convert = (s : Value) => {
+    with_specials(
+      [
+        (q_errset, Nil),
+        (q_errcatch, t),
+        (q_d_errormsg, Nil),
+        (q_ear_mdebug, Nil),
+      ],
+      () => {
+        match errset(() => bf_to(s)) {
+          Some(v) if v.truthy() => v
+          _ => s
+        }
+      },
+    )
+  }
   // Don't want to bind $numer to T here.  This causes things like
   // log(400)^400 to be computed using double-floats (which overflows),
   // which is not what we want if we're doing bfloat arithmetic.
@@ -327,8 +331,8 @@ fn init_intpol() -> Unit raise {
 let intpol__relational_ops : Array[String] = [
   "mlessp", "mleqp", "mequal", "mnotequal", "$equal", "$notequal", "mgeqp", "mgreaterp",
   "%mlessp", "%mleqp", "%mequal", "%mnotequal", "%equal", "%notequal", "%mgeqp",
-  "%mgreaterp", "mdefine", "mdefmacro", "msetq", "mset", "marrow", "%mdefine",
-  "%mdefmacro", "%msetq", "%mset", "%marrow",
+  "%mgreaterp", "mdefine", "mdefmacro", "msetq", "mset", "marrow", "%mdefine", "%mdefmacro",
+  "%msetq", "%mset", "%marrow",
 ]
 
 ///|
@@ -381,7 +385,11 @@ fn intpol__float_fun(float_fun : Value, x : Value) -> Value raise {
 ///|
 /// (funcall coerce-float expr . rest): COERCE-FLOAT-FUN or
 /// COERCE-BFLOAT-FUN, according to FLOAT-FUN.
-fn intpol__coerce(float_fun : Value, expr : Value, rest_ : Value) -> Value raise {
+fn intpol__coerce(
+  float_fun : Value,
+  expr : Value,
+  rest_ : Value,
+) -> Value raise {
   if eq(float_fun, q_d_bfloat) {
     coerce_bfloat_fun(expr, rest_)
   } else {

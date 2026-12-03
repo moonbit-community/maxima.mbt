@@ -1545,7 +1545,8 @@ fn share_module_loader(stem : String) -> (() -> Unit raise)? {
     "stats/numstats" => Some(share_load_numstats)
     "integration/abs_integrate" => Some(share_load_abs_integrate)
     "share/specfun" => Some(share_load_specfun)
-    "share/MYTOPIC-index" => Some(share_load_n_cm__cy__ct__co__cp__ci__cc__index)
+    "share/MYTOPIC-index" =>
+      Some(share_load_n_cm__cy__ct__co__cp__ci__cc__index)
     "sym/tri" => Some(share_load_tri)
     "sym/compile" => Some(share_load_compile)
     "sym/load-sym-lisp-files" => Some(share_load_load_sym_lisp_files)
@@ -1602,7 +1603,8 @@ fn share_module_loader(stem : String) -> (() -> Unit raise)? {
     "state/readfile" => Some(share_load_readfile)
     "symplectic_ode/symplectic_ode" => Some(share_load_symplectic_ode)
     "elliptic_curves/elliptic_curves" => Some(share_load_elliptic_curves)
-    "elliptic_curves/modular_polynomials" => Some(share_load_modular_polynomials)
+    "elliptic_curves/modular_polynomials" =>
+      Some(share_load_modular_polynomials)
     "elliptic_curves/ec2" => Some(share_load_ec2)
     "altsimp/altsimp" => Some(share_load_altsimp)
     "alt-display/tex-display" => Some(share_load_tex_display)
@@ -1673,16 +1675,30 @@ fn share_module_loader(stem : String) -> (() -> Unit raise)? {
 /// file's contents are compiled into the port, loading it does nothing).
 fn share_module_group(key : String) -> Array[String]? {
   match key {
-    "affine/affine" => Some(["affine/sys-declaim", "affine/compat", "affine/amacros", "affine/polybas", "affine/sparsemat", "affine/aquotient", "affine/new-rat", "affine/polya", "affine/ndotsimp", "affine/polyb", "affine/polysmp", "affine/sub-proj", "affine/polyc", "affine/polyd", "affine/sheafa", "affine/sheafb", "affine/sheafc", "affine/dim-3", "affine/modsimp"])
+    "affine/affine" =>
+      Some([
+        "affine/sys-declaim", "affine/compat", "affine/amacros", "affine/polybas",
+        "affine/sparsemat", "affine/aquotient", "affine/new-rat", "affine/polya",
+        "affine/ndotsimp", "affine/polyb", "affine/polysmp", "affine/sub-proj", "affine/polyc",
+        "affine/polyd", "affine/sheafa", "affine/sheafb", "affine/sheafc", "affine/dim-3",
+        "affine/modsimp",
+      ])
     "cobyla/load-bf-cobyla" => Some(["cobyla/bf-cobyla-interface"])
     "cobyla/load-cobyla" => Some(["cobyla/cobyla-interface"])
     "colnew/load-colnew" => Some(["colnew/colnew-if"])
-    "draw/draw" => Some(["draw/grcommon", "draw/gnuplot", "draw/vtk", "draw/picture"])
-    "fftpack5/load-fftpack5" => Some(["fftpack5/fftpack5", "fftpack5/fftpack5-interface"])
+    "draw/draw" =>
+      Some(["draw/grcommon", "draw/gnuplot", "draw/vtk", "draw/picture"])
+    "fftpack5/load-fftpack5" =>
+      Some(["fftpack5/fftpack5", "fftpack5/fftpack5-interface"])
     "gentran/gentran" => Some(["gentran/allgentran"])
-    "graphs/load-graphs" => Some(["graphs/graph_core", "graphs/spring_embedding", "graphs/isomorphism", "graphs/matching", "graphs/graph6", "graphs/demoucron", "graphs/dijkstra", "graphs/wiener_index"])
+    "graphs/load-graphs" =>
+      Some([
+        "graphs/graph_core", "graphs/spring_embedding", "graphs/isomorphism", "graphs/matching",
+        "graphs/graph6", "graphs/demoucron", "graphs/dijkstra", "graphs/wiener_index",
+      ])
     "hompack/load-hompack" => Some(["hompack/hompack-interface"])
-    "lapack/load-lapack" => Some(["lapack/eigensys", "lapack/dgesv", "lapack/dgeqrf", "lapack/dgemm"])
+    "lapack/load-lapack" =>
+      Some(["lapack/eigensys", "lapack/dgesv", "lapack/dgeqrf", "lapack/dgemm"])
     "lbfgs/lb1" => Some([])
     "lbfgs/lb2" => Some([])
     "lbfgs/lbfgs" => Some([])
@@ -1690,14 +1706,30 @@ fn share_module_group(key : String) -> Array[String]? {
     "lbfgs/lbfgs-ddot" => Some([])
     "lbfgs/mcsrch" => Some([])
     "lbfgs/mcstep" => Some([])
-    "linearalgebra/load-linearalgebra-lisp-files" => Some(["linearalgebra/mring", "linearalgebra/lu", "linearalgebra/linalgcholesky", "linearalgebra/eigens-by-jacobi", "linearalgebra/linalg-extra", "linearalgebra/matrixexp", "linearalgebra/linalg-utilities"])
+    "linearalgebra/load-linearalgebra-lisp-files" =>
+      Some([
+        "linearalgebra/mring", "linearalgebra/lu", "linearalgebra/linalgcholesky",
+        "linearalgebra/eigens-by-jacobi", "linearalgebra/linalg-extra", "linearalgebra/matrixexp",
+        "linearalgebra/linalg-utilities",
+      ])
     "minpack/load-minpack" => Some(["minpack/minpack-interface"])
-    "nelder_mead/load-neldermead" => Some(["nelder_mead/defpackage", "nelder_mead/la", "nelder_mead/neldermead", "nelder_mead/nm-maxima"])
+    "nelder_mead/load-neldermead" =>
+      Some([
+        "nelder_mead/defpackage", "nelder_mead/la", "nelder_mead/neldermead", "nelder_mead/nm-maxima",
+      ])
     "numeric/decfp" => Some(["numeric/decfp-core"])
-    "numeric/fft" => Some(["numeric/fft-package", "numeric/fft-core", "numeric/fft-interface"])
-    "numericalio/load-numericalio" => Some(["numericalio/encode-decode-float", "numericalio/numericalio"])
+    "numeric/fft" =>
+      Some(["numeric/fft-package", "numeric/fft-core", "numeric/fft-interface"])
+    "numericalio/load-numericalio" =>
+      Some(["numericalio/encode-decode-float", "numericalio/numericalio"])
     "odepack/load-dlsode" => Some(["odepack/dlsode-interface"])
-    "sym/load-sym-lisp-files" => Some(["sym/macros", "sym/operations", "sym/chbase", "sym/util", "sym/lecteur", "sym/ecrivain", "sym/arite", "sym/elem", "sym/pui", "sym/schur", "sym/direct", "sym/kak", "sym/partpol", "sym/multmon", "sym/permut", "sym/treillis", "sym/resolv1", "sym/resolvante", "sym/resolcayley"])
+    "sym/load-sym-lisp-files" =>
+      Some([
+        "sym/macros", "sym/operations", "sym/chbase", "sym/util", "sym/lecteur",
+        "sym/ecrivain", "sym/arite", "sym/elem", "sym/pui", "sym/schur", "sym/direct",
+        "sym/kak", "sym/partpol", "sym/multmon", "sym/permut", "sym/treillis", "sym/resolv1",
+        "sym/resolvante", "sym/resolcayley",
+      ])
     _ => None
   }
 }

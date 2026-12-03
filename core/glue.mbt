@@ -2,7 +2,7 @@
 
 ///|
 /// Positional argument `i` from a Lisp-call argument array (nil if absent).
-fn arg(args : Array[Value], i : Int) -> Value {
+fn arg(args : Array[Value], i : Int32) -> Value {
   if i < args.length() {
     args[i]
   } else {
@@ -12,7 +12,7 @@ fn arg(args : Array[Value], i : Int) -> Value {
 
 ///|
 /// The `&rest` list starting at index `n`.
-fn rest_args(args : Array[Value], n : Int) -> Value {
+fn rest_args(args : Array[Value], n : Int32) -> Value {
   if n >= args.length() {
     Nil
   } else {
@@ -22,7 +22,7 @@ fn rest_args(args : Array[Value], n : Int) -> Value {
 
 ///|
 /// Value of keyword argument `:name` in `args[start:]`, if supplied.
-fn key_arg(args : Array[Value], start : Int, name : String) -> Value? {
+fn key_arg(args : Array[Value], start : Int32, name : String) -> Value? {
   // defmfun &key arguments arrive from Maxima as equations `name=value`
   // (see defmfun-check.lisp); from Lisp callers as `:name value`.
   let mname = "$" + name.substring(start=1)
@@ -59,10 +59,8 @@ fn init_cl_specials() -> Unit {
   set(sym("*read-default-float-format*"), sym("double-float")) |> ignore
   // CL constants reachable from Maxima as ?most\-positive\-double\-float etc.
   // (values as in SBCL).
-  set(sym("most-positive-double-float"), Flo(1.7976931348623157e308))
-  |> ignore
-  set(sym("most-negative-double-float"), Flo(-1.7976931348623157e308))
-  |> ignore
+  set(sym("most-positive-double-float"), Flo(1.7976931348623157e308)) |> ignore
+  set(sym("most-negative-double-float"), Flo(-1.7976931348623157e308)) |> ignore
   set(sym("least-positive-double-float"), Flo(4.9406564584124654e-324))
   |> ignore
   set(
@@ -77,7 +75,7 @@ fn init_cl_specials() -> Unit {
     Flo(-2.2250738585072014e-308),
   )
   |> ignore
-  set(sym("double-float-epsilon"),Flo(1.1102230246251568e-16)) |> ignore
+  set(sym("double-float-epsilon"), Flo(1.1102230246251568e-16)) |> ignore
   set(sym("most-positive-fixnum"), Fix(4611686018427387903L)) |> ignore
   set(sym("most-negative-fixnum"), Fix(-4611686018427387904L)) |> ignore
 }
@@ -88,8 +86,8 @@ fn init_cl_specials() -> Unit {
 fn check_arity_range(
   name : String,
   args : Array[Value],
-  min : Int,
-  max : Int,
+  min : Int32,
+  max : Int32,
 ) -> Unit raise {
   let n = args.length()
   if n < min || (max >= 0 && n > max) {
@@ -99,7 +97,7 @@ fn check_arity_range(
 
 ///|
 /// Raise the "expected exactly N arguments" error for a fixed arity.
-fn check_arity(name : String, args : Array[Value], n : Int) -> Unit raise {
+fn check_arity(name : String, args : Array[Value], n : Int32) -> Unit raise {
   check_arity_range(name, args, n, n)
 }
 
@@ -107,8 +105,8 @@ fn check_arity(name : String, args : Array[Value], n : Int) -> Unit raise {
 fn arity_error(
   name : String,
   args : Array[Value],
-  min : Int,
-  max : Int,
+  min : Int32,
+  max : Int32,
 ) -> Value raise {
   let fname = if name.has_prefix("$") || name.has_prefix("%") {
     name.substring(start=1)
@@ -319,15 +317,13 @@ fn merr(fmt : String, args : Array[Value]) -> Value raise {
 /// specials whose new values are assigned inside `f`).
 fn[T] save_specials(syms : Array[Value], f : () -> T raise) -> T raise {
   let saved = syms.map(s => (s, symval(s), boundp(s)))
-  defer {
-    for e in saved {
-      if e.2 {
-        set(e.0, e.1) |> ignore
-      } else {
-        makunbound(e.0) |> ignore
-      }
+  defer (for e in saved {
+    if e.2 {
+      set(e.0, e.1) |> ignore
+    } else {
+      makunbound(e.0) |> ignore
     }
-  }
+  })
   f()
 }
 
@@ -360,7 +356,7 @@ fn is_maxima_error(e : Error) -> Bool {
 /// if a Maxima error or Lisp error was signalled. Non-error control
 /// transfers (throw, return-from, go) propagate.
 fn errset(f : () -> Value raise) -> Value? raise {
-  f() catch {
+  try f() catch {
     LispError::Throw(_, _) as e => raise e
     LispError::ReturnFrom(_, _) as e => raise e
     LispError::Go(_) as e => raise e
@@ -384,7 +380,7 @@ declare fn maxima_lit(s : String) -> Value raise
 fn defmfun_check_keywords(
   fname : Value,
   args : Array[Value],
-  start : Int,
+  start : Int32,
   specs : Array[(Value, Value)],
 ) -> Unit raise {
   if start >= args.length() {

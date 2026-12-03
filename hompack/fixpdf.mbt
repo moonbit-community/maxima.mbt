@@ -2,105 +2,104 @@
 // share/{hompack/lisp,lapack/blas}/fixpdf.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let fixpdf_limitd : Int32 = 1000
 
 ///|
-let fixpdf_limitd : Int = 1000
+let fixpdf_y1sout : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_y1sout : Ref[Double] = { val: 0.0 }
+let fixpdf_xold : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_xold : Ref[Double] = { val: 0.0 }
+let fixpdf_sqnp1 : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_sqnp1 : Ref[Double] = { val: 0.0 }
+let fixpdf_sout : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_sout : Ref[Double] = { val: 0.0 }
+let fixpdf_sb : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_sb : Ref[Double] = { val: 0.0 }
+let fixpdf_sa : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_sa : Ref[Double] = { val: 0.0 }
+let fixpdf_s99 : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_s99 : Ref[Double] = { val: 0.0 }
+let fixpdf_s : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_s : Ref[Double] = { val: 0.0 }
+let fixpdf_hold : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_hold : Ref[Double] = { val: 0.0 }
+let fixpdf_h : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_h : Ref[Double] = { val: 0.0 }
+let fixpdf_epst : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_epst : Ref[Double] = { val: 0.0 }
+let fixpdf_epsstp : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_epsstp : Ref[Double] = { val: 0.0 }
+let fixpdf_curtol : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_curtol : Ref[Double] = { val: 0.0 }
+let fixpdf_cursw : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_cursw : Ref[Double] = { val: 0.0 }
+let fixpdf_aold : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpdf_aold : Ref[Double] = { val: 0.0 }
+let fixpdf_np1 : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_np1 : Ref[Int] = { val: 0 }
+let fixpdf_nfec : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_nfec : Ref[Int] = { val: 0 }
+let fixpdf_limit : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_limit : Ref[Int] = { val: 0 }
+let fixpdf_lcode : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_lcode : Ref[Int] = { val: 0 }
+let fixpdf_ksteps : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_ksteps : Ref[Int] = { val: 0 }
+let fixpdf_kold : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_kold : Ref[Int] = { val: 0 }
+let fixpdf_kgi : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_kgi : Ref[Int] = { val: 0 }
+let fixpdf_k : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_k : Ref[Int] = { val: 0 }
+let fixpdf_jw : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_jw : Ref[Int] = { val: 0 }
+let fixpdf_judy : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_judy : Ref[Int] = { val: 0 }
+let fixpdf_j : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_j : Ref[Int] = { val: 0 }
+let fixpdf_ivc : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_ivc : Ref[Int] = { val: 0 }
+let fixpdf_iter : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_iter : Ref[Int] = { val: 0 }
+let fixpdf_iflagc : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpdf_iflagc : Ref[Int] = { val: 0 }
+let fixpdf_st99 : Ref[Bool] = { val: false, }
 
 ///|
-let fixpdf_st99 : Ref[Bool] = { val: false }
+let fixpdf_crash : Ref[Bool] = { val: false, }
 
 ///|
-let fixpdf_crash : Ref[Bool] = { val: false }
-
-///|
-let fixpdf_start : Ref[Bool] = { val: false }
+let fixpdf_start : Ref[Bool] = { val: false, }
 
 ///|
 let fixpdf_gi : FixedArray[Double] = FixedArray::make(11, 0.0)
@@ -115,11 +114,33 @@ let fixpdf_w : FixedArray[Double] = FixedArray::make(12, 0.0)
 let fixpdf_alphas : FixedArray[Double] = FixedArray::make(12, 0.0)
 
 ///|
-let fixpdf_iv : FixedArray[Int] = FixedArray::make(10, 0)
+let fixpdf_iv : FixedArray[Int32] = FixedArray::make(10, 0)
 
 ///|
 /// Translated from HOMPACK routine FIXPDF (share/{hompack/lisp,lapack/blas}/fixpdf.lisp).
-pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps : Double, trace_ : Int, a : FixedArray[Double], ndima : Int, nfe : Int, arclen : Double, yp : FixedArray[Double], ypold : FixedArray[Double], qr : FixedArray[Double], alpha : FixedArray[Double], tz : FixedArray[Double], pivot : FixedArray[Int], wt : FixedArray[Double], phi : FixedArray[Double], p : FixedArray[Double], par : FixedArray[Double], ipar : FixedArray[Int]) -> (Int, Double, Double, Int, Double) raise {
+pub fn fixpdf(
+  n : Int32,
+  y : FixedArray[Double],
+  iflag : Int32,
+  arctol : Double,
+  eps : Double,
+  trace_ : Int32,
+  a : FixedArray[Double],
+  ndima : Int32,
+  nfe : Int32,
+  arclen : Double,
+  yp : FixedArray[Double],
+  ypold : FixedArray[Double],
+  qr : FixedArray[Double],
+  alpha : FixedArray[Double],
+  tz : FixedArray[Double],
+  pivot : FixedArray[Int32],
+  wt : FixedArray[Double],
+  phi : FixedArray[Double],
+  p : FixedArray[Double],
+  par : FixedArray[Double],
+  ipar : FixedArray[Int32],
+) -> (Int32, Double, Double, Int32, Double) raise {
   let mut iflag = iflag
   let mut arctol = arctol
   let mut eps = eps
@@ -129,10 +150,10 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
   tb1~: while true {
     match pc2 {
       0 => {
-        if (n <= 0) || (eps <= ((Float::from_double(0.0)).to_double())) {
+        if n <= 0 || eps <= Float::from_double(0.0).to_double() {
           iflag = 7
         }
-        if (iflag >= (-2)) && (iflag <= 0) {
+        if iflag >= -2 && iflag <= 0 {
           pc2 = 1
           continue tb1~
         }
@@ -148,39 +169,39 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
         return (iflag, arctol, eps, nfe, arclen)
       }
       1 => {
-        arclen = (Float::from_double(0.0)).to_double()
-        fixpdf_s.val = (Float::from_double(0.0)).to_double()
-        if arctol <= ((Float::from_double(0.0)).to_double()) {
-          arctol = ((Float::from_double(0.5)).to_double()) * (f_sqrt(eps))
+        arclen = Float::from_double(0.0).to_double()
+        fixpdf_s.val = Float::from_double(0.0).to_double()
+        if arctol <= Float::from_double(0.0).to_double() {
+          arctol = Float::from_double(0.5).to_double() * f_sqrt(eps)
         }
         fixpdf_nfec.val = 0
         fixpdf_iflagc.val = iflag
         fixpdf_np1.val = n + 1
         fixpdf_sqnp1.val = f_sqrt(fixpdf_np1.val.to_double())
-        fixpdf_cursw.val = (Float::from_double(10.0)).to_double()
+        fixpdf_cursw.val = Float::from_double(10.0).to_double()
         fixpdf_st99.val = false
         fixpdf_start.val = true
         fixpdf_crash.val = false
-        fixpdf_hold.val = (Float::from_double(1.0)).to_double()
-        fixpdf_h.val = (Float::from_double(0.1)).to_double()
+        fixpdf_hold.val = Float::from_double(1.0).to_double()
+        fixpdf_h.val = Float::from_double(0.1).to_double()
         fixpdf_epsstp.val = arctol
         fixpdf_ksteps.val = 0
-        ypold[1 - 1] = (Float::from_double(1.0)).to_double()
-        yp[1 - 1] = (Float::from_double(1.0)).to_double()
-        y[1 - 1] = (Float::from_double(0.0)).to_double()
+        ypold[1 - 1] = Float::from_double(1.0).to_double()
+        yp[1 - 1] = Float::from_double(1.0).to_double()
+        y[1 - 1] = Float::from_double(0.0).to_double()
         let mut cnt3 = i_max(0, (fixpdf_np1.val - 2 + 1) / 1)
         fixpdf_j.val = 2
         while cnt3 > 0 {
-          ypold[fixpdf_j.val - 1] = (Float::from_double(0.0)).to_double()
-          yp[fixpdf_j.val - 1] = (Float::from_double(0.0)).to_double()
+          ypold[fixpdf_j.val - 1] = Float::from_double(0.0).to_double()
+          yp[fixpdf_j.val - 1] = Float::from_double(0.0).to_double()
           fixpdf_j.val = fixpdf_j.val + 1
           cnt3 = cnt3 - 1
         }
-        if fixpdf_iflagc.val >= (-1) {
+        if fixpdf_iflagc.val >= -1 {
           let mut cnt4 = i_max(0, (fixpdf_np1.val - 2 + 1) / 1)
           fixpdf_j.val = 2
           while cnt4 > 0 {
-            a[(fixpdf_j.val - 1) - 1] = y[fixpdf_j.val - 1]
+            a[fixpdf_j.val - 1 - 1] = y[fixpdf_j.val - 1]
             fixpdf_j.val = fixpdf_j.val + 1
             cnt4 = cnt4 - 1
           }
@@ -201,28 +222,29 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
           tb6~: while true {
             match pc7 {
               0 => {
-                if y[1 - 1] < ((Float::from_double(0.0)).to_double()) {
+                if y[1 - 1] < Float::from_double(0.0).to_double() {
                   arclen = arclen + fixpdf_s.val
                   iflag = 5
                   return (iflag, arctol, eps, nfe, arclen)
                 }
-                if fixpdf_s.val <= (((Float::from_double(7.0)).to_double()) * fixpdf_sqnp1.val) {
+                if fixpdf_s.val <=
+                  Float::from_double(7.0).to_double() * fixpdf_sqnp1.val {
                   pc7 = 2
                   continue tb6~
                 }
                 arclen = arclen + fixpdf_s.val
-                fixpdf_s.val = (Float::from_double(0.0)).to_double()
+                fixpdf_s.val = Float::from_double(0.0).to_double()
                 pc7 = 1
                 continue tb6~
               }
               1 => {
                 fixpdf_start.val = true
                 fixpdf_crash.val = false
-                if fixpdf_iflagc.val == (-2) {
+                if fixpdf_iflagc.val == -2 {
                   let mut cnt8 = i_max(0, (ndima - 1 + 1) / 1)
                   fixpdf_jw.val = 1
                   while cnt8 > 0 {
-                    qr[(fixpdf_jw.val - 1) + n * (1 - 1)] = a[fixpdf_jw.val - 1]
+                    qr[fixpdf_jw.val - 1 + n * (1 - 1)] = a[fixpdf_jw.val - 1]
                     fixpdf_jw.val = fixpdf_jw.val + 1
                     cnt8 = cnt8 - 1
                   }
@@ -230,8 +252,10 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                   let mut cnt9 = i_max(0, (ndima - 1 + 1) / 1)
                   fixpdf_jw.val = 1
                   while cnt9 > 0 {
-                    fixpdf_aold.val = qr[(fixpdf_jw.val - 1) + n * (1 - 1)]
-                    if (d_abs((a[fixpdf_jw.val - 1] + (-fixpdf_aold.val)))) > (((Float::from_double(1.0)).to_double()) + (d_abs(fixpdf_aold.val))) {
+                    fixpdf_aold.val = qr[fixpdf_jw.val - 1 + n * (1 - 1)]
+                    if d_abs(a[fixpdf_jw.val - 1] + -fixpdf_aold.val) >
+                      Float::from_double(1.0).to_double() +
+                      d_abs(fixpdf_aold.val) {
                       arclen = arclen + fixpdf_s.val
                       iflag = 5
                       return (iflag, arctol, eps, nfe, arclen)
@@ -245,12 +269,21 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                   fixpdf_jw.val = 1
                   while cnt10 > 0 {
                     fixpdf_aold.val = a[fixpdf_jw.val - 1]
-                    if fixpdf_iflagc.val == (-1) {
-                      a[fixpdf_jw.val - 1] = ((y[1 - 1] * yp[fixpdf_jw.val - 1]) / (((Float::from_double(1.0)).to_double()) - y[1 - 1])) + y[(fixpdf_jw.val + 1) - 1]
+                    if fixpdf_iflagc.val == -1 {
+                      a[fixpdf_jw.val - 1] = y[1 - 1] *
+                        yp[fixpdf_jw.val - 1] /
+                        (Float::from_double(1.0).to_double() - y[1 - 1]) +
+                        y[fixpdf_jw.val + 1 - 1]
                     } else {
-                      a[fixpdf_jw.val - 1] = (y[(fixpdf_jw.val + 1) - 1] - (y[1 - 1] * yp[fixpdf_jw.val - 1])) / (((Float::from_double(1.0)).to_double()) - y[1 - 1])
+                      a[fixpdf_jw.val - 1] = (
+                          y[fixpdf_jw.val + 1 - 1] -
+                          y[1 - 1] * yp[fixpdf_jw.val - 1]
+                        ) /
+                        (Float::from_double(1.0).to_double() - y[1 - 1])
                     }
-                    if (d_abs((a[fixpdf_jw.val - 1] + (-fixpdf_aold.val)))) > (((Float::from_double(1.0)).to_double()) + (d_abs(fixpdf_aold.val))) {
+                    if d_abs(a[fixpdf_jw.val - 1] + -fixpdf_aold.val) >
+                      Float::from_double(1.0).to_double() +
+                      d_abs(fixpdf_aold.val) {
                       arclen = arclen + fixpdf_s.val
                       iflag = 5
                       return (iflag, arctol, eps, nfe, arclen)
@@ -263,7 +296,8 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                 continue tb6~
               }
               2 => {
-                if (y[1 - 1] <= ((Float::from_double(0.99)).to_double())) || fixpdf_st99.val {
+                if y[1 - 1] <= Float::from_double(0.99).to_double() ||
+                  fixpdf_st99.val {
                   pc7 = 4
                   continue tb6~
                 }
@@ -283,15 +317,71 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                 let mut cnt11 = i_max(0, (fixpdf_np1.val - 1 + 1) / 1)
                 fixpdf_jw.val = 1
                 while cnt11 > 0 {
-                  if (d_abs((yp[fixpdf_jw.val - 1] + (-ypold[fixpdf_jw.val - 1])))) <= fixpdf_curtol.val {
-                    wt[fixpdf_jw.val - 1] = (d_abs(y[fixpdf_jw.val - 1])) + ((Float::from_double(1.0)).to_double())
+                  if d_abs(yp[fixpdf_jw.val - 1] + -ypold[fixpdf_jw.val - 1]) <=
+                    fixpdf_curtol.val {
+                    wt[fixpdf_jw.val - 1] = d_abs(y[fixpdf_jw.val - 1]) +
+                      Float::from_double(1.0).to_double()
                   } else {
-                    wt[fixpdf_jw.val - 1] = ((d_abs(y[fixpdf_jw.val - 1])) + ((Float::from_double(1.0)).to_double())) * fixpdf_epst.val
+                    wt[fixpdf_jw.val - 1] = (
+                        d_abs(y[fixpdf_jw.val - 1]) +
+                        Float::from_double(1.0).to_double()
+                      ) *
+                      fixpdf_epst.val
                   }
                   fixpdf_jw.val = fixpdf_jw.val + 1
                   cnt11 = cnt11 - 1
                 }
-                let (mv12, mv13, mv14, mv15, mv16, mv17, mv18, mv19, mv20, mv21, mv22, mv23, mv24, mv25) = steps(fode, fixpdf_np1.val, y, fixpdf_s.val, fixpdf_h.val, fixpdf_epsstp.val, wt, fixpdf_start.val, fixpdf_hold.val, fixpdf_k.val, fixpdf_kold.val, fixpdf_crash.val, phi, p, yp, fixpdf_alphas, fixpdf_w, fixpdf_g, fixpdf_ksteps.val, fixpdf_xold.val, fixpdf_ivc.val, fixpdf_iv, fixpdf_kgi.val, fixpdf_gi, ypold, a, qr, alpha, tz, pivot, fixpdf_nfec.val, fixpdf_iflagc.val, par, ipar)
+                let (
+                  mv12,
+                  mv13,
+                  mv14,
+                  mv15,
+                  mv16,
+                  mv17,
+                  mv18,
+                  mv19,
+                  mv20,
+                  mv21,
+                  mv22,
+                  mv23,
+                  mv24,
+                  mv25,
+                ) = steps(
+                  fode,
+                  fixpdf_np1.val,
+                  y,
+                  fixpdf_s.val,
+                  fixpdf_h.val,
+                  fixpdf_epsstp.val,
+                  wt,
+                  fixpdf_start.val,
+                  fixpdf_hold.val,
+                  fixpdf_k.val,
+                  fixpdf_kold.val,
+                  fixpdf_crash.val,
+                  phi,
+                  p,
+                  yp,
+                  fixpdf_alphas,
+                  fixpdf_w,
+                  fixpdf_g,
+                  fixpdf_ksteps.val,
+                  fixpdf_xold.val,
+                  fixpdf_ivc.val,
+                  fixpdf_iv,
+                  fixpdf_kgi.val,
+                  fixpdf_gi,
+                  ypold,
+                  a,
+                  qr,
+                  alpha,
+                  tz,
+                  pivot,
+                  fixpdf_nfec.val,
+                  fixpdf_iflagc.val,
+                  par,
+                  ipar,
+                )
                 fixpdf_s.val = mv12
                 fixpdf_h.val = mv13
                 fixpdf_epsstp.val = mv14
@@ -317,7 +407,29 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                     fa26.push(AD(y[di27 - 1]))
                     di27 = di27 + 1
                   }
-                  fformat(trace_, [Lit("~%"), Lit(" STEP"), Rep(1, [Dir("~5D")]), Lit("~3@T"), Lit("NFE ="), Rep(1, [Dir("~5D")]), Lit("~3@T"), Lit("ARC LENGTH ="), Rep(1, [Dir("~9,4,0,'*,F")]), Lit("~3@T"), Lit("LAMBDA ="), Rep(1, [Dir("~7,4,0,'*,F")]), Lit("~5@T"), Lit("X vector:"), Lit("~%"), Forever([Lit("~1@T"), Rep(6, [Dir("~12,4,2,0,'*,,'EE")])]), Lit("~%")], fa26)
+                  fformat(
+                    trace_,
+                    [
+                      Lit("~%"),
+                      Lit(" STEP"),
+                      Rep(1, [Dir("~5D")]),
+                      Lit("~3@T"),
+                      Lit("NFE ="),
+                      Rep(1, [Dir("~5D")]),
+                      Lit("~3@T"),
+                      Lit("ARC LENGTH ="),
+                      Rep(1, [Dir("~9,4,0,'*,F")]),
+                      Lit("~3@T"),
+                      Lit("LAMBDA ="),
+                      Rep(1, [Dir("~7,4,0,'*,F")]),
+                      Lit("~5@T"),
+                      Lit("X vector:"),
+                      Lit("~%"),
+                      Forever([Lit("~1@T"), Rep(6, [Dir("~12,4,2,0,'*,,'EE")])]),
+                      Lit("~%"),
+                    ],
+                    fa26,
+                  )
                 }
                 nfe = fixpdf_nfec.val
                 if fixpdf_iflagc.val == 4 {
@@ -334,7 +446,7 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                   fixpdf_limit.val = fixpdf_limit.val - fixpdf_iter.val
                   return (iflag, arctol, eps, nfe, arclen)
                 }
-                if y[1 - 1] >= ((Float::from_double(1.0)).to_double()) {
+                if y[1 - 1] >= Float::from_double(1.0).to_double() {
                   let mut pc29 = 0
                   tb28~: while true {
                     match pc29 {
@@ -343,17 +455,37 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                           pc2 = 4
                           continue tb1~
                         }
-                        fixpdf_s99.val = fixpdf_s.val - (((Float::from_double(0.5)).to_double()) * fixpdf_hold.val)
+                        fixpdf_s99.val = fixpdf_s.val -
+                          Float::from_double(0.5).to_double() * fixpdf_hold.val
                         pc29 = 1
                         continue tb28~
                       }
                       1 => {
-                        sintrp(fixpdf_s.val, y, fixpdf_s99.val, wt, yp, fixpdf_np1.val, fixpdf_kold.val, phi, fixpdf_ivc.val, fixpdf_iv, fixpdf_kgi.val, fixpdf_gi, fixpdf_alphas, fixpdf_g, fixpdf_w, fixpdf_xold.val, p)
-                        if wt[1 - 1] < ((Float::from_double(1.0)).to_double()) {
+                        sintrp(
+                          fixpdf_s.val,
+                          y,
+                          fixpdf_s99.val,
+                          wt,
+                          yp,
+                          fixpdf_np1.val,
+                          fixpdf_kold.val,
+                          phi,
+                          fixpdf_ivc.val,
+                          fixpdf_iv,
+                          fixpdf_kgi.val,
+                          fixpdf_gi,
+                          fixpdf_alphas,
+                          fixpdf_g,
+                          fixpdf_w,
+                          fixpdf_xold.val,
+                          p,
+                        )
+                        if wt[1 - 1] < Float::from_double(1.0).to_double() {
                           pc29 = 2
                           continue tb28~
                         }
-                        fixpdf_s99.val = ((Float::from_double(0.5)).to_double()) * ((fixpdf_s.val - fixpdf_hold.val) + fixpdf_s99.val)
+                        fixpdf_s99.val = Float::from_double(0.5).to_double() *
+                          (fixpdf_s.val - fixpdf_hold.val + fixpdf_s99.val)
                         pc29 = 1
                         continue tb28~
                       }
@@ -393,7 +525,15 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
         continue tb1~
       }
       5 => {
-        let (mv31, mv32, mv33, mv34) = root(fixpdf_sout.val, fixpdf_y1sout.val, fixpdf_sa.val, fixpdf_sb.val, eps, eps, fixpdf_lcode.val)
+        let (mv31, mv32, mv33, mv34) = root(
+          fixpdf_sout.val,
+          fixpdf_y1sout.val,
+          fixpdf_sa.val,
+          fixpdf_sb.val,
+          eps,
+          eps,
+          fixpdf_lcode.val,
+        )
         fixpdf_sout.val = mv31
         fixpdf_sa.val = mv32
         fixpdf_sb.val = mv33
@@ -402,8 +542,26 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
           pc2 = 6
           continue tb1~
         }
-        sintrp(fixpdf_s.val, y, fixpdf_sout.val, wt, yp, fixpdf_np1.val, fixpdf_kold.val, phi, fixpdf_ivc.val, fixpdf_iv, fixpdf_kgi.val, fixpdf_gi, fixpdf_alphas, fixpdf_g, fixpdf_w, fixpdf_xold.val, p)
-        fixpdf_y1sout.val = wt[1 - 1] - ((Float::from_double(1.0)).to_double())
+        sintrp(
+          fixpdf_s.val,
+          y,
+          fixpdf_sout.val,
+          wt,
+          yp,
+          fixpdf_np1.val,
+          fixpdf_kold.val,
+          phi,
+          fixpdf_ivc.val,
+          fixpdf_iv,
+          fixpdf_kgi.val,
+          fixpdf_gi,
+          fixpdf_alphas,
+          fixpdf_g,
+          fixpdf_w,
+          fixpdf_xold.val,
+          p,
+        )
+        fixpdf_y1sout.val = wt[1 - 1] - Float::from_double(1.0).to_double()
         pc2 = 5
         continue tb1~
       }
@@ -413,7 +571,25 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
           iflag = 6
         }
         arclen = arclen + fixpdf_sa.val
-        sintrp(fixpdf_s.val, y, fixpdf_sa.val, wt, yp, fixpdf_np1.val, fixpdf_kold.val, phi, fixpdf_ivc.val, fixpdf_iv, fixpdf_kgi.val, fixpdf_gi, fixpdf_alphas, fixpdf_g, fixpdf_w, fixpdf_xold.val, p)
+        sintrp(
+          fixpdf_s.val,
+          y,
+          fixpdf_sa.val,
+          wt,
+          yp,
+          fixpdf_np1.val,
+          fixpdf_kold.val,
+          phi,
+          fixpdf_ivc.val,
+          fixpdf_iv,
+          fixpdf_kgi.val,
+          fixpdf_gi,
+          fixpdf_alphas,
+          fixpdf_g,
+          fixpdf_w,
+          fixpdf_xold.val,
+          p,
+        )
         let mut cnt35 = i_max(0, (fixpdf_np1.val - 1 + 1) / 1)
         fixpdf_j.val = 1
         while cnt35 > 0 {
@@ -423,9 +599,7 @@ pub fn fixpdf(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
         }
         return (iflag, arctol, eps, nfe, arclen)
       }
-      7 => {
-        return (iflag, arctol, eps, nfe, arclen)
-      }
+      7 => return (iflag, arctol, eps, nfe, arclen)
       _ => panic()
     }
   }

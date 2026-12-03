@@ -2,47 +2,64 @@
 // share/colnew/lisp/newmsh.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine NEWMSH (share/colnew/lisp/newmsh.lisp).
-pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double], xiold_off : Int, z : FixedArray[Double], z_off : Int, dmz : FixedArray[Double], dmz_off : Int, valstr : FixedArray[Double], valstr_off : Int, slope : FixedArray[Double], slope_off : Int, accum : FixedArray[Double], accum_off : Int, nfxpnt : Int, fixpnt : FixedArray[Double]) -> Int {
+pub fn newmsh(
+  mode : Int32,
+  xi : FixedArray[Double],
+  xi_off : Int32,
+  xiold : FixedArray[Double],
+  xiold_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  dmz : FixedArray[Double],
+  dmz_off : Int32,
+  valstr : FixedArray[Double],
+  valstr_off : Int32,
+  slope : FixedArray[Double],
+  slope_off : Int32,
+  accum : FixedArray[Double],
+  accum_off : Int32,
+  nfxpnt : Int32,
+  fixpnt : FixedArray[Double],
+) -> Int32 {
   let mut mode = mode
-  let mut lcarry : Int = 0
-  let mut l : Int = 0
+  let mut lcarry : Int32 = 0
+  let mut l : Int32 = 0
   let mut tsum : Double = 0.0
   let mut accr : Double = 0.0
-  let mut lnew : Int = 0
-  let mut lold : Int = 0
+  let mut lnew : Int32 = 0
+  let mut lold : Int32 = 0
   let mut accl : Double = 0.0
-  let mut in_ : Int = 0
-  let mut nmax2 : Int = 0
-  let mut nmx : Int = 0
-  let mut naccum : Int = 0
+  let mut in_ : Int32 = 0
+  let mut nmax2 : Int32 = 0
+  let mut nmx : Int32 = 0
+  let mut naccum : Int32 = 0
   let mut degequ : Double = 0.0
   let mut avrg : Double = 0.0
   let mut temp : Double = 0.0
-  let mut iflip : Int = 0
+  let mut iflip : Int32 = 0
   let mut slphmx : Double = 0.0
-  let mut jz : Int = 0
-  let mut jj : Int = 0
+  let mut jz : Int32 = 0
+  let mut jj : Int32 = 0
   let mut oneovh : Double = 0.0
   let mut hiold : Double = 0.0
   let mut x : Double = 0.0
   let mut hd6 : Double = 0.0
-  let mut kstore : Int = 0
-  let mut n2 : Int = 0
+  let mut kstore : Int32 = 0
+  let mut n2 : Int32 = 0
   let mut dx : Double = 0.0
-  let mut nregn : Int = 0
-  let mut nmin : Int = 0
-  let mut iright : Int = 0
+  let mut nregn : Int32 = 0
+  let mut nmin : Int32 = 0
+  let mut iright : Int32 = 0
   let mut xright : Double = 0.0
   let mut xleft : Double = 0.0
-  let mut ileft : Int = 0
-  let mut np1 : Int = 0
-  let mut j : Int = 0
-  let mut i : Int = 0
-  let mut noldp1 : Int = 0
-  let mut nfxp1 : Int = 0
+  let mut ileft : Int32 = 0
+  let mut np1 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut i : Int32 = 0
+  let mut noldp1 : Int32 = 0
+  let mut nfxp1 : Int32 = 0
   let d2 : FixedArray[Double] = FixedArray::make(40, 0.0)
   let d1 : FixedArray[Double] = FixedArray::make(40, 0.0)
   let dummy : FixedArray[Double] = FixedArray::make(1, 0.0)
@@ -96,7 +113,18 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
             fa3.push(AD(xiold[xiold_off + (di4 - 1)]))
             di4 = di4 + 1
           }
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" THE FORMER MESH (OF"), Rep(1, [Dir("~5D")]), Lit(" SUBINTERVALS),"), Rep(100, [Lit("~%"), Rep(8, [Dir("~12,6,0,'*,F")])]), Lit("~%")], fa3)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("~%"),
+              Lit(" THE FORMER MESH (OF"),
+              Rep(1, [Dir("~5D")]),
+              Lit(" SUBINTERVALS),"),
+              Rep(100, [Lit("~%"), Rep(8, [Dir("~12,6,0,'*,F")])]),
+              Lit("~%"),
+            ],
+            fa3,
+          )
         }
         if colnln_part_0[4] != 3 {
           pc2 = 3
@@ -144,26 +172,31 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
                   continue tb7~
                 }
                 xright = fixpnt[j - 1]
-                nmin = f_int(((((xright - colsid_part_0[40]) / (colsid_part_0[41] - colsid_part_0[40])) * (colapr_part_0[0].to_double())) + 1.5))
-                if nmin > ((colapr_part_0[0] - nfxpnt) + j) {
-                  nmin = (colapr_part_0[0] - nfxpnt) + j
+                nmin = f_int(
+                  (xright - colsid_part_0[40]) /
+                  (colsid_part_0[41] - colsid_part_0[40]) *
+                  colapr_part_0[0].to_double() +
+                  1.5,
+                )
+                if nmin > colapr_part_0[0] - nfxpnt + j {
+                  nmin = colapr_part_0[0] - nfxpnt + j
                 }
-                iright = i_max((ileft + 1), nmin)
+                iright = i_max(ileft + 1, nmin)
                 pc8 = 1
                 continue tb7~
               }
               1 => {
                 xi[xi_off + (iright - 1)] = xright
-                nregn = (iright - ileft) - 1
+                nregn = iright - ileft - 1
                 if nregn == 0 {
                   pc8 = 2
                   continue tb7~
                 }
-                dx = (xright - xleft) / ((nregn + 1).to_double())
+                dx = (xright - xleft) / (nregn + 1).to_double()
                 let mut cnt9 = i_max(0, (nregn - 1 + 1) / 1)
                 i = 1
                 while cnt9 > 0 {
-                  xi[xi_off + ((ileft + i) - 1)] = xleft + ((i.to_double()) * dx)
+                  xi[xi_off + (ileft + i - 1)] = xleft + i.to_double() * dx
                   i = i + 1
                   cnt9 = cnt9 - 1
                 }
@@ -201,7 +234,11 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
       6 => {
         if colout_part_1[1] < 1 {
           let fa10 : Array[FArg] = []
-          fformat(colout_part_1[0], [Lit("~%"), Lit("  EXPECTED N TOO LARGE "), Lit("~%")], fa10)
+          fformat(
+            colout_part_1[0],
+            [Lit("~%"), Lit("  EXPECTED N TOO LARGE "), Lit("~%")],
+            fa10,
+          )
         }
         colapr_part_0[0] = n2
         return mode
@@ -215,14 +252,67 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
         let mut cnt11 = i_max(0, (colapr_part_0[1] - 1 + 1) / 1)
         i = 1
         while cnt11 > 0 {
-          hd6 = (xiold[xiold_off + ((i + 1) - 1)] - xiold[xiold_off + (i - 1)]) / 6.0
+          hd6 = (xiold[xiold_off + (i + 1 - 1)] - xiold[xiold_off + (i - 1)]) /
+            6.0
           x = xiold[xiold_off + (i - 1)] + hd6
-          let (mv12, mv13) = approx(i, x, valstr, valstr_off + (kstore - 1), colbas_part_0, 224 + ((1 - 1) + 28 * (1 - 1)), dummy, 0, xiold, xiold_off, colapr_part_0[1], z, z_off, dmz, dmz_off, colord_part_0[0], colord_part_0[1], colord_part_0[4], colord_part_0, 5, colord_part_0[2], 4, dummy, 0, 0)
+          let (mv12, mv13) = approx(
+            i,
+            x,
+            valstr,
+            valstr_off + (kstore - 1),
+            colbas_part_0,
+            224 + (1 - 1 + 28 * (1 - 1)),
+            dummy,
+            0,
+            xiold,
+            xiold_off,
+            colapr_part_0[1],
+            z,
+            z_off,
+            dmz,
+            dmz_off,
+            colord_part_0[0],
+            colord_part_0[1],
+            colord_part_0[4],
+            colord_part_0,
+            5,
+            colord_part_0[2],
+            4,
+            dummy,
+            0,
+            0,
+          )
           i = mv12
           x = mv13
-          x = x + (4.0 * hd6)
-          kstore = kstore + (3 * colord_part_0[2])
-          let (mv14, mv15) = approx(i, x, valstr, valstr_off + (kstore - 1), colbas_part_0, 224 + ((1 - 1) + 28 * (4 - 1)), dummy, 0, xiold, xiold_off, colapr_part_0[1], z, z_off, dmz, dmz_off, colord_part_0[0], colord_part_0[1], colord_part_0[4], colord_part_0, 5, colord_part_0[2], 4, dummy, 0, 0)
+          x = x + 4.0 * hd6
+          kstore = kstore + 3 * colord_part_0[2]
+          let (mv14, mv15) = approx(
+            i,
+            x,
+            valstr,
+            valstr_off + (kstore - 1),
+            colbas_part_0,
+            224 + (1 - 1 + 28 * (4 - 1)),
+            dummy,
+            0,
+            xiold,
+            xiold_off,
+            colapr_part_0[1],
+            z,
+            z_off,
+            dmz,
+            dmz_off,
+            colord_part_0[0],
+            colord_part_0[1],
+            colord_part_0[4],
+            colord_part_0,
+            5,
+            colord_part_0[2],
+            4,
+            dummy,
+            0,
+            0,
+          )
           i = mv14
           x = mv15
           kstore = kstore + colord_part_0[2]
@@ -238,7 +328,7 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
         i = 1
         while cnt16 > 0 {
           x = xi[xi_off + (i - 1)]
-          hd6 = (xi[xi_off + ((i + 1) - 1)] - xi[xi_off + (i - 1)]) / 6.0
+          hd6 = (xi[xi_off + (i + 1 - 1)] - xi[xi_off + (i - 1)]) / 6.0
           let mut cnt17 = i_max(0, (4 - 1 + 1) / 1)
           j = 1
           while cnt17 > 0 {
@@ -246,7 +336,33 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
             if j == 3 {
               x = x + hd6
             }
-            let (mv18, mv19) = approx(i, x, valstr, valstr_off + (kstore - 1), colbas_part_0, 224 + ((1 - 1) + 28 * (j - 1)), dummy, 0, xiold, xiold_off, colapr_part_0[1], z, z_off, dmz, dmz_off, colord_part_0[0], colord_part_0[1], colord_part_0[4], colord_part_0, 5, colord_part_0[2], 4, dummy, 0, 0)
+            let (mv18, mv19) = approx(
+              i,
+              x,
+              valstr,
+              valstr_off + (kstore - 1),
+              colbas_part_0,
+              224 + (1 - 1 + 28 * (j - 1)),
+              dummy,
+              0,
+              xiold,
+              xiold_off,
+              colapr_part_0[1],
+              z,
+              z_off,
+              dmz,
+              dmz_off,
+              colord_part_0[0],
+              colord_part_0[1],
+              colord_part_0[4],
+              colord_part_0,
+              5,
+              colord_part_0[2],
+              4,
+              dummy,
+              0,
+              0,
+            )
             i = mv18
             x = mv19
             kstore = kstore + colord_part_0[2]
@@ -267,8 +383,11 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
         let mut cnt20 = i_max(0, (colapr_part_0[0] - 1 + 1) / 1)
         i = 1
         while cnt20 > 0 {
-          xi[xi_off + (j - 1)] = (xiold[xiold_off + (i - 1)] + xiold[xiold_off + ((i + 1) - 1)]) / 2.0
-          xi[xi_off + ((j + 1) - 1)] = xiold[xiold_off + ((i + 1) - 1)]
+          xi[xi_off + (j - 1)] = (
+              xiold[xiold_off + (i - 1)] + xiold[xiold_off + (i + 1 - 1)]
+            ) /
+            2.0
+          xi[xi_off + (j + 1 - 1)] = xiold[xiold_off + (i + 1 - 1)]
           j = j + 2
           i = i + 1
           cnt20 = cnt20 - 1
@@ -282,7 +401,7 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
           pc2 = 5
           continue tb1~
         }
-        if colapr_part_0[1] <= (2 * nfxpnt) {
+        if colapr_part_0[1] <= 2 * nfxpnt {
           pc2 = 5
           continue tb1~
         }
@@ -299,49 +418,100 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
         while cnt21 > 0 {
           jj = colest_part_1[j - 1]
           jz = colest_part_1[40 + (j - 1)]
-          slope[slope_off + (1 - 1)] = d_max(slope[slope_off + (1 - 1)], f_pow(((((d_abs((d2[jj - 1] - d1[jj - 1]))) * colest_part_0[40 + (j - 1)]) * oneovh) / (1.0 + (d_abs(z[z_off + (jz - 1)])))), colest_part_0[160 + (j - 1)]))
+          slope[slope_off + (1 - 1)] = d_max(
+            slope[slope_off + (1 - 1)],
+            f_pow(
+              d_abs(d2[jj - 1] - d1[jj - 1]) *
+              colest_part_0[40 + (j - 1)] *
+              oneovh /
+              (1.0 + d_abs(z[z_off + (jz - 1)])),
+              colest_part_0[160 + (j - 1)],
+            ),
+          )
           j = j + 1
           cnt21 = cnt21 - 1
         }
-        slphmx = slope[slope_off + (1 - 1)] * (xiold[xiold_off + (2 - 1)] - xiold[xiold_off + (1 - 1)])
+        slphmx = slope[slope_off + (1 - 1)] *
+          (xiold[xiold_off + (2 - 1)] - xiold[xiold_off + (1 - 1)])
         accum[accum_off + (2 - 1)] = slphmx
         iflip = 1
         let mut cnt22 = i_max(0, (colapr_part_0[1] - 2 + 1) / 1)
         i = 2
         while cnt22 > 0 {
-          hiold = xiold[xiold_off + ((i + 1) - 1)] - xiold[xiold_off + (i - 1)]
-          if iflip == (-1) {
-            horder(i, d1, hiold, dmz, dmz_off, colord_part_0[1], colord_part_0[0])
+          hiold = xiold[xiold_off + (i + 1 - 1)] - xiold[xiold_off + (i - 1)]
+          if iflip == -1 {
+            horder(
+              i,
+              d1,
+              hiold,
+              dmz,
+              dmz_off,
+              colord_part_0[1],
+              colord_part_0[0],
+            )
           }
           if iflip == 1 {
-            horder(i, d2, hiold, dmz, dmz_off, colord_part_0[1], colord_part_0[0])
+            horder(
+              i,
+              d2,
+              hiold,
+              dmz,
+              dmz_off,
+              colord_part_0[1],
+              colord_part_0[0],
+            )
           }
-          oneovh = 2.0 / (xiold[xiold_off + ((i + 1) - 1)] - xiold[xiold_off + ((i - 1) - 1)])
+          oneovh = 2.0 /
+            (xiold[xiold_off + (i + 1 - 1)] - xiold[xiold_off + (i - 1 - 1)])
           slope[slope_off + (i - 1)] = 0.0
           let mut cnt23 = i_max(0, (colest_part_1[80] - 1 + 1) / 1)
           j = 1
           while cnt23 > 0 {
             jj = colest_part_1[j - 1]
-            jz = colest_part_1[40 + (j - 1)] + ((i - 1) * colord_part_0[2])
-            slope[slope_off + (i - 1)] = d_max(slope[slope_off + (i - 1)], f_pow(((((d_abs((d2[jj - 1] - d1[jj - 1]))) * colest_part_0[40 + (j - 1)]) * oneovh) / (1.0 + (d_abs(z[z_off + (jz - 1)])))), colest_part_0[160 + (j - 1)]))
+            jz = colest_part_1[40 + (j - 1)] + (i - 1) * colord_part_0[2]
+            slope[slope_off + (i - 1)] = d_max(
+              slope[slope_off + (i - 1)],
+              f_pow(
+                d_abs(d2[jj - 1] - d1[jj - 1]) *
+                colest_part_0[40 + (j - 1)] *
+                oneovh /
+                (1.0 + d_abs(z[z_off + (jz - 1)])),
+                colest_part_0[160 + (j - 1)],
+              ),
+            )
             j = j + 1
             cnt23 = cnt23 - 1
           }
-          temp = slope[slope_off + (i - 1)] * (xiold[xiold_off + ((i + 1) - 1)] - xiold[xiold_off + (i - 1)])
+          temp = slope[slope_off + (i - 1)] *
+            (xiold[xiold_off + (i + 1 - 1)] - xiold[xiold_off + (i - 1)])
           slphmx = d_max(slphmx, temp)
-          accum[accum_off + ((i + 1) - 1)] = accum[accum_off + (i - 1)] + temp
+          accum[accum_off + (i + 1 - 1)] = accum[accum_off + (i - 1)] + temp
           iflip = -iflip
           i = i + 1
           cnt22 = cnt22 - 1
         }
-        avrg = (accum[accum_off + ((colapr_part_0[1] + 1) - 1)]) / (colapr_part_0[1].to_double())
-        degequ = avrg / (d_max(slphmx, colout_part_0[0]))
-        naccum = f_int(((accum[accum_off + ((colapr_part_0[1] + 1) - 1)]) + 1.0))
+        avrg = accum[accum_off + (colapr_part_0[1] + 1 - 1)] /
+          colapr_part_0[1].to_double()
+        degequ = avrg / d_max(slphmx, colout_part_0[0])
+        naccum = f_int(accum[accum_off + (colapr_part_0[1] + 1 - 1)] + 1.0)
         if colout_part_1[1] < 0 {
           let fa24 : Array[FArg] = []
           fa24.push(AD(degequ))
           fa24.push(AI(naccum))
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" MESH SELECTION INFO,"), Lit("~%"), Lit(" DEGREE OF EQUIDISTRIBUTION = "), Rep(1, [Dir("~8,5,0,'*,F")]), Lit(" PREDICTION FOR REQUIRED N ="), Rep(1, [Dir("~8D")]), Lit("~%")], fa24)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("~%"),
+              Lit(" MESH SELECTION INFO,"),
+              Lit("~%"),
+              Lit(" DEGREE OF EQUIDISTRIBUTION = "),
+              Rep(1, [Dir("~8,5,0,'*,F")]),
+              Lit(" PREDICTION FOR REQUIRED N ="),
+              Rep(1, [Dir("~8D")]),
+              Lit("~%"),
+            ],
+            fa24,
+          )
         }
         if avrg < colout_part_0[0] {
           pc2 = 5
@@ -351,7 +521,7 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
           pc2 = 5
           continue tb1~
         }
-        nmx = (i_max((colapr_part_0[1] + 1), naccum)) / 2
+        nmx = i_max(colapr_part_0[1] + 1, naccum) / 2
         nmax2 = colapr_part_0[2] / 2
         colapr_part_0[0] = i_min(i_min(nmax2, colapr_part_0[1]), nmx)
         pc2 = 11
@@ -366,10 +536,10 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
         if colapr_part_0[0] < colapr_part_0[1] {
           colmsh_part_0[1] = colmsh_part_0[2]
         }
-        if colapr_part_0[0] > (colapr_part_0[1] / 2) {
+        if colapr_part_0[0] > colapr_part_0[1] / 2 {
           colmsh_part_0[3] = 1
         }
-        if colapr_part_0[0] == (colapr_part_0[1] / 2) {
+        if colapr_part_0[0] == colapr_part_0[1] / 2 {
           colmsh_part_0[3] = colmsh_part_0[3] + 1
         }
         colmsh_part_0[0] = 0
@@ -377,7 +547,7 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
         accl = 0.0
         lold = 2
         xi[xi_off + (1 - 1)] = colsid_part_0[40]
-        xi[xi_off + ((colapr_part_0[0] + 1) - 1)] = colsid_part_0[41]
+        xi[xi_off + (colapr_part_0[0] + 1 - 1)] = colsid_part_0[41]
         let mut cnt25 = i_max(0, (nfxp1 - 1 + 1) / 1)
         i = 1
         while cnt25 > 0 {
@@ -404,10 +574,17 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
                 continue tb26~
               }
               1 => {
-                accr = accum[accum_off + (lnew - 1)] + ((fixpnt[i - 1] - xiold[xiold_off + (lnew - 1)]) * slope[slope_off + ((lnew - 1) - 1)])
-                nregn = f_int(((((accr - accl) / accum[accum_off + (noldp1 - 1)]) * (colapr_part_0[0].to_double())) - 0.5))
-                nregn = i_min(nregn, (((colapr_part_0[0] - in_) - nfxp1) + i))
-                xi[xi_off + (((in_ + nregn) + 1) - 1)] = fixpnt[i - 1]
+                accr = accum[accum_off + (lnew - 1)] +
+                  (fixpnt[i - 1] - xiold[xiold_off + (lnew - 1)]) *
+                  slope[slope_off + (lnew - 1 - 1)]
+                nregn = f_int(
+                  (accr - accl) /
+                  accum[accum_off + (noldp1 - 1)] *
+                  colapr_part_0[0].to_double() -
+                  0.5,
+                )
+                nregn = i_min(nregn, colapr_part_0[0] - in_ - nfxp1 + i)
+                xi[xi_off + (in_ + nregn + 1 - 1)] = fixpnt[i - 1]
                 pc27 = 3
                 continue tb26~
               }
@@ -424,7 +601,7 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
                   continue tb26~
                 }
                 temp = accl
-                tsum = (accr - accl) / ((nregn + 1).to_double())
+                tsum = (accr - accl) / (nregn + 1).to_double()
                 let mut cnt29 = i_max(0, (nregn - 1 + 1) / 1)
                 j = 1
                 while cnt29 > 0 {
@@ -450,7 +627,10 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
                       }
                       1 => {
                         lold = lcarry
-                        xi[xi_off + (in_ - 1)] = xiold[xiold_off + ((lold - 1) - 1)] + ((temp - accum[accum_off + ((lold - 1) - 1)]) / slope[slope_off + ((lold - 1) - 1)])
+                        xi[xi_off + (in_ - 1)] = xiold[xiold_off +
+                          (lold - 1 - 1)] +
+                          (temp - accum[accum_off + (lold - 1 - 1)]) /
+                          slope[slope_off + (lold - 1 - 1)]
                         break tb30~
                       }
                       _ => panic()
@@ -488,15 +668,24 @@ pub fn newmsh(mode : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedAr
             fa33.push(AD(xi[xi_off + (di34 - 1)]))
             di34 = di34 + 1
           }
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" THE NEW MESH (OF"), Rep(1, [Dir("~5D")]), Lit(" SUBINTERVALS), "), Rep(100, [Lit("~%"), Rep(8, [Dir("~12,6,0,'*,F")])]), Lit("~%")], fa33)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("~%"),
+              Lit(" THE NEW MESH (OF"),
+              Rep(1, [Dir("~5D")]),
+              Lit(" SUBINTERVALS), "),
+              Rep(100, [Lit("~%"), Rep(8, [Dir("~12,6,0,'*,F")])]),
+              Lit("~%"),
+            ],
+            fa33,
+          )
         }
         colapr_part_0[3] = colord_part_0[2] * (colapr_part_0[0] + 1)
         colapr_part_0[4] = colord_part_0[3] * colapr_part_0[0]
         return mode
       }
-      13 => {
-        return mode
-      }
+      13 => return mode
       _ => panic()
     }
   }

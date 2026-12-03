@@ -2,29 +2,35 @@
 // share/lapack/{blas,lapack}/dlassq.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlassq_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASSQ (share/lapack/{blas,lapack}/dlassq.lisp).
-pub fn dlassq(n : Int, x : FixedArray[Double], x_off : Int, incx : Int, scale : Double, sumsq : Double) -> (Double, Double) {
+pub fn dlassq(
+  n : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  incx : Int32,
+  scale : Double,
+  sumsq : Double,
+) -> (Double, Double) {
   let mut scale = scale
   let mut sumsq = sumsq
   let mut absxi : Double = 0.0
-  let mut ix : Int = 0
+  let mut ix : Int32 = 0
   if n > 0 {
     let step3 = incx
-    let mut cnt2 = i_max(0, ((1 + ((n + (-1)) * incx)) - 1 + step3) / step3)
+    let mut cnt2 = i_max(0, (1 + (n + -1) * incx - 1 + step3) / step3)
     ix = 1
     while cnt2 > 0 {
       if x[x_off + (ix - 1)] != dlassq_zero {
         absxi = d_abs(x[x_off + (ix - 1)])
         if scale < absxi {
-          sumsq = 1.0 + (sumsq * (d_sq(scale / absxi)))
+          sumsq = 1.0 + sumsq * d_sq(scale / absxi)
           scale = absxi
         } else {
-          sumsq = sumsq + (d_sq(absxi / scale))
+          sumsq = sumsq + d_sq(absxi / scale)
         }
       }
       ix = ix + incx

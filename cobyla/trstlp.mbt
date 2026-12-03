@@ -2,14 +2,37 @@
 // share/cobyla/lisp/trstlp.lisp (f2cl translation of Powell's COBYLA).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COBYLA routine TRSTLP (share/cobyla/lisp/trstlp.lisp).
-pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedArray[Double], b_off : Int, rho : Double, dx : FixedArray[Double], dx_off : Int, ifull : Int, iact : FixedArray[Int], z : FixedArray[Double], z_off : Int, zdota : FixedArray[Double], zdota_off : Int, vmultc : FixedArray[Double], vmultc_off : Int, sdirn : FixedArray[Double], sdirn_off : Int, dxnew : FixedArray[Double], dxnew_off : Int, vmultd : FixedArray[Double], vmultd_off : Int) -> Int {
+pub fn trstlp(
+  n : Int32,
+  m : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  rho : Double,
+  dx : FixedArray[Double],
+  dx_off : Int32,
+  ifull : Int32,
+  iact : FixedArray[Int32],
+  z : FixedArray[Double],
+  z_off : Int32,
+  zdota : FixedArray[Double],
+  zdota_off : Int32,
+  vmultc : FixedArray[Double],
+  vmultc_off : Int32,
+  sdirn : FixedArray[Double],
+  sdirn_off : Int32,
+  dxnew : FixedArray[Double],
+  dxnew_off : Int32,
+  vmultd : FixedArray[Double],
+  vmultd_off : Int32,
+) -> Int32 {
   let mut ifull = ifull
   let mut sumabs : Double = 0.0
   let mut sum : Double = 0.0
-  let mut kl : Int = 0
+  let mut kl : Int32 = 0
   let mut zdwabs : Double = 0.0
   let mut zdotw : Double = 0.0
   let mut resold : Double = 0.0
@@ -19,34 +42,34 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
   let mut sd : Double = 0.0
   let mut dd : Double = 0.0
   let mut vsave : Double = 0.0
-  let mut isave : Int = 0
-  let mut kw : Int = 0
-  let mut iout : Int = 0
+  let mut isave : Int32 = 0
+  let mut kw : Int32 = 0
+  let mut iout : Int32 = 0
   let mut tempa : Double = 0.0
   let mut zdvabs : Double = 0.0
   let mut zdotv : Double = 0.0
   let mut ratio : Double = 0.0
   let mut beta : Double = 0.0
   let mut alpha : Double = 0.0
-  let mut kp : Int = 0
+  let mut kp : Int32 = 0
   let mut accb : Double = 0.0
   let mut acca : Double = 0.0
   let mut temp : Double = 0.0
   let mut spabs : Double = 0.0
   let mut sp : Double = 0.0
   let mut tot : Double = 0.0
-  let mut kk : Int = 0
-  let mut nactx : Int = 0
+  let mut kk : Int32 = 0
+  let mut nactx : Int32 = 0
   let mut optnew : Double = 0.0
-  let mut icount : Int = 0
+  let mut icount : Int32 = 0
   let mut optold : Double = 0.0
-  let mut icon : Int = 0
-  let mut k : Int = 0
-  let mut j : Int = 0
-  let mut i : Int = 0
+  let mut icon : Int32 = 0
+  let mut k : Int32 = 0
+  let mut j : Int32 = 0
+  let mut i : Int32 = 0
   let mut resmax : Double = 0.0
-  let mut nact : Int = 0
-  let mut mcon : Int = 0
+  let mut nact : Int32 = 0
+  let mut mcon : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -61,11 +84,11 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt4 > 0 {
-            z[z_off + ((i - 1) + n * (j - 1))] = 0.0
+            z[z_off + (i - 1 + n * (j - 1))] = 0.0
             j = j + 1
             cnt4 = cnt4 - 1
           }
-          z[z_off + ((i - 1) + n * (i - 1))] = 1.0
+          z[z_off + (i - 1 + n * (i - 1))] = 1.0
           dx[dx_off + (i - 1)] = 0.0
           i = i + 1
           cnt3 = cnt3 - 1
@@ -118,12 +141,13 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt8 > 0 {
-            optnew = optnew - (dx[dx_off + (i - 1)] * a[a_off + ((i - 1) + n * (mcon - 1))])
+            optnew = optnew -
+              dx[dx_off + (i - 1)] * a[a_off + (i - 1 + n * (mcon - 1))]
             i = i + 1
             cnt8 = cnt8 - 1
           }
         }
-        if (icount == 0) || (optnew < optold) {
+        if icount == 0 || optnew < optold {
           optold = optnew
           nactx = nact
           icount = 3
@@ -145,7 +169,7 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt9 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
-          dxnew[dxnew_off + (i - 1)] = a[a_off + ((i - 1) + n * (kk - 1))]
+          dxnew[dxnew_off + (i - 1)] = a[a_off + (i - 1 + n * (kk - 1))]
           i = i + 1
           cnt9 = cnt9 - 1
         }
@@ -161,31 +185,34 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt10 > 0 {
-            temp = z[z_off + ((i - 1) + n * (k - 1))] * dxnew[dxnew_off + (i - 1)]
+            temp = z[z_off + (i - 1 + n * (k - 1))] * dxnew[dxnew_off + (i - 1)]
             sp = sp + temp
-            spabs = spabs + (d_abs(temp))
+            spabs = spabs + d_abs(temp)
             i = i + 1
             cnt10 = cnt10 - 1
           }
-          acca = spabs + (0.1 * (d_abs(sp)))
-          accb = spabs + (0.2 * (d_abs(sp)))
-          if (spabs >= acca) || (acca >= accb) {
+          acca = spabs + 0.1 * d_abs(sp)
+          accb = spabs + 0.2 * d_abs(sp)
+          if spabs >= acca || acca >= accb {
             sp = 0.0
           }
           if tot == 0.0 {
             tot = sp
           } else {
             kp = k + 1
-            temp = f_sqrt(((sp * sp) + (tot * tot)))
+            temp = f_sqrt(sp * sp + tot * tot)
             alpha = sp / temp
             beta = tot / temp
             tot = temp
             let mut cnt11 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt11 > 0 {
-              temp = (alpha * z[z_off + ((i - 1) + n * (k - 1))]) + (beta * z[z_off + ((i - 1) + n * (kp - 1))])
-              z[z_off + ((i - 1) + n * (kp - 1))] = (alpha * z[z_off + ((i - 1) + n * (kp - 1))]) - (beta * z[z_off + ((i - 1) + n * (k - 1))])
-              z[z_off + ((i - 1) + n * (k - 1))] = temp
+              temp = alpha * z[z_off + (i - 1 + n * (k - 1))] +
+                beta * z[z_off + (i - 1 + n * (kp - 1))]
+              z[z_off + (i - 1 + n * (kp - 1))] = alpha *
+                z[z_off + (i - 1 + n * (kp - 1))] -
+                beta * z[z_off + (i - 1 + n * (k - 1))]
+              z[z_off + (i - 1 + n * (k - 1))] = temp
               i = i + 1
               cnt11 = cnt11 - 1
             }
@@ -213,19 +240,19 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt12 > 0 {
-          temp = z[z_off + ((i - 1) + n * (k - 1))] * dxnew[dxnew_off + (i - 1)]
+          temp = z[z_off + (i - 1 + n * (k - 1))] * dxnew[dxnew_off + (i - 1)]
           zdotv = zdotv + temp
-          zdvabs = zdvabs + (d_abs(temp))
+          zdvabs = zdvabs + d_abs(temp)
           i = i + 1
           cnt12 = cnt12 - 1
         }
-        acca = zdvabs + (0.1 * (d_abs(zdotv)))
-        accb = zdvabs + (0.2 * (d_abs(zdotv)))
-        if (zdvabs < acca) && (acca < accb) {
+        acca = zdvabs + 0.1 * d_abs(zdotv)
+        accb = zdvabs + 0.2 * d_abs(zdotv)
+        if zdvabs < acca && acca < accb {
           temp = zdotv / zdota[zdota_off + (k - 1)]
-          if (temp > 0.0) && (iact[k - 1] <= m) {
+          if temp > 0.0 && iact[k - 1] <= m {
             tempa = vmultc[vmultc_off + (k - 1)] / temp
-            if (ratio < 0.0) || (tempa < ratio) {
+            if ratio < 0.0 || tempa < ratio {
               ratio = tempa
               iout = k
             }
@@ -235,7 +262,8 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
             let mut cnt13 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt13 > 0 {
-              dxnew[dxnew_off + (i - 1)] = dxnew[dxnew_off + (i - 1)] - (temp * a[a_off + ((i - 1) + n * (kw - 1))])
+              dxnew[dxnew_off + (i - 1)] = dxnew[dxnew_off + (i - 1)] -
+                temp * a[a_off + (i - 1 + n * (kw - 1))]
               i = i + 1
               cnt13 = cnt13 - 1
             }
@@ -256,7 +284,10 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt14 = i_max(0, (nact - 1 + 1) / 1)
         k = 1
         while cnt14 > 0 {
-          vmultc[vmultc_off + (k - 1)] = d_max(0.0, (vmultc[vmultc_off + (k - 1)] - (ratio * vmultd[vmultd_off + (k - 1)])))
+          vmultc[vmultc_off + (k - 1)] = d_max(
+            0.0,
+            vmultc[vmultc_off + (k - 1)] - ratio * vmultd[vmultd_off + (k - 1)],
+          )
           k = k + 1
           cnt14 = cnt14 - 1
         }
@@ -278,11 +309,16 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
                 let mut cnt17 = i_max(0, (n - 1 + 1) / 1)
                 i = 1
                 while cnt17 > 0 {
-                  sp = sp + (z[z_off + ((i - 1) + n * (k - 1))] * a[a_off + ((i - 1) + n * (kw - 1))])
+                  sp = sp +
+                    z[z_off + (i - 1 + n * (k - 1))] *
+                    a[a_off + (i - 1 + n * (kw - 1))]
                   i = i + 1
                   cnt17 = cnt17 - 1
                 }
-                temp = f_sqrt(((sp * sp) + (zdota[zdota_off + (kp - 1)] * zdota[zdota_off + (kp - 1)])))
+                temp = f_sqrt(
+                  sp * sp +
+                  zdota[zdota_off + (kp - 1)] * zdota[zdota_off + (kp - 1)],
+                )
                 alpha = zdota[zdota_off + (kp - 1)] / temp
                 beta = sp / temp
                 zdota[zdota_off + (kp - 1)] = alpha * zdota[zdota_off + (k - 1)]
@@ -290,9 +326,12 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
                 let mut cnt18 = i_max(0, (n - 1 + 1) / 1)
                 i = 1
                 while cnt18 > 0 {
-                  temp = (alpha * z[z_off + ((i - 1) + n * (kp - 1))]) + (beta * z[z_off + ((i - 1) + n * (k - 1))])
-                  z[z_off + ((i - 1) + n * (kp - 1))] = (alpha * z[z_off + ((i - 1) + n * (k - 1))]) - (beta * z[z_off + ((i - 1) + n * (kp - 1))])
-                  z[z_off + ((i - 1) + n * (k - 1))] = temp
+                  temp = alpha * z[z_off + (i - 1 + n * (kp - 1))] +
+                    beta * z[z_off + (i - 1 + n * (k - 1))]
+                  z[z_off + (i - 1 + n * (kp - 1))] = alpha *
+                    z[z_off + (i - 1 + n * (k - 1))] -
+                    beta * z[z_off + (i - 1 + n * (kp - 1))]
+                  z[z_off + (i - 1 + n * (k - 1))] = temp
                   i = i + 1
                   cnt18 = cnt18 - 1
                 }
@@ -315,7 +354,9 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt19 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt19 > 0 {
-          temp = temp + (z[z_off + ((i - 1) + n * (nact - 1))] * a[a_off + ((i - 1) + n * (kk - 1))])
+          temp = temp +
+            z[z_off + (i - 1 + n * (nact - 1))] *
+            a[a_off + (i - 1 + n * (kk - 1))]
           i = i + 1
           cnt19 = cnt19 - 1
         }
@@ -332,17 +373,22 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
       5 => {
         iact[icon - 1] = iact[nact - 1]
         iact[nact - 1] = kk
-        if (mcon > m) && (kk != mcon) {
+        if mcon > m && kk != mcon {
           k = nact - 1
           sp = 0.0
           let mut cnt20 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt20 > 0 {
-            sp = sp + (z[z_off + ((i - 1) + n * (k - 1))] * a[a_off + ((i - 1) + n * (kk - 1))])
+            sp = sp +
+              z[z_off + (i - 1 + n * (k - 1))] *
+              a[a_off + (i - 1 + n * (kk - 1))]
             i = i + 1
             cnt20 = cnt20 - 1
           }
-          temp = f_sqrt(((sp * sp) + (zdota[zdota_off + (nact - 1)] * zdota[zdota_off + (nact - 1)])))
+          temp = f_sqrt(
+            sp * sp +
+            zdota[zdota_off + (nact - 1)] * zdota[zdota_off + (nact - 1)],
+          )
           alpha = zdota[zdota_off + (nact - 1)] / temp
           beta = sp / temp
           zdota[zdota_off + (nact - 1)] = alpha * zdota[zdota_off + (k - 1)]
@@ -350,9 +396,12 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           let mut cnt21 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt21 > 0 {
-            temp = (alpha * z[z_off + ((i - 1) + n * (nact - 1))]) + (beta * z[z_off + ((i - 1) + n * (k - 1))])
-            z[z_off + ((i - 1) + n * (nact - 1))] = (alpha * z[z_off + ((i - 1) + n * (k - 1))]) - (beta * z[z_off + ((i - 1) + n * (nact - 1))])
-            z[z_off + ((i - 1) + n * (k - 1))] = temp
+            temp = alpha * z[z_off + (i - 1 + n * (nact - 1))] +
+              beta * z[z_off + (i - 1 + n * (k - 1))]
+            z[z_off + (i - 1 + n * (nact - 1))] = alpha *
+              z[z_off + (i - 1 + n * (k - 1))] -
+              beta * z[z_off + (i - 1 + n * (nact - 1))]
+            z[z_off + (i - 1 + n * (k - 1))] = temp
             i = i + 1
             cnt21 = cnt21 - 1
           }
@@ -371,7 +420,8 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt22 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt22 > 0 {
-          temp = temp + (sdirn[sdirn_off + (i - 1)] * a[a_off + ((i - 1) + n * (kk - 1))])
+          temp = temp +
+            sdirn[sdirn_off + (i - 1)] * a[a_off + (i - 1 + n * (kk - 1))]
           i = i + 1
           cnt22 = cnt22 - 1
         }
@@ -380,7 +430,8 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt23 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt23 > 0 {
-          sdirn[sdirn_off + (i - 1)] = sdirn[sdirn_off + (i - 1)] - (temp * z[z_off + ((i - 1) + n * (nact - 1))])
+          sdirn[sdirn_off + (i - 1)] = sdirn[sdirn_off + (i - 1)] -
+            temp * z[z_off + (i - 1 + n * (nact - 1))]
           i = i + 1
           cnt23 = cnt23 - 1
         }
@@ -408,11 +459,16 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
                 let mut cnt26 = i_max(0, (n - 1 + 1) / 1)
                 i = 1
                 while cnt26 > 0 {
-                  sp = sp + (z[z_off + ((i - 1) + n * (k - 1))] * a[a_off + ((i - 1) + n * (kk - 1))])
+                  sp = sp +
+                    z[z_off + (i - 1 + n * (k - 1))] *
+                    a[a_off + (i - 1 + n * (kk - 1))]
                   i = i + 1
                   cnt26 = cnt26 - 1
                 }
-                temp = f_sqrt(((sp * sp) + (zdota[zdota_off + (kp - 1)] * zdota[zdota_off + (kp - 1)])))
+                temp = f_sqrt(
+                  sp * sp +
+                  zdota[zdota_off + (kp - 1)] * zdota[zdota_off + (kp - 1)],
+                )
                 alpha = zdota[zdota_off + (kp - 1)] / temp
                 beta = sp / temp
                 zdota[zdota_off + (kp - 1)] = alpha * zdota[zdota_off + (k - 1)]
@@ -420,9 +476,12 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
                 let mut cnt27 = i_max(0, (n - 1 + 1) / 1)
                 i = 1
                 while cnt27 > 0 {
-                  temp = (alpha * z[z_off + ((i - 1) + n * (kp - 1))]) + (beta * z[z_off + ((i - 1) + n * (k - 1))])
-                  z[z_off + ((i - 1) + n * (kp - 1))] = (alpha * z[z_off + ((i - 1) + n * (k - 1))]) - (beta * z[z_off + ((i - 1) + n * (kp - 1))])
-                  z[z_off + ((i - 1) + n * (k - 1))] = temp
+                  temp = alpha * z[z_off + (i - 1 + n * (kp - 1))] +
+                    beta * z[z_off + (i - 1 + n * (k - 1))]
+                  z[z_off + (i - 1 + n * (kp - 1))] = alpha *
+                    z[z_off + (i - 1 + n * (k - 1))] -
+                    beta * z[z_off + (i - 1 + n * (kp - 1))]
+                  z[z_off + (i - 1 + n * (k - 1))] = temp
                   i = i + 1
                   cnt27 = cnt27 - 1
                 }
@@ -450,14 +509,16 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt28 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt28 > 0 {
-          temp = temp + (sdirn[sdirn_off + (i - 1)] * z[z_off + ((i - 1) + n * ((nact + 1) - 1))])
+          temp = temp +
+            sdirn[sdirn_off + (i - 1)] * z[z_off + (i - 1 + n * (nact + 1 - 1))]
           i = i + 1
           cnt28 = cnt28 - 1
         }
         let mut cnt29 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt29 > 0 {
-          sdirn[sdirn_off + (i - 1)] = sdirn[sdirn_off + (i - 1)] - (temp * z[z_off + ((i - 1) + n * ((nact + 1) - 1))])
+          sdirn[sdirn_off + (i - 1)] = sdirn[sdirn_off + (i - 1)] -
+            temp * z[z_off + (i - 1 + n * (nact + 1 - 1))]
           i = i + 1
           cnt29 = cnt29 - 1
         }
@@ -471,7 +532,8 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt30 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt30 > 0 {
-          sdirn[sdirn_off + (i - 1)] = temp * z[z_off + ((i - 1) + n * (nact - 1))]
+          sdirn[sdirn_off + (i - 1)] = temp *
+            z[z_off + (i - 1 + n * (nact - 1))]
           i = i + 1
           cnt30 = cnt30 - 1
         }
@@ -485,11 +547,12 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt31 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt31 > 0 {
-          if (d_abs(dx[dx_off + (i - 1)])) >= (((Float::from_double(1.0e-06)).to_double()) * rho) {
-            dd = dd - (dx[dx_off + (i - 1)] * dx[dx_off + (i - 1)])
+          if d_abs(dx[dx_off + (i - 1)]) >=
+            Float::from_double(1.0e-06).to_double() * rho {
+            dd = dd - dx[dx_off + (i - 1)] * dx[dx_off + (i - 1)]
           }
-          sd = sd + (dx[dx_off + (i - 1)] * sdirn[sdirn_off + (i - 1)])
-          ss = ss + (sdirn[sdirn_off + (i - 1)] * sdirn[sdirn_off + (i - 1)])
+          sd = sd + dx[dx_off + (i - 1)] * sdirn[sdirn_off + (i - 1)]
+          ss = ss + sdirn[sdirn_off + (i - 1)] * sdirn[sdirn_off + (i - 1)]
           i = i + 1
           cnt31 = cnt31 - 1
         }
@@ -497,16 +560,16 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           pc2 = 11
           continue tb1~
         }
-        temp = f_sqrt((ss * dd))
-        if (d_abs(sd)) >= (((Float::from_double(1.0e-06)).to_double()) * temp) {
-          temp = f_sqrt(((ss * dd) + (sd * sd)))
+        temp = f_sqrt(ss * dd)
+        if d_abs(sd) >= Float::from_double(1.0e-06).to_double() * temp {
+          temp = f_sqrt(ss * dd + sd * sd)
         }
         stpful = dd / (temp + sd)
         step_ = stpful
         if mcon == m {
-          acca = step_ + (0.1 * resmax)
-          accb = step_ + (0.2 * resmax)
-          if (step_ >= acca) || (acca >= accb) {
+          acca = step_ + 0.1 * resmax
+          accb = step_ + 0.2 * resmax
+          if step_ >= acca || acca >= accb {
             pc2 = 10
             continue tb1~
           }
@@ -515,7 +578,8 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt32 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt32 > 0 {
-          dxnew[dxnew_off + (i - 1)] = dx[dx_off + (i - 1)] + (step_ * sdirn[sdirn_off + (i - 1)])
+          dxnew[dxnew_off + (i - 1)] = dx[dx_off + (i - 1)] +
+            step_ * sdirn[sdirn_off + (i - 1)]
           i = i + 1
           cnt32 = cnt32 - 1
         }
@@ -530,7 +594,8 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
             let mut cnt34 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt34 > 0 {
-              temp = temp - (a[a_off + ((i - 1) + n * (kk - 1))] * dxnew[dxnew_off + (i - 1)])
+              temp = temp -
+                a[a_off + (i - 1 + n * (kk - 1))] * dxnew[dxnew_off + (i - 1)]
               i = i + 1
               cnt34 = cnt34 - 1
             }
@@ -549,15 +614,15 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt35 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt35 > 0 {
-          temp = z[z_off + ((i - 1) + n * (k - 1))] * dxnew[dxnew_off + (i - 1)]
+          temp = z[z_off + (i - 1 + n * (k - 1))] * dxnew[dxnew_off + (i - 1)]
           zdotw = zdotw + temp
-          zdwabs = zdwabs + (d_abs(temp))
+          zdwabs = zdwabs + d_abs(temp)
           i = i + 1
           cnt35 = cnt35 - 1
         }
-        acca = zdwabs + (0.1 * (d_abs(zdotw)))
-        accb = zdwabs + (0.2 * (d_abs(zdotw)))
-        if (zdwabs >= acca) || (acca >= accb) {
+        acca = zdwabs + 0.1 * d_abs(zdotw)
+        accb = zdwabs + 0.2 * d_abs(zdotw)
+        if zdwabs >= acca || acca >= accb {
           zdotw = 0.0
         }
         vmultd[vmultd_off + (k - 1)] = zdotw / zdota[zdota_off + (k - 1)]
@@ -566,7 +631,8 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           let mut cnt36 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt36 > 0 {
-            dxnew[dxnew_off + (i - 1)] = dxnew[dxnew_off + (i - 1)] - (vmultd[vmultd_off + (k - 1)] * a[a_off + ((i - 1) + n * (kk - 1))])
+            dxnew[dxnew_off + (i - 1)] = dxnew[dxnew_off + (i - 1)] -
+              vmultd[vmultd_off + (k - 1)] * a[a_off + (i - 1 + n * (kk - 1))]
             i = i + 1
             cnt36 = cnt36 - 1
           }
@@ -575,12 +641,16 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           continue tb1~
         }
         if mcon > m {
-          vmultd[vmultd_off + (nact - 1)] = d_max(0.0, vmultd[vmultd_off + (nact - 1)])
+          vmultd[vmultd_off + (nact - 1)] = d_max(
+            0.0,
+            vmultd[vmultd_off + (nact - 1)],
+          )
         }
         let mut cnt37 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt37 > 0 {
-          dxnew[dxnew_off + (i - 1)] = dx[dx_off + (i - 1)] + (step_ * sdirn[sdirn_off + (i - 1)])
+          dxnew[dxnew_off + (i - 1)] = dx[dx_off + (i - 1)] +
+            step_ * sdirn[sdirn_off + (i - 1)]
           i = i + 1
           cnt37 = cnt37 - 1
         }
@@ -591,20 +661,21 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           while cnt38 > 0 {
             kk = iact[k - 1]
             sum = resmax - b[b_off + (kk - 1)]
-            sumabs = resmax + (d_abs(b[b_off + (kk - 1)]))
+            sumabs = resmax + d_abs(b[b_off + (kk - 1)])
             let mut cnt39 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt39 > 0 {
-              temp = a[a_off + ((i - 1) + n * (kk - 1))] * dxnew[dxnew_off + (i - 1)]
+              temp = a[a_off + (i - 1 + n * (kk - 1))] *
+                dxnew[dxnew_off + (i - 1)]
               sum = sum + temp
-              sumabs = sumabs + (d_abs(temp))
+              sumabs = sumabs + d_abs(temp)
               i = i + 1
               cnt39 = cnt39 - 1
             }
-            acca = sumabs + (((Float::from_double(0.1)).to_double()) * (d_abs(sum)))
-            accb = sumabs + (((Float::from_double(0.2)).to_double()) * (d_abs(sum)))
-            if (sumabs >= acca) || (acca >= accb) {
-              sum = (Float::from_double(0.0)).to_double()
+            acca = sumabs + Float::from_double(0.1).to_double() * d_abs(sum)
+            accb = sumabs + Float::from_double(0.2).to_double() * d_abs(sum)
+            if sumabs >= acca || acca >= accb {
+              sum = Float::from_double(0.0).to_double()
             }
             vmultd[vmultd_off + (k - 1)] = sum
             k = k + 1
@@ -617,7 +688,8 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         k = 1
         while cnt40 > 0 {
           if vmultd[vmultd_off + (k - 1)] < 0.0 {
-            temp = vmultc[vmultc_off + (k - 1)] / (vmultc[vmultc_off + (k - 1)] - vmultd[vmultd_off + (k - 1)])
+            temp = vmultc[vmultc_off + (k - 1)] /
+              (vmultc[vmultc_off + (k - 1)] - vmultd[vmultd_off + (k - 1)])
             if temp < ratio {
               ratio = temp
               icon = k
@@ -630,19 +702,24 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt41 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt41 > 0 {
-          dx[dx_off + (i - 1)] = (temp * dx[dx_off + (i - 1)]) + (ratio * dxnew[dxnew_off + (i - 1)])
+          dx[dx_off + (i - 1)] = temp * dx[dx_off + (i - 1)] +
+            ratio * dxnew[dxnew_off + (i - 1)]
           i = i + 1
           cnt41 = cnt41 - 1
         }
         let mut cnt42 = i_max(0, (mcon - 1 + 1) / 1)
         k = 1
         while cnt42 > 0 {
-          vmultc[vmultc_off + (k - 1)] = d_max(0.0, ((temp * vmultc[vmultc_off + (k - 1)]) + (ratio * vmultd[vmultd_off + (k - 1)])))
+          vmultc[vmultc_off + (k - 1)] = d_max(
+            0.0,
+            temp * vmultc[vmultc_off + (k - 1)] +
+            ratio * vmultd[vmultd_off + (k - 1)],
+          )
           k = k + 1
           cnt42 = cnt42 - 1
         }
         if mcon == m {
-          resmax = resold + (ratio * (resmax - resold))
+          resmax = resold + ratio * (resmax - resold)
         }
         if icon > 0 {
           pc2 = 2
@@ -674,12 +751,8 @@ pub fn trstlp(n : Int, m : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         pc2 = 12
         continue tb1~
       }
-      12 => {
-        return ifull
-      }
-      13 => {
-        return ifull
-      }
+      12 => return ifull
+      13 => return ifull
       _ => panic()
     }
   }

@@ -2,21 +2,76 @@
 // share/odepack/src/dprjis.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DPRJIS (share/odepack/src/dprjis.lisp).
-pub fn dprjis(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Double], yh_off : Int, nyh : Int, ewt : FixedArray[Double], ewt_off : Int, rtem : FixedArray[Double], rtem_off : Int, savr : FixedArray[Double], savr_off : Int, s : FixedArray[Double], wk : FixedArray[Double], wk_off : Int, iwk : FixedArray[Int], iwk_off : Int, res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Int raise, jac : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, Int, FixedArray[Int], Int, FixedArray[Int], Int, FixedArray[Double], Int) -> Unit raise, adda : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Int], Int, FixedArray[Int], Int, FixedArray[Double], Int) -> Unit raise) -> Unit raise {
-  let mut ng : Int = 0
-  let mut kmin : Int = 0
-  let mut kmax : Int = 0
-  let mut k : Int = 0
-  let mut jmin : Int = 0
-  let mut jmax : Int = 0
-  let mut jj : Int = 0
-  let mut j : Int = 0
-  let mut ires : Int = 0
-  let mut imul : Int = 0
-  let mut i : Int = 0
+pub fn dprjis(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  yh : FixedArray[Double],
+  yh_off : Int32,
+  nyh : Int32,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+  rtem : FixedArray[Double],
+  rtem_off : Int32,
+  savr : FixedArray[Double],
+  savr_off : Int32,
+  s : FixedArray[Double],
+  wk : FixedArray[Double],
+  wk_off : Int32,
+  iwk : FixedArray[Int32],
+  iwk_off : Int32,
+  res : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  adda : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+) -> Unit raise {
+  let mut ng : Int32 = 0
+  let mut kmin : Int32 = 0
+  let mut kmax : Int32 = 0
+  let mut k : Int32 = 0
+  let mut jmin : Int32 = 0
+  let mut jmax : Int32 = 0
+  let mut jj : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ires : Int32 = 0
+  let mut imul : Int32 = 0
+  let mut i : Int32 = 0
   let mut srur : Double = 0.0
   let mut r : Double = 0.0
   let mut hl0 : Double = 0.0
@@ -57,7 +112,7 @@ pub fn dprjis(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt4 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         j = 1
         while cnt4 > 0 {
-          kmax = (iwk[iwk_off + ((dlss01_part_1[8] + j) - 1)]) - 1
+          kmax = iwk[iwk_off + (dlss01_part_1[8] + j - 1)] - 1
           let mut cnt5 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
           i = 1
           while cnt5 > 0 {
@@ -65,7 +120,21 @@ pub fn dprjis(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
             i = i + 1
             cnt5 = cnt5 - 1
           }
-          jac(neq, dls001_part_0[216], y, 0, s, 0, j, iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), rtem, rtem_off)
+          jac(
+            neq,
+            dls001_part_0[216],
+            y,
+            0,
+            s,
+            0,
+            j,
+            iwk,
+            iwk_off + (dlss01_part_1[8] - 1),
+            iwk,
+            iwk_off + (dlss01_part_1[9] - 1),
+            rtem,
+            rtem_off,
+          )
           let mut cnt6 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
           i = 1
           while cnt6 > 0 {
@@ -73,12 +142,24 @@ pub fn dprjis(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
             i = i + 1
             cnt6 = cnt6 - 1
           }
-          adda(neq, dls001_part_0[216], y, 0, j, iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), rtem, rtem_off)
+          adda(
+            neq,
+            dls001_part_0[216],
+            y,
+            0,
+            j,
+            iwk,
+            iwk_off + (dlss01_part_1[8] - 1),
+            iwk,
+            iwk_off + (dlss01_part_1[9] - 1),
+            rtem,
+            rtem_off,
+          )
           let mut cnt7 = i_max(0, (kmax - kmin + 1) / 1)
           k = kmin
           while cnt7 > 0 {
-            i = iwk[iwk_off + ((dlss01_part_1[6] + k) - 1)]
-            wk[wk_off + ((dlss01_part_1[4] + k) - 1)] = rtem[rtem_off + (i - 1)]
+            i = iwk[iwk_off + (dlss01_part_1[6] + k - 1)]
+            wk[wk_off + (dlss01_part_1[4] + k - 1)] = rtem[rtem_off + (i - 1)]
             k = k + 1
             cnt7 = cnt7 - 1
           }
@@ -103,17 +184,27 @@ pub fn dprjis(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt9 = i_max(0, (dlss01_part_1[28] - 1 + 1) / 1)
         ng = 1
         while cnt9 > 0 {
-          jmax = (iwk[iwk_off + ((dlss01_part_1[11] + ng) - 1)]) - 1
+          jmax = iwk[iwk_off + (dlss01_part_1[11] + ng - 1)] - 1
           let mut cnt10 = i_max(0, (jmax - jmin + 1) / 1)
           j = jmin
           while cnt10 > 0 {
-            jj = iwk[iwk_off + ((dlss01_part_1[7] + j) - 1)]
-            r = d_max((srur * (d_abs(y[jj - 1]))), (0.01 / ewt[ewt_off + (jj - 1)]))
+            jj = iwk[iwk_off + (dlss01_part_1[7] + j - 1)]
+            r = d_max(srur * d_abs(y[jj - 1]), 0.01 / ewt[ewt_off + (jj - 1)])
             y[jj - 1] = y[jj - 1] + r
             j = j + 1
             cnt10 = cnt10 - 1
           }
-          let mv11 = res(neq, dls001_part_0[216], y, 0, s, 0, rtem, rtem_off, ires)
+          let mv11 = res(
+            neq,
+            dls001_part_0[216],
+            y,
+            0,
+            s,
+            0,
+            rtem,
+            rtem_off,
+            ires,
+          )
           ires = mv11
           dls001_part_1[34] = dls001_part_1[34] + 1
           if ires > 1 {
@@ -123,26 +214,41 @@ pub fn dprjis(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt12 = i_max(0, (jmax - jmin + 1) / 1)
           j = jmin
           while cnt12 > 0 {
-            jj = iwk[iwk_off + ((dlss01_part_1[7] + j) - 1)]
-            y[jj - 1] = yh[yh_off + ((jj - 1) + nyh * (1 - 1))]
-            r = d_max((srur * (d_abs(y[jj - 1]))), (0.01 / ewt[ewt_off + (jj - 1)]))
-            fac = (-hl0) / r
-            kmin = iwk[iwk_off + ((dlss01_part_1[5] + jj) - 1)]
-            kmax = (iwk[iwk_off + (((dlss01_part_1[5] + jj) + 1) - 1)]) - 1
+            jj = iwk[iwk_off + (dlss01_part_1[7] + j - 1)]
+            y[jj - 1] = yh[yh_off + (jj - 1 + nyh * (1 - 1))]
+            r = d_max(srur * d_abs(y[jj - 1]), 0.01 / ewt[ewt_off + (jj - 1)])
+            fac = -hl0 / r
+            kmin = iwk[iwk_off + (dlss01_part_1[5] + jj - 1)]
+            kmax = iwk[iwk_off + (dlss01_part_1[5] + jj + 1 - 1)] - 1
             let mut cnt13 = i_max(0, (kmax - kmin + 1) / 1)
             k = kmin
             while cnt13 > 0 {
-              i = iwk[iwk_off + ((dlss01_part_1[6] + k) - 1)]
-              rtem[rtem_off + (i - 1)] = (rtem[rtem_off + (i - 1)] - savr[savr_off + (i - 1)]) * fac
+              i = iwk[iwk_off + (dlss01_part_1[6] + k - 1)]
+              rtem[rtem_off + (i - 1)] = (
+                  rtem[rtem_off + (i - 1)] - savr[savr_off + (i - 1)]
+                ) *
+                fac
               k = k + 1
               cnt13 = cnt13 - 1
             }
-            adda(neq, dls001_part_0[216], y, 0, jj, iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), rtem, rtem_off)
+            adda(
+              neq,
+              dls001_part_0[216],
+              y,
+              0,
+              jj,
+              iwk,
+              iwk_off + (dlss01_part_1[8] - 1),
+              iwk,
+              iwk_off + (dlss01_part_1[9] - 1),
+              rtem,
+              rtem_off,
+            )
             let mut cnt14 = i_max(0, (kmax - kmin + 1) / 1)
             k = kmin
             while cnt14 > 0 {
-              i = iwk[iwk_off + ((dlss01_part_1[6] + k) - 1)]
-              wk[wk_off + ((dlss01_part_1[4] + k) - 1)] = rtem[rtem_off + (i - 1)]
+              i = iwk[iwk_off + (dlss01_part_1[6] + k - 1)]
+              wk[wk_off + (dlss01_part_1[4] + k - 1)] = rtem[rtem_off + (i - 1)]
               k = k + 1
               cnt14 = cnt14 - 1
             }
@@ -154,7 +260,17 @@ pub fn dprjis(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           cnt9 = cnt9 - 1
         }
         ires = 1
-        let mv15 = res(neq, dls001_part_0[216], y, 0, s, 0, savr, savr_off, ires)
+        let mv15 = res(
+          neq,
+          dls001_part_0[216],
+          y,
+          0,
+          s,
+          0,
+          savr,
+          savr_off,
+          ires,
+        )
         ires = mv15
         dls001_part_1[34] = dls001_part_1[34] + 1
         if ires > 1 {
@@ -174,7 +290,33 @@ pub fn dprjis(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           i = i + 1
           cnt16 = cnt16 - 1
         }
-        let (mv17, mv18) = cdrv(dls001_part_1[31], iwk, iwk_off + (dlss01_part_1[12] - 1), iwk, iwk_off + (dlss01_part_1[13] - 1), iwk, iwk_off + (dlss01_part_1[14] - 1), iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), wk, wk_off + (dlss01_part_1[17] - 1), rtem, rtem_off, rtem, rtem_off, dlss01_part_1[31], iwk, iwk_off + (dlss01_part_1[15] - 1), wk, wk_off + (dlss01_part_1[16] - 1), dlss01_part_1[1], 2, dlss01_part_1[3])
+        let (mv17, mv18) = cdrv(
+          dls001_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[12] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[13] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[14] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[8] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[9] - 1),
+          wk,
+          wk_off + (dlss01_part_1[17] - 1),
+          rtem,
+          rtem_off,
+          rtem,
+          rtem_off,
+          dlss01_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[15] - 1),
+          wk,
+          wk_off + (dlss01_part_1[16] - 1),
+          dlss01_part_1[1],
+          2,
+          dlss01_part_1[3],
+        )
         dlss01_part_1[1] = mv17
         dlss01_part_1[3] = mv18
         if dlss01_part_1[3] == 0 {
@@ -194,9 +336,7 @@ pub fn dprjis(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         dls001_part_1[13] = ires
         return
       }
-      5 => {
-        return
-      }
+      5 => return
       _ => panic()
     }
   }

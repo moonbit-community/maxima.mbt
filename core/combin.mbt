@@ -2,7 +2,7 @@
 // Bernoulli numbers, zeta, Fibonacci and Lucas numbers.
 
 ///|
-fn combin__nums(xs : Array[Int]) -> Value {
+fn combin__nums(xs : Array[Int32]) -> Value {
   list(xs.map(x => int(x)))
 }
 
@@ -11,10 +11,12 @@ fn combin__nums(xs : Array[Int]) -> Value {
 
 ///|
 fn d_makefact(e : Value) -> Value raise {
-  with_special(q_makef, t, () => if atom(e) {
-    e
-  } else {
-    simplify(makefact1(e))
+  with_special(q_makef, t, () => {
+    if atom(e) {
+      e
+    } else {
+      simplify(makefact1(e))
+    }
   })
 }
 
@@ -37,7 +39,10 @@ fn makefact1(e : Value) -> Value raise {
       ),
     )
   } else if eq(caar(e), q_p_gamma) {
-    list2(list1(q_mfactorial), list3(list1(q_mplus), int(-1), makefact1(cadr(e))))
+    list2(
+      list1(q_mfactorial),
+      list3(list1(q_mplus), int(-1), makefact1(cadr(e))),
+    )
   } else if eq(caar(e), q_p_beta) {
     makefact1(
       subst(
@@ -74,7 +79,10 @@ struct CombinMinfact {
 
 ///|
 fn combin__member_equal4(x : Value) -> Bool {
-  eq(x, q_p_sum) || eq(x, q_p_derivative) || eq(x, q_p_integrate) || eq(x, q_p_product)
+  eq(x, q_p_sum) ||
+  eq(x, q_p_derivative) ||
+  eq(x, q_p_integrate) ||
+  eq(x, q_p_product)
 }
 
 ///|
@@ -143,7 +151,14 @@ fn combin__evfac1(st : CombinMinfact, e : Value) -> Value raise {
         list1(q_mtimes),
         gfact(
           car(e),
-          d_ratsimp(list3(list1(q_mplus), car(e), list3(list1(q_mtimes), int(-1), caar(al))), Nil),
+          d_ratsimp(
+            list3(
+              list1(q_mplus),
+              car(e),
+              list3(list1(q_mtimes), int(-1), caar(al)),
+            ),
+            Nil,
+          ),
           int(1),
         ),
         list2(list1(q_mfactorial), caar(al)),
@@ -154,7 +169,7 @@ fn combin__evfac1(st : CombinMinfact, e : Value) -> Value raise {
 
 ///|
 fn d_minfactorial(e : Value) -> Value raise {
-  let st = { mfactl: Nil, factlist: Nil }
+  let st = { mfactl: Nil, factlist: Nil, }
   let mut e = e
   if specrepp(e).truthy() {
     e = specdisrep(e)
@@ -197,7 +212,9 @@ fn d_factcomb(e : Value) -> Value raise {
 fn factcomb1(e : Value) -> Value raise {
   if free(e, q_mfactorial).truthy() {
     e
-  } else if eq(caar(e), q_mplus) || eq(caar(e), q_mtimes) || eq(caar(e), q_mexpt) {
+  } else if eq(caar(e), q_mplus) ||
+    eq(caar(e), q_mtimes) ||
+    eq(caar(e), q_mexpt) {
     cons(list1(caar(e)), mapcar(x => factcomb1(x), cdr(e)))
   } else {
     let e = factcomb(e)
@@ -234,10 +251,7 @@ fn factrat(e : Value) -> Value raise {
       d_ratdisrep(cons(car(e), cons(cddr(e), int(1)))),
     )
     numden(e) |> ignore
-    div_star(
-      factpluscomb(symval(q_nn_star)),
-      factpluscomb(symval(q_dn_star)),
-    )
+    div_star(factpluscomb(symval(q_nn_star)), factpluscomb(symval(q_dn_star)))
   })
 }
 
@@ -308,7 +322,7 @@ fn combin__delete_first_eq(x : Value, l : Value) -> Value {
 ///|
 /// The closure variable DONEL shared by GETFACTORIAL, FACTPLUS1 and
 /// FACTPLUSCOMB.
-let combin__donel : Ref[Value] = { val: Nil }
+let combin__donel : Ref[Value] = { val: Nil, }
 
 ///|
 fn getfactorial(e : Value) -> Value raise {
@@ -398,7 +412,11 @@ fn factexpand(e : Value) -> Value raise {
   if atom(e) {
     e
   } else if eq(caar(e), q_mplus) {
-    simplus(cons(list1(q_mplus), mapcar(x => factexpand(x), cdr(e))), int(1), Nil)
+    simplus(
+      cons(list1(q_mplus), mapcar(x => factexpand(x), cdr(e))),
+      int(1),
+      Nil,
+    )
   } else if free(e, q_mfactorial).truthy() {
     e
   } else {
@@ -528,7 +546,10 @@ fn factplus0(r : Value, e : Value, fact : Value) -> Value raise {
                 q,
                 list3(
                   list1(q_mexpt),
-                  list2(list1(q_mfactorial), list3(list1(q_mplus), fpn0, int(j))),
+                  list2(
+                    list1(q_mfactorial),
+                    list3(list1(q_mplus), fpn0, int(j)),
+                  ),
                   e,
                 ),
               )
@@ -618,14 +639,14 @@ fn euler(p_a_star : Value) -> Value raise {
 }
 
 ///|
-fn simp__pcteuler(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pcteuler(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   if length(cdr(form)) != 1 {
-    wna_err(
-      form,
-      required_arg_count=int(1),
-      pretty_name=mk(q_p_euler, [q_d_u]),
-    )
+    wna_err(form, required_arg_count=int(1), pretty_name=mk(q_p_euler, [q_d_u]))
     |> ignore
   }
   let u = simpcheck(nth(1, form), p__pctsimpflag)
@@ -638,39 +659,40 @@ fn simp__pcteuler(form : Value, y : Value, p__pctsimpflag : Value) -> Value rais
 
 ///|
 fn combin__euler_fn(s : Value) -> Value raise {
-  let s = with_special(q_d_float, Nil, () => if !fixnump(s) ||
-    num_lt(s, int(0)) {
-    list2(list1(q_d_euler), s)
-  } else if zerop(s) {
-    int(1)
-  } else {
-    let n = s
-    let zb = symval(q_d_zerobern)
-    if zb.truthy() {
-      let h = ash(n, -1)
-      if oddp(n) {
-        int(0)
-      } else if !num_gt(h, get(q_ear_eu, q_lim)) {
-        aref1(symval(q_ear_eu), to_int(h) - 1)
-      } else if eq(zb, q_p_op_dol_sl_hash_amp) {
-        euler(n)
+  let s = with_special(q_d_float, Nil, () => {
+    if !fixnump(s) || num_lt(s, int(0)) {
+      list2(list1(q_d_euler), s)
+    } else if zerop(s) {
+      int(1)
+    } else {
+      let n = s
+      let zb = symval(q_d_zerobern)
+      if zb.truthy() {
+        let h = ash(n, -1)
+        if oddp(n) {
+          int(0)
+        } else if !num_gt(h, get(q_ear_eu, q_lim)) {
+          aref1(symval(q_ear_eu), to_int(h) - 1)
+        } else if eq(zb, q_p_op_dol_sl_hash_amp) {
+          euler(n)
+        } else {
+          set(
+            q_ear_eu,
+            adjust_array(symval(q_ear_eu), [to_int(h) + 1], initial=int(0)),
+          )
+          |> ignore
+          euler(n)
+        }
+      } else if num_le(n, get(q_ear_eu, q_lim)) {
+        aref1(symval(q_ear_eu), to_int(n) - 1)
       } else {
         set(
           q_ear_eu,
-          adjust_array(symval(q_ear_eu), [to_int(h) + 1], initial=int(0)),
+          adjust_array(symval(q_ear_eu), [to_int(n) + 1], initial=int(0)),
         )
         |> ignore
-        euler(n)
+        euler(num_mul(int(2), n))
       }
-    } else if num_le(n, get(q_ear_eu, q_lim)) {
-      aref1(symval(q_ear_eu), to_int(n) - 1)
-    } else {
-      set(
-        q_ear_eu,
-        adjust_array(symval(q_ear_eu), [to_int(n) + 1], initial=int(0)),
-      )
-      |> ignore
-      euler(num_mul(int(2), n))
     }
   })
   simplify(s)
@@ -710,7 +732,11 @@ fn bern(p_a_star : Value) -> Value raise {
 
 ///|
 /// bern - the n'th Bernoulli number for integer u.
-fn simp__pctbern(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctbern(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   if length(cdr(form)) != 1 {
     wna_err(form, required_arg_count=int(1), pretty_name=mk(q_p_bern, [q_d_u]))
@@ -726,58 +752,65 @@ fn simp__pctbern(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
 
 ///|
 fn combin__bern_fn(s : Value) -> Value raise {
-  let s = with_special(q_d_float, Nil, () => if !fixnump(s) ||
-    num_lt(s, int(0)) {
-    list2(list1(q_d_bern), s)
-  } else if num_eq(s, int(0)) {
-    int(1)
-  } else if num_eq(s, int(1)) {
-    mk(q_rat, [int(-1), int(2)])
-  } else if num_eq(s, int(2)) {
-    mk(q_rat, [int(1), int(6)])
-  } else {
-    let mut n = s
-    let zb = symval(q_d_zerobern)
-    if zb.truthy() {
-      if oddp(n) {
-        int(0)
-      } else {
-        n = num_sub(ash(n, -1), int(1))
-        if !num_gt(n, get(q_bern, q_lim)) {
-          list3(
-            list1(q_rat),
-            aref1(symval(q_ear_bn), to_int(n)),
-            aref1(symval(q_ear_bd), to_int(n)),
-          )
-        } else if eq(zb, q_d_op_sl_hash_amp) {
-          bern(num_mul(int(2), num_add(n, int(1))))
-        } else {
-          n = num_add(n, int(1))
-          set(q_ear_bn, adjust_array(symval(q_ear_bn), [to_int(n)], initial=int(0)))
-          |> ignore
-          set(q_ear_bd, adjust_array(symval(q_ear_bd), [to_int(n)], initial=int(0)))
-          |> ignore
-          bern(num_mul(int(2), n))
-        }
-      }
-    } else if !num_gt(n, get(q_bern, q_lim)) {
-      list3(
-        list1(q_rat),
-        aref1(symval(q_ear_bn), to_int(n) - 2),
-        aref1(symval(q_ear_bd), to_int(n) - 2),
-      )
+  let s = with_special(q_d_float, Nil, () => {
+    if !fixnump(s) || num_lt(s, int(0)) {
+      list2(list1(q_d_bern), s)
+    } else if num_eq(s, int(0)) {
+      int(1)
+    } else if num_eq(s, int(1)) {
+      mk(q_rat, [int(-1), int(2)])
+    } else if num_eq(s, int(2)) {
+      mk(q_rat, [int(1), int(6)])
     } else {
-      set(
-        q_ear_bn,
-        adjust_array(symval(q_ear_bn), [to_int(n) + 1], initial=int(0)),
-      )
-      |> ignore
-      set(
-        q_ear_bd,
-        adjust_array(symval(q_ear_bd), [to_int(n) + 1], initial=int(0)),
-      )
-      |> ignore
-      bern(num_mul(int(2), num_sub(n, int(1))))
+      let mut n = s
+      let zb = symval(q_d_zerobern)
+      if zb.truthy() {
+        if oddp(n) {
+          int(0)
+        } else {
+          n = num_sub(ash(n, -1), int(1))
+          if !num_gt(n, get(q_bern, q_lim)) {
+            list3(
+              list1(q_rat),
+              aref1(symval(q_ear_bn), to_int(n)),
+              aref1(symval(q_ear_bd), to_int(n)),
+            )
+          } else if eq(zb, q_d_op_sl_hash_amp) {
+            bern(num_mul(int(2), num_add(n, int(1))))
+          } else {
+            n = num_add(n, int(1))
+            set(
+              q_ear_bn,
+              adjust_array(symval(q_ear_bn), [to_int(n)], initial=int(0)),
+            )
+            |> ignore
+            set(
+              q_ear_bd,
+              adjust_array(symval(q_ear_bd), [to_int(n)], initial=int(0)),
+            )
+            |> ignore
+            bern(num_mul(int(2), n))
+          }
+        }
+      } else if !num_gt(n, get(q_bern, q_lim)) {
+        list3(
+          list1(q_rat),
+          aref1(symval(q_ear_bn), to_int(n) - 2),
+          aref1(symval(q_ear_bd), to_int(n) - 2),
+        )
+      } else {
+        set(
+          q_ear_bn,
+          adjust_array(symval(q_ear_bn), [to_int(n) + 1], initial=int(0)),
+        )
+        |> ignore
+        set(
+          q_ear_bd,
+          adjust_array(symval(q_ear_bd), [to_int(n) + 1], initial=int(0)),
+        )
+        |> ignore
+        bern(num_mul(int(2), num_sub(n, int(1))))
+      }
     }
   })
   simplify(s)
@@ -786,73 +819,77 @@ fn combin__bern_fn(s : Value) -> Value raise {
 ///|
 /// Bernoulli polynomials: B[n](x) = sum(b[k]*binomial(n,k)*x^(n-k), k, 0, n)
 fn d_bernpoly(x : Value, s : Value) -> Value raise {
-  with_special(q_d_zerobern, t, () => if !fixnump(s) {
-    list3(list1(q_d_bernpoly), x, s)
-  } else if num_gt(s, int(-1)) {
-    let n = to_int(s)
-    let mut sum = cons(
-      if n == 0 && zerop1(x).truthy() {
-        add2(int(1), x)
-      } else {
-        power(x, int(n))
-      },
-      Nil,
-    )
-    let mut k = 1
-    while k <= n {
-      sum = cons(
-        mul3(
-          binocomp(int(n), int(k)),
-          ftake(q_p_bern, [int(k)]),
-          if n == k && zerop1(x).truthy() {
-            add2(int(1), x)
-          } else {
-            power(x, int(n - k))
-          },
-        ),
-        sum,
+  with_special(q_d_zerobern, t, () => {
+    if !fixnump(s) {
+      list3(list1(q_d_bernpoly), x, s)
+    } else if num_gt(s, int(-1)) {
+      let n = to_int(s)
+      let mut sum = cons(
+        if n == 0 && zerop1(x).truthy() {
+          add2(int(1), x)
+        } else {
+          power(x, int(n))
+        },
+        Nil,
       )
-      k += 1
+      let mut k = 1
+      while k <= n {
+        sum = cons(
+          mul3(
+            binocomp(int(n), int(k)),
+            ftake(q_p_bern, [int(k)]),
+            if n == k && zerop1(x).truthy() {
+              add2(int(1), x)
+            } else {
+              power(x, int(n - k))
+            },
+          ),
+          sum,
+        )
+        k += 1
+      }
+      addn(sum, t)
+    } else {
+      list3(list1(q_d_bernpoly), x, s)
     }
-    addn(sum, t)
-  } else {
-    list3(list1(q_d_bernpoly), x, s)
   })
 }
 
 ///|
 /// Euler polynomials.
 fn d_eulerpoly(x : Value, s : Value) -> Value raise {
-  with_special(q_d_zerobern, t, () => if !fixnump(s) {
-    list3(list1(q_d_eulerpoly), x, s)
-  } else if num_gt(s, int(-1)) {
-    let n = to_int(s)
-    let mut y = sub(x, div(int(1), int(2)))
-    let mut sum = cons(
-      if zerop1(y).truthy() && n == 0 {
-        add2(int(1), y)
-      } else {
-        power(y, int(n))
-      },
-      Nil,
-    )
-    let mut k = 1
-    while k <= n {
-      let f1 = binocomp(int(n), int(k))
-      let f2 = ftake(q_p_euler, [int(k)])
-      let f3 = power(int(2), mul2(int(-1), int(k)))
-      y = sub(x, div(int(1), int(2)))
-      let f4 = if zerop1(y).truthy() && n == k {
-        add2(int(1), y)
-      } else {
-        power(y, int(n - k))
+  with_special(q_d_zerobern, t, () => {
+    if !fixnump(s) {
+      list3(list1(q_d_eulerpoly), x, s)
+    } else if num_gt(s, int(-1)) {
+      let n = to_int(s)
+      let mut y = sub(x, div(int(1), int(2)))
+      let mut sum = cons(
+        if zerop1(y).truthy() && n == 0 {
+          add2(int(1), y)
+        } else {
+          power(y, int(n))
+        },
+        Nil,
+      )
+      let mut k = 1
+      while k <= n {
+        let f1 = binocomp(int(n), int(k))
+        let f2 = ftake(q_p_euler, [int(k)])
+        let f3 = power(int(2), mul2(int(-1), int(k)))
+        y = sub(x, div(int(1), int(2)))
+        let f4 = if zerop1(y).truthy() && n == k {
+          add2(int(1), y)
+        } else {
+          power(y, int(n - k))
+        }
+        sum = cons(muln_([f1, f2, f3, f4]), sum)
+        k += 1
       }
-      sum = cons(muln_([f1, f2, f3, f4]), sum)
-      k += 1
+      d_expand(addn(sum, t))
+    } else {
+      list3(list1(q_d_eulerpoly), x, s)
     }
-    d_expand(addn(sum, t))
-  } else {
-    list3(list1(q_d_eulerpoly), x, s)
   })
 }
 
@@ -879,7 +916,11 @@ fn simplim_pctzeta(expr : Value, var_ : Value, val : Value) -> Value raise {
 }
 
 ///|
-fn simp__pctzeta(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctzeta(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   if length(cdr(form)) != 1 {
     wna_err(form, required_arg_count=int(1), pretty_name=mk(q_p_zeta, [q_d_z]))
@@ -924,13 +965,18 @@ fn simp__pctzeta(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
     } else if !symval(q_d_zeta_pctpi).truthy() {
       give_up()
     } else {
-      with_specials([(q_d_numer, Nil), (q_d_float, Nil)], () => mul2(
-        power(q_d__pctpi, z),
+      with_specials([(q_d_numer, Nil), (q_d_float, Nil)], () => {
         mul2(
-          div(power(int(2), num_sub(z, int(1))), take(list1(q_mfactorial), [z])),
-          take(list1(q_mabs), [ftake(q_p_bern, [z])]),
-        ),
-      ))
+          power(q_d__pctpi, z),
+          mul2(
+            div(
+              power(int(2), num_sub(z, int(1))),
+              take(list1(q_mfactorial), [z]),
+            ),
+            take(list1(q_mabs), [ftake(q_p_bern, [z])]),
+          ),
+        )
+      })
     }
   } else if mnegp(z).truthy() {
     // z is a negative number.  Use the relationship (A&S 23.2.6):
@@ -992,7 +1038,10 @@ fn float_zeta(s : Value) -> Value raise {
       combin__bf("epsilon", [s]),
     ]).truthy() {
     // abs(s)^2 < epsilon, use the expansion zeta(s) = -1/2-1/2*log(2*%pi)*s
-    let half = make_ratio(@bigint.BigInt::from_int(-1), @bigint.BigInt::from_int(2))
+    let half = make_ratio(
+      @bigint.BigInt::from_int(-1),
+      @bigint.BigInt::from_int(2),
+    )
     combin__bf_add([
       half,
       combin__bf_mul([
@@ -1056,7 +1105,10 @@ fn float_zeta(s : Value) -> Value raise {
       let mut j = n
       while num_ge(j, k) {
         sum = num_add(sum, term)
-        term = num_div(num_mul(term, j), num_add(num_add(n, int(1)), num_neg(j)))
+        term = num_div(
+          num_mul(term, j),
+          num_add(num_add(n, int(1)), num_neg(j)),
+        )
         j = num_sub(j, int(1))
       }
       sum
@@ -1081,8 +1133,14 @@ fn float_zeta(s : Value) -> Value raise {
       sum2 = bf_op_(sum2, Nil)
     }
     combin__bf_div(
-      combin__bf_add([sum1, combin__bf_div(sum2, combin__bf("expt", [int(2), n]))]),
-      combin__bf_sub(int(1), combin__bf("expt", [int(2), combin__bf_sub(int(1), s)])),
+      combin__bf_add([
+        sum1,
+        combin__bf_div(sum2, combin__bf("expt", [int(2), n])),
+      ]),
+      combin__bf_sub(
+        int(1),
+        combin__bf("expt", [int(2), combin__bf_sub(int(1), s)]),
+      ),
     )
   }
 }
@@ -1102,7 +1160,7 @@ fn d_fib(n : Value) -> Value raise {
 
 ///|
 /// The closure variable PREVFIB of FFIB.
-let combin__prevfib : Ref[Value] = { val: Nil }
+let combin__prevfib : Ref[Value] = { val: Nil, }
 
 ///|
 /// Main routine for computing the n'th Fibonacci number where n is an

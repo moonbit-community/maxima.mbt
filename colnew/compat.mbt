@@ -2,11 +2,10 @@
 // share/colnew/lisp/compat.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 // Fortran COMMON /COLORD/
 
 ///|
-let colord_part_0 : FixedArray[Int] = FixedArray::make(25, 0)
+let colord_part_0 : FixedArray[Int32] = FixedArray::make(25, 0)
 
 // Fortran COMMON /COLBAS/
 
@@ -19,7 +18,7 @@ let colbas_part_0 : FixedArray[Double] = FixedArray::make(336, 0.0)
 let colest_part_0 : FixedArray[Double] = FixedArray::make(200, 0.0)
 
 ///|
-let colest_part_1 : FixedArray[Int] = FixedArray::make(81, 0)
+let colest_part_1 : FixedArray[Int32] = FixedArray::make(81, 0)
 
 // Fortran COMMON /COLOUT/
 
@@ -27,7 +26,7 @@ let colest_part_1 : FixedArray[Int] = FixedArray::make(81, 0)
 let colout_part_0 : FixedArray[Double] = FixedArray::make(1, 0.0)
 
 ///|
-let colout_part_1 : FixedArray[Int] = FixedArray::make(2, 0)
+let colout_part_1 : FixedArray[Int32] = FixedArray::make(2, 0)
 
 // Fortran COMMON /COLLOC/
 
@@ -37,12 +36,12 @@ let colloc_part_0 : FixedArray[Double] = FixedArray::make(56, 0.0)
 // Fortran COMMON /COLAPR/
 
 ///|
-let colapr_part_0 : FixedArray[Int] = FixedArray::make(5, 0)
+let colapr_part_0 : FixedArray[Int32] = FixedArray::make(5, 0)
 
 // Fortran COMMON /COLMSH/
 
 ///|
-let colmsh_part_0 : FixedArray[Int] = FixedArray::make(4, 0)
+let colmsh_part_0 : FixedArray[Int32] = FixedArray::make(4, 0)
 
 // Fortran COMMON /COLSID/
 
@@ -50,14 +49,15 @@ let colmsh_part_0 : FixedArray[Int] = FixedArray::make(4, 0)
 let colsid_part_0 : FixedArray[Double] = FixedArray::make(42, 0.0)
 
 ///|
-let colsid_part_1 : FixedArray[Int] = FixedArray::make(2, 0)
+let colsid_part_1 : FixedArray[Int32] = FixedArray::make(2, 0)
 
 // Fortran COMMON /COLNLN/
 
 ///|
-let colnln_part_0 : FixedArray[Int] = FixedArray::make(5, 0)
+let colnln_part_0 : FixedArray[Int32] = FixedArray::make(5, 0)
 
 ///|
 /// Translated from COLNEW routine /BLOCKDATA-COLNEW/ (share/colnew/lisp/compat.lisp).
 pub fn blockdata_colnew() -> Unit {
+
 }

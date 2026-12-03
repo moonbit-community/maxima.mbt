@@ -20,7 +20,9 @@ fn d_assuming(e : Value) -> Value raise {
   meval(cons(list1(q_d_assume), assumptions)) |> ignore
   defer mfuncall(q_d_killcontext, list1(my_context)) |> ignore
   first(
-    last(mapcar(x => mfuncall(share_noninteractive__q_meval1, list1(x)), cdr(args))),
+    last(
+      mapcar(x => mfuncall(share_noninteractive__q_meval1, list1(x)), cdr(args)),
+    ),
   )
 }
 
@@ -45,7 +47,10 @@ fn d_delete_noninteractive_stuff_from_infolists() -> Value raise {
   set(q_d_values, delete(sym("$within_MEVAL1"), symval(q_d_values))) |> ignore
   set(
     q_d_functions,
-    share_noninteractive__delete_equal(list1(list1(share_noninteractive__q_meval1)), symval(q_d_functions)),
+    share_noninteractive__delete_equal(
+      list1(list1(share_noninteractive__q_meval1)),
+      symval(q_d_functions),
+    ),
   )
   |> ignore
   set(

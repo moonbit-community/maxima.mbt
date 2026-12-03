@@ -1,13 +1,13 @@
 // Port of src/sprdet.lisp: the sparse determinant package.
 
 ///|
-fn sprdet__ref(s : Value, i : Int) -> Int raise {
+fn sprdet__ref(s : Value, i : Int32) -> Int32 raise {
   to_int(aref1(symval(s), i))
 }
 
 ///|
 /// `(car (aref ax (aref *ptr* i) (aref *ptc* j)))`
-fn sprdet__elt(ax : Value, i : Int, j : Int) -> Value raise {
+fn sprdet__elt(ax : Value, i : Int32, j : Int32) -> Value raise {
   car(aref(ax, [sprdet__ref(q_ear_ptr, i), sprdet__ref(q_ear_ptc, j)]))
 }
 
@@ -182,12 +182,7 @@ fn tdbu(x : Value, n : Value) -> Value raise {
     if memq(Nil, nl).truthy() {
       return Fix(0L)
     }
-    let mut a = minorl(
-      x,
-      n,
-      list1(cons(nreverse(index_star(n)), Fix(1L))),
-      nl,
-    )
+    let mut a = minorl(x, n, list1(cons(nreverse(index_star(n)), Fix(1L))), nl)
     if a is Nil {
       return Fix(0L)
     }
@@ -365,8 +360,8 @@ fn membercar(e : Value, l : Value) -> Value raise {
 ///|
 fn atranspose(a : Value, n : Value) -> Value raise {
   let n = to_int(n)
-  for i in 1..=n {
-    for j in (i + 1)..=n {
+  for i in 1..<=n {
+    for j in (i + 1)..<=n {
       let d = aref(a, [i, j])
       aset(a, [i, j], aref(a, [j, i])) |> ignore
       aset(a, [j, i], d) |> ignore
@@ -444,7 +439,7 @@ fn newmat(x : Value, y : Value, n : Value, l : Value) -> Value raise {
     }
     let jl = to_int(cdar(l))
     l = cdr(l)
-    for i in 1..=n {
+    for i in 1..<=n {
       aset(x, [i, j], aref(y, [i, jl])) |> ignore
     }
   }

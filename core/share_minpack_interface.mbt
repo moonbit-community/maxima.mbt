@@ -24,7 +24,7 @@ fn minpack__pretty_fname(name : Value) -> Value {
 
 ///|
 /// `(make-array n :element-type 'double-float :initial-contents l)`
-fn minpack__dvec(n : Int, l : Value) -> FixedArray[Double] raise {
+fn minpack__dvec(n : Int32, l : Value) -> FixedArray[Double] raise {
   if length(l) != n {
     raise LispError::SimpleError(
       "There are " +
@@ -70,7 +70,7 @@ fn minpack__cdr(l : Value) -> Value raise {
 ///|
 /// `(coerce x 'list)` of an array section (it extends to the end of the
 /// array).
-fn minpack__section_list(x : FixedArray[Double], xo : Int) -> Value {
+fn minpack__section_list(x : FixedArray[Double], xo : Int32) -> Value {
   let c = Collector::new()
   for k in xo..<x.length() {
     c.add(Flo(x[k]))
@@ -80,7 +80,7 @@ fn minpack__section_list(x : FixedArray[Double], xo : Int) -> Value {
 
 ///|
 /// `(subseq (coerce x 'list) 0 n)`
-fn minpack__point(x : FixedArray[Double], xo : Int, n : Int) -> Value {
+fn minpack__point(x : FixedArray[Double], xo : Int32, n : Int32) -> Value {
   let c = Collector::new()
   for k in 0..<n {
     c.add(Flo(x[xo + k]))
@@ -92,7 +92,7 @@ fn minpack__point(x : FixedArray[Double], xo : Int, n : Int) -> Value {
 /// `(replace fvec (mapcar #'(lambda (z) (cl:float z 1d0)) l))`
 fn minpack__replace(
   fvec : FixedArray[Double],
-  fo : Int,
+  fo : Int32,
   l : Value,
 ) -> Unit raise {
   let vals : Array[Double] = []
@@ -112,8 +112,8 @@ fn minpack__replace(
 fn minpack__store_jacobian(
   j : Value,
   fjac : FixedArray[Double],
-  jo : Int,
-  ldfjac : Int,
+  jo : Int32,
+  ldfjac : Int32,
 ) -> Unit raise {
   let mut row_index = 0
   for row in minpack__cdr(j).iter() {
@@ -128,7 +128,11 @@ fn minpack__store_jacobian(
 
 ///|
 /// The $debug_minpack trace of a function value.
-fn minpack__debug(x : FixedArray[Double], xo : Int, val : Value) -> Unit raise {
+fn minpack__debug(
+  x : FixedArray[Double],
+  xo : Int32,
+  val : Value,
+) -> Unit raise {
   if symval(q_d_debug_minpack).truthy() {
     // (format t "f(~{~A~^, ~}) =~%[~@<~{~A~^, ~:_~}~:>]~%" ...): the
     // values are printed in a logical block (starting at column 1) with
@@ -163,7 +167,7 @@ fn minpack__debug(x : FixedArray[Double], xo : Int, val : Value) -> Unit raise {
 
 ///|
 /// The ECASE of the FCN routines on IFLAG.
-fn minpack__ecase_error(iflag : Int) -> Unit raise {
+fn minpack__ecase_error(iflag : Int32) -> Unit raise {
   raise LispError::SimpleError(
     "The value " +
     iflag.to_string() +
@@ -173,11 +177,7 @@ fn minpack__ecase_error(iflag : Int) -> Unit raise {
 
 ///|
 /// The common checks of the arguments.
-fn minpack__check_list(
-  fmt : String,
-  pretty : Value,
-  v : Value,
-) -> Unit raise {
+fn minpack__check_list(fmt : String, pretty : Value, v : Value) -> Unit raise {
   if !(listp(v) && eq(caar(v), q_mlist)) {
     merr(fmt, [pretty, v]) |> ignore
   }
@@ -200,7 +200,7 @@ fn d_minpack_lsquares(
   fcns : Value,
   vars : Value,
   init_x : Value,
-  jacobian? : Value = t,
+  jacobian~ : Value = t,
   tolerance? : Value,
 ) -> Value raise {
   let pretty = minpack__pretty_fname(q_d_minpack_lsquares)
@@ -225,7 +225,7 @@ fn d_minpack_lsquares(
   let fjac : FixedArray[Double] = FixedArray::make(m * n, 0.0)
   let ldfjac = m
   let info = 0
-  let ipvt : FixedArray[Int] = FixedArray::make(n, 0)
+  let ipvt : FixedArray[Int32] = FixedArray::make(n, 0)
   let fv = share_f2cl__coerce_float_fun(fcns, vars)
   let mut fj = if eq(jacobian, t) {
     // T means compute it ourselves
@@ -247,17 +247,17 @@ fn d_minpack_lsquares(
     let lwa = m + 5 * n
     let wa : FixedArray[Double] = FixedArray::make(lwa, 0.0)
     let fcn_and_jacobian = fn(
-      m : Int,
-      n : Int,
+      m : Int32,
+      n : Int32,
       x : FixedArray[Double],
-      xo : Int,
+      xo : Int32,
       fvec : FixedArray[Double],
-      fo : Int,
+      fo : Int32,
       fjac : FixedArray[Double],
-      jo : Int,
-      ldfjac : Int,
-      iflag : Int,
-    ) -> (Int, Int, Int, Int) raise {
+      jo : Int32,
+      ldfjac : Int32,
+      iflag : Int32,
+    ) -> (Int32, Int32, Int32, Int32) raise {
       match iflag {
         1 => {
           // Compute function at point x, placing result in fvec (subseq
@@ -315,14 +315,14 @@ fn d_minpack_lsquares(
     let lwa = m + 5 * n + m * n
     let wa : FixedArray[Double] = FixedArray::make(lwa, 0.0)
     let fval = fn(
-      m : Int,
-      n : Int,
+      m : Int32,
+      n : Int32,
       x : FixedArray[Double],
-      xo : Int,
+      xo : Int32,
       fvec : FixedArray[Double],
-      fo : Int,
-      iflag : Int,
-    ) -> (Int, Int, Int) raise {
+      fo : Int32,
+      iflag : Int32,
+    ) -> (Int32, Int32, Int32) raise {
       // Compute function at point x, placing result in fvec
       let val = apply(fv, minpack__point(x, xo, n))
       if !(val is Cons(_)) {
@@ -374,7 +374,7 @@ fn d_minpack_solve(
   fcns : Value,
   vars : Value,
   init_x : Value,
-  jacobian? : Value = t,
+  jacobian~ : Value = t,
   tolerance? : Value,
 ) -> Value raise {
   let pretty = minpack__pretty_fname(q_d_minpack_solve)
@@ -384,7 +384,9 @@ fn d_minpack_solve(
   }
   minpack__check_list("~M: ~M is not a list of functions", pretty, fcns)
   minpack__check_list("~M:~%  ~M is not a list of variables", pretty, vars)
-  minpack__check_list("~M:~%  ~M is not a list of initial values", pretty, init_x)
+  minpack__check_list(
+    "~M:~%  ~M is not a list of initial values", pretty, init_x,
+  )
   if !(realp(tolerance) && plusp(tolerance)) {
     merr("~M:~%  tolerance must be a non-negative real number, not: ~M", [
       pretty, tolerance,
@@ -429,16 +431,16 @@ fn d_minpack_solve(
     let lwa = n * (n + 13) / 2
     let wa : FixedArray[Double] = FixedArray::make(lwa, 0.0)
     let fcn_and_jacobian = fn(
-      n : Int,
+      n : Int32,
       x : FixedArray[Double],
-      xo : Int,
+      xo : Int32,
       fvec : FixedArray[Double],
-      fo : Int,
+      fo : Int32,
       fjac : FixedArray[Double],
-      jo : Int,
-      ldfjac : Int,
-      iflag : Int,
-    ) -> (Int, Int, Int) raise {
+      jo : Int32,
+      ldfjac : Int32,
+      iflag : Int32,
+    ) -> (Int32, Int32, Int32) raise {
       match iflag {
         1 => {
           // Compute function at point x, placing result in fvec
@@ -479,13 +481,13 @@ fn d_minpack_solve(
     let lwa = n * (3 * n + 13) / 2
     let wa : FixedArray[Double] = FixedArray::make(lwa, 0.0)
     let fval = fn(
-      n : Int,
+      n : Int32,
       x : FixedArray[Double],
-      xo : Int,
+      xo : Int32,
       fvec : FixedArray[Double],
-      fo : Int,
-      iflag : Int,
-    ) -> (Int, Int) raise {
+      fo : Int32,
+      iflag : Int32,
+    ) -> (Int32, Int32) raise {
       // Compute function at point x, placing result in fvec
       let val = apply(fv, minpack__point(x, xo, n))
       minpack__replace(fvec, fo, minpack__cdr(val))

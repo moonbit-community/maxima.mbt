@@ -60,7 +60,11 @@ fn fftpack5_complex_cl_vector__gtvector(array : Value) -> Value raise {
   let z = make_array([n], initial=Fix(0L))
   for k in 0..<n {
     let item = aref1(array, k)
-    aset1(z, k, add(list([realpart(item), mul(list([q_d__pcti, imagpart(item)]))])))
+    aset1(
+      z,
+      k,
+      add(list([realpart(item), mul(list([q_d__pcti, imagpart(item)]))])),
+    )
     |> ignore
   }
   z
@@ -88,21 +92,21 @@ fn fftpack5__maxima_array(object_ : Value) -> Value raise {
 /// string to use for error messages.
 fn fftpack5_find_complex_fft_converters(
   object_ : Value,
-  maxima_function_name? : Value = Str("fftpack5"),
+  maxima_function_name~ : Value = Str("fftpack5"),
 ) -> (Value, Value) raise {
   if d_listp(object_).truthy() {
     (
       fftpack5_mlist__gtcomplex_cl_vector(object_),
-      lfunc("complex-cl-vector->mlist", args => fftpack5_complex_cl_vector__gtmlist(
-        args[0],
-      )),
+      lfunc("complex-cl-vector->mlist", args => {
+        fftpack5_complex_cl_vector__gtmlist(args[0])
+      }),
     )
   } else if arrayp(object_) {
     (
       fftpack5_array__gtcomplex_cl_vector(object_),
-      lfunc("complex-cl-vector->vector", args => fftpack5_complex_cl_vector__gtvector(
-        args[0],
-      )),
+      lfunc("complex-cl-vector->vector", args => {
+        fftpack5_complex_cl_vector__gtvector(args[0])
+      }),
     )
   } else if symbolp(object_) && fftpack5__maxima_array(object_).truthy() {
     let sym_array = fftpack5__maxima_array(object_)
@@ -170,9 +174,9 @@ fn fftpack5_find_rfft_converters(object_ : Value) -> (Value, Value) raise {
   if d_listp(object_).truthy() {
     (
       fftpack5_mlist__gtrfft_vector(object_),
-      lfunc("complex-cl-vector->mlist", args => fftpack5_complex_cl_vector__gtmlist(
-        args[0],
-      )),
+      lfunc("complex-cl-vector->mlist", args => {
+        fftpack5_complex_cl_vector__gtmlist(args[0])
+      }),
     )
   } else if arrayp(object_) {
     let n = fftpack5__len(object_)
@@ -183,9 +187,9 @@ fn fftpack5_find_rfft_converters(object_ : Value) -> (Value, Value) raise {
     }
     (
       z,
-      lfunc("complex-cl-vector->vector", args => fftpack5_complex_cl_vector__gtvector(
-        args[0],
-      )),
+      lfunc("complex-cl-vector->vector", args => {
+        fftpack5_complex_cl_vector__gtvector(args[0])
+      }),
     )
   } else if symbolp(object_) && fftpack5__maxima_array(object_).truthy() {
     let sym_array = fftpack5__maxima_array(object_)
@@ -244,9 +248,7 @@ fn fftpack5_find_irfft_converters(object_ : Value) -> (Value, Value) raise {
     )
   } else {
     (
-      merr("inverse_real_fft: input is not a list or an array: ~M.", [
-        object_,
-      ]),
+      merr("inverse_real_fft: input is not a list or an array: ~M.", [object_]),
       Nil,
     )
   }

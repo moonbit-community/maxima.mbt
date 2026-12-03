@@ -4,8 +4,8 @@
 ///|
 fn sp_solve(
   sp_mat : Value,
-  reduce_? : Value = Nil,
-  reset_list_of_columns_occurring? : Value = Nil,
+  reduce_~ : Value = Nil,
+  reset_list_of_columns_occurring~ : Value = Nil,
 ) -> Value raise {
   if reset_list_of_columns_occurring.truthy() {
     sp_reset_list_of_all_columns_occurring(sp_mat) |> ignore
@@ -543,9 +543,9 @@ fn sp_make_transpose(sp_mat : Value) -> Value raise {
   )
   sparsemat__set_list_of_all_columns_occurring(
     sp_mat,
-    sort_list(sparsemat__list_of_all_columns_occurring(sp_mat), (a, b) => num_lt(
-      a, b,
-    )),
+    sort_list(sparsemat__list_of_all_columns_occurring(sp_mat), (a, b) => {
+      num_lt(a, b)
+    }),
   )
   |> ignore
   let ncols = length(sparsemat__list_of_all_columns_occurring(sp_mat))
@@ -596,7 +596,8 @@ fn sp_set_current_column_above_pivot_row_number(
     )
     |> ignore
   }
-  for i in to_int(sparsemat__pivot_row_number(sp_mat))..<sparsemat__nrows(sp_mat) {
+  for
+    i in to_int(sparsemat__pivot_row_number(sp_mat))..<sparsemat__nrows(sp_mat) {
     aset1(
       sparsemat__current_column_above_pivot_row_number(sp_mat),
       i,
@@ -803,7 +804,11 @@ fn sp_force_pivot_row_to_contain_gcd(sp_mat : Value, j : Value) -> Value raise {
 }
 
 ///|
-fn sp_add_new_row(self_ : Value, a_row : Value, constant? : Value = Nil) -> Value raise {
+fn sp_add_new_row(
+  self_ : Value,
+  a_row : Value,
+  constant~ : Value = Nil,
+) -> Value raise {
   let dim = 1 + sparsemat__nrows(self_)
   let mut ok = false
   for i in 0..<(dim - 1) {
@@ -906,8 +911,8 @@ fn sp_find_good_column_to_pivot(sp_mat : Value) -> Value raise {
       )
       |> ignore
       let the_gcd = gcd_array(
-        sparsemat__current_column_above_pivot_row_number(sp_mat),
-      ).0
+          sparsemat__current_column_above_pivot_row_number(sp_mat),
+        ).0
       if eql(num_abs(aref1(sparsemat__pivot_row(sp_mat), ii + 1)), the_gcd) {
         return aref1(sparsemat__pivot_row(sp_mat), ii)
       }
@@ -924,7 +929,10 @@ fn sp_gcd_column(sp_mat : Value, j : Value) -> Value raise {
 }
 
 ///|
-fn sparsemat__sp_gcd_column_mv(sp_mat : Value, j : Value) -> (Value, Value) raise {
+fn sparsemat__sp_gcd_column_mv(
+  sp_mat : Value,
+  j : Value,
+) -> (Value, Value) raise {
   sparsemat__set_pivot_row_number(sp_mat, Fix(0L)) |> ignore
   sp_set_current_column_above_pivot_row_number(sp_mat, j) |> ignore
   gcd_array(sparsemat__current_column_above_pivot_row_number(sp_mat))
@@ -978,8 +986,7 @@ fn sp_make_rows_desirable(sp_mat : Value, a_list : Value) -> Value raise {
       fill=fill_pointer(this_row),
     )
     let temp = sparsemat__call_undefined(sparsemat__q_make_sparse_solution, [
-      sparsemat__q_kw_row,
-      arr,
+      sparsemat__q_kw_row, arr,
     ])
     fillarray(
       sparsemat__call_undefined(sparsemat__q_sparse_solution_row, [temp]),
@@ -1046,7 +1053,10 @@ fn sp_verify_columns_above_pivots_are_zero(sp_mat : Value) -> Value raise {
 ///|
 /// Cleans out all the columns in a-row such that rows has a pivot in that
 /// column.
-fn sp_reduce_row_with_respect_to_rows(sp_mat : Value, a_row : Value) -> Value raise {
+fn sp_reduce_row_with_respect_to_rows(
+  sp_mat : Value,
+  a_row : Value,
+) -> Value raise {
   sparsemat__set_current_row(sp_mat, a_row) |> ignore
   sparsemat__set_current_row_number(sp_mat, Str("Fake row number")) |> ignore
   let mut not_done = true
@@ -1188,13 +1198,13 @@ fn gcd_and_cofs(b : Value, a : Value) -> Value raise {
 /// submatrices may have wrong sign.
 fn convert_to_sparse_matrix(
   row_list_matrix : Value,
-  re_use_sparse_matrix? : Value = Nil,
-  old_index_base? : Value = Fix(1L),
-  rows_to_use? : Value = Nil,
-  columns_to_use? : Value = Nil,
-  rows_not_to_use? : Value = Nil,
-  renumber_columns? : Value = Fix(0L),
-  columns_not_to_use? : Value = Nil,
+  re_use_sparse_matrix~ : Value = Nil,
+  old_index_base~ : Value = Fix(1L),
+  rows_to_use~ : Value = Nil,
+  columns_to_use~ : Value = Nil,
+  rows_not_to_use~ : Value = Nil,
+  renumber_columns~ : Value = Fix(0L),
+  columns_not_to_use~ : Value = Nil,
 ) -> Value raise {
   // The supplied-p variables RUSE, CUSE, RNUSE, CNUSE are approximated by
   // the values being non-NIL (NIL and an omitted argument behave alike).
@@ -1260,9 +1270,9 @@ fn make_test(n : Value) -> Value raise {
   let nn = expt(n, Fix(2L))
   let lim = to_int(nn)
   let c = Collector::new()
-  for i in 1..=lim {
+  for i in 1..<=lim {
     let r = Collector::new()
-    for j in 1..=lim {
+    for j in 1..<=lim {
       if i == j {
         r.add(Fix(4L))
       } else if (i - j).abs() == 1 {
@@ -1354,7 +1364,7 @@ fn float_zerop(n : Value) -> Value raise {
 fn sp_make_sparse_matrix(
   list_of_rows : Value,
   sp? : Value,
-  type_of_entries? : Value = q_kw_any_macsyma,
+  type_of_entries~ : Value = q_kw_any_macsyma,
 ) -> Value raise {
   let sp = match sp {
     Some(s) => s

@@ -21,12 +21,12 @@
 /// Integer and boolean state shared by the float and bigfloat versions:
 /// *nn* *n* *polysc* *polysc1* *nz* *my-type* *conv* *bool*.
 priv struct CpolyIState {
-  mut nn : Int
-  mut n : Int
-  mut polysc : Int
-  mut polysc1 : Int
-  mut nz : Int
-  mut my_type : Int
+  mut nn : Int32
+  mut n : Int32
+  mut polysc : Int32
+  mut polysc1 : Int32
+  mut nz : Int32
+  mut my_type : Int32
   mut conv : Bool
   mut bool_ : Bool
 }
@@ -151,7 +151,7 @@ let cpoly__most_positive_flonum : Double = 1.7976931348623157e308
 
 ///|
 /// double-float-epsilon (SBCL: 2^-53 * (1 + 2^-52))
-let cpoly__flonum_epsilon : Double = (0x3CA0000000000001L).reinterpret_as_double()
+let cpoly__flonum_epsilon : Double = 0x3CA0000000000001L.reinterpret_as_double()
 
 ///|
 fn cpoly__chk(x : Double) -> Double raise {
@@ -214,19 +214,19 @@ fn cpoly__exp(x : Double) -> Double raise {
 }
 
 ///|
-fn cpoly__scale(x : Double, k : Int) -> Double raise {
+fn cpoly__scale(x : Double, k : Int32) -> Double raise {
   cpoly__chk(scale_float(x, k))
 }
 
 ///|
 /// `(floor x)` of a double, as a fixnum.
-fn cpoly__floor(x : Double) -> Int raise {
+fn cpoly__floor(x : Double) -> Int32 raise {
   to_int(floor1(Flo(x)))
 }
 
 ///|
 /// Checked `(aref a i)`.
-fn cpoly__g(a : Array[Double], i : Int) -> Double raise {
+fn cpoly__g(a : Array[Double], i : Int32) -> Double raise {
   if i < 0 || i >= a.length() {
     raise LispError::SimpleError(
       "Invalid index \{i} for (SIMPLE-VECTOR \{a.length()}), should be a non-negative integer below \{a.length()}.",
@@ -237,7 +237,7 @@ fn cpoly__g(a : Array[Double], i : Int) -> Double raise {
 
 ///|
 /// Checked `(setf (aref a i) v)`.
-fn cpoly__s(a : Array[Double], i : Int, v : Double) -> Unit raise {
+fn cpoly__s(a : Array[Double], i : Int32, v : Double) -> Unit raise {
   if i < 0 || i >= a.length() {
     raise LispError::SimpleError(
       "Invalid index \{i} for (SIMPLE-VECTOR \{a.length()}), should be a non-negative integer below \{a.length()}.",
@@ -260,7 +260,7 @@ fn cpoly__val(x : Double?) -> Double raise {
 /// Maxima's ERRSET macro: `(value)` on success; on an error, nil unless the
 /// special ERRSET is true, in which case the error is re-signalled.
 fn cpoly__errset(f : () -> Value raise) -> Value raise {
-  f() catch {
+  try f() catch {
     LispError::Throw(_, _) as e => raise e
     LispError::ReturnFrom(_, _) as e => raise e
     LispError::Go(_) as e => raise e
@@ -393,30 +393,32 @@ fn cpoly__allroots(expr : Value) -> Value raise {
   ist.nn = degree + 1
   st.pr = Array::make(ist.nn, 0.0)
   st.pi = Array::make(ist.nn, 0.0)
-  let ok = catch_tag(q_notpoly, () => cpoly__errset(() => {
-    let mut ex = cdr(expr)
-    let pct_i = cadr(res)
-    while !(ex is Nil) {
-      let l = degree - to_int(car(ex))
-      let mut r = cadr(ex)
-      if numberp(r) {
-        cpoly__s(st.pr, l, to_double(r))
-      } else {
-        if !eq(car(r), pct_i) {
-          throw_tag(q_notpoly, Nil) |> ignore
-        }
-        r = cddr(r)
-        cpoly__s(st.pi, l, to_double(car(r)))
-        r = caddr(r)
-        if r.truthy() {
+  let ok = catch_tag(q_notpoly, () => {
+    cpoly__errset(() => {
+      let mut ex = cdr(expr)
+      let pct_i = cadr(res)
+      while !(ex is Nil) {
+        let l = degree - to_int(car(ex))
+        let mut r = cadr(ex)
+        if numberp(r) {
           cpoly__s(st.pr, l, to_double(r))
+        } else {
+          if !eq(car(r), pct_i) {
+            throw_tag(q_notpoly, Nil) |> ignore
+          }
+          r = cddr(r)
+          cpoly__s(st.pi, l, to_double(car(r)))
+          r = caddr(r)
+          if r.truthy() {
+            cpoly__s(st.pr, l, to_double(r))
+          }
+          complex = true
         }
-        complex = true
+        ex = cddr(ex)
       }
-      ex = cddr(ex)
-    }
-    Nil
-  }))
+      Nil
+    })
+  })
   if !ok.truthy() {
     // this should catch expressions like sin(x)-x
     cpoly_err(expr1) |> ignore
@@ -438,7 +440,9 @@ fn cpoly__allroots(expr : Value) -> Value raise {
     cpoly__errset(() => rpoly_sl(int(degree)))
   }
   if !res1.truthy() {
-    mtell(list1(Str("allroots: unexpected error; treat results with caution.~%")))
+    mtell(
+      list1(Str("allroots: unexpected error; treat results with caution.~%")),
+    )
     |> ignore
   }
   if ist.nn == degree {
@@ -456,7 +460,7 @@ fn cpoly__allroots(expr : Value) -> Value raise {
     )
     |> ignore
     expr = Flo(0.0)
-    for i in 0..=ist.nn {
+    for i in 0..<=ist.nn {
       expr = simplify(
         list3(
           list1(q_mplus),
@@ -559,7 +563,7 @@ fn cpoly_sl(degree : Value) -> Value raise {
 }
 
 ///|
-fn cpoly__cpoly(degree : Int) -> Int raise {
+fn cpoly__cpoly(degree : Int32) -> Int32 raise {
   let st = cpoly__f
   let ist = cpoly__i
   let mut degree = degree
@@ -592,7 +596,7 @@ fn cpoly__cpoly(degree : Int) -> Int raise {
   ist.nn = i
   ist.n = i - 1
   degree = ist.nn
-  for i in 0..=ist.nn {
+  for i in 0..<=ist.nn {
     cpoly__s(st.shr, i, cpoly__cmod(cpoly__g(st.pr, i), cpoly__g(st.pi, i)))
   }
   if ist.nn > 0 {
@@ -611,14 +615,14 @@ fn cpoly__cpoly(degree : Int) -> Int raise {
       ist.nn = 0
       break
     }
-    for i in 0..=ist.nn {
+    for i in 0..<=ist.nn {
       cpoly__s(st.shr, i, cpoly__cmod(cpoly__g(st.pr, i), cpoly__g(st.pi, i)))
     }
     bnd = cpoly__cauchy()
     // (catch 'newroot ...)
-    newroot~: for cnt1 in 1..=2 {
+    newroot~: for cnt1 in 1..<=2 {
       cpoly__noshft(5)
-      for cnt2 in 1..=9 {
+      for cnt2 in 1..<=9 {
         let xx1 = cpoly__sub(cpoly__mul(cosr, xx), cpoly__mul(sinr, yy))
         yy = cpoly__add(cpoly__mul(sinr, xx), cpoly__mul(cosr, yy))
         xx = xx1
@@ -630,7 +634,7 @@ fn cpoly__cpoly(degree : Int) -> Int raise {
           cpoly__s(st.pi, ist.nn, st.zi)
           ist.nn = ist.n
           ist.n = ist.n - 1
-          for i in 0..=ist.nn {
+          for i in 0..<=ist.nn {
             cpoly__s(st.pr, i, cpoly__g(st.qpr, i))
             cpoly__s(st.pi, i, cpoly__g(st.qpi, i))
           }
@@ -642,12 +646,12 @@ fn cpoly__cpoly(degree : Int) -> Int raise {
       break
     }
   }
-  for i in (ist.nn + 1)..=degree {
+  for i in (ist.nn + 1)..<=degree {
     cpoly__s(st.pr, i, cpoly__scale(cpoly__g(st.pr, i), ist.polysc1))
     cpoly__s(st.pi, i, cpoly__scale(cpoly__g(st.pi, i), ist.polysc1))
   }
   let mut j = ist.polysc - ist.polysc1 * degree
-  for i in 0..=ist.nn {
+  for i in 0..<=ist.nn {
     cpoly__s(st.pr, i, cpoly__scale(cpoly__g(st.pr, i), j))
     cpoly__s(st.pi, i, cpoly__scale(cpoly__g(st.pi, i), j))
     j = j + ist.polysc1
@@ -662,17 +666,17 @@ fn noshft_sl(l1 : Value) -> Value raise {
 }
 
 ///|
-fn cpoly__noshft(l1 : Int) -> Unit raise {
+fn cpoly__noshft(l1 : Int32) -> Unit raise {
   let st = cpoly__f
   let ist = cpoly__i
   let mut xni = ist.nn.to_double()
   let t1 = cpoly__div(1.0, ist.nn.to_double())
-  for i in 0..=ist.n {
+  for i in 0..<=ist.n {
     cpoly__s(st.hr, i, cpoly__mul(cpoly__mul(cpoly__g(st.pr, i), xni), t1))
     cpoly__s(st.hi, i, cpoly__mul(cpoly__mul(cpoly__g(st.pi, i), xni), t1))
     xni = cpoly__sub(xni, 1.0)
   }
-  for jj in 1..=l1 {
+  for jj in 1..<=l1 {
     ignore(jj)
     let n = ist.n
     if cpoly__cmod(cpoly__g(st.hr, n), cpoly__g(st.hi, n)) >
@@ -732,7 +736,7 @@ fn fxshft_sl(l2 : Value) -> Value raise {
 }
 
 ///|
-fn cpoly__fxshft(l2 : Int) -> Unit raise {
+fn cpoly__fxshft(l2 : Int32) -> Unit raise {
   let st = cpoly__f
   let ist = cpoly__i
   let mut test_ = true
@@ -747,7 +751,7 @@ fn cpoly__fxshft(l2 : Int) -> Unit raise {
   cpoly__polyev()
   ist.conv = false
   cpoly__calct()
-  for j in 1..=l2 {
+  for j in 1..<=l2 {
     otr = st.tr
     oti = st.ti
     cpoly__nexth()
@@ -758,7 +762,7 @@ fn cpoly__fxshft(l2 : Int) -> Unit raise {
       if cpoly__mul(0.5, cpoly__cmod(st.zr, st.zi)) >
         cpoly__cmod(cpoly__sub(st.tr, otr), cpoly__sub(st.ti, oti)) {
         if pasd {
-          for i in 0..=ist.n {
+          for i in 0..<=ist.n {
             cpoly__s(st.shr, i, cpoly__g(st.hr, i))
             cpoly__s(st.shi, i, cpoly__g(st.hi, i))
           }
@@ -769,7 +773,7 @@ fn cpoly__fxshft(l2 : Int) -> Unit raise {
             break
           }
           test_ = false
-          for i in 0..=ist.n {
+          for i in 0..<=ist.n {
             cpoly__s(st.hr, i, cpoly__g(st.shr, i))
             cpoly__s(st.hi, i, cpoly__g(st.shi, i))
           }
@@ -797,7 +801,7 @@ fn vrshft_sl(l3 : Value) -> Value raise {
 
 ///|
 /// Returns true when the Lisp DO loop was left with (return t).
-fn cpoly__vrshft(l3 : Int) -> Bool raise {
+fn cpoly__vrshft(l3 : Int32) -> Bool raise {
   let st = cpoly__f
   let ist = cpoly__i
   ist.conv = false
@@ -806,7 +810,7 @@ fn cpoly__vrshft(l3 : Int) -> Bool raise {
   let mut bool1 = false
   let mut omp : Double? = None
   let mut relstp : Double? = None
-  for i in 1..=l3 {
+  for i in 1..<=l3 {
     cpoly__polyev()
     let mp = cpoly__cmod(st.pvr, st.pvi)
     let ms = cpoly__cmod(st.sr, st.si)
@@ -841,7 +845,7 @@ fn cpoly__vrshft(l3 : Int) -> Bool raise {
       )
       st.sr = sr1
       cpoly__polyev()
-      for j in 1..=5 {
+      for j in 1..<=5 {
         ignore(j)
         cpoly__calct()
         cpoly__nexth()
@@ -876,7 +880,7 @@ fn cpoly__calct() -> Unit raise {
   cpoly__s(st.qhr, 0, hvr)
   let mut hvi = cpoly__g(st.hi, 0)
   cpoly__s(st.qhi, 0, hvi)
-  for i in 1..=ist.n {
+  for i in 1..<=ist.n {
     let t_ = cpoly__sub(
       cpoly__add(cpoly__g(st.hr, i), cpoly__mul(hvr, st.sr)),
       cpoly__mul(hvi, st.si),
@@ -889,13 +893,11 @@ fn cpoly__calct() -> Unit raise {
     hvr = t_
     cpoly__s(st.qhr, i, hvr)
   }
-  ist.bool_ = !(
-    cpoly__cmod(hvr, hvi) >
+  ist.bool_ = !(cpoly__cmod(hvr, hvi) >
     cpoly__mul(
       cpoly__mul(10.0, st.are),
       cpoly__cmod(cpoly__g(st.hr, ist.n), cpoly__g(st.hi, ist.n)),
-    )
-  )
+    ))
   if !ist.bool_ {
     cpoly__cdivid(-st.pvr, -st.pvi, hvr, hvi)
     st.tr = st.cr
@@ -917,14 +919,14 @@ fn cpoly__nexth() -> Unit raise {
   let st = cpoly__f
   let ist = cpoly__i
   if ist.bool_ {
-    for j in 1..=ist.n {
+    for j in 1..<=ist.n {
       cpoly__s(st.hr, j, cpoly__g(st.qhr, j - 1))
       cpoly__s(st.hi, j, cpoly__g(st.qhi, j - 1))
     }
     cpoly__s(st.hr, 0, 0.0)
     cpoly__s(st.hi, 0, 0.0)
   } else {
-    for j in 1..=ist.n {
+    for j in 1..<=ist.n {
       let t1 = cpoly__g(st.qhr, j - 1)
       let t2 = cpoly__g(st.qhi, j - 1)
       cpoly__s(
@@ -963,7 +965,7 @@ fn cpoly__polyev() -> Unit raise {
   cpoly__s(st.qpr, 0, st.pvr)
   st.pvi = cpoly__g(st.pi, 0)
   cpoly__s(st.qpi, 0, st.pvi)
-  for i in 1..=ist.nn {
+  for i in 1..<=ist.nn {
     let t_ = cpoly__sub(
       cpoly__add(cpoly__g(st.pr, i), cpoly__mul(st.pvr, st.sr)),
       cpoly__mul(st.pvi, st.si),
@@ -991,16 +993,13 @@ fn cpoly__errev(ms : Double, mp : Double) -> Double raise {
     cpoly__mul(cpoly__cmod(cpoly__g(st.qpr, 0), cpoly__g(st.qpi, 0)), st.mre),
     cpoly__add(st.are, st.mre),
   )
-  for j in 0..=ist.nn {
+  for j in 0..<=ist.nn {
     e = cpoly__add(
       cpoly__cmod(cpoly__g(st.qpr, j), cpoly__g(st.qpi, j)),
       cpoly__mul(e, ms),
     )
   }
-  cpoly__sub(
-    cpoly__mul(e, cpoly__add(st.are, st.mre)),
-    cpoly__mul(mp, st.mre),
-  )
+  cpoly__sub(cpoly__mul(e, cpoly__add(st.are, st.mre)), cpoly__mul(mp, st.mre))
 }
 
 ///|
@@ -1039,7 +1038,7 @@ fn cpoly__cauchy() -> Double raise {
   while true {
     xm = cpoly__mul(0.1, x)
     let mut f = cpoly__g(st.shr, 0)
-    for i in 1..=nn {
+    for i in 1..<=nn {
       f = cpoly__add(cpoly__g(st.shr, i), cpoly__mul(f, xm))
     }
     if !(0.0 < f) {
@@ -1051,7 +1050,7 @@ fn cpoly__cauchy() -> Double raise {
   while !(5.0e-3 > cpoly__div(dx, x).abs()) {
     let mut f = cpoly__g(st.shr, 0)
     let mut df = f
-    for i in 1..=n {
+    for i in 1..<=n {
       f = cpoly__add(cpoly__mul(f, x), cpoly__g(st.shr, i))
       df = cpoly__add(cpoly__mul(df, x), f)
     }
@@ -1086,7 +1085,7 @@ fn cpoly__scale_sl() -> Unit raise {
   let nn = ist.nn
   let mut j = 0
   let mut x = 0.0
-  for i in 0..=nn {
+  for i in 0..<=nn {
     if cpoly__g(st.shr, i) == 0.0 {
       j = j + 1
     } else {
@@ -1095,7 +1094,10 @@ fn cpoly__scale_sl() -> Unit raise {
   }
   x = cpoly__div(x, (nn + 1 - j).to_double())
   let dx = cpoly__div(
-    cpoly__sub(cpoly__log(cpoly__g(st.shr, nn)), cpoly__log(cpoly__g(st.shr, 0))),
+    cpoly__sub(
+      cpoly__log(cpoly__g(st.shr, nn)),
+      cpoly__log(cpoly__g(st.shr, 0)),
+    ),
     nn.to_double(),
   )
   ist.polysc1 = cpoly__floor(cpoly__add(0.5, cpoly__div(dx, st.logbas)))
@@ -1121,7 +1123,12 @@ fn cdivid_sl(ar : Value, ai : Value, br : Value, bi : Value) -> Value raise {
 }
 
 ///|
-fn cpoly__cdivid(ar : Double, ai : Double, br : Double, bi : Double) -> Unit raise {
+fn cpoly__cdivid(
+  ar : Double,
+  ai : Double,
+  br : Double,
+  bi : Double,
+) -> Unit raise {
   let st = cpoly__f
   let mut bi = bi
   let mut br = br
@@ -1180,7 +1187,7 @@ fn rpoly_sl(degree : Value) -> Value raise {
 }
 
 ///|
-fn cpoly__rpoly(degree : Int) -> Unit raise {
+fn cpoly__rpoly(degree : Int32) -> Unit raise {
   let st = cpoly__f
   let ist = cpoly__i
   let mut degree = degree
@@ -1219,7 +1226,7 @@ fn cpoly__rpoly(degree : Int) -> Unit raise {
   ist.nn = i
   ist.n = i - 1
   degree = ist.nn
-  for i in 0..=ist.nn {
+  for i in 0..<=ist.nn {
     cpoly__s(st.shr, i, cpoly__g(st.pr, i).abs())
   }
   if ist.nn > 0 {
@@ -1249,13 +1256,13 @@ fn cpoly__rpoly(degree : Int) -> Unit raise {
       break
     }
     // Calculate a lower bound on the modulus of the zeros.
-    for i in 0..=ist.nn {
+    for i in 0..<=ist.nn {
       cpoly__s(st.shr, i, cpoly__g(st.pr, i).abs())
     }
     bnd = cpoly__cauchy()
 
     // Compute derivative of polynomial.  Save result in *hr-sl*.
-    for i in 1..=ist.n {
+    for i in 1..<=ist.n {
       cpoly__s(
         st.hr,
         i,
@@ -1270,7 +1277,7 @@ fn cpoly__rpoly(degree : Int) -> Unit raise {
     bb = cpoly__g(st.pr, ist.n)
     zerok = cpoly__g(st.hr, ist.n) == 0.0
     // Do 5 steps with no shift.
-    for jj in 1..=5 {
+    for jj in 1..<=5 {
       ignore(jj)
       cc = cpoly__g(st.hr, ist.n)
       if zerok {
@@ -1296,17 +1303,15 @@ fn cpoly__rpoly(degree : Int) -> Unit raise {
           j -= 1
         }
         cpoly__s(st.hr, 0, cpoly__g(st.pr, 0))
-        zerok = !(
-          cpoly__g(st.hr, ist.n).abs() >
-          cpoly__mul(cpoly__mul(bb.abs(), st.are), 10.0)
-        )
+        zerok = !(cpoly__g(st.hr, ist.n).abs() >
+          cpoly__mul(cpoly__mul(bb.abs(), st.are), 10.0))
       }
     }
-    for i in 0..=ist.n {
+    for i in 0..<=ist.n {
       cpoly__s(st.shi, i, cpoly__g(st.hr, i))
     }
     let mut found = false
-    for cnt in 1..=20 {
+    for cnt in 1..<=20 {
       let xx1 = cpoly__sub(cpoly__mul(cosr, xx), cpoly__mul(sinr, yy))
       yy = cpoly__add(cpoly__mul(sinr, xx), cpoly__mul(cosr, yy))
       xx = xx1
@@ -1328,13 +1333,13 @@ fn cpoly__rpoly(degree : Int) -> Unit raise {
         }
         ist.nn = ist.nn - ist.nz
         ist.n = ist.nn - 1
-        for i in 0..=ist.nn {
+        for i in 0..<=ist.nn {
           cpoly__s(st.pr, i, cpoly__g(st.qpr, i))
         }
         found = true
         break
       }
-      for i in 0..=ist.n {
+      for i in 0..<=ist.n {
         cpoly__s(st.hr, i, cpoly__g(st.shi, i))
       }
     }
@@ -1358,13 +1363,13 @@ fn cpoly__rpoly(degree : Int) -> Unit raise {
       i -= 1
     }
   } else {
-    for i in (ist.nn + 1)..=degree {
+    for i in (ist.nn + 1)..<=degree {
       cpoly__s(st.pr, i, cpoly__scale(cpoly__g(st.pr, i), ist.polysc1))
       cpoly__s(st.pi, i, cpoly__scale(cpoly__g(st.pi, i), ist.polysc1))
     }
   }
   let mut j = ist.polysc - ist.polysc1 * degree
-  for i in 0..=ist.nn {
+  for i in 0..<=ist.nn {
     cpoly__s(st.pr, i, cpoly__scale(cpoly__g(st.pr, i), j))
     j = j + ist.polysc1
   }
@@ -1377,7 +1382,7 @@ fn fxshfr_sl(l2 : Value) -> Value raise {
 }
 
 ///|
-fn cpoly__fxshfr(l2 : Int) -> Unit raise {
+fn cpoly__fxshfr(l2 : Int32) -> Unit raise {
   let st = cpoly__f
   let ist = cpoly__i
   ist.my_type = 0
@@ -1401,7 +1406,7 @@ fn cpoly__fxshfr(l2 : Int) -> Unit raise {
   let mut ovv = st.v
   let mut ots = 0.0
   let mut otv = 0.0
-  for j in 1..=l2 {
+  for j in 1..<=l2 {
     cpoly__nextk()
     cpoly__calcsc()
     cpoly__newest()
@@ -1432,7 +1437,7 @@ fn cpoly__fxshfr(l2 : Int) -> Unit raise {
       if spass || vpass {
         let svu = st.u
         let svv = st.v
-        for i in 0..=ist.n {
+        for i in 0..<=ist.n {
           cpoly__s(st.shr, i, cpoly__g(st.hr, i))
         }
         st.s = ss
@@ -1454,7 +1459,7 @@ fn cpoly__fxshfr(l2 : Int) -> Unit raise {
             if stry || !spass {
               l50 = true
             } else {
-              for i in 0..=ist.n {
+              for i in 0..<=ist.n {
                 cpoly__s(st.hr, i, cpoly__g(st.shr, i))
               }
             }
@@ -1477,7 +1482,7 @@ fn cpoly__fxshfr(l2 : Int) -> Unit raise {
           if l50 {
             st.u = svu
             st.v = svv
-            for i in 0..=ist.n {
+            for i in 0..<=ist.n {
               cpoly__s(st.hr, i, cpoly__g(st.shr, i))
             }
             if !vpass || vtry {
@@ -1538,12 +1543,7 @@ fn cpoly__quadit() -> Unit raise {
     if j > 20 {
       return
     }
-    if !(
-        j < 2 ||
-        cpoly__val(relstp) > 1.0e-2 ||
-        mp < cpoly__val(omp) ||
-        tried
-      ) {
+    if !(j < 2 || cpoly__val(relstp) > 1.0e-2 || mp < cpoly__val(omp) || tried) {
       if cpoly__val(relstp) < st.are {
         relstp = Some(st.are)
       }
@@ -1551,7 +1551,7 @@ fn cpoly__quadit() -> Unit raise {
       st.u = cpoly__sub(st.u, cpoly__mul(st.u, cpoly__val(relstp)))
       st.v = cpoly__add(st.v, cpoly__mul(st.v, cpoly__val(relstp)))
       cpoly__quadsd()
-      for i in 1..=5 {
+      for i in 1..<=5 {
         ignore(i)
         cpoly__calcsc()
         cpoly__nextk()
@@ -1579,7 +1579,7 @@ fn realit_sl() -> Value raise {
 }
 
 ///|
-fn cpoly__realit() -> Int raise {
+fn cpoly__realit() -> Int32 raise {
   let st = cpoly__f
   let ist = cpoly__i
   ist.nz = 0
@@ -1589,7 +1589,7 @@ fn cpoly__realit() -> Int raise {
   while true {
     let mut pv = cpoly__g(st.pr, 0)
     cpoly__s(st.qpr, 0, pv)
-    for i in 1..=ist.nn {
+    for i in 1..<=ist.nn {
       pv = cpoly__add(cpoly__mul(pv, st.s), cpoly__g(st.pr, i))
       cpoly__s(st.qpr, i, pv)
     }
@@ -1599,19 +1599,17 @@ fn cpoly__realit() -> Int raise {
       cpoly__div(st.mre, cpoly__add(st.are, st.mre)),
       cpoly__g(st.qpr, 0).abs(),
     )
-    for i in 1..=ist.nn {
+    for i in 1..<=ist.nn {
       ee = cpoly__add(cpoly__mul(ee, ms), cpoly__g(st.qpr, i).abs())
     }
-    if !(
-        mp >
-        cpoly__mul(
-          2.0e1,
-          cpoly__sub(
-            cpoly__mul(cpoly__add(st.are, st.mre), ee),
-            cpoly__mul(st.mre, mp),
-          ),
-        )
-      ) {
+    if !(mp >
+      cpoly__mul(
+        2.0e1,
+        cpoly__sub(
+          cpoly__mul(cpoly__add(st.are, st.mre), ee),
+          cpoly__mul(st.mre, mp),
+        ),
+      )) {
       ist.nz = 1
       st.szr = st.s
       st.szi = 0.0
@@ -1621,18 +1619,16 @@ fn cpoly__realit() -> Int raise {
     if j > 10 {
       return 0
     }
-    if !(
-        j < 2 ||
-        cpoly__val(t1).abs() >
-        cpoly__mul(1.0e-3, cpoly__sub(st.s, cpoly__val(t1)).abs()) ||
-        !(mp > cpoly__val(omp))
-      ) {
+    if !(j < 2 ||
+      cpoly__val(t1).abs() >
+      cpoly__mul(1.0e-3, cpoly__sub(st.s, cpoly__val(t1)).abs()) ||
+      !(mp > cpoly__val(omp))) {
       return 1
     }
     omp = Some(mp)
     let mut kv = cpoly__g(st.hr, 0)
     cpoly__s(st.qhr, 0, kv)
-    for i in 1..=ist.n {
+    for i in 1..<=ist.n {
       kv = cpoly__add(cpoly__mul(kv, st.s), cpoly__g(st.hr, i))
       cpoly__s(st.qhr, i, kv)
     }
@@ -1641,21 +1637,24 @@ fn cpoly__realit() -> Int raise {
       let tt = -cpoly__div(pv, kv)
       t1 = Some(tt)
       cpoly__s(st.hr, 0, cpoly__g(st.qpr, 0))
-      for i in 1..=ist.n {
+      for i in 1..<=ist.n {
         cpoly__s(
           st.hr,
           i,
-          cpoly__add(cpoly__mul(tt, cpoly__g(st.qhr, i - 1)), cpoly__g(st.qpr, i)),
+          cpoly__add(
+            cpoly__mul(tt, cpoly__g(st.qhr, i - 1)),
+            cpoly__g(st.qpr, i),
+          ),
         )
       }
     } else {
       cpoly__s(st.hr, 0, 0.0)
-      for i in 1..=ist.n {
+      for i in 1..<=ist.n {
         cpoly__s(st.hr, i, cpoly__g(st.qhr, i - 1))
       }
     }
     kv = cpoly__g(st.hr, 0)
-    for i in 1..=ist.n {
+    for i in 1..<=ist.n {
       kv = cpoly__add(cpoly__mul(kv, st.s), cpoly__g(st.hr, i))
     }
     t1 = Some(0.0)
@@ -1682,7 +1681,7 @@ fn cpoly__calcsc() -> Unit raise {
   cpoly__s(st.qhr, 0, st.d)
   st.c = cpoly__sub(cpoly__g(st.hr, 1), cpoly__mul(st.u, st.d))
   cpoly__s(st.qhr, 1, st.c)
-  for i in 2..=ist.n {
+  for i in 2..<=ist.n {
     let c0 = cpoly__sub(
       cpoly__sub(cpoly__g(st.hr, i), cpoly__mul(st.u, st.c)),
       cpoly__mul(st.v, st.d),
@@ -1691,12 +1690,10 @@ fn cpoly__calcsc() -> Unit raise {
     st.d = st.c
     st.c = c0
   }
-  if !(
-      st.c.abs() >
-      cpoly__mul(cpoly__mul(cpoly__g(st.hr, ist.n).abs(), 1.0e2), st.are) ||
-      st.d.abs() >
-      cpoly__mul(cpoly__mul(cpoly__g(st.hr, ist.n - 1).abs(), 1.0e2), st.are)
-    ) {
+  if !(st.c.abs() >
+    cpoly__mul(cpoly__mul(cpoly__g(st.hr, ist.n).abs(), 1.0e2), st.are) ||
+    st.d.abs() >
+    cpoly__mul(cpoly__mul(cpoly__g(st.hr, ist.n - 1).abs(), 1.0e2), st.are)) {
     ist.my_type = 3
   } else if !(st.d.abs() < st.c.abs()) {
     ist.my_type = 2
@@ -1741,7 +1738,7 @@ fn cpoly__nextk() -> Unit raise {
   if ist.my_type == 3 {
     cpoly__s(st.hr, 0, 0.0)
     cpoly__s(st.hr, 1, 0.0)
-    for i in 2..=ist.n {
+    for i in 2..<=ist.n {
       cpoly__s(st.hr, i, cpoly__g(st.qhr, i - 2))
     }
   } else if st.a1.abs() >
@@ -1757,7 +1754,7 @@ fn cpoly__nextk() -> Unit raise {
       1,
       cpoly__sub(cpoly__g(st.qpr, 1), cpoly__mul(st.a7, cpoly__g(st.qpr, 0))),
     )
-    for i in 2..=ist.n {
+    for i in 2..<=ist.n {
       cpoly__s(
         st.hr,
         i,
@@ -1773,7 +1770,7 @@ fn cpoly__nextk() -> Unit raise {
   } else {
     cpoly__s(st.hr, 0, 0.0)
     cpoly__s(st.hr, 1, -cpoly__mul(st.a7, cpoly__g(st.qpr, 0)))
-    for i in 2..=ist.n {
+    for i in 2..<=ist.n {
       cpoly__s(
         st.hr,
         i,
@@ -1820,7 +1817,10 @@ fn cpoly__newest() -> Unit raise {
     }
     let b1 = -cpoly__div(cpoly__g(st.hr, ist.n), cpoly__g(st.pr, ist.nn))
     let b2 = -cpoly__div(
-      cpoly__add(cpoly__g(st.hr, ist.n - 1), cpoly__mul(b1, cpoly__g(st.pr, ist.n))),
+      cpoly__add(
+        cpoly__g(st.hr, ist.n - 1),
+        cpoly__mul(b1, cpoly__g(st.pr, ist.n)),
+      ),
       cpoly__g(st.pr, ist.nn),
     )
     let mut c1 = cpoly__mul(cpoly__mul(st.v, b2), st.a1)
@@ -1867,7 +1867,7 @@ fn cpoly__quadsd() -> Unit raise {
   cpoly__s(st.qpr, 0, st.b)
   st.a = cpoly__sub(cpoly__g(st.pr, 1), cpoly__mul(st.u, st.b))
   cpoly__s(st.qpr, 1, st.a)
-  for i in 2..=ist.nn {
+  for i in 2..<=ist.nn {
     let c0 = cpoly__sub(
       cpoly__sub(cpoly__g(st.pr, i), cpoly__mul(st.u, st.a)),
       cpoly__mul(st.v, st.b),

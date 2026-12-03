@@ -1,7 +1,7 @@
 ///|
 /// Decompose a finite nonzero double into its shortest round-trip decimal
 /// digits and exponent: value = 0.d1d2d3... * 10^exp.
-pub fn float_digits(d : Double) -> (String, Int) {
+pub fn float_digits(d : Double) -> (String, Int32) {
   // SBCL's FLONUM-TO-DIGITS: on a tie between two shortest digit strings
   // it rounds the last digit up.
   let (k, digits) = ffloat_to_digits(ffloat_of_double(d.abs()))
@@ -14,7 +14,7 @@ pub fn float_digits(d : Double) -> (String, Int) {
 /// significand to 53 bits, so its digit generation runs at full double
 /// precision and prints more digits than the shortest representation.
 /// Returns (digits, exponent) with value = 0.d1d2... * 10^exponent.
-fn subnormal_digits(d : Double) -> (String, Int) {
+fn subnormal_digits(d : Double) -> (String, Int32) {
   let (sig, _, _) = integer_decode_float(d)
   let extra = 53 - sig.bit_length()
   let f = sig.shl(extra)
@@ -35,7 +35,7 @@ fn subnormal_digits(d : Double) -> (String, Int) {
   let ten = 10N
   // scale: find k with 10^(k-1) <= (r+m+)/s < 10^k
   let mut k = 0
-  while (r + mp) > s || (high_ok && r + mp == s) {
+  while r + mp > s || (high_ok && r + mp == s) {
     s = s * ten
     k += 1
   }
@@ -118,8 +118,18 @@ fn needs_escape(name : String) -> Bool {
   }
   for c in name {
     match c {
-      ' ' | '(' | ')' | '"' | ';' | '\'' | '`' | ',' | '|' | '\\' | '\n' | '\t' =>
-        return true
+      ' '
+      | '('
+      | ')'
+      | '"'
+      | ';'
+      | '\''
+      | '`'
+      | ','
+      | '|'
+      | '\\'
+      | '\n'
+      | '\t' => return true
       _ => if c >= 'A' && c <= 'Z' { return true }
     }
   }
@@ -149,7 +159,11 @@ pub fn print_value(sb : StringBuilder, x : Value, escape : Bool) -> Unit {
         sb.write_char('|')
       } else if !s.interned && escape {
         sb.write_string("#:" + s.name)
-      } else if !escape && s.interned && s.name.length() > 1 && s.name.has_prefix(":") && is_keyword_name(s.name) {
+      } else if !escape &&
+        s.interned &&
+        s.name.length() > 1 &&
+        s.name.has_prefix(":") &&
+        is_keyword_name(s.name) {
         // princ omits the package marker of a keyword
         sb.write_view(s.name[1:])
       } else {
@@ -194,23 +208,40 @@ pub fn print_value(sb : StringBuilder, x : Value, escape : Bool) -> Unit {
     Cons(_) => {
       // quote shorthand
       match x {
-        Cons({ car: Sym({ name: "quote", .. }), cdr: Cons({ car: q, cdr: Nil }) }) => {
+        Cons(
+          { car: Sym({ name: "quote", .. }), cdr: Cons({ car: q, cdr: Nil, }), },
+        ) => {
           sb.write_char('\'')
           print_value(sb, q, escape)
           return
         }
         // backquote syntax as the reader produces it
-        Cons({ car: Sym({ name: "si::quasiquote", .. }), cdr: Cons({ car: q, cdr: Nil }) }) => {
+        Cons(
+          {
+            car: Sym({ name: "si::quasiquote", .. }),
+            cdr: Cons({ car: q, cdr: Nil, }),
+          },
+        ) => {
           sb.write_char('`')
           print_value(sb, q, escape)
           return
         }
-        Cons({ car: Sym({ name: "si::unquote", .. }), cdr: Cons({ car: q, cdr: Nil }) }) => {
+        Cons(
+          {
+            car: Sym({ name: "si::unquote", .. }),
+            cdr: Cons({ car: q, cdr: Nil, }),
+          },
+        ) => {
           sb.write_char(',')
           print_value(sb, q, escape)
           return
         }
-        Cons({ car: Sym({ name: "si::unquote-splicing", .. }), cdr: Cons({ car: q, cdr: Nil }) }) => {
+        Cons(
+          {
+            car: Sym({ name: "si::unquote-splicing", .. }),
+            cdr: Cons({ car: q, cdr: Nil, }),
+          },
+        ) => {
           sb.write_string(",@")
           print_value(sb, q, escape)
           return
@@ -224,7 +255,12 @@ pub fn print_value(sb : StringBuilder, x : Value, escape : Bool) -> Unit {
       while true {
         match p {
           // a dotted backquote tail: (a . ,b)
-          Cons({ car: Sym({ name: "si::unquote" | "si::unquote-splicing", .. }), cdr: Cons({ cdr: Nil, .. }) }) if !first => {
+          Cons(
+            {
+              car: Sym({ name: "si::unquote" | "si::unquote-splicing", .. }),
+              cdr: Cons({ cdr: Nil, .. }),
+            },
+          ) if !first => {
             sb.write_string(" . ")
             print_value(sb, p, escape)
             break
@@ -259,7 +295,7 @@ pub fn print_value(sb : StringBuilder, x : Value, escape : Bool) -> Unit {
         // Multidimensional array: #nA(...) with nested rows, as CL prints it.
         let rank = a.dims.length()
         sb.write_string("#\{rank}A")
-        fn rows(k : Int, off : Int) -> Unit {
+        fn rows(k : Int32, off : Int32) -> Unit {
           if k == rank {
             print_value(sb, a.data[off], escape)
             return
@@ -330,27 +366,27 @@ pub fn princ_to_string(x : Value) -> String {
 }
 
 ///|
-pub impl Show for Value with output(self, logger) {
+pub impl Show for Value with fn output(self, logger) {
   logger.write_string(prin1_to_string(self))
 }
 
 ///|
 /// `(princ x stream)`
-pub fn princ(x : Value, stream? : Value = Nil) -> Value {
+pub fn princ(x : Value, stream~ : Value = Nil) -> Value {
   write_string(princ_to_string(x), stream~)
   x
 }
 
 ///|
 /// `(prin1 x stream)`
-pub fn prin1(x : Value, stream? : Value = Nil) -> Value {
+pub fn prin1(x : Value, stream~ : Value = Nil) -> Value {
   write_string(prin1_to_string(x), stream~)
   x
 }
 
 ///|
 /// `(print x stream)`
-pub fn print(x : Value, stream? : Value = Nil) -> Value {
+pub fn print(x : Value, stream~ : Value = Nil) -> Value {
   write_string("\n" + prin1_to_string(x) + " ", stream~)
   x
 }

@@ -2,10 +2,15 @@
 // src/numerical/slatec/zuchk.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine ZUCHK (numerical/slatec/zuchk.lisp).
-pub fn zuchk(yr : Double, yi : Double, nz : Int, ascle : Double, tol : Double) -> Int {
+pub fn zuchk(
+  yr : Double,
+  yi : Double,
+  nz : Int32,
+  ascle : Double,
+  tol : Double,
+) -> Int32 {
   let mut nz = nz
   let mut ss : Double = 0.0
   let mut st : Double = 0.0

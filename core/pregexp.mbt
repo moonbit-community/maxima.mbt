@@ -105,7 +105,7 @@ fn pregexp__chars(v : Value) -> Array[Char] raise {
 }
 
 ///|
-fn pregexp__int(v : Value) -> Int raise {
+fn pregexp__int(v : Value) -> Int32 raise {
   match v {
     Fix(n) => n.to_int()
     _ =>
@@ -128,7 +128,7 @@ fn pregexp__lchar(v : Value) -> Char raise {
 
 ///|
 /// (char s i)
-fn pregexp__char(s : Array[Char], i : Int) -> Char raise {
+fn pregexp__char(s : Array[Char], i : Int32) -> Char raise {
   if i < 0 || i >= s.length() {
     raise pregexp__error(
       "Invalid index \{i} for (SIMPLE-ARRAY CHARACTER (\{s.length()})), should be a non-negative integer below \{s.length()}.",
@@ -182,7 +182,11 @@ fn pregexp__digits_value(r : Array[Char]) -> Value {
 // Reading a pattern into a parse tree
 
 ///|
-fn pregexp__read_pattern(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise {
+fn pregexp__read_pattern(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   if i >= n {
     return (list2(pregexp__k_or, list1(pregexp__k_seq)), i)
   }
@@ -208,7 +212,11 @@ fn pregexp__read_pattern(s : Array[Char], i : Int, n : Int) -> (Value, Int) rais
 }
 
 ///|
-fn pregexp__read_branch(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise {
+fn pregexp__read_branch(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let mut i = i
   let mut pieces : Value = Nil
   while true {
@@ -223,7 +231,11 @@ fn pregexp__read_branch(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise
 }
 
 ///|
-fn pregexp__read_piece(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise {
+fn pregexp__read_piece(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let c = pregexp__char(s, i)
   let mut i = i + 1
   match c {
@@ -309,9 +321,9 @@ fn pregexp__read_piece(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise 
 ///|
 fn pregexp__read_escaped_number(
   s : Array[Char],
-  i : Int,
-  n : Int,
-) -> (Value, Int)? raise {
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32)? raise {
   let mut i = i
   let r : Array[Char] = []
   while i < n && pregexp__digit(pregexp__char(s, i)) {
@@ -326,7 +338,10 @@ fn pregexp__read_escaped_number(
 }
 
 ///|
-fn pregexp__read_escaped_char(s : Array[Char], i : Int) -> (Value, Int) raise {
+fn pregexp__read_escaped_char(
+  s : Array[Char],
+  i : Int32,
+) -> (Value, Int32) raise {
   let c = pregexp__char(s, i)
   let v = match c {
     'b' => pregexp__k_wbdry
@@ -348,9 +363,9 @@ fn pregexp__read_escaped_char(s : Array[Char], i : Int) -> (Value, Int) raise {
 ///|
 fn pregexp__read_posix_char_class(
   s : Array[Char],
-  i : Int,
-  n : Int,
-) -> (Value, Int) raise {
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let mut i = i
   let r : Array[Char] = []
   let mut negp = false
@@ -376,18 +391,14 @@ fn pregexp__read_posix_char_class(
   }
   // (intern (string-upcase name) :keyword), as a port name.
   let posix_class = kw(invert_case(string_upcase(chars_to_string(r))))
-  (
-    if negp {
-      list2(pregexp__k_neg_char, posix_class)
-    } else {
-      posix_class
-    },
-    i,
-  )
+  (if negp { list2(pregexp__k_neg_char, posix_class) } else { posix_class }, i)
 }
 
 ///|
-fn pregexp__read_cluster_type(s : Array[Char], i : Int) -> (Value, Int) raise {
+fn pregexp__read_cluster_type(
+  s : Array[Char],
+  i : Int32,
+) -> (Value, Int32) raise {
   let mut c = pregexp__char(s, i)
   let mut i = i + 1
   if c != '?' {
@@ -443,7 +454,11 @@ fn pregexp__read_cluster_type(s : Array[Char], i : Int) -> (Value, Int) raise {
 }
 
 ///|
-fn pregexp__read_subpattern(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise {
+fn pregexp__read_subpattern(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let remember_space_sensitive_p = symval(q_ear_pregexp_space_sensitive_p)
   let (ctyp, i1) = pregexp__read_cluster_type(s, i)
   let (re0, i2) = pregexp__read_pattern(s, i1, n)
@@ -463,9 +478,9 @@ fn pregexp__read_subpattern(s : Array[Char], i : Int, n : Int) -> (Value, Int) r
 fn pregexp__wrap_quantifier_if_any(
   re : Value,
   s : Array[Char],
-  i : Int,
-  n : Int,
-) -> (Value, Int) raise {
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let mut i = i
   while true {
     if i >= n {
@@ -518,7 +533,11 @@ fn pregexp__wrap_quantifier_if_any(
 }
 
 ///|
-fn pregexp__read_nums(s : Array[Char], i : Int, n : Int) -> (Value, Value, Int) raise {
+fn pregexp__read_nums(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Value, Int32) raise {
   let mut i = i
   let p : Array[Char] = []
   let q : Array[Char] = []
@@ -561,7 +580,11 @@ fn pregexp__read_nums(s : Array[Char], i : Int, n : Int) -> (Value, Value, Int) 
 }
 
 ///|
-fn pregexp__read_char_list(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise {
+fn pregexp__read_char_list(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let mut i = i
   let mut r : Value = Nil
   while true {
@@ -623,9 +646,9 @@ fn pregexp__read_char_list(s : Array[Char], i : Int, n : Int) -> (Value, Int) ra
 fn pregexp__string_match(
   s1 : Array[Char],
   s : Array[Char],
-  i : Int,
-  n : Int,
-  sk : (Int) -> Value raise,
+  i : Int32,
+  n : Int32,
+  sk : (Int32) -> Value raise,
   fk : () -> Value raise,
 ) -> Value raise {
   let n1 = s1.length()
@@ -657,19 +680,23 @@ fn pregexp__string_match(
 }
 
 ///|
-fn pregexp__at_word_boundary_p(s : Array[Char], i : Int, n : Int) -> Bool raise {
+fn pregexp__at_word_boundary_p(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> Bool raise {
   i == 0 ||
-  i >= n || {
+  i >= n ||
+  ({
     let c_i = pregexp__char(s, i)
     let c_i_minus_1 = pregexp__char(s, i - 1)
     let c_i_is_word_p = pregexp__in_char_class_p(c_i, pregexp__k_word)
     let c_i_minus_1_is_word_p = pregexp__in_char_class_p(
-      c_i_minus_1,
-      pregexp__k_word,
+      c_i_minus_1, pregexp__k_word,
     )
     (c_i_is_word_p && !c_i_minus_1_is_word_p) ||
     (!c_i_is_word_p && c_i_minus_1_is_word_p)
-  }
+  })
 }
 
 ///|
@@ -699,7 +726,8 @@ fn pregexp__in_char_class_p(c : Char, char_class : Value) -> Bool raise {
     ":upper" => upper_case_p(c)
     ":word" => alpha_char_p(c) || pregexp__digit(c) || c == '_'
     ":xdigit" =>
-      pregexp__digit(c) || ['a', 'b', 'c', 'd', 'e', 'f'].contains(char_downcase(c))
+      pregexp__digit(c) ||
+      ['a', 'b', 'c', 'd', 'e', 'f'].contains(char_downcase(c))
     _ => raise pregexp__error("pregexp-check-if-in-char-class-p")
   }
 }
@@ -713,8 +741,8 @@ fn pregexp__char_equal(a : Char, b : Char) -> Bool {
 ///|
 priv struct PregexpCtx {
   chars : Array[Char]
-  mut n : Int
-  start : Int
+  mut n : Int32
+  start : Int32
   mut case_sensitive_p : Bool
   // The alist of PREGEXP-MAKE-BACKREF-LIST: (sub-re . (start . end)).
   backref_alist : Value
@@ -746,8 +774,8 @@ fn pregexp__char_le1(ctx : PregexpCtx, c1 : Char, c2 : Char, c3 : Char) -> Bool 
 fn pregexp__match_loop(
   ctx : PregexpCtx,
   re : Value,
-  i : Int,
-  sk : (Int) -> Value raise,
+  i : Int32,
+  sk : (Int32) -> Value raise,
   fk : () -> Value raise,
 ) -> Value raise {
   let s = ctx.chars
@@ -807,9 +835,9 @@ fn pregexp__match_loop(
         if chars is Nil {
           fk()
         } else {
-          pregexp__match_loop(ctx, car(chars), i, sk, () => one_of_chars_loop(
-            cdr(chars),
-          ))
+          pregexp__match_loop(ctx, car(chars), i, sk, () => {
+            one_of_chars_loop(cdr(chars))
+          })
         }
       }
       one_of_chars_loop(cdr(re))
@@ -821,7 +849,7 @@ fn pregexp__match_loop(
       pregexp__match_loop(ctx, cadr(re), i, _i1 => fk(), () => sk(i + 1))
     }
   } else if eq(op, pregexp__k_seq) {
-    fn seq_loop(res : Value, i : Int) -> Value raise {
+    fn seq_loop(res : Value, i : Int32) -> Value raise {
       if res is Nil {
         sk(i)
       } else {
@@ -881,7 +909,9 @@ fn pregexp__match_loop(
       fk,
     )
   } else if eq(op, pregexp__k_lookahead) || eq(op, pregexp__k_neg_lookahead) {
-    let found_it_p = pregexp__match_loop(ctx, cadr(re), i, i1 => int(i1), () => Nil)
+    let found_it_p = pregexp__match_loop(ctx, cadr(re), i, i1 => int(i1), () => {
+      Nil
+    })
     let pos = eq(op, pregexp__k_lookahead)
     if found_it_p.truthy() == pos {
       sk(i)
@@ -911,7 +941,9 @@ fn pregexp__match_loop(
       fk()
     }
   } else if eq(op, pregexp__k_no_backtrack) {
-    let found_it_p = pregexp__match_loop(ctx, cadr(re), i, i1 => int(i1), () => Nil)
+    let found_it_p = pregexp__match_loop(ctx, cadr(re), i, i1 => int(i1), () => {
+      Nil
+    })
     if found_it_p.truthy() {
       sk(pregexp__int(found_it_p))
     } else {
@@ -940,8 +972,8 @@ fn pregexp__match_loop(
     let q0 = nth(3, re)
     let re = nth(4, re)
     let could_loop_infinitely_p = !non_greedy_p && q0 is Nil
-    let q : Int? = if q0 is Nil { None } else { Some(pregexp__int(q0) - p) }
-    fn q_loop(k : Int, i : Int) -> Value raise {
+    let q : Int32? = if q0 is Nil { None } else { Some(pregexp__int(q0) - p) }
+    fn q_loop(k : Int32, i : Int32) -> Value raise {
       let fk = () => sk(i)
       match q {
         Some(qn) if k >= qn => return fk()
@@ -976,18 +1008,20 @@ fn pregexp__match_loop(
         }
       }
     }
-    fn p_loop(k : Int, i : Int) -> Value raise {
+    fn p_loop(k : Int32, i : Int32) -> Value raise {
       if k < p {
         pregexp__match_loop(
           ctx,
           re,
           i,
-          i1 => if could_loop_infinitely_p && i1 == i {
-            raise pregexp__error(
-              "pregexp-match-positions-aux: greedy quantifier operand could be empty",
-            )
-          } else {
-            p_loop(k + 1, i1)
+          i1 => {
+            if could_loop_infinitely_p && i1 == i {
+              raise pregexp__error(
+                "pregexp-match-positions-aux: greedy quantifier operand could be empty",
+              )
+            } else {
+              p_loop(k + 1, i1)
+            }
           },
           fk,
         )
@@ -1005,9 +1039,9 @@ fn pregexp__match_loop(
 fn pregexp__match_positions_aux(
   re : Value,
   s : Array[Char],
-  start : Int,
-  n : Int,
-  i : Int,
+  start : Int32,
+  n : Int32,
+  i : Int32,
 ) -> Value raise {
   let ctx : PregexpCtx = {
     chars: s,
@@ -1059,7 +1093,7 @@ fn pregexp__match_positions(
 }
 
 ///|
-fn pregexp__subseq(s : Array[Char], a : Int, b : Int) -> String raise {
+fn pregexp__subseq(s : Array[Char], a : Int32, b : Int32) -> String raise {
   if a < 0 || b > s.length() || a > b {
     raise pregexp__error(
       "The bounding indices \{a} and \{b} are bad for a sequence of length \{s.length()}.",
@@ -1072,7 +1106,7 @@ fn pregexp__subseq(s : Array[Char], a : Int, b : Int) -> String raise {
 fn pregexp__replace_aux(
   str : Array[Char],
   ins : Array[Char],
-  n : Int,
+  n : Int32,
   backrefs : Value,
 ) -> String raise {
   let sb = StringBuilder::new()
@@ -1121,7 +1155,11 @@ fn pregexp__replace_aux(
 // The declared functions
 
 ///|
-fn rx_pregexp_read_pattern(s : Value, i : Value, n : Value) -> (Value, Value) raise {
+fn rx_pregexp_read_pattern(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value) raise {
   let (v, j) = pregexp__read_pattern(
     pregexp__chars(s),
     pregexp__int(i),
@@ -1131,7 +1169,11 @@ fn rx_pregexp_read_pattern(s : Value, i : Value, n : Value) -> (Value, Value) ra
 }
 
 ///|
-fn rx_pregexp_read_branch(s : Value, i : Value, n : Value) -> (Value, Value) raise {
+fn rx_pregexp_read_branch(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value) raise {
   let (v, j) = pregexp__read_branch(
     pregexp__chars(s),
     pregexp__int(i),
@@ -1141,7 +1183,11 @@ fn rx_pregexp_read_branch(s : Value, i : Value, n : Value) -> (Value, Value) rai
 }
 
 ///|
-fn rx_pregexp_read_piece(s : Value, i : Value, n : Value) -> (Value, Value) raise {
+fn rx_pregexp_read_piece(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value) raise {
   let (v, j) = pregexp__read_piece(
     pregexp__chars(s),
     pregexp__int(i),
@@ -1229,7 +1275,11 @@ fn rx_pregexp_whitespacep(c : Value) -> Value raise {
 }
 
 ///|
-fn rx_pregexp_read_nums(s : Value, i : Value, n : Value) -> (Value, Value, Value) raise {
+fn rx_pregexp_read_nums(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value, Value) raise {
   let (p, q, j) = pregexp__read_nums(
     pregexp__chars(s),
     pregexp__int(i),
@@ -1278,7 +1328,11 @@ fn rx_pregexp_char_word_q(c : Value) -> Value raise {
 }
 
 ///|
-fn rx_pregexp_at_word_boundary_p(s : Value, i : Value, n : Value) -> Value raise {
+fn rx_pregexp_at_word_boundary_p(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> Value raise {
   lbool(
     pregexp__at_word_boundary_p(
       pregexp__chars(s),
@@ -1289,7 +1343,10 @@ fn rx_pregexp_at_word_boundary_p(s : Value, i : Value, n : Value) -> Value raise
 }
 
 ///|
-fn rx_pregexp_check_if_in_char_class_p(c : Value, char_class : Value) -> Value raise {
+fn rx_pregexp_check_if_in_char_class_p(
+  c : Value,
+  char_class : Value,
+) -> Value raise {
   lbool(pregexp__in_char_class_p(pregexp__lchar(c), char_class))
 }
 
@@ -1356,8 +1413,8 @@ fn rx_pregexp(s : Value) -> Value raise {
 fn rx_pregexp_match_positions(
   pat : Value,
   str : Value,
-  start? : Value = Nil,
-  end? : Value = Nil,
+  start~ : Value = Nil,
+  end~ : Value = Nil,
 ) -> Value raise {
   pregexp__match_positions(pat, pregexp__chars(str), start, end)
 }
@@ -1366,8 +1423,8 @@ fn rx_pregexp_match_positions(
 fn rx_pregexp_match(
   pat : Value,
   str : Value,
-  start? : Value = Nil,
-  end? : Value = Nil,
+  start~ : Value = Nil,
+  end~ : Value = Nil,
 ) -> Value raise {
   let s = pregexp__chars(str)
   let index_pairs = pregexp__match_positions(pat, s, start, end)
@@ -1448,7 +1505,11 @@ fn rx_pregexp_replace(pat : Value, str : Value, ins : Value) -> Value raise {
 }
 
 ///|
-fn rx_pregexp_replace_star(pat : Value, str : Value, ins : Value) -> Value raise {
+fn rx_pregexp_replace_star(
+  pat : Value,
+  str : Value,
+  ins : Value,
+) -> Value raise {
   // return str with every occurrence of pat replaced by ins
   let pat = if stringp(pat) { rx_pregexp(pat) } else { pat }
   let s = pregexp__chars(str)
@@ -1485,9 +1546,9 @@ fn rx_pregexp_quote(s : Value) -> Value raise {
   let cs = pregexp__chars(s)
   let sb = StringBuilder::new()
   for c in cs {
-    if [
-        '\\', '.', '?', '*', '+', '|', '^', '$', '[', ']', '{', '}', '(', ')',
-      ].contains(c) {
+    if ['\\', '.', '?', '*', '+', '|', '^', '$', '[', ']', '{', '}', '(', ')'].contains(
+        c,
+      ) {
       sb.write_char('\\')
     }
     sb.write_char(c)
@@ -1503,11 +1564,7 @@ fn rx_pregexp_recur(name : Value, varvals : Value, body : Value) -> Value raise 
   let vars = mapcar(x => car(x), varvals)
   let vals = mapcar(x => cadr(x), varvals)
   lisp_eval_form(
-    list3(
-      sym("labels"),
-      list1(cons(name, cons(vars, body))),
-      cons(name, vals),
-    ),
+    list3(sym("labels"), list1(cons(name, cons(vars, body))), cons(name, vals)),
   )
 }
 

@@ -4,7 +4,7 @@
 /// Search for KEY in the left hand side of the elements of IELIST (each a
 /// two-argument expression such as x=1, 2^3, [a,b]) and return the right hand
 /// side of the first match, or DEFAULT.
-fn d_assoc(key : Value, ielist : Value, default? : Value = Nil) -> Value raise {
+fn d_assoc(key : Value, ielist : Value, default~ : Value = Nil) -> Value raise {
   let elist = if listp(ielist) {
     margs(ielist)
   } else {
@@ -38,14 +38,14 @@ fn d_assoc(key : Value, ielist : Value, default? : Value = Nil) -> Value raise {
 
 ///|
 /// Return a Maxima gensym. Maxima gensyms are interned.
-fn d_gensym(x? : Value = Nil) -> Value raise {
+fn d_gensym(x~ : Value = Nil) -> Value raise {
   match x {
     Nil => mutils_fn__intern_gensym("$g")
-    Str(s) => mutils_fn__intern_gensym("$" + lstring(maybe_invert_string_case(Str(s))))
-    Fix(n) if n >= 0L => {
+    Str(s) =>
+      mutils_fn__intern_gensym("$" + lstring(maybe_invert_string_case(Str(s))))
+    Fix(n) if n >= 0L =>
       // (let ((*gensym-counter* x)) (gensym "$G"))
       sym("$g" + n.to_string())
-    }
     Big(_) if !minusp(x) => sym("$g" + princ_to_string(x))
     _ =>
       merror(
@@ -154,7 +154,5 @@ fn d_evenp(x : Value) -> Value raise {
 
 ///|
 fn d_taylorp(x : Value) -> Value raise {
-  lbool(
-    !atom(x) && eq(caar(x), q_mrat) && member_eq(q_trunc, cdar(x)).truthy(),
-  )
+  lbool(!atom(x) && eq(caar(x), q_mrat) && member_eq(q_trunc, cdar(x)).truthy())
 }

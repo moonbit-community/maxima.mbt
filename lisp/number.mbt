@@ -2,7 +2,7 @@
 // complex. Generic operations follow CL contagion rules.
 
 ///|
-using @bigint { type BigInt }
+using @bigint {type BigInt}
 
 ///|
 pub fn dsignbit(x : Double) -> Bool {
@@ -26,7 +26,7 @@ pub fn from_big(b : BigInt) -> Value {
 }
 
 ///|
-pub fn int(n : Int) -> Value {
+pub fn int(n : Int32) -> Value {
   Fix(n.to_int64())
 }
 
@@ -61,7 +61,7 @@ pub fn type_error(x : Value, expected : String) -> LispError {
 
 ///|
 /// Extract a fixnum as Int; raises if not a small integer.
-pub fn to_int(x : Value) -> Int raise LispError {
+pub fn to_int(x : Value) -> Int32 raise LispError {
   match x {
     Fix(n) =>
       if n >= -2147483648L && n <= 2147483647L {
@@ -273,7 +273,7 @@ pub fn ratio_to_double(n : BigInt, d : BigInt) -> Double {
   let a = if neg { -n } else { n }
   // choose e so that a / (d * 2^e) lies in [2^52, 2^53)
   let mut e = a.bit_length() - d.bit_length() - 53
-  let quot = fn(e : Int) -> (BigInt, BigInt, BigInt) {
+  let quot = fn(e : Int32) -> (BigInt, BigInt, BigInt) {
     let (num, den) = if e <= 0 { (a.shl(-e), d) } else { (a, d.shl(e)) }
     let q = num / den
     (q, num - q * den, den)
@@ -304,7 +304,8 @@ pub fn ratio_to_double(n : BigInt, d : BigInt) -> Double {
 /// SBCL traps floating-point overflow and invalid operations: a non-finite
 /// result from finite operands signals an arithmetic error.
 pub fn ftrap(r : Double, x : Double, y : Double) -> Value raise LispError {
-  if (r.is_inf() || r.is_nan()) && !(x.is_inf() || x.is_nan()) &&
+  if (r.is_inf() || r.is_nan()) &&
+    !(x.is_inf() || x.is_nan()) &&
     !(y.is_inf() || y.is_nan()) {
     if r.is_nan() {
       raise Condition(
@@ -366,9 +367,9 @@ pub fn lfloat(x : Value) -> Value raise LispError {
 ///|
 /// Decompose a double into (mantissa integer, exponent, sign), as
 /// `integer-decode-float`.
-pub fn integer_decode_float(d : Double) -> (BigInt, Int, Int) {
+pub fn integer_decode_float(d : Double) -> (BigInt, Int32, Int32) {
   let bits = d.reinterpret_as_uint64()
-  let sign = if (bits >> 63) == 1UL { -1 } else { 1 }
+  let sign = if bits >> 63 == 1UL { -1 } else { 1 }
   let expo = ((bits >> 52) & 0x7ffUL).to_int()
   let frac = bits & 0xfffffffffffffUL
   if expo == 0 {
@@ -474,7 +475,7 @@ pub fn from_double_integer(d : Double) -> BigInt {
 // Arithmetic
 
 ///|
-fn level(x : Value) -> Int raise LispError {
+fn level(x : Value) -> Int32 raise LispError {
   match x {
     Fix(_) | Big(_) => 0
     Ratio(_, _) => 1
@@ -539,15 +540,14 @@ pub fn num_add(a : Value, b : Value) -> Value raise LispError {
           let y = to_double(b)
           ftrap(x + y, x, y)
         }
-        _ =>
-          // As SBCL (verified): the real operand counts as complex with a
-          // zero imaginary part in both argument orders, so an imaginary
-          // -0.0 becomes 0.0.
-          {
-            let (r1, i1) = cparts(a)
-            let (r2, i2) = cparts(b)
-            make_complex(num_add(r1, r2), num_add(i1, i2))
-          }
+        // As SBCL (verified): the real operand counts as complex with a
+        // zero imaginary part in both argument orders, so an imaginary
+        // -0.0 becomes 0.0.
+        _ => {
+          let (r1, i1) = cparts(a)
+          let (r2, i2) = cparts(b)
+          make_complex(num_add(r1, r2), num_add(i1, i2))
+        }
       }
     }
   }
@@ -568,7 +568,8 @@ pub fn num_sub(a : Value, b : Value) -> Value raise LispError {
     (Flo(x), Flo(y)) => ftrap(x - y, x, y)
     // As SBCL (verified): complex - real leaves the imaginary part alone;
     // real - complex negates it as 0 - im.
-    (Cplx(r1, i1), Cplx(r2, i2)) => make_complex(num_sub(r1, r2), num_sub(i1, i2))
+    (Cplx(r1, i1), Cplx(r2, i2)) =>
+      make_complex(num_sub(r1, r2), num_sub(i1, i2))
     (Cplx(r1, i1), _) => make_complex(num_sub(r1, b), i1)
     (_, Cplx(r2, i2)) => make_complex(num_sub(a, r2), num_sub(Fix(0L), i2))
     _ => num_add(a, num_neg(b))
@@ -598,7 +599,10 @@ pub fn num_neg(a : Value) -> Value raise LispError {
 pub fn num_mul(a : Value, b : Value) -> Value raise LispError {
   match (a, b) {
     (Fix(x), Fix(y)) =>
-      if x > -2147483648L && x < 2147483648L && y > -2147483648L && y < 2147483648L {
+      if x > -2147483648L &&
+        x < 2147483648L &&
+        y > -2147483648L &&
+        y < 2147483648L {
         Fix(x * y)
       } else {
         from_big(BigInt::from_int64(x) * BigInt::from_int64(y))
@@ -636,7 +640,11 @@ pub fn num_mul(a : Value, b : Value) -> Value raise LispError {
 
 ///|
 pub fn division_by_zero() -> LispError {
-  Condition(intern("division-by-zero"), "arithmetic error DIVISION-BY-ZERO signalled", Nil)
+  Condition(
+    intern("division-by-zero"),
+    "arithmetic error DIVISION-BY-ZERO signalled",
+    Nil,
+  )
 }
 
 ///|
@@ -742,7 +750,7 @@ pub fn num_prod(xs : Array[Value]) -> Value raise LispError {
 
 ///|
 /// Compare two reals: -1, 0, 1.
-pub fn num_compare(a : Value, b : Value) -> Int raise LispError {
+pub fn num_compare(a : Value, b : Value) -> Int32 raise LispError {
   match (a, b) {
     (Fix(x), Fix(y)) => x.compare(y)
     (Flo(x), Flo(y)) => x.compare(y)
@@ -907,9 +915,13 @@ pub fn big_floor(n : BigInt, d : BigInt) -> (BigInt, BigInt) {
 
 ///|
 /// `(floor a b)` -> (quotient, remainder).
-pub fn num_floor(a : Value, b? : Value = Fix(1L)) -> (Value, Value) raise LispError {
+pub fn num_floor(
+  a : Value,
+  b~ : Value = Fix(1L),
+) -> (Value, Value) raise LispError {
   match (a, b) {
-    (Fix(x), Fix(y)) if y != 0L && !(x == -9223372036854775807L - 1L && y == -1L) => {
+    (Fix(x), Fix(y)) if y != 0L &&
+      !(x == -9223372036854775807L - 1L && y == -1L) => {
       let q = x / y
       let r = x - q * y
       if r != 0L && (r < 0L) != (y < 0L) {
@@ -940,7 +952,11 @@ pub fn num_floor(a : Value, b? : Value = Fix(1L)) -> (Value, Value) raise LispEr
           let y = to_double(b)
           let q = (x / y).floor()
           if q.is_inf() || q.is_nan() {
-            raise Condition(intern("floating-point-overflow"), "arithmetic error FLOATING-POINT-OVERFLOW signalled", Nil)
+            raise Condition(
+              intern("floating-point-overflow"),
+              "arithmetic error FLOATING-POINT-OVERFLOW signalled",
+              Nil,
+            )
           }
           (from_big(from_double_integer(q)), Flo(x - q * y))
         }
@@ -952,7 +968,10 @@ pub fn num_floor(a : Value, b? : Value = Fix(1L)) -> (Value, Value) raise LispEr
 
 ///|
 /// `(ceiling a b)`
-pub fn num_ceiling(a : Value, b? : Value = Fix(1L)) -> (Value, Value) raise LispError {
+pub fn num_ceiling(
+  a : Value,
+  b~ : Value = Fix(1L),
+) -> (Value, Value) raise LispError {
   let (q, r) = num_floor(a, b~)
   if zerop(r) {
     (q, r)
@@ -964,10 +983,13 @@ pub fn num_ceiling(a : Value, b? : Value = Fix(1L)) -> (Value, Value) raise Lisp
 
 ///|
 /// `(truncate a b)`
-pub fn num_truncate(a : Value, b? : Value = Fix(1L)) -> (Value, Value) raise LispError {
+pub fn num_truncate(
+  a : Value,
+  b~ : Value = Fix(1L),
+) -> (Value, Value) raise LispError {
   match (a, b) {
-    (Fix(x), Fix(y)) if y != 0L && !(x == -9223372036854775807L - 1L && y == -1L) =>
-      (Fix(x / y), Fix(x % y))
+    (Fix(x), Fix(y)) if y != 0L &&
+      !(x == -9223372036854775807L - 1L && y == -1L) => (Fix(x / y), Fix(x % y))
     _ => {
       if zerop(b) {
         raise division_by_zero()
@@ -992,7 +1014,11 @@ pub fn num_truncate(a : Value, b? : Value = Fix(1L)) -> (Value, Value) raise Lis
           let y = to_double(b)
           let q = (x / y).trunc()
           if q.is_inf() || q.is_nan() {
-            raise Condition(intern("floating-point-overflow"), "arithmetic error FLOATING-POINT-OVERFLOW signalled", Nil)
+            raise Condition(
+              intern("floating-point-overflow"),
+              "arithmetic error FLOATING-POINT-OVERFLOW signalled",
+              Nil,
+            )
           }
           (from_big(from_double_integer(q)), Flo(x - q * y))
         }
@@ -1004,7 +1030,10 @@ pub fn num_truncate(a : Value, b? : Value = Fix(1L)) -> (Value, Value) raise Lis
 
 ///|
 /// `(round a b)`: round half to even.
-pub fn num_round(a : Value, b? : Value = Fix(1L)) -> (Value, Value) raise LispError {
+pub fn num_round(
+  a : Value,
+  b~ : Value = Fix(1L),
+) -> (Value, Value) raise LispError {
   let (q, r) = num_floor(a, b~)
   // compare 2r with b
   let twice = num_mul(Fix(2L), r)
@@ -1050,8 +1079,8 @@ pub fn round1(a : Value) -> Value raise LispError {
 /// `(gcd a b)`
 pub fn num_gcd(a : Value, b : Value) -> Value raise LispError {
   match (a, b) {
-    (Fix(x), Fix(y)) if x != -9223372036854775807L - 1L && y != -9223372036854775807L - 1L =>
-      Fix(i64_gcd(x, y))
+    (Fix(x), Fix(y)) if x != -9223372036854775807L - 1L &&
+      y != -9223372036854775807L - 1L => Fix(i64_gcd(x, y))
     _ => from_big(big_gcd(to_big(a), to_big(b)))
   }
 }
@@ -1117,7 +1146,7 @@ pub fn big_isqrt(n : BigInt) -> BigInt {
 
 ///|
 /// `(ash n count)`
-pub fn ash(n : Value, count : Int) -> Value raise LispError {
+pub fn ash(n : Value, count : Int32) -> Value raise LispError {
   match n {
     Fix(x) if count <= 0 =>
       if count <= -64 {
@@ -1168,13 +1197,13 @@ pub fn lognot(a : Value) -> Value raise LispError {
 
 ///|
 /// `(logbitp index n)`
-pub fn logbitp(index : Int, n : Value) -> Bool raise LispError {
+pub fn logbitp(index : Int32, n : Value) -> Bool raise LispError {
   oddp(ash(n, -index))
 }
 
 ///|
 /// `(integer-length n)`
-pub fn integer_length(n : Value) -> Int raise LispError {
+pub fn integer_length(n : Value) -> Int32 raise LispError {
   let b = to_big(n)
   if b < 0N {
     (-b - 1N).bit_length()
@@ -1185,7 +1214,7 @@ pub fn integer_length(n : Value) -> Int raise LispError {
 
 ///|
 /// `(logcount n)`
-pub fn logcount(n : Value) -> Int raise LispError {
+pub fn logcount(n : Value) -> Int32 raise LispError {
   let mut b = to_big(n)
   if b < 0N {
     b = -b - 1N
@@ -1212,10 +1241,7 @@ pub fn expt(base : Value, power : Value) -> Value raise LispError {
         if zerop(power) {
           one_plus(num_mul(base, Fix(0L)))
         } else {
-          num_mul(
-            expt(num_abs(base), power),
-            cis(num_mul(power, phase(base))),
-          )
+          num_mul(expt(num_abs(base), power), cis(num_mul(power, phase(base))))
         }
       } else {
         expt_int(base, power)
@@ -1223,10 +1249,7 @@ pub fn expt(base : Value, power : Value) -> Value raise LispError {
     Ratio(_, _) =>
       match base {
         Cplx(_, _) =>
-          num_mul(
-            expt(num_abs(base), power),
-            cis(num_mul(power, phase(base))),
-          )
+          num_mul(expt(num_abs(base), power), cis(num_mul(power, phase(base))))
         _ => real_expt(base, power)
       }
     Flo(_) =>
@@ -1355,7 +1378,7 @@ pub fn imagpart(x : Value) -> Value {
 
 ///|
 /// `(complex r i)`
-pub fn complex(r : Value, i? : Value = Fix(0L)) -> Value raise LispError {
+pub fn complex(r : Value, i~ : Value = Fix(0L)) -> Value raise LispError {
   make_complex(r, i)
 }
 
@@ -1375,7 +1398,13 @@ pub fn phase(x : Value) -> Value raise LispError {
     Cplx(r, i) => Flo(libm_atan2(to_double(i), to_double(r)))
     _ => {
       let d = to_double(x)
-      Flo(if d < 0.0 || (d == 0.0 && dsignbit(d)) { libm_atan2(0.0, d) } else { 0.0 })
+      Flo(
+        if d < 0.0 || (d == 0.0 && dsignbit(d)) {
+          libm_atan2(0.0, d)
+        } else {
+          0.0
+        },
+      )
     }
   }
 }
@@ -1493,7 +1522,7 @@ fn square_underflows(x : Double) -> Bool {
 /// underflow flags raised while computing x^2 + y^2, and rescales when
 /// overflow was raised, or underflow was raised and rho is below
 /// (/ least-positive-double-float double-float-epsilon).
-fn cssqs_d(x : Double, y : Double) -> (Double, Int) {
+fn cssqs_d(x : Double, y : Double) -> (Double, Int32) {
   let rho = x * x + y * y
   if (rho.is_inf() || rho.is_nan()) && (x.is_inf() || y.is_inf()) {
     return (@double.infinity, 0)
@@ -1544,7 +1573,7 @@ fn complex_sqrt_d(x : Double, y : Double) -> (Double, Double) {
 
 ///|
 /// SBCL's COMPLEX-LOG-SCALED: log(z) + j*log(2), using log1p near |z| = 1.
-fn complex_log_scaled_d(x : Double, y : Double, j : Int) -> (Double, Double) {
+fn complex_log_scaled_d(x : Double, y : Double, j : Int32) -> (Double, Double) {
   let t0 = 0x3fe6a09e667f3bcdL.reinterpret_as_double()
   let t1 = 1.2
   let t2 = 3.0
@@ -1864,13 +1893,13 @@ pub fn cis(x : Value) -> Value raise LispError {
 
 ///|
 /// `(scale-float f k)`
-pub fn scale_float(f : Double, k : Int) -> Double {
+pub fn scale_float(f : Double, k : Int32) -> Double {
   @math.scalbn(f, k)
 }
 
 ///|
 /// `(decode-float f)` -> (significand in [0.5,1), exponent, sign)
-pub fn decode_float(f : Double) -> (Double, Int, Double) {
+pub fn decode_float(f : Double) -> (Double, Int32, Double) {
   if f == 0.0 {
     return (0.0, 0, if dsignbit(f) { -1.0 } else { 1.0 })
   }

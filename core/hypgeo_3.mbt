@@ -75,7 +75,10 @@ fn lt_arbpow2(
           power(a, addn_([pow1, pow2, int(1)])),
           inv(power(b, add2(pow1, int(1)))),
           hypgeo__take(q_p_gamma, [addn_([pow1, pow2, int(1)])]),
-          power(mul3(par, a, inv(b)), mul2(int(-1), addn_([pow1, pow2, int(1)]))),
+          power(
+            mul3(par, a, inv(b)),
+            mul2(int(-1), addn_([pow1, pow2, int(1)])),
+          ),
           hgfsimp_exec(
             list1(mul2(int(-1), pow2)),
             list1(mul2(int(-1), add2(pow1, pow2))),
@@ -854,10 +857,7 @@ fn numjory(v : Value, sort_ : Value, z : Value, flg : Value) -> Value raise {
     // exp(-v*%pi*%i)*bessel(v,z) - bessel(-v,z), where bessel is
     // bessel_j or bessel_y, depending on if FLG is 'j or not.
     sub(
-      mul2(
-        power(q_d__pcte, mul3(v, q_d__pctpi, q_d__pcti)),
-        desmjy(v, z, flg),
-      ),
+      mul2(power(q_d__pcte, mul3(v, q_d__pctpi, q_d__pcti)), desmjy(v, z, flg)),
       desmjy(mul2(int(-1), v), z, flg),
     )
   }
@@ -885,8 +885,8 @@ fn desmjy(v : Value, z : Value, flg : Value) -> Value raise {
 fn hypgeo__fpq_form(
   h1 : Value,
   h2 : Value,
-  p : Int,
-  q : Int,
+  p : Int32,
+  q : Int32,
   pl : Value,
   ql : Value,
   arg : Value,
@@ -1191,7 +1191,12 @@ fn lt1s(
 // So we're transforming REST*FLG(INDEX, ARG).
 
 ///|
-fn lt_ltp(flg : Value, rest_ : Value, arg : Value, index0 : Value) -> Value raise {
+fn lt_ltp(
+  flg : Value,
+  rest_ : Value,
+  arg : Value,
+  index0 : Value,
+) -> Value raise {
   let mut index = index0
   if listp(index) && eq(car(index), q_list) {
     index = list2(cadr(index), caddr(index))
@@ -1326,10 +1331,7 @@ fn pjactf(n : Value, a : Value, b : Value, x : Value) -> Value raise {
 /// asin(z) = z*F(1/2,1/2; 3/2; z^2)
 fn asintf(arg : Value) -> Value raise {
   let inv2 = hypgeo__r(1, 2)
-  list2(
-    arg,
-    ref_fpq(list2(inv2, inv2), list1(hypgeo__r(3, 2)), mul2(arg, arg)),
-  )
+  list2(arg, ref_fpq(list2(inv2, inv2), list1(hypgeo__r(3, 2)), mul2(arg, arg)))
 }
 
 ///|
@@ -1786,20 +1788,14 @@ fn f2p105v2cond_simp(m : Value, v : Value, a : Value) -> Value raise {
     int(-2),
     power(q_d__pctpi, int(-1)),
     hypgeo__take(q_p_gamma, [add2(m, v)]),
-    power(
-      add2(mul2(a, a), mul2(par, par)),
-      mul3(int(-1), hypgeo__r(1, 2), m),
-    ),
+    power(add2(mul2(a, a), mul2(par, par)), mul3(int(-1), hypgeo__r(1, 2), m)),
     // Call Associated Legendre Q function, which simplifies accordingly.
     mfuncall(
       q_d_assoc_legendre_q,
       list3(
         sub(m, int(1)),
         mul2(int(-1), v),
-        mul2(
-          par,
-          power(add2(mul2(a, a), mul2(par, par)), hypgeo__r(-1, 2)),
-        ),
+        mul2(par, power(add2(mul2(a, a), mul2(par, par)), hypgeo__r(-1, 2))),
       ),
     ),
   ])
@@ -1819,10 +1815,7 @@ fn f50cond(a : Value, l : Value, v : Value) -> Value raise {
   let d = cdras(q_d, l)
   let m = add2(cdras(q_m, l), hypgeo__r(1, 2))
   let v = div(v, int(2))
-  if eq(
-      d_asksign(d_realpart(addn_([m, v, hypgeo__r(1, 2)]))),
-      q_d_pos,
-    ) &&
+  if eq(d_asksign(d_realpart(addn_([m, v, hypgeo__r(1, 2)]))), q_d_pos) &&
     eq(d_asksign(d_realpart(sub(add2(m, hypgeo__r(1, 2)), v))), q_d_pos) &&
     !maxima_integerp(
       mul2(sub(add2(m, m), addn_([v, v, int(1)])), hypgeo__r(1, 2)),

@@ -2,10 +2,16 @@
 // src/numerical/slatec/zshch.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine ZSHCH (numerical/slatec/zshch.lisp).
-pub fn zshch(zr : Double, zi : Double, cshr : Double, cshi : Double, cchr : Double, cchi : Double) -> (Double, Double, Double, Double) {
+pub fn zshch(
+  zr : Double,
+  zi : Double,
+  cshr : Double,
+  cshi : Double,
+  cchr : Double,
+  cchi : Double,
+) -> (Double, Double, Double, Double) {
   let mut cshr = cshr
   let mut cshi = cshi
   let mut cchr = cchr

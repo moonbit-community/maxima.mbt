@@ -2,24 +2,42 @@
 // share/{hompack/lisp,lapack/blas}/divp.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine DIVP (share/{hompack/lisp,lapack/blas}/divp.lisp).
-pub fn divp(xxxx : FixedArray[Double], xxxx_off : Int, yyyy : FixedArray[Double], yyyy_off : Int, zzzz : FixedArray[Double], zzzz_off : Int, ierr : Int) -> Int {
+pub fn divp(
+  xxxx : FixedArray[Double],
+  xxxx_off : Int32,
+  yyyy : FixedArray[Double],
+  yyyy_off : Int32,
+  zzzz : FixedArray[Double],
+  zzzz_off : Int32,
+  ierr : Int32,
+) -> Int32 {
   let mut ierr = ierr
   let mut denom : Double = 0.0
   let mut xnum : Double = 0.0
   ierr = 0
-  denom = (yyyy[yyyy_off + (1 - 1)] * yyyy[yyyy_off + (1 - 1)]) + (yyyy[yyyy_off + (2 - 1)] * yyyy[yyyy_off + (2 - 1)])
-  xnum = (xxxx[xxxx_off + (1 - 1)] * yyyy[yyyy_off + (1 - 1)]) + (xxxx[xxxx_off + (2 - 1)] * yyyy[yyyy_off + (2 - 1)])
-  if ((d_abs(denom)) >= ((Float::from_double(1.0)).to_double())) || (((d_abs(denom)) < ((Float::from_double(1.0)).to_double())) && (((d_abs(xnum)) / (d1mach(2))) < (d_abs(denom)))) {
+  denom = yyyy[yyyy_off + (1 - 1)] * yyyy[yyyy_off + (1 - 1)] +
+    yyyy[yyyy_off + (2 - 1)] * yyyy[yyyy_off + (2 - 1)]
+  xnum = xxxx[xxxx_off + (1 - 1)] * yyyy[yyyy_off + (1 - 1)] +
+    xxxx[xxxx_off + (2 - 1)] * yyyy[yyyy_off + (2 - 1)]
+  if d_abs(denom) >= Float::from_double(1.0).to_double() ||
+    (
+      d_abs(denom) < Float::from_double(1.0).to_double() &&
+      d_abs(xnum) / d1mach(2) < d_abs(denom)
+    ) {
     zzzz[zzzz_off + (1 - 1)] = xnum / denom
   } else {
     zzzz[zzzz_off + (1 - 1)] = d1mach(2)
     ierr = 1
   }
-  xnum = (xxxx[xxxx_off + (2 - 1)] * yyyy[yyyy_off + (1 - 1)]) - (xxxx[xxxx_off + (1 - 1)] * yyyy[yyyy_off + (2 - 1)])
-  if ((d_abs(denom)) >= ((Float::from_double(1.0)).to_double())) || (((d_abs(denom)) < ((Float::from_double(1.0)).to_double())) && (((d_abs(xnum)) / (d1mach(2))) < (d_abs(denom)))) {
+  xnum = xxxx[xxxx_off + (2 - 1)] * yyyy[yyyy_off + (1 - 1)] -
+    xxxx[xxxx_off + (1 - 1)] * yyyy[yyyy_off + (2 - 1)]
+  if d_abs(denom) >= Float::from_double(1.0).to_double() ||
+    (
+      d_abs(denom) < Float::from_double(1.0).to_double() &&
+      d_abs(xnum) / d1mach(2) < d_abs(denom)
+    ) {
     zzzz[zzzz_off + (2 - 1)] = xnum / denom
   } else {
     zzzz[zzzz_off + (2 - 1)] = d1mach(2)

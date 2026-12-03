@@ -8,28 +8,28 @@
 // functions (msize-prefix, msize-infix, ...) read them freely.
 
 ///|
-fn mgrind__int(v : Value) -> Int raise {
+fn mgrind__int(v : Value) -> Int32 raise {
   to_int(v)
 }
 
 ///|
-fn mgrind__chrps() -> Int raise {
+fn mgrind__chrps() -> Int32 raise {
   to_int(symval(q_ear_chrps))
 }
 
 ///|
-fn mgrind__set_chrps(n : Int) -> Unit {
+fn mgrind__set_chrps(n : Int32) -> Unit {
   set(q_ear_chrps, int(n)) |> ignore
 }
 
 ///|
-fn mgrind__linel() -> Int raise {
+fn mgrind__linel() -> Int32 raise {
   to_int(symval(q_d_linel))
 }
 
 ///|
 /// `(chrct*)` as a MoonBit Int.
-fn mgrind__chrct() -> Int raise {
+fn mgrind__chrct() -> Int32 raise {
   mgrind__linel() - mgrind__chrps()
 }
 
@@ -153,8 +153,8 @@ fn makestring(atom_ : Value) -> Value raise {
   let dummy = exploden(atom_)
   match dummy {
     Nil => Nil
-    Cons({ car: Char('$'), cdr }) => cdr
-    Cons({ car: Char('%'), cdr }) => cdr
+    Cons({ car: Char('$'), cdr, }) => cdr
+    Cons({ car: Char('%'), cdr, }) => cdr
     _ =>
       if symval(q_d_lispdisp).truthy() {
         cons(Char('?'), dummy)
@@ -219,7 +219,13 @@ fn mprint(x : Value, out : Value) -> Value raise {
 }
 
 ///|
-fn msize(x : Value, l : Value, r : Value, lop : Value, rop : Value) -> Value raise {
+fn msize(
+  x : Value,
+  l : Value,
+  r : Value,
+  lop : Value,
+  rop : Value,
+) -> Value raise {
   with_specials([(q_lop, lop), (q_rop, rop)], () => {
     let mut x = nformat_check(x)
     if atom(x) {
@@ -269,7 +275,10 @@ fn msize_atom(x : Value, l : Value, r : Value) -> Value raise {
         return msize_atom(get(x, q_noun), l, r)
       } else if car(y) is Char('$') {
         y = slash(cdr(y))
-      } else if memq(marray_type(x), list([q_array, q_hash_table, q_d_functional])).truthy() {
+      } else if memq(
+          marray_type(x),
+          list([q_array, q_hash_table, q_d_functional]),
+        ).truthy() {
         return msize_array_object(x, l, r)
       } else {
         y = if symval(q_d_lispdisp).truthy() {
@@ -410,13 +419,7 @@ fn msize_mlabel(x : Value, l : Value, r : Value) -> Value raise {
   let mut l = l
   if symval(q_ear_display_labels_p).truthy() {
     l = cons(
-      msize(
-        cadr(x),
-        list1(Char('(')),
-        list([Char(')'), Char(' ')]),
-        Nil,
-        Nil,
-      ),
+      msize(cadr(x), list1(Char('(')), list([Char(')'), Char(' ')]), Nil, Nil),
       l,
     )
   }
@@ -432,10 +435,12 @@ fn msize_mtext(x : Value, l : Value, r : Value) -> Value raise {
   let mut l = l
   let mut nl : Value = Nil
   let mut w = 0
-  let item = (e : Value, l : Value, r : Value) => if stringp(e) {
-    msz(makestring(e), l, r)
-  } else {
-    msize(e, l, r, symval(q_lop), symval(q_rop))
+  let item = (e : Value, l : Value, r : Value) => {
+    if stringp(e) {
+      msz(makestring(e), l, r)
+    } else {
+      msize(e, l, r, symval(q_lop), symval(q_rop))
+    }
   }
   while true {
     if cdr(x) is Nil {
@@ -514,7 +519,13 @@ fn msize_mminus(x : Value, l : Value, r : Value) -> Value raise {
     if y.truthy() {
       return msize(y, l, r, symval(q_lop), symval(q_rop))
     } else {
-      return msize(cadr(x), append(list1(Char('-')), l), r, q_mminus, symval(q_rop))
+      return msize(
+        cadr(x),
+        append(list1(Char('-')), l),
+        r,
+        q_mminus,
+        symval(q_rop),
+      )
     }
   }
   let l0 = msize(cadr(x), l, Nil, symval(q_lop), q_mminus)
@@ -632,7 +643,13 @@ fn msz_mplus(x : Value, l : Value, r : Value) -> Value raise {
     if cdr(x) is Nil {
       return msize_function(x, l, r, t)
     }
-    return msize(cadr(x), append(list1(Char('+')), l), r, q_mplus, symval(q_rop))
+    return msize(
+      cadr(x),
+      append(list1(Char('+')), l),
+      r,
+      q_mplus,
+      symval(q_rop),
+    )
   }
   let l0 = msize(cadr(x), l, Nil, symval(q_lop), q_mplus)
   let mut x = cddr(x)
@@ -683,7 +700,13 @@ fn msz_mcond(x : Value, l : Value, r : Value) -> Value raise {
     if length(args) == 2 {
       if eq(maybe_elseif, t) {
         let part = list1(
-          msize(else_or_then, copy_tree(else_literal), r, q_mcond, symval(q_rop)),
+          msize(
+            else_or_then,
+            copy_tree(else_literal),
+            r,
+            q_mcond,
+            symval(q_rop),
+          ),
         )
         parts = append(parts, part)
       } else {
@@ -711,7 +734,13 @@ fn msz_mcond(x : Value, l : Value, r : Value) -> Value raise {
         q_mcond,
         q_mparen,
       )
-      let b = msize(else_or_then, copy_tree(then_literal), Nil, q_mcond, q_mparen)
+      let b = msize(
+        else_or_then,
+        copy_tree(then_literal),
+        Nil,
+        q_mcond,
+        q_mparen,
+      )
       parts = append(parts, list([a, b]))
     }
     args = cddr(args)

@@ -100,15 +100,19 @@ fn register_cl_functions() -> Unit {
   cl__def("equalp", a => lbool(equalp(arg(a, 0), arg(a, 1))))
   cl__def("+", a => cl__arith(a, Fix(0L), (x, y) => num_add(x, y)))
   cl__def("*", a => cl__arith(a, Fix(1L), (x, y) => num_mul(x, y)))
-  cl__def("-", a => if a.length() == 1 {
-    num_neg(a[0])
-  } else {
-    cl__arith(a[1:].to_array(), a[0], (x, y) => num_sub(x, y))
+  cl__def("-", a => {
+    if a.length() == 1 {
+      num_neg(a[0])
+    } else {
+      cl__arith(a[1:].to_array(), a[0], (x, y) => num_sub(x, y))
+    }
   })
-  cl__def("/", a => if a.length() == 1 {
-    num_inv(a[0])
-  } else {
-    cl__arith(a[1:].to_array(), a[0], (x, y) => num_div(x, y))
+  cl__def("/", a => {
+    if a.length() == 1 {
+      num_inv(a[0])
+    } else {
+      cl__arith(a[1:].to_array(), a[0], (x, y) => num_div(x, y))
+    }
   })
   cl__def("1+", a => one_plus(arg(a, 0)))
   cl__def("1-", a => one_minus(arg(a, 0)))
@@ -126,8 +130,12 @@ fn register_cl_functions() -> Unit {
   cl__def("expt", a => expt(arg(a, 0), arg(a, 1)))
   cl__def("isqrt", a => isqrt(arg(a, 0)))
   cl__def("floor", a => num_floor(arg(a, 0), b=a.get(1).unwrap_or(Fix(1L))).0)
-  cl__def("ceiling", a => num_ceiling(arg(a, 0), b=a.get(1).unwrap_or(Fix(1L))).0)
-  cl__def("truncate", a => num_truncate(arg(a, 0), b=a.get(1).unwrap_or(Fix(1L))).0)
+  cl__def("ceiling", a => {
+    num_ceiling(arg(a, 0), b=a.get(1).unwrap_or(Fix(1L))).0
+  })
+  cl__def("truncate", a => {
+    num_truncate(arg(a, 0), b=a.get(1).unwrap_or(Fix(1L))).0
+  })
   cl__def("round", a => num_round(arg(a, 0), b=a.get(1).unwrap_or(Fix(1L))).0)
   cl__def("float", a => lfloat(arg(a, 0)))
   cl__def("rational", a => rational(arg(a, 0)))
@@ -136,10 +144,12 @@ fn register_cl_functions() -> Unit {
   cl__def("denominator", a => denominator(arg(a, 0)))
   cl__def("sqrt", a => lsqrt(arg(a, 0)))
   cl__def("exp", a => lexp(arg(a, 0)))
-  cl__def("log", a => if a.length() > 1 {
-    llog2(a[0], a[1])
-  } else {
-    llog(arg(a, 0))
+  cl__def("log", a => {
+    if a.length() > 1 {
+      llog2(a[0], a[1])
+    } else {
+      llog(arg(a, 0))
+    }
   })
   cl__def("sin", a => lsin(arg(a, 0)))
   cl__def("cos", a => lcos(arg(a, 0)))
@@ -188,9 +198,9 @@ fn register_cl_functions() -> Unit {
   cl__def("string-upcase", a => Str(string_upcase(lstring(arg(a, 0)))))
   cl__def("string-downcase", a => Str(string_downcase(lstring(arg(a, 0)))))
   cl__def("char", a => aref1(arg(a, 0), to_int(arg(a, 1))))
-  cl__def("aref", a => aref(arg(a, 0), a[1:].to_array().map(x => to_int(x) catch {
-    _ => 0
-  })))
+  cl__def("aref", a => {
+    aref(arg(a, 0), a[1:].to_array().map(x => to_int(x) catch { _ => 0 }))
+  })
   cl__def("make-hash-table", _ => make_hash_table(kind=Equal))
   cl__def("gethash", a => gethash(arg(a, 0), arg(a, 1)))
   cl__def("hash-table-count", a => int(hash_table_count(arg(a, 0))))
@@ -227,7 +237,9 @@ fn register_cl_functions() -> Unit {
   // (mapcar f l1 l2 ...): stops at the shortest list
   cl__def("mapcar", a => {
     let ls = a[1:].to_array().map(list_to_array)
-    let n = ls.fold(init=if ls.is_empty() { 0 } else { ls[0].length() }, (m, l) => m.min(l.length()))
+    let n = ls.fold(init=if ls.is_empty() { 0 } else { ls[0].length() }, (m, l) => {
+      m.min(l.length())
+    })
     let out = []
     for i in 0..<n {
       out.push(funcall(arg(a, 0), ls.map(l => l[i])))
@@ -237,10 +249,12 @@ fn register_cl_functions() -> Unit {
   cl__def("remove", a => remove(arg(a, 0), arg(a, 1)))
   cl__def("delete", a => delete(arg(a, 0), arg(a, 1)))
   cl__def("subst", a => subst(arg(a, 0), arg(a, 1), arg(a, 2)))
-  cl__def("subseq", a => if a.length() > 2 && arg(a, 2).truthy() {
-    subseq(arg(a, 0), to_int(arg(a, 1)), end=to_int(arg(a, 2)))
-  } else {
-    subseq(arg(a, 0), to_int(arg(a, 1)))
+  cl__def("subseq", a => {
+    if a.length() > 2 && arg(a, 2).truthy() {
+      subseq(arg(a, 0), to_int(arg(a, 1)), end=to_int(arg(a, 2)))
+    } else {
+      subseq(arg(a, 0), to_int(arg(a, 1)))
+    }
   })
   cl__def("search", a => {
     let i = string_search(lstring(arg(a, 0)), lstring(arg(a, 1)))
@@ -287,7 +301,9 @@ fn register_cl_functions() -> Unit {
     Str(to)
   })
   cl__def("logbitp", a => lbool(logbitp(to_int(arg(a, 0)), arg(a, 1))))
-  cl__def("array-dimension", a => int(array_dimension(arg(a, 0), to_int(arg(a, 1)))))
+  cl__def("array-dimension", a => {
+    int(array_dimension(arg(a, 0), to_int(arg(a, 1))))
+  })
   cl__def("getf", a => getf(arg(a, 0), arg(a, 1), default=arg(a, 2)))
   cl__def("namestring", a => string(arg(a, 0)))
   cl__def("pathname-name", a => {
@@ -313,9 +329,11 @@ fn register_cl_functions() -> Unit {
     }
   })
   cl__def("pathname-version", _ => Nil)
-  cl__def("getenv", a => match getenv(lstring(arg(a, 0))) {
-    Some(v) => Str(v)
-    None => Nil
+  cl__def("getenv", a => {
+    match getenv(lstring(arg(a, 0))) {
+      Some(v) => Str(v)
+      None => Nil
+    }
   })
   cl__def("lisp-implementation-type", _ => Str("MoonBit"))
   cl__def("lisp-implementation-version", _ => Str("0.1"))

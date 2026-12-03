@@ -2,14 +2,13 @@
 // src/numerical/slatec/j4save.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let j4save_iparam : FixedArray[Int] = [0, 2, 0, 10, 1, 0, 0, 0, 0]
+let j4save_iparam : FixedArray[Int32] = [0, 2, 0, 10, 1, 0, 0, 0, 0]
 
 ///|
 /// Translated from SLATEC routine J4SAVE (numerical/slatec/j4save.lisp).
-pub fn j4save(iwhich : Int, ivalue : Int, iset : Bool) -> Int {
-  let mut j4save_v : Int = 0
+pub fn j4save(iwhich : Int32, ivalue : Int32, iset : Bool) -> Int32 {
+  let mut j4save_v : Int32 = 0
   j4save_v = j4save_iparam[iwhich - 1]
   if iset {
     j4save_iparam[iwhich - 1] = ivalue

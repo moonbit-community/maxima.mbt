@@ -2,7 +2,6 @@
 // src/numerical/slatec/zacon.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zacon_pi_ : Double = 3.141592653589793
 
@@ -14,19 +13,34 @@ let zacon_coner : Double = 1.0
 
 ///|
 /// Translated from SLATEC routine ZACON (numerical/slatec/zacon.lisp).
-pub fn zacon(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, rl : Double, fnul : Double, tol : Double, elim : Double, alim : Double) -> Int {
+pub fn zacon(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  mr : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  rl : Double,
+  fnul : Double,
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> Int32 {
   let mut nz = nz
   let cyr : FixedArray[Double] = FixedArray::make(2, 0.0)
   let cyi : FixedArray[Double] = FixedArray::make(2, 0.0)
   let cssr : FixedArray[Double] = FixedArray::make(3, 0.0)
   let csrr : FixedArray[Double] = FixedArray::make(3, 0.0)
   let bry : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let mut i : Int = 0
-  let mut inu : Int = 0
-  let mut iuf : Int = 0
-  let mut kflag : Int = 0
-  let mut nn : Int = 0
-  let mut nw : Int = 0
+  let mut i : Int32 = 0
+  let mut inu : Int32 = 0
+  let mut iuf : Int32 = 0
+  let mut kflag : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut nw : Int32 = 0
   let mut arg : Double = 0.0
   let mut ascle : Double = 0.0
   let mut as2 : Double = 0.0
@@ -77,7 +91,9 @@ pub fn zacon(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         znr = -zr
         zni = -zi
         nn = n
-        let mv3 = zbinu(znr, zni, fnu, kode, nn, yr, yi, nw, rl, fnul, tol, elim, alim)
+        let mv3 = zbinu(
+          znr, zni, fnu, kode, nn, yr, yi, nw, rl, fnul, tol, elim, alim,
+        )
         nw = mv3
         if nw < 0 {
           pc2 = 7
@@ -93,7 +109,7 @@ pub fn zacon(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         s1r = cyr[1 - 1]
         s1i = cyi[1 - 1]
         fmr = mr.to_double()
-        sgn = -(d_sign(zacon_pi_, fmr))
+        sgn = -d_sign(zacon_pi_, fmr)
         csgnr = zacon_zeror
         csgni = sgn
         if kode == 1 {
@@ -111,12 +127,12 @@ pub fn zacon(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
       }
       1 => {
         inu = f_int(fnu)
-        arg = (fnu - (inu.to_double())) * sgn
+        arg = (fnu - inu.to_double()) * sgn
         cpn = f_cos(arg)
         spn = f_sin(arg)
         cspnr = cpn
         cspni = spn
-        if (i_mod(inu, 2)) == 0 {
+        if i_mod(inu, 2) == 0 {
           pc2 = 2
           continue tb1~
         }
@@ -131,12 +147,14 @@ pub fn zacon(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         c1i = s1i
         c2r = yr[1 - 1]
         c2i = yi[1 - 1]
-        ascle = (1000.0 * (d1mach(1))) / tol
+        ascle = 1000.0 * d1mach(1) / tol
         if kode == 1 {
           pc2 = 3
           continue tb1~
         }
-        let (mv7, mv8, mv9, mv10, mv11, mv12) = zs1s2(znr, zni, c1r, c1i, c2r, c2i, nw, ascle, alim, iuf)
+        let (mv7, mv8, mv9, mv10, mv11, mv12) = zs1s2(
+          znr, zni, c1r, c1i, c2r, c2i, nw, ascle, alim, iuf,
+        )
         c1r = mv7
         c1i = mv8
         c2r = mv9
@@ -173,7 +191,9 @@ pub fn zacon(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
           pc2 = 4
           continue tb1~
         }
-        let (mv17, mv18, mv19, mv20, mv21, mv22) = zs1s2(znr, zni, c1r, c1i, c2r, c2i, nw, ascle, alim, iuf)
+        let (mv17, mv18, mv19, mv20, mv21, mv22) = zs1s2(
+          znr, zni, c1r, c1i, c2r, c2i, nw, ascle, alim, iuf,
+        )
         c1r = mv17
         c1i = mv18
         c2r = mv19
@@ -203,7 +223,7 @@ pub fn zacon(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         azn = zabs(znr, zni)
         razn = 1.0 / azn
         str = znr * razn
-        sti = (-zni) * razn
+        sti = -zni * razn
         rzr = (str + str) * razn
         rzi = (sti + sti) * razn
         fn_ = fnu + 1.0
@@ -255,8 +275,8 @@ pub fn zacon(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
               0 => {
                 str = s2r
                 sti = s2i
-                s2r = ((ckr * str) - (cki * sti)) + s1r
-                s2i = ((ckr * sti) + (cki * str)) + s1i
+                s2r = ckr * str - cki * sti + s1r
+                s2i = ckr * sti + cki * str + s1i
                 s1r = str
                 s1i = sti
                 c1r = s2r * csr
@@ -273,7 +293,9 @@ pub fn zacon(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                   pc29 = 1
                   continue tb28~
                 }
-                let (mv30, mv31, mv32, mv33, mv34, mv35) = zs1s2(znr, zni, c1r, c1i, c2r, c2i, nw, ascle, alim, iuf)
+                let (mv30, mv31, mv32, mv33, mv34, mv35) = zs1s2(
+                  znr, zni, c1r, c1i, c2r, c2i, nw, ascle, alim, iuf,
+                )
                 c1r = mv30
                 c1i = mv31
                 c2r = mv32
@@ -300,10 +322,10 @@ pub fn zacon(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
                 continue tb28~
               }
               1 => {
-                ptr = (cspnr * c1r) - (cspni * c1i)
-                pti = (cspnr * c1i) + (cspni * c1r)
-                yr[i - 1] = (ptr + (csgnr * c2r)) - (csgni * c2i)
-                yi[i - 1] = (pti + (csgnr * c2i)) + (csgni * c2r)
+                ptr = cspnr * c1r - cspni * c1i
+                pti = cspnr * c1i + cspni * c1r
+                yr[i - 1] = ptr + csgnr * c2r - csgni * c2i
+                yi[i - 1] = pti + csgnr * c2i + csgni * c2r
                 ckr = ckr + rzr
                 cki = cki + rzi
                 cspnr = -cspnr
@@ -340,14 +362,12 @@ pub fn zacon(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
       }
       7 => {
         nz = -1
-        if nw == (-2) {
+        if nw == -2 {
           nz = -2
         }
         return nz
       }
-      8 => {
-        return nz
-      }
+      8 => return nz
       _ => panic()
     }
   }

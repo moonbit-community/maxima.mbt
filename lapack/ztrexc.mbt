@@ -2,42 +2,53 @@
 // share/lapack/{blas,lapack}/ztrexc.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine ZTREXC (share/lapack/{blas,lapack}/ztrexc.lisp).
-pub fn ztrexc(compq : String, n : Int, t_ : FixedArray[Complex], t__off : Int, ldt : Int, q : FixedArray[Complex], q_off : Int, ldq : Int, ifst : Int, ilst : Int, info : Int) -> Int {
+pub fn ztrexc(
+  compq : String,
+  n : Int32,
+  t_ : FixedArray[Complex],
+  t__off : Int32,
+  ldt : Int32,
+  q : FixedArray[Complex],
+  q_off : Int32,
+  ldq : Int32,
+  ifst : Int32,
+  ilst : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut sn : Complex = cplx(0.0, 0.0)
   let mut t11 : Complex = cplx(0.0, 0.0)
   let mut t22 : Complex = cplx(0.0, 0.0)
   let mut temp : Complex = cplx(0.0, 0.0)
   let mut cs : Double = 0.0
-  let mut k : Int = 0
-  let mut m1 : Int = 0
-  let mut m2 : Int = 0
-  let mut m3 : Int = 0
+  let mut k : Int32 = 0
+  let mut m1 : Int32 = 0
+  let mut m2 : Int32 = 0
+  let mut m3 : Int32 = 0
   let mut wantq : Bool = false
   let dconjg_ : Float = Float::from_double(0.0)
   info = 0
   wantq = lsame(compq, "V")
-  if !(lsame(compq, "N")) && !wantq {
+  if !lsame(compq, "N") && !wantq {
     info = -1
   } else if n < 0 {
     info = -2
-  } else if ldt < (i_max(1, n)) {
+  } else if ldt < i_max(1, n) {
     info = -4
-  } else if (ldq < 1) || (wantq && (ldq < (i_max(1, n)))) {
+  } else if ldq < 1 || (wantq && ldq < i_max(1, n)) {
     info = -6
-  } else if (ifst < 1) || (ifst > n) {
+  } else if ifst < 1 || ifst > n {
     info = -7
-  } else if (ilst < 1) || (ilst > n) {
+  } else if ilst < 1 || ilst > n {
     info = -8
   }
   if info != 0 {
     xerbla("ZTREXC", -info)
     return info
   }
-  if (n == 1) || (ifst == ilst) {
+  if n == 1 || ifst == ilst {
     return info
   }
   if ifst < ilst {
@@ -50,23 +61,59 @@ pub fn ztrexc(compq : String, n : Int, t_ : FixedArray[Complex], t__off : Int, l
     m3 = -1
   }
   let step3 = m3
-  let mut cnt2 = i_max(0, ((ilst + m2) - (ifst + m1) + step3) / step3)
+  let mut cnt2 = i_max(0, (ilst + m2 - (ifst + m1) + step3) / step3)
   k = ifst + m1
   while cnt2 > 0 {
-    t11 = t_[t__off + ((k - 1) + ldt * (k - 1))]
-    t22 = t_[t__off + (((k + 1) - 1) + ldt * ((k + 1) - 1))]
-    let (mv4, mv5, mv6) = zlartg(t_[t__off + ((k - 1) + ldt * ((k + 1) - 1))], c_sub(t22, t11), cs, sn, temp)
+    t11 = t_[t__off + (k - 1 + ldt * (k - 1))]
+    t22 = t_[t__off + (k + 1 - 1 + ldt * (k + 1 - 1))]
+    let (mv4, mv5, mv6) = zlartg(
+      t_[t__off + (k - 1 + ldt * (k + 1 - 1))],
+      c_sub(t22, t11),
+      cs,
+      sn,
+      temp,
+    )
     cs = mv4
     sn = mv5
     temp = mv6
-    if (k + 2) <= n {
-      zrot(((n - k) - 1), t_, t__off + ((k - 1) + ldt * ((k + 2) - 1)), ldt, t_, t__off + (((k + 1) - 1) + ldt * ((k + 2) - 1)), ldt, cs, sn)
+    if k + 2 <= n {
+      zrot(
+        n - k - 1,
+        t_,
+        t__off + (k - 1 + ldt * (k + 2 - 1)),
+        ldt,
+        t_,
+        t__off + (k + 1 - 1 + ldt * (k + 2 - 1)),
+        ldt,
+        cs,
+        sn,
+      )
     }
-    zrot((k - 1), t_, t__off + ((1 - 1) + ldt * (k - 1)), 1, t_, t__off + ((1 - 1) + ldt * ((k + 1) - 1)), 1, cs, c_conj(sn))
-    t_[t__off + ((k - 1) + ldt * (k - 1))] = t22
-    t_[t__off + (((k + 1) - 1) + ldt * ((k + 1) - 1))] = t11
+    zrot(
+      k - 1,
+      t_,
+      t__off + (1 - 1 + ldt * (k - 1)),
+      1,
+      t_,
+      t__off + (1 - 1 + ldt * (k + 1 - 1)),
+      1,
+      cs,
+      c_conj(sn),
+    )
+    t_[t__off + (k - 1 + ldt * (k - 1))] = t22
+    t_[t__off + (k + 1 - 1 + ldt * (k + 1 - 1))] = t11
     if wantq {
-      zrot(n, q, q_off + ((1 - 1) + ldq * (k - 1)), 1, q, q_off + ((1 - 1) + ldq * ((k + 1) - 1)), 1, cs, c_conj(sn))
+      zrot(
+        n,
+        q,
+        q_off + (1 - 1 + ldq * (k - 1)),
+        1,
+        q,
+        q_off + (1 - 1 + ldq * (k + 1 - 1)),
+        1,
+        cs,
+        c_conj(sn),
+      )
     }
     k = k + m3
     cnt2 = cnt2 - 1

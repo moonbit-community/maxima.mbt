@@ -18,19 +18,19 @@ fn share_combinatorics__nth(i : Value, l : Value) -> Value raise {
 
 ///|
 /// (setf (nth i l) v)
-fn share_combinatorics__setnth(i : Int, l : Value, v : Value) -> Unit raise {
+fn share_combinatorics__setnth(i : Int32, l : Value, v : Value) -> Unit raise {
   rplaca(nthcdr(i, l), v) |> ignore
 }
 
 ///|
 /// (aref pa i) as an Int
-fn share_combinatorics__aref(pa : Value, i : Int) -> Int raise {
+fn share_combinatorics__aref(pa : Value, i : Int32) -> Int32 raise {
   to_int(aref1(pa, i))
 }
 
 ///|
 /// (setf (aref pa i) v)
-fn share_combinatorics__aset(pa : Value, i : Int, v : Int) -> Unit raise {
+fn share_combinatorics__aset(pa : Value, i : Int32, v : Int32) -> Unit raise {
   aset1(pa, i, int(v)) |> ignore
 }
 
@@ -211,7 +211,7 @@ fn d_permult(pm : Value, lmpm : Value) -> Value raise {
     check_perm(qm, Str("permult")) |> ignore
     // the new product, rm, is the current product, rm, times
     // permutation qm: rm = [qm[rm[1]], qm[rm[2]], ..., qm[rm[n]]]
-    for j in 1..=to_int(n) {
+    for j in 1..<=to_int(n) {
       share_combinatorics__setnth(
         j,
         rm,
@@ -262,7 +262,7 @@ fn d_apply_cycles(lmcm : Value, lsm : Value) -> Value raise {
     check_cycle(cm, n, Str("apply_cycles")) |> ignore
     let m = to_int(d_length(cm))
     let tmp = share_combinatorics__nth(nth(1, cm), r)
-    for i in 1..=(m - 1) {
+    for i in 1..<=(m - 1) {
       share_combinatorics__setnth(
         to_int(nth(i, cm)),
         r,
@@ -281,7 +281,7 @@ fn d_perm_undecomp(lmcm : Value, n : Value) -> Value raise {
   check_list(lmcm, Str("perm_undecomp")) |> ignore
   check_pos_integer(n, Str("perm_undecomp")) |> ignore
   let c = Collector::new()
-  for i in 1..=to_int(n) {
+  for i in 1..<=to_int(n) {
     c.add(int(i))
   }
   d_apply_cycles(lmcm, cons(list2(q_mlist, q_simp), c.result()))
@@ -294,7 +294,7 @@ fn d_perm_cycles(pm : Value) -> Value raise {
   check_perm(pm, Str("perm_cycles")) |> ignore
   let n = to_int(d_length(pm))
   let mut result = list1(list2(q_mlist, q_simp))
-  let v : Array[Int] = Array::make(n, 1)
+  let v : Array[Int32] = Array::make(n, 1)
   // the i'th bit in bit array v equal to 1 means index i+1 has not been
   // added to any cycles. The next cycle will then start where the first
   // value of 1 is found in v
@@ -328,12 +328,9 @@ fn d_perm_lex_rank(pm : Value) -> Value raise {
   let mut r : Value = Fix(1L)
   let n = to_int(d_length(pm))
   let qm = copy_list(pm)
-  for j in 1..=n {
-    r = num_add(
-      r,
-      num_mul(num_sub(nth(j, qm), Fix(1L)), factorial(int(n - j))),
-    )
-    for i in (j + 1)..=n {
+  for j in 1..<=n {
+    r = num_add(r, num_mul(num_sub(nth(j, qm), Fix(1L)), factorial(int(n - j))))
+    for i in (j + 1)..<=n {
       if num_gt(nth(i, qm), nth(j, qm)) {
         share_combinatorics__setnth(i, qm, num_sub(nth(i, qm), Fix(1L)))
       }
@@ -351,9 +348,9 @@ fn d_perm_length(pm : Value) -> Value raise {
   let mut d : Value = Fix(0L)
   let n = to_int(d_length(pm))
   let qm = copy_list(pm)
-  for j in 1..=n {
+  for j in 1..<=n {
     d = num_add(d, num_sub(nth(j, qm), Fix(1L)))
-    for i in (j + 1)..=n {
+    for i in (j + 1)..<=n {
       if num_gt(nth(i, qm), nth(j, qm)) {
         share_combinatorics__setnth(i, qm, num_sub(nth(i, qm), Fix(1L)))
       }
@@ -370,7 +367,7 @@ fn d_perm_decomp(pm : Value) -> Value raise {
   let mut lcm : Value = Nil
   let n = to_int(d_length(pm))
   let qm = copy_list(pm)
-  for j in 1..=(n - 1) {
+  for j in 1..<=(n - 1) {
     if to_int(nth(j, qm)) - 1 >= 1 {
       let mut i = to_int(nth(j, qm)) - 2 + j
       while i >= j {
@@ -378,7 +375,7 @@ fn d_perm_decomp(pm : Value) -> Value raise {
         i = i - 1
       }
     }
-    for k in (j + 1)..=n {
+    for k in (j + 1)..<=n {
       if num_gt(nth(k, qm), nth(j, qm)) {
         share_combinatorics__setnth(k, qm, num_sub(nth(k, qm), Fix(1L)))
       }
@@ -400,7 +397,7 @@ fn d_perm_parity(pm : Value) -> Value raise {
 fn perm_parity(n : Value, p : Value) -> Value raise {
   let n = to_int(n)
   let mut c = 0
-  let a : Array[Int] = Array::make(n, 0)
+  let a : Array[Int32] = Array::make(n, 0)
   for j in 0..<n {
     if a[j] == 0 {
       c = c + 1
@@ -424,7 +421,7 @@ fn share_combinatorics__make_pa(n : Value) -> Value raise {
 ///|
 /// $perms_lex returns a list of permutations of degree n in lexicographic
 /// order
-fn d_perms_lex(n : Value, r0? : Value = Nil, rf? : Value = Nil) -> Value raise {
+fn d_perms_lex(n : Value, r0~ : Value = Nil, rf~ : Value = Nil) -> Value raise {
   check_pos_integer(n, Str("perms_lex")) |> ignore
   if r0.truthy() {
     check_integer_n1_n2(r0, Fix(1L), factorial(n), Str("perms_lex")) |> ignore
@@ -490,14 +487,14 @@ fn perm_lex_next(n : Value, pa : Value) -> Value raise {
   let mut i = n - 1
   let mut j = n
   while i > 0 &&
-    share_combinatorics__aref(pa, i) < share_combinatorics__aref(pa, i - 1) {
+        share_combinatorics__aref(pa, i) < share_combinatorics__aref(pa, i - 1) {
     i = i - 1
   }
   if i == 0 {
     return Nil
   }
   while share_combinatorics__aref(pa, j - 1) <
-    share_combinatorics__aref(pa, i - 1) {
+        share_combinatorics__aref(pa, i - 1) {
     j = j - 1
   }
   array_transposition(pa, int(i), int(j)) |> ignore
@@ -522,7 +519,7 @@ fn perm_lex_unrank(n : Value, r : Value, pa : Value) -> Value raise {
     )
     r = num_sub(r, num_mul(d, factorial(int(j + 1))))
     aset1(pa, n - j - 2, num_add(Fix(1L), d)) |> ignore
-    for i in (n - j - 1)..=(n - 1) {
+    for i in (n - j - 1)..<=(n - 1) {
       if num_gt(aref1(pa, i), d) {
         aset1(pa, i, num_add(Fix(1L), aref1(pa, i))) |> ignore
       }
@@ -534,7 +531,7 @@ fn perm_lex_unrank(n : Value, r : Value, pa : Value) -> Value raise {
 ///|
 /// $perms returns a list of the permutations of order n
 /// in Trotter-Johnson ordering, using a simpler algorithm
-fn d_perms(n : Value, r0? : Value = Nil, rf? : Value = Nil) -> Value raise {
+fn d_perms(n : Value, r0~ : Value = Nil, rf~ : Value = Nil) -> Value raise {
   check_pos_integer(n, Str("perms")) |> ignore
   if r0.truthy() {
     check_integer_n1_n2(r0, Fix(1L), factorial(n), Str("perms")) |> ignore
@@ -589,7 +586,7 @@ fn d_perm_rank(pm : Value) -> Value raise {
   check_perm(pm, Str("perm_rank")) |> ignore
   let mut r : Value = Fix(1L)
   let n = to_int(d_length(pm))
-  for j in 2..=n {
+  for j in 2..<=n {
     let mut k = 1
     let mut i = 1
     while to_int(nth(i, pm)) != j {
@@ -614,7 +611,7 @@ fn d_perm_rank(pm : Value) -> Value raise {
 fn perm_unrank(n : Value, r : Value, pa : Value) -> Value raise {
   let mut r2 : Value = Fix(0L)
   aset1(pa, 0, Fix(1L)) |> ignore
-  for j in 2..=to_int(n) {
+  for j in 2..<=to_int(n) {
     let r1 = floor1(
       num_div(num_mul(num_sub(r, Fix(1L)), factorial(int(j))), factorial(n)),
     )
@@ -692,7 +689,7 @@ fn d_perm_next(pm : Value) -> Value raise {
 fn d_random_perm(n : Value) -> Value raise {
   check_pos_integer(n, Str("random_perm")) |> ignore
   let c = Collector::new()
-  for i in 1..=to_int(n) {
+  for i in 1..<=to_int(n) {
     c.add(int(i))
   }
   let pm = cons(list1(q_mlist), c.result())

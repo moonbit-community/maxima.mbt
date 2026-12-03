@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlasv2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasv2_zero : Double = 0.0
 
@@ -20,7 +19,17 @@ let dlasv2_four : Double = 4.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASV2 (share/lapack/{blas,lapack}/dlasv2.lisp).
-pub fn dlasv2(f : Double, g : Double, h : Double, ssmin : Double, ssmax : Double, snr : Double, csr : Double, snl : Double, csl : Double) -> (Double, Double, Double, Double, Double, Double) {
+pub fn dlasv2(
+  f : Double,
+  g : Double,
+  h : Double,
+  ssmin : Double,
+  ssmax : Double,
+  snr : Double,
+  csr : Double,
+  snl : Double,
+  csl : Double,
+) -> (Double, Double, Double, Double, Double, Double) {
   let mut ssmin = ssmin
   let mut ssmax = ssmax
   let mut snr = snr
@@ -48,7 +57,7 @@ pub fn dlasv2(f : Double, g : Double, h : Double, ssmin : Double, ssmax : Double
   let mut temp : Double = 0.0
   let mut tsign : Double = 0.0
   let mut tt : Double = 0.0
-  let mut pmax : Int = 0
+  let mut pmax : Int32 = 0
   let mut gasmal : Bool = false
   let mut swap : Bool = false
   ft = f
@@ -79,13 +88,13 @@ pub fn dlasv2(f : Double, g : Double, h : Double, ssmin : Double, ssmax : Double
     gasmal = true
     if ga > fa {
       pmax = 2
-      if (fa / ga) < (dlamch("EPS")) {
+      if fa / ga < dlamch("EPS") {
         gasmal = false
         ssmax = ga
         if ha > dlasv2_one {
           ssmin = fa / (ga / ha)
         } else {
-          ssmin = (fa / ga) * ha
+          ssmin = fa / ga * ha
         }
         clt = dlasv2_one
         slt = ht / gt
@@ -104,29 +113,29 @@ pub fn dlasv2(f : Double, g : Double, h : Double, ssmin : Double, ssmax : Double
       t_ = dlasv2_two - l
       mm = m * m
       tt = t_ * t_
-      s = f_sqrt((tt + mm))
+      s = f_sqrt(tt + mm)
       if l == dlasv2_zero {
         r = d_abs(m)
       } else {
-        r = f_sqrt(((l * l) + mm))
+        r = f_sqrt(l * l + mm)
       }
       a = dlasv2_half * (s + r)
       ssmin = ha / a
       ssmax = fa * a
       if mm == dlasv2_zero {
         if l == dlasv2_zero {
-          t_ = (d_sign(dlasv2_two, ft)) * (d_sign(dlasv2_one, gt))
+          t_ = d_sign(dlasv2_two, ft) * d_sign(dlasv2_one, gt)
         } else {
-          t_ = (gt / (d_sign(d, ft))) + (m / t_)
+          t_ = gt / d_sign(d, ft) + m / t_
         }
       } else {
-        t_ = ((m / (s + t_)) + (m / (r + l))) * (dlasv2_one + a)
+        t_ = (m / (s + t_) + m / (r + l)) * (dlasv2_one + a)
       }
-      l = f_sqrt(((t_ * t_) + dlasv2_four))
+      l = f_sqrt(t_ * t_ + dlasv2_four)
       crt = dlasv2_two / l
       srt = t_ / l
-      clt = (crt + (srt * m)) / a
-      slt = ((ht / ft) * srt) / a
+      clt = (crt + srt * m) / a
+      slt = ht / ft * srt / a
     }
   }
   if swap {
@@ -141,15 +150,21 @@ pub fn dlasv2(f : Double, g : Double, h : Double, ssmin : Double, ssmax : Double
     snr = srt
   }
   if pmax == 1 {
-    tsign = ((d_sign(dlasv2_one, csr)) * (d_sign(dlasv2_one, csl))) * (d_sign(dlasv2_one, f))
+    tsign = d_sign(dlasv2_one, csr) *
+      d_sign(dlasv2_one, csl) *
+      d_sign(dlasv2_one, f)
   }
   if pmax == 2 {
-    tsign = ((d_sign(dlasv2_one, snr)) * (d_sign(dlasv2_one, csl))) * (d_sign(dlasv2_one, g))
+    tsign = d_sign(dlasv2_one, snr) *
+      d_sign(dlasv2_one, csl) *
+      d_sign(dlasv2_one, g)
   }
   if pmax == 3 {
-    tsign = ((d_sign(dlasv2_one, snr)) * (d_sign(dlasv2_one, snl))) * (d_sign(dlasv2_one, h))
+    tsign = d_sign(dlasv2_one, snr) *
+      d_sign(dlasv2_one, snl) *
+      d_sign(dlasv2_one, h)
   }
   ssmax = d_sign(ssmax, tsign)
-  ssmin = d_sign(ssmin, ((tsign * (d_sign(dlasv2_one, f))) * (d_sign(dlasv2_one, h))))
+  ssmin = d_sign(ssmin, tsign * d_sign(dlasv2_one, f) * d_sign(dlasv2_one, h))
   (ssmin, ssmax, snr, csr, snl, csl)
 }

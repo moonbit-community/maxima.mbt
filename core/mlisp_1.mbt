@@ -67,11 +67,7 @@ fn mlisp__mbinding(
   body : () -> Value raise,
 ) -> Value raise {
   let mut win = false
-  defer {
-    if win {
-      munbind(vars) |> ignore
-    }
-  }
+  defer (if win { munbind(vars) |> ignore })
   mbind(vars, vals, fname) |> ignore
   win = true
   body()
@@ -79,11 +75,13 @@ fn mlisp__mbinding(
 
 ///|
 /// The function value of `#'eq`, for :TEST arguments.
-let mlisp__eq_fn : Value = lfunc("eq", args => lbool(eq(arg(args, 0), arg(args, 1))))
+let mlisp__eq_fn : Value = lfunc("eq", args => {
+  lbool(eq(arg(args, 0), arg(args, 1)))
+})
 
 ///|
 /// Integer subscripts of a Lisp array reference.
-fn mlisp__int_indices(sub : Value) -> Array[Int] raise {
+fn mlisp__int_indices(sub : Value) -> Array[Int32] raise {
   let r = []
   for x in sub.iter() {
     r.push(to_int(x))
@@ -121,7 +119,12 @@ fn lambda_expr_fun(fn_ : Value) -> Value raise {
 }
 
 ///|
-fn mapply1(fn_ : Value, args : Value, fnname : Value, form : Value) -> Value raise {
+fn mapply1(
+  fn_ : Value,
+  args : Value,
+  fnname : Value,
+  form : Value,
+) -> Value raise {
   let aryp = symval(q_aryp)
   if atom(fn_) {
     if functionp_(fn_).truthy() {
@@ -179,9 +182,10 @@ fn mapply1(fn_ : Value, args : Value, fnname : Value, form : Value) -> Value rai
       }
       args1 = cdr(args1)
     }
-    with_specials([(q_d_piece, symval(q_d_piece)), (q_d_partswitch, q_mapply)], () => d_inpart(
-      cons(fn_, args),
-    ))
+    with_specials(
+      [(q_d_piece, symval(q_d_piece)), (q_d_partswitch, q_mapply)],
+      () => d_inpart(cons(fn_, args)),
+    )
   } else if aryp.truthy() {
     cons(list2(q_mqapply, q_array), cons(fn_, args))
   } else {
@@ -210,7 +214,7 @@ fn mevalargs(args : Value) -> Value raise {
 /// designator for this frame and check that it is EQ to FNNAME if the
 /// latter is non-NIL. (The frame info for a function call consists of 5
 /// consecutive entries in *MLAMBDA-CALL-STACK*.)
-fn pop_mlambda_call_stack(fnname? : Value = Nil) -> Value raise {
+fn pop_mlambda_call_stack(fnname~ : Value = Nil) -> Value raise {
   let ar = symval(q_ear_mlambda_call_stack)
   let fp = fill_pointer(ar)
   let mlambda = aref1(ar, fp - 1)
@@ -257,14 +261,7 @@ fn mlambda(
       p = cons(cadar(params), p)
     } else if atom(car(params)) {
       p = cons(car(params), p)
-      a = cons(
-        if noeval.truthy() {
-          car(args)
-        } else {
-          meval(car(args))
-        },
-        a,
-      )
+      a = cons(if noeval.truthy() { car(args) } else { meval(car(args)) }, a)
     } else {
       merr(
         "lambda: formal argument must be a symbol or quoted symbol; found: ~M",
@@ -277,14 +274,12 @@ fn mlambda(
   }
   let finish2032 = params
   let mut finish2033 = false
-  defer {
-    if finish2033 {
-      let st = symval(q_ear_mlambda_call_stack)
-      set_fill_pointer(st, fill_pointer(st) - 5)
-      munlocal() |> ignore
-      munbind(finish2032) |> ignore
-    }
-  }
+  defer (if finish2033 {
+    let st = symval(q_ear_mlambda_call_stack)
+    set_fill_pointer(st, fill_pointer(st) - 5)
+    munlocal() |> ignore
+    munbind(finish2032) |> ignore
+  })
   let ar = symval(q_ear_mlambda_call_stack)
   vector_push_extend(symval(q_bindlist), ar) |> ignore
   vector_push_extend(form, ar) |> ignore
@@ -297,12 +292,14 @@ fn mlambda(
   let aexprp = symval(q_aexprp).truthy() &&
     !atom(caddr(fn_)) &&
     eq(caar(caddr(fn_)), q_lambda)
-  with_special(q_aexprp, lbool(aexprp), () => if cddr(fn_) is Nil {
-    merr("lambda: no body present.", [])
-  } else if cdddr(fn_) is Cons(_) {
-    mevaln(cddr(fn_))
-  } else {
-    meval(caddr(fn_))
+  with_special(q_aexprp, lbool(aexprp), () => {
+    if cddr(fn_) is Nil {
+      merr("lambda: no body present.", [])
+    } else if cdddr(fn_) is Cons(_) {
+      mevaln(cddr(fn_))
+    } else {
+      meval(caddr(fn_))
+    }
   })
 }
 
@@ -475,10 +472,8 @@ fn meval1(form : Value) -> (Value, Value) raise {
           symval(q_ear_nounsflag).truthy() &&
           symbolp(op) &&
           symbol_name(op).has_prefix("%") &&
-          !(
-            getl_lm_fcn_prop(op, list1(q_subr)).truthy() ||
-            safe_getl(op, list1(q_mfexpr_star)).truthy()
-          ) {
+          !(getl_lm_fcn_prop(op, list1(q_subr)).truthy() ||
+          safe_getl(op, list1(q_mfexpr_star)).truthy()) {
           d_verbify(op) |> ignore
           u = safe_getl(op, list1(q_noun))
         }
@@ -545,7 +540,10 @@ fn meval1(form : Value) -> (Value, Value) raise {
         } else if eq(ty, q_array) {
           return (arrfind(cons(car(form), mevalargs(cdr(form)))), Nil)
         } else if eq(ty, q_mexpr) {
-          return (mlambda(cadr(u), cdr(form), op, symval(q_noevalargs), form), Nil)
+          return (
+            mlambda(cadr(u), cdr(form), op, symval(q_noevalargs), form),
+            Nil,
+          )
         } else if eq(ty, q_mmacro) || eq(ty, q_translated_mmacro) {
           set(q_noevalargs, Nil) |> ignore
           return (meval(mmacro_apply(cadr(u), form)), Nil)
@@ -553,7 +551,10 @@ fn meval1(form : Value) -> (Value, Value) raise {
           set(q_noevalargs, Nil) |> ignore
           return (funcall(cadr(u), [form]), Nil)
         } else if eq(ty, q_mfexpr) {
-          return (mlambda(cadr(u), cdr(form), op, symval(q_noevalargs), form), Nil)
+          return (
+            mlambda(cadr(u), cdr(form), op, symval(q_noevalargs), form),
+            Nil,
+          )
         } else if eq(ty, q_macro) {
           set(q_noevalargs, Nil) |> ignore
           return (lisp_eval_form(cons(op, cdr(form))), Nil)
@@ -830,16 +831,16 @@ fn mbind(lamvars : Value, fnargs : Value, fnname : Value) -> Value raise {
       },
     )
     |> ignore
-    let v = with_special(q_ear_merror_signals__dolerror_p, t, () => mbind_doit(
-      lamvars, fnargs, fnname,
-    )) catch {
+    let v = with_special(q_ear_merror_signals__dolerror_p, t, () => {
+      mbind_doit(lamvars, fnargs, fnname)
+    }) catch {
       e => {
         let bl = symval(q_bindlist)
         if !eq(bl, old_bindlist) {
           munbind(nreverse(ldiff(bl, old_bindlist))) |> ignore
         }
         if fnname.truthy() {
-          pop_mlambda_call_stack(fnname=fnname) |> ignore
+          pop_mlambda_call_stack(fnname~) |> ignore
         }
         raise e
       }
@@ -1113,7 +1114,7 @@ fn mset(x : Value, y : Value) -> Value raise {
 ///|
 /// Field index of FIELD in a record (an integer, or its position in the
 /// template); -1 if there is none, or it is not a fixnum.
-fn mlisp__field_index(field : Value, template : Value) -> Int? raise {
+fn mlisp__field_index(field : Value, template : Value) -> Int32? raise {
   if integerp(field) {
     match field {
       Fix(n) =>
@@ -1269,7 +1270,10 @@ fn defstruct_translate(form : Value) -> Value raise {
     q_simplify,
     cons(
       q_list,
-      cons(list2(q_quote, list1(caar(form))), mapcar(x => cdr(x), translated_args)),
+      cons(
+        list2(q_quote, list1(caar(form))),
+        mapcar(x => cdr(x), translated_args),
+      ),
     ),
   )
 }
@@ -1317,7 +1321,11 @@ fn defstruct1(z : Value) -> Value raise {
 /// create invalid ones. SIMPSTRUCT raises an error if the number of
 /// arguments doesn't match the number of fields of the structure.
 /// SIMPSTRUCT simplifies the structure's values like SIMPLIFYA would do.
-fn simpstruct(expr : Value, unused : Value, args_simplified : Value) -> Value raise {
+fn simpstruct(
+  expr : Value,
+  unused : Value,
+  args_simplified : Value,
+) -> Value raise {
   ignore(unused)
   let struct_ = caar(expr)
   let template = get(struct_, q_defstruct_template)
@@ -1340,12 +1348,14 @@ fn namesonly(r : Value) -> Value raise {
   cons(
     car(r),
     mapcar(
-      z => if symbolp(z) {
-        z
-      } else if mequalp(z).truthy() {
-        second(z)
-      } else {
-        merr("defstruct: expected a record initializer; found: ~M", [z])
+      z => {
+        if symbolp(z) {
+          z
+        } else if mequalp(z).truthy() {
+          second(z)
+        } else {
+          merr("defstruct: expected a record initializer; found: ~M", [z])
+        }
       },
       cdr(r),
     ),
@@ -1358,12 +1368,14 @@ fn initializersmostly(r : Value) -> Value raise {
   cons(
     car(r),
     mapcar(
-      z => if symbolp(z) {
-        z
-      } else if mequalp(z).truthy() {
-        meval(third(z))
-      } else {
-        merr("defstruct: expected a record initializer; found: ~M", [z])
+      z => {
+        if symbolp(z) {
+          z
+        } else if mequalp(z).truthy() {
+          meval(third(z))
+        } else {
+          merr("defstruct: expected a record initializer; found: ~M", [z])
+        }
       },
       cdr(r),
     ),
@@ -1424,14 +1436,15 @@ fn mlist_assign(tlist : Value, vlist : Value) -> Value raise {
   let tlist = cons(
     list1(q_mlist),
     mapcar(
-      x =>
+      x => {
         // Let atoms through to MSET, which gives the regular error for
         // non-symbols.
         if atom(x) || get(caar(x), q_mset_extension_operator).truthy() {
           x
         } else {
           cons(car(x), mapcar(y => meval(y), cdr(x)))
-        },
+        }
+      },
       cdr(tlist),
     ),
   )

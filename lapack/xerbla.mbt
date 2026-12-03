@@ -2,12 +2,23 @@
 // share/lapack/{blas,lapack}/xerbla.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine XERBLA (share/lapack/{blas,lapack}/xerbla.lisp).
-pub fn xerbla(srname : String, info : Int) -> Unit {
+pub fn xerbla(srname : String, info : Int32) -> Unit {
   let fa1 : Array[FArg] = []
   fa1.push(AS(srname))
   fa1.push(AI(info))
-  fformat(-1, [Lit(" ** On entry to "), Rep(1, [Dir("~6A")]), Lit(" parameter number "), Rep(1, [Dir("~2D")]), Lit(" had "), Lit("an illegal value"), Lit("~%")], fa1)
+  fformat(
+    -1,
+    [
+      Lit(" ** On entry to "),
+      Rep(1, [Dir("~6A")]),
+      Lit(" parameter number "),
+      Rep(1, [Dir("~2D")]),
+      Lit(" had "),
+      Lit("an illegal value"),
+      Lit("~%"),
+    ],
+    fa1,
+  )
 }

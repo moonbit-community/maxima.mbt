@@ -2,27 +2,60 @@
 // share/odepack/src/dprepj.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DPREPJ (share/odepack/src/dprepj.lisp).
-pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Double], yh_off : Int, nyh : Int, ewt : FixedArray[Double], ewt_off : Int, ftem : FixedArray[Double], ftem_off : Int, savf : FixedArray[Double], savf_off : Int, wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_off : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise) -> Unit raise {
-  let mut np1 : Int = 0
-  let mut mu : Int = 0
-  let mut ml3 : Int = 0
-  let mut ml : Int = 0
-  let mut meband : Int = 0
-  let mut meb1 : Int = 0
-  let mut mband : Int = 0
-  let mut mba : Int = 0
-  let mut lenp : Int = 0
-  let mut jj : Int = 0
-  let mut j1 : Int = 0
-  let mut j : Int = 0
-  let mut ii : Int = 0
-  let mut ier : Int = 0
-  let mut i2 : Int = 0
-  let mut i1 : Int = 0
-  let mut i : Int = 0
+pub fn dprepj(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  yh : FixedArray[Double],
+  yh_off : Int32,
+  nyh : Int32,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+  ftem : FixedArray[Double],
+  ftem_off : Int32,
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  wm : FixedArray[Double],
+  wm_off : Int32,
+  iwm : FixedArray[Int32],
+  iwm_off : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Unit raise,
+) -> Unit raise {
+  let mut np1 : Int32 = 0
+  let mut mu : Int32 = 0
+  let mut ml3 : Int32 = 0
+  let mut ml : Int32 = 0
+  let mut meband : Int32 = 0
+  let mut meb1 : Int32 = 0
+  let mut mband : Int32 = 0
+  let mut mba : Int32 = 0
+  let mut lenp : Int32 = 0
+  let mut jj : Int32 = 0
+  let mut j1 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ii : Int32 = 0
+  let mut ier : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i : Int32 = 0
   let mut yjj : Double = 0.0
   let mut yj : Double = 0.0
   let mut yi : Double = 0.0
@@ -72,16 +105,25 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt3 = i_max(0, (lenp - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          wm[wm_off + ((i + 2) - 1)] = 0.0
+          wm[wm_off + (i + 2 - 1)] = 0.0
           i = i + 1
           cnt3 = cnt3 - 1
         }
-        jac(neq, dls001_part_0[216], y, 0, 0, wm, wm_off + (3 - 1), dls001_part_1[31])
+        jac(
+          neq,
+          dls001_part_0[216],
+          y,
+          0,
+          0,
+          wm,
+          wm_off + (3 - 1),
+          dls001_part_1[31],
+        )
         con = -hl0
         let mut cnt4 = i_max(0, (lenp - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          wm[wm_off + ((i + 2) - 1)] = wm[wm_off + ((i + 2) - 1)] * con
+          wm[wm_off + (i + 2 - 1)] = wm[wm_off + (i + 2 - 1)] * con
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -90,7 +132,11 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
       }
       2 => {
         fac = dvnorm(dls001_part_1[31], savf, savf_off, ewt, ewt_off)
-        r0 = (((1000.0 * (d_abs(dls001_part_0[211]))) * dls001_part_0[217]) * (dls001_part_1[31].to_double())) * fac
+        r0 = 1000.0 *
+          d_abs(dls001_part_0[211]) *
+          dls001_part_0[217] *
+          dls001_part_1[31].to_double() *
+          fac
         if r0 == 0.0 {
           r0 = 1.0
         }
@@ -100,14 +146,17 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         j = 1
         while cnt5 > 0 {
           yj = y[j - 1]
-          r = d_max((srur * (d_abs(yj))), (r0 / ewt[ewt_off + (j - 1)]))
+          r = d_max(srur * d_abs(yj), r0 / ewt[ewt_off + (j - 1)])
           y[j - 1] = y[j - 1] + r
-          fac = (-hl0) / r
+          fac = -hl0 / r
           f(neq, dls001_part_0[216], y, 0, ftem, ftem_off)
           let mut cnt6 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
           i = 1
           while cnt6 > 0 {
-            wm[wm_off + ((i + j1) - 1)] = (ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]) * fac
+            wm[wm_off + (i + j1 - 1)] = (
+                ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]
+              ) *
+              fac
             i = i + 1
             cnt6 = cnt6 - 1
           }
@@ -131,7 +180,15 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           i = i + 1
           cnt7 = cnt7 - 1
         }
-        let mv8 = dgefa(wm, wm_off + (3 - 1), dls001_part_1[31], dls001_part_1[31], iwm, iwm_off + (21 - 1), ier)
+        let mv8 = dgefa(
+          wm,
+          wm_off + (3 - 1),
+          dls001_part_1[31],
+          dls001_part_1[31],
+          iwm,
+          iwm_off + (21 - 1),
+          ier,
+        )
         ier = mv8
         if ier != 0 {
           dls001_part_1[13] = 1
@@ -144,7 +201,12 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt9 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
-          y[i - 1] = y[i - 1] + (r * ((dls001_part_0[211] * savf[savf_off + (i - 1)]) - yh[yh_off + ((i - 1) + nyh * (2 - 1))]))
+          y[i - 1] = y[i - 1] +
+            r *
+            (
+              dls001_part_0[211] * savf[savf_off + (i - 1)] -
+              yh[yh_off + (i - 1 + nyh * (2 - 1))]
+            )
           i = i + 1
           cnt9 = cnt9 - 1
         }
@@ -154,17 +216,20 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         i = 1
         while cnt10 > 0 {
           tb11~: while true {
-            r0 = (dls001_part_0[211] * savf[savf_off + (i - 1)]) - yh[yh_off + ((i - 1) + nyh * (2 - 1))]
-            di = (0.1 * r0) - (dls001_part_0[211] * (wm[wm_off + ((i + 2) - 1)] - savf[savf_off + (i - 1)]))
-            wm[wm_off + ((i + 2) - 1)] = 1.0
-            if (d_abs(r0)) < (dls001_part_0[217] / ewt[ewt_off + (i - 1)]) {
+            r0 = dls001_part_0[211] * savf[savf_off + (i - 1)] -
+              yh[yh_off + (i - 1 + nyh * (2 - 1))]
+            di = 0.1 * r0 -
+              dls001_part_0[211] *
+              (wm[wm_off + (i + 2 - 1)] - savf[savf_off + (i - 1)])
+            wm[wm_off + (i + 2 - 1)] = 1.0
+            if d_abs(r0) < dls001_part_0[217] / ewt[ewt_off + (i - 1)] {
               break tb11~
             }
-            if (d_abs(di)) == 0.0 {
+            if d_abs(di) == 0.0 {
               pc2 = 5
               continue tb1~
             }
-            wm[wm_off + ((i + 2) - 1)] = (0.1 * r0) / di
+            wm[wm_off + (i + 2 - 1)] = 0.1 * r0 / di
             break tb11~
           }
           i = i + 1
@@ -180,13 +245,13 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         ml = iwm[iwm_off + (1 - 1)]
         mu = iwm[iwm_off + (2 - 1)]
         ml3 = ml + 3
-        mband = (ml + mu) + 1
+        mband = ml + mu + 1
         meband = mband + ml
         lenp = meband * dls001_part_1[31]
         let mut cnt12 = i_max(0, (lenp - 1 + 1) / 1)
         i = 1
         while cnt12 > 0 {
-          wm[wm_off + ((i + 2) - 1)] = 0.0
+          wm[wm_off + (i + 2 - 1)] = 0.0
           i = i + 1
           cnt12 = cnt12 - 1
         }
@@ -195,7 +260,7 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt13 = i_max(0, (lenp - 1 + 1) / 1)
         i = 1
         while cnt13 > 0 {
-          wm[wm_off + ((i + 2) - 1)] = wm[wm_off + ((i + 2) - 1)] * con
+          wm[wm_off + (i + 2 - 1)] = wm[wm_off + (i + 2 - 1)] * con
           i = i + 1
           cnt13 = cnt13 - 1
         }
@@ -205,13 +270,17 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
       7 => {
         ml = iwm[iwm_off + (1 - 1)]
         mu = iwm[iwm_off + (2 - 1)]
-        mband = (ml + mu) + 1
+        mband = ml + mu + 1
         mba = i_min(mband, dls001_part_1[31])
         meband = mband + ml
         meb1 = meband - 1
         srur = wm[wm_off + (1 - 1)]
         fac = dvnorm(dls001_part_1[31], savf, savf_off, ewt, ewt_off)
-        r0 = (((1000.0 * (d_abs(dls001_part_0[211]))) * dls001_part_0[217]) * (dls001_part_1[31].to_double())) * fac
+        r0 = 1000.0 *
+          d_abs(dls001_part_0[211]) *
+          dls001_part_0[217] *
+          dls001_part_1[31].to_double() *
+          fac
         if r0 == 0.0 {
           r0 = 1.0
         }
@@ -223,7 +292,7 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           i = j
           while cnt15 > 0 {
             yi = y[i - 1]
-            r = d_max((srur * (d_abs(yi))), (r0 / ewt[ewt_off + (i - 1)]))
+            r = d_max(srur * d_abs(yi), r0 / ewt[ewt_off + (i - 1)])
             y[i - 1] = y[i - 1] + r
             i = i + mband
             cnt15 = cnt15 - 1
@@ -233,17 +302,20 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt17 = i_max(0, (dls001_part_1[31] - j + step18) / step18)
           jj = j
           while cnt17 > 0 {
-            y[jj - 1] = yh[yh_off + ((jj - 1) + nyh * (1 - 1))]
+            y[jj - 1] = yh[yh_off + (jj - 1 + nyh * (1 - 1))]
             yjj = y[jj - 1]
-            r = d_max((srur * (d_abs(yjj))), (r0 / ewt[ewt_off + (jj - 1)]))
-            fac = (-hl0) / r
-            i1 = i_max((jj - mu), 1)
-            i2 = i_min((jj + ml), dls001_part_1[31])
-            ii = ((jj * meb1) - ml) + 2
+            r = d_max(srur * d_abs(yjj), r0 / ewt[ewt_off + (jj - 1)])
+            fac = -hl0 / r
+            i1 = i_max(jj - mu, 1)
+            i2 = i_min(jj + ml, dls001_part_1[31])
+            ii = jj * meb1 - ml + 2
             let mut cnt19 = i_max(0, (i2 - i1 + 1) / 1)
             i = i1
             while cnt19 > 0 {
-              wm[wm_off + ((ii + i) - 1)] = (ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]) * fac
+              wm[wm_off + (ii + i - 1)] = (
+                  ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]
+                ) *
+                fac
               i = i + 1
               cnt19 = cnt19 - 1
             }
@@ -267,16 +339,24 @@ pub fn dprepj(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           i = i + 1
           cnt20 = cnt20 - 1
         }
-        let mv21 = dgbfa(wm, wm_off + (3 - 1), meband, dls001_part_1[31], ml, mu, iwm, iwm_off + (21 - 1), ier)
+        let mv21 = dgbfa(
+          wm,
+          wm_off + (3 - 1),
+          meband,
+          dls001_part_1[31],
+          ml,
+          mu,
+          iwm,
+          iwm_off + (21 - 1),
+          ier,
+        )
         ier = mv21
         if ier != 0 {
           dls001_part_1[13] = 1
         }
         return
       }
-      9 => {
-        return
-      }
+      9 => return
       _ => panic()
     }
   }

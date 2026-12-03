@@ -2,22 +2,42 @@
 // share/odepack/src/mdi.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine MDI (share/odepack/src/mdi.lisp).
-pub fn mdi(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_off : Int, max_ : Int, v : FixedArray[Int], v_off : Int, l : FixedArray[Int], l_off : Int, head : FixedArray[Int], head_off : Int, last_ : FixedArray[Int], last__off : Int, next : FixedArray[Int], next_off : Int, mark : FixedArray[Int], mark_off : Int, tag : Int, flag : Int) -> Int {
+pub fn mdi(
+  n : Int32,
+  ia : FixedArray[Int32],
+  ia_off : Int32,
+  ja : FixedArray[Int32],
+  ja_off : Int32,
+  max_ : Int32,
+  v : FixedArray[Int32],
+  v_off : Int32,
+  l : FixedArray[Int32],
+  l_off : Int32,
+  head : FixedArray[Int32],
+  head_off : Int32,
+  last_ : FixedArray[Int32],
+  last__off : Int32,
+  next : FixedArray[Int32],
+  next_off : Int32,
+  mark : FixedArray[Int32],
+  mark_off : Int32,
+  tag : Int32,
+  flag : Int32,
+) -> Int32 {
   let mut flag = flag
-  let mut sfs : Int = 0
-  let mut vi : Int = 0
-  let mut dvi : Int = 0
-  let mut vj : Int = 0
-  let mut nextvi : Int = 0
-  let mut k : Int = 0
-  let mut kmax : Int = 0
-  let mut lvk : Int = 0
-  let mut j : Int = 0
-  let mut jmax : Int = 0
-  let mut jmin : Int = 0
+  let mut sfs : Int32 = 0
+  let mut vi : Int32 = 0
+  let mut dvi : Int32 = 0
+  let mut vj : Int32 = 0
+  let mut nextvi : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kmax : Int32 = 0
+  let mut lvk : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jmax : Int32 = 0
+  let mut jmin : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -37,7 +57,7 @@ pub fn mdi(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja
         while cnt4 > 0 {
           tb5~: while true {
             jmin = ia[ia_off + (vi - 1)]
-            jmax = ia[ia_off + ((vi + 1) - 1)] - 1
+            jmax = ia[ia_off + (vi + 1 - 1)] - 1
             if jmin > jmax {
               break tb5~
             }
@@ -128,12 +148,10 @@ pub fn mdi(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja
         return flag
       }
       1 => {
-        flag = (9 * n) + vi
+        flag = 9 * n + vi
         return flag
       }
-      2 => {
-        return flag
-      }
+      2 => return flag
       _ => panic()
     }
   }

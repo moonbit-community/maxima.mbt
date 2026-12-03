@@ -2,12 +2,19 @@
 // src/numerical/slatec/dqmomo.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQMOMO (numerical/slatec/dqmomo.lisp).
-pub fn dqmomo(alfa : Double, beta : Double, ri : FixedArray[Double], rj : FixedArray[Double], rg : FixedArray[Double], rh : FixedArray[Double], integr : Int) -> Unit {
-  let mut i : Int = 0
-  let mut im1 : Int = 0
+pub fn dqmomo(
+  alfa : Double,
+  beta : Double,
+  ri : FixedArray[Double],
+  rj : FixedArray[Double],
+  rg : FixedArray[Double],
+  rh : FixedArray[Double],
+  integr : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut im1 : Int32 = 0
   let mut alfp1 : Double = 0.0
   let mut alfp2 : Double = 0.0
   let mut an : Double = 0.0
@@ -28,15 +35,17 @@ pub fn dqmomo(alfa : Double, beta : Double, ri : FixedArray[Double], rj : FixedA
         rbet = f_pow(2.0, betp1)
         ri[1 - 1] = ralf / alfp1
         rj[1 - 1] = rbet / betp1
-        ri[2 - 1] = (ri[1 - 1] * alfa) / alfp2
-        rj[2 - 1] = (rj[1 - 1] * beta) / betp2
+        ri[2 - 1] = ri[1 - 1] * alfa / alfp2
+        rj[2 - 1] = rj[1 - 1] * beta / betp2
         an = 2.0
         anm1 = 1.0
         let mut cnt3 = i_max(0, (25 - 3 + 1) / 1)
         i = 3
         while cnt3 > 0 {
-          ri[i - 1] = (-(ralf + ((an * (an - alfp2)) * ri[(i - 1) - 1]))) / (anm1 * (an + alfp1))
-          rj[i - 1] = (-(rbet + ((an * (an - betp2)) * rj[(i - 1) - 1]))) / (anm1 * (an + betp1))
+          ri[i - 1] = -(ralf + an * (an - alfp2) * ri[i - 1 - 1]) /
+            (anm1 * (an + alfp1))
+          rj[i - 1] = -(rbet + an * (an - betp2) * rj[i - 1 - 1]) /
+            (anm1 * (an + betp1))
           anm1 = an
           an = an + 1.0
           i = i + 1
@@ -50,15 +59,18 @@ pub fn dqmomo(alfa : Double, beta : Double, ri : FixedArray[Double], rj : FixedA
           pc2 = 1
           continue tb1~
         }
-        rg[1 - 1] = (-ri[1 - 1]) / alfp1
-        rg[2 - 1] = ((-(ralf + ralf)) / (alfp2 * alfp2)) - rg[1 - 1]
+        rg[1 - 1] = -ri[1 - 1] / alfp1
+        rg[2 - 1] = -(ralf + ralf) / (alfp2 * alfp2) - rg[1 - 1]
         an = 2.0
         anm1 = 1.0
         im1 = 2
         let mut cnt4 = i_max(0, (25 - 3 + 1) / 1)
         i = 3
         while cnt4 > 0 {
-          rg[i - 1] = (-((((an * (an - alfp2)) * rg[im1 - 1]) + (((-1.0) * an) * ri[im1 - 1])) + (anm1 * ri[i - 1]))) / (anm1 * (an + alfp1))
+          rg[i - 1] = -(an * (an - alfp2) * rg[im1 - 1] +
+            -1.0 * an * ri[im1 - 1] +
+            anm1 * ri[i - 1]) /
+            (anm1 * (an + alfp1))
           anm1 = an
           an = an + 1.0
           im1 = i
@@ -73,15 +85,18 @@ pub fn dqmomo(alfa : Double, beta : Double, ri : FixedArray[Double], rj : FixedA
         continue tb1~
       }
       1 => {
-        rh[1 - 1] = (-rj[1 - 1]) / betp1
-        rh[2 - 1] = ((-(rbet + rbet)) / (betp2 * betp2)) - rh[1 - 1]
+        rh[1 - 1] = -rj[1 - 1] / betp1
+        rh[2 - 1] = -(rbet + rbet) / (betp2 * betp2) - rh[1 - 1]
         an = 2.0
         anm1 = 1.0
         im1 = 2
         let mut cnt5 = i_max(0, (25 - 3 + 1) / 1)
         i = 3
         while cnt5 > 0 {
-          rh[i - 1] = (-((((an * (an - betp2)) * rh[im1 - 1]) + (((-1.0) * an) * rj[im1 - 1])) + (anm1 * rj[i - 1]))) / (anm1 * (an + betp1))
+          rh[i - 1] = -(an * (an - betp2) * rh[im1 - 1] +
+            -1.0 * an * rj[im1 - 1] +
+            anm1 * rj[i - 1]) /
+            (anm1 * (an + betp1))
           anm1 = an
           an = an + 1.0
           im1 = i
@@ -108,9 +123,7 @@ pub fn dqmomo(alfa : Double, beta : Double, ri : FixedArray[Double], rj : FixedA
         }
         return
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

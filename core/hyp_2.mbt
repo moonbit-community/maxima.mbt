@@ -63,11 +63,7 @@ fn legfun(a : Value, b : Value, c : Value, arg : Value) -> Value raise {
         hyp__diff(
           mul2(
             power(sub(Fix(1L), psey), hyp__rat(-1, 2)),
-            hgfsimp(
-              list2(a, b),
-              list1(addn_([a, b, hyp__rat(1, 2)])),
-              psey,
-            ),
+            hgfsimp(list2(a, b), list1(addn_([a, b, hyp__rat(1, 2)])), psey),
           ),
           psey,
           Fix(1L),
@@ -468,10 +464,7 @@ fn legpol_core(a : Value, b : Value, c : Value, arg : Value) -> Value raise {
     muln_([
       power(gm(add2(Fix(1L), mul2(Fix(-2L), b))), Fix(2L)),
       inv(gm(add2(Fix(1L), mul2(Fix(-4L), b)))),
-      power(
-        mul2(Fix(2L), power(arg, div(Fix(1L), Fix(2L)))),
-        mul2(Fix(-2L), b),
-      ),
+      power(mul2(Fix(2L), power(arg, div(Fix(1L), Fix(2L)))), mul2(Fix(-2L), b)),
       legenpol(mul2(Fix(-2L), b), power(arg, div(Fix(-1L), Fix(2L)))),
     ])
   } else if alike1(sub(b, a), hyp__rat(1, 2)).truthy() &&
@@ -485,10 +478,7 @@ fn legpol_core(a : Value, b : Value, c : Value, arg : Value) -> Value raise {
     muln_([
       power(gm(add2(Fix(1L), mul2(Fix(-2L), a))), Fix(2L)),
       inv(gm(add2(Fix(1L), mul2(Fix(-4L), a)))),
-      power(
-        mul2(Fix(2L), power(arg, div(Fix(1L), Fix(2L)))),
-        mul2(Fix(-2L), a),
-      ),
+      power(mul2(Fix(2L), power(arg, div(Fix(1L), Fix(2L)))), mul2(Fix(-2L), a)),
       legenpol(mul2(Fix(-2L), a), power(arg, div(Fix(-1L), Fix(2L)))),
     ])
   } else {
@@ -510,10 +500,7 @@ fn gered1(
   let b = second(arg_l1)
   let c = first(arg_l2)
   mul2(
-    power(
-      sub(Fix(1L), arg),
-      addn_([c, mul2(Fix(-1L), a), mul2(Fix(-1L), b)]),
-    ),
+    power(sub(Fix(1L), arg), addn_([c, mul2(Fix(-1L), a), mul2(Fix(-1L), b)])),
     funcall(simpflg, [list2(sub(c, a), sub(c, b)), arg_l2, arg]),
   )
 }
@@ -525,11 +512,7 @@ fn gered1(
 fn gered2(a : Value, b : Value, c : Value, arg : Value) -> Value raise {
   mul2(
     power(sub(Fix(1L), arg), mul2(Fix(-1L), a)),
-    hgfsimp(
-      list2(a, sub(c, b)),
-      list1(c),
-      div(arg, sub(arg, Fix(1L))),
-    ),
+    hgfsimp(list2(a, sub(c, b)), list1(c), div(arg, sub(arg, Fix(1L)))),
   )
 }
 
@@ -542,45 +525,47 @@ fn gered2(a : Value, b : Value, c : Value, arg : Value) -> Value raise {
 /// where A = gamma(c)*gamma(c-a-b)/gamma(c-a)/gamma(c-b)
 ///       B = gamma(c)*gamma(a+b-c)/gamma(a)/gamma(b)
 fn geredf(a : Value, b : Value, c : Value, arg : Value) -> Value raise {
-  with_special(q_d_gamma_expand, t, () => add2(
-    div(
-      muln_([
-        take(list1(q_p_gamma), [c]),
-        take(list1(q_p_gamma), [
-          addn_([c, mul2(Fix(-1L), a), mul2(Fix(-1L), b)]),
-        ]),
-        power(arg, mul2(Fix(-1L), a)),
-        d_hgfred(
-          mk(q_mlist, [a, addn_([a, Fix(1L), mul2(Fix(-1L), c)])]),
-          mk(q_mlist, [addn_([a, b, mul2(Fix(-1L), c), Fix(1L)])]),
-          sub(Fix(1L), div(Fix(1L), arg)),
-        ),
-      ]),
-      mul2(
-        take(list1(q_p_gamma), [sub(c, a)]),
-        take(list1(q_p_gamma), [sub(c, b)]),
-      ),
-    ),
-    div(
-      muln_([
-        take(list1(q_p_gamma), [c]),
-        take(list1(q_p_gamma), [addn_([a, b, mul2(Fix(-1L), c)])]),
-        power(
-          sub(Fix(1L), arg),
-          addn_([c, mul2(Fix(-1L), a), mul2(Fix(-1L), b)]),
-        ),
-        power(arg, sub(a, c)),
-        d_hgfred(
-          mk(q_mlist, [sub(c, a), sub(Fix(1L), a)]),
-          mk(q_mlist, [
-            addn_([c, mul2(Fix(-1L), a), mul2(Fix(-1L), b), Fix(1L)]),
+  with_special(q_d_gamma_expand, t, () => {
+    add2(
+      div(
+        muln_([
+          take(list1(q_p_gamma), [c]),
+          take(list1(q_p_gamma), [
+            addn_([c, mul2(Fix(-1L), a), mul2(Fix(-1L), b)]),
           ]),
-          sub(Fix(1L), div(Fix(1L), arg)),
+          power(arg, mul2(Fix(-1L), a)),
+          d_hgfred(
+            mk(q_mlist, [a, addn_([a, Fix(1L), mul2(Fix(-1L), c)])]),
+            mk(q_mlist, [addn_([a, b, mul2(Fix(-1L), c), Fix(1L)])]),
+            sub(Fix(1L), div(Fix(1L), arg)),
+          ),
+        ]),
+        mul2(
+          take(list1(q_p_gamma), [sub(c, a)]),
+          take(list1(q_p_gamma), [sub(c, b)]),
         ),
-      ]),
-      mul2(take(list1(q_p_gamma), [a]), take(list1(q_p_gamma), [b])),
-    ),
-  ))
+      ),
+      div(
+        muln_([
+          take(list1(q_p_gamma), [c]),
+          take(list1(q_p_gamma), [addn_([a, b, mul2(Fix(-1L), c)])]),
+          power(
+            sub(Fix(1L), arg),
+            addn_([c, mul2(Fix(-1L), a), mul2(Fix(-1L), b)]),
+          ),
+          power(arg, sub(a, c)),
+          d_hgfred(
+            mk(q_mlist, [sub(c, a), sub(Fix(1L), a)]),
+            mk(q_mlist, [
+              addn_([c, mul2(Fix(-1L), a), mul2(Fix(-1L), b), Fix(1L)]),
+            ]),
+            sub(Fix(1L), div(Fix(1L), arg)),
+          ),
+        ]),
+        mul2(take(list1(q_p_gamma), [a]), take(list1(q_p_gamma), [b])),
+      ),
+    )
+  })
 }
 
 ///|
@@ -615,10 +600,7 @@ fn trig_log_3(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
     }
     trig_log_3_exec(arg_l1, arg_l2, arg)
   } else if equal(car(arg_l1), cadr(arg_l1)) &&
-    (
-      equal(Fix(1L), car(arg_l1)) ||
-      equal(div(Fix(1L), Fix(2L)), car(arg_l1))
-    ) {
+    (equal(Fix(1L), car(arg_l1)) || equal(div(Fix(1L), Fix(2L)), car(arg_l1))) {
     // a = b and (a = 1 or a = 1/2)
     if hyp__trace() {
       hyp__fmt("   Case a=b and a is 1 or 1/2~%", [])
@@ -672,27 +654,29 @@ fn trig_sin(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
   let a = first(arg_l1)
   let b = second(arg_l1)
   // I think it's ok to convert sqrt(z^2) to z here, so $radexpand is $all.
-  with_special(q_d_radexpand, q_d_all, () => if equal(add2(a, b), Fix(1L)) {
-    // A&S 15.1.15
-    //
-    // F(a,1-a;3/2;sin(z)^2) =
-    //
-    // sin((2*a-1)*z)/(2*a-1)/sin(z)
-    mul2(
-      inv(mul2(mul2(Fix(-1L), sub(a, b)), msin(masin(msqrt(arg))))),
-      msin(mul2(mul2(Fix(-1L), sub(a, b)), masin(msqrt(arg)))),
-    )
-  } else if equal(add2(a, b), Fix(2L)) {
-    // A&S 15.1.16
-    //
-    // F(a, 2-a; 3/2; sin(z)^2) =
-    //
-    // sin((2*a-2)*z)/(a-1)/sin(2*z)
-    let z1 = masin(msqrt(arg))
-    let a1 = mul2(Fix(-1L), sub(a, b))
-    mul2(msin(mul2(z1, a1)), inv(muln_([a1, msin(z1), mcos(z1)])))
-  } else {
-    Nil
+  with_special(q_d_radexpand, q_d_all, () => {
+    if equal(add2(a, b), Fix(1L)) {
+      // A&S 15.1.15
+      //
+      // F(a,1-a;3/2;sin(z)^2) =
+      //
+      // sin((2*a-1)*z)/(2*a-1)/sin(z)
+      mul2(
+        inv(mul2(mul2(Fix(-1L), sub(a, b)), msin(masin(msqrt(arg))))),
+        msin(mul2(mul2(Fix(-1L), sub(a, b)), masin(msqrt(arg)))),
+      )
+    } else if equal(add2(a, b), Fix(2L)) {
+      // A&S 15.1.16
+      //
+      // F(a, 2-a; 3/2; sin(z)^2) =
+      //
+      // sin((2*a-2)*z)/(a-1)/sin(2*z)
+      let z1 = masin(msqrt(arg))
+      let a1 = mul2(Fix(-1L), sub(a, b))
+      mul2(msin(mul2(z1, a1)), inv(muln_([a1, msin(z1), mcos(z1)])))
+    } else {
+      Nil
+    }
   })
 }
 
@@ -706,32 +690,31 @@ fn trig_log_3_exec(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
   // F(a,b;3/2;z) where a = 1/2 and b = 1 (or vice versa).
 
   // I think it's ok to convert sqrt(z^2) to z here, so $radexpand is $all.
-  with_special(q_d_radexpand, q_d_all, () => if equal(
-      checksigntm(arg),
-      q_d_positive,
-    ) {
-    // A&S 15.1.4
-    //
-    // F(1/2,1;3/2,z^2) =
-    //
-    // log((1+z)/(1-z))/z/2
-    //
-    // This is the same as atanh(z)/z.
-    let z = power(arg, div(Fix(1L), Fix(2L)))
-    muln_([
-      power(z, Fix(-1L)),
-      inv(Fix(2L)),
-      mlog(div(add2(Fix(1L), z), sub(Fix(1L), z))),
-    ])
-  } else if equal(checksigntm(arg), q_d_negative) {
-    // A&S 15.1.5
-    //
-    // F(1/2,1;3/2,z^2) =
-    // atan(z)/z
-    let z = power(mul2(Fix(-1L), arg), div(Fix(1L), Fix(2L)))
-    mul2(power(z, Fix(-1L)), matan(z))
-  } else {
-    Nil
+  with_special(q_d_radexpand, q_d_all, () => {
+    if equal(checksigntm(arg), q_d_positive) {
+      // A&S 15.1.4
+      //
+      // F(1/2,1;3/2,z^2) =
+      //
+      // log((1+z)/(1-z))/z/2
+      //
+      // This is the same as atanh(z)/z.
+      let z = power(arg, div(Fix(1L), Fix(2L)))
+      muln_([
+        power(z, Fix(-1L)),
+        inv(Fix(2L)),
+        mlog(div(add2(Fix(1L), z), sub(Fix(1L), z))),
+      ])
+    } else if equal(checksigntm(arg), q_d_negative) {
+      // A&S 15.1.5
+      //
+      // F(1/2,1;3/2,z^2) =
+      // atan(z)/z
+      let z = power(mul2(Fix(-1L), arg), div(Fix(1L), Fix(2L)))
+      mul2(power(z, Fix(-1L)), matan(z))
+    } else {
+      Nil
+    }
   })
 }
 
@@ -743,51 +726,47 @@ fn trig_log_3a_exec(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise 
 
   // I think it's ok to convert sqrt(z^2) to z here, so $radexpand is $all.
   let a = first(arg_l1)
-  with_special(q_d_radexpand, q_d_all, () => if equal(
-      checksigntm(arg),
-      q_d_positive,
-    ) {
-    // A&S 15.1.6
-    //
-    // F(1/2,1/2; 3/2; z^2) = sqrt(1-z^2)*F(1,1;3/2;z^2) =
-    // asin(z)/z
-    let z = power(arg, div(Fix(1L), Fix(2L)))
-    if equal(a, Fix(1L)) {
-      div(
-        trig_log_3a_exec(
-          list2(div(Fix(1L), Fix(2L)), div(Fix(1L), Fix(2L))),
-          arg_l2,
-          arg,
-        ),
-        power(sub(Fix(1L), power(z, Fix(2L))), div(Fix(1L), Fix(2L))),
-      )
+  with_special(q_d_radexpand, q_d_all, () => {
+    if equal(checksigntm(arg), q_d_positive) {
+      // A&S 15.1.6
+      //
+      // F(1/2,1/2; 3/2; z^2) = sqrt(1-z^2)*F(1,1;3/2;z^2) =
+      // asin(z)/z
+      let z = power(arg, div(Fix(1L), Fix(2L)))
+      if equal(a, Fix(1L)) {
+        div(
+          trig_log_3a_exec(
+            list2(div(Fix(1L), Fix(2L)), div(Fix(1L), Fix(2L))),
+            arg_l2,
+            arg,
+          ),
+          power(sub(Fix(1L), power(z, Fix(2L))), div(Fix(1L), Fix(2L))),
+        )
+      } else {
+        div(masin(z), z)
+      }
+    } else if equal(checksigntm(arg), q_d_negative) {
+      // A&S 15.1.7
+      //
+      // F(1/2,1/2; 3/2; -z^2) = sqrt(1+z^2)*F(1,1,3/2; -z^2) =
+      // log(z + sqrt(1+z^2))/z
+      let z = power(mul2(Fix(-1L), arg), div(Fix(1L), Fix(2L)))
+      let n1_plusz_hat2 = add2(Fix(1L), power(z, Fix(2L)))
+      if equal(a, Fix(1L)) {
+        div(
+          trig_log_3a_exec(
+            list2(div(Fix(1L), Fix(2L)), div(Fix(1L), Fix(2L))),
+            arg_l2,
+            arg,
+          ),
+          power(n1_plusz_hat2, div(Fix(1L), Fix(2L))),
+        )
+      } else {
+        div(mlog(add2(z, power(n1_plusz_hat2, div(Fix(1L), Fix(2L))))), z)
+      }
     } else {
-      div(masin(z), z)
+      Nil
     }
-  } else if equal(checksigntm(arg), q_d_negative) {
-    // A&S 15.1.7
-    //
-    // F(1/2,1/2; 3/2; -z^2) = sqrt(1+z^2)*F(1,1,3/2; -z^2) =
-    // log(z + sqrt(1+z^2))/z
-    let z = power(mul2(Fix(-1L), arg), div(Fix(1L), Fix(2L)))
-    let n1_plusz_hat2 = add2(Fix(1L), power(z, Fix(2L)))
-    if equal(a, Fix(1L)) {
-      div(
-        trig_log_3a_exec(
-          list2(div(Fix(1L), Fix(2L)), div(Fix(1L), Fix(2L))),
-          arg_l2,
-          arg,
-        ),
-        power(n1_plusz_hat2, div(Fix(1L), Fix(2L))),
-      )
-    } else {
-      div(
-        mlog(add2(z, power(n1_plusz_hat2, div(Fix(1L), Fix(2L))))),
-        z,
-      )
-    }
-  } else {
-    Nil
   })
 }
 
@@ -831,11 +810,7 @@ fn trig_log_1(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
         let f2 = inv(x)
         let z = msqrt(neg(arg))
         b = sub(a, b)
-        muln_([
-          hyp__half(),
-          f2,
-          add2(power(add2(x, z), b), power(sub(x, z), b)),
-        ])
+        muln_([hyp__half(), f2, add2(power(add2(x, z), b), power(sub(x, z), b))])
       } else {
         Nil
       }
@@ -867,9 +842,9 @@ fn trig_log_1(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
 ///|
 fn trig_log_1_pos(a : Value, z : Value) -> Value raise {
   // I think it's ok to convert sqrt(z^2) to z here, so $radexpand is $all.
-  with_special(q_d_radexpand, q_d_all, () => mcos(
-    muln_([Fix(2L), a, masin(msqrt(z))]),
-  ))
+  with_special(q_d_radexpand, q_d_all, () => {
+    mcos(muln_([Fix(2L), a, masin(msqrt(z))]))
+  })
 }
 
 ///|
@@ -1055,10 +1030,7 @@ fn confl(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
           factorial(num_sub(m, Fix(1L))),
           factorial(n),
           inv(
-            take(list1(q_d_pochhammer), [
-              hyp__rat(1, 2),
-              num_sub(m, Fix(1L)),
-            ]),
+            take(list1(q_d_pochhammer), [hyp__rat(1, 2), num_sub(m, Fix(1L))]),
           ),
           inv(take(list1(q_d_pochhammer), [hyp__rat(1, 2), n])),
           {
@@ -1070,11 +1042,7 @@ fn confl(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
                 inv(take(list1(q_mfactorial), [index1])),
                 mfuncall(
                   q_d_gen_laguerre,
-                  list3(
-                    sub(n, index1),
-                    sub(index1, hyp__rat(1, 2)),
-                    neg(arg),
-                  ),
+                  list3(sub(n, index1), sub(index1, hyp__rat(1, 2)), neg(arg)),
                 ),
                 {
                   let index2 = gensumindex()
@@ -1139,10 +1107,7 @@ fn confl(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
           power(q_d__pcte, div(arg, Fix(2L))),
           factorial(num_sub(m, Fix(1L))),
           inv(
-            take(list1(q_d_pochhammer), [
-              hyp__rat(1, 2),
-              num_sub(m, Fix(1L)),
-            ]),
+            take(list1(q_d_pochhammer), [hyp__rat(1, 2), num_sub(m, Fix(1L))]),
           ),
           inv(take(list1(q_d_pochhammer), [sub(m, hyp__rat(1, 2)), n])),
           {

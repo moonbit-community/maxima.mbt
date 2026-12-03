@@ -36,8 +36,8 @@ fn cut_and_round(seq : Value) -> Value raise {
 /// set to 255. If data is a Maxima list, width and height must be given.
 fn d_make_level_picture(
   data : Value,
-  wi? : Value = Nil,
-  he? : Value = Nil,
+  wi~ : Value = Nil,
+  he~ : Value = Nil,
 ) -> Value raise {
   let mut width : Value = Nil
   let mut height : Value = Nil
@@ -82,15 +82,13 @@ fn share_draw_picture__data(v : Value) -> Array[Value] raise {
 /// Returns true if the argument is a well formed image, and false
 /// otherwise.
 fn d_picturep(x : Value) -> Value raise {
-  if !(
-      consp(x) &&
-      eq(caar(x), q_d_picture) &&
-      length(x) == 5 &&
-      memq(second(x), list([q_d_level, q_d_rgb, q_d_rgb_alpha])).truthy() &&
-      integerp(third(x)) &&
-      integerp(fourth(x)) &&
-      vectorp(fifth(x))
-    ) {
+  if !(consp(x) &&
+    eq(caar(x), q_d_picture) &&
+    length(x) == 5 &&
+    memq(second(x), list([q_d_level, q_d_rgb, q_d_rgb_alpha])).truthy() &&
+    integerp(third(x)) &&
+    integerp(fourth(x)) &&
+    vectorp(fifth(x))) {
     return Nil
   }
   let n = share_draw_picture__data(fifth(x)).length()
@@ -137,26 +135,22 @@ fn d_make_rgb_picture(
   greenlevel : Value,
   bluelevel : Value,
 ) -> Value raise {
-  if !(
-      d_picturep(redlevel).truthy() &&
-      equal(cadr(redlevel), q_d_level) &&
-      d_picturep(greenlevel).truthy() &&
-      equal(cadr(greenlevel), q_d_level) &&
-      d_picturep(bluelevel).truthy() &&
-      equal(cadr(bluelevel), q_d_level)
-    ) {
+  if !(d_picturep(redlevel).truthy() &&
+    equal(cadr(redlevel), q_d_level) &&
+    d_picturep(greenlevel).truthy() &&
+    equal(cadr(greenlevel), q_d_level) &&
+    d_picturep(bluelevel).truthy() &&
+    equal(cadr(bluelevel), q_d_level)) {
     merr(
       "make_rgb_picture: every color channel must be a picture object with type = level.",
       [],
     )
     |> ignore
   }
-  if !(
-      num_eq(caddr(redlevel), caddr(greenlevel)) &&
-      num_eq(caddr(greenlevel), caddr(bluelevel)) &&
-      num_eq(cadddr(redlevel), cadddr(greenlevel)) &&
-      num_eq(cadddr(greenlevel), cadddr(bluelevel))
-    ) {
+  if !(num_eq(caddr(redlevel), caddr(greenlevel)) &&
+    num_eq(caddr(greenlevel), caddr(bluelevel)) &&
+    num_eq(cadddr(redlevel), cadddr(greenlevel)) &&
+    num_eq(cadddr(greenlevel), cadddr(bluelevel))) {
     merr("make_rgb_picture: color channels are not of equal dimensions.", [])
     |> ignore
   }
@@ -177,10 +171,8 @@ fn d_make_rgb_picture(
 /// Extracts color channel ('red, 'green or 'blue) from a coloured picture.
 /// Returns a levels picture.
 fn d_take_channel(pic : Value, chn : Value) -> Value raise {
-  if !(
-      d_picturep(pic).truthy() &&
-      (equal(cadr(pic), q_d_rgb) || equal(cadr(pic), q_d_rgb_alpha))
-    ) {
+  if !(d_picturep(pic).truthy() &&
+    (equal(cadr(pic), q_d_rgb) || equal(cadr(pic), q_d_rgb_alpha))) {
     merr(
       "take_channel: first argument must be a picture object with type = rgb or rgb_alpha.",
       [],
@@ -226,8 +218,9 @@ fn d_negative_picture(pic : Value) -> Value raise {
     4
   }
   let arr = copy_seq(nth(4, pic))
-  let neg = (k : Int) => aset1(arr, k, num_sub(Fix(255L), aref1(arr, k)))
-    |> ignore
+  let neg = (k : Int32) => {
+    aset1(arr, k, num_sub(Fix(255L), aref1(arr, k))) |> ignore
+  }
   for i in 0..<(dim / stride) {
     let base = i * stride
     if eq(second(pic), q_d_level) {
@@ -290,12 +283,10 @@ fn d_get_pixel(pic : Value, x : Value, y : Value) -> Value raise {
   if !(integerp(x) && integerp(y)) {
     merr("get_pixel: pixel coordinates must be integers.", []) |> ignore
   }
-  if !(
-      num_gt(x, Fix(-1L)) &&
-      num_lt(x, nth(2, pic)) &&
-      num_gt(y, Fix(-1L)) &&
-      num_lt(y, nth(3, pic))
-    ) {
+  if !(num_gt(x, Fix(-1L)) &&
+    num_lt(x, nth(2, pic)) &&
+    num_gt(y, Fix(-1L)) &&
+    num_lt(y, nth(3, pic))) {
     merr("get_pixel: pixel coordinates out of range.", []) |> ignore
   }
   let stride = if eq(second(pic), q_d_rgb) {
@@ -374,7 +365,9 @@ fn extract_r_g_b_bits(
   n__hex_digits_input : Value,
   value : Value,
 ) -> Value raise {
-  let n_in = num_ceiling(num_div(num_mul(n__hex_digits_input, Fix(4L)), Fix(3L))).0
+  let n_in = num_ceiling(
+      num_div(num_mul(n__hex_digits_input, Fix(4L)), Fix(3L)),
+    ).0
   let n_out = n__bits_per_color_output
   let nin = to_int(n_in)
   let shift = to_int(num_sub(n_out, n_in))
@@ -424,8 +417,8 @@ fn share_draw_picture__gobble_comment(f : Value) -> Unit raise {
 /// integer or a symbol (an interned symbol named by the upcased token).
 fn share_draw_picture__read(
   f : Value,
-  eof_error? : Bool = true,
-  eof_value? : Value = Nil,
+  eof_error~ : Bool = true,
+  eof_value~ : Value = Nil,
 ) -> Value raise {
   // skip whitespace and comments
   let mut first : Char = ' '
@@ -571,7 +564,8 @@ fn read_colour(f : Value) -> Value raise {
           |> ignore
         } else {
           let s = lstring(color_table_value)
-          color_bits = match parse_integer(s.view(start_offset=1).to_string(), radix=16) {
+          color_bits = match
+            parse_integer(s.view(start_offset=1).to_string(), radix=16) {
             Some(v) => v
             None => raise LispError::SimpleError("parse-integer: junk in " + s)
           }

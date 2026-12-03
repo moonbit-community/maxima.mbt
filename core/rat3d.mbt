@@ -75,11 +75,9 @@ fn pmindegvec(p : Value) -> Value raise {
   let odr = putodr(reverse(symval(q_genvar)))
   let nn = int(length(symval(q_genvar)) + 1)
   rat3d__minlist_in_place(
-    with_specials([(q_ear_odr, odr), (q_nn_star, nn), (q_ear_min, t)], () => degvector(
-      Nil,
-      Fix(1L),
-      p,
-    )),
+    with_specials([(q_ear_odr, odr), (q_nn_star, nn), (q_ear_min, t)], () => {
+      degvector(Nil, Fix(1L), p)
+    }),
   )
 }
 
@@ -88,11 +86,9 @@ fn pdegreevector(p : Value) -> Value raise {
   let odr = putodr(reverse(symval(q_genvar)))
   let nn = int(length(symval(q_genvar)) + 1)
   rat3d__maxlist_in_place(
-    with_specials([(q_ear_odr, odr), (q_nn_star, nn), (q_ear_mx, t)], () => degvector(
-      Nil,
-      Fix(1L),
-      p,
-    )),
+    with_specials([(q_ear_odr, odr), (q_nn_star, nn), (q_ear_mx, t)], () => {
+      degvector(Nil, Fix(1L), p)
+    }),
   )
 }
 
@@ -310,10 +306,7 @@ fn pmodroot(p : Value) -> Value raise {
   if atom(p) {
     p
   } else if alg(p).truthy() {
-    pexpt(
-      p,
-      expt(symval(q_modulus), num_sub(car(alg(p)), Fix(1L))),
-    )
+    pexpt(p, expt(symval(q_modulus), num_sub(car(alg(p)), Fix(1L))))
   } else {
     cons(car(p), pmodroot1(cdr(p)))
   }
@@ -520,7 +513,11 @@ fn pnthroot(poly : Value, n : Value) -> Value raise {
     cnthroot(poly, n)
   } else {
     let var2 = car(poly)
-    let mut ans = list3(var2, cquotient(cadr(poly), n), pnthroot(caddr(poly), n))
+    let mut ans = list3(
+      var2,
+      cquotient(cadr(poly), n),
+      pnthroot(caddr(poly), n),
+    )
     let ae = cdr(pquotient(pctimes(n, leadterm(poly)), ans))
     let mut p = psimp(var2, cdddr(poly))
     while !ratmac__pz(p) {

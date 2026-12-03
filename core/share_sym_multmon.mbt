@@ -5,7 +5,11 @@
 // Specials: terparts.
 
 ///|
-fn d_multsym_init(d_1ppart : Value, d_2ppart : Value, card : Value) -> Value raise {
+fn d_multsym_init(
+  d_1ppart : Value,
+  d_2ppart : Value,
+  card : Value,
+) -> Value raise {
   macsy_list(
     multsym(
       mapcar(x => cdr(x), cdr(d_1ppart)),
@@ -23,9 +27,9 @@ fn multsym(n1ppart : Value, n2ppart : Value, card : Value) -> Value raise {
   for term1 in n1ppart.iter() {
     for t2 in n2ppart.iter() {
       solution = somme_coef(
-        share_sym__merge(solution, mult_term(term1, t2, card), (a, b) => lex_term(
-            a, b,
-          ).truthy()),
+        share_sym__merge(solution, mult_term(term1, t2, card), (a, b) => {
+          lex_term(a, b).truthy()
+        }),
       )
     }
   }
@@ -35,10 +39,12 @@ fn multsym(n1ppart : Value, n2ppart : Value, card : Value) -> Value raise {
 ///|
 fn mult_term(term1 : Value, term2 : Value, card : Value) -> Value raise {
   mapcar(
-    term => rplaca(
-      term,
-      share_sym__mult(car(term), share_sym__mult(car(term1), car(term2))),
-    ),
+    term => {
+      rplaca(
+        term,
+        share_sym__mult(car(term), share_sym__mult(car(term1), car(term2))),
+      )
+    },
     multmon(cdr(term1), cdr(term2), card),
   )
 }
@@ -100,14 +106,7 @@ fn fini0(i : Value, card : Value) -> Value raise {
 ///|
 /// on enleve les zeros
 fn epur0(j : Value) -> Value raise {
-  mapcan(
-    part => if num_lt(int(0), part) {
-      list1(part)
-    } else {
-      Nil
-    },
-    j,
-  )
+  mapcan(part => if num_lt(int(0), part) { list1(part) } else { Nil }, j)
 }
 
 // OBTENTION DE CERTAINES DES PARTITIONS SOLUTION A PARTIR D'UNE
@@ -155,9 +154,9 @@ fn parti_som(i : Value, j : Value, ri : Value, rk : Value) -> Value raise {
 
 ///|
 fn somme_coe(i : Value, k : Value) -> Value raise {
-  let ipk = sort_list(mapcar2((a, b) => num_add(a, b), i, k), (a, b) => num_gt(
-    a, b,
-  ))
+  let ipk = sort_list(mapcar2((a, b) => num_add(a, b), i, k), (a, b) => {
+    num_gt(a, b)
+  })
   let cik = mapcar2((a, b) => cons(a, b), i, k)
   cons(coei_plusk(ipk, cik), ipk)
 }

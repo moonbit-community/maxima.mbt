@@ -2,7 +2,6 @@
 // src/numerical/slatec/zbinu.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zbinu_zeror : Double = 0.0
 
@@ -11,16 +10,30 @@ let zbinu_zeroi : Double = 0.0
 
 ///|
 /// Translated from SLATEC routine ZBINU (numerical/slatec/zbinu.lisp).
-pub fn zbinu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : FixedArray[Double], cyi : FixedArray[Double], nz : Int, rl : Double, fnul : Double, tol : Double, elim : Double, alim : Double) -> Int {
+pub fn zbinu(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  cyr : FixedArray[Double],
+  cyi : FixedArray[Double],
+  nz : Int32,
+  rl : Double,
+  fnul : Double,
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> Int32 {
   let mut nz = nz
   let cwr : FixedArray[Double] = FixedArray::make(2, 0.0)
   let cwi : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let mut i : Int = 0
-  let mut inw : Int = 0
-  let mut nlast : Int = 0
-  let mut nn : Int = 0
-  let mut nui : Int = 0
-  let mut nw : Int = 0
+  let mut i : Int32 = 0
+  let mut inw : Int32 = 0
+  let mut nlast : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut nui : Int32 = 0
+  let mut nw : Int32 = 0
   let mut az : Double = 0.0
   let mut dfnu : Double = 0.0
   let mut pc2 = 0
@@ -30,12 +43,12 @@ pub fn zbinu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         nz = 0
         az = zabs(zr, zi)
         nn = n
-        dfnu = fnu + ((n - 1).to_double())
+        dfnu = fnu + (n - 1).to_double()
         if az <= 2.0 {
           pc2 = 1
           continue tb1~
         }
-        if ((az * az) * 0.25) > (dfnu + 1.0) {
+        if az * az * 0.25 > dfnu + 1.0 {
           pc2 = 2
           continue tb1~
         }
@@ -55,7 +68,7 @@ pub fn zbinu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
           pc2 = 11
           continue tb1~
         }
-        dfnu = fnu + ((nn - 1).to_double())
+        dfnu = fnu + (nn - 1).to_double()
         pc2 = 2
         continue tb1~
       }
@@ -68,7 +81,7 @@ pub fn zbinu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
           pc2 = 3
           continue tb1~
         }
-        if (az + az) < (dfnu * dfnu) {
+        if az + az < dfnu * dfnu {
           pc2 = 5
           continue tb1~
         }
@@ -76,7 +89,9 @@ pub fn zbinu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         continue tb1~
       }
       3 => {
-        let mv4 = zasyi(zr, zi, fnu, kode, nn, cyr, cyi, nw, rl, tol, elim, alim)
+        let mv4 = zasyi(
+          zr, zi, fnu, kode, nn, cyr, cyi, nw, rl, tol, elim, alim,
+        )
         nw = mv4
         if nw < 0 {
           pc2 = 12
@@ -105,7 +120,7 @@ pub fn zbinu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         if nn == 0 {
           return nz
         }
-        dfnu = fnu + ((nn - 1).to_double())
+        dfnu = fnu + (nn - 1).to_double()
         if dfnu > fnul {
           pc2 = 10
           continue tb1~
@@ -158,7 +173,9 @@ pub fn zbinu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
           pc2 = 12
           continue tb1~
         }
-        let mv9 = zwrsk(zr, zi, fnu, kode, nn, cyr, cyi, nw, cwr, cwi, tol, elim, alim)
+        let mv9 = zwrsk(
+          zr, zi, fnu, kode, nn, cyr, cyi, nw, cwr, cwi, tol, elim, alim,
+        )
         nw = mv9
         if nw < 0 {
           pc2 = 12
@@ -168,9 +185,11 @@ pub fn zbinu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         continue tb1~
       }
       10 => {
-        nui = f_int(((fnul - dfnu) + 1.0))
+        nui = f_int(fnul - dfnu + 1.0)
         nui = i_max(nui, 0)
-        let (mv10, mv11) = zbuni(zr, zi, fnu, kode, nn, cyr, cyi, nw, nui, nlast, fnul, tol, elim, alim)
+        let (mv10, mv11) = zbuni(
+          zr, zi, fnu, kode, nn, cyr, cyi, nw, nui, nlast, fnul, tol, elim, alim,
+        )
         nw = mv10
         nlast = mv11
         if nw < 0 {
@@ -186,19 +205,15 @@ pub fn zbinu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         pc2 = 6
         continue tb1~
       }
-      11 => {
-        return nz
-      }
+      11 => return nz
       12 => {
         nz = -1
-        if nw == (-2) {
+        if nw == -2 {
           nz = -2
         }
         return nz
       }
-      13 => {
-        return nz
-      }
+      13 => return nz
       _ => panic()
     }
   }

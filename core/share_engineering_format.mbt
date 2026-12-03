@@ -6,7 +6,11 @@
 /// k digits before the decimal point and d-k+1 after it, exponent marker
 /// `e` and a signed exponent. A rounding carry lengthens the integer part
 /// (SBCL prints 999.9 with d=2, k=3 as "1000.e+0").
-fn share_engineering_format__format_e(x : Double, d : Int, k : Int) -> String {
+fn share_engineering_format__format_e(
+  x : Double,
+  d : Int32,
+  k : Int32,
+) -> String {
   let sign = if x < 0.0 { "-" } else { "" }
   // x = 0.DIGITS * 10^e
   let (digits, e) = float_digits(x.abs())
@@ -66,7 +70,7 @@ fn engineering_format(x : Value) -> Value raise {
   }
   // log10: (floor (log x 10.0)), with 10.0 a single float; adjust n when
   // rounding errors made it too small.
-  let log10 = fn(x : Double) -> Int {
+  let log10 = fn(x : Double) -> Int32 {
     let ln10 = Float::from_double(@math.ln(10.0)).to_double()
     let mut integer_log = (@math.ln(x) / ln10).floor().to_int()
     if !(@math.pow(10.0, integer_log.to_double()) <= x &&
@@ -100,7 +104,8 @@ fn engineering_format(x : Value) -> Value raise {
     let es = result.substring(start=epos + 1)
     let expo = match parse_integer(es) {
       Some(v) => to_int(v)
-      None => raise LispError::SimpleError("parse-integer: junk in string \{es}")
+      None =>
+        raise LispError::SimpleError("parse-integer: junk in string \{es}")
     }
     if !(dot_posn < 4 && expo % 3 == 0) {
       if debug {
@@ -135,25 +140,27 @@ fn engineering_format(x : Value) -> Value raise {
 fn init_share_engineering_format() -> Unit raise {
   // (let ((foo (symbol-function 'exploden))) (defun exploden (x) ...))
   let foo = commac__exploden_cell.val
-  commac__exploden_cell.val = x => if floatp(x) &&
-    symval(q_d_engineering_format_floats).truthy() &&
-    (
-      num_lt(num_abs(x), symval(q_d_engineering_format_min)) ||
-      num_gt(num_abs(x), symval(q_d_engineering_format_max))
-    ) {
-    let s = engineering_format(x)
-    let s1 = if symval(q_ear_exploden_strip_float_zeros).truthy() {
-      let v = strip_float_zeros(s)
-      if v.truthy() {
-        v
+  commac__exploden_cell.val = x => {
+    if floatp(x) &&
+      symval(q_d_engineering_format_floats).truthy() &&
+      (
+        num_lt(num_abs(x), symval(q_d_engineering_format_min)) ||
+        num_gt(num_abs(x), symval(q_d_engineering_format_max))
+      ) {
+      let s = engineering_format(x)
+      let s1 = if symval(q_ear_exploden_strip_float_zeros).truthy() {
+        let v = strip_float_zeros(s)
+        if v.truthy() {
+          v
+        } else {
+          s
+        }
       } else {
         s
       }
+      foo(s1)
     } else {
-      s
+      foo(x)
     }
-    foo(s1)
-  } else {
-    foo(x)
   }
 }

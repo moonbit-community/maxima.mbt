@@ -2,26 +2,31 @@
 // share/lapack/{blas,lapack}/dlasrt.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let dlasrt_select : Int = 20
+let dlasrt_select : Int32 = 20
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASRT (share/lapack/{blas,lapack}/dlasrt.lisp).
-pub fn dlasrt(id : String, n : Int, d : FixedArray[Double], d_off : Int, info : Int) -> Int {
+pub fn dlasrt(
+  id : String,
+  n : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
-  let stack : FixedArray[Int] = FixedArray::make(64, 0)
+  let stack : FixedArray[Int32] = FixedArray::make(64, 0)
   let mut d1 : Double = 0.0
   let mut d2 : Double = 0.0
   let mut d3 : Double = 0.0
   let mut dmnmx : Double = 0.0
   let mut tmp : Double = 0.0
-  let mut dir : Int = 0
-  let mut endd : Int = 0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut start : Int = 0
-  let mut stkpnt : Int = 0
+  let mut dir : Int32 = 0
+  let mut endd : Int32 = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut start : Int32 = 0
+  let mut stkpnt : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -33,7 +38,7 @@ pub fn dlasrt(id : String, n : Int, d : FixedArray[Double], d_off : Int, info : 
         } else if lsame(id, "I") {
           dir = 1
         }
-        if dir == (-1) {
+        if dir == -1 {
           info = -1
         } else if n < 0 {
           info = -2
@@ -46,32 +51,32 @@ pub fn dlasrt(id : String, n : Int, d : FixedArray[Double], d_off : Int, info : 
           return info
         }
         stkpnt = 1
-        stack[(1 - 1) + 2 * (1 - 1)] = 1
-        stack[(2 - 1) + 2 * (1 - 1)] = n
+        stack[1 - 1 + 2 * (1 - 1)] = 1
+        stack[2 - 1 + 2 * (1 - 1)] = n
         pc2 = 1
         continue tb1~
       }
       1 => {
-        start = stack[(1 - 1) + 2 * (stkpnt - 1)]
-        endd = stack[(2 - 1) + 2 * (stkpnt - 1)]
+        start = stack[1 - 1 + 2 * (stkpnt - 1)]
+        endd = stack[2 - 1 + 2 * (stkpnt - 1)]
         stkpnt = stkpnt - 1
-        if ((endd + (-start)) <= dlasrt_select) && ((endd + (-start)) > 0) {
+        if endd + -start <= dlasrt_select && endd + -start > 0 {
           if dir == 0 {
             let mut cnt3 = i_max(0, (endd - (start + 1) + 1) / 1)
             i = start + 1
             while cnt3 > 0 {
               tb4~: while true {
-                let mut cnt5 = i_max(0, ((start + 1) - i + -1) / -1)
+                let mut cnt5 = i_max(0, (start + 1 - i + -1) / -1)
                 j = i
                 while cnt5 > 0 {
-                  if d[d_off + (j - 1)] > d[d_off + ((j + (-1)) - 1)] {
+                  if d[d_off + (j - 1)] > d[d_off + (j + -1 - 1)] {
                     dmnmx = d[d_off + (j - 1)]
-                    d[d_off + (j - 1)] = d[d_off + ((j - 1) - 1)]
-                    d[d_off + ((j - 1) - 1)] = dmnmx
+                    d[d_off + (j - 1)] = d[d_off + (j - 1 - 1)]
+                    d[d_off + (j - 1 - 1)] = dmnmx
                   } else {
                     break tb4~
                   }
-                  j = j + (-1)
+                  j = j + -1
                   cnt5 = cnt5 - 1
                 }
                 break tb4~
@@ -84,17 +89,17 @@ pub fn dlasrt(id : String, n : Int, d : FixedArray[Double], d_off : Int, info : 
             i = start + 1
             while cnt6 > 0 {
               tb7~: while true {
-                let mut cnt8 = i_max(0, ((start + 1) - i + -1) / -1)
+                let mut cnt8 = i_max(0, (start + 1 - i + -1) / -1)
                 j = i
                 while cnt8 > 0 {
-                  if d[d_off + (j - 1)] < d[d_off + ((j + (-1)) - 1)] {
+                  if d[d_off + (j - 1)] < d[d_off + (j + -1 - 1)] {
                     dmnmx = d[d_off + (j - 1)]
-                    d[d_off + (j - 1)] = d[d_off + ((j - 1) - 1)]
-                    d[d_off + ((j - 1) - 1)] = dmnmx
+                    d[d_off + (j - 1)] = d[d_off + (j - 1 - 1)]
+                    d[d_off + (j - 1 - 1)] = dmnmx
                   } else {
                     break tb7~
                   }
-                  j = j + (-1)
+                  j = j + -1
                   cnt8 = cnt8 - 1
                 }
                 break tb7~
@@ -103,7 +108,7 @@ pub fn dlasrt(id : String, n : Int, d : FixedArray[Double], d_off : Int, info : 
               cnt6 = cnt6 - 1
             }
           }
-        } else if (endd + (-start)) > dlasrt_select {
+        } else if endd + -start > dlasrt_select {
           d1 = d[d_off + (start - 1)]
           d2 = d[d_off + (endd - 1)]
           i = (start + endd) / 2
@@ -116,14 +121,12 @@ pub fn dlasrt(id : String, n : Int, d : FixedArray[Double], d_off : Int, info : 
             } else {
               dmnmx = d2
             }
+          } else if d3 < d2 {
+            dmnmx = d2
+          } else if d3 < d1 {
+            dmnmx = d3
           } else {
-            if d3 < d2 {
-              dmnmx = d2
-            } else if d3 < d1 {
-              dmnmx = d3
-            } else {
-              dmnmx = d1
-            }
+            dmnmx = d1
           }
           if dir == 0 {
             let mut pc10 = 0
@@ -161,20 +164,20 @@ pub fn dlasrt(id : String, n : Int, d : FixedArray[Double], d_off : Int, info : 
                     pc10 = 1
                     continue tb9~
                   }
-                  if (j + (-start)) > ((endd + (-j)) + (-1)) {
+                  if j + -start > endd + -j + -1 {
                     stkpnt = stkpnt + 1
-                    stack[(1 - 1) + 2 * (stkpnt - 1)] = start
-                    stack[(2 - 1) + 2 * (stkpnt - 1)] = j
+                    stack[1 - 1 + 2 * (stkpnt - 1)] = start
+                    stack[2 - 1 + 2 * (stkpnt - 1)] = j
                     stkpnt = stkpnt + 1
-                    stack[(1 - 1) + 2 * (stkpnt - 1)] = j + 1
-                    stack[(2 - 1) + 2 * (stkpnt - 1)] = endd
+                    stack[1 - 1 + 2 * (stkpnt - 1)] = j + 1
+                    stack[2 - 1 + 2 * (stkpnt - 1)] = endd
                   } else {
                     stkpnt = stkpnt + 1
-                    stack[(1 - 1) + 2 * (stkpnt - 1)] = j + 1
-                    stack[(2 - 1) + 2 * (stkpnt - 1)] = endd
+                    stack[1 - 1 + 2 * (stkpnt - 1)] = j + 1
+                    stack[2 - 1 + 2 * (stkpnt - 1)] = endd
                     stkpnt = stkpnt + 1
-                    stack[(1 - 1) + 2 * (stkpnt - 1)] = start
-                    stack[(2 - 1) + 2 * (stkpnt - 1)] = j
+                    stack[1 - 1 + 2 * (stkpnt - 1)] = start
+                    stack[2 - 1 + 2 * (stkpnt - 1)] = j
                   }
                   break tb9~
                 }
@@ -217,20 +220,20 @@ pub fn dlasrt(id : String, n : Int, d : FixedArray[Double], d_off : Int, info : 
                     pc12 = 1
                     continue tb11~
                   }
-                  if (j + (-start)) > ((endd + (-j)) + (-1)) {
+                  if j + -start > endd + -j + -1 {
                     stkpnt = stkpnt + 1
-                    stack[(1 - 1) + 2 * (stkpnt - 1)] = start
-                    stack[(2 - 1) + 2 * (stkpnt - 1)] = j
+                    stack[1 - 1 + 2 * (stkpnt - 1)] = start
+                    stack[2 - 1 + 2 * (stkpnt - 1)] = j
                     stkpnt = stkpnt + 1
-                    stack[(1 - 1) + 2 * (stkpnt - 1)] = j + 1
-                    stack[(2 - 1) + 2 * (stkpnt - 1)] = endd
+                    stack[1 - 1 + 2 * (stkpnt - 1)] = j + 1
+                    stack[2 - 1 + 2 * (stkpnt - 1)] = endd
                   } else {
                     stkpnt = stkpnt + 1
-                    stack[(1 - 1) + 2 * (stkpnt - 1)] = j + 1
-                    stack[(2 - 1) + 2 * (stkpnt - 1)] = endd
+                    stack[1 - 1 + 2 * (stkpnt - 1)] = j + 1
+                    stack[2 - 1 + 2 * (stkpnt - 1)] = endd
                     stkpnt = stkpnt + 1
-                    stack[(1 - 1) + 2 * (stkpnt - 1)] = start
-                    stack[(2 - 1) + 2 * (stkpnt - 1)] = j
+                    stack[1 - 1 + 2 * (stkpnt - 1)] = start
+                    stack[2 - 1 + 2 * (stkpnt - 1)] = j
                   }
                   break tb11~
                 }
@@ -245,9 +248,7 @@ pub fn dlasrt(id : String, n : Int, d : FixedArray[Double], d_off : Int, info : 
         }
         return info
       }
-      2 => {
-        return info
-      }
+      2 => return info
       _ => panic()
     }
   }

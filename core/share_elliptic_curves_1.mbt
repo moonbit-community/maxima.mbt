@@ -10,12 +10,12 @@
 // ec_trace is in share_elliptic_curves_2.mbt.
 
 ///|
-fn ec__i(n : Int) -> Value {
+fn ec__i(n : Int32) -> Value {
   Fix(n.to_int64())
 }
 
 ///|
-fn ec__eqi(x : Value, n : Int) -> Bool raise {
+fn ec__eqi(x : Value, n : Int32) -> Bool raise {
   num_eq(x, ec__i(n))
 }
 
@@ -26,7 +26,7 @@ fn ec__err(msg : String, args : Array[Value]) -> Value raise {
 
 ///|
 /// `(ldb (byte size pos) n)`
-fn ec__ldb(size : Int, pos : Int, n : Value) -> Value raise {
+fn ec__ldb(size : Int32, pos : Int32, n : Value) -> Value raise {
   logand(ash(n, -pos), num_sub(ash(Fix(1L), size), Fix(1L)))
 }
 
@@ -44,7 +44,7 @@ fn ec__svset(v : Value, i : Value, x : Value) -> Value raise {
 
 ///|
 /// A simple vector of length n, initial elements `init`.
-fn ec__vec(n : Int, init? : Value = Nil) -> Value {
+fn ec__vec(n : Int32, init~ : Value = Nil) -> Value {
   make_array([n], initial=init)
 }
 
@@ -137,10 +137,7 @@ fn ec_l2m(pt : Value) -> Value raise {
 fn ec_balance(pt : Value) -> Value raise {
   if symval(q_d_ec_balanced).truthy() {
     let p = symval(q_ear_ec_p)
-    mapcar(
-      n => if num_lt(ash(p, -1), n) { num_sub(n, p) } else { n },
-      pt,
-    )
+    mapcar(n => if num_lt(ash(p, -1), n) { num_sub(n, p) } else { n }, pt)
   } else {
     pt
   }
@@ -394,7 +391,7 @@ fn ec_pneg(pt : Value) -> Value raise {
 
 ///|
 /// window size of the sliding-window exponentiations
-fn ec__window_size(l : Int) -> Int {
+fn ec__window_size(l : Int32) -> Int32 {
   if l <= 64 {
     3
   } else if l <= 160 {
@@ -532,7 +529,11 @@ fn ec__fs_ord(fs_ord : Value, ord : Value, fn_ : Value) -> Value raise {
 
 ///|
 /// order of a point (as a factor of a given group order)
-fn d_ec_point_order(pt : Value, ord : Value, fs_ord? : Value = Nil) -> Value raise {
+fn d_ec_point_order(
+  pt : Value,
+  ord : Value,
+  fs_ord~ : Value = Nil,
+) -> Value raise {
   let fn_ : Value = Str("ec_point_order")
   ec_set_q(fn_) |> ignore
   let pt = ec_m2l(pt, fn_)
@@ -541,10 +542,9 @@ fn d_ec_point_order(pt : Value, ord : Value, fs_ord? : Value = Nil) -> Value rai
     |> ignore
   }
   if !(integerp(ord) && num_gt(ord, Fix(0L))) {
-    ec__err(
-      "`~m': Second argument must be a positive integer. Found ~m.",
-      [fn_, ord],
-    )
+    ec__err("`~m': Second argument must be a positive integer. Found ~m.", [
+      fn_, ord,
+    ])
     |> ignore
   }
   let fs_ord = ec__fs_ord(fs_ord, ord, fn_)
@@ -577,10 +577,9 @@ fn d_ec_log(pt : Value, gen : Value) -> Value raise {
   let fn_ : Value = Str("ec_log")
   ec_set_q(fn_) |> ignore
   if integer_length(symval(q_ear_ec_p)) > 36 {
-    ec__err(
-      "`~m': The characteristic should not exceed a length of 36 bit.",
-      [fn_],
-    )
+    ec__err("`~m': The characteristic should not exceed a length of 36 bit.", [
+      fn_,
+    ])
     |> ignore
   }
   let pt = ec_m2l(pt, fn_)
@@ -657,11 +656,9 @@ fn ec__with_gf_char(p : Value, f : () -> Value raise) -> Value raise {
 fn d_ec_trace() -> Value raise {
   ec_set_q(Str("ec_trace")) |> ignore
   let p = symval(q_ear_ec_p)
-  ec__with_gf_char(p, () => ec_mueller_10_5(
-    symval(q_ear_ec_a),
-    symval(q_ear_ec_b),
-    symval(q_ear_ec_p),
-  )) // naive, Shanks-Mestre or SEA
+  ec__with_gf_char(p, () => {
+    ec_mueller_10_5(symval(q_ear_ec_a), symval(q_ear_ec_b), symval(q_ear_ec_p))
+  }) // naive, Shanks-Mestre or SEA
 }
 
 // *** SEA ****************************************************************** //
@@ -675,11 +672,7 @@ fn d_ec_trace() -> Value raise {
 /// Mueller 2.22
 fn d_ec_j_invariant() -> Value raise { // test function
   ec_set_q(Str("ec_j_invariant")) |> ignore
-  ec_j_invariant(
-    symval(q_ear_ec_a),
-    symval(q_ear_ec_b),
-    symval(q_ear_ec_p),
-  )
+  ec_j_invariant(symval(q_ear_ec_a), symval(q_ear_ec_b), symval(q_ear_ec_p))
 }
 
 ///|

@@ -2,31 +2,41 @@
 // share/fftpack5/lisp/mrftf1.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine MRFTF1 (share/fftpack5/lisp/mrftf1.lisp).
-pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch : FixedArray[Double], wa : FixedArray[Double], wa_off : Int, fac : FixedArray[Double], fac_off : Int) -> Unit {
-  let mut j : Int = 0
-  let mut i : Int = 0
-  let mut m2 : Int = 0
-  let mut nl : Int = 0
-  let mut modn : Int = 0
+pub fn mrftf1(
+  m : Int32,
+  im : Int32,
+  n : Int32,
+  in_ : Int32,
+  c : FixedArray[Double],
+  ch : FixedArray[Double],
+  wa : FixedArray[Double],
+  wa_off : Int32,
+  fac : FixedArray[Double],
+  fac_off : Int32,
+) -> Unit {
+  let mut j : Int32 = 0
+  let mut i : Int32 = 0
+  let mut m2 : Int32 = 0
+  let mut nl : Int32 = 0
+  let mut modn : Int32 = 0
   let mut tsnm : Double = 0.0
   let mut tsn : Double = 0.0
   let mut sn : Double = 0.0
-  let mut ix4 : Int = 0
-  let mut ix3 : Int = 0
-  let mut ix2 : Int = 0
-  let mut idl1 : Int = 0
-  let mut ido : Int = 0
-  let mut l1 : Int = 0
-  let mut ip : Int = 0
-  let mut kh : Int = 0
-  let mut k1 : Int = 0
-  let mut iw : Int = 0
-  let mut l2 : Int = 0
-  let mut na : Int = 0
-  let mut nf : Int = 0
+  let mut ix4 : Int32 = 0
+  let mut ix3 : Int32 = 0
+  let mut ix2 : Int32 = 0
+  let mut idl1 : Int32 = 0
+  let mut ido : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut ip : Int32 = 0
+  let mut kh : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut iw : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut na : Int32 = 0
+  let mut nf : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -43,11 +53,11 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
             match pc5 {
               0 => {
                 kh = nf - k1
-                ip = f_int(fac[fac_off + ((kh + 3) - 1)])
+                ip = f_int(fac[fac_off + (kh + 3 - 1)])
                 l1 = l2 / ip
                 ido = n / l2
                 idl1 = ido * l1
-                iw = iw - ((ip - 1) * ido)
+                iw = iw - (ip - 1) * ido
                 na = 1 - na
                 if ip != 4 {
                   pc5 = 2
@@ -59,12 +69,44 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
                   pc5 = 1
                   continue tb4~
                 }
-                mradf4(m, ido, l1, c, im, in_, ch, 1, m, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1))
+                mradf4(
+                  m,
+                  ido,
+                  l1,
+                  c,
+                  im,
+                  in_,
+                  ch,
+                  1,
+                  m,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
               1 => {
-                mradf4(m, ido, l1, ch, 1, m, c, im, in_, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1))
+                mradf4(
+                  m,
+                  ido,
+                  l1,
+                  ch,
+                  1,
+                  m,
+                  c,
+                  im,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
@@ -96,12 +138,40 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
                   pc5 = 5
                   continue tb4~
                 }
-                mradf3(m, ido, l1, c, im, in_, ch, 1, m, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1))
+                mradf3(
+                  m,
+                  ido,
+                  l1,
+                  c,
+                  im,
+                  in_,
+                  ch,
+                  1,
+                  m,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
               5 => {
-                mradf3(m, ido, l1, ch, 1, m, c, im, in_, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1))
+                mradf3(
+                  m,
+                  ido,
+                  l1,
+                  ch,
+                  1,
+                  m,
+                  c,
+                  im,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
@@ -117,12 +187,48 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
                   pc5 = 7
                   continue tb4~
                 }
-                mradf5(m, ido, l1, c, im, in_, ch, 1, m, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1), wa, wa_off + (ix4 - 1))
+                mradf5(
+                  m,
+                  ido,
+                  l1,
+                  c,
+                  im,
+                  in_,
+                  ch,
+                  1,
+                  m,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                  wa,
+                  wa_off + (ix4 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
               7 => {
-                mradf5(m, ido, l1, ch, 1, m, c, im, in_, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1), wa, wa_off + (ix4 - 1))
+                mradf5(
+                  m,
+                  ido,
+                  l1,
+                  ch,
+                  1,
+                  m,
+                  c,
+                  im,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                  wa,
+                  wa_off + (ix4 - 1),
+                )
                 pc5 = 10
                 continue tb4~
               }
@@ -134,13 +240,47 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
                   pc5 = 9
                   continue tb4~
                 }
-                mradfg(m, ido, ip, l1, idl1, c, c, c, im, in_, ch, ch, 1, m, wa, wa_off + (iw - 1))
+                mradfg(
+                  m,
+                  ido,
+                  ip,
+                  l1,
+                  idl1,
+                  c,
+                  c,
+                  c,
+                  im,
+                  in_,
+                  ch,
+                  ch,
+                  1,
+                  m,
+                  wa,
+                  wa_off + (iw - 1),
+                )
                 na = 1
                 pc5 = 10
                 continue tb4~
               }
               9 => {
-                mradfg(m, ido, ip, l1, idl1, ch, ch, ch, 1, m, c, c, im, in_, wa, wa_off + (iw - 1))
+                mradfg(
+                  m,
+                  ido,
+                  ip,
+                  l1,
+                  idl1,
+                  ch,
+                  ch,
+                  ch,
+                  1,
+                  m,
+                  c,
+                  c,
+                  im,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                )
                 na = 0
                 pc5 = 10
                 continue tb4~
@@ -155,8 +295,8 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
           k1 = k1 + 1
           cnt3 = cnt3 - 1
         }
-        sn = 1.0 / (n.to_double())
-        tsn = 2.0 / (n.to_double())
+        sn = 1.0 / n.to_double()
+        tsn = 2.0 / n.to_double()
         tsnm = -tsn
         modn = i_mod(n, 2)
         nl = n - 2
@@ -172,7 +312,7 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
         i = 1
         while cnt6 > 0 {
           m2 = m2 + im
-          c[(m2 - 1) + in_ * (1 - 1)] = sn * ch[(i - 1) + m * (1 - 1)]
+          c[m2 - 1 + in_ * (1 - 1)] = sn * ch[i - 1 + m * (1 - 1)]
           i = i + 1
           cnt6 = cnt6 - 1
         }
@@ -184,8 +324,8 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
           i = 1
           while cnt8 > 0 {
             m2 = m2 + im
-            c[(m2 - 1) + in_ * (j - 1)] = tsn * ch[(i - 1) + m * (j - 1)]
-            c[(m2 - 1) + in_ * ((j + 1) - 1)] = tsnm * ch[(i - 1) + m * ((j + 1) - 1)]
+            c[m2 - 1 + in_ * (j - 1)] = tsn * ch[i - 1 + m * (j - 1)]
+            c[m2 - 1 + in_ * (j + 1 - 1)] = tsnm * ch[i - 1 + m * (j + 1 - 1)]
             i = i + 1
             cnt8 = cnt8 - 1
           }
@@ -200,7 +340,7 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
         i = 1
         while cnt9 > 0 {
           m2 = m2 + im
-          c[(m2 - 1) + in_ * (n - 1)] = sn * ch[(i - 1) + m * (n - 1)]
+          c[m2 - 1 + in_ * (n - 1)] = sn * ch[i - 1 + m * (n - 1)]
           i = i + 1
           cnt9 = cnt9 - 1
         }
@@ -212,7 +352,7 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
         i = 1
         while cnt10 > 0 {
           m2 = m2 + im
-          c[(m2 - 1) + in_ * (1 - 1)] = sn * c[(m2 - 1) + in_ * (1 - 1)]
+          c[m2 - 1 + in_ * (1 - 1)] = sn * c[m2 - 1 + in_ * (1 - 1)]
           i = i + 1
           cnt10 = cnt10 - 1
         }
@@ -224,8 +364,8 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
           i = 1
           while cnt12 > 0 {
             m2 = m2 + im
-            c[(m2 - 1) + in_ * (j - 1)] = tsn * c[(m2 - 1) + in_ * (j - 1)]
-            c[(m2 - 1) + in_ * ((j + 1) - 1)] = tsnm * c[(m2 - 1) + in_ * ((j + 1) - 1)]
+            c[m2 - 1 + in_ * (j - 1)] = tsn * c[m2 - 1 + in_ * (j - 1)]
+            c[m2 - 1 + in_ * (j + 1 - 1)] = tsnm * c[m2 - 1 + in_ * (j + 1 - 1)]
             i = i + 1
             cnt12 = cnt12 - 1
           }
@@ -240,15 +380,13 @@ pub fn mrftf1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
         i = 1
         while cnt13 > 0 {
           m2 = m2 + im
-          c[(m2 - 1) + in_ * (n - 1)] = sn * c[(m2 - 1) + in_ * (n - 1)]
+          c[m2 - 1 + in_ * (n - 1)] = sn * c[m2 - 1 + in_ * (n - 1)]
           i = i + 1
           cnt13 = cnt13 - 1
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

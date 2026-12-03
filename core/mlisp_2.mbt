@@ -10,7 +10,7 @@ priv struct MlispEvState {
   mut locvars : Value
   mut exp : Value
   mut subsl : Value
-  mut evflg : Int
+  mut evflg : Int32
   mut ratf : Bool
   mut evfunl : Value
   mut funcl : Value
@@ -56,17 +56,15 @@ fn mlisp__ev_body(l0 : Value) -> Value raise {
   let noeval = memq(q_d_noeval, cdr(l0)).truthy()
   let mut l = cdr(l0)
   while l is Cons(_) {
-    if !(
-        atom(car(l)) ||
-        memq(q_array, cdaar(l)).truthy() ||
-        memq(
-          caaar(l),
-          list([
-            q_mquote, q_msetq, q_mlist, q_mequal, q_mdefine, q_mset, q_mdefmacro,
-            q_d_expand, q_d_local, q_d_derivlist,
-          ]),
-        ).truthy()
-      ) {
+    if !(atom(car(l)) ||
+      memq(q_array, cdaar(l)).truthy() ||
+      memq(
+        caaar(l),
+        list([
+          q_mquote, q_msetq, q_mlist, q_mequal, q_mdefine, q_mset, q_mdefmacro, q_d_expand,
+          q_d_local, q_d_derivlist,
+        ]),
+      ).truthy()) {
       l = cons(meval(car(l)), cdr(l))
     }
     let a = car(l)
@@ -201,9 +199,7 @@ fn mlisp__ev_body(l0 : Value) -> Value raise {
   // Ensure that MUNLOCAL gets called so that we don't leak any local
   // function definitions if we run into an error
   set(q_loclist, cons(Nil, symval(q_loclist))) |> ignore
-  defer {
-    munlocal() |> ignore
-  }
+  defer munlocal() |> ignore
   let bndvars = st.bndvars
   mlisp__mbinding(bndvars, bndvars, Nil, () => {
     with_special(q_mlocp, t, () => meval(cons(list1(q_d_local), st.locvars)))
@@ -282,9 +278,9 @@ fn mevalatoms(exp_ : Value) -> Value raise {
   if atom(exp_) {
     meval1(exp_).0
   } else if memq(q_array, cdar(exp_)).truthy() {
-    let exp1 = with_special(q_evarrp, t, () => catch_tag(q_evarrp, () => meval1(
-      exp_,
-    ).0))
+    let exp1 = with_special(q_evarrp, t, () => {
+      catch_tag(q_evarrp, () => meval1(exp_).0)
+    })
     if eq(exp1, q_notexist) {
       cons(car(exp_), mapcar(x => mevalatoms(x), cdr(exp_)))
     } else {
@@ -414,7 +410,7 @@ fn d_subvarp(x : Value) -> Value raise {
 ///|
 /// Print a message that the assignment to NAME with the value VAL failed.
 /// If REASON is given, print it out as the reason for the failure.
-fn mseterr(name : Value, val : Value, reason? : Value = Nil) -> Value raise {
+fn mseterr(name : Value, val : Value, reason~ : Value = Nil) -> Value raise {
   if symval(q_munbindp).truthy() {
     q_munbindp
   } else if reason.truthy() {
@@ -438,9 +434,10 @@ fn neverset(x : Value, assign_val : Value) -> Value raise {
   if symval(q_munbindp).truthy() {
     q_munbindp
   } else {
-    merr("assignment: attempting to assign read-only variable ~:M the value ~M", [
-      x, assign_val,
-    ])
+    merr(
+      "assignment: attempting to assign read-only variable ~:M the value ~M",
+      [x, assign_val],
+    )
   }
 }
 
@@ -598,7 +595,8 @@ fn mmapcar(n : Value) -> Value raise {
             merr("map: arguments must be the same length.", []) |> ignore
           }
           if symval(q_d_mapprint).truthy() {
-            mtell(list1(Str("map: truncating one or more arguments."))) |> ignore
+            mtell(list1(Str("map: truncating one or more arguments.")))
+            |> ignore
           }
         }
         stop = true
@@ -703,9 +701,7 @@ fn fmap1(fn_ : Value, argl : Value, fmapcaarl : Value) -> Value raise {
       done = true
     }
     while !done {
-      bottom = lbool(
-        zerop(symval(q_fmaplvl)) || mapatom(caar(cdrl)).truthy(),
-      )
+      bottom = lbool(zerop(symval(q_fmaplvl)) || mapatom(caar(cdrl)).truthy())
       let op2 = if bottom.truthy() { bottom } else { mop(caar(cdrl)) }
       let mut eleml = cdrl
       while eleml is Cons(_) {
@@ -773,24 +769,26 @@ fn fmapl1(fun : Value, args : Value) -> Value raise {
   let argl = fmap1(
     fun,
     mapcar(
-      z => if !mxorlistp(z).truthy() {
-        merr("fullmapl: argument must be a list or matrix; found: ~M", [
-          if consp(z) {
-            let m = mop(z)
-            if m.truthy() {
-              m
+      z => {
+        if !mxorlistp(z).truthy() {
+          merr("fullmapl: argument must be a list or matrix; found: ~M", [
+            if consp(z) {
+              let m = mop(z)
+              if m.truthy() {
+                m
+              } else {
+                z
+              }
             } else {
               z
-            }
-          } else {
-            z
-          },
-        ])
-      } else if eq(caar(z), q_d_matrix) {
-        header = list1(q_d_matrix)
-        cons(list2(q_mlist, q_simp), cdr(z))
-      } else {
-        z
+            },
+          ])
+        } else if eq(caar(z), q_d_matrix) {
+          header = list1(q_d_matrix)
+          cons(list2(q_mlist, q_simp), cdr(z))
+        } else {
+          z
+        }
       },
       args,
     ),
@@ -815,7 +813,7 @@ fn d_outermap(x : Value, y : Value, z : Value) -> Value raise {
 ///|
 /// `(listify k)` over a lexpr argument array: the first k arguments for
 /// k >= 0, the last -k ones otherwise.
-fn mlisp__listify(args : Array[Value], k : Int) -> Value {
+fn mlisp__listify(args : Array[Value], k : Int32) -> Value {
   let n = args.length()
   if k >= 0 {
     list_view(args[0:k])
@@ -834,17 +832,10 @@ fn outermap1(n : Value) -> Value raise {
       set(q_outargs2, mlisp__listify(args, 2 - n)) |> ignore
       fmapl1(q_outermap2, list1(args[1]))
     } else {
-      for i in 3..=n {
+      for i in 3..<=n {
         if mxorlistp(args[i - 1]).truthy() {
           set(q_outargs1, mlisp__listify(args, i - 1)) |> ignore
-          set(
-            q_outargs2,
-            if i < n {
-              mlisp__listify(args, i - n)
-            } else {
-              Nil
-            },
-          )
+          set(q_outargs2, if i < n { mlisp__listify(args, i - n) } else { Nil })
           |> ignore
           return fmapl1(q_outermap2, list1(args[i - 1]))
         }
@@ -859,15 +850,16 @@ fn outermap2(args : Value) -> Value raise {
   if args is Nil {
     Nil
   } else {
-    outermap1(
-      append(symval(q_outargs1), cons(first(args), symval(q_outargs2))),
-    )
+    outermap1(append(symval(q_outargs1), cons(first(args), symval(q_outargs2))))
   }
 }
 
 ///|
 fn funcer(fn_ : Value, args : Value) -> Value raise {
-  if eq(fn_, q_mplus) || eq(fn_, q_mtimes) || eq(fn_, q_mexpt) || eq(fn_, q_mnctimes) {
+  if eq(fn_, q_mplus) ||
+    eq(fn_, q_mtimes) ||
+    eq(fn_, q_mexpt) ||
+    eq(fn_, q_mnctimes) {
     simplify(cons(list1(fn_), args))
   } else if eq(fn_, q_outermap2) ||
     eq(fn_, q_constfun) ||
@@ -980,7 +972,9 @@ fn d_declare(l : Value) -> Value raise {
       for var_ in vars.iter() {
         alias(getopr(var_), d_nounify(var_)) |> ignore
       }
-    } else if eq(prop, q_d_nonscalar) || eq(prop, q_d_scalar) || eq(prop, q_d_mainvar) {
+    } else if eq(prop, q_d_nonscalar) ||
+      eq(prop, q_d_scalar) ||
+      eq(prop, q_d_mainvar) {
       declare1(vars, t, prop, t) |> ignore
     } else if eq(prop, q_d_alphabetic) {
       declare1(vars, t, t, q_d_alphabetic) |> ignore
@@ -1005,7 +999,12 @@ fn d_declare(l : Value) -> Value raise {
 }
 
 ///|
-fn declare1(vars : Value, val : Value, prop : Value, mpropp : Value) -> Value raise {
+fn declare1(
+  vars : Value,
+  val : Value,
+  prop : Value,
+  mpropp : Value,
+) -> Value raise {
   for var0 in vars.iter() {
     if !(symbolp(var0) || stringp(var0)) {
       merr("declare: argument must be a symbol or a string; found: ~M", [var0])
@@ -1161,7 +1160,13 @@ fn i__dolremove(l : Value) -> Value raise {
       )
       |> ignore
     } else if eq(prop, q_d_macro) {
-      remove1(mapcar(v => d_verbify(v), vars), q_mmacro, t, symval(q_d_macros), t)
+      remove1(
+        mapcar(v => d_verbify(v), vars),
+        q_mmacro,
+        t,
+        symval(q_d_macros),
+        t,
+      )
       |> ignore
     } else if eq(prop, q_d_array) {
       meval(cons(list1(q_d_remarray), vars)) |> ignore
@@ -1170,16 +1175,7 @@ fn i__dolremove(l : Value) -> Value raise {
     } else if eq(prop, q_d_matchdeclare) {
       remove1(vars, q_matchdeclare, t, t, Nil) |> ignore
     } else if eq(prop, q_d_rule) {
-      remrule(
-        mapcar(
-          v => if stringp(v) {
-            d_verbify(v)
-          } else {
-            v
-          },
-          vars,
-        ),
-      )
+      remrule(mapcar(v => if stringp(v) { d_verbify(v) } else { v }, vars))
       |> ignore
     } else if mlisp__memq_list(prop, [
         q_d_evfun, q_d_evflag, q_d_nonarray, q_d_bindtest, q_d_autoload, q_d_assign,
@@ -1199,7 +1195,8 @@ fn i__dolremove(l : Value) -> Value raise {
       remove1(vars, prop, Nil, t, Nil) |> ignore
     } else if eq(prop, q_d_feature) {
       for var_ in vars.iter() {
-        set(q_d_features, mlisp__delete1_eq(var_, symval(q_d_features))) |> ignore
+        set(q_d_features, mlisp__delete1_eq(var_, symval(q_d_features)))
+        |> ignore
       }
     } else if eq(prop, q_d_alphabetic) || eq(prop, q_d_transfun) {
       remove1(vars, prop, Nil, t, Nil) |> ignore
@@ -1227,12 +1224,14 @@ fn declsetup(x : Value, fn_ : Value) -> Value raise {
     list1(meval(x))
   } else if eq(caar(x), q_mlist) {
     mapcar(
-      var_ => if atom(var_) {
-        var_
-      } else if eq(caar(var_), q_d_nounify) {
-        meval(var_)
-      } else {
-        improper_arg_err(var_, fn_)
+      var_ => {
+        if atom(var_) {
+          var_
+        } else if eq(caar(var_), q_d_nounify) {
+          meval(var_)
+        } else {
+          improper_arg_err(var_, fn_)
+        }
       },
       cdr(x),
     )
@@ -1276,7 +1275,10 @@ fn remove1(
       }
       if eq(prop, q_d_alphabetic) && stringp(v0) {
         for ch in lstring(v0) {
-          set(q_ear_alphabet, mlisp__delete1_equal(Char(ch), symval(q_ear_alphabet)))
+          set(
+            q_ear_alphabet,
+            mlisp__delete1_equal(Char(ch), symval(q_ear_alphabet)),
+          )
           |> ignore
         }
       } else {
@@ -1379,10 +1381,10 @@ fn rempropchk(var_ : Value) -> Value raise {
             q_opers, q_data, q_autoload, q_mode,
           ]),
         ).truthy() &&
-        {
+        ({
           let op = get(opr, q_op)
           op is Nil || member_equal(op, symval(q_ear_mopl)).truthy()
-        }
+        })
       )
     ) &&
     !member_equal(var_, symval(q_ear_builtin__dolprops)).truthy() {
@@ -1404,10 +1406,8 @@ fn d_remfunction(l : Value) -> Value raise {
     l = mapcar(x => d_verbify(x), l)
     let mut l1 = l
     while l1 is Cons(_) {
-      if !(
-          assoc_equal(list1(car(l1)), cdr(symval(q_d_functions))).truthy() ||
-          assoc_equal(list1(car(l1)), cdr(symval(q_d_macros))).truthy()
-        ) {
+      if !(assoc_equal(list1(car(l1)), cdr(symval(q_d_functions))).truthy() ||
+        assoc_equal(list1(car(l1)), cdr(symval(q_d_macros))).truthy()) {
         rplaca(l1, Nil) |> ignore
       }
       l1 = cdr(l1)
@@ -1610,9 +1610,10 @@ fn declare_index_properties_1(x : Value, l : Value) -> Value raise {
     |> ignore
   }
   if !d_listp(l).truthy() {
-    merr("declare_index_properties: second argument must be a list; found: ~M", [
-      l,
-    ])
+    merr(
+      "declare_index_properties: second argument must be a list; found: ~M",
+      [l],
+    )
     |> ignore
   }
   if !every(
@@ -1645,9 +1646,10 @@ fn d_get_index_properties(a : Value) -> Value raise {
 fn d_remove_index_properties(form : Value) -> Value raise {
   let a = cdr(form)
   if !every(x => symbolp(x), a) {
-    merr("remove_index_properties: every argument must be a symbol; found: ~M", [
-      a,
-    ])
+    merr(
+      "remove_index_properties: every argument must be a symbol; found: ~M",
+      [a],
+    )
     |> ignore
   }
   for x in a.iter() {

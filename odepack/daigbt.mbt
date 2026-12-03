@@ -2,24 +2,61 @@
 // share/odepack/src/daigbt.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DAIGBT (share/odepack/src/daigbt.lisp).
-pub fn daigbt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Int raise, adda : (FixedArray[Int], Double, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, neq : FixedArray[Int], t_ : Double, y : FixedArray[Double], ydot : FixedArray[Double], ydot_off : Int, mb : Int, nb : Int, pw : FixedArray[Double], pw_off : Int, ipvt : FixedArray[Int], ipvt_off : Int, ier : Int) -> (Double, Int, Int, Int) raise {
+pub fn daigbt(
+  res : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  adda : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  neq : FixedArray[Int32],
+  t_ : Double,
+  y : FixedArray[Double],
+  ydot : FixedArray[Double],
+  ydot_off : Int32,
+  mb : Int32,
+  nb : Int32,
+  pw : FixedArray[Double],
+  pw_off : Int32,
+  ipvt : FixedArray[Int32],
+  ipvt_off : Int32,
+  ier : Int32,
+) -> (Double, Int32, Int32, Int32) raise {
   let mut t_ = t_
   let mut mb = mb
   let mut nb = nb
   let mut ier = ier
-  let mut i : Int = 0
-  let mut lenpw : Int = 0
-  let mut lblox : Int = 0
-  let mut lpb : Int = 0
-  let mut lpc : Int = 0
+  let mut i : Int32 = 0
+  let mut lenpw : Int32 = 0
+  let mut lblox : Int32 = 0
+  let mut lpb : Int32 = 0
+  let mut lpc : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        lblox = (mb * mb) * nb
+        lblox = mb * mb * nb
         lpb = 1 + lblox
         lpc = lpb + lblox
         lenpw = 3 * lblox
@@ -36,8 +73,33 @@ pub fn daigbt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArra
         if ier > 1 {
           return (t_, mb, nb, ier)
         }
-        adda(neq, t_, y, 0, mb, nb, pw, pw_off + (1 - 1), pw, pw_off + (lpb - 1), pw, pw_off + (lpc - 1))
-        let mv5 = ddecbt(mb, nb, pw, pw_off, pw, pw_off + (lpb - 1), pw, pw_off + (lpc - 1), ipvt, ipvt_off, ier)
+        adda(
+          neq,
+          t_,
+          y,
+          0,
+          mb,
+          nb,
+          pw,
+          pw_off + (1 - 1),
+          pw,
+          pw_off + (lpb - 1),
+          pw,
+          pw_off + (lpc - 1),
+        )
+        let mv5 = ddecbt(
+          mb,
+          nb,
+          pw,
+          pw_off,
+          pw,
+          pw_off + (lpb - 1),
+          pw,
+          pw_off + (lpc - 1),
+          ipvt,
+          ipvt_off,
+          ier,
+        )
         ier = mv5
         if ier == 0 {
           pc2 = 1
@@ -47,12 +109,23 @@ pub fn daigbt(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArra
         return (t_, mb, nb, ier)
       }
       1 => {
-        dsolbt(mb, nb, pw, pw_off, pw, pw_off + (lpb - 1), pw, pw_off + (lpc - 1), ydot, ydot_off, ipvt, ipvt_off)
+        dsolbt(
+          mb,
+          nb,
+          pw,
+          pw_off,
+          pw,
+          pw_off + (lpb - 1),
+          pw,
+          pw_off + (lpc - 1),
+          ydot,
+          ydot_off,
+          ipvt,
+          ipvt_off,
+        )
         return (t_, mb, nb, ier)
       }
-      2 => {
-        return (t_, mb, nb, ier)
-      }
+      2 => return (t_, mb, nb, ier)
       _ => panic()
     }
   }

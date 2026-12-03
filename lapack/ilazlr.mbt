@@ -2,19 +2,25 @@
 // share/lapack/{blas,lapack}/ilazlr.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let ilazlr_zero : Complex = cplx(0.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ILAZLR (share/lapack/{blas,lapack}/ilazlr.lisp).
-pub fn ilazlr(m : Int, n : Int, a : FixedArray[Complex], a_off : Int, lda : Int) -> Int {
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut ilazlr_v : Int = 0
+pub fn ilazlr(
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+) -> Int32 {
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ilazlr_v : Int32 = 0
   if m == 0 {
     ilazlr_v = m
-  } else if (!c_eq(a[a_off + ((m - 1) + lda * (1 - 1))], ilazlr_zero)) || (!c_eq(a[a_off + ((m - 1) + lda * (n - 1))], ilazlr_zero)) {
+  } else if !c_eq(a[a_off + (m - 1 + lda * (1 - 1))], ilazlr_zero) ||
+    !c_eq(a[a_off + (m - 1 + lda * (n - 1))], ilazlr_zero) {
     ilazlr_v = m
   } else {
     ilazlr_v = 0
@@ -30,7 +36,8 @@ pub fn ilazlr(m : Int, n : Int, a : FixedArray[Complex], a_off : Int, lda : Int)
             continue tb4~
           }
           1 => {
-            if !((!c_eq(a[a_off + ((i - 1) + lda * (j - 1))], ilazlr_zero)) && (i >= 1)) {
+            if !(!c_eq(a[a_off + (i - 1 + lda * (j - 1))], ilazlr_zero) &&
+              i >= 1) {
               pc5 = 2
               continue tb4~
             }

@@ -9,92 +9,92 @@
 struct BfCobylaValue(Value)
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with from_double(d) {
+impl @cobyla.BfReal for BfCobylaValue with fn from_double(d) {
   BfCobylaValue(Flo(d))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with from_int(i) {
+impl @cobyla.BfReal for BfCobylaValue with fn from_int(i) {
   BfCobylaValue(Fix(i.to_int64()))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with add(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn add(a, b) {
   BfCobylaValue(bf_add(a.0, b.0))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with sub(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn sub(a, b) {
   BfCobylaValue(bf_sub(a.0, b.0))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with mul(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn mul(a, b) {
   BfCobylaValue(bf_mul(a.0, b.0))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with div(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn div(a, b) {
   BfCobylaValue(bf_div(a.0, b.0))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with neg(a) {
+impl @cobyla.BfReal for BfCobylaValue with fn neg(a) {
   BfCobylaValue(bf_neg(a.0))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with expt(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn expt(a, b) {
   BfCobylaValue(bf_expt(a.0, b.0))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with lt(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn lt(a, b) {
   bf_lt(a.0, b.0)
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with gt(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn gt(a, b) {
   bf_gt(a.0, b.0)
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with le(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn le(a, b) {
   bf_le(a.0, b.0)
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with ge(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn ge(a, b) {
   bf_ge(a.0, b.0)
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with eq(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn eq(a, b) {
   bf_eq(a.0, b.0)
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with max(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn max(a, b) {
   BfCobylaValue(bf_max(a.0, list1(b.0)))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with min(a, b) {
+impl @cobyla.BfReal for BfCobylaValue with fn min(a, b) {
   BfCobylaValue(bf_min(a.0, list1(b.0)))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with abs(a) {
+impl @cobyla.BfReal for BfCobylaValue with fn abs(a) {
   BfCobylaValue(bf_abs(a.0))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with sqrt(a) {
+impl @cobyla.BfReal for BfCobylaValue with fn sqrt(a) {
   BfCobylaValue(bf_sqrt(a.0))
 }
 
 ///|
-impl @cobyla.BfReal for BfCobylaValue with coerce_bigfloat(a) {
+impl @cobyla.BfReal for BfCobylaValue with fn coerce_bigfloat(a) {
   BfCobylaValue(bf_coerce(a.0, sym("bigfloat")))
 }
 
@@ -102,11 +102,14 @@ impl @cobyla.BfReal for BfCobylaValue with coerce_bigfloat(a) {
 /// FORMAT's ~w,d,e,k,'o,'p,'c/bigfloat:format-e/ directive: FORMAT-E is
 /// called with the stream, the value, the colon/at flags and the
 /// parameters (an empty one is NIL).
-impl @cobyla.BfReal for BfCobylaValue with format_directive(a, d) {
+impl @cobyla.BfReal for BfCobylaValue with fn format_directive(a, d) {
   if !d.has_suffix("/bigfloat:format-e/") {
     return princ_to_string(a.0)
   }
-  let body = d.substring(start=1, end=d.length() - "/bigfloat:format-e/".length())
+  let body = d.substring(
+    start=1,
+    end=d.length() - "/bigfloat:format-e/".length(),
+  )
   if !(numeric__bfp(a.0) || numeric__cbfp(a.0)) {
     // FORMAT-E prints any other number with CL's ~E and the same
     // parameters, which is the f2cl runtime's ~E (SBCL's FORMAT-EXP-AUX).
@@ -139,7 +142,7 @@ impl @cobyla.BfReal for BfCobylaValue with format_directive(a, d) {
       },
     )
   }
-  fn param(k : Int) -> Value {
+  fn param(k : Int32) -> Value {
     if k < params.length() {
       params[k]
     } else {
@@ -147,20 +150,22 @@ impl @cobyla.BfReal for BfCobylaValue with format_directive(a, d) {
     }
   }
 
-  with_output_to_string(s => bf_format_e(
-    s,
-    a.0,
-    Nil,
-    Nil,
-    w=param(0),
-    d=param(1),
-    e=param(2),
-    k=param(3),
-    overflowchar=param(4),
-    padchar=param(5),
-    exponentchar=param(6),
-  )
-  |> ignore) catch {
+  with_output_to_string(s => {
+    bf_format_e(
+      s,
+      a.0,
+      Nil,
+      Nil,
+      w=param(0),
+      d=param(1),
+      e=param(2),
+      k=param(3),
+      overflowchar=param(4),
+      padchar=param(5),
+      exponentchar=param(6),
+    )
+    |> ignore
+  }) catch {
     _ => princ_to_string(a.0)
   }
 }
@@ -169,7 +174,7 @@ impl @cobyla.BfReal for BfCobylaValue with format_directive(a, d) {
 /// CALCFC(N, M, X, F, CON) with X and the section of the work array CON as
 /// Lisp vectors: bigfloat::calcfc, which funcalls *CALCFC*; the constraint
 /// values it stores are copied back.
-impl @cobyla.BfReal for BfCobylaValue with calcfc(n, m, x, f, con, co) {
+impl @cobyla.BfReal for BfCobylaValue with fn calcfc(n, m, x, f, con, co) {
   let xa = make_array([x.length()], initial=Fix(0L))
   for i, v in x {
     aset1(xa, i, v.0) |> ignore
@@ -210,18 +215,16 @@ fn d_bf_fmin_cobyla(
   f : Value,
   vars : Value,
   init_x : Value,
-  constraints? : Value = Nil,
-  rhobeg? : Value = Flo(1.0),
-  rhoend? : Value = Nil,
-  iprint? : Value = Fix(0L),
-  maxfun? : Value = Fix(1000L),
+  constraints~ : Value = Nil,
+  rhobeg~ : Value = Flo(1.0),
+  rhoend~ : Value = Nil,
+  iprint~ : Value = Fix(0L),
+  maxfun~ : Value = Fix(1000L),
 ) -> Value raise {
   let pretty = cobyla__pretty_fname(q_d_bf_fmin_cobyla, Nil)
   cobyla__check_args(pretty, vars, init_x, iprint, maxfun)
   let rhoend = if rhoend is Nil {
-    bf_sqrt(
-      bf_expt(bf_bigfloat(Fix(10L)), num_neg(symval(q_d_fpprec))),
-    )
+    bf_sqrt(bf_expt(bf_bigfloat(Fix(10L)), num_neg(symval(q_d_fpprec))))
   } else {
     rhoend
   }
@@ -250,7 +253,7 @@ fn d_bf_fmin_cobyla(
     BfCobylaValue(Fix(0L)),
   )
   // Integer work array for cobyla.
-  let iact : FixedArray[Int] = FixedArray::make(m + 1, 0)
+  let iact : FixedArray[Int32] = FixedArray::make(m + 1, 0)
   let fv = coerce_bfloat_fun(f, list([vars]))
   let cv = coerce_bfloat_fun(normalized_constraints, list([vars]))
   // Compute the function and the constraints at the given xval.  The
@@ -273,7 +276,7 @@ fn d_bf_fmin_cobyla(
       )
       |> ignore
     }
-    let bad_cons : Array[Int] = []
+    let bad_cons : Array[Int32] = []
     let mut k = 1
     for cv in c.iter() {
       if !(floatp(cv) || d_bfloatp(cv).truthy() || numeric__bfp(cv)) {
@@ -288,16 +291,18 @@ fn d_bf_fmin_cobyla(
         list([t, Str("At the point ~M:~%"), cons(list1(q_mlist), x_list)]),
       )
       |> ignore
-      let msg = with_output_to_string(msg => for index in bad_cons {
-        mformat(
-          list([
-            msg,
-            Str("Constraint ~M did not evaluate to a real: ~M~%"),
-            Fix(index.to_int64()),
-            nth(index, normalized_constraints),
-          ]),
-        )
-        |> ignore
+      let msg = with_output_to_string(msg => {
+        for index in bad_cons {
+          mformat(
+            list([
+              msg,
+              Str("Constraint ~M did not evaluate to a real: ~M~%"),
+              Fix(index.to_int64()),
+              nth(index, normalized_constraints),
+            ]),
+          )
+          |> ignore
+        }
       })
       merror(Str(msg), Nil) |> ignore
     }

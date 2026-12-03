@@ -440,7 +440,11 @@ fn deg_sequence(variables : Value, degrees : Value) -> Value raise {
 }
 
 ///|
-fn factor_out_monomial(poly : Value, monomial_degs : Value, copy_ : Value) -> Value raise {
+fn factor_out_monomial(
+  poly : Value,
+  monomial_degs : Value,
+  copy_ : Value,
+) -> Value raise {
   let poly = if copy_.truthy() { copy_tree(poly) } else { poly }
   if numberp(poly) || numberp(monomial_degs) {
     poly
@@ -465,7 +469,7 @@ fn replace_monomial(
   poly : Value,
   replacement : Value,
   monomial_degs : Value,
-  part_above? : Value = Nil,
+  part_above~ : Value = Nil,
 ) -> Value raise {
   check_arg(poly, q_affine_polynomialp, list1(Str("polynomial"))) |> ignore
   check_arg(replacement, q_rational_functionp, list1(Str("rat'l function")))
@@ -498,7 +502,7 @@ fn replace_monomial_rat(
   poly : Value,
   replacement : Value,
   monomial_degs : Value,
-  part_above? : Value = Nil,
+  part_above~ : Value = Nil,
 ) -> Value raise {
   check_arg(poly, q_rational_functionp, list1(Str("rat'l function"))) |> ignore
   check_arg(replacement, q_rational_functionp, list1(Str("rat'l function")))
@@ -545,7 +549,10 @@ fn d_add_to_poly_simplifications(rat_monom : Value) -> Value raise {
 }
 
 ///|
-fn add_to_poly_simplifications(rat_monom : Value, simplify? : Value = t) -> Value raise {
+fn add_to_poly_simplifications(
+  rat_monom : Value,
+  simplify~ : Value = t,
+) -> Value raise {
   let mut simplify = simplify
   let orig = rat_monom
   let mut rat_monom = rat_monom
@@ -576,8 +583,7 @@ fn add_to_poly_simplifications(rat_monom : Value, simplify? : Value = t) -> Valu
       ptimes(cof, convert_deg_sequence_to_monomial(seq)),
       num(rat_monom),
     )
-    if !numberp(denom(rat_monom)) &&
-      constant_functionp(denom(rat_monom)) is Nil {
+    if !numberp(denom(rat_monom)) && constant_functionp(denom(rat_monom)) is Nil {
       format(
         t,
         "Warning: a denominator was discared which might take the value 0",
@@ -608,7 +614,7 @@ fn add_to_poly_simplifications(rat_monom : Value, simplify? : Value = t) -> Valu
 }
 
 ///|
-fn grobner_basis(list_polys : Value, homogeneous? : Value = Nil) -> Value raise {
+fn grobner_basis(list_polys : Value, homogeneous~ : Value = Nil) -> Value raise {
   set(q_ear_poly_simplifications, Nil) |> ignore
   set(q_ear_degenerate_conditions, Nil) |> ignore
   for v in list_polys.iter() {
@@ -622,8 +628,8 @@ fn grobner_basis(list_polys : Value, homogeneous? : Value = Nil) -> Value raise 
 fn ideal_subsetp(
   id1 : Value,
   id2 : Value,
-  verbose? : Value = t,
-  reset_basis? : Value = t,
+  verbose~ : Value = t,
+  reset_basis~ : Value = t,
 ) -> Value raise {
   if reset_basis.truthy() {
     grobner_basis(id2) |> ignore
@@ -715,7 +721,11 @@ fn sort_poly_simplifications() -> Value raise {
 }
 
 ///|
-fn check_simp(a : Value, simped : Value, tag? : Value = q_simps_not_equal) -> Value raise {
+fn check_simp(
+  a : Value,
+  simped : Value,
+  tag~ : Value = q_simps_not_equal,
+) -> Value raise {
   if !equal(polysimp(a).0, simped) {
     amacros__break(prin1_to_string(tag))
   } else {
@@ -748,9 +758,7 @@ fn simplify_poly_simplifications() -> Value raise {
   let mut resimplify = false
   if symval(q_ear_show_grob).truthy() {
     let leng = length(symval(q_ear_poly_simplifications))
-    format(t, "~%Starting to simplify ~A poly-simplifications ", [
-      int(leng / 2),
-    ])
+    format(t, "~%Starting to simplify ~A poly-simplifications ", [int(leng / 2)])
     |> ignore
     if 10 > leng {
       show_simps() |> ignore
@@ -1031,11 +1039,11 @@ fn timedbasis(initial_time : Value) -> Value raise {
 ///|
 fn check_overlaps(
   deg : Value,
-  reset? : Value = Nil,
-  homogeneous? : Value = Nil,
-  from_degree? : Value = Fix(1L),
-  add_to_simps? : Value = t,
-  maybe_reset? : Value = t,
+  reset~ : Value = Nil,
+  homogeneous~ : Value = Nil,
+  from_degree~ : Value = Fix(1L),
+  add_to_simps~ : Value = t,
+  maybe_reset~ : Value = t,
   initial_time? : Value,
 ) -> Value raise {
   let mut initial_time = match initial_time {
@@ -1045,7 +1053,10 @@ fn check_overlaps(
   let mut homogeneous = homogeneous
   let mut from_degree = from_degree
   if symval(q_ear_homogeneous_relations).truthy() {
-    amacros__show("*HOMOGENEOUS-RELATIONS*", symval(q_ear_homogeneous_relations))
+    amacros__show(
+      "*HOMOGENEOUS-RELATIONS*",
+      symval(q_ear_homogeneous_relations),
+    )
     format(t, "Assuming homogeneous relations", []) |> ignore
     homogeneous = t
   }
@@ -1347,7 +1358,12 @@ fn polysimp_ignore_denominator(poly : Value) -> Value raise {
           let tem = part_above_degree(num(poly), car(v))
           if tem.truthy() {
             changes = true
-            let repl = replace_monomial_rat(poly, second(v), car(v), part_above=tem)
+            let repl = replace_monomial_rat(
+              poly,
+              second(v),
+              car(v),
+              part_above=tem,
+            )
             if eql(num(repl), Fix(0L)) {
               changes = false
             }
@@ -1390,7 +1406,12 @@ fn polysimp(poly : Value) -> (Value, Value) raise {
         if tem.truthy() {
           changes = true
           changed = t
-          let repl = replace_monomial_rat(poly, second(v), car(v), part_above=tem)
+          let repl = replace_monomial_rat(
+            poly,
+            second(v),
+            car(v),
+            part_above=tem,
+          )
           if eql(num(repl), Fix(0L)) {
             changes = false
           }
@@ -1447,9 +1468,9 @@ fn d_current_grobner_basis(simps? : Value) -> Value raise {
 ///|
 fn d_grobner_basis(
   ideal : Value,
-  no_concl? : Value = Nil,
-  homogeneous? : Value = Nil,
-  upto? : Value = Fix(100L),
+  no_concl~ : Value = Nil,
+  homogeneous~ : Value = Nil,
+  upto~ : Value = Fix(100L),
 ) -> Value raise {
   if no_concl.truthy() {
     set(q_ear_conclusion, Nil) |> ignore
@@ -1504,11 +1525,13 @@ fn seq_subset(seqa : Value, seqb : Value) -> Value raise {
 
 ///|
 /// This is dangerous for some reason...
-fn substitute_real_symbols_for_genvar(a_list? : Value = Nil) -> Value raise {
+fn substitute_real_symbols_for_genvar(a_list~ : Value = Nil) -> Value raise {
   let mut a_list = a_list
   if a_list is Nil {
     a_list = mapcar(
-      v => Value::Sym(intern(string_trim("$", lstring(string(get(v, q_disrep)))))),
+      v => {
+        Value::Sym(intern(string_trim("$", lstring(string(get(v, q_disrep))))))
+      },
       symval(q_ear_genvar),
     )
   }
@@ -1531,19 +1554,17 @@ fn substitute_real_symbols_for_genvar(a_list? : Value = Nil) -> Value raise {
 ///|
 fn d_nilpotent(d_f : Value) -> Value raise {
   let old_simps = symval(q_ear_poly_simplifications)
-  let r = try {
-    with_special(q_ear_conclusion, Nil, () => {
-      let me = sub_star(mul_star(list2(d_f, q_d_ggggg)), Fix(1L))
-      let mee = new_rat(me)
-      add_to_poly_simplifications(mee) |> ignore
-      check_overlaps(Fix(10L), add_to_simps=t, reset=t) |> ignore
-      if eql(Fix(0L), d_polysimp(q_d_ggggg)) {
-        t
-      } else {
-        Nil
-      }
-    })
-  } catch {
+  let r = with_special(q_ear_conclusion, Nil, () => {
+    let me = sub_star(mul_star(list2(d_f, q_d_ggggg)), Fix(1L))
+    let mee = new_rat(me)
+    add_to_poly_simplifications(mee) |> ignore
+    check_overlaps(Fix(10L), add_to_simps=t, reset=t) |> ignore
+    if eql(Fix(0L), d_polysimp(q_d_ggggg)) {
+      t
+    } else {
+      Nil
+    }
+  }) catch {
     e => {
       set(q_ear_poly_simplifications, old_simps) |> ignore
       raise e
@@ -1682,14 +1703,16 @@ fn polysmp__grobner_bi_monomials(
   polysmp__remember(
     polysmp__q_grobner_bi_monomials,
     list([variables_y, variables_x, n_y, n_x, replacements_, reset]),
-    () => polysmp__grobner_bi_monomials(
-      variables_y,
-      variables_x,
-      n_y,
-      n_x,
-      Some(replacements_),
-      reset,
-    ),
+    () => {
+      polysmp__grobner_bi_monomials(
+        variables_y,
+        variables_x,
+        n_y,
+        n_x,
+        Some(replacements_),
+        reset,
+      )
+    },
     () => {
       if reset.truthy() {
         clear_memory_function(q_grobner_monomials) |> ignore
@@ -1701,7 +1724,8 @@ fn polysmp__grobner_bi_monomials(
         polysmp__grobner_monomials(variables_x, n_x, Some(replacements_), reset)
       } else {
         let c = Collector::new()
-        for w in polysmp__grobner_bi_monomials(
+        for
+          w in polysmp__grobner_bi_monomials(
             variables_y,
             variables_x,
             num_sub(n_y, Fix(1L)),
@@ -1709,7 +1733,8 @@ fn polysmp__grobner_bi_monomials(
             Some(replacements_),
             reset,
           ).iter() {
-          for uu in polysmp__grobner_monomials(
+          for
+            uu in polysmp__grobner_monomials(
               variables_y,
               Fix(1L),
               Some(replacements_),
@@ -1765,16 +1790,20 @@ fn polysmp__grobner_monomials(
             rat_vars.add(vv)
           }
         }
-        sort_list(rat_vars.result(), (x, y) => pointergp(car(x), car(y)).truthy())
+        sort_list(rat_vars.result(), (x, y) => {
+          pointergp(car(x), car(y)).truthy()
+        })
       } else {
         let c = Collector::new()
-        for w in polysmp__grobner_monomials(
+        for
+          w in polysmp__grobner_monomials(
             variables,
             num_sub(n, Fix(1L)),
             Some(replacements_),
             reset,
           ).iter() {
-          for uu in polysmp__grobner_monomials(
+          for
+            uu in polysmp__grobner_monomials(
               variables,
               Fix(1L),
               Some(replacements_),
@@ -1799,7 +1828,7 @@ fn d_grobner_monomials(
   variables : Value,
   n : Value,
   replacements? : Value,
-  reset? : Value = Nil,
+  reset~ : Value = Nil,
 ) -> Value raise {
   cons(
     list1(q_mlist),
@@ -1851,7 +1880,11 @@ fn rat_degree(poly : Value, var_ : Value) -> Value raise {
 
 ///|
 /// To do y-->y/u where u is earlier in the order and u is a poly.
-fn rational_sub(poly : Value, var_ : Value, new_denom : Value) -> (Value, Value, Value) raise {
+fn rational_sub(
+  poly : Value,
+  var_ : Value,
+  new_denom : Value,
+) -> (Value, Value, Value) raise {
   let deg = rat_degree(poly, var_)
   let poly = copy_tree(poly)
   rational_sub1(poly, var_, new_denom, deg) |> ignore
@@ -1900,7 +1933,7 @@ fn d_te(poly : Value, var_ : Value, repl : Value) -> Value raise {
 fn d_contract_to_variables(
   a_list : Value,
   upto_variable : Value,
-  before_var? : Value = Nil,
+  before_var~ : Value = Nil,
 ) -> Value raise {
   check_arg(a_list, q_d_listp, list1(Str("Macsyma list"))) |> ignore
   let before_var = if before_var is Nil {
@@ -1986,7 +2019,10 @@ fn d_ideal_intersection(ideal1 : Value, ideal2 : Value) -> Value raise {
 }
 
 ///|
-fn d_grobner_basis_of_slice(slices : Value, original_relations : Value) -> Value raise {
+fn d_grobner_basis_of_slice(
+  slices : Value,
+  original_relations : Value,
+) -> Value raise {
   check_arg(slices, q_d_listp, list1(Str("macsyma list"))) |> ignore
   check_arg(original_relations, q_d_listp, list1(Str("macsyma list"))) |> ignore
   let mut relats = append(
@@ -2019,22 +2055,17 @@ fn display(expr : Value) -> Value raise {
 ///|
 fn ldata_simplifications_write(
   ldata : Value,
-  open_g? : Value = Fix(1L),
-  pathname? : Value = Str("haskell:>wfs>answer.lisp"),
+  open_g~ : Value = Fix(1L),
+  pathname~ : Value = Str("haskell:>wfs>answer.lisp"),
 ) -> Value raise {
   let answ = ldata_simplifications(ldata, open_g~)
   let text = with_output_to_string(st => {
-    with_specials(
-      [(standard_output, st), (q_ear_print_radix, Nil)],
-      () => {
-        // (for-editor (des answ))
-        with_specials([(q_linel, Fix(75L)), (q_d_display2d, Nil)], () => {
-          des(answ)
-        })
-        |> ignore
-        format(st, "~%(setq (answ (rerat '~A)))", [answ])
-      },
-    )
+    with_specials([(standard_output, st), (q_ear_print_radix, Nil)], () => {
+      // (for-editor (des answ))
+      with_specials([(q_linel, Fix(75L)), (q_d_display2d, Nil)], () => des(answ))
+      |> ignore
+      format(st, "~%(setq (answ (rerat '~A)))", [answ])
+    })
     |> ignore
   })
   write_file(lstring(pathname), text)
@@ -2045,24 +2076,28 @@ fn ldata_simplifications_write(
 fn init_share_polysmp() -> Unit raise {
   defun(
     q_grobner_monomials,
-    args => polysmp__grobner_monomials(
-      arg(args, 0),
-      arg(args, 1),
-      args.get(2),
-      arg(args, 3),
-    ),
+    args => {
+      polysmp__grobner_monomials(
+        arg(args, 0),
+        arg(args, 1),
+        args.get(2),
+        arg(args, 3),
+      )
+    },
     name="grobner-monomials",
   )
   defun(
     polysmp__q_grobner_bi_monomials,
-    args => polysmp__grobner_bi_monomials(
-      arg(args, 0),
-      arg(args, 1),
-      arg(args, 2),
-      arg(args, 3),
-      args.get(4),
-      arg(args, 5),
-    ),
+    args => {
+      polysmp__grobner_bi_monomials(
+        arg(args, 0),
+        arg(args, 1),
+        arg(args, 2),
+        arg(args, 3),
+        args.get(4),
+        arg(args, 5),
+      )
+    },
     name="grobner-bi-monomials",
   )
   // DEFREMEMBER clears the memory and :dont-remember when it is loaded.

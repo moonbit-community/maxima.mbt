@@ -2,7 +2,13 @@
 // sin/cos integrals.
 
 ///|
-fn difapply(ivar : Value, n : Value, d : Value, s : Value, fn1 : Value) -> Value raise {
+fn difapply(
+  ivar : Value,
+  n : Value,
+  d : Value,
+  s : Value,
+  fn1 : Value,
+) -> Value raise {
   let b0 = bind(q_d_noprincipal, Nil)
   defer unbind(b0)
   let mut d = d
@@ -148,13 +154,13 @@ fn ptimes_pcte(term : Value, n : Value, ivar : Value) -> (Value, Value) raise {
       )
     ) &&
     !alike1(cadr(symval(q_nn_star)), term).truthy() &&
-    {
+    ({
       // Call ptimes%e and make sure we update updn, but only want the
       // return value from it to determine we this AND clause is true.
       let (result, u) = ptimes_pcte(cadr(symval(q_nn_star)), n, ivar)
       updn = u
       result.truthy()
-    } {
+    }) {
     return (term, updn)
   }
   throw_tag(q_ptimes_pcte, list2(Nil, updn)) |> ignore
@@ -172,13 +178,12 @@ fn csemidown(n : Value, d : Value, ivar : Value) -> Value raise {
       n,
       d,
       lfunc("lowerhalf", args => lowerhalf(arg(args, 0))),
-      lfunc("csemidown-lambda", args => if equal(
-          d_imagpart(arg(args, 0)),
-          Fix(0L),
-        ) {
-        t
-      } else {
-        Nil
+      lfunc("csemidown-lambda", args => {
+        if equal(d_imagpart(arg(args, 0)), Fix(0L)) {
+          t
+        } else {
+          Nil
+        }
       }),
     ),
   )
@@ -205,13 +210,12 @@ fn csemiup(n : Value, d : Value, ivar : Value) -> Value raise {
       n,
       d,
       lfunc("upperhalf", args => upperhalf(arg(args, 0))),
-      lfunc("csemiup-lambda", args => if equal(
-          d_imagpart(arg(args, 0)),
-          Fix(0L),
-        ) {
-        t
-      } else {
-        Nil
+      lfunc("csemiup-lambda", args => {
+        if equal(d_imagpart(arg(args, 0)), Fix(0L)) {
+          t
+        } else {
+          Nil
+        }
       }),
     ),
   )
@@ -324,18 +328,22 @@ fn mtosc(grand : Value, ivar : Value) -> Value raise {
   let mut ratans : Value = Nil
   let mut upans : Value = Nil
   let mut downans : Value = Nil
-  if !(
-      polyinx(d, ivar, Nil).truthy() ||
-      (
-        { grand = p_einvolve_var(d, ivar); grand.truthy() } &&
-        among(q_d__pcti, grand).truthy() &&
-        {
-          d = sratsimp(div_star(d, power(q_d__pcte, grand)))
-          polyinx(d, ivar, Nil).truthy()
-        } &&
-        { n = div_star(n, power(q_d__pcte, grand)); n.truthy() }
-      )
-    ) {
+  if !(polyinx(d, ivar, Nil).truthy() ||
+    (
+      ({
+        grand = p_einvolve_var(d, ivar)
+        grand.truthy()
+      }) &&
+      among(q_d__pcti, grand).truthy() &&
+      ({
+        d = sratsimp(div_star(d, power(q_d__pcte, grand)))
+        polyinx(d, ivar, Nil).truthy()
+      }) &&
+      ({
+        n = div_star(n, power(q_d__pcte, grand))
+        n.truthy()
+      })
+    )) {
     return Nil
   }
   let s = deg_var(d, ivar)
@@ -483,7 +491,8 @@ fn defint__snumden_all(
 ///|
 fn ztoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
   if !(zerop1(ll).truthy() && eq(ul, q_d_inf)) {
-    lisp_error("The assertion (AND (ZEROP1 LL) (EQ UL '$INF)) failed.") |> ignore
+    lisp_error("The assertion (AND (ZEROP1 LL) (EQ UL '$INF)) failed.")
+    |> ignore
   }
   let bs = bind_all([
     (q_varlist, Nil),
@@ -574,12 +583,9 @@ fn ztoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
             d_sqfr(d)
           },
           s,
-          lfunc("ztorat-lambda", args => ztorat(
-            arg(args, 0),
-            arg(args, 1),
-            arg(args, 2),
-            ivar,
-          )),
+          lfunc("ztorat-lambda", args => {
+            ztorat(arg(args, 0), arg(args, 1), arg(args, 2), ivar)
+          }),
           ivar,
         )
         if ans.truthy() {
@@ -628,10 +634,10 @@ fn ztoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
   }
   if evenfn(grand, ivar).truthy() &&
     set(q_ear_loopstop, add2_star(Fix(1L), symval(q_ear_loopstop))).truthy() &&
-    {
+    ({
       ans = method_by_limits(grand, ivar, q_d_minf, q_d_inf)
       ans.truthy()
-    } {
+    }) {
     mul2(defint__rat(1L, 2L), ans)
   } else {
     Nil
@@ -646,7 +652,9 @@ fn ztorat(n : Value, d : Value, s : Value, ivar : Value) -> Value raise {
       n,
       d,
       s,
-      lfunc("ztorat-lambda", args => ztorat(arg(args, 0), arg(args, 1), arg(args, 2), ivar)),
+      lfunc("ztorat-lambda", args => {
+        ztorat(arg(args, 0), arg(args, 1), arg(args, 2), ivar)
+      }),
     )
     if s1.truthy() {
       return s1
@@ -753,14 +761,14 @@ fn mtoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
     return Nil
   } else if involve_var(grand, ivar, list([q_p_sin, q_p_cos])).truthy() {
     if evenfn(grand, ivar).truthy() &&
-      {
+      ({
         temp = scaxn(grand, ivar)
         temp.truthy() ||
-        {
+        ({
           temp = ssp(grand, ivar, Fix(0L), ul)
           temp.truthy()
-        }
-      } {
+        })
+      }) {
       return mul2(Fix(2L), temp)
     }
     temp = mtosc(grand, ivar)
@@ -805,23 +813,25 @@ fn mtoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
       s = deg_var(d, ivar)
     }
     if !p_einvolve_var(grand, ivar).truthy() &&
-      notinvolve_var(
-        defint__exp(),
-        ivar,
-        list([q_p_sinh, q_p_cosh, q_p_tanh]),
-      ).truthy() &&
-      {
+      notinvolve_var(defint__exp(), ivar, list([q_p_sinh, q_p_cosh, q_p_tanh])).truthy() &&
+      ({
         pp.val = findp(n, ivar)
         pp.val.truthy()
-      } &&
+      }) &&
       eq(ask_integer(pp.val, q_d_integer), q_d_yes) &&
-      {
+      ({
         pe.val = bxm(d, s, ivar)
         pe.val.truthy()
-      } {
+      }) {
       let fan_pe = fn() -> Value raise {
         let pe = pe.val
-        fan(add2_star(Fix(1L), pp.val), nth(0, pe), nth(1, pe), nth(2, pe), nth(3, pe))
+        fan(
+          add2_star(Fix(1L), pp.val),
+          nth(0, pe),
+          nth(1, pe),
+          nth(2, pe),
+          nth(3, pe),
+        )
       }
       if eq(ask_integer(caddr(pe.val), q_d_even), q_d_yes) &&
         eq(ask_integer(pp.val, q_d_even), q_d_yes) {
@@ -833,7 +843,7 @@ fn mtoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
       } else if equal(car(pe.val), Fix(1L)) {
         ans = fan_pe()
         if ans.truthy() &&
-          {
+          ({
             nn_var = fan(
               add2_star(Fix(1L), pp.val),
               car(pe.val),
@@ -842,7 +852,7 @@ fn mtoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
               cadddr(pe.val),
             )
             nn_var.truthy()
-          } {
+          }) {
           ans = add2_star(ans, mul2(power_star(Fix(-1L), pp.val), nn_var))
           return mul2_star(div_star(nc, dc), ans)
         }
@@ -865,7 +875,7 @@ fn mtoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
       }
     }
     if ratp(grand, ivar).truthy() &&
-      {
+      ({
         let ans1 = zmtorat(
           n,
           if mtimesp(d).truthy() {
@@ -874,12 +884,9 @@ fn mtoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
             d_sqfr(d)
           },
           s,
-          lfunc("mtorat-lambda", args => mtorat(
-            arg(args, 0),
-            arg(args, 1),
-            arg(args, 2),
-            ivar,
-          )),
+          lfunc("mtorat-lambda", args => {
+            mtorat(arg(args, 0), arg(args, 1), arg(args, 2), ivar)
+          }),
           ivar,
         )
         if ans1.truthy() {
@@ -888,26 +895,24 @@ fn mtoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
         } else {
           false
         }
-      } {
+      }) {
       return mul2_star(div_star(nc, dc), ans)
     } else if (
         p_einvolve_var(grand, ivar).truthy() ||
         involve_var(grand, ivar, list([q_p_sinh, q_p_cosh, q_p_tanh])).truthy()
       ) &&
       pppin_pctex(n, ivar).truthy() && // setq's P* and PE*...Barf again.
-      {
+      ({
         ans = defint__catch_pin(d, ivar)
         ans.truthy()
-      } {
+      }) {
       // We have an integral of the form p(x)*F(exp(x)), where p(x) is a
       // polynomial.
       if pp.val is Nil {
         // No polynomial
         return dintexp(grand, ivar, ll, ul)
-      } else if !(
-          zerop1(get_limit(grand, ivar, q_d_inf)).truthy() &&
-          zerop1(get_limit(grand, ivar, q_d_minf)).truthy()
-        ) {
+      } else if !(zerop1(get_limit(grand, ivar, q_d_inf)).truthy() &&
+        zerop1(get_limit(grand, ivar, q_d_minf)).truthy()) {
         // These limits must exist for the integral to converge.
         return diverg()
       } else {
@@ -936,10 +941,10 @@ fn mtoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
     ans
   } else if evenfn(grand, ivar).truthy() &&
     set(q_ear_loopstop, add2_star(Fix(1L), symval(q_ear_loopstop))).truthy() &&
-    {
+    ({
       ans = method_by_limits(grand, ivar, Fix(0L), q_d_inf)
       ans.truthy()
-    } {
+    }) {
     mul2(Fix(2L), ans)
   } else {
     Nil
@@ -1015,7 +1020,9 @@ fn mtorat(n : Value, d : Value, s : Value, ivar : Value) -> Value raise {
       n,
       d,
       s,
-      lfunc("mtorat-lambda", args => mtorat(arg(args, 0), arg(args, 1), arg(args, 2), ivar)),
+      lfunc("mtorat-lambda", args => {
+        mtorat(arg(args, 0), arg(args, 1), arg(args, 2), ivar)
+      }),
     )
     if s1.truthy() {
       return s1
@@ -1090,7 +1097,13 @@ fn zmtorat(
 }
 
 ///|
-fn pfrnum(f : Value, g : Value, n : Value, n2 : Value, ivar : Value) -> Value raise {
+fn pfrnum(
+  f : Value,
+  g : Value,
+  n : Value,
+  n2 : Value,
+  ivar : Value,
+) -> Value raise {
   let bs = bind_all([(q_varlist, list1(ivar)), (q_genvar, Nil)])
   defer unbind_all(bs)
   let f = polyform(f)
@@ -1099,7 +1112,10 @@ fn pfrnum(f : Value, g : Value, n : Value, n2 : Value, ivar : Value) -> Value ra
   let n2 = polyform(n2)
   let ivar = caadr(ratrep_star(ivar))
   let f = resprog0_var(ivar, f, g, n, n2)
-  list2(list2(pdis(cadr(f)), pdis(cddr(f))), list2(pdis(caar(f)), pdis(cdar(f))))
+  list2(
+    list2(pdis(cadr(f)), pdis(cddr(f))),
+    list2(pdis(caar(f)), pdis(cdar(f))),
+  )
 }
 
 ///|
@@ -1143,14 +1159,14 @@ fn ggrm(e : Value, ivar : Value) -> Value raise {
   let mut poly : Value = Nil
   let mut l : Value = Nil
   if expo0.truthy() &&
-    {
+    ({
       poly = sratsimp(div_star(e, power(q_d__pcte, expo0)))
       polyp_var(poly, ivar).truthy()
-    } &&
-    {
+    }) &&
+    ({
       l = catch_tag(q_ggrm, fn() { ggr(power(q_d__pcte, expo0), Nil, ivar) })
       l.truthy()
-    } {
+    }) {
     set(q_ear_mtoinf, Nil) |> ignore
     let mb = defint__mneg(subin_var(Fix(0L), cadr(l), ivar))
     poly = add2_star(
@@ -1202,9 +1218,7 @@ fn keyhole(n : Value, d : Value, ivar : Value) -> Value raise {
     lfunc("keyhole-region", args => {
       let j = arg(args, 0)
       // Ok if not on the positive real axis.
-      lbool(
-        !equal(d_imagpart(j), Fix(0L)) || eq(d_asksign(j), q_d_neg),
-      )
+      lbool(!equal(d_imagpart(j), Fix(0L)) || eq(d_asksign(j), q_d_neg))
     }),
     lfunc("keyhole-region1", args => {
       let j = arg(args, 0)
@@ -1290,7 +1304,8 @@ fn ssp(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   if !(zerop1(ll).truthy() && eq(ul, q_d_inf)) {
-    lisp_error("The assertion (AND (ZEROP1 LL) (EQ UL '$INF)) failed.") |> ignore
+    lisp_error("The assertion (AND (ZEROP1 LL) (EQ UL '$INF)) failed.")
+    |> ignore
   }
   // Get the argument of the involved trig function.
   let arg = involve_var(defint__exp(), ivar, list([q_p_sin, q_p_cos]))
@@ -1360,10 +1375,17 @@ fn ssp(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
 /// integrate(sin(x)^2/x^2,x,0,inf) = %pi/2*binomial(q-3/2,q-1)
 ///
 /// where q >= 2.
-fn scmp(c : Value, n : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn scmp(
+  c : Value,
+  n : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   // Compute sign(r)*r^(n-1)*integrate(sin(y)^k/y^n,y,0,inf)
   if !(zerop1(ll).truthy() && eq(ul, q_d_inf)) {
-    lisp_error("The assertion (AND (ZEROP1 LL) (EQ UL '$INF)) failed.") |> ignore
+    lisp_error("The assertion (AND (ZEROP1 LL) (EQ UL '$INF)) failed.")
+    |> ignore
   }
   let mult = nth(0, c)
   let r = nth(1, c)
@@ -1547,11 +1569,7 @@ fn scrat(sc : Value, b : Value, ivar : Value) -> Value raise {
       evenfn(exp_form, ivar).truthy() &&
       alike1(
         rat_form,
-        no_err_sub_var(
-          add2(q_d__pctpi, mul2(Fix(-1L), ivar)),
-          rat_form,
-          ivar,
-        ),
+        no_err_sub_var(add2(q_d__pctpi, mul2(Fix(-1L), ivar)), rat_form, ivar),
       ).truthy() {
       let ans = zto_pctpi2(rat_form, q_yy)
       if ans.truthy() {
@@ -1584,8 +1602,8 @@ fn intsc1(a : Value, b : Value, e : Value, ivar : Value) -> Value raise {
   let mut e = e
   let mut ivar = ivar
   let mut ans : Value = Nil
+  // pattern match sin(cc*x + bb)
   {
-    // pattern match sin(cc*x + bb)
     let arg = simple_trig_arg(trigarg, ivar)
     let cc = cdras(q_c, arg)
     let bb = cdras(q_b, arg)
@@ -1866,7 +1884,12 @@ fn intsc_antideriv(sc : Value, b : Value, ivar : Value) -> Value raise {
 ///|
 /// Is careful about substitution of limits where the denominator may be
 /// zero because of various assumptions made.
-fn sin_cos_intsubs(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn sin_cos_intsubs(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   if mplusp(defint__exp()).truthy() {
@@ -1882,7 +1905,12 @@ fn sin_cos_intsubs(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value 
 }
 
 ///|
-fn sin_cos_intsubs1(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn sin_cos_intsubs1(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   let rat_exp = d_rat(defint__exp(), Nil)
@@ -1895,12 +1923,19 @@ fn sin_cos_intsubs1(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value
 }
 
 ///|
-fn try_intsubs(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value raise {
+fn try_intsubs(
+  exp_ : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   let b0 = bind(q_ear_nodiverg, t)
   defer unbind(b0)
-  let ans = defint__catch_divergent(fn() { intsubs(defint__exp(), ll, ul, ivar) })
+  let ans = defint__catch_divergent(fn() {
+    intsubs(defint__exp(), ll, ul, ivar)
+  })
   if eq(ans, q_divergent) {
     Nil
   } else {
@@ -1909,7 +1944,12 @@ fn try_intsubs(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value rais
 }
 
 ///|
-fn try_defint(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn try_defint(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   let b0 = bind(q_ear_nodiverg, t)
@@ -1926,10 +1966,9 @@ fn try_defint(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
 /// Determine whether E is of the form sin(x)^m*cos(x)^n and return the
 /// list (m n).
 fn scprod(e : Value, ivar : Value) -> Value raise {
-  let great_minus_1 = lfunc("great-minus-1", args => ratgreaterp(
-    arg(args, 0),
-    Fix(-1L),
-  ))
+  let great_minus_1 = lfunc("great-minus-1", args => {
+    ratgreaterp(arg(args, 0), Fix(-1L))
+  })
   let mut m : Value = Nil
   let mut n : Value = Nil
   m = powerofx(e, mk(q_p_sin, [ivar]), great_minus_1, ivar)
@@ -1942,23 +1981,21 @@ fn scprod(e : Value, ivar : Value) -> Value raise {
     return list2(Fix(0L), n)
   }
   if mtimesp(e).truthy() &&
-    {
+    ({
       m = powerofx(cadr(e), mk(q_p_sin, [ivar]), great_minus_1, ivar)
       m.truthy() ||
-      {
+      ({
         n = powerofx(cadr(e), mk(q_p_cos, [ivar]), great_minus_1, ivar)
         n.truthy()
-      }
-    } &&
-    {
-      if m is Nil {
-        m = powerofx(caddr(e), mk(q_p_sin, [ivar]), great_minus_1, ivar)
-        m.truthy()
-      } else {
-        n = powerofx(caddr(e), mk(q_p_cos, [ivar]), great_minus_1, ivar)
-        n.truthy()
-      }
-    } &&
+      })
+    }) &&
+    (if m is Nil {
+      m = powerofx(caddr(e), mk(q_p_sin, [ivar]), great_minus_1, ivar)
+      m.truthy()
+    } else {
+      n = powerofx(caddr(e), mk(q_p_cos, [ivar]), great_minus_1, ivar)
+      n.truthy()
+    }) &&
     cdddr(e) is Nil {
     return list2(m, n)
   }

@@ -2,38 +2,92 @@
 // share/{hompack/lisp,lapack/blas}/stepns.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let stepns_litfh : Int = 4
+let stepns_litfh : Int32 = 4
 
 ///|
 fn stepns_dd01(f0 : Double, f1 : Double, dels : Double) -> Double {
-  (f1 + (-f0)) / dels
+  (f1 + -f0) / dels
 }
 
 ///|
-fn stepns_dd001(f0 : Double, fp0 : Double, f1 : Double, dels : Double) -> Double {
-  ((stepns_dd01(f0, f1, dels)) - fp0) / dels
+fn stepns_dd001(
+  f0 : Double,
+  fp0 : Double,
+  f1 : Double,
+  dels : Double,
+) -> Double {
+  (stepns_dd01(f0, f1, dels) - fp0) / dels
 }
 
 ///|
-fn stepns_dd011(f0 : Double, f1 : Double, fp1 : Double, dels : Double) -> Double {
-  (fp1 - (stepns_dd01(f0, f1, dels))) / dels
+fn stepns_dd011(
+  f0 : Double,
+  f1 : Double,
+  fp1 : Double,
+  dels : Double,
+) -> Double {
+  (fp1 - stepns_dd01(f0, f1, dels)) / dels
 }
 
 ///|
-fn stepns_dd0011(f0 : Double, fp0 : Double, f1 : Double, fp1 : Double, dels : Double) -> Double {
-  ((stepns_dd011(f0, f1, fp1, dels)) - (stepns_dd001(f0, fp0, f1, dels))) / dels
+fn stepns_dd0011(
+  f0 : Double,
+  fp0 : Double,
+  f1 : Double,
+  fp1 : Double,
+  dels : Double,
+) -> Double {
+  (stepns_dd011(f0, f1, fp1, dels) - stepns_dd001(f0, fp0, f1, dels)) / dels
 }
 
 ///|
-fn stepns_qofs(f0 : Double, fp0 : Double, f1 : Double, fp1 : Double, dels : Double, s : Double) -> Double {
-  ((((((stepns_dd0011(f0, fp0, f1, fp1, dels)) * (s - dels)) + (stepns_dd001(f0, fp0, f1, dels))) * s) + fp0) * s) + f0
+fn stepns_qofs(
+  f0 : Double,
+  fp0 : Double,
+  f1 : Double,
+  fp1 : Double,
+  dels : Double,
+  s : Double,
+) -> Double {
+  (
+    (
+      stepns_dd0011(f0, fp0, f1, fp1, dels) * (s - dels) +
+      stepns_dd001(f0, fp0, f1, dels)
+    ) *
+    s +
+    fp0
+  ) *
+  s +
+  f0
 }
 
 ///|
 /// Translated from HOMPACK routine STEPNS (share/{hompack/lisp,lapack/blas}/stepns.lisp).
-pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold : Double, h : Double, relerr : Double, abserr : Double, s : Double, y : FixedArray[Double], yp : FixedArray[Double], yold : FixedArray[Double], ypold : FixedArray[Double], a : FixedArray[Double], qr : FixedArray[Double], lenqr : Int, pivot : FixedArray[Int], work : FixedArray[Double], sspar : FixedArray[Double], par : FixedArray[Double], ipar : FixedArray[Int]) -> (Int, Int, Bool, Bool, Double, Double, Double, Double, Double) raise {
+pub fn stepns(
+  n : Int32,
+  nfe : Int32,
+  iflag : Int32,
+  start : Bool,
+  crash : Bool,
+  hold : Double,
+  h : Double,
+  relerr : Double,
+  abserr : Double,
+  s : Double,
+  y : FixedArray[Double],
+  yp : FixedArray[Double],
+  yold : FixedArray[Double],
+  ypold : FixedArray[Double],
+  a : FixedArray[Double],
+  qr : FixedArray[Double],
+  lenqr : Int32,
+  pivot : FixedArray[Int32],
+  work : FixedArray[Double],
+  sspar : FixedArray[Double],
+  par : FixedArray[Double],
+  ipar : FixedArray[Int32],
+) -> (Int32, Int32, Bool, Bool, Double, Double, Double, Double, Double) raise {
   let mut nfe = nfe
   let mut iflag = iflag
   let mut start = start
@@ -44,18 +98,18 @@ pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold 
   let mut abserr = abserr
   let mut s = s
   let mut fail_ : Bool = false
-  let mut ipp : Int = 0
-  let mut irho : Int = 0
-  let mut itangw : Int = 0
-  let mut itnum : Int = 0
-  let mut itz : Int = 0
-  let mut iw : Int = 0
-  let mut iwp : Int = 0
-  let mut iz0 : Int = 0
-  let mut iz1 : Int = 0
-  let mut j : Int = 0
-  let mut judy : Int = 0
-  let mut np1 : Int = 0
+  let mut ipp : Int32 = 0
+  let mut irho : Int32 = 0
+  let mut itangw : Int32 = 0
+  let mut itnum : Int32 = 0
+  let mut itz : Int32 = 0
+  let mut iw : Int32 = 0
+  let mut iwp : Int32 = 0
+  let mut iz0 : Int32 = 0
+  let mut iz1 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut judy : Int32 = 0
+  let mut np1 : Int32 = 0
   let mut dcalc : Double = 0.0
   let dels : Double = 0.0
   let f0 : Double = 0.0
@@ -74,7 +128,7 @@ pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold 
   tb1~: while true {
     match pc2 {
       0 => {
-        twou = ((Float::from_double(2.0)).to_double()) * (d1mach(4))
+        twou = Float::from_double(2.0).to_double() * d1mach(4)
         fouru = twou + twou
         np1 = n + 1
         ipp = 1
@@ -86,20 +140,21 @@ pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold 
         iz1 = iz0 + np1
         itangw = iz1 + np1
         crash = true
-        if s < ((Float::from_double(0.0)).to_double()) {
+        if s < Float::from_double(0.0).to_double() {
           return (nfe, iflag, start, crash, hold, h, relerr, abserr, s)
         }
-        if h < (fouru * (((Float::from_double(1.0)).to_double()) + s)) {
-          h = fouru * (((Float::from_double(1.0)).to_double()) + s)
+        if h < fouru * (Float::from_double(1.0).to_double() + s) {
+          h = fouru * (Float::from_double(1.0).to_double() + s)
           return (nfe, iflag, start, crash, hold, h, relerr, abserr, s)
         }
         temp = dnrm2(np1, y, 0, 1)
-        if (((Float::from_double(0.5)).to_double()) * ((relerr * temp) + abserr)) >= (twou * temp) {
+        if Float::from_double(0.5).to_double() * (relerr * temp + abserr) >=
+          twou * temp {
           pc2 = 1
           continue tb1~
         }
-        if relerr != ((Float::from_double(0.0)).to_double()) {
-          relerr = fouru * (((Float::from_double(1.0)).to_double()) + fouru)
+        if relerr != Float::from_double(0.0).to_double() {
+          relerr = fouru * (Float::from_double(1.0).to_double() + fouru)
           abserr = d_max(abserr, 0.0)
         } else {
           abserr = fouru * temp
@@ -114,16 +169,40 @@ pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold 
         }
         fail_ = false
         start = false
-        h = d_min(d_min(h, 0.1), f_sqrt(f_sqrt(((relerr * temp) + abserr))))
-        ypold[np1 - 1] = (Float::from_double(1.0)).to_double()
+        h = d_min(d_min(h, 0.1), f_sqrt(f_sqrt(relerr * temp + abserr)))
+        ypold[np1 - 1] = Float::from_double(1.0).to_double()
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt3 > 0 {
-          ypold[j - 1] = (Float::from_double(0.0)).to_double()
+          ypold[j - 1] = Float::from_double(0.0).to_double()
           j = j + 1
           cnt3 = cnt3 - 1
         }
-        let (mv4, mv5, mv6) = tangns(s, y, 0, yp, 0, work, itz - 1, ypold, a, qr, lenqr, pivot, work, ipp - 1, work, irho - 1, work, itangw - 1, nfe, n, iflag, par, ipar)
+        let (mv4, mv5, mv6) = tangns(
+          s,
+          y,
+          0,
+          yp,
+          0,
+          work,
+          itz - 1,
+          ypold,
+          a,
+          qr,
+          lenqr,
+          pivot,
+          work,
+          ipp - 1,
+          work,
+          irho - 1,
+          work,
+          itangw - 1,
+          nfe,
+          n,
+          iflag,
+          par,
+          ipar,
+        )
         s = mv4
         nfe = mv5
         iflag = mv6
@@ -137,17 +216,41 @@ pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold 
         let mut cnt7 = i_max(0, (np1 - 1 + 1) / 1)
         j = 1
         while cnt7 > 0 {
-          temp = y[j - 1] + (h * yp[j - 1])
-          work[((iw + j) - 1) - 1] = temp
-          work[((iz0 + j) - 1) - 1] = temp
+          temp = y[j - 1] + h * yp[j - 1]
+          work[iw + j - 1 - 1] = temp
+          work[iz0 + j - 1 - 1] = temp
           j = j + 1
           cnt7 = cnt7 - 1
         }
         let mut cnt8 = i_max(0, (stepns_litfh - 1 + 1) / 1)
         judy = 1
         while cnt8 > 0 {
-          rholen = (Float::from_double(-1.0)).to_double()
-          let (mv9, mv10, mv11) = tangns(rholen, work, iw - 1, work, iwp - 1, work, itz - 1, ypold, a, qr, lenqr, pivot, work, ipp - 1, work, irho - 1, work, itangw - 1, nfe, n, iflag, par, ipar)
+          rholen = Float::from_double(-1.0).to_double()
+          let (mv9, mv10, mv11) = tangns(
+            rholen,
+            work,
+            iw - 1,
+            work,
+            iwp - 1,
+            work,
+            itz - 1,
+            ypold,
+            a,
+            qr,
+            lenqr,
+            pivot,
+            work,
+            ipp - 1,
+            work,
+            irho - 1,
+            work,
+            itangw - 1,
+            nfe,
+            n,
+            iflag,
+            par,
+            ipar,
+          )
           rholen = mv9
           nfe = mv10
           iflag = mv11
@@ -161,21 +264,22 @@ pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold 
             rcalc = rholen
             dcopy(np1, work, iw - 1, 1, work, iz1 - 1, 1)
           } else if judy == 2 {
-            lcalc = (dnrm2(np1, work, itz - 1, 1)) / lcalc
+            lcalc = dnrm2(np1, work, itz - 1, 1) / lcalc
             rcalc = rholen / rcalc
           }
-          if (dnrm2(np1, work, itz - 1, 1)) <= ((relerr * (dnrm2(np1, work, iw - 1, 1))) + abserr) {
+          if dnrm2(np1, work, itz - 1, 1) <=
+            relerr * dnrm2(np1, work, iw - 1, 1) + abserr {
             pc2 = 5
             continue tb1~
           }
           judy = judy + 1
           cnt8 = cnt8 - 1
         }
-        if h <= (fouru * (((Float::from_double(1.0)).to_double()) + s)) {
+        if h <= fouru * (Float::from_double(1.0).to_double() + s) {
           iflag = 6
           return (nfe, iflag, start, crash, hold, h, relerr, abserr, s)
         }
-        h = ((Float::from_double(0.5)).to_double()) * h
+        h = Float::from_double(0.5).to_double() * h
         pc2 = 2
         continue tb1~
       }
@@ -188,17 +292,48 @@ pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold 
         let mut cnt12 = i_max(0, (np1 - 1 + 1) / 1)
         j = 1
         while cnt12 > 0 {
-          temp = stepns_qofs(yold[j - 1], ypold[j - 1], y[j - 1], yp[j - 1], hold, hold + h)
-          work[((iw + j) - 1) - 1] = temp
-          work[((iz0 + j) - 1) - 1] = temp
+          temp = stepns_qofs(
+            yold[j - 1],
+            ypold[j - 1],
+            y[j - 1],
+            yp[j - 1],
+            hold,
+            hold + h,
+          )
+          work[iw + j - 1 - 1] = temp
+          work[iz0 + j - 1 - 1] = temp
           j = j + 1
           cnt12 = cnt12 - 1
         }
         let mut cnt13 = i_max(0, (stepns_litfh - 1 + 1) / 1)
         judy = 1
         while cnt13 > 0 {
-          rholen = (Float::from_double(-1.0)).to_double()
-          let (mv14, mv15, mv16) = tangns(rholen, work, iw - 1, work, iwp - 1, work, itz - 1, yp, a, qr, lenqr, pivot, work, ipp - 1, work, irho - 1, work, itangw - 1, nfe, n, iflag, par, ipar)
+          rholen = Float::from_double(-1.0).to_double()
+          let (mv14, mv15, mv16) = tangns(
+            rholen,
+            work,
+            iw - 1,
+            work,
+            iwp - 1,
+            work,
+            itz - 1,
+            yp,
+            a,
+            qr,
+            lenqr,
+            pivot,
+            work,
+            ipp - 1,
+            work,
+            irho - 1,
+            work,
+            itangw - 1,
+            nfe,
+            n,
+            iflag,
+            par,
+            ipar,
+          )
           rholen = mv14
           nfe = mv15
           iflag = mv16
@@ -212,10 +347,11 @@ pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold 
             rcalc = rholen
             dcopy(np1, work, iw - 1, 1, work, iz1 - 1, 1)
           } else if judy == 2 {
-            lcalc = (dnrm2(np1, work, itz - 1, 1)) / lcalc
+            lcalc = dnrm2(np1, work, itz - 1, 1) / lcalc
             rcalc = rholen / rcalc
           }
-          if (dnrm2(np1, work, itz - 1, 1)) <= ((relerr * (dnrm2(np1, work, iw - 1, 1))) + abserr) {
+          if dnrm2(np1, work, itz - 1, 1) <=
+            relerr * dnrm2(np1, work, iw - 1, 1) + abserr {
             pc2 = 5
             continue tb1~
           }
@@ -224,11 +360,11 @@ pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold 
         }
         fail_ = true
         hfail = h
-        if h <= (fouru * (((Float::from_double(1.0)).to_double()) + s)) {
+        if h <= fouru * (Float::from_double(1.0).to_double() + s) {
           iflag = 6
           return (nfe, iflag, start, crash, hold, h, relerr, abserr, s)
         }
-        h = ((Float::from_double(0.5)).to_double()) * h
+        h = Float::from_double(0.5).to_double() * h
         pc2 = 4
         continue tb1~
       }
@@ -237,24 +373,38 @@ pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold 
         dcopy(np1, yp, 0, 1, ypold, 0, 1)
         dcopy(np1, work, iw - 1, 1, y, 0, 1)
         dcopy(np1, work, iwp - 1, 1, yp, 0, 1)
-        daxpy(np1, (-1.0), yold, 0, 1, work, iw - 1, 1)
+        daxpy(np1, -1.0, yold, 0, 1, work, iw - 1, 1)
         hold = dnrm2(np1, work, iw - 1, 1)
         s = s + hold
-        daxpy(np1, (-1.0), y, 0, 1, work, iz0 - 1, 1)
-        daxpy(np1, (-1.0), y, 0, 1, work, iz1 - 1, 1)
+        daxpy(np1, -1.0, y, 0, 1, work, iz0 - 1, 1)
+        daxpy(np1, -1.0, y, 0, 1, work, iz1 - 1, 1)
         dcalc = dnrm2(np1, work, iz0 - 1, 1)
-        if dcalc != ((Float::from_double(0.0)).to_double()) {
-          dcalc = (dnrm2(np1, work, iz1 - 1, 1)) / dcalc
+        if dcalc != Float::from_double(0.0).to_double() {
+          dcalc = dnrm2(np1, work, iz1 - 1, 1) / dcalc
         }
         if itnum == 1 {
-          lcalc = (Float::from_double(0.0)).to_double()
+          lcalc = Float::from_double(0.0).to_double()
         }
-        if ((lcalc + rcalc) + dcalc) == ((Float::from_double(0.0)).to_double()) {
+        if lcalc + rcalc + dcalc == Float::from_double(0.0).to_double() {
           ht = sspar[7 - 1] * hold
         } else {
-          ht = (f_pow((((Float::from_double(1.0)).to_double()) / (d_max(d_max((lcalc / sspar[1 - 1]), (rcalc / sspar[2 - 1])), (dcalc / sspar[3 - 1])))), (((Float::from_double(1.0)).to_double()) / sspar[8 - 1]))) * hold
+          ht = f_pow(
+              Float::from_double(1.0).to_double() /
+              d_max(
+                d_max(lcalc / sspar[1 - 1], rcalc / sspar[2 - 1]),
+                dcalc / sspar[3 - 1],
+              ),
+              Float::from_double(1.0).to_double() / sspar[8 - 1],
+            ) *
+            hold
         }
-        h = d_min(d_min(d_max(d_max(ht, (sspar[6 - 1] * hold)), sspar[4 - 1]), (sspar[7 - 1] * hold)), sspar[5 - 1])
+        h = d_min(
+          d_min(
+            d_max(d_max(ht, sspar[6 - 1] * hold), sspar[4 - 1]),
+            sspar[7 - 1] * hold,
+          ),
+          sspar[5 - 1],
+        )
         if itnum == 1 {
           h = d_max(h, hold)
         } else if itnum == stepns_litfh {
@@ -265,9 +415,7 @@ pub fn stepns(n : Int, nfe : Int, iflag : Int, start : Bool, crash : Bool, hold 
         }
         return (nfe, iflag, start, crash, hold, h, relerr, abserr, s)
       }
-      6 => {
-        return (nfe, iflag, start, crash, hold, h, relerr, abserr, s)
-      }
+      6 => return (nfe, iflag, start, crash, hold, h, relerr, abserr, s)
       _ => panic()
     }
   }

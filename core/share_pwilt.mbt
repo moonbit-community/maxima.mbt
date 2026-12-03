@@ -37,10 +37,7 @@ fn pwilt_add_parts(a : Value, b : Value) -> Value raise {
 
 ///|
 /// (reduce fn list) with no initial value.
-fn pwilt__reduce(
-  f : (Value, Value) -> Value raise,
-  l : Value,
-) -> Value raise {
+fn pwilt__reduce(f : (Value, Value) -> Value raise, l : Value) -> Value raise {
   if l is Nil {
     // (reduce f nil) calls f with no arguments; not reached here.
     return Nil
@@ -57,10 +54,9 @@ fn pwilt_mult_parts(a : Value, b : Value) -> Value raise {
   pwilt__reduce(
     (x, y) => pwilt_add_parts(x, y),
     mapcar(
-      ap => mapcar(
-        bp => cons(add2(car(ap), car(bp)), mul2(cdr(ap), cdr(bp))),
-        b,
-      ),
+      ap => {
+        mapcar(bp => cons(add2(car(ap), car(bp)), mul2(cdr(ap), cdr(bp))), b)
+      },
       a,
     ),
   )
@@ -127,7 +123,12 @@ fn pwilt__hstep(x : Value) -> Value raise {
 }
 
 ///|
-fn pwilt_one_part(p : Value, s : Value, x : Value, xtemp : Value) -> Value raise {
+fn pwilt_one_part(
+  p : Value,
+  s : Value,
+  x : Value,
+  xtemp : Value,
+) -> Value raise {
   let xnew = add2(x, car(p))
   let lexp = cdr(p)
   if freeof(s, lexp).truthy() {
@@ -168,14 +169,14 @@ fn pwilt_subst_periodic(e : Value) -> Value raise {
 /// (This does not expand or simplify, so it may overestimate the degree.)
 fn pwilt_polynomial_degree(e : Value, s : Value) -> Value raise {
   // RETURN-FROM PWILT-POLYNOMIAL-DEGREE NIL is signalled with None.
-  fn recurse(e : Value) -> Int? raise {
+  fn recurse(e : Value) -> Int32? raise {
     let e = specrepcheck(e)
     if alike1(s, e).truthy() {
       Some(1)
     } else if freeof(s, e).truthy() {
       Some(0)
     } else if mplusp(e).truthy() {
-      let mut m : Int? = None
+      let mut m : Int32? = None
       for x in cdr(e).iter() {
         match recurse(x) {
           None => return None
@@ -272,13 +273,13 @@ fn pwilt2(e : Value, s : Value, x : Value) -> Value raise {
   if !(d_listp(solns).truthy() &&
     d_listp(mults).truthy() &&
     length(solns) == length(mults) &&
-    {
+    ({
       let mut sum : Value = Fix(0L)
       for m in cdr(mults).iter() {
         sum = num_add(sum, m)
       }
       num_eq(d_deg, sum)
-    }) {
+    })) {
     return fail()
   }
   let terms = Collector::new()

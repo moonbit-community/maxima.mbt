@@ -111,14 +111,14 @@ fn sinc_float(x : Value) -> Value raise {
 }
 
 ///|
-fn simp__pctsinc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctsinc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   if length(cdr(form)) != 1 {
-    wna_err(
-      form,
-      required_arg_count=int(1),
-      pretty_name=mk(q_p_sinc, [q_d_x]),
-    )
+    wna_err(form, required_arg_count=int(1), pretty_name=mk(q_p_sinc, [q_d_x]))
     |> ignore
   }
   let x = simpcheck(nth(1, form), p__pctsimpflag)
@@ -232,8 +232,7 @@ fn init_sinc() -> Unit raise {
     list2(list1(q_d_x), maxima_lit("(cos(x)-sinc(x))/x")),
   )
   |> ignore
-  putprop(q_p_sinc, lread("((x) ((%expintegral_si) x))"), q_integral)
-  |> ignore
+  putprop(q_p_sinc, lread("((x) ((%expintegral_si) x))"), q_integral) |> ignore
   setf_get(
     q_p_sinc,
     q_exp_form,

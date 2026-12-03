@@ -14,7 +14,7 @@
 let server__q_trace_output : Value = sym("*trace-output*")
 
 ///|
-fn server__socket_fd(sock : Value) -> Int raise {
+fn server__socket_fd(sock : Value) -> Int32 raise {
   to_int(struct_ref(sock, 0))
 }
 
@@ -25,7 +25,7 @@ fn server__socket_output(sock : Value) -> Value raise {
 
 ///|
 /// An output stream writing to the file descriptor FD.
-fn server__fd_output_stream(fd : Int, name : String) -> Value {
+fn server__fd_output_stream(fd : Int32, name : String) -> Value {
   let st : LStream = {
     input: "",
     pos: 0,
@@ -44,7 +44,7 @@ fn server__fd_output_stream(fd : Int, name : String) -> Value {
 ///|
 /// Reads the next chunk of input from the file descriptor FD, for the
 /// console input stream; None at end of file.
-fn server__fd_reader(fd : Int) -> () -> String? {
+fn server__fd_reader(fd : Int32) -> () -> String? {
   () => {
     flush_stdout()
     let s = fd_read_string(fd)
@@ -57,7 +57,7 @@ fn server__fd_reader(fd : Int) -> () -> String? {
 }
 
 ///|
-fn setup_client(port : Value, host? : Value = Str("localhost")) -> Value raise {
+fn setup_client(port : Value, host~ : Value = Str("localhost")) -> Value raise {
   let (sock, condition) = (fn() -> (Value, Value) raise {
     (open_socket(host, port), Nil)
   })() catch {
@@ -96,7 +96,7 @@ fn close_client() -> Value raise {
 
 ///|
 /// Open a socket connection to `host' at `port'.  (From CLOCC.)
-fn open_socket(host : Value, port : Value, bin? : Value = Nil) -> Value raise {
+fn open_socket(host : Value, port : Value, bin~ : Value = Nil) -> Value raise {
   ignore(bin)
   let host = match host {
     Str(h) => h
@@ -118,10 +118,10 @@ fn open_socket(host : Value, port : Value, bin? : Value = Nil) -> Value raise {
   let fd = tcp_connect(host, to_int(port))
   if fd < 0 {
     raise LispError::SimpleError(
-      format_to_string("Socket error in \"connect\": could not connect to ~A:~A", [
-        Str(host),
-        port,
-      ]),
+      format_to_string(
+        "Socket error in \"connect\": could not connect to ~A:~A",
+        [Str(host), port],
+      ),
     )
   }
   make_struct("socket-stream", [
@@ -131,7 +131,7 @@ fn open_socket(host : Value, port : Value, bin? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn start_client(port : Value, host? : Value = Str("localhost")) -> Value raise {
+fn start_client(port : Value, host~ : Value = Str("localhost")) -> Value raise {
   format(t, "Connecting Maxima to server on port ~a~%", [port]) |> ignore
   set(q_d_in_netmath, t) |> ignore
   set(q_d_show_openplot, Nil) |> ignore
@@ -162,9 +162,7 @@ fn xchdir(w : Value) -> Value raise {
   if change_directory(lstring(w)) {
     Fix(0L)
   } else {
-    raise LispError::SimpleError(
-      format_to_string("Error in chdir(~S)", [w]),
-    )
+    raise LispError::SimpleError(format_to_string("Error in chdir(~S)", [w]))
   }
 }
 

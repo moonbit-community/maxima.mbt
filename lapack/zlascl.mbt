@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zlascl.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zlascl_zero : Double = 0.0
 
@@ -11,7 +10,19 @@ let zlascl_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine ZLASCL (share/lapack/{blas,lapack}/zlascl.lisp).
-pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, m : Int, n : Int, a : FixedArray[Complex], a_off : Int, lda : Int, info : Int) -> Int {
+pub fn zlascl(
+  type_ : String,
+  kl : Int32,
+  ku : Int32,
+  cfrom : Double,
+  cto : Double,
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut bignum : Double = 0.0
   let mut cfrom1 : Double = 0.0
@@ -20,13 +31,13 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
   let mut ctoc : Double = 0.0
   let mut mul : Double = 0.0
   let mut smlnum : Double = 0.0
-  let mut i : Int = 0
-  let mut itype : Int = 0
-  let mut j : Int = 0
-  let mut k1 : Int = 0
-  let mut k2 : Int = 0
-  let mut k3 : Int = 0
-  let mut k4 : Int = 0
+  let mut i : Int32 = 0
+  let mut itype : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut k3 : Int32 = 0
+  let mut k4 : Int32 = 0
   let mut done : Bool = false
   let mut pc2 = 0
   tb1~: while true {
@@ -50,24 +61,28 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
         } else {
           itype = -1
         }
-        if itype == (-1) {
+        if itype == -1 {
           info = -1
-        } else if (cfrom == zlascl_zero) || disnan(cfrom) {
+        } else if cfrom == zlascl_zero || disnan(cfrom) {
           info = -4
         } else if disnan(cto) {
           info = -5
         } else if m < 0 {
           info = -6
-        } else if (n < 0) || ((itype == 4) && (n != m)) || ((itype == 5) && (n != m)) {
+        } else if n < 0 || (itype == 4 && n != m) || (itype == 5 && n != m) {
           info = -7
-        } else if (itype <= 3) && (lda < (i_max(1, m))) {
+        } else if itype <= 3 && lda < i_max(1, m) {
           info = -9
         } else if itype >= 4 {
-          if (kl < 0) || (kl > (i_max((m + (-1)), 0))) {
+          if kl < 0 || kl > i_max(m + -1, 0) {
             info = -2
-          } else if (ku < 0) || (ku > (i_max((n + (-1)), 0))) || (((itype == 4) || (itype == 5)) && (kl != ku)) {
+          } else if ku < 0 ||
+            ku > i_max(n + -1, 0) ||
+            ((itype == 4 || itype == 5) && kl != ku) {
             info = -3
-          } else if ((itype == 4) && (lda < (kl + 1))) || ((itype == 5) && (lda < (ku + 1))) || ((itype == 6) && (lda < (((2 * kl) + ku) + 1))) {
+          } else if (itype == 4 && lda < kl + 1) ||
+            (itype == 5 && lda < ku + 1) ||
+            (itype == 6 && lda < 2 * kl + ku + 1) {
             info = -9
           }
         }
@@ -75,7 +90,7 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
           xerbla("ZLASCL", -info)
           return info
         }
-        if (n == 0) || (m == 0) {
+        if n == 0 || m == 0 {
           return info
         }
         smlnum = dlamch("S")
@@ -97,11 +112,11 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
             mul = ctoc
             done = true
             cfromc = zlascl_one
-          } else if ((d_abs(cfrom1)) > (d_abs(ctoc))) && (ctoc != zlascl_zero) {
+          } else if d_abs(cfrom1) > d_abs(ctoc) && ctoc != zlascl_zero {
             mul = smlnum
             done = false
             cfromc = cfrom1
-          } else if (d_abs(cto1)) > (d_abs(cfromc)) {
+          } else if d_abs(cto1) > d_abs(cfromc) {
             mul = bignum
             done = false
             ctoc = cto1
@@ -117,7 +132,10 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
             let mut cnt4 = i_max(0, (m - 1 + 1) / 1)
             i = 1
             while cnt4 > 0 {
-              a[a_off + ((i - 1) + lda * (j - 1))] = c_mul_d(a[a_off + ((i - 1) + lda * (j - 1))], mul)
+              a[a_off + (i - 1 + lda * (j - 1))] = c_mul_d(
+                a[a_off + (i - 1 + lda * (j - 1))],
+                mul,
+              )
               i = i + 1
               cnt4 = cnt4 - 1
             }
@@ -131,7 +149,10 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
             let mut cnt6 = i_max(0, (m - j + 1) / 1)
             i = j
             while cnt6 > 0 {
-              a[a_off + ((i - 1) + lda * (j - 1))] = c_mul_d(a[a_off + ((i - 1) + lda * (j - 1))], mul)
+              a[a_off + (i - 1 + lda * (j - 1))] = c_mul_d(
+                a[a_off + (i - 1 + lda * (j - 1))],
+                mul,
+              )
               i = i + 1
               cnt6 = cnt6 - 1
             }
@@ -142,10 +163,13 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
           let mut cnt7 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt7 > 0 {
-            let mut cnt8 = i_max(0, ((i_min(j, m)) - 1 + 1) / 1)
+            let mut cnt8 = i_max(0, (i_min(j, m) - 1 + 1) / 1)
             i = 1
             while cnt8 > 0 {
-              a[a_off + ((i - 1) + lda * (j - 1))] = c_mul_d(a[a_off + ((i - 1) + lda * (j - 1))], mul)
+              a[a_off + (i - 1 + lda * (j - 1))] = c_mul_d(
+                a[a_off + (i - 1 + lda * (j - 1))],
+                mul,
+              )
               i = i + 1
               cnt8 = cnt8 - 1
             }
@@ -156,10 +180,13 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
           let mut cnt9 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt9 > 0 {
-            let mut cnt10 = i_max(0, ((i_min((j + 1), m)) - 1 + 1) / 1)
+            let mut cnt10 = i_max(0, (i_min(j + 1, m) - 1 + 1) / 1)
             i = 1
             while cnt10 > 0 {
-              a[a_off + ((i - 1) + lda * (j - 1))] = c_mul_d(a[a_off + ((i - 1) + lda * (j - 1))], mul)
+              a[a_off + (i - 1 + lda * (j - 1))] = c_mul_d(
+                a[a_off + (i - 1 + lda * (j - 1))],
+                mul,
+              )
               i = i + 1
               cnt10 = cnt10 - 1
             }
@@ -172,10 +199,13 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
           let mut cnt11 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt11 > 0 {
-            let mut cnt12 = i_max(0, ((i_min(k3, (k4 + (-j)))) - 1 + 1) / 1)
+            let mut cnt12 = i_max(0, (i_min(k3, k4 + -j) - 1 + 1) / 1)
             i = 1
             while cnt12 > 0 {
-              a[a_off + ((i - 1) + lda * (j - 1))] = c_mul_d(a[a_off + ((i - 1) + lda * (j - 1))], mul)
+              a[a_off + (i - 1 + lda * (j - 1))] = c_mul_d(
+                a[a_off + (i - 1 + lda * (j - 1))],
+                mul,
+              )
               i = i + 1
               cnt12 = cnt12 - 1
             }
@@ -188,10 +218,13 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
           let mut cnt13 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt13 > 0 {
-            let mut cnt14 = i_max(0, (k3 - (i_max((k1 + (-j)), 1)) + 1) / 1)
-            i = i_max((k1 + (-j)), 1)
+            let mut cnt14 = i_max(0, (k3 - i_max(k1 + -j, 1) + 1) / 1)
+            i = i_max(k1 + -j, 1)
             while cnt14 > 0 {
-              a[a_off + ((i - 1) + lda * (j - 1))] = c_mul_d(a[a_off + ((i - 1) + lda * (j - 1))], mul)
+              a[a_off + (i - 1 + lda * (j - 1))] = c_mul_d(
+                a[a_off + (i - 1 + lda * (j - 1))],
+                mul,
+              )
               i = i + 1
               cnt14 = cnt14 - 1
             }
@@ -199,17 +232,23 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
             cnt13 = cnt13 - 1
           }
         } else if itype == 6 {
-          k1 = (kl + ku) + 2
+          k1 = kl + ku + 2
           k2 = kl + 1
-          k3 = ((2 * kl) + ku) + 1
-          k4 = ((kl + ku) + 1) + m
+          k3 = 2 * kl + ku + 1
+          k4 = kl + ku + 1 + m
           let mut cnt15 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt15 > 0 {
-            let mut cnt16 = i_max(0, ((i_min(k3, (k4 + (-j)))) - (i_max((k1 + (-j)), k2)) + 1) / 1)
-            i = i_max((k1 + (-j)), k2)
+            let mut cnt16 = i_max(
+              0,
+              (i_min(k3, k4 + -j) - i_max(k1 + -j, k2) + 1) / 1,
+            )
+            i = i_max(k1 + -j, k2)
             while cnt16 > 0 {
-              a[a_off + ((i - 1) + lda * (j - 1))] = c_mul_d(a[a_off + ((i - 1) + lda * (j - 1))], mul)
+              a[a_off + (i - 1 + lda * (j - 1))] = c_mul_d(
+                a[a_off + (i - 1 + lda * (j - 1))],
+                mul,
+              )
               i = i + 1
               cnt16 = cnt16 - 1
             }
@@ -223,9 +262,7 @@ pub fn zlascl(type_ : String, kl : Int, ku : Int, cfrom : Double, cto : Double, 
         }
         return info
       }
-      2 => {
-        return info
-      }
+      2 => return info
       _ => panic()
     }
   }

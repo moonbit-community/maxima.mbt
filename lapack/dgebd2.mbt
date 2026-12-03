@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dgebd2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dgebd2_zero : Double = 0.0
 
@@ -11,15 +10,32 @@ let dgebd2_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DGEBD2 (share/lapack/{blas,lapack}/dgebd2.lisp).
-pub fn dgebd2(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, d : FixedArray[Double], d_off : Int, e : FixedArray[Double], e_off : Int, tauq : FixedArray[Double], tauq_off : Int, taup : FixedArray[Double], taup_off : Int, work : FixedArray[Double], work_off : Int, info : Int) -> Int {
+pub fn dgebd2(
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  e : FixedArray[Double],
+  e_off : Int32,
+  tauq : FixedArray[Double],
+  tauq_off : Int32,
+  taup : FixedArray[Double],
+  taup_off : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   info = 0
   if m < 0 {
     info = -1
   } else if n < 0 {
     info = -2
-  } else if lda < (i_max(1, m)) {
+  } else if lda < i_max(1, m) {
     info = -4
   }
   if info < 0 {
@@ -30,21 +46,61 @@ pub fn dgebd2(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, 
     let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
     i = 1
     while cnt2 > 0 {
-      let (mv3, mv4) = dlarfg(((m - i) + 1), a[a_off + ((i - 1) + lda * (i - 1))], a, a_off + (((i_min((i + 1), m)) - 1) + lda * (i - 1)), 1, tauq[tauq_off + (i - 1)])
-      a[a_off + ((i - 1) + lda * (i - 1))] = mv3
+      let (mv3, mv4) = dlarfg(
+        m - i + 1,
+        a[a_off + (i - 1 + lda * (i - 1))],
+        a,
+        a_off + (i_min(i + 1, m) - 1 + lda * (i - 1)),
+        1,
+        tauq[tauq_off + (i - 1)],
+      )
+      a[a_off + (i - 1 + lda * (i - 1))] = mv3
       tauq[tauq_off + (i - 1)] = mv4
-      d[d_off + (i - 1)] = a[a_off + ((i - 1) + lda * (i - 1))]
-      a[a_off + ((i - 1) + lda * (i - 1))] = dgebd2_one
-      dlarf("Left", ((m - i) + 1), (n - i), a, a_off + ((i - 1) + lda * (i - 1)), 1, tauq[tauq_off + (i - 1)], a, a_off + ((i - 1) + lda * ((i + 1) - 1)), lda, work, work_off)
-      a[a_off + ((i - 1) + lda * (i - 1))] = d[d_off + (i - 1)]
+      d[d_off + (i - 1)] = a[a_off + (i - 1 + lda * (i - 1))]
+      a[a_off + (i - 1 + lda * (i - 1))] = dgebd2_one
+      dlarf(
+        "Left",
+        m - i + 1,
+        n - i,
+        a,
+        a_off + (i - 1 + lda * (i - 1)),
+        1,
+        tauq[tauq_off + (i - 1)],
+        a,
+        a_off + (i - 1 + lda * (i + 1 - 1)),
+        lda,
+        work,
+        work_off,
+      )
+      a[a_off + (i - 1 + lda * (i - 1))] = d[d_off + (i - 1)]
       if i < n {
-        let (mv5, mv6) = dlarfg((n - i), a[a_off + ((i - 1) + lda * ((i + 1) - 1))], a, a_off + ((i - 1) + lda * ((i_min((i + 2), n)) - 1)), lda, taup[taup_off + (i - 1)])
-        a[a_off + ((i - 1) + lda * ((i + 1) - 1))] = mv5
+        let (mv5, mv6) = dlarfg(
+          n - i,
+          a[a_off + (i - 1 + lda * (i + 1 - 1))],
+          a,
+          a_off + (i - 1 + lda * (i_min(i + 2, n) - 1)),
+          lda,
+          taup[taup_off + (i - 1)],
+        )
+        a[a_off + (i - 1 + lda * (i + 1 - 1))] = mv5
         taup[taup_off + (i - 1)] = mv6
-        e[e_off + (i - 1)] = a[a_off + ((i - 1) + lda * ((i + 1) - 1))]
-        a[a_off + ((i - 1) + lda * ((i + 1) - 1))] = dgebd2_one
-        dlarf("Right", (m - i), (n - i), a, a_off + ((i - 1) + lda * ((i + 1) - 1)), lda, taup[taup_off + (i - 1)], a, a_off + (((i + 1) - 1) + lda * ((i + 1) - 1)), lda, work, work_off)
-        a[a_off + ((i - 1) + lda * ((i + 1) - 1))] = e[e_off + (i - 1)]
+        e[e_off + (i - 1)] = a[a_off + (i - 1 + lda * (i + 1 - 1))]
+        a[a_off + (i - 1 + lda * (i + 1 - 1))] = dgebd2_one
+        dlarf(
+          "Right",
+          m - i,
+          n - i,
+          a,
+          a_off + (i - 1 + lda * (i + 1 - 1)),
+          lda,
+          taup[taup_off + (i - 1)],
+          a,
+          a_off + (i + 1 - 1 + lda * (i + 1 - 1)),
+          lda,
+          work,
+          work_off,
+        )
+        a[a_off + (i - 1 + lda * (i + 1 - 1))] = e[e_off + (i - 1)]
       } else {
         taup[taup_off + (i - 1)] = dgebd2_zero
       }
@@ -55,21 +111,61 @@ pub fn dgebd2(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, 
     let mut cnt7 = i_max(0, (m - 1 + 1) / 1)
     i = 1
     while cnt7 > 0 {
-      let (mv8, mv9) = dlarfg(((n - i) + 1), a[a_off + ((i - 1) + lda * (i - 1))], a, a_off + ((i - 1) + lda * ((i_min((i + 1), n)) - 1)), lda, taup[taup_off + (i - 1)])
-      a[a_off + ((i - 1) + lda * (i - 1))] = mv8
+      let (mv8, mv9) = dlarfg(
+        n - i + 1,
+        a[a_off + (i - 1 + lda * (i - 1))],
+        a,
+        a_off + (i - 1 + lda * (i_min(i + 1, n) - 1)),
+        lda,
+        taup[taup_off + (i - 1)],
+      )
+      a[a_off + (i - 1 + lda * (i - 1))] = mv8
       taup[taup_off + (i - 1)] = mv9
-      d[d_off + (i - 1)] = a[a_off + ((i - 1) + lda * (i - 1))]
-      a[a_off + ((i - 1) + lda * (i - 1))] = dgebd2_one
-      dlarf("Right", (m - i), ((n - i) + 1), a, a_off + ((i - 1) + lda * (i - 1)), lda, taup[taup_off + (i - 1)], a, a_off + (((i_min((i + 1), m)) - 1) + lda * (i - 1)), lda, work, work_off)
-      a[a_off + ((i - 1) + lda * (i - 1))] = d[d_off + (i - 1)]
+      d[d_off + (i - 1)] = a[a_off + (i - 1 + lda * (i - 1))]
+      a[a_off + (i - 1 + lda * (i - 1))] = dgebd2_one
+      dlarf(
+        "Right",
+        m - i,
+        n - i + 1,
+        a,
+        a_off + (i - 1 + lda * (i - 1)),
+        lda,
+        taup[taup_off + (i - 1)],
+        a,
+        a_off + (i_min(i + 1, m) - 1 + lda * (i - 1)),
+        lda,
+        work,
+        work_off,
+      )
+      a[a_off + (i - 1 + lda * (i - 1))] = d[d_off + (i - 1)]
       if i < m {
-        let (mv10, mv11) = dlarfg((m - i), a[a_off + (((i + 1) - 1) + lda * (i - 1))], a, a_off + (((i_min((i + 2), m)) - 1) + lda * (i - 1)), 1, tauq[tauq_off + (i - 1)])
-        a[a_off + (((i + 1) - 1) + lda * (i - 1))] = mv10
+        let (mv10, mv11) = dlarfg(
+          m - i,
+          a[a_off + (i + 1 - 1 + lda * (i - 1))],
+          a,
+          a_off + (i_min(i + 2, m) - 1 + lda * (i - 1)),
+          1,
+          tauq[tauq_off + (i - 1)],
+        )
+        a[a_off + (i + 1 - 1 + lda * (i - 1))] = mv10
         tauq[tauq_off + (i - 1)] = mv11
-        e[e_off + (i - 1)] = a[a_off + (((i + 1) - 1) + lda * (i - 1))]
-        a[a_off + (((i + 1) - 1) + lda * (i - 1))] = dgebd2_one
-        dlarf("Left", (m - i), (n - i), a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1, tauq[tauq_off + (i - 1)], a, a_off + (((i + 1) - 1) + lda * ((i + 1) - 1)), lda, work, work_off)
-        a[a_off + (((i + 1) - 1) + lda * (i - 1))] = e[e_off + (i - 1)]
+        e[e_off + (i - 1)] = a[a_off + (i + 1 - 1 + lda * (i - 1))]
+        a[a_off + (i + 1 - 1 + lda * (i - 1))] = dgebd2_one
+        dlarf(
+          "Left",
+          m - i,
+          n - i,
+          a,
+          a_off + (i + 1 - 1 + lda * (i - 1)),
+          1,
+          tauq[tauq_off + (i - 1)],
+          a,
+          a_off + (i + 1 - 1 + lda * (i + 1 - 1)),
+          lda,
+          work,
+          work_off,
+        )
+        a[a_off + (i + 1 - 1 + lda * (i - 1))] = e[e_off + (i - 1)]
       } else {
         tauq[tauq_off + (i - 1)] = dgebd2_zero
       }

@@ -2,34 +2,44 @@
 // share/lapack/{blas,lapack}/dgelqf.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DGELQF (share/lapack/{blas,lapack}/dgelqf.lisp).
-pub fn dgelqf(m : Int, n : Int, a : FixedArray[Double], lda : Int, tau : FixedArray[Double], tau_off : Int, work : FixedArray[Double], work_off : Int, lwork : Int, info : Int) -> Int {
+pub fn dgelqf(
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Double],
+  lda : Int32,
+  tau : FixedArray[Double],
+  tau_off : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  lwork : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
-  let mut i : Int = 0
-  let mut ib : Int = 0
-  let mut iinfo : Int = 0
-  let mut iws : Int = 0
-  let mut k : Int = 0
-  let mut ldwork : Int = 0
-  let mut lwkopt : Int = 0
-  let mut nb : Int = 0
-  let mut nbmin : Int = 0
-  let mut nx : Int = 0
+  let mut i : Int32 = 0
+  let mut ib : Int32 = 0
+  let mut iinfo : Int32 = 0
+  let mut iws : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ldwork : Int32 = 0
+  let mut lwkopt : Int32 = 0
+  let mut nb : Int32 = 0
+  let mut nbmin : Int32 = 0
+  let mut nx : Int32 = 0
   let mut lquery : Bool = false
   info = 0
-  nb = ilaenv(1, "DGELQF", " ", m, n, (-1), (-1))
+  nb = ilaenv(1, "DGELQF", " ", m, n, -1, -1)
   lwkopt = m * nb
   work[work_off + (1 - 1)] = lwkopt.to_double()
-  lquery = lwork == (-1)
+  lquery = lwork == -1
   if m < 0 {
     info = -1
   } else if n < 0 {
     info = -2
-  } else if lda < (i_max(1, m)) {
+  } else if lda < i_max(1, m) {
     info = -4
-  } else if (lwork < (i_max(1, m))) && !lquery {
+  } else if lwork < i_max(1, m) && !lquery {
     info = -7
   }
   if info != 0 {
@@ -46,28 +56,72 @@ pub fn dgelqf(m : Int, n : Int, a : FixedArray[Double], lda : Int, tau : FixedAr
   nbmin = 2
   nx = 0
   iws = m
-  if (nb > 1) && (nb < k) {
-    nx = i_max(0, ilaenv(3, "DGELQF", " ", m, n, (-1), (-1)))
+  if nb > 1 && nb < k {
+    nx = i_max(0, ilaenv(3, "DGELQF", " ", m, n, -1, -1))
     if nx < k {
       ldwork = m
       iws = ldwork * nb
       if lwork < iws {
         nb = lwork / ldwork
-        nbmin = i_max(2, ilaenv(2, "DGELQF", " ", m, n, (-1), (-1)))
+        nbmin = i_max(2, ilaenv(2, "DGELQF", " ", m, n, -1, -1))
       }
     }
   }
-  if (nb >= nbmin) && (nb < k) && (nx < k) {
+  if nb >= nbmin && nb < k && nx < k {
     let step3 = nb
-    let mut cnt2 = i_max(0, ((k + (-nx)) - 1 + step3) / step3)
+    let mut cnt2 = i_max(0, (k + -nx - 1 + step3) / step3)
     i = 1
     while cnt2 > 0 {
-      ib = i_min(((k - i) + 1), nb)
-      let mv4 = dgelq2(ib, ((n - i) + 1), a, (i - 1) + lda * (i - 1), lda, tau, tau_off + (i - 1), work, work_off, iinfo)
+      ib = i_min(k - i + 1, nb)
+      let mv4 = dgelq2(
+        ib,
+        n - i + 1,
+        a,
+        i - 1 + lda * (i - 1),
+        lda,
+        tau,
+        tau_off + (i - 1),
+        work,
+        work_off,
+        iinfo,
+      )
       iinfo = mv4
-      if (i + ib) <= m {
-        dlarft("Forward", "Rowwise", ((n - i) + 1), ib, a, (i - 1) + lda * (i - 1), lda, tau, tau_off + (i - 1), work, work_off, ldwork)
-        dlarfb("Right", "No transpose", "Forward", "Rowwise", (((m - i) - ib) + 1), ((n - i) + 1), ib, a, (i - 1) + lda * (i - 1), lda, work, work_off, ldwork, a, ((i + ib) - 1) + lda * (i - 1), lda, work, work_off + ((ib + 1) - 1), ldwork)
+      if i + ib <= m {
+        dlarft(
+          "Forward",
+          "Rowwise",
+          n - i + 1,
+          ib,
+          a,
+          i - 1 + lda * (i - 1),
+          lda,
+          tau,
+          tau_off + (i - 1),
+          work,
+          work_off,
+          ldwork,
+        )
+        dlarfb(
+          "Right",
+          "No transpose",
+          "Forward",
+          "Rowwise",
+          m - i - ib + 1,
+          n - i + 1,
+          ib,
+          a,
+          i - 1 + lda * (i - 1),
+          lda,
+          work,
+          work_off,
+          ldwork,
+          a,
+          i + ib - 1 + lda * (i - 1),
+          lda,
+          work,
+          work_off + (ib + 1 - 1),
+          ldwork,
+        )
       }
       i = i + nb
       cnt2 = cnt2 - 1
@@ -76,7 +130,18 @@ pub fn dgelqf(m : Int, n : Int, a : FixedArray[Double], lda : Int, tau : FixedAr
     i = 1
   }
   if i <= k {
-    let mv5 = dgelq2(((m - i) + 1), ((n - i) + 1), a, (i - 1) + lda * (i - 1), lda, tau, tau_off + (i - 1), work, work_off, iinfo)
+    let mv5 = dgelq2(
+      m - i + 1,
+      n - i + 1,
+      a,
+      i - 1 + lda * (i - 1),
+      lda,
+      tau,
+      tau_off + (i - 1),
+      work,
+      work_off,
+      iinfo,
+    )
     iinfo = mv5
   }
   work[work_off + (1 - 1)] = iws.to_double()

@@ -2,21 +2,26 @@
 // share/odepack/src/dvnorm.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DVNORM (share/odepack/src/dvnorm.lisp).
-pub fn dvnorm(n : Int, v : FixedArray[Double], v_off : Int, w : FixedArray[Double], w_off : Int) -> Double {
+pub fn dvnorm(
+  n : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  w : FixedArray[Double],
+  w_off : Int32,
+) -> Double {
   let mut sum : Double = 0.0
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   let mut dvnorm_v : Double = 0.0
   sum = 0.0
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
   i = 1
   while cnt2 > 0 {
-    sum = sum + (d_sq(v[v_off + (i - 1)] * w[w_off + (i - 1)]))
+    sum = sum + d_sq(v[v_off + (i - 1)] * w[w_off + (i - 1)])
     i = i + 1
     cnt2 = cnt2 - 1
   }
-  dvnorm_v = f_sqrt((sum / (n.to_double())))
+  dvnorm_v = f_sqrt(sum / n.to_double())
   dvnorm_v
 }

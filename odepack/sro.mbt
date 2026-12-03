@@ -2,19 +2,33 @@
 // share/odepack/src/sro.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine SRO (share/odepack/src/sro.lisp).
-pub fn sro(n : Int, ip : FixedArray[Int], ip_off : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_off : Int, a : FixedArray[Double], a_off : Int, q : FixedArray[Int], q_off : Int, r : FixedArray[Int], r_off : Int, dflag : Bool) -> Unit {
+pub fn sro(
+  n : Int32,
+  ip : FixedArray[Int32],
+  ip_off : Int32,
+  ia : FixedArray[Int32],
+  ia_off : Int32,
+  ja : FixedArray[Int32],
+  ja_off : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  q : FixedArray[Int32],
+  q_off : Int32,
+  r : FixedArray[Int32],
+  r_off : Int32,
+  dflag : Bool,
+) -> Unit {
   let mut ak : Double = 0.0
-  let mut jak : Int = 0
-  let mut jdummy : Int = 0
-  let mut ilast : Int = 0
-  let mut k : Int = 0
-  let mut j : Int = 0
-  let mut jmax : Int = 0
-  let mut jmin : Int = 0
-  let mut i : Int = 0
+  let mut jak : Int32 = 0
+  let mut jdummy : Int32 = 0
+  let mut ilast : Int32 = 0
+  let mut k : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jmax : Int32 = 0
+  let mut jmin : Int32 = 0
+  let mut i : Int32 = 0
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
   i = 1
   while cnt2 > 0 {
@@ -27,7 +41,7 @@ pub fn sro(n : Int, ip : FixedArray[Int], ip_off : Int, ia : FixedArray[Int], ia
   while cnt3 > 0 {
     tb4~: while true {
       jmin = ia[ia_off + (i - 1)]
-      jmax = ia[ia_off + ((i + 1) - 1)] - 1
+      jmax = ia[ia_off + (i + 1 - 1)] - 1
       if jmin > jmax {
         break tb4~
       }
@@ -54,14 +68,14 @@ pub fn sro(n : Int, ip : FixedArray[Int], ip_off : Int, ia : FixedArray[Int], ia
   let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
   i = 1
   while cnt6 > 0 {
-    ia[ia_off + ((i + 1) - 1)] = ia[ia_off + (i - 1)] + q[q_off + (i - 1)]
-    q[q_off + (i - 1)] = ia[ia_off + ((i + 1) - 1)]
+    ia[ia_off + (i + 1 - 1)] = ia[ia_off + (i - 1)] + q[q_off + (i - 1)]
+    q[q_off + (i - 1)] = ia[ia_off + (i + 1 - 1)]
     i = i + 1
     cnt6 = cnt6 - 1
   }
   ilast = 0
   jmin = ia[ia_off + (1 - 1)]
-  jmax = ia[ia_off + ((n + 1) - 1)] - 1
+  jmax = ia[ia_off + (n + 1 - 1)] - 1
   j = jmax
   let mut cnt7 = i_max(0, (jmax - jmin + 1) / 1)
   jdummy = jmin
@@ -71,7 +85,7 @@ pub fn sro(n : Int, ip : FixedArray[Int], ip_off : Int, ia : FixedArray[Int], ia
       match pc9 {
         0 => {
           i = r[r_off + (j - 1)]
-          if !dflag || (ja[ja_off + (j - 1)] != i) || (i == ilast) {
+          if !dflag || ja[ja_off + (j - 1)] != i || i == ilast {
             pc9 = 1
             continue tb8~
           }

@@ -4,7 +4,7 @@
 ///|
 /// `(when (eq t (brek n)) (break "n"))`: the debugging breakpoints of this
 /// file. BREAK enters the Lisp debugger; the port raises a Lisp error.
-fn canten__brk(n : Int) -> Unit raise {
+fn canten__brk(n : Int32) -> Unit raise {
   if eq(brek(int(n)), t) {
     lisp_error(n.to_string()) |> ignore
   }
@@ -124,15 +124,14 @@ fn catenate(lis : Value) -> Value raise {
 ///|
 fn indlis(rp : Value) -> Value raise {
   append_n([
-    sort_list(
-      append_n([fre(covi(rp)), fre(conti(rp)), fre(deri(rp))]),
-      (a, b) => alphalessp(a, b).truthy(),
-    ),
+    sort_list(append_n([fre(covi(rp)), fre(conti(rp)), fre(deri(rp))]), (a, b) => {
+      alphalessp(a, b).truthy()
+    }),
     list1(caar(rp)),
-    sort_list(
-      append_n([boun(covi(rp)), boun(conti(rp)), boun(deri(rp))]),
-      (a, b) => alphalessp(a, b).truthy(),
-    ),
+    sort_list(append_n([boun(covi(rp)), boun(conti(rp)), boun(deri(rp))]), (
+      a,
+      b,
+    ) => alphalessp(a, b).truthy()),
   ])
 }
 
@@ -222,7 +221,11 @@ fn d_irpmon(mon : Value) -> Value raise {
   while true {
     if l is Nil {
       canten__brk(19)
-      return append_n([list1(smlist), la(list1(smlist), free), la(list1(smlist), dum)])
+      return append_n([
+        list1(smlist),
+        la(list1(smlist), free),
+        la(list1(smlist), dum),
+      ])
     } else if cl is Nil {
       canten__brk(18)
       l = cdr(l)
@@ -290,7 +293,9 @@ fn redcan(e : Value) -> Value raise {
   let d = irpmon(e)
   set(q_frei, car(d)) |> ignore
   set(q_bouni, cadr(d)) |> ignore
-  let a = sort_list(append(car(rpobs(cdr(e))), Nil), (x, y) => prank(x, y).truthy())
+  let a = sort_list(append(car(rpobs(cdr(e))), Nil), (x, y) => {
+    prank(x, y).truthy()
+  })
   let l = length(a)
   let b = make_array([l])
   let c = make_array([l, 4])

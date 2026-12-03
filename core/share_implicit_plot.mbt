@@ -22,9 +22,7 @@ fn implicit_plot_fix_up_non_equations(expr : Value) -> Value raise {
 fn d_implicit_plot(expr : Value, optional_args : Value) -> Value raise {
   let expr_eqs = implicit_plot_fix_up_non_equations(expr)
   let all_args = cons(expr_eqs, optional_args)
-  mtell(
-    list1(Str("implicit_plot is now obsolete. Calling plot2d instead:~%")),
-  )
+  mtell(list1(Str("implicit_plot is now obsolete. Calling plot2d instead:~%")))
   |> ignore
   mtell(list2(Str("~M~%"), cons(list1(q_d_plot2d), all_args))) |> ignore
   d_plot2d(car(all_args), xrange=cadr(all_args), cddr(all_args))

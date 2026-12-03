@@ -130,7 +130,8 @@ fn fortscan(e : Value) -> Value raise {
     }
   } else if eq(caar(e), q_mexpt) && eq(cadr(e), q_d__pcte) {
     list2(list2(q_p_exp, q_simp), fortscan(caddr(e)))
-  } else if eq(caar(e), q_mexpt) && alike1(caddr(e), symval(q_n1_sl_sl2)).truthy() {
+  } else if eq(caar(e), q_mexpt) &&
+    alike1(caddr(e), symval(q_n1_sl_sl2)).truthy() {
     list2(list2(q_p_sqrt, q_simp), fortscan(cadr(e)))
   } else if eq(caar(e), q_mexpt) &&
     alike1(caddr(e), symval(q_n_1_sl_sl2)).truthy() {
@@ -198,9 +199,7 @@ fn d_fortmx(name : Value, mat : Value, stream? : Value) -> Value raise {
       merr("fortmx: first argument must be a symbol; found: ~M", [name])
       |> ignore
     } else if d_matrixp(mat) is Nil && d_listp(mat) is Nil {
-      merr("fortmx: second argument must be a list or matrix; found: ~M", [
-        mat,
-      ])
+      merr("fortmx: second argument must be a list or matrix; found: ~M", [mat])
       |> ignore
     }
     if d_matrixp(mat).truthy() {
@@ -208,10 +207,7 @@ fn d_fortmx(name : Value, mat : Value, stream? : Value) -> Value raise {
       for row in cdr(mat).iter() {
         let mut j = 1
         for m in cdr(row).iter() {
-          fortran_print(
-            mk(q_mequal, [mk(name, [int(i), int(j)]), m]),
-            stream~,
-          )
+          fortran_print(mk(q_mequal, [mk(name, [int(i), int(j)]), m]), stream~)
           |> ignore
           j += 1
         }
@@ -242,10 +238,9 @@ fn init_fortra() -> Unit raise {
   // (defmvar $fortspaces nil ... boolean)
   putprop(
     q_d_fortspaces,
-    lfunc("fortspaces-assign", args => fortra__boolean_assign(
-      arg(args, 0),
-      arg(args, 1),
-    )),
+    lfunc("fortspaces-assign", args => {
+      fortra__boolean_assign(arg(args, 0), arg(args, 1))
+    }),
     q_assign,
   )
   |> ignore

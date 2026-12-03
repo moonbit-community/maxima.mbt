@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zhemv.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zhemv_one : Complex = cplx(1.0, 0.0)
 
@@ -11,24 +10,38 @@ let zhemv_zero : Complex = cplx(0.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZHEMV (share/lapack/{blas,lapack}/zhemv.lisp).
-pub fn zhemv(uplo : String, n : Int, alpha : Complex, a : FixedArray[Complex], a_off : Int, lda : Int, x : FixedArray[Complex], x_off : Int, incx : Int, beta : Complex, y : FixedArray[Complex], y_off : Int, incy : Int) -> Unit {
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut ix : Int = 0
-  let mut iy : Int = 0
-  let mut j : Int = 0
-  let mut jx : Int = 0
-  let mut jy : Int = 0
-  let mut kx : Int = 0
-  let mut ky : Int = 0
+pub fn zhemv(
+  uplo : String,
+  n : Int32,
+  alpha : Complex,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  x : FixedArray[Complex],
+  x_off : Int32,
+  incx : Int32,
+  beta : Complex,
+  y : FixedArray[Complex],
+  y_off : Int32,
+  incy : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut iy : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jx : Int32 = 0
+  let mut jy : Int32 = 0
+  let mut kx : Int32 = 0
+  let mut ky : Int32 = 0
   let mut temp1 : Complex = cplx(0.0, 0.0)
   let mut temp2 : Complex = cplx(0.0, 0.0)
   info = 0
-  if !(lsame(uplo, "U")) && !(lsame(uplo, "L")) {
+  if !lsame(uplo, "U") && !lsame(uplo, "L") {
     info = 1
   } else if n < 0 {
     info = 2
-  } else if lda < (i_max(1, n)) {
+  } else if lda < i_max(1, n) {
     info = 5
   } else if incx == 0 {
     info = 7
@@ -39,18 +52,18 @@ pub fn zhemv(uplo : String, n : Int, alpha : Complex, a : FixedArray[Complex], a
     xerbla("ZHEMV ", info)
     return
   }
-  if (n == 0) || ((c_eq(alpha, zhemv_zero)) && (c_eq(beta, zhemv_one))) {
+  if n == 0 || (c_eq(alpha, zhemv_zero) && c_eq(beta, zhemv_one)) {
     return
   }
   if incx > 0 {
     kx = 1
   } else {
-    kx = 1 - ((n - 1) * incx)
+    kx = 1 - (n - 1) * incx
   }
   if incy > 0 {
     ky = 1
   } else {
-    ky = 1 - ((n - 1) * incy)
+    ky = 1 - (n - 1) * incy
   }
   if !c_eq(beta, zhemv_one) {
     if incy == 1 {
@@ -98,21 +111,36 @@ pub fn zhemv(uplo : String, n : Int, alpha : Complex, a : FixedArray[Complex], a
     return
   }
   if lsame(uplo, "U") {
-    if (incx == 1) && (incy == 1) {
+    if incx == 1 && incy == 1 {
       let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
       j = 1
       while cnt6 > 0 {
         temp1 = c_mul(alpha, x[x_off + (j - 1)])
         temp2 = zhemv_zero
-        let mut cnt7 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
+        let mut cnt7 = i_max(0, (j + -1 - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
-          y[y_off + (i - 1)] = c_add(y[y_off + (i - 1)], c_mul(temp1, a[a_off + ((i - 1) + lda * (j - 1))]))
-          temp2 = c_add(temp2, c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), x[x_off + (i - 1)]))
+          y[y_off + (i - 1)] = c_add(
+            y[y_off + (i - 1)],
+            c_mul(temp1, a[a_off + (i - 1 + lda * (j - 1))]),
+          )
+          temp2 = c_add(
+            temp2,
+            c_mul(
+              c_conj(a[a_off + (i - 1 + lda * (j - 1))]),
+              x[x_off + (i - 1)],
+            ),
+          )
           i = i + 1
           cnt7 = cnt7 - 1
         }
-        y[y_off + (j - 1)] = c_add(c_add(y[y_off + (j - 1)], c_mul_d(temp1, a[a_off + ((j - 1) + lda * (j - 1))].re)), c_mul(alpha, temp2))
+        y[y_off + (j - 1)] = c_add(
+          c_add(
+            y[y_off + (j - 1)],
+            c_mul_d(temp1, a[a_off + (j - 1 + lda * (j - 1))].re),
+          ),
+          c_mul(alpha, temp2),
+        )
         j = j + 1
         cnt6 = cnt6 - 1
       }
@@ -126,70 +154,101 @@ pub fn zhemv(uplo : String, n : Int, alpha : Complex, a : FixedArray[Complex], a
         temp2 = zhemv_zero
         ix = kx
         iy = ky
-        let mut cnt9 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
+        let mut cnt9 = i_max(0, (j + -1 - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
-          y[y_off + (iy - 1)] = c_add(y[y_off + (iy - 1)], c_mul(temp1, a[a_off + ((i - 1) + lda * (j - 1))]))
-          temp2 = c_add(temp2, c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), x[x_off + (ix - 1)]))
+          y[y_off + (iy - 1)] = c_add(
+            y[y_off + (iy - 1)],
+            c_mul(temp1, a[a_off + (i - 1 + lda * (j - 1))]),
+          )
+          temp2 = c_add(
+            temp2,
+            c_mul(
+              c_conj(a[a_off + (i - 1 + lda * (j - 1))]),
+              x[x_off + (ix - 1)],
+            ),
+          )
           ix = ix + incx
           iy = iy + incy
           i = i + 1
           cnt9 = cnt9 - 1
         }
-        y[y_off + (jy - 1)] = c_add(c_add(y[y_off + (jy - 1)], c_mul_d(temp1, a[a_off + ((j - 1) + lda * (j - 1))].re)), c_mul(alpha, temp2))
+        y[y_off + (jy - 1)] = c_add(
+          c_add(
+            y[y_off + (jy - 1)],
+            c_mul_d(temp1, a[a_off + (j - 1 + lda * (j - 1))].re),
+          ),
+          c_mul(alpha, temp2),
+        )
         jx = jx + incx
         jy = jy + incy
         j = j + 1
         cnt8 = cnt8 - 1
       }
     }
+  } else if incx == 1 && incy == 1 {
+    let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt10 > 0 {
+      temp1 = c_mul(alpha, x[x_off + (j - 1)])
+      temp2 = zhemv_zero
+      y[y_off + (j - 1)] = c_add(
+        y[y_off + (j - 1)],
+        c_mul_d(temp1, a[a_off + (j - 1 + lda * (j - 1))].re),
+      )
+      let mut cnt11 = i_max(0, (n - (j + 1) + 1) / 1)
+      i = j + 1
+      while cnt11 > 0 {
+        y[y_off + (i - 1)] = c_add(
+          y[y_off + (i - 1)],
+          c_mul(temp1, a[a_off + (i - 1 + lda * (j - 1))]),
+        )
+        temp2 = c_add(
+          temp2,
+          c_mul(c_conj(a[a_off + (i - 1 + lda * (j - 1))]), x[x_off + (i - 1)]),
+        )
+        i = i + 1
+        cnt11 = cnt11 - 1
+      }
+      y[y_off + (j - 1)] = c_add(y[y_off + (j - 1)], c_mul(alpha, temp2))
+      j = j + 1
+      cnt10 = cnt10 - 1
+    }
   } else {
-    if (incx == 1) && (incy == 1) {
-      let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt10 > 0 {
-        temp1 = c_mul(alpha, x[x_off + (j - 1)])
-        temp2 = zhemv_zero
-        y[y_off + (j - 1)] = c_add(y[y_off + (j - 1)], c_mul_d(temp1, a[a_off + ((j - 1) + lda * (j - 1))].re))
-        let mut cnt11 = i_max(0, (n - (j + 1) + 1) / 1)
-        i = j + 1
-        while cnt11 > 0 {
-          y[y_off + (i - 1)] = c_add(y[y_off + (i - 1)], c_mul(temp1, a[a_off + ((i - 1) + lda * (j - 1))]))
-          temp2 = c_add(temp2, c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), x[x_off + (i - 1)]))
-          i = i + 1
-          cnt11 = cnt11 - 1
-        }
-        y[y_off + (j - 1)] = c_add(y[y_off + (j - 1)], c_mul(alpha, temp2))
-        j = j + 1
-        cnt10 = cnt10 - 1
+    jx = kx
+    jy = ky
+    let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt12 > 0 {
+      temp1 = c_mul(alpha, x[x_off + (jx - 1)])
+      temp2 = zhemv_zero
+      y[y_off + (jy - 1)] = c_add(
+        y[y_off + (jy - 1)],
+        c_mul_d(temp1, a[a_off + (j - 1 + lda * (j - 1))].re),
+      )
+      ix = jx
+      iy = jy
+      let mut cnt13 = i_max(0, (n - (j + 1) + 1) / 1)
+      i = j + 1
+      while cnt13 > 0 {
+        ix = ix + incx
+        iy = iy + incy
+        y[y_off + (iy - 1)] = c_add(
+          y[y_off + (iy - 1)],
+          c_mul(temp1, a[a_off + (i - 1 + lda * (j - 1))]),
+        )
+        temp2 = c_add(
+          temp2,
+          c_mul(c_conj(a[a_off + (i - 1 + lda * (j - 1))]), x[x_off + (ix - 1)]),
+        )
+        i = i + 1
+        cnt13 = cnt13 - 1
       }
-    } else {
-      jx = kx
-      jy = ky
-      let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt12 > 0 {
-        temp1 = c_mul(alpha, x[x_off + (jx - 1)])
-        temp2 = zhemv_zero
-        y[y_off + (jy - 1)] = c_add(y[y_off + (jy - 1)], c_mul_d(temp1, a[a_off + ((j - 1) + lda * (j - 1))].re))
-        ix = jx
-        iy = jy
-        let mut cnt13 = i_max(0, (n - (j + 1) + 1) / 1)
-        i = j + 1
-        while cnt13 > 0 {
-          ix = ix + incx
-          iy = iy + incy
-          y[y_off + (iy - 1)] = c_add(y[y_off + (iy - 1)], c_mul(temp1, a[a_off + ((i - 1) + lda * (j - 1))]))
-          temp2 = c_add(temp2, c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), x[x_off + (ix - 1)]))
-          i = i + 1
-          cnt13 = cnt13 - 1
-        }
-        y[y_off + (jy - 1)] = c_add(y[y_off + (jy - 1)], c_mul(alpha, temp2))
-        jx = jx + incx
-        jy = jy + incy
-        j = j + 1
-        cnt12 = cnt12 - 1
-      }
+      y[y_off + (jy - 1)] = c_add(y[y_off + (jy - 1)], c_mul(alpha, temp2))
+      jx = jx + incx
+      jy = jy + incy
+      j = j + 1
+      cnt12 = cnt12 - 1
     }
   }
 }

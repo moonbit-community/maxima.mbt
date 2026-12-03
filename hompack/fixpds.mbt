@@ -2,102 +2,101 @@
 // share/{hompack/lisp,lapack/blas}/fixpds.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let fixpds_limitd : Int32 = 1000
 
 ///|
-let fixpds_limitd : Int = 1000
+let fixpds_y1sout : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_y1sout : Ref[Double] = { val: 0.0 }
+let fixpds_xold : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_xold : Ref[Double] = { val: 0.0 }
+let fixpds_sqnp1 : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_sqnp1 : Ref[Double] = { val: 0.0 }
+let fixpds_sout : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_sout : Ref[Double] = { val: 0.0 }
+let fixpds_sb : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_sb : Ref[Double] = { val: 0.0 }
+let fixpds_sa : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_sa : Ref[Double] = { val: 0.0 }
+let fixpds_s99 : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_s99 : Ref[Double] = { val: 0.0 }
+let fixpds_s : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_s : Ref[Double] = { val: 0.0 }
+let fixpds_hold : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_hold : Ref[Double] = { val: 0.0 }
+let fixpds_h : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_h : Ref[Double] = { val: 0.0 }
+let fixpds_epst : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_epst : Ref[Double] = { val: 0.0 }
+let fixpds_epsstp : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_epsstp : Ref[Double] = { val: 0.0 }
+let fixpds_curtol : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_curtol : Ref[Double] = { val: 0.0 }
+let fixpds_cursw : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_cursw : Ref[Double] = { val: 0.0 }
+let fixpds_aold : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpds_aold : Ref[Double] = { val: 0.0 }
+let fixpds_np1 : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_np1 : Ref[Int] = { val: 0 }
+let fixpds_nfec : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_nfec : Ref[Int] = { val: 0 }
+let fixpds_limit : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_limit : Ref[Int] = { val: 0 }
+let fixpds_lcode : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_lcode : Ref[Int] = { val: 0 }
+let fixpds_ksteps : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_ksteps : Ref[Int] = { val: 0 }
+let fixpds_kold : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_kold : Ref[Int] = { val: 0 }
+let fixpds_kgi : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_kgi : Ref[Int] = { val: 0 }
+let fixpds_k : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_k : Ref[Int] = { val: 0 }
+let fixpds_jw : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_jw : Ref[Int] = { val: 0 }
+let fixpds_j : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_j : Ref[Int] = { val: 0 }
+let fixpds_ivc : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_ivc : Ref[Int] = { val: 0 }
+let fixpds_iter : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_iter : Ref[Int] = { val: 0 }
+let fixpds_iflagc : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpds_iflagc : Ref[Int] = { val: 0 }
+let fixpds_st99 : Ref[Bool] = { val: false, }
 
 ///|
-let fixpds_st99 : Ref[Bool] = { val: false }
+let fixpds_crash : Ref[Bool] = { val: false, }
 
 ///|
-let fixpds_crash : Ref[Bool] = { val: false }
-
-///|
-let fixpds_start : Ref[Bool] = { val: false }
+let fixpds_start : Ref[Bool] = { val: false, }
 
 ///|
 let fixpds_gi : FixedArray[Double] = FixedArray::make(11, 0.0)
@@ -112,11 +111,34 @@ let fixpds_w : FixedArray[Double] = FixedArray::make(12, 0.0)
 let fixpds_alphas : FixedArray[Double] = FixedArray::make(12, 0.0)
 
 ///|
-let fixpds_iv : FixedArray[Int] = FixedArray::make(10, 0)
+let fixpds_iv : FixedArray[Int32] = FixedArray::make(10, 0)
 
 ///|
 /// Translated from HOMPACK routine FIXPDS (share/{hompack/lisp,lapack/blas}/fixpds.lisp).
-pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps : Double, trace_ : Int, a : FixedArray[Double], ndima : Int, nfe : Int, arclen : Double, yp : FixedArray[Double], ypold : FixedArray[Double], qr : FixedArray[Double], lenqr : Int, pivot : FixedArray[Int], pp : FixedArray[Double], work : FixedArray[Double], wt : FixedArray[Double], phi : FixedArray[Double], p : FixedArray[Double], par : FixedArray[Double], ipar : FixedArray[Int]) -> (Int, Double, Double, Int, Double, Int) raise {
+pub fn fixpds(
+  n : Int32,
+  y : FixedArray[Double],
+  iflag : Int32,
+  arctol : Double,
+  eps : Double,
+  trace_ : Int32,
+  a : FixedArray[Double],
+  ndima : Int32,
+  nfe : Int32,
+  arclen : Double,
+  yp : FixedArray[Double],
+  ypold : FixedArray[Double],
+  qr : FixedArray[Double],
+  lenqr : Int32,
+  pivot : FixedArray[Int32],
+  pp : FixedArray[Double],
+  work : FixedArray[Double],
+  wt : FixedArray[Double],
+  phi : FixedArray[Double],
+  p : FixedArray[Double],
+  par : FixedArray[Double],
+  ipar : FixedArray[Int32],
+) -> (Int32, Double, Double, Int32, Double, Int32) raise {
   let mut iflag = iflag
   let mut arctol = arctol
   let mut eps = eps
@@ -127,10 +149,10 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
   tb1~: while true {
     match pc2 {
       0 => {
-        if (n <= 0) || (eps <= ((Float::from_double(0.0)).to_double())) {
+        if n <= 0 || eps <= Float::from_double(0.0).to_double() {
           iflag = 7
         }
-        if (iflag >= (-2)) && (iflag <= 0) {
+        if iflag >= -2 && iflag <= 0 {
           pc2 = 1
           continue tb1~
         }
@@ -146,39 +168,39 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
         return (iflag, arctol, eps, nfe, arclen, lenqr)
       }
       1 => {
-        arclen = (Float::from_double(0.0)).to_double()
-        fixpds_s.val = (Float::from_double(0.0)).to_double()
-        if arctol <= ((Float::from_double(0.0)).to_double()) {
-          arctol = ((Float::from_double(0.5)).to_double()) * (f_sqrt(eps))
+        arclen = Float::from_double(0.0).to_double()
+        fixpds_s.val = Float::from_double(0.0).to_double()
+        if arctol <= Float::from_double(0.0).to_double() {
+          arctol = Float::from_double(0.5).to_double() * f_sqrt(eps)
         }
         fixpds_nfec.val = 0
         fixpds_iflagc.val = iflag
         fixpds_np1.val = n + 1
         fixpds_sqnp1.val = f_sqrt(fixpds_np1.val.to_double())
-        fixpds_cursw.val = (Float::from_double(10.0)).to_double()
+        fixpds_cursw.val = Float::from_double(10.0).to_double()
         fixpds_st99.val = false
         fixpds_start.val = true
         fixpds_crash.val = false
-        fixpds_hold.val = (Float::from_double(1.0)).to_double()
-        fixpds_h.val = (Float::from_double(0.1)).to_double()
+        fixpds_hold.val = Float::from_double(1.0).to_double()
+        fixpds_h.val = Float::from_double(0.1).to_double()
         fixpds_epsstp.val = arctol
         fixpds_ksteps.val = 0
-        ypold[fixpds_np1.val - 1] = (Float::from_double(1.0)).to_double()
-        yp[fixpds_np1.val - 1] = (Float::from_double(1.0)).to_double()
-        y[fixpds_np1.val - 1] = (Float::from_double(0.0)).to_double()
-        work[(2 * fixpds_np1.val) - 1] = (Float::from_double(0.0)).to_double()
-        work[(3 * fixpds_np1.val) - 1] = (Float::from_double(0.0)).to_double()
+        ypold[fixpds_np1.val - 1] = Float::from_double(1.0).to_double()
+        yp[fixpds_np1.val - 1] = Float::from_double(1.0).to_double()
+        y[fixpds_np1.val - 1] = Float::from_double(0.0).to_double()
+        work[2 * fixpds_np1.val - 1] = Float::from_double(0.0).to_double()
+        work[3 * fixpds_np1.val - 1] = Float::from_double(0.0).to_double()
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         fixpds_j.val = 1
         while cnt3 > 0 {
-          ypold[fixpds_j.val - 1] = (Float::from_double(0.0)).to_double()
-          yp[fixpds_j.val - 1] = (Float::from_double(0.0)).to_double()
-          work[(fixpds_np1.val + fixpds_j.val) - 1] = (Float::from_double(0.0)).to_double()
-          work[((2 * fixpds_np1.val) + fixpds_j.val) - 1] = (Float::from_double(0.0)).to_double()
+          ypold[fixpds_j.val - 1] = Float::from_double(0.0).to_double()
+          yp[fixpds_j.val - 1] = Float::from_double(0.0).to_double()
+          work[fixpds_np1.val + fixpds_j.val - 1] = Float::from_double(0.0).to_double()
+          work[2 * fixpds_np1.val + fixpds_j.val - 1] = Float::from_double(0.0).to_double()
           fixpds_j.val = fixpds_j.val + 1
           cnt3 = cnt3 - 1
         }
-        if fixpds_iflagc.val >= (-1) {
+        if fixpds_iflagc.val >= -1 {
           dcopy(n, y, 0, 1, a, 0, 1)
         }
         pc2 = 2
@@ -197,24 +219,25 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
           tb5~: while true {
             match pc6 {
               0 => {
-                if y[fixpds_np1.val - 1] < ((Float::from_double(0.0)).to_double()) {
+                if y[fixpds_np1.val - 1] < Float::from_double(0.0).to_double() {
                   arclen = arclen + fixpds_s.val
                   iflag = 5
                   return (iflag, arctol, eps, nfe, arclen, lenqr)
                 }
-                if fixpds_s.val <= (((Float::from_double(7.0)).to_double()) * fixpds_sqnp1.val) {
+                if fixpds_s.val <=
+                  Float::from_double(7.0).to_double() * fixpds_sqnp1.val {
                   pc6 = 2
                   continue tb5~
                 }
                 arclen = arclen + fixpds_s.val
-                fixpds_s.val = (Float::from_double(0.0)).to_double()
+                fixpds_s.val = Float::from_double(0.0).to_double()
                 pc6 = 1
                 continue tb5~
               }
               1 => {
                 fixpds_start.val = true
                 fixpds_crash.val = false
-                if fixpds_iflagc.val == (-2) {
+                if fixpds_iflagc.val == -2 {
                   let mut cnt7 = i_max(0, (ndima - 1 + 1) / 1)
                   fixpds_jw.val = 1
                   while cnt7 > 0 {
@@ -227,7 +250,9 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                   fixpds_jw.val = 1
                   while cnt8 > 0 {
                     fixpds_aold.val = qr[fixpds_jw.val - 1]
-                    if (d_abs((a[fixpds_jw.val - 1] + (-fixpds_aold.val)))) > (((Float::from_double(1.0)).to_double()) + (d_abs(fixpds_aold.val))) {
+                    if d_abs(a[fixpds_jw.val - 1] + -fixpds_aold.val) >
+                      Float::from_double(1.0).to_double() +
+                      d_abs(fixpds_aold.val) {
                       arclen = arclen + fixpds_s.val
                       iflag = 5
                       return (iflag, arctol, eps, nfe, arclen, lenqr)
@@ -241,12 +266,27 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                   fixpds_jw.val = 1
                   while cnt9 > 0 {
                     fixpds_aold.val = a[fixpds_jw.val - 1]
-                    if fixpds_iflagc.val == (-1) {
-                      a[fixpds_jw.val - 1] = ((y[fixpds_np1.val - 1] * yp[fixpds_jw.val - 1]) / (((Float::from_double(1.0)).to_double()) - y[fixpds_np1.val - 1])) + y[fixpds_jw.val - 1]
+                    if fixpds_iflagc.val == -1 {
+                      a[fixpds_jw.val - 1] = y[fixpds_np1.val - 1] *
+                        yp[fixpds_jw.val - 1] /
+                        (
+                          Float::from_double(1.0).to_double() -
+                          y[fixpds_np1.val - 1]
+                        ) +
+                        y[fixpds_jw.val - 1]
                     } else {
-                      a[fixpds_jw.val - 1] = (y[fixpds_jw.val - 1] - (y[fixpds_np1.val - 1] * yp[fixpds_jw.val - 1])) / (((Float::from_double(1.0)).to_double()) - y[fixpds_np1.val - 1])
+                      a[fixpds_jw.val - 1] = (
+                          y[fixpds_jw.val - 1] -
+                          y[fixpds_np1.val - 1] * yp[fixpds_jw.val - 1]
+                        ) /
+                        (
+                          Float::from_double(1.0).to_double() -
+                          y[fixpds_np1.val - 1]
+                        )
                     }
-                    if (d_abs((a[fixpds_jw.val - 1] + (-fixpds_aold.val)))) > (((Float::from_double(1.0)).to_double()) + (d_abs(fixpds_aold.val))) {
+                    if d_abs(a[fixpds_jw.val - 1] + -fixpds_aold.val) >
+                      Float::from_double(1.0).to_double() +
+                      d_abs(fixpds_aold.val) {
                       arclen = arclen + fixpds_s.val
                       iflag = 5
                       return (iflag, arctol, eps, nfe, arclen, lenqr)
@@ -259,7 +299,8 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                 continue tb5~
               }
               2 => {
-                if (y[fixpds_np1.val - 1] <= ((Float::from_double(0.99)).to_double())) || fixpds_st99.val {
+                if y[fixpds_np1.val - 1] <= Float::from_double(0.99).to_double() ||
+                  fixpds_st99.val {
                   pc6 = 4
                   continue tb5~
                 }
@@ -279,15 +320,73 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                 let mut cnt10 = i_max(0, (fixpds_np1.val - 1 + 1) / 1)
                 fixpds_jw.val = 1
                 while cnt10 > 0 {
-                  if (d_abs((yp[fixpds_jw.val - 1] + (-ypold[fixpds_jw.val - 1])))) <= fixpds_curtol.val {
-                    wt[fixpds_jw.val - 1] = (d_abs(y[fixpds_jw.val - 1])) + ((Float::from_double(1.0)).to_double())
+                  if d_abs(yp[fixpds_jw.val - 1] + -ypold[fixpds_jw.val - 1]) <=
+                    fixpds_curtol.val {
+                    wt[fixpds_jw.val - 1] = d_abs(y[fixpds_jw.val - 1]) +
+                      Float::from_double(1.0).to_double()
                   } else {
-                    wt[fixpds_jw.val - 1] = ((d_abs(y[fixpds_jw.val - 1])) + ((Float::from_double(1.0)).to_double())) * fixpds_epst.val
+                    wt[fixpds_jw.val - 1] = (
+                        d_abs(y[fixpds_jw.val - 1]) +
+                        Float::from_double(1.0).to_double()
+                      ) *
+                      fixpds_epst.val
                   }
                   fixpds_jw.val = fixpds_jw.val + 1
                   cnt10 = cnt10 - 1
                 }
-                let (mv11, mv12, mv13, mv14, mv15, mv16, mv17, mv18, mv19, mv20, mv21, mv22, mv23, mv24, mv25) = stepds(fodeds, fixpds_np1.val, y, fixpds_s.val, fixpds_h.val, fixpds_epsstp.val, wt, fixpds_start.val, fixpds_hold.val, fixpds_k.val, fixpds_kold.val, fixpds_crash.val, phi, p, yp, fixpds_alphas, fixpds_w, fixpds_g, fixpds_ksteps.val, fixpds_xold.val, fixpds_ivc.val, fixpds_iv, fixpds_kgi.val, fixpds_gi, ypold, a, qr, lenqr, pivot, pp, work, fixpds_nfec.val, fixpds_iflagc.val, par, ipar)
+                let (
+                  mv11,
+                  mv12,
+                  mv13,
+                  mv14,
+                  mv15,
+                  mv16,
+                  mv17,
+                  mv18,
+                  mv19,
+                  mv20,
+                  mv21,
+                  mv22,
+                  mv23,
+                  mv24,
+                  mv25,
+                ) = stepds(
+                  fodeds,
+                  fixpds_np1.val,
+                  y,
+                  fixpds_s.val,
+                  fixpds_h.val,
+                  fixpds_epsstp.val,
+                  wt,
+                  fixpds_start.val,
+                  fixpds_hold.val,
+                  fixpds_k.val,
+                  fixpds_kold.val,
+                  fixpds_crash.val,
+                  phi,
+                  p,
+                  yp,
+                  fixpds_alphas,
+                  fixpds_w,
+                  fixpds_g,
+                  fixpds_ksteps.val,
+                  fixpds_xold.val,
+                  fixpds_ivc.val,
+                  fixpds_iv,
+                  fixpds_kgi.val,
+                  fixpds_gi,
+                  ypold,
+                  a,
+                  qr,
+                  lenqr,
+                  pivot,
+                  pp,
+                  work,
+                  fixpds_nfec.val,
+                  fixpds_iflagc.val,
+                  par,
+                  ipar,
+                )
                 fixpds_s.val = mv11
                 fixpds_h.val = mv12
                 fixpds_epsstp.val = mv13
@@ -321,7 +420,7 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                   fixpds_limit.val = fixpds_limit.val - fixpds_iter.val
                   return (iflag, arctol, eps, nfe, arclen, lenqr)
                 }
-                if y[fixpds_np1.val - 1] >= ((Float::from_double(1.0)).to_double()) {
+                if y[fixpds_np1.val - 1] >= Float::from_double(1.0).to_double() {
                   let mut pc27 = 0
                   tb26~: while true {
                     match pc27 {
@@ -330,17 +429,38 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
                           pc2 = 4
                           continue tb1~
                         }
-                        fixpds_s99.val = fixpds_s.val - (((Float::from_double(0.5)).to_double()) * fixpds_hold.val)
+                        fixpds_s99.val = fixpds_s.val -
+                          Float::from_double(0.5).to_double() * fixpds_hold.val
                         pc27 = 1
                         continue tb26~
                       }
                       1 => {
-                        sintrp(fixpds_s.val, y, fixpds_s99.val, wt, yp, fixpds_np1.val, fixpds_kold.val, phi, fixpds_ivc.val, fixpds_iv, fixpds_kgi.val, fixpds_gi, fixpds_alphas, fixpds_g, fixpds_w, fixpds_xold.val, p)
-                        if wt[fixpds_np1.val - 1] < ((Float::from_double(1.0)).to_double()) {
+                        sintrp(
+                          fixpds_s.val,
+                          y,
+                          fixpds_s99.val,
+                          wt,
+                          yp,
+                          fixpds_np1.val,
+                          fixpds_kold.val,
+                          phi,
+                          fixpds_ivc.val,
+                          fixpds_iv,
+                          fixpds_kgi.val,
+                          fixpds_gi,
+                          fixpds_alphas,
+                          fixpds_g,
+                          fixpds_w,
+                          fixpds_xold.val,
+                          p,
+                        )
+                        if wt[fixpds_np1.val - 1] <
+                          Float::from_double(1.0).to_double() {
                           pc27 = 2
                           continue tb26~
                         }
-                        fixpds_s99.val = ((Float::from_double(0.5)).to_double()) * ((fixpds_s.val - fixpds_hold.val) + fixpds_s99.val)
+                        fixpds_s99.val = Float::from_double(0.5).to_double() *
+                          (fixpds_s.val - fixpds_hold.val + fixpds_s99.val)
                         pc27 = 1
                         continue tb26~
                       }
@@ -374,7 +494,15 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
         continue tb1~
       }
       5 => {
-        let (mv28, mv29, mv30, mv31) = root(fixpds_sout.val, fixpds_y1sout.val, fixpds_sa.val, fixpds_sb.val, eps, eps, fixpds_lcode.val)
+        let (mv28, mv29, mv30, mv31) = root(
+          fixpds_sout.val,
+          fixpds_y1sout.val,
+          fixpds_sa.val,
+          fixpds_sb.val,
+          eps,
+          eps,
+          fixpds_lcode.val,
+        )
         fixpds_sout.val = mv28
         fixpds_sa.val = mv29
         fixpds_sb.val = mv30
@@ -383,8 +511,27 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
           pc2 = 6
           continue tb1~
         }
-        sintrp(fixpds_s.val, y, fixpds_sout.val, wt, yp, fixpds_np1.val, fixpds_kold.val, phi, fixpds_ivc.val, fixpds_iv, fixpds_kgi.val, fixpds_gi, fixpds_alphas, fixpds_g, fixpds_w, fixpds_xold.val, p)
-        fixpds_y1sout.val = wt[fixpds_np1.val - 1] - ((Float::from_double(1.0)).to_double())
+        sintrp(
+          fixpds_s.val,
+          y,
+          fixpds_sout.val,
+          wt,
+          yp,
+          fixpds_np1.val,
+          fixpds_kold.val,
+          phi,
+          fixpds_ivc.val,
+          fixpds_iv,
+          fixpds_kgi.val,
+          fixpds_gi,
+          fixpds_alphas,
+          fixpds_g,
+          fixpds_w,
+          fixpds_xold.val,
+          p,
+        )
+        fixpds_y1sout.val = wt[fixpds_np1.val - 1] -
+          Float::from_double(1.0).to_double()
         pc2 = 5
         continue tb1~
       }
@@ -394,13 +541,29 @@ pub fn fixpds(n : Int, y : FixedArray[Double], iflag : Int, arctol : Double, eps
           iflag = 6
         }
         arclen = arclen + fixpds_sa.val
-        sintrp(fixpds_s.val, y, fixpds_sa.val, wt, yp, fixpds_np1.val, fixpds_kold.val, phi, fixpds_ivc.val, fixpds_iv, fixpds_kgi.val, fixpds_gi, fixpds_alphas, fixpds_g, fixpds_w, fixpds_xold.val, p)
+        sintrp(
+          fixpds_s.val,
+          y,
+          fixpds_sa.val,
+          wt,
+          yp,
+          fixpds_np1.val,
+          fixpds_kold.val,
+          phi,
+          fixpds_ivc.val,
+          fixpds_iv,
+          fixpds_kgi.val,
+          fixpds_gi,
+          fixpds_alphas,
+          fixpds_g,
+          fixpds_w,
+          fixpds_xold.val,
+          p,
+        )
         dcopy(fixpds_np1.val, wt, 0, 1, y, 0, 1)
         return (iflag, arctol, eps, nfe, arclen, lenqr)
       }
-      7 => {
-        return (iflag, arctol, eps, nfe, arclen, lenqr)
-      }
+      7 => return (iflag, arctol, eps, nfe, arclen, lenqr)
       _ => panic()
     }
   }

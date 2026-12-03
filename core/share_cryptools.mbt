@@ -11,7 +11,7 @@
 ///|
 /// Hexadecimal digits of the integer N (upper case), left padded with #\0
 /// to WIDTH: (format nil "~width,'0x" n).
-fn share_cryptools__hex(n : Value, width : Int) -> String raise {
+fn share_cryptools__hex(n : Value, width : Int32) -> String raise {
   let s = string_upcase(to_big(n).to_string(radix=16))
   "0".repeat((width - s.length()).max(0)) + s
 }
@@ -19,7 +19,7 @@ fn share_cryptools__hex(n : Value, width : Int) -> String raise {
 // -- string-octet-conversions: ----------------------------------------------
 
 ///|
-fn d_string_to_octets(str : Value, enc? : Value = Nil) -> Value raise {
+fn d_string_to_octets(str : Value, enc~ : Value = Nil) -> Value raise {
   if !stringp(str) {
     gf_merror(Str("`string_to_octets': argument must be a string."), Nil)
     |> ignore
@@ -28,32 +28,37 @@ fn d_string_to_octets(str : Value, enc? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn string_to_octets(str : Value, enc? : Value = Nil) -> Value raise {
+fn string_to_octets(str : Value, enc~ : Value = Nil) -> Value raise {
   let enc = get_encoding(enc, Str("string_to_octets"))
   let ov = share_stringproc__encode_chars(string_chars(lstring(str)), enc)
   list(ov.map(b => int(b)))
 }
 
 ///|
-fn d_octets_to_string(ol : Value, enc? : Value = Nil) -> Value raise {
+fn d_octets_to_string(ol : Value, enc~ : Value = Nil) -> Value raise {
   if !d_listp(ol).truthy() {
-    gf_merror(Str("`octets_to_string': argument must be a list of octets."), Nil)
+    gf_merror(
+      Str("`octets_to_string': argument must be a list of octets."),
+      Nil,
+    )
     |> ignore
   }
   octets_to_string(cdr(ol), enc~)
 }
 
 ///|
-fn octets_to_string(ol : Value, enc? : Value = Nil) -> Value raise {
+fn octets_to_string(ol : Value, enc~ : Value = Nil) -> Value raise {
   let enc = get_encoding(enc, Str("octets_to_string"))
   // (map-into (make-array (length ol) :element-type '(unsigned-byte 8)) ...)
-  let ov : Array[Int] = []
+  let ov : Array[Int32] = []
   for o in ol.iter() {
     match o {
       Fix(n) if n >= 0L && n < 256L => ov.push(n.to_int())
       _ =>
         raise LispError::SimpleError(
-          "The value " + prin1_to_string(o) + " is not of type (UNSIGNED-BYTE 8)",
+          "The value " +
+          prin1_to_string(o) +
+          " is not of type (UNSIGNED-BYTE 8)",
         )
     }
   }
@@ -92,9 +97,7 @@ fn number_to_octets(n : Value) -> Value raise {
 fn octets_to_number(octs : Value) -> Value raise {
   // (reduce #'(lambda (x y) (logior (ash x 8.) y)) octs)
   if octs is Nil {
-    raise LispError::SimpleError(
-      "invalid number of arguments: 0",
-    )
+    raise LispError::SimpleError("invalid number of arguments: 0")
   }
   let mut acc = car(octs)
   for y in cdr(octs).iter() {
@@ -256,7 +259,7 @@ fn crc24sum(lst : Value) -> Value raise {
 }
 
 ///|
-fn d_crc24sum(octets : Value, rtype? : Value = q_d_string) -> Value raise {
+fn d_crc24sum(octets : Value, rtype~ : Value = q_d_string) -> Value raise {
   if d_listp(octets).truthy() {
     let crc24 = crc24sum(cdr(octets))
     if equal(rtype, q_d_list) {

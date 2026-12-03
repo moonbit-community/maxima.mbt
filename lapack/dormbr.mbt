@@ -2,20 +2,38 @@
 // share/lapack/{blas,lapack}/dormbr.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DORMBR (share/lapack/{blas,lapack}/dormbr.lisp).
-pub fn dormbr(vect : String, side : String, trans : String, m : Int, n : Int, k : Int, a : FixedArray[Double], a_off : Int, lda : Int, tau : FixedArray[Double], tau_off : Int, c : FixedArray[Double], c_off : Int, ldc : Int, work : FixedArray[Double], work_off : Int, lwork : Int, info : Int) -> Int {
+pub fn dormbr(
+  vect : String,
+  side : String,
+  trans : String,
+  m : Int32,
+  n : Int32,
+  k : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  tau : FixedArray[Double],
+  tau_off : Int32,
+  c : FixedArray[Double],
+  c_off : Int32,
+  ldc : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  lwork : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
-  let mut i1 : Int = 0
-  let mut i2 : Int = 0
-  let mut iinfo : Int = 0
-  let mut lwkopt : Int = 0
-  let mut mi : Int = 0
-  let mut nb : Int = 0
-  let mut ni : Int = 0
-  let mut nq : Int = 0
-  let mut nw : Int = 0
+  let mut i1 : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut iinfo : Int32 = 0
+  let mut lwkopt : Int32 = 0
+  let mut mi : Int32 = 0
+  let mut nb : Int32 = 0
+  let mut ni : Int32 = 0
+  let mut nq : Int32 = 0
+  let mut nw : Int32 = 0
   let mut transt : String = " "
   let mut applyq : Bool = false
   let mut left : Bool = false
@@ -25,7 +43,7 @@ pub fn dormbr(vect : String, side : String, trans : String, m : Int, n : Int, k 
   applyq = lsame(vect, "Q")
   left = lsame(side, "L")
   notran = lsame(trans, "N")
-  lquery = lwork == (-1)
+  lquery = lwork == -1
   if left {
     nq = m
     nw = n
@@ -33,11 +51,11 @@ pub fn dormbr(vect : String, side : String, trans : String, m : Int, n : Int, k 
     nq = n
     nw = m
   }
-  if !applyq && !(lsame(vect, "P")) {
+  if !applyq && !lsame(vect, "P") {
     info = -1
-  } else if !left && !(lsame(side, "R")) {
+  } else if !left && !lsame(side, "R") {
     info = -2
-  } else if !notran && !(lsame(trans, "T")) {
+  } else if !notran && !lsame(trans, "T") {
     info = -3
   } else if m < 0 {
     info = -4
@@ -45,28 +63,27 @@ pub fn dormbr(vect : String, side : String, trans : String, m : Int, n : Int, k 
     info = -5
   } else if k < 0 {
     info = -6
-  } else if (applyq && (lda < (i_max(1, nq)))) || (!applyq && (lda < (i_max(1, i_min(nq, k))))) {
+  } else if (applyq && lda < i_max(1, nq)) ||
+    (!applyq && lda < i_max(1, i_min(nq, k))) {
     info = -8
-  } else if ldc < (i_max(1, m)) {
+  } else if ldc < i_max(1, m) {
     info = -11
-  } else if (lwork < (i_max(1, nw))) && !lquery {
+  } else if lwork < i_max(1, nw) && !lquery {
     info = -13
   }
   if info == 0 {
     if applyq {
       if left {
-        nb = ilaenv(1, "DORMQR", (side + trans), (m - 1), n, (m - 1), (-1))
+        nb = ilaenv(1, "DORMQR", side + trans, m - 1, n, m - 1, -1)
       } else {
-        nb = ilaenv(1, "DORMQR", (side + trans), m, (n - 1), (n - 1), (-1))
+        nb = ilaenv(1, "DORMQR", side + trans, m, n - 1, n - 1, -1)
       }
+    } else if left {
+      nb = ilaenv(1, "DORMLQ", side + trans, m - 1, n, m - 1, -1)
     } else {
-      if left {
-        nb = ilaenv(1, "DORMLQ", (side + trans), (m - 1), n, (m - 1), (-1))
-      } else {
-        nb = ilaenv(1, "DORMLQ", (side + trans), m, (n - 1), (n - 1), (-1))
-      }
+      nb = ilaenv(1, "DORMLQ", side + trans, m, n - 1, n - 1, -1)
     }
-    lwkopt = (i_max(1, nw)) * nb
+    lwkopt = i_max(1, nw) * nb
     work[work_off + (1 - 1)] = lwkopt.to_double()
   }
   if info != 0 {
@@ -76,12 +93,15 @@ pub fn dormbr(vect : String, side : String, trans : String, m : Int, n : Int, k 
     return info
   }
   work[work_off + (1 - 1)] = 1.0
-  if (m == 0) || (n == 0) {
+  if m == 0 || n == 0 {
     return info
   }
   if applyq {
     if nq >= k {
-      let mv2 = dormqr(side, trans, m, n, k, a, a_off, lda, tau, tau_off, c, c_off, ldc, work, work_off, lwork, iinfo)
+      let mv2 = dormqr(
+        side, trans, m, n, k, a, a_off, lda, tau, tau_off, c, c_off, ldc, work, work_off,
+        lwork, iinfo,
+      )
       iinfo = mv2
     } else if nq > 1 {
       if left {
@@ -95,7 +115,25 @@ pub fn dormbr(vect : String, side : String, trans : String, m : Int, n : Int, k 
         i1 = 1
         i2 = 2
       }
-      let mv3 = dormqr(side, trans, mi, ni, (nq - 1), a, a_off + ((2 - 1) + lda * (1 - 1)), lda, tau, tau_off, c, c_off + ((i1 - 1) + ldc * (i2 - 1)), ldc, work, work_off, lwork, iinfo)
+      let mv3 = dormqr(
+        side,
+        trans,
+        mi,
+        ni,
+        nq - 1,
+        a,
+        a_off + (2 - 1 + lda * (1 - 1)),
+        lda,
+        tau,
+        tau_off,
+        c,
+        c_off + (i1 - 1 + ldc * (i2 - 1)),
+        ldc,
+        work,
+        work_off,
+        lwork,
+        iinfo,
+      )
       iinfo = mv3
     }
   } else {
@@ -105,7 +143,10 @@ pub fn dormbr(vect : String, side : String, trans : String, m : Int, n : Int, k 
       transt = f2cl_string("N", 1)
     }
     if nq > k {
-      let mv4 = dormlq(side, transt, m, n, k, a, a_off, lda, tau, tau_off, c, c_off, ldc, work, work_off, lwork, iinfo)
+      let mv4 = dormlq(
+        side, transt, m, n, k, a, a_off, lda, tau, tau_off, c, c_off, ldc, work,
+        work_off, lwork, iinfo,
+      )
       iinfo = mv4
     } else if nq > 1 {
       if left {
@@ -119,7 +160,25 @@ pub fn dormbr(vect : String, side : String, trans : String, m : Int, n : Int, k 
         i1 = 1
         i2 = 2
       }
-      let mv5 = dormlq(side, transt, mi, ni, (nq - 1), a, a_off + ((1 - 1) + lda * (2 - 1)), lda, tau, tau_off, c, c_off + ((i1 - 1) + ldc * (i2 - 1)), ldc, work, work_off, lwork, iinfo)
+      let mv5 = dormlq(
+        side,
+        transt,
+        mi,
+        ni,
+        nq - 1,
+        a,
+        a_off + (1 - 1 + lda * (2 - 1)),
+        lda,
+        tau,
+        tau_off,
+        c,
+        c_off + (i1 - 1 + ldc * (i2 - 1)),
+        ldc,
+        work,
+        work_off,
+        lwork,
+        iinfo,
+      )
       iinfo = mv5
     }
   }

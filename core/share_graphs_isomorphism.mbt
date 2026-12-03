@@ -153,14 +153,16 @@ fn extend_isomorphism_graphs(
       // compute new out sets
       for v in m1_prime.iter() {
         for u in neighbors(v, gr1).iter() {
-          if !(list_member(u, out1_prime).truthy() || list_member(u, m1_prime).truthy()) {
+          if !(list_member(u, out1_prime).truthy() ||
+            list_member(u, m1_prime).truthy()) {
             out1_prime = cons(u, out1_prime)
           }
         }
       }
       for v in m2_prime.iter() {
         for u in neighbors(v, gr2).iter() {
-          if !(list_member(u, out2_prime).truthy() || list_member(u, m2_prime).truthy()) {
+          if !(list_member(u, out2_prime).truthy() ||
+            list_member(u, m2_prime).truthy()) {
             out2_prime = cons(u, out2_prime)
           }
         }
@@ -201,10 +203,8 @@ fn isomorphism_digraphs(gr1 : Value, gr2 : Value) -> Value raise {
   outdegrees1 = sort_list(outdegrees1, (a, b) => num_lt(a, b))
   outdegrees2 = sort_list(outdegrees2, (a, b) => num_lt(a, b))
   while indegrees1.truthy() && indegrees2.truthy() {
-    if !(
-        num_eq(car(indegrees1), car(indegrees2)) &&
-        num_eq(car(outdegrees1), car(outdegrees2))
-      ) {
+    if !(num_eq(car(indegrees1), car(indegrees2)) &&
+      num_eq(car(outdegrees1), car(outdegrees2))) {
       return Nil
     }
     indegrees1 = cdr(indegrees1)
@@ -272,10 +272,8 @@ fn extend_isomorphism_digraphs(
     // we have a pair (n->m)
     let mut ok = true
     // n and m must have the same degree
-    if !(
-        num_eq(d_vertex_in_degree(n, gr1), d_vertex_in_degree(m, gr2)) &&
-        num_eq(d_vertex_out_degree(n, gr1), d_vertex_out_degree(m, gr2))
-      ) {
+    if !(num_eq(d_vertex_in_degree(n, gr1), d_vertex_in_degree(m, gr2)) &&
+      num_eq(d_vertex_out_degree(n, gr1), d_vertex_out_degree(m, gr2))) {
       ok = false
     }
     // check if adjacencies are preserved (the Lisp code tests the
@@ -305,24 +303,28 @@ fn extend_isomorphism_digraphs(
       // compute new out sets
       for v in m1_prime.iter() {
         for u in in_h_neighbors(v, gr1).iter() {
-          if !(list_member(u, in1_prime).truthy() || list_member(u, m1_prime).truthy()) {
+          if !(list_member(u, in1_prime).truthy() ||
+            list_member(u, m1_prime).truthy()) {
             in1_prime = cons(u, in1_prime)
           }
         }
         for u in out_h_neighbors(v, gr1).iter() {
-          if !(list_member(u, out1_prime).truthy() || list_member(u, m1_prime).truthy()) {
+          if !(list_member(u, out1_prime).truthy() ||
+            list_member(u, m1_prime).truthy()) {
             out1_prime = cons(u, out1_prime)
           }
         }
       }
       for v in m2_prime.iter() {
         for u in in_h_neighbors(v, gr2).iter() {
-          if !(list_member(u, in2_prime).truthy() || list_member(u, m2_prime).truthy()) {
+          if !(list_member(u, in2_prime).truthy() ||
+            list_member(u, m2_prime).truthy()) {
             in2_prime = cons(u, in2_prime)
           }
         }
         for u in out_h_neighbors(v, gr2).iter() {
-          if !(list_member(u, out2_prime).truthy() || list_member(u, m2_prime).truthy()) {
+          if !(list_member(u, out2_prime).truthy() ||
+            list_member(u, m2_prime).truthy()) {
             out2_prime = cons(u, out2_prime)
           }
         }

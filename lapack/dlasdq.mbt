@@ -2,24 +2,46 @@
 // share/lapack/{blas,lapack}/dlasdq.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasdq_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASDQ (share/lapack/{blas,lapack}/dlasdq.lisp).
-pub fn dlasdq(uplo : String, sqre : Int, n : Int, ncvt : Int, nru : Int, ncc : Int, d : FixedArray[Double], d_off : Int, e : FixedArray[Double], e_off : Int, vt : FixedArray[Double], vt_off : Int, ldvt : Int, u : FixedArray[Double], u_off : Int, ldu : Int, c : FixedArray[Double], c_off : Int, ldc : Int, work : FixedArray[Double], work_off : Int, info : Int) -> Int {
+pub fn dlasdq(
+  uplo : String,
+  sqre : Int32,
+  n : Int32,
+  ncvt : Int32,
+  nru : Int32,
+  ncc : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  e : FixedArray[Double],
+  e_off : Int32,
+  vt : FixedArray[Double],
+  vt_off : Int32,
+  ldvt : Int32,
+  u : FixedArray[Double],
+  u_off : Int32,
+  ldu : Int32,
+  c : FixedArray[Double],
+  c_off : Int32,
+  ldc : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut cs : Double = 0.0
   let mut r : Double = 0.0
   let mut smin : Double = 0.0
   let mut sn : Double = 0.0
-  let mut i : Int = 0
-  let mut isub : Int = 0
-  let mut iuplo : Int = 0
-  let mut j : Int = 0
-  let mut np1 : Int = 0
-  let mut sqre1 : Int = 0
+  let mut i : Int32 = 0
+  let mut isub : Int32 = 0
+  let mut iuplo : Int32 = 0
+  let mut j : Int32 = 0
+  let mut np1 : Int32 = 0
+  let mut sqre1 : Int32 = 0
   let mut rotate : Bool = false
   info = 0
   iuplo = 0
@@ -31,7 +53,7 @@ pub fn dlasdq(uplo : String, sqre : Int, n : Int, ncvt : Int, nru : Int, ncc : I
   }
   if iuplo == 0 {
     info = -1
-  } else if (sqre < 0) || (sqre > 1) {
+  } else if sqre < 0 || sqre > 1 {
     info = -2
   } else if n < 0 {
     info = -3
@@ -41,11 +63,11 @@ pub fn dlasdq(uplo : String, sqre : Int, n : Int, ncvt : Int, nru : Int, ncc : I
     info = -5
   } else if ncc < 0 {
     info = -6
-  } else if ((ncvt == 0) && (ldvt < 1)) || ((ncvt > 0) && (ldvt < (i_max(1, n)))) {
+  } else if (ncvt == 0 && ldvt < 1) || (ncvt > 0 && ldvt < i_max(1, n)) {
     info = -10
-  } else if ldu < (i_max(1, nru)) {
+  } else if ldu < i_max(1, nru) {
     info = -12
-  } else if ((ncc == 0) && (ldc < 1)) || ((ncc > 0) && (ldc < (i_max(1, n)))) {
+  } else if (ncc == 0 && ldc < 1) || (ncc > 0 && ldc < i_max(1, n)) {
     info = -14
   }
   if info != 0 {
@@ -55,28 +77,40 @@ pub fn dlasdq(uplo : String, sqre : Int, n : Int, ncvt : Int, nru : Int, ncc : I
   if n == 0 {
     return info
   }
-  rotate = (ncvt > 0) || (nru > 0) || (ncc > 0)
+  rotate = ncvt > 0 || nru > 0 || ncc > 0
   np1 = n + 1
   sqre1 = sqre
-  if (iuplo == 1) && (sqre1 == 1) {
-    let mut cnt2 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+  if iuplo == 1 && sqre1 == 1 {
+    let mut cnt2 = i_max(0, (n + -1 - 1 + 1) / 1)
     i = 1
     while cnt2 > 0 {
-      let (mv3, mv4, mv5) = dlartg(d[d_off + (i - 1)], e[e_off + (i - 1)], cs, sn, r)
+      let (mv3, mv4, mv5) = dlartg(
+        d[d_off + (i - 1)],
+        e[e_off + (i - 1)],
+        cs,
+        sn,
+        r,
+      )
       cs = mv3
       sn = mv4
       r = mv5
       d[d_off + (i - 1)] = r
-      e[e_off + (i - 1)] = sn * d[d_off + ((i + 1) - 1)]
-      d[d_off + ((i + 1) - 1)] = cs * d[d_off + ((i + 1) - 1)]
+      e[e_off + (i - 1)] = sn * d[d_off + (i + 1 - 1)]
+      d[d_off + (i + 1 - 1)] = cs * d[d_off + (i + 1 - 1)]
       if rotate {
         work[work_off + (i - 1)] = cs
-        work[work_off + ((n + i) - 1)] = sn
+        work[work_off + (n + i - 1)] = sn
       }
       i = i + 1
       cnt2 = cnt2 - 1
     }
-    let (mv6, mv7, mv8) = dlartg(d[d_off + (n - 1)], e[e_off + (n - 1)], cs, sn, r)
+    let (mv6, mv7, mv8) = dlartg(
+      d[d_off + (n - 1)],
+      e[e_off + (n - 1)],
+      cs,
+      sn,
+      r,
+    )
     cs = mv6
     sn = mv7
     r = mv8
@@ -84,59 +118,139 @@ pub fn dlasdq(uplo : String, sqre : Int, n : Int, ncvt : Int, nru : Int, ncc : I
     e[e_off + (n - 1)] = dlasdq_zero
     if rotate {
       work[work_off + (n - 1)] = cs
-      work[work_off + ((n + n) - 1)] = sn
+      work[work_off + (n + n - 1)] = sn
     }
     iuplo = 2
     sqre1 = 0
     if ncvt > 0 {
-      dlasr("L", "V", "F", np1, ncvt, work, work_off + (1 - 1), work, work_off + (np1 - 1), vt, vt_off, ldvt)
+      dlasr(
+        "L",
+        "V",
+        "F",
+        np1,
+        ncvt,
+        work,
+        work_off + (1 - 1),
+        work,
+        work_off + (np1 - 1),
+        vt,
+        vt_off,
+        ldvt,
+      )
     }
   }
   if iuplo == 2 {
-    let mut cnt9 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+    let mut cnt9 = i_max(0, (n + -1 - 1 + 1) / 1)
     i = 1
     while cnt9 > 0 {
-      let (mv10, mv11, mv12) = dlartg(d[d_off + (i - 1)], e[e_off + (i - 1)], cs, sn, r)
+      let (mv10, mv11, mv12) = dlartg(
+        d[d_off + (i - 1)],
+        e[e_off + (i - 1)],
+        cs,
+        sn,
+        r,
+      )
       cs = mv10
       sn = mv11
       r = mv12
       d[d_off + (i - 1)] = r
-      e[e_off + (i - 1)] = sn * d[d_off + ((i + 1) - 1)]
-      d[d_off + ((i + 1) - 1)] = cs * d[d_off + ((i + 1) - 1)]
+      e[e_off + (i - 1)] = sn * d[d_off + (i + 1 - 1)]
+      d[d_off + (i + 1 - 1)] = cs * d[d_off + (i + 1 - 1)]
       if rotate {
         work[work_off + (i - 1)] = cs
-        work[work_off + ((n + i) - 1)] = sn
+        work[work_off + (n + i - 1)] = sn
       }
       i = i + 1
       cnt9 = cnt9 - 1
     }
     if sqre1 == 1 {
-      let (mv13, mv14, mv15) = dlartg(d[d_off + (n - 1)], e[e_off + (n - 1)], cs, sn, r)
+      let (mv13, mv14, mv15) = dlartg(
+        d[d_off + (n - 1)],
+        e[e_off + (n - 1)],
+        cs,
+        sn,
+        r,
+      )
       cs = mv13
       sn = mv14
       r = mv15
       d[d_off + (n - 1)] = r
       if rotate {
         work[work_off + (n - 1)] = cs
-        work[work_off + ((n + n) - 1)] = sn
+        work[work_off + (n + n - 1)] = sn
       }
     }
     if nru > 0 {
       if sqre1 == 0 {
-        dlasr("R", "V", "F", nru, n, work, work_off + (1 - 1), work, work_off + (np1 - 1), u, u_off, ldu)
+        dlasr(
+          "R",
+          "V",
+          "F",
+          nru,
+          n,
+          work,
+          work_off + (1 - 1),
+          work,
+          work_off + (np1 - 1),
+          u,
+          u_off,
+          ldu,
+        )
       } else {
-        dlasr("R", "V", "F", nru, np1, work, work_off + (1 - 1), work, work_off + (np1 - 1), u, u_off, ldu)
+        dlasr(
+          "R",
+          "V",
+          "F",
+          nru,
+          np1,
+          work,
+          work_off + (1 - 1),
+          work,
+          work_off + (np1 - 1),
+          u,
+          u_off,
+          ldu,
+        )
       }
     }
     if ncc > 0 {
       if sqre1 == 0 {
-        dlasr("L", "V", "F", n, ncc, work, work_off + (1 - 1), work, work_off + (np1 - 1), c, c_off, ldc)
+        dlasr(
+          "L",
+          "V",
+          "F",
+          n,
+          ncc,
+          work,
+          work_off + (1 - 1),
+          work,
+          work_off + (np1 - 1),
+          c,
+          c_off,
+          ldc,
+        )
       } else {
-        dlasr("L", "V", "F", np1, ncc, work, work_off + (1 - 1), work, work_off + (np1 - 1), c, c_off, ldc)
+        dlasr(
+          "L",
+          "V",
+          "F",
+          np1,
+          ncc,
+          work,
+          work_off + (1 - 1),
+          work,
+          work_off + (np1 - 1),
+          c,
+          c_off,
+          ldc,
+        )
       }
     }
   }
-  let mv16 = dbdsqr("U", n, ncvt, nru, ncc, d, d_off, e, e_off, vt, vt_off, ldvt, u, u_off, ldu, c, c_off, ldc, work, work_off, info)
+  let mv16 = dbdsqr(
+    "U", n, ncvt, nru, ncc, d, d_off, e, e_off, vt, vt_off, ldvt, u, u_off, ldu,
+    c, c_off, ldc, work, work_off, info,
+  )
   info = mv16
   let mut cnt17 = i_max(0, (n - 1 + 1) / 1)
   i = 1
@@ -157,13 +271,37 @@ pub fn dlasdq(uplo : String, sqre : Int, n : Int, ncvt : Int, nru : Int, ncc : I
       d[d_off + (isub - 1)] = d[d_off + (i - 1)]
       d[d_off + (i - 1)] = smin
       if ncvt > 0 {
-        dswap(ncvt, vt, vt_off + ((isub - 1) + ldvt * (1 - 1)), ldvt, vt, vt_off + ((i - 1) + ldvt * (1 - 1)), ldvt)
+        dswap(
+          ncvt,
+          vt,
+          vt_off + (isub - 1 + ldvt * (1 - 1)),
+          ldvt,
+          vt,
+          vt_off + (i - 1 + ldvt * (1 - 1)),
+          ldvt,
+        )
       }
       if nru > 0 {
-        dswap(nru, u, u_off + ((1 - 1) + ldu * (isub - 1)), 1, u, u_off + ((1 - 1) + ldu * (i - 1)), 1)
+        dswap(
+          nru,
+          u,
+          u_off + (1 - 1 + ldu * (isub - 1)),
+          1,
+          u,
+          u_off + (1 - 1 + ldu * (i - 1)),
+          1,
+        )
       }
       if ncc > 0 {
-        dswap(ncc, c, c_off + ((isub - 1) + ldc * (1 - 1)), ldc, c, c_off + ((i - 1) + ldc * (1 - 1)), ldc)
+        dswap(
+          ncc,
+          c,
+          c_off + (isub - 1 + ldc * (1 - 1)),
+          ldc,
+          c,
+          c_off + (i - 1 + ldc * (1 - 1)),
+          ldc,
+        )
       }
     }
     i = i + 1

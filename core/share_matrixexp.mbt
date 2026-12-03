@@ -24,7 +24,7 @@ fn rect_minus_one_power(e : Value) -> Value raise {
 }
 
 ///|
-fn final_simp(e : Value, depth? : Value = Fix(4L)) -> Value raise {
+fn final_simp(e : Value, depth~ : Value = Fix(4L)) -> Value raise {
   with_specials(
     [(q_d_ratsimpexpons, t), (q_d_algebraic, t), (q_d_radexpand, t)],
     () => {
@@ -42,7 +42,7 @@ fn final_simp(e : Value, depth? : Value = Fix(4L)) -> Value raise {
 
 ///|
 /// Standard environment and function for simplification in this package.
-fn matrixexp_simp(e : Value, depth? : Value = Fix(4L)) -> Value raise {
+fn matrixexp_simp(e : Value, depth~ : Value = Fix(4L)) -> Value raise {
   // A parallel LET: EE is computed before the bindings take effect.
   let ee = d_resimplify(
     d_factor(d_ratsimp(rect_minus_one_power(e), list1(Nil))),
@@ -56,10 +56,12 @@ fn matrixexp_simp(e : Value, depth? : Value = Fix(4L)) -> Value raise {
       (q_d_m1pbranch, t),
       (q_d_ratvarswitch, t),
     ],
-    () => if alike1(e, ee).truthy() || num_le(depth, Fix(0L)) {
-      ee
-    } else {
-      matrixexp_simp(ee, depth=num_sub(depth, Fix(1L)))
+    () => {
+      if alike1(e, ee).truthy() || num_le(depth, Fix(0L)) {
+        ee
+      } else {
+        matrixexp_simp(ee, depth=num_sub(depth, Fix(1L)))
+      }
     },
   )
 }
@@ -102,7 +104,10 @@ fn d_spectral_rep(mat : Value) -> Value raise {
         p2 = mapcar(s => if mexptp(s).truthy() { nth(1, s) } else { s }, p2)
         p2 = fapply(q_mtimes, p2)
         mtell(
-          list2(Str("Proviso: assuming ~:M ~%"), ftake(q_mnotequal, [p2, Fix(0L)])),
+          list2(
+            Str("Proviso: assuming ~:M ~%"),
+            ftake(q_mnotequal, [p2, Fix(0L)]),
+          ),
         )
         |> ignore
       }
@@ -111,9 +116,7 @@ fn d_spectral_rep(mat : Value) -> Value raise {
       if !eql(n, num_sum(list_to_array(cdr(symval(q_d_multiplicities))))) {
         merr("Unable to find the spectrum", []) |> ignore
       }
-      let res = matrixexp_simp(
-        ncpower(sub(mul2(z, d_ident(n)), mat), Fix(-1L)),
-      )
+      let res = matrixexp_simp(ncpower(sub(mul2(z, d_ident(n)), mat), Fix(-1L)))
       let mut m = length(sp)
       let mut proj : Value = Nil
       for i in 0..<m {
@@ -169,7 +172,7 @@ fn nilpotent_p(mat : Value) -> Value raise {
 ///|
 /// When mat is a square matrix, return exp(mat * x). The second argument is
 /// optional and it defaults to 1.
-fn d_matrixexp(mat : Value, x? : Value = Fix(1L)) -> Value raise {
+fn d_matrixexp(mat : Value, x~ : Value = Fix(1L)) -> Value raise {
   let n = d_length(d_args(mat))
   with_specials(
     [
@@ -208,7 +211,12 @@ fn d_matrixexp(mat : Value, x? : Value = Fix(1L)) -> Value raise {
 ///|
 /// Let f(var) = expr.  This function returns f(mat), where 'mat' is a square
 /// matrix.
-fn require_lambda(e : Value, n : Value, pos : Value, fun_name : Value) -> Value raise {
+fn require_lambda(
+  e : Value,
+  n : Value,
+  pos : Value,
+  fun_name : Value,
+) -> Value raise {
   let ok = consp(e) &&
     consp(car(e)) &&
     eq(q_lambda, mop(e)) &&
@@ -216,16 +224,14 @@ fn require_lambda(e : Value, n : Value, pos : Value, fun_name : Value) -> Value 
     d_listp(nth(1, e)).truthy() &&
     cdr(nth(1, e)).truthy() &&
     num_eq(n, int(length(cdr(nth(1, e))))) &&
-    every(
-      s => symbolp(s) || d_subvarp(s).truthy(),
-      cdr(nth(1, e)),
-    )
+    every(s => symbolp(s) || d_subvarp(s).truthy(), cdr(nth(1, e)))
   if ok {
     list2(cdr(nth(1, e)), nth(2, e))
   } else {
-    merr("The ~:M argument to `~:M' must be a lambda form with ~:M variable(s)", [
-      pos, fun_name, n,
-    ])
+    merr(
+      "The ~:M argument to `~:M' must be a lambda form with ~:M variable(s)",
+      [pos, fun_name, n],
+    )
   }
 }
 
@@ -263,7 +269,10 @@ fn d_matrixfun(lamexpr : Value, mat : Value) -> Value raise {
           f,
           ncmul2(
             di,
-            ncmul2(fapply(q_mlist, mapcar(s => maxima_substitute(s, z, e), sp)), p),
+            ncmul2(
+              fapply(q_mlist, mapcar(s => maxima_substitute(s, z, e), sp)),
+              p,
+            ),
           ),
         )
         di = ncmul2(di, d)

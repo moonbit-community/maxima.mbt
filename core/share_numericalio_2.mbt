@@ -14,7 +14,8 @@ let share_numericalio__binary : Array[LStream] = []
 ///|
 fn share_numericalio__binaryp(s : Value) -> Bool {
   match s {
-    Stream(st) => share_numericalio__binary.iter().any(b => physical_equal(b, st))
+    Stream(st) =>
+      share_numericalio__binary.iter().any(b => physical_equal(b, st))
     _ => false
   }
 }
@@ -31,7 +32,7 @@ fn share_numericalio__read_byte(s : Value) -> Value raise {
 ///|
 /// (write-byte b s)
 fn share_numericalio__write_byte(b : Value, s : Value) -> Unit raise {
-  write_char(Int::unsafe_to_char(to_int(b)), stream=s)
+  write_char(Int32::unsafe_to_char(to_int(b)), stream=s)
 }
 
 ///|
@@ -50,7 +51,7 @@ fn share_numericalio__open_input(path : String, binary : Bool) -> Value raise {
   let text : Array[Char] = if binary {
     let cs : Array[Char] = []
     for b in bytes {
-      cs.push(Int::unsafe_to_char(b.to_int()))
+      cs.push(Int32::unsafe_to_char(b.to_int()))
     }
     cs
   } else {
@@ -71,22 +72,24 @@ fn share_numericalio__open_input(path : String, binary : Bool) -> Value raise {
     is_input: true,
     eof: false,
   }
-  share_stringproc__files.push((
-    st,
-    {
-      path,
-      enc: if binary {
-        share_numericalio__latin1()
-      } else {
-        sym("utf-8")
+  share_stringproc__files.push(
+    (
+      st,
+      {
+        path,
+        enc: if binary {
+          share_numericalio__latin1()
+        } else {
+          sym("utf-8")
+        },
+        prefix: b"",
+        buf: StringBuilder::new(),
+        output: false,
+        text,
+        closed: false,
       },
-      prefix: b"",
-      buf: StringBuilder::new(),
-      output: false,
-      text,
-      closed: false,
-    },
-  ))
+    ),
+  )
   if binary {
     share_numericalio__binary.push(st)
   }
@@ -139,13 +142,7 @@ fn share_numericalio__with_input_file(
   body : (Value) -> Value raise,
 ) -> Value raise {
   let in_ = share_numericalio__open_input(lstring(file_name), !eq(mode, q_text))
-  defer {
-    if in_.truthy() {
-      share_numericalio__close(in_) catch {
-        _ => ()
-      }
-    }
-  }
+  defer (if in_.truthy() { share_numericalio__close(in_) catch { _ => () } })
   body(in_)
 }
 
@@ -322,31 +319,29 @@ fn read_into_existing_array_size_known(
 ) -> Value raise {
   if streamp(stream_or_filename) {
     read_into_existing_array_size_known_from_stream(
-      stream_or_filename,
-      a,
-      sep_ch_flag,
-      mode,
-      n,
+      stream_or_filename, a, sep_ch_flag, mode, n,
     )
   } else {
     let file_name = require_string(stream_or_filename)
-    share_numericalio__with_input_file(file_name, mode, in_ => if in_.truthy() {
-      read_into_existing_array_size_known_from_stream(
-        in_,
-        a,
-        sep_ch_flag,
-        mode,
-        n,
-      )
-    } else {
-      merror(Str("read_array: no such file `~a'"), list1(file_name))
+    share_numericalio__with_input_file(file_name, mode, in_ => {
+      if in_.truthy() {
+        read_into_existing_array_size_known_from_stream(
+          in_, a, sep_ch_flag, mode, n,
+        )
+      } else {
+        merror(Str("read_array: no such file `~a'"), list1(file_name))
+      }
     })
   }
 }
 
 ///|
 /// (setf (row-major-aref a i) x)
-fn share_numericalio__set_row_major(a : Value, i : Int, x : Value) -> Unit raise {
+fn share_numericalio__set_row_major(
+  a : Value,
+  i : Int32,
+  x : Value,
+) -> Unit raise {
   match a {
     Vec(arr) => arr.data[i] = x
     _ => raise LispError::SimpleError("not an array: " + prin1_to_string(a))
@@ -413,10 +408,12 @@ fn read_and_return_new_array(
     read_and_return_new_array_from_stream(stream_or_filename, sep_ch_flag, mode)
   } else {
     let file_name = require_string(stream_or_filename)
-    share_numericalio__with_input_file(file_name, mode, in_ => if in_.truthy() {
-      read_and_return_new_array_from_stream(in_, sep_ch_flag, mode)
-    } else {
-      merror(Str("read_array: no such file `~a'"), list1(file_name))
+    share_numericalio__with_input_file(file_name, mode, in_ => {
+      if in_.truthy() {
+        read_and_return_new_array_from_stream(in_, sep_ch_flag, mode)
+      } else {
+        merror(Str("read_array: no such file `~a'"), list1(file_name))
+      }
     })
   }
 }
@@ -442,16 +439,18 @@ fn read_and_return_new_array_from_stream(
 fn d_read_hashed_array(
   stream_or_filename : Value,
   a : Value,
-  sep_ch_flag? : Value = Nil,
+  sep_ch_flag~ : Value = Nil,
 ) -> Value raise {
   if streamp(stream_or_filename) {
     read_hashed_array_from_stream(stream_or_filename, a, sep_ch_flag)
   } else {
     let file_name = require_string(stream_or_filename)
-    share_numericalio__with_input_file(file_name, q_text, in_ => if in_.truthy() {
-      read_hashed_array_from_stream(in_, a, sep_ch_flag)
-    } else {
-      merror(Str("read_hashed_array no such file `~a'"), list1(file_name))
+    share_numericalio__with_input_file(file_name, q_text, in_ => {
+      if in_.truthy() {
+        read_hashed_array_from_stream(in_, a, sep_ch_flag)
+      } else {
+        merror(Str("read_hashed_array no such file `~a'"), list1(file_name))
+      }
     })
   }
 }
@@ -486,22 +485,27 @@ fn read_hashed_array_from_stream(
 ///|
 fn d_read_nested_list(
   stream_or_filename : Value,
-  sep_ch_flag? : Value = Nil,
+  sep_ch_flag~ : Value = Nil,
 ) -> Value raise {
   if streamp(stream_or_filename) {
     read_nested_list_from_stream(stream_or_filename, sep_ch_flag)
   } else {
     let file_name = require_string(stream_or_filename)
-    share_numericalio__with_input_file(file_name, q_text, in_ => if in_.truthy() {
-      read_nested_list_from_stream(in_, sep_ch_flag)
-    } else {
-      merror(Str("read_nested_list: no such file `~a'"), list1(file_name))
+    share_numericalio__with_input_file(file_name, q_text, in_ => {
+      if in_.truthy() {
+        read_nested_list_from_stream(in_, sep_ch_flag)
+      } else {
+        merror(Str("read_nested_list: no such file `~a'"), list1(file_name))
+      }
     })
   }
 }
 
 ///|
-fn read_nested_list_from_stream(in_ : Value, sep_ch_flag : Value) -> Value raise {
+fn read_nested_list_from_stream(
+  in_ : Value,
+  sep_ch_flag : Value,
+) -> Value raise {
   let sep_ch = get_input_sep_ch(sep_ch_flag, in_)
   let mut a : Value = Nil
   while true {
@@ -540,18 +544,16 @@ fn read_into_existing_list(
 ) -> Value raise {
   if streamp(stream_or_filename) {
     read_into_existing_list_from_stream(
-      stream_or_filename,
-      l,
-      sep_ch_flag,
-      mode,
-      n,
+      stream_or_filename, l, sep_ch_flag, mode, n,
     )
   } else {
     let file_name = require_string(stream_or_filename)
-    share_numericalio__with_input_file(file_name, mode, in_ => if in_.truthy() {
-      read_into_existing_list_from_stream(in_, l, sep_ch_flag, mode, n)
-    } else {
-      merror(Str("read_list: no such file `~a'"), list1(file_name))
+    share_numericalio__with_input_file(file_name, mode, in_ => {
+      if in_.truthy() {
+        read_into_existing_list_from_stream(in_, l, sep_ch_flag, mode, n)
+      } else {
+        merror(Str("read_list: no such file `~a'"), list1(file_name))
+      }
     })
   }
 }
@@ -597,10 +599,12 @@ fn read_list(
     read_list_from_stream(stream_or_filename, sep_ch_flag, mode, n)
   } else {
     let file_name = require_string(stream_or_filename)
-    share_numericalio__with_input_file(file_name, mode, in_ => if in_.truthy() {
-      read_list_from_stream(in_, sep_ch_flag, mode, n)
-    } else {
-      merror(Str("read_list: no such file `~a'"), list1(file_name))
+    share_numericalio__with_input_file(file_name, mode, in_ => {
+      if in_.truthy() {
+        read_list_from_stream(in_, sep_ch_flag, mode, n)
+      } else {
+        merror(Str("read_list: no such file `~a'"), list1(file_name))
+      }
     })
   }
 }
@@ -672,21 +676,31 @@ fn d_read_struct(stream_or_filename : Value, args : Value) -> Value raise {
     }
   }
   if streamp(stream_or_filename) {
-    read_struct_from_stream(stream_or_filename, sep_ch_flag, if name.truthy() {
-      name
-    } else {
-      d_gensym(x=Str("data"))
-    })
-  } else {
-    let file_name = require_string(stream_or_filename)
-    share_numericalio__with_input_file(file_name, q_text, in_ => if in_.truthy() {
-      read_struct_from_stream(in_, sep_ch_flag, if name.truthy() {
+    read_struct_from_stream(
+      stream_or_filename,
+      sep_ch_flag,
+      if name.truthy() {
         name
       } else {
-        read_struct_default_name(file_name)
-      })
-    } else {
-      merror(Str("read_struct: no such file `~a'"), list1(file_name))
+        d_gensym(x=Str("data"))
+      },
+    )
+  } else {
+    let file_name = require_string(stream_or_filename)
+    share_numericalio__with_input_file(file_name, q_text, in_ => {
+      if in_.truthy() {
+        read_struct_from_stream(
+          in_,
+          sep_ch_flag,
+          if name.truthy() {
+            name
+          } else {
+            read_struct_default_name(file_name)
+          },
+        )
+      } else {
+        merror(Str("read_struct: no such file `~a'"), list1(file_name))
+      }
     })
   }
 }
@@ -726,12 +740,12 @@ fn read_struct_name_stem(file_name : Value) -> Value raise {
     Some(i) if i > 0 => base = base.substring(end=i)
     _ => ()
   }
-  let cs = string_chars(base).map(c => if c.is_ascii_alphabetic() ||
-    c.is_ascii_digit() ||
-    c == '_' {
-    c
-  } else {
-    '_'
+  let cs = string_chars(base).map(c => {
+    if c.is_ascii_alphabetic() || c.is_ascii_digit() || c == '_' {
+      c
+    } else {
+      '_'
+    }
   })
   let cs = if cs.length() > 32 { cs[0:32].to_array() } else { cs }
   if cs.length() == 0 || cs[0].is_ascii_digit() {
@@ -796,7 +810,10 @@ fn read_struct_from_stream(
   let mut columns = make_list_(n)
   let mut line_number = 1
   if n == 0 {
-    merror(Str("read_struct: the first line of the source names no fields."), Nil)
+    merror(
+      Str("read_struct: the first line of the source names no fields."),
+      Nil,
+    )
     |> ignore
   }
   let repeated = read_struct_repeated_name(fields)
@@ -818,9 +835,7 @@ fn read_struct_from_stream(
     if values.truthy() {
       if length(values) != n {
         merror(
-          Str(
-            "read_struct: line ~M holds ~M values, but ~M fields were named.",
-          ),
+          Str("read_struct: line ~M holds ~M values, but ~M fields were named."),
           list([int(line_number), int(length(values)), int(n)]),
         )
         |> ignore
@@ -846,7 +861,7 @@ fn read_struct_from_stream(
 
 ///|
 /// (make-list n)
-fn make_list_(n : Int) -> Value {
+fn make_list_(n : Int32) -> Value {
   let mut l : Value = Nil
   for _ in 0..<n {
     l = cons(Nil, l)
@@ -945,7 +960,7 @@ fn fast_separated_fields(s : Value, separator : Value) -> Value raise {
   let fields = Collector::new()
   let mut found = false
   while true {
-    let mut stop : Int? = None
+    let mut stop : Int32? = None
     for k in start..<n {
       if cs[k] == sepc {
         stop = Some(k)
@@ -1030,7 +1045,7 @@ fn scan_plain_number(s : Value, start : Value, end : Value) -> Value raise {
   let end = to_int(end)
   let mut i = start
   let mut digits = false
-  let mut marker_index : Int? = None
+  let mut marker_index : Int32? = None
   if i < end && (cs[i] == '+' || cs[i] == '-') {
     i = i + 1
   }
@@ -1161,7 +1176,7 @@ fn cons_appropriate_field(ll : Value, l : Value) -> Value raise {
 fn d_read_lisp_array(
   file_name : Value,
   a : Value,
-  sep_ch_flag? : Value = Nil,
+  sep_ch_flag~ : Value = Nil,
 ) -> Value raise {
   d_read_array(file_name, list2(a, sep_ch_flag))
 }
@@ -1170,7 +1185,7 @@ fn d_read_lisp_array(
 fn d_read_maxima_array(
   file_name : Value,
   a : Value,
-  sep_ch_flag? : Value = Nil,
+  sep_ch_flag~ : Value = Nil,
 ) -> Value raise {
   d_read_array(file_name, list2(a, sep_ch_flag))
 }
@@ -1277,7 +1292,7 @@ fn open_file_appropriately(file_name : Value, mode : Value) -> Value raise {
 fn d_write_data(
   x : Value,
   stream_or_filename : Value,
-  sep_ch_flag? : Value = Nil,
+  sep_ch_flag~ : Value = Nil,
 ) -> Value raise {
   write_data(x, stream_or_filename, sep_ch_flag, q_text)
 }
@@ -1364,7 +1379,7 @@ fn write_lisp_array_helper(
     let mut l : Value = Nil
     for i in 0..<to_int(car(d)) {
       let idx = reverse(cons(int(i), indices))
-      let ix : Array[Int] = []
+      let ix : Array[Int32] = []
       for v in idx.iter() {
         ix.push(to_int(v))
       }
@@ -1374,7 +1389,14 @@ fn write_lisp_array_helper(
     write_list_lowlevel(reverse(l), out, sep_ch, mode)
   } else {
     for i in 0..<to_int(car(d)) {
-      write_lisp_array_helper(a, cdr(d), cons(int(i), indices), out, sep_ch, mode)
+      write_lisp_array_helper(
+        a,
+        cdr(d),
+        cons(int(i), indices),
+        out,
+        sep_ch,
+        mode,
+      )
       |> ignore
       if eq(mode, q_text) && length(d) > 2 {
         terpri(stream=out)
@@ -1418,7 +1440,12 @@ fn write_hashed_array(
 }
 
 ///|
-fn write_list(l : Value, out : Value, sep_ch_flag : Value, mode : Value) -> Value raise {
+fn write_list(
+  l : Value,
+  out : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+) -> Value raise {
   let sep_ch = get_output_sep_ch(sep_ch_flag, out)
   write_list_lowlevel(cdr(l), out, sep_ch, mode)
 }

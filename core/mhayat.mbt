@@ -39,7 +39,7 @@ fn pscoefp(e : Value) -> Value raise {
 }
 
 ///|
-fn psquo(ps1 : Value, ps2? : Value = Nil) -> Value raise {
+fn psquo(ps1 : Value, ps2~ : Value = Nil) -> Value raise {
   if ps2 is Nil {
     psexpt(ps1, rcmone())
   } else {
@@ -344,7 +344,7 @@ fn first_datum() -> Value raise {
 }
 
 ///|
-fn get_datum(expr : Value, not_canonicalized_q? : Value = Nil) -> Value raise {
+fn get_datum(expr : Value, not_canonicalized_q~ : Value = Nil) -> Value raise {
   if not_canonicalized_q.truthy() {
     assol(expr, symval(q_tlist))
   } else {
@@ -440,7 +440,11 @@ fn let_pw(datum : Value, pw : Value, comp : Value) -> Value raise {
 
 ///|
 /// The real expansion of LET-PW: push PW on DATUM, run COMP, pop.
-fn mhayat__let_pw(datum : Value, pw : Value, comp : () -> Value raise) -> Value raise {
+fn mhayat__let_pw(
+  datum : Value,
+  pw : Value,
+  comp : () -> Value raise,
+) -> Value raise {
   let d = datum
   push_pw(d, pw) |> ignore
   let r = comp()
@@ -465,9 +469,9 @@ fn mhayat__tlist_mapc(f : (Value) -> Unit raise) -> Value raise {
 ///|
 fn find_lexp(
   exp_ : Value,
-  e_start? : Value = Nil,
-  errflag? : Value = Nil,
-  accum_vars? : Value = Nil,
+  e_start~ : Value = Nil,
+  errflag~ : Value = Nil,
+  accum_vars~ : Value = Nil,
 ) -> Value raise {
   ignore(accum_vars)
   get_lexp(exp_, e_start, errflag)

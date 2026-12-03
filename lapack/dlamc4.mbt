@@ -2,10 +2,9 @@
 // share/lapack/{blas,lapack}/dlamc4.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DLAMC4 (share/lapack/{blas,lapack}/dlamc4.lisp).
-pub fn dlamc4(emin : Int, start : Double, base : Int) -> Int {
+pub fn dlamc4(emin : Int32, start : Double, base : Int32) -> Int32 {
   let mut emin = emin
   let mut a : Double = 0.0
   let mut b1 : Double = 0.0
@@ -17,17 +16,17 @@ pub fn dlamc4(emin : Int, start : Double, base : Int) -> Int {
   let mut one : Double = 0.0
   let mut rbase : Double = 0.0
   let mut zero : Double = 0.0
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         a = start
         one = 1.0
-        rbase = one / (base.to_double())
+        rbase = one / base.to_double()
         zero = 0.0
         emin = 1
-        b1 = dlamc3((a * rbase), zero)
+        b1 = dlamc3(a * rbase, zero)
         c1 = a
         c2 = a
         d1 = a
@@ -36,11 +35,11 @@ pub fn dlamc4(emin : Int, start : Double, base : Int) -> Int {
         continue tb1~
       }
       1 => {
-        if (c1 == a) && (c2 == a) && (d1 == a) && (d2 == a) {
+        if c1 == a && c2 == a && d1 == a && d2 == a {
           emin = emin - 1
           a = b1
-          b1 = dlamc3((a / (base.to_double())), zero)
-          c1 = dlamc3((b1 * (base.to_double())), zero)
+          b1 = dlamc3(a / base.to_double(), zero)
+          c1 = dlamc3(b1 * base.to_double(), zero)
           d1 = zero
           let mut cnt3 = i_max(0, (base - 1 + 1) / 1)
           i = 1
@@ -49,8 +48,8 @@ pub fn dlamc4(emin : Int, start : Double, base : Int) -> Int {
             i = i + 1
             cnt3 = cnt3 - 1
           }
-          b2 = dlamc3((a * rbase), zero)
-          c2 = dlamc3((b2 / rbase), zero)
+          b2 = dlamc3(a * rbase, zero)
+          c2 = dlamc3(b2 / rbase, zero)
           d2 = zero
           let mut cnt4 = i_max(0, (base - 1 + 1) / 1)
           i = 1
@@ -64,9 +63,7 @@ pub fn dlamc4(emin : Int, start : Double, base : Int) -> Int {
         }
         return emin
       }
-      2 => {
-        return emin
-      }
+      2 => return emin
       _ => panic()
     }
   }

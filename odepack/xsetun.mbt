@@ -2,11 +2,10 @@
 // share/odepack/src/xsetun.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine XSETUN (share/odepack/src/xsetun.lisp).
-pub fn xsetun(lun : Int) -> Unit {
-  let mut junk : Int = 0
+pub fn xsetun(lun : Int32) -> Unit {
+  let mut junk : Int32 = 0
   if lun > 0 {
     junk = ixsav(1, lun, true)
   }

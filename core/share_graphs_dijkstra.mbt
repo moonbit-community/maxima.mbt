@@ -20,7 +20,7 @@ fn share_graphs__make_pqueue() -> Value {
 }
 
 ///|
-fn share_graphs__pq_slot(queue : Value, i : Int) -> Value raise {
+fn share_graphs__pq_slot(queue : Value, i : Int32) -> Value raise {
   if !struct_typep(queue, "graphs-pqueue") {
     raise type_error(queue, "graphs-pqueue")
   }
@@ -33,12 +33,12 @@ fn share_graphs__pq_data(queue : Value) -> Value raise {
 }
 
 ///|
-fn share_graphs__pq_last(queue : Value) -> Int raise {
+fn share_graphs__pq_last(queue : Value) -> Int32 raise {
   to_int(share_graphs__pq_slot(queue, 1))
 }
 
 ///|
-fn share_graphs__pq_set_last(queue : Value, n : Int) -> Unit raise {
+fn share_graphs__pq_set_last(queue : Value, n : Int32) -> Unit raise {
   share_graphs__pq_slot(queue, 1) |> ignore
   struct_set(queue, 1, int(n)) |> ignore
 }
@@ -54,19 +54,19 @@ fn share_graphs__pq_weights(queue : Value) -> Value raise {
 }
 
 ///|
-fn share_graphs__pq_aref(queue : Value, i : Int) -> Value raise {
+fn share_graphs__pq_aref(queue : Value, i : Int32) -> Value raise {
   aref1(share_graphs__pq_data(queue), i)
 }
 
 ///|
-fn share_graphs__pq_aset(queue : Value, i : Int, v : Value) -> Unit raise {
+fn share_graphs__pq_aset(queue : Value, i : Int32, v : Value) -> Unit raise {
   aset1(share_graphs__pq_data(queue), i, v) |> ignore
 }
 
 ///|
 /// `(rotatef (aref data i) (aref data j))` and the same for the index
 /// entries of the two (swapped) elements.
-fn share_graphs__pq_swap(queue : Value, i : Int, j : Int) -> Unit raise {
+fn share_graphs__pq_swap(queue : Value, i : Int32, j : Int32) -> Unit raise {
   let a = share_graphs__pq_aref(queue, i)
   share_graphs__pq_aset(queue, i, share_graphs__pq_aref(queue, j))
   share_graphs__pq_aset(queue, j, a)
@@ -80,14 +80,17 @@ fn share_graphs__pq_swap(queue : Value, i : Int, j : Int) -> Unit raise {
 
 ///|
 /// Move the element at `ind` with weight `w` up the heap.
-fn share_graphs__pq_up(queue : Value, ind : Int, w : Value) -> Unit raise {
+fn share_graphs__pq_up(queue : Value, ind : Int32, w : Value) -> Unit raise {
   let mut ind = ind
   let mut ind_new = ind / 2
   while ind > 1 &&
-    mlsp(
-      w,
-      gethash(share_graphs__pq_aref(queue, ind_new), share_graphs__pq_weights(queue)),
-    ).truthy() {
+        mlsp(
+          w,
+          gethash(
+            share_graphs__pq_aref(queue, ind_new),
+            share_graphs__pq_weights(queue),
+          ),
+        ).truthy() {
     share_graphs__pq_swap(queue, ind, ind_new)
     ind = ind_new
     ind_new = ind / 2
@@ -184,7 +187,11 @@ fn graphs_pqueue_pop(queue : Value) -> Value raise {
 fn graphs_pqueue_contains(v : Value, queue : Value) -> Value raise {
   lbool(
     !eq(
-      share_graphs__gethash_d(v, share_graphs__pq_weights(queue), q_not_contained),
+      share_graphs__gethash_d(
+        v,
+        share_graphs__pq_weights(queue),
+        q_not_contained,
+      ),
       q_not_contained,
     ),
   )
@@ -240,7 +247,10 @@ fn dijkstra(v : Value, v1 : Value, g : Value) -> (Value, Value) raise {
       for w in nb.iter() {
         if graphs_pqueue_contains(w, pq).truthy() {
           let alt = add_star(
-            list([u_distance, d_get_edge_weight(share_graphs__ml(list([u, w])), g)]),
+            list([
+              u_distance,
+              d_get_edge_weight(share_graphs__ml(list([u, w])), g),
+            ]),
           )
           if mlsp(alt, graphs_pqueue_get_weight(w, pq)).truthy() {
             sethash(w, previous, u) |> ignore

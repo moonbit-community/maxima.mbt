@@ -2,10 +2,22 @@
 // src/numerical/slatec/zbunk.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine ZBUNK (numerical/slatec/zbunk.lisp).
-pub fn zbunk(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, tol : Double, elim : Double, alim : Double) -> Int {
+pub fn zbunk(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  mr : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> Int32 {
   let mut nz = nz
   let mut ax : Double = 0.0
   let mut ay : Double = 0.0
@@ -14,7 +26,7 @@ pub fn zbunk(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
     match pc2 {
       0 => {
         nz = 0
-        ax = (d_abs(zr)) * 1.7321
+        ax = d_abs(zr) * 1.7321
         ay = d_abs(zi)
         if ay > ax {
           pc2 = 1
@@ -31,12 +43,8 @@ pub fn zbunk(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return nz
-      }
-      3 => {
-        return nz
-      }
+      2 => return nz
+      3 => return nz
       _ => panic()
     }
   }

@@ -46,22 +46,22 @@ fn neldermead__set_data(s : Value, d : Value) -> Unit raise {
 
 ///|
 /// The slots of CACHED-SIMPLEX-DATA.
-const NM_PSEUDOPIVOT : Int = 0
+const NM_PSEUDOPIVOT : Int32 = 0
 
 ///|
-const NM_Q_FACTOR : Int = 1
+const NM_Q_FACTOR : Int32 = 1
 
 ///|
-const NM_SIDE_VECTORS : Int = 2
+const NM_SIDE_VECTORS : Int32 = 2
 
 ///|
-const NM_R_FACTOR : Int = 3
+const NM_R_FACTOR : Int32 = 3
 
 ///|
-const NM_DV : Int = 4
+const NM_DV : Int32 = 4
 
 ///|
-const NM_DMIN : Int = 5
+const NM_DMIN : Int32 = 5
 
 ///|
 fn neldermead__make_cached(dv : Value, dmin : Value, bbr : Value) -> Value {
@@ -83,7 +83,7 @@ fn neldermead__check(x : Value, cls : String) -> Unit raise {
 }
 
 ///|
-fn neldermead__slot(d : Value, i : Int) -> Value raise {
+fn neldermead__slot(d : Value, i : Int32) -> Value raise {
   neldermead__check(d, "cached-simplex-data")
   struct_ref(d, i)
 }
@@ -109,17 +109,17 @@ fn neldermead__delta(g : Value) -> Value raise {
 // Simplex methods
 
 ///|
-fn neldermead__xk(s : Value, k : Int) -> Value raise {
+fn neldermead__xk(s : Value, k : Int32) -> Value raise {
   aref1(neldermead__x(s), to_int(aref1(neldermead__pmap(s), k)))
 }
 
 ///|
-fn neldermead__set_xk(s : Value, k : Int, nv : Value) -> Unit raise {
+fn neldermead__set_xk(s : Value, k : Int32, nv : Value) -> Unit raise {
   aset1(neldermead__x(s), to_int(aref1(neldermead__pmap(s), k)), nv) |> ignore
 }
 
 ///|
-fn neldermead__fk(s : Value, k : Int) -> Value raise {
+fn neldermead__fk(s : Value, k : Int32) -> Value raise {
   aref1(neldermead__fx(s), to_int(aref1(neldermead__pmap(s), k)))
 }
 
@@ -133,7 +133,7 @@ fn neldermead__dbl(v : Value) -> Value raise {
 }
 
 ///|
-fn neldermead__set_fk(s : Value, k : Int, nv : Value) -> Unit raise {
+fn neldermead__set_fk(s : Value, k : Int32, nv : Value) -> Unit raise {
   aset1(
     neldermead__fx(s),
     to_int(aref1(neldermead__pmap(s), k)),
@@ -151,9 +151,9 @@ fn neldermead__heapsort(
 ) -> Unit raise {
   let n = length(vec)
   // 1-based element access
-  let elt = (i : Int) => aref1(vec, i - 1)
-  let set_elt = (i : Int, v : Value) => aset1(vec, i - 1, v) |> ignore
-  let heapify = (i0 : Int, max : Int) => {
+  let elt = (i : Int32) => aref1(vec, i - 1)
+  let set_elt = (i : Int32, v : Value) => aset1(vec, i - 1, v) |> ignore
+  let heapify = (i0 : Int32, max : Int32) => {
     let mut i = i0
     while true {
       let l = 2 * i
@@ -199,15 +199,14 @@ fn neldermead__heapsort(
 ///|
 fn neldermead__sort_simplex(s : Value) -> Value raise {
   let fx = neldermead__fx(s)
-  neldermead__heapsort(neldermead__pmap(s), (a, b) => num_lt(a, b), k => aref1(
-    fx,
-    to_int(k),
-  ))
+  neldermead__heapsort(neldermead__pmap(s), (a, b) => num_lt(a, b), k => {
+    aref1(fx, to_int(k))
+  })
   s
 }
 
 ///|
-fn neldermead__dimension(s : Value) -> Int raise {
+fn neldermead__dimension(s : Value) -> Int32 raise {
   length(neldermead__pmap(s)) - 1
 }
 
@@ -231,9 +230,7 @@ fn neldermead__print_simplex(s : Value) -> String raise {
       }
       sb.write_string(" :")
       for j in 0..<(n - 1) {
-        sb.write_string(
-          format_to_string(fmt, [aref1(neldermead__xk(s, i), j)]),
-        )
+        sb.write_string(format_to_string(fmt, [aref1(neldermead__xk(s, i), j)]))
       }
     }
   } else if eql(level, Fix(1L)) {
@@ -256,7 +253,7 @@ fn neldermead__print_simplex(s : Value) -> String raise {
 /// simple additive simplex generator
 fn neldermead_initial_simplex(
   x0 : Value,
-  displace? : Value = Flo(0.1),
+  displace~ : Value = Flo(0.1),
 ) -> Value raise {
   let n = length(x0)
   let x = make_array([n + 1])
@@ -312,7 +309,7 @@ fn neldermead__improve(s : Value, x : Value, fx : Value) -> Value raise {
 ///|
 fn neldermead__cached_slot(
   s : Value,
-  slot : Int,
+  slot : Int32,
   computer : () -> Value raise,
 ) -> Value raise {
   let d = neldermead__data(s)
@@ -374,10 +371,13 @@ fn neldermead_simplex_qr_thing(sidev : Value) -> (Value, Value, Value) raise {
     aset1(pmap, i, int(i)) |> ignore
     aset1(norms, i, neldermead_norm(aref1(sidev, i))) |> ignore
   }
-  neldermead__heapsort(pmap, (a, b) => num_gt(a, b), k => aref1(norms, to_int(k)))
+  neldermead__heapsort(pmap, (a, b) => num_gt(a, b), k => {
+    aref1(norms, to_int(k))
+  })
   for i in 0..<n {
     for j in 0..<n {
-      aset(mat, [i, j], aref1(aref1(sidev, to_int(aref1(pmap, j))), i)) |> ignore
+      aset(mat, [i, j], aref1(aref1(sidev, to_int(aref1(pmap, j))), i))
+      |> ignore
     }
   }
   let (r, q) = neldermead_qr_factorization(mat)
@@ -390,7 +390,7 @@ fn neldermead_qrthing_closure(s : Value, n : Value) -> Value raise {
 }
 
 ///|
-fn neldermead__qrthing(s : Value, n : Int) -> Value raise {
+fn neldermead__qrthing(s : Value, n : Int32) -> Value raise {
   let (q, r, p) = neldermead_simplex_qr_thing(neldermead__side_vectors(s))
   struct_set(neldermead__data(s), NM_Q_FACTOR, q) |> ignore
   struct_set(neldermead__data(s), NM_R_FACTOR, r) |> ignore
@@ -417,12 +417,12 @@ fn neldermead__print(s : Value) -> Unit raise {
 fn neldermead_nm_iteration(
   simplex : Value,
   f : Value,
-  verbose? : Value = Nil,
-  gamma_reflect? : Value = Flo(1.0),
-  gamma_expand? : Value = Flo(2.0),
-  gamma_outer_contraction? : Value = Flo(0.5),
-  gamma_inner_contraction? : Value = Flo(-0.5),
-  gamma_shrink? : Value = Flo(0.5),
+  verbose~ : Value = Nil,
+  gamma_reflect~ : Value = Flo(1.0),
+  gamma_expand~ : Value = Flo(2.0),
+  gamma_outer_contraction~ : Value = Flo(0.5),
+  gamma_inner_contraction~ : Value = Flo(-0.5),
+  gamma_shrink~ : Value = Flo(0.5),
 ) -> Value raise {
   let n = length(neldermead__x(simplex)) - 1
   let mut x_cb = make_array([n], initial=Flo(0.0))
@@ -431,11 +431,12 @@ fn neldermead_nm_iteration(
     let np = neldermead_v_plusw_starc(x_cb, x_cb_x_n, gamma)
     (np, funcall(f, [np]))
   }
-  let accept = (xx : Value, ff : Value) => neldermead__improve(simplex, xx, ff)
-    |> ignore
+  let accept = (xx : Value, ff : Value) => {
+    neldermead__improve(simplex, xx, ff) |> ignore
+  }
   let shrink = () => {
     let x0 = neldermead__xk(simplex, 0)
-    for i in 1..=n {
+    for i in 1..<=n {
       let newx = neldermead_v_plusw_starc(
         neldermead_v_starc(x0, Flo(1.0 - to_double(gamma_shrink))),
         neldermead__xk(simplex, i),
@@ -455,8 +456,12 @@ fn neldermead_nm_iteration(
       Flo(1.0 / n.to_double()),
     )
   }
-  x_cb_x_n = neldermead_v_plusw_starc(x_cb, neldermead__xk(simplex, n), Flo(-1.0))
-  let fk = (k : Int) => neldermead__fk(simplex, k)
+  x_cb_x_n = neldermead_v_plusw_starc(
+    x_cb,
+    neldermead__xk(simplex, n),
+    Flo(-1.0),
+  )
+  let fk = (k : Int32) => neldermead__fk(simplex, k)
   // 2. Reflect
   let (xr, fr) = newpoint(gamma_reflect)
   if num_le(fk(0), fr) && num_lt(fr, fk(n - 1)) {
@@ -532,8 +537,10 @@ fn neldermead__nm_optimize_mv(
     fvcount = fvcount + 1
     funcall(objective_function, [arg(args, 0)])
   })
-  let converged_p = (s : Value) => funcall(convergence_p, [s]).truthy() ||
+  let converged_p = (s : Value) => {
+    funcall(convergence_p, [s]).truthy() ||
     num_gt(int(fvcount), max_function_calls)
+  }
   if verbose.truthy() {
     format(t, "Initial simplex: ~%~A~%---~%", [
       Str(neldermead__print_simplex(simplex)),
@@ -559,9 +566,9 @@ fn neldermead__nm_optimize_mv(
 fn neldermead_nm_optimize(
   objective_function : Value,
   initial_guess : Value,
-  max_function_calls? : Value = Fix(100000L),
+  max_function_calls~ : Value = Fix(100000L),
   convergence_p? : Value,
-  verbose? : Value = Nil,
+  verbose~ : Value = Nil,
 ) -> Value raise {
   let cp = match convergence_p {
     Some(c) => c
@@ -633,8 +640,22 @@ fn neldermead__maybe_reshape(
       let sgn = if rii >= 0.0 { 1.0 } else { -1.0 }
       let abs_rii = rii.abs()
       let quot = n.to_double().sqrt() * delta_norm * 0.5
-      let minc = { let b = biglambda * quot; if b < abs_rii { b } else { abs_rii } }
-      let maxc = { let a = smalllambda * quot; if minc > a { minc } else { a } }
+      let minc = {
+        let b = biglambda * quot
+        if b < abs_rii {
+          b
+        } else {
+          abs_rii
+        }
+      }
+      let maxc = {
+        let a = smalllambda * quot
+        if minc > a {
+          minc
+        } else {
+          a
+        }
+      }
       let dfkt = sgn * maxc
       det = det * abs_rii
       for j in 0..<n {
@@ -679,11 +700,11 @@ fn neldermead_nm_iteration_burmen_et_al(
   simplex : Value,
   f : Value,
   grid : Value,
-  verbose? : Value = Nil,
-  gamma_reflect? : Value = Flo(1.0),
-  gamma_expand? : Value = Flo(2.0),
-  gamma_outer_contraction? : Value = Flo(0.5),
-  gamma_inner_contraction? : Value = Flo(-0.5),
+  verbose~ : Value = Nil,
+  gamma_reflect~ : Value = Flo(1.0),
+  gamma_expand~ : Value = Flo(2.0),
+  gamma_outer_contraction~ : Value = Flo(0.5),
+  gamma_inner_contraction~ : Value = Flo(-0.5),
 ) -> (Value, Value) raise {
   let n = length(neldermead__x(simplex)) - 1
   let mut failure = true
@@ -708,8 +729,12 @@ fn neldermead_nm_iteration_burmen_et_al(
       Flo(1.0 / n.to_double()),
     )
   }
-  x_cb_x_n = neldermead_v_plusw_starc(x_cb, neldermead__xk(simplex, n), Flo(-1.0))
-  let fk = (k : Int) => neldermead__fk(simplex, k)
+  x_cb_x_n = neldermead_v_plusw_starc(
+    x_cb,
+    neldermead__xk(simplex, n),
+    Flo(-1.0),
+  )
+  let fk = (k : Int32) => neldermead__fk(simplex, k)
   // 2. Reflect
   let (xr, fr) = newpoint(gamma_reflect)
   if num_le(fk(0), fr) && num_lt(fr, fk(n - 1)) {
@@ -762,9 +787,9 @@ fn neldermead__max_abs(v : Value) -> Double? raise {
 ///|
 /// Convergence test used in the article
 fn neldermead_burmen_et_al_convergence_test(
-  tol_x? : Value = Flo(1.0e-08),
-  tol_f? : Value = Flo(1.0e-15),
-  rel? : Value = Flo(1.0e-15),
+  tol_x~ : Value = Flo(1.0e-08),
+  tol_f~ : Value = Flo(1.0e-15),
+  rel~ : Value = Flo(1.0e-15),
 ) -> Value raise {
   lfunc("burmen-et-al-convergence-test", args => {
     let s = arg(args, 0)
@@ -799,7 +824,12 @@ fn neldermead_burmen_et_al_convergence_test(
 }
 
 ///|
-fn neldermead_regrid(g : Value, x1 : Value, dmin : Value, fkt : Value) -> Value raise {
+fn neldermead_regrid(
+  g : Value,
+  x1 : Value,
+  dmin : Value,
+  fkt : Value,
+) -> Value raise {
   let dmin = neldermead_v_starc(dmin, fkt)
   let n = length(dmin)
   let dmin_norm = to_double(neldermead_norm(dmin))
@@ -816,7 +846,10 @@ fn neldermead_regrid(g : Value, x1 : Value, dmin : Value, fkt : Value) -> Value 
     let a = to_double(aref1(dmin, i)).abs() / (sl * 250.0 * nd)
     let b = dmin_norm / (sl * 250.0 * nd.pow(3.0 / 2.0))
     let v = dmax(
-      dmax(dmin2(dmax(a, b), to_double(aref1(delta, i))), tau_r * to_double(aref1(x1, i))),
+      dmax(
+        dmin2(dmax(a, b), to_double(aref1(delta, i))),
+        tau_r * to_double(aref1(x1, i)),
+      ),
       tau_a,
     )
     aset1(newd, i, Flo(v)) |> ignore
@@ -827,7 +860,7 @@ fn neldermead_regrid(g : Value, x1 : Value, dmin : Value, fkt : Value) -> Value 
 
 ///|
 /// `(sqrt n)` of a positive integer: a SINGLE-FLOAT.
-fn neldermead__sqrt_single(n : Int) -> Double {
+fn neldermead__sqrt_single(n : Int32) -> Double {
   Float::from_double(n.to_double().sqrt()).to_double()
 }
 
@@ -869,7 +902,8 @@ fn neldermead_deep_shrink(
       set(q_ear_breakdown, t) |> ignore
     }
     let lhs = to_double(fkt).abs() * dmin_norm
-    let rhs = to_double(symval(q_ear_smalllambda)) / 2.0 *
+    let rhs = to_double(symval(q_ear_smalllambda)) /
+      2.0 *
       neldermead__sqrt_single(n) *
       to_double(neldermead_norm(neldermead__delta(g)))
     if lhs < rhs {
@@ -916,12 +950,14 @@ fn neldermead__grnm_optimize_mv(
     fvcount = fvcount + 1
     funcall(objective_function, [arg(args, 0)])
   })
-  let converged_p_fn = (s : Value) => funcall(convergence_p, [s]).truthy() ||
+  let converged_p_fn = (s : Value) => {
+    funcall(convergence_p, [s]).truthy() ||
     symval(q_ear_breakdown).truthy() ||
     (max_function_calls.truthy() && num_gt(int(fvcount), max_function_calls))
-  let converged_p = lfunc("converged-p", args => lbool(
-    converged_p_fn(arg(args, 0)),
-  ))
+  }
+  let converged_p = lfunc("converged-p", args => {
+    lbool(converged_p_fn(arg(args, 0)))
+  })
   if verbose.truthy() {
     format(t, "Initial simplex: ~%~A~%---~%", [
       Str(neldermead__print_simplex(simplex)),
@@ -931,7 +967,7 @@ fn neldermead__grnm_optimize_mv(
   neldermead__maybe_fill_simplex(simplex, rigged_f) |> ignore
   let dim = neldermead__dimension(simplex)
   let mut mind : Value = Nil
-  for i in 1..=dim {
+  for i in 1..<=dim {
     let d = neldermead_norm(
       neldermead_v_plusw_starc(
         neldermead__xk(simplex, 0),
@@ -994,15 +1030,13 @@ fn neldermead__grnm_optimize_mv(
       } else {
         state = 1
       }
-    } else {
       // deep-shrink
-      if neldermead_deep_shrink(
-          rigged_f, simplex, grid, gamma_s, converged_p, verbose,
-        ).truthy() {
-        state = 2
-      } else {
-        state = 0
-      }
+    } else if neldermead_deep_shrink(
+        rigged_f, simplex, grid, gamma_s, converged_p, verbose,
+      ).truthy() {
+      state = 2
+    } else {
+      state = 0
     }
   }
   (
@@ -1020,9 +1054,9 @@ fn neldermead__grnm_optimize_mv(
 fn neldermead_grnm_optimize(
   objective_function : Value,
   initial_guess : Value,
-  max_function_calls? : Value = Nil,
+  max_function_calls~ : Value = Nil,
   convergence_p? : Value,
-  verbose? : Value = Nil,
+  verbose~ : Value = Nil,
 ) -> Value raise {
   let cp = match convergence_p {
     Some(c) => c

@@ -3,7 +3,11 @@
 // au the'ore`me de l'arite' (un coefficient binomial a chaque partition).
 
 ///|
-fn arite_init(degre : Value, arite : Value, d_puissances : Value) -> Value raise {
+fn arite_init(
+  degre : Value,
+  arite : Value,
+  d_puissances : Value,
+) -> Value raise {
   cons(
     list1(q_mlist),
     mapcar(

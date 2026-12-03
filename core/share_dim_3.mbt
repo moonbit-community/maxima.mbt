@@ -192,7 +192,7 @@ fn point_of_algebras(
 ///|
 fn d_dimensions_for_replacements(
   d_repl_list : Value,
-  degree? : Value = Fix(7L),
+  degree~ : Value = Fix(7L),
 ) -> Value raise {
   let ds = Collector::new()
   for v in cdr(d_repl_list).iter() {
@@ -224,9 +224,9 @@ fn d_normalizing_element_p(elmt : Value) -> Value raise {
   for v in cdr(symval(q_d_current_variables)).iter() {
     let a = dim_3__ncmul2(v, elmt)
     let oth = d_general_sum(
-      symval(q_d_current_variables),
-      coefficients=symval(q_d_aaaa),
-    ).0
+        symval(q_d_current_variables),
+        coefficients=symval(q_d_aaaa),
+      ).0
     let tem = sub_star(a, dim_3__ncmul2(elmt, oth))
     let answ = d_totaldisrep(d_numerator(d_dotsimp(tem)))
     let eqns = d_extract_linear_equations(list2(list1(q_mlist), answ))
@@ -239,7 +239,10 @@ fn d_normalizing_element_p(elmt : Value) -> Value raise {
       ),
     )
     final_.add(d_sublis(solns, oth))
-    sheafa__mshow("(CONS '(MLIST) FINAL)", cons(list1(q_mlist), final_.result()))
+    sheafa__mshow(
+      "(CONS '(MLIST) FINAL)",
+      cons(list1(q_mlist), final_.result()),
+    )
   }
   cons(list1(q_mlist), final_.result())
 }
@@ -336,9 +339,9 @@ fn d_generate_matrix(fun : Value, i : Value, j : Value) -> Value raise {
   let rows = Collector::new()
   let ni = to_int(i)
   let nj = to_int(j)
-  for ii in 1..=ni {
+  for ii in 1..<=ni {
     let row = Collector::new()
-    for jj in 1..=nj {
+    for jj in 1..<=nj {
       row.add(meval_star(list3(list1(fun), int(ii), int(jj))))
     }
     rows.add(cons(list1(q_mlist), row.result()))
@@ -351,8 +354,8 @@ fn d_generate_matrix(fun : Value, i : Value, j : Value) -> Value raise {
 fn gen_matrix_row_plus(
   row1 : Value,
   row2 : Value,
-  row1_multiple? : Value = Nil,
-  row2_multiple? : Value = Nil,
+  row1_multiple~ : Value = Nil,
+  row2_multiple~ : Value = Nil,
 ) -> Value raise {
   let mut row1_multiple = row1_multiple
   let mut row2_multiple = row2_multiple
@@ -383,7 +386,7 @@ fn d_interchange_matrix_columns(
   matrix : Value,
   i : Value,
   j : Value,
-  copy_? : Value = Nil,
+  copy_~ : Value = Nil,
 ) -> Value raise {
   let mut matrix = matrix
   if copy_.truthy() {
@@ -407,7 +410,7 @@ fn d_interchange_matrix_rows(
   matrix : Value,
   i : Value,
   j : Value,
-  copy_? : Value = Nil,
+  copy_~ : Value = Nil,
 ) -> Value raise {
   let mut matrix = matrix
   if copy_.truthy() {
@@ -431,7 +434,7 @@ fn d_multiply_row(list_ : Value, factor : Value) -> Value raise {
 }
 
 ///|
-fn dim_3__set_nth(i : Int, l : Value, v : Value) -> Unit raise {
+fn dim_3__set_nth(i : Int32, l : Value, v : Value) -> Unit raise {
   let cell = nthcdr(i, l)
   if cell is Nil {
     raise LispError::SimpleError(
@@ -448,10 +451,10 @@ fn d_decompose_symmetric_matrix(matrix : Value) -> Value raise {
   let ident = d_ident(d_length(matrix))
   let matrix = cons(car(matrix), mapcar(v => copy_list(v), cdr(matrix)))
   let len = to_int(d_length(matrix))
-  let me = (i : Int, j : Int) => nth(j, nth(i, matrix))
+  let me = (i : Int32, j : Int32) => nth(j, nth(i, matrix))
   for ii in 1..<len {
     let mut found = false
-    for i in ii..=len {
+    for i in ii..<=len {
       if !pzerop(me(i, ii)).truthy() {
         if i == ii {
           found = true
@@ -467,7 +470,7 @@ fn d_decompose_symmetric_matrix(matrix : Value) -> Value raise {
             ident,
             gen_matrix_row_plus(nth(i, ident), nth(ii, ident)),
           )
-          for i1 in ii..=len {
+          for i1 in ii..<=len {
             dim_3__set_nth(ii, nth(i1, matrix), n_plus(me(i1, ii), me(i1, i)))
           }
           found = true
@@ -476,13 +479,15 @@ fn d_decompose_symmetric_matrix(matrix : Value) -> Value raise {
       }
     }
     if !found {
-      fsignal(list1(Str("This implementation assumes the matrix is nonsingular")))
+      fsignal(
+        list1(Str("This implementation assumes the matrix is nonsingular")),
+      )
       |> ignore
     }
     let mut fact = nred(int(1), me(ii, ii))
     let pivot_row = d_multiply_row(nth(ii, matrix), fact)
     let ident_pivot_row = d_multiply_row(nth(ii, ident), fact)
-    for i in (ii + 1)..=len {
+    for i in (ii + 1)..<=len {
       fact = dim_3__ntimes(int(-1), me(i, ii))
       dim_3__set_nth(
         i,
@@ -513,11 +518,15 @@ fn d_new_disrep(item : Value) -> Value raise {
 ///|
 /// Generate the matrix of symbols starting with SYMBOL with ROWS rows and
 /// COLUMNS columns.
-fn d_symbol_matrix(symbol : Value, rows : Value, columns : Value) -> Value raise {
+fn d_symbol_matrix(
+  symbol : Value,
+  rows : Value,
+  columns : Value,
+) -> Value raise {
   let rs = Collector::new()
-  for i in 1..=to_int(rows) {
+  for i in 1..<=to_int(rows) {
     let tem = Collector::new()
-    for j in 1..=to_int(columns) {
+    for j in 1..<=to_int(columns) {
       tem.add(d_concat(list([symbol, int(i), int(j)])))
     }
     rs.add(cons(list2(q_mlist, q_simp), tem.result()))
@@ -529,8 +538,8 @@ fn d_symbol_matrix(symbol : Value, rows : Value, columns : Value) -> Value raise
 fn replace_symbols(
   form : Value,
   containing_string : Value,
-  prefix? : Value = Nil,
-  replacements? : Value = Nil,
+  prefix~ : Value = Nil,
+  replacements~ : Value = Nil,
 ) -> Value raise {
   let vari = d_list_variables(form, list1(containing_string))
   let subs = if prefix.truthy() {
@@ -539,8 +548,7 @@ fn replace_symbols(
     check_arg(
       replacements,
       lbool(
-        listp(replacements) &&
-        !num_lt(d_length(replacements), d_length(vari)),
+        listp(replacements) && !num_lt(d_length(replacements), d_length(vari)),
       ),
       list1(Str("long enough macsyma-list")),
     )
@@ -591,8 +599,8 @@ fn check_cases(roots_of_one : Value) -> Value raise {
 ///|
 fn check_centrals(
   in_degree : Value,
-  relations? : Value = Nil,
-  set_up? : Value = Nil,
+  relations~ : Value = Nil,
+  set_up~ : Value = Nil,
 ) -> Value raise {
   if set_up.truthy() {
     d_set_up_dot_simplifications(relations) |> ignore
@@ -644,10 +652,7 @@ fn d_m_from_f(f : Value) -> Value raise {
       let mut answ = int(0)
       for w in cdr(monoms).iter() {
         answ = add_star(
-          list2(
-            answ,
-            mul_star(list2(d_ratcoef(fi, dim_3__ncmul2(w, v)), w)),
-          ),
+          list2(answ, mul_star(list2(d_ratcoef(fi, dim_3__ncmul2(w, v)), w))),
         )
       }
       row.add(answ)
@@ -729,11 +734,7 @@ fn d_dim3_relations(type_ : Value, number_variables : Value) -> Value raise {
     d_sub_list(
       list2(
         list1(q_mlist),
-        list3(
-          list1(q_mequal),
-          symval(q_vars),
-          second(subs_and_relations),
-        ),
+        list3(list1(q_mequal), symval(q_vars), second(subs_and_relations)),
       ),
       d_list_matrix_entries(dim_3__ncmul2(third(subs_and_relations), mat)),
     ),
@@ -743,8 +744,8 @@ fn d_dim3_relations(type_ : Value, number_variables : Value) -> Value raise {
 ///|
 fn d_maybe_ldata_solve(
   eqns : Value,
-  inequality? : Value = Fix(1L),
-  yes? : Value = Nil,
+  inequality~ : Value = Fix(1L),
+  yes~ : Value = Nil,
 ) -> Value raise {
   set(q_d_last_equations, eqns) |> ignore
   format(t, "The value of Last_equations is :..", []) |> ignore
@@ -772,7 +773,7 @@ fn d_maybe_ldata_solve(
 /// used.
 fn d_normalizing_conditions(
   deg_or_element : Value,
-  auto_data? : Value = Nil,
+  auto_data~ : Value = Nil,
 ) -> Value raise {
   if numberp(deg_or_element) {
     set(
@@ -829,7 +830,7 @@ fn d_ldata_disrep(lis : Value) -> Value raise {
 ///|
 fn d_linear_automorphism_group(
   relations? : Value,
-  set_up_simps? : Value = Nil,
+  set_up_simps~ : Value = Nil,
   variables? : Value,
 ) -> Value raise {
   let relations = match relations {
@@ -890,11 +891,13 @@ fn dim_3__dotsimp_remember(
     Some(v) => v
     None => symval(q_d_dot_simplifications)
   }
-  with_special(q_d_dot_simplifications, ds, () => sheafa__remember(
-    q_d_dotsimp_remember,
-    list2(elmnt, symval(q_d_dot_simplifications)),
-    () => d_dotsimp(elmnt),
-  ))
+  with_special(q_d_dot_simplifications, ds, () => {
+    sheafa__remember(
+      q_d_dotsimp_remember,
+      list2(elmnt, symval(q_d_dot_simplifications)),
+      () => d_dotsimp(elmnt),
+    )
+  })
 }
 
 ///|
@@ -904,10 +907,7 @@ fn d_algebra_trace(element : Value, basis : Value) -> Value raise {
   for v in rbasis.iter() {
     if listp(v) {
       vs.add(car(v))
-      dim_3__assert(
-        get(car(v), q_disrep).truthy(),
-        "(GET (CAR V) 'DISREP)",
-      )
+      dim_3__assert(get(car(v), q_disrep).truthy(), "(GET (CAR V) 'DISREP)")
     }
   }
   set(q_vars, vs.result()) |> ignore
@@ -1015,7 +1015,7 @@ fn maxima_matrix_from_array(ar : Value) -> Value raise {
 fn make_pairing_function(
   domain : Value,
   range : Value,
-  test_? : Value = q_alike,
+  test_~ : Value = q_alike,
 ) -> Value raise {
   lfunc("make-pairing-function", args => {
     let u = arg(args, 0)
@@ -1104,16 +1104,13 @@ fn dual_basis_element(
   }
   let actual_conditions = cons(list1(q_mlist), ac.result())
   let result = d_fast_linsolve(actual_conditions, variables=vari)
-  d_sublis(
-    result,
-    d_general_sum(basis, coefficients=symval(q_d_aaaa)).0,
-  )
+  d_sublis(result, d_general_sum(basis, coefficients=symval(q_d_aaaa)).0)
 }
 
 ///|
 fn d_linear_variables(
   eqns : Value,
-  constants? : Value = Nil,
+  constants~ : Value = Nil,
 ) -> (Value, Value) raise {
   let mut constants = constants
   if constants.truthy() {
@@ -1146,7 +1143,7 @@ fn d_linear_variables(
 }
 
 ///|
-fn d_fast_linsolve_inconsistent_equations(disrep? : Value = t) -> Value raise {
+fn d_fast_linsolve_inconsistent_equations(disrep~ : Value = t) -> Value raise {
   let eqns = find_extra_conditions(
     sheafa__pv_the_sparse_matrix(symval(q_d_poly_vector)),
   )
@@ -1211,7 +1208,7 @@ fn d_centralize_rels(lis1 : Value, lis2 : Value) -> Value raise {
 }
 
 ///|
-fn d_set_up(rels : Value, n? : Value = Nil) -> Value raise {
+fn d_set_up(rels : Value, n~ : Value = Nil) -> Value raise {
   set(q_ear_previously_checked_pairs, Nil) |> ignore
   d_set_up_dot_simplifications(rels) |> ignore
   set(q_d_bil, cons(list1(q_mlist), dim_3__global(dim_3__q_all_dotsimp_denoms)))
@@ -1252,10 +1249,7 @@ fn d_half_quantum_rels(rel3 : Value, m : Value) -> Value raise {
     d_set_up(d_append(list2(ctls, rel3)), n=int(4)) |> ignore
     let mut dotted = d_dotsimp(joe)
     let mon = d_mono(vec, int(2))
-    d_set_up(
-      sub_star(mon, d_firstn(symval(q_d_aaaa), d_length(mon))),
-      n=int(1),
-    )
+    d_set_up(sub_star(mon, d_firstn(symval(q_d_aaaa), d_length(mon))), n=int(1))
     |> ignore
     d_print(list1(symval(q_d_dot_simplifications))) |> ignore
     dotted = d_dotsimp(dotted)
@@ -1272,14 +1266,19 @@ fn list_ordered_pairs_with_repeat_count(
   n : Value,
   nrepeats : Value,
 ) -> Value raise {
-  with_special(q_ear_nvars, i, () => list_ordered_pairs_with_repeat_count1(
-    i, j, n, nrepeats,
-  ))
+  with_special(q_ear_nvars, i, () => {
+    list_ordered_pairs_with_repeat_count1(i, j, n, nrepeats)
+  })
 }
 
 ///|
 /// Return t if (append (list i j) lis) has no more than nrepeats.
-fn repeat_ok1(i : Value, j : Value, lis : Value, nrepeats : Value) -> Value raise {
+fn repeat_ok1(
+  i : Value,
+  j : Value,
+  lis : Value,
+  nrepeats : Value,
+) -> Value raise {
   let mut n = int(0)
   if eql(i, j) {
     n = int(1)
@@ -1325,7 +1324,8 @@ fn list_ordered_pairs_with_repeat_count1(
         let lim = if eql(ii, i) { j } else { symval(q_ear_nvars) }
         let mut jj = int(0)
         while num_lt(jj, lim) {
-          for u in list_ordered_pairs_with_repeat_count1(
+          for
+            u in list_ordered_pairs_with_repeat_count1(
               ii,
               jj,
               num_sub(number_pairs, int(1)),
@@ -1386,8 +1386,7 @@ fn d_extract_linear_from_commutative(form : Value, vars : Value) -> Value raise 
 ///|
 fn init_share_dim_3() -> Unit raise {
   // $dotsimp_remember is a defremember function (not in the contract).
-  defun(q_d_dotsimp_remember, args => dim_3__dotsimp_remember(
-    arg(args, 0),
-    dot_simplifications?=args.get(1),
-  ))
+  defun(q_d_dotsimp_remember, args => {
+    dim_3__dotsimp_remember(arg(args, 0), dot_simplifications?=args.get(1))
+  })
 }

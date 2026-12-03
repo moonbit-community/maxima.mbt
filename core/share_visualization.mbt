@@ -24,10 +24,9 @@ fn tcl_vtk_option_value(name : Value, values : Value) -> Value raise {
     } else if d_listp(num).truthy() {
       format(st, "~a", [tcl_output_number_list(num)]) |> ignore
     } else {
-      merr(
-        "scene: Wrong value for option ~M~%Expecting a number; found: ~M",
-        [name, num],
-      )
+      merr("scene: Wrong value for option ~M~%Expecting a number; found: ~M", [
+        name, num,
+      ])
       |> ignore
     }
   }
@@ -87,13 +86,15 @@ fn scene_option_to_tcl(option : Value) -> Value raise {
       if cadr(option).truthy() {
         rplaca(cdr(option), parse_azimuth(cadr(option))) |> ignore
       }
-      check_option(option, realp_, Str("a real number"), count=Fix(1L)) |> ignore
+      check_option(option, realp_, Str("a real number"), count=Fix(1L))
+      |> ignore
     }
     "$elevation" => {
       if cadr(option).truthy() {
         rplaca(cdr(option), parse_elevation(cadr(option))) |> ignore
       }
-      check_option(option, realp_, Str("a real number"), count=Fix(1L)) |> ignore
+      check_option(option, realp_, Str("a real number"), count=Fix(1L))
+      |> ignore
     }
     "$tstep" => {
       let v = check_option(option, realp_, Str("a real number"), count=Fix(1L))
@@ -143,7 +144,10 @@ fn scene_option_to_tcl(option : Value) -> Value raise {
 
 ///|
 /// (cdr (assoc key alist)) for an alist of (symbol . string) pairs.
-fn visualization__lookup(key : Value, alist : Array[(Value, String)]) -> String? {
+fn visualization__lookup(
+  key : Value,
+  alist : Array[(Value, String)],
+) -> String? {
   for p in alist {
     if eq(p.0, key) {
       return Some(p.1)

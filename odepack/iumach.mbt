@@ -2,11 +2,10 @@
 // share/odepack/src/iumach.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine IUMACH (share/odepack/src/iumach.lisp).
-pub fn iumach() -> Int {
-  let mut iumach_v : Int = 0
+pub fn iumach() -> Int32 {
+  let mut iumach_v : Int32 = 0
   iumach_v = 6
   iumach_v
 }

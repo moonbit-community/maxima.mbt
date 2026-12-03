@@ -26,7 +26,7 @@ priv struct PlotObj {
 ///|
 /// (make-instance class)
 fn plot__make_instance(cls : PlotClass) -> PlotObj {
-  { cls, data: "", pipe: false }
+  { cls, data: "", pipe: false, }
 }
 
 ///|
@@ -79,7 +79,7 @@ fn plot__plot3d_command(
 fn plot__plot_shipout(
   plot : PlotObj,
   options : Value,
-  output_file? : Value = Nil,
+  output_file~ : Value = Nil,
 ) -> Value raise {
   match plot.cls {
     GnuplotPlot => gnuplot_def__plot_shipout(plot, options, output_file)
@@ -204,7 +204,7 @@ fn maybe_realpart(x : Value) -> Value raise {
 // PLOT OPTIONS PARSING
 
 ///|
-fn d_get_plot_option(name? : Value = Nil, n? : Value = Nil) -> Value raise {
+fn d_get_plot_option(name~ : Value = Nil, n~ : Value = Nil) -> Value raise {
   let mut options : Value = Nil
   // Converts the options property list into a Maxima list
   let mut l = copy_tree(symval(q_ear_plot_options))
@@ -245,11 +245,17 @@ fn quote_strings(opt : Value) -> Value raise {
 }
 
 ///|
-fn get_plot_option_string(option : Value, index? : Value = Fix(1L)) -> Value raise {
+fn get_plot_option_string(
+  option : Value,
+  index~ : Value = Fix(1L),
+) -> Value raise {
   let val = d_get_plot_option(name=option, n=Fix(2L))
   let val_list = if d_listp(val).truthy() { cdr(val) } else { list1(val) }
   ensure_string(
-    nth(to_int(num_mod(num_sub(index, Fix(1L)), int(length(val_list)))), val_list),
+    nth(
+      to_int(num_mod(num_sub(index, Fix(1L)), int(length(val_list)))),
+      val_list,
+    ),
   )
 }
 
@@ -360,7 +366,7 @@ fn vertices_matrix(points : Value, nxint : Value, nyint : Value) -> Value raise 
   let ny = to_int(nyint)
   let mut vertices : Value = Nil
   let mut k = 0
-  for j in 0..=ny {
+  for j in 0..<=ny {
     let mut row : Value = Nil
     let r = 3 * j * (nx + 1)
     let mut i = 0
@@ -440,9 +446,9 @@ fn draw3d(
   let ny = to_int(nyint)
   let points = make_array([3 * (nx + 1) * (ny + 1)], fill=0)
   let mut z_count = 0
-  for j in 0..=ny {
+  for j in 0..<=ny {
     let y = num_add(miny, num_mul(int(j), epsy))
-    for i in 0..=nx {
+    for i in 0..<=nx {
       let x = num_add(minx, num_mul(int(i), epsx))
       let z = funcall(f, [x, y])
       vector_push_extend(x, points) |> ignore
@@ -612,7 +618,12 @@ fn d_spherical_to_xyz(pts : Value) -> Value raise {
 /// FY, and FZ are functions of three arguments.  This function needs to be
 /// fixed for the case when coerce-float-fun returns T instead of a
 /// floating-point value.
-fn d_make_transform(lvars : Value, fx : Value, fy : Value, fz : Value) -> Value raise {
+fn d_make_transform(
+  lvars : Value,
+  fx : Value,
+  fy : Value,
+  fz : Value,
+) -> Value raise {
   let fx = coerce_float_fun(fx, list2(lvars, Str("make_transform")))
   let fy = coerce_float_fun(fy, list2(lvars, Str("make_transform")))
   let fz = coerce_float_fun(fz, list2(lvars, Str("make_transform")))
@@ -680,7 +691,11 @@ fn plot__float_fun(float_fun : Value, x : Value) -> Value raise {
 /// COERCE-FLOAT-FUN is the user interface for creating a function that
 /// returns floats.  COERCE-BFLOAT-FUN is the same, except bfloats are
 /// returned.
-fn p_coerce_float_fun(float_fun : Value, expr : Value, rest_ : Value) -> Value raise {
+fn p_coerce_float_fun(
+  float_fun : Value,
+  expr : Value,
+  rest_ : Value,
+) -> Value raise {
   let (lvars, fname) : (Value, Value) = match length(rest_) {
     0 => (Nil, Str("coerce-float-fun"))
     1 => (first(rest_), Str("coerce-float-fun"))
@@ -713,9 +728,8 @@ fn p_coerce_float_fun(float_fun : Value, expr : Value, rest_ : Value) -> Value r
       let args = cdr(second(mexpr))
       return coerce_maxima_function_or_maxima_lambda(args, expr, float_fun~)
     }
-    if
-      // expr is the name of a function defined by defmspec
-      get(expr, q_mfexpr_star).truthy() ||
+    // expr is the name of a function defined by defmspec
+    if get(expr, q_mfexpr_star).truthy() ||
       // expr is the name of a Maxima macro defined by ::=
       mget(expr, q_mmacro).truthy() ||
       // expr is the name of a simplifying function, and the simplification
@@ -724,7 +738,11 @@ fn p_coerce_float_fun(float_fun : Value, expr : Value, rest_ : Value) -> Value r
       // expr is the name of a simplifying function, and the simplification
       // property is associated with the verb form
       get(d_verbify(expr), q_operators).truthy() {
-      let a = if lvars.truthy() { lvars } else { list2(list1(q_mlist), gensym()) }
+      let a = if lvars.truthy() {
+        lvars
+      } else {
+        list2(list1(q_mlist), gensym())
+      }
       return p_coerce_float_fun(
         float_fun,
         list3(list1(q_d_apply), expr, a),
@@ -756,22 +774,23 @@ fn p_coerce_float_fun(float_fun : Value, expr : Value, rest_ : Value) -> Value r
   // an error is caught, the result is not a number.  We also assume that
   // for such errors, it's because the function is not defined there, not
   // because of some other maxima error.
-  let evaluate = () => with_specials(
-    [(q_d_ratprint, Nil), (q_d_numer, numer), (q_ear_nounsflag, t)],
-    () => {
-      let result = errcatch(
-        lfunc("coerce-float-fun-evaluate", _ => plot__float_fun(
-          float_fun,
-          maybe_realpart(meval(expr)),
-        )),
-      )
-      if result.truthy() {
-        car(result)
-      } else {
-        t
-      }
-    },
-  )
+  let evaluate = () => {
+    with_specials(
+      [(q_d_ratprint, Nil), (q_d_numer, numer), (q_ear_nounsflag, t)],
+      () => {
+        let result = errcatch(
+          lfunc("coerce-float-fun-evaluate", _ => {
+            plot__float_fun(float_fun, maybe_realpart(meval(expr)))
+          }),
+        )
+        if result.truthy() {
+          car(result)
+        } else {
+          t
+        }
+      },
+    )
+  }
   if subscripted is Nil {
     lfunc("coerce-float-fun", actuals => {
       let actuals = list(actuals)
@@ -871,7 +890,7 @@ fn plot__coerce_args(who : String, rest_ : Value) -> (Value, Value) raise {
 ///|
 /// A function of exactly NARGS arguments (a compiled LAMBDA with that many
 /// required parameters): other argument counts are an error.
-fn plot__check_lambda_args(actuals : Array[Value], nargs : Int) -> Unit raise {
+fn plot__check_lambda_args(actuals : Array[Value], nargs : Int32) -> Unit raise {
   if actuals.length() != nargs {
     raise LispError::SimpleError(
       "invalid number of arguments: " + actuals.length().to_string(),
@@ -883,30 +902,29 @@ fn plot__check_lambda_args(actuals : Array[Value], nargs : Int) -> Unit raise {
 fn coerce_maxima_function_or_maxima_lambda(
   args : Value,
   expr : Value,
-  float_fun? : Value = q_d_float,
+  float_fun~ : Value = q_d_float,
 ) -> Value raise {
   let nargs = length(args)
   lfunc("coerce-maxima-function", actuals => {
     plot__check_lambda_args(actuals, nargs)
-    with_specials(
-      [(q_d_ratprint, Nil), (q_d_numer, t), (q_ear_nounsflag, t)],
-      () => {
-        // Just always try to convert the result with float-fun, which
-        // handles things like $%pi.  See also BUG
-        // https://sourceforge.net/p/maxima/bugs/1795/
-        let result = errcatch(
-          lfunc("coerce-maxima-function-evaluate", _ => plot__float_fun(
+    with_specials([(q_d_ratprint, Nil), (q_d_numer, t), (q_ear_nounsflag, t)], () => {
+      // Just always try to convert the result with float-fun, which
+      // handles things like $%pi.  See also BUG
+      // https://sourceforge.net/p/maxima/bugs/1795/
+      let result = errcatch(
+        lfunc("coerce-maxima-function-evaluate", _ => {
+          plot__float_fun(
             float_fun,
             maybe_realpart(mapply(expr, list(actuals), t)),
-          )),
-        )
-        if result.truthy() {
-          car(result)
-        } else {
-          t
-        }
-      },
-    )
+          )
+        }),
+      )
+      if result.truthy() {
+        car(result)
+      } else {
+        t
+      }
+    })
   })
 }
 
@@ -915,20 +933,17 @@ fn coerce_maxima_function_or_maxima_lambda(
 fn coerce_lisp_function_or_lisp_lambda(
   args : Value,
   expr : Value,
-  float_fun? : Value = q_d_float,
+  float_fun~ : Value = q_d_float,
 ) -> Value raise {
   let nargs = length(args)
   lfunc("coerce-lisp-function", actuals => {
     plot__check_lambda_args(actuals, nargs)
-    with_specials(
-      [(q_d_ratprint, Nil), (q_d_numer, t), (q_ear_nounsflag, t)],
-      () => {
-        let result = maybe_realpart(apply(expr, list(actuals)))
-        // Always use float-fun.  See comment for
-        // coerce-maxima-function-or-maxima-lambda above.
-        plot__float_fun(float_fun, result)
-      },
-    )
+    with_specials([(q_d_ratprint, Nil), (q_d_numer, t), (q_ear_nounsflag, t)], () => {
+      let result = maybe_realpart(apply(expr, list(actuals)))
+      // Always use float-fun.  See comment for
+      // coerce-maxima-function-or-maxima-lambda above.
+      plot__float_fun(float_fun, result)
+    })
   })
 }
 
@@ -970,12 +985,13 @@ fn sort_ngons(points : Value, edges : Value, n : Value) -> Value raise {
     lis.add(cons(z, int(i0)))
     i0 = i0 + (nv + 1)
   }
-  let sorted = sort_list(lis.result(), (a, b) => alphalessp(car(a), car(b))
-    .truthy())
+  let sorted = sort_list(lis.result(), (a, b) => {
+    alphalessp(car(a), car(b)).truthy()
+  })
   let mut i = 0
   for v in sorted.iter() {
     let mut j = to_int(cdr(v))
-    for _ in 0..=nv {
+    for _ in 0..<=nv {
       aset1(new, i, aref1(edges, j)) |> ignore
       i = i + 1
       j = j + 1
@@ -995,10 +1011,10 @@ fn copy_array_portion(
   let mut i1 = to_int(i1)
   let mut i2 = to_int(i2)
   let mut n1 = to_int(n1)
-  while {
-    n1 = n1 - 1
-    n1 >= 0
-  } {
+  while ({
+          n1 = n1 - 1
+          n1 >= 0
+        }) {
     aset1(ar1, i1, aref1(ar2, i2)) |> ignore
     i1 = i1 + 1
     i2 = i2 + 1

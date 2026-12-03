@@ -2,10 +2,16 @@
 // src/numerical/slatec/dqwgtf.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQWGTF (numerical/slatec/dqwgtf.lisp).
-pub fn dqwgtf(x : Double, omega : Double, p2 : Double, p3 : Double, p4 : Double, integr : Int) -> Double {
+pub fn dqwgtf(
+  x : Double,
+  omega : Double,
+  p2 : Double,
+  p3 : Double,
+  p4 : Double,
+  integr : Int32,
+) -> Double {
   let mut omx : Double = 0.0
   let mut dqwgtf_v : Double = 0.0
   let mut pc2 = 0
@@ -37,12 +43,8 @@ pub fn dqwgtf(x : Double, omega : Double, p2 : Double, p3 : Double, p4 : Double,
         pc2 = 3
         continue tb1~
       }
-      3 => {
-        return dqwgtf_v
-      }
-      4 => {
-        return dqwgtf_v
-      }
+      3 => return dqwgtf_v
+      4 => return dqwgtf_v
       _ => panic()
     }
   }

@@ -2,40 +2,55 @@
 // share/{hompack/lisp,lapack/blas}/tangqs.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine TANGQS (share/{hompack/lisp,lapack/blas}/tangqs.lisp).
-pub fn tangqs(y : FixedArray[Double], yp : FixedArray[Double], ypold : FixedArray[Double], a : FixedArray[Double], qr : FixedArray[Double], pivot : FixedArray[Int], pp : FixedArray[Double], rhovec : FixedArray[Double], work : FixedArray[Double], n : Int, lenqr : Int, iflag : Int, nfe : Int, par : FixedArray[Double], ipar : FixedArray[Int]) -> (Int, Int) raise {
+pub fn tangqs(
+  y : FixedArray[Double],
+  yp : FixedArray[Double],
+  ypold : FixedArray[Double],
+  a : FixedArray[Double],
+  qr : FixedArray[Double],
+  pivot : FixedArray[Int32],
+  pp : FixedArray[Double],
+  rhovec : FixedArray[Double],
+  work : FixedArray[Double],
+  n : Int32,
+  lenqr : Int32,
+  iflag : Int32,
+  nfe : Int32,
+  par : FixedArray[Double],
+  ipar : FixedArray[Int32],
+) -> (Int32, Int32) raise {
   let mut iflag = iflag
   let mut nfe = nfe
-  let mut j : Int = 0
-  let mut np1 : Int = 0
-  let mut pcgwk : Int = 0
-  let mut zu : Int = 0
+  let mut j : Int32 = 0
+  let mut np1 : Int32 = 0
+  let mut pcgwk : Int32 = 0
+  let mut zu : Int32 = 0
   let mut one : Double = 0.0
   let mut sigma : Double = 0.0
   let mut ypnrm : Double = 0.0
   let mut lambda_ : Double = 0.0
-  one = (Float::from_double(1.0)).to_double()
+  one = Float::from_double(1.0).to_double()
   nfe = nfe + 1
   np1 = n + 1
   lambda_ = y[np1 - 1]
-  pcgwk = (2 * n) + 3
-  zu = (3 * n) + 4
-  if iflag == (-2) {
+  pcgwk = 2 * n + 3
+  zu = 3 * n + 4
+  if iflag == -2 {
     rhojs(a, 0, lambda_, y, 0, qr, 0, lenqr, pivot, 0, pp, 0, par, 0, ipar, 0)
-  } else if iflag == (-1) {
+  } else if iflag == -1 {
     f(y, 0, pp, 0)
     dscal(n, -one, pp, 0, 1)
     daxpy(n, one, y, 0, 1, pp, 0, 1)
     daxpy(n, -one, a, 0, 1, pp, 0, 1)
     fjacs(y, 0, qr, 0, lenqr, pivot, 0)
     dscal(lenqr, lambda_, qr, 0, 1)
-    sigma = ((Float::from_double(1.0)).to_double()) - lambda_
+    sigma = Float::from_double(1.0).to_double() - lambda_
     let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
     j = 1
     while cnt2 > 0 {
-      qr[pivot[j - 1] - 1] = (qr[pivot[j - 1] - 1]) + sigma
+      qr[pivot[j - 1] - 1] = qr[pivot[j - 1] - 1] + sigma
       j = j + 1
       cnt2 = cnt2 - 1
     }
@@ -47,27 +62,40 @@ pub fn tangqs(y : FixedArray[Double], yp : FixedArray[Double], ypold : FixedArra
     let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
     j = 1
     while cnt3 > 0 {
-      qr[pivot[j - 1] - 1] = (qr[pivot[j - 1] - 1]) + ((Float::from_double(1.0)).to_double())
+      qr[pivot[j - 1] - 1] = qr[pivot[j - 1] - 1] +
+        Float::from_double(1.0).to_double()
       j = j + 1
       cnt3 = cnt3 - 1
     }
   }
-  dcopy((2 * np1), work, 0, 1, work, zu - 1, 1)
+  dcopy(2 * np1, work, 0, 1, work, zu - 1, 1)
   let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
   j = 1
   while cnt4 > 0 {
-    rhovec[j - 1] = (Float::from_double(0.0)).to_double()
+    rhovec[j - 1] = Float::from_double(0.0).to_double()
     j = j + 1
     cnt4 = cnt4 - 1
   }
-  rhovec[np1 - 1] = (Float::from_double(-1.0)).to_double()
-  let mv5 = pcgqs(n, qr, lenqr, pivot, pp, ypold, rhovec, yp, work, pcgwk - 1, iflag)
+  rhovec[np1 - 1] = Float::from_double(-1.0).to_double()
+  let mv5 = pcgqs(
+    n,
+    qr,
+    lenqr,
+    pivot,
+    pp,
+    ypold,
+    rhovec,
+    yp,
+    work,
+    pcgwk - 1,
+    iflag,
+  )
   iflag = mv5
   if iflag > 0 {
     return (iflag, nfe)
   }
-  ypnrm = ((Float::from_double(1.0)).to_double()) / (dnrm2(np1, yp, 0, 1))
+  ypnrm = Float::from_double(1.0).to_double() / dnrm2(np1, yp, 0, 1)
   dscal(np1, ypnrm, yp, 0, 1)
-  dcopy((2 * np1), work, zu - 1, 1, work, 0, 1)
+  dcopy(2 * np1, work, zu - 1, 1, work, 0, 1)
   (iflag, nfe)
 }

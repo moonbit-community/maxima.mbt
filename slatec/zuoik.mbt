@@ -2,7 +2,6 @@
 // src/numerical/slatec/zuoik.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zuoik_zeror : Double = 0.0
 
@@ -14,16 +13,29 @@ let zuoik_aic : Double = 1.2655121234846454
 
 ///|
 /// Translated from SLATEC routine ZUOIK (numerical/slatec/zuoik.lisp).
-pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nuf : Int, tol : Double, elim : Double, alim : Double) -> Int {
+pub fn zuoik(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  ikflg : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nuf : Int32,
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> Int32 {
   let mut nuf = nuf
   let cwrkr : FixedArray[Double] = FixedArray::make(16, 0.0)
   let cwrki : FixedArray[Double] = FixedArray::make(16, 0.0)
-  let mut i : Int = 0
-  let mut idum : Int = 0
-  let mut iform : Int = 0
-  let mut init_ : Int = 0
-  let mut nn : Int = 0
-  let mut nw : Int = 0
+  let mut i : Int32 = 0
+  let mut idum : Int32 = 0
+  let mut iform : Int32 = 0
+  let mut init_ : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut nw : Int32 = 0
   let mut aarg : Double = 0.0
   let mut aphi : Double = 0.0
   let mut argi : Double = 0.0
@@ -77,7 +89,7 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
       1 => {
         zbr = zrr
         zbi = zri
-        ax = (d_abs(zr)) * 1.7321
+        ax = d_abs(zr) * 1.7321
         ay = d_abs(zi)
         iform = 1
         if ay > ax {
@@ -89,7 +101,7 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
           continue tb1~
         }
         fnn = nn.to_double()
-        gnn = (fnu + fnn) - 1.0
+        gnn = fnu + fnn - 1.0
         gnu = d_max(gnn, fnn)
         pc2 = 2
         continue tb1~
@@ -100,7 +112,10 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
           continue tb1~
         }
         init_ = 0
-        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = zunik(zrr, zri, gnu, ikflg, 1, tol, init_, phir, phii, zeta1r, zeta1i, zeta2r, zeta2i, sumr, sumi, cwrkr, 0, cwrki, 0)
+        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = zunik(
+          zrr, zri, gnu, ikflg, 1, tol, init_, phir, phii, zeta1r, zeta1i, zeta2r,
+          zeta2i, sumr, sumi, cwrkr, 0, cwrki, 0,
+        )
         init_ = mv3
         phir = mv4
         phii = mv5
@@ -127,7 +142,23 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
         continue tb1~
       }
       4 => {
-        let (mv12, mv13, mv14, mv15, mv16, mv17, mv18, mv19, mv20, mv21, mv22, mv23) = zunhj(znr, zni, gnu, 1, tol, phir, phii, argr, argi, zeta1r, zeta1i, zeta2r, zeta2i, asumr, asumi, bsumr, bsumi)
+        let (
+          mv12,
+          mv13,
+          mv14,
+          mv15,
+          mv16,
+          mv17,
+          mv18,
+          mv19,
+          mv20,
+          mv21,
+          mv22,
+          mv23,
+        ) = zunhj(
+          znr, zni, gnu, 1, tol, phir, phii, argr, argi, zeta1r, zeta1i, zeta2r,
+          zeta2i, asumr, asumi, bsumr, bsumi,
+        )
         phir = mv12
         phii = mv13
         argr = mv14
@@ -177,9 +208,9 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
           pc2 = 8
           continue tb1~
         }
-        rcz = rcz + (f_log(aphi))
+        rcz = rcz + f_log(aphi)
         if iform == 2 {
-          rcz = (rcz - (0.25 * (f_log(aarg)))) - zuoik_aic
+          rcz = rcz - 0.25 * f_log(aarg) - zuoik_aic
         }
         if rcz > elim {
           pc2 = 20
@@ -189,19 +220,19 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
         continue tb1~
       }
       8 => {
-        if rcz < (-elim) {
+        if rcz < -elim {
           pc2 = 9
           continue tb1~
         }
-        if rcz > (-alim) {
+        if rcz > -alim {
           pc2 = 12
           continue tb1~
         }
-        rcz = rcz + (f_log(aphi))
+        rcz = rcz + f_log(aphi)
         if iform == 2 {
-          rcz = (rcz - (0.25 * (f_log(aarg)))) - zuoik_aic
+          rcz = rcz - 0.25 * f_log(aarg) - zuoik_aic
         }
-        if rcz > (-elim) {
+        if rcz > -elim {
           pc2 = 10
           continue tb1~
         }
@@ -221,7 +252,7 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
         return nuf
       }
       10 => {
-        ascle = (1000.0 * (d1mach(1))) / tol
+        ascle = 1000.0 * d1mach(1) / tol
         let (mv25, mv26, mv27) = zlog(phir, phii, str, sti, idum)
         str = mv25
         sti = mv26
@@ -236,16 +267,16 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
         str = mv28
         sti = mv29
         idum = mv30
-        czr = (czr - (0.25 * str)) - zuoik_aic
-        czi = czi - (0.25 * sti)
+        czr = czr - 0.25 * str - zuoik_aic
+        czi = czi - 0.25 * sti
         pc2 = 11
         continue tb1~
       }
       11 => {
-        ax = (f_exp(rcz)) / tol
+        ax = f_exp(rcz) / tol
         ay = czi
-        czr = ax * (f_cos(ay))
-        czi = ax * (f_sin(ay))
+        czr = ax * f_cos(ay)
+        czi = ax * f_sin(ay)
         let mv31 = zuchk(czr, czi, nw, ascle, tol)
         nw = mv31
         if nw != 0 {
@@ -266,13 +297,16 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
         continue tb1~
       }
       13 => {
-        gnu = fnu + ((nn - 1).to_double())
+        gnu = fnu + (nn - 1).to_double()
         if iform == 2 {
           pc2 = 14
           continue tb1~
         }
         init_ = 0
-        let (mv32, mv33, mv34, mv35, mv36, mv37, mv38, mv39, mv40) = zunik(zrr, zri, gnu, ikflg, 1, tol, init_, phir, phii, zeta1r, zeta1i, zeta2r, zeta2i, sumr, sumi, cwrkr, 0, cwrki, 0)
+        let (mv32, mv33, mv34, mv35, mv36, mv37, mv38, mv39, mv40) = zunik(
+          zrr, zri, gnu, ikflg, 1, tol, init_, phir, phii, zeta1r, zeta1i, zeta2r,
+          zeta2i, sumr, sumi, cwrkr, 0, cwrki, 0,
+        )
         init_ = mv32
         phir = mv33
         phii = mv34
@@ -288,7 +322,23 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
         continue tb1~
       }
       14 => {
-        let (mv41, mv42, mv43, mv44, mv45, mv46, mv47, mv48, mv49, mv50, mv51, mv52) = zunhj(znr, zni, gnu, 1, tol, phir, phii, argr, argi, zeta1r, zeta1i, zeta2r, zeta2i, asumr, asumi, bsumr, bsumi)
+        let (
+          mv41,
+          mv42,
+          mv43,
+          mv44,
+          mv45,
+          mv46,
+          mv47,
+          mv48,
+          mv49,
+          mv50,
+          mv51,
+          mv52,
+        ) = zunhj(
+          znr, zni, gnu, 1, tol, phir, phii, argr, argi, zeta1r, zeta1i, zeta2r,
+          zeta2i, asumr, asumi, bsumr, bsumi,
+        )
         phir = mv41
         phii = mv42
         argr = mv43
@@ -320,18 +370,18 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
       16 => {
         aphi = zabs(phir, phii)
         rcz = czr
-        if rcz < (-elim) {
+        if rcz < -elim {
           pc2 = 17
           continue tb1~
         }
-        if rcz > (-alim) {
+        if rcz > -alim {
           return nuf
         }
-        rcz = rcz + (f_log(aphi))
+        rcz = rcz + f_log(aphi)
         if iform == 2 {
-          rcz = (rcz - (0.25 * (f_log(aarg)))) - zuoik_aic
+          rcz = rcz - 0.25 * f_log(aarg) - zuoik_aic
         }
-        if rcz > (-elim) {
+        if rcz > -elim {
           pc2 = 18
           continue tb1~
         }
@@ -350,7 +400,7 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
         continue tb1~
       }
       18 => {
-        ascle = (1000.0 * (d1mach(1))) / tol
+        ascle = 1000.0 * d1mach(1) / tol
         let (mv53, mv54, mv55) = zlog(phir, phii, str, sti, idum)
         str = mv53
         sti = mv54
@@ -365,16 +415,16 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
         str = mv56
         sti = mv57
         idum = mv58
-        czr = (czr - (0.25 * str)) - zuoik_aic
-        czi = czi - (0.25 * sti)
+        czr = czr - 0.25 * str - zuoik_aic
+        czi = czi - 0.25 * sti
         pc2 = 19
         continue tb1~
       }
       19 => {
-        ax = (f_exp(rcz)) / tol
+        ax = f_exp(rcz) / tol
         ay = czi
-        czr = ax * (f_cos(ay))
-        czi = ax * (f_sin(ay))
+        czr = ax * f_cos(ay)
+        czi = ax * f_sin(ay)
         let mv59 = zuchk(czr, czi, nw, ascle, tol)
         nw = mv59
         if nw != 0 {
@@ -387,9 +437,7 @@ pub fn zuoik(zr : Double, zi : Double, fnu : Double, kode : Int, ikflg : Int, n 
         nuf = -1
         return nuf
       }
-      21 => {
-        return nuf
-      }
+      21 => return nuf
       _ => panic()
     }
   }

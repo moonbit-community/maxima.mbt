@@ -14,8 +14,8 @@ fn d_nonnegintegerp(n : Value) -> Value raise {
 fn d_polynomialp(
   p : Value,
   vars : Value,
-  coeffp? : Value = q_d_constantp,
-  exponp? : Value = q_d_nonnegintegerp,
+  coeffp~ : Value = q_d_constantp,
+  exponp~ : Value = q_d_nonnegintegerp,
 ) -> Value raise {
   let mut vars = require_list_or_set(vars, q_d_polynomialp)
   vars = mapcar(x => d_ratdisrep(x), vars)
@@ -30,7 +30,12 @@ fn d_polynomialp(
 }
 
 ///|
-fn polynomialp(p : Value, vars : Value, coeffp : Value, exponp : Value) -> Value raise {
+fn polynomialp(
+  p : Value,
+  vars : Value,
+  coeffp : Value,
+  exponp : Value,
+) -> Value raise {
   let c = mfuncall(coeffp, list1(p))
   if c.truthy() {
     return c

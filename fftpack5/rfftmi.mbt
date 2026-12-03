@@ -2,19 +2,30 @@
 // share/fftpack5/lisp/rfftmi.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine RFFTMI (share/fftpack5/lisp/rfftmi.lisp).
-pub fn rfftmi(n : Int, wsave : FixedArray[Double], wsave_off : Int, lensav : Int, ier : Int) -> Int {
+pub fn rfftmi(
+  n : Int32,
+  wsave : FixedArray[Double],
+  wsave_off : Int32,
+  lensav : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
   ier = 0
-  if lensav < ((n + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4) {
+  if lensav <
+    n +
+    f_int(
+      Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+      f_log(2.0),
+    ) +
+    4 {
     ier = 2
     xerfft("RFFTMI ", 3)
   }
   if n == 1 {
     return ier
   }
-  mrfti1(n, wsave, wsave_off + (1 - 1), wsave, wsave_off + ((n + 1) - 1))
+  mrfti1(n, wsave, wsave_off + (1 - 1), wsave, wsave_off + (n + 1 - 1))
   ier
 }

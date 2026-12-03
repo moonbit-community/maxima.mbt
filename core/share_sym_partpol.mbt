@@ -57,10 +57,9 @@ fn p__tpartpol(d_pol : Value, d_lvar : Value) -> Value raise {
     cons(list1(q_mlist), Nil)
   } else {
     // $ORLONG is not defined by the sym package.
-    let lpol = sort_list(
-      prep(lect(d_pol, cons(list1(q_mlist), d_lvar))),
-      (a, b) => funcall(q_d_orlong, [a, b]).truthy(),
-    )
+    let lpol = sort_list(prep(lect(d_pol, cons(list1(q_mlist), d_lvar))), (a, b) => {
+      funcall(q_d_orlong, [a, b]).truthy()
+    })
     tpartpol2(lpol, int(length(cdr(d_lvar))))
   }
 }
@@ -78,7 +77,9 @@ fn d_tpartpol_init(d_pol : Value, d_lvar : Value) -> Value raise {
 /// appele par e_sym (22 ..), pas de catch si erreur;
 /// pol est sous la forme((coe .I)...) les +petit part devant
 fn tpartpol(d_pol : Value, d_lvar : Value) -> Value raise {
-  let pol = sort_list(prep(lect(d_pol, d_lvar)), (a, b) => d_lexic(a, b).truthy())
+  let pol = sort_list(prep(lect(d_pol, d_lvar)), (a, b) => {
+    d_lexic(a, b).truthy()
+  })
   tpartpol2(pol, int(length(cdr(d_lvar))))
 }
 
@@ -145,10 +146,12 @@ fn d_partpol_init(d_psym : Value, d_lvar : Value) -> Value raise {
     cons(
       list1(q_mlist),
       mapcan(
-        d_exposant => if share_sym__non_increasing(cddr(d_exposant)) {
-          list1(d_exposant)
-        } else {
-          Nil
+        d_exposant => {
+          if share_sym__non_increasing(cddr(d_exposant)) {
+            list1(d_exposant)
+          } else {
+            Nil
+          }
         },
         if equal(q_mlist, caar(d_psym)) {
           cdr(d_psym) // $psym est sous forme distribuee
@@ -188,10 +191,7 @@ fn cont2part(polcontrac : Value, lvar : Value) -> Value raise {
 fn d_partipol(polycontracte : Value) -> Value raise {
   let rat = d_rat(polycontracte, Nil)
   // LIST2CROCH is not defined by the sym package.
-  cons(
-    list1(q_mlist),
-    mapcar(x => funcall(q_list2croch, [x]), partipol(rat)),
-  )
+  cons(list1(q_mlist), mapcar(x => funcall(q_list2croch, [x]), partipol(rat)))
 }
 
 ///|
@@ -209,7 +209,12 @@ fn partipol1(rat : Value, lpart : Value) -> Value raise {
 ///|
 /// representation des partitions avec un coe et eventuellement des
 /// exposants nuls en tete.
-fn partipol2(lpart : Value, rat : Value, part : Value, pile : Value) -> Value raise {
+fn partipol2(
+  lpart : Value,
+  rat : Value,
+  part : Value,
+  pile : Value,
+) -> Value raise {
   let mut lpart = lpart
   let mut rat = rat
   let mut part = part

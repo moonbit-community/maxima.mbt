@@ -31,7 +31,10 @@ fn defint__exp() -> Value {
 
 ///|
 /// CL `unwind-protect`.
-fn defint__up(body : () -> Value raise, cleanup : () -> Unit raise) -> Value raise {
+fn defint__up(
+  body : () -> Value raise,
+  cleanup : () -> Unit raise,
+) -> Value raise {
   let v = body() catch {
     e => {
       cleanup()
@@ -161,10 +164,9 @@ fn defint__defint_top(ivar0 : Value, ll0 : Value, ul0 : Value) -> Value raise {
   ll = ratdisrep(ll)
   ul = ratdisrep(ul)
   if d_constantp(ivar).truthy() {
-    merr(
-      "defint: variable of integration cannot be a constant; found ~M",
-      [ivar],
-    )
+    merr("defint: variable of integration cannot be a constant; found ~M", [
+      ivar,
+    ])
     |> ignore
   } else if d_subvarp(ivar).truthy() {
     ivar = gensym()
@@ -313,7 +315,12 @@ fn antideriv(a : Value, ivar : Value) -> Value raise {
 
 ///|
 /// This routine tries to take a limit a couple of ways.
-fn get_limit(exp_ : Value, ivar : Value, val : Value, dir? : Value) -> Value raise {
+fn get_limit(
+  exp_ : Value,
+  ivar : Value,
+  val : Value,
+  dir? : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   let mut ans = match dir {
@@ -433,10 +440,7 @@ fn nested_radical_p(e : Value, var_ : Value) -> Value raise {
   fn nested_p(e : Value) -> Bool raise {
     consp(e) &&
     consp(car(e)) &&
-    (
-      (radical_p(e) && has_radical_p(cadr(e))) ||
-      some(x => nested_p(x), cdr(e))
-    )
+    ((radical_p(e) && has_radical_p(cadr(e))) || some(x => nested_p(x), cdr(e)))
   }
   lbool(nested_p(e))
 }
@@ -452,7 +456,7 @@ fn intcv(
   ivar : Value,
   ll : Value,
   ul : Value,
-  skip_nested? : Value = Nil,
+  skip_nested~ : Value = Nil,
 ) -> Value raise {
   let mut d = bx_star_starn_plusa(nv, ivar)
   let bs = bind_all([
@@ -490,12 +494,7 @@ fn intcv(
   } else {
     // keep ivar from appearing in questions to user
     putprop(q_yx, t, q_internal) |> ignore
-    solve(
-      add2(q_yx, mul2(Fix(-1L), nv)),
-      ivar,
-      Fix(1L),
-    )
-    |> ignore
+    solve(add2(q_yx, mul2(Fix(-1L), nv)), ivar, Fix(1L)) |> ignore
     // look for root that is inverse of nv
     d = Nil
     let mut roots = symval(q_n_starroots)
@@ -533,7 +532,13 @@ fn intcv(
 ///|
 /// d: original variable (ivar) as a function of 'yx
 /// nv: new variable ('yx) as a function of original variable (ivar)
-fn intcv1(d : Value, nv : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn intcv1(
+  d : Value,
+  nv : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let (exp_yx, ll1, ul1) = intcv2_mv(d, nv, ivar, ll, ul)
   if equal(d_imagpart(ll1), Fix(0L)) &&
     equal(d_imagpart(ul1), Fix(0L)) &&
@@ -547,7 +552,13 @@ fn intcv1(d : Value, nv : Value, ivar : Value, ll : Value, ul : Value) -> Value 
 ///|
 /// converts limits of integration to values for new variable 'yx
 /// (primary value of INTCV2-MV).
-fn intcv2(d : Value, nv : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn intcv2(
+  d : Value,
+  nv : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   intcv2_mv(d, nv, ivar, ll, ul).0
 }
 
@@ -598,12 +609,10 @@ fn intcv2_mv(
 /// returned), or undefined ($und or $ind)
 fn limcp(a : Value, b : Value, c : Value, d : Value) -> Value raise {
   let ans = d_limit(list([a, b, c, d]))
-  if !(
-      ans is Nil ||
-      among(q_p_limit, ans).truthy() ||
-      among(q_d_ind, ans).truthy() ||
-      among(q_d_und, ans).truthy()
-    ) {
+  if !(ans is Nil ||
+    among(q_p_limit, ans).truthy() ||
+    among(q_d_ind, ans).truthy() ||
+    among(q_d_und, ans).truthy()) {
     ans
   } else {
     Nil
@@ -647,81 +656,87 @@ fn defint(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
 fn defint__defint_body(ivar0 : Value, ll0 : Value, ul0 : Value) -> Value raise {
   let (ca, ll, ul) = make_defint_assumptions(q_noask, ivar0, ll0, ul0)
   set(q_ear_current_assumptions, ca) |> ignore
-  {
-    let b_exp = bind(q_exp, resimplify(defint__exp()))
-    defer unbind(b_exp)
-    let ivar = resimplify(ivar0)
-    let bs = bind_all([
-      (q_d_exptsubst, t),
-      (q_ear_loopstop, Fix(0L)),
-      (q_nn_star, Nil),
-      (q_dn_star, Nil),
-      (q_d_noprincipal, Nil),
-    ])
-    defer unbind_all(bs)
-    let mut ans = defint_list(defint__exp(), ivar, ll, ul)
+  let b_exp = bind(q_exp, resimplify(defint__exp()))
+  defer unbind(b_exp)
+  let ivar = resimplify(ivar0)
+  let bs = bind_all([
+    (q_d_exptsubst, t),
+    (q_ear_loopstop, Fix(0L)),
+    (q_nn_star, Nil),
+    (q_dn_star, Nil),
+    (q_d_noprincipal, Nil),
+  ])
+  defer unbind_all(bs)
+  let mut ans = defint_list(defint__exp(), ivar, ll, ul)
+  if ans.truthy() {
+    return ans
+  } else if zerop1(defint__exp()).truthy() || alike1(ul, ll).truthy() {
+    return Fix(0L)
+  } else if !among(ivar, defint__exp()).truthy() {
+    if defint__memq(ul, [q_d_inf, q_d_minf]) ||
+      defint__memq(ll, [q_d_inf, q_d_minf]) {
+      return diverg()
+    } else {
+      ans = mul2_star(defint__exp(), add2_star(ul, defint__mneg(ll)))
+      return ans
+    }
+  } else {
+    // Look for integrals which involve log and exp functions.  Maxima
+    // has a special algorithm to get general results.
+    ans = defint_log_exp(defint__exp(), ivar, ll, ul)
     if ans.truthy() {
       return ans
-    } else if zerop1(defint__exp()).truthy() || alike1(ul, ll).truthy() {
-      return Fix(0L)
-    } else if !among(ivar, defint__exp()).truthy() {
-      if defint__memq(ul, [q_d_inf, q_d_minf]) ||
-        defint__memq(ll, [q_d_inf, q_d_minf]) {
-        return diverg()
-      } else {
-        ans = mul2_star(defint__exp(), add2_star(ul, defint__mneg(ll)))
-        return ans
-      }
-    } else {
-      // Look for integrals which involve log and exp functions.  Maxima
-      // has a special algorithm to get general results.
-      ans = defint_log_exp(defint__exp(), ivar, ll, ul)
-      if ans.truthy() {
-        return ans
-      }
     }
-    let b_exp2 = bind(q_exp, rmconst1(defint__exp(), ivar))
-    defer unbind(b_exp2)
-    let c = car(defint__exp())
-    let b_exp3 = bind(q_exp, p_i_out_of_denom(cdr(defint__exp())))
-    defer unbind(b_exp3)
-    let e = defint__exp()
-    if !symval(q_d_nointegrate).truthy() &&
-      !atom(e) &&
-      (
-        among(q_mqapply, e).truthy() ||
-        !defint__memq(caar(e), [
-          q_mexpt, q_mplus, q_mtimes, q_p_sin, q_p_cos, q_p_tan, q_p_sinh, q_p_cosh,
-          q_p_tanh, q_p_log, q_p_asin, q_p_acos, q_p_atan, q_p_cot, q_p_acot, q_p_sec,
-          q_p_asec, q_p_csc, q_p_acsc, q_p_derivative,
-        ])
-      ) {
-      // Call ANTIDERIV with logabs disabled, because the Risch algorithm
-      // assumes the integral of 1/x is log(x), not log(abs(x)).
-      ans = with_special(q_d_logabs, Nil, fn() { antideriv(e, ivar) })
-      if ans.truthy() {
-        ans = intsubs(ans, ll, ul, ivar)
-        return if ans.truthy() { mul2_star(c, ans) } else { Nil }
-      } else {
-        return Nil
-      }
-    }
-    set(q_exp, tansc_var(defint__exp(), ivar)) |> ignore
-    ans = initial_analysis(defint__exp(), ivar, ll, ul)
-    if ans.truthy() {
-      return mul2_star(c, ans)
-    }
-    Nil
   }
+  let b_exp2 = bind(q_exp, rmconst1(defint__exp(), ivar))
+  defer unbind(b_exp2)
+  let c = car(defint__exp())
+  let b_exp3 = bind(q_exp, p_i_out_of_denom(cdr(defint__exp())))
+  defer unbind(b_exp3)
+  let e = defint__exp()
+  if !symval(q_d_nointegrate).truthy() &&
+    !atom(e) &&
+    (
+      among(q_mqapply, e).truthy() ||
+      !defint__memq(caar(e), [
+        q_mexpt, q_mplus, q_mtimes, q_p_sin, q_p_cos, q_p_tan, q_p_sinh, q_p_cosh,
+        q_p_tanh, q_p_log, q_p_asin, q_p_acos, q_p_atan, q_p_cot, q_p_acot, q_p_sec,
+        q_p_asec, q_p_csc, q_p_acsc, q_p_derivative,
+      ])
+    ) {
+    // Call ANTIDERIV with logabs disabled, because the Risch algorithm
+    // assumes the integral of 1/x is log(x), not log(abs(x)).
+    ans = with_special(q_d_logabs, Nil, fn() { antideriv(e, ivar) })
+    if ans.truthy() {
+      ans = intsubs(ans, ll, ul, ivar)
+      return if ans.truthy() { mul2_star(c, ans) } else { Nil }
+    } else {
+      return Nil
+    }
+  }
+  set(q_exp, tansc_var(defint__exp(), ivar)) |> ignore
+  ans = initial_analysis(defint__exp(), ivar, ll, ul)
+  if ans.truthy() {
+    return mul2_star(c, ans)
+  }
+  Nil
 }
 
 ///|
-fn defint_list(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn defint_list(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   let e = defint__exp()
   if mbagp(e).truthy() {
-    let ans = cons(car(e), mapcar(sub_exp => defint(sub_exp, ivar, ll, ul), cdr(e)))
+    let ans = cons(
+      car(e),
+      mapcar(sub_exp => defint(sub_exp, ivar, ll, ul), cdr(e)),
+    )
     if ans.truthy() {
       simplify(ans)
     } else {
@@ -733,7 +748,12 @@ fn defint_list(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value rais
 }
 
 ///|
-fn initial_analysis(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn initial_analysis(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   let pole = if !symval(q_d_intanalysis).truthy() {
@@ -759,7 +779,12 @@ fn initial_analysis(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value
 }
 
 ///|
-fn parse_integrand(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn parse_integrand(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   let mut ans = eezz(defint__exp(), ll, ul, ivar)
@@ -795,7 +820,12 @@ fn rmconst1(e : Value, ivar : Value) -> Value raise {
 }
 
 ///|
-fn method_by_limits(exp_ : Value, ivar : Value, ll0 : Value, ul0 : Value) -> Value raise {
+fn method_by_limits(
+  exp_ : Value,
+  ivar : Value,
+  ll0 : Value,
+  ul0 : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   let old_assumptions = symval(q_ear_defint_assumptions)
@@ -836,7 +866,12 @@ fn method_by_limits(exp_ : Value, ivar : Value, ll0 : Value, ul0 : Value) -> Val
 }
 
 ///|
-fn dintegrate(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn dintegrate(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   let bs = bind_all([
@@ -897,7 +932,9 @@ fn dintegrate(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
   }
   // Call ANTIDERIV with logabs disabled, because the Risch algorithm
   // assumes the integral of 1/x is log(x), not log(abs(x)).
-  let ans = with_special(q_d_logabs, Nil, fn() { antideriv(defint__exp(), ivar) })
+  let ans = with_special(q_d_logabs, Nil, fn() {
+    antideriv(defint__exp(), ivar)
+  })
   if ans.truthy() {
     intsubs(ans, ll, ul, ivar)
   } else {
@@ -906,7 +943,12 @@ fn dintegrate(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
 }
 
 ///|
-fn method_radical_poly(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
+fn method_radical_poly(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   // recursion stopper
@@ -1172,7 +1214,10 @@ fn intbyterm(
   let saved_exp = defint__exp()
   if mplusp(defint__exp()).truthy() {
     let mut ans = defint__catch_divergent(fn() {
-      defint__andmapcar(new_exp => defint(new_exp, ivar, ll, ul), cdr(defint__exp()))
+      defint__andmapcar(
+        new_exp => defint(new_exp, ivar, ll, ul),
+        cdr(defint__exp()),
+      )
     })
     if ans is Nil {
       Nil
@@ -1395,8 +1440,7 @@ fn order_limits(
     set(q_exp, subin_var(defint__mneg(ivar), defint__exp(), ivar)) |> ignore
     ll = defint__mneg(ul)
     ul = q_d_inf
-  } else if eq(ll, q_d_inf) ||
-    equal(complm(ask_or_not, ll, ul), Fix(-1L)) {
+  } else if eq(ll, q_d_inf) || equal(complm(ask_or_not, ll, ul), Fix(-1L)) {
     // We have minf <= ul < ll
     //
     // Now substitute
@@ -1468,7 +1512,10 @@ fn intsubs(e : Value, a : Value, b : Value, ivar : Value) -> Value raise {
     while cdr(l).truthy() {
       let a1 = car(l)
       let b1 = cadr(l)
-      total = cons(whole_intsubs(e, a1, b1, ivar, discontinuousp=discont), total)
+      total = cons(
+        whole_intsubs(e, a1, b1, ivar, discontinuousp=discont),
+        total,
+      )
       l = cdr(l)
     }
     if every(x => x.truthy(), total) {
@@ -1601,10 +1648,8 @@ fn discontinuities(expr : Value, ivar : Value) -> Value raise {
       } else if eq(op, q_p_expintegral_li) {
         sub(first(args), Fix(1L))
       } else if eq(op, q_p_expintegral_e) {
-        if !(
-            maxima_integerp(first(args)).truthy() &&
-            defint__memq(d_csign(first(args)), [q_d_neg, q_d_nz, q_d_zero])
-          ) {
+        if !(maxima_integerp(first(args)).truthy() &&
+          defint__memq(d_csign(first(args)), [q_d_neg, q_d_nz, q_d_zero])) {
           second(args)
         } else {
           Nil
@@ -1690,9 +1735,9 @@ fn whole_intsubs(
   a : Value,
   b : Value,
   ivar : Value,
-  discontinuousp? : Value = Nil,
+  discontinuousp~ : Value = Nil,
 ) -> Value raise {
-  let v = easy_subs(e, a, b, ivar, discontinuousp=discontinuousp)
+  let v = easy_subs(e, a, b, ivar, discontinuousp~)
   if v.truthy() {
     return v
   }
@@ -1718,7 +1763,7 @@ fn easy_subs(
   ll : Value,
   ul : Value,
   ivar : Value,
-  discontinuousp? : Value = Nil,
+  discontinuousp~ : Value = Nil,
 ) -> Value raise {
   if infinityp(ll).truthy() || infinityp(ul).truthy() {
     // Infinite limits aren't easy
@@ -1730,8 +1775,8 @@ fn easy_subs(
         e,
         ivar,
         list([
-          q_p_log, q_p_asin, q_p_acos, q_p_atan, q_p_asinh, q_p_acosh, q_p_atanh, q_p_atan2,
-          q_p_gamma_incomplete, q_p_expintegral_ei, q_p_signum,
+          q_p_log, q_p_asin, q_p_acos, q_p_atan, q_p_asinh, q_p_acosh, q_p_atanh,
+          q_p_atan2, q_p_gamma_incomplete, q_p_expintegral_ei, q_p_signum,
         ]),
       ).truthy() &&
       // The list above is only a coarse screen.  DISCONTINUITIES, asked
@@ -1803,7 +1848,12 @@ fn combine_ll_ans_ul_ans(a1 : Value, a2 : Value) -> Value raise {
 
 ///|
 /// This function works only on things with ATAN's in them now.
-fn same_sheet_subs(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value raise {
+fn same_sheet_subs(
+  exp_ : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   // POLES-IN-INTERVAL doesn't know about the poles of tan(x).  Call
@@ -1825,14 +1875,24 @@ fn same_sheet_subs(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value 
 }
 
 ///|
-fn atan_poles(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value raise {
+fn atan_poles(
+  exp_ : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   cons(list1(q_mlist), atan_pole1(defint__exp(), ll, ul, ivar))
 }
 
 ///|
-fn atan_pole1(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value raise {
+fn atan_pole1(
+  exp_ : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
   if mapatom(defint__exp()).truthy() {
@@ -1859,8 +1919,12 @@ fn atan_pole1(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value raise
         } else if zerop1(sub_star(car(p), ul)).truthy() {
           () //  at boundary of integration
         } else {
-          let low_lim = d_limit(list([cadr(defint__exp()), ivar, car(p), q_d_minus]))
-          let up_lim = d_limit(list([cadr(defint__exp()), ivar, car(p), q_d_plus]))
+          let low_lim = d_limit(
+            list([cadr(defint__exp()), ivar, car(p), q_d_minus]),
+          )
+          let up_lim = d_limit(
+            list([cadr(defint__exp()), ivar, car(p), q_d_plus]),
+          )
           if !eq(low_lim, up_lim) &&
             real_infinityp(low_lim).truthy() &&
             real_infinityp(up_lim).truthy() {

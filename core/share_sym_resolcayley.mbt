@@ -993,10 +993,9 @@ fn share_sym_resolcayley__q_contents() -> String {
 
 ///|
 fn init_share_resolcayley() -> Unit raise {
-  with_special(q_dsksetp, t, () => mset(
-    q_d_resolcayley,
-    lread(share_sym_resolcayley__expr()),
-  ))
+  with_special(q_dsksetp, t, () => {
+    mset(q_d_resolcayley, lread(share_sym_resolcayley__expr()))
+  })
   |> ignore
   add2lnc(q_d_q, symval(q_d_values)) |> ignore
   set(q_aaaaa, gensym()) |> ignore

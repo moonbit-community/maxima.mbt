@@ -107,10 +107,7 @@ fn lvar_lettre(nb : Value, lvar : Value, lettre : Value) -> Value raise {
 fn d_degrep(pol : Value) -> Value raise {
   set(q_d, int(0)) |> ignore
   let degs = mapcar(mon => d_degre(cddr(mon)), pol)
-  mapc(
-    di => if num_lt(symval(q_d), di) { set(q_d, di) |> ignore },
-    degs,
-  )
+  mapc(di => if num_lt(symval(q_d), di) { set(q_d, di) |> ignore }, degs)
   |> ignore
   symval(q_d)
 }
@@ -323,10 +320,7 @@ fn lex_mon(m1 : Value, m2 : Value) -> Value raise {
 
 ///|
 fn lect(d_pol : Value, d_lvar : Value) -> Value raise {
-  mapcar(
-    x => cdr(x),
-    cdr(meval(list3(list1(q_d_distri_lect), d_pol, d_lvar))),
-  )
+  mapcar(x => cdr(x), cdr(meval(list3(list1(q_d_distri_lect), d_pol, d_lvar))))
 }
 
 ///|
@@ -363,7 +357,11 @@ fn multi_ecrit(pol : Value, llvar : Value) -> Value raise {
 }
 
 ///|
-fn multi_ecrit_mon(coe : Value, llexposants : Value, llvar : Value) -> Value raise {
+fn multi_ecrit_mon(
+  coe : Value,
+  llexposants : Value,
+  llvar : Value,
+) -> Value raise {
   if llvar is Nil {
     return coe
   }
@@ -714,10 +712,12 @@ fn genpoly2(
     let e = exp_
     let p = pol
     let el = car(l)
-    pol = with_special(q_sign, s, () => share_sym__add(
-      p,
-      share_sym__mult(share_sym__mult(s, el), share_sym__exp(d_z, e)),
-    ))
+    pol = with_special(q_sign, s, () => {
+      share_sym__add(
+        p,
+        share_sym__mult(share_sym__mult(s, el), share_sym__exp(d_z, e)),
+      )
+    })
     exp_ = one_minus(exp_)
     sign = num_mul(int(-1), sign)
     l = cdr(l)
@@ -735,14 +735,16 @@ fn d_pui2polynome(d_var : Value, d_fct_pui : Value) -> Value raise {
 
 ///|
 fn pui2polynome(variable : Value, fct_pui : Value) -> Value raise {
-  with_special(q_d_pui2ele, q_d_girard, () => ele2polynome(
-    cdr(
-      meval(
-        list3(list1(q_d_pui2ele), car(fct_pui), cons(list1(q_mlist), fct_pui)),
+  with_special(q_d_pui2ele, q_d_girard, () => {
+    ele2polynome(
+      cdr(
+        meval(
+          list3(list1(q_d_pui2ele), car(fct_pui), cons(list1(q_mlist), fct_pui)),
+        ),
       ),
-    ),
-    variable,
-  ))
+      variable,
+    )
+  })
 }
 
 // CALCUL DES FONCTIONS SYMETRIQUES ELEMENTAIRES DES RACINES D'UN POLYNOME

@@ -2,14 +2,18 @@
 // share/fftpack5/lisp/cosqmi.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine COSQMI (share/fftpack5/lisp/cosqmi.lisp).
-pub fn cosqmi(n : Int, wsave : FixedArray[Double], lensav : Int, ier : Int) -> Int {
+pub fn cosqmi(
+  n : Int32,
+  wsave : FixedArray[Double],
+  lensav : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut ier1 : Int = 0
-  let mut lnsv : Int = 0
-  let mut k : Int = 0
+  let mut ier1 : Int32 = 0
+  let mut lnsv : Int32 = 0
+  let mut k : Int32 = 0
   let mut fk : Double = 0.0
   let mut dt : Double = 0.0
   let mut pih : Double = 0.0
@@ -18,39 +22,46 @@ pub fn cosqmi(n : Int, wsave : FixedArray[Double], lensav : Int, ier : Int) -> I
     match pc2 {
       0 => {
         ier = 0
-        if lensav < (((2 * n) + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4) {
+        if lensav <
+          2 * n +
+          f_int(
+            Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4 {
           ier = 2
           xerfft("COSQMI", 3)
           pc2 = 1
           continue tb1~
         }
-        pih = 2.0 * (f_atan(1.0))
-        dt = pih / ((Float::from_int(n)).to_double())
+        pih = 2.0 * f_atan(1.0)
+        dt = pih / Float::from_int(n).to_double()
         fk = 0.0
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         k = 1
         while cnt3 > 0 {
           fk = fk + 1.0
-          wsave[k - 1] = f_cos((fk * dt))
+          wsave[k - 1] = f_cos(fk * dt)
           k = k + 1
           cnt3 = cnt3 - 1
         }
-        lnsv = (n + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4
-        let mv4 = rfftmi(n, wsave, (n + 1) - 1, lnsv, ier1)
+        lnsv = n +
+          f_int(
+            Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4
+        let mv4 = rfftmi(n, wsave, n + 1 - 1, lnsv, ier1)
         ier1 = mv4
         if ier1 != 0 {
           ier = 20
-          xerfft("COSQMI", (-5))
+          xerfft("COSQMI", -5)
         }
         pc2 = 1
         continue tb1~
       }
-      1 => {
-        return ier
-      }
-      2 => {
-        return ier
-      }
+      1 => return ier
+      2 => return ier
       _ => panic()
     }
   }

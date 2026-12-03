@@ -239,48 +239,44 @@ fn d_properties(x : Value) -> Value raise {
 /// Top-level property names and their descriptions.
 fn outmis__top_props() -> Value {
   let s = fn(name : String, d : Value) { cons(sym(name), d) }
-  list(
-    [
-      s("bindtest", q_d_bindtest),
-      s("sp2", q_d_deftaylor),
-      s("sp2subs", q_d_deftaylor),
-      s("assign", Str("assign property")),
-      s("nonarray", q_d_nonarray),
-      s("grad", q_d_gradef),
-      s("integral", q_d_integral),
-      s("distribute_over", Str("distributes over bags")),
-      s("simplim%function", Str("limit function")),
-      s("conjugate-function", Str("conjugate function")),
-      s("commutes-with-conjugate", Str("mirror symmetry")),
-      s("risplit-function", Str("complex characteristic")),
-      s("noun", q_d_noun),
-      s("evfun", q_d_evfun),
-      s("evflag", q_d_evflag),
-      s("op", q_d_operator),
-    ],
-  )
+  list([
+    s("bindtest", q_d_bindtest),
+    s("sp2", q_d_deftaylor),
+    s("sp2subs", q_d_deftaylor),
+    s("assign", Str("assign property")),
+    s("nonarray", q_d_nonarray),
+    s("grad", q_d_gradef),
+    s("integral", q_d_integral),
+    s("distribute_over", Str("distributes over bags")),
+    s("simplim%function", Str("limit function")),
+    s("conjugate-function", Str("conjugate function")),
+    s("commutes-with-conjugate", Str("mirror symmetry")),
+    s("risplit-function", Str("complex characteristic")),
+    s("noun", q_d_noun),
+    s("evfun", q_d_evfun),
+    s("evflag", q_d_evflag),
+    s("op", q_d_operator),
+  ])
 }
 
 ///|
 /// MPROPS property names and their descriptions.
 fn outmis__mprops() -> Value {
   let s = fn(name : String, d : Value) { cons(sym(name), d) }
-  list(
-    [
-      s("mexpr", q_d_function),
-      s("mmacro", q_d_macro),
-      s("hashar", Str("hashed array")),
-      s("aexpr", Str("array function")),
-      s("atvalues", q_d_atvalue),
-      s("$atomgrad", q_d_atomgrad),
-      s("$numer", q_d_numer),
-      s("depends", q_d_dependency),
-      s("$nonscalar", q_d_nonscalar),
-      s("$scalar", q_d_scalar),
-      s("matchdeclare", q_d_matchdeclare),
-      s("mode", q_d_modedeclare),
-    ],
-  )
+  list([
+    s("mexpr", q_d_function),
+    s("mmacro", q_d_macro),
+    s("hashar", Str("hashed array")),
+    s("aexpr", Str("array function")),
+    s("atvalues", q_d_atvalue),
+    s("$atomgrad", q_d_atomgrad),
+    s("$numer", q_d_numer),
+    s("depends", q_d_dependency),
+    s("$nonscalar", q_d_nonscalar),
+    s("$scalar", q_d_scalar),
+    s("matchdeclare", q_d_matchdeclare),
+    s("mode", q_d_modedeclare),
+  ])
 }
 
 ///|
@@ -345,8 +341,7 @@ fn properties(x : Value) -> Value raise {
             ),
           )
         }
-        if eq(ind, q_autoload) &&
-          member_equal(Str("system function"), l) is Nil {
+        if eq(ind, q_autoload) && member_equal(Str("system function"), l) is Nil {
           add(
             ncons(
               if memq(x, cdr(symval(q_d_props))).truthy() {
@@ -537,10 +532,7 @@ fn atdecode(fun : Value, dl : Value, vl : Value) -> Value raise {
 fn dispatomgrads(l : Value) -> Value raise {
   for i in l.iter() {
     for j in mget(i, q_d_atomgrad).iter() {
-      outmis__show_eqn(
-        list4(list1(q_p_derivative), i, car(j), Fix(1L)),
-        cdr(j),
-      )
+      outmis__show_eqn(list4(list1(q_p_derivative), i, car(j), Fix(1L)), cdr(j))
     }
   }
   q_d_done
@@ -588,7 +580,12 @@ fn dispmatchdeclares(l : Value) -> Value raise {
 }
 
 ///|
-fn d_changevar(expr : Value, trans : Value, nvar : Value, ovar : Value) -> Value raise {
+fn d_changevar(
+  expr : Value,
+  trans : Value,
+  nvar : Value,
+  ovar : Value,
+) -> Value raise {
   with_special(q_d_ratfac, Nil, fn() raise {
     if atom(expr) || eq(caar(expr), q_rat) || eq(caar(expr), q_mrat) {
       return expr
@@ -616,7 +613,7 @@ fn d_changevar(expr : Value, trans : Value, nvar : Value, ovar : Value) -> Value
 }
 
 ///|
-fn solvable(l : Value, var_ : Value, errswitch? : Value = Nil) -> Value raise {
+fn solvable(l : Value, var_ : Value, errswitch~ : Value = Nil) -> Value raise {
   with_specials([(q_n_starroots, Nil), (q_n_starfailures, Nil)], fn() raise {
     solve(l, var_, Fix(1L)) |> ignore
     let roots = symval(q_n_starroots)
@@ -624,10 +621,7 @@ fn solvable(l : Value, var_ : Value, errswitch? : Value = Nil) -> Value raise {
       // We arbitrarily pick the first root.  Should we be more careful?
       funcall(q_d_rhs, [car(roots)])
     } else if errswitch.truthy() {
-      merror(
-        Str("changevar: failed to solve for ~M in ~M"),
-        list2(var_, l),
-      )
+      merror(Str("changevar: failed to solve for ~M in ~M"), list2(var_, l))
     } else {
       Nil
     }
@@ -635,14 +629,21 @@ fn solvable(l : Value, var_ : Value, errswitch? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn changevar(expr : Value, trans : Value, nvar : Value, ovar : Value) -> Value raise {
+fn changevar(
+  expr : Value,
+  trans : Value,
+  nvar : Value,
+  ovar : Value,
+) -> Value raise {
   if atom(expr) {
     return expr
   }
   if memq(caar(expr), list3(q_p_integrate, q_p_sum, q_p_product)) is Nil ||
     alike1(caddr(expr), ovar) is Nil {
     return recur_apply(
-      lfunc("changevar-lambda", args => changevar(arg(args, 0), trans, nvar, ovar)),
+      lfunc("changevar-lambda", args => {
+        changevar(arg(args, 0), trans, nvar, ovar)
+      }),
       expr,
     )
   }
@@ -804,9 +805,7 @@ fn factorsum1(e : Value) -> Value raise {
   while r.truthy() {
     if cdar(r).truthy() {
       llv = cons(
-        factorsum2(
-          funcall(symval(q_facfun), [cons(list1(q_mplus), car(r))]),
-        ),
+        factorsum2(funcall(symval(q_facfun), [cons(list1(q_mplus), car(r))])),
         llv,
       )
     } else {
@@ -903,11 +902,9 @@ fn combine(e : Value) -> Value raise {
     let term = car(e)
     e = cdr(e)
     let mut d : Value = Nil
-    let plain = if !(
-        ratnump(term).truthy() ||
-        mtimesp(term).truthy() ||
-        mexptp(term).truthy()
-      ) {
+    let plain = if !(ratnump(term).truthy() ||
+      mtimesp(term).truthy() ||
+      mexptp(term).truthy()) {
       true
     } else {
       d = d_denom(term)

@@ -2,18 +2,24 @@
 // share/fftpack5/lisp/mcfti1.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine MCFTI1 (share/fftpack5/lisp/mcfti1.lisp).
-pub fn mcfti1(n : Int, wa : FixedArray[Double], wa_off : Int, fnf : Double, fac : FixedArray[Double], fac_off : Int) -> Double {
+pub fn mcfti1(
+  n : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+  fnf : Double,
+  fac : FixedArray[Double],
+  fac_off : Int32,
+) -> Double {
   let mut fnf = fnf
-  let mut ido : Int = 0
-  let mut l2 : Int = 0
-  let mut ip : Int = 0
-  let mut k1 : Int = 0
-  let mut l1 : Int = 0
-  let mut iw : Int = 0
-  let mut nf : Int = 0
+  let mut ido : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut ip : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut iw : Int32 = 0
+  let mut nf : Int32 = 0
   let mv2 = factor(n, nf, fac, fac_off)
   nf = mv2
   fnf = nf.to_double()
@@ -26,7 +32,7 @@ pub fn mcfti1(n : Int, wa : FixedArray[Double], wa_off : Int, fnf : Double, fac 
     l2 = l1 * ip
     ido = n / l2
     tables(ido, ip, wa, wa_off + (iw - 1))
-    iw = iw + ((ip - 1) * (ido + ido))
+    iw = iw + (ip - 1) * (ido + ido)
     l1 = l2
     k1 = k1 + 1
     cnt3 = cnt3 - 1

@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlanv2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlanv2_zero : Double = 0.0
 
@@ -17,7 +16,29 @@ let dlanv2_multpl : Double = 4.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLANV2 (share/lapack/{blas,lapack}/dlanv2.lisp).
-pub fn dlanv2(a : Double, b : Double, c : Double, d : Double, rt1r : Double, rt1i : Double, rt2r : Double, rt2i : Double, cs : Double, sn : Double) -> (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double) {
+pub fn dlanv2(
+  a : Double,
+  b : Double,
+  c : Double,
+  d : Double,
+  rt1r : Double,
+  rt1i : Double,
+  rt2r : Double,
+  rt2i : Double,
+  cs : Double,
+  sn : Double,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+  Double,
+) {
   let mut a = a
   let mut b = b
   let mut c = c
@@ -65,7 +86,8 @@ pub fn dlanv2(a : Double, b : Double, c : Double, d : Double, rt1r : Double, rt1
           c = dlanv2_zero
           pc2 = 1
           continue tb1~
-        } else if ((a + (-d)) == dlanv2_zero) && ((d_sign(dlanv2_one, b)) != (d_sign(dlanv2_one, c))) {
+        } else if a + -d == dlanv2_zero &&
+          d_sign(dlanv2_one, b) != d_sign(dlanv2_one, c) {
           cs = dlanv2_one
           sn = dlanv2_zero
           pc2 = 1
@@ -74,13 +96,15 @@ pub fn dlanv2(a : Double, b : Double, c : Double, d : Double, rt1r : Double, rt1
           temp = a - d
           p = dlanv2_half * temp
           bcmax = d_max(d_abs(b), d_abs(c))
-          bcmis = ((d_min(d_abs(b), d_abs(c))) * (d_sign(dlanv2_one, b))) * (d_sign(dlanv2_one, c))
+          bcmis = d_min(d_abs(b), d_abs(c)) *
+            d_sign(dlanv2_one, b) *
+            d_sign(dlanv2_one, c)
           scale = d_max(d_abs(p), bcmax)
-          z = ((p / scale) * p) + ((bcmax / scale) * bcmis)
-          if z >= (dlanv2_multpl * eps) {
-            z = p + (d_sign(((f_sqrt(scale)) * (f_sqrt(z))), p))
+          z = p / scale * p + bcmax / scale * bcmis
+          if z >= dlanv2_multpl * eps {
+            z = p + d_sign(f_sqrt(scale) * f_sqrt(z), p)
             a = d + z
-            d = d - ((bcmax / z) * bcmis)
+            d = d - bcmax / z * bcmis
             tau = dlapy2(c, z)
             cs = z / tau
             sn = c / tau
@@ -89,34 +113,34 @@ pub fn dlanv2(a : Double, b : Double, c : Double, d : Double, rt1r : Double, rt1
           } else {
             sigma = b + c
             tau = dlapy2(sigma, temp)
-            cs = f_sqrt((dlanv2_half * (dlanv2_one + ((d_abs(sigma)) / tau))))
-            sn = (-(p / (tau * cs))) * (d_sign(dlanv2_one, sigma))
-            aa = (a * cs) + (b * sn)
-            bb = ((-a) * sn) + (b * cs)
-            cc = (c * cs) + (d * sn)
-            dd = ((-c) * sn) + (d * cs)
-            a = (aa * cs) + (cc * sn)
-            b = (bb * cs) + (dd * sn)
-            c = ((-aa) * sn) + (cc * cs)
-            d = ((-bb) * sn) + (dd * cs)
+            cs = f_sqrt(dlanv2_half * (dlanv2_one + d_abs(sigma) / tau))
+            sn = -(p / (tau * cs)) * d_sign(dlanv2_one, sigma)
+            aa = a * cs + b * sn
+            bb = -a * sn + b * cs
+            cc = c * cs + d * sn
+            dd = -c * sn + d * cs
+            a = aa * cs + cc * sn
+            b = bb * cs + dd * sn
+            c = -aa * sn + cc * cs
+            d = -bb * sn + dd * cs
             temp = dlanv2_half * (a + d)
             a = temp
             d = temp
             if c != dlanv2_zero {
               if b != dlanv2_zero {
-                if (d_sign(dlanv2_one, b)) == (d_sign(dlanv2_one, c)) {
+                if d_sign(dlanv2_one, b) == d_sign(dlanv2_one, c) {
                   sab = f_sqrt(d_abs(b))
                   sac = f_sqrt(d_abs(c))
-                  p = d_sign((sab * sac), c)
-                  tau = dlanv2_one / (f_sqrt(d_abs((b + c))))
+                  p = d_sign(sab * sac, c)
+                  tau = dlanv2_one / f_sqrt(d_abs(b + c))
                   a = temp + p
                   d = temp - p
                   b = b - c
                   c = dlanv2_zero
                   cs1 = sab * tau
                   sn1 = sac * tau
-                  temp = (cs * cs1) - (sn * sn1)
-                  sn = (cs * sn1) + (sn * cs1)
+                  temp = cs * cs1 - sn * sn1
+                  sn = cs * sn1 + sn * cs1
                   cs = temp
                 }
               } else {
@@ -139,14 +163,12 @@ pub fn dlanv2(a : Double, b : Double, c : Double, d : Double, rt1r : Double, rt1
           rt1i = dlanv2_zero
           rt2i = dlanv2_zero
         } else {
-          rt1i = (f_sqrt(d_abs(b))) * (f_sqrt(d_abs(c)))
+          rt1i = f_sqrt(d_abs(b)) * f_sqrt(d_abs(c))
           rt2i = -rt1i
         }
         return (a, b, c, d, rt1r, rt1i, rt2r, rt2i, cs, sn)
       }
-      2 => {
-        return (a, b, c, d, rt1r, rt1i, rt2r, rt2i, cs, sn)
-      }
+      2 => return (a, b, c, d, rt1r, rt1i, rt2r, rt2i, cs, sn)
       _ => panic()
     }
   }

@@ -2,18 +2,27 @@
 // share/colnew/lisp/shiftb.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine SHIFTB (share/colnew/lisp/shiftb.lisp).
-pub fn shiftb(ai : FixedArray[Double], ai_off : Int, nrowi : Int, ncoli : Int, last_ : Int, ai1 : FixedArray[Double], ai1_off : Int, nrowi1 : Int, ncoli1 : Int) -> Unit {
-  let mut j : Int = 0
-  let mut jmax : Int = 0
-  let mut jmaxp1 : Int = 0
-  let mut m : Int = 0
-  let mut mmax : Int = 0
+pub fn shiftb(
+  ai : FixedArray[Double],
+  ai_off : Int32,
+  nrowi : Int32,
+  ncoli : Int32,
+  last_ : Int32,
+  ai1 : FixedArray[Double],
+  ai1_off : Int32,
+  nrowi1 : Int32,
+  ncoli1 : Int32,
+) -> Unit {
+  let mut j : Int32 = 0
+  let mut jmax : Int32 = 0
+  let mut jmaxp1 : Int32 = 0
+  let mut m : Int32 = 0
+  let mut mmax : Int32 = 0
   mmax = nrowi - last_
   jmax = ncoli - last_
-  if (mmax < 1) || (jmax < 1) {
+  if mmax < 1 || jmax < 1 {
     return
   }
   let mut cnt2 = i_max(0, (jmax - 1 + 1) / 1)
@@ -22,7 +31,8 @@ pub fn shiftb(ai : FixedArray[Double], ai_off : Int, nrowi : Int, ncoli : Int, l
     let mut cnt3 = i_max(0, (mmax - 1 + 1) / 1)
     m = 1
     while cnt3 > 0 {
-      ai1[ai1_off + ((m - 1) + nrowi1 * (j - 1))] = ai[ai_off + (((last_ + m) - 1) + nrowi * ((last_ + j) - 1))]
+      ai1[ai1_off + (m - 1 + nrowi1 * (j - 1))] = ai[ai_off +
+        (last_ + m - 1 + nrowi * (last_ + j - 1))]
       m = m + 1
       cnt3 = cnt3 - 1
     }
@@ -39,7 +49,7 @@ pub fn shiftb(ai : FixedArray[Double], ai_off : Int, nrowi : Int, ncoli : Int, l
     let mut cnt5 = i_max(0, (mmax - 1 + 1) / 1)
     m = 1
     while cnt5 > 0 {
-      ai1[ai1_off + ((m - 1) + nrowi1 * (j - 1))] = 0.0
+      ai1[ai1_off + (m - 1 + nrowi1 * (j - 1))] = 0.0
       m = m + 1
       cnt5 = cnt5 - 1
     }

@@ -278,7 +278,10 @@ fn add_newvar_to_genpairs(va : Value) -> Value raise {
 ///|
 /// If VA is not in varlist ADD-NEWVAR splices VA into the varlist and a new
 /// gensym into genvar ordering and adds to genpairs.
-fn add_newvar(va : Value, use__stargenpairs_star? : Value = t) -> (Value, Value) raise {
+fn add_newvar(
+  va : Value,
+  use__stargenpairs_star~ : Value = t,
+) -> (Value, Value) raise {
   ignore(use__stargenpairs_star)
   if symbolp(va) && !lstring(safe_string(va)).has_prefix("$") {
     merror(Str("doesn't begin with $"), Nil) |> ignore
@@ -344,7 +347,9 @@ fn rat_setup2(v : Value, g : Value) -> Value raise {
 /// reducing, which the port does not have).
 fn te(f : Value, g : Value) -> Value raise {
   let genvar = nreverse(
-    sort_list(union1(listovars(f), listovars(g)), (a, b) => pointergp(a, b).truthy()),
+    sort_list(union1(listovars(f), listovars(g)), (a, b) => {
+      pointergp(a, b).truthy()
+    }),
   )
   let varlist = mapcar(v => get(v, q_disrep), genvar)
   with_specials([(q_genvar, genvar), (q_varlist, varlist)], () => {
@@ -492,7 +497,7 @@ fn d_projective(vector_ : Value) -> Value raise {
     cdr(vector_),
   )
   let mut first_one : Value = Nil
-  let mut where_ : Int? = None
+  let mut where_ : Int32? = None
   let mut i = 0
   for v in factored_vector.iter() {
     if d_zerop(v) is Nil {
@@ -681,7 +686,11 @@ fn new_newvarmexpt(x : Value, e : Value, flag : Value) -> Value raise {
       // x=b^(p/q) for p and q integers
       if minusp(cadr(e)) || num_gt(cadr(e), Fix(1L)) {
         topexp = num_mul(topexp, cadr(e))
-        x = list3(list1(q_mexpt), cadr(x), list3(list1(q_rat), Fix(1L), caddr(e)))
+        x = list3(
+          list1(q_mexpt),
+          cadr(x),
+          list3(list1(q_rat), Fix(1L), caddr(e)),
+        )
       }
       if flag_ || numberp(cadr(x)) {
         ()
@@ -725,11 +734,13 @@ fn new_newvarmexpt(x : Value, e : Value, flag : Value) -> Value raise {
       x = cons(
         list1(q_mtimes),
         mapcar(
-          ll => list3(
-            list1(q_mexpt),
-            base,
-            simplify(list3(list1(q_mtimes), te, ll)),
-          ),
+          ll => {
+            list3(
+              list1(q_mexpt),
+              base,
+              simplify(list3(list1(q_mtimes), te, ll)),
+            )
+          },
           cdr(e),
         ),
       )

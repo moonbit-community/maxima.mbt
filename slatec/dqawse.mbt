@@ -2,10 +2,44 @@
 // src/numerical/slatec/dqawse.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAWSE (numerical/slatec/dqawse.lisp).
-pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Double, beta : Double, integr : Int, epsabs : Double, epsrel : Double, limit : Int, result : Double, abserr : Double, neval : Int, ier : Int, alist : FixedArray[Double], alist_off : Int, blist : FixedArray[Double], blist_off : Int, rlist : FixedArray[Double], rlist_off : Int, elist : FixedArray[Double], elist_off : Int, iord : FixedArray[Int], last_ : Int) -> (Double, Double, Double, Double, Int, Double, Double, Int, Int, Int) raise {
+pub fn dqawse(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  alfa : Double,
+  beta : Double,
+  integr : Int32,
+  epsabs : Double,
+  epsrel : Double,
+  limit : Int32,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  alist : FixedArray[Double],
+  alist_off : Int32,
+  blist : FixedArray[Double],
+  blist_off : Int32,
+  rlist : FixedArray[Double],
+  rlist_off : Int32,
+  elist : FixedArray[Double],
+  elist_off : Int32,
+  iord : FixedArray[Int32],
+  last_ : Int32,
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Int32,
+  Double,
+  Double,
+  Int32,
+  Int32,
+  Int32,
+) raise {
   let mut a = a
   let mut b = b
   let mut alfa = alfa
@@ -20,12 +54,12 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
   let rj : FixedArray[Double] = FixedArray::make(25, 0.0)
   let rh : FixedArray[Double] = FixedArray::make(25, 0.0)
   let rg : FixedArray[Double] = FixedArray::make(25, 0.0)
-  let mut iroff1 : Int = 0
-  let mut iroff2 : Int = 0
-  let mut k : Int = 0
-  let mut maxerr : Int = 0
-  let mut nev : Int = 0
-  let mut nrmax : Int = 0
+  let mut iroff1 : Int32 = 0
+  let mut iroff2 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut maxerr : Int32 = 0
+  let mut nev : Int32 = 0
+  let mut nrmax : Int32 = 0
   let mut area : Double = 0.0
   let mut area1 : Double = 0.0
   let mut area12 : Double = 0.0
@@ -59,14 +93,23 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
         iord[1 - 1] = 0
         result = 0.0
         abserr = 0.0
-        if (b <= a) || ((epsabs == 0.0) && (epsrel < (d_max((50.0 * epmach), 5.0e-29)))) || (alfa <= (-1.0)) || (beta <= (-1.0)) || (integr < 1) || (integr > 4) || (limit < 2) {
+        if b <= a ||
+          (epsabs == 0.0 && epsrel < d_max(50.0 * epmach, 5.0e-29)) ||
+          alfa <= -1.0 ||
+          beta <= -1.0 ||
+          integr < 1 ||
+          integr > 4 ||
+          limit < 2 {
           pc2 = 4
           continue tb1~
         }
         ier = 0
         dqmomo(alfa, beta, ri, rj, rg, rh, integr)
         centre = 0.5 * (b + a)
-        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = dqc25s(f, a, b, a, centre, alfa, beta, ri, rj, rg, rh, area1, error1, resas1, integr, nev)
+        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = dqc25s(
+          f, a, b, a, centre, alfa, beta, ri, rj, rg, rh, area1, error1, resas1,
+          integr, nev,
+        )
         a = mv3
         b = mv4
         alfa = mv5
@@ -77,7 +120,10 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
         integr = mv10
         nev = mv11
         neval = nev
-        let (mv12, mv13, mv14, mv15, mv16, mv17, mv18, mv19, mv20) = dqc25s(f, a, b, centre, b, alfa, beta, ri, rj, rg, rh, area2, error2, resas2, integr, nev)
+        let (mv12, mv13, mv14, mv15, mv16, mv17, mv18, mv19, mv20) = dqc25s(
+          f, a, b, centre, b, alfa, beta, ri, rj, rg, rh, area2, error2, resas2,
+          integr, nev,
+        )
         a = mv12
         b = mv13
         alfa = mv14
@@ -91,7 +137,7 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
         neval = neval + nev
         result = area1 + area2
         abserr = error1 + error2
-        errbnd = d_max(epsabs, (epsrel * (d_abs(result))))
+        errbnd = d_max(epsabs, epsrel * d_abs(result))
         if error2 > error1 {
           pc2 = 1
           continue tb1~
@@ -125,7 +171,7 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
         if limit == 2 {
           ier = 1
         }
-        if (abserr <= errbnd) || (ier == 1) {
+        if abserr <= errbnd || ier == 1 {
           pc2 = 4
           continue tb1~
         }
@@ -144,10 +190,17 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
             match pc23 {
               0 => {
                 a1 = alist[alist_off + (maxerr - 1)]
-                b1 = 0.5 * (alist[alist_off + (maxerr - 1)] + blist[blist_off + (maxerr - 1)])
+                b1 = 0.5 *
+                  (
+                    alist[alist_off + (maxerr - 1)] +
+                    blist[blist_off + (maxerr - 1)]
+                  )
                 a2 = b1
                 b2 = blist[blist_off + (maxerr - 1)]
-                let (mv24, mv25, mv26, mv27, mv28, mv29, mv30, mv31, mv32) = dqc25s(f, a, b, a1, b1, alfa, beta, ri, rj, rg, rh, area1, error1, resas1, integr, nev)
+                let (mv24, mv25, mv26, mv27, mv28, mv29, mv30, mv31, mv32) = dqc25s(
+                  f, a, b, a1, b1, alfa, beta, ri, rj, rg, rh, area1, error1, resas1,
+                  integr, nev,
+                )
                 a = mv24
                 b = mv25
                 alfa = mv26
@@ -158,7 +211,10 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
                 integr = mv31
                 nev = mv32
                 neval = neval + nev
-                let (mv33, mv34, mv35, mv36, mv37, mv38, mv39, mv40, mv41) = dqc25s(f, a, b, a2, b2, alfa, beta, ri, rj, rg, rh, area2, error2, resas2, integr, nev)
+                let (mv33, mv34, mv35, mv36, mv37, mv38, mv39, mv40, mv41) = dqc25s(
+                  f, a, b, a2, b2, alfa, beta, ri, rj, rg, rh, area2, error2, resas2,
+                  integr, nev,
+                )
                 a = mv33
                 b = mv34
                 alfa = mv35
@@ -171,20 +227,22 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
                 neval = neval + nev
                 area12 = area1 + area2
                 erro12 = error1 + error2
-                errsum = (errsum + erro12) - errmax
-                area = (area + area12) - rlist[rlist_off + (maxerr - 1)]
-                if (a == a1) || (b == b2) {
+                errsum = errsum + erro12 - errmax
+                area = area + area12 - rlist[rlist_off + (maxerr - 1)]
+                if a == a1 || b == b2 {
                   pc23 = 1
                   continue tb22~
                 }
-                if (resas1 == error1) || (resas2 == error2) {
+                if resas1 == error1 || resas2 == error2 {
                   pc23 = 1
                   continue tb22~
                 }
-                if ((d_abs((rlist[rlist_off + (maxerr - 1)] - area12))) < ((1.0e-05) * (d_abs(area12)))) && (erro12 >= (0.99 * errmax)) {
+                if d_abs(rlist[rlist_off + (maxerr - 1)] - area12) <
+                  1.0e-05 * d_abs(area12) &&
+                  erro12 >= 0.99 * errmax {
                   iroff1 = iroff1 + 1
                 }
-                if (last_ > 10) && (erro12 > errmax) {
+                if last_ > 10 && erro12 > errmax {
                   iroff2 = iroff2 + 1
                 }
                 pc23 = 1
@@ -193,7 +251,7 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
               1 => {
                 rlist[rlist_off + (maxerr - 1)] = area1
                 rlist[rlist_off + (last_ - 1)] = area2
-                errbnd = d_max(epsabs, (epsrel * (d_abs(area))))
+                errbnd = d_max(epsabs, epsrel * d_abs(area))
                 if errsum <= errbnd {
                   pc23 = 2
                   continue tb22~
@@ -201,10 +259,11 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
                 if last_ == limit {
                   ier = 1
                 }
-                if (iroff1 >= 6) || (iroff2 >= 20) {
+                if iroff1 >= 6 || iroff2 >= 20 {
                   ier = 2
                 }
-                if (d_max(d_abs(a1), d_abs(b2))) <= ((1.0 + (100.0 * epmach)) * ((d_abs(a2)) + (1000.0 * uflow))) {
+                if d_max(d_abs(a1), d_abs(b2)) <=
+                  (1.0 + 100.0 * epmach) * (d_abs(a2) + 1000.0 * uflow) {
                   ier = 3
                 }
                 pc23 = 2
@@ -235,11 +294,13 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
                 continue tb22~
               }
               4 => {
-                let (mv42, mv43, mv44) = dqpsrt(limit, last_, maxerr, errmax, elist, elist_off, iord, 0, nrmax)
+                let (mv42, mv43, mv44) = dqpsrt(
+                  limit, last_, maxerr, errmax, elist, elist_off, iord, 0, nrmax,
+                )
                 maxerr = mv42
                 errmax = mv43
                 nrmax = mv44
-                if (ier != 0) || (errsum <= errbnd) {
+                if ier != 0 || errsum <= errbnd {
                   pc2 = 3
                   continue tb1~
                 }
@@ -267,12 +328,8 @@ pub fn dqawse(f : (Double) -> Double raise, a : Double, b : Double, alfa : Doubl
         pc2 = 4
         continue tb1~
       }
-      4 => {
-        return (a, b, alfa, beta, integr, result, abserr, neval, ier, last_)
-      }
-      5 => {
-        return (a, b, alfa, beta, integr, result, abserr, neval, ier, last_)
-      }
+      4 => return (a, b, alfa, beta, integr, result, abserr, neval, ier, last_)
+      5 => return (a, b, alfa, beta, integr, result, abserr, neval, ier, last_)
       _ => panic()
     }
   }

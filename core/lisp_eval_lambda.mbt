@@ -2,7 +2,7 @@
 
 ///|
 priv enum LeParam {
-  PLex(Int)
+  PLex(Int32)
   PDyn(Value)
 }
 
@@ -93,12 +93,7 @@ fn LeLLState::init(self : LeLLState, form : Value) -> LeCode? raise {
 ///|
 fn le__kw_of(v : Value) -> Value raise {
   match v {
-    Sym(s) =>
-      if s.name.has_prefix(":") {
-        v
-      } else {
-        sym(":" + s.name)
-      }
+    Sym(s) => if s.name.has_prefix(":") { v } else { sym(":" + s.name) }
     _ => le__program_error("invalid &key variable: " + prin1_to_string(v))
   }
 }
@@ -114,7 +109,7 @@ fn le__is_amp(v : Value) -> Bool {
 ///|
 fn le__compile_lambda(lam : LeLambda) -> LeCompiled raise {
   let (specials, body) = le__parse_body(lam.body, true)
-  let finfo = { size: 0 }
+  let finfo = { size: 0, }
   let st = {
     env: Frame(finfo, lam.env),
     finfo,
@@ -139,7 +134,7 @@ fn le__compile_lambda(lam : LeLambda) -> LeCompiled raise {
         rest = Some(st.param(l))
         break
       }
-      Cons({ car: x, cdr: next }) => {
+      Cons({ car: x, cdr: next, }) => {
         l = next
         if eq(x, le__q_amp_optional) {
           mode = 1
@@ -162,7 +157,7 @@ fn le__compile_lambda(lam : LeLambda) -> LeCompiled raise {
             0 => req.push(st.param(x))
             1 =>
               match x {
-                Cons({ car: v, cdr: more }) => {
+                Cons({ car: v, cdr: more, }) => {
                   let init = st.init(car(more))
                   let p = st.param(v)
                   let sp = if cdr(more) is Cons(_) {
@@ -170,16 +165,16 @@ fn le__compile_lambda(lam : LeLambda) -> LeCompiled raise {
                   } else {
                     None
                   }
-                  opt.push({ p, init, sp })
+                  opt.push({ p, init, sp, })
                 }
-                _ => opt.push({ p: st.param(x), init: None, sp: None })
+                _ => opt.push({ p: st.param(x), init: None, sp: None, })
               }
             2 => rest = Some(st.param(x))
             3 =>
               match x {
-                Cons({ car: spec, cdr: more }) => {
+                Cons({ car: spec, cdr: more, }) => {
                   let (kw, v) = match spec {
-                    Cons({ car: k, cdr: Cons({ car: v, .. }) }) => (k, v)
+                    Cons({ car: k, cdr: Cons({ car: v, .. }), }) => (k, v)
                     _ => (le__kw_of(spec), spec)
                   }
                   let init = st.init(car(more))
@@ -189,13 +184,19 @@ fn le__compile_lambda(lam : LeLambda) -> LeCompiled raise {
                   } else {
                     None
                   }
-                  keys.push({ kw, p, init, sp })
+                  keys.push({ kw, p, init, sp, })
                 }
-                _ => keys.push({ kw: le__kw_of(x), p: st.param(x), init: None, sp: None })
+                _ =>
+                  keys.push({
+                    kw: le__kw_of(x),
+                    p: st.param(x),
+                    init: None,
+                    sp: None,
+                  })
               }
             _ =>
               match x {
-                Cons({ car: v, cdr: more }) => {
+                Cons({ car: v, cdr: more, }) => {
                   let init = st.init(car(more))
                   aux.push((st.param(v), init))
                 }
@@ -240,7 +241,7 @@ fn le__bind_param(
 }
 
 ///|
-fn le__arg_count_error(name : String, n : Int) -> Value raise {
+fn le__arg_count_error(name : String, n : Int32) -> Value raise {
   le__program_error(
     "invalid number of arguments: \{n}" +
     (if name == "" { "" } else { " (in a call to " + name + ")" }),
@@ -248,7 +249,11 @@ fn le__arg_count_error(name : String, n : Int) -> Value raise {
 }
 
 ///|
-fn le__invoke(lam : LeLambda, captured : LeFrame?, args : Array[Value]) -> Value raise {
+fn le__invoke(
+  lam : LeLambda,
+  captured : LeFrame?,
+  args : Array[Value],
+) -> Value raise {
   let c = match lam.compiled {
     Some(c) => c
     None => {
@@ -257,7 +262,7 @@ fn le__invoke(lam : LeLambda, captured : LeFrame?, args : Array[Value]) -> Value
       c
     }
   }
-  let fr = { vals: Array::make(c.finfo.size, Value::Nil), up: captured }
+  let fr = { vals: Array::make(c.finfo.size, Value::Nil), up: captured, }
   let n = args.length()
   let nreq = c.req.length()
   if n < nreq {
@@ -281,13 +286,11 @@ fn le__invoke(lam : LeLambda, captured : LeFrame?, args : Array[Value]) -> Value
     return (c.body)(fr)
   }
   let binds : Array[Binding] = []
-  defer {
-    if binds.length() > 0 {
-      for k = binds.length() - 1; k >= 0; k = k - 1 {
-        unbind(binds[k])
-      }
+  defer (if binds.length() > 0 {
+    for k = binds.length() - 1; k >= 0; k = k - 1 {
+      unbind(binds[k])
     }
-  }
+  })
   for i in 0..<nreq {
     le__bind_param(c.req[i], args[i], fr, binds)
   }
@@ -399,7 +402,7 @@ fn le__invoke(lam : LeLambda, captured : LeFrame?, args : Array[Value]) -> Value
 
 ///|
 fn le__make_closure(lam : LeLambda, fr : LeFrame?) -> Value {
-  Func({ name: lam.name, call: args => le__invoke(lam, fr, args) })
+  Func({ name: lam.name, call: args => le__invoke(lam, fr, args), })
 }
 
 ///|
@@ -410,7 +413,7 @@ fn le__new_lambda(
   env : LeEnv,
   block : Value?,
 ) -> LeLambda raise {
-  let lam : LeLambda = { name, ll, body, env, block, compiled: None }
+  let lam : LeLambda = { name, ll, body, env, block, compiled: None, }
   // The body is compiled on the first call, except when it may refer to an
   // enclosing BLOCK or TAGBODY: those must know at their own compilation
   // whether a RETURN-FROM or GO reaches them.
@@ -427,8 +430,11 @@ fn le__env_has_exits(env : LeEnv) -> Bool {
     match e {
       Top => return false
       Block(_, _, _, _) | Tags(_, _, _, _, _) => return true
-      Frame(_, p) | Var(_, _, p) | Special(_, p) | SymMacro(_, _, p) | Fun(_, _, p) =>
-        e = p
+      Frame(_, p)
+      | Var(_, _, p)
+      | Special(_, p)
+      | SymMacro(_, _, p)
+      | Fun(_, _, p) => e = p
       Mac(_, _, p) => e = p
     }
   }
@@ -439,12 +445,14 @@ fn le__env_has_exits(env : LeEnv) -> Bool {
 /// Code creating a closure for a (lambda ll . body) form.
 fn le__comp_function(lform : Value, env : LeEnv) -> LeCode raise {
   match lform {
-    Cons({ car: _, cdr: Cons({ car: ll, cdr: body }) }) => {
+    Cons({ car: _, cdr: Cons({ car: ll, cdr: body, }), }) => {
       let lam = le__new_lambda("lambda", ll, body, env, None)
       f => le__make_closure(lam, Some(f))
     }
     _ => {
-      le__program_error("malformed lambda expression: " + prin1_to_string(lform))
+      le__program_error(
+        "malformed lambda expression: " + prin1_to_string(lform),
+      )
       |> ignore
       le__const(Nil)
     }
@@ -459,9 +467,12 @@ fn le__closure_of_lambda(
   fr : LeFrame?,
 ) -> Value raise {
   match lform {
-    Cons({ car: _, cdr: Cons({ car: ll, cdr: body }) }) =>
+    Cons({ car: _, cdr: Cons({ car: ll, cdr: body, }), }) =>
       le__make_closure(le__new_lambda("lambda", ll, body, env, None), fr)
-    _ => le__program_error("malformed lambda expression: " + prin1_to_string(lform))
+    _ =>
+      le__program_error(
+        "malformed lambda expression: " + prin1_to_string(lform),
+      )
   }
 }
 
@@ -515,7 +526,7 @@ fn LeLLState::dlist(self : LeLLState, pat : Value) -> LeDList raise {
         rest = Some(DVar(self.param(l)))
         break
       }
-      Cons({ car: x, cdr: next }) => {
+      Cons({ car: x, cdr: next, }) => {
         l = next
         if eq(x, le__q_amp_whole) {
           whole = Some(self.dest(car(l)))
@@ -539,7 +550,7 @@ fn LeLLState::dlist(self : LeLLState, pat : Value) -> LeDList raise {
             0 => req.push(self.dest(x))
             1 =>
               match x {
-                Cons({ car: v, cdr: more }) => {
+                Cons({ car: v, cdr: more, }) => {
                   let init = self.init(car(more))
                   let d = self.dest(v)
                   let sp = if cdr(more) is Cons(_) {
@@ -554,9 +565,9 @@ fn LeLLState::dlist(self : LeLLState, pat : Value) -> LeDList raise {
             2 => rest = Some(self.dest(x))
             3 =>
               match x {
-                Cons({ car: spec, cdr: more }) => {
+                Cons({ car: spec, cdr: more, }) => {
                   let (kw, v) = match spec {
-                    Cons({ car: k, cdr: Cons({ car: v, .. }) }) => (k, v)
+                    Cons({ car: k, cdr: Cons({ car: v, .. }), }) => (k, v)
                     _ => (le__kw_of(spec), spec)
                   }
                   let init = self.init(car(more))
@@ -572,7 +583,7 @@ fn LeLLState::dlist(self : LeLLState, pat : Value) -> LeDList raise {
               }
             _ =>
               match x {
-                Cons({ car: v, cdr: more }) => {
+                Cons({ car: v, cdr: more, }) => {
                   let init = self.init(car(more))
                   aux.push((self.dest(v), init))
                 }
@@ -584,7 +595,7 @@ fn LeLLState::dlist(self : LeLLState, pat : Value) -> LeDList raise {
       _ => break
     }
   }
-  { whole, req, opt, rest, has_key, keys, allow_other, aux, env_var }
+  { whole, req, opt, rest, has_key, keys, allow_other, aux, env_var, }
 }
 
 ///|
@@ -627,7 +638,7 @@ fn le__dbind_list(
   let mut l = v
   for r in dl.req {
     match l {
-      Cons({ car, cdr }) => {
+      Cons({ car, cdr, }) => {
         le__dbind(r, car, fr, binds, what)
         l = cdr
       }
@@ -639,7 +650,7 @@ fn le__dbind_list(
   }
   for o in dl.opt {
     match l {
-      Cons({ car, cdr }) => {
+      Cons({ car, cdr, }) => {
         le__dbind(o.0, car, fr, binds, what)
         match o.2 {
           Some(sp) => le__bind_param(sp, t, fr, binds)
@@ -705,7 +716,7 @@ fn le__dbind_list(
 /// Value of indicator `k` in plist `l`, if present.
 fn getf_found(l : Value, k : Value) -> Value? {
   let mut p = l
-  while p is Cons({ car: key, cdr: Cons({ car: v, cdr: rest }) }) {
+  while p is Cons({ car: key, cdr: Cons({ car: v, cdr: rest, }), }) {
     if eq(key, k) {
       return Some(v)
     }
@@ -728,7 +739,7 @@ priv struct LeDLambda {
 ///|
 fn le__compile_dlambda(dl : LeDLambda) -> (LeDList, LeFInfo, LeCode) raise {
   let (specials, body) = le__parse_body(dl.body, true)
-  let finfo = { size: 0 }
+  let finfo = { size: 0, }
   let st = {
     env: Frame(finfo, dl.env),
     finfo,
@@ -760,20 +771,18 @@ fn le__dinvoke(
       c
     }
   }
-  let fr = { vals: Array::make(finfo.size, Value::Nil), up: captured }
+  let fr = { vals: Array::make(finfo.size, Value::Nil), up: captured, }
   let binds : Array[Binding] = []
-  defer {
-    if binds.length() > 0 {
-      for k = binds.length() - 1; k >= 0; k = k - 1 {
-        unbind(binds[k])
-      }
+  defer (if binds.length() > 0 {
+    for k = binds.length() - 1; k >= 0; k = k - 1 {
+      unbind(binds[k])
     }
-  }
+  })
   match pat.whole {
     Some(w) => le__dbind(w, whole, fr, binds, dl.name)
     None => ()
   }
-  le__dbind_list({ ..pat, whole: None }, args, fr, binds, dl.name)
+  le__dbind_list({ ..pat, whole: None, }, args, fr, binds, dl.name)
   bc(fr)
 }
 
@@ -791,7 +800,14 @@ fn le__make_macro_expander(
     Sym(s) => s.name
     _ => "macro"
   }
-  let dl : LeDLambda = { name, ll, body, env, block: Some(name_v), compiled: None }
+  let dl : LeDLambda = {
+    name,
+    ll,
+    body,
+    env,
+    block: Some(name_v),
+    compiled: None,
+  }
   Func({
     name,
     call: args => {

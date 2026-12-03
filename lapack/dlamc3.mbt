@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlamc3.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DLAMC3 (share/lapack/{blas,lapack}/dlamc3.lisp).
 pub fn dlamc3(a : Double, b : Double) -> Double {

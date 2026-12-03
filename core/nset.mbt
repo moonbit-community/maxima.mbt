@@ -53,7 +53,10 @@ fn nset__sort(l : Value) -> Value raise {
 /// When a is a list, return a list of the unique elements of a.
 fn d_unique(x : Value) -> Value raise {
   if d_listp(x).truthy() {
-    cons(list1(q_mlist), sorted_remove_duplicates(nset__sort(copy_list(cdr(x)))))
+    cons(
+      list1(q_mlist),
+      sorted_remove_duplicates(nset__sort(copy_list(cdr(x)))),
+    )
   } else {
     x
   }
@@ -118,9 +121,7 @@ fn d_emptyp(a : Value) -> Value raise {
   if v.truthy() {
     return v
   }
-  lbool(
-    d_matrixp(a).truthy() && every(x => d_emptyp(x).truthy(), margs(a)),
-  )
+  lbool(d_matrixp(a).truthy() && every(x => d_emptyp(x).truthy(), margs(a)))
 }
 
 ///|
@@ -311,7 +312,7 @@ fn d_in_exactly_one(l : Value) -> Value raise {
 }
 
 ///|
-fn d_powerset(a : Value, k? : Value = Nil) -> Value raise {
+fn d_powerset(a : Value, k~ : Value = Nil) -> Value raise {
   let a = require_set(a, Str("powerset"))
   if k is Nil {
     cons(nset__set_header(), mapcar(s => nset__mk_set(s), power_set(a)))
@@ -430,7 +431,7 @@ fn d_permutations(a : Value) -> Value raise {
 /// elements of p.
 fn permutation_lex_successor(n : Value, p : Value, r : Value) -> Value raise {
   let n = to_int(n)
-  let ar = fn(x : Value, i : Int) -> Int raise { to_int(aref1(x, i)) }
+  let ar = fn(x : Value, i : Int32) -> Int32 raise { to_int(aref1(x, i)) }
   let mut i = n - 1
   let mut j = n
   aset1(p, 0, int(0)) |> ignore
@@ -538,10 +539,12 @@ fn d_flatten(e : Value) -> Value raise {
 ///|
 fn flattenl_op(e : Value, op : Value) -> Value raise {
   mapcan(
-    e => if mapatom(e).truthy() || !alike1(mop(e), op).truthy() {
-      list1(e)
-    } else {
-      flattenl_op(margs(e), op)
+    e => {
+      if mapatom(e).truthy() || !alike1(mop(e), op).truthy() {
+        list1(e)
+      } else {
+        flattenl_op(margs(e), op)
+      }
     },
     e,
   )
@@ -693,10 +696,7 @@ fn d_extremal_subset(a : Value, f : Value, s : Value) -> Value raise {
   } else if eq(s, q_d_max) {
     int(1)
   } else {
-    merr(
-      "extremal_subset: third argument must be 'max or 'min; found: ~:M",
-      [s],
-    )
+    merr("extremal_subset: third argument must be 'max or 'min; found: ~:M", [s])
   }
   let max_subset0 = nth(0, a)
   let mut mx = mul2(s, mfuncall(f, list1(max_subset0)))
@@ -721,9 +721,7 @@ fn bool_checked_mfuncall(f : Value, x : Value, y : Value) -> Value raise {
     if eq(b, t) || b is Nil {
       b
     } else {
-      merr("equiv_classes: ~:M(~:M, ~:M) evaluates to a non-boolean.", [
-        f, x, y,
-      ])
+      merr("equiv_classes: ~:M(~:M, ~:M) evaluates to a non-boolean.", [f, x, y])
     }
   })
 }
@@ -792,7 +790,7 @@ fn cartesian_product(b : Value) -> Value raise {
 }
 
 ///|
-fn d_set_partitions(a : Value, n__sub? : Value = Nil) -> Value raise {
+fn d_set_partitions(a : Value, n__sub~ : Value = Nil) -> Value raise {
   let a = require_set(a, q_d_set_partitions)
   if integerp(n__sub) && num_gt(n__sub, int(-1)) {
     cons(list1(q_d_set), set_partitions(a, n__sub))
@@ -854,7 +852,7 @@ fn set_partitions(a : Value, n : Value) -> Value raise {
 
 ///|
 /// Generate the integer partitions in dictionary order.
-fn d_integer_partitions(n : Value, len? : Value = Nil) -> Value raise {
+fn d_integer_partitions(n : Value, len~ : Value = Nil) -> Value raise {
   if integerp(n) && num_ge(n, int(0)) {
     let mut acc : Value = if num_eq(n, int(0)) {
       Nil
@@ -936,7 +934,7 @@ fn fixed_length_partitions(n : Value, b : Value, len : Value) -> Value raise {
 ///|
 /// The list `((mlist simp) p[1] ... p[n])` built as in the Lisp code by
 /// `(push '(mlist simp) (cdr acc))`.
-fn nset__p_list(p : Array[Value], n : Int) -> Value {
+fn nset__p_list(p : Array[Value], n : Int32) -> Value {
   let acc = []
   for i in 0..<(n + 1) {
     acc.push(p[i])
@@ -948,14 +946,14 @@ fn nset__p_list(p : Array[Value], n : Int) -> Value {
 
 ///|
 /// When n is a nonnegative integer, return the number of partitions of n.
-fn d_num_partitions(n : Value, lst? : Value = Nil) -> Value raise {
+fn d_num_partitions(n : Value, lst~ : Value = Nil) -> Value raise {
   if equal(n, int(0)) {
     int(1)
   } else if integerp(n) && num_gt(n, int(-1)) {
     let ni = to_int(n)
     let p = Array::make(ni + 1, int(0))
     p[0] = int(1)
-    for i in 1..=ni {
+    for i in 1..<=ni {
       let mut k = 1
       while true {
         let k64 = k.to_int64()
@@ -998,7 +996,7 @@ fn d_num_partitions(n : Value, lst? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn d_num_distinct_partitions(n : Value, lst? : Value = Nil) -> Value raise {
+fn d_num_distinct_partitions(n : Value, lst~ : Value = Nil) -> Value raise {
   if eql(n, int(0)) {
     int(1)
   } else if integerp(n) && num_gt(n, int(-1)) {
@@ -1302,12 +1300,12 @@ fn d_multinomial_coeff(a : Value) -> Value raise {
 }
 
 ///|
-fn d_rreduce(f : Value, s : Value, init_? : Value = q_no_init) -> Value raise {
+fn d_rreduce(f : Value, s : Value, init_~ : Value = q_no_init) -> Value raise {
   rl_reduce(f, s, t, init_, q_d_rreduce)
 }
 
 ///|
-fn d_lreduce(f : Value, s : Value, init_? : Value = q_no_init) -> Value raise {
+fn d_lreduce(f : Value, s : Value, init_~ : Value = q_no_init) -> Value raise {
   rl_reduce(f, s, Nil, init_, q_d_lreduce)
 }
 
@@ -1381,7 +1379,12 @@ fn rl_reduce(
 /// `def-nary` macro: `(setf (get fn '$nary) (list #'(lambda arg f-body) id))`.
 /// In the port, `f_body` is the already-built function value and `arg` is
 /// ignored.
-fn def_nary(fn_ : Value, arg : Value, f_body : Value, id : Value) -> Value raise {
+fn def_nary(
+  fn_ : Value,
+  arg : Value,
+  f_body : Value,
+  id : Value,
+) -> Value raise {
   ignore(arg)
   setf_get(fn_, q_d_nary, list2(f_body, id))
 }
@@ -1397,7 +1400,7 @@ fn xappend(s : Value) -> Value raise {
 
 ///|
 /// Extend a function f : S x S -> S to n arguments.
-fn d_xreduce(f : Value, s : Value, init_? : Value = q_no_init) -> Value raise {
+fn d_xreduce(f : Value, s : Value, init_~ : Value = q_no_init) -> Value raise {
   let op_props = get(if atom(f) { d_verbify(f) } else { Nil }, q_d_nary)
   let opfn = if consp(op_props) { car(op_props) } else { Nil }
   if opfn.truthy() {
@@ -1424,16 +1427,17 @@ fn d_xreduce(f : Value, s : Value, init_? : Value = q_no_init) -> Value raise {
 ///|
 /// Extend a function f : S x S -> S to n arguments using a minimum depth
 /// tree.
-fn d_tree_reduce(f : Value, a : Value, init_? : Value = q_no_init) -> Value raise {
+fn d_tree_reduce(
+  f : Value,
+  a : Value,
+  init_~ : Value = q_no_init,
+) -> Value raise {
   let mut a = require_list_or_set(a, q_d_tree_reduce)
   if !equal(init_, q_no_init) {
     a = cons(init_, a)
   }
   if a is Nil {
-    merr(
-      "tree_reduce: either a nonempty set or initial value must be given.",
-      [],
-    )
+    merr("tree_reduce: either a nonempty set or initial value must be given.", [])
     |> ignore
   }
   let mut acc : Value = Nil
@@ -1500,9 +1504,11 @@ fn checked_or(x : Value) -> Value raise {
 /// Apply the Maxima function f to x. If an error is signaled, return nil;
 /// otherwise return (list (mfuncall f x)).
 fn ignore_errors_mfuncall(f : Value, x : Value) -> Value raise {
-  with_special(q_errcatch, t, () => match errset(() => mfuncall(f, list1(x))) {
-    Some(v) => list1(v)
-    None => Nil
+  with_special(q_errcatch, t, () => {
+    match errset(() => mfuncall(f, list1(x))) {
+      Some(v) => list1(v)
+      None => Nil
+    }
   })
 }
 
@@ -1514,10 +1520,7 @@ fn d_every(f : Value, x : Value) -> Value raise {
     (d_setp(first(x)).truthy() && cdr(x) is Nil) {
     let x = margs(simplify(map1(cons(f, x))))
     checked_and(
-      mapcar(
-        y => car(y),
-        mapcar(s => ignore_errors_mfuncall(q_d_maybe, s), x),
-      ),
+      mapcar(y => car(y), mapcar(s => ignore_errors_mfuncall(q_d_maybe, s), x)),
     )
   } else if every(m => d_matrixp(m).truthy(), x) {
     with_special(q_fmaplvl, int(2), () => {
@@ -1537,10 +1540,7 @@ fn d_some(f : Value, x : Value) -> Value raise {
     (d_setp(first(x)).truthy() && cdr(x) is Nil) {
     let x = margs(simplify(map1(cons(f, x))))
     checked_or(
-      mapcar(
-        y => car(y),
-        mapcar(s => ignore_errors_mfuncall(q_d_maybe, s), x),
-      ),
+      mapcar(y => car(y), mapcar(s => ignore_errors_mfuncall(q_d_maybe, s), x)),
     )
   } else if every(m => d_matrixp(m).truthy(), x) {
     with_special(q_fmaplvl, int(2), () => {
@@ -1594,9 +1594,7 @@ fn d_makeset(l : Value) -> Value raise {
   }
   if !d_listp(v).truthy() ||
     !every(x => d_symbolp(x).truthy() || d_subvarp(x).truthy(), cdr(v)) {
-    merr("makeset: second argument must be a list of symbols; found: ~:M", [
-      v,
-    ])
+    merr("makeset: second argument must be a list of symbols; found: ~:M", [v])
     |> ignore
   }
   let s = require_list_or_set(meval(s), q_d_makeset)
@@ -1632,11 +1630,13 @@ fn simp_divisors(n : Value, y : Value, z : Value) -> Value raise {
     thread(y, cdr(n), caar(n))
   } else if integerp(n) && !zerop(n) {
     let n = num_abs(n)
-    with_special(q_d_intfaclim, Nil, () => nset__mk_set(
-      sort_list(mapcar(x => car(x), divisors(cfactorw(n))), (a, b) => num_lt(
-        a, b,
-      )),
-    ))
+    with_special(q_d_intfaclim, Nil, () => {
+      nset__mk_set(
+        sort_list(mapcar(x => car(x), divisors(cfactorw(n))), (a, b) => {
+          num_lt(a, b)
+        }),
+      )
+    })
   } else {
     list2(list2(q_d_divisors, q_simp), n)
   }
@@ -1657,17 +1657,16 @@ fn simp_moebius(n : Value, y : Value, z : Value) -> Value raise {
       // pfl is a list of (prime exponent) pairs; it is computed before
       // $intfaclim is rebound (parallel LET).
       let pfl = get_factor_list(n)
-      with_special(q_d_intfaclim, Nil, () => if every(
-          x => num_eq(int(1), second(x)),
-          pfl,
-        ) {
-        if length(pfl) % 2 == 0 {
-          int(1)
+      with_special(q_d_intfaclim, Nil, () => {
+        if every(x => num_eq(int(1), second(x)), pfl) {
+          if length(pfl) % 2 == 0 {
+            int(1)
+          } else {
+            int(-1)
+          }
         } else {
-          int(-1)
+          int(0)
         }
-      } else {
-        int(0)
       })
     }
   } else if d_listp(n).truthy() ||
@@ -1829,7 +1828,9 @@ fn init_nset() -> Unit raise {
   def_nary(
     q_d_union,
     Nil,
-    lfunc("nary-union", args => d_apply(q_d_union, cons(list1(q_mlist), arg(args, 0)))),
+    lfunc("nary-union", args => {
+      d_apply(q_d_union, cons(list1(q_mlist), arg(args, 0)))
+    }),
     list1(list1(q_d_set)),
   )
   |> ignore

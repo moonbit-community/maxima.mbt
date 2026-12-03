@@ -32,7 +32,11 @@ fn d_circle_times(l : Value) -> Value raise {
 }
 
 ///|
-fn sort_grouped_list(a_list : Value, group_size : Value, pred : Value) -> Value raise {
+fn sort_grouped_list(
+  a_list : Value,
+  group_size : Value,
+  pred : Value,
+) -> Value raise {
   let gs = to_int(group_size)
   let mut if_necessary = false
   let mut prev = car(a_list)
@@ -54,7 +58,9 @@ fn sort_grouped_list(a_list : Value, group_size : Value, pred : Value) -> Value 
       all.add(v)
       v = nthcdr(gs, v)
     }
-    let all = sort_list(all.result(), (a, b) => funcall(pred, [car(a), car(b)]).truthy())
+    let all = sort_list(all.result(), (a, b) => {
+      funcall(pred, [car(a), car(b)]).truthy()
+    })
     let c = Collector::new()
     for v in all.iter() {
       let mut w = v
@@ -99,10 +105,7 @@ fn ncmul2_star(x : Value, y : Value) -> Value raise {
 
 ///|
 fn contains_a_zero_replacement(form : Value) -> Value raise {
-  let r = in_nth_power_radical(
-    form,
-    symval(q_d_radical_nilpotent_of_order),
-  )
+  let r = in_nth_power_radical(form, symval(q_d_radical_nilpotent_of_order))
   if r.truthy() {
     return r
   }
@@ -303,10 +306,7 @@ fn rank_dimension_three_modulo_cubic(n : Value) -> Value raise {
   if num_lt(n, Fix(4L)) {
     Fix(0L)
   } else {
-    num_sub(
-      rank_dimension_three(n),
-      rank_dimension_three(num_sub(n, Fix(3L))),
-    )
+    num_sub(rank_dimension_three(n), rank_dimension_three(num_sub(n, Fix(3L))))
   }
 }
 
@@ -331,9 +331,9 @@ fn polyb__read() -> Value raise {
 ///|
 fn d_check_overlaps(
   up_to_degree : Value,
-  add_to_simps? : Value = Nil,
-  maybe_reset? : Value = t,
-  from_degree? : Value = Nil,
+  add_to_simps~ : Value = Nil,
+  maybe_reset~ : Value = t,
+  from_degree~ : Value = Nil,
 ) -> Value raise {
   let mut up_to_degree = up_to_degree
   let mut reset_monomials : Value = Nil
@@ -378,10 +378,7 @@ fn d_check_overlaps(
     if !amacros__y_or_n_p("Keep the current variables?") {
       reset_monomials = t
       format(t, "~%Enter a Macsyma list:", []) |> ignore
-      set(
-        q_d_current_variables,
-        mread_noprompt(list1(symval(standard_input))),
-      )
+      set(q_d_current_variables, mread_noprompt(list1(symval(standard_input))))
       |> ignore
     }
   } else {
@@ -481,7 +478,8 @@ fn d_check_overlaps(
                       ncmuln(tem, t),
                     )
                     format(t, "~%Checking the overlap for", []) |> ignore
-                    displa(list3(list2(q_mlist, q_simp), left, right1)) |> ignore
+                    displa(list3(list2(q_mlist, q_simp), left, right1))
+                    |> ignore
                     let tem1 = d_check_associative(
                       first(assoc_list),
                       second(assoc_list),
@@ -532,20 +530,18 @@ fn d_check_overlaps(
 ///|
 fn rank_dimension_three(n : Value) -> Value raise {
   if oddp(n) {
-    div_star(
-      num_mul(num_add(n, Fix(1L)), num_add(n, Fix(3L))),
-      Fix(4L),
-    )
+    div_star(num_mul(num_add(n, Fix(1L)), num_add(n, Fix(3L))), Fix(4L))
   } else {
-    div_star(
-      num_mul(num_add(Fix(2L), n), num_add(Fix(2L), n)),
-      Fix(4L),
-    )
+    div_star(num_mul(num_add(Fix(2L), n), num_add(Fix(2L), n)), Fix(4L))
   }
 }
 
 ///|
-fn ordered_pair_in_list(a : Value, b : Value, a_list_of_pairs : Value) -> Value raise {
+fn ordered_pair_in_list(
+  a : Value,
+  b : Value,
+  a_list_of_pairs : Value,
+) -> Value raise {
   let lis = symval(q_ear_temp_pair)
   setf_car(lis, a) |> ignore
   setf_car(cdr(lis), b) |> ignore
@@ -568,7 +564,7 @@ fn spsafe(ll : Value) -> Value raise {
 ///|
 fn d_set_up_dot_simplifications(
   relations : Value,
-  check_thru_deg? : Value = Nil,
+  check_thru_deg~ : Value = Nil,
   ordering? : Value,
 ) -> Value raise {
   let ordering = match ordering {
@@ -593,7 +589,10 @@ fn d_set_up_dot_simplifications(
 }
 
 ///|
-fn convert_relation_to_dot_simp(relat : Value, ordering? : Value) -> Value raise {
+fn convert_relation_to_dot_simp(
+  relat : Value,
+  ordering? : Value,
+) -> Value raise {
   ignore(ordering)
   if symval(q_d_fast_dotsimp) is Nil || symval(q_d_free_dot) is Nil {
     fsignal(list1(Str("old code"))) |> ignore
@@ -658,9 +657,7 @@ fn vdiv_star(a : Value, b : Value) -> Value raise {
 
 ///|
 fn vminus_star(a : Value) -> Value raise {
-  with_special(q_varlist, Nil, () => {
-    simplifya(list2(list1(q_mminus), a), Nil)
-  })
+  with_special(q_varlist, Nil, () => simplifya(list2(list1(q_mminus), a), Nil))
 }
 
 ///|
@@ -740,12 +737,7 @@ fn d_phi(l : Value) -> Value raise {
   let tem = Collector::new()
   for i in 1..<p0 {
     tem.add(
-      mul_star(
-        list2(
-          nth(i, l),
-          power(q_d_sig, num_mod(int(-i), int(p0))),
-        ),
-      ),
+      mul_star(list2(nth(i, l), power(q_d_sig, num_mod(int(-i), int(p0))))),
     )
   }
   let s1 = meval_star(cons(list1(q_mplus), tem.result()))
@@ -755,9 +747,7 @@ fn d_phi(l : Value) -> Value raise {
   }
   let s2 = meval_star(cons(list1(q_mplus), tem2.result()))
   add_star(
-    list1(
-      mul_star(list4(int(p0), s1, car(l), mul_star(list2(int(-p0), s2)))),
-    ),
+    list1(mul_star(list4(int(p0), s1, car(l), mul_star(list2(int(-p0), s2))))),
   )
 }
 
@@ -772,10 +762,7 @@ fn d_sig(n : Value, p0? : Value) -> Value raise {
 
 ///|
 fn d_nu_poly(i : Value, poly : Value) -> Value raise {
-  d_ratsimp(
-    subst(d_sig(i, p0=symval(q_d_prime_order)), q_d_sig, poly),
-    Nil,
-  )
+  d_ratsimp(subst(d_sig(i, p0=symval(q_d_prime_order)), q_d_sig, poly), Nil)
 }
 
 ///|
@@ -791,9 +778,7 @@ fn d_rel(i : Value, j : Value) -> Value raise {
   let jj = num_min(i, j)
   let ans = if !equal(i, j) {
     list2(
-      ncmul_star(
-        list2(d_concat(list2(q_d_e, ii)), d_concat(list2(q_d_e, jj))),
-      ),
+      ncmul_star(list2(d_concat(list2(q_d_e, ii)), d_concat(list2(q_d_e, jj)))),
       sub_star(
         d_scalar_concat(list3(q_d_a, jj, ii)),
         ncmul_star(
@@ -803,9 +788,7 @@ fn d_rel(i : Value, j : Value) -> Value raise {
     )
   } else {
     list2(
-      ncmul_star(
-        list2(d_concat(list2(q_d_e, ii)), d_concat(list2(q_d_e, jj))),
-      ),
+      ncmul_star(list2(d_concat(list2(q_d_e, ii)), d_concat(list2(q_d_e, jj)))),
       d_scalar_concat(list3(q_d_a, jj, ii)),
     )
   }
@@ -898,7 +881,7 @@ fn d_hh(a : Value) -> Value raise {
 }
 
 ///|
-fn d_monomial_dimensions(n : Value, order_weight? : Value = Nil) -> Value raise {
+fn d_monomial_dimensions(n : Value, order_weight~ : Value = Nil) -> Value raise {
   if symval(q_d_current_variables).truthy() {
     format(t, "~%The current variables are", []) |> ignore
     displa(symval(q_d_current_variables)) |> ignore
@@ -908,10 +891,7 @@ fn d_monomial_dimensions(n : Value, order_weight? : Value = Nil) -> Value raise 
   }
   if symval(q_d_current_variables) is Nil {
     format(t, "~%Enter Macsyma list of variables to use:", []) |> ignore
-    set(
-      q_d_current_variables,
-      caddr(mread_raw(symval(standard_input))),
-    )
+    set(q_d_current_variables, caddr(mread_raw(symval(standard_input))))
     |> ignore
   }
   if order_weight.truthy() {
@@ -922,10 +902,7 @@ fn d_monomial_dimensions(n : Value, order_weight? : Value = Nil) -> Value raise 
       let mut i : Value = Fix(1L)
       while num_le(i, n) {
         for v in cdr(d_mono(symval(q_d_current_variables), i)).iter() {
-          if eql(
-              d_nc_degree(v, type_of_weight=amacros__q_kw_order_weight),
-              j,
-            ) {
+          if eql(d_nc_degree(v, type_of_weight=amacros__q_kw_order_weight), j) {
             the_count += 1
           }
         }
@@ -991,8 +968,8 @@ fn subscript(d : Value, i : Value) -> Value raise {
 ///|
 fn d_find_relations_among(
   a_list : Value,
-  dotsimp_first? : Value = Nil,
-  term_names? : Value = Nil,
+  dotsimp_first~ : Value = Nil,
+  term_names~ : Value = Nil,
 ) -> Value raise {
   check_arg(a_list, q_d_listp, list1(Str("macsyma list"))) |> ignore
   let mut a_list = a_list
@@ -1004,23 +981,18 @@ fn d_find_relations_among(
   if dotsimp_first is Nil {
     gen_sum = d_dotsimp(gen_sum)
   }
-  let eqns = d_nc_coefficients(
-    d_ratsimp(list2(list1(q_mlist), gen_sum), Nil),
-  )
+  let eqns = d_nc_coefficients(d_ratsimp(list2(list1(q_mlist), gen_sum), Nil))
   set(q_d_last_equations, eqns) |> ignore
   let answers = d_fast_linsolve(second(eqns), variables=third(eqns))
   set(q_d_last_solutions, answers) |> ignore
   if term_names is Nil {
     let tem = Collector::new()
-    for i in 1..=length(cdr(a_list)) {
+    for i in 1..<=length(cdr(a_list)) {
       tem.add(d_concat(list2(q_d_term, int(i))))
     }
     term_names = cons(list1(q_mlist), tem.result())
   }
-  d_sublis(
-    answers,
-    d_general_sum(term_names, coefficients=symval(q_d_aaaa)).0,
-  )
+  d_sublis(answers, d_general_sum(term_names, coefficients=symval(q_d_aaaa)).0)
 }
 
 ///|
@@ -1110,10 +1082,9 @@ fn d_relations_from_dot_simps(dot_simps? : Value) -> Value raise {
 
 ///|
 fn repl_deg() -> Value raise {
-  sort_list(
-    mapcar(x => d_nc_degree(x), cdr(d_replacements())),
-    (a, b) => alphalessp(a, b).truthy(),
-  )
+  sort_list(mapcar(x => d_nc_degree(x), cdr(d_replacements())), (a, b) => {
+    alphalessp(a, b).truthy()
+  })
 }
 
 ///|
@@ -1194,7 +1165,11 @@ fn fast_scalarp(x : Value) -> Value raise {
 }
 
 ///|
-fn my_ratcoeff(expr : Value, monom : Value, deg? : Value = Fix(1L)) -> Value raise {
+fn my_ratcoeff(
+  expr : Value,
+  monom : Value,
+  deg~ : Value = Fix(1L),
+) -> Value raise {
   let answer = catch_tag(q_bad_variable_order, () => {
     if atom(expr) {
       if eq(expr, monom) {
@@ -1218,7 +1193,11 @@ fn my_ratcoeff(expr : Value, monom : Value, deg? : Value = Fix(1L)) -> Value rai
 }
 
 ///|
-fn my_ratcoeff1(expr : Value, monom : Value, deg? : Value = Fix(1L)) -> Value raise {
+fn my_ratcoeff1(
+  expr : Value,
+  monom : Value,
+  deg~ : Value = Fix(1L),
+) -> Value raise {
   let mut v = varlist(expr)
   let mut w = genvar(expr)
   while v is Cons(_) && w is Cons(_) {
@@ -1239,7 +1218,11 @@ fn my_ratcoeff1(expr : Value, monom : Value, deg? : Value = Fix(1L)) -> Value ra
 }
 
 ///|
-fn my_ratcoeff2(rat_expr : Value, gen_var : Value, deg? : Value = Fix(1L)) -> Value raise {
+fn my_ratcoeff2(
+  rat_expr : Value,
+  gen_var : Value,
+  deg~ : Value = Fix(1L),
+) -> Value raise {
   if atom(rat_expr) {
     return rzero()
   }
@@ -1365,9 +1348,7 @@ fn d_check_skew3_conditions(relations : Value) -> Value raise {
       }
       if !result {
         format(t, "~%Trying to interchange f and g...", []) |> ignore
-        d_check_skew3_conditions(
-          list2(list1(q_mlist), reverse(cdr(relations))),
-        )
+        d_check_skew3_conditions(list2(list1(q_mlist), reverse(cdr(relations))))
       } else {
         t
       }
@@ -1464,8 +1445,8 @@ fn d_socle(variables : Value, deg : Value) -> Value raise {
 fn d_fast_normal_elements(
   deg : Value,
   variables? : Value,
-  up_to_deg? : Value = Nil,
-  auto? : Value = Nil,
+  up_to_deg~ : Value = Nil,
+  auto~ : Value = Nil,
 ) -> Value raise {
   let mut variables = match variables {
     Some(v) => v
@@ -1513,10 +1494,7 @@ fn d_fast_normal_elements(
       list1(q_mlist),
       d_totaldisrep(
         d_dotsimp(
-          sub_star(
-            ncmul_star(list2(car(v), f)),
-            ncmul_star(list2(f, car(im))),
-          ),
+          sub_star(ncmul_star(list2(car(v), f)), ncmul_star(list2(f, car(im)))),
         ),
       ),
     )
@@ -1537,10 +1515,7 @@ fn d_fast_normal_elements(
     f = d_ratsimp(d_sublis(answer, f), Nil)
     set(
       q_d_centralizers,
-      append(
-        list3(list1(q_mlist), car(v), f),
-        cdr(symval(q_d_centralizers)),
-      ),
+      append(list3(list1(q_mlist), car(v), f), cdr(symval(q_d_centralizers))),
     )
     |> ignore
     displa(f) |> ignore
@@ -1629,7 +1604,10 @@ fn d_pbi(n : Value) -> Value raise {
 
 ///|
 fn new_concat(a : Value, b : Value) -> Value raise {
-  let me = b.iter().map(v => format_to_string("~A", [v]) catch { _ => "" }).fold(init="", (x, y) => x + y)
+  let me = b
+    .iter()
+    .map(v => format_to_string("~A", [v]) catch { _ => "" })
+    .fold(init="", (x, y) => x + y)
   Value::Sym(intern(format_to_string("~A~A", [a, Str(me)])))
 }
 
@@ -1655,8 +1633,8 @@ fn d_list_sublis(a_list : Value, b_list : Value, expr : Value) -> Value raise {
 ///|
 fn string_grind(
   x : Value,
-  d_display2d? : Value = Nil,
-  stream? : Value = Nil,
+  d_display2d~ : Value = Nil,
+  stream~ : Value = Nil,
 ) -> Value raise {
   let answ = with_special(q_d_display2d, d_display2d, () => {
     with_output_to_string(st => {
@@ -1699,8 +1677,10 @@ fn fsh(x : Value, stream? : Value) -> Value raise {
     } else if affine_polynomialp(x).truthy() || rational_functionp(x).truthy() {
       string_grind(header_poly(x), stream~)
     } else if listp(x) &&
-      (affine_polynomialp(car(x)).truthy() ||
-      rational_functionp(car(x)).truthy()) {
+      (
+        affine_polynomialp(car(x)).truthy() ||
+        rational_functionp(car(x)).truthy()
+      ) {
       match length(x) {
         // (fsh x stream) on the same one-element list recurses forever.
         1 => raise LispError::SimpleError("Control stack exhausted")

@@ -116,11 +116,11 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
               throw_tag(q_errorsw, t)
             }
           } else if simp__complex_sign_p(z) &&
-            {
+            ({
               // A complex exponent. Look at the sign of the realpart.
               z = d_sign(d_realpart(pot))
               simp__neg_nz_p(z) || eq(z, q_d_zero)
-            } {
+            }) {
             return if !symval(q_errorsw).truthy() {
               merr("expt: undefined: 0 to a complex exponent.", [])
             } else {
@@ -156,17 +156,17 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
         }
         // Check for numerical evaluation of the sqrt.
         if alike1(pot, mk(q_rat, [Fix(1L), Fix(2L)])).truthy() &&
-          {
+          ({
             res = flonum_eval(q_p_sqrt, gr)
             res.truthy() ||
             (
               !list_member(q_simp, cdar(x)).truthy() &&
-              {
+              ({
                 res = big_float_eval(q_p_sqrt, gr)
                 res.truthy()
-              }
+              })
             )
-          } {
+          }) {
           return res
         }
         if eq(gr, q_d__pcti) {
@@ -200,7 +200,8 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
           lbl = Atgr
           continue
         }
-        let abs_ok = () => (
+        let abs_ok = () => {
+          (
             domain_real() &&
             !apparently_complex_to_judge_by__dolcsign_p(cadr(gr)).truthy()
           ) ||
@@ -208,6 +209,7 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
             domain_complex() &&
             apparently_real_to_judge_by__dolcsign_p(cadr(gr)).truthy()
           )
+        }
         if eq(caar(gr), q_mabs) &&
           (
             mevenp(pot).truthy() ||
@@ -306,10 +308,8 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
         if fixnump(pot) {
           return eqtest(
             if mplusp(gr).truthy() &&
-              !(
-                num_gt(pot, symval(q_d_expop)) ||
-                num_gt(num_neg(pot), symval(q_d_expon))
-              ) {
+              !(num_gt(pot, symval(q_d_expop)) ||
+              num_gt(num_neg(pot), symval(q_d_expon))) {
               expandexpt(gr, pot)
             } else if !mtimesp(gr).truthy() &&
               eq(get(q_mexpt, q_operators), q_simpexpt) &&
@@ -350,10 +350,10 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
             // to the $CSIGN loop below, which reuses FACTOR-SIGNS.
             (
               maxima_integerp(pot).truthy() ||
-              {
+              ({
                 factor_signs = mapcar(f => d_csign(f), cdr(gr))
                 !some(s => simp__complex_sign_p(s), factor_signs)
-              }
+              })
             )
           ) {
           res = list1(Fix(1L))
@@ -361,19 +361,23 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
           continue
         }
         if (!numberp(cadr(gr)) || equal(cadr(gr), Fix(-1L))) &&
-          {
+          ({
             // Only for -1. W gets the denominator.
             let g = gr
             let (num, denom) = with_specials(
-              [(q_d_exptdispflag, t), (q_d_pfeformat, Nil), (q_d__pctedispflag, Nil)],
+              [
+                (q_d_exptdispflag, t),
+                (q_d_pfeformat, Nil),
+                (q_d__pctedispflag, Nil),
+              ],
               () => num_denom_split(g),
             )
             equal(Fix(-1L), num) &&
-            {
+            ({
               w = denom
               w.truthy()
-            }
-          } &&
+            })
+          }) &&
           // Do not simplify for a complex base.
           !simp__complex_sign_p(d_csign(gr)) &&
           domain_real() &&
@@ -506,20 +510,20 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
           if symval(q_d_logsimp).truthy() && among(q_p_log, pot).truthy() {
             return p_etolog(pot)
           } else if symval(q_d_demoivre).truthy() &&
-            {
+            ({
               z = demoivre(pot)
               z.truthy()
-            } {
+            }) {
             return z
           } else if symval(q_d__pctemode).truthy() &&
             among(q_d__pcti, pot).truthy() &&
             among(q_d__pctpi, pot).truthy() &&
-            {
+            ({
               // Exponent contains %i and %pi and %emode is TRUE:
               // Check simplification of exp(%i*%pi*p/q*x)
               z = p_especial(pot)
               z.truthy()
-            } {
+            }) {
             return z
           } else if d_taylorp(third(x)).truthy() {
             // taylorize %e^taylor(...)
@@ -536,10 +540,10 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
               (
                 d_bfloatp(pot).truthy() &&
                 memq(gr, symval(q_ear_builtin_numeric_constants)).truthy() &&
-                {
+                ({
                   y = d_bfloat(gr)
                   y.truthy()
-                }
+                })
               ) ||
               (symval(q_d_numer).truthy() && integerp(pot))
             ) {
@@ -549,7 +553,7 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
         lbl = Up
       }
       Up => return eqtest(list3(list1(q_mexpt), gr, pot), check)
-      Matrix => {
+      Matrix =>
         if zerop1(pot).truthy() {
           if mxorlistp1(gr).truthy() {
             return constmx(addk(Fix(1L), pot), gr)
@@ -584,11 +588,10 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
           lbl = Up
           continue
         }
-      }
       E1 => {
         // At this point we have an expression: (z^a)^b with gr = z^a and
         // pot = b
-        let bcs : Ref[Value] = { val: Nil }
+        let bcs : Ref[Value] = { val: Nil, }
         let g = gr
         let base_csign = () => {
           if !bcs.val.truthy() {
@@ -622,18 +625,13 @@ fn simpexpt(x : Value, y : Value, z : Value) -> Value raise {
             eql(caddr(gr), Fix(-1L)) &&
             (
               (radexpand.truthy() && domain_real()) ||
-              (
-                eq(base_csign(), q_d_complex) &&
-                d_constantp(cadr(gr)).truthy()
-              )
+              (eq(base_csign(), q_d_complex) && d_constantp(cadr(gr)).truthy())
             )
           ) ||
           // This does (1/z)^a -> 1/z^a. This is in general wrong.
           // We switch this type of simplification on, when
           // $ratsimpexpons is T. E.g. radcan sets this flag to T.
-          (
-            symval(q_d_ratsimpexpons).truthy() && equal(caddr(gr), Fix(-1L))
-          ) ||
+          (symval(q_d_ratsimpexpons).truthy() && equal(caddr(gr), Fix(-1L))) ||
           (radexpand.truthy() && domain_real() && odnump(caddr(gr)).truthy()) {
           // Simplify (z^a)^b -> z^(a*b)
           let e = mul2(pot, caddr(gr))
@@ -785,10 +783,7 @@ fn timesin(x : Value, y : Value, w : Value) -> Value raise {
           lbl = Less
           continue
         }
-        if (
-            mnump(temp).truthy() &&
-            !(integerp(temp) || ratnump(temp).truthy())
-          ) ||
+        if (mnump(temp).truthy() && !(integerp(temp) || ratnump(temp).truthy())) ||
           (integerp(temp) && equal(temp, Fix(-1L))) {
           // Stop the loop for a float or bigfloat number, or number -1.
           lbl = Less
@@ -864,20 +859,20 @@ fn timesin(x : Value, y : Value, w : Value) -> Value raise {
             let base = second(cadr(fm))
             if integerp(base) &&
               !eql(Fix(1L), num_abs(base)) &&
-              {
+              ({
                 expo = exponent_of(num_abs(num), base)
                 expo.truthy()
-              } {
+              }) {
               // We have base^m*base^k = base^(k+m).
               temp = power(base, add2(third(cadr(fm)), expo))
               // Set fm to have 1/denom term.
               x = mul2(car(y), div(div(num, exptrl(base, expo)), den))
             } else if integerp(base) &&
               !eql(Fix(1L), num_abs(base)) &&
-              {
+              ({
                 expo = exponent_of(den, base)
                 expo.truthy()
-              } {
+              }) {
               expo = num_neg(expo)
               // We have base^(-m)*base^k = base^(k-m).
               temp = power(base, add2(third(cadr(fm)), expo))
@@ -1087,20 +1082,20 @@ fn timesin(x : Value, y : Value, w : Value) -> Value raise {
           let base = car(x)
           if integerp(base) &&
             !eql(Fix(1L), num_abs(base)) &&
-            {
+            ({
               expo = exponent_of(num_abs(num), base)
               expo.truthy()
-            } {
+            }) {
             // We have base^m*base^k.
             temp = power(base, add2(cadr(x), expo))
             // Set fm to have 1/denom term.
             x = div(div(num, exptrl(base, expo)), den)
           } else if integerp(base) &&
             !eql(Fix(1L), num_abs(base)) &&
-            {
+            ({
               expo = exponent_of(den, base)
               expo.truthy()
-            } {
+            }) {
             expo = num_neg(expo)
             // We have base^(-m)*base^k.
             temp = power(base, add2(cadr(x), expo))
@@ -1122,7 +1117,7 @@ fn timesin(x : Value, y : Value, w : Value) -> Value raise {
           continue
         }
         if maxima_constantp(car(x)).truthy() &&
-          {
+          ({
             let mut found = false
             let mut l = cdr(fm)
             while !(cdr(l) is Nil) {
@@ -1134,7 +1129,7 @@ fn timesin(x : Value, y : Value, w : Value) -> Value raise {
               l = cdr(l)
             }
             found
-          } {
+          }) {
           lbl = Start
           continue
         }
@@ -1144,10 +1139,10 @@ fn timesin(x : Value, y : Value, w : Value) -> Value raise {
             symval(q_d__pctemode).truthy() &&
             among(q_d__pcti, w).truthy() &&
             among(q_d__pctpi, w).truthy() &&
-            {
+            ({
               u = p_especial(w)
               u.truthy()
-            }
+            })
           ) {
           x = if u.truthy() {
             u
@@ -1177,11 +1172,14 @@ fn timesin(x : Value, y : Value, w : Value) -> Value raise {
           continue
         }
         temp = list3(list1(q_mexpt), car(x), w)
-        temp = eqtest(temp, if check.truthy() {
-          check
-        } else {
-          list1(list1(q_foo))
-        })
+        temp = eqtest(
+          temp,
+          if check.truthy() {
+            check
+          } else {
+            list1(list1(q_foo))
+          },
+        )
         return cdr(rplacd(fm, cons(temp, cdr(fm))))
       }
       Less1 => return cdr(rplacd(fm, cons(car(x), cdr(fm))))
@@ -1233,7 +1231,7 @@ fn timesin(x : Value, y : Value, w : Value) -> Value raise {
         check = Nil
         lbl = Top
       }
-      Absmerge => {
+      Absmerge =>
         // Rescan the list of products with the merged power of abs(x).
         if mnump(x).truthy() {
           return rplaca(y, timesk(car(y), x))
@@ -1246,7 +1244,6 @@ fn timesin(x : Value, y : Value, w : Value) -> Value raise {
           fm = y
           lbl = Start
         }
-      }
       Times => {
         temp = cons(list1(q_mtimes), y)
         z = tms(x, Fix(1L), temp)

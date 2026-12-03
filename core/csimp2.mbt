@@ -20,7 +20,7 @@ fn csimp2__simp_args(
     |> ignore
   }
   let out = []
-  for i in 1..=n {
+  for i in 1..<=n {
     out.push(simpcheck(nth(i, form), z))
   }
   out
@@ -28,7 +28,11 @@ fn csimp2__simp_args(
 
 ///|
 /// The local GIVE-UP of DEF-SIMPLIFIER.
-fn csimp2__give_up(noun : Value, args : Array[Value], form : Value) -> Value raise {
+fn csimp2__give_up(
+  noun : Value,
+  args : Array[Value],
+  form : Value,
+) -> Value raise {
   eqtest(cons(list1(noun), list(args)), form)
 }
 
@@ -36,7 +40,11 @@ fn csimp2__give_up(noun : Value, args : Array[Value], form : Value) -> Value rai
 // Implementation of the plog function
 
 ///|
-fn simp__pctplog(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctplog(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   let x = csimp2__simp_args(form, q_p_plog, [q_d_x], p__pctsimpflag)[0]
   let give_up = () => csimp2__give_up(q_p_plog, [x], form)
@@ -72,7 +80,7 @@ fn simp__pctplog(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
     } else if free(x, q_d__pcti).truthy() && eq(d_sign(x), q_d_pnz) {
       return give_up()
     } else if equal(d_imagpart(x), Fix(0L)) &&
-      {
+      ({
         let y = d_asksign(x)
         if y.truthy() {
           return if eq(y, q_d_pos) {
@@ -86,7 +94,7 @@ fn simp__pctplog(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
           }
         }
         false
-      } {
+      }) {
       ()
     } else {
       let z = div_star(x, q_d__pcti)
@@ -203,7 +211,11 @@ fn patan(r0 : Value, i0 : Value) -> Value raise {
 // Implementation of the Binomial coefficient
 
 ///|
-fn simp__pctbinomial(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctbinomial(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   let a = csimp2__simp_args(form, q_p_binomial, [q_d_u, q_d_v], p__pctsimpflag)
   let u = a[0]
@@ -238,11 +250,13 @@ fn simp__pctbinomial(form : Value, y : Value, p__pctsimpflag : Value) -> Value r
       }
     } else if complex_float_numerical_eval_p(list2(u, v)).truthy() {
       // Numercial evaluation for real and complex floating point numbers.
-      with_specials([(q_d_numer, t), (q_d_float, t)], () => d_rectform(
-        d_float(
-          d_makegamma(list([list1(q_p_binomial), d_float(u), d_float(v)])),
-        ),
-      ))
+      with_specials([(q_d_numer, t), (q_d_float, t)], () => {
+        d_rectform(
+          d_float(
+            d_makegamma(list([list1(q_p_binomial), d_float(u), d_float(v)])),
+          ),
+        )
+      })
     } else if complex_bigfloat_numerical_eval_p(list2(u, v)).truthy() {
       // Numerical evaluation for real and complex bigfloat numbers.
       d_rectform(
@@ -251,10 +265,10 @@ fn simp__pctbinomial(form : Value, y : Value, p__pctsimpflag : Value) -> Value r
         ),
       )
     } else if mplusp(v).truthy() &&
-      {
+      ({
         let y = sub(u, v)
         !mplusp(y).truthy() || length(cdr(y)) < length(cdr(v))
-      } {
+      }) {
       // We have binomial(u, v), where v is a sum (or difference), and y =
       // u-v is either no longer a sum or has fewer terms than v.  In this
       // case, simplify to binomial(u, u-v).
@@ -285,7 +299,10 @@ fn bincomp1(u : Value, v : Value) -> Value raise {
   } else {
     cons(
       u,
-      cons(mk(q_mexpt, [v, Fix(-1L)]), bincomp1(add2(Fix(-1L), u), one_minus(v))),
+      cons(
+        mk(q_mexpt, [v, Fix(-1L)]),
+        bincomp1(add2(Fix(-1L), u), one_minus(v)),
+      ),
     )
   }
 }
@@ -333,7 +350,11 @@ fn csimp2__nil_eq_error() -> Bool raise {
 }
 
 ///|
-fn simp__pctbeta(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctbeta(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   let a = csimp2__simp_args(form, q_p_beta, [q_d_u, q_d_v], p__pctsimpflag)
   let mut u = a[0]
@@ -375,20 +396,20 @@ fn simp__pctbeta(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
         plusp(u) &&
         num_eq(csimp2__trunc_rem(u), Fix(0L)) &&
         !csimp2__negint_sum_pos(v, u) &&
-        {
+        ({
           u = num_truncate(u).0
           u.truthy()
-        }
+        })
       ) ||
       (
         numberp(v) &&
         plusp(v) &&
         num_eq(csimp2__trunc_rem(v), Fix(0L)) &&
         !csimp2__negint_sum_pos(u, v) &&
-        {
+        ({
           v = num_truncate(v).0
           v.truthy()
-        }
+        })
       ) {
       // One value is representing a negative integer, the other a positive
       // integer and the sum is negative. Expand.
@@ -398,54 +419,56 @@ fn simp__pctbeta(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
     }
   } else if complex_bigfloat_numerical_eval_p(list2(u, v)).truthy() {
     // Check for numerical evaluation in bigfloat precision
-    with_special(q_d_ratprint, Nil, () => if (
-        !mnump(u).truthy() ||
-        eq(d_sign(u), q_d_pos) ||
-        !eq(d_sign(sub(truncate(u), u)), q_d_zero)
-      ) &&
-      (
-        !mnump(v).truthy() ||
-        eq(d_sign(v), q_d_pos) ||
-        !eq(d_sign(sub(truncate(v), v)), q_d_zero)
-      ) &&
-      (
-        !mnump(add2(u, v)).truthy() ||
-        eq(d_sign(add2(u, v)), q_d_pos) ||
-        !eq(d_sign(sub(truncate(add2(u, v)), add2(u, v))), q_d_zero)
-      ) {
-      d_rectform(
-        power(
-          d_bfloat(q_d__pcte),
-          addn_([
-            d_log_gamma(d_bfloat(u)),
-            d_log_gamma(d_bfloat(v)),
-            mul2(Fix(-1L), d_log_gamma(d_bfloat(add2(u, v)))),
-          ]),
-        ),
-      )
-    } else if (
-        mnump(u).truthy() &&
-        eq(d_sign(u), q_d_pos) &&
-        eq(d_sign(sub(truncate(u), u)), q_d_zero) &&
-        !csimp2__negint_sum_pos(v, u) &&
-        {
-          u = truncate(u)
-          u.truthy()
-        }
-      ) ||
-      (
-        mnump(v).truthy() &&
-        eq(d_sign(v), q_d_pos) &&
-        eq(d_sign(sub(truncate(v), v)), q_d_zero) &&
-        !csimp2__negint_sum_pos(u, v) &&
-        {
-          v = truncate(v)
-          v.truthy()
-        }
-      ) {
-      d_rectform(d_bfloat(beta_expand_integer(u, v)))
-    } else {
-      give_up()
+    with_special(q_d_ratprint, Nil, () => {
+      if (
+          !mnump(u).truthy() ||
+          eq(d_sign(u), q_d_pos) ||
+          !eq(d_sign(sub(truncate(u), u)), q_d_zero)
+        ) &&
+        (
+          !mnump(v).truthy() ||
+          eq(d_sign(v), q_d_pos) ||
+          !eq(d_sign(sub(truncate(v), v)), q_d_zero)
+        ) &&
+        (
+          !mnump(add2(u, v)).truthy() ||
+          eq(d_sign(add2(u, v)), q_d_pos) ||
+          !eq(d_sign(sub(truncate(add2(u, v)), add2(u, v))), q_d_zero)
+        ) {
+        d_rectform(
+          power(
+            d_bfloat(q_d__pcte),
+            addn_([
+              d_log_gamma(d_bfloat(u)),
+              d_log_gamma(d_bfloat(v)),
+              mul2(Fix(-1L), d_log_gamma(d_bfloat(add2(u, v)))),
+            ]),
+          ),
+        )
+      } else if (
+          mnump(u).truthy() &&
+          eq(d_sign(u), q_d_pos) &&
+          eq(d_sign(sub(truncate(u), u)), q_d_zero) &&
+          !csimp2__negint_sum_pos(v, u) &&
+          ({
+            u = truncate(u)
+            u.truthy()
+          })
+        ) ||
+        (
+          mnump(v).truthy() &&
+          eq(d_sign(v), q_d_pos) &&
+          eq(d_sign(sub(truncate(v), v)), q_d_zero) &&
+          !csimp2__negint_sum_pos(u, v) &&
+          ({
+            v = truncate(v)
+            v.truthy()
+          })
+        ) {
+        d_rectform(d_bfloat(beta_expand_integer(u, v)))
+      } else {
+        give_up()
+      }
     })
   } else if (integerp(u) && plusp(u) && !csimp2__negint_sum_pos(v, u)) ||
     (integerp(v) && plusp(v) && !csimp2__negint_sum_pos(u, v)) {
@@ -459,17 +482,17 @@ fn simp__pctbeta(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
     if (
         ratnump(u).truthy() &&
         ratnump(v).truthy() &&
-        {
+        ({
           x = addk(u, v)
           integerp(x)
-        }
+        })
       ) ||
       (
         symval(q_d_beta_args_sum_to_integer).truthy() &&
-        {
+        ({
           x = expand1(add2(u, v), Fix(1L), Fix(1L))
           integerp(x)
-        }
+        })
       ) {
       let w = if symbolp(v) { v } else { u }
       div_star(
@@ -605,12 +628,15 @@ fn csimp2__cbf_div(
 }
 
 ///|
-fn simp__pctgamma(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctgamma(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   let j = csimp2__simp_args(form, q_p_gamma, [q_d_j], p__pctsimpflag)[0]
   let give_up = () => csimp2__give_up(q_p_gamma, [j], form)
-  if floatp(j) &&
-    (zerop(j) || (minusp(j) && zerop(csimp2__trunc_rem(j)))) {
+  if floatp(j) && (zerop(j) || (minusp(j) && zerop(csimp2__trunc_rem(j)))) {
     merr("gamma: gamma(~:M) is undefined.", [j])
   } else if float_numerical_eval_p(list1(j)).truthy() {
     gammafloat(d_float(j))
@@ -650,9 +676,7 @@ fn simp__pctgamma(form : Value, y : Value, p__pctsimpflag : Value) -> Value rais
     }
   } else if complex_float_numerical_eval_p(list1(j)).truthy() {
     complexify(
-      gamma_lanczos(
-        complex(d_float(d_realpart(j)), i=d_float(d_imagpart(j))),
-      ),
+      gamma_lanczos(complex(d_float(d_realpart(j)), i=d_float(d_imagpart(j)))),
     )
   } else if complex_bigfloat_numerical_eval_p(list1(j)).truthy() {
     let (zr, zi) = csimp2__bf_parts(d_bfloat(j))
@@ -660,7 +684,10 @@ fn simp__pctgamma(form : Value, y : Value, p__pctsimpflag : Value) -> Value rais
       // For small z, use gamma(z) = gamma(z+1)/z = z!/z
       let w = mfuncall(
         q_d_cbffac,
-        list2(add2(zr, mul2(q_d__pcti, zi)), num_add(symval(q_d_fpprec), Fix(4L))),
+        list2(
+          add2(zr, mul2(q_d__pcti, zi)),
+          num_add(symval(q_d_fpprec), Fix(4L)),
+        ),
       )
       let (wr, wi) = csimp2__bf_parts(w)
       csimp2__cbf_div(cdr(wr), cdr(wi), cdr(zr), cdr(zi))
@@ -857,7 +884,7 @@ fn gamma_lanczos(z : Value) -> Value raise {
         gamma_lanczos(num_neg(z)),
       ),
     )
-  } else if num_le(num_abs(z), Flo((double_float_epsilon).sqrt())) {
+  } else if num_le(num_abs(z), Flo(double_float_epsilon.sqrt())) {
     // For |z| small, use Gamma(z) = Gamma(z+1)/z
     num_div(gamma_lanczos(num_add(Fix(1L), z)), z)
   } else {
@@ -899,11 +926,8 @@ fn gammafloat(a0 : Value) -> Value raise {
   if a < 0.0 {
     // Reflection formula to make it positive:
     // gamma(x) = %pi/sin(%pi*x)/x/gamma(-x)
-    Flo(
-      -@math.PI / (a * dsin(@math.PI * a)) /
-      to_double(gammafloat(Flo(-a))),
-    )
-  } else if a <= (double_float_epsilon).sqrt() {
+    Flo(-@math.PI / (a * dsin(@math.PI * a)) / to_double(gammafloat(Flo(-a))))
+  } else if a <= double_float_epsilon.sqrt() {
     // Use gamma(x) = gamma(1+x)/x when x is very small
     Flo(to_double(gammafloat(Flo(1.0 + a))) / a)
   } else if a < 10.0 {
@@ -929,31 +953,34 @@ fn d_zeromatrix(m : Value, n : Value) -> Value raise {
 }
 
 ///|
-fn d_ematrix(m0 : Value, n : Value, var_ : Value, i : Value, j : Value) -> Value raise {
+fn d_ematrix(
+  m0 : Value,
+  n : Value,
+  var_ : Value,
+  i : Value,
+  j : Value,
+) -> Value raise {
   let mut m = m0
   if equal(m, Fix(0L)) {
     return ncons(list2(q_d_matrix, q_simp))
   } else if equal(n, Fix(0L)) && fixnump(m) && plusp(m) {
     return cons(list2(q_d_matrix, q_simp), list_of_mlists(m))
-  } else if !(
-      fixnump(m) &&
-      fixnump(n) &&
-      fixnump(i) &&
-      fixnump(j) &&
-      plusp(m) &&
-      plusp(n) &&
-      plusp(i) &&
-      plusp(j)
-    ) {
+  } else if !(fixnump(m) &&
+    fixnump(n) &&
+    fixnump(i) &&
+    fixnump(j) &&
+    plusp(m) &&
+    plusp(n) &&
+    plusp(i) &&
+    plusp(j)) {
     merr("ematrix: arguments must be positive integers; found ~M", [
       list([list2(q_mlist, q_simp), m, n, i, j]),
     ])
     |> ignore
   } else if num_gt(i, m) || num_gt(j, n) {
-    merr(
-      "ematrix: the entry position [~M, ~M] is outside a ~M by ~M matrix.",
-      [i, j, m, n],
-    )
+    merr("ematrix: the entry position [~M, ~M] is outside a ~M by ~M matrix.", [
+      i, j, m, n,
+    ])
     |> ignore
   }
   let mut ans = Value::Nil
@@ -1008,10 +1035,9 @@ fn coefmatrix(eql0 : Value, varl0 : Value, ind : Value) -> Value raise {
   }
   for v in cdr(varl0).iter() {
     if !atom(v) && memq(caar(v), list2(q_mplus, q_mtimes)).truthy() {
-      merr(
-        "coefmatrix: variables cannot be '+' or '*' expressions; found ~M",
-        [v],
-      )
+      merr("coefmatrix: variables cannot be '+' or '*' expressions; found ~M", [
+        v,
+      ])
       |> ignore
     }
   }
@@ -1194,7 +1220,12 @@ fn comdenom(l0 : Value, ind : Value) -> Value raise {
       }
     }
     prodnumden(car(l)) |> ignore
-    let nd = comdenom1(n, d, m_starl(symval(q_sn_star)), m_starl(symval(q_sd_star)))
+    let nd = comdenom1(
+      n,
+      d,
+      m_starl(symval(q_sn_star)),
+      m_starl(symval(q_sd_star)),
+    )
     n = car(nd)
     d = cadr(nd)
   }

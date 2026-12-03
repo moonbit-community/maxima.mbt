@@ -30,7 +30,7 @@ fn rform(x : Value) -> Value raise {
 
 ///|
 /// The spelling "ratcoeff" is nicer.
-fn d_ratcoef(e : Value, x : Value, n? : Value = Fix(1L)) -> Value raise {
+fn d_ratcoef(e : Value, x : Value, n~ : Value = Fix(1L)) -> Value raise {
   ratcoeff(e, x, n)
 }
 
@@ -62,17 +62,19 @@ fn ratcoeff(a : Value, b : Value, c : Value) -> Value raise {
       a = ratdisrep(a)
     }
     let a0 = a
-    a = with_special(q_d_ratwtlvl, Nil, () => if equal(c, Fix(0L)) {
-      ratcoef(mul2_star(a0, b), b)
-    } else {
-      ratcoef(
-        a0,
-        if equal(c, Fix(1L)) {
-          b
-        } else {
-          list3(list1(q_mexpt), b, c)
-        },
-      )
+    a = with_special(q_d_ratwtlvl, Nil, () => {
+      if equal(c, Fix(0L)) {
+        ratcoef(mul2_star(a0, b), b)
+      } else {
+        ratcoef(
+          a0,
+          if equal(c, Fix(1L)) {
+            b
+          } else {
+            list3(list1(q_mexpt), b, c)
+          },
+        )
+      }
     })
     if formflag && !taylorform {
       minimize_varlist(a)
@@ -200,10 +202,10 @@ fn d_ratsubst(a : Value, b : Value, c : Value) -> Value raise {
   // hard to maintain user ordering info.
   let dontdisrepit = d_ratp(c).truthy()
   if symval(q_d_radsubstflag).truthy() &&
-    {
+    ({
       newvar(b) |> ignore
       some(v => mexptp(v).truthy(), symval(q_varlist))
-    } {
+    }) {
     let bs2 = bind_all([
       (q_d_factorflag, t),
       (q_n_starexp, Nil),
@@ -242,32 +244,34 @@ fn d_ratsubst(a : Value, b : Value, c : Value) -> Value raise {
   let a1 = a
   let b1 = b
   let mut newvarlist = mapcar(
-    z => if atom(z) {
-      z
-    } else {
-      resimplify(
-        cons(
-          car(z),
-          mapcar(
-            zz => if alike1(zz, b1).truthy() {
-              a1
-            } else if atom(zz) {
-              zz
-            } else {
-              d_ratdisrep(d_ratsubst(a1, b1, zz))
-            },
-            cdr(z),
+    z => {
+      if atom(z) {
+        z
+      } else {
+        resimplify(
+          cons(
+            car(z),
+            mapcar(
+              zz => {
+                if alike1(zz, b1).truthy() {
+                  a1
+                } else if atom(zz) {
+                  zz
+                } else {
+                  d_ratdisrep(d_ratsubst(a1, b1, zz))
+                }
+              },
+              cdr(z),
+            ),
           ),
-        ),
-      )
+        )
+      }
     },
     symval(q_varlist),
   )
   newvar(a) |> ignore
   newvar(b) |> ignore
-  newvarlist = reverse(
-    pairoff(reverse(symval(q_varlist)), reverse(newvarlist)),
-  )
+  newvarlist = reverse(pairoff(reverse(symval(q_varlist)), reverse(newvarlist)))
   a = cdr(ratrep_star(a))
   b = cdr(ratrep_star(b))
   c = cdr(ratrep_star(c))
@@ -670,12 +674,16 @@ fn freeof(var2 : Value, e : Value) -> Value raise {
   let argsfreeofp = symval(q_argsfreeofp).truthy()
   let op = caar(e)
   if !argsfreeofp &&
-    (alike1(var2, d_verbify(op)).truthy() ||
-    alike1(var2, d_nounify(op)).truthy()) {
+    (
+      alike1(var2, d_verbify(op)).truthy() ||
+      alike1(var2, d_nounify(op)).truthy()
+    ) {
     Nil
-  } else if (memq(op, list([q_p_product, q_p_sum, q_p_laplace])).truthy() ||
-    (eq(op, q_p_integrate) && cdddr(e).truthy()) ||
-    (eq(op, q_p_limit) && cddr(e).truthy())) &&
+  } else if (
+      memq(op, list([q_p_product, q_p_sum, q_p_laplace])).truthy() ||
+      (eq(op, q_p_integrate) && cdddr(e).truthy()) ||
+      (eq(op, q_p_limit) && cddr(e).truthy())
+    ) &&
     alike1(var2, caddr(e)).truthy() {
     freeofl(var2, cdddr(e))
   } else if eq(op, q_p_at) {
@@ -692,10 +700,12 @@ fn freeof(var2 : Value, e : Value) -> Value raise {
     // Check if var2 appears in the lambda list in any of the following
     // ways: var2, 'var2, [var2] or ['var2].
     some(
-      v => eq(v, var2) ||
+      v => {
+        eq(v, var2) ||
         alike1(v, list2(list1(q_mquote), var2)).truthy() ||
         alike1(v, list2(list1(q_mlist), var2)).truthy() ||
-        alike1(v, list2(list1(q_mlist), list2(list1(q_mquote), var2))).truthy(),
+        alike1(v, list2(list1(q_mlist), list2(list1(q_mquote), var2))).truthy()
+      },
       cdadr(e),
     ) {
     t
@@ -742,12 +752,14 @@ fn d_radcan(exp_ : Value) -> Value raise {
   if mbagp(exp_).truthy() {
     cons(car(exp_), mapcar(x => d_radcan(x), cdr(exp_)))
   } else {
-    with_specials([(q_d_ratsimpexpons, t), (q_modulus, Nil)], () => simplify(
-      with_specials([(q_d_expop, Fix(0L)), (q_d_expon, Fix(0L))], () => {
-        let f = fr1(exp_, Nil)
-        radcan1(f, symval(q_n_starvar))
-      }),
-    ))
+    with_specials([(q_d_ratsimpexpons, t), (q_modulus, Nil)], () => {
+      simplify(
+        with_specials([(q_d_expop, Fix(0L)), (q_d_expon, Fix(0L))], () => {
+          let f = fr1(exp_, Nil)
+          radcan1(f, symval(q_n_starvar))
+        }),
+      )
+    })
   }
 }
 
@@ -781,10 +793,12 @@ fn radcan1(n_starexp : Value, n_starvar : Value) -> Value raise {
   set(
     q_varlist,
     mapcar(
-      x => if atom(x) {
-        x
-      } else {
-        cons(car(x), mapcar(e => radcan1(e, symval(q_n_starvar)), cdr(x)))
+      x => {
+        if atom(x) {
+          x
+        } else {
+          cons(car(x), mapcar(e => radcan1(e, symval(q_n_starvar)), cdr(x)))
+        }
       },
       symval(q_varlist),
     ),
@@ -868,7 +882,8 @@ fn rjfsimp(x : Value, n_starvar : Value) -> Value raise {
     return cadr(expon)
   }
   let var_ = symval(q_n_starvar)
-  if !(mtimesp(expon).truthy() && (symval(q_d_logsimp).truthy() || var_.truthy())) {
+  if !(mtimesp(expon).truthy() &&
+    (symval(q_d_logsimp).truthy() || var_.truthy())) {
     return x
   }
   let rischflag = var_.truthy() &&
@@ -1045,8 +1060,7 @@ fn spc3(x : Value, v : Value) -> Value raise {
 
 ///|
 fn spc4(x : Value) -> Value raise {
-  if m_dolexp_q(x).truthy() &&
-    !memalike(caddr(x), symval(q_n_starv)).truthy() {
+  if m_dolexp_q(x).truthy() && !memalike(caddr(x), symval(q_n_starv)).truthy() {
     set(q_n_starv, cons(caddr(x), symval(q_n_starv)))
   } else {
     Nil
@@ -1116,10 +1130,7 @@ fn spc5b(v : Value, varlist : Value, genvar : Value) -> Value raise {
   for l in v.iter() {
     for x in cddr(l).iter() {
       if !equal(cadr(l), cadr(x)) {
-        radsubst(
-          ratexpt(rform(car(l)), quot(cadr(l), cadr(x))),
-          rform(car(x)),
-        )
+        radsubst(ratexpt(rform(car(l)), quot(cadr(l), cadr(x))), rform(car(x)))
         |> ignore
       }
     }
@@ -1271,11 +1282,10 @@ fn flmaxl(fpl : Value) -> Value raise {
 ///|
 fn flsort(fpl : Value) -> Value raise {
   mapc(
-    x => rplacd(
-      x,
-      sort_list(cdr(x), (a, b) => flgreat(car(a), car(b)).truthy()),
-    )
-    |> ignore,
+    x => {
+      rplacd(x, sort_list(cdr(x), (a, b) => flgreat(car(a), car(b)).truthy()))
+      |> ignore
+    },
     fpl,
   )
 }

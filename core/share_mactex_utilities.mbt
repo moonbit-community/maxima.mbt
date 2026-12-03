@@ -25,7 +25,13 @@ fn share_mactex_utilities__tex_mquotient(
   if cddr(x) is Nil || cdddr(x).truthy() {
     wna_err(caar(x)) |> ignore
   }
-  let l = tex(cadr(x), append(l, list1(Str("\\frac{"))), Nil, q_mparen, q_mparen)
+  let l = tex(
+    cadr(x),
+    append(l, list1(Str("\\frac{"))),
+    Nil,
+    q_mparen,
+    q_mparen,
+  )
   let r = tex(
     caddr(x),
     list1(Str("}{")),
@@ -49,9 +55,10 @@ fn share_mactex_utilities__tex_matrix(
     append(
       list1(Str("\\begin{pmatrix}")),
       append(
-        mapcan(y => tex_list(cdr(y), Nil, list1(Str(" \\\\ ")), Str(" & ")), cdr(
-          x,
-        )),
+        mapcan(
+          y => tex_list(cdr(y), Nil, list1(Str(" \\\\ ")), Str(" & ")),
+          cdr(x),
+        ),
         append(list1(Str("\\end{pmatrix}")), r),
       ),
     ),
@@ -60,14 +67,10 @@ fn share_mactex_utilities__tex_matrix(
 
 ///|
 fn init_share_mactex_utilities() -> Unit raise {
-  share_mactex_utilities__redefine(q_tex_mquotient, a => share_mactex_utilities__tex_mquotient(
-    arg(a, 0),
-    arg(a, 1),
-    arg(a, 2),
-  ))
-  share_mactex_utilities__redefine(q_tex_matrix, a => share_mactex_utilities__tex_matrix(
-    arg(a, 0),
-    arg(a, 1),
-    arg(a, 2),
-  ))
+  share_mactex_utilities__redefine(q_tex_mquotient, a => {
+    share_mactex_utilities__tex_mquotient(arg(a, 0), arg(a, 1), arg(a, 2))
+  })
+  share_mactex_utilities__redefine(q_tex_matrix, a => {
+    share_mactex_utilities__tex_matrix(arg(a, 0), arg(a, 1), arg(a, 2))
+  })
 }

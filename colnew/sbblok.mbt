@@ -2,27 +2,45 @@
 // share/colnew/lisp/sbblok.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine SBBLOK (share/colnew/lisp/sbblok.lisp).
-pub fn sbblok(bloks : FixedArray[Double], bloks_off : Int, integs : FixedArray[Int], integs_off : Int, nbloks : Int, ipivot : FixedArray[Int], ipivot_off : Int, x : FixedArray[Double], x_off : Int) -> Unit {
-  let mut i : Int = 0
-  let mut indexx : Int = 0
-  let mut j : Int = 0
-  let mut nbp1 : Int = 0
-  let mut ncol : Int = 0
-  let mut nrow : Int = 0
-  let mut last_ : Int = 0
-  let mut index_ : Int = 0
+pub fn sbblok(
+  bloks : FixedArray[Double],
+  bloks_off : Int32,
+  integs : FixedArray[Int32],
+  integs_off : Int32,
+  nbloks : Int32,
+  ipivot : FixedArray[Int32],
+  ipivot_off : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut indexx : Int32 = 0
+  let mut j : Int32 = 0
+  let mut nbp1 : Int32 = 0
+  let mut ncol : Int32 = 0
+  let mut nrow : Int32 = 0
+  let mut last_ : Int32 = 0
+  let mut index_ : Int32 = 0
   index_ = 1
   indexx = 1
   let mut cnt2 = i_max(0, (nbloks - 1 + 1) / 1)
   i = 1
   while cnt2 > 0 {
-    nrow = integs[integs_off + ((1 - 1) + 3 * (i - 1))]
-    last_ = integs[integs_off + ((3 - 1) + 3 * (i - 1))]
-    subfor(bloks, bloks_off + (index_ - 1), ipivot, ipivot_off + (indexx - 1), nrow, last_, x, x_off + (indexx - 1))
-    index_ = (nrow * integs[integs_off + ((2 - 1) + 3 * (i - 1))]) + index_
+    nrow = integs[integs_off + (1 - 1 + 3 * (i - 1))]
+    last_ = integs[integs_off + (3 - 1 + 3 * (i - 1))]
+    subfor(
+      bloks,
+      bloks_off + (index_ - 1),
+      ipivot,
+      ipivot_off + (indexx - 1),
+      nrow,
+      last_,
+      x,
+      x_off + (indexx - 1),
+    )
+    index_ = nrow * integs[integs_off + (2 - 1 + 3 * (i - 1))] + index_
     indexx = indexx + last_
     i = i + 1
     cnt2 = cnt2 - 1
@@ -32,12 +50,20 @@ pub fn sbblok(bloks : FixedArray[Double], bloks_off : Int, integs : FixedArray[I
   j = 1
   while cnt3 > 0 {
     i = nbp1 - j
-    nrow = integs[integs_off + ((1 - 1) + 3 * (i - 1))]
-    ncol = integs[integs_off + ((2 - 1) + 3 * (i - 1))]
-    last_ = integs[integs_off + ((3 - 1) + 3 * (i - 1))]
-    index_ = index_ - (nrow * ncol)
+    nrow = integs[integs_off + (1 - 1 + 3 * (i - 1))]
+    ncol = integs[integs_off + (2 - 1 + 3 * (i - 1))]
+    last_ = integs[integs_off + (3 - 1 + 3 * (i - 1))]
+    index_ = index_ - nrow * ncol
     indexx = indexx - last_
-    subbak(bloks, bloks_off + (index_ - 1), nrow, ncol, last_, x, x_off + (indexx - 1))
+    subbak(
+      bloks,
+      bloks_off + (index_ - 1),
+      nrow,
+      ncol,
+      last_,
+      x,
+      x_off + (indexx - 1),
+    )
     j = j + 1
     cnt3 = cnt3 - 1
   }

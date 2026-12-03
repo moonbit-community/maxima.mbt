@@ -142,10 +142,10 @@ fn d_ordermagnitudep(a : Value, b : Value) -> Value raise {
   let mut sgn = Value::Nil
   if simp_fn__constp_or_inf(a) &&
     simp_fn__constp_or_inf(b) &&
-    {
+    ({
       sgn = d_csign(sub(b, a))
       memq(sgn, list([q_d_pos, q_d_neg, q_d_zero])).truthy()
-    } {
+    }) {
     if eq(sgn, q_d_pos) {
       t
     } else if eq(sgn, q_d_zero) {
@@ -169,13 +169,12 @@ fn d_ordermagnitudep(a : Value, b : Value) -> Value raise {
 }
 
 ///|
-fn d_multthru(e1 : Value, e2? : Value = Nil) -> Value raise {
+fn d_multthru(e1 : Value, e2~ : Value = Nil) -> Value raise {
   if e2.truthy() {
     // called with two args
     let arg1 = specrepcheck(e1)
     let arg2 = specrepcheck(e2)
-    if atom(arg2) ||
-      memq(caar(arg2), list2(q_mplus, q_mequal)) is Nil {
+    if atom(arg2) || memq(caar(arg2), list2(q_mplus, q_mequal)) is Nil {
       mul2(arg1, arg2)
     } else if eq(caar(arg2), q_mequal) {
       list([
@@ -202,10 +201,12 @@ fn d_multthru(e1 : Value, e2? : Value = Nil) -> Value raise {
           let rest = cdr(arg1)
           return addn(
             mapcar(
-              u => simplifya(
-                cons(list1(q_mnctimes), append_n([l1, list1(u), rest])),
-                t,
-              ),
+              u => {
+                simplifya(
+                  cons(list1(q_mnctimes), append_n([l1, list1(u), rest])),
+                  t,
+                )
+              },
               cdar(arg1),
             ),
             t,
@@ -285,28 +286,29 @@ fn simp_fn__with_new_context(
 fn d_integrate(
   expr : Value,
   x : Value,
-  lo? : Value = Nil,
-  hi? : Value = Nil,
+  lo~ : Value = Nil,
+  hi~ : Value = Nil,
 ) -> Value raise {
   if lo.truthy() && hi is Nil {
     wna_err(q_d_integrate) |> ignore
   }
-  with_special(q_d_ratfac, Nil, () => if hi is Nil {
-    simp_fn__with_new_context(list1(symval(q_context)), () => if memq(
-        q_p_risch,
-        symval(q_ear_nounl),
-      ).truthy() {
-      if symval(q_ear_in_risch_p).truthy() {
-        // Give up; we're being called from RISCHINT by some path.
-        list([list1(q_p_integrate), expr, x])
-      } else {
-        rischint(expr, x)
-      }
+  with_special(q_d_ratfac, Nil, () => {
+    if hi is Nil {
+      simp_fn__with_new_context(list1(symval(q_context)), () => {
+        if memq(q_p_risch, symval(q_ear_nounl)).truthy() {
+          if symval(q_ear_in_risch_p).truthy() {
+            // Give up; we're being called from RISCHINT by some path.
+            list([list1(q_p_integrate), expr, x])
+          } else {
+            rischint(expr, x)
+          }
+        } else {
+          sinint(expr, x)
+        }
+      })
     } else {
-      sinint(expr, x)
-    })
-  } else {
-    d_defint(expr, x, lo, hi)
+      d_defint(expr, x, lo, hi)
+    }
   })
 }
 

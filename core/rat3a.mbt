@@ -213,11 +213,7 @@ fn ptptplus(x : Value, y : Value) -> Value raise {
   } else if y is Nil {
     x
   } else if ratmac__eqn(car(x), car(y)) {
-    pcoefadd(
-      car(x),
-      pplus(cadr(x), cadr(y)),
-      ptptplus(cddr(x), cddr(y)),
-    )
+    pcoefadd(car(x), pplus(cadr(x), cadr(y)), ptptplus(cddr(x), cddr(y)))
   } else if ratmac__gt(car(x), car(y)) {
     cons(car(x), cons(cadr(x), ptptplus(cddr(x), y)))
   } else {
@@ -356,7 +352,12 @@ fn pcsubst(p : Value, val : Value, var2 : Value) -> Value raise {
 ///|
 /// PTCSUB: substitute VAL for the main variable of TERMS (Horner's scheme),
 /// substituting VALS for VARS in the coefficients.
-fn ptcsub(terms : Value, val : Value, vals : Value, vars : Value) -> Value raise {
+fn ptcsub(
+  terms : Value,
+  val : Value,
+  vals : Value,
+  vars : Value,
+) -> Value raise {
   if eql(val, Fix(0L)) {
     pcsub(ptterm(terms, Fix(0L)), vals, vars)
   } else {
@@ -403,10 +404,9 @@ fn pcsubsty(vals : Value, vars : Value, p : Value) -> Value raise {
   } else if atom(vars) {
     pcsub(p, list1(vals), list1(vars))
   } else {
-    let pairs = sort_list(mapcar2((a, b) => cons(a, b), vars, vals), (a, b) => ratmac__pgp(
-      car(a),
-      car(b),
-    ))
+    let pairs = sort_list(mapcar2((a, b) => cons(a, b), vars, vals), (a, b) => {
+      ratmac__pgp(car(a), car(b))
+    })
     pcsub(p, mapcar(x => cdr(x), pairs), mapcar(x => car(x), pairs))
   }
 }
@@ -511,9 +511,9 @@ fn pexpt(p : Value, n : Value) -> Value raise {
       b_list = cdr(b_list)
       k = k + 1L
       n_choose_k = num_truncate(
-        num_mul(n_choose_k, num_sub(num_add(n, Fix(1L)), Fix(k))),
-        b=Fix(k),
-      ).0
+          num_mul(n_choose_k, num_sub(num_add(n, Fix(1L)), Fix(k))),
+          b=Fix(k),
+        ).0
       rest_pow = match k {
         1L => rest
         2L => pexpt(rest, Fix(2L))
@@ -629,9 +629,9 @@ fn pquotient(x : Value, y : Value) -> Value raise {
       pcquotient(x, y)
     }
   } else if rat3a__alg(y).truthy() {
-    let v = with_special(q_d_algebraic, Nil, () => ratmac__ignore_rat_err(() => pquotient(
-      x, y,
-    )))
+    let v = with_special(q_d_algebraic, Nil, () => {
+      ratmac__ignore_rat_err(() => pquotient(x, y))
+    })
     if v.truthy() {
       v
     } else {
@@ -1117,9 +1117,7 @@ fn rquotient(p : Value, q : Value) -> Value raise {
     }
     let e = num_add(num_add(Fix(1L), num_neg(cadr(q))), pdegree(p, car(q)))
     if minusp(e) {
-      ratmac__rat_error(
-        "RQUOTIENT: Quotient by a polynomial of higher degree",
-      )
+      ratmac__rat_error("RQUOTIENT: Quotient by a polynomial of higher degree")
       |> ignore
     }
     a = pexpt(a, e)

@@ -2,17 +2,20 @@
 // share/odepack/src/dsrcom.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dsrcom_lenrls : Int32 = 218
 
 ///|
-let dsrcom_lenrls : Int = 218
-
-///|
-let dsrcom_lenils : Int = 37
+let dsrcom_lenils : Int32 = 37
 
 ///|
 /// Translated from ODEPACK routine DSRCOM (share/odepack/src/dsrcom.lisp).
-pub fn dsrcom(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> Unit {
-  let mut i : Int = 0
+pub fn dsrcom(
+  rsav : FixedArray[Double],
+  isav : FixedArray[Int32],
+  job : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -54,9 +57,7 @@ pub fn dsrcom(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

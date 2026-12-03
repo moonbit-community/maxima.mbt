@@ -13,7 +13,11 @@ let float__log2_10 : Double = dlog(10.0) / dlog(2.0)
 /// point, to the right of the decimal point, and in the exponent.
 fn fpscan(lft : Value, rt : Value, exp_ : Value) -> Value raise {
   with_specials(
-    [(q_ear_read_base, Fix(10L)), (q_n_starm, Fix(1L)), (q_n_starcancelled, Fix(0L))],
+    [
+      (q_ear_read_base, Fix(10L)),
+      (q_n_starm, Fix(1L)),
+      (q_n_starcancelled, Fix(0L)),
+    ],
     () => {
       let exp = readlist(exp_)
       bigfloatp(
@@ -53,17 +57,18 @@ fn fpscan(lft : Value, rt : Value, exp_ : Value) -> Value raise {
 ///|
 /// The definition of DIM-BIGFLOAT installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_dim_bigfloat : Ref[((Value, Value) -> Value raise)?] = Ref::new(None)
+let float__redefined_dim_bigfloat : Ref[((Value, Value) -> Value raise)?] = Ref::new(
+  None,
+)
 
 ///|
 fn dim_bigfloat(form : Value, result : Value) -> Value raise {
   if float__redefined_dim_bigfloat.val is Some(redefined) {
     return redefined(form, result)
   }
-  with_special(q_d_lispdisp, Nil, () => dimension_atom(
-    maknam(fpformat(form)),
-    result,
-  ))
+  with_special(q_d_lispdisp, Nil, () => {
+    dimension_atom(maknam(fpformat(form)), result)
+  })
 }
 
 ///|
@@ -79,7 +84,9 @@ fn fpformat(l0 : Value) -> Value raise {
     if !equal(caddr(l), Fix(0L)) {
       mtell(
         list([
-          Str("FPFORMAT: warning: detected an incorrect form of 0.0b0: ~M, ~M~%"),
+          Str(
+            "FPFORMAT: warning: detected an incorrect form of 0.0b0: ~M, ~M~%",
+          ),
           cadr(l),
           caddr(l),
         ]),
@@ -130,9 +137,9 @@ fn fpformat(l0 : Value) -> Value raise {
           pp
         }
         let integer_to_explode = num_round(
-          car(lv),
-          b=expt(Fix(10L), num_sub(prec, effective_printprec)),
-        ).0
+            car(lv),
+            b=expt(Fix(10L), num_sub(prec, effective_printprec)),
+          ).0
         let mut exploded_integer = explodec(integer_to_explode)
         // If the rounded integer has more digits than expected, we need to
         // adjust the exponent by this amount.  This also means we need to
@@ -182,7 +189,7 @@ fn float__concat(l : Value) -> String {
 
 ///|
 /// Compute the (decimal exponent) of the bfloat number X.
-fn float__exponent_value(x : Value) -> Int raise {
+fn float__exponent_value(x : Value) -> Int32 raise {
   with_special(q_d_fpprintprec, Fix(1L), () => {
     let f = fpformat(x)
     let marker = position(q_b, f)
@@ -195,7 +202,7 @@ fn float__exponent_value(x : Value) -> Int raise {
 }
 
 ///|
-fn float__make_list(n : Int, x : Value) -> Value {
+fn float__make_list(n : Int32, x : Value) -> Value {
   let c = Collector::new()
   for _ in 0..<n {
     c.add(x)
@@ -204,7 +211,7 @@ fn float__make_list(n : Int, x : Value) -> Value {
 }
 
 ///|
-fn float__zeros(n : Int) -> String {
+fn float__zeros(n : Int32) -> String {
   let sb = StringBuilder::new()
   for _ in 0..<n {
     sb.write_char('0')
@@ -213,7 +220,7 @@ fn float__zeros(n : Int) -> String {
 }
 
 ///|
-fn float__write_n(c : Value, n : Int, stream : Value) -> Unit raise {
+fn float__write_n(c : Value, n : Int32, stream : Value) -> Unit raise {
   for _ in 0..<n {
     match c {
       Char(ch) => write_char(ch, stream~)
@@ -228,7 +235,7 @@ fn float__write_c(c : Value, stream : Value) -> Unit raise {
 }
 
 ///|
-fn float__opt_int(v : Value) -> Int? raise {
+fn float__opt_int(v : Value) -> Int32? raise {
   if v is Nil {
     None
   } else {
@@ -242,10 +249,10 @@ fn float__opt_int(v : Value) -> Int? raise {
 /// to PRINTPREC, moving the decimal point according to K.
 fn float__bts_eg(
   x : Value,
-  fdigits : Int?,
-  printprec : Int,
-  k : Int,
-) -> (String, Int, Bool, Bool) raise {
+  fdigits : Int32?,
+  printprec : Int32,
+  k : Int32,
+) -> (String, Int32, Bool, Bool) raise {
   with_special(q_d_fpprintprec, int(printprec), () => {
     let f = fpformat(bcons(fpabs(cdr(x))))
     let marker = position(q_b, f)
@@ -260,7 +267,7 @@ fn float__bts_eg(
       digits = cons(q_op_dot, digits)
     } else if k < 0 {
       // Put the leading decimal and then some zeroes
-      for _ in 0..<(-k) {
+      for _ in 0..<-k {
         digits = cons(Char('0'), digits)
       }
       digits = cons(q_op_dot, digits)
@@ -271,11 +278,7 @@ fn float__bts_eg(
       digits = if k > n {
         append_n([digits, float__make_list(k - n, Char('0')), list1(q_op_dot)])
       } else {
-        append_n([
-          subseq(digits, 0, end=k),
-          list1(q_op_dot),
-          subseq(digits, k),
-        ])
+        append_n([subseq(digits, 0, end=k), list1(q_op_dot), subseq(digits, k)])
       }
     }
     let mut str = float__concat(digits)
@@ -300,13 +303,13 @@ fn bfloat_format_e(
   arg : Value,
   colonp : Value,
   atp : Value,
-  w? : Value = Nil,
-  d? : Value = Nil,
-  e? : Value = Nil,
-  k? : Value = Fix(1L),
-  overflowchar? : Value = Nil,
-  padchar? : Value = Char(' '),
-  exponentchar? : Value = Nil,
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  e~ : Value = Nil,
+  k~ : Value = Fix(1L),
+  overflowchar~ : Value = Nil,
+  padchar~ : Value = Char(' '),
+  exponentchar~ : Value = Nil,
 ) -> Value raise {
   ignore(colonp)
   let wi = float__opt_int(w)
@@ -415,11 +418,11 @@ fn bfloat_format_f(
   number : Value,
   colonp : Value,
   atsign : Value,
-  w? : Value = Nil,
-  d? : Value = Nil,
-  k? : Value = Fix(0L),
-  ovf? : Value = Nil,
-  pad? : Value = Char(' '),
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  k~ : Value = Fix(0L),
+  ovf~ : Value = Nil,
+  pad~ : Value = Char(' '),
 ) -> Value raise {
   ignore(colonp)
   let wi = float__opt_int(w)
@@ -430,9 +433,9 @@ fn bfloat_format_f(
   // digits printed.
   fn bfloat_to_string(
     x : Value,
-    scale : Int,
-    spaceleft : Int?,
-  ) -> (String, Int, Bool, Bool) raise {
+    scale : Int32,
+    spaceleft : Int32?,
+  ) -> (String, Int32, Bool, Bool) raise {
     let exp = ki + float__exponent_value(x)
     let printprec = match fdigits {
       Some(fd) => fd + exp + 1
@@ -443,9 +446,9 @@ fn bfloat_format_f(
         }
     }
     with_special(q_d_fpprintprec, int(printprec), () => {
-      let f = with_special(q_d_bftrunc, Nil, () => fpformat(
-        bcons(fpabs(cdr(x))),
-      ))
+      let f = with_special(q_d_bftrunc, Nil, () => {
+        fpformat(bcons(fpabs(cdr(x))))
+      })
       let marker = position(q_b, f)
       let mut digits = remove(q_op_dot, subseq(f, 0, end=marker))
       // Figure out where the decimal point should go.  An exponent of 0
@@ -546,13 +549,13 @@ fn bfloat_format_g(
   arg : Value,
   colonp : Value,
   atsign : Value,
-  w? : Value = Nil,
-  d? : Value = Nil,
-  e? : Value = Nil,
-  k? : Value = Fix(1L),
-  ovf? : Value = Nil,
-  pad? : Value = Char(' '),
-  exponentchar? : Value = Nil,
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  e~ : Value = Nil,
+  k~ : Value = Fix(1L),
+  ovf~ : Value = Nil,
+  pad~ : Value = Char(' '),
+  exponentchar~ : Value = Nil,
 ) -> Value raise {
   ignore(colonp)
   let ki = to_int(k)
@@ -621,7 +624,9 @@ fn bfloat_format_g(
 ///|
 /// The definition of BIGFLOAT2RAT installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_bigfloat2rat : Ref[((Value) -> Value raise)?] = Ref::new(None)
+let float__redefined_bigfloat2rat : Ref[((Value) -> Value raise)?] = Ref::new(
+  None,
+)
 
 ///|
 fn bigfloat2rat(x0 : Value) -> Value raise {
@@ -677,10 +682,7 @@ fn fpration1(x : Value) -> Value raise {
   let fprateps = cdr(
     d_bfloat(
       if symval(q_d_bftorat).truthy() {
-        mk_simp(q_rat, [
-          Fix(1L),
-          exptrl(Fix(2L), one_minus(float__prec())),
-        ])
+        mk_simp(q_rat, [Fix(1L), exptrl(Fix(2L), one_minus(float__prec()))])
       } else {
         symval(q_d_ratepsilon)
       },

@@ -2,20 +2,44 @@
 // share/{hompack/lisp,lapack/blas}/tangnf.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine TANGNF (share/{hompack/lisp,lapack/blas}/tangnf.lisp).
-pub fn tangnf(rholen : Double, y : FixedArray[Double], y_off : Int, yp : FixedArray[Double], yp_off : Int, ypold : FixedArray[Double], ypold_off : Int, a : FixedArray[Double], a_off : Int, qr : FixedArray[Double], qr_off : Int, alpha : FixedArray[Double], alpha_off : Int, tz : FixedArray[Double], tz_off : Int, pivot : FixedArray[Int], pivot_off : Int, nfe : Int, n : Int, iflag : Int, par : FixedArray[Double], par_off : Int, ipar : FixedArray[Int], ipar_off : Int) -> (Double, Int, Int) raise {
+pub fn tangnf(
+  rholen : Double,
+  y : FixedArray[Double],
+  y_off : Int32,
+  yp : FixedArray[Double],
+  yp_off : Int32,
+  ypold : FixedArray[Double],
+  ypold_off : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  qr : FixedArray[Double],
+  qr_off : Int32,
+  alpha : FixedArray[Double],
+  alpha_off : Int32,
+  tz : FixedArray[Double],
+  tz_off : Int32,
+  pivot : FixedArray[Int32],
+  pivot_off : Int32,
+  nfe : Int32,
+  n : Int32,
+  iflag : Int32,
+  par : FixedArray[Double],
+  par_off : Int32,
+  ipar : FixedArray[Int32],
+  ipar_off : Int32,
+) -> (Double, Int32, Int32) raise {
   let mut rholen = rholen
   let mut nfe = nfe
   let mut iflag = iflag
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut jbar : Int = 0
-  let mut k : Int = 0
-  let mut kp1 : Int = 0
-  let mut np1 : Int = 0
-  let mut np2 : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jbar : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kp1 : Int32 = 0
+  let mut np1 : Int32 = 0
+  let mut np2 : Int32 = 0
   let mut alphak : Double = 0.0
   let mut beta : Double = 0.0
   let mut qrkk : Double = 0.0
@@ -31,16 +55,41 @@ pub fn tangnf(rholen : Double, y : FixedArray[Double], y_off : Int, yp : FixedAr
         np1 = n + 1
         np2 = n + 2
         nfe = nfe + 1
-        if iflag == (-2) {
+        if iflag == -2 {
           let mut cnt3 = i_max(0, (np1 - 1 + 1) / 1)
           k = 1
           while cnt3 > 0 {
-            let mv4 = rhojac(a, a_off, lambda_, y, y_off + (2 - 1), qr, qr_off + ((1 - 1) + n * (k - 1)), k, par, par_off, ipar, ipar_off)
+            let mv4 = rhojac(
+              a,
+              a_off,
+              lambda_,
+              y,
+              y_off + (2 - 1),
+              qr,
+              qr_off + (1 - 1 + n * (k - 1)),
+              k,
+              par,
+              par_off,
+              ipar,
+              ipar_off,
+            )
             lambda_ = mv4
             k = k + 1
             cnt3 = cnt3 - 1
           }
-          let mv5 = rho(a, a_off, lambda_, y, y_off + (2 - 1), qr, qr_off + ((1 - 1) + n * (np2 - 1)), par, par_off, ipar, ipar_off)
+          let mv5 = rho(
+            a,
+            a_off,
+            lambda_,
+            y,
+            y_off + (2 - 1),
+            qr,
+            qr_off + (1 - 1 + n * (np2 - 1)),
+            par,
+            par_off,
+            ipar,
+            ipar_off,
+          )
           lambda_ = mv5
         } else {
           f(y, y_off + (2 - 1), tz, tz_off)
@@ -50,8 +99,10 @@ pub fn tangnf(rholen : Double, y : FixedArray[Double], y_off : Int, yp : FixedAr
             while cnt6 > 0 {
               sigma = a[a_off + (j - 1)]
               beta = sigma - tz[tz_off + (j - 1)]
-              qr[qr_off + ((j - 1) + n * (1 - 1))] = beta
-              qr[qr_off + ((j - 1) + n * (np2 - 1))] = (y[y_off + ((j + 1) - 1)] - sigma) + (lambda_ * beta)
+              qr[qr_off + (j - 1 + n * (1 - 1))] = beta
+              qr[qr_off + (j - 1 + n * (np2 - 1))] = y[y_off + (j + 1 - 1)] -
+                sigma +
+                lambda_ * beta
               j = j + 1
               cnt6 = cnt6 - 1
             }
@@ -63,11 +114,13 @@ pub fn tangnf(rholen : Double, y : FixedArray[Double], y_off : Int, yp : FixedAr
               let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
               j = 1
               while cnt8 > 0 {
-                qr[qr_off + ((j - 1) + n * (kp1 - 1))] = (-lambda_) * tz[tz_off + (j - 1)]
+                qr[qr_off + (j - 1 + n * (kp1 - 1))] = -lambda_ *
+                  tz[tz_off + (j - 1)]
                 j = j + 1
                 cnt8 = cnt8 - 1
               }
-              qr[qr_off + ((k - 1) + n * (kp1 - 1))] = ((Float::from_double(1.0)).to_double()) + qr[qr_off + ((k - 1) + n * (kp1 - 1))]
+              qr[qr_off + (k - 1 + n * (kp1 - 1))] = Float::from_double(1.0).to_double() +
+                qr[qr_off + (k - 1 + n * (kp1 - 1))]
               k = k + 1
               cnt7 = cnt7 - 1
             }
@@ -75,10 +128,10 @@ pub fn tangnf(rholen : Double, y : FixedArray[Double], y_off : Int, yp : FixedAr
             let mut cnt9 = i_max(0, (n - 1 + 1) / 1)
             j = 1
             while cnt9 > 0 {
-              sigma = y[y_off + ((j + 1) - 1)] - a[a_off + (j - 1)]
+              sigma = y[y_off + (j + 1 - 1)] - a[a_off + (j - 1)]
               beta = tz[tz_off + (j - 1)] - sigma
-              qr[qr_off + ((j - 1) + n * (1 - 1))] = beta
-              qr[qr_off + ((j - 1) + n * (np2 - 1))] = sigma + (lambda_ * beta)
+              qr[qr_off + (j - 1 + n * (1 - 1))] = beta
+              qr[qr_off + (j - 1 + n * (np2 - 1))] = sigma + lambda_ * beta
               j = j + 1
               cnt9 = cnt9 - 1
             }
@@ -90,23 +143,34 @@ pub fn tangnf(rholen : Double, y : FixedArray[Double], y_off : Int, yp : FixedAr
               let mut cnt11 = i_max(0, (n - 1 + 1) / 1)
               j = 1
               while cnt11 > 0 {
-                qr[qr_off + ((j - 1) + n * (kp1 - 1))] = lambda_ * tz[tz_off + (j - 1)]
+                qr[qr_off + (j - 1 + n * (kp1 - 1))] = lambda_ *
+                  tz[tz_off + (j - 1)]
                 j = j + 1
                 cnt11 = cnt11 - 1
               }
-              qr[qr_off + ((k - 1) + n * (kp1 - 1))] = (((Float::from_double(1.0)).to_double()) - lambda_) + qr[qr_off + ((k - 1) + n * (kp1 - 1))]
+              qr[qr_off + (k - 1 + n * (kp1 - 1))] = Float::from_double(1.0).to_double() -
+                lambda_ +
+                qr[qr_off + (k - 1 + n * (kp1 - 1))]
               k = k + 1
               cnt10 = cnt10 - 1
             }
           }
         }
-        if rholen < ((Float::from_double(0.0)).to_double()) {
-          rholen = dnrm2(n, qr, qr_off + ((1 - 1) + n * (np2 - 1)), 1)
+        if rholen < Float::from_double(0.0).to_double() {
+          rholen = dnrm2(n, qr, qr_off + (1 - 1 + n * (np2 - 1)), 1)
         }
         let mut cnt12 = i_max(0, (np1 - 1 + 1) / 1)
         j = 1
         while cnt12 > 0 {
-          yp[yp_off + (j - 1)] = ddot(n, qr, qr_off + ((1 - 1) + n * (j - 1)), 1, qr, qr_off + ((1 - 1) + n * (j - 1)), 1)
+          yp[yp_off + (j - 1)] = ddot(
+            n,
+            qr,
+            qr_off + (1 - 1 + n * (j - 1)),
+            1,
+            qr,
+            qr_off + (1 - 1 + n * (j - 1)),
+            1,
+          )
           pivot[pivot_off + (j - 1)] = j
           j = j + 1
           cnt12 = cnt12 - 1
@@ -147,9 +211,10 @@ pub fn tangnf(rholen : Double, y : FixedArray[Double], y_off : Int, yp : FixedAr
                 let mut cnt18 = i_max(0, (n - 1 + 1) / 1)
                 i = 1
                 while cnt18 > 0 {
-                  sigma = qr[qr_off + ((i - 1) + n * (k - 1))]
-                  qr[qr_off + ((i - 1) + n * (k - 1))] = qr[qr_off + ((i - 1) + n * (jbar - 1))]
-                  qr[qr_off + ((i - 1) + n * (jbar - 1))] = sigma
+                  sigma = qr[qr_off + (i - 1 + n * (k - 1))]
+                  qr[qr_off + (i - 1 + n * (k - 1))] = qr[qr_off +
+                    (i - 1 + n * (jbar - 1))]
+                  qr[qr_off + (i - 1 + n * (jbar - 1))] = sigma
                   i = i + 1
                   cnt18 = cnt18 - 1
                 }
@@ -157,35 +222,57 @@ pub fn tangnf(rholen : Double, y : FixedArray[Double], y_off : Int, yp : FixedAr
                 continue tb14~
               }
               1 => {
-                sigma = ddot(((n - k) + 1), qr, qr_off + ((k - 1) + n * (k - 1)), 1, qr, qr_off + ((k - 1) + n * (k - 1)), 1)
-                if sigma == ((Float::from_double(0.0)).to_double()) {
+                sigma = ddot(
+                  n - k + 1,
+                  qr,
+                  qr_off + (k - 1 + n * (k - 1)),
+                  1,
+                  qr,
+                  qr_off + (k - 1 + n * (k - 1)),
+                  1,
+                )
+                if sigma == Float::from_double(0.0).to_double() {
                   iflag = 4
                   return (rholen, nfe, iflag)
                 }
                 if k == n {
                   break tb14~
                 }
-                qrkk = qr[qr_off + ((k - 1) + n * (k - 1))]
-                alphak = -(f_sqrt(sigma))
-                if qrkk < ((Float::from_double(0.0)).to_double()) {
+                qrkk = qr[qr_off + (k - 1 + n * (k - 1))]
+                alphak = -f_sqrt(sigma)
+                if qrkk < Float::from_double(0.0).to_double() {
                   alphak = -alphak
                 }
                 alpha[alpha_off + (k - 1)] = alphak
-                beta = ((Float::from_double(1.0)).to_double()) / (sigma - (qrkk * alphak))
-                qr[qr_off + ((k - 1) + n * (k - 1))] = qrkk - alphak
+                beta = Float::from_double(1.0).to_double() /
+                  (sigma - qrkk * alphak)
+                qr[qr_off + (k - 1 + n * (k - 1))] = qrkk - alphak
                 let mut cnt19 = i_max(0, (np2 - kp1 + 1) / 1)
                 j = kp1
                 while cnt19 > 0 {
-                  sigma = beta * (ddot(((n - k) + 1), qr, qr_off + ((k - 1) + n * (k - 1)), 1, qr, qr_off + ((k - 1) + n * (j - 1)), 1))
+                  sigma = beta *
+                    ddot(
+                      n - k + 1,
+                      qr,
+                      qr_off + (k - 1 + n * (k - 1)),
+                      1,
+                      qr,
+                      qr_off + (k - 1 + n * (j - 1)),
+                      1,
+                    )
                   let mut cnt20 = i_max(0, (n - k + 1) / 1)
                   i = k
                   while cnt20 > 0 {
-                    qr[qr_off + ((i - 1) + n * (j - 1))] = qr[qr_off + ((i - 1) + n * (j - 1))] - (qr[qr_off + ((i - 1) + n * (k - 1))] * sigma)
+                    qr[qr_off + (i - 1 + n * (j - 1))] = qr[qr_off +
+                      (i - 1 + n * (j - 1))] -
+                      qr[qr_off + (i - 1 + n * (k - 1))] * sigma
                     i = i + 1
                     cnt20 = cnt20 - 1
                   }
                   if j < np2 {
-                    yp[yp_off + (j - 1)] = yp[yp_off + (j - 1)] - (qr[qr_off + ((k - 1) + n * (j - 1))] * qr[qr_off + ((k - 1) + n * (j - 1))])
+                    yp[yp_off + (j - 1)] = yp[yp_off + (j - 1)] -
+                      qr[qr_off + (k - 1 + n * (j - 1))] *
+                      qr[qr_off + (k - 1 + n * (j - 1))]
                   }
                   j = j + 1
                   cnt19 = cnt19 - 1
@@ -198,32 +285,35 @@ pub fn tangnf(rholen : Double, y : FixedArray[Double], y_off : Int, yp : FixedAr
           k = k + 1
           cnt13 = cnt13 - 1
         }
-        alpha[alpha_off + (n - 1)] = qr[qr_off + ((n - 1) + n * (n - 1))]
-        tz[tz_off + (np1 - 1)] = (Float::from_double(1.0)).to_double()
+        alpha[alpha_off + (n - 1)] = qr[qr_off + (n - 1 + n * (n - 1))]
+        tz[tz_off + (np1 - 1)] = Float::from_double(1.0).to_double()
         let mut cnt21 = i_max(0, (1 - n + -1) / -1)
         i = n
         while cnt21 > 0 {
-          sum = (Float::from_double(0.0)).to_double()
+          sum = Float::from_double(0.0).to_double()
           let mut cnt22 = i_max(0, (np1 - (i + 1) + 1) / 1)
           j = i + 1
           while cnt22 > 0 {
-            sum = sum + (qr[qr_off + ((i - 1) + n * (j - 1))] * tz[tz_off + (j - 1)])
+            sum = sum +
+              qr[qr_off + (i - 1 + n * (j - 1))] * tz[tz_off + (j - 1)]
             j = j + 1
             cnt22 = cnt22 - 1
           }
-          tz[tz_off + (i - 1)] = (-sum) / alpha[alpha_off + (i - 1)]
-          i = i + (-1)
+          tz[tz_off + (i - 1)] = -sum / alpha[alpha_off + (i - 1)]
+          i = i + -1
           cnt21 = cnt21 - 1
         }
         ypnorm = dnrm2(np1, tz, tz_off, 1)
         let mut cnt23 = i_max(0, (np1 - 1 + 1) / 1)
         k = 1
         while cnt23 > 0 {
-          yp[yp_off + (pivot[pivot_off + (k - 1)] - 1)] = tz[tz_off + (k - 1)] / ypnorm
+          yp[yp_off + (pivot[pivot_off + (k - 1)] - 1)] = tz[tz_off + (k - 1)] /
+            ypnorm
           k = k + 1
           cnt23 = cnt23 - 1
         }
-        if (ddot(np1, yp, yp_off, 1, ypold, ypold_off, 1)) >= ((Float::from_double(0.0)).to_double()) {
+        if ddot(np1, yp, yp_off, 1, ypold, ypold_off, 1) >=
+          Float::from_double(0.0).to_double() {
           pc2 = 1
           continue tb1~
         }
@@ -241,39 +331,43 @@ pub fn tangnf(rholen : Double, y : FixedArray[Double], y_off : Int, yp : FixedAr
         let mut cnt25 = i_max(0, (1 - n + -1) / -1)
         i = n
         while cnt25 > 0 {
-          sum = qr[qr_off + ((i - 1) + n * (np1 - 1))] + qr[qr_off + ((i - 1) + n * (np2 - 1))]
+          sum = qr[qr_off + (i - 1 + n * (np1 - 1))] +
+            qr[qr_off + (i - 1 + n * (np2 - 1))]
           let mut cnt26 = i_max(0, (n - (i + 1) + 1) / 1)
           j = i + 1
           while cnt26 > 0 {
-            sum = sum + (qr[qr_off + ((i - 1) + n * (j - 1))] * alpha[alpha_off + (j - 1)])
+            sum = sum +
+              qr[qr_off + (i - 1 + n * (j - 1))] * alpha[alpha_off + (j - 1)]
             j = j + 1
             cnt26 = cnt26 - 1
           }
-          alpha[alpha_off + (i - 1)] = (-sum) / alpha[alpha_off + (i - 1)]
-          i = i + (-1)
+          alpha[alpha_off + (i - 1)] = -sum / alpha[alpha_off + (i - 1)]
+          i = i + -1
           cnt25 = cnt25 - 1
         }
         let mut cnt27 = i_max(0, (n - 1 + 1) / 1)
         k = 1
         while cnt27 > 0 {
-          tz[tz_off + (pivot[pivot_off + (k - 1)] - 1)] = alpha[alpha_off + (k - 1)]
+          tz[tz_off + (pivot[pivot_off + (k - 1)] - 1)] = alpha[alpha_off +
+            (k - 1)]
           k = k + 1
           cnt27 = cnt27 - 1
         }
-        tz[tz_off + (pivot[pivot_off + (np1 - 1)] - 1)] = (Float::from_double(1.0)).to_double()
+        tz[tz_off + (pivot[pivot_off + (np1 - 1)] - 1)] = Float::from_double(
+          1.0,
+        ).to_double()
         sigma = ddot(np1, tz, tz_off, 1, yp, yp_off, 1)
         let mut cnt28 = i_max(0, (np1 - 1 + 1) / 1)
         j = 1
         while cnt28 > 0 {
-          tz[tz_off + (j - 1)] = tz[tz_off + (j - 1)] - (sigma * yp[yp_off + (j - 1)])
+          tz[tz_off + (j - 1)] = tz[tz_off + (j - 1)] -
+            sigma * yp[yp_off + (j - 1)]
           j = j + 1
           cnt28 = cnt28 - 1
         }
         return (rholen, nfe, iflag)
       }
-      2 => {
-        return (rholen, nfe, iflag)
-      }
+      2 => return (rholen, nfe, iflag)
       _ => panic()
     }
   }

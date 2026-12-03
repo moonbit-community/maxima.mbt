@@ -161,7 +161,9 @@ fn pmstmt(s : Value) -> Value raise {
     } else if pmmprogop(op).truthy() ||
       pmmprognop(op).truthy() ||
       pm_dolevop(op).truthy() {
-      lbool(length(s) > 1 && pmstmt(cadr(s)).truthy() && pmstmt1(cddr(s)).truthy())
+      lbool(
+        length(s) > 1 && pmstmt(cadr(s)).truthy() && pmstmt1(cddr(s)).truthy(),
+      )
     } else if pmmdefineop(op).truthy() {
       lbool(
         length(s) > 1 &&
@@ -243,8 +245,10 @@ fn pmmsetq4(s : Value) -> Value raise {
     } else if listp(car(s)) && pm_dolreadonlyop(caar(s)).truthy() {
       lbool(
         length(s) == 1 &&
-        (length(car(s)) == 1 ||
-        (length(car(s)) == 2 && pmvar(cadar(s)).truthy())),
+        (
+          length(car(s)) == 1 ||
+          (length(car(s)) == 2 && pmvar(cadar(s)).truthy())
+        ),
       )
     } else {
       Nil
@@ -492,10 +496,7 @@ fn pmvarnil(s : Value) -> Value raise {
 /// retexp  ::=  exp | logexp | string | epsilon
 fn pmretexp(s : Value) -> Value raise {
   lbool(
-    null(s) ||
-    pmexp(s).truthy() ||
-    pmlogexp(s).truthy() ||
-    pmstring(s).truthy(),
+    null(s) || pmexp(s).truthy() || pmlogexp(s).truthy() || pmstring(s).truthy(),
   )
 }
 
@@ -554,30 +555,30 @@ fn pmid(s : Value) -> Value raise {
 /// stmtgp  ----->  stmtgp    def  ----->  def
 fn seg(forms : Value) -> Value raise {
   mapcar(
-    f => if !atom(f) &&
-      !equal(car(f), q_literal) &&
-      lispexpp(f).truthy() {
-      if toolongexpp(f).truthy() {
-        segexp(f, q_unknown)
+    f => {
+      if !atom(f) && !equal(car(f), q_literal) && lispexpp(f).truthy() {
+        if toolongexpp(f).truthy() {
+          segexp(f, q_unknown)
+        } else {
+          f
+        }
+      } else if lispstmtp(f).truthy() {
+        segstmt(f)
+      } else if lispstmtgpp(f).truthy() {
+        if toolongstmtgpp(f).truthy() {
+          seggroup(f)
+        } else {
+          f
+        }
+      } else if lispdefp(f).truthy() {
+        if toolongdefp(f).truthy() {
+          segdef(f)
+        } else {
+          f
+        }
       } else {
         f
       }
-    } else if lispstmtp(f).truthy() {
-      segstmt(f)
-    } else if lispstmtgpp(f).truthy() {
-      if toolongstmtgpp(f).truthy() {
-        seggroup(f)
-      } else {
-        f
-      }
-    } else if lispdefp(f).truthy() {
-      if toolongdefp(f).truthy() {
-        segdef(f)
-      } else {
-        f
-      }
-    } else {
-      f
     },
     forms,
   )
@@ -940,25 +941,27 @@ fn numprintlen(exp_ : Value) -> Value raise {
 ///|
 fn fortcode(forms : Value) -> Value raise {
   mapcan(
-    f => if atom(f) {
-      if list_member(f, list2(q_d_begin_group, q_d_end_group)).truthy() {
-        Nil
+    f => {
+      if atom(f) {
+        if list_member(f, list2(q_d_begin_group, q_d_end_group)).truthy() {
+          Nil
+        } else {
+          fortexp(f)
+        }
+      } else if lispstmtp(f).truthy() || lispstmtgpp(f).truthy() {
+        if symval(q_n_stargendecs).truthy() {
+          let d = fortdecs(symtabget(q_ear_main, q_ear_decs))
+          let r = append(d, fortstmt(f))
+          symtabrem(q_ear_main, q_ear_decs) |> ignore
+          r
+        } else {
+          fortstmt(f)
+        }
+      } else if lispdefp(f).truthy() {
+        fortsubprog(f)
       } else {
         fortexp(f)
       }
-    } else if lispstmtp(f).truthy() || lispstmtgpp(f).truthy() {
-      if symval(q_n_stargendecs).truthy() {
-        let d = fortdecs(symtabget(q_ear_main, q_ear_decs))
-        let r = append(d, fortstmt(f))
-        symtabrem(q_ear_main, q_ear_decs) |> ignore
-        r
-      } else {
-        fortstmt(f)
-      }
-    } else if lispdefp(f).truthy() {
-      fortsubprog(f)
-    } else {
-      fortexp(f)
     },
     forms,
   )
@@ -1315,7 +1318,10 @@ fn fortfor(
     result = mkffortassign(var_, lo)
   }
   if exitcond.truthy() {
-    result = append(result, append(list2(n1, q_op_sp), mkffortifgo(exitcond, n2)))
+    result = append(
+      result,
+      append(list2(n1, q_op_sp), mkffortifgo(exitcond, n2)),
+    )
   } else {
     result = append(result, mkffortcontinue(n1))
   }
@@ -1382,14 +1388,16 @@ fn fortif(stmt : Value) -> Value raise {
 ///|
 fn fortliteral(stmt : Value) -> Value raise {
   mapcan(
-    a => if equal(a, q_d_tab) {
-      list1(mkforttab())
-    } else if equal(a, q_d_cr) {
-      list1(mkterpri())
-    } else if listp(a) {
-      fortexp(a)
-    } else {
-      list1(a)
+    a => {
+      if equal(a, q_d_tab) {
+        list1(mkforttab())
+      } else if equal(a, q_d_cr) {
+        list1(mkterpri())
+      } else if listp(a) {
+        fortexp(a)
+      } else {
+        list1(a)
+      }
     },
     cdr(stmt),
   )
@@ -1509,7 +1517,11 @@ fn fortreturn(stmt : Value) -> Value raise {
       mkffortreturn(),
     )
   } else {
-    gentranerr(q_e, Nil, Str("return not inside function - cannot be translated"))
+    gentranerr(
+      q_e,
+      Nil,
+      Str("return not inside function - cannot be translated"),
+    )
   }
 }
 

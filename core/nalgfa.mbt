@@ -139,11 +139,9 @@ fn palgquotient(x : Value, y : Value) -> Value raise {
   let b = bind(q_genvar, symval(q_genvar))
   defer unbind(b)
   let l = ordervar(v, list2(x, y))
-  let q = factor__ignore_rat_err(() => rattimes(
-    cons(cadr(l), Fix(1L)),
-    rainv(caddr(l)),
-    t,
-  ))
+  let q = factor__ignore_rat_err(() => {
+    rattimes(cons(cadr(l), Fix(1L)), rainv(caddr(l)), t)
+  })
   if q.truthy() {
     palgquotient(
       pgsubst(nalgfa__make_poly(v), car(l), car(q)),
@@ -393,10 +391,7 @@ fn nalgfa__push_ans(x : Value) -> Unit {
 
 ///|
 fn nalgfa__pfactor_nonalg(f : () -> Value raise) -> Value raise {
-  with_specials(
-    [(q_d_algebraic, Nil), (q_d_gcd, car(symval(q_ear_gcdl)))],
-    f,
-  )
+  with_specials([(q_d_algebraic, Nil), (q_d_gcd, car(symval(q_ear_gcdl)))], f)
 }
 
 ///|
@@ -488,7 +483,10 @@ fn d_splitfield(p : Value, var_ : Value) -> Value raise {
   newsym(var_) |> ignore
   set(q_n_staralgvar, caar(new_alg())) |> ignore
   let p = psplit_field(cadr(ratf(p)))
-  cons(list1(q_mlist), cons(pdis_star(car(p)), mapcar(x => rdis_star(x), cdr(p))))
+  cons(
+    list1(q_mlist),
+    cons(pdis_star(car(p)), mapcar(x => rdis_star(x), cdr(p))),
+  )
 }
 
 ///|
@@ -563,19 +561,23 @@ fn psplit_field1(p : Value) -> Value raise {
     |> ignore
     let mp = minpoly
     let factored = mapcan(
-      q => with_specials(
-        [(q_n_starans, Nil), (q_n_starnum, Fix(1L)), (q_n_stardenom, Fix(1L))],
-        () => nreverse(pfactoralg1(q, mp, Fix(0L))),
-      ),
+      q => {
+        with_specials(
+          [(q_n_starans, Nil), (q_n_starnum, Fix(1L)), (q_n_stardenom, Fix(1L))],
+          () => nreverse(pfactoralg1(q, mp, Fix(0L))),
+        )
+      },
       polys,
     )
     polys = mapcan(
-      q => if equal(cadr(q), Fix(1L)) {
-        // linear factor
-        zeroes = cons(plsolve(q), zeroes)
-        Nil // flush linear factor
-      } else {
-        list1(q)
+      q => {
+        if equal(cadr(q), Fix(1L)) {
+          // linear factor
+          zeroes = cons(plsolve(q), zeroes)
+          Nil // flush linear factor
+        } else {
+          list1(q)
+        }
       },
       factored,
     )
@@ -704,7 +706,10 @@ fn primelmt(a : Value, b : Value, gvar : Value) -> Value raise {
   rplaca(norm_, primpart(car(norm_))) |> ignore
   putprop(gvar, cdar(norm_), q_tellrat) |> ignore
   set(q_d_algebraic, t) |> ignore
-  let beta = subresgcd(cadddr(norm_), pvsubst(caddr(norm_), car(b), cadr(norm_)))
+  let beta = subresgcd(
+    cadddr(norm_),
+    pvsubst(caddr(norm_), car(b), cadr(norm_)),
+  )
   let beta = plsolve(beta)
   let alpha = ratplus(
     cons(nalgfa__make_poly(gvar), Fix(1L)),
@@ -753,20 +758,16 @@ fn d_bdiscr(args : Value) -> Value raise {
   defer unbind_all(bs)
   let l = mapcar(x => rform(x), butlast(args))
   let r = bdiscr(l, car(rform(car(last(args)))))
-  xcons(
-    r,
-    list4(q_mrat, q_simp, symval(q_varlist), symval(q_genvar)),
-  )
+  xcons(r, list4(q_mrat, q_simp, symval(q_varlist), symval(q_genvar)))
 }
 
 ///|
 fn bdiscr(l : Value, minp : Value) -> Value raise {
   det(
     mapcar(
-      q1 => mapcar(
-        q2 => algtrace(cons(ptimes(car(q1), car(q2)), Fix(1L)), minp),
-        l,
-      ),
+      q1 => {
+        mapcar(q2 => algtrace(cons(ptimes(car(q1), car(q2)), Fix(1L)), minp), l)
+      },
       l,
     ),
   )

@@ -2,7 +2,6 @@
 // share/odepack/src/dnrm2.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dnrm2_zero : Double = 0.0
 
@@ -17,15 +16,20 @@ let dnrm2_cuthi : Double = 1.304e+19
 
 ///|
 /// Translated from ODEPACK routine DNRM2 (share/odepack/src/dnrm2.lisp).
-pub fn dnrm2(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Double {
+pub fn dnrm2(
+  n : Int32,
+  dx : FixedArray[Double],
+  dx_off : Int32,
+  incx : Int32,
+) -> Double {
   let mut hitest : Double = 0.0
   let mut sum : Double = 0.0
   let mut xmax : Double = 0.0
-  let mut next : Int = 0
+  let mut next : Int32 = 0
   let mut dnrm2_v : Double = 0.0
-  let mut j : Int = 0
-  let mut i : Int = 0
-  let mut nn : Int = 0
+  let mut j : Int32 = 0
+  let mut i : Int32 = 0
+  let mut nn : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -70,7 +74,7 @@ pub fn dnrm2(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Doub
         continue tb1~
       }
       3 => {
-        if (d_abs(dx[dx_off + (i - 1)])) > dnrm2_cutlo {
+        if d_abs(dx[dx_off + (i - 1)]) > dnrm2_cutlo {
           pc2 = 11
           continue tb1~
         }
@@ -84,7 +88,7 @@ pub fn dnrm2(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Doub
           pc2 = 12
           continue tb1~
         }
-        if (d_abs(dx[dx_off + (i - 1)])) > dnrm2_cutlo {
+        if d_abs(dx[dx_off + (i - 1)]) > dnrm2_cutlo {
           pc2 = 11
           continue tb1~
         }
@@ -95,7 +99,7 @@ pub fn dnrm2(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Doub
       5 => {
         i = j
         next = 110
-        sum = (sum / dx[dx_off + (i - 1)]) / dx[dx_off + (i - 1)]
+        sum = sum / dx[dx_off + (i - 1)] / dx[dx_off + (i - 1)]
         pc2 = 6
         continue tb1~
       }
@@ -105,7 +109,7 @@ pub fn dnrm2(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Doub
         continue tb1~
       }
       7 => {
-        if (d_abs(dx[dx_off + (i - 1)])) > dnrm2_cutlo {
+        if d_abs(dx[dx_off + (i - 1)]) > dnrm2_cutlo {
           pc2 = 10
           continue tb1~
         }
@@ -113,36 +117,36 @@ pub fn dnrm2(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Doub
         continue tb1~
       }
       8 => {
-        if (d_abs(dx[dx_off + (i - 1)])) <= xmax {
+        if d_abs(dx[dx_off + (i - 1)]) <= xmax {
           pc2 = 9
           continue tb1~
         }
-        sum = dnrm2_one + (sum * (d_sq(xmax / dx[dx_off + (i - 1)])))
+        sum = dnrm2_one + sum * d_sq(xmax / dx[dx_off + (i - 1)])
         xmax = d_abs(dx[dx_off + (i - 1)])
         pc2 = 12
         continue tb1~
       }
       9 => {
-        sum = sum + (d_sq(dx[dx_off + (i - 1)] / xmax))
+        sum = sum + d_sq(dx[dx_off + (i - 1)] / xmax)
         pc2 = 12
         continue tb1~
       }
       10 => {
-        sum = (sum * xmax) * xmax
+        sum = sum * xmax * xmax
         pc2 = 11
         continue tb1~
       }
       11 => {
-        hitest = dnrm2_cuthi / (n.to_double())
+        hitest = dnrm2_cuthi / n.to_double()
         let step4 = incx
         let mut cnt3 = i_max(0, (nn - i + step4) / step4)
         j = i
         while cnt3 > 0 {
-          if (d_abs(dx[dx_off + (j - 1)])) >= hitest {
+          if d_abs(dx[dx_off + (j - 1)]) >= hitest {
             pc2 = 5
             continue tb1~
           }
-          sum = sum + (dx[dx_off + (j - 1)] * dx[dx_off + (j - 1)])
+          sum = sum + dx[dx_off + (j - 1)] * dx[dx_off + (j - 1)]
           j = j + incx
           cnt3 = cnt3 - 1
         }
@@ -156,16 +160,12 @@ pub fn dnrm2(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Doub
           pc2 = 2
           continue tb1~
         }
-        dnrm2_v = xmax * (f_sqrt(sum))
+        dnrm2_v = xmax * f_sqrt(sum)
         pc2 = 13
         continue tb1~
       }
-      13 => {
-        return dnrm2_v
-      }
-      14 => {
-        return dnrm2_v
-      }
+      13 => return dnrm2_v
+      14 => return dnrm2_v
       _ => panic()
     }
   }

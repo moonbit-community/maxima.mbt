@@ -2,7 +2,6 @@
 // share/minpack/lisp/hybrd.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let hybrd_one : Double = 1.0
 
@@ -23,7 +22,43 @@ let hybrd_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine HYBRD (share/minpack/lisp/hybrd.lisp).
-pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> (Int, Int) raise, n : Int, x : FixedArray[Double], fvec : FixedArray[Double], xtol : Double, maxfev : Int, ml : Int, mu : Int, epsfcn : Double, diag : FixedArray[Double], diag_off : Int, mode : Int, factor : Double, nprint : Int, info : Int, nfev : Int, fjac : FixedArray[Double], fjac_off : Int, ldfjac : Int, r : FixedArray[Double], r_off : Int, lr : Int, qtf : FixedArray[Double], qtf_off : Int, wa1 : FixedArray[Double], wa1_off : Int, wa2 : FixedArray[Double], wa2_off : Int, wa3 : FixedArray[Double], wa3_off : Int, wa4 : FixedArray[Double], wa4_off : Int) -> (Int, Int, Int) raise {
+pub fn hybrd(
+  fcn : (Int32, FixedArray[Double], Int32, FixedArray[Double], Int32, Int32) -> (
+    Int32,
+    Int32,
+  ) raise,
+  n : Int32,
+  x : FixedArray[Double],
+  fvec : FixedArray[Double],
+  xtol : Double,
+  maxfev : Int32,
+  ml : Int32,
+  mu : Int32,
+  epsfcn : Double,
+  diag : FixedArray[Double],
+  diag_off : Int32,
+  mode : Int32,
+  factor : Double,
+  nprint : Int32,
+  info : Int32,
+  nfev : Int32,
+  fjac : FixedArray[Double],
+  fjac_off : Int32,
+  ldfjac : Int32,
+  r : FixedArray[Double],
+  r_off : Int32,
+  lr : Int32,
+  qtf : FixedArray[Double],
+  qtf_off : Int32,
+  wa1 : FixedArray[Double],
+  wa1_off : Int32,
+  wa2 : FixedArray[Double],
+  wa2_off : Int32,
+  wa3 : FixedArray[Double],
+  wa3_off : Int32,
+  wa4 : FixedArray[Double],
+  wa4_off : Int32,
+) -> (Int32, Int32, Int32) raise {
   let mut n = n
   let mut info = info
   let mut nfev = nfev
@@ -40,18 +75,18 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
   let mut xnorm : Double = 0.0
   let mut jeval : Bool = false
   let mut sing : Bool = false
-  let iwa : FixedArray[Int] = FixedArray::make(1, 0)
-  let mut i : Int = 0
-  let mut iflag : Int = 0
-  let mut iter : Int = 0
-  let mut j : Int = 0
-  let mut jm1 : Int = 0
-  let mut l : Int = 0
-  let mut msum : Int = 0
-  let mut ncfail : Int = 0
-  let mut ncsuc : Int = 0
-  let mut nslow1 : Int = 0
-  let mut nslow2 : Int = 0
+  let iwa : FixedArray[Int32] = FixedArray::make(1, 0)
+  let mut i : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut iter : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jm1 : Int32 = 0
+  let mut l : Int32 = 0
+  let mut msum : Int32 = 0
+  let mut ncfail : Int32 = 0
+  let mut ncsuc : Int32 = 0
+  let mut nslow1 : Int32 = 0
+  let mut nslow2 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -60,7 +95,14 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
         info = 0
         iflag = 0
         nfev = 0
-        if (n <= 0) || (xtol < hybrd_zero) || (maxfev <= 0) || (ml < 0) || (mu < 0) || (factor <= hybrd_zero) || (ldfjac < n) || (lr < ((n * (n + 1)) / 2)) {
+        if n <= 0 ||
+          xtol < hybrd_zero ||
+          maxfev <= 0 ||
+          ml < 0 ||
+          mu < 0 ||
+          factor <= hybrd_zero ||
+          ldfjac < n ||
+          lr < n * (n + 1) / 2 {
           pc2 = 12
           continue tb1~
         }
@@ -92,7 +134,7 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
           continue tb1~
         }
         fnorm = enorm(n, fvec, 0)
-        msum = i_min(((ml + mu) + 1), n)
+        msum = i_min(ml + mu + 1, n)
         iter = 1
         ncsuc = 0
         ncfail = 0
@@ -104,7 +146,10 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
       2 => {
         jeval = true
         iflag = 2
-        let (mv6, mv7) = fdjac1(fcn, n, x, fvec, fjac, fjac_off, ldfjac, iflag, ml, mu, epsfcn, wa1, wa1_off, wa2, wa2_off)
+        let (mv6, mv7) = fdjac1(
+          fcn, n, x, fvec, fjac, fjac_off, ldfjac, iflag, ml, mu, epsfcn, wa1, wa1_off,
+          wa2, wa2_off,
+        )
         n = mv6
         iflag = mv7
         nfev = nfev + msum
@@ -112,7 +157,10 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
           pc2 = 12
           continue tb1~
         }
-        qrfac(n, n, fjac, fjac_off, ldfjac, false, iwa, 1, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off)
+        qrfac(
+          n, n, fjac, fjac_off, ldfjac, false, iwa, 1, wa1, wa1_off, wa2, wa2_off,
+          wa3, wa3_off,
+        )
         if iter != 1 {
           pc2 = 4
           continue tb1~
@@ -162,22 +210,25 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
         j = 1
         while cnt11 > 0 {
           tb12~: while true {
-            if fjac[fjac_off + ((j - 1) + ldfjac * (j - 1))] == hybrd_zero {
+            if fjac[fjac_off + (j - 1 + ldfjac * (j - 1))] == hybrd_zero {
               break tb12~
             }
             sum = hybrd_zero
             let mut cnt13 = i_max(0, (n - j + 1) / 1)
             i = j
             while cnt13 > 0 {
-              sum = sum + (fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))] * qtf[qtf_off + (i - 1)])
+              sum = sum +
+                fjac[fjac_off + (i - 1 + ldfjac * (j - 1))] *
+                qtf[qtf_off + (i - 1)]
               i = i + 1
               cnt13 = cnt13 - 1
             }
-            temp = (-sum) / fjac[fjac_off + ((j - 1) + ldfjac * (j - 1))]
+            temp = -sum / fjac[fjac_off + (j - 1 + ldfjac * (j - 1))]
             let mut cnt14 = i_max(0, (n - j + 1) / 1)
             i = j
             while cnt14 > 0 {
-              qtf[qtf_off + (i - 1)] = qtf[qtf_off + (i - 1)] + (fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))] * temp)
+              qtf[qtf_off + (i - 1)] = qtf[qtf_off + (i - 1)] +
+                fjac[fjac_off + (i - 1 + ldfjac * (j - 1))] * temp
               i = i + 1
               cnt14 = cnt14 - 1
             }
@@ -203,8 +254,9 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
                 let mut cnt18 = i_max(0, (jm1 - 1 + 1) / 1)
                 i = 1
                 while cnt18 > 0 {
-                  r[r_off + (l - 1)] = fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))]
-                  l = (l + n) - i
+                  r[r_off + (l - 1)] = fjac[fjac_off +
+                    (i - 1 + ldfjac * (j - 1))]
+                  l = l + n - i
                   i = i + 1
                   cnt18 = cnt18 - 1
                 }
@@ -232,7 +284,10 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
         let mut cnt19 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt19 > 0 {
-          diag[diag_off + (j - 1)] = d_max(diag[diag_off + (j - 1)], wa2[wa2_off + (j - 1)])
+          diag[diag_off + (j - 1)] = d_max(
+            diag[diag_off + (j - 1)],
+            wa2[wa2_off + (j - 1)],
+          )
           j = j + 1
           cnt19 = cnt19 - 1
         }
@@ -249,7 +304,7 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
           continue tb1~
         }
         iflag = 0
-        if (i_mod((iter - 1), nprint)) == 0 {
+        if i_mod(iter - 1, nprint) == 0 {
           let (mv20, mv21) = fcn(n, x, 0, fvec, 0, iflag)
           n = mv20
           iflag = mv21
@@ -262,13 +317,17 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
         continue tb1~
       }
       7 => {
-        dogleg(n, r, r_off, lr, diag, diag_off, qtf, qtf_off, delta, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off)
+        dogleg(
+          n, r, r_off, lr, diag, diag_off, qtf, qtf_off, delta, wa1, wa1_off, wa2,
+          wa2_off, wa3, wa3_off,
+        )
         let mut cnt22 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt22 > 0 {
           wa1[wa1_off + (j - 1)] = -wa1[wa1_off + (j - 1)]
           wa2[wa2_off + (j - 1)] = x[j - 1] + wa1[wa1_off + (j - 1)]
-          wa3[wa3_off + (j - 1)] = diag[diag_off + (j - 1)] * wa1[wa1_off + (j - 1)]
+          wa3[wa3_off + (j - 1)] = diag[diag_off + (j - 1)] *
+            wa1[wa1_off + (j - 1)]
           j = j + 1
           cnt22 = cnt22 - 1
         }
@@ -288,7 +347,7 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
         fnorm1 = enorm(n, wa4, wa4_off)
         actred = -hybrd_one
         if fnorm1 < fnorm {
-          actred = hybrd_one - (d_sq(fnorm1 / fnorm))
+          actred = hybrd_one - d_sq(fnorm1 / fnorm)
         }
         l = 1
         let mut cnt25 = i_max(0, (n - 1 + 1) / 1)
@@ -298,7 +357,7 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
           let mut cnt26 = i_max(0, (n - i + 1) / 1)
           j = i
           while cnt26 > 0 {
-            sum = sum + (r[r_off + (l - 1)] * wa1[wa1_off + (j - 1)])
+            sum = sum + r[r_off + (l - 1)] * wa1[wa1_off + (j - 1)]
             l = l + 1
             j = j + 1
             cnt26 = cnt26 - 1
@@ -310,7 +369,7 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
         temp = enorm(n, wa3, wa3_off)
         prered = hybrd_zero
         if temp < fnorm {
-          prered = hybrd_one - (d_sq(temp / fnorm))
+          prered = hybrd_one - d_sq(temp / fnorm)
         }
         ratio = hybrd_zero
         if prered > hybrd_zero {
@@ -329,10 +388,10 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
       8 => {
         ncfail = 0
         ncsuc = ncsuc + 1
-        if (ratio >= hybrd_p5) || (ncsuc > 1) {
-          delta = d_max(delta, (pnorm / hybrd_p5))
+        if ratio >= hybrd_p5 || ncsuc > 1 {
+          delta = d_max(delta, pnorm / hybrd_p5)
         }
-        if (d_abs((ratio - hybrd_one))) <= hybrd_p1 {
+        if d_abs(ratio - hybrd_one) <= hybrd_p1 {
           delta = pnorm / hybrd_p5
         }
         pc2 = 9
@@ -369,7 +428,7 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
         if actred >= hybrd_p1 {
           nslow2 = 0
         }
-        if (delta <= (xtol * xnorm)) || (fnorm == hybrd_zero) {
+        if delta <= xtol * xnorm || fnorm == hybrd_zero {
           info = 1
         }
         if info != 0 {
@@ -379,7 +438,7 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
         if nfev >= maxfev {
           info = 2
         }
-        if (hybrd_p1 * (d_max((hybrd_p1 * delta), pnorm))) <= (epsmch * xnorm) {
+        if hybrd_p1 * d_max(hybrd_p1 * delta, pnorm) <= epsmch * xnorm {
           info = 3
         }
         if nslow2 == 5 {
@@ -403,19 +462,24 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
           let mut cnt29 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt29 > 0 {
-            sum = sum + (fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))] * wa4[wa4_off + (i - 1)])
+            sum = sum +
+              fjac[fjac_off + (i - 1 + ldfjac * (j - 1))] *
+              wa4[wa4_off + (i - 1)]
             i = i + 1
             cnt29 = cnt29 - 1
           }
           wa2[wa2_off + (j - 1)] = (sum - wa3[wa3_off + (j - 1)]) / pnorm
-          wa1[wa1_off + (j - 1)] = diag[diag_off + (j - 1)] * ((diag[diag_off + (j - 1)] * wa1[wa1_off + (j - 1)]) / pnorm)
+          wa1[wa1_off + (j - 1)] = diag[diag_off + (j - 1)] *
+            (diag[diag_off + (j - 1)] * wa1[wa1_off + (j - 1)] / pnorm)
           if ratio >= hybrd_p0001 {
             qtf[qtf_off + (j - 1)] = sum
           }
           j = j + 1
           cnt28 = cnt28 - 1
         }
-        let mv30 = r1updt(n, n, r, r_off, lr, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off, sing)
+        let mv30 = r1updt(
+          n, n, r, r_off, lr, wa1, wa1_off, wa2, wa2_off, wa3, wa3_off, sing,
+        )
         sing = mv30
         r1mpyq(n, n, fjac, fjac_off, ldfjac, wa2, wa2_off, wa3, wa3_off)
         r1mpyq(1, n, qtf, qtf_off, 1, wa2, wa2_off, wa3, wa3_off)
@@ -441,9 +505,7 @@ pub fn hybrd(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) 
         pc2 = 13
         continue tb1~
       }
-      13 => {
-        return (n, info, nfev)
-      }
+      13 => return (n, info, nfev)
       _ => panic()
     }
   }

@@ -2,18 +2,29 @@
 // src/numerical/slatec/zbesy.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine ZBESY (numerical/slatec/zbesy.lisp).
-pub fn zbesy(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : FixedArray[Double], cyi : FixedArray[Double], nz : Int, cwrkr : FixedArray[Double], cwrki : FixedArray[Double], ierr : Int) -> (Int, Int) {
+pub fn zbesy(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  cyr : FixedArray[Double],
+  cyi : FixedArray[Double],
+  nz : Int32,
+  cwrkr : FixedArray[Double],
+  cwrki : FixedArray[Double],
+  ierr : Int32,
+) -> (Int32, Int32) {
   let mut nz = nz
   let mut ierr = ierr
-  let mut i : Int = 0
-  let mut k : Int = 0
-  let mut k1 : Int = 0
-  let mut k2 : Int = 0
-  let mut nz1 : Int = 0
-  let mut nz2 : Int = 0
+  let mut i : Int32 = 0
+  let mut k : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut nz1 : Int32 = 0
+  let mut nz2 : Int32 = 0
   let mut c1i : Double = 0.0
   let mut c1r : Double = 0.0
   let mut c2i : Double = 0.0
@@ -39,13 +50,13 @@ pub fn zbesy(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
       0 => {
         ierr = 0
         nz = 0
-        if (zr == 0.0) && (zi == 0.0) {
+        if zr == 0.0 && zi == 0.0 {
           ierr = 1
         }
         if fnu < 0.0 {
           ierr = 1
         }
-        if (kode < 1) || (kode > 2) {
+        if kode < 1 || kode > 2 {
           ierr = 1
         }
         if n < 1 {
@@ -58,14 +69,14 @@ pub fn zbesy(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         let (mv3, mv4) = zbesh(zr, zi, fnu, kode, 1, n, cyr, cyi, nz1, ierr)
         nz1 = mv3
         ierr = mv4
-        if (ierr != 0) && (ierr != 3) {
+        if ierr != 0 && ierr != 3 {
           pc2 = 4
           continue tb1~
         }
         let (mv5, mv6) = zbesh(zr, zi, fnu, kode, 2, n, cwrkr, cwrki, nz2, ierr)
         nz2 = mv5
         ierr = mv6
-        if (ierr != 0) && (ierr != 3) {
+        if ierr != 0 && ierr != 3 {
           pc2 = 4
           continue tb1~
         }
@@ -79,7 +90,7 @@ pub fn zbesy(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         while cnt7 > 0 {
           str = cwrkr[i - 1] - cyr[i - 1]
           sti = cwrki[i - 1] - cyi[i - 1]
-          cyr[i - 1] = (-sti) * hcii
+          cyr[i - 1] = -sti * hcii
           cyi[i - 1] = str * hcii
           i = i + 1
           cnt7 = cnt7 - 1
@@ -92,11 +103,11 @@ pub fn zbesy(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         k2 = i1mach(16)
         k = i_min(i_abs(k1), i_abs(k2))
         r1m5 = d1mach(5)
-        elim = 2.303 * (((k.to_double()) * r1m5) - 3.0)
+        elim = 2.303 * (k.to_double() * r1m5 - 3.0)
         exr = f_cos(zr)
         exi = f_sin(zr)
         ey = 0.0
-        tay = d_abs((zi + zi))
+        tay = d_abs(zi + zi)
         if tay < elim {
           ey = f_exp(-tay)
         }
@@ -114,7 +125,7 @@ pub fn zbesy(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
       2 => {
         nz = 0
         rtol = 1.0 / tol
-        ascle = ((d1mach(1)) * rtol) * 1000.0
+        ascle = d1mach(1) * rtol * 1000.0
         let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt8 > 0 {
@@ -125,7 +136,7 @@ pub fn zbesy(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
                 aa = cwrkr[i - 1]
                 bb = cwrki[i - 1]
                 atol = 1.0
-                if (d_max(d_abs(aa), d_abs(bb))) > ascle {
+                if d_max(d_abs(aa), d_abs(bb)) > ascle {
                   pc10 = 1
                   continue tb9~
                 }
@@ -136,12 +147,12 @@ pub fn zbesy(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
                 continue tb9~
               }
               1 => {
-                str = ((aa * c2r) - (bb * c2i)) * atol
-                sti = ((aa * c2i) + (bb * c2r)) * atol
+                str = (aa * c2r - bb * c2i) * atol
+                sti = (aa * c2i + bb * c2r) * atol
                 aa = cyr[i - 1]
                 bb = cyi[i - 1]
                 atol = 1.0
-                if (d_max(d_abs(aa), d_abs(bb))) > ascle {
+                if d_max(d_abs(aa), d_abs(bb)) > ascle {
                   pc10 = 2
                   continue tb9~
                 }
@@ -152,11 +163,11 @@ pub fn zbesy(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
                 continue tb9~
               }
               2 => {
-                str = str - (((aa * c1r) + (((-1.0) * bb) * c1i)) * atol)
-                sti = sti - (((aa * c1i) + (bb * c1r)) * atol)
-                cyr[i - 1] = (-sti) * hcii
+                str = str - (aa * c1r + -1.0 * bb * c1i) * atol
+                sti = sti - (aa * c1i + bb * c1r) * atol
+                cyr[i - 1] = -sti * hcii
                 cyi[i - 1] = str * hcii
-                if (str == 0.0) && (sti == 0.0) && (ey == 0.0) {
+                if str == 0.0 && sti == 0.0 && ey == 0.0 {
                   nz = nz + 1
                 }
                 break tb9~
@@ -173,7 +184,7 @@ pub fn zbesy(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         c1r = exr
         c1i = exi
         c2r = exr * ey
-        c2i = (-exi) * ey
+        c2i = -exi * ey
         pc2 = 2
         continue tb1~
       }
@@ -181,9 +192,7 @@ pub fn zbesy(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         nz = 0
         return (nz, ierr)
       }
-      5 => {
-        return (nz, ierr)
-      }
+      5 => return (nz, ierr)
       _ => panic()
     }
   }

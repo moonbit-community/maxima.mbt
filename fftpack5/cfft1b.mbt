@@ -2,27 +2,42 @@
 // share/fftpack5/lisp/cfft1b.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine CFFT1B (share/fftpack5/lisp/cfft1b.lisp).
-pub fn cfft1b(n : Int, inc : Int, c : FixedArray[Complex], lenc : Int, wsave : FixedArray[Double], lensav : Int, work : FixedArray[Double], lenwrk : Int, ier : Int) -> Int {
+pub fn cfft1b(
+  n : Int32,
+  inc : Int32,
+  c : FixedArray[Complex],
+  lenc : Int32,
+  wsave : FixedArray[Double],
+  lensav : Int32,
+  work : FixedArray[Double],
+  lenwrk : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut iw1 : Int = 0
+  let mut iw1 : Int32 = 0
   ier = 0
-  if lenc < ((inc * (n + (-1))) + 1) {
+  if lenc < inc * (n + -1) + 1 {
     ier = 1
     xerfft("CFFT1B ", 4)
-  } else if lensav < (((2 * n) + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4) {
+  } else if lensav <
+    2 * n +
+    f_int(
+      Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+      f_log(2.0),
+    ) +
+    4 {
     ier = 2
     xerfft("CFFT1B ", 6)
-  } else if lenwrk < (2 * n) {
+  } else if lenwrk < 2 * n {
     ier = 3
     xerfft("CFFT1B ", 8)
   }
   if n == 1 {
     return ier
   }
-  iw1 = (n + n) + 1
-  c1fm1b(n, inc, c, work, wsave, wsave[iw1 - 1], wsave, (iw1 + 1) - 1)
+  iw1 = n + n + 1
+  c1fm1b(n, inc, c, work, wsave, wsave[iw1 - 1], wsave, iw1 + 1 - 1)
   ier
 }

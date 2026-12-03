@@ -2,12 +2,11 @@
 // share/lapack/{blas,lapack}/zhseqr.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let zhseqr_ntiny : Int32 = 11
 
 ///|
-let zhseqr_ntiny : Int = 11
-
-///|
-let zhseqr_nl : Int = 49
+let zhseqr_nl : Int32 = 49
 
 ///|
 let zhseqr_zero : Complex = cplx(0.0, 0.0)
@@ -20,37 +19,52 @@ let zhseqr_rzero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine ZHSEQR (share/lapack/{blas,lapack}/zhseqr.lisp).
-pub fn zhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : FixedArray[Complex], ldh : Int, w : FixedArray[Complex], z : FixedArray[Complex], ldz : Int, work : FixedArray[Complex], work_off : Int, lwork : Int, info : Int) -> Int {
+pub fn zhseqr(
+  job : String,
+  compz : String,
+  n : Int32,
+  ilo : Int32,
+  ihi : Int32,
+  h : FixedArray[Complex],
+  ldh : Int32,
+  w : FixedArray[Complex],
+  z : FixedArray[Complex],
+  ldz : Int32,
+  work : FixedArray[Complex],
+  work_off : Int32,
+  lwork : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut initz : Bool = false
   let mut lquery : Bool = false
   let mut wantt : Bool = false
   let mut wantz : Bool = false
-  let mut kbot : Int = 0
-  let mut nmin : Int = 0
+  let mut kbot : Int32 = 0
+  let mut nmin : Int32 = 0
   let hl : FixedArray[Complex] = FixedArray::make(2401, c_zero)
   let workl : FixedArray[Complex] = FixedArray::make(49, c_zero)
   wantt = lsame(job, "S")
   initz = lsame(compz, "I")
   wantz = initz || lsame(compz, "V")
-  work[work_off + (1 - 1)] = cplx((i_max(1, n)).to_double(), zhseqr_rzero)
-  lquery = lwork == (-1)
+  work[work_off + (1 - 1)] = cplx(i_max(1, n).to_double(), zhseqr_rzero)
+  lquery = lwork == -1
   info = 0
-  if !(lsame(job, "E")) && !wantt {
+  if !lsame(job, "E") && !wantt {
     info = -1
-  } else if !(lsame(compz, "N")) && !wantz {
+  } else if !lsame(compz, "N") && !wantz {
     info = -2
   } else if n < 0 {
     info = -3
-  } else if (ilo < 1) || (ilo > (i_max(1, n))) {
+  } else if ilo < 1 || ilo > i_max(1, n) {
     info = -4
-  } else if (ihi < (i_min(ilo, n))) || (ihi > n) {
+  } else if ihi < i_min(ilo, n) || ihi > n {
     info = -5
-  } else if ldh < (i_max(1, n)) {
+  } else if ldh < i_max(1, n) {
     info = -7
-  } else if (ldz < 1) || (wantz && (ldz < (i_max(1, n)))) {
+  } else if ldz < 1 || (wantz && ldz < i_max(1, n)) {
     info = -10
-  } else if (lwork < (i_max(1, n))) && !lquery {
+  } else if lwork < i_max(1, n) && !lquery {
     info = -12
   }
   if info != 0 {
@@ -59,53 +73,99 @@ pub fn zhseqr(job : String, compz : String, n : Int, ilo : Int, ihi : Int, h : F
   } else if n == 0 {
     return info
   } else if lquery {
-    let mv2 = zlaqr0(wantt, wantz, n, ilo, ihi, h, ldh, w, ilo, ihi, z, ldz, work, work_off, lwork, info)
+    let mv2 = zlaqr0(
+      wantt, wantz, n, ilo, ihi, h, ldh, w, ilo, ihi, z, ldz, work, work_off, lwork,
+      info,
+    )
     info = mv2
-    work[work_off + (1 - 1)] = cplx(d_max(work[work_off + (1 - 1)].re, (i_max(1, n)).to_double()), zhseqr_rzero)
+    work[work_off + (1 - 1)] = cplx(
+      d_max(work[work_off + (1 - 1)].re, i_max(1, n).to_double()),
+      zhseqr_rzero,
+    )
     return info
   } else {
     if ilo > 1 {
-      zcopy((ilo - 1), h, 0, (ldh + 1), w, 0, 1)
+      zcopy(ilo - 1, h, 0, ldh + 1, w, 0, 1)
     }
     if ihi < n {
-      zcopy((n - ihi), h, ((ihi + 1) - 1) + ldh * ((ihi + 1) - 1), (ldh + 1), w, (ihi + 1) - 1, 1)
+      zcopy(
+        n - ihi,
+        h,
+        ihi + 1 - 1 + ldh * (ihi + 1 - 1),
+        ldh + 1,
+        w,
+        ihi + 1 - 1,
+        1,
+      )
     }
     if initz {
       zlaset("A", n, n, zhseqr_zero, zhseqr_one, z, 0, ldz)
     }
     if ilo == ihi {
-      w[ilo - 1] = h[(ilo - 1) + ldh * (ilo - 1)]
+      w[ilo - 1] = h[ilo - 1 + ldh * (ilo - 1)]
       return info
     }
-    nmin = ilaenv(12, "ZHSEQR", (job + compz), n, ilo, ihi, lwork)
+    nmin = ilaenv(12, "ZHSEQR", job + compz, n, ilo, ihi, lwork)
     nmin = i_max(zhseqr_ntiny, nmin)
     if n > nmin {
-      let mv3 = zlaqr0(wantt, wantz, n, ilo, ihi, h, ldh, w, ilo, ihi, z, ldz, work, work_off, lwork, info)
+      let mv3 = zlaqr0(
+        wantt, wantz, n, ilo, ihi, h, ldh, w, ilo, ihi, z, ldz, work, work_off, lwork,
+        info,
+      )
       info = mv3
     } else {
-      let mv4 = zlahqr(wantt, wantz, n, ilo, ihi, h, 0, ldh, w, 0, ilo, ihi, z, 0, ldz, info)
+      let mv4 = zlahqr(
+        wantt, wantz, n, ilo, ihi, h, 0, ldh, w, 0, ilo, ihi, z, 0, ldz, info,
+      )
       info = mv4
       if info > 0 {
         kbot = info
         if n >= zhseqr_nl {
-          let mv5 = zlaqr0(wantt, wantz, n, ilo, kbot, h, ldh, w, ilo, ihi, z, ldz, work, work_off, lwork, info)
+          let mv5 = zlaqr0(
+            wantt, wantz, n, ilo, kbot, h, ldh, w, ilo, ihi, z, ldz, work, work_off,
+            lwork, info,
+          )
           info = mv5
         } else {
           zlacpy("A", n, n, h, 0, ldh, hl, 0, zhseqr_nl)
-          hl[((n + 1) - 1) + zhseqr_nl * (n - 1)] = zhseqr_zero
-          zlaset("A", zhseqr_nl, (zhseqr_nl - n), zhseqr_zero, zhseqr_zero, hl, (1 - 1) + zhseqr_nl * ((n + 1) - 1), zhseqr_nl)
-          let mv6 = zlaqr0(wantt, wantz, zhseqr_nl, ilo, kbot, hl, zhseqr_nl, w, ilo, ihi, z, ldz, workl, 0, zhseqr_nl, info)
+          hl[n + 1 - 1 + zhseqr_nl * (n - 1)] = zhseqr_zero
+          zlaset(
+            "A",
+            zhseqr_nl,
+            zhseqr_nl - n,
+            zhseqr_zero,
+            zhseqr_zero,
+            hl,
+            1 - 1 + zhseqr_nl * (n + 1 - 1),
+            zhseqr_nl,
+          )
+          let mv6 = zlaqr0(
+            wantt, wantz, zhseqr_nl, ilo, kbot, hl, zhseqr_nl, w, ilo, ihi, z, ldz,
+            workl, 0, zhseqr_nl, info,
+          )
           info = mv6
-          if wantt || (info != 0) {
+          if wantt || info != 0 {
             zlacpy("A", n, n, hl, 0, zhseqr_nl, h, 0, ldh)
           }
         }
       }
     }
-    if (wantt || (info != 0)) && (n > 2) {
-      zlaset("L", (n - 2), (n - 2), zhseqr_zero, zhseqr_zero, h, (3 - 1) + ldh * (1 - 1), ldh)
+    if (wantt || info != 0) && n > 2 {
+      zlaset(
+        "L",
+        n - 2,
+        n - 2,
+        zhseqr_zero,
+        zhseqr_zero,
+        h,
+        3 - 1 + ldh * (1 - 1),
+        ldh,
+      )
     }
-    work[work_off + (1 - 1)] = cplx(d_max((i_max(1, n)).to_double(), work[work_off + (1 - 1)].re), zhseqr_rzero)
+    work[work_off + (1 - 1)] = cplx(
+      d_max(i_max(1, n).to_double(), work[work_off + (1 - 1)].re),
+      zhseqr_rzero,
+    )
   }
   info
 }

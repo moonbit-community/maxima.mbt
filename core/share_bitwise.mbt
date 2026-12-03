@@ -161,8 +161,7 @@ fn simp_bit_and(args : Value, tmp : Value, z : Value) -> Value raise {
   }
   acc = cons(a, acc)
   // even or odd declared objects                     bit_and(1,de,y) --> 0
-  if num_eq(n, Fix(1L)) &&
-    acc.iter().any(b => d_featurep(b, q_d_even).truthy()) {
+  if num_eq(n, Fix(1L)) && acc.iter().any(b => d_featurep(b, q_d_even).truthy()) {
     return Fix(0L)
   }
   //                                                  bit_and(1,do) --> 1
@@ -283,8 +282,7 @@ fn simp_bit_xor(args : Value, tmp : Value, z : Value) -> Value raise {
     ints = Nil
   }
   // if there is an even or odd declared object       bit_xor(1,de,y) --> bit_xor(de+1,y) --> recurse
-  if num_eq(n, Fix(1L)) &&
-    acc.iter().any(b => d_featurep(b, q_d_even).truthy()) {
+  if num_eq(n, Fix(1L)) && acc.iter().any(b => d_featurep(b, q_d_even).truthy()) {
     match
       share_bitwise__recurse_on_declared(
         acc,
@@ -371,8 +369,7 @@ fn simp_bit_or(args : Value, tmp : Value, z : Value) -> Value raise {
   }
   acc = cons(a, acc)
   // if there is an even or odd declared obj          bit_or(1,de,y) --> bit_or(de+1,y) --> recurse
-  if num_eq(n, Fix(1L)) &&
-    acc.iter().any(b => d_featurep(b, q_d_even).truthy()) {
+  if num_eq(n, Fix(1L)) && acc.iter().any(b => d_featurep(b, q_d_even).truthy()) {
     match
       share_bitwise__recurse_on_declared(
         acc,
@@ -430,7 +427,9 @@ fn simp_bit_rsh(e : Value, tmp : Value, z : Value) -> Value raise {
   // meval, which evaluates count and applies CL `-` to it.
   let c = meval(count)
   if !numberp(c) {
-    raise LispError::SimpleError("The value " + prin1_to_string(c) + " is not of type NUMBER")
+    raise LispError::SimpleError(
+      "The value " + prin1_to_string(c) + " is not of type NUMBER",
+    )
   }
   meval(list3(list1(q_d_bit_lsh), a, num_neg(c)))
 }
@@ -507,8 +506,7 @@ fn simp_bit_length(a : Value, tmp : Value, z : Value) -> Value raise {
   badargcheck(a, Str("bit_length"), Nil) |> ignore
   // additional check: error if a<0
   if share_bitwise__is(list3(list1(q_mlessp), a, Fix(0L))) {
-    merror(Str("argument to `bit_length' must be non-negative."), Nil)
-    |> ignore
+    merror(Str("argument to `bit_length' must be non-negative."), Nil) |> ignore
   }
   if integerp(a) {
     // bit_length(i) --> BIT LENGTH i
@@ -525,9 +523,7 @@ fn simp_bit_length(a : Value, tmp : Value, z : Value) -> Value raise {
     // unused and the clause always returns here.)
     let fl = get_factor_list(cadr(a))
     let e = cadar(fl)
-    meval(
-      list3(list1(q_mplus), list3(list1(q_mtimes), e, caddr(a)), Fix(1L)),
-    )
+    meval(list3(list1(q_mplus), list3(list1(q_mtimes), e, caddr(a)), Fix(1L)))
   } else {
     list2(list2(q_d_bit_length, q_simp), a)
   }

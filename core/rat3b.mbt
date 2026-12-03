@@ -55,18 +55,17 @@ fn ratdx(e : Value, ear_x : Value) -> Value raise {
   let trunclist = symval(q_trunclist)
   if trunclist.truthy() &&
     find_if(x => !tvar_q(car(x)).truthy(), trunclist).truthy() {
-    return with_special(q_exact_poly, Nil, () => taylor1(
-      sdiff(d_ratdisrep(e), symval(q_ear_x)),
-      list1(mapcar(x => copy_tree(x), symval(q_trunclist))),
-    ))
+    return with_special(q_exact_poly, Nil, () => {
+      taylor1(
+        sdiff(d_ratdisrep(e), symval(q_ear_x)),
+        list1(mapcar(x => copy_tree(x), symval(q_trunclist))),
+      )
+    })
   }
   set(q_varlist, caddar(e)) |> ignore
   set(q_genvar, car(cdr(cddar(e)))) |> ignore
   if length(symval(q_genvar)) > length(symval(q_varlist)) {
-    set(
-      q_genvar,
-      mapcar2((_a, b) => b, symval(q_varlist), symval(q_genvar)),
-    )
+    set(q_genvar, mapcar2((_a, b) => b, symval(q_varlist), symval(q_genvar)))
     |> ignore
   }
   set(q_ear_x, fullratsimp(symval(q_ear_x))) |> ignore
@@ -235,10 +234,7 @@ fn ratfact(x : Value, fn_ : Value) -> Value raise {
     fn_ = q_floatfact
   }
   if !onep1(cdr(x)).truthy() {
-    nconc(
-      funcall(fn_, [car(x)]),
-      fixmult(funcall(fn_, [cdr(x)]), Fix(-1L)),
-    )
+    nconc(funcall(fn_, [car(x)]), fixmult(funcall(fn_, [cdr(x)]), Fix(-1L)))
   } else {
     funcall(fn_, [car(x)])
   }
@@ -285,11 +281,9 @@ fn ratalgdenom(x : Value) -> Value raise {
   } else if atom(cdr(x)) {
     x
   } else if alg(cdr(x)).truthy() {
-    let v = ratmac__ignore_rat_err(() => rattimes(
-      cons(car(x), Fix(1L)),
-      rainv(cdr(x)),
-      t,
-    ))
+    let v = ratmac__ignore_rat_err(() => {
+      rattimes(cons(car(x), Fix(1L)), rainv(cdr(x)), t)
+    })
     if v.truthy() {
       v
     } else {

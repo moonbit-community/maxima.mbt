@@ -2,19 +2,31 @@
 // share/lapack/{blas,lapack}/dger.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dger_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DGER (share/lapack/{blas,lapack}/dger.lisp).
-pub fn dger(m : Int, n : Int, alpha : Double, x : FixedArray[Double], x_off : Int, incx : Int, y : FixedArray[Double], y_off : Int, incy : Int, a : FixedArray[Double], a_off : Int, lda : Int) -> Unit {
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut ix : Int = 0
-  let mut j : Int = 0
-  let mut jy : Int = 0
-  let mut kx : Int = 0
+pub fn dger(
+  m : Int32,
+  n : Int32,
+  alpha : Double,
+  x : FixedArray[Double],
+  x_off : Int32,
+  incx : Int32,
+  y : FixedArray[Double],
+  y_off : Int32,
+  incy : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jy : Int32 = 0
+  let mut kx : Int32 = 0
   let mut temp : Double = 0.0
   info = 0
   if m < 0 {
@@ -25,20 +37,20 @@ pub fn dger(m : Int, n : Int, alpha : Double, x : FixedArray[Double], x_off : In
     info = 5
   } else if incy == 0 {
     info = 7
-  } else if lda < (i_max(1, m)) {
+  } else if lda < i_max(1, m) {
     info = 9
   }
   if info != 0 {
     xerbla("DGER  ", info)
     return
   }
-  if (m == 0) || (n == 0) || (alpha == dger_zero) {
+  if m == 0 || n == 0 || alpha == dger_zero {
     return
   }
   if incy > 0 {
     jy = 1
   } else {
-    jy = 1 - ((n - 1) * incy)
+    jy = 1 - (n - 1) * incy
   }
   if incx == 1 {
     let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
@@ -49,7 +61,8 @@ pub fn dger(m : Int, n : Int, alpha : Double, x : FixedArray[Double], x_off : In
         let mut cnt3 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          a[a_off + ((i - 1) + lda * (j - 1))] = a[a_off + ((i - 1) + lda * (j - 1))] + (x[x_off + (i - 1)] * temp)
+          a[a_off + (i - 1 + lda * (j - 1))] = a[a_off + (i - 1 + lda * (j - 1))] +
+            x[x_off + (i - 1)] * temp
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -62,7 +75,7 @@ pub fn dger(m : Int, n : Int, alpha : Double, x : FixedArray[Double], x_off : In
     if incx > 0 {
       kx = 1
     } else {
-      kx = 1 - ((m - 1) * incx)
+      kx = 1 - (m - 1) * incx
     }
     let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
     j = 1
@@ -73,7 +86,8 @@ pub fn dger(m : Int, n : Int, alpha : Double, x : FixedArray[Double], x_off : In
         let mut cnt5 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          a[a_off + ((i - 1) + lda * (j - 1))] = a[a_off + ((i - 1) + lda * (j - 1))] + (x[x_off + (ix - 1)] * temp)
+          a[a_off + (i - 1 + lda * (j - 1))] = a[a_off + (i - 1 + lda * (j - 1))] +
+            x[x_off + (ix - 1)] * temp
           ix = ix + incx
           i = i + 1
           cnt5 = cnt5 - 1

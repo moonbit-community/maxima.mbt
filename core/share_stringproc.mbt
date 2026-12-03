@@ -55,7 +55,7 @@ fn share_stringproc__file_of(s : Value) -> ShareStringprocFile? {
 
 ///|
 /// cp1252 code points of the octets #x80..#x9F (-1: undefined).
-let share_stringproc__cp1252_high : Array[Int] = [
+let share_stringproc__cp1252_high : Array[Int32] = [
   0x20AC, -1, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160,
   0x2039, 0x0152, -1, 0x017D, -1, -1, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013,
   0x2014, 0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, -1, 0x017E, 0x0178,
@@ -63,7 +63,7 @@ let share_stringproc__cp1252_high : Array[Int] = [
 
 ///|
 /// latin-9 (ISO-8859-15): the octets that differ from latin-1.
-let share_stringproc__latin9 : Array[(Int, Int)] = [
+let share_stringproc__latin9 : Array[(Int32, Int32)] = [
   (0xA4, 0x20AC),
   (0xA6, 0x0160),
   (0xA8, 0x0161),
@@ -81,14 +81,27 @@ fn share_stringproc__enc_canon(enc : Value) -> (String, String) raise {
   let n0 = match enc {
     Sym(s) => s.name
     Nil => ":utf-8"
-    _ => raise LispError::SimpleError("Undefined external-format: " + princ_to_string(enc))
+    _ =>
+      raise LispError::SimpleError(
+        "Undefined external-format: " + princ_to_string(enc),
+      )
   }
-  let n = string_downcase(if n0.has_prefix(":") { n0.substring(start=1) } else { n0 })
+  let n = string_downcase(
+    if n0.has_prefix(":") {
+      n0.substring(start=1)
+    } else {
+      n0
+    },
+  )
   let canon = match n {
     "default" | "utf-8" | "utf8" => "utf-8"
     "latin-1" | "latin1" | "iso-8859-1" | "iso8859-1" => "latin-1"
-    "ascii" | "us-ascii" | "ansi_x3.4-1968" | "iso-646" | "iso-646-us" | "646" =>
-      "ascii"
+    "ascii"
+    | "us-ascii"
+    | "ansi_x3.4-1968"
+    | "iso-646"
+    | "iso-646-us"
+    | "646" => "ascii"
     "latin-9" | "latin9" | "iso-8859-15" | "iso8859-15" => "latin-9"
     "cp1252" | "windows-1252" => "cp1252"
     "utf-16le" | "utf16le" => "utf-16le"
@@ -99,34 +112,90 @@ fn share_stringproc__enc_canon(enc : Value) -> (String, String) raise {
     "ucs-2be" | "ucs2be" => "ucs-2be"
     "ucs-4le" | "ucs4le" => "ucs-4le"
     "ucs-4be" | "ucs4be" => "ucs-4be"
-    "cp1250" | "windows-1250" | "cp1251" | "windows-1251" | "cp1253" | "windows-1253"
-    | "cp1254" | "cp1255" | "windows-1255" | "cp1256" | "windows-1256" | "cp1257"
-    | "windows-1257" | "cp1258" | "windows-1258" | "cp437" | "cp850" | "cp852"
-    | "cp855" | "cp857" | "cp860" | "cp861" | "cp862" | "cp863" | "cp864" | "cp865"
-    | "cp866" | "cp869" | "cp874" | "ebcdic-us" | "cp037" | "ibm-037" | "ibm037"
-    | "iso-8859-2" | "iso-8859-3" | "iso-8859-4" | "iso-8859-5" | "iso-8859-6"
-    | "iso-8859-7" | "iso-8859-8" | "iso-8859-9" | "iso-8859-10" | "iso-8859-11"
-    | "iso-8859-13" | "iso-8859-14" | "latin-2" | "latin-3" | "latin-4" | "latin-5"
-    | "latin-6" | "latin-7" | "latin-8" | "koi8-r" | "koi8-u" | "x-mac-cyrillic"
-    | "mac-roman" | "macroman" | "mac" | "macintosh" | "gbk" | "cp936" | "euc-jp"
-    | "eucjp" | "shift_jis" | "sjis" | "cp932" =>
+    "cp1250"
+    | "windows-1250"
+    | "cp1251"
+    | "windows-1251"
+    | "cp1253"
+    | "windows-1253"
+    | "cp1254"
+    | "cp1255"
+    | "windows-1255"
+    | "cp1256"
+    | "windows-1256"
+    | "cp1257"
+    | "windows-1257"
+    | "cp1258"
+    | "windows-1258"
+    | "cp437"
+    | "cp850"
+    | "cp852"
+    | "cp855"
+    | "cp857"
+    | "cp860"
+    | "cp861"
+    | "cp862"
+    | "cp863"
+    | "cp864"
+    | "cp865"
+    | "cp866"
+    | "cp869"
+    | "cp874"
+    | "ebcdic-us"
+    | "cp037"
+    | "ibm-037"
+    | "ibm037"
+    | "iso-8859-2"
+    | "iso-8859-3"
+    | "iso-8859-4"
+    | "iso-8859-5"
+    | "iso-8859-6"
+    | "iso-8859-7"
+    | "iso-8859-8"
+    | "iso-8859-9"
+    | "iso-8859-10"
+    | "iso-8859-11"
+    | "iso-8859-13"
+    | "iso-8859-14"
+    | "latin-2"
+    | "latin-3"
+    | "latin-4"
+    | "latin-5"
+    | "latin-6"
+    | "latin-7"
+    | "latin-8"
+    | "koi8-r"
+    | "koi8-u"
+    | "x-mac-cyrillic"
+    | "mac-roman"
+    | "macroman"
+    | "mac"
+    | "macintosh"
+    | "gbk"
+    | "cp936"
+    | "euc-jp"
+    | "eucjp"
+    | "shift_jis"
+    | "sjis"
+    | "cp932" =>
       raise LispError::SimpleError(
         "external format " + invert_case(n0) + " is not supported in this port",
       )
-    _ => raise LispError::SimpleError("Undefined external-format: " + invert_case(n0))
+    _ =>
+      raise LispError::SimpleError(
+        "Undefined external-format: " + invert_case(n0),
+      )
   }
   (canon, ":" + string_upcase(canon))
 }
 
 ///|
-fn share_stringproc__encode_error(code : Int, cl : String) -> Unit raise {
-  raise LispError::SimpleError(
-    "Unable to encode character \{code} as \{cl}.",
-  )
+fn share_stringproc__encode_error(code : Int32, cl : String) -> Unit raise {
+  raise LispError::SimpleError("Unable to encode character \{code} as \{cl}.")
 }
 
 ///|
-fn share_stringproc__decode_error(pos : Int, cl : String) -> Unit raise {
+fn share_stringproc__decode_error(pos : Int32, cl : String) -> Unit raise {
   raise LispError::SimpleError(
     "Illegal \{cl} character starting at byte position \{pos}.",
   )
@@ -135,9 +204,12 @@ fn share_stringproc__decode_error(pos : Int, cl : String) -> Unit raise {
 ///|
 /// Encode the characters CS in the external format ENC (SBCL
 /// STRING-TO-OCTETS).
-fn share_stringproc__encode_chars(cs : Array[Char], enc : Value) -> Array[Int] raise {
+fn share_stringproc__encode_chars(
+  cs : Array[Char],
+  enc : Value,
+) -> Array[Int32] raise {
   let (canon, cl) = share_stringproc__enc_canon(enc)
-  let out : Array[Int] = []
+  let out : Array[Int32] = []
   for c in cs {
     let code = c.to_int()
     let surrogate = code >= 0xD800 && code <= 0xDFFF
@@ -241,7 +313,12 @@ fn share_stringproc__encode_chars(cs : Array[Char], enc : Value) -> Array[Int] r
         if surrogate && canon.has_prefix("utf") {
           share_stringproc__encode_error(code, cl)
         }
-        let bs = [code & 0xFF, (code >> 8) & 0xFF, (code >> 16) & 0xFF, code >> 24]
+        let bs = [
+          code & 0xFF,
+          (code >> 8) & 0xFF,
+          (code >> 16) & 0xFF,
+          code >> 24,
+        ]
         if canon.has_suffix("le") {
           for b in bs {
             out.push(b)
@@ -260,7 +337,10 @@ fn share_stringproc__encode_chars(cs : Array[Char], enc : Value) -> Array[Int] r
 ///|
 /// Decode the octets BS in the external format ENC (SBCL
 /// OCTETS-TO-STRING).
-fn share_stringproc__decode_bytes(bs : Array[Int], enc : Value) -> Array[Char] raise {
+fn share_stringproc__decode_bytes(
+  bs : Array[Int32],
+  enc : Value,
+) -> Array[Char] raise {
   let (canon, cl) = share_stringproc__enc_canon(enc)
   let out : Array[Char] = []
   let n = bs.length()
@@ -291,7 +371,8 @@ fn share_stringproc__decode_bytes(bs : Array[Int], enc : Value) -> Array[Char] r
           }
           code = (code << 6) | (c & 0x3F)
         }
-        let overlong = (len == 3 && code < 0x800) || (len == 4 && code < 0x10000)
+        let overlong = (len == 3 && code < 0x800) ||
+          (len == 4 && code < 0x10000)
         if overlong || (code >= 0xD800 && code <= 0xDFFF) || code > 0x10FFFF {
           share_stringproc__decode_error(i, cl)
         }
@@ -333,7 +414,7 @@ fn share_stringproc__decode_bytes(bs : Array[Int], enc : Value) -> Array[Char] r
       }
       "utf-16le" | "utf-16be" | "ucs-2le" | "ucs-2be" => {
         let le = canon.has_suffix("le")
-        let unit = fn(j : Int) -> Int {
+        let unit = fn(j : Int32) -> Int32 {
           if le {
             bs[j] | (bs[j + 1] << 8)
           } else {
@@ -352,7 +433,9 @@ fn share_stringproc__decode_bytes(bs : Array[Int], enc : Value) -> Array[Char] r
           if u2 < 0xDC00 || u2 > 0xDFFF {
             share_stringproc__decode_error(i, cl)
           }
-          out.push((0x10000 + ((u - 0xD800) << 10) + (u2 - 0xDC00)).unsafe_to_char())
+          out.push(
+            (0x10000 + ((u - 0xD800) << 10) + (u2 - 0xDC00)).unsafe_to_char(),
+          )
           i += 4
         } else {
           out.push(u.unsafe_to_char())
@@ -382,8 +465,8 @@ fn share_stringproc__decode_bytes(bs : Array[Int], enc : Value) -> Array[Char] r
 }
 
 ///|
-fn share_stringproc__bytes_to_ints(b : Bytes) -> Array[Int] {
-  let r : Array[Int] = []
+fn share_stringproc__bytes_to_ints(b : Bytes) -> Array[Int32] {
+  let r : Array[Int32] = []
   for x in b {
     r.push(x.to_int())
   }
@@ -391,7 +474,7 @@ fn share_stringproc__bytes_to_ints(b : Bytes) -> Array[Int] {
 }
 
 ///|
-fn share_stringproc__ints_to_bytes(a : Array[Int]) -> Bytes {
+fn share_stringproc__ints_to_bytes(a : Array[Int32]) -> Bytes {
   Bytes::makei(a.length(), i => a[i].to_byte())
 }
 
@@ -408,7 +491,9 @@ fn share_stringproc__chars(v : Value) -> Array[Char] raise {
     Nil => string_chars("NIL")
     _ =>
       raise LispError::SimpleError(
-        "The value " + prin1_to_string(v) + " is not of type (OR STRING SYMBOL CHARACTER)",
+        "The value " +
+        prin1_to_string(v) +
+        " is not of type (OR STRING SYMBOL CHARACTER)",
       )
   }
 }
@@ -420,12 +505,14 @@ fn share_stringproc__str(cs : Array[Char]) -> Value {
 
 ///|
 /// A Lisp index argument (non-negative fixnum).
-fn share_stringproc__index(v : Value) -> Int raise {
+fn share_stringproc__index(v : Value) -> Int32 raise {
   match v {
     Fix(n) if n >= 0L && n <= 0x7FFFFFFFL => n.to_int()
     _ =>
       raise LispError::SimpleError(
-        "The value " + prin1_to_string(v) + " is not of type (MOD 4611686018427387901)",
+        "The value " +
+        prin1_to_string(v) +
+        " is not of type (MOD 4611686018427387901)",
       )
   }
 }
@@ -433,7 +520,11 @@ fn share_stringproc__index(v : Value) -> Int raise {
 ///|
 /// Validate the bounding indices START and END (NIL = length) of a
 /// sequence of length LEN, as SUBSEQ does.
-fn share_stringproc__bounds(len : Int, start : Value, end : Value) -> (Int, Int) raise {
+fn share_stringproc__bounds(
+  len : Int32,
+  start : Value,
+  end : Value,
+) -> (Int32, Int32) raise {
   let s = share_stringproc__index(start)
   let e = if end is Nil { len } else { share_stringproc__index(end) }
   if s > e || e > len {
@@ -446,7 +537,11 @@ fn share_stringproc__bounds(len : Int, start : Value, end : Value) -> (Int, Int)
 
 ///|
 /// (subseq str start end)
-fn share_stringproc__subseq(str : Value, start : Value, end : Value) -> Value raise {
+fn share_stringproc__subseq(
+  str : Value,
+  start : Value,
+  end : Value,
+) -> Value raise {
   let cs = share_stringproc__chars(str)
   let (s, e) = share_stringproc__bounds(cs.length(), start, end)
   share_stringproc__str(cs[s:e].to_array())
@@ -456,7 +551,7 @@ fn share_stringproc__subseq(str : Value, start : Value, end : Value) -> Value ra
 /// The upper case partner of the lower case character with code N in the
 /// common alphabets (Latin-1, Latin Extended-A, Greek, Cyrillic), or -1.
 /// Only round-trip case pairs count, as in SBCL.
-fn share_stringproc__upper_of(n : Int) -> Int {
+fn share_stringproc__upper_of(n : Int32) -> Int32 {
   if n >= 0xE0 && n <= 0xFE && n != 0xF7 {
     n - 32
   } else if n == 0xFF {
@@ -484,7 +579,7 @@ fn share_stringproc__upper_of(n : Int) -> Int {
 }
 
 ///|
-fn share_stringproc__lower_of(n : Int) -> Int {
+fn share_stringproc__lower_of(n : Int32) -> Int32 {
   if n >= 0xC0 && n <= 0xDE && n != 0xD7 {
     n + 32
   } else if n == 0x178 {
@@ -547,7 +642,7 @@ fn share_stringproc__lower_case_p(c : Char) -> Bool {
 
 ///|
 /// The code CHAR-EQUAL and friends compare (case folded to lower case).
-fn share_stringproc__equal_code(c : Char) -> Int {
+fn share_stringproc__equal_code(c : Char) -> Int32 {
   share_stringproc__char_downcase(c).to_int()
 }
 
@@ -558,14 +653,17 @@ fn share_stringproc__graphic_char_p(c : Char) -> Bool {
 }
 
 ///|
-fn share_stringproc__digit_weight(c : Char) -> Int? {
+fn share_stringproc__digit_weight(c : Char) -> Int32? {
   let n = c.to_int()
   if n >= 48 && n <= 57 {
     return Some(n - 48)
   }
   // a few Unicode decimal digit blocks
-  for z in [0x660, 0x6F0, 0x7C0, 0x966, 0x9E6, 0xA66, 0xAE6, 0xB66, 0xBE6, 0xC66,
-    0xCE6, 0xD66, 0xE50, 0xED0, 0xF20, 0x1040, 0xFF10] {
+  for
+    z in [
+      0x660, 0x6F0, 0x7C0, 0x966, 0x9E6, 0xA66, 0xAE6, 0xB66, 0xBE6, 0xC66, 0xCE6,
+      0xD66, 0xE50, 0xED0, 0xF20, 0x1040, 0xFF10,
+    ] {
     if n >= z && n <= z + 9 {
       return Some(n - z)
     }
@@ -692,12 +790,18 @@ fn init__starparse_utf_8_input_star() -> Value raise {
 /// When *parse-utf-8-input* is t read raw bytes according to the default
 /// external format (cp1252).
 fn string_to_raw_bytes(str : Value) -> Value raise {
-  let bs = share_stringproc__encode_chars(share_stringproc__chars(str), kw("cp1252"))
+  let bs = share_stringproc__encode_chars(
+    share_stringproc__chars(str),
+    kw("cp1252"),
+  )
   vector(bs.map(b => int(b)))
 }
 
 ///|
-fn set__starparse_utf_8_input_star(assign_var : Value, arg : Value) -> Value raise {
+fn set__starparse_utf_8_input_star(
+  assign_var : Value,
+  arg : Value,
+) -> Value raise {
   ignore(assign_var)
   set(
     q_ear_parse_utf_8_input,
@@ -751,14 +855,17 @@ fn share_stringproc__file_error(path : String, what : String) -> LispError {
 ///|
 fn share_stringproc__read_file_bytes(path : String) -> Bytes raise {
   @fs.read_file_to_bytes(path) catch {
-    _ =>
-      raise share_stringproc__file_error(path, "No such file or directory")
+    _ => raise share_stringproc__file_error(path, "No such file or directory")
   }
 }
 
 ///|
 /// A new character output stream on the file PATH.
-fn share_stringproc__open_output(path : String, enc : Value, append : Bool) -> Value raise {
+fn share_stringproc__open_output(
+  path : String,
+  enc : Value,
+  append : Bool,
+) -> Value raise {
   // validate the external format first
   share_stringproc__enc_canon(enc) |> ignore
   let prefix : Bytes = if append && probe_file(path) {
@@ -783,18 +890,20 @@ fn share_stringproc__open_output(path : String, enc : Value, append : Bool) -> V
     is_input: false,
     eof: false,
   }
-  share_stringproc__files.push((
-    st,
-    { path, enc, prefix, buf, output: true, text: [], closed: false },
-  ))
+  share_stringproc__files.push(
+    (st, { path, enc, prefix, buf, output: true, text: [], closed: false, }),
+  )
   Stream(st)
 }
 
 ///|
 /// The bytes of an output file stream.
-fn share_stringproc__output_bytes(f : ShareStringprocFile) -> Array[Int] raise {
+fn share_stringproc__output_bytes(
+  f : ShareStringprocFile,
+) -> Array[Int32] raise {
   let r = share_stringproc__bytes_to_ints(f.prefix)
-  for b in share_stringproc__encode_chars(string_chars(f.buf.to_string()), f.enc) {
+  for
+    b in share_stringproc__encode_chars(string_chars(f.buf.to_string()), f.enc) {
     r.push(b)
   }
   r
@@ -812,7 +921,7 @@ fn share_stringproc__write_out(f : ShareStringprocFile) -> Unit raise {
 }
 
 ///|
-fn d_openw(file : Value, enc? : Value = Nil) -> Value raise {
+fn d_openw(file : Value, enc~ : Value = Nil) -> Value raise {
   if !stringp(file) {
     s_error1(Str("openw"), Str("the")) |> ignore
   }
@@ -853,23 +962,27 @@ fn share_stringproc__inferred_or_default(
 }
 
 ///|
-fn d_opena(file : Value, enc? : Value = Nil) -> Value raise {
+fn d_opena(file : Value, enc~ : Value = Nil) -> Value raise {
   if !stringp(file) {
     s_error1(Str("opena"), Str("the")) |> ignore
   }
-  let encoding_to_use = share_stringproc__inferred_or_default(file, enc, "opena")
+  let encoding_to_use = share_stringproc__inferred_or_default(
+    file, enc, "opena",
+  )
   share_stringproc__open_output(lstring(file), encoding_to_use, true)
 }
 
 ///|
-fn d_openr(file : Value, enc? : Value = Nil) -> Value raise {
+fn d_openr(file : Value, enc~ : Value = Nil) -> Value raise {
   if !stringp(file) {
     s_error1(Str("openr"), Str("the")) |> ignore
   }
   if !probe_file(lstring(file)) {
     gf_merror(Str("`openr': file does not exist: ~m"), list([file])) |> ignore
   }
-  let encoding_to_use = share_stringproc__inferred_or_default(file, enc, "openr")
+  let encoding_to_use = share_stringproc__inferred_or_default(
+    file, enc, "openr",
+  )
   let path = lstring(file)
   let bytes = share_stringproc__bytes_to_ints(
     share_stringproc__read_file_bytes(path),
@@ -887,18 +1000,20 @@ fn d_openr(file : Value, enc? : Value = Nil) -> Value raise {
     is_input: true,
     eof: false,
   }
-  share_stringproc__files.push((
-    st,
-    {
-      path,
-      enc: encoding_to_use,
-      prefix: b"",
-      buf: StringBuilder::new(),
-      output: false,
-      text,
-      closed: false,
-    },
-  ))
+  share_stringproc__files.push(
+    (
+      st,
+      {
+        path,
+        enc: encoding_to_use,
+        prefix: b"",
+        buf: StringBuilder::new(),
+        output: false,
+        text,
+        closed: false,
+      },
+    ),
+  )
   let s = Value::Stream(st)
   if peek_char(stream=s) is Char('\u{FEFF}') {
     read_char(stream=s) |> ignore
@@ -909,8 +1024,8 @@ fn d_openr(file : Value, enc? : Value = Nil) -> Value raise {
 ///|
 fn d_make_string_input_stream(
   str : Value,
-  start? : Value = Fix(1L),
-  end? : Value = Nil,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
 ) -> Value raise {
   if !stringp(str) {
     s_error1(Str("make_string_input_stream"), Str("first")) |> ignore
@@ -943,7 +1058,9 @@ fn d_get_output_stream_string(stream : Value) -> Value raise {
     Stream({ out: Some(_), .. }) => Str(get_output_stream_string(stream))
     _ =>
       raise LispError::SimpleError(
-        "The value " + prin1_to_string(stream) + " is not of type SB-IMPL::STRING-OUTPUT-STREAM",
+        "The value " +
+        prin1_to_string(stream) +
+        " is not of type SB-IMPL::STRING-OUTPUT-STREAM",
       )
   }
 }
@@ -997,7 +1114,7 @@ fn d_flength(stream : Value) -> Value raise {
 
 ///|
 /// Number of characters consumed from an input stream.
-fn share_stringproc__input_chars_read(st : LStream) -> Int {
+fn share_stringproc__input_chars_read(st : LStream) -> Int32 {
   string_length(st.input.substring(end=st.pos)) - st.unread.length()
 }
 
@@ -1015,7 +1132,9 @@ fn share_stringproc__file_position(stream : Value, pos : Value?) -> Value raise 
         let n = share_stringproc__input_chars_read(st)
         match f {
           Some(f) =>
-            int(share_stringproc__encode_chars(f.text[0:n].to_array(), f.enc).length())
+            int(
+              share_stringproc__encode_chars(f.text[0:n].to_array(), f.enc).length(),
+            )
           None => int(n)
         }
       } else {
@@ -1058,21 +1177,23 @@ fn share_stringproc__file_position(stream : Value, pos : Value?) -> Value raise 
 }
 
 ///|
-fn d_fposition(stream : Value, pos? : Value = Nil) -> Value raise {
+fn d_fposition(stream : Value, pos~ : Value = Nil) -> Value raise {
   if !streamp(stream) {
     io_error(Str("fposition"), Str("first")) |> ignore
   }
   let mut pos = pos
-  let r = errset(() => if pos.truthy() {
-    // set file-pos, return t (or nil)
-    share_stringproc__file_position(stream, Some(num_sub(pos, int(1))))
-  } else {
-    // get file-pos, return pos (or nil)
-    pos = share_stringproc__file_position(stream, None)
+  let r = errset(() => {
     if pos.truthy() {
-      num_add(pos, int(1))
+      // set file-pos, return t (or nil)
+      share_stringproc__file_position(stream, Some(num_sub(pos, int(1))))
     } else {
-      Nil
+      // get file-pos, return pos (or nil)
+      pos = share_stringproc__file_position(stream, None)
+      if pos.truthy() {
+        num_add(pos, int(1))
+      } else {
+        Nil
+      }
     }
   })
   match r {
@@ -1119,7 +1240,7 @@ fn d_writebyte(i : Value, stream : Value) -> Value raise {
 }
 
 ///|
-fn d_freshline(stream? : Value = Nil) -> Value raise {
+fn d_freshline(stream~ : Value = Nil) -> Value raise {
   if stream.truthy() && !streamp(stream) {
     io_error(Str("freshline"), Str("optional")) |> ignore
   }
@@ -1127,7 +1248,7 @@ fn d_freshline(stream? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn d_newline(stream? : Value = Nil) -> Value raise {
+fn d_newline(stream~ : Value = Nil) -> Value raise {
   if stream.truthy() && !streamp(stream) {
     io_error(Str("newline"), Str("optional")) |> ignore
   }
@@ -1290,7 +1411,8 @@ fn d_digitcharp(mc : Value) -> Value raise {
 /// $cint returns the corresponding unicode code point.
 fn d_cint(mc : Value) -> Value raise {
   if !d_charp(mc).truthy() {
-    gf_merror(Str("`cint': argument must be a Maxima character."), Nil) |> ignore
+    gf_merror(Str("`cint': argument must be a Maxima character."), Nil)
+    |> ignore
   }
   mc2int(mc)
 }
@@ -1337,7 +1459,7 @@ fn share_stringproc__code_char(n : Value) -> Char raise {
 ///|
 /// Character names known to the port's reader of #\name (SBCL names are
 /// Unicode character names; only a few are known here).
-let share_stringproc__char_names : Array[(String, Int)] = [
+let share_stringproc__char_names : Array[(String, Int32)] = [
   ("NUL", 0),
   ("NULL", 0),
   ("SOH", 1),
@@ -1410,7 +1532,11 @@ fn share_stringproc__name_char(name : String) -> Char? {
   }
   // U+XXXX, UXXXX
   if up.has_prefix("U") && cs.length() > 1 {
-    let hex = if up.has_prefix("U+") { up.substring(start=2) } else { up.substring(start=1) }
+    let hex = if up.has_prefix("U+") {
+      up.substring(start=2)
+    } else {
+      up.substring(start=1)
+    }
     match parse_integer(hex, radix=16) {
       Some(Fix(n)) if n >= 0L && n < 0x110000L && hex.length() > 0 =>
         return Some(n.to_int().unsafe_to_char())
@@ -1434,11 +1560,13 @@ fn share_stringproc__name_char(name : String) -> Char? {
 fn d_unicode(arg : Value) -> Value raise {
   if integerp(arg) {
     // arguments larger than 16 bit might cause errors
-    errset(() => if symval(q_ear_parse_utf_8_input).truthy() {
-      let ol = uc_to_utf8(arg)
-      utf_8_m_char(int(length(ol)), ol)
-    } else {
-      Str(share_stringproc__code_char(arg).to_string())
+    errset(() => {
+      if symval(q_ear_parse_utf_8_input).truthy() {
+        let ol = uc_to_utf8(arg)
+        utf_8_m_char(int(length(ol)), ol)
+      } else {
+        Str(share_stringproc__code_char(arg).to_string())
+      }
     }).unwrap_or(Nil)
   } else if stringp(arg) {
     // (read "#\\" + name): ($ssubst "_" " " arg)
@@ -1488,7 +1616,7 @@ fn utf8_to_unicode_error() -> Value raise {
 
 ///|
 /// (ldb (byte size pos) n)
-fn share_stringproc__ldb(size : Int, pos : Int, n : Value) -> Value raise {
+fn share_stringproc__ldb(size : Int32, pos : Int32, n : Value) -> Value raise {
   logand(ash(n, -pos), int((1 << size) - 1))
 }
 
@@ -1552,12 +1680,12 @@ fn uc_to_utf8(uc : Value) -> Value raise {
 }
 
 ///|
-fn share_stringproc__code(mc : Value) -> Int raise {
+fn share_stringproc__code(mc : Value) -> Int32 raise {
   share_stringproc__lchar(l_char(mc)).to_int()
 }
 
 ///|
-fn share_stringproc__fold(mc : Value) -> Int raise {
+fn share_stringproc__fold(mc : Value) -> Int32 raise {
   share_stringproc__equal_code(share_stringproc__lchar(l_char(mc)))
 }
 
@@ -1612,12 +1740,16 @@ fn cequal(c1 : Value, c2 : Value) -> Value raise {
 
 ///|
 fn clessp(c1 : Value, c2 : Value) -> Value raise {
-  lbool(share_stringproc__lchar(c1).to_int() < share_stringproc__lchar(c2).to_int())
+  lbool(
+    share_stringproc__lchar(c1).to_int() < share_stringproc__lchar(c2).to_int(),
+  )
 }
 
 ///|
 fn cgreaterp(c1 : Value, c2 : Value) -> Value raise {
-  lbool(share_stringproc__lchar(c1).to_int() > share_stringproc__lchar(c2).to_int())
+  lbool(
+    share_stringproc__lchar(c1).to_int() > share_stringproc__lchar(c2).to_int(),
+  )
 }
 
 ///|
@@ -1857,7 +1989,7 @@ fn d_sexplode(str : Value) -> Value raise {
 
 ///|
 /// $tokens is an interface to `tokens' by Paul Graham.
-fn d_tokens(str : Value, test_? : Value = q_d_constituent) -> Value raise {
+fn d_tokens(str : Value, test_~ : Value = q_d_constituent) -> Value raise {
   if !stringp(str) {
     s_error1(Str("tokens"), Str("first")) |> ignore
   }
@@ -1866,12 +1998,10 @@ fn d_tokens(str : Value, test_? : Value = q_d_constituent) -> Value raise {
     Sym(s) => s.name
     _ => ""
   }
-  if !(
-      [
-        "constituent", "alphanumericp", "alphacharp", "digitcharp", "lowercasep", "uppercasep",
-        "charp",
-      ].contains(name)
-    ) {
+  if ![
+      "constituent", "alphanumericp", "alphacharp", "digitcharp", "lowercasep", "uppercasep",
+      "charp",
+    ].contains(name) {
     gf_merror(
       Str(
         "`tokens': optional second argument must be one of ~%\nconstituent, alphanumericp, alphacharp, digitcharp, lowercasep, uppercasep, charp",
@@ -1998,10 +2128,10 @@ fn d_split(str : Value, args : Value) -> Value raise {
 }
 
 ///|
-fn split(str : Value, ds : Value, multiple_q? : Value = t) -> Value raise {
+fn split(str : Value, ds : Value, multiple_q~ : Value = t) -> Value raise {
   let s = share_stringproc__chars(str)
   let d = share_stringproc__chars(ds)
-  let search = fn(start : Int) raise {
+  let search = fn(start : Int32) raise {
     share_stringproc__search(d, s, q_d_sequal, int(start), Nil)
   }
   let multiple = multiple_q.truthy()
@@ -2042,7 +2172,7 @@ fn split(str : Value, ds : Value, multiple_q? : Value = t) -> Value raise {
 
 ///|
 /// $sconcat for lists; optional: insert a user defined delimiter string.
-fn d_simplode(li : Value, ds? : Value = Str("")) -> Value raise {
+fn d_simplode(li : Value, ds~ : Value = Str("")) -> Value raise {
   if !listp(li) {
     gf_merror(Str("`simplode': first argument must be a list."), Nil) |> ignore
   }
@@ -2103,16 +2233,17 @@ fn utf_8_slength(str : Value) -> Value raise {
 
 ///|
 fn d_sposition(mc : Value, str : Value) -> Value raise {
-  if !(
-      stringp(mc) &&
-      (if symval(q_ear_parse_utf_8_input).truthy() {
-        to_int(d_slength(mc))
-      } else {
-        string_length(lstring(mc))
-      }) ==
-      1
-    ) {
-    gf_merror(Str("`sposition': first argument must be a Maxima character."), Nil)
+  if !(stringp(mc) &&
+    (if symval(q_ear_parse_utf_8_input).truthy() {
+      to_int(d_slength(mc))
+    } else {
+      string_length(lstring(mc))
+    }) ==
+    1) {
+    gf_merror(
+      Str("`sposition': first argument must be a Maxima character."),
+      Nil,
+    )
     |> ignore
   }
   if !stringp(str) {
@@ -2163,7 +2294,7 @@ fn utf_8_sreverse(str : Value) -> Value raise {
 }
 
 ///|
-fn d_substring(str : Value, start : Value, end? : Value = Nil) -> Value raise {
+fn d_substring(str : Value, start : Value, end~ : Value = Nil) -> Value raise {
   if !stringp(str) {
     s_error1(Str("substring"), Str("first")) |> ignore
   }
@@ -2223,7 +2354,14 @@ fn d_slesspignore(s1 : Value, s2 : Value) -> Value raise {
 
 ///|
 fn d_sgreaterpignore(s1 : Value, s2 : Value) -> Value raise {
-  scompare(s1, s2, Str("sgreaterpignore"), q_d_sequalignore, Nil, q_d_cgreaterpignore)
+  scompare(
+    s1,
+    s2,
+    Str("sgreaterpignore"),
+    q_d_sequalignore,
+    Nil,
+    q_d_cgreaterpignore,
+  )
 }
 
 ///|
@@ -2244,8 +2382,7 @@ fn scompare(
     test_,
   )
   let len = fn(s : Value) { int(string_length(lstring(s))) }
-  if pos is Nil ||
-    num_ge(pos, len(if lessp_q.truthy() { s2 } else { s1 })) {
+  if pos is Nil || num_ge(pos, len(if lessp_q.truthy() { s2 } else { s1 })) {
     Nil
   } else if num_ge(pos, len(if lessp_q.truthy() { s1 } else { s2 })) {
     t
@@ -2297,13 +2434,19 @@ fn parse_utf_8_header(str : Value, start : Value) -> Value raise {
 }
 
 ///|
-fn d_smismatch(s1 : Value, s2 : Value, test_? : Value = q_d_sequal) -> Value raise {
+fn d_smismatch(
+  s1 : Value,
+  s2 : Value,
+  test_~ : Value = q_d_sequal,
+) -> Value raise {
   if !(stringp(s1) && stringp(s2)) {
     s_error2(Str("smismatch"), Str("first two")) |> ignore
   }
   if !(eq(test_, q_d_sequal) || eq(test_, q_d_sequalignore)) {
     gf_merror(
-      Str("`smismatch': optional third argument must be `sequal' or `sequalignore'."),
+      Str(
+        "`smismatch': optional third argument must be `sequal' or `sequalignore'.",
+      ),
       Nil,
     )
     |> ignore
@@ -2369,9 +2512,9 @@ fn d_ssearch(seq : Value, str : Value, args : Value) -> Value raise {
 fn ssearch(
   seq : Value,
   str : Value,
-  test_? : Value = q_d_sequal,
-  start? : Value = Fix(0L),
-  end? : Value = Nil,
+  test_~ : Value = q_d_sequal,
+  start~ : Value = Fix(0L),
+  end~ : Value = Nil,
 ) -> Value raise {
   share_stringproc__search(
     share_stringproc__chars(seq),
@@ -2400,7 +2543,8 @@ fn s_optional_args(name : Value, str : Value, args : Value) -> Value raise {
     } else if eq(a, q_d_sequal) || eq(a, q_d_sequalignore) {
       test_ = a
     } else {
-      gf_merror(Str("~m: unsuitable optional arguments."), list([name])) |> ignore
+      gf_merror(Str("~m: unsuitable optional arguments."), list([name]))
+      |> ignore
     }
   }
   let mut args = list([
@@ -2425,20 +2569,27 @@ fn s_optional_args(name : Value, str : Value, args : Value) -> Value raise {
 // functions for string manipulation
 
 ///|
-fn d_ssubstfirst(new_ : Value, old : Value, str : Value, args : Value) -> Value raise {
+fn d_ssubstfirst(
+  new_ : Value,
+  old : Value,
+  str : Value,
+  args : Value,
+) -> Value raise {
   if !(stringp(new_) && stringp(old) && stringp(str)) {
     s_error2(Str("ssubstfirst"), Str("first three")) |> ignore
   }
   let args = s_optional_args(Str("ssubstfirst"), str, args)
   match
-    errset(() => ssubstfirst(
-      new_,
-      old,
-      str,
-      test_=nth(0, args),
-      start=nth(1, args),
-      end=nth(2, args),
-    )) {
+    errset(() => {
+      ssubstfirst(
+        new_,
+        old,
+        str,
+        test_=nth(0, args),
+        start=nth(1, args),
+        end=nth(2, args),
+      )
+    }) {
     Some(v) if v.truthy() => v
     _ => s_pos_error2(Str("ssubstfirst"))
   }
@@ -2449,10 +2600,10 @@ fn ssubstfirst(
   new_ : Value,
   old : Value,
   str : Value,
-  test_? : Value = q_d_sequal,
-  start? : Value = Fix(0L),
-  end? : Value = Nil,
-  matched_q? : Value = Nil,
+  test_~ : Value = q_d_sequal,
+  start~ : Value = Fix(0L),
+  end~ : Value = Nil,
+  matched_q~ : Value = Nil,
 ) -> Value raise {
   let len = string_length(lstring(old))
   let pos = if matched_q.truthy() {
@@ -2482,20 +2633,27 @@ fn ssubstfirst(
 }
 
 ///|
-fn d_ssubst(new_ : Value, old : Value, str : Value, args : Value) -> Value raise {
+fn d_ssubst(
+  new_ : Value,
+  old : Value,
+  str : Value,
+  args : Value,
+) -> Value raise {
   if !(stringp(new_) && stringp(old) && stringp(str)) {
     s_error2(Str("ssubst"), Str("first three")) |> ignore
   }
   let args = s_optional_args(Str("ssubst"), str, args)
   match
-    errset(() => ssubst(
-      new_,
-      old,
-      str,
-      test_=nth(0, args),
-      start=nth(1, args),
-      end=nth(2, args),
-    )) {
+    errset(() => {
+      ssubst(
+        new_,
+        old,
+        str,
+        test_=nth(0, args),
+        start=nth(1, args),
+        end=nth(2, args),
+      )
+    }) {
     Some(v) if v.truthy() => v
     _ => s_pos_error2(Str("ssubst"))
   }
@@ -2506,9 +2664,9 @@ fn ssubst(
   new_ : Value,
   old : Value,
   str : Value,
-  test_? : Value = q_d_sequal,
-  start? : Value = Fix(0L),
-  end? : Value = Nil,
+  test_~ : Value = q_d_sequal,
+  start~ : Value = Fix(0L),
+  end~ : Value = Nil,
 ) -> Value raise {
   let n = string_length(lstring(new_))
   let o = string_length(lstring(old))
@@ -2541,13 +2699,15 @@ fn d_sremovefirst(seq : Value, str : Value, args : Value) -> Value raise {
   }
   let args = s_optional_args(Str("sremovefirst"), str, args)
   match
-    errset(() => sremovefirst(
-      seq,
-      str,
-      test_=nth(0, args),
-      start=nth(1, args),
-      end=nth(2, args),
-    )) {
+    errset(() => {
+      sremovefirst(
+        seq,
+        str,
+        test_=nth(0, args),
+        start=nth(1, args),
+        end=nth(2, args),
+      )
+    }) {
     Some(v) if v.truthy() => v
     _ => s_pos_error2(Str("sremovefirst"))
   }
@@ -2557,9 +2717,9 @@ fn d_sremovefirst(seq : Value, str : Value, args : Value) -> Value raise {
 fn sremovefirst(
   seq : Value,
   str : Value,
-  test_? : Value = q_d_sequal,
-  start? : Value = Fix(0L),
-  end? : Value = Nil,
+  test_~ : Value = q_d_sequal,
+  start~ : Value = Fix(0L),
+  end~ : Value = Nil,
 ) -> Value raise {
   let len = string_length(lstring(seq))
   let pos = share_stringproc__search(
@@ -2585,13 +2745,15 @@ fn d_sremove(seq : Value, str : Value, args : Value) -> Value raise {
   }
   let args = s_optional_args(Str("sremove"), str, args)
   match
-    errset(() => sremove(
-      seq,
-      str,
-      test_=nth(0, args),
-      start=nth(1, args),
-      end=nth(2, args),
-    )) {
+    errset(() => {
+      sremove(
+        seq,
+        str,
+        test_=nth(0, args),
+        start=nth(1, args),
+        end=nth(2, args),
+      )
+    }) {
     Some(v) if v.truthy() => v
     _ => s_pos_error2(Str("sremove"))
   }
@@ -2601,9 +2763,9 @@ fn d_sremove(seq : Value, str : Value, args : Value) -> Value raise {
 fn sremove(
   seq : Value,
   str : Value,
-  test_? : Value = q_d_sequal,
-  start? : Value = Fix(0L),
-  end? : Value = Nil,
+  test_~ : Value = q_d_sequal,
+  start~ : Value = Fix(0L),
+  end~ : Value = Nil,
 ) -> Value raise {
   let sc = share_stringproc__chars(seq)
   let mut str = str
@@ -2652,7 +2814,7 @@ fn d_sinsert(seq : Value, str : Value, pos : Value) -> Value raise {
 }
 
 ///|
-fn d_ssort(str : Value, test_? : Value = q_d_clessp) -> Value raise {
+fn d_ssort(str : Value, test_~ : Value = q_d_clessp) -> Value raise {
   if !stringp(str) {
     s_error1(Str("ssort"), Str("first")) |> ignore
   }
@@ -2667,12 +2829,10 @@ fn d_ssort(str : Value, test_? : Value = q_d_clessp) -> Value raise {
       )
       |> ignore
     }
-  } else if !(
-      eq(test_, q_d_clessp) ||
-      eq(test_, q_d_cgreaterp) ||
-      eq(test_, q_d_clesspignore) ||
-      eq(test_, q_d_cgreaterpignore)
-    ) {
+  } else if !(eq(test_, q_d_clessp) ||
+    eq(test_, q_d_cgreaterp) ||
+    eq(test_, q_d_clesspignore) ||
+    eq(test_, q_d_cgreaterpignore)) {
     gf_merror(
       Str(
         "`ssort': optional second argument must be one of ~%clessp[ignore], cgreaterp[ignore]",
@@ -2686,7 +2846,9 @@ fn d_ssort(str : Value, test_? : Value = q_d_clessp) -> Value raise {
     utf_8_ssort(str, test_~)
   } else {
     let cs = share_stringproc__chars(str).map(c => Value::Char(c))
-    let sorted = share_stringproc__stable_sort(cs, (a, b) => funcall(test_, [a, b]).truthy())
+    let sorted = share_stringproc__stable_sort(cs, (a, b) => {
+      funcall(test_, [a, b]).truthy()
+    })
     let out : Array[Char] = []
     for c in sorted {
       out.push(share_stringproc__lchar(c))
@@ -2696,7 +2858,7 @@ fn d_ssort(str : Value, test_? : Value = q_d_clessp) -> Value raise {
 }
 
 ///|
-fn utf_8_ssort(str : Value, test_? : Value = q_clessp) -> Value raise {
+fn utf_8_ssort(str : Value, test_~ : Value = q_clessp) -> Value raise {
   let lessp = equal(test_, q_clessp)
   let mut ol = vector_to_list(string_to_raw_bytes(str))
   let code_pts : Array[Value] = []
@@ -2705,10 +2867,12 @@ fn utf_8_ssort(str : Value, test_? : Value = q_clessp) -> Value raise {
     ol = rest
     code_pts.insert(0, utf8_to_uc(utf8))
   }
-  let sorted = share_stringproc__stable_sort(code_pts, (a, b) => if lessp {
-    num_lt(a, b)
-  } else {
-    num_gt(a, b)
+  let sorted = share_stringproc__stable_sort(code_pts, (a, b) => {
+    if lessp {
+      num_lt(a, b)
+    } else {
+      num_gt(a, b)
+    }
   })
   let sb = StringBuilder::new()
   for n in sorted {
@@ -2746,7 +2910,11 @@ fn d_strimr(seq : Value, str : Value) -> Value raise {
 fn share_stringproc__case_fun(up : Bool) -> Value {
   lfunc(if up { "string-upcase" } else { "string-downcase" }, args => {
     let cs = share_stringproc__chars(arg(args, 0))
-    let (s, e) = share_stringproc__bounds(cs.length(), arg(args, 1), arg(args, 2))
+    let (s, e) = share_stringproc__bounds(
+      cs.length(),
+      arg(args, 1),
+      arg(args, 2),
+    )
     for i in s..<e {
       cs[i] = if up {
         share_stringproc__char_upcase(cs[i])
@@ -2759,13 +2927,27 @@ fn share_stringproc__case_fun(up : Bool) -> Value {
 }
 
 ///|
-fn d_supcase(str : Value, start? : Value = Fix(1L), end? : Value = Nil) -> Value raise {
+fn d_supcase(
+  str : Value,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
+) -> Value raise {
   change_case(str, Str("supcase"), share_stringproc__case_fun(true), start, end)
 }
 
 ///|
-fn d_sdowncase(str : Value, start? : Value = Fix(1L), end? : Value = Nil) -> Value raise {
-  change_case(str, Str("sdowncase"), share_stringproc__case_fun(false), start, end)
+fn d_sdowncase(
+  str : Value,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
+) -> Value raise {
+  change_case(
+    str,
+    Str("sdowncase"),
+    share_stringproc__case_fun(false),
+    start,
+    end,
+  )
 }
 
 ///|
@@ -2782,12 +2964,14 @@ fn change_case(
   let start = num_sub(start, int(1))
   let end = if end.truthy() { num_sub(end, int(1)) } else { end }
   match
-    errset(() => if symval(q_ear_parse_utf_8_input).truthy() {
-      let ov = string_to_raw_bytes(str)
-      let args = utf_8_fix_start_end(ov, list([Nil, start, end]))
-      funcall(sfun, [str, cadr(args), caddr(args)])
-    } else {
-      funcall(sfun, [str, start, end])
+    errset(() => {
+      if symval(q_ear_parse_utf_8_input).truthy() {
+        let ov = string_to_raw_bytes(str)
+        let args = utf_8_fix_start_end(ov, list([Nil, start, end]))
+        funcall(sfun, [str, cadr(args), caddr(args)])
+      } else {
+        funcall(sfun, [str, start, end])
+      }
     }) {
     Some(v) if v.truthy() => v
     _ => s_pos_error2(name)
@@ -2795,7 +2979,11 @@ fn change_case(
 }
 
 ///|
-fn d_sinvertcase(str : Value, start? : Value = Fix(1L), end? : Value = Nil) -> Value raise {
+fn d_sinvertcase(
+  str : Value,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
+) -> Value raise {
   if !stringp(str) {
     s_error1(Str("sinvertcase"), Str("first")) |> ignore
   }

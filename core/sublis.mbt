@@ -66,10 +66,7 @@ fn msublis_setup() -> Value raise {
     |> ignore
     let temp1 = getopr(temp)
     if !eq(temp, temp1) {
-      set_symbol_plist(
-        temp1,
-        list_star([marker, cdar(x), symbol_plist(temp1)]),
-      )
+      set_symbol_plist(temp1, list_star([marker, cdar(x), symbol_plist(temp1)]))
       |> ignore
       // Remember extra cleanup
       set(q_s, cons(ncons(temp1), symval(q_s))) |> ignore
@@ -100,7 +97,6 @@ fn sublis__array_flag(form : Value) -> Value {
 ///|
 fn sublis__unsetup_quiet() -> Unit {
   let _ = msublis_unsetup() catch { _ => Nil }
-
 }
 
 ///|
@@ -146,9 +142,11 @@ fn msublis_subst(form : Value, flag : Value) -> Value raise {
           !(eq(car(caar_value), q_lambda) || eq(caar(caar_value), q_lambda)) ||
           symval(q_d_sublis_apply_lambda) is Nil
         ) {
-        list_star(
-          [cons(q_mqapply, sublis__array_flag(form)), caar_value, cdr_value],
-        )
+        list_star([
+          cons(q_mqapply, sublis__array_flag(form)),
+          caar_value,
+          cdr_value,
+        ])
       } else {
         cons(cons(caar_value, sublis__array_flag(form)), cdr_value)
       }

@@ -15,7 +15,7 @@ fn d_mathml() -> Value raise {
 
 ///|
 /// mltoma is the top-level mathml input function
-fn mltoma(ear_in? : Value = Nil) -> Value raise {
+fn mltoma(ear_in~ : Value = Nil) -> Value raise {
   with_special(q_ear_in, ear_in, () => {
     if symval(q_ear_in) is Nil {
       set(q_ear_in, t) |> ignore
@@ -164,7 +164,10 @@ fn ml_ci(attributes : Value) -> Value raise {
     } else {
       // normal identifier
       share_mathml_maxima__read_from_string(
-        "$" + share_mathml_maxima__str(share_mathml_maxima__coerce_string(get_token())),
+        "$" +
+        share_mathml_maxima__str(
+          share_mathml_maxima__coerce_string(get_token()),
+        ),
       )
     }
     get_token() |> ignore // skip to >
@@ -236,13 +239,13 @@ fn share_mathml_maxima__char(c : Value) -> Char raise {
 }
 
 ///|
-fn get_tag(endc? : Value = Char('>')) -> Value raise {
+fn get_tag(endc~ : Value = Char('>')) -> Value raise {
   get_tag_mv(endc~).0
 }
 
 ///|
 /// GET-TAG returns the two values of GET-ATAG: the tag and its attributes.
-fn get_tag_mv(endc? : Value = Char('>')) -> (Value, Value) raise {
+fn get_tag_mv(endc~ : Value = Char('>')) -> (Value, Value) raise {
   let c = next_char()
   if share_mathml_maxima__char(c) != '<' {
     return (Nil, Nil)
@@ -251,7 +254,7 @@ fn get_tag_mv(endc? : Value = Char('>')) -> (Value, Value) raise {
 }
 
 ///|
-fn get_atag(endc? : Value = Nil) -> (Value, Value) raise {
+fn get_atag(endc~ : Value = Nil) -> (Value, Value) raise {
   let str = get_str(endc~)
   if str is Nil {
     return (Nil, Nil)
@@ -262,7 +265,10 @@ fn get_atag(endc? : Value = Nil) -> (Value, Value) raise {
   )
   let tag = car(tag_attributes)
   let attributes = mapcar(a => split_attribute(a), cdr(tag_attributes))
-  (share_mathml_maxima__read_from_string(share_mathml_maxima__str(tag)), attributes)
+  (
+    share_mathml_maxima__read_from_string(share_mathml_maxima__str(tag)),
+    attributes,
+  )
 }
 
 ///|
@@ -334,7 +340,7 @@ fn find_attribute(attr : Value, attrs_list : Value) -> Value raise {
 }
 
 ///|
-fn get_str(endc? : Value = Nil) -> Value raise {
+fn get_str(endc~ : Value = Nil) -> Value raise {
   let str = get_token(endc~)
   if str.truthy() {
     share_mathml_maxima__coerce_string(str)
@@ -345,7 +351,7 @@ fn get_str(endc? : Value = Nil) -> Value raise {
 
 ///|
 /// returns list of chars for next token
-fn get_token(endc? : Value = Nil) -> Value raise {
+fn get_token(endc~ : Value = Nil) -> Value raise {
   // Read at least one char ...
   let in_ = symval(q_ear_in)
   let mut c = tyi(stream=in_, eof_option=Fix(-1L))
@@ -354,9 +360,8 @@ fn get_token(endc? : Value = Nil) -> Value raise {
     if equal(c, Fix(-1L)) {
       break
     }
-    if endc.truthy() && share_mathml_maxima__char(c) == share_mathml_maxima__char(
-        endc,
-      ) {
+    if endc.truthy() &&
+      share_mathml_maxima__char(c) == share_mathml_maxima__char(endc) {
       break
     }
     if endc is Nil &&
@@ -395,7 +400,9 @@ fn get_op() -> Value raise {
     if op is Nil {
       merr("get-op: invalid null function", []) |> ignore
     }
-    let opa = share_mathml_maxima__read_from_string(share_mathml_maxima__str(op))
+    let opa = share_mathml_maxima__read_from_string(
+      share_mathml_maxima__str(op),
+    )
     let opa = get(opa, q_mmfun)
     get_token() |> ignore
     if opa.truthy() {
@@ -472,9 +479,9 @@ fn init_share_mathml_maxima() -> Unit raise {
   set(q_parse_tyipeek, Nil) |> ignore // look-ahead in nparse.lisp
   defvar_init(q_ear_in, symval(q_ear_parse_stream))
   let s = (x : String) => Value::Str(x)
-  let mm = (name : Value, v : String) => set_table(
-    list([name, list([q_mmfun, s(v)])]),
-  )
+  let mm = (name : Value, v : String) => {
+    set_table(list([name, list([q_mmfun, s(v)])]))
+  }
   let table : Array[(Value, String)] = [
     (sym("%ln"), "ln/"),
     (q_p_log, "log/"),

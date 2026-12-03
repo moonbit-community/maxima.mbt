@@ -160,10 +160,9 @@ fn d_ratvars(args : Value) -> Value raise {
 
 ///|
 fn mapfr1(l : Value, varlist : Value) -> Value raise {
-  with_special(q_varlist, varlist, () => mapcar(
-    z => fr1(z, symval(q_varlist)),
-    l,
-  ))
+  with_special(q_varlist, varlist, () => {
+    mapcar(z => fr1(z, symval(q_varlist)), l)
+  })
 }
 
 ///|
@@ -218,8 +217,10 @@ fn d_totaldisrep(l : Value) -> Value raise {
 ///|
 fn joinvarlist(cdrl : Value) -> Value raise {
   mapc(
-    z => if !memalike(z, symval(q_varlist)).truthy() {
-      set(q_varlist, cons(z, symval(q_varlist))) |> ignore
+    z => {
+      if !memalike(z, symval(q_varlist)).truthy() {
+        set(q_varlist, cons(z, symval(q_varlist))) |> ignore
+      }
     },
     reverse(mapfr1(cdrl, Nil)),
   )
@@ -270,10 +271,12 @@ fn d_sqfr(x : Value) -> Value raise {
       (q_d_keepfloat, Nil),
       (q_d_ratfac, Nil),
     ],
-    () => sublis(
-      list2(cons(q_factored, q_sqfred), cons(q_irreducible, q_sqfr)),
-      ffactor(x, q_psqfr),
-    ),
+    () => {
+      sublis(
+        list2(cons(q_factored, q_sqfred), cons(q_irreducible, q_sqfr)),
+        ffactor(x, q_psqfr),
+      )
+    },
   )
 }
 
@@ -320,15 +323,17 @@ fn factoralg(p : Value) -> Value raise {
   set(q_ans, partition(symval(q_ans), car(last(symval(q_varlist))), Fix(1L)))
   |> ignore
   let ans = symval(q_ans)
-  let f = with_special(q_dosimp, t, () => muln_([
-    mk(q_rat, [Fix(1L), symval(q_adn_star)]),
-    car(ans),
-    if symval(q_alc).truthy() {
-      pdis(symval(q_alc))
-    } else {
-      Fix(1L)
-    },
-  ]))
+  let f = with_special(q_dosimp, t, () => {
+    muln_([
+      mk(q_rat, [Fix(1L), symval(q_adn_star)]),
+      car(ans),
+      if symval(q_alc).truthy() {
+        pdis(symval(q_alc))
+      } else {
+        Fix(1L)
+      },
+    ])
+  })
   muln_([f, cdr(ans)])
 }
 
@@ -337,11 +342,13 @@ fn factoralg(p : Value) -> Value raise {
 fn albk(p : Value) -> Value raise {
   let alpha = pdis(symval(q_ear_alpha))
   // don't multiply them back out
-  with_specials([(q_ear_alpha, alpha), (q_d_ratfac, t)], () => maxima_substitute(
-    list3(list2(q_mtimes, q_simp), symval(q_mplc_star), symval(q_ear_alpha)),
-    symval(q_ear_alpha),
-    p,
-  ))
+  with_specials([(q_ear_alpha, alpha), (q_d_ratfac, t)], () => {
+    maxima_substitute(
+      list3(list2(q_mtimes, q_simp), symval(q_mplc_star), symval(q_ear_alpha)),
+      symval(q_ear_alpha),
+      p,
+    )
+  })
 }
 
 ///|
@@ -384,9 +391,9 @@ fn d_factor(e : Value, mp? : Value) -> Value raise {
         cdddr(ans) is Nil &&
         equal(cadr(ans), Fix(-1L)) &&
         mplusp(caddr(ans)).truthy() {
-        with_specials([(q_d_expop, Fix(0L)), (q_d_expon, Fix(0L))], () => d_multthru(
-          ans,
-        ))
+        with_specials([(q_d_expop, Fix(0L)), (q_d_expon, Fix(0L))], () => {
+          d_multthru(ans)
+        })
       } else {
         ans
       }
@@ -440,11 +447,9 @@ fn factor(e : Value, mp? : Value) -> Value raise {
       return p
     }
     if d_numberp(p).truthy() {
-      return with_special(
-        q_d_factorflag,
-        lbool(!symval(q_scanmapp).truthy()),
-        () => factornumber(p),
-      )
+      return with_special(q_d_factorflag, lbool(!symval(q_scanmapp).truthy()), () => {
+        factornumber(p)
+      })
     }
     if mbagp(p).truthy() {
       let p0 = p
@@ -471,14 +476,15 @@ fn factor(e : Value, mp? : Value) -> Value raise {
         let minpoly = symval(q_minpoly_star)
         let bad = atom(minpoly) ||
           !univar(cdr(minpoly)).truthy() ||
-          ratmac__lt(cadr(minpoly), Fix(2L)) || {
+          ratmac__lt(cadr(minpoly), Fix(2L)) ||
+          ({
             // Detect a reducible polynomial: factor MINPOLY* with GAUSS = NIL,
             // skip over the content and see if there is more than one factor
             // or the single factor has a multiplicity > 1.
             let pfac = with_special(q_gauss, Nil, () => pfactor(minpoly))
             let facs = if atom(car(pfac)) { cddr(pfac) } else { pfac }
             cddr(facs).truthy() || ratmac__gt(cadr(facs), Fix(1L))
-          }
+          })
         if bad {
           merr(
             "factor: second argument must be an irreducible, nonlinear, univariate polynomial; found: ~M",
@@ -514,11 +520,9 @@ fn factor(e : Value, mp? : Value) -> Value raise {
     }
     if numberp(p) {
       let p0 = p
-      return with_special(
-        q_d_factorflag,
-        lbool(!symval(q_scanmapp).truthy()),
-        () => factornumber(p0),
-      )
+      return with_special(q_d_factorflag, lbool(!symval(q_scanmapp).truthy()), () => {
+        factornumber(p0)
+      })
     }
     set(q_d_negdistrib, Nil) |> ignore
     let p0 = p
@@ -528,9 +532,9 @@ fn factor(e : Value, mp? : Value) -> Value raise {
     )
   }
   let p0 = p
-  p = with_specials([(q_d_expop, Fix(0L)), (q_d_expon, Fix(0L))], () => simplify(
-    p0,
-  ))
+  p = with_specials([(q_d_expop, Fix(0L)), (q_d_expon, Fix(0L))], () => {
+    simplify(p0)
+  })
   if mnump(p).truthy() {
     return factornumber(p)
   } else if atom(p) {
@@ -771,11 +775,7 @@ fn d_content(x : Value, vars : Value) -> Value raise {
   }
   x = rcontent(x)
   y = cons(Fix(1L), y)
-  h = list3(
-    list1(q_mlist),
-    cons(h, rattimes(car(x), y, Nil)),
-    cons(h, cadr(x)),
-  )
+  h = list3(list1(q_mlist), cons(h, rattimes(car(x), y, Nil)), cons(h, cadr(x)))
   if formflag {
     h
   } else {
@@ -1037,11 +1037,14 @@ fn prenumber(v : Value, n : Value) -> Value raise {
 fn rget(genv : Value) -> Value raise {
   let lvl = symval(q_d_ratwtlvl)
   let zero = lvl.truthy() &&
-    (fixnump(lvl) ||
-    merr("rat: 'ratwtlvl' must be an integer; found: ~M", [lvl]).truthy()) && {
+    (
+      fixnump(lvl) ||
+      merr("rat: 'ratwtlvl' must be an integer; found: ~M", [lvl]).truthy()
+    ) &&
+    ({
       let w = get(genv, q_d_ratweight)
       ratmac__gt(if w.truthy() { w } else { Fix(-1L) }, lvl)
-    }
+    })
   cons(if zero { Fix(0L) } else { pget(genv) }, Fix(1L))
 }
 
@@ -1259,7 +1262,11 @@ fn newvarmexpt(x : Value, e : Value, flag : Value) -> Value raise {
       // X=B^(P/Q) FOR P AND Q INTEGERS
       if minusp(cadr(e)) || ratmac__gt(cadr(e), Fix(1L)) {
         topexp = num_mul(topexp, cadr(e))
-        x = list3(list1(q_mexpt), cadr(x), list3(list1(q_rat), Fix(1L), caddr(e)))
+        x = list3(
+          list1(q_mexpt),
+          cadr(x),
+          list3(list1(q_rat), Fix(1L), caddr(e)),
+        )
       }
       if flag_ || numberp(cadr(x)) {
         ()
@@ -1303,11 +1310,13 @@ fn newvarmexpt(x : Value, e : Value, flag : Value) -> Value raise {
       x = cons(
         list1(q_mtimes),
         mapcar(
-          ll => list3(
-            list1(q_mexpt),
-            base,
-            simplify(list3(list1(q_mtimes), te, ll)),
-          ),
+          ll => {
+            list3(
+              list1(q_mexpt),
+              base,
+              simplify(list3(list1(q_mtimes), te, ll)),
+            )
+          },
           cdr(e),
         ),
       )
@@ -1384,7 +1393,8 @@ fn newvar1(x : Value) -> Value raise {
   } else if eq(caar(x), q_mexpt) {
     newvarmexpt(x, caddr(x), Nil)
   } else if eq(caar(x), q_mrat) {
-    if symval(q_ear_withinratf).truthy() && memq(q_trunc, cdr(cddar(x))).truthy() {
+    if symval(q_ear_withinratf).truthy() &&
+      memq(q_trunc, cdr(cddar(x))).truthy() {
       throw_tag(q_ratf, q_p_op_pct) |> ignore
     }
     if symval(q_d_ratfac).truthy() {
@@ -1479,10 +1489,7 @@ fn unify_radicals(l : Value, pairs : Value) -> (Value, Value) raise {
           for m in cdr(c).iter() {
             l = remove(m, l)
             if !alike1(m, k).truthy() {
-              pairs = cons(
-                cons(m, cons(k, num_div(n, caddr(caddr(m))))),
-                pairs,
-              )
+              pairs = cons(cons(m, cons(k, num_div(n, caddr(caddr(m))))), pairs)
             }
           }
           if !(memalike(k, l).truthy() ||
@@ -1499,9 +1506,11 @@ fn unify_radicals(l : Value, pairs : Value) -> (Value, Value) raise {
 ///|
 /// Put radicands on initial varlist?
 fn fr1(x : Value, varlist : Value) -> Value raise {
-  if (symbolp(x) &&
-    !symval(q_d_algebraic).truthy() &&
-    !symval(q_d_ratwtlvl).truthy()) ||
+  if (
+      symbolp(x) &&
+      !symval(q_d_algebraic).truthy() &&
+      !symval(q_d_ratwtlvl).truthy()
+    ) ||
     (integerp(x) && !symval(q_modulus).truthy()) {
     // early exit for symbols and integers
     return x
@@ -1523,10 +1532,7 @@ fn fr1(x : Value, varlist : Value) -> Value raise {
   let mut nvarlist = mapcar(v => fr_args(v), symval(q_vlist))
   if !symval(q_ear_ratsimp).truthy() {
     // *ratsimp* not set for initial varlist
-    set(
-      q_varlist,
-      nconc(sortgreat(symval(q_vlist)), symval(q_varlist)),
-    )
+    set(q_varlist, nconc(sortgreat(symval(q_vlist)), symval(q_varlist)))
     |> ignore
     return rdis(cdr(ratrep_star(x)))
   }
@@ -1605,9 +1611,9 @@ fn fr1(x : Value, varlist : Value) -> Value raise {
 
 ///|
 fn ratsimp(x : Value, varlist : Value, genvar : Value) -> Value raise {
-  with_specials([(q_varlist, varlist), (q_genvar, genvar)], () => d_ratdisrep(
-    ratf(x),
-  ))
+  with_specials([(q_varlist, varlist), (q_genvar, genvar)], () => {
+    d_ratdisrep(ratf(x))
+  })
 }
 
 ///|
@@ -1650,10 +1656,9 @@ fn zp(x : Value) -> Value raise {
     list3(
       car(x),
       cadr(x),
-      with_specials(
-        [(q_varlist, symval(q_varlist)), (q_ear_ratsimp, Nil)],
-        () => d_ratexpand(caddr(x)),
-      ),
+      with_specials([(q_varlist, symval(q_varlist)), (q_ear_ratsimp, Nil)], () => {
+        d_ratexpand(caddr(x))
+      }),
     )
   } else {
     x
@@ -1727,11 +1732,13 @@ fn ration1(x : Value) -> Value raise {
   let mut oden : Value = Fix(0L)
   while true {
     if xx - to_double(a) == 0.0 ||
-      (!zerop(den) &&
-      !num_gt(
-        Flo(((xd - to_double(num) / to_double(den)) / xd).abs()),
-        rateps,
-      )) {
+      (
+        !zerop(den) &&
+        !num_gt(
+          Flo(((xd - to_double(num) / to_double(den)) / xd).abs()),
+          rateps,
+        )
+      ) {
       return cons(num, den)
     }
     let y = 1.0 / (xx - to_double(a))
@@ -1853,9 +1860,9 @@ fn d_ratexpand(x : Value) -> Value raise {
   if mbagp(x).truthy() {
     cons(car(x), mapcar(y => d_ratexpand(y), cdr(x)))
   } else {
-    with_specials([(q_d_ratexpand, t), (q_d_ratfac, Nil)], () => ratdisrep(
-      ratf(x),
-    ))
+    with_specials([(q_d_ratexpand, t), (q_d_ratfac, Nil)], () => {
+      ratdisrep(ratf(x))
+    })
   }
 }
 
@@ -1874,13 +1881,15 @@ fn pdisrep_starexpand(a : Value, b : Value) -> Value raise {
     )
   } else {
     mapcar(
-      z => if equal(z, Fix(1L)) {
-        b
-      } else {
-        cons(
-          list2(q_mtimes, q_ratsimp),
-          nconc(pdisrep_starchk(z), pdisrep_starchk(b)),
-        )
+      z => {
+        if equal(z, Fix(1L)) {
+          b
+        } else {
+          cons(
+            list2(q_mtimes, q_ratsimp),
+            nconc(pdisrep_starchk(z), pdisrep_starchk(b)),
+          )
+        }
       },
       cdr(a),
     )
@@ -1945,10 +1954,12 @@ fn ratdisrepd(x : Value) -> Value raise {
     gl = cdr(gl)
     vl = cdr(vl)
   }
-  with_special(q_varlist, caddar(x), () => if memq(q_trunc, car(x)).truthy() {
-    srdisrep(x)
-  } else {
-    cdisrep(cdr(x))
+  with_special(q_varlist, caddar(x), () => {
+    if memq(q_trunc, car(x)).truthy() {
+      srdisrep(x)
+    } else {
+      cdisrep(cdr(x))
+    }
   })
 }
 
@@ -1958,12 +1969,10 @@ fn cdisrep(x : Value) -> Value raise {
     return Fix(0L)
   }
   if equal(Fix(1L), cdr(x)) ||
-    (
-      match cdr(x) {
-        Flo(d) => d == 1.0
-        _ => false
-      }
-    ) {
+    (match cdr(x) {
+      Flo(d) => d == 1.0
+      _ => false
+    }) {
     return pdisrep(car(x))
   }
   if floatp(cdr(x)) {

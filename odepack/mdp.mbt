@@ -2,24 +2,39 @@
 // share/odepack/src/mdp.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine MDP (share/odepack/src/mdp.lisp).
-pub fn mdp(k : Int, ek : Int, tail : Int, v : FixedArray[Int], v_off : Int, l : FixedArray[Int], l_off : Int, head : FixedArray[Int], head_off : Int, last_ : FixedArray[Int], last__off : Int, next : FixedArray[Int], next_off : Int, mark : FixedArray[Int], mark_off : Int) -> (Int, Int) {
+pub fn mdp(
+  k : Int32,
+  ek : Int32,
+  tail : Int32,
+  v : FixedArray[Int32],
+  v_off : Int32,
+  l : FixedArray[Int32],
+  l_off : Int32,
+  head : FixedArray[Int32],
+  head_off : Int32,
+  last_ : FixedArray[Int32],
+  last__off : Int32,
+  next : FixedArray[Int32],
+  next_off : Int32,
+  mark : FixedArray[Int32],
+  mark_off : Int32,
+) -> (Int32, Int32) {
   let mut k = k
   let mut tail = tail
-  let mut tag : Int = 0
-  let mut free : Int = 0
-  let mut li : Int = 0
-  let mut vi : Int = 0
-  let mut lvi : Int = 0
-  let mut evi : Int = 0
-  let mut s : Int = 0
-  let mut ls : Int = 0
-  let mut es : Int = 0
-  let mut ilp : Int = 0
-  let mut ilpmax : Int = 0
-  let mut i : Int = 0
+  let mut tag : Int32 = 0
+  let mut free : Int32 = 0
+  let mut li : Int32 = 0
+  let mut vi : Int32 = 0
+  let mut lvi : Int32 = 0
+  let mut evi : Int32 = 0
+  let mut s : Int32 = 0
+  let mut ls : Int32 = 0
+  let mut es : Int32 = 0
+  let mut ilp : Int32 = 0
+  let mut ilpmax : Int32 = 0
+  let mut i : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -49,18 +64,21 @@ pub fn mdp(k : Int, ek : Int, tail : Int, v : FixedArray[Int], v_off : Int, l : 
                   pc5 = 1
                   continue tb4~
                 }
-                head[head_off + ((-last_[last__off + (vi - 1)]) - 1)] = next[next_off + (vi - 1)]
+                head[head_off + (-last_[last__off + (vi - 1)] - 1)] = next[next_off +
+                  (vi - 1)]
                 pc5 = 2
                 continue tb4~
               }
               1 => {
-                next[next_off + (last_[last__off + (vi - 1)] - 1)] = next[next_off + (vi - 1)]
+                next[next_off + (last_[last__off + (vi - 1)] - 1)] = next[next_off +
+                  (vi - 1)]
                 pc5 = 2
                 continue tb4~
               }
               2 => {
                 if next[next_off + (vi - 1)] > 0 {
-                  last_[last__off + (next[next_off + (vi - 1)] - 1)] = last_[last__off + (vi - 1)]
+                  last_[last__off + (next[next_off + (vi - 1)] - 1)] = last_[last__off +
+                    (vi - 1)]
                 }
                 pc5 = 3
                 continue tb4~
@@ -158,9 +176,7 @@ pub fn mdp(k : Int, ek : Int, tail : Int, v : FixedArray[Int], v_off : Int, l : 
         l[l_off + (tail - 1)] = 0
         return (k, tail)
       }
-      2 => {
-        return (k, tail)
-      }
+      2 => return (k, tail)
       _ => panic()
     }
   }

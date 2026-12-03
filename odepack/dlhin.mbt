@@ -2,7 +2,6 @@
 // share/odepack/src/dlhin.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlhin_half : Double = 0.5
 
@@ -17,12 +16,40 @@ let dlhin_two : Double = 2.0
 
 ///|
 /// Translated from ODEPACK routine DLHIN (share/odepack/src/dlhin.lisp).
-pub fn dlhin(neq : FixedArray[Int], n : Int, t0 : Double, y0 : FixedArray[Double], y0_off : Int, ydot : FixedArray[Double], ydot_off : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, tout : Double, uround : Double, ewt : FixedArray[Double], ewt_off : Int, itol : Int, atol : FixedArray[Double], y : FixedArray[Double], temp : FixedArray[Double], temp_off : Int, h0 : Double, niter : Int, ier : Int) -> (Double, Int, Int) raise {
+pub fn dlhin(
+  neq : FixedArray[Int32],
+  n : Int32,
+  t0 : Double,
+  y0 : FixedArray[Double],
+  y0_off : Int32,
+  ydot : FixedArray[Double],
+  ydot_off : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  tout : Double,
+  uround : Double,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+  itol : Int32,
+  atol : FixedArray[Double],
+  y : FixedArray[Double],
+  temp : FixedArray[Double],
+  temp_off : Int32,
+  h0 : Double,
+  niter : Int32,
+  ier : Int32,
+) -> (Double, Int32, Int32) raise {
   let mut h0 = h0
   let mut niter = niter
   let mut ier = ier
-  let mut i : Int = 0
-  let mut iter : Int = 0
+  let mut i : Int32 = 0
+  let mut iter : Int32 = 0
   let mut afi : Double = 0.0
   let mut atoli : Double = 0.0
   let mut delyi : Double = 0.0
@@ -40,9 +67,9 @@ pub fn dlhin(neq : FixedArray[Int], n : Int, t0 : Double, y0 : FixedArray[Double
     match pc2 {
       0 => {
         niter = 0
-        tdist = d_abs((tout - t0))
-        tround = uround * (d_max(d_abs(t0), d_abs(tout)))
-        if tdist < (dlhin_two * tround) {
+        tdist = d_abs(tout - t0)
+        tround = uround * d_max(d_abs(t0), d_abs(tout))
+        if tdist < dlhin_two * tround {
           pc2 = 4
           continue tb1~
         }
@@ -52,19 +79,19 @@ pub fn dlhin(neq : FixedArray[Int], n : Int, t0 : Double, y0 : FixedArray[Double
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          if (itol == 2) || (itol == 4) {
+          if itol == 2 || itol == 4 {
             atoli = atol[i - 1]
           }
-          delyi = (dlhin_pt1 * (d_abs(y0[y0_off + (i - 1)]))) + atoli
+          delyi = dlhin_pt1 * d_abs(y0[y0_off + (i - 1)]) + atoli
           afi = d_abs(ydot[ydot_off + (i - 1)])
-          if (afi * hub) > delyi {
+          if afi * hub > delyi {
             hub = delyi / afi
           }
           i = i + 1
           cnt3 = cnt3 - 1
         }
         iter = 0
-        hg = f_sqrt((hlb * hub))
+        hg = f_sqrt(hlb * hub)
         if hub < hlb {
           h0 = hg
           pc2 = 3
@@ -78,7 +105,7 @@ pub fn dlhin(neq : FixedArray[Int], n : Int, t0 : Double, y0 : FixedArray[Double
         let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          y[i - 1] = y0[y0_off + (i - 1)] + (hg * ydot[ydot_off + (i - 1)])
+          y[i - 1] = y0[y0_off + (i - 1)] + hg * ydot[ydot_off + (i - 1)]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -86,15 +113,18 @@ pub fn dlhin(neq : FixedArray[Int], n : Int, t0 : Double, y0 : FixedArray[Double
         let mut cnt5 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          temp[temp_off + (i - 1)] = (temp[temp_off + (i - 1)] - ydot[ydot_off + (i - 1)]) / hg
+          temp[temp_off + (i - 1)] = (
+              temp[temp_off + (i - 1)] - ydot[ydot_off + (i - 1)]
+            ) /
+            hg
           i = i + 1
           cnt5 = cnt5 - 1
         }
         yddnrm = dvnorm(n, temp, temp_off, ewt, ewt_off)
-        if ((yddnrm * hub) * hub) > dlhin_two {
-          hnew = f_sqrt((dlhin_two / yddnrm))
+        if yddnrm * hub * hub > dlhin_two {
+          hnew = f_sqrt(dlhin_two / yddnrm)
         } else {
-          hnew = f_sqrt((hg * hub))
+          hnew = f_sqrt(hg * hub)
         }
         iter = iter + 1
         if iter >= 4 {
@@ -102,11 +132,11 @@ pub fn dlhin(neq : FixedArray[Int], n : Int, t0 : Double, y0 : FixedArray[Double
           continue tb1~
         }
         hrat = hnew / hg
-        if (hrat > dlhin_half) && (hrat < dlhin_two) {
+        if hrat > dlhin_half && hrat < dlhin_two {
           pc2 = 2
           continue tb1~
         }
-        if (iter >= 2) && (hnew > (dlhin_two * hg)) {
+        if iter >= 2 && hnew > dlhin_two * hg {
           hnew = hg
           pc2 = 2
           continue tb1~
@@ -127,7 +157,7 @@ pub fn dlhin(neq : FixedArray[Int], n : Int, t0 : Double, y0 : FixedArray[Double
         continue tb1~
       }
       3 => {
-        h0 = d_sign(h0, (tout - t0))
+        h0 = d_sign(h0, tout - t0)
         dcopy(n, y0, y0_off, 1, y, 0, 1)
         niter = iter
         ier = 0
@@ -137,9 +167,7 @@ pub fn dlhin(neq : FixedArray[Int], n : Int, t0 : Double, y0 : FixedArray[Double
         ier = -1
         return (h0, niter, ier)
       }
-      5 => {
-        return (h0, niter, ier)
-      }
+      5 => return (h0, niter, ier)
       _ => panic()
     }
   }

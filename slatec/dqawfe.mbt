@@ -2,7 +2,6 @@
 // src/numerical/slatec/dqawfe.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dqawfe_p : Double = 0.9
 
@@ -11,7 +10,41 @@ let dqawfe_pi_ : Double = 3.141592653589793
 
 ///|
 /// Translated from SLATEC routine DQAWFE (numerical/slatec/dqawfe.lisp).
-pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr : Int, epsabs : Double, limlst : Int, limit : Int, maxp1 : Int, result : Double, abserr : Double, neval : Int, ier : Int, rslst : FixedArray[Double], rslst_off : Int, erlst : FixedArray[Double], erlst_off : Int, ierlst : FixedArray[Int], ierlst_off : Int, lst : Int, alist : FixedArray[Double], alist_off : Int, blist : FixedArray[Double], blist_off : Int, rlist : FixedArray[Double], rlist_off : Int, elist : FixedArray[Double], elist_off : Int, iord : FixedArray[Int], iord_off : Int, nnlog : FixedArray[Int], nnlog_off : Int, chebmo : FixedArray[Double], chebmo_off : Int) -> (Int, Double, Double, Int, Int, Int) raise {
+pub fn dqawfe(
+  f : (Double) -> Double raise,
+  a : Double,
+  omega : Double,
+  integr : Int32,
+  epsabs : Double,
+  limlst : Int32,
+  limit : Int32,
+  maxp1 : Int32,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  rslst : FixedArray[Double],
+  rslst_off : Int32,
+  erlst : FixedArray[Double],
+  erlst_off : Int32,
+  ierlst : FixedArray[Int32],
+  ierlst_off : Int32,
+  lst : Int32,
+  alist : FixedArray[Double],
+  alist_off : Int32,
+  blist : FixedArray[Double],
+  blist_off : Int32,
+  rlist : FixedArray[Double],
+  rlist_off : Int32,
+  elist : FixedArray[Double],
+  elist_off : Int32,
+  iord : FixedArray[Int32],
+  iord_off : Int32,
+  nnlog : FixedArray[Int32],
+  nnlog_off : Int32,
+  chebmo : FixedArray[Double],
+  chebmo_off : Int32,
+) -> (Int32, Double, Double, Int32, Int32, Int32) raise {
   let mut integr = integr
   let mut result = result
   let mut abserr = abserr
@@ -20,13 +53,13 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
   let mut lst = lst
   let psum : FixedArray[Double] = FixedArray::make(52, 0.0)
   let res3la : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let mut ktmin : Int = 0
-  let mut l : Int = 0
-  let mut ll : Int = 0
-  let mut momcom : Int = 0
-  let mut nev : Int = 0
-  let mut nres : Int = 0
-  let mut numrl2 : Int = 0
+  let mut ktmin : Int32 = 0
+  let mut l : Int32 = 0
+  let mut ll : Int32 = 0
+  let mut momcom : Int32 = 0
+  let mut nev : Int32 = 0
+  let mut nres : Int32 = 0
+  let mut numrl2 : Int32 = 0
   let mut abseps : Double = 0.0
   let mut correc : Double = 0.0
   let mut cycle : Double = 0.0
@@ -42,7 +75,7 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
   let mut p1 : Double = 0.0
   let mut reseps : Double = 0.0
   let mut uflow : Double = 0.0
-  let mut last_ : Int = 0
+  let mut last_ : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -52,7 +85,7 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
         neval = 0
         lst = 0
         ier = 0
-        if ((integr != 1) && (integr != 2)) || (epsabs <= 0.0) || (limlst < 3) {
+        if (integr != 1 && integr != 2) || epsabs <= 0.0 || limlst < 3 {
           ier = 6
         }
         if ier == 6 {
@@ -64,7 +97,11 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
           continue tb1~
         }
         if integr == 1 {
-          let (mv3, mv4, mv5, mv6, mv7) = dqagie(f, a, 1, epsabs, 0.0, limit, result, abserr, neval, ier, alist, alist_off, blist, blist_off, rlist, rlist_off, elist, elist_off, iord, iord_off, last_)
+          let (mv3, mv4, mv5, mv6, mv7) = dqagie(
+            f, a, 1, epsabs, 0.0, limit, result, abserr, neval, ier, alist, alist_off,
+            blist, blist_off, rlist, rlist_off, elist, elist_off, iord, iord_off,
+            last_,
+          )
           result = mv3
           abserr = mv4
           neval = mv5
@@ -80,8 +117,8 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
       }
       1 => {
         l = f_int(d_abs(omega))
-        dl = ((2 * l) + 1).to_double()
-        cycle = (dl * dqawfe_pi_) / (d_abs(omega))
+        dl = (2 * l + 1).to_double()
+        cycle = dl * dqawfe_pi_ / d_abs(omega)
         ier = 0
         ktmin = 0
         neval = 0
@@ -92,7 +129,7 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
         p1 = 1.0 - dqawfe_p
         uflow = d1mach(1)
         eps = epsabs
-        if epsabs > (uflow / p1) {
+        if epsabs > uflow / p1 {
           eps = epsabs * p1
         }
         ep = eps
@@ -108,7 +145,38 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
             match pc10 {
               0 => {
                 epsa = eps * fact
-                let (mv11, mv12, mv13, mv14, mv15, mv16, mv17) = dqawoe(f, c1, c2, omega, integr, epsa, 0.0, limit, lst, maxp1, rslst[rslst_off + (lst - 1)], erlst[erlst_off + (lst - 1)], nev, ierlst[ierlst_off + (lst - 1)], last_, alist, alist_off, blist, blist_off, rlist, rlist_off, elist, elist_off, iord, iord_off, nnlog, nnlog_off, momcom, chebmo, chebmo_off)
+                let (mv11, mv12, mv13, mv14, mv15, mv16, mv17) = dqawoe(
+                  f,
+                  c1,
+                  c2,
+                  omega,
+                  integr,
+                  epsa,
+                  0.0,
+                  limit,
+                  lst,
+                  maxp1,
+                  rslst[rslst_off + (lst - 1)],
+                  erlst[erlst_off + (lst - 1)],
+                  nev,
+                  ierlst[ierlst_off + (lst - 1)],
+                  last_,
+                  alist,
+                  alist_off,
+                  blist,
+                  blist_off,
+                  rlist,
+                  rlist_off,
+                  elist,
+                  elist_off,
+                  iord,
+                  iord_off,
+                  nnlog,
+                  nnlog_off,
+                  momcom,
+                  chebmo,
+                  chebmo_off,
+                )
                 integr = mv11
                 rslst[rslst_off + (lst - 1)] = mv12
                 erlst[erlst_off + (lst - 1)] = mv13
@@ -119,19 +187,19 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
                 neval = neval + nev
                 fact = fact * dqawfe_p
                 errsum = errsum + erlst[erlst_off + (lst - 1)]
-                drl = 50.0 * (d_abs(rslst[rslst_off + (lst - 1)]))
-                if ((errsum + drl) <= epsabs) && (lst >= 6) {
+                drl = 50.0 * d_abs(rslst[rslst_off + (lst - 1)])
+                if errsum + drl <= epsabs && lst >= 6 {
                   pc2 = 4
                   continue tb1~
                 }
                 correc = d_max(correc, erlst[erlst_off + (lst - 1)])
                 if ierlst[ierlst_off + (lst - 1)] != 0 {
-                  eps = d_max(ep, (correc * p1))
+                  eps = d_max(ep, correc * p1)
                 }
                 if ierlst[ierlst_off + (lst - 1)] != 0 {
                   ier = 7
                 }
-                if (ier == 7) && ((errsum + drl) <= (correc * 10.0)) && (lst > 5) {
+                if ier == 7 && errsum + drl <= correc * 10.0 && lst > 5 {
                   pc2 = 4
                   continue tb1~
                 }
@@ -153,23 +221,26 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
                 if lst == limlst {
                   ier = 1
                 }
-                let (mv18, mv19, mv20, mv21) = dqelg(numrl2, psum, reseps, abseps, res3la, nres)
+                let (mv18, mv19, mv20, mv21) = dqelg(
+                  numrl2, psum, reseps, abseps, res3la, nres,
+                )
                 numrl2 = mv18
                 reseps = mv19
                 abseps = mv20
                 nres = mv21
                 ktmin = ktmin + 1
-                if (ktmin >= 15) && (abserr <= (0.001 * (errsum + drl))) {
+                if ktmin >= 15 && abserr <= 0.001 * (errsum + drl) {
                   ier = 4
                 }
-                if (abseps > abserr) && (lst != 3) {
+                if abseps > abserr && lst != 3 {
                   pc10 = 2
                   continue tb9~
                 }
                 abserr = abseps
                 result = reseps
                 ktmin = 0
-                if ((abserr + (10.0 * correc)) <= epsabs) || ((abserr <= epsabs) && ((10.0 * correc) >= epsabs)) {
+                if abserr + 10.0 * correc <= epsabs ||
+                  (abserr <= epsabs && 10.0 * correc >= epsabs) {
                   pc2 = 2
                   continue tb1~
                 }
@@ -177,7 +248,7 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
                 continue tb9~
               }
               2 => {
-                if (ier != 0) && (ier != 7) {
+                if ier != 0 && ier != 7 {
                   pc2 = 2
                   continue tb1~
                 }
@@ -200,12 +271,12 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
         continue tb1~
       }
       2 => {
-        abserr = abserr + (10.0 * correc)
+        abserr = abserr + 10.0 * correc
         if ier == 0 {
           pc2 = 5
           continue tb1~
         }
-        if (result != 0.0) && (psum[numrl2 - 1] != 0.0) {
+        if result != 0.0 && psum[numrl2 - 1] != 0.0 {
           pc2 = 3
           continue tb1~
         }
@@ -221,11 +292,11 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
         continue tb1~
       }
       3 => {
-        if (abserr / (d_abs(result))) > ((errsum + drl) / (d_abs(psum[numrl2 - 1]))) {
+        if abserr / d_abs(result) > (errsum + drl) / d_abs(psum[numrl2 - 1]) {
           pc2 = 4
           continue tb1~
         }
-        if (ier >= 1) && (ier != 7) {
+        if ier >= 1 && ier != 7 {
           abserr = abserr + drl
         }
         pc2 = 5
@@ -237,12 +308,8 @@ pub fn dqawfe(f : (Double) -> Double raise, a : Double, omega : Double, integr :
         pc2 = 5
         continue tb1~
       }
-      5 => {
-        return (integr, result, abserr, neval, ier, lst)
-      }
-      6 => {
-        return (integr, result, abserr, neval, ier, lst)
-      }
+      5 => return (integr, result, abserr, neval, ier, lst)
+      6 => return (integr, result, abserr, neval, ier, lst)
       _ => panic()
     }
   }

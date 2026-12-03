@@ -2,25 +2,31 @@
 // src/numerical/slatec/dqelg.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQELG (numerical/slatec/dqelg.lisp).
-pub fn dqelg(n : Int, epstab : FixedArray[Double], result : Double, abserr : Double, res3la : FixedArray[Double], nres : Int) -> (Int, Double, Double, Int) {
+pub fn dqelg(
+  n : Int32,
+  epstab : FixedArray[Double],
+  result : Double,
+  abserr : Double,
+  res3la : FixedArray[Double],
+  nres : Int32,
+) -> (Int32, Double, Double, Int32) {
   let mut n = n
   let mut result = result
   let mut abserr = abserr
   let mut nres = nres
-  let mut i : Int = 0
-  let mut ib : Int = 0
-  let mut ib2 : Int = 0
-  let mut ie : Int = 0
-  let mut indx : Int = 0
-  let mut k1 : Int = 0
-  let mut k2 : Int = 0
-  let mut k3 : Int = 0
-  let mut limexp : Int = 0
-  let mut newelm : Int = 0
-  let mut num : Int = 0
+  let mut i : Int32 = 0
+  let mut ib : Int32 = 0
+  let mut ib2 : Int32 = 0
+  let mut ie : Int32 = 0
+  let mut indx : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut k3 : Int32 = 0
+  let mut limexp : Int32 = 0
+  let mut newelm : Int32 = 0
+  let mut num : Int32 = 0
   let mut delta1 : Double = 0.0
   let mut delta2 : Double = 0.0
   let mut delta3 : Double = 0.0
@@ -55,7 +61,7 @@ pub fn dqelg(n : Int, epstab : FixedArray[Double], result : Double, abserr : Dou
           continue tb1~
         }
         limexp = 50
-        epstab[(n + 2) - 1] = epstab[n - 1]
+        epstab[n + 2 - 1] = epstab[n - 1]
         newelm = (n - 1) / 2
         epstab[n - 1] = oflow
         num = n
@@ -69,18 +75,18 @@ pub fn dqelg(n : Int, epstab : FixedArray[Double], result : Double, abserr : Dou
               0 => {
                 k2 = k1 - 1
                 k3 = k1 - 2
-                res = epstab[(k1 + 2) - 1]
+                res = epstab[k1 + 2 - 1]
                 e0 = epstab[k3 - 1]
                 e1 = epstab[k2 - 1]
                 e2 = res
                 e1abs = d_abs(e1)
                 delta2 = e2 - e1
                 err2 = d_abs(delta2)
-                tol2 = (d_max(d_abs(e2), e1abs)) * epmach
+                tol2 = d_max(d_abs(e2), e1abs) * epmach
                 delta3 = e1 - e0
                 err3 = d_abs(delta3)
-                tol3 = (d_max(e1abs, d_abs(e0))) * epmach
-                if (err2 > tol2) || (err3 > tol3) {
+                tol3 = d_max(e1abs, d_abs(e0)) * epmach
+                if err2 > tol2 || err3 > tol3 {
                   pc5 = 1
                   continue tb4~
                 }
@@ -94,13 +100,13 @@ pub fn dqelg(n : Int, epstab : FixedArray[Double], result : Double, abserr : Dou
                 epstab[k1 - 1] = e1
                 delta1 = e1 - e3
                 err1 = d_abs(delta1)
-                tol1 = (d_max(e1abs, d_abs(e3))) * epmach
-                if (err1 <= tol1) || (err2 <= tol2) || (err3 <= tol3) {
+                tol1 = d_max(e1abs, d_abs(e3)) * epmach
+                if err1 <= tol1 || err2 <= tol2 || err3 <= tol3 {
                   pc5 = 2
                   continue tb4~
                 }
-                ss = ((1.0 / delta1) + (1.0 / delta2)) + ((-1.0) / delta3)
-                epsinf = d_abs((ss * e1))
+                ss = 1.0 / delta1 + 1.0 / delta2 + -1.0 / delta3
+                epsinf = d_abs(ss * e1)
                 if epsinf > 0.0001 {
                   pc5 = 3
                   continue tb4~
@@ -109,15 +115,15 @@ pub fn dqelg(n : Int, epstab : FixedArray[Double], result : Double, abserr : Dou
                 continue tb4~
               }
               2 => {
-                n = (i + i) - 1
+                n = i + i - 1
                 pc2 = 1
                 continue tb1~
               }
               3 => {
-                res = e1 + (1.0 / ss)
+                res = e1 + 1.0 / ss
                 epstab[k1 - 1] = res
                 k1 = k1 - 2
-                error_ = (err2 + (d_abs((res - e2)))) + err3
+                error_ = err2 + d_abs(res - e2) + err3
                 if error_ > abserr {
                   break tb4~
                 }
@@ -136,10 +142,10 @@ pub fn dqelg(n : Int, epstab : FixedArray[Double], result : Double, abserr : Dou
       }
       1 => {
         if n == limexp {
-          n = (2 * (limexp / 2)) - 1
+          n = 2 * (limexp / 2) - 1
         }
         ib = 1
-        if ((num / 2) * 2) == num {
+        if num / 2 * 2 == num {
           ib = 2
         }
         ie = newelm + 1
@@ -156,7 +162,7 @@ pub fn dqelg(n : Int, epstab : FixedArray[Double], result : Double, abserr : Dou
           pc2 = 2
           continue tb1~
         }
-        indx = (num - n) + 1
+        indx = num - n + 1
         let mut cnt7 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
@@ -179,7 +185,9 @@ pub fn dqelg(n : Int, epstab : FixedArray[Double], result : Double, abserr : Dou
         continue tb1~
       }
       3 => {
-        abserr = ((d_abs((result - res3la[3 - 1]))) + (d_abs((result - res3la[2 - 1])))) + (d_abs((result - res3la[1 - 1])))
+        abserr = d_abs(result - res3la[3 - 1]) +
+          d_abs(result - res3la[2 - 1]) +
+          d_abs(result - res3la[1 - 1])
         res3la[1 - 1] = res3la[2 - 1]
         res3la[2 - 1] = res3la[3 - 1]
         res3la[3 - 1] = result
@@ -187,12 +195,10 @@ pub fn dqelg(n : Int, epstab : FixedArray[Double], result : Double, abserr : Dou
         continue tb1~
       }
       4 => {
-        abserr = d_max(abserr, ((5.0 * epmach) * (d_abs(result))))
+        abserr = d_max(abserr, 5.0 * epmach * d_abs(result))
         return (n, result, abserr, nres)
       }
-      5 => {
-        return (n, result, abserr, nres)
-      }
+      5 => return (n, result, abserr, nres)
       _ => panic()
     }
   }

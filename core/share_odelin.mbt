@@ -30,22 +30,20 @@ fn share_odelin__mbag_map(
 
 ///|
 fn share_odelin__number_of_unks(p : Value, unks : Value) -> Value raise {
-  with_special(q_d_listconstvars, Nil, () => d_cardinality(
-    d_intersection(d_setify(d_listofvars(p)), list1(unks)),
-  ))
+  with_special(q_d_listconstvars, Nil, () => {
+    d_cardinality(d_intersection(d_setify(d_listofvars(p)), list1(unks)))
+  })
 }
 
 ///|
 fn share_odelin__load_odeutils() -> Unit raise {
   d_put(sym("$odeutils"), Fix(1L), q_d_version) |> ignore
-  defun(share_odelin__q_mbag_map, args => share_odelin__mbag_map(
-    x => funcall(args[0], [x]),
-    args[1],
-  ))
-  defun(share_odelin__q_number_of_unks, args => share_odelin__number_of_unks(
-    args[0],
-    args[1],
-  ))
+  defun(share_odelin__q_mbag_map, args => {
+    share_odelin__mbag_map(x => funcall(args[0], [x]), args[1])
+  })
+  defun(share_odelin__q_number_of_unks, args => {
+    share_odelin__number_of_unks(args[0], args[1])
+  })
 }
 
 // ---------------------------------------------------------------------------
@@ -159,10 +157,9 @@ fn share_odelin__mysqfr(p : Value, x : Value) -> Value raise {
 fn share_odelin__load_sqfr() -> Unit raise {
   d_put(q_d_sqfr, Fix(1L), q_d_version) |> ignore
   share_odelin__load_odeutils()
-  defun(share_odelin__q_require_symbol, args => share_odelin__require_symbol(
-    args[0],
-    args[1],
-  ))
+  defun(share_odelin__q_require_symbol, args => {
+    share_odelin__require_symbol(args[0], args[1])
+  })
   defun(share_odelin__q_strictmysqfr, args => {
     check_arity("$strictmysqfr", args, 2)
     share_odelin__strictmysqfr(args[0], args[1]).0
@@ -177,7 +174,9 @@ fn share_odelin__load_sqfr() -> Unit raise {
 // lazysolver.lisp
 
 ///|
-let share_odelin__q_aalgsys_is_loquacious : Value = sym("$aalgsys_is_loquacious")
+let share_odelin__q_aalgsys_is_loquacious : Value = sym(
+  "$aalgsys_is_loquacious",
+)
 
 ///|
 let share_odelin__q_checksolution : Value = sym("$checksolution")
@@ -211,26 +210,36 @@ fn share_odelin__checksolution(
       } else {
         eqs
       }
-      let nz = if !d_listp(nz).truthy() { list2(list1(q_mlist), nz) } else { nz }
+      let nz = if !d_listp(nz).truthy() {
+        list2(list1(q_mlist), nz)
+      } else {
+        nz
+      }
       eqs = mapcar(e => meqhk(e), cdr(eqs))
       eqs = cons(list1(q_mlist), eqs)
       lbool(
         every(s => mequalp(s).truthy(), cdr(sol)) &&
         every(s => share_odelin__variablep(d_lhs(s)), cdr(sol)) &&
-        every(s => like(Fix(0L), s).truthy(), cdr(sratsimp(d_substitute(sol, eqs)))) &&
-        every(s => !like(Fix(0L), s).truthy(), cdr(sratsimp(d_substitute(sol, nz)))),
+        every(
+          s => like(Fix(0L), s).truthy(),
+          cdr(sratsimp(d_substitute(sol, eqs))),
+        ) &&
+        every(
+          s => !like(Fix(0L), s).truthy(),
+          cdr(sratsimp(d_substitute(sol, nz))),
+        ),
       )
     },
   )
 }
 
 ///|
-fn share_odelin__my_expr_size(e : Value) -> Int raise {
+fn share_odelin__my_expr_size(e : Value) -> Int32 raise {
   share_odelin__xmy_expr_size(d_totaldisrep(e))
 }
 
 ///|
-fn share_odelin__xmy_expr_size(e : Value) -> Int raise {
+fn share_odelin__xmy_expr_size(e : Value) -> Int32 raise {
   if consp(e) {
     let mut n = 0
     for x in margs(e).iter() {
@@ -303,10 +312,9 @@ fn share_odelin__checkedalgsys(
 
 ///|
 fn share_odelin__unks_in_eq(eq_ : Value, unks : Value) -> Value raise {
-  with_special(q_d_listconstvars, Nil, () => d_intersection(
-    d_setify(d_listofvars(eq_)),
-    list1(unks),
-  ))
+  with_special(q_d_listconstvars, Nil, () => {
+    d_intersection(d_setify(d_listofvars(eq_)), list1(unks))
+  })
 }
 
 ///|
@@ -339,9 +347,9 @@ fn share_odelin__aalgsys(
           e_eqs,
           d_subset(
             eqs,
-            lfunc("aalgsys-one-unk", a => lbool(
-              num_eq(Fix(1L), share_odelin__number_of_unks(a[0], unks0)),
-            )),
+            lfunc("aalgsys-one-unk", a => {
+              lbool(num_eq(Fix(1L), share_odelin__number_of_unks(a[0], unks0)))
+            }),
           ),
         ),
       )
@@ -352,10 +360,9 @@ fn share_odelin__aalgsys(
           e_eqs,
           d_subset(
             eqs,
-            lfunc("aalgsys-same-unks", a => like(
-              share_odelin__unks_in_eq(a[0], unks0),
-              e_vars0,
-            )),
+            lfunc("aalgsys-same-unks", a => {
+              like(share_odelin__unks_in_eq(a[0], unks0), e_vars0)
+            }),
           ),
         ),
       )
@@ -372,15 +379,15 @@ fn share_odelin__aalgsys(
         let e_eqs0 = e_eqs
         e_sol = d_subset(
           e_sol,
-          lfunc("aalgsys-checksolution", a => share_odelin__checksolution(
-            a[0], e_eqs0, nz,
-          )),
+          lfunc("aalgsys-checksolution", a => {
+            share_odelin__checksolution(a[0], e_eqs0, nz)
+          }),
         )
         e_sol = d_subset(
           e_sol,
-          lfunc("aalgsys-rnum-freeof", a => lbool(
-            share_odelin__my_freeof(symval(q_d__pctrnum_list), a[0]),
-          )),
+          lfunc("aalgsys-rnum-freeof", a => {
+            lbool(share_odelin__my_freeof(symval(q_d__pctrnum_list), a[0]))
+          }),
         )
         e_sol = d_listify(e_sol)
         if !d_emptyp(e_sol).truthy() {
@@ -437,9 +444,9 @@ fn share_odelin__load_lazysolver() -> Unit raise {
   })
   defun(sym("my-expr-size"), args => int(share_odelin__my_expr_size(args[0])))
   defun(sym("xmy-expr-size"), args => int(share_odelin__xmy_expr_size(args[0])))
-  defun(sym("my-freeof"), args => lbool(
-    share_odelin__my_freeof(args[0], args[1]),
-  ))
+  defun(sym("my-freeof"), args => {
+    lbool(share_odelin__my_freeof(args[0], args[1]))
+  })
   defun(q_d_checkedalgsys, args => {
     check_arity_range("$checkedalgsys", args, 2, 3)
     share_odelin__checkedalgsys(
@@ -448,10 +455,9 @@ fn share_odelin__load_lazysolver() -> Unit raise {
       args.get(2).unwrap_or(list1(list1(q_mlist))),
     )
   })
-  defun(sym("nonconstant-factors"), args => share_odelin__nonconstant_factors(
-    args[0],
-    args[1],
-  ))
+  defun(sym("nonconstant-factors"), args => {
+    share_odelin__nonconstant_factors(args[0], args[1])
+  })
   defun(sym("unks-in-eq"), args => share_odelin__unks_in_eq(args[0], args[1]))
   defun(q_d_aalgsys, args => {
     check_arity_range("$aalgsys", args, 3, 4)
@@ -514,7 +520,11 @@ fn ode_polynomialp(p : Value, x : Value) -> Value raise {
 }
 
 ///|
-fn require_linear_homogeneous_de(de : Value, y : Value, x : Value) -> Value raise {
+fn require_linear_homogeneous_de(
+  de : Value,
+  y : Value,
+  x : Value,
+) -> Value raise {
   let y = share_odelin__require_symbol(y, Str("$odelin"))
   let x = share_odelin__require_symbol(x, Str("$odelin"))
   let mut de = de
@@ -627,12 +637,10 @@ fn odelin_order_two(cfs : Value, x : Value) -> Value raise {
   ]
   p1 = div(p1, p2)
   p0 = div(p0, p2)
-  if !(
-      ode_polynomialp(d_ratnumer(p1), x).truthy() &&
-      ode_polynomialp(d_ratdenom(p1), x).truthy() &&
-      ode_polynomialp(d_ratnumer(p0), x).truthy() &&
-      ode_polynomialp(d_ratdenom(p0), x).truthy()
-    ) {
+  if !(ode_polynomialp(d_ratnumer(p1), x).truthy() &&
+    ode_polynomialp(d_ratdenom(p1), x).truthy() &&
+    ode_polynomialp(d_ratnumer(p0), x).truthy() &&
+    ode_polynomialp(d_ratdenom(p0), x).truthy()) {
     ode_methods = []
   }
   let p = addn_([
@@ -660,10 +668,10 @@ fn odelin_order_two(cfs : Value, x : Value) -> Value raise {
 ///|
 fn share_odelin__simp_unk(x : Value, y : Value, z : Value) -> Value raise {
   ignore((y, z))
-  merr("Maxima doesn't know the derivative of ~:M with respect the ~:M argument", [
-    nth(2, x),
-    nth(1, x),
-  ])
+  merr(
+    "Maxima doesn't know the derivative of ~:M with respect the ~:M argument",
+    [nth(2, x), nth(1, x)],
+  )
 }
 
 ///|
@@ -1004,7 +1012,11 @@ fn share_odelin__even_filter(n : Value) -> Value raise {
 
 ///|
 /// (ceiling (+ 1 ($hipow q x) (/ (max (ratfun-degree v x) -2) 2)))
-fn share_odelin__half_degree_bound(q : Value, v : Value, x : Value) -> Value raise {
+fn share_odelin__half_degree_bound(
+  q : Value,
+  v : Value,
+  x : Value,
+) -> Value raise {
   let rd = ratfun_degree(v, x)
   let mx : Value = if num_gt(rd, Fix(-2L)) { rd } else { Fix(-2L) }
   ceiling1(num_add(num_add(Fix(1L), d_hipow(q, x)), num_div(mx, Fix(2L))))
@@ -1187,7 +1199,11 @@ fn spherodialwave_xi_denom_filter(n : Value) -> Value raise {
 }
 
 ///|
-fn spherodialwave_xi_degree_bound(q : Value, v : Value, x : Value) -> Value raise {
+fn spherodialwave_xi_degree_bound(
+  q : Value,
+  v : Value,
+  x : Value,
+) -> Value raise {
   share_odelin__half_degree_bound(q, v, x)
 }
 

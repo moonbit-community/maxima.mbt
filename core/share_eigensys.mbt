@@ -57,19 +57,22 @@ fn share_lapack__set_dvec(v : Value, a : FixedArray[Double]) -> Unit raise {
 }
 
 ///|
-fn share_lapack__set_zvec(v : Value, a : FixedArray[@f2cl.Complex]) -> Unit raise {
+fn share_lapack__set_zvec(
+  v : Value,
+  a : FixedArray[@f2cl.Complex],
+) -> Unit raise {
   for i in 0..<a.length() {
     aset1(v, i, Cplx(Flo(a[i].re), Flo(a[i].im))) |> ignore
   }
 }
 
 ///|
-fn share_lapack__flonum_array(n : Int) -> Value {
+fn share_lapack__flonum_array(n : Int32) -> Value {
   make_array([n], initial=Flo(0.0))
 }
 
 ///|
-fn share_lapack__complex_array(n : Int) -> Value {
+fn share_lapack__complex_array(n : Int32) -> Value {
   make_array([n], initial=Cplx(Flo(0.0), Flo(0.0)))
 }
 
@@ -99,7 +102,7 @@ fn lapack_lispify_matrix(
   a : Value,
   nrow : Value,
   ncol : Value,
-  assume_complex_maxima_matrix_p? : Value = Nil,
+  assume_complex_maxima_matrix_p~ : Value = Nil,
 ) -> Value raise {
   let a = d_float(a)
   let cplx = assume_complex_maxima_matrix_p.truthy() ||
@@ -160,8 +163,8 @@ fn lapack_maxify_matrix(nrow : Value, ncol : Value, a : Value) -> Value raise {
 /// [eigenvalues, right eigenvectors or false, left eigenvectors or false].
 fn d_dgeev(
   a : Value,
-  right_vec_p? : Value = Nil,
-  left_vec_p? : Value = Nil,
+  right_vec_p~ : Value = Nil,
+  left_vec_p~ : Value = Nil,
 ) -> Value raise {
   let make_eigval = (wr : FixedArray[Double], wi : FixedArray[Double]) => {
     let c = Collector::new()
@@ -171,7 +174,11 @@ fn d_dgeev(
     cons(list1(q_mlist), c.result())
   }
   // dgeev stores the eigen vectors in a special way.  Undo that.
-  let make_eigvec = (n : Int, vr : FixedArray[Double], wi : FixedArray[Double]) => {
+  let make_eigvec = (
+    n : Int32,
+    vr : FixedArray[Double],
+    wi : FixedArray[Double],
+  ) => {
     let evec : Array[Value] = Array::make(n * n, Nil)
     let mut col = 0
     let mut posn = 0
@@ -184,8 +191,14 @@ fn d_dgeev(
       } else {
         for row in 0..<n {
           let next_posn = posn + n
-          let val_plus = add2(Flo(vr[posn]), mul2(q_d__pcti, Flo(vr[next_posn])))
-          let val_minus = sub(Flo(vr[posn]), mul2(q_d__pcti, Flo(vr[next_posn])))
+          let val_plus = add2(
+            Flo(vr[posn]),
+            mul2(q_d__pcti, Flo(vr[next_posn])),
+          )
+          let val_minus = sub(
+            Flo(vr[posn]),
+            mul2(q_d__pcti, Flo(vr[next_posn])),
+          )
           evec[row * n + col] = val_plus
           evec[row * n + col + 1] = val_minus
           posn = posn + 1
@@ -213,11 +226,19 @@ fn d_dgeev(
   let wr : FixedArray[Double] = FixedArray::make(n, 0.0)
   let wi : FixedArray[Double] = FixedArray::make(n, 0.0)
   let vl : FixedArray[Double] = FixedArray::make(
-    if left_vec_p.truthy() { n * n } else { 0 },
+    if left_vec_p.truthy() {
+      n * n
+    } else {
+      0
+    },
     0.0,
   )
   let vr : FixedArray[Double] = FixedArray::make(
-    if right_vec_p.truthy() { n * n } else { 0 },
+    if right_vec_p.truthy() {
+      n * n
+    } else {
+      0
+    },
     0.0,
   )
   let jobvl = if left_vec_p.truthy() { "V" } else { "N" }
@@ -243,7 +264,11 @@ fn d_dgeev(
   } else {
     Nil
   }
-  let e_vec_left = if left_vec_p.truthy() { make_eigvec(n, vl, wi) } else { Nil }
+  let e_vec_left = if left_vec_p.truthy() {
+    make_eigvec(n, vl, wi)
+  } else {
+    Nil
+  }
   list([list1(q_mlist), e_val, e_vec_right, e_vec_left])
 }
 
@@ -251,16 +276,24 @@ fn d_dgeev(
 /// DGESVD computes the singular value decomposition (SVD) of a real M-by-N
 /// matrix A = U * SIGMA * transpose(V).  The result is [singular values,
 /// U or false, V^T or false] depending on jobu and jobvt.
-fn d_dgesvd(a : Value, jobu? : Value = Nil, jobvt? : Value = Nil) -> Value raise {
-  let fixup_jobu = (arg : Value) => if arg.truthy() {
-    "All columns of U"
-  } else {
-    "No columns of U"
+fn d_dgesvd(
+  a : Value,
+  jobu~ : Value = Nil,
+  jobvt~ : Value = Nil,
+) -> Value raise {
+  let fixup_jobu = (arg : Value) => {
+    if arg.truthy() {
+      "All columns of U"
+    } else {
+      "No columns of U"
+    }
   }
-  let fixup_jobvt = (arg : Value) => if arg.truthy() {
-    "All columns of V^T"
-  } else {
-    "No columns of V^T"
+  let fixup_jobvt = (arg : Value) => {
+    if arg.truthy() {
+      "All columns of V^T"
+    } else {
+      "No columns of V^T"
+    }
   }
   let (nrow_v, ncol_v) = maxima_matrix_dims(a)
   let nrow = to_int(nrow_v)
@@ -268,7 +301,11 @@ fn d_dgesvd(a : Value, jobu? : Value = Nil, jobvt? : Value = Nil) -> Value raise
   let a_mat = lapack_lispify_matrix(a, nrow_v, ncol_v)
   let am = share_lapack__dvec(a_mat)
   let s : FixedArray[Double] = FixedArray::make(
-    if nrow < ncol { nrow } else { ncol },
+    if nrow < ncol {
+      nrow
+    } else {
+      ncol
+    },
     0.0,
   )
   let u : FixedArray[Double] = FixedArray::make(nrow * nrow, 0.0)
@@ -369,7 +406,11 @@ fn d_dlange(norm : Value, a : Value) -> Value raise {
   let a_mat = lapack_lispify_matrix(a, nrows_v, ncols_v)
   let norm_type = share_lapack__norm_type(norm)
   let work : FixedArray[Double] = FixedArray::make(
-    if norm_type == "I" { nrows } else { 0 },
+    if norm_type == "I" {
+      nrows
+    } else {
+      0
+    },
     0.0,
   )
   Flo(
@@ -394,7 +435,11 @@ fn d_zlange(norm : Value, a : Value) -> Value raise {
   let a_mat = lapack_lispify_matrix(a, nrows_v, ncols_v)
   let norm_type = share_lapack__norm_type(norm)
   let work : FixedArray[Double] = FixedArray::make(
-    if norm_type == "I" { nrows } else { 0 },
+    if norm_type == "I" {
+      nrows
+    } else {
+      0
+    },
     0.0,
   )
   Flo(
@@ -430,19 +475,32 @@ fn share_lapack__zlisp(x : FixedArray[@f2cl.Complex]) -> Value raise {
 /// eigenvalues and, optionally, the left and/or right eigenvectors.
 fn d_zgeev(
   a : Value,
-  right_vec_p? : Value = Nil,
-  left_vec_p? : Value = Nil,
+  right_vec_p~ : Value = Nil,
+  left_vec_p~ : Value = Nil,
 ) -> Value raise {
   let n = to_int(maxima_matrix_dims(a).0)
-  let a_mat = lapack_lispify_matrix(a, int(n), int(n), assume_complex_maxima_matrix_p=t)
+  let a_mat = lapack_lispify_matrix(
+    a,
+    int(n),
+    int(n),
+    assume_complex_maxima_matrix_p=t,
+  )
   let am = share_lapack__zvec(a_mat)
   let w : FixedArray[@f2cl.Complex] = FixedArray::make(n, @f2cl.c_zero)
   let vl : FixedArray[@f2cl.Complex] = FixedArray::make(
-    if left_vec_p.truthy() { n * n } else { 0 },
+    if left_vec_p.truthy() {
+      n * n
+    } else {
+      0
+    },
     @f2cl.c_zero,
   )
   let vr : FixedArray[@f2cl.Complex] = FixedArray::make(
-    if right_vec_p.truthy() { n * n } else { 0 },
+    if right_vec_p.truthy() {
+      n * n
+    } else {
+      0
+    },
     @f2cl.c_zero,
   )
   let rwork0 : FixedArray[Double] = FixedArray::make(1, 0.0)
@@ -452,7 +510,9 @@ fn d_zgeev(
   @lapack.zgeev(jobvl, jobvr, n, am, n, w, vl, n, vr, n, w, -1, rwork0, 0)
   |> ignore
   let opt_lwork = w[0].re.to_int()
-  let work : FixedArray[@f2cl.Complex] = FixedArray::make(opt_lwork, @f2cl.c_zero)
+  let work : FixedArray[@f2cl.Complex] = FixedArray::make(
+    opt_lwork, @f2cl.c_zero,
+  )
   let rwork : FixedArray[Double] = FixedArray::make(opt_lwork, 0.0)
   // Now do the work with the optimum size of the work space.
   let info = @lapack.zgeev(
@@ -482,23 +542,36 @@ fn d_zgeev(
 /// ZHEEV computes the eigenvalues and, optionally, the eigenvectors of a
 /// complex Hermitian matrix.  The result is [eigenvalues, eigenvectors or
 /// false].
-fn d_zheev(a : Value, eigen_vector_p? : Value = Nil) -> Value raise {
+fn d_zheev(a : Value, eigen_vector_p~ : Value = Nil) -> Value raise {
   let n = to_int(maxima_matrix_dims(a).0)
-  let a_mat = lapack_lispify_matrix(a, int(n), int(n), assume_complex_maxima_matrix_p=t)
+  let a_mat = lapack_lispify_matrix(
+    a,
+    int(n),
+    int(n),
+    assume_complex_maxima_matrix_p=t,
+  )
   let am = share_lapack__zvec(a_mat)
   let w : FixedArray[Double] = FixedArray::make(n, 0.0)
   let work0 : FixedArray[@f2cl.Complex] = FixedArray::make(1, @f2cl.c_zero)
   let rwork : FixedArray[Double] = FixedArray::make(
-    if 3 * n - 2 > 1 { 3 * n - 2 } else { 1 },
+    if 3 * n - 2 > 1 {
+      3 * n - 2
+    } else {
+      1
+    },
     0.0,
   )
   let jobz = if eigen_vector_p.truthy() { "V" } else { "N" }
   // Figure out how much space we need in the work array.
   @lapack.zheev(jobz, "U", n, am, n, w, work0, -1, rwork, 0) |> ignore
   let opt_lwork = work0[0].re.to_int()
-  let work : FixedArray[@f2cl.Complex] = FixedArray::make(opt_lwork, @f2cl.c_zero)
+  let work : FixedArray[@f2cl.Complex] = FixedArray::make(
+    opt_lwork, @f2cl.c_zero,
+  )
   // Now do the work with the optimum size of the work space.
-  let (_, info) = @lapack.zheev(jobz, "U", n, am, n, w, work, opt_lwork, rwork, 0)
+  let (_, info) = @lapack.zheev(
+    jobz, "U", n, am, n, w, work, opt_lwork, rwork, 0,
+  )
   share_lapack__set_zvec(a_mat, am)
   if info < 0 {
     merr("ZHEEV: invalid arguments: ~D", [int(info)]) |> ignore

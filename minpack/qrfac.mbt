@@ -2,7 +2,6 @@
 // share/minpack/lisp/qrfac.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let qrfac_one : Double = 1.0
 
@@ -14,22 +13,37 @@ let qrfac_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine QRFAC (share/minpack/lisp/qrfac.lisp).
-pub fn qrfac(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, pivot : Bool, ipvt : FixedArray[Int], lipvt : Int, rdiag : FixedArray[Double], rdiag_off : Int, acnorm : FixedArray[Double], acnorm_off : Int, wa : FixedArray[Double], wa_off : Int) -> Unit {
+pub fn qrfac(
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  pivot : Bool,
+  ipvt : FixedArray[Int32],
+  lipvt : Int32,
+  rdiag : FixedArray[Double],
+  rdiag_off : Int32,
+  acnorm : FixedArray[Double],
+  acnorm_off : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+) -> Unit {
   let mut ajnorm : Double = 0.0
   let mut epsmch : Double = 0.0
   let mut sum : Double = 0.0
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut jp1 : Int = 0
-  let mut k : Int = 0
-  let mut kmax : Int = 0
-  let mut minmn : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jp1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kmax : Int32 = 0
+  let mut minmn : Int32 = 0
   epsmch = dpmpar(1)
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
   j = 1
   while cnt2 > 0 {
-    acnorm[acnorm_off + (j - 1)] = enorm(m, a, a_off + ((1 - 1) + lda * (j - 1)))
+    acnorm[acnorm_off + (j - 1)] = enorm(m, a, a_off + (1 - 1 + lda * (j - 1)))
     rdiag[rdiag_off + (j - 1)] = acnorm[acnorm_off + (j - 1)]
     wa[wa_off + (j - 1)] = rdiag[rdiag_off + (j - 1)]
     if pivot {
@@ -67,9 +81,10 @@ pub fn qrfac(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, p
           let mut cnt7 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt7 > 0 {
-            temp = a[a_off + ((i - 1) + lda * (j - 1))]
-            a[a_off + ((i - 1) + lda * (j - 1))] = a[a_off + ((i - 1) + lda * (kmax - 1))]
-            a[a_off + ((i - 1) + lda * (kmax - 1))] = temp
+            temp = a[a_off + (i - 1 + lda * (j - 1))]
+            a[a_off + (i - 1 + lda * (j - 1))] = a[a_off +
+              (i - 1 + lda * (kmax - 1))]
+            a[a_off + (i - 1 + lda * (kmax - 1))] = temp
             i = i + 1
             cnt7 = cnt7 - 1
           }
@@ -82,22 +97,25 @@ pub fn qrfac(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, p
           continue tb4~
         }
         1 => {
-          ajnorm = enorm(((m - j) + 1), a, a_off + ((j - 1) + lda * (j - 1)))
+          ajnorm = enorm(m - j + 1, a, a_off + (j - 1 + lda * (j - 1)))
           if ajnorm == qrfac_zero {
             pc5 = 2
             continue tb4~
           }
-          if a[a_off + ((j - 1) + lda * (j - 1))] < qrfac_zero {
+          if a[a_off + (j - 1 + lda * (j - 1))] < qrfac_zero {
             ajnorm = -ajnorm
           }
           let mut cnt8 = i_max(0, (m - j + 1) / 1)
           i = j
           while cnt8 > 0 {
-            a[a_off + ((i - 1) + lda * (j - 1))] = a[a_off + ((i - 1) + lda * (j - 1))] / ajnorm
+            a[a_off + (i - 1 + lda * (j - 1))] = a[a_off +
+              (i - 1 + lda * (j - 1))] /
+              ajnorm
             i = i + 1
             cnt8 = cnt8 - 1
           }
-          a[a_off + ((j - 1) + lda * (j - 1))] = a[a_off + ((j - 1) + lda * (j - 1))] + qrfac_one
+          a[a_off + (j - 1 + lda * (j - 1))] = a[a_off + (j - 1 + lda * (j - 1))] +
+            qrfac_one
           jp1 = j + 1
           if n < jp1 {
             pc5 = 2
@@ -111,27 +129,39 @@ pub fn qrfac(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, p
               let mut cnt11 = i_max(0, (m - j + 1) / 1)
               i = j
               while cnt11 > 0 {
-                sum = sum + (a[a_off + ((i - 1) + lda * (j - 1))] * a[a_off + ((i - 1) + lda * (k - 1))])
+                sum = sum +
+                  a[a_off + (i - 1 + lda * (j - 1))] *
+                  a[a_off + (i - 1 + lda * (k - 1))]
                 i = i + 1
                 cnt11 = cnt11 - 1
               }
-              temp = sum / a[a_off + ((j - 1) + lda * (j - 1))]
+              temp = sum / a[a_off + (j - 1 + lda * (j - 1))]
               let mut cnt12 = i_max(0, (m - j + 1) / 1)
               i = j
               while cnt12 > 0 {
-                a[a_off + ((i - 1) + lda * (k - 1))] = a[a_off + ((i - 1) + lda * (k - 1))] - (temp * a[a_off + ((i - 1) + lda * (j - 1))])
+                a[a_off + (i - 1 + lda * (k - 1))] = a[a_off +
+                  (i - 1 + lda * (k - 1))] -
+                  temp * a[a_off + (i - 1 + lda * (j - 1))]
                 i = i + 1
                 cnt12 = cnt12 - 1
               }
-              if !pivot || (rdiag[rdiag_off + (k - 1)] == qrfac_zero) {
+              if !pivot || rdiag[rdiag_off + (k - 1)] == qrfac_zero {
                 break tb10~
               }
-              temp = a[a_off + ((j - 1) + lda * (k - 1))] / rdiag[rdiag_off + (k - 1)]
-              rdiag[rdiag_off + (k - 1)] = rdiag[rdiag_off + (k - 1)] * (f_sqrt(d_max(qrfac_zero, (qrfac_one - (temp * temp)))))
-              if (qrfac_p05 * (d_sq(rdiag[rdiag_off + (k - 1)] / wa[wa_off + (k - 1)]))) > epsmch {
+              temp = a[a_off + (j - 1 + lda * (k - 1))] /
+                rdiag[rdiag_off + (k - 1)]
+              rdiag[rdiag_off + (k - 1)] = rdiag[rdiag_off + (k - 1)] *
+                f_sqrt(d_max(qrfac_zero, qrfac_one - temp * temp))
+              if qrfac_p05 *
+                d_sq(rdiag[rdiag_off + (k - 1)] / wa[wa_off + (k - 1)]) >
+                epsmch {
                 break tb10~
               }
-              rdiag[rdiag_off + (k - 1)] = enorm((m - j), a, a_off + ((jp1 - 1) + lda * (k - 1)))
+              rdiag[rdiag_off + (k - 1)] = enorm(
+                m - j,
+                a,
+                a_off + (jp1 - 1 + lda * (k - 1)),
+              )
               wa[wa_off + (k - 1)] = rdiag[rdiag_off + (k - 1)]
               break tb10~
             }

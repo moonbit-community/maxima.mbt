@@ -7,7 +7,7 @@
 
 ///|
 /// *k5*[i] = (floor (* (abs (sin (+ i 1.0))) #x100000000)), i = 0..63
-let share_md5__k : Array[UInt] = [
+let share_md5__k : Array[UInt32] = [
   0xD76AA478, 0xE8C7B756, 0x242070DB, 0xC1BDCEEE, 0xF57C0FAF, 0x4787C62A, 0xA8304613,
   0xFD469501, 0x698098D8, 0x8B44F7AF, 0xFFFF5BB1, 0x895CD7BE, 0x6B901122, 0xFD987193,
   0xA679438E, 0x49B40821, 0xF61E2562, 0xC040B340, 0x265E5A51, 0xE9B6C7AA, 0xD62F105D,
@@ -21,19 +21,19 @@ let share_md5__k : Array[UInt] = [
 ]
 
 ///|
-let share_md5__s : Array[Int] = [
-  7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9, 14, 20,
-  5, 9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
-  6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
+let share_md5__s : Array[Int32] = [
+  7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 7, 12, 17, 22, 5, 9, 14, 20, 5, 9,
+  14, 20, 5, 9, 14, 20, 5, 9, 14, 20, 4, 11, 16, 23, 4, 11, 16, 23, 4, 11, 16, 23,
+  4, 11, 16, 23, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21, 6, 10, 15, 21,
 ]
 
 ///|
-fn share_md5__u32(v : Value) -> UInt raise {
+fn share_md5__u32(v : Value) -> UInt32 raise {
   to_big(logand(v, Fix(0xffffffffL))).to_uint()
 }
 
 ///|
-fn share_md5__val(u : UInt) -> Value {
+fn share_md5__val(u : UInt32) -> Value {
   Fix(u.to_uint64().reinterpret_as_int64())
 }
 
@@ -59,12 +59,12 @@ fn md5_left_rotation(i32 : Value, k : Value) -> Value raise {
 
 ///|
 fn md5_worker() -> Value raise {
-  let h : Array[UInt] = []
+  let h : Array[UInt32] = []
   for v in symval(q_ear_h5).iter() {
     h.push(share_md5__u32(v))
   }
   let w = as_array(symval(q_ear_w5)).data
-  let ws : Array[UInt] = []
+  let ws : Array[UInt32] = []
   for x in w {
     ws.push(share_md5__u32(x))
   }
@@ -112,10 +112,7 @@ fn swap_endian64(i64 : Value) -> Value raise {
 ///|
 fn swap_endian32(i32 : Value) -> Value raise {
   logior(
-    logior(
-      ash(logand(i32, int(0xff)), 24),
-      ash(logand(i32, int(0xff00)), 8),
-    ),
+    logior(ash(logand(i32, int(0xff)), 24), ash(logand(i32, int(0xff00)), 8)),
     logior(
       ash(logand(i32, int(0xff0000)), -8),
       ash(logand(i32, Fix(0xff000000L)), -24),
@@ -201,7 +198,7 @@ fn md5sum_return(rtype : Value) -> Value raise {
 /// (read-sequence bytes s) into a list of 64 elements: the number of
 /// elements read. The port has no binary streams: a character read from a
 /// character stream is not an octet.
-fn share_md5__read_sequence(s : Value, bytes : Array[Value]) -> Int raise {
+fn share_md5__read_sequence(s : Value, bytes : Array[Value]) -> Int32 raise {
   // A binary stream (numericalio's openr_binary) carries octets as chars.
   let binary = share_numericalio__binaryp(s)
   for i in 0..<bytes.length() {
@@ -209,7 +206,9 @@ fn share_md5__read_sequence(s : Value, bytes : Array[Value]) -> Int raise {
       Char(c) if binary => bytes[i] = Fix(c.to_int().to_int64())
       Char(c) =>
         raise LispError::SimpleError(
-          "The value " + prin1_to_string(Char(c)) + " is not of type (UNSIGNED-BYTE 8)",
+          "The value " +
+          prin1_to_string(Char(c)) +
+          " is not of type (UNSIGNED-BYTE 8)",
         )
       _ => return i
     }
@@ -245,12 +244,12 @@ fn md5sum_stream(s : Value, rtype : Value) -> Value raise {
 
 ///|
 /// (last l n): the last N conses of L.
-fn share_md5__last(l : Value, n : Int) -> Value {
+fn share_md5__last(l : Value, n : Int32) -> Value {
   nthcdr((length(l) - n).max(0), l)
 }
 
 ///|
-fn d_md5sum(s : Value, rtype? : Value = q_d_string) -> Value raise {
+fn d_md5sum(s : Value, rtype~ : Value = q_d_string) -> Value raise {
   let mut bytes = if stringp(s) {
     string_to_octets(s)
   } else if integerp(s) && num_ge(s, int(0)) {

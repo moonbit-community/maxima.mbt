@@ -2,17 +2,24 @@
 // share/colnew/lisp/horder.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine HORDER (share/colnew/lisp/horder.lisp).
-pub fn horder(i : Int, uhigh : FixedArray[Double], hi : Double, dmz : FixedArray[Double], dmz_off : Int, ncomp : Int, k : Int) -> Unit {
+pub fn horder(
+  i : Int32,
+  uhigh : FixedArray[Double],
+  hi : Double,
+  dmz : FixedArray[Double],
+  dmz_off : Int32,
+  ncomp : Int32,
+  k : Int32,
+) -> Unit {
   let mut fact : Double = 0.0
-  let mut j : Int = 0
-  let mut idmz : Int = 0
-  let mut kin : Int = 0
-  let mut id : Int = 0
+  let mut j : Int32 = 0
+  let mut idmz : Int32 = 0
+  let mut kin : Int32 = 0
+  let mut id : Int32 = 0
   let mut dn : Double = 0.0
-  dn = 1.0 / (f_pow(hi, (k - 1).to_double()))
+  dn = 1.0 / f_pow(hi, (k - 1).to_double())
   let mut cnt2 = i_max(0, (ncomp - 1 + 1) / 1)
   id = 1
   while cnt2 > 0 {
@@ -21,7 +28,7 @@ pub fn horder(i : Int, uhigh : FixedArray[Double], hi : Double, dmz : FixedArray
     cnt2 = cnt2 - 1
   }
   kin = 1
-  idmz = (((i - 1) * k) * ncomp) + 1
+  idmz = (i - 1) * k * ncomp + 1
   let mut cnt3 = i_max(0, (k - 1 + 1) / 1)
   j = 1
   while cnt3 > 0 {
@@ -29,7 +36,7 @@ pub fn horder(i : Int, uhigh : FixedArray[Double], hi : Double, dmz : FixedArray
     let mut cnt4 = i_max(0, (ncomp - 1 + 1) / 1)
     id = 1
     while cnt4 > 0 {
-      uhigh[id - 1] = uhigh[id - 1] + (fact * dmz[dmz_off + (idmz - 1)])
+      uhigh[id - 1] = uhigh[id - 1] + fact * dmz[dmz_off + (idmz - 1)]
       idmz = idmz + 1
       id = id + 1
       cnt4 = cnt4 - 1

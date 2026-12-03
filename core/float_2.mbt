@@ -187,9 +187,7 @@ fn sqrt_10005_constants(prec : Value) -> (Value, Value, Value) raise {
     let nr = ilen - 7
     (
       int(nr),
-      float__fceiling(
-        to_double(prec) * to_double(expt(Flo(2.0), int(-nr))),
-      ),
+      float__fceiling(to_double(prec) * to_double(expt(Flo(2.0), int(-nr)))),
     )
   }
   let (n, d) = if num_le(p, Fix(76L)) {
@@ -266,9 +264,7 @@ fn fpgamma1() -> Value raise {
 /// Then  |%gamma - gamma| < 24 * e^(-8*n)
 fn comp_bf_pctgamma(prec : Value) -> Value raise {
   with_special(q_fpprec, prec, () => {
-    let n = float__fceiling(
-      0.125 * (to_double(prec) * dlog(2.0) + dlog(24.0)),
-    )
+    let n = float__fceiling(0.125 * (to_double(prec) * dlog(2.0) + dlog(24.0)))
     let n2 = num_mul(n, n)
     let alpha = 4.970625759544
     let lim = float__fceiling(alpha * to_double(n))
@@ -368,13 +364,15 @@ fn split_gamma_2(
 ///|
 /// log(2) = 18*L(26) - 2*L(4801) + 8*L(8749)  where L(k) = atanh(1/k)
 fn comp_log2() -> Value raise {
-  let res = with_special(q_fpprec, float__addi(float__prec(), 12), () => fpplus(
-    fpdifference(
-      n_staratanh_1_slk(Fix(18L), Fix(26L)),
-      n_staratanh_1_slk(Fix(2L), Fix(4801L)),
-    ),
-    n_staratanh_1_slk(Fix(8L), Fix(8749L)),
-  ))
+  let res = with_special(q_fpprec, float__addi(float__prec(), 12), () => {
+    fpplus(
+      fpdifference(
+        n_staratanh_1_slk(Fix(18L), Fix(26L)),
+        n_staratanh_1_slk(Fix(2L), Fix(4801L)),
+      ),
+      n_staratanh_1_slk(Fix(8L), Fix(8749L)),
+    )
+  })
   list([fpround(car(res)), cadr(res)])
 }
 
@@ -460,7 +458,9 @@ fn log_u_sl2_hatk(u0 : Value, k0 : Value, prec : Value) -> Value raise {
     let w2 = num_mul(w, w)
     let lw : Float = float__slog(to_double(num_abs(num_div(w, u))))
     let f : Float = float__slog(2.0) / 2.0 / lw
-    let nr = ceiling1(Flo((Float::from_double(to_double(prec)) * f).to_double()))
+    let nr = ceiling1(
+      Flo((Float::from_double(to_double(prec)) * f).to_double()),
+    )
     let (tt, qq, bb, _) = split_log_1_plusu_slv(
       Fix(0L),
       one_plus(nr),
@@ -504,10 +504,7 @@ fn split_log_1_plusu_slv(
     let bb = num_mul(bl, br)
     let pp = num_mul(pl, pr)
     let qq = num_mul(ql, qr)
-    let tt = num_add(
-      num_mul(num_mul(br, qr), tl),
-      num_mul(num_mul(bl, pl), tr),
-    )
+    let tt = num_add(num_mul(num_mul(br, qr), tl), num_mul(num_mul(bl, pl), tr))
     (tt, qq, bb, pp)
   }
 }
@@ -526,9 +523,7 @@ fn fpphi1() -> Value raise {
   let phi = with_special(q_fpprec, float__addi(float__prec(), 2), () => {
     // Use couple of extra bits to compute %phi = (1+sqrt(5))/2.
     cdr(
-      d_bfloat(
-        div(add2(Fix(1L), power(Fix(5L), symval(q_n1_sl_sl2))), Fix(2L)),
-      ),
+      d_bfloat(div(add2(Fix(1L), power(Fix(5L), symval(q_n1_sl_sl2))), Fix(2L))),
     )
   })
   bcons(list([fpround(car(phi)), cadr(phi)]))
@@ -545,14 +540,16 @@ fn atanbigfloat(x : Value) -> Value raise {
 ///|
 fn n_starfpatan(a : Value, y : Value) -> Value raise {
   fpend(
-    with_special(q_fpprec, float__addi(float__prec(), 8), () => if y is Nil {
-      if d_bfloatp(a).truthy() {
-        fpatan(cdr(d_bfloat(a)))
+    with_special(q_fpprec, float__addi(float__prec(), 8), () => {
+      if y is Nil {
+        if d_bfloatp(a).truthy() {
+          fpatan(cdr(d_bfloat(a)))
+        } else {
+          list2(list1(q_p_atan), a)
+        }
       } else {
-        list2(list1(q_p_atan), a)
+        fpatan2(cdr(d_bfloat(a)), cdr(d_bfloat(car(y))))
       }
-    } else {
-      fpatan2(cdr(d_bfloat(a)), cdr(d_bfloat(car(y))))
     }),
   )
 }
@@ -619,7 +616,7 @@ fn fpatan(x : Value) -> Value raise {
 
 ///|
 /// Compute atan(x+%i*y) when X and Y are bigfloat objects.  Y is optional.
-fn big_float_atan(x : Value, y? : Value = Nil) -> Value raise {
+fn big_float_atan(x : Value, y~ : Value = Nil) -> Value raise {
   if y.truthy() &&
     zerop1(x).truthy() &&
     zerop1(sub(mul2(y, y), Fix(1L))).truthy() {
@@ -668,13 +665,13 @@ fn fpatan2(y : Value, x : Value) -> Value raise {
 fn tanbigfloat(a0 : Value) -> Value raise {
   let a = car(a0)
   fpend(
-    with_special(q_fpprec, float__addi(float__prec(), 8), () => if d_bfloatp(
-        a,
-      ).truthy() {
-      let a = cdr(d_bfloat(a))
-      fpquotient(fpsin(a, t), fpsin(a, Nil))
-    } else {
-      list2(list1(q_p_tan), a)
+    with_special(q_fpprec, float__addi(float__prec(), 8), () => {
+      if d_bfloatp(a).truthy() {
+        let a = cdr(d_bfloat(a))
+        fpquotient(fpsin(a, t), fpsin(a, Nil))
+      } else {
+        list2(list1(q_p_tan), a)
+      }
     }),
   )
 }
@@ -733,12 +730,12 @@ fn fpexp1(x : Value) -> Value raise {
 ///|
 fn n_starfpexp(a : Value) -> Value raise {
   fpend(
-    with_special(q_fpprec, float__addi(float__prec(), 8), () => if d_bfloatp(
-        a,
-      ).truthy() {
-      fpexp(cdr(bigfloatp(a)))
-    } else {
-      list([list1(q_mexpt), q_d__pcte, a])
+    with_special(q_fpprec, float__addi(float__prec(), 8), () => {
+      if d_bfloatp(a).truthy() {
+        fpexp(cdr(bigfloatp(a)))
+      } else {
+        list([list1(q_mexpt), q_d__pcte, a])
+      }
     }),
   )
 }
@@ -749,14 +746,14 @@ fn n_starfpexp(a : Value) -> Value raise {
 ///|
 fn n_starfpsin(a : Value, fl : Value) -> Value raise {
   fpend(
-    with_special(q_fpprec, float__addi(float__prec(), 8), () => if d_bfloatp(
-        a,
-      ).truthy() {
-      fpsin(cdr(d_bfloat(a)), fl)
-    } else if fl.truthy() {
-      list2(list1(q_p_sin), a)
-    } else {
-      list2(list1(q_p_cos), a)
+    with_special(q_fpprec, float__addi(float__prec(), 8), () => {
+      if d_bfloatp(a).truthy() {
+        fpsin(cdr(d_bfloat(a)), fl)
+      } else if fl.truthy() {
+        list2(list1(q_p_sin), a)
+      } else {
+        list2(list1(q_p_cos), a)
+      }
     }),
   )
 }
@@ -797,11 +794,7 @@ fn fpsin(x0 : Value, fl : Value) -> Value raise {
     let sign = if fl.truthy() { plusp(car(x0)) } else { true }
     let x = fpabs(x0)
     if equal(car(x), Fix(0L)) {
-      return if fl.truthy() {
-        intofp(Fix(0L))
-      } else {
-        intofp(Fix(1L))
-      }
+      return if fl.truthy() { intofp(Fix(0L)) } else { intofp(Fix(1L)) }
     }
     let oldprec = float__prec()
     let xt = bcons(x)

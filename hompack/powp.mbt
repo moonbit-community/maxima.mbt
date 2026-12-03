@@ -2,17 +2,22 @@
 // share/{hompack/lisp,lapack/blas}/powp.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine POWP (share/{hompack/lisp,lapack/blas}/powp.lisp).
-pub fn powp(nnnn : Int, xxxx : FixedArray[Double], xxxx_off : Int, yyyy : FixedArray[Double], yyyy_off : Int) -> Unit {
+pub fn powp(
+  nnnn : Int32,
+  xxxx : FixedArray[Double],
+  xxxx_off : Int32,
+  yyyy : FixedArray[Double],
+  yyyy_off : Int32,
+) -> Unit {
   let mut r : Double = 0.0
   let mut rr : Double = 0.0
   let mut t_ : Double = 0.0
   let mut tt : Double = 0.0
   if nnnn == 0 {
-    yyyy[yyyy_off + (1 - 1)] = (Float::from_double(1.0)).to_double()
-    yyyy[yyyy_off + (2 - 1)] = (Float::from_double(0.0)).to_double()
+    yyyy[yyyy_off + (1 - 1)] = Float::from_double(1.0).to_double()
+    yyyy[yyyy_off + (2 - 1)] = Float::from_double(0.0).to_double()
     return
   }
   if nnnn == 1 {
@@ -21,14 +26,14 @@ pub fn powp(nnnn : Int, xxxx : FixedArray[Double], xxxx_off : Int, yyyy : FixedA
     return
   }
   r = dnrm2(2, xxxx, xxxx_off, 1)
-  if r == ((Float::from_double(0.0)).to_double()) {
-    yyyy[yyyy_off + (1 - 1)] = (Float::from_double(0.0)).to_double()
-    yyyy[yyyy_off + (2 - 1)] = (Float::from_double(0.0)).to_double()
+  if r == Float::from_double(0.0).to_double() {
+    yyyy[yyyy_off + (1 - 1)] = Float::from_double(0.0).to_double()
+    yyyy[yyyy_off + (2 - 1)] = Float::from_double(0.0).to_double()
     return
   }
   rr = f_pow(r, nnnn.to_double())
   t_ = f_atan2(xxxx[xxxx_off + (2 - 1)], xxxx[xxxx_off + (1 - 1)])
-  tt = (nnnn.to_double()) * t_
-  yyyy[yyyy_off + (1 - 1)] = rr * (f_cos(tt))
-  yyyy[yyyy_off + (2 - 1)] = rr * (f_sin(tt))
+  tt = nnnn.to_double() * t_
+  yyyy[yyyy_off + (1 - 1)] = rr * f_cos(tt)
+  yyyy[yyyy_off + (2 - 1)] = rr * f_sin(tt)
 }

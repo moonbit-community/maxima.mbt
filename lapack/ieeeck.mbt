@@ -2,10 +2,9 @@
 // share/lapack/{blas,lapack}/ieeeck.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine IEEECK (share/lapack/{blas,lapack}/ieeeck.lisp).
-pub fn ieeeck(ispec : Int, zero : Float, one : Float) -> Int {
+pub fn ieeeck(ispec : Int32, zero : Float, one : Float) -> Int32 {
   let mut nan1 : Float = Float::from_double(0.0)
   let mut nan2 : Float = Float::from_double(0.0)
   let mut nan3 : Float = Float::from_double(0.0)
@@ -16,14 +15,14 @@ pub fn ieeeck(ispec : Int, zero : Float, one : Float) -> Int {
   let mut negzro : Float = Float::from_double(0.0)
   let mut newzro : Float = Float::from_double(0.0)
   let mut posinf : Float = Float::from_double(0.0)
-  let mut ieeeck_v : Int = 0
+  let mut ieeeck_v : Int32 = 0
   ieeeck_v = 1
   posinf = one / zero
   if posinf <= one {
     ieeeck_v = 0
     return ieeeck_v
   }
-  neginf = (-one) / zero
+  neginf = -one / zero
   if neginf >= zero {
     ieeeck_v = 0
     return ieeeck_v
@@ -66,7 +65,7 @@ pub fn ieeeck(ispec : Int, zero : Float, one : Float) -> Int {
   nan3 = posinf / posinf
   nan4 = posinf * zero
   nan5 = neginf * negzro
-  nan6 = nan5 * (Float::from_double(0.0))
+  nan6 = nan5 * Float::from_double(0.0)
   if nan1 == nan1 {
     ieeeck_v = 0
     return ieeeck_v

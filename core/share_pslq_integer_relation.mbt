@@ -98,7 +98,7 @@ fn my_write_lisp_array(a : Value, s : Value, args : Value) -> Value raise {
 
 ///|
 /// (expt gamma i) for a single-float gamma: SBCL's repeated squaring.
-fn share_pslq_integer_relation__expt(base : Float, power : Int) -> Float {
+fn share_pslq_integer_relation__expt(base : Float, power : Int32) -> Float {
   let mut result : Float = 1.0
   let mut b = base
   let mut p = power
@@ -164,12 +164,12 @@ fn pslq_integer_relations(x : Value, n : Value) -> Value raise {
     ],
     () => {
       let debugging = () => symval(q_ear_pslq_debugging).truthy()
-      let get2 = (arr : Value, i : Int, j : Int) => aref(arr, [i, j])
-      let set2 = (arr : Value, i : Int, j : Int, v : Value) => {
+      let get2 = (arr : Value, i : Int32, j : Int32) => aref(arr, [i, j])
+      let set2 = (arr : Value, i : Int32, j : Int32, v : Value) => {
         aset(arr, [i, j], v) |> ignore
       }
-      let get1 = (arr : Value, i : Int) => aref1(arr, i)
-      let set1 = (arr : Value, i : Int, v : Value) => {
+      let get1 = (arr : Value, i : Int32) => aref1(arr, i)
+      let set1 = (arr : Value, i : Int32, v : Value) => {
         aset1(arr, i, v) |> ignore
       }
       let mut tt : Value = Nil
@@ -232,12 +232,12 @@ fn pslq_integer_relations(x : Value, n : Value) -> Value raise {
       }
 
       // Perform reduction on H, update A, B, y
-      for i in 1..=(nn - 1) {
+      for i in 1..<=(nn - 1) {
         let mut j = i - 1
         while j >= 0 {
           tt = pslq_nearest_integer(m_sl_sl(get2(h, i, j), a2=get2(h, j, j)))
           set1(y, j, m_plus(list2(get1(y, j), m_star(list2(tt, get1(y, i))))))
-          for k in 0..=j {
+          for k in 0..<=j {
             let bar = get2(h, i, k)
             let baz = tt
             let quux = get2(h, j, k)
@@ -253,7 +253,12 @@ fn pslq_integer_relations(x : Value, n : Value) -> Value raise {
             set2(h, i, k, foo)
           }
           for k in 0..<nn {
-            set2(a, i, k, m_(get2(a, i, k), a2=m_star(list2(tt, get2(a, j, k)))))
+            set2(
+              a,
+              i,
+              k,
+              m_(get2(a, i, k), a2=m_star(list2(tt, get2(a, j, k)))),
+            )
             set2(
               b,
               k,
@@ -280,7 +285,7 @@ fn pslq_integer_relations(x : Value, n : Value) -> Value raise {
         let mut max_norm : Value = Fix(0L)
         for j in 0..<nn {
           let mut abs_hj : Value = Fix(0L)
-          for i in 0..=(nn - 2) {
+          for i in 0..<=(nn - 2) {
             if mlsp(abs_hj, pslq_mabs(get2(h, j, i))).truthy() {
               abs_hj = get2(h, j, i)
             }
@@ -314,7 +319,7 @@ fn pslq_integer_relations(x : Value, n : Value) -> Value raise {
         }
 
         // Find maximal value in H
-        for i in 0..=(nn - 2) {
+        for i in 0..<=(nn - 2) {
           sf = gamma * sf
           if mlsp(
               mm,
@@ -344,7 +349,7 @@ fn pslq_integer_relations(x : Value, n : Value) -> Value raise {
           set2(b, i, m + 1, bm)
         }
         // Swap rows in H
-        for i in 0..=(nn - 2) {
+        for i in 0..<=(nn - 2) {
           let hm = get2(h, m, i)
           set2(h, m, i, get2(h, m + 1, i))
           set2(h, m + 1, i, hm)
@@ -385,12 +390,8 @@ fn pslq_integer_relations(x : Value, n : Value) -> Value raise {
           let mut j = if i - 1 < m + 1 { i - 1 } else { m + 1 }
           while j >= 0 {
             tt = pslq_nearest_integer(m_sl_sl(get2(h, i, j), a2=get2(h, j, j)))
-            set1(
-              y,
-              j,
-              m_plus(list2(get1(y, j), m_star(list2(tt, get1(y, i))))),
-            )
-            for k in 0..=j {
+            set1(y, j, m_plus(list2(get1(y, j), m_star(list2(tt, get1(y, i))))))
+            for k in 0..<=j {
               set2(
                 h,
                 i,

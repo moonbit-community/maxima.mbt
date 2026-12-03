@@ -13,7 +13,7 @@ fn aquotient__poly_length(poly : Value) -> Value raise {
 }
 
 ///|
-fn poly_to_row(poly : Value, row? : Value = Nil) -> Value raise {
+fn poly_to_row(poly : Value, row~ : Value = Nil) -> Value raise {
   let mut row = row
   if row.truthy() {
     if array_total_size(row) < length(poly) {
@@ -79,7 +79,11 @@ fn afp_terms_square(p__terms : Value) -> Value raise {
       0 =>
         if p_terms.truthy() {
           answ = afp_square(term_cof(p_terms))
-          p2_terms = aquotient__plain_term_op(cddr(p_terms), Fix(2L), afp_pctimes)
+          p2_terms = aquotient__plain_term_op(
+            cddr(p_terms),
+            Fix(2L),
+            afp_pctimes,
+          )
           orig_p2_terms = p2_terms
           answ = aquotient__plain_term_op(
             p2_terms,
@@ -162,7 +166,11 @@ fn afp_terms_square(p__terms : Value) -> Value raise {
 }
 
 ///|
-fn afp_expt_modulo(poly : Value, exponent : Value, work_modulo : Value) -> Value raise {
+fn afp_expt_modulo(
+  poly : Value,
+  exponent : Value,
+  work_modulo : Value,
+) -> Value raise {
   aquotient__working_modulo(work_modulo, () => afp_expt(poly, exponent))
 }
 
@@ -295,7 +303,10 @@ fn berlekamp_set_up_and_reduce_matrix(u : Value, p : Value) -> Value raise {
 }
 
 ///|
-fn berlekamp_polynomial_solutions(sp : Value, polynomial : Value) -> Value raise {
+fn berlekamp_polynomial_solutions(
+  sp : Value,
+  polynomial : Value,
+) -> Value raise {
   sp_solve(sp) |> ignore
   let sp_sols = sparsemat__solutions(sp)
   // ROW-LENGTH calls the undefined ARRAY-DIMENSION-N.
@@ -396,10 +407,9 @@ fn berlekamp_get_factors_big_prime(
         answ = pplus(answ, afp_pctimes(vv, mt_random(prime)))
       }
       let v = answ
-      let pow = aquotient__working_modulo(list1(u), () => pdifference(
-        afp_expt(v, half_p),
-        Fix(1L),
-      ))
+      let pow = aquotient__working_modulo(list1(u), () => {
+        pdifference(afp_expt(v, half_p), Fix(1L))
+      })
       let c = Collector::new()
       for w in factor_list.iter() {
         let tem = afp_make_monic(afp_gcd(pow, w))
@@ -420,8 +430,7 @@ fn berlekamp_get_factors_big_prime(
 fn afp_make_monic(poly : Value) -> Value raise {
   if numberp(poly) {
     Fix(1L)
-  } else if !(symval(q_modulus).truthy() ||
-    eql(num_abs(p__cof(poly)), Fix(1L))) {
+  } else if !(symval(q_modulus).truthy() || eql(num_abs(p__cof(poly)), Fix(1L))) {
     merr("not finite modulus or unit coefficient", [])
   } else {
     let inv = crecip(p__cof(poly))
@@ -461,13 +470,12 @@ fn afp_berlekamp_factor(pol : Value) -> Value raise {
 fn afp_berlekamp_factor1(
   pol : Value,
   p : Value,
-  use_little? : Value = Nil,
-  use_big? : Value = Nil,
+  use_little~ : Value = Nil,
+  use_big~ : Value = Nil,
 ) -> Value raise {
   with_special(q_modulus, p, () => {
     let sp = berlekamp_set_up_and_reduce_matrix(pol, p)
-    let answ = if use_big is Nil &&
-      (use_little.truthy() || num_lt(p, Fix(13L))) {
+    let answ = if use_big is Nil && (use_little.truthy() || num_lt(p, Fix(13L))) {
       berlekamp_get_factors_little_prime(pol, sp, p)
     } else {
       berlekamp_get_factors_big_prime(pol, sp, p)
@@ -484,7 +492,7 @@ fn afp_berlekamp_factor1(
 }
 
 ///|
-fn afp_factor(pol : Value, square_free_arg? : Value = Nil) -> Value raise {
+fn afp_factor(pol : Value, square_free_arg~ : Value = Nil) -> Value raise {
   let mut pol = pol
   let mut lead : Value = Nil
   if symval(q_modulus).truthy() {
@@ -831,9 +839,9 @@ fn hensel_lift_list(
   } else if length(factor_list) == 2 {
     hensel_lift(product, car(factor_list), cadr(factor_list), prime, up_to_size).0
   } else {
-    let rest = with_special(q_modulus, prime, () => gen_afp_times(
-      cdr(factor_list),
-    ))
+    let rest = with_special(q_modulus, prime, () => {
+      gen_afp_times(cdr(factor_list))
+    })
     let lift = hensel_lift(product, car(factor_list), rest, prime, up_to_size).0
     cons(
       car(lift),
@@ -852,14 +860,13 @@ fn hensel_lift1(
   we : Value,
   prev_modulus : Value,
   prime : Value,
-  a? : Value = Nil,
-  b? : Value = Nil,
+  a~ : Value = Nil,
+  b~ : Value = Nil,
 ) -> Value raise {
   let new_modulus = num_mul(prime, prev_modulus)
-  let dif = with_special(q_modulus, new_modulus, () => pdifference(
-    product,
-    ptimes(ve, we),
-  ))
+  let dif = with_special(q_modulus, new_modulus, () => {
+    pdifference(product, ptimes(ve, we))
+  })
   if pzerop(dif).truthy() {
     list([ve, we])
   } else {
@@ -945,7 +952,7 @@ fn integer_univariate_factor(poly : Value) -> Value raise {
 fn find_small_prime_so_square_free(
   poly : Value,
   variable? : Value,
-  prime_start? : Value = Fix(13L),
+  prime_start~ : Value = Fix(13L),
 ) -> Value raise {
   let variable = match variable {
     Some(v) => v
@@ -953,10 +960,7 @@ fn find_small_prime_so_square_free(
   }
   let mut prime_start = prime_start
   let deriv = pderivative(poly, variable)
-  let cof = pcoeff(
-    poly,
-    list([variable, pdegree(poly, variable), Fix(1L)]),
-  )
+  let cof = pcoeff(poly, list([variable, pdegree(poly, variable), Fix(1L)]))
   if eql(symval(q_ear_mod_p_factor), q_afp_distinct_degree_factor) {
     prime_start = num_max(prime_start, Fix(3L))
   }
@@ -968,13 +972,16 @@ fn find_small_prime_so_square_free(
     }
     let pp = p
     if q__primep(p).truthy() &&
-      with_special(q_modulus, pp, () => if pzerop(afp_mod(cof)).truthy() {
-        (Nil : Value)
-      } else {
-        let the_gcd = afp_gcd(afp_mod(poly), afp_mod(deriv))
-        lbool(
-          numberp(the_gcd) || !memq(variable, list_variables(the_gcd)).truthy(),
-        )
+      with_special(q_modulus, pp, () => {
+        if pzerop(afp_mod(cof)).truthy() {
+          (Nil : Value)
+        } else {
+          let the_gcd = afp_gcd(afp_mod(poly), afp_mod(deriv))
+          lbool(
+            numberp(the_gcd) ||
+            !memq(variable, list_variables(the_gcd)).truthy(),
+          )
+        }
       }).truthy() {
       return p
     }
@@ -988,10 +995,9 @@ fn find_small_prime_so_square_free(
 fn integer_univariate_factor1(pol : Value) -> Value raise {
   let up_to : Value = Fix(1000L)
   let p = find_small_prime_so_square_free(pol)
-  let mut facts = with_special(q_modulus, p, () => afp_factor(
-    pol,
-    square_free_arg=t,
-  ))
+  let mut facts = with_special(q_modulus, p, () => {
+    afp_factor(pol, square_free_arg=t)
+  })
   let mod_ = smallest_power_bigger(p, up_to)
   let c = Collector::new()
   let mut q = facts
@@ -1052,7 +1058,12 @@ fn aquotient__delete_one_equal(item : Value, l : Value) -> Value {
 /// sufficiently large so that any real factors of POL lie in the range
 /// -MOD/2 to MOD/2.  Also POL is assumed square free so that the factors
 /// are listed without their multiplicities.
-fn correct_factors(pol : Value, factors : Value, p : Value, mod_ : Value) -> Value raise {
+fn correct_factors(
+  pol : Value,
+  factors : Value,
+  p : Value,
+  mod_ : Value,
+) -> Value raise {
   ignore(p)
   let mut pol = pol
   let mut factors = factors
@@ -1122,7 +1133,7 @@ fn test_integer_factor(pol : Value) -> Value raise {
 }
 
 ///|
-fn subs_translate_sublis(point : Value, inv? : Value = Nil) -> Value raise {
+fn subs_translate_sublis(point : Value, inv~ : Value = Nil) -> Value raise {
   let c = Collector::new()
   for v in point.iter() {
     if !pzerop(cdr(v)).truthy() {
@@ -1142,7 +1153,12 @@ fn subs_translate_sublis(point : Value, inv? : Value = Nil) -> Value raise {
 /// F and g should be univariate and the leading coefficient of g
 /// invertible modulo modulus.  A list of two coefficients (a b) are
 /// returned such that x^i= a*f + b*g and deg(a)< deg (g).
-fn express_x_hati(f : Value, g : Value, k : Value, modulus? : Value) -> Value raise {
+fn express_x_hati(
+  f : Value,
+  g : Value,
+  k : Value,
+  modulus? : Value,
+) -> Value raise {
   let m = match modulus {
     Some(m) => m
     None => symval(q_modulus)
@@ -1224,7 +1240,10 @@ fn wr_lift(
       }
       i = one_plus(i)
     }
-    aquotient__show("(PDIFFERENCE V (PTIMES FI GI))", pdifference(v, ptimes(fi, gi)))
+    aquotient__show(
+      "(PDIFFERENCE V (PTIMES FI GI))",
+      pdifference(v, ptimes(fi, gi)),
+    )
     list([fi, gi])
   })
 }
@@ -1236,7 +1255,11 @@ fn afp_truncate_powers(pol : Value, varl : Value, deg : Value) -> Value raise {
 }
 
 ///|
-fn afp_truncate_powers1(pol : Value, varl : Value, above_deg : Value) -> Value raise {
+fn afp_truncate_powers1(
+  pol : Value,
+  varl : Value,
+  above_deg : Value,
+) -> Value raise {
   if num_lt(above_deg, Fix(0L)) {
     Fix(0L)
   } else if numberp(pol) {
@@ -1356,9 +1379,10 @@ fn try_multi_factor0(pol : Value) -> Value raise {
     let fac = car(facs)
     let deg = cadr(facs)
     facs = cddr(facs)
-    let mut newfacs = sparsemat__call_undefined(aquotient__q_try_multi_factor1, [
-      fac,
-    ])
+    let mut newfacs = sparsemat__call_undefined(
+      aquotient__q_try_multi_factor1,
+      [fac],
+    )
     while true {
       result = cons(num_mul(cadr(newfacs), deg), result)
       result = cons(car(newfacs), result)
@@ -1442,7 +1466,7 @@ fn term_operation(
   f : Value,
   g : Value,
   operation_function : Value,
-  deg_shift_result? : Value = Nil,
+  deg_shift_result~ : Value = Nil,
 ) -> Value raise {
   aquotient__term_op(
     f,
@@ -1458,7 +1482,7 @@ fn plain_term_operation(
   terms_f : Value,
   terms_g : Value,
   operation_function : Value,
-  deg_shift_result? : Value = Nil,
+  deg_shift_result~ : Value = Nil,
 ) -> Value raise {
   aquotient__plain_term_op(
     terms_f,
@@ -1500,7 +1524,7 @@ fn add_one_term(deg : Value, cof : Value, terms : Value) -> Value raise {
 fn assume_pointerg_or_equal_p(
   f : Value,
   g : Value,
-  reverse_flag? : Value = Nil,
+  reverse_flag~ : Value = Nil,
 ) -> Value raise {
   if gen_pointergp(f, g).truthy() {
     list([f, g, reverse_flag])
@@ -1515,7 +1539,7 @@ fn assume_pointerg_or_equal_p(
 fn assume_greater_equal_degree(
   f : Value,
   g : Value,
-  reverse_flag? : Value = Nil,
+  reverse_flag~ : Value = Nil,
 ) -> Value raise {
   if num_ge(gen_degree(f), gen_degree(g)) {
     list([f, g, reverse_flag])
@@ -1546,7 +1570,11 @@ fn def_test(f1 : Value, f2 : Value) -> Value raise {
 }
 
 ///|
-fn aquotient__run_def_test(f1 : Value, f2 : Value, rest_args : Value) -> Value raise {
+fn aquotient__run_def_test(
+  f1 : Value,
+  f2 : Value,
+  rest_args : Value,
+) -> Value raise {
   let mut rest_args = rest_args
   let mut empty = false
   let kw_empty = q_kw_empty
@@ -1608,7 +1636,7 @@ fn init_share_aquotient() -> Unit raise {
 
 ///|
 /// `(make-list n)`
-fn aquotient__make_list(n : Int) -> Value {
+fn aquotient__make_list(n : Int32) -> Value {
   let c = Collector::new()
   for _ in 0..<n {
     c.add(Nil)

@@ -2,24 +2,30 @@
 // share/lapack/{blas,lapack}/zhpr.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zhpr_zero : Complex = cplx(0.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZHPR (share/lapack/{blas,lapack}/zhpr.lisp).
-pub fn zhpr(uplo : String, n : Int, alpha : Double, x : FixedArray[Complex], incx : Int, ap : FixedArray[Complex]) -> Unit {
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut ix : Int = 0
-  let mut j : Int = 0
-  let mut jx : Int = 0
-  let mut k : Int = 0
-  let mut kk : Int = 0
-  let mut kx : Int = 0
+pub fn zhpr(
+  uplo : String,
+  n : Int32,
+  alpha : Double,
+  x : FixedArray[Complex],
+  incx : Int32,
+  ap : FixedArray[Complex],
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jx : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut kx : Int32 = 0
   let mut temp : Complex = cplx(0.0, 0.0)
   info = 0
-  if !(lsame(uplo, "U")) && !(lsame(uplo, "L")) {
+  if !lsame(uplo, "U") && !lsame(uplo, "L") {
     info = 1
   } else if n < 0 {
     info = 2
@@ -30,11 +36,11 @@ pub fn zhpr(uplo : String, n : Int, alpha : Double, x : FixedArray[Complex], inc
     xerbla("ZHPR  ", info)
     return
   }
-  if (n == 0) || (alpha == zhpr_zero.re) {
+  if n == 0 || alpha == zhpr_zero.re {
     return
   }
   if incx <= 0 {
-    kx = 1 - ((n - 1) * incx)
+    kx = 1 - (n - 1) * incx
   } else if incx != 1 {
     kx = 1
   }
@@ -47,7 +53,7 @@ pub fn zhpr(uplo : String, n : Int, alpha : Double, x : FixedArray[Complex], inc
         if !c_eq(x[j - 1], zhpr_zero) {
           temp = d_mul_c(alpha, c_conj(x[j - 1]))
           k = kk
-          let mut cnt3 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
+          let mut cnt3 = i_max(0, (j + -1 - 1 + 1) / 1)
           i = 1
           while cnt3 > 0 {
             ap[k - 1] = c_add(ap[k - 1], c_mul(x[i - 1], temp))
@@ -55,9 +61,12 @@ pub fn zhpr(uplo : String, n : Int, alpha : Double, x : FixedArray[Complex], inc
             i = i + 1
             cnt3 = cnt3 - 1
           }
-          ap[((kk + j) - 1) - 1] = cplx((ap[((kk + j) - 1) - 1].re) + ((c_mul(x[j - 1], temp)).re), 0.0)
+          ap[kk + j - 1 - 1] = cplx(
+            ap[kk + j - 1 - 1].re + c_mul(x[j - 1], temp).re,
+            0.0,
+          )
         } else {
-          ap[((kk + j) - 1) - 1] = cplx(ap[((kk + j) - 1) - 1].re, 0.0)
+          ap[kk + j - 1 - 1] = cplx(ap[kk + j - 1 - 1].re, 0.0)
         }
         kk = kk + j
         j = j + 1
@@ -71,7 +80,7 @@ pub fn zhpr(uplo : String, n : Int, alpha : Double, x : FixedArray[Complex], inc
         if !c_eq(x[jx - 1], zhpr_zero) {
           temp = d_mul_c(alpha, c_conj(x[jx - 1]))
           ix = kx
-          let mut cnt5 = i_max(0, (((kk + j) + (-2)) - kk + 1) / 1)
+          let mut cnt5 = i_max(0, (kk + j + -2 - kk + 1) / 1)
           k = kk
           while cnt5 > 0 {
             ap[k - 1] = c_add(ap[k - 1], c_mul(x[ix - 1], temp))
@@ -79,9 +88,12 @@ pub fn zhpr(uplo : String, n : Int, alpha : Double, x : FixedArray[Complex], inc
             k = k + 1
             cnt5 = cnt5 - 1
           }
-          ap[((kk + j) - 1) - 1] = cplx((ap[((kk + j) - 1) - 1].re) + ((c_mul(x[jx - 1], temp)).re), 0.0)
+          ap[kk + j - 1 - 1] = cplx(
+            ap[kk + j - 1 - 1].re + c_mul(x[jx - 1], temp).re,
+            0.0,
+          )
         } else {
-          ap[((kk + j) - 1) - 1] = cplx(ap[((kk + j) - 1) - 1].re, 0.0)
+          ap[kk + j - 1 - 1] = cplx(ap[kk + j - 1 - 1].re, 0.0)
         }
         jx = jx + incx
         kk = kk + j
@@ -89,55 +101,53 @@ pub fn zhpr(uplo : String, n : Int, alpha : Double, x : FixedArray[Complex], inc
         cnt4 = cnt4 - 1
       }
     }
+  } else if incx == 1 {
+    let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt6 > 0 {
+      if !c_eq(x[j - 1], zhpr_zero) {
+        temp = d_mul_c(alpha, c_conj(x[j - 1]))
+        ap[kk - 1] = cplx(ap[kk - 1].re + c_mul(temp, x[j - 1]).re, 0.0)
+        k = kk + 1
+        let mut cnt7 = i_max(0, (n - (j + 1) + 1) / 1)
+        i = j + 1
+        while cnt7 > 0 {
+          ap[k - 1] = c_add(ap[k - 1], c_mul(x[i - 1], temp))
+          k = k + 1
+          i = i + 1
+          cnt7 = cnt7 - 1
+        }
+      } else {
+        ap[kk - 1] = cplx(ap[kk - 1].re, 0.0)
+      }
+      kk = kk + n - j + 1
+      j = j + 1
+      cnt6 = cnt6 - 1
+    }
   } else {
-    if incx == 1 {
-      let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt6 > 0 {
-        if !c_eq(x[j - 1], zhpr_zero) {
-          temp = d_mul_c(alpha, c_conj(x[j - 1]))
-          ap[kk - 1] = cplx((ap[kk - 1].re) + ((c_mul(temp, x[j - 1])).re), 0.0)
-          k = kk + 1
-          let mut cnt7 = i_max(0, (n - (j + 1) + 1) / 1)
-          i = j + 1
-          while cnt7 > 0 {
-            ap[k - 1] = c_add(ap[k - 1], c_mul(x[i - 1], temp))
-            k = k + 1
-            i = i + 1
-            cnt7 = cnt7 - 1
-          }
-        } else {
-          ap[kk - 1] = cplx(ap[kk - 1].re, 0.0)
+    jx = kx
+    let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt8 > 0 {
+      if !c_eq(x[jx - 1], zhpr_zero) {
+        temp = d_mul_c(alpha, c_conj(x[jx - 1]))
+        ap[kk - 1] = cplx(ap[kk - 1].re + c_mul(temp, x[jx - 1]).re, 0.0)
+        ix = jx
+        let mut cnt9 = i_max(0, (kk + n + -j - (kk + 1) + 1) / 1)
+        k = kk + 1
+        while cnt9 > 0 {
+          ix = ix + incx
+          ap[k - 1] = c_add(ap[k - 1], c_mul(x[ix - 1], temp))
+          k = k + 1
+          cnt9 = cnt9 - 1
         }
-        kk = ((kk + n) - j) + 1
-        j = j + 1
-        cnt6 = cnt6 - 1
+      } else {
+        ap[kk - 1] = cplx(ap[kk - 1].re, 0.0)
       }
-    } else {
-      jx = kx
-      let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt8 > 0 {
-        if !c_eq(x[jx - 1], zhpr_zero) {
-          temp = d_mul_c(alpha, c_conj(x[jx - 1]))
-          ap[kk - 1] = cplx((ap[kk - 1].re) + ((c_mul(temp, x[jx - 1])).re), 0.0)
-          ix = jx
-          let mut cnt9 = i_max(0, (((kk + n) + (-j)) - (kk + 1) + 1) / 1)
-          k = kk + 1
-          while cnt9 > 0 {
-            ix = ix + incx
-            ap[k - 1] = c_add(ap[k - 1], c_mul(x[ix - 1], temp))
-            k = k + 1
-            cnt9 = cnt9 - 1
-          }
-        } else {
-          ap[kk - 1] = cplx(ap[kk - 1].re, 0.0)
-        }
-        jx = jx + incx
-        kk = ((kk + n) - j) + 1
-        j = j + 1
-        cnt8 = cnt8 - 1
-      }
+      jx = jx + incx
+      kk = kk + n - j + 1
+      j = j + 1
+      cnt8 = cnt8 - 1
     }
   }
 }

@@ -68,8 +68,10 @@ fn share_unicodedata__create_adder(
       clrhash(share_unicodedata__alphabetp_table) |> ignore
     }
     maphash(
-      (k, v) => if k.truthy() && selector(lookup_char(v)) {
-        share_unicodedata__set_alpha_char(k) |> ignore
+      (k, v) => {
+        if k.truthy() && selector(lookup_char(v)) {
+          share_unicodedata__set_alpha_char(k) |> ignore
+        }
       },
       share_unicodedata__unicode_data,
     )
@@ -189,16 +191,17 @@ fn share_unicodedata__unicode_add_category(
   category : Value,
   append : Value,
 ) -> Value raise {
-  (share_unicodedata__create_adder(share_unicodedata__category))(
-    category, append,
-  )
+  share_unicodedata__create_adder(share_unicodedata__category)(category, append)
 }
 
 ///|
 /// unicode_add([regexp [, append]]): select the wide characters whose
 /// description contains REGEXP; if REGEXP is the symbol `all', all of them;
 /// if REGEXP is false, none (the table is emptied unless APPEND).
-fn share_unicodedata__unicode_add(regexp : Value, append : Value) -> Value raise {
+fn share_unicodedata__unicode_add(
+  regexp : Value,
+  append : Value,
+) -> Value raise {
   if listp(regexp) && regexp.truthy() {
     let r = Collector::new()
     let mut app = append
@@ -209,7 +212,7 @@ fn share_unicodedata__unicode_add(regexp : Value, append : Value) -> Value raise
     cons(list1(q_mlist), r.result())
   } else {
     let n = hash_table_count(share_unicodedata__alphabetp_table)
-    (share_unicodedata__create_adder(share_unicodedata__description))(
+    share_unicodedata__create_adder(share_unicodedata__description)(
       regexp, append,
     )
     |> ignore
@@ -223,24 +226,16 @@ fn share_unicodedata__unicode_add(regexp : Value, append : Value) -> Value raise
 
 ///|
 fn share_unicodedata__print_hashtable(ht : Value) -> Value raise {
-  with_specials(
-    [(sym("*print-base*"), Fix(16L)), (sym("*print-radix*"), t)],
-    () => {
-      maphash(
-        (k, v) => format(t, "(~a  ~{~s ~})~%", [
-          k,
-          if listp(v) {
-            v
-          } else {
-            list1(v)
-          },
-        ])
-        |> ignore,
-        ht,
-      )
-      Nil
-    },
-  )
+  with_specials([(sym("*print-base*"), Fix(16L)), (sym("*print-radix*"), t)], () => {
+    maphash(
+      (k, v) => {
+        format(t, "(~a  ~{~s ~})~%", [k, if listp(v) { v } else { list1(v) }])
+        |> ignore
+      },
+      ht,
+    )
+    Nil
+  })
 }
 
 // Reading the data file. unicodedata-txt.lisp holds one form,
@@ -250,7 +245,7 @@ fn share_unicodedata__print_hashtable(ht : Value) -> Value raise {
 ///|
 struct ShareUnicodedataReader {
   cs : Array[Char]
-  mut i : Int
+  mut i : Int32
 }
 
 ///|
@@ -398,10 +393,7 @@ fn share_unicodedata__eval(form : Value) -> Value raise {
 
 ///|
 fn share_unicodedata__read_data_file(path : String) -> Value raise {
-  let r : ShareUnicodedataReader = {
-    cs: string_chars(read_file(path)),
-    i: 0,
-  }
+  let r : ShareUnicodedataReader = { cs: string_chars(read_file(path)), i: 0, }
   r.read()
 }
 
@@ -453,20 +445,20 @@ fn init_share_unicodedata() -> Unit raise {
   )
   defun(
     sym("print-hashtable"),
-    a => share_unicodedata__print_hashtable(
-      if a.length() > 0 {
-        a[0]
-      } else {
-        share_unicodedata__unicode_data
-      },
-    ),
+    a => {
+      share_unicodedata__print_hashtable(
+        if a.length() > 0 {
+          a[0]
+        } else {
+          share_unicodedata__unicode_data
+        },
+      )
+    },
     name="print-hashtable",
   )
   defun(
     sym("print-alphabetp-hashtable"),
-    _ => share_unicodedata__print_hashtable(
-      share_unicodedata__alphabetp_table,
-    ),
+    _ => share_unicodedata__print_hashtable(share_unicodedata__alphabetp_table),
     name="print-alphabetp-hashtable",
   )
 }

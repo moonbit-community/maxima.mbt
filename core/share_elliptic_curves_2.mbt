@@ -99,19 +99,13 @@ fn ec_mueller_7_3(
     // with g = 24273 we have dj = 0
     // steps 3-6:
     let e4l = zn_quo(e4, num_mul(l, l), p)
-    let at = num_mod(
-      num_prod([ec__i(-3), e4l, power_mod(l, ec__i(4), p)]),
-      p,
-    )
+    let at = num_mod(num_prod([ec__i(-3), e4l, power_mod(l, ec__i(4), p)]), p)
     let jl = zn_quo(num_prod([e4l, e4l, e4l]), deltal, p)
     let e6l = car(
       zn_nrt(num_mul(num_sub(jl, ec__i(1728)), deltal), ec__i(2), p),
     )
     // Mueller suggests to return the neg. and pos. root (step 6).
-    let bt = num_mod(
-      num_prod([ec__i(2), e6l, power_mod(l, ec__i(6), p)]),
-      p,
-    )
+    let bt = num_mod(num_prod([ec__i(2), e6l, power_mod(l, ec__i(6), p)]), p)
     let p1 : Value = Fix(0L)
     (at, bt, p1)
   } else {
@@ -173,14 +167,8 @@ fn ec_mueller_7_3(
     }
     // TODO (original): case e4l = 0: e6l = ?
     // step 18:
-    let at = num_mod(
-      num_prod([ec__i(-3), e4l, power_mod(l, ec__i(4), p)]),
-      p,
-    )
-    let bt = num_mod(
-      num_prod([ec__i(-2), e6l, power_mod(l, ec__i(6), p)]),
-      p,
-    )
+    let at = num_mod(num_prod([ec__i(-3), e4l, power_mod(l, ec__i(4), p)]), p)
+    let bt = num_mod(num_prod([ec__i(-2), e6l, power_mod(l, ec__i(6), p)]), p)
     let p1 = zn_quo(num_prod([ec__i(-1), l, e2_star]), ec__i(2), p)
     (at, bt, p1)
   }
@@ -355,14 +343,8 @@ fn ec_isogenous_from_atkin(
       gp, glxxg, glxyg, glyyg, jt, pj_star, pg_star, l, e4t, e6t, p,
     )
     let p1 = num_mod(num_prod([ec__i(3), l, num_sub(u1, u2)]), p)
-    let at = num_mod(
-      num_prod([ec__i(-3), power_mod(l, ec__i(4), p), e4t]),
-      p,
-    )
-    let bt = num_mod(
-      num_prod([ec__i(-2), power_mod(l, ec__i(6), p), e6t]),
-      p,
-    )
+    let at = num_mod(num_prod([ec__i(-3), power_mod(l, ec__i(4), p), e4t]), p)
+    let bt = num_mod(num_prod([ec__i(-2), power_mod(l, ec__i(6), p), e6t]), p)
     let (fc, ck1, wp1) = ec_mueller_7_8(l, at, bt, p1, ck, wp, a, b, p)
     ck = ck1
     wp = wp1
@@ -395,10 +377,7 @@ fn ec_compute_u(
   let aa = num_mod(num_mul(gp, glxxgj), p)
   let bb = num_mod(num_prod([ec__i(2), j, q, glxygj, e6_e4]), p)
   let cc = num_mod(num_mul(zn_quo(num_mul(e6_e4, e6_e4), gp, p), j), p)
-  let dd = num_mod(
-    num_prod([cc, q, q, num_add(glygj, num_mul(j, glyygj))]),
-    p,
-  )
+  let dd = num_mod(num_prod([cc, q, q, num_add(glygj, num_mul(j, glyygj))]), p)
   let ee = num_mod(
     num_sub(
       zn_quo(e6_e4, ec__i(3), p),
@@ -416,10 +395,7 @@ fn ec_glg_roots(gl : Value, g : Value, p : Value) -> Value raise {
   let glg = gf_xctimes(glg, inv_mod(cadr(glg), p)) // monicize poly
   let x_p = gf_pow_sliding_window(list2(Fix(1L), Fix(1L)), p, glg)
   let ggt = gf_gcd(gf_plus(x_p, list2(Fix(1L), one_minus(p))), glg)
-  ec_extract_roots(
-    gf_equal_degree_factors(list2(ggt, Fix(1L)), p, Fix(1L)),
-    p,
-  )
+  ec_extract_roots(gf_equal_degree_factors(list2(ggt, Fix(1L)), p, Fix(1L)), p)
 }
 
 // -------------------------------------------------------------------------- //
@@ -538,11 +514,7 @@ fn ec_set_psi(i : Value, cap : Value) -> Value raise {
   let red = symval(q_ear_ec_psi_red)
   let v = if ii % 2 == 0 {
     if !num_eq(i, cap) {
-      aset1(
-        psi3,
-        j + 1,
-        gf_ktimes(aref1(psi, j + 1), aref1(psi2, j + 1), red),
-      )
+      aset1(psi3, j + 1, gf_ktimes(aref1(psi, j + 1), aref1(psi2, j + 1), red))
       |> ignore
     }
     // f[j] * (f[j+2]*f[j-1]^2 - f[j-2]*f[j+1]^2) / 2
@@ -564,11 +536,7 @@ fn ec_set_psi(i : Value, cap : Value) -> Value raise {
     if j % 2 == 0 {
       // cub^2*f[j+2]*f[j]^3 - f[j-1]*f[j+1]^3
       gf_plus(
-        gf_ktimes(
-          gf_ktimes(aref1(psi, j + 2), aref1(psi3, j), red),
-          cub2,
-          red,
-        ),
+        gf_ktimes(gf_ktimes(aref1(psi, j + 2), aref1(psi3, j), red), cub2, red),
         gf_nminus(gf_ktimes(aref1(psi, j - 1), aref1(psi3, j + 1), red)),
       )
     } else {
@@ -712,21 +680,28 @@ fn gf_nsplit(x : Value, n : Value) -> (Value, Value) raise { // modify x
 //
 
 ///|
-fn d_ec_mueller_7_8(l : Value, at : Value, bt : Value, p1 : Value) -> Value raise { // test function
+fn d_ec_mueller_7_8(
+  l : Value,
+  at : Value,
+  bt : Value,
+  p1 : Value,
+) -> Value raise { // test function
   ec_set_q(Str("ec_mueller_7_8")) |> ignore
-  ec__with_gf_char(symval(q_ear_ec_p), () => gf_x2p(
-    ec_mueller_7_8(
-      l,
-      at,
-      bt,
-      p1,
-      Nil,
-      Nil,
-      symval(q_ear_ec_a),
-      symval(q_ear_ec_b),
-      symval(q_ear_ec_p),
-    ).0,
-  ))
+  ec__with_gf_char(symval(q_ear_ec_p), () => {
+    gf_x2p(
+      ec_mueller_7_8(
+        l,
+        at,
+        bt,
+        p1,
+        Nil,
+        Nil,
+        symval(q_ear_ec_a),
+        symval(q_ear_ec_b),
+        symval(q_ear_ec_p),
+      ).0,
+    )
+  })
 }
 
 ///|
@@ -784,11 +759,7 @@ fn ec_ck(ll : Value, a : Value, b : Value, p : Value) -> Value raise {
       aset1(
         ck,
         k,
-        zn_quo(
-          num_mul(ec__i(3), aref1(ck, k)),
-          ec__i((k - 2) * (2 * k + 3)),
-          p,
-        ),
+        zn_quo(num_mul(ec__i(3), aref1(ck, k)), ec__i((k - 2) * (2 * k + 3)), p),
       )
       |> ignore
     }
@@ -966,9 +937,7 @@ fn ec_rx(n : Value, cub : Value, fc : Value) -> Value raise { // n >= 1
     aref1(symval(q_ear_ec_psi2), nn),
     fc,
   )
-  let mut r2 = gf_nminus(
-    gf_ktimes(aref1(psi, nn - 1), aref1(psi, nn + 1), fc),
-  )
+  let mut r2 = gf_nminus(gf_ktimes(aref1(psi, nn - 1), aref1(psi, nn + 1), fc))
   if nn % 2 == 0 {
     r1 = gf_times(cub, r1, fc)
   } else {
@@ -1027,7 +996,11 @@ fn gf_pow_sliding_window(x : Value, e : Value, red : Value) -> Value raise {
 }
 
 ///|
-fn gf_pow_sliding_window_table(x : Value, k : Value, red : Value) -> Value raise {
+fn gf_pow_sliding_window_table(
+  x : Value,
+  k : Value,
+  red : Value,
+) -> Value raise {
   let l = 1 << (to_int(k) - 1)
   let tab = ec__vec(l)
   let mut xi = x
@@ -1054,9 +1027,7 @@ fn ec__subst_x(new_ : Value, expr : Value) -> Value raise {
 ///|
 /// `(meval '(($num) (($substitute) ,new '$x ,expr)))`
 fn ec__num_subst_x(new_ : Value, expr : Value) -> Value raise {
-  meval(
-    mk(q_d_num, [mk(q_d_substitute, [new_, list2(q_quote, q_d_x), expr])]),
-  )
+  meval(mk(q_d_num, [mk(q_d_substitute, [new_, list2(q_quote, q_d_x), expr])]))
 }
 
 ///|
@@ -1325,10 +1296,7 @@ fn cornacchia(d : Value, p : Value) -> Value raise {
 fn ec_check_trace(tr : Value, p : Value) -> Value raise {
   let ord = num_sub(one_plus(p), tr)
   for _ in 0..<3 { // "some" = 3 (?)
-    if !num_eq(
-        caddr(ec_pmult(ord, ec_projectify(ec_random()))),
-        Fix(0L),
-      ) {
+    if !num_eq(caddr(ec_pmult(ord, ec_projectify(ec_random()))), Fix(0L)) {
       return Nil
     }
   }

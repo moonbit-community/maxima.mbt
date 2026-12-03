@@ -19,7 +19,11 @@ fn push_string(string_ : Value, symbol : Value) -> Value raise {
 /// (DISPLA-DEF [<operator>] [<dissym> | <l-dissym> <r-dissym>] [<lbp>] [<rbp>])
 /// Sets up the display dispatch properties of OPERATOR. If only one integer
 /// appears in REST, then it is taken to be an RBP.
-fn displa_def(operator : Value, dim_function : Value, rest_ : Value) -> Value raise {
+fn displa_def(
+  operator : Value,
+  dim_function : Value,
+  rest_ : Value,
+) -> Value raise {
   let mut l_dissym : Value = Nil
   let mut r_dissym : Value = Nil
   let mut lbp : Value = Nil

@@ -25,7 +25,7 @@ pub fn initialize() -> Unit raise {
 
 ///|
 /// Exit the process with a status code.
-pub fn exit(code : Int) -> Unit {
+pub fn exit(code : Int32) -> Unit {
   // the cleanup of CL-USER::RUN
   let _ = delete_temp_files() catch { _ => Nil }
   flush_stdout()
@@ -40,8 +40,8 @@ pub fn exit(code : Int) -> Unit {
 ///   -b <file> / --batch=<file>  batch a file and exit
 ///   -q / --quiet, --very-quiet, --no-init, -r, -s <port>, --version, ...
 /// With no batch options, runs the interactive loop.
-pub fn cli_main(args : Array[String]) -> Int {
-  (fn() -> Int raise {
+pub fn cli_main(args : Array[String]) -> Int32 {
+  (fn() -> Int32 raise {
     if !api__initialized.val {
       api__initialized.val = true
       api__initialize_system()

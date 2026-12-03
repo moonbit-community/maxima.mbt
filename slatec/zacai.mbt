@@ -2,20 +2,33 @@
 // src/numerical/slatec/zacai.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zacai_pi_ : Double = 3.141592653589793
 
 ///|
 /// Translated from SLATEC routine ZACAI (numerical/slatec/zacai.lisp).
-pub fn zacai(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, rl : Double, tol : Double, elim : Double, alim : Double) -> Int {
+pub fn zacai(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  mr : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  rl : Double,
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> Int32 {
   let mut nz = nz
   let cyr : FixedArray[Double] = FixedArray::make(2, 0.0)
   let cyi : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let mut inu : Int = 0
-  let mut iuf : Int = 0
-  let mut nn : Int = 0
-  let mut nw : Int = 0
+  let mut inu : Int32 = 0
+  let mut iuf : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut nw : Int32 = 0
   let mut arg : Double = 0.0
   let mut ascle : Double = 0.0
   let mut az : Double = 0.0
@@ -42,12 +55,12 @@ pub fn zacai(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         zni = -zi
         az = zabs(zr, zi)
         nn = n
-        dfnu = fnu + ((n - 1).to_double())
+        dfnu = fnu + (n - 1).to_double()
         if az <= 2.0 {
           pc2 = 1
           continue tb1~
         }
-        if ((az * az) * 0.25) > (dfnu + 1.0) {
+        if az * az * 0.25 > dfnu + 1.0 {
           pc2 = 2
           continue tb1~
         }
@@ -65,7 +78,9 @@ pub fn zacai(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
           pc2 = 3
           continue tb1~
         }
-        let mv4 = zasyi(znr, zni, fnu, kode, nn, yr, yi, nw, rl, tol, elim, alim)
+        let mv4 = zasyi(
+          znr, zni, fnu, kode, nn, yr, yi, nw, rl, tol, elim, alim,
+        )
         nw = mv4
         if nw < 0 {
           pc2 = 8
@@ -92,7 +107,7 @@ pub fn zacai(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
           continue tb1~
         }
         fmr = mr.to_double()
-        sgn = -(d_sign(zacai_pi_, fmr))
+        sgn = -d_sign(zacai_pi_, fmr)
         csgnr = 0.0
         csgni = sgn
         if kode == 1 {
@@ -100,17 +115,17 @@ pub fn zacai(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
           continue tb1~
         }
         yy = -zni
-        csgnr = (-csgni) * (f_sin(yy))
-        csgni = csgni * (f_cos(yy))
+        csgnr = -csgni * f_sin(yy)
+        csgni = csgni * f_cos(yy)
         pc2 = 5
         continue tb1~
       }
       5 => {
         inu = f_int(fnu)
-        arg = (fnu - (inu.to_double())) * sgn
+        arg = (fnu - inu.to_double()) * sgn
         cspnr = f_cos(arg)
         cspni = f_sin(arg)
-        if (i_mod(inu, 2)) == 0 {
+        if i_mod(inu, 2) == 0 {
           pc2 = 6
           continue tb1~
         }
@@ -129,8 +144,10 @@ pub fn zacai(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
           continue tb1~
         }
         iuf = 0
-        ascle = (1000.0 * (d1mach(1))) / tol
-        let (mv7, mv8, mv9, mv10, mv11, mv12) = zs1s2(znr, zni, c1r, c1i, c2r, c2i, nw, ascle, alim, iuf)
+        ascle = 1000.0 * d1mach(1) / tol
+        let (mv7, mv8, mv9, mv10, mv11, mv12) = zs1s2(
+          znr, zni, c1r, c1i, c2r, c2i, nw, ascle, alim, iuf,
+        )
         c1r = mv7
         c1i = mv8
         c2r = mv9
@@ -142,20 +159,18 @@ pub fn zacai(zr : Double, zi : Double, fnu : Double, kode : Int, mr : Int, n : I
         continue tb1~
       }
       7 => {
-        yr[1 - 1] = (((cspnr * c1r) - (cspni * c1i)) + (csgnr * c2r)) - (csgni * c2i)
-        yi[1 - 1] = (((cspnr * c1i) + (cspni * c1r)) + (csgnr * c2i)) + (csgni * c2r)
+        yr[1 - 1] = cspnr * c1r - cspni * c1i + csgnr * c2r - csgni * c2i
+        yi[1 - 1] = cspnr * c1i + cspni * c1r + csgnr * c2i + csgni * c2r
         return nz
       }
       8 => {
         nz = -1
-        if nw == (-2) {
+        if nw == -2 {
           nz = -2
         }
         return nz
       }
-      9 => {
-        return nz
-      }
+      9 => return nz
       _ => panic()
     }
   }

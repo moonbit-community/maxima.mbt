@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlanst.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlanst_one : Double = 1.0
 
@@ -11,17 +10,24 @@ let dlanst_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLANST (share/lapack/{blas,lapack}/dlanst.lisp).
-pub fn dlanst(norm : String, n : Int, d : FixedArray[Double], d_off : Int, e : FixedArray[Double], e_off : Int) -> Double {
+pub fn dlanst(
+  norm : String,
+  n : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  e : FixedArray[Double],
+  e_off : Int32,
+) -> Double {
   let mut anorm : Double = 0.0
   let mut scale : Double = 0.0
   let mut sum : Double = 0.0
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   let mut dlanst_v : Double = 0.0
   if n <= 0 {
     anorm = dlanst_zero
   } else if lsame(norm, "M") {
     anorm = d_abs(d[d_off + (n - 1)])
-    let mut cnt2 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+    let mut cnt2 = i_max(0, (n + -1 - 1 + 1) / 1)
     i = 1
     while cnt2 > 0 {
       anorm = d_max(anorm, d_abs(d[d_off + (i - 1)]))
@@ -29,15 +35,23 @@ pub fn dlanst(norm : String, n : Int, d : FixedArray[Double], d_off : Int, e : F
       i = i + 1
       cnt2 = cnt2 - 1
     }
-  } else if lsame(norm, "O") || (norm == "1") || lsame(norm, "I") {
+  } else if lsame(norm, "O") || norm == "1" || lsame(norm, "I") {
     if n == 1 {
       anorm = d_abs(d[d_off + (1 - 1)])
     } else {
-      anorm = d_max(((d_abs(d[d_off + (1 - 1)])) + (d_abs(e[e_off + (1 - 1)]))), ((d_abs(e[e_off + ((n - 1) - 1)])) + (d_abs(d[d_off + (n - 1)]))))
-      let mut cnt3 = i_max(0, ((n + (-1)) - 2 + 1) / 1)
+      anorm = d_max(
+        d_abs(d[d_off + (1 - 1)]) + d_abs(e[e_off + (1 - 1)]),
+        d_abs(e[e_off + (n - 1 - 1)]) + d_abs(d[d_off + (n - 1)]),
+      )
+      let mut cnt3 = i_max(0, (n + -1 - 2 + 1) / 1)
       i = 2
       while cnt3 > 0 {
-        anorm = d_max(anorm, (((d_abs(d[d_off + (i - 1)])) + (d_abs(e[e_off + (i - 1)]))) + (d_abs(e[e_off + ((i - 1) - 1)]))))
+        anorm = d_max(
+          anorm,
+          d_abs(d[d_off + (i - 1)]) +
+          d_abs(e[e_off + (i - 1)]) +
+          d_abs(e[e_off + (i - 1 - 1)]),
+        )
         i = i + 1
         cnt3 = cnt3 - 1
       }
@@ -46,7 +60,7 @@ pub fn dlanst(norm : String, n : Int, d : FixedArray[Double], d_off : Int, e : F
     scale = dlanst_zero
     sum = dlanst_one
     if n > 1 {
-      let (mv4, mv5) = dlassq((n - 1), e, e_off, 1, scale, sum)
+      let (mv4, mv5) = dlassq(n - 1, e, e_off, 1, scale, sum)
       scale = mv4
       sum = mv5
       sum = 2.0 * sum
@@ -54,7 +68,7 @@ pub fn dlanst(norm : String, n : Int, d : FixedArray[Double], d_off : Int, e : F
     let (mv6, mv7) = dlassq(n, d, d_off, 1, scale, sum)
     scale = mv6
     sum = mv7
-    anorm = scale * (f_sqrt(sum))
+    anorm = scale * f_sqrt(sum)
   }
   dlanst_v = anorm
   dlanst_v

@@ -2,7 +2,6 @@
 // src/numerical/slatec/zmlri.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zmlri_zeror : Double = 0.0
 
@@ -17,18 +16,28 @@ let zmlri_conei : Double = 0.0
 
 ///|
 /// Translated from SLATEC routine ZMLRI (numerical/slatec/zmlri.lisp).
-pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, tol : Double) -> Int {
+pub fn zmlri(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  tol : Double,
+) -> Int32 {
   let mut nz = nz
-  let mut i : Int = 0
-  let mut iaz : Int = 0
-  let mut idum : Int = 0
-  let mut ifnu : Int = 0
-  let mut inu : Int = 0
-  let mut itime : Int = 0
-  let mut k : Int = 0
-  let mut kk : Int = 0
-  let mut km : Int = 0
-  let mut m : Int = 0
+  let mut i : Int32 = 0
+  let mut iaz : Int32 = 0
+  let mut idum : Int32 = 0
+  let mut ifnu : Int32 = 0
+  let mut inu : Int32 = 0
+  let mut itime : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut km : Int32 = 0
+  let mut m : Int32 = 0
   let mut ack : Double = 0.0
   let mut ak : Double = 0.0
   let mut ap : Double = 0.0
@@ -65,18 +74,18 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
   tb1~: while true {
     match pc2 {
       0 => {
-        scle = (d1mach(1)) / tol
+        scle = d1mach(1) / tol
         nz = 0
         az = zabs(zr, zi)
         iaz = f_int(az)
         ifnu = f_int(fnu)
-        inu = (ifnu + n) - 1
-        at = (iaz.to_double()) + 1.0
+        inu = ifnu + n - 1
+        at = iaz.to_double() + 1.0
         raz = 1.0 / az
         str = zr * raz
-        sti = (-zi) * raz
-        ckr = (str * at) * raz
-        cki = (sti * at) * raz
+        sti = -zi * raz
+        ckr = str * at * raz
+        cki = sti * at * raz
         rzr = (str + str) * raz
         rzi = (sti + sti) * raz
         p1r = zmlri_zeror
@@ -84,7 +93,7 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         p2r = zmlri_coner
         p2i = zmlri_conei
         ack = (at + 1.0) * raz
-        rho = ack + (f_sqrt(((ack * ack) - 1.0)))
+        rho = ack + f_sqrt(ack * ack - 1.0)
         rho2 = rho * rho
         tst = (rho2 + rho2) / ((rho2 - 1.0) * (rho - 1.0))
         tst = tst / tol
@@ -94,14 +103,14 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         while cnt3 > 0 {
           ptr = p2r
           pti = p2i
-          p2r = p1r - ((ckr * ptr) - (cki * pti))
-          p2i = p1i - ((cki * ptr) + (ckr * pti))
+          p2r = p1r - (ckr * ptr - cki * pti)
+          p2i = p1i - (cki * ptr + ckr * pti)
           p1r = ptr
           p1i = pti
           ckr = ckr + rzr
           cki = cki + rzi
           ap = zabs(p2r, p2i)
-          if ap > ((tst * ak) * ak) {
+          if ap > tst * ak * ak {
             pc2 = 1
             continue tb1~
           }
@@ -123,13 +132,13 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         p1i = zmlri_zeroi
         p2r = zmlri_coner
         p2i = zmlri_conei
-        at = (inu.to_double()) + 1.0
+        at = inu.to_double() + 1.0
         str = zr * raz
-        sti = (-zi) * raz
-        ckr = (str * at) * raz
-        cki = (sti * at) * raz
+        sti = -zi * raz
+        ckr = str * at * raz
+        cki = sti * at * raz
         ack = at * raz
-        tst = f_sqrt((ack / tol))
+        tst = f_sqrt(ack / tol)
         itime = 1
         let mut cnt4 = i_max(0, (80 - 1 + 1) / 1)
         k = 1
@@ -137,8 +146,8 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           tb5~: while true {
             ptr = p2r
             pti = p2i
-            p2r = p1r - ((ckr * ptr) - (cki * pti))
-            p2i = p1i - ((ckr * pti) + (cki * ptr))
+            p2r = p1r - (ckr * ptr - cki * pti)
+            p2i = p1i - (ckr * pti + cki * ptr)
             p1r = ptr
             p1i = pti
             ckr = ckr + rzr
@@ -152,10 +161,10 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
               continue tb1~
             }
             ack = zabs(ckr, cki)
-            flam = ack + (f_sqrt(((ack * ack) - 1.0)))
-            fkap = ap / (zabs(p1r, p1i))
+            flam = ack + f_sqrt(ack * ack - 1.0)
+            fkap = ap / zabs(p1r, p1i)
             rho = d_min(flam, fkap)
-            tst = tst * (f_sqrt((rho / ((rho * rho) - 1.0))))
+            tst = tst * f_sqrt(rho / (rho * rho - 1.0))
             itime = 2
             break tb5~
           }
@@ -167,15 +176,29 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
       }
       2 => {
         k = k + 1
-        kk = i_max((i + iaz), (k + inu))
+        kk = i_max(i + iaz, k + inu)
         fkk = kk.to_double()
         p1r = zmlri_zeror
         p1i = zmlri_zeroi
         p2r = scle
         p2i = zmlri_zeroi
-        fnf = fnu - (ifnu.to_double())
+        fnf = fnu - ifnu.to_double()
         tfnf = fnf + fnf
-        bk = (({ let (mv6, mv7) = dgamln(((fkk + tfnf) + 1.0), idum); idum = mv7; mv6 }) - ({ let (mv8, mv9) = dgamln((fkk + 1.0), idum); idum = mv9; mv8 })) - ({ let (mv10, mv11) = dgamln((tfnf + 1.0), idum); idum = mv11; mv10 })
+        bk = ({
+            let (mv6, mv7) = dgamln(fkk + tfnf + 1.0, idum)
+            idum = mv7
+            mv6
+          }) -
+          ({
+            let (mv8, mv9) = dgamln(fkk + 1.0, idum)
+            idum = mv9
+            mv8
+          }) -
+          ({
+            let (mv10, mv11) = dgamln(tfnf + 1.0, idum)
+            idum = mv11
+            mv10
+          })
         bk = f_exp(bk)
         sumr = zmlri_zeror
         sumi = zmlri_zeroi
@@ -185,14 +208,14 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         while cnt12 > 0 {
           ptr = p2r
           pti = p2i
-          p2r = p1r + ((fkk + fnf) * ((rzr * ptr) - (rzi * pti)))
-          p2i = p1i + ((fkk + fnf) * ((rzi * ptr) + (rzr * pti)))
+          p2r = p1r + (fkk + fnf) * (rzr * ptr - rzi * pti)
+          p2i = p1i + (fkk + fnf) * (rzi * ptr + rzr * pti)
           p1r = ptr
           p1i = pti
-          ak = 1.0 + ((-tfnf) / (fkk + tfnf))
+          ak = 1.0 + -tfnf / (fkk + tfnf)
           ack = bk * ak
-          sumr = sumr + ((ack + bk) * p1r)
-          sumi = sumi + ((ack + bk) * p1i)
+          sumr = sumr + (ack + bk) * p1r
+          sumi = sumi + (ack + bk) * p1i
           bk = ack
           fkk = fkk - 1.0
           i = i + 1
@@ -209,17 +232,17 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         while cnt13 > 0 {
           ptr = p2r
           pti = p2i
-          p2r = p1r + ((fkk + fnf) * ((rzr * ptr) - (rzi * pti)))
-          p2i = p1i + ((fkk + fnf) * ((rzi * ptr) + (rzr * pti)))
+          p2r = p1r + (fkk + fnf) * (rzr * ptr - rzi * pti)
+          p2i = p1i + (fkk + fnf) * (rzi * ptr + rzr * pti)
           p1r = ptr
           p1i = pti
-          ak = 1.0 + ((-tfnf) / (fkk + tfnf))
+          ak = 1.0 + -tfnf / (fkk + tfnf)
           ack = bk * ak
-          sumr = sumr + ((ack + bk) * p1r)
-          sumi = sumi + ((ack + bk) * p1i)
+          sumr = sumr + (ack + bk) * p1r
+          sumi = sumi + (ack + bk) * p1i
           bk = ack
           fkk = fkk - 1.0
-          m = (n - i) + 1
+          m = n - i + 1
           yr[m - 1] = p2r
           yi[m - 1] = p2i
           i = i + 1
@@ -238,14 +261,14 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         while cnt14 > 0 {
           ptr = p2r
           pti = p2i
-          p2r = p1r + ((fkk + fnf) * ((rzr * ptr) - (rzi * pti)))
-          p2i = p1i + ((fkk + fnf) * ((rzr * pti) + (rzi * ptr)))
+          p2r = p1r + (fkk + fnf) * (rzr * ptr - rzi * pti)
+          p2i = p1i + (fkk + fnf) * (rzr * pti + rzi * ptr)
           p1r = ptr
           p1i = pti
-          ak = 1.0 + ((-tfnf) / (fkk + tfnf))
+          ak = 1.0 + -tfnf / (fkk + tfnf)
           ack = bk * ak
-          sumr = sumr + ((ack + bk) * p1r)
-          sumi = sumi + ((ack + bk) * p1i)
+          sumr = sumr + (ack + bk) * p1r
+          sumi = sumi + (ack + bk) * p1i
           bk = ack
           fkk = fkk - 1.0
           i = i + 1
@@ -264,9 +287,13 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         str = mv15
         sti = mv16
         idum = mv17
-        p1r = ((-fnf) * str) + ptr
-        p1i = ((-fnf) * sti) + pti
-        ap = { let (mv18, mv19) = dgamln((1.0 + fnf), idum); idum = mv19; mv18 }
+        p1r = -fnf * str + ptr
+        p1i = -fnf * sti + pti
+        ap = {
+          let (mv18, mv19) = dgamln(1.0 + fnf, idum)
+          idum = mv19
+          mv18
+        }
         ptr = p1r - ap
         pti = p1i
         p2r = p2r + sumr
@@ -279,15 +306,15 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         ckr = str * p1r
         cki = sti * p1r
         ptr = p2r * p1r
-        pti = (-p2i) * p1r
+        pti = -p2i * p1r
         let (mv22, mv23) = zmlt(ckr, cki, ptr, pti, cnormr, cnormi)
         cnormr = mv22
         cnormi = mv23
         let mut cnt24 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt24 > 0 {
-          str = (yr[i - 1] * cnormr) - (yi[i - 1] * cnormi)
-          yi[i - 1] = (yr[i - 1] * cnormi) + (yi[i - 1] * cnormr)
+          str = yr[i - 1] * cnormr - yi[i - 1] * cnormi
+          yi[i - 1] = yr[i - 1] * cnormi + yi[i - 1] * cnormr
           yr[i - 1] = str
           i = i + 1
           cnt24 = cnt24 - 1
@@ -298,9 +325,7 @@ pub fn zmlri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         nz = -2
         return nz
       }
-      6 => {
-        return nz
-      }
+      6 => return nz
       _ => panic()
     }
   }

@@ -11,7 +11,7 @@ fn d_dgesv(a : Value, b : Value) -> Value raise {
   let (b_nrow, b_ncol) = maxima_matrix_dims(b)
   let a_mat = lapack_lispify_matrix(a, a_nrow, a_ncol)
   let b_mat = lapack_lispify_matrix(b, b_nrow, b_ncol)
-  let ipiv : FixedArray[Int] = FixedArray::make(to_int(a_nrow), 0)
+  let ipiv : FixedArray[Int32] = FixedArray::make(to_int(a_nrow), 0)
   let am = share_lapack__dvec(a_mat)
   let bm = share_lapack__dvec(b_mat)
   let z_info = @lapack.dgesv(

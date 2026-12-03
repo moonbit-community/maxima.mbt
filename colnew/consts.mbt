@@ -2,31 +2,45 @@
 // share/colnew/lisp/consts.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
+///|
+let consts_cnsts1 : FixedArray[Double] = [
+  0.25, 0.0625, 0.072169, 0.018342, 0.019065, 0.05819, 0.0054658, 0.005337, 0.01889,
+  0.027792, 0.0016095, 0.0014964, 0.0075938, 0.0057573, 0.018342, 0.004673, 0.000415,
+  0.001919, 0.001468, 0.006371, 0.00461, 0.0001342, 0.0001138, 0.0004889, 0.0004177,
+  0.001374, 0.001654, 0.002863,
+]
 
 ///|
-let consts_cnsts1 : FixedArray[Double] = [0.25, 0.0625, 0.072169, 0.018342, 0.019065, 0.05819, 0.0054658, 0.005337, 0.01889, 0.027792, 0.0016095, 0.0014964, 0.0075938, 0.0057573, 0.018342, 0.004673, 0.000415, 0.001919, 0.001468, 0.006371, 0.00461, 0.0001342, 0.0001138, 0.0004889, 0.0004177, 0.001374, 0.001654, 0.002863]
-
-///|
-let consts_cnsts2 : FixedArray[Double] = [0.125, 0.002604, 0.008019, 2.17e-05, 7.453e-05, 0.0005208, 9.689e-08, 3.689e-07, 3.1e-06, 2.451e-05, 2.691e-10, 1.12e-09, 1.076e-08, 9.405e-08, 1.033e-06, 5.097e-13, 2.29e-12, 2.446e-11, 2.331e-10, 2.936e-09, 3.593e-08, 7.001e-16, 3.363e-15, 3.921e-14, 4.028e-13, 5.646e-12, 7.531e-11, 1.129e-09]
+let consts_cnsts2 : FixedArray[Double] = [
+  0.125, 0.002604, 0.008019, 2.17e-05, 7.453e-05, 0.0005208, 9.689e-08, 3.689e-07,
+  3.1e-06, 2.451e-05, 2.691e-10, 1.12e-09, 1.076e-08, 9.405e-08, 1.033e-06, 5.097e-13,
+  2.29e-12, 2.446e-11, 2.331e-10, 2.936e-09, 3.593e-08, 7.001e-16, 3.363e-15, 3.921e-14,
+  4.028e-13, 5.646e-12, 7.531e-11, 1.129e-09,
+]
 
 ///|
 /// Translated from COLNEW routine CONSTS (share/colnew/lisp/consts.lisp).
-pub fn consts(k : Int, rho : FixedArray[Double], coef : FixedArray[Double], coef_off : Int) -> Unit {
-  let mut ltoli : Int = 0
-  let mut i : Int = 0
-  let mut mtot : Int = 0
-  let mut jcomp : Int = 0
-  let mut l : Int = 0
-  let mut mj : Int = 0
-  let mut j : Int = 0
-  let mut iz : Int = 0
-  let mut koff : Int = 0
+pub fn consts(
+  k : Int32,
+  rho : FixedArray[Double],
+  coef : FixedArray[Double],
+  coef_off : Int32,
+) -> Unit {
+  let mut ltoli : Int32 = 0
+  let mut i : Int32 = 0
+  let mut mtot : Int32 = 0
+  let mut jcomp : Int32 = 0
+  let mut l : Int32 = 0
+  let mut mj : Int32 = 0
+  let mut j : Int32 = 0
+  let mut iz : Int32 = 0
+  let mut koff : Int32 = 0
   let dummy : FixedArray[Double] = FixedArray::make(1, 0.0)
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        koff = (k * (k + 1)) / 2
+        koff = k * (k + 1) / 2
         iz = 1
         let mut cnt3 = i_max(0, (colord_part_0[1] - 1 + 1) / 1)
         j = 1
@@ -35,7 +49,7 @@ pub fn consts(k : Int, rho : FixedArray[Double], coef : FixedArray[Double], coef
           let mut cnt4 = i_max(0, (mj - 1 + 1) / 1)
           l = 1
           while cnt4 > 0 {
-            colest_part_0[80 + (iz - 1)] = consts_cnsts1[((koff - mj) + l) - 1]
+            colest_part_0[80 + (iz - 1)] = consts_cnsts1[koff - mj + l - 1]
             iz = iz + 1
             l = l + 1
             cnt4 = cnt4 - 1
@@ -68,8 +82,11 @@ pub fn consts(k : Int, rho : FixedArray[Double], coef : FixedArray[Double], coef
               }
               2 => {
                 colest_part_1[i - 1] = jcomp
-                colest_part_0[40 + (i - 1)] = (10.0 * consts_cnsts2[((koff + ltoli) - mtot) - 1]) / colest_part_0[120 + (i - 1)]
-                colest_part_0[160 + (i - 1)] = 1.0 / ((((k + mtot) - ltoli) + 1).to_double())
+                colest_part_0[40 + (i - 1)] = 10.0 *
+                  consts_cnsts2[koff + ltoli - mtot - 1] /
+                  colest_part_0[120 + (i - 1)]
+                colest_part_0[160 + (i - 1)] = 1.0 /
+                  (k + mtot - ltoli + 1).to_double()
                 break tb6~
               }
               _ => panic()
@@ -182,32 +199,90 @@ pub fn consts(k : Int, rho : FixedArray[Double], coef : FixedArray[Double], coef
           let mut cnt10 = i_max(0, (k - 1 + 1) / 1)
           i = 1
           while cnt10 > 0 {
-            coef[coef_off + ((i - 1) + k * (j - 1))] = 0.0
+            coef[coef_off + (i - 1 + k * (j - 1))] = 0.0
             i = i + 1
             cnt10 = cnt10 - 1
           }
-          coef[coef_off + ((j - 1) + k * (j - 1))] = 1.0
-          vmonde(rho, coef, coef_off + ((1 - 1) + k * (j - 1)), k)
+          coef[coef_off + (j - 1 + k * (j - 1))] = 1.0
+          vmonde(rho, coef, coef_off + (1 - 1 + k * (j - 1)), k)
           j = j + 1
           cnt9 = cnt9 - 1
         }
-        rkbas(1.0, coef, coef_off, k, colord_part_0[4], colbas_part_0, 0, dummy, 0)
+        rkbas(
+          1.0,
+          coef,
+          coef_off,
+          k,
+          colord_part_0[4],
+          colbas_part_0,
+          0,
+          dummy,
+          0,
+        )
         let mut cnt11 = i_max(0, (k - 1 + 1) / 1)
         i = 1
         while cnt11 > 0 {
-          rkbas(rho[i - 1], coef, coef_off, k, colord_part_0[4], colbas_part_0, 28 + ((1 - 1) + 28 * (i - 1)), dummy, 0)
+          rkbas(
+            rho[i - 1],
+            coef,
+            coef_off,
+            k,
+            colord_part_0[4],
+            colbas_part_0,
+            28 + (1 - 1 + 28 * (i - 1)),
+            dummy,
+            0,
+          )
           i = i + 1
           cnt11 = cnt11 - 1
         }
-        rkbas((1.0 / 6.0), coef, coef_off, k, colord_part_0[4], colbas_part_0, 224 + ((1 - 1) + 28 * (1 - 1)), dummy, 0)
-        rkbas((1.0 / 3.0), coef, coef_off, k, colord_part_0[4], colbas_part_0, 224 + ((1 - 1) + 28 * (2 - 1)), dummy, 0)
-        rkbas((2.0 / 3.0), coef, coef_off, k, colord_part_0[4], colbas_part_0, 224 + ((1 - 1) + 28 * (3 - 1)), dummy, 0)
-        rkbas((5.0 / 6.0), coef, coef_off, k, colord_part_0[4], colbas_part_0, 224 + ((1 - 1) + 28 * (4 - 1)), dummy, 0)
+        rkbas(
+          1.0 / 6.0,
+          coef,
+          coef_off,
+          k,
+          colord_part_0[4],
+          colbas_part_0,
+          224 + (1 - 1 + 28 * (1 - 1)),
+          dummy,
+          0,
+        )
+        rkbas(
+          1.0 / 3.0,
+          coef,
+          coef_off,
+          k,
+          colord_part_0[4],
+          colbas_part_0,
+          224 + (1 - 1 + 28 * (2 - 1)),
+          dummy,
+          0,
+        )
+        rkbas(
+          2.0 / 3.0,
+          coef,
+          coef_off,
+          k,
+          colord_part_0[4],
+          colbas_part_0,
+          224 + (1 - 1 + 28 * (3 - 1)),
+          dummy,
+          0,
+        )
+        rkbas(
+          5.0 / 6.0,
+          coef,
+          coef_off,
+          k,
+          colord_part_0[4],
+          colbas_part_0,
+          224 + (1 - 1 + 28 * (4 - 1)),
+          dummy,
+          0,
+        )
         return
       }
-      9 => {
-        return
-      }
+      9 => return
       _ => panic()
     }
   }

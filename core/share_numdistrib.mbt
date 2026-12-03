@@ -112,10 +112,7 @@ fn share_numdistrib__random() -> Double raise {
 ///|
 /// Common tail of the rnd* functions: if SS=0, returns one variate,
 /// otherwise a maxima list of SS variates.
-fn share_numdistrib__sample(
-  ss : Value,
-  one : () -> Value raise,
-) -> Value raise {
+fn share_numdistrib__sample(ss : Value, one : () -> Value raise) -> Value raise {
   if num_eq(ss, Fix(0L)) {
     one()
   } else {
@@ -132,7 +129,7 @@ fn share_numdistrib__sample(
 /// Persistent state of the generators.
 priv struct ShareNumdistribState {
   // normal (Box-Mueller)
-  mut rnormal_iset : Int
+  mut rnormal_iset : Int32
   mut rnormal_gset : Double
   // beta (Cheng)
   mut rbeta_olda : Double
@@ -342,9 +339,9 @@ fn ibeta(x : Value, a : Value, b : Value) -> Value raise {
   share_numdistrib__fl(x) |> ignore
   share_numdistrib__fl(a) |> ignore
   share_numdistrib__fl(b) |> ignore
-  with_special(q_d_numer, t, () => simplify(
-    list([list1(q_p_beta_incomplete_regularized), a, b, x]),
-  ))
+  with_special(q_d_numer, t, () => {
+    simplify(list([list1(q_p_beta_incomplete_regularized), a, b, x]))
+  })
 }
 
 ///|
@@ -873,11 +870,13 @@ fn cdfnt(x : Value, df : Value, delta : Value) -> Value raise {
   if it > itrmax {
     d_print(list1(Str("Warning: cdf_noncentral_student_t didn't converge")))
     |> ignore
-    d_funmake(q_cdf_noncentral_student_t, list([list1(q_mlist), q_x, q_df, q_delta]))
+    d_funmake(
+      q_cdf_noncentral_student_t,
+      list([list1(q_mlist), q_x, q_df, q_delta]),
+    )
   } else {
     let e = ftake(q_p_erf, [Flo(-del / r2)])
-    tnc = tnc +
-      to_double(d_float(num_add(Flo(0.5), num_mul(Flo(0.5), e))))
+    tnc = tnc + to_double(d_float(num_add(Flo(0.5), num_mul(Flo(0.5), e))))
     Flo(if negdel { 1.0 - tnc } else { tnc })
   }
 }
@@ -1067,10 +1066,7 @@ fn rndgamma_ahrens_cheng(aa : Value, bb : Value) -> Value raise {
       }
       w = b * (u1 / u2)
       if c * u2 + -d + w + 1.0 / w <= 0.0 ||
-        c * share_numdistrib__log(u2) +
-        -share_numdistrib__log(w) +
-        w +
-        -1.0 <
+        c * share_numdistrib__log(u2) + -share_numdistrib__log(w) + w + -1.0 <
         0.0 {
         break
       }
@@ -1088,10 +1084,9 @@ fn rndgamma(a : Value, b : Value, ss : Value) -> Value raise {
 
 ///|
 fn rndchi2(n : Value, ss : Value) -> Value raise {
-  share_numdistrib__sample(ss, () => rndgamma_ahrens_cheng(
-    num_mul(n, Flo(0.5)),
-    Flo(2.0),
-  ))
+  share_numdistrib__sample(ss, () => {
+    rndgamma_ahrens_cheng(num_mul(n, Flo(0.5)), Flo(2.0))
+  })
 }
 
 // Noncentral Chi^2 random simulation
@@ -1841,7 +1836,9 @@ fn rndpoisson_ahrens(mu : Value) -> Value raise {
         }
         px = -mu
         py = share_numdistrib__expti(mu, ignpoi) /
-          to_double(aref1(vector(fact.map(x => Value::Flo(x))), ignpoi.to_int()))
+          to_double(
+            aref1(vector(fact.map(x => Value::Flo(x))), ignpoi.to_int()),
+          )
         lbl = 110
       }
       80 => {
@@ -1862,9 +1859,11 @@ fn rndpoisson_ahrens(mu : Value) -> Value raise {
         px = fk *
           v *
           v *
-          (((((((a7 * v + a6) * v + a5) * v + a4) * v + a3) * v + a2) * v + a1) *
-          v +
-          a0) +
+          (
+            ((((((a7 * v + a6) * v + a5) * v + a4) * v + a3) * v + a2) * v + a1) *
+            v +
+            a0
+          ) +
           -del
         lbl = 100
       }
@@ -1877,8 +1876,7 @@ fn rndpoisson_ahrens(mu : Value) -> Value raise {
         xx = x * x
         fx = -0.5 * xx
         fy = st.rpos_omega *
-          (((st.rpos_c3 * xx + st.rpos_c2) * xx + st.rpos_c1) * xx +
-          st.rpos_c0)
+          (((st.rpos_c3 * xx + st.rpos_c2) * xx + st.rpos_c1) * xx + st.rpos_c0)
         lbl = if kflag <= 0 { 40 } else { 60 }
       }
       120 => {
@@ -2002,8 +2000,7 @@ fn rndgeo(p : Value, ss : Value) -> Value raise {
 
 ///|
 let share_numdistrib__al : Array[Double] = [
-  0.0,
-  0.0, // ln(0!)=ln(1)
+  0.0, 0.0, // ln(0!)=ln(1)
    0.0, // ln(1!)=ln(1)
    0.6931471805599453, // ln(2)
    1.791759469228055, // ln(6)
@@ -2018,7 +2015,10 @@ fn afc(i : Value) -> Value raise {
   let i = share_numdistrib__int(i)
   let di = i.to_double()
   if i <= 7L {
-    aref1(vector(share_numdistrib__al.map(x => Value::Flo(x))), (i + 1L).to_int())
+    aref1(
+      vector(share_numdistrib__al.map(x => Value::Flo(x))),
+      (i + 1L).to_int(),
+    )
   } else {
     Flo(
       (di + 0.5) * share_numdistrib__log(di) +
@@ -2103,11 +2103,7 @@ fn rndhypergeo_kachit(nn1 : Value, nn2 : Value, kk : Value) -> Value raise {
         v
       }
     }
-    st.rhyp_maxjx = if st.rhyp_n1 <= st.rhyp_k {
-      st.rhyp_n1
-    } else {
-      st.rhyp_k
-    }
+    st.rhyp_maxjx = if st.rhyp_n1 <= st.rhyp_k { st.rhyp_n1 } else { st.rhyp_k }
   }
   let n1 = st.rhyp_n1
   let n2 = st.rhyp_n2
@@ -2162,13 +2158,12 @@ fn rndhypergeo_kachit(nn1 : Value, nn2 : Value, kk : Value) -> Value raise {
     if setup1 || setup2 {
       let tn = st.rhyp_tn
       // (sqrt <rational>): a single-float in CL
-      st.rhyp_s = Float::from_double(to_double(
-        num_div(
-          Fix((tn - k) * k * n1 * n2),
-          Fix((tn - 1L) * tn * tn),
-        )
-        |> lsqrt,
-      )).to_double()
+      st.rhyp_s = Float::from_double(
+        to_double(
+          num_div(Fix((tn - k) * k * n1 * n2), Fix((tn - 1L) * tn * tn))
+          |> lsqrt,
+        ),
+      ).to_double()
       st.rhyp_d = share_numdistrib__round(1.5 * st.rhyp_s).to_double() + 0.5
       st.rhyp_xl = st.rhyp_m + -st.rhyp_d + 0.5
       st.rhyp_xr = st.rhyp_m + st.rhyp_d + 0.5
@@ -2286,7 +2281,7 @@ fn rndhypergeo_kachit(nn1 : Value, nn2 : Value, kk : Value) -> Value raise {
         let y1 = y + 1.0
         let ym = y - m
         let yn = (n1 + -k).to_double() + 1.0
-        let yk = (k.to_double() + -y) + 1.0
+        let yk = k.to_double() + -y + 1.0
         let nk = (n2 + -k).to_double() + y1
         let r = -ym / y1
         st.rhyp_s = ym / yn

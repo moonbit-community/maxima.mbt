@@ -9,7 +9,10 @@
 fn mnumericalp(arg : Value) -> Value raise {
   lbool(
     floatp(arg) ||
-    ((symval(q_d_numer).truthy() || symval(q_d_float).truthy()) && integerp(arg)),
+    (
+      (symval(q_d_numer).truthy() || symval(q_d_float).truthy()) &&
+      integerp(arg)
+    ),
   )
 }
 
@@ -173,30 +176,38 @@ fn lisimp_negative_integer(s : Value, z : Value) -> Value raise {
   let n = num_neg(s)
   let f1 = inv(power(sub(int(1), z), num_add(n, int(1))))
   let index1 = gensumindex()
-  let f2 = with_special(q_d_simpsum, t, () => dosum(
-    mul(
-      list2(power(z, index1), {
-        let index2 = gensumindex()
-        dosum(
-          mul(
-            list3(
-              power(int(-1), add(list2(index2, int(1)))),
-              take(list1(q_p_binomial), [num_add(n, int(1)), sub(index2, int(1))]),
-              power(add(list2(int(1), sub(index1, index2))), n),
-            ),
-          ),
-          index2,
-          int(1),
-          index1,
-          t,
-        )
-      }),
-    ),
-    index1,
-    int(1),
-    n,
-    t,
-  ))
+  let f2 = with_special(q_d_simpsum, t, () => {
+    dosum(
+      mul(
+        list2(
+          power(z, index1),
+          {
+            let index2 = gensumindex()
+            dosum(
+              mul(
+                list3(
+                  power(int(-1), add(list2(index2, int(1)))),
+                  take(list1(q_p_binomial), [
+                    num_add(n, int(1)),
+                    sub(index2, int(1)),
+                  ]),
+                  power(add(list2(int(1), sub(index1, index2))), n),
+                ),
+              ),
+              index2,
+              int(1),
+              index1,
+              t,
+            )
+          },
+        ),
+      ),
+      index1,
+      int(1),
+      n,
+      t,
+    )
+  })
   mul(list2(f1, f2))
 }
 
@@ -220,7 +231,10 @@ fn li2simp(arg : Value) -> Value raise {
       list2(
         div(take(list1(q_p_zeta), [int(2)]), int(2)),
         mul(
-          list2(specfn__rat(-1L, 2L), power(take(list1(q_p_log), [int(2)]), int(2))),
+          list2(
+            specfn__rat(-1L, 2L),
+            power(take(list1(q_p_log), [int(2)]), int(2)),
+          ),
         ),
       ),
     )
@@ -265,7 +279,12 @@ fn li2simp(arg : Value) -> Value raise {
         list2(
           mul(list2(q_d__pcti, q_d__pctcatalan)),
           mul(
-            list4(q_d__pctpi, q_d__pcti, div(int(1), int(4)), ftake(q_p_log, [int(2)])),
+            list4(
+              q_d__pctpi,
+              q_d__pcti,
+              div(int(1), int(4)),
+              ftake(q_p_log, [int(2)]),
+            ),
           ),
         ),
       ),
@@ -280,7 +299,12 @@ fn li2simp(arg : Value) -> Value raise {
         div(power(q_d__pctpi, int(2)), int(16)),
         mul(list2(q_d__pcti, q_d__pctcatalan)),
         mul(
-          list4(q_d__pctpi, q_d__pcti, div(int(1), int(4)), ftake(q_p_log, [int(2)])),
+          list4(
+            q_d__pctpi,
+            q_d__pcti,
+            div(int(1), int(4)),
+            ftake(q_p_log, [int(2)]),
+          ),
         ),
       ),
     )
@@ -308,7 +332,10 @@ fn li3simp(arg : Value) -> Value raise {
           ),
         ),
         mul(
-          list2(specfn__rat(1L, 6L), power(take(list1(q_p_log), [int(2)]), int(3))),
+          list2(
+            specfn__rat(1L, 6L),
+            power(take(list1(q_p_log), [int(2)]), int(3)),
+          ),
         ),
       ),
     )
@@ -449,7 +476,10 @@ fn specfn__li2(x : Value) -> Value raise {
       num_add(
         num_add(
           specfn__li2(num_inv(x)),
-          { let l = llog(num_neg(x)); num_div(num_mul(l, l), int(2)) },
+          {
+            let l = llog(num_neg(x))
+            num_div(num_mul(l, l), int(2))
+          },
         ),
         num_div(pi2, int(6)),
       ),
@@ -556,7 +586,11 @@ fn simp__pctpsi(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise 
 /// Compute the sum(exp(k), k, lo, hi).  EXP must be a function that takes
 /// a single arg which is the index of the summation.  If HI < LO,
 /// immediately return 0.
-fn specfn__msum(exp_ : (Value) -> Value raise, lo : Value, hi : Value) -> Value raise {
+fn specfn__msum(
+  exp_ : (Value) -> Value raise,
+  lo : Value,
+  hi : Value,
+) -> Value raise {
   if num_lt(hi, lo) {
     int(0)
   } else {
@@ -583,9 +617,7 @@ fn specfn__pi_dcot(s : Value, a : Value) -> Value raise {
   let dif = mul_star(
     list2(
       q_d__pctpi,
-      d_diff(
-        list3(mk(q_p_cot, [mul_star(list2(q_d__pctpi, q_d_z))]), q_d_z, s),
-      ),
+      d_diff(list3(mk(q_p_cot, [mul_star(list2(q_d__pctpi, q_d_z))]), q_d_z, s)),
     ),
   )
   let zval = neg(a)
@@ -595,16 +627,20 @@ fn specfn__pi_dcot(s : Value, a : Value) -> Value raise {
 ///|
 /// The local PSISIMP1 of the psi simplifier.  `s0` is the subscript seen by
 /// GIVE-UP.
-fn specfn__psisimp1(s : Value, a : Value, s0 : Value, form : Value) -> Value raise {
-  let give_up = (fun_args : Value) => eqtest(
-    subfunmakes(q_d_psi, list1(s0), fun_args),
-    form,
-  )
+fn specfn__psisimp1(
+  s : Value,
+  a : Value,
+  s0 : Value,
+  form : Value,
+) -> Value raise {
+  let give_up = (fun_args : Value) => {
+    eqtest(subfunmakes(q_d_psi, list1(s0), fun_args), form)
+  }
   // This gets pretty hairy now.
   if integerp(s) && num_ge(s, int(0)) && mnumericalp(a).truthy() {
-    let v = with_special(q_d_float2bf, t, () => d_float(
-      mfuncall(q_d_bfpsi, list3(s, a, int(18))),
-    ))
+    let v = with_special(q_d_float2bf, t, () => {
+      d_float(mfuncall(q_d_bfpsi, list3(s, a, int(18))))
+    })
     if v.truthy() {
       return v
     }
@@ -634,10 +670,9 @@ fn specfn__psisimp1_exact(
   s0 : Value,
   form : Value,
 ) -> Value raise {
-  let give_up = (fun_args : Value) => eqtest(
-    subfunmakes(q_d_psi, list1(s0), fun_args),
-    form,
-  )
+  let give_up = (fun_args : Value) => {
+    eqtest(subfunmakes(q_d_psi, list1(s0), fun_args), form)
+  }
   let half = symval(q_n1_sl_sl2)
   if integerp(a) {
     // For s >= 1,
@@ -659,7 +694,11 @@ fn specfn__psisimp1_exact(
         expt(int(-1), s),
         factorial(s),
         sub_star(
-          specfn__msum(k => inv(power(k, one_plus(s))), int(1), num_sub(a, int(1))),
+          specfn__msum(
+            k => inv(power(k, one_plus(s))),
+            int(1),
+            num_sub(a, int(1)),
+          ),
           if zerop(s) {
             q_d__pctgamma
           } else {
@@ -690,10 +729,9 @@ fn specfn__psisimp1_exact(
             expt(int(-1), s),
             factorial(s),
             specfn__msum(
-              k => power(
-                add(list2(sub(a, int_), k)),
-                num_sub(num_neg(s), int(1)),
-              ),
+              k => {
+                power(add(list2(sub(a, int_), k)), num_sub(num_neg(s), int(1)))
+              },
               int(0),
               num_sub(int_, int(1)),
             ),
@@ -771,7 +809,9 @@ fn specfn__psisimp1_exact(
         // psi[0](2/3) = (sqrt(3)*%pi-9*log(3))/6-%gamma
         return add_star(
           list3(
-            mul_star(list3(half, power(int(3), specfn__rat(-1L, 2L)), q_d__pctpi)),
+            mul_star(
+              list3(half, power(int(3), specfn__rat(-1L, 2L)), q_d__pctpi),
+            ),
             mul_star(list2(specfn__rat(-3L, 2L), specfn__log(3L))),
             specfn__mneg(q_d__pctgamma),
           ),
@@ -811,24 +851,24 @@ fn specfn__psisimp1_exact(
       //
       //   log(sqrt(1-cos(2*%pi*k/q))/sqrt(2)) =
       //     1/2*log(1-cos(2*%pi*k/q)) - log(2)/2.
-      let f = (k : Value) => mul_star(
-        list2(
-          mk(q_p_cos, [mul_star(list4(int(2), a, q_d__pctpi, k))]),
-          mk(q_p_log, [
-            sub(
-              int(2),
-              mul_star(
-                list2(
-                  int(2),
-                  mk(q_p_cos, [
-                    div(mul_star(list3(int(2), q_d__pctpi, k)), q),
-                  ]),
+      let f = (k : Value) => {
+        mul_star(
+          list2(
+            mk(q_p_cos, [mul_star(list4(int(2), a, q_d__pctpi, k))]),
+            mk(q_p_log, [
+              sub(
+                int(2),
+                mul_star(
+                  list2(
+                    int(2),
+                    mk(q_p_cos, [div(mul_star(list3(int(2), q_d__pctpi, k)), q)]),
+                  ),
                 ),
               ),
-            ),
-          ]),
-        ),
-      )
+            ]),
+          ),
+        )
+      }
       let q2 = num_truncate(q, b=int(2)).0
       return add(
         list3(
@@ -1000,7 +1040,12 @@ fn expplygam_funs(pw : Value, subl : Value, l : Value) -> Value raise {
 }
 
 ///|
-fn rcplygam(k : Value, sf_sign : Value, subl : Value, sf_last : Value) -> Value raise {
+fn rcplygam(
+  k : Value,
+  sf_sign : Value,
+  subl : Value,
+  sf_last : Value,
+) -> Value raise {
   if num_eq(subl, int(-1)) {
     cons(sf_sign, k)
   } else if num_eq(subl, int(0)) {
@@ -1101,11 +1146,7 @@ fn gam_const(a : Value, arg : Value, func : Value) -> Value raise {
       let r = psexpt(
         tsprsum(
           add(list2(a, q_p__pcttaylor_index_pct_pct)),
-          list3(
-            q_p__pcttaylor_index_pct_pct,
-            int(0),
-            num_neg(one_plus(const_)),
-          ),
+          list3(q_p__pcttaylor_index_pct_pct, int(0), num_neg(one_plus(const_))),
           q_p_product,
         ),
         rcmone(),
@@ -1151,11 +1192,7 @@ fn plygam_const(a : Value, arg : Value, func : Value) -> Value raise {
           add(list2(a, q_p__pcttaylor_index_pct_pct)),
           num_neg(one_plus(sub_)),
         ]),
-        list3(
-          q_p__pcttaylor_index_pct_pct,
-          int(0),
-          num_neg(one_plus(const_)),
-        ),
+        list3(q_p__pcttaylor_index_pct_pct, int(0), num_neg(one_plus(const_))),
         q_p_sum,
       ),
     )
@@ -1290,9 +1327,7 @@ fn init_lambert_w_0(z : Value) -> Value raise {
   let d : Value = Flo(0.5106)
   let e : Value = Flo(-1.213)
   // y=sqrt(2*%e*z+2)
-  let y = lsqrt(
-    num_add(num_mul(num_mul(int(2), symval(q_p_e_val)), z), int(2)),
-  )
+  let y = lsqrt(num_add(num_mul(num_mul(int(2), symval(q_p_e_val)), z), int(2)))
   // w = (2*log(1+B*y)-log(1+C*log(1+D*y))+E)/(1+1/(2*log(1+B*y)+2*A)
   num_div(
     num_add(
@@ -1301,10 +1336,7 @@ fn init_lambert_w_0(z : Value) -> Value raise {
         num_mul(
           int(-1),
           llog(
-            num_add(
-              int(1),
-              num_mul(c, llog(num_add(int(1), num_mul(d, y)))),
-            ),
+            num_add(int(1), num_mul(c, llog(num_add(int(1), num_mul(d, y))))),
           ),
         ),
       ),
@@ -1363,9 +1395,7 @@ fn init_lambert_w_minus1(z : Value) -> Value raise {
 /// z is a real or complex bigfloat:
 fn bf_lambert_branch_approx(z : Value) -> Value raise {
   // y=-sqrt(2*%e*z+2)
-  let y = bf_neg(
-    bf_sqrt(bf_add(bf_mul(bf_mul(int(2), bf_p_e(z)), z), int(2))),
-  )
+  let y = bf_neg(bf_sqrt(bf_add(bf_mul(bf_mul(int(2), bf_p_e(z)), z), int(2))))
   let b0 = int(-1)
   let b1 = int(1)
   let b2 = num_div(int(-1), int(3))
@@ -1405,7 +1435,11 @@ fn specfn__bf_init_lambert_w_k(k : Value, z : Value) -> Value raise {
 /// Convergence can stall using convergence test abs(w[j+1]-w[j]) < prec,
 /// as happens for generalized_lambert_w(-1,z) near branch point z = -1/%e
 /// Therefore also stop iterating if abs(w[j]*exp(w[j]) - z) << abs(z)
-fn bf_lambert_w_k(k : Value, z : Value, maxiter? : Value = Fix(50L)) -> Value raise {
+fn bf_lambert_w_k(
+  k : Value,
+  z : Value,
+  maxiter~ : Value = Fix(50L),
+) -> Value raise {
   let mut w = specfn__bf_init_lambert_w_k(k, z)
   let prec = bf_mul(int(4), bf_epsilon(z))
   let mut i = int(0)
@@ -1591,7 +1625,11 @@ fn simp__pctgeneralized_lambert_w(
 //  - https://www.researchgate.net/publication/350992070_The_Bateman_Functions_Revisited_After_90_Years_--_A_Survey_of_Old_and_New_Results
 
 ///|
-fn simp__pctkbateman(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctkbateman(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   let pretty_name = list([
     list1(q_mqapply),
@@ -1601,10 +1639,9 @@ fn simp__pctkbateman(form : Value, y : Value, p__pctsimpflag : Value) -> Value r
   sub_arg_count_check(int(1), int(1), form, pretty_name) |> ignore
   let v = car(mapcar(x => simpcheck(x, p__pctsimpflag), subfunsubs(form)))
   let z = car(mapcar(x => simpcheck(x, p__pctsimpflag), subfunargs(form)))
-  let give_up = () => eqtest(
-    subfunmakes(q_d_kbateman, list1(v), list1(z)),
-    form,
-  )
+  let give_up = () => {
+    eqtest(subfunmakes(q_d_kbateman, list1(v), list1(z)), form)
+  }
   let vn = integer_representation_p(v)
   if vn.truthy() && num_ge(vn, int(0)) {
     // kbateman[n](z), for integer n >= 0
@@ -1712,11 +1749,14 @@ fn bf_li_using_powers_of_log(n : Value, x : Value) -> Value raise {
   let mut k : Value = int(0)
   let mut top : Value = int(1)
   let mut bot : Value = int(1)
-  let mut term = bf_mul(bf_div(top, bot), bf_to(specfn__zfun(bf_sub(n, k), n, x)))
+  let mut term = bf_mul(
+    bf_div(top, bot),
+    bf_to(specfn__zfun(bf_sub(n, k), n, x)),
+  )
   while !(bf_gt(k, int(4)) &&
-    oddp(bf_sub(n, k)) &&
-    // even terms are all zero
-    bf_le(bf_abs(term), bf_mul(bf_abs(sum), eps))) {
+        oddp(bf_sub(n, k)) &&
+        // even terms are all zero
+        bf_le(bf_abs(term), bf_mul(bf_abs(sum), eps))) {
     sum = bf_add(sum, term)
     k = bf_1_plus(k)
     top = bf_mul(top, logx)
@@ -1859,10 +1899,7 @@ fn bf_polylog_power_series(s : Value, z : Value) -> (Value, Value) raise {
   let mut sum = z
   while !bf_le(bf_abs(bf_div(term, sum)), eps) {
     k = bf_1_plus(k)
-    term = bf_mul(
-      bf_mul(term, z),
-      bf_expt(bf_div(bf_sub(k, int(1)), k), s),
-    )
+    term = bf_mul(bf_mul(term, z), bf_expt(bf_div(bf_sub(k, int(1)), k), s))
     sum = bf_add(term, sum)
   }
   // Return the value and the number of terms used, for debugging and for
@@ -2099,10 +2136,9 @@ fn init_specfn() -> Unit raise {
   defvar_init(
     q_ear_s12,
     specfn__make_flonum_array([
-      17.0, 1.90361778, 0.431311318, 0.100022507, 2.44241560e-2, 6.22512464e-3,
-      1.64078831e-3, 4.44079203e-4, 1.22774942e-4, 3.45398128e-5, 9.85869565e-6,
-      2.84856995e-6, 8.31708473e-7, 2.45039499e-7, 7.2764962e-8, 2.1758023e-8,
-      6.546158e-9, 1.980328e-9,
+      17.0, 1.90361778, 0.431311318, 0.100022507, 2.44241560e-2, 6.22512464e-3, 1.64078831e-3,
+      4.44079203e-4, 1.22774942e-4, 3.45398128e-5, 9.85869565e-6, 2.84856995e-6,
+      8.31708473e-7, 2.45039499e-7, 7.2764962e-8, 2.1758023e-8, 6.546158e-9, 1.980328e-9,
     ]),
   )
   // Integral of psi function psi[n](x)
@@ -2111,7 +2147,9 @@ fn init_specfn() -> Unit raise {
     list3(
       list2(q_n, q_x),
       Nil,
-      lfunc("psi-integral", args => specfn__psi_integral(arg(args, 0), arg(args, 1))),
+      lfunc("psi-integral", args => {
+        specfn__psi_integral(arg(args, 0), arg(args, 1))
+      }),
     ),
     q_integral,
   )

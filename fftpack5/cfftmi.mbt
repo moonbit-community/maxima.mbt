@@ -2,22 +2,40 @@
 // share/fftpack5/lisp/cfftmi.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine CFFTMI (share/fftpack5/lisp/cfftmi.lisp).
-pub fn cfftmi(n : Int, wsave : FixedArray[Double], wsave_off : Int, lensav : Int, ier : Int) -> Int {
+pub fn cfftmi(
+  n : Int32,
+  wsave : FixedArray[Double],
+  wsave_off : Int32,
+  lensav : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut iw1 : Int = 0
+  let mut iw1 : Int32 = 0
   ier = 0
-  if lensav < (((2 * n) + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4) {
+  if lensav <
+    2 * n +
+    f_int(
+      Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+      f_log(2.0),
+    ) +
+    4 {
     ier = 2
     xerfft("CFFTMI ", 3)
   }
   if n == 1 {
     return ier
   }
-  iw1 = (n + n) + 1
-  let mv2 = mcfti1(n, wsave, wsave_off, wsave[wsave_off + (iw1 - 1)], wsave, wsave_off + ((iw1 + 1) - 1))
+  iw1 = n + n + 1
+  let mv2 = mcfti1(
+    n,
+    wsave,
+    wsave_off,
+    wsave[wsave_off + (iw1 - 1)],
+    wsave,
+    wsave_off + (iw1 + 1 - 1),
+  )
   wsave[wsave_off + (iw1 - 1)] = mv2
   ier
 }

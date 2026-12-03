@@ -64,7 +64,8 @@ pub fn equal(a : Value, b : Value) -> Bool {
           return physical_equal(v1, v2)
         }
       (Str(_), Vec(v)) | (Vec(v), Str(_)) =>
-        return v.elt == "character" && v.dims.length() == 1 &&
+        return v.elt == "character" &&
+          v.dims.length() == 1 &&
           lstring(x) == lstring(y)
       _ => return eql(x, y)
     }
@@ -104,12 +105,12 @@ pub fn equalp(a : Value, b : Value) -> Bool {
 
 ///|
 /// A structural hash consistent with `equal`.
-pub fn hash_equal(x : Value) -> Int {
+pub fn hash_equal(x : Value) -> Int32 {
   hash_equal_depth(x, 0)
 }
 
 ///|
-fn hash_equal_depth(x : Value, depth : Int) -> Int {
+fn hash_equal_depth(x : Value, depth : Int32) -> Int32 {
   match x {
     Nil => 17
     Sym(s) => s.id * 31 + 7

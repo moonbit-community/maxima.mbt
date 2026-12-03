@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlabrd.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlabrd_zero : Double = 0.0
 
@@ -11,42 +10,299 @@ let dlabrd_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLABRD (share/lapack/{blas,lapack}/dlabrd.lisp).
-pub fn dlabrd(m : Int, n : Int, nb : Int, a : FixedArray[Double], a_off : Int, lda : Int, d : FixedArray[Double], d_off : Int, e : FixedArray[Double], e_off : Int, tauq : FixedArray[Double], tauq_off : Int, taup : FixedArray[Double], taup_off : Int, x : FixedArray[Double], x_off : Int, ldx : Int, y : FixedArray[Double], y_off : Int, ldy : Int) -> Unit {
-  let mut i : Int = 0
-  if (m <= 0) || (n <= 0) {
+pub fn dlabrd(
+  m : Int32,
+  n : Int32,
+  nb : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  e : FixedArray[Double],
+  e_off : Int32,
+  tauq : FixedArray[Double],
+  tauq_off : Int32,
+  taup : FixedArray[Double],
+  taup_off : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  ldx : Int32,
+  y : FixedArray[Double],
+  y_off : Int32,
+  ldy : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  if m <= 0 || n <= 0 {
     return
   }
   if m >= n {
     let mut cnt2 = i_max(0, (nb - 1 + 1) / 1)
     i = 1
     while cnt2 > 0 {
-      dgemv("No transpose", ((m - i) + 1), (i - 1), -dlabrd_one, a, a_off + ((i - 1) + lda * (1 - 1)), lda, y, y_off + ((i - 1) + ldy * (1 - 1)), ldy, dlabrd_one, a, a_off + ((i - 1) + lda * (i - 1)), 1)
-      dgemv("No transpose", ((m - i) + 1), (i - 1), -dlabrd_one, x, x_off + ((i - 1) + ldx * (1 - 1)), ldx, a, a_off + ((1 - 1) + lda * (i - 1)), 1, dlabrd_one, a, a_off + ((i - 1) + lda * (i - 1)), 1)
-      let (mv3, mv4) = dlarfg(((m - i) + 1), a[a_off + ((i - 1) + lda * (i - 1))], a, a_off + (((i_min((i + 1), m)) - 1) + lda * (i - 1)), 1, tauq[tauq_off + (i - 1)])
-      a[a_off + ((i - 1) + lda * (i - 1))] = mv3
+      dgemv(
+        "No transpose",
+        m - i + 1,
+        i - 1,
+        -dlabrd_one,
+        a,
+        a_off + (i - 1 + lda * (1 - 1)),
+        lda,
+        y,
+        y_off + (i - 1 + ldy * (1 - 1)),
+        ldy,
+        dlabrd_one,
+        a,
+        a_off + (i - 1 + lda * (i - 1)),
+        1,
+      )
+      dgemv(
+        "No transpose",
+        m - i + 1,
+        i - 1,
+        -dlabrd_one,
+        x,
+        x_off + (i - 1 + ldx * (1 - 1)),
+        ldx,
+        a,
+        a_off + (1 - 1 + lda * (i - 1)),
+        1,
+        dlabrd_one,
+        a,
+        a_off + (i - 1 + lda * (i - 1)),
+        1,
+      )
+      let (mv3, mv4) = dlarfg(
+        m - i + 1,
+        a[a_off + (i - 1 + lda * (i - 1))],
+        a,
+        a_off + (i_min(i + 1, m) - 1 + lda * (i - 1)),
+        1,
+        tauq[tauq_off + (i - 1)],
+      )
+      a[a_off + (i - 1 + lda * (i - 1))] = mv3
       tauq[tauq_off + (i - 1)] = mv4
-      d[d_off + (i - 1)] = a[a_off + ((i - 1) + lda * (i - 1))]
+      d[d_off + (i - 1)] = a[a_off + (i - 1 + lda * (i - 1))]
       if i < n {
-        a[a_off + ((i - 1) + lda * (i - 1))] = dlabrd_one
-        dgemv("Transpose", ((m - i) + 1), (n - i), dlabrd_one, a, a_off + ((i - 1) + lda * ((i + 1) - 1)), lda, a, a_off + ((i - 1) + lda * (i - 1)), 1, dlabrd_zero, y, y_off + (((i + 1) - 1) + ldy * (i - 1)), 1)
-        dgemv("Transpose", ((m - i) + 1), (i - 1), dlabrd_one, a, a_off + ((i - 1) + lda * (1 - 1)), lda, a, a_off + ((i - 1) + lda * (i - 1)), 1, dlabrd_zero, y, y_off + ((1 - 1) + ldy * (i - 1)), 1)
-        dgemv("No transpose", (n - i), (i - 1), -dlabrd_one, y, y_off + (((i + 1) - 1) + ldy * (1 - 1)), ldy, y, y_off + ((1 - 1) + ldy * (i - 1)), 1, dlabrd_one, y, y_off + (((i + 1) - 1) + ldy * (i - 1)), 1)
-        dgemv("Transpose", ((m - i) + 1), (i - 1), dlabrd_one, x, x_off + ((i - 1) + ldx * (1 - 1)), ldx, a, a_off + ((i - 1) + lda * (i - 1)), 1, dlabrd_zero, y, y_off + ((1 - 1) + ldy * (i - 1)), 1)
-        dgemv("Transpose", (i - 1), (n - i), -dlabrd_one, a, a_off + ((1 - 1) + lda * ((i + 1) - 1)), lda, y, y_off + ((1 - 1) + ldy * (i - 1)), 1, dlabrd_one, y, y_off + (((i + 1) - 1) + ldy * (i - 1)), 1)
-        dscal((n - i), tauq[tauq_off + (i - 1)], y, y_off + (((i + 1) - 1) + ldy * (i - 1)), 1)
-        dgemv("No transpose", (n - i), i, -dlabrd_one, y, y_off + (((i + 1) - 1) + ldy * (1 - 1)), ldy, a, a_off + ((i - 1) + lda * (1 - 1)), lda, dlabrd_one, a, a_off + ((i - 1) + lda * ((i + 1) - 1)), lda)
-        dgemv("Transpose", (i - 1), (n - i), -dlabrd_one, a, a_off + ((1 - 1) + lda * ((i + 1) - 1)), lda, x, x_off + ((i - 1) + ldx * (1 - 1)), ldx, dlabrd_one, a, a_off + ((i - 1) + lda * ((i + 1) - 1)), lda)
-        let (mv5, mv6) = dlarfg((n - i), a[a_off + ((i - 1) + lda * ((i + 1) - 1))], a, a_off + ((i - 1) + lda * ((i_min((i + 2), n)) - 1)), lda, taup[taup_off + (i - 1)])
-        a[a_off + ((i - 1) + lda * ((i + 1) - 1))] = mv5
+        a[a_off + (i - 1 + lda * (i - 1))] = dlabrd_one
+        dgemv(
+          "Transpose",
+          m - i + 1,
+          n - i,
+          dlabrd_one,
+          a,
+          a_off + (i - 1 + lda * (i + 1 - 1)),
+          lda,
+          a,
+          a_off + (i - 1 + lda * (i - 1)),
+          1,
+          dlabrd_zero,
+          y,
+          y_off + (i + 1 - 1 + ldy * (i - 1)),
+          1,
+        )
+        dgemv(
+          "Transpose",
+          m - i + 1,
+          i - 1,
+          dlabrd_one,
+          a,
+          a_off + (i - 1 + lda * (1 - 1)),
+          lda,
+          a,
+          a_off + (i - 1 + lda * (i - 1)),
+          1,
+          dlabrd_zero,
+          y,
+          y_off + (1 - 1 + ldy * (i - 1)),
+          1,
+        )
+        dgemv(
+          "No transpose",
+          n - i,
+          i - 1,
+          -dlabrd_one,
+          y,
+          y_off + (i + 1 - 1 + ldy * (1 - 1)),
+          ldy,
+          y,
+          y_off + (1 - 1 + ldy * (i - 1)),
+          1,
+          dlabrd_one,
+          y,
+          y_off + (i + 1 - 1 + ldy * (i - 1)),
+          1,
+        )
+        dgemv(
+          "Transpose",
+          m - i + 1,
+          i - 1,
+          dlabrd_one,
+          x,
+          x_off + (i - 1 + ldx * (1 - 1)),
+          ldx,
+          a,
+          a_off + (i - 1 + lda * (i - 1)),
+          1,
+          dlabrd_zero,
+          y,
+          y_off + (1 - 1 + ldy * (i - 1)),
+          1,
+        )
+        dgemv(
+          "Transpose",
+          i - 1,
+          n - i,
+          -dlabrd_one,
+          a,
+          a_off + (1 - 1 + lda * (i + 1 - 1)),
+          lda,
+          y,
+          y_off + (1 - 1 + ldy * (i - 1)),
+          1,
+          dlabrd_one,
+          y,
+          y_off + (i + 1 - 1 + ldy * (i - 1)),
+          1,
+        )
+        dscal(
+          n - i,
+          tauq[tauq_off + (i - 1)],
+          y,
+          y_off + (i + 1 - 1 + ldy * (i - 1)),
+          1,
+        )
+        dgemv(
+          "No transpose",
+          n - i,
+          i,
+          -dlabrd_one,
+          y,
+          y_off + (i + 1 - 1 + ldy * (1 - 1)),
+          ldy,
+          a,
+          a_off + (i - 1 + lda * (1 - 1)),
+          lda,
+          dlabrd_one,
+          a,
+          a_off + (i - 1 + lda * (i + 1 - 1)),
+          lda,
+        )
+        dgemv(
+          "Transpose",
+          i - 1,
+          n - i,
+          -dlabrd_one,
+          a,
+          a_off + (1 - 1 + lda * (i + 1 - 1)),
+          lda,
+          x,
+          x_off + (i - 1 + ldx * (1 - 1)),
+          ldx,
+          dlabrd_one,
+          a,
+          a_off + (i - 1 + lda * (i + 1 - 1)),
+          lda,
+        )
+        let (mv5, mv6) = dlarfg(
+          n - i,
+          a[a_off + (i - 1 + lda * (i + 1 - 1))],
+          a,
+          a_off + (i - 1 + lda * (i_min(i + 2, n) - 1)),
+          lda,
+          taup[taup_off + (i - 1)],
+        )
+        a[a_off + (i - 1 + lda * (i + 1 - 1))] = mv5
         taup[taup_off + (i - 1)] = mv6
-        e[e_off + (i - 1)] = a[a_off + ((i - 1) + lda * ((i + 1) - 1))]
-        a[a_off + ((i - 1) + lda * ((i + 1) - 1))] = dlabrd_one
-        dgemv("No transpose", (m - i), (n - i), dlabrd_one, a, a_off + (((i + 1) - 1) + lda * ((i + 1) - 1)), lda, a, a_off + ((i - 1) + lda * ((i + 1) - 1)), lda, dlabrd_zero, x, x_off + (((i + 1) - 1) + ldx * (i - 1)), 1)
-        dgemv("Transpose", (n - i), i, dlabrd_one, y, y_off + (((i + 1) - 1) + ldy * (1 - 1)), ldy, a, a_off + ((i - 1) + lda * ((i + 1) - 1)), lda, dlabrd_zero, x, x_off + ((1 - 1) + ldx * (i - 1)), 1)
-        dgemv("No transpose", (m - i), i, -dlabrd_one, a, a_off + (((i + 1) - 1) + lda * (1 - 1)), lda, x, x_off + ((1 - 1) + ldx * (i - 1)), 1, dlabrd_one, x, x_off + (((i + 1) - 1) + ldx * (i - 1)), 1)
-        dgemv("No transpose", (i - 1), (n - i), dlabrd_one, a, a_off + ((1 - 1) + lda * ((i + 1) - 1)), lda, a, a_off + ((i - 1) + lda * ((i + 1) - 1)), lda, dlabrd_zero, x, x_off + ((1 - 1) + ldx * (i - 1)), 1)
-        dgemv("No transpose", (m - i), (i - 1), -dlabrd_one, x, x_off + (((i + 1) - 1) + ldx * (1 - 1)), ldx, x, x_off + ((1 - 1) + ldx * (i - 1)), 1, dlabrd_one, x, x_off + (((i + 1) - 1) + ldx * (i - 1)), 1)
-        dscal((m - i), taup[taup_off + (i - 1)], x, x_off + (((i + 1) - 1) + ldx * (i - 1)), 1)
+        e[e_off + (i - 1)] = a[a_off + (i - 1 + lda * (i + 1 - 1))]
+        a[a_off + (i - 1 + lda * (i + 1 - 1))] = dlabrd_one
+        dgemv(
+          "No transpose",
+          m - i,
+          n - i,
+          dlabrd_one,
+          a,
+          a_off + (i + 1 - 1 + lda * (i + 1 - 1)),
+          lda,
+          a,
+          a_off + (i - 1 + lda * (i + 1 - 1)),
+          lda,
+          dlabrd_zero,
+          x,
+          x_off + (i + 1 - 1 + ldx * (i - 1)),
+          1,
+        )
+        dgemv(
+          "Transpose",
+          n - i,
+          i,
+          dlabrd_one,
+          y,
+          y_off + (i + 1 - 1 + ldy * (1 - 1)),
+          ldy,
+          a,
+          a_off + (i - 1 + lda * (i + 1 - 1)),
+          lda,
+          dlabrd_zero,
+          x,
+          x_off + (1 - 1 + ldx * (i - 1)),
+          1,
+        )
+        dgemv(
+          "No transpose",
+          m - i,
+          i,
+          -dlabrd_one,
+          a,
+          a_off + (i + 1 - 1 + lda * (1 - 1)),
+          lda,
+          x,
+          x_off + (1 - 1 + ldx * (i - 1)),
+          1,
+          dlabrd_one,
+          x,
+          x_off + (i + 1 - 1 + ldx * (i - 1)),
+          1,
+        )
+        dgemv(
+          "No transpose",
+          i - 1,
+          n - i,
+          dlabrd_one,
+          a,
+          a_off + (1 - 1 + lda * (i + 1 - 1)),
+          lda,
+          a,
+          a_off + (i - 1 + lda * (i + 1 - 1)),
+          lda,
+          dlabrd_zero,
+          x,
+          x_off + (1 - 1 + ldx * (i - 1)),
+          1,
+        )
+        dgemv(
+          "No transpose",
+          m - i,
+          i - 1,
+          -dlabrd_one,
+          x,
+          x_off + (i + 1 - 1 + ldx * (1 - 1)),
+          ldx,
+          x,
+          x_off + (1 - 1 + ldx * (i - 1)),
+          1,
+          dlabrd_one,
+          x,
+          x_off + (i + 1 - 1 + ldx * (i - 1)),
+          1,
+        )
+        dscal(
+          m - i,
+          taup[taup_off + (i - 1)],
+          x,
+          x_off + (i + 1 - 1 + ldx * (i - 1)),
+          1,
+        )
       }
       i = i + 1
       cnt2 = cnt2 - 1
@@ -55,33 +311,269 @@ pub fn dlabrd(m : Int, n : Int, nb : Int, a : FixedArray[Double], a_off : Int, l
     let mut cnt7 = i_max(0, (nb - 1 + 1) / 1)
     i = 1
     while cnt7 > 0 {
-      dgemv("No transpose", ((n - i) + 1), (i - 1), -dlabrd_one, y, y_off + ((i - 1) + ldy * (1 - 1)), ldy, a, a_off + ((i - 1) + lda * (1 - 1)), lda, dlabrd_one, a, a_off + ((i - 1) + lda * (i - 1)), lda)
-      dgemv("Transpose", (i - 1), ((n - i) + 1), -dlabrd_one, a, a_off + ((1 - 1) + lda * (i - 1)), lda, x, x_off + ((i - 1) + ldx * (1 - 1)), ldx, dlabrd_one, a, a_off + ((i - 1) + lda * (i - 1)), lda)
-      let (mv8, mv9) = dlarfg(((n - i) + 1), a[a_off + ((i - 1) + lda * (i - 1))], a, a_off + ((i - 1) + lda * ((i_min((i + 1), n)) - 1)), lda, taup[taup_off + (i - 1)])
-      a[a_off + ((i - 1) + lda * (i - 1))] = mv8
+      dgemv(
+        "No transpose",
+        n - i + 1,
+        i - 1,
+        -dlabrd_one,
+        y,
+        y_off + (i - 1 + ldy * (1 - 1)),
+        ldy,
+        a,
+        a_off + (i - 1 + lda * (1 - 1)),
+        lda,
+        dlabrd_one,
+        a,
+        a_off + (i - 1 + lda * (i - 1)),
+        lda,
+      )
+      dgemv(
+        "Transpose",
+        i - 1,
+        n - i + 1,
+        -dlabrd_one,
+        a,
+        a_off + (1 - 1 + lda * (i - 1)),
+        lda,
+        x,
+        x_off + (i - 1 + ldx * (1 - 1)),
+        ldx,
+        dlabrd_one,
+        a,
+        a_off + (i - 1 + lda * (i - 1)),
+        lda,
+      )
+      let (mv8, mv9) = dlarfg(
+        n - i + 1,
+        a[a_off + (i - 1 + lda * (i - 1))],
+        a,
+        a_off + (i - 1 + lda * (i_min(i + 1, n) - 1)),
+        lda,
+        taup[taup_off + (i - 1)],
+      )
+      a[a_off + (i - 1 + lda * (i - 1))] = mv8
       taup[taup_off + (i - 1)] = mv9
-      d[d_off + (i - 1)] = a[a_off + ((i - 1) + lda * (i - 1))]
+      d[d_off + (i - 1)] = a[a_off + (i - 1 + lda * (i - 1))]
       if i < m {
-        a[a_off + ((i - 1) + lda * (i - 1))] = dlabrd_one
-        dgemv("No transpose", (m - i), ((n - i) + 1), dlabrd_one, a, a_off + (((i + 1) - 1) + lda * (i - 1)), lda, a, a_off + ((i - 1) + lda * (i - 1)), lda, dlabrd_zero, x, x_off + (((i + 1) - 1) + ldx * (i - 1)), 1)
-        dgemv("Transpose", ((n - i) + 1), (i - 1), dlabrd_one, y, y_off + ((i - 1) + ldy * (1 - 1)), ldy, a, a_off + ((i - 1) + lda * (i - 1)), lda, dlabrd_zero, x, x_off + ((1 - 1) + ldx * (i - 1)), 1)
-        dgemv("No transpose", (m - i), (i - 1), -dlabrd_one, a, a_off + (((i + 1) - 1) + lda * (1 - 1)), lda, x, x_off + ((1 - 1) + ldx * (i - 1)), 1, dlabrd_one, x, x_off + (((i + 1) - 1) + ldx * (i - 1)), 1)
-        dgemv("No transpose", (i - 1), ((n - i) + 1), dlabrd_one, a, a_off + ((1 - 1) + lda * (i - 1)), lda, a, a_off + ((i - 1) + lda * (i - 1)), lda, dlabrd_zero, x, x_off + ((1 - 1) + ldx * (i - 1)), 1)
-        dgemv("No transpose", (m - i), (i - 1), -dlabrd_one, x, x_off + (((i + 1) - 1) + ldx * (1 - 1)), ldx, x, x_off + ((1 - 1) + ldx * (i - 1)), 1, dlabrd_one, x, x_off + (((i + 1) - 1) + ldx * (i - 1)), 1)
-        dscal((m - i), taup[taup_off + (i - 1)], x, x_off + (((i + 1) - 1) + ldx * (i - 1)), 1)
-        dgemv("No transpose", (m - i), (i - 1), -dlabrd_one, a, a_off + (((i + 1) - 1) + lda * (1 - 1)), lda, y, y_off + ((i - 1) + ldy * (1 - 1)), ldy, dlabrd_one, a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1)
-        dgemv("No transpose", (m - i), i, -dlabrd_one, x, x_off + (((i + 1) - 1) + ldx * (1 - 1)), ldx, a, a_off + ((1 - 1) + lda * (i - 1)), 1, dlabrd_one, a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1)
-        let (mv10, mv11) = dlarfg((m - i), a[a_off + (((i + 1) - 1) + lda * (i - 1))], a, a_off + (((i_min((i + 2), m)) - 1) + lda * (i - 1)), 1, tauq[tauq_off + (i - 1)])
-        a[a_off + (((i + 1) - 1) + lda * (i - 1))] = mv10
+        a[a_off + (i - 1 + lda * (i - 1))] = dlabrd_one
+        dgemv(
+          "No transpose",
+          m - i,
+          n - i + 1,
+          dlabrd_one,
+          a,
+          a_off + (i + 1 - 1 + lda * (i - 1)),
+          lda,
+          a,
+          a_off + (i - 1 + lda * (i - 1)),
+          lda,
+          dlabrd_zero,
+          x,
+          x_off + (i + 1 - 1 + ldx * (i - 1)),
+          1,
+        )
+        dgemv(
+          "Transpose",
+          n - i + 1,
+          i - 1,
+          dlabrd_one,
+          y,
+          y_off + (i - 1 + ldy * (1 - 1)),
+          ldy,
+          a,
+          a_off + (i - 1 + lda * (i - 1)),
+          lda,
+          dlabrd_zero,
+          x,
+          x_off + (1 - 1 + ldx * (i - 1)),
+          1,
+        )
+        dgemv(
+          "No transpose",
+          m - i,
+          i - 1,
+          -dlabrd_one,
+          a,
+          a_off + (i + 1 - 1 + lda * (1 - 1)),
+          lda,
+          x,
+          x_off + (1 - 1 + ldx * (i - 1)),
+          1,
+          dlabrd_one,
+          x,
+          x_off + (i + 1 - 1 + ldx * (i - 1)),
+          1,
+        )
+        dgemv(
+          "No transpose",
+          i - 1,
+          n - i + 1,
+          dlabrd_one,
+          a,
+          a_off + (1 - 1 + lda * (i - 1)),
+          lda,
+          a,
+          a_off + (i - 1 + lda * (i - 1)),
+          lda,
+          dlabrd_zero,
+          x,
+          x_off + (1 - 1 + ldx * (i - 1)),
+          1,
+        )
+        dgemv(
+          "No transpose",
+          m - i,
+          i - 1,
+          -dlabrd_one,
+          x,
+          x_off + (i + 1 - 1 + ldx * (1 - 1)),
+          ldx,
+          x,
+          x_off + (1 - 1 + ldx * (i - 1)),
+          1,
+          dlabrd_one,
+          x,
+          x_off + (i + 1 - 1 + ldx * (i - 1)),
+          1,
+        )
+        dscal(
+          m - i,
+          taup[taup_off + (i - 1)],
+          x,
+          x_off + (i + 1 - 1 + ldx * (i - 1)),
+          1,
+        )
+        dgemv(
+          "No transpose",
+          m - i,
+          i - 1,
+          -dlabrd_one,
+          a,
+          a_off + (i + 1 - 1 + lda * (1 - 1)),
+          lda,
+          y,
+          y_off + (i - 1 + ldy * (1 - 1)),
+          ldy,
+          dlabrd_one,
+          a,
+          a_off + (i + 1 - 1 + lda * (i - 1)),
+          1,
+        )
+        dgemv(
+          "No transpose",
+          m - i,
+          i,
+          -dlabrd_one,
+          x,
+          x_off + (i + 1 - 1 + ldx * (1 - 1)),
+          ldx,
+          a,
+          a_off + (1 - 1 + lda * (i - 1)),
+          1,
+          dlabrd_one,
+          a,
+          a_off + (i + 1 - 1 + lda * (i - 1)),
+          1,
+        )
+        let (mv10, mv11) = dlarfg(
+          m - i,
+          a[a_off + (i + 1 - 1 + lda * (i - 1))],
+          a,
+          a_off + (i_min(i + 2, m) - 1 + lda * (i - 1)),
+          1,
+          tauq[tauq_off + (i - 1)],
+        )
+        a[a_off + (i + 1 - 1 + lda * (i - 1))] = mv10
         tauq[tauq_off + (i - 1)] = mv11
-        e[e_off + (i - 1)] = a[a_off + (((i + 1) - 1) + lda * (i - 1))]
-        a[a_off + (((i + 1) - 1) + lda * (i - 1))] = dlabrd_one
-        dgemv("Transpose", (m - i), (n - i), dlabrd_one, a, a_off + (((i + 1) - 1) + lda * ((i + 1) - 1)), lda, a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1, dlabrd_zero, y, y_off + (((i + 1) - 1) + ldy * (i - 1)), 1)
-        dgemv("Transpose", (m - i), (i - 1), dlabrd_one, a, a_off + (((i + 1) - 1) + lda * (1 - 1)), lda, a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1, dlabrd_zero, y, y_off + ((1 - 1) + ldy * (i - 1)), 1)
-        dgemv("No transpose", (n - i), (i - 1), -dlabrd_one, y, y_off + (((i + 1) - 1) + ldy * (1 - 1)), ldy, y, y_off + ((1 - 1) + ldy * (i - 1)), 1, dlabrd_one, y, y_off + (((i + 1) - 1) + ldy * (i - 1)), 1)
-        dgemv("Transpose", (m - i), i, dlabrd_one, x, x_off + (((i + 1) - 1) + ldx * (1 - 1)), ldx, a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1, dlabrd_zero, y, y_off + ((1 - 1) + ldy * (i - 1)), 1)
-        dgemv("Transpose", i, (n - i), -dlabrd_one, a, a_off + ((1 - 1) + lda * ((i + 1) - 1)), lda, y, y_off + ((1 - 1) + ldy * (i - 1)), 1, dlabrd_one, y, y_off + (((i + 1) - 1) + ldy * (i - 1)), 1)
-        dscal((n - i), tauq[tauq_off + (i - 1)], y, y_off + (((i + 1) - 1) + ldy * (i - 1)), 1)
+        e[e_off + (i - 1)] = a[a_off + (i + 1 - 1 + lda * (i - 1))]
+        a[a_off + (i + 1 - 1 + lda * (i - 1))] = dlabrd_one
+        dgemv(
+          "Transpose",
+          m - i,
+          n - i,
+          dlabrd_one,
+          a,
+          a_off + (i + 1 - 1 + lda * (i + 1 - 1)),
+          lda,
+          a,
+          a_off + (i + 1 - 1 + lda * (i - 1)),
+          1,
+          dlabrd_zero,
+          y,
+          y_off + (i + 1 - 1 + ldy * (i - 1)),
+          1,
+        )
+        dgemv(
+          "Transpose",
+          m - i,
+          i - 1,
+          dlabrd_one,
+          a,
+          a_off + (i + 1 - 1 + lda * (1 - 1)),
+          lda,
+          a,
+          a_off + (i + 1 - 1 + lda * (i - 1)),
+          1,
+          dlabrd_zero,
+          y,
+          y_off + (1 - 1 + ldy * (i - 1)),
+          1,
+        )
+        dgemv(
+          "No transpose",
+          n - i,
+          i - 1,
+          -dlabrd_one,
+          y,
+          y_off + (i + 1 - 1 + ldy * (1 - 1)),
+          ldy,
+          y,
+          y_off + (1 - 1 + ldy * (i - 1)),
+          1,
+          dlabrd_one,
+          y,
+          y_off + (i + 1 - 1 + ldy * (i - 1)),
+          1,
+        )
+        dgemv(
+          "Transpose",
+          m - i,
+          i,
+          dlabrd_one,
+          x,
+          x_off + (i + 1 - 1 + ldx * (1 - 1)),
+          ldx,
+          a,
+          a_off + (i + 1 - 1 + lda * (i - 1)),
+          1,
+          dlabrd_zero,
+          y,
+          y_off + (1 - 1 + ldy * (i - 1)),
+          1,
+        )
+        dgemv(
+          "Transpose",
+          i,
+          n - i,
+          -dlabrd_one,
+          a,
+          a_off + (1 - 1 + lda * (i + 1 - 1)),
+          lda,
+          y,
+          y_off + (1 - 1 + ldy * (i - 1)),
+          1,
+          dlabrd_one,
+          y,
+          y_off + (i + 1 - 1 + ldy * (i - 1)),
+          1,
+        )
+        dscal(
+          n - i,
+          tauq[tauq_off + (i - 1)],
+          y,
+          y_off + (i + 1 - 1 + ldy * (i - 1)),
+          1,
+        )
       }
       i = i + 1
       cnt7 = cnt7 - 1

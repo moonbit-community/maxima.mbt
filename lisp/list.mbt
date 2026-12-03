@@ -1,6 +1,6 @@
 ///|
 pub fn cons(a : Value, b : Value) -> Value {
-  Cons({ car: a, cdr: b })
+  Cons({ car: a, cdr: b, })
 }
 
 ///|
@@ -223,7 +223,7 @@ pub fn setf_cdr(c : Value, v : Value) -> Value {
 pub fn list(xs : Array[Value]) -> Value {
   let mut r = Nil
   for i = xs.length() - 1; i >= 0; i = i - 1 {
-    r = Cons({ car: xs[i], cdr: r })
+    r = Cons({ car: xs[i], cdr: r, })
   }
   r
 }
@@ -233,7 +233,7 @@ pub fn list(xs : Array[Value]) -> Value {
 pub fn list_view(xs : ArrayView[Value]) -> Value {
   let mut r = Nil
   for i = xs.length() - 1; i >= 0; i = i - 1 {
-    r = Cons({ car: xs[i], cdr: r })
+    r = Cons({ car: xs[i], cdr: r, })
   }
   r
 }
@@ -266,7 +266,7 @@ pub fn list_star(xs : Array[Value]) -> Value {
   }
   let mut r = xs[xs.length() - 1]
   for i = xs.length() - 2; i >= 0; i = i - 1 {
-    r = Cons({ car: xs[i], cdr: r })
+    r = Cons({ car: xs[i], cdr: r, })
   }
   r
 }
@@ -286,23 +286,25 @@ pub fn list_to_array(l : Value) -> Array[Value] {
 ///|
 /// Iterate over the elements of a list.
 pub fn Value::iter(self : Value) -> Iter[Value] {
-  Iter::Iter(fn() {
-    let mut p = self
-    fn() -> Value? {
-      match p {
-        Cons(c) => {
-          p = c.cdr
-          Some(c.car)
+  Iter::Iter(
+    (fn() {
+      let mut p = self
+      fn() -> Value? {
+        match p {
+          Cons(c) => {
+            p = c.cdr
+            Some(c.car)
+          }
+          _ => None
         }
-        _ => None
       }
-    }
-  }())
+    })(),
+  )
 }
 
 ///|
 /// `(length l)` for lists, strings and vectors.
-pub fn length(l : Value) -> Int {
+pub fn length(l : Value) -> Int32 {
   match l {
     Str(s) => string_length(s)
     Vec(a) =>
@@ -330,7 +332,7 @@ pub fn llength(l : Value) -> Value {
 
 ///|
 /// `(nthcdr n l)`
-pub fn nthcdr(n : Int, l : Value) -> Value {
+pub fn nthcdr(n : Int32, l : Value) -> Value {
   let mut p = l
   for _ in 0..<n {
     p = cdr(p)
@@ -340,7 +342,7 @@ pub fn nthcdr(n : Int, l : Value) -> Value {
 
 ///|
 /// `(nth n l)`
-pub fn nth(n : Int, l : Value) -> Value {
+pub fn nth(n : Int32, l : Value) -> Value {
   car(nthcdr(n, l))
 }
 
@@ -369,11 +371,11 @@ pub fn append(a : Value, b : Value) -> Value {
   match a {
     Nil => b
     Cons(_) => {
-      let head = Cons({ car: Nil, cdr: Nil })
+      let head = Cons({ car: Nil, cdr: Nil, })
       let mut tail = head
       let mut p = a
       while p is Cons(c) {
-        let n = Cons({ car: c.car, cdr: Nil })
+        let n = Cons({ car: c.car, cdr: Nil, })
         rplacd(tail, n) |> ignore
         tail = n
         p = c.cdr
@@ -429,7 +431,7 @@ pub fn reverse(l : Value) -> Value {
       let mut r = Nil
       let mut p = l
       while p is Cons(c) {
-        r = Cons({ car: c.car, cdr: r })
+        r = Cons({ car: c.car, cdr: r, })
         p = c.cdr
       }
       r
@@ -457,7 +459,7 @@ pub fn revappend(a : Value, b : Value) -> Value {
   let mut r = b
   let mut p = a
   while p is Cons(c) {
-    r = Cons({ car: c.car, cdr: r })
+    r = Cons({ car: c.car, cdr: r, })
     p = c.cdr
   }
   r
@@ -482,11 +484,11 @@ pub fn nreconc(a : Value, b : Value) -> Value {
 pub fn copy_list(l : Value) -> Value {
   match l {
     Cons(_) => {
-      let head = Cons({ car: Nil, cdr: Nil })
+      let head = Cons({ car: Nil, cdr: Nil, })
       let mut tail = head
       let mut p = l
       while p is Cons(c) {
-        let n = Cons({ car: c.car, cdr: Nil })
+        let n = Cons({ car: c.car, cdr: Nil, })
         rplacd(tail, n) |> ignore
         tail = n
         p = c.cdr
@@ -502,14 +504,14 @@ pub fn copy_list(l : Value) -> Value {
 /// `(copy-tree x)`
 pub fn copy_tree(x : Value) -> Value {
   match x {
-    Cons(c) => Cons({ car: copy_tree(c.car), cdr: copy_tree(c.cdr) })
+    Cons(c) => Cons({ car: copy_tree(c.car), cdr: copy_tree(c.cdr), })
     _ => x
   }
 }
 
 ///|
 /// `(butlast l &optional n)`
-pub fn butlast(l : Value, n? : Int = 1) -> Value {
+pub fn butlast(l : Value, n~ : Int32 = 1) -> Value {
   let arr = list_to_array(l)
   if arr.length() <= n {
     Nil
@@ -520,7 +522,7 @@ pub fn butlast(l : Value, n? : Int = 1) -> Value {
 
 ///|
 /// `(nbutlast l)`
-pub fn nbutlast(l : Value, n? : Int = 1) -> Value {
+pub fn nbutlast(l : Value, n~ : Int32 = 1) -> Value {
   butlast(l, n~)
 }
 
@@ -712,7 +714,7 @@ pub fn rassoc(x : Value, al : Value) -> Value {
 
 ///|
 /// `(getf plist key)`
-pub fn getf(pl : Value, key : Value, default? : Value = Nil) -> Value {
+pub fn getf(pl : Value, key : Value, default~ : Value = Nil) -> Value {
   let mut p = pl
   while p is Cons(c) {
     if eq(c.car, key) {
@@ -793,7 +795,7 @@ pub fn remove_if_not(pred : (Value) -> Bool raise, l : Value) -> Value raise {
 /// `(remove-duplicates l)` with eql; keeps the last occurrence like CL.
 pub fn remove_duplicates(
   l : Value,
-  pred2? : (Value, Value) -> Bool raise = (a, b) => eql(a, b),
+  pred2~ : (Value, Value) -> Bool raise = (a, b) => eql(a, b),
 ) -> Value raise {
   let arr = list_to_array(l)
   let r = []
@@ -948,7 +950,7 @@ pub fn find(x : Value, l : Value) -> Value {
 
 ///|
 /// `(position x l)` with eql; -1 if absent.
-pub fn position(x : Value, l : Value) -> Int {
+pub fn position(x : Value, l : Value) -> Int32 {
   let mut i = 0
   let mut p = l
   while p is Cons(c) {
@@ -963,7 +965,7 @@ pub fn position(x : Value, l : Value) -> Int {
 
 ///|
 /// `(position-if pred l)`; -1 if absent.
-pub fn position_if(pred : (Value) -> Bool raise, l : Value) -> Int raise {
+pub fn position_if(pred : (Value) -> Bool raise, l : Value) -> Int32 raise {
   let mut i = 0
   let mut p = l
   while p is Cons(c) {
@@ -978,7 +980,7 @@ pub fn position_if(pred : (Value) -> Bool raise, l : Value) -> Int raise {
 
 ///|
 /// `(count-if pred l)`
-pub fn count_if(pred : (Value) -> Bool raise, l : Value) -> Int raise {
+pub fn count_if(pred : (Value) -> Bool raise, l : Value) -> Int32 raise {
   let mut n = 0
   let mut p = l
   while p is Cons(c) {
@@ -1040,7 +1042,7 @@ pub fn adjoin(x : Value, l : Value) -> Value {
 pub fn union_(
   a : Value,
   b : Value,
-  pred2? : (Value, Value) -> Bool raise = (x, y) => eql(x, y),
+  pred2~ : (Value, Value) -> Bool raise = (x, y) => eql(x, y),
 ) -> Value raise {
   if a is Nil {
     return b
@@ -1065,7 +1067,7 @@ pub fn union_(
 pub fn intersection(
   a : Value,
   b : Value,
-  pred2? : (Value, Value) -> Bool raise = (x, y) => eql(x, y),
+  pred2~ : (Value, Value) -> Bool raise = (x, y) => eql(x, y),
 ) -> Value raise {
   let (short, long) = if length(b) < length(a) { (b, a) } else { (a, b) }
   let mut r = Nil
@@ -1083,7 +1085,7 @@ pub fn intersection(
 pub fn set_difference(
   a : Value,
   b : Value,
-  pred2? : (Value, Value) -> Bool raise = (x, y) => eql(x, y),
+  pred2~ : (Value, Value) -> Bool raise = (x, y) => eql(x, y),
 ) -> Value raise {
   if b is Nil {
     return a
@@ -1117,7 +1119,7 @@ pub fn caadar(x : Value) -> Value {
 pub fn subsetp(
   a : Value,
   b : Value,
-  pred2? : (Value, Value) -> Bool raise = (x, y) => eql(x, y),
+  pred2~ : (Value, Value) -> Bool raise = (x, y) => eql(x, y),
 ) -> Bool raise {
   for x in list_to_array(a) {
     if member_if_test(x, b, pred2) is Nil {
@@ -1264,7 +1266,7 @@ pub(all) struct Collector {
 
 ///|
 pub fn Collector::new() -> Collector {
-  { head: Nil, tail: Nil }
+  { head: Nil, tail: Nil, }
 }
 
 ///|

@@ -45,14 +45,7 @@ fn marrayref(aarray : Value, ind1 : Value, inds : Value) -> Value raise {
         merr("MARRAYREF: encountered array ~M of unknown type.", [aarray])
       }
     Hash(_) =>
-      gethash(
-        if inds.truthy() {
-          cons(ind1, inds)
-        } else {
-          ind1
-        },
-        aarray,
-      )
+      gethash(if inds.truthy() { cons(ind1, inds) } else { ind1 }, aarray)
     Nil | Sym(_) =>
       if symval(q_d_use_fast_arrays).truthy() {
         let tem = if boundp(aarray) { symval(aarray) } else { Nil }
@@ -60,14 +53,7 @@ fn marrayref(aarray : Value, ind1 : Value, inds : Value) -> Value raise {
           if arrayp(tem) {
             aref(tem, mlisp__int_indices(cons(ind1, inds)))
           } else if hash_table_p(tem) {
-            gethash(
-              if inds.truthy() {
-                cons(ind1, inds)
-              } else {
-                ind1
-              },
-              tem,
-            )
+            gethash(if inds.truthy() { cons(ind1, inds) } else { ind1 }, tem)
           } else if eq(aarray, q_mqapply) {
             marrayref(ind1, car(inds), cdr(inds))
           } else if mget(aarray, q_hashar).truthy() {
@@ -139,9 +125,7 @@ fn d_arrayapply(ar : Value, inds : Value) -> Value raise {
     |> ignore
   }
   if cdr(inds) is Nil {
-    raise LispError::SimpleError(
-      "invalid number of arguments to MARRAYREF: 1",
-    )
+    raise LispError::SimpleError("invalid number of arguments to MARRAYREF: 1")
   }
   marrayref(ar, cadr(inds), cddr(inds))
 }
@@ -159,10 +143,12 @@ fn d_arraysetapply(ar : Value, inds : Value, val : Value) -> Value raise {
 fn marrayset(val : Value, aarray : Value, all_inds : Value) -> Value raise {
   let ind1 = first(all_inds)
   let inds = rest(all_inds)
-  let quoted = () => list_star([
-    list2(aarray, q_array),
-    mapcar(u => list2(list2(q_mquote, q_simp), u), all_inds),
-  ])
+  let quoted = () => {
+    list_star([
+      list2(aarray, q_array),
+      mapcar(u => list2(list2(q_mquote, q_simp), u), all_inds),
+    ])
+  }
   match aarray {
     Vec(_) | Str(_) =>
       if acall__elt_type(aarray).truthy() {
@@ -218,8 +204,8 @@ fn marrayset(val : Value, aarray : Value, all_inds : Value) -> Value raise {
 fn list_ref(
   l : Value,
   indexl : Value,
-  set_flag? : Value = Nil,
-  val? : Value = Nil,
+  set_flag~ : Value = Nil,
+  val~ : Value = Nil,
 ) -> Value raise {
   if atom(l) {
     merr("LIST-REF: argument must be a list; found ~M", [l])
@@ -265,7 +251,11 @@ fn acall__get_internal_run_time() -> Value {
 }
 
 ///|
-fn display_for_tr(labelsp : Value, equationsp : Value, argl : Value) -> Value raise {
+fn display_for_tr(
+  labelsp : Value,
+  equationsp : Value,
+  argl : Value,
+) -> Value raise {
   let mut lablist : Value = Nil
   for ans0 in argl.iter() {
     let mut ans = ans0
@@ -290,17 +280,19 @@ fn display_for_tr(labelsp : Value, equationsp : Value, argl : Value) -> Value ra
       }
     }
     let tim = acall__get_internal_run_time()
-    with_special(q_ear_display_labels_p, lbool(lablist.truthy()), () => displa(
-      list3(
-        list1(q_mlabel),
-        if labelsp.truthy() {
-          symval(q_ear_linelabel)
-        } else {
-          Nil
-        },
-        ans,
-      ),
-    ))
+    with_special(q_ear_display_labels_p, lbool(lablist.truthy()), () => {
+      displa(
+        list3(
+          list1(q_mlabel),
+          if labelsp.truthy() {
+            symval(q_ear_linelabel)
+          } else {
+            Nil
+          },
+          ans,
+        ),
+      )
+    })
     |> ignore
     mterpri() |> ignore
     timeorg(tim) |> ignore
@@ -396,7 +388,11 @@ fn acall__booleanp(x : Value) -> Bool {
 /// Entry point into DB for translated code. The main point here is that
 /// evaluation of a form takes place first, (using the lisp evaluator), and
 /// then the trueness is checked.
-fn boole_verify(form : Value, error_q : Value, d_unknown_q : Value) -> Value raise {
+fn boole_verify(
+  form : Value,
+  error_q : Value,
+  d_unknown_q : Value,
+) -> Value raise {
   if acall__booleanp(form) {
     form
   } else if error_q.truthy() {
@@ -409,7 +405,11 @@ fn boole_verify(form : Value, error_q : Value, d_unknown_q : Value) -> Value rai
 }
 
 ///|
-fn boole_eval(form : Value, error_q : Value, d_unknown_q : Value) -> Value raise {
+fn boole_eval(
+  form : Value,
+  error_q : Value,
+  d_unknown_q : Value,
+) -> Value raise {
   if acall__booleanp(form) {
     form
   } else {
@@ -461,7 +461,9 @@ fn mevalp_tr(pat : Value, error_q : Value) -> Value raise {
 fn mevalp1_tr(pat : Value, error_q : Value) -> Value raise {
   if atom(pat) {
     pat
-  } else if eq(caar(pat), q_mnot) || eq(caar(pat), q_mand) || eq(caar(pat), q_mor) {
+  } else if eq(caar(pat), q_mnot) ||
+    eq(caar(pat), q_mand) ||
+    eq(caar(pat), q_mor) {
     let pred_eval = lfunc("pred-eval", a => mevalp_tr(arg(a, 0), error_q))
     if eq(q_mnot, caar(pat)) {
       is_mnot(pred_eval, cadr(pat))

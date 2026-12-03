@@ -12,7 +12,7 @@ fn numth__gf_coeff_limit() -> Value {
 // irreducibility (Ben-Or algorithm) -------------------------------------------
 
 ///|
-fn d_gf_irreducible_p(a : Value, p? : Value = Nil) -> Value raise {
+fn d_gf_irreducible_p(a : Value, p~ : Value = Nil) -> Value raise {
   let mut p = p
   if p.truthy() {
     if !(integerp(p) && primep(p).truthy()) {
@@ -272,7 +272,12 @@ fn ef_prim_p(x : Value) -> Value raise {
 }
 
 ///|
-fn n_starf_prim_p_1(x : Value, red : Value, ord : Value, fs_ord : Value) -> Value raise {
+fn n_starf_prim_p_1(
+  x : Value,
+  red : Value,
+  ord : Value,
+  fs_ord : Value,
+) -> Value raise {
   for pe in fs_ord.iter() {
     if numth__is_one(gf_pow(x, numth__trunc(ord, car(pe)), red)) {
       return Nil
@@ -291,8 +296,7 @@ fn n_starf_prim_p_2(
   fs_base_q : Value,
   x_hatq_powers : Value,
 ) -> Value raise {
-  if !(numth__eqi(numth__gf_char(), 2) ||
-    numth__eqi(gf_jacobi(x, red, q), -1)) {
+  if !(numth__eqi(numth__gf_char(), 2) || numth__eqi(gf_jacobi(x, red, q), -1)) {
     // red is assumed to be irreducible
     return Nil
   }
@@ -621,7 +625,11 @@ fn n_starf_precomp(q__1_ : Value, ord : Value, fs_ord : Value) -> Value raise {
       |> ignore
       set(
         q_ear_ef_x_hatq_powers,
-        gf_x_hatp_powers(numth__gf_card(), symval(q_ear_ef_exp), numth__ef_red()),
+        gf_x_hatp_powers(
+          numth__gf_card(),
+          symval(q_ear_ef_exp),
+          numth__ef_red(),
+        ),
       ) // x^p^j
     } else {
       set(q_ear_gf_fsx, vector(list_to_array(fs_list))) |> ignore
@@ -636,7 +644,11 @@ fn n_starf_precomp(q__1_ : Value, ord : Value, fs_ord : Value) -> Value raise {
       |> ignore
       set(
         q_ear_gf_x_hatp_powers,
-        gf_x_hatp_powers(numth__gf_char(), symval(q_ear_gf_exp), numth__gf_red()),
+        gf_x_hatp_powers(
+          numth__gf_char(),
+          symval(q_ear_gf_exp),
+          numth__gf_red(),
+        ),
       ) // x^p^j
     }
   })
@@ -659,7 +671,7 @@ fn gf_x_hatp_powers(q : Value, n : Value, red : Value) -> Value raise {
 
 ///|
 /// test if a is a primitive polynomial over Fq
-fn d_gf_primitive_poly_p(a : Value, p? : Value = Nil) -> Value raise {
+fn d_gf_primitive_poly_p(a : Value, p~ : Value = Nil) -> Value raise {
   let mut p = p
   if p.truthy() {
     if !(integerp(p) && primep(p).truthy()) {
@@ -694,9 +706,7 @@ fn d_ef_primitive_poly_p(y : Value) -> Value raise {
 fn numth__fs_r_base_q(q : Value, r : Value, fs_r : Value) -> Value raise {
   numth__with_char(q, fn() {
     vector(
-      list_to_array(
-        mapcar(f => nreverse(gf_n2l(numth__trunc(r, f))), fs_r),
-      ),
+      list_to_array(mapcar(f => nreverse(gf_n2l(numth__trunc(r, f))), fs_r)),
     )
   })
 }
@@ -921,7 +931,7 @@ fn gf_primpoly_p2(
 
 ///|
 /// Produces a random element within the given environment
-fn d_gf_random(p? : Value = Nil, n? : Value = Nil) -> Value raise {
+fn d_gf_random(p~ : Value = Nil, n~ : Value = Nil) -> Value raise {
   numth__ef(t, fn() {
     if n.truthy() {
       numth__with_char(p, fn() {
@@ -938,7 +948,7 @@ fn d_gf_random(p? : Value = Nil, n? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn d_ef_random(q? : Value = Nil, n? : Value = Nil) -> Value raise {
+fn d_ef_random(q~ : Value = Nil, n~ : Value = Nil) -> Value raise {
   numth__ef(t, fn() {
     if n.truthy() {
       numth__with_char(q, fn() { gf_x2p(gf_random(q, n)) })
@@ -968,7 +978,7 @@ fn gf_random(q : Value, n : Value) -> Value raise {
 
 ///|
 /// set p to switch to another modulus
-fn d_gf_factor(a : Value, p? : Value = Nil) -> Value raise {
+fn d_gf_factor(a : Value, p~ : Value = Nil) -> Value raise {
   let mut p = p
   if p.truthy() {
     if !(integerp(p) && primep(p).truthy()) {
@@ -1058,10 +1068,7 @@ fn gf_disrep_factors(fs : Value) -> Value raise {
     } else if numth__eqi(e, 1) {
       cons(gf_disrep(gf_np2smod(fac)), p)
     } else {
-      cons(
-        list3(list2(q_mexpt, q_simp), gf_disrep(gf_np2smod(fac)), e),
-        p,
-      )
+      cons(list3(list2(q_mexpt, q_simp), gf_disrep(gf_np2smod(fac)), e), p)
     }
   }
   cons(list3(q_mtimes, q_simp, q_factored), p)
@@ -1079,9 +1086,7 @@ fn d_ef_factor(a : Value) -> Value raise {
     if integerp(a) {
       ef_cmod(a)
     } else {
-      let mut a = gf_disrep_factors(
-        gf_factor(gf_mod(cdr(a)), numth__gf_card()),
-      )
+      let mut a = gf_disrep_factors(gf_factor(gf_mod(cdr(a)), numth__gf_card()))
       if consp(a) && consp(car(a)) && equal(caar(a), q_mtimes) {
         a = simplifya(cons(list1(q_mtimes), cdr(a)), Nil)
       }
@@ -1273,7 +1278,11 @@ fn gf_trace_poly_f2(x : Value, m : Value, red : Value) -> Value raise {
 
 ///|
 /// Cantor and Zassenhaus' algorithm
-fn gf_equal_degree_factors(x_and_d : Value, q : Value, mult : Value) -> Value raise {
+fn gf_equal_degree_factors(
+  x_and_d : Value,
+  q : Value,
+  mult : Value,
+) -> Value raise {
   let x = car(x_and_d)
   let d = cadr(x_and_d)
   let n = car(x)
@@ -1321,7 +1330,7 @@ fn d_ef_gcd(a : Value, b : Value) -> Value raise {
 }
 
 ///|
-fn d_gf_gcd(a : Value, b : Value, p? : Value = Nil) -> Value raise {
+fn d_gf_gcd(a : Value, b : Value, p~ : Value = Nil) -> Value raise {
   numth__ef(Nil, fn() {
     if p.truthy() {
       if !(integerp(p) && primep(p).truthy()) {
@@ -1385,14 +1394,16 @@ fn gf_unit_p(x : Value, red : Value) -> Value raise {
 
 ///|
 /// group/element order
-fn d_gf_order(a? : Value = Nil) -> Value raise {
+fn d_gf_order(a~ : Value = Nil) -> Value raise {
   gf_data_q(Str("gf_order")) |> ignore
   if a.truthy() {
     numth__ef(Nil, fn() {
       let a = gf_p2x(a)
       if a.truthy() &&
-        (symval(q_ear_gf_irred_q).truthy() ||
-        gf_unit_p(a, numth__gf_red()).truthy()) {
+        (
+          symval(q_ear_gf_irred_q).truthy() ||
+          gf_unit_p(a, numth__gf_red()).truthy()
+        ) {
         gf_ord(a, numth__gf_ord(), symval(q_ear_gf_fs_ord), numth__gf_red())
       } else {
         Nil
@@ -1404,14 +1415,16 @@ fn d_gf_order(a? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn d_ef_order(a? : Value = Nil) -> Value raise {
+fn d_ef_order(a~ : Value = Nil) -> Value raise {
   ef_data_q(Str("ef_order")) |> ignore
   if a.truthy() {
     numth__ef(t, fn() {
       let a = gf_p2x(a)
       if a.truthy() &&
-        (symval(q_ear_ef_irred_q).truthy() ||
-        gf_unit_p(a, numth__ef_red()).truthy()) {
+        (
+          symval(q_ear_ef_irred_q).truthy() ||
+          gf_unit_p(a, numth__ef_red()).truthy()
+        ) {
         gf_ord(
           a,
           symval(q_ear_ef_ord),
@@ -1523,7 +1536,12 @@ fn d_ef_degree(a : Value) -> Value raise {
 }
 
 ///|
-fn n_starf_deg(x : Value, n : Value, red : Value, x_hatq_powers : Value) -> Value raise {
+fn n_starf_deg(
+  x : Value,
+  n : Value,
+  red : Value,
+  x_hatq_powers : Value,
+) -> Value raise {
   let mut d = 1
   while !numth__eqi(n, d) {
     if equal(x, gf_compose(aref1(x_hatq_powers, d), x, red)) {
@@ -1821,10 +1839,7 @@ fn d_gf_normal_basis(a : Value) -> Value raise {
     numth__with_modulus(numth__gf_char(), fn() {
       let mat = gf_maybe_normal_basis(x)
       if !equal(d_rank(mat), symval(q_ear_gf_exp)) {
-        numth__err(
-          "Argument to `gf_normal_basis' must be a normal element.",
-          [],
-        )
+        numth__err("Argument to `gf_normal_basis' must be a normal element.", [])
         |> ignore
       }
       mat
@@ -1837,7 +1852,7 @@ fn d_ef_normal_basis(a : Value) -> Value raise {
   ef_field_q(Str("ef_normal_basis")) |> ignore
   numth__ef(t, fn() {
     let mat = ef_maybe_normal_basis(gf_p2x(a))
-    if !!num_eq(Fix(0L), d_ef_determinant(mat)) {
+    if !(!num_eq(Fix(0L), d_ef_determinant(mat))) {
       merr("Argument to `ef_normal_basis' must be a normal element.", [])
       |> ignore
     }
@@ -1967,9 +1982,7 @@ fn d_gf_matadd(args : Value) -> Value raise {
 ///|
 fn d_ef_matadd(args : Value) -> Value raise {
   gf_data_q(Str("ef_matadd")) |> ignore
-  numth__ef(t, fn() {
-    reduce((m1, m2) => gf_matadd(m1, m2, q_d_ef_add), args)
-  })
+  numth__ef(t, fn() { reduce((m1, m2) => gf_matadd(m1, m2, q_d_ef_add), args) })
 }
 
 ///|
@@ -1998,7 +2011,10 @@ fn gf_matadd1(m : Value, poly : Value, add_fn : Value) -> Value raise {
   let mut new_ : Value = Nil
   for row in cdr(m).iter() {
     new_ = cons(
-      cons(numth__mlist(), mapcar(p => mfuncall(add_fn, list2(p, poly)), cdr(row))),
+      cons(
+        numth__mlist(),
+        mapcar(p => mfuncall(add_fn, list2(p, poly)), cdr(row)),
+      ),
       new_,
     )
   }
@@ -2155,9 +2171,7 @@ fn try_lu_and_call(fun : Value, m : Value, ring : Value) -> Value raise {
   // protect against lu failure; discard error messages from lu-factor.
   // The RETURN-FROM in the cleanup form of the UNWIND-PROTECT aborts any
   // non-local exit, so every error yields nil.
-  with_special(standard_output, redirect, fn() {
-    mfuncall(fun, list2(m, ring))
-  }) catch {
+  with_special(standard_output, redirect, fn() { mfuncall(fun, list2(m, ring)) }) catch {
     _ => Nil
   }
 }
@@ -2280,7 +2294,7 @@ fn d_ef_index(a : Value) -> Value raise {
 }
 
 ///|
-fn d_gf_log(a : Value, b? : Value = Nil) -> Value raise {
+fn d_gf_log(a : Value, b~ : Value = Nil) -> Value raise {
   gf_data_q(Str("gf_log")) |> ignore
   gf_log_errchk1(symval(q_ear_gf_prim), Str("gf_log")) |> ignore
   numth__ef(Nil, fn() {
@@ -2335,7 +2349,7 @@ fn gf_log_errchk2(x : Value, prim_p_fn : Value, fun : Value) -> Value raise {
 }
 
 ///|
-fn d_ef_log(a : Value, b? : Value = Nil) -> Value raise {
+fn d_ef_log(a : Value, b~ : Value = Nil) -> Value raise {
   ef_data_q(Str("ef_log")) |> ignore
   gf_log_errchk1(symval(q_ear_ef_prim), Str("ef_log")) |> ignore
   let mut a = a
@@ -2359,13 +2373,7 @@ fn d_ef_log(a : Value, b? : Value = Nil) -> Value raise {
       }
     })
   } else {
-    numth__ef(t, fn() {
-      if b.truthy() {
-        ef_dlogb(a, b)
-      } else {
-        ef_dlog(a)
-      }
-    })
+    numth__ef(t, fn() { if b.truthy() { ef_dlogb(a, b) } else { ef_dlog(a) } })
   }
 }
 
@@ -2380,7 +2388,12 @@ fn ef_dlogb(a : Value, b : Value) -> Value raise {
 }
 
 ///|
-fn n_starf_dlogb(a : Value, b : Value, dlog_fn : Value, ord : Value) -> Value raise {
+fn n_starf_dlogb(
+  a : Value,
+  b : Value,
+  dlog_fn : Value,
+  ord : Value,
+) -> Value raise {
   let a_ind = funcall(dlog_fn, [a])
   let b_ind = funcall(dlog_fn, [b])
   let d = num_gcd(num_gcd(a_ind, b_ind), ord)
@@ -2506,7 +2519,12 @@ fn gf_dlog_naive(a : Value, g : Value, red : Value) -> Value raise {
 
 ///|
 /// baby-steps-giant-steps: g is generator of order prime p
-fn gf_dlog_baby_giant(a : Value, g : Value, p : Value, red : Value) -> Value raise {
+fn gf_dlog_baby_giant(
+  a : Value,
+  g : Value,
+  p : Value,
+  red : Value,
+) -> Value raise {
   let m = one_plus(isqrt(p))
   let gi = gf_inv(g, red)
   let babies = make_hash_table(kind=Equal)
@@ -2542,7 +2560,12 @@ fn gf_dlog_baby_giant(a : Value, g : Value, p : Value, red : Value) -> Value rai
 ///|
 /// Pollard rho for dlog computation (Brents variant of collision detection)
 /// g is generator of order p
-fn gf_dlog_rho_brent(a : Value, g : Value, p : Value, red : Value) -> Value raise {
+fn gf_dlog_rho_brent(
+  a : Value,
+  g : Value,
+  p : Value,
+  red : Value,
+) -> Value raise {
   if numth__is_one(a) {
     Fix(0L)
   } else if equal(g, a) {
@@ -2697,9 +2720,7 @@ fn gf_amm(x : Value, r : Value, red : Value, ord : Value) -> Value raise {
       return Nil
     } else if numth__eqi(m, 1) {
       // q = 2^n : unique solution
-      return list1(
-        gf_pow(x, ash(num_add(ash(ord, 1), Fix(2L)), -2), red),
-      )
+      return list1(gf_pow(x, ash(num_add(ash(ord, 1), Fix(2L)), -2), red))
     } else if numth__eqi(num_mod(ord, Fix(4L)), 2) {
       rt = gf_pow(x, ash(num_add(ord, Fix(2L)), -2), red)
       return list2(rt, gf_minus(rt))
@@ -2725,9 +2746,7 @@ fn gf_amm(x : Value, r : Value, red : Value, ord : Value) -> Value raise {
     m = num_mod(ord, Fix(3L))
     if numth__eqi(m, 1) {
       // unique solution
-      return list1(
-        gf_pow(x, numth__trunc(one_plus(ash(ord, 1)), Fix(3L)), red),
-      )
+      return list1(gf_pow(x, numth__trunc(one_plus(ash(ord, 1)), Fix(3L)), red))
     } else if numth__eqi(m, 2) {
       // unique solution
       return list1(gf_pow(x, numth__trunc(one_plus(ord), Fix(3L)), red))
@@ -2760,10 +2779,10 @@ fn gf_amm(x : Value, r : Value, red : Value, ord : Value) -> Value raise {
     let re = expt(r, e)
     let om = gf_pow(g, numth__trunc(re, r), red) // r-th root of unity
     if !numth__eqi(r, 3) ||
-      {
+      ({
         m = num_mod(ord, Fix(9L))
         numth__eqi(m, 0)
-      } {
+      }) {
       let xr = gf_pow(x, u, red)
       let xu = gf_pow(x, re, red)
       let k = n_starf_dlog(xr, g, red, re, list1(list2(r, e))) // g^k = xr
@@ -2813,16 +2832,16 @@ fn d_ef_add_table() -> Value raise {
 ///|
 fn gf_add_table(card : Value) -> Value raise {
   d_genmatrix(
-    lfunc("gf-add-table", args => gf_x2n(
-      gf_plus(gf_n2x(one_minus(args[0])), gf_n2x(one_minus(args[1]))),
-    )),
+    lfunc("gf-add-table", args => {
+      gf_x2n(gf_plus(gf_n2x(one_minus(args[0])), gf_n2x(one_minus(args[1]))))
+    }),
     card,
     j2=card,
   )
 }
 
 ///|
-fn d_gf_mult_table(all_q? : Value = Nil) -> Value raise {
+fn d_gf_mult_table(all_q~ : Value = Nil) -> Value raise {
   gf_data_q(Str("gf_mult_table")) |> ignore
   numth__ef(Nil, fn() {
     gf_mult_table(
@@ -2835,7 +2854,7 @@ fn d_gf_mult_table(all_q? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn d_ef_mult_table(all_q? : Value = Nil) -> Value raise {
+fn d_ef_mult_table(all_q~ : Value = Nil) -> Value raise {
   ef_data_q(Str("ef_mult_table")) |> ignore
   numth__ef(t, fn() {
     gf_mult_table(
@@ -2857,9 +2876,9 @@ fn gf_mult_table(
   if irred_q.truthy() || equal(all_q, q_d_all) {
     // field
     d_genmatrix(
-      lfunc("gf-mult-table", args => gf_x2n(
-        gf_times(gf_n2x(args[0]), gf_n2x(args[1]), red),
-      )),
+      lfunc("gf-mult-table", args => {
+        gf_x2n(gf_times(gf_n2x(args[0]), gf_n2x(args[1]), red))
+      }),
       one_minus(card),
       j2=one_minus(card),
     )
@@ -2971,9 +2990,9 @@ fn gf_power_table(
 ) -> Value raise {
   if irred_q.truthy() || all_q.truthy() {
     d_genmatrix(
-      lfunc("gf-power-table", args => gf_x2n(
-        gf_pow(gf_n2x(args[0]), args[1], red),
-      )),
+      lfunc("gf-power-table", args => {
+        gf_x2n(gf_pow(gf_n2x(args[0]), args[1], red))
+      }),
       one_minus(card),
       j2=cols,
     )

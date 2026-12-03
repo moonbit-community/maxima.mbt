@@ -22,12 +22,7 @@ let amacros__struct_slots : Array[(String, String, Bool, Array[String])] = [
   ),
   ("rmap", "rmap-", true, ["fns", "denom"]),
   ("zopen", "zopen-", true, ["coord", "inv", "inequality", "history"]),
-  (
-    "variable-correspondence",
-    "vc-",
-    false,
-    ["genvar", "varlist", "add-method"],
-  ),
+  ("variable-correspondence", "vc-", false, ["genvar", "varlist", "add-method"]),
   (
     "ideal",
     "ideal-",
@@ -57,7 +52,7 @@ let amacros__struct_slots : Array[(String, String, Bool, Array[String])] = [
 ///|
 /// Index of SLOT in the structure described by the conc-name PREFIX (or by
 /// the structure name), or None.
-fn amacros__slot_index(prefix : String, slot : String) -> (Bool, Int)? {
+fn amacros__slot_index(prefix : String, slot : String) -> (Bool, Int32)? {
   for e in amacros__struct_slots {
     let (name, conc, listp, slots) = e
     if conc == prefix || name == prefix {
@@ -73,11 +68,18 @@ fn amacros__slot_index(prefix : String, slot : String) -> (Bool, Int)? {
 
 ///|
 /// The accessor `<conc-name><slot>` applied to STRUCT.
-fn amacros__slot_ref(struct_ : Value, prefix : String, slot : String) -> Value raise {
+fn amacros__slot_ref(
+  struct_ : Value,
+  prefix : String,
+  slot : String,
+) -> Value raise {
   match amacros__slot_index(prefix, slot) {
     Some((true, i)) => nth(i + 1, struct_)
     Some((false, i)) => struct_ref(struct_, i)
-    None => raise LispError::SimpleError("The function " + prefix + slot + " is undefined.")
+    None =>
+      raise LispError::SimpleError(
+        "The function " + prefix + slot + " is undefined.",
+      )
   }
 }
 
@@ -93,7 +95,9 @@ fn amacros__slot_set(
     Some((true, i)) => setf_car(nthcdr(i + 1, struct_), value)
     Some((false, i)) => struct_set(struct_, i, value)
     None =>
-      raise LispError::SimpleError("The function (SETF " + prefix + slot + ") is undefined.")
+      raise LispError::SimpleError(
+        "The function (SETF " + prefix + slot + ") is undefined.",
+      )
   }
 }
 
@@ -240,7 +244,8 @@ fn fix_optional(args : Value) -> Value raise {
       let opts = Collector::new()
       let mut w = cdr(v)
       while w is Cons(_) {
-        if atom(car(w)) && string_search("&", string_upcase(lstring(string(car(w))))) >= 0 {
+        if atom(car(w)) &&
+          string_search("&", string_upcase(lstring(string(car(w))))) >= 0 {
           break
         }
         let tem = if atom(car(w)) { car(w) } else { caar(w) }
@@ -331,11 +336,7 @@ fn defremember(func_spec : Value, arglist : Value, body : Value) -> Value raise 
     list([
       q_cond,
       list([
-        list3(
-          q_setq,
-          q_hash_table,
-          list3(q_get, quoted, q_kw_memory_table),
-        ),
+        list3(q_setq, q_hash_table, list3(q_get, quoted, q_kw_memory_table)),
         list([
           q_cond,
           list2(
@@ -345,11 +346,7 @@ fn defremember(func_spec : Value, arglist : Value, body : Value) -> Value raise 
           list([
             t,
             list3(q_setq, q_ans, progn_body),
-            list3(
-              q_setf,
-              list3(q_gethash, hash_put_args, q_hash_table),
-              q_ans,
-            ),
+            list3(q_setf, list3(q_gethash, hash_put_args, q_hash_table), q_ans),
             q_ans,
           ]),
         ]),
@@ -461,16 +458,20 @@ fn amacros__string_append(a : Value, b : String) -> String raise {
 
 ///|
 /// The expansion of COMPARE-FUNCTIONS.
-fn compare_functions(defa : Value, defb : Value, assertions : Value) -> Value raise {
+fn compare_functions(
+  defa : Value,
+  defb : Value,
+  assertions : Value,
+) -> Value raise {
   let assert_ = Collector::new()
-  assert_.add(
-    list2(q_iassert, list3(q_equal, sym(".ansa."), sym(".ansb."))),
-  )
+  assert_.add(list2(q_iassert, list3(q_equal, sym(".ansa."), sym(".ansb."))))
   for v in assertions.iter() {
     assert_.add(list2(q_iassert, v))
   }
   if !eq(car(defa), q_defun) {
-    raise LispError::SimpleError("The value of DEFA, " + prin1_to_string(defa) + ", should be a defun")
+    raise LispError::SimpleError(
+      "The value of DEFA, " + prin1_to_string(defa) + ", should be a defun",
+    )
   }
   let mut defb = defb
   if atom(defb) {
@@ -577,7 +578,11 @@ fn write_object(filename : Value, obj : Value) -> Value raise {
 ///|
 /// `(set-slots struct conc-prefix slot1 val1 slot2 val2 ...)`: sets the
 /// named slots of STRUCT (one of the amacros.lisp structures).
-fn set_slots(struct_ : Value, conc_prefix : Value, alt_list : Value) -> Value raise {
+fn set_slots(
+  struct_ : Value,
+  conc_prefix : Value,
+  alt_list : Value,
+) -> Value raise {
   let prefix = lstring(string(conc_prefix))
   let mut v = alt_list
   let mut last_val : Value = Nil

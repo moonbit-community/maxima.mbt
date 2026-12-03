@@ -2,19 +2,55 @@
 // share/odepack/src/dainvgs.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DAINVGS (share/odepack/src/dainvgs.lisp).
-pub fn dainvgs(neq : Int, t_ : Double, y : FixedArray[Double], wk : FixedArray[Double], wk_off : Int, iwk : FixedArray[Int], iwk_off : Int, tem : FixedArray[Double], tem_off : Int, ydot : FixedArray[Double], ydot_off : Int, ier : Int, res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Int raise, adda : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Int], Int, FixedArray[Int], Int, FixedArray[Double], Int) -> Unit raise) -> (Int, Double, Int) raise {
+pub fn dainvgs(
+  neq : Int32,
+  t_ : Double,
+  y : FixedArray[Double],
+  wk : FixedArray[Double],
+  wk_off : Int32,
+  iwk : FixedArray[Int32],
+  iwk_off : Int32,
+  tem : FixedArray[Double],
+  tem_off : Int32,
+  ydot : FixedArray[Double],
+  ydot_off : Int32,
+  ier : Int32,
+  res : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  adda : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+) -> (Int32, Double, Int32) raise {
   let mut neq = neq
   let mut t_ = t_
   let mut ier = ier
-  let mut kmax : Int = 0
-  let mut kmin : Int = 0
-  let mut k : Int = 0
-  let mut j : Int = 0
-  let mut imul : Int = 0
-  let mut i : Int = 0
+  let mut kmax : Int32 = 0
+  let mut kmin : Int32 = 0
+  let mut k : Int32 = 0
+  let mut j : Int32 = 0
+  let mut imul : Int32 = 0
+  let mut i : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -22,12 +58,22 @@ pub fn dainvgs(neq : Int, t_ : Double, y : FixedArray[Double], wk : FixedArray[D
         let mut cnt3 = i_max(0, (dlss01_part_1[30] - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          wk[wk_off + ((dlss01_part_1[4] + i) - 1)] = 0.0
+          wk[wk_off + (dlss01_part_1[4] + i - 1)] = 0.0
           i = i + 1
           cnt3 = cnt3 - 1
         }
         ier = 1
-        let mv4 = res(FixedArray::make(1, neq), t_, y, 0, wk, wk_off + (dlss01_part_1[17] - 1), ydot, ydot_off, ier)
+        let mv4 = res(
+          FixedArray::make(1, neq),
+          t_,
+          y,
+          0,
+          wk,
+          wk_off + (dlss01_part_1[17] - 1),
+          ydot,
+          ydot_off,
+          ier,
+        )
         ier = mv4
         if ier > 1 {
           return (neq, t_, ier)
@@ -36,21 +82,33 @@ pub fn dainvgs(neq : Int, t_ : Double, y : FixedArray[Double], wk : FixedArray[D
         let mut cnt5 = i_max(0, (neq - 1 + 1) / 1)
         j = 1
         while cnt5 > 0 {
-          kmax = (iwk[iwk_off + ((dlss01_part_1[8] + j) - 1)]) - 1
+          kmax = iwk[iwk_off + (dlss01_part_1[8] + j - 1)] - 1
           let mut cnt6 = i_max(0, (kmax - kmin + 1) / 1)
           k = kmin
           while cnt6 > 0 {
-            i = iwk[iwk_off + ((dlss01_part_1[6] + k) - 1)]
+            i = iwk[iwk_off + (dlss01_part_1[6] + k - 1)]
             tem[tem_off + (i - 1)] = 0.0
             k = k + 1
             cnt6 = cnt6 - 1
           }
-          adda(FixedArray::make(1, neq), t_, y, 0, j, iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), tem, tem_off)
+          adda(
+            FixedArray::make(1, neq),
+            t_,
+            y,
+            0,
+            j,
+            iwk,
+            iwk_off + (dlss01_part_1[8] - 1),
+            iwk,
+            iwk_off + (dlss01_part_1[9] - 1),
+            tem,
+            tem_off,
+          )
           let mut cnt7 = i_max(0, (kmax - kmin + 1) / 1)
           k = kmin
           while cnt7 > 0 {
-            i = iwk[iwk_off + ((dlss01_part_1[6] + k) - 1)]
-            wk[wk_off + ((dlss01_part_1[4] + k) - 1)] = tem[tem_off + (i - 1)]
+            i = iwk[iwk_off + (dlss01_part_1[6] + k - 1)]
+            wk[wk_off + (dlss01_part_1[4] + k - 1)] = tem[tem_off + (i - 1)]
             k = k + 1
             cnt7 = cnt7 - 1
           }
@@ -67,7 +125,33 @@ pub fn dainvgs(neq : Int, t_ : Double, y : FixedArray[Double], wk : FixedArray[D
           i = i + 1
           cnt8 = cnt8 - 1
         }
-        let (mv9, mv10) = cdrv(neq, iwk, iwk_off + (dlss01_part_1[12] - 1), iwk, iwk_off + (dlss01_part_1[13] - 1), iwk, iwk_off + (dlss01_part_1[14] - 1), iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), wk, wk_off + (dlss01_part_1[17] - 1), tem, tem_off, tem, tem_off, dlss01_part_1[31], iwk, iwk_off + (dlss01_part_1[15] - 1), wk, wk_off + (dlss01_part_1[16] - 1), dlss01_part_1[1], 2, dlss01_part_1[3])
+        let (mv9, mv10) = cdrv(
+          neq,
+          iwk,
+          iwk_off + (dlss01_part_1[12] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[13] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[14] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[8] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[9] - 1),
+          wk,
+          wk_off + (dlss01_part_1[17] - 1),
+          tem,
+          tem_off,
+          tem,
+          tem_off,
+          dlss01_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[15] - 1),
+          wk,
+          wk_off + (dlss01_part_1[16] - 1),
+          dlss01_part_1[1],
+          2,
+          dlss01_part_1[3],
+        )
         dlss01_part_1[1] = mv9
         dlss01_part_1[3] = mv10
         if dlss01_part_1[3] == 0 {
@@ -85,7 +169,33 @@ pub fn dainvgs(neq : Int, t_ : Double, y : FixedArray[Double], wk : FixedArray[D
         return (neq, t_, ier)
       }
       1 => {
-        let (mv11, mv12) = cdrv(neq, iwk, iwk_off + (dlss01_part_1[12] - 1), iwk, iwk_off + (dlss01_part_1[13] - 1), iwk, iwk_off + (dlss01_part_1[14] - 1), iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), wk, wk_off + (dlss01_part_1[17] - 1), ydot, ydot_off, ydot, ydot_off, dlss01_part_1[31], iwk, iwk_off + (dlss01_part_1[15] - 1), wk, wk_off + (dlss01_part_1[16] - 1), dlss01_part_1[1], 4, dlss01_part_1[3])
+        let (mv11, mv12) = cdrv(
+          neq,
+          iwk,
+          iwk_off + (dlss01_part_1[12] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[13] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[14] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[8] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[9] - 1),
+          wk,
+          wk_off + (dlss01_part_1[17] - 1),
+          ydot,
+          ydot_off,
+          ydot,
+          ydot_off,
+          dlss01_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[15] - 1),
+          wk,
+          wk_off + (dlss01_part_1[16] - 1),
+          dlss01_part_1[1],
+          4,
+          dlss01_part_1[3],
+        )
         dlss01_part_1[1] = mv11
         dlss01_part_1[3] = mv12
         if dlss01_part_1[3] != 0 {
@@ -93,9 +203,7 @@ pub fn dainvgs(neq : Int, t_ : Double, y : FixedArray[Double], wk : FixedArray[D
         }
         return (neq, t_, ier)
       }
-      2 => {
-        return (neq, t_, ier)
-      }
+      2 => return (neq, t_, ier)
       _ => panic()
     }
   }

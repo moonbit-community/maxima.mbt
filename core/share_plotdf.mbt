@@ -23,8 +23,18 @@ fn plotdf_option_to_tcl(value : Value, s1 : Value, s2 : Value) -> Value raise {
     _ => ""
   }
   match nm {
-    "$xradius" | "$yradius" | "$xcenter" | "$ycenter" | "$tinitial" | "$tstep" => {
-      let v = check_option(cdr(value), realp_, Str("a real number"), count=Fix(1L))
+    "$xradius"
+    | "$yradius"
+    | "$xcenter"
+    | "$ycenter"
+    | "$tinitial"
+    | "$tstep" => {
+      let v = check_option(
+        cdr(value),
+        realp_,
+        Str("a real number"),
+        count=Fix(1L),
+      )
       value = list3(list1(q_mlist), name, v)
     }
     "$width" | "$height" | "$nsteps" | "$versus_t" => {
@@ -37,11 +47,21 @@ fn plotdf_option_to_tcl(value : Value, s1 : Value, s2 : Value) -> Value raise {
       value = list3(list1(q_mlist), name, v)
     }
     "$trajectory_at" => {
-      let v = check_option(cdr(value), realp_, Str("a real number"), count=Fix(2L))
+      let v = check_option(
+        cdr(value),
+        realp_,
+        Str("a real number"),
+        count=Fix(2L),
+      )
       value = cons(list1(q_mlist), cons(name, v))
     }
     "$bbox" => {
-      let v = check_option(cdr(value), realp_, Str("a real number"), count=Fix(4L))
+      let v = check_option(
+        cdr(value),
+        realp_,
+        Str("a real number"),
+        count=Fix(4L),
+      )
       value = cons(list1(q_mlist), cons(name, v))
     }
     "$xfun"
@@ -51,7 +71,9 @@ fn plotdf_option_to_tcl(value : Value, s1 : Value, s2 : Value) -> Value raise {
     | "$fieldlines"
     | "$curves"
     | "$windowtitle"
-    | "$xaxislabel" | "$yaxislabel" | "$psfile" => {
+    | "$xaxislabel"
+    | "$yaxislabel"
+    | "$psfile" => {
       let v = check_option(cdr(value), stringp_, Str("a string"), count=Fix(1L))
       value = list3(list1(q_mlist), name, v)
     }
@@ -93,7 +115,10 @@ fn plotdf_option_to_tcl(value : Value, s1 : Value, s2 : Value) -> Value raise {
         merr("plotdf-option-to-tcl: unknown option ~M", [name]) |> ignore
       }
   }
-  let vv = mapcar(a => if symbolp(a) { ensure_string(a) } else { a }, cdr(value))
+  let vv = mapcar(
+    a => if symbolp(a) { ensure_string(a) } else { a },
+    cdr(value),
+  )
   let st = make_string_output_stream()
   if equal(first(vv), Str("x")) || equal(first(vv), Str("y")) {
     format(st, "-~(~a~)center ", [first(vv)]) |> ignore
@@ -183,7 +208,11 @@ fn plotdf__output(cmd : String, opts : String) -> Value raise {
 /// plots the direction field for an ODE  dy/dx = f(x,y), or for an
 /// autonomous system of 2 equations dx/dt = f(x,y), dy/dt = g(x,y)
 fn d_plotdf(ode : Value, options : Value) -> Value raise {
-  let mut ode = if d_listp(ode).truthy() { ode } else { list2(list1(q_mlist), ode) }
+  let mut ode = if d_listp(ode).truthy() {
+    ode
+  } else {
+    list2(list1(q_mlist), ode)
+  }
   // if the variables are not x and y, their names must be given right after
   // the expression for the ode's
   let (s1, s2, options) = plotdf__vars(options)

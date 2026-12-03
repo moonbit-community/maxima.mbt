@@ -2,12 +2,21 @@
 // share/fftpack5/lisp/cosq1f.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine COSQ1F (share/fftpack5/lisp/cosq1f.lisp).
-pub fn cosq1f(n : Int, inc : Int, x : FixedArray[Double], lenx : Int, wsave : FixedArray[Double], lensav : Int, work : FixedArray[Double], lenwrk : Int, ier : Int) -> Int {
+pub fn cosq1f(
+  n : Int32,
+  inc : Int32,
+  x : FixedArray[Double],
+  lenx : Int32,
+  wsave : FixedArray[Double],
+  lensav : Int32,
+  work : FixedArray[Double],
+  lenwrk : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut ier1 : Int = 0
+  let mut ier1 : Int32 = 0
   let mut tsqx : Double = 0.0
   let mut ssqrt2 : Double = 0.0
   let mut pc2 = 0
@@ -15,12 +24,18 @@ pub fn cosq1f(n : Int, inc : Int, x : FixedArray[Double], lenx : Int, wsave : Fi
     match pc2 {
       0 => {
         ier = 0
-        if lenx < ((inc * (n + (-1))) + 1) {
+        if lenx < inc * (n + -1) + 1 {
           ier = 1
           xerfft("COSQ1F", 6)
           pc2 = 4
           continue tb1~
-        } else if lensav < (((2 * n) + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4) {
+        } else if lensav <
+          2 * n +
+          f_int(
+            Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4 {
           ier = 2
           xerfft("COSQ1F", 8)
           pc2 = 4
@@ -46,32 +61,26 @@ pub fn cosq1f(n : Int, inc : Int, x : FixedArray[Double], lenx : Int, wsave : Fi
         continue tb1~
       }
       1 => {
-        ssqrt2 = 1.0 / (f_sqrt(2.0))
-        tsqx = ssqrt2 * x[(1 - 1) + inc * (2 - 1)]
-        x[(1 - 1) + inc * (2 - 1)] = (0.5 * x[(1 - 1) + inc * (1 - 1)]) - tsqx
-        x[(1 - 1) + inc * (1 - 1)] = (0.5 * x[(1 - 1) + inc * (1 - 1)]) + tsqx
+        ssqrt2 = 1.0 / f_sqrt(2.0)
+        tsqx = ssqrt2 * x[1 - 1 + inc * (2 - 1)]
+        x[1 - 1 + inc * (2 - 1)] = 0.5 * x[1 - 1 + inc * (1 - 1)] - tsqx
+        x[1 - 1 + inc * (1 - 1)] = 0.5 * x[1 - 1 + inc * (1 - 1)] + tsqx
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return ier
-      }
+      2 => return ier
       3 => {
         let mv4 = cosqf1(n, inc, x, wsave, work, ier1)
         ier1 = mv4
         if ier1 != 0 {
           ier = 20
-          xerfft("COSQ1F", (-5))
+          xerfft("COSQ1F", -5)
         }
         pc2 = 4
         continue tb1~
       }
-      4 => {
-        return ier
-      }
-      5 => {
-        return ier
-      }
+      4 => return ier
+      5 => return ier
       _ => panic()
     }
   }

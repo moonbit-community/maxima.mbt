@@ -2,14 +2,13 @@
 // share/fftpack5/lisp/xercon.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine XERCON (share/fftpack5/lisp/xercon.lisp).
-pub fn xercon(inc : Int, jump : Int, n : Int, lot : Int) -> Bool {
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut jnew : Int = 0
-  let mut lcm_ : Int = 0
+pub fn xercon(inc : Int32, jump : Int32, n : Int32, lot : Int32) -> Bool {
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jnew : Int32 = 0
+  let mut lcm_ : Int32 = 0
   let mut xercon_v : Bool = false
   let mut pc2 = 0
   tb1~: while true {
@@ -28,17 +27,15 @@ pub fn xercon(inc : Int, jump : Int, n : Int, lot : Int) -> Bool {
           pc2 = 1
           continue tb1~
         }
-        lcm_ = (inc * jump) / i
-        if (lcm_ <= ((n + (-1)) * inc)) && (lcm_ <= ((lot + (-1)) * jump)) {
+        lcm_ = inc * jump / i
+        if lcm_ <= (n + -1) * inc && lcm_ <= (lot + -1) * jump {
           xercon_v = false
         } else {
           xercon_v = true
         }
         return xercon_v
       }
-      2 => {
-        return xercon_v
-      }
+      2 => return xercon_v
       _ => panic()
     }
   }

@@ -84,7 +84,7 @@ fn share_readfile__whitespace(c : Char) -> Bool {
 /// of a circuit file (symbols and integers): returns the object and the new
 /// position (the delimiting whitespace character is consumed, as CL READ
 /// does).
-fn share_readfile__read_token(s : String, pos : Int) -> (Value, Int) raise {
+fn share_readfile__read_token(s : String, pos : Int32) -> (Value, Int32) raise {
   let chars = s.to_array()
   let n = chars.length()
   let mut i = pos

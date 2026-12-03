@@ -2,18 +2,24 @@
 // share/{hompack/lisp,lapack/blas}/r1upqf.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine R1UPQF (share/{hompack/lisp,lapack/blas}/r1upqf.lisp).
-pub fn r1upqf(n : Int, s : FixedArray[Double], t_ : FixedArray[Double], qt : FixedArray[Double], r : FixedArray[Double], w : FixedArray[Double]) -> Unit {
+pub fn r1upqf(
+  n : Int32,
+  s : FixedArray[Double],
+  t_ : FixedArray[Double],
+  qt : FixedArray[Double],
+  r : FixedArray[Double],
+  w : FixedArray[Double],
+) -> Unit {
   let tt : FixedArray[Double] = FixedArray::make(2, 0.0)
   let eta : Double = 0.0
   let skipup : Bool = false
-  let mut i : Int = 0
-  let mut indexr : Int = 0
-  let mut indxr2 : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
+  let mut i : Int32 = 0
+  let mut indexr : Int32 = 0
+  let mut indxr2 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
   let mut c : Double = 0.0
   let mut den : Double = 0.0
   let one : Double = 0.0
@@ -31,7 +37,7 @@ pub fn r1upqf(n : Int, s : FixedArray[Double], t_ : FixedArray[Double], qt : Fix
         continue tb1~
       }
       1 => {
-        if (t_[k - 1] != ((Float::from_double(0.0)).to_double())) || (k <= 1) {
+        if t_[k - 1] != Float::from_double(0.0).to_double() || k <= 1 {
           pc2 = 2
           continue tb1~
         }
@@ -40,31 +46,31 @@ pub fn r1upqf(n : Int, s : FixedArray[Double], t_ : FixedArray[Double], qt : Fix
         continue tb1~
       }
       2 => {
-        indexr = (((((n + n) - k) + 3) * (k - 2)) / 2) + 1
-        let mut cnt3 = i_max(0, (1 - (k + (-1)) + -1) / -1)
-        i = k + (-1)
+        indexr = (n + n - k + 3) * (k - 2) / 2 + 1
+        let mut cnt3 = i_max(0, (1 - (k + -1) + -1) / -1)
+        i = k + -1
         while cnt3 > 0 {
-          if t_[i - 1] == ((Float::from_double(0.0)).to_double()) {
-            c = (Float::from_double(0.0)).to_double()
-            ss = -(d_sign(one, t_[(i + 1) - 1]))
+          if t_[i - 1] == Float::from_double(0.0).to_double() {
+            c = Float::from_double(0.0).to_double()
+            ss = -d_sign(one, t_[i + 1 - 1])
           } else {
             den = dnrm2(2, t_, i - 1, 1)
             c = t_[i - 1] / den
-            ss = (-t_[(i + 1) - 1]) / den
+            ss = -t_[i + 1 - 1] / den
           }
           yy = r[indexr - 1]
-          ww = (Float::from_double(0.0)).to_double()
-          r[indexr - 1] = (c * yy) - (ss * ww)
-          w[(i + 1) - 1] = (ss * yy) + (c * ww)
+          ww = Float::from_double(0.0).to_double()
+          r[indexr - 1] = c * yy - ss * ww
+          w[i + 1 - 1] = ss * yy + c * ww
           indexr = indexr + 1
-          indxr2 = (indexr + n) - i
+          indxr2 = indexr + n - i
           let mut cnt4 = i_max(0, (n - (i + 1) + 1) / 1)
           j = i + 1
           while cnt4 > 0 {
             yy = r[indexr - 1]
             ww = r[indxr2 - 1]
-            r[indexr - 1] = (c * yy) - (ss * ww)
-            r[indxr2 - 1] = (ss * yy) + (c * ww)
+            r[indexr - 1] = c * yy - ss * ww
+            r[indxr2 - 1] = ss * yy + c * ww
             indexr = indexr + 1
             indxr2 = indxr2 + 1
             j = j + 1
@@ -73,51 +79,51 @@ pub fn r1upqf(n : Int, s : FixedArray[Double], t_ : FixedArray[Double], qt : Fix
           let mut cnt5 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt5 > 0 {
-            yy = qt[(i - 1) + n * (j - 1)]
-            ww = qt[((i + 1) - 1) + n * (j - 1)]
-            qt[(i - 1) + n * (j - 1)] = (c * yy) - (ss * ww)
-            qt[((i + 1) - 1) + n * (j - 1)] = (ss * yy) + (c * ww)
+            yy = qt[i - 1 + n * (j - 1)]
+            ww = qt[i + 1 - 1 + n * (j - 1)]
+            qt[i - 1 + n * (j - 1)] = c * yy - ss * ww
+            qt[i + 1 - 1 + n * (j - 1)] = ss * yy + c * ww
             j = j + 1
             cnt5 = cnt5 - 1
           }
-          if t_[i - 1] == ((Float::from_double(0.0)).to_double()) {
-            t_[i - 1] = d_abs(t_[(i + 1) - 1])
+          if t_[i - 1] == Float::from_double(0.0).to_double() {
+            t_[i - 1] = d_abs(t_[i + 1 - 1])
           } else {
             t_[i - 1] = dnrm2(2, t_, i - 1, 1)
           }
-          indexr = (indexr - (2 * (n - i))) - 3
-          i = i + (-1)
+          indexr = indexr - 2 * (n - i) - 3
+          i = i + -1
           cnt3 = cnt3 - 1
         }
         temp = t_[1 - 1]
         daxpy(n, temp, s, 0, 1, r, 0, 1)
         indexr = 1
-        let mut cnt6 = i_max(0, ((k + (-1)) - 1 + 1) / 1)
+        let mut cnt6 = i_max(0, (k + -1 - 1 + 1) / 1)
         i = 1
         while cnt6 > 0 {
-          if r[indexr - 1] == ((Float::from_double(0.0)).to_double()) {
-            c = (Float::from_double(0.0)).to_double()
-            ss = -(d_sign(one, w[(i + 1) - 1]))
+          if r[indexr - 1] == Float::from_double(0.0).to_double() {
+            c = Float::from_double(0.0).to_double()
+            ss = -d_sign(one, w[i + 1 - 1])
           } else {
             tt[1 - 1] = r[indexr - 1]
-            tt[2 - 1] = w[(i + 1) - 1]
+            tt[2 - 1] = w[i + 1 - 1]
             den = dnrm2(2, tt, 0, 1)
             c = r[indexr - 1] / den
-            ss = (-w[(i + 1) - 1]) / den
+            ss = -w[i + 1 - 1] / den
           }
           yy = r[indexr - 1]
-          ww = w[(i + 1) - 1]
-          r[indexr - 1] = (c * yy) - (ss * ww)
-          w[(i + 1) - 1] = (Float::from_double(0.0)).to_double()
+          ww = w[i + 1 - 1]
+          r[indexr - 1] = c * yy - ss * ww
+          w[i + 1 - 1] = Float::from_double(0.0).to_double()
           indexr = indexr + 1
-          indxr2 = (indexr + n) - i
+          indxr2 = indexr + n - i
           let mut cnt7 = i_max(0, (n - (i + 1) + 1) / 1)
           j = i + 1
           while cnt7 > 0 {
             yy = r[indexr - 1]
             ww = r[indxr2 - 1]
-            r[indexr - 1] = (c * yy) - (ss * ww)
-            r[indxr2 - 1] = (ss * yy) + (c * ww)
+            r[indexr - 1] = c * yy - ss * ww
+            r[indxr2 - 1] = ss * yy + c * ww
             indexr = indexr + 1
             indxr2 = indxr2 + 1
             j = j + 1
@@ -126,10 +132,10 @@ pub fn r1upqf(n : Int, s : FixedArray[Double], t_ : FixedArray[Double], qt : Fix
           let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt8 > 0 {
-            yy = qt[(i - 1) + n * (j - 1)]
-            ww = qt[((i + 1) - 1) + n * (j - 1)]
-            qt[(i - 1) + n * (j - 1)] = (c * yy) - (ss * ww)
-            qt[((i + 1) - 1) + n * (j - 1)] = (ss * yy) + (c * ww)
+            yy = qt[i - 1 + n * (j - 1)]
+            ww = qt[i + 1 - 1 + n * (j - 1)]
+            qt[i - 1 + n * (j - 1)] = c * yy - ss * ww
+            qt[i + 1 - 1 + n * (j - 1)] = ss * yy + c * ww
             j = j + 1
             cnt8 = cnt8 - 1
           }
@@ -138,9 +144,7 @@ pub fn r1upqf(n : Int, s : FixedArray[Double], t_ : FixedArray[Double], qt : Fix
         }
         return
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

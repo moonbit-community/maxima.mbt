@@ -2,12 +2,16 @@
 // share/{hompack/lisp,lapack/blas}/stepds.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let stepds_two : FixedArray[Double] = [
+  2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0, 1024.0, 2048.0, 4096.0, 8192.0,
+]
 
 ///|
-let stepds_two : FixedArray[Double] = [2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0, 256.0, 512.0, 1024.0, 2048.0, 4096.0, 8192.0]
-
-///|
-let stepds_gstr : FixedArray[Double] = [0.5, 0.0833, 0.0417, 0.0264, 0.0188, 0.0143, 0.0114, 0.00936, 0.00789, 0.00679, 0.00592, 0.00524, 0.00468]
+let stepds_gstr : FixedArray[Double] = [
+  0.5, 0.0833, 0.0417, 0.0264, 0.0188, 0.0143, 0.0114, 0.00936, 0.00789, 0.00679,
+  0.00592, 0.00524, 0.00468,
+]
 
 ///|
 let stepds_psi : FixedArray[Double] = FixedArray::make(12, 0.0)
@@ -22,143 +26,211 @@ let stepds_sig : FixedArray[Double] = FixedArray::make(13, 0.0)
 let stepds_v : FixedArray[Double] = FixedArray::make(12, 0.0)
 
 ///|
-let stepds_phase1 : Ref[Bool] = { val: false }
+let stepds_phase1 : Ref[Bool] = { val: false, }
 
 ///|
-let stepds_nornd : Ref[Bool] = { val: false }
+let stepds_nornd : Ref[Bool] = { val: false, }
 
 ///|
-let stepds_i : Ref[Int] = { val: 0 }
+let stepds_i : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_ifail : Ref[Int] = { val: 0 }
+let stepds_ifail : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_im1 : Ref[Int] = { val: 0 }
+let stepds_im1 : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_ip1 : Ref[Int] = { val: 0 }
+let stepds_ip1 : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_iq : Ref[Int] = { val: 0 }
+let stepds_iq : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_j : Ref[Int] = { val: 0 }
+let stepds_j : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_jv : Ref[Int] = { val: 0 }
+let stepds_jv : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_km1 : Ref[Int] = { val: 0 }
+let stepds_km1 : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_km2 : Ref[Int] = { val: 0 }
+let stepds_km2 : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_knew : Ref[Int] = { val: 0 }
+let stepds_knew : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_kp1 : Ref[Int] = { val: 0 }
+let stepds_kp1 : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_kp2 : Ref[Int] = { val: 0 }
+let stepds_kp2 : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_kprev : Ref[Int] = { val: 0 }
+let stepds_kprev : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_l : Ref[Int] = { val: 0 }
+let stepds_l : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_limit1 : Ref[Int] = { val: 0 }
+let stepds_limit1 : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_limit2 : Ref[Int] = { val: 0 }
+let stepds_limit2 : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_ns : Ref[Int] = { val: 0 }
+let stepds_ns : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_nsm2 : Ref[Int] = { val: 0 }
+let stepds_nsm2 : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_nsp1 : Ref[Int] = { val: 0 }
+let stepds_nsp1 : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_nsp2 : Ref[Int] = { val: 0 }
+let stepds_nsp2 : Ref[Int32] = { val: 0, }
 
 ///|
-let stepds_absh : Ref[Double] = { val: 0.0 }
+let stepds_absh : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_erk : Ref[Double] = { val: 0.0 }
+let stepds_erk : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_erkm1 : Ref[Double] = { val: 0.0 }
+let stepds_erkm1 : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_erkm2 : Ref[Double] = { val: 0.0 }
+let stepds_erkm2 : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_erkp1 : Ref[Double] = { val: 0.0 }
+let stepds_erkp1 : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_err : Ref[Double] = { val: 0.0 }
+let stepds_err : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_fouru : Ref[Double] = { val: 0.0 }
+let stepds_fouru : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_hnew : Ref[Double] = { val: 0.0 }
+let stepds_hnew : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_p5eps : Ref[Double] = { val: 0.0 }
+let stepds_p5eps : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_r : Ref[Double] = { val: 0.0 }
+let stepds_r : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_reali : Ref[Double] = { val: 0.0 }
+let stepds_reali : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_realns : Ref[Double] = { val: 0.0 }
+let stepds_realns : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_rho : Ref[Double] = { val: 0.0 }
+let stepds_rho : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_round_ : Ref[Double] = { val: 0.0 }
+let stepds_round_ : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_sum : Ref[Double] = { val: 0.0 }
+let stepds_sum : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_tau : Ref[Double] = { val: 0.0 }
+let stepds_tau : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_temp1 : Ref[Double] = { val: 0.0 }
+let stepds_temp1 : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_temp2 : Ref[Double] = { val: 0.0 }
+let stepds_temp2 : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_temp3 : Ref[Double] = { val: 0.0 }
+let stepds_temp3 : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_temp4 : Ref[Double] = { val: 0.0 }
+let stepds_temp4 : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_temp5 : Ref[Double] = { val: 0.0 }
+let stepds_temp5 : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_temp6 : Ref[Double] = { val: 0.0 }
+let stepds_temp6 : Ref[Double] = { val: 0.0, }
 
 ///|
-let stepds_twou : Ref[Double] = { val: 0.0 }
+let stepds_twou : Ref[Double] = { val: 0.0, }
 
 ///|
 /// Translated from HOMPACK routine STEPDS (share/{hompack/lisp,lapack/blas}/stepds.lisp).
-pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], FixedArray[Double], Int, FixedArray[Int], FixedArray[Double], FixedArray[Double], Int, Int, Int, FixedArray[Double], FixedArray[Int]) -> (Int, Int) raise, neqn : Int, y : FixedArray[Double], x : Double, h : Double, eps : Double, wt : FixedArray[Double], start : Bool, hold : Double, k : Int, kold : Int, crash : Bool, phi : FixedArray[Double], p : FixedArray[Double], yp : FixedArray[Double], alpha : FixedArray[Double], w : FixedArray[Double], g : FixedArray[Double], ksteps : Int, xold : Double, ivc : Int, iv : FixedArray[Int], kgi : Int, gi : FixedArray[Double], fpwa1 : FixedArray[Double], fpwa2 : FixedArray[Double], fpwa3 : FixedArray[Double], ifpc1 : Int, ifpwa1 : FixedArray[Int], fpwa4 : FixedArray[Double], fpwa5 : FixedArray[Double], ifpc2 : Int, ifpc3 : Int, par : FixedArray[Double], ipar : FixedArray[Int]) -> (Double, Double, Double, Bool, Double, Int, Int, Bool, Int, Double, Int, Int, Int, Int, Int) raise {
+pub fn stepds(
+  f_v : (
+    Double,
+    FixedArray[Double],
+    FixedArray[Double],
+    FixedArray[Double],
+    FixedArray[Double],
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    FixedArray[Double],
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+    FixedArray[Double],
+    FixedArray[Int32],
+  ) -> (Int32, Int32) raise,
+  neqn : Int32,
+  y : FixedArray[Double],
+  x : Double,
+  h : Double,
+  eps : Double,
+  wt : FixedArray[Double],
+  start : Bool,
+  hold : Double,
+  k : Int32,
+  kold : Int32,
+  crash : Bool,
+  phi : FixedArray[Double],
+  p : FixedArray[Double],
+  yp : FixedArray[Double],
+  alpha : FixedArray[Double],
+  w : FixedArray[Double],
+  g : FixedArray[Double],
+  ksteps : Int32,
+  xold : Double,
+  ivc : Int32,
+  iv : FixedArray[Int32],
+  kgi : Int32,
+  gi : FixedArray[Double],
+  fpwa1 : FixedArray[Double],
+  fpwa2 : FixedArray[Double],
+  fpwa3 : FixedArray[Double],
+  ifpc1 : Int32,
+  ifpwa1 : FixedArray[Int32],
+  fpwa4 : FixedArray[Double],
+  fpwa5 : FixedArray[Double],
+  ifpc2 : Int32,
+  ifpc3 : Int32,
+  par : FixedArray[Double],
+  ipar : FixedArray[Int32],
+) -> (
+  Double,
+  Double,
+  Double,
+  Bool,
+  Double,
+  Int32,
+  Int32,
+  Bool,
+  Int32,
+  Double,
+  Int32,
+  Int32,
+  Int32,
+  Int32,
+  Int32,
+) raise {
   let mut x = x
   let mut h = h
   let mut eps = eps
@@ -178,73 +250,104 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
   tb1~: while true {
     match pc2 {
       0 => {
-        stepds_twou.val = ((Float::from_double(2.0)).to_double()) * (d1mach(4))
+        stepds_twou.val = Float::from_double(2.0).to_double() * d1mach(4)
         stepds_fouru.val = stepds_twou.val + stepds_twou.val
         crash = true
-        if (d_abs(h)) >= (stepds_fouru.val * (d_abs(x))) {
+        if d_abs(h) >= stepds_fouru.val * d_abs(x) {
           pc2 = 1
           continue tb1~
         }
-        h = d_sign((stepds_fouru.val * (d_abs(x))), h)
-        return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2, ifpc3)
+        h = d_sign(stepds_fouru.val * d_abs(x), h)
+        return (
+          x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+          ifpc2, ifpc3,
+        )
       }
       1 => {
-        stepds_p5eps.val = ((Float::from_double(0.5)).to_double()) * eps
-        stepds_round_.val = (Float::from_double(0.0)).to_double()
+        stepds_p5eps.val = Float::from_double(0.5).to_double() * eps
+        stepds_round_.val = Float::from_double(0.0).to_double()
         let mut cnt3 = i_max(0, (neqn - 1 + 1) / 1)
         stepds_l.val = 1
         while cnt3 > 0 {
-          stepds_round_.val = stepds_round_.val + (d_sq(y[stepds_l.val - 1] / wt[stepds_l.val - 1]))
+          stepds_round_.val = stepds_round_.val +
+            d_sq(y[stepds_l.val - 1] / wt[stepds_l.val - 1])
           stepds_l.val = stepds_l.val + 1
           cnt3 = cnt3 - 1
         }
-        stepds_round_.val = stepds_twou.val * (f_sqrt(stepds_round_.val))
+        stepds_round_.val = stepds_twou.val * f_sqrt(stepds_round_.val)
         if stepds_p5eps.val >= stepds_round_.val {
           pc2 = 2
           continue tb1~
         }
-        eps = (((Float::from_double(2.0)).to_double()) * stepds_round_.val) * (((Float::from_double(1.0)).to_double()) + stepds_fouru.val)
-        return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2, ifpc3)
+        eps = Float::from_double(2.0).to_double() *
+          stepds_round_.val *
+          (Float::from_double(1.0).to_double() + stepds_fouru.val)
+        return (
+          x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+          ifpc2, ifpc3,
+        )
       }
       2 => {
         crash = false
-        g[1 - 1] = (Float::from_double(1.0)).to_double()
-        g[2 - 1] = (Float::from_double(0.5)).to_double()
-        stepds_sig[1 - 1] = (Float::from_double(1.0)).to_double()
+        g[1 - 1] = Float::from_double(1.0).to_double()
+        g[2 - 1] = Float::from_double(0.5).to_double()
+        stepds_sig[1 - 1] = Float::from_double(1.0).to_double()
         if !start {
           pc2 = 3
           continue tb1~
         }
-        let (mv4, mv5) = f_v(x, y, yp, fpwa1, fpwa2, fpwa3, ifpc1, ifpwa1, fpwa4, fpwa5, ifpc2, (neqn - 1), ifpc3, par, ipar)
+        let (mv4, mv5) = f_v(
+          x,
+          y,
+          yp,
+          fpwa1,
+          fpwa2,
+          fpwa3,
+          ifpc1,
+          ifpwa1,
+          fpwa4,
+          fpwa5,
+          ifpc2,
+          neqn - 1,
+          ifpc3,
+          par,
+          ipar,
+        )
         ifpc2 = mv4
         ifpc3 = mv5
         if ifpc3 > 0 {
-          return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2, ifpc3)
+          return (
+            x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+            ifpc2, ifpc3,
+          )
         }
-        stepds_sum.val = (Float::from_double(0.0)).to_double()
+        stepds_sum.val = Float::from_double(0.0).to_double()
         let mut cnt6 = i_max(0, (neqn - 1 + 1) / 1)
         stepds_l.val = 1
         while cnt6 > 0 {
-          phi[(stepds_l.val - 1) + neqn * (1 - 1)] = yp[stepds_l.val - 1]
-          phi[(stepds_l.val - 1) + neqn * (2 - 1)] = (Float::from_double(0.0)).to_double()
-          stepds_sum.val = stepds_sum.val + (d_sq(yp[stepds_l.val - 1] / wt[stepds_l.val - 1]))
+          phi[stepds_l.val - 1 + neqn * (1 - 1)] = yp[stepds_l.val - 1]
+          phi[stepds_l.val - 1 + neqn * (2 - 1)] = Float::from_double(0.0).to_double()
+          stepds_sum.val = stepds_sum.val +
+            d_sq(yp[stepds_l.val - 1] / wt[stepds_l.val - 1])
           stepds_l.val = stepds_l.val + 1
           cnt6 = cnt6 - 1
         }
         stepds_sum.val = f_sqrt(stepds_sum.val)
         stepds_absh.val = d_abs(h)
-        if eps < (((((Float::from_double(16.0)).to_double()) * stepds_sum.val) * h) * h) {
-          stepds_absh.val = ((Float::from_double(0.25)).to_double()) * (f_sqrt((eps / stepds_sum.val)))
+        if eps < Float::from_double(16.0).to_double() * stepds_sum.val * h * h {
+          stepds_absh.val = Float::from_double(0.25).to_double() *
+            f_sqrt(eps / stepds_sum.val)
         }
-        h = d_sign(d_max(stepds_absh.val, (stepds_fouru.val * (d_abs(x)))), h)
-        hold = (Float::from_double(0.0)).to_double()
+        h = d_sign(d_max(stepds_absh.val, stepds_fouru.val * d_abs(x)), h)
+        hold = Float::from_double(0.0).to_double()
         k = 1
         kold = 0
         stepds_kprev.val = 0
         start = false
         stepds_phase1.val = true
         stepds_nornd.val = true
-        if stepds_p5eps.val > (((Float::from_double(100.0)).to_double()) * stepds_round_.val) {
+        if stepds_p5eps.val >
+          Float::from_double(100.0).to_double() * stepds_round_.val {
           pc2 = 3
           continue tb1~
         }
@@ -252,7 +355,7 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         let mut cnt7 = i_max(0, (neqn - 1 + 1) / 1)
         stepds_l.val = 1
         while cnt7 > 0 {
-          phi[(stepds_l.val - 1) + neqn * (15 - 1)] = (Float::from_double(0.0)).to_double()
+          phi[stepds_l.val - 1 + neqn * (15 - 1)] = Float::from_double(0.0).to_double()
           stepds_l.val = stepds_l.val + 1
           cnt7 = cnt7 - 1
         }
@@ -280,11 +383,12 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
           pc2 = 12
           continue tb1~
         }
-        stepds_beta[stepds_ns.val - 1] = (Float::from_double(1.0)).to_double()
+        stepds_beta[stepds_ns.val - 1] = Float::from_double(1.0).to_double()
         stepds_realns.val = stepds_ns.val.to_double()
-        alpha[stepds_ns.val - 1] = ((Float::from_double(1.0)).to_double()) / stepds_realns.val
+        alpha[stepds_ns.val - 1] = Float::from_double(1.0).to_double() /
+          stepds_realns.val
         stepds_temp1.val = h * stepds_realns.val
-        stepds_sig[stepds_nsp1.val - 1] = (Float::from_double(1.0)).to_double()
+        stepds_sig[stepds_nsp1.val - 1] = Float::from_double(1.0).to_double()
         if k < stepds_nsp1.val {
           pc2 = 5
           continue tb1~
@@ -295,11 +399,15 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
           stepds_im1.val = stepds_i.val - 1
           stepds_temp2.val = stepds_psi[stepds_im1.val - 1]
           stepds_psi[stepds_im1.val - 1] = stepds_temp1.val
-          stepds_beta[stepds_i.val - 1] = (stepds_beta[stepds_im1.val - 1] * stepds_psi[stepds_im1.val - 1]) / stepds_temp2.val
+          stepds_beta[stepds_i.val - 1] = stepds_beta[stepds_im1.val - 1] *
+            stepds_psi[stepds_im1.val - 1] /
+            stepds_temp2.val
           stepds_temp1.val = stepds_temp2.val + h
           alpha[stepds_i.val - 1] = h / stepds_temp1.val
           stepds_reali.val = stepds_i.val.to_double()
-          stepds_sig[(stepds_i.val + 1) - 1] = (stepds_reali.val * alpha[stepds_i.val - 1]) * stepds_sig[stepds_i.val - 1]
+          stepds_sig[stepds_i.val + 1 - 1] = stepds_reali.val *
+            alpha[stepds_i.val - 1] *
+            stepds_sig[stepds_i.val - 1]
           stepds_i.val = stepds_i.val + 1
           cnt8 = cnt8 - 1
         }
@@ -316,7 +424,8 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         stepds_iq.val = 1
         while cnt9 > 0 {
           stepds_temp3.val = (stepds_iq.val * (stepds_iq.val + 1)).to_double()
-          stepds_v[stepds_iq.val - 1] = ((Float::from_double(1.0)).to_double()) / stepds_temp3.val
+          stepds_v[stepds_iq.val - 1] = Float::from_double(1.0).to_double() /
+            stepds_temp3.val
           w[stepds_iq.val - 1] = stepds_v[stepds_iq.val - 1]
           stepds_iq.val = stepds_iq.val + 1
           cnt9 = cnt9 - 1
@@ -349,7 +458,7 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
       7 => {
         stepds_jv.val = 1
         stepds_temp4.val = (k * stepds_kp1.val).to_double()
-        stepds_v[k - 1] = ((Float::from_double(1.0)).to_double()) / stepds_temp4.val
+        stepds_v[k - 1] = Float::from_double(1.0).to_double() / stepds_temp4.val
         w[k - 1] = stepds_v[k - 1]
         if k != 2 {
           pc2 = 8
@@ -370,7 +479,8 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         stepds_j.val = stepds_jv.val
         while cnt10 > 0 {
           stepds_i.val = k - stepds_j.val
-          stepds_v[stepds_i.val - 1] = stepds_v[stepds_i.val - 1] - (alpha[(stepds_j.val + 1) - 1] * stepds_v[(stepds_i.val + 1) - 1])
+          stepds_v[stepds_i.val - 1] = stepds_v[stepds_i.val - 1] -
+            alpha[stepds_j.val + 1 - 1] * stepds_v[stepds_i.val + 1 - 1]
           w[stepds_i.val - 1] = stepds_v[stepds_i.val - 1]
           stepds_j.val = stepds_j.val + 1
           cnt10 = cnt10 - 1
@@ -390,7 +500,8 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         let mut cnt11 = i_max(0, (stepds_limit1.val - 1 + 1) / 1)
         stepds_iq.val = 1
         while cnt11 > 0 {
-          stepds_v[stepds_iq.val - 1] = stepds_v[stepds_iq.val - 1] - (stepds_temp5.val * stepds_v[(stepds_iq.val + 1) - 1])
+          stepds_v[stepds_iq.val - 1] = stepds_v[stepds_iq.val - 1] -
+            stepds_temp5.val * stepds_v[stepds_iq.val + 1 - 1]
           w[stepds_iq.val - 1] = stepds_v[stepds_iq.val - 1]
           stepds_iq.val = stepds_iq.val + 1
           cnt11 = cnt11 - 1
@@ -406,7 +517,7 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         continue tb1~
       }
       10 => {
-        w[(stepds_limit1.val + 1) - 1] = stepds_v[(stepds_limit1.val + 1) - 1]
+        w[stepds_limit1.val + 1 - 1] = stepds_v[stepds_limit1.val + 1 - 1]
         if k >= kold {
           pc2 = 11
           continue tb1~
@@ -427,11 +538,12 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         stepds_i.val = stepds_nsp2.val
         while cnt12 > 0 {
           stepds_limit2.val = stepds_kp2.val - stepds_i.val
-          stepds_temp6.val = alpha[(stepds_i.val - 1) - 1]
+          stepds_temp6.val = alpha[stepds_i.val - 1 - 1]
           let mut cnt13 = i_max(0, (stepds_limit2.val - 1 + 1) / 1)
           stepds_iq.val = 1
           while cnt13 > 0 {
-            w[stepds_iq.val - 1] = w[stepds_iq.val - 1] - (stepds_temp6.val * w[(stepds_iq.val + 1) - 1])
+            w[stepds_iq.val - 1] = w[stepds_iq.val - 1] -
+              stepds_temp6.val * w[stepds_iq.val + 1 - 1]
             stepds_iq.val = stepds_iq.val + 1
             cnt13 = cnt13 - 1
           }
@@ -455,7 +567,8 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
           let mut cnt15 = i_max(0, (neqn - 1 + 1) / 1)
           stepds_l.val = 1
           while cnt15 > 0 {
-            phi[(stepds_l.val - 1) + neqn * (stepds_i.val - 1)] = stepds_temp1.val * phi[(stepds_l.val - 1) + neqn * (stepds_i.val - 1)]
+            phi[stepds_l.val - 1 + neqn * (stepds_i.val - 1)] = stepds_temp1.val *
+              phi[stepds_l.val - 1 + neqn * (stepds_i.val - 1)]
             stepds_l.val = stepds_l.val + 1
             cnt15 = cnt15 - 1
           }
@@ -469,9 +582,13 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         let mut cnt16 = i_max(0, (neqn - 1 + 1) / 1)
         stepds_l.val = 1
         while cnt16 > 0 {
-          phi[(stepds_l.val - 1) + neqn * (stepds_kp2.val - 1)] = phi[(stepds_l.val - 1) + neqn * (stepds_kp1.val - 1)]
-          phi[(stepds_l.val - 1) + neqn * (stepds_kp1.val - 1)] = (Float::from_double(0.0)).to_double()
-          p[stepds_l.val - 1] = (Float::from_double(0.0)).to_double()
+          phi[stepds_l.val - 1 + neqn * (stepds_kp2.val - 1)] = phi[stepds_l.val -
+            1 +
+            neqn * (stepds_kp1.val - 1)]
+          phi[stepds_l.val - 1 + neqn * (stepds_kp1.val - 1)] = Float::from_double(
+            0.0,
+          ).to_double()
+          p[stepds_l.val - 1] = Float::from_double(0.0).to_double()
           stepds_l.val = stepds_l.val + 1
           cnt16 = cnt16 - 1
         }
@@ -484,8 +601,13 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
           let mut cnt18 = i_max(0, (neqn - 1 + 1) / 1)
           stepds_l.val = 1
           while cnt18 > 0 {
-            p[stepds_l.val - 1] = p[stepds_l.val - 1] + (stepds_temp2.val * phi[(stepds_l.val - 1) + neqn * (stepds_i.val - 1)])
-            phi[(stepds_l.val - 1) + neqn * (stepds_i.val - 1)] = phi[(stepds_l.val - 1) + neqn * (stepds_i.val - 1)] + phi[(stepds_l.val - 1) + neqn * (stepds_ip1.val - 1)]
+            p[stepds_l.val - 1] = p[stepds_l.val - 1] +
+              stepds_temp2.val *
+              phi[stepds_l.val - 1 + neqn * (stepds_i.val - 1)]
+            phi[stepds_l.val - 1 + neqn * (stepds_i.val - 1)] = phi[stepds_l.val -
+              1 +
+              neqn * (stepds_i.val - 1)] +
+              phi[stepds_l.val - 1 + neqn * (stepds_ip1.val - 1)]
             stepds_l.val = stepds_l.val + 1
             cnt18 = cnt18 - 1
           }
@@ -499,9 +621,12 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         let mut cnt19 = i_max(0, (neqn - 1 + 1) / 1)
         stepds_l.val = 1
         while cnt19 > 0 {
-          stepds_tau.val = (h * p[stepds_l.val - 1]) - phi[(stepds_l.val - 1) + neqn * (15 - 1)]
+          stepds_tau.val = h * p[stepds_l.val - 1] -
+            phi[stepds_l.val - 1 + neqn * (15 - 1)]
           p[stepds_l.val - 1] = y[stepds_l.val - 1] + stepds_tau.val
-          phi[(stepds_l.val - 1) + neqn * (16 - 1)] = (p[stepds_l.val - 1] - y[stepds_l.val - 1]) - stepds_tau.val
+          phi[stepds_l.val - 1 + neqn * (16 - 1)] = p[stepds_l.val - 1] -
+            y[stepds_l.val - 1] -
+            stepds_tau.val
           stepds_l.val = stepds_l.val + 1
           cnt19 = cnt19 - 1
         }
@@ -512,7 +637,7 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         let mut cnt20 = i_max(0, (neqn - 1 + 1) / 1)
         stepds_l.val = 1
         while cnt20 > 0 {
-          p[stepds_l.val - 1] = y[stepds_l.val - 1] + (h * p[stepds_l.val - 1])
+          p[stepds_l.val - 1] = y[stepds_l.val - 1] + h * p[stepds_l.val - 1]
           stepds_l.val = stepds_l.val + 1
           cnt20 = cnt20 - 1
         }
@@ -523,15 +648,34 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         xold = x
         x = x + h
         stepds_absh.val = d_abs(h)
-        let (mv21, mv22) = f_v(x, p, yp, fpwa1, fpwa2, fpwa3, ifpc1, ifpwa1, fpwa4, fpwa5, ifpc2, (neqn - 1), ifpc3, par, ipar)
+        let (mv21, mv22) = f_v(
+          x,
+          p,
+          yp,
+          fpwa1,
+          fpwa2,
+          fpwa3,
+          ifpc1,
+          ifpwa1,
+          fpwa4,
+          fpwa5,
+          ifpc2,
+          neqn - 1,
+          ifpc3,
+          par,
+          ipar,
+        )
         ifpc2 = mv21
         ifpc3 = mv22
         if ifpc3 > 0 {
-          return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2, ifpc3)
+          return (
+            x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+            ifpc2, ifpc3,
+          )
         }
-        stepds_erkm2.val = (Float::from_double(0.0)).to_double()
-        stepds_erkm1.val = (Float::from_double(0.0)).to_double()
-        stepds_erk.val = (Float::from_double(0.0)).to_double()
+        stepds_erkm2.val = Float::from_double(0.0).to_double()
+        stepds_erkm1.val = Float::from_double(0.0).to_double()
+        stepds_erk.val = Float::from_double(0.0).to_double()
         let mut cnt23 = i_max(0, (neqn - 1 + 1) / 1)
         stepds_l.val = 1
         while cnt23 > 0 {
@@ -539,8 +683,10 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
           tb24~: while true {
             match pc25 {
               0 => {
-                stepds_temp3.val = ((Float::from_double(1.0)).to_double()) / wt[stepds_l.val - 1]
-                stepds_temp4.val = yp[stepds_l.val - 1] - phi[(stepds_l.val - 1) + neqn * (1 - 1)]
+                stepds_temp3.val = Float::from_double(1.0).to_double() /
+                  wt[stepds_l.val - 1]
+                stepds_temp4.val = yp[stepds_l.val - 1] -
+                  phi[stepds_l.val - 1 + neqn * (1 - 1)]
                 let aif26 = stepds_km2.val
                 if aif26 < 0 {
                   pc25 = 3
@@ -556,17 +702,29 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
                 continue tb24~
               }
               1 => {
-                stepds_erkm2.val = stepds_erkm2.val + (d_sq((phi[(stepds_l.val - 1) + neqn * (stepds_km1.val - 1)] + stepds_temp4.val) * stepds_temp3.val))
+                stepds_erkm2.val = stepds_erkm2.val +
+                  d_sq(
+                    (
+                      phi[stepds_l.val - 1 + neqn * (stepds_km1.val - 1)] +
+                      stepds_temp4.val
+                    ) *
+                    stepds_temp3.val,
+                  )
                 pc25 = 2
                 continue tb24~
               }
               2 => {
-                stepds_erkm1.val = stepds_erkm1.val + (d_sq((phi[(stepds_l.val - 1) + neqn * (k - 1)] + stepds_temp4.val) * stepds_temp3.val))
+                stepds_erkm1.val = stepds_erkm1.val +
+                  d_sq(
+                    (phi[stepds_l.val - 1 + neqn * (k - 1)] + stepds_temp4.val) *
+                    stepds_temp3.val,
+                  )
                 pc25 = 3
                 continue tb24~
               }
               3 => {
-                stepds_erk.val = stepds_erk.val + (d_sq(stepds_temp4.val * stepds_temp3.val))
+                stepds_erk.val = stepds_erk.val +
+                  d_sq(stepds_temp4.val * stepds_temp3.val)
                 break tb24~
               }
               _ => panic()
@@ -590,19 +748,27 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         continue tb1~
       }
       16 => {
-        stepds_erkm2.val = ((stepds_absh.val * stepds_sig[stepds_km1.val - 1]) * stepds_gstr[stepds_km2.val - 1]) * (f_sqrt(stepds_erkm2.val))
+        stepds_erkm2.val = stepds_absh.val *
+          stepds_sig[stepds_km1.val - 1] *
+          stepds_gstr[stepds_km2.val - 1] *
+          f_sqrt(stepds_erkm2.val)
         pc2 = 17
         continue tb1~
       }
       17 => {
-        stepds_erkm1.val = ((stepds_absh.val * stepds_sig[k - 1]) * stepds_gstr[stepds_km1.val - 1]) * (f_sqrt(stepds_erkm1.val))
+        stepds_erkm1.val = stepds_absh.val *
+          stepds_sig[k - 1] *
+          stepds_gstr[stepds_km1.val - 1] *
+          f_sqrt(stepds_erkm1.val)
         pc2 = 18
         continue tb1~
       }
       18 => {
-        stepds_temp5.val = stepds_absh.val * (f_sqrt(stepds_erk.val))
+        stepds_temp5.val = stepds_absh.val * f_sqrt(stepds_erk.val)
         stepds_err.val = stepds_temp5.val * (g[k - 1] - g[stepds_kp1.val - 1])
-        stepds_erk.val = (stepds_temp5.val * stepds_sig[stepds_kp1.val - 1]) * stepds_gstr[k - 1]
+        stepds_erk.val = stepds_temp5.val *
+          stepds_sig[stepds_kp1.val - 1] *
+          stepds_gstr[k - 1]
         stepds_knew.val = k
         let aif28 = stepds_km2.val
         if aif28 < 0 {
@@ -619,14 +785,15 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         continue tb1~
       }
       19 => {
-        if (d_max(stepds_erkm1.val, stepds_erkm2.val)) <= stepds_erk.val {
+        if d_max(stepds_erkm1.val, stepds_erkm2.val) <= stepds_erk.val {
           stepds_knew.val = stepds_km1.val
         }
         pc2 = 21
         continue tb1~
       }
       20 => {
-        if stepds_erkm1.val <= (((Float::from_double(0.5)).to_double()) * stepds_erk.val) {
+        if stepds_erkm1.val <=
+          Float::from_double(0.5).to_double() * stepds_erk.val {
           stepds_knew.val = stepds_km1.val
         }
         pc2 = 21
@@ -642,12 +809,17 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         let mut cnt29 = i_max(0, (k - 1 + 1) / 1)
         stepds_i.val = 1
         while cnt29 > 0 {
-          stepds_temp1.val = ((Float::from_double(1.0)).to_double()) / stepds_beta[stepds_i.val - 1]
+          stepds_temp1.val = Float::from_double(1.0).to_double() /
+            stepds_beta[stepds_i.val - 1]
           stepds_ip1.val = stepds_i.val + 1
           let mut cnt30 = i_max(0, (neqn - 1 + 1) / 1)
           stepds_l.val = 1
           while cnt30 > 0 {
-            phi[(stepds_l.val - 1) + neqn * (stepds_i.val - 1)] = stepds_temp1.val * (phi[(stepds_l.val - 1) + neqn * (stepds_i.val - 1)] - phi[(stepds_l.val - 1) + neqn * (stepds_ip1.val - 1)])
+            phi[stepds_l.val - 1 + neqn * (stepds_i.val - 1)] = stepds_temp1.val *
+              (
+                phi[stepds_l.val - 1 + neqn * (stepds_i.val - 1)] -
+                phi[stepds_l.val - 1 + neqn * (stepds_ip1.val - 1)]
+              )
             stepds_l.val = stepds_l.val + 1
             cnt30 = cnt30 - 1
           }
@@ -661,7 +833,7 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         let mut cnt31 = i_max(0, (k - 2 + 1) / 1)
         stepds_i.val = 2
         while cnt31 > 0 {
-          stepds_psi[(stepds_i.val - 1) - 1] = stepds_psi[stepds_i.val - 1] - h
+          stepds_psi[stepds_i.val - 1 - 1] = stepds_psi[stepds_i.val - 1] - h
           stepds_i.val = stepds_i.val + 1
           cnt31 = cnt31 - 1
         }
@@ -670,7 +842,7 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
       }
       22 => {
         stepds_ifail.val = stepds_ifail.val + 1
-        stepds_temp2.val = (Float::from_double(0.5)).to_double()
+        stepds_temp2.val = Float::from_double(0.5).to_double()
         let aif32 = stepds_ifail.val - 3
         if aif32 < 0 {
           pc2 = 25
@@ -686,8 +858,9 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         continue tb1~
       }
       23 => {
-        if stepds_p5eps.val < (((Float::from_double(0.25)).to_double()) * stepds_erk.val) {
-          stepds_temp2.val = f_sqrt((stepds_p5eps.val / stepds_erk.val))
+        if stepds_p5eps.val <
+          Float::from_double(0.25).to_double() * stepds_erk.val {
+          stepds_temp2.val = f_sqrt(stepds_p5eps.val / stepds_erk.val)
         }
         pc2 = 24
         continue tb1~
@@ -701,14 +874,17 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         h = stepds_temp2.val * h
         k = stepds_knew.val
         stepds_ns.val = 0
-        if (d_abs(h)) >= (stepds_fouru.val * (d_abs(x))) {
+        if d_abs(h) >= stepds_fouru.val * d_abs(x) {
           pc2 = 26
           continue tb1~
         }
         crash = true
-        h = d_sign((stepds_fouru.val * (d_abs(x))), h)
+        h = d_sign(stepds_fouru.val * d_abs(x), h)
         eps = eps + eps
-        return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2, ifpc3)
+        return (
+          x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+          ifpc2, ifpc3,
+        )
       }
       26 => {
         pc2 = 4
@@ -726,9 +902,13 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         stepds_l.val = 1
         while cnt33 > 0 {
           stepds_temp3.val = y[stepds_l.val - 1]
-          stepds_rho.val = (stepds_temp1.val * (yp[stepds_l.val - 1] - phi[(stepds_l.val - 1) + neqn * (1 - 1)])) - phi[(stepds_l.val - 1) + neqn * (16 - 1)]
+          stepds_rho.val = stepds_temp1.val *
+            (yp[stepds_l.val - 1] - phi[stepds_l.val - 1 + neqn * (1 - 1)]) -
+            phi[stepds_l.val - 1 + neqn * (16 - 1)]
           y[stepds_l.val - 1] = p[stepds_l.val - 1] + stepds_rho.val
-          phi[(stepds_l.val - 1) + neqn * (15 - 1)] = (y[stepds_l.val - 1] - p[stepds_l.val - 1]) - stepds_rho.val
+          phi[stepds_l.val - 1 + neqn * (15 - 1)] = y[stepds_l.val - 1] -
+            p[stepds_l.val - 1] -
+            stepds_rho.val
           p[stepds_l.val - 1] = stepds_temp3.val
           stepds_l.val = stepds_l.val + 1
           cnt33 = cnt33 - 1
@@ -741,7 +921,9 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         stepds_l.val = 1
         while cnt34 > 0 {
           stepds_temp3.val = y[stepds_l.val - 1]
-          y[stepds_l.val - 1] = p[stepds_l.val - 1] + (stepds_temp1.val * (yp[stepds_l.val - 1] - phi[(stepds_l.val - 1) + neqn * (1 - 1)]))
+          y[stepds_l.val - 1] = p[stepds_l.val - 1] +
+            stepds_temp1.val *
+            (yp[stepds_l.val - 1] - phi[stepds_l.val - 1 + neqn * (1 - 1)])
           p[stepds_l.val - 1] = stepds_temp3.val
           stepds_l.val = stepds_l.val + 1
           cnt34 = cnt34 - 1
@@ -750,17 +932,41 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         continue tb1~
       }
       29 => {
-        let (mv35, mv36) = f_v(x, y, yp, fpwa1, fpwa2, fpwa3, ifpc1, ifpwa1, fpwa4, fpwa5, ifpc2, (neqn - 1), ifpc3, par, ipar)
+        let (mv35, mv36) = f_v(
+          x,
+          y,
+          yp,
+          fpwa1,
+          fpwa2,
+          fpwa3,
+          ifpc1,
+          ifpwa1,
+          fpwa4,
+          fpwa5,
+          ifpc2,
+          neqn - 1,
+          ifpc3,
+          par,
+          ipar,
+        )
         ifpc2 = mv35
         ifpc3 = mv36
         if ifpc3 > 0 {
-          return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2, ifpc3)
+          return (
+            x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+            ifpc2, ifpc3,
+          )
         }
         let mut cnt37 = i_max(0, (neqn - 1 + 1) / 1)
         stepds_l.val = 1
         while cnt37 > 0 {
-          phi[(stepds_l.val - 1) + neqn * (stepds_kp1.val - 1)] = yp[stepds_l.val - 1] - phi[(stepds_l.val - 1) + neqn * (1 - 1)]
-          phi[(stepds_l.val - 1) + neqn * (stepds_kp2.val - 1)] = phi[(stepds_l.val - 1) + neqn * (stepds_kp1.val - 1)] - phi[(stepds_l.val - 1) + neqn * (stepds_kp2.val - 1)]
+          phi[stepds_l.val - 1 + neqn * (stepds_kp1.val - 1)] = yp[stepds_l.val -
+            1] -
+            phi[stepds_l.val - 1 + neqn * (1 - 1)]
+          phi[stepds_l.val - 1 + neqn * (stepds_kp2.val - 1)] = phi[stepds_l.val -
+            1 +
+            neqn * (stepds_kp1.val - 1)] -
+            phi[stepds_l.val - 1 + neqn * (stepds_kp2.val - 1)]
           stepds_l.val = stepds_l.val + 1
           cnt37 = cnt37 - 1
         }
@@ -770,15 +976,18 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
           let mut cnt39 = i_max(0, (neqn - 1 + 1) / 1)
           stepds_l.val = 1
           while cnt39 > 0 {
-            phi[(stepds_l.val - 1) + neqn * (stepds_i.val - 1)] = phi[(stepds_l.val - 1) + neqn * (stepds_i.val - 1)] + phi[(stepds_l.val - 1) + neqn * (stepds_kp1.val - 1)]
+            phi[stepds_l.val - 1 + neqn * (stepds_i.val - 1)] = phi[stepds_l.val -
+              1 +
+              neqn * (stepds_i.val - 1)] +
+              phi[stepds_l.val - 1 + neqn * (stepds_kp1.val - 1)]
             stepds_l.val = stepds_l.val + 1
             cnt39 = cnt39 - 1
           }
           stepds_i.val = stepds_i.val + 1
           cnt38 = cnt38 - 1
         }
-        stepds_erkp1.val = (Float::from_double(0.0)).to_double()
-        if (stepds_knew.val == stepds_km1.val) || (k == 12) {
+        stepds_erkp1.val = Float::from_double(0.0).to_double()
+        if stepds_knew.val == stepds_km1.val || k == 12 {
           stepds_phase1.val = false
         }
         if stepds_phase1.val {
@@ -796,16 +1005,23 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         let mut cnt40 = i_max(0, (neqn - 1 + 1) / 1)
         stepds_l.val = 1
         while cnt40 > 0 {
-          stepds_erkp1.val = stepds_erkp1.val + (d_sq(phi[(stepds_l.val - 1) + neqn * (stepds_kp2.val - 1)] / wt[stepds_l.val - 1]))
+          stepds_erkp1.val = stepds_erkp1.val +
+            d_sq(
+              phi[stepds_l.val - 1 + neqn * (stepds_kp2.val - 1)] /
+              wt[stepds_l.val - 1],
+            )
           stepds_l.val = stepds_l.val + 1
           cnt40 = cnt40 - 1
         }
-        stepds_erkp1.val = (stepds_absh.val * stepds_gstr[stepds_kp1.val - 1]) * (f_sqrt(stepds_erkp1.val))
+        stepds_erkp1.val = stepds_absh.val *
+          stepds_gstr[stepds_kp1.val - 1] *
+          f_sqrt(stepds_erkp1.val)
         if k > 1 {
           pc2 = 30
           continue tb1~
         }
-        if stepds_erkp1.val >= (((Float::from_double(0.5)).to_double()) * stepds_erk.val) {
+        if stepds_erkp1.val >=
+          Float::from_double(0.5).to_double() * stepds_erk.val {
           pc2 = 33
           continue tb1~
         }
@@ -813,11 +1029,11 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
         continue tb1~
       }
       30 => {
-        if stepds_erkm1.val <= (d_min(stepds_erk.val, stepds_erkp1.val)) {
+        if stepds_erkm1.val <= d_min(stepds_erk.val, stepds_erkp1.val) {
           pc2 = 32
           continue tb1~
         }
-        if (stepds_erkp1.val >= stepds_erk.val) || (k == 12) {
+        if stepds_erkp1.val >= stepds_erk.val || k == 12 {
           pc2 = 33
           continue tb1~
         }
@@ -842,7 +1058,7 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
           pc2 = 34
           continue tb1~
         }
-        if stepds_p5eps.val >= (stepds_erk.val * stepds_two[(k + 1) - 1]) {
+        if stepds_p5eps.val >= stepds_erk.val * stepds_two[k + 1 - 1] {
           pc2 = 34
           continue tb1~
         }
@@ -852,19 +1068,30 @@ pub fn stepds(f_v : (Double, FixedArray[Double], FixedArray[Double], FixedArray[
           continue tb1~
         }
         stepds_temp2.val = (k + 1).to_double()
-        stepds_r.val = f_pow((stepds_p5eps.val / stepds_erk.val), (((Float::from_double(1.0)).to_double()) / stepds_temp2.val))
-        stepds_hnew.val = stepds_absh.val * (d_max(0.5, d_min(0.9, stepds_r.val)))
-        stepds_hnew.val = d_sign(d_max(stepds_hnew.val, (stepds_fouru.val * (d_abs(x)))), h)
+        stepds_r.val = f_pow(
+          stepds_p5eps.val / stepds_erk.val,
+          Float::from_double(1.0).to_double() / stepds_temp2.val,
+        )
+        stepds_hnew.val = stepds_absh.val * d_max(0.5, d_min(0.9, stepds_r.val))
+        stepds_hnew.val = d_sign(
+          d_max(stepds_hnew.val, stepds_fouru.val * d_abs(x)),
+          h,
+        )
         pc2 = 34
         continue tb1~
       }
       34 => {
         h = stepds_hnew.val
-        return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2, ifpc3)
+        return (
+          x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+          ifpc2, ifpc3,
+        )
       }
-      35 => {
-        return (x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1, ifpc2, ifpc3)
-      }
+      35 =>
+        return (
+          x, h, eps, start, hold, k, kold, crash, ksteps, xold, ivc, kgi, ifpc1,
+          ifpc2, ifpc3,
+        )
       _ => panic()
     }
   }

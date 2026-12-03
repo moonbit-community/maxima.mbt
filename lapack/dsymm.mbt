@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dsymm.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dsymm_one : Double = 1.0
 
@@ -11,14 +10,27 @@ let dsymm_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DSYMM (share/lapack/{blas,lapack}/dsymm.lisp).
-pub fn dsymm(side : String, uplo : String, m : Int, n : Int, alpha : Double, a : FixedArray[Double], lda : Int, b : FixedArray[Double], ldb_ : Int, beta : Double, c : FixedArray[Double], ldc : Int) -> Unit {
+pub fn dsymm(
+  side : String,
+  uplo : String,
+  m : Int32,
+  n : Int32,
+  alpha : Double,
+  a : FixedArray[Double],
+  lda : Int32,
+  b : FixedArray[Double],
+  ldb_ : Int32,
+  beta : Double,
+  c : FixedArray[Double],
+  ldc : Int32,
+) -> Unit {
   let mut temp1 : Double = 0.0
   let mut temp2 : Double = 0.0
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut nrowa : Int = 0
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut nrowa : Int32 = 0
   let mut upper : Bool = false
   if lsame(side, "L") {
     nrowa = m
@@ -27,26 +39,26 @@ pub fn dsymm(side : String, uplo : String, m : Int, n : Int, alpha : Double, a :
   }
   upper = lsame(uplo, "U")
   info = 0
-  if !(lsame(side, "L")) && !(lsame(side, "R")) {
+  if !lsame(side, "L") && !lsame(side, "R") {
     info = 1
-  } else if !upper && !(lsame(uplo, "L")) {
+  } else if !upper && !lsame(uplo, "L") {
     info = 2
   } else if m < 0 {
     info = 3
   } else if n < 0 {
     info = 4
-  } else if lda < (i_max(1, nrowa)) {
+  } else if lda < i_max(1, nrowa) {
     info = 7
-  } else if ldb_ < (i_max(1, m)) {
+  } else if ldb_ < i_max(1, m) {
     info = 9
-  } else if ldc < (i_max(1, m)) {
+  } else if ldc < i_max(1, m) {
     info = 12
   }
   if info != 0 {
     xerbla("DSYMM ", info)
     return
   }
-  if (m == 0) || (n == 0) || ((alpha == dsymm_zero) && (beta == dsymm_one)) {
+  if m == 0 || n == 0 || (alpha == dsymm_zero && beta == dsymm_one) {
     return
   }
   if alpha == dsymm_zero {
@@ -57,7 +69,7 @@ pub fn dsymm(side : String, uplo : String, m : Int, n : Int, alpha : Double, a :
         let mut cnt3 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          c[(i - 1) + ldc * (j - 1)] = dsymm_zero
+          c[i - 1 + ldc * (j - 1)] = dsymm_zero
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -71,7 +83,7 @@ pub fn dsymm(side : String, uplo : String, m : Int, n : Int, alpha : Double, a :
         let mut cnt5 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          c[(i - 1) + ldc * (j - 1)] = beta * c[(i - 1) + ldc * (j - 1)]
+          c[i - 1 + ldc * (j - 1)] = beta * c[i - 1 + ldc * (j - 1)]
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -89,20 +101,24 @@ pub fn dsymm(side : String, uplo : String, m : Int, n : Int, alpha : Double, a :
         let mut cnt7 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
-          temp1 = alpha * b[(i - 1) + ldb_ * (j - 1)]
+          temp1 = alpha * b[i - 1 + ldb_ * (j - 1)]
           temp2 = dsymm_zero
-          let mut cnt8 = i_max(0, ((i + (-1)) - 1 + 1) / 1)
+          let mut cnt8 = i_max(0, (i + -1 - 1 + 1) / 1)
           k = 1
           while cnt8 > 0 {
-            c[(k - 1) + ldc * (j - 1)] = c[(k - 1) + ldc * (j - 1)] + (temp1 * a[(k - 1) + lda * (i - 1)])
-            temp2 = temp2 + (b[(k - 1) + ldb_ * (j - 1)] * a[(k - 1) + lda * (i - 1)])
+            c[k - 1 + ldc * (j - 1)] = c[k - 1 + ldc * (j - 1)] +
+              temp1 * a[k - 1 + lda * (i - 1)]
+            temp2 = temp2 + b[k - 1 + ldb_ * (j - 1)] * a[k - 1 + lda * (i - 1)]
             k = k + 1
             cnt8 = cnt8 - 1
           }
           if beta == dsymm_zero {
-            c[(i - 1) + ldc * (j - 1)] = (temp1 * a[(i - 1) + lda * (i - 1)]) + (alpha * temp2)
+            c[i - 1 + ldc * (j - 1)] = temp1 * a[i - 1 + lda * (i - 1)] +
+              alpha * temp2
           } else {
-            c[(i - 1) + ldc * (j - 1)] = ((beta * c[(i - 1) + ldc * (j - 1)]) + (temp1 * a[(i - 1) + lda * (i - 1)])) + (alpha * temp2)
+            c[i - 1 + ldc * (j - 1)] = beta * c[i - 1 + ldc * (j - 1)] +
+              temp1 * a[i - 1 + lda * (i - 1)] +
+              alpha * temp2
           }
           i = i + 1
           cnt7 = cnt7 - 1
@@ -117,22 +133,26 @@ pub fn dsymm(side : String, uplo : String, m : Int, n : Int, alpha : Double, a :
         let mut cnt10 = i_max(0, (1 - m + -1) / -1)
         i = m
         while cnt10 > 0 {
-          temp1 = alpha * b[(i - 1) + ldb_ * (j - 1)]
+          temp1 = alpha * b[i - 1 + ldb_ * (j - 1)]
           temp2 = dsymm_zero
           let mut cnt11 = i_max(0, (m - (i + 1) + 1) / 1)
           k = i + 1
           while cnt11 > 0 {
-            c[(k - 1) + ldc * (j - 1)] = c[(k - 1) + ldc * (j - 1)] + (temp1 * a[(k - 1) + lda * (i - 1)])
-            temp2 = temp2 + (b[(k - 1) + ldb_ * (j - 1)] * a[(k - 1) + lda * (i - 1)])
+            c[k - 1 + ldc * (j - 1)] = c[k - 1 + ldc * (j - 1)] +
+              temp1 * a[k - 1 + lda * (i - 1)]
+            temp2 = temp2 + b[k - 1 + ldb_ * (j - 1)] * a[k - 1 + lda * (i - 1)]
             k = k + 1
             cnt11 = cnt11 - 1
           }
           if beta == dsymm_zero {
-            c[(i - 1) + ldc * (j - 1)] = (temp1 * a[(i - 1) + lda * (i - 1)]) + (alpha * temp2)
+            c[i - 1 + ldc * (j - 1)] = temp1 * a[i - 1 + lda * (i - 1)] +
+              alpha * temp2
           } else {
-            c[(i - 1) + ldc * (j - 1)] = ((beta * c[(i - 1) + ldc * (j - 1)]) + (temp1 * a[(i - 1) + lda * (i - 1)])) + (alpha * temp2)
+            c[i - 1 + ldc * (j - 1)] = beta * c[i - 1 + ldc * (j - 1)] +
+              temp1 * a[i - 1 + lda * (i - 1)] +
+              alpha * temp2
           }
-          i = i + (-1)
+          i = i + -1
           cnt10 = cnt10 - 1
         }
         j = j + 1
@@ -143,12 +163,12 @@ pub fn dsymm(side : String, uplo : String, m : Int, n : Int, alpha : Double, a :
     let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
     j = 1
     while cnt12 > 0 {
-      temp1 = alpha * a[(j - 1) + lda * (j - 1)]
+      temp1 = alpha * a[j - 1 + lda * (j - 1)]
       if beta == dsymm_zero {
         let mut cnt13 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt13 > 0 {
-          c[(i - 1) + ldc * (j - 1)] = temp1 * b[(i - 1) + ldb_ * (j - 1)]
+          c[i - 1 + ldc * (j - 1)] = temp1 * b[i - 1 + ldb_ * (j - 1)]
           i = i + 1
           cnt13 = cnt13 - 1
         }
@@ -156,23 +176,25 @@ pub fn dsymm(side : String, uplo : String, m : Int, n : Int, alpha : Double, a :
         let mut cnt14 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt14 > 0 {
-          c[(i - 1) + ldc * (j - 1)] = (beta * c[(i - 1) + ldc * (j - 1)]) + (temp1 * b[(i - 1) + ldb_ * (j - 1)])
+          c[i - 1 + ldc * (j - 1)] = beta * c[i - 1 + ldc * (j - 1)] +
+            temp1 * b[i - 1 + ldb_ * (j - 1)]
           i = i + 1
           cnt14 = cnt14 - 1
         }
       }
-      let mut cnt15 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
+      let mut cnt15 = i_max(0, (j + -1 - 1 + 1) / 1)
       k = 1
       while cnt15 > 0 {
         if upper {
-          temp1 = alpha * a[(k - 1) + lda * (j - 1)]
+          temp1 = alpha * a[k - 1 + lda * (j - 1)]
         } else {
-          temp1 = alpha * a[(j - 1) + lda * (k - 1)]
+          temp1 = alpha * a[j - 1 + lda * (k - 1)]
         }
         let mut cnt16 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt16 > 0 {
-          c[(i - 1) + ldc * (j - 1)] = c[(i - 1) + ldc * (j - 1)] + (temp1 * b[(i - 1) + ldb_ * (k - 1)])
+          c[i - 1 + ldc * (j - 1)] = c[i - 1 + ldc * (j - 1)] +
+            temp1 * b[i - 1 + ldb_ * (k - 1)]
           i = i + 1
           cnt16 = cnt16 - 1
         }
@@ -183,14 +205,15 @@ pub fn dsymm(side : String, uplo : String, m : Int, n : Int, alpha : Double, a :
       k = j + 1
       while cnt17 > 0 {
         if upper {
-          temp1 = alpha * a[(j - 1) + lda * (k - 1)]
+          temp1 = alpha * a[j - 1 + lda * (k - 1)]
         } else {
-          temp1 = alpha * a[(k - 1) + lda * (j - 1)]
+          temp1 = alpha * a[k - 1 + lda * (j - 1)]
         }
         let mut cnt18 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt18 > 0 {
-          c[(i - 1) + ldc * (j - 1)] = c[(i - 1) + ldc * (j - 1)] + (temp1 * b[(i - 1) + ldb_ * (k - 1)])
+          c[i - 1 + ldc * (j - 1)] = c[i - 1 + ldc * (j - 1)] +
+            temp1 * b[i - 1 + ldb_ * (k - 1)]
           i = i + 1
           cnt18 = cnt18 - 1
         }

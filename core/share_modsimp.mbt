@@ -43,7 +43,8 @@ fn modsimp__y_or_n_p(prompt : String) -> Bool raise {
         match s {
           "y" | "Y" | "yes" | "YES" => return true
           "n" | "N" | "no" | "NO" => return false
-          _ => format(t, "~%Please type \"y\" for yes or \"n\" for no.", [])
+          _ =>
+            format(t, "~%Please type \"y\" for yes or \"n\" for no.", [])
             |> ignore
         }
       }
@@ -140,10 +141,7 @@ fn n_dot(a : Value, b : Value) -> Value raise {
 /// signature).  The file redefines it later with two arguments
 /// (degn matrix); see the porting report.
 fn d_find_sygy(degn : Value) -> Value raise {
-  let mut monoms = d_mono(
-    symval(q_d_current_variables),
-    num_sub(degn, Fix(1L)),
-  )
+  let mut monoms = d_mono(symval(q_d_current_variables), num_sub(degn, Fix(1L)))
   let coll = Collector::new()
   for v in cdr(monoms).iter() {
     coll.add(ncmul2_star(v, q_d_x))
@@ -197,7 +195,7 @@ fn modsimp__as_list(simp : Value) -> Value raise {
 fn d_find_kernel(
   in_deg : Value,
   matrix : Value,
-  multiply_on_left? : Value = Nil,
+  multiply_on_left~ : Value = Nil,
 ) -> Value raise {
   let first = if multiply_on_left.truthy() {
     matrix_row(matrix, Fix(1L))
@@ -211,10 +209,7 @@ fn d_find_kernel(
     coll.add(
       d_scalar_sum(
         d_concat(list([q_d_ff, int(i)])),
-        d_mono(
-          symval(q_d_current_variables),
-          num_sub(in_deg, d_nc_degree(u)),
-        ),
+        d_mono(symval(q_d_current_variables), num_sub(in_deg, d_nc_degree(u))),
       ).0,
     )
     i += 1
@@ -252,10 +247,7 @@ fn d_find_kernel(
 ///|
 fn d_find_basis(list_vectors : Value) -> Value raise {
   let sum = d_scalar_sum(q_d_aa, list_vectors).0
-  let eqns = d_ratsimp(
-    d_numerator(d_ratdisrep(modsimp__dotsimp(sum))),
-    Nil,
-  )
+  let eqns = d_ratsimp(d_numerator(d_ratdisrep(modsimp__dotsimp(sum))), Nil)
   let eqns = d_extract_linear_equations(eqns)
   let sols = d_fast_linsolve(
     eqns,
@@ -319,9 +311,9 @@ fn d_leftsocle(
   let mut i = 0
   for v in cdr(module_relations).iter() {
     let tem = d_scalar_sum(
-      d_concat(list([q_d_ccc, int(i)])),
-      d_mono(cv, num_add(Fix(1L), num_sub(in_degree, d_nc_degree(v)))),
-    ).0
+        d_concat(list([q_d_ccc, int(i)])),
+        d_mono(cv, num_add(Fix(1L), num_sub(in_degree, d_nc_degree(v)))),
+      ).0
     relats.add(ncmul2_star(tem, v))
     i += 1
   }
@@ -363,9 +355,9 @@ fn d_try_bezout(f : Value, g : Value, linears? : Value) -> Value raise {
   let cofs = Collector::new()
   for v in [q_f1, q_f2, q_g1, q_g2] {
     let tem = d_scalar_sum(
-      d_concat(list([q_d_ccc, v])),
-      d_mono(cv, num_sub(deg, Fix(1L))),
-    ).0
+        d_concat(list([q_d_ccc, v])),
+        d_mono(cv, num_sub(deg, Fix(1L))),
+      ).0
     cofs.add(tem)
   }
   let cofs = cofs.result()
@@ -410,7 +402,7 @@ fn d_intersect_principals_variety(
   d_f1 : Value,
   d_f2 : Value,
   in_deg : Value,
-  in_free_ring? : Value = Nil,
+  in_free_ring~ : Value = Nil,
 ) -> Value raise {
   with_specials(
     [(q_d_f1, d_f1), (q_d_f2, d_f2), (q_d_g1, Nil), (q_d_g2, Nil)],
@@ -448,17 +440,15 @@ fn d_intersect_principals(
   d_f1 : Value,
   d_f2 : Value,
   in_deg : Value,
-  modulo_free_ring? : Value = Nil,
+  modulo_free_ring~ : Value = Nil,
 ) -> Value raise {
   with_specials(
     [(q_d_f1, d_f1), (q_d_f2, d_f2), (q_d_g1, Nil), (q_d_g2, Nil)],
     () => {
       if modulo_free_ring.truthy() {
-        let mut free_result = with_special(q_d_dot_simplifications, Nil, () => d_intersect_principals(
-          symval(q_d_f1),
-          symval(q_d_f2),
-          in_deg,
-        ))
+        let mut free_result = with_special(q_d_dot_simplifications, Nil, () => {
+          d_intersect_principals(symval(q_d_f1), symval(q_d_f2), in_deg)
+        })
         free_result = d_totaldisrep(modsimp__dotsimp(free_result))
         let result = d_intersect_principals(
           symval(q_d_f1),
@@ -517,12 +507,14 @@ fn module_monom_must_replacep(monom : Value) -> Value raise {
     let mut v = cdr(ms)
     while v is Cons(_) {
       let cv = car(v)
-      let hit = (cv is Nil || cv is Cons(_)) &&
-        {
-          let leng_first_v = length(cv)
-          leng >= leng_first_v &&
-          equal(nthcdr(leng - leng_first_v, cdr(monom)), cdr(cv))
-        } ||
+      let hit = (
+          (cv is Nil || cv is Cons(_)) &&
+          ({
+            let leng_first_v = length(cv)
+            leng >= leng_first_v &&
+            equal(nthcdr(leng - leng_first_v, cdr(monom)), cdr(cv))
+          })
+        ) ||
         eql(cv, nth(length(monom) - 1, monom))
       if hit {
         let s = cadr(v)
@@ -691,7 +683,7 @@ fn gen_dot_check_associative(
   a : Value,
   b : Value,
   c : Value,
-  simplifier? : Value = q_module_and_dot_simp,
+  simplifier~ : Value = q_module_and_dot_simp,
 ) -> Value raise {
   let answ = n__(
     n_dot(funcall(simplifier, [n_dot(a, b)]), c),
@@ -795,7 +787,11 @@ fn d_firstn_ncdegree(mon : Value, n : Value) -> Value raise {
 /// tot-deg is the degree of the lapped left and right. It will not catch
 /// left a subset of right since it is presumed the right is in reduced form.
 /// (The second definition in modsimp.lisp, which is the one in effect.)
-fn d_find_right_lap(left : Value, right : Value, tot_deg : Value) -> Value raise {
+fn d_find_right_lap(
+  left : Value,
+  right : Value,
+  tot_deg : Value,
+) -> Value raise {
   let ld = d_nc_degree(left)
   let rd = d_nc_degree(right)
   let size_lap = num_sub(num_add(ld, rd), tot_deg)
@@ -808,7 +804,11 @@ fn d_find_right_lap(left : Value, right : Value, tot_deg : Value) -> Value raise
     if a_lap.truthy() &&
       (
         equal(a_lap, right) ||
-        (lap_list && right_list && initial_seg(cdr(a_lap), cdr(right)).0.truthy()) ||
+        (
+          lap_list &&
+          right_list &&
+          initial_seg(cdr(a_lap), cdr(right)).0.truthy()
+        ) ||
         (atom(a_lap) && right_list && equal(cadr(right), a_lap))
       ) {
       list([
@@ -874,10 +874,7 @@ fn make_simp(relat : Value) -> Value raise {
     list([
       get(car(relat), q_disrep),
       if fifth.truthy() {
-        cons(
-          symval(q_ear_fake_rat),
-          ratreduce(pminus(fifth), caddr(relat)),
-        )
+        cons(symval(q_ear_fake_rat), ratreduce(pminus(fifth), caddr(relat)))
       } else {
         Fix(0L)
       },
@@ -1024,10 +1021,10 @@ fn ratl_function_id(number_or_rational_function : Value) -> Value raise {
   } else if rational_functionp(x).truthy() {
     x
   } else if (x is Nil || x is Cons(_)) &&
-    {
+    ({
       let tem = car(x)
       (tem is Nil || tem is Cons(_)) && eql(car(tem), q_mrat)
-    } {
+    }) {
     cdr(x)
   } else {
     fsignal(list1(Str("not right type")))
@@ -1180,9 +1177,7 @@ fn d_module_dimensions(to_n : Value, variables? : Value) -> Value raise {
     let tem = d_length(d_cyclic_module_basis(i, variables~))
     dims.add(tem)
     tot = num_add(tot, tem)
-    format(t, "~%The dimension of the cyclic module in deg ~A is ~A.", [
-      i, tem,
-    ])
+    format(t, "~%The dimension of the cyclic module in deg ~A is ~A.", [i, tem])
     |> ignore
     i = num_add(i, Fix(1L))
   }
@@ -1194,7 +1189,7 @@ fn d_module_dimensions(to_n : Value, variables? : Value) -> Value raise {
 ///|
 fn d_set_up_module_simplifications(
   relations : Value,
-  to_deg? : Value = Nil,
+  to_deg~ : Value = Nil,
 ) -> Value raise {
   set(q_d_module_simplifications, Nil) |> ignore
   set(q_ear_module_overlaps_checked, Nil) |> ignore
@@ -1275,7 +1270,11 @@ fn d_solve_sp(try_ : Value, eqns : Value) -> Value raise {
     simp,
   )
   let solns = mapcar(
-    v => d_append(list([try_, d_fast_linsolve(v, variables=d_list_variables(v, Nil))])),
+    v => {
+      d_append(
+        list([try_, d_fast_linsolve(v, variables=d_list_variables(v, Nil))]),
+      )
+    },
     syst,
   )
   cons(list1(q_mlist), solns)
@@ -1303,7 +1302,8 @@ fn d_nc_linear_factor(pol : Value) -> Value raise {
       let general = list([list1(q_mlist), lin, fac2])
       let coll = Collector::new()
       for v in cdr(solns).iter() {
-        for x in cdr(
+        for
+          x in cdr(
             d_separate_parameters(
               d_sublis(v, general),
               list([Str("bb"), Str("cc"), Str("par")]),
@@ -1320,20 +1320,11 @@ fn d_nc_linear_factor(pol : Value) -> Value raise {
     let mut i = 1
     for v in cdr(answ).iter() {
       let simp = modsimp__dotsimp(
-        sub_star(
-          pol,
-          ncmul2_star(meval_star(cadr(v)), meval_star(caddr(v))),
-        ),
+        sub_star(pol, ncmul2_star(meval_star(cadr(v)), meval_star(caddr(v)))),
       )
       if pzerop(simp).truthy() {
         format(t, "~%soln ~A is correct:", [int(i)]) |> ignore
-        displa(
-          list([
-            list1(q_mequal),
-            pol,
-            cons(list1(q_mnctimes), cdr(v)),
-          ]),
-        )
+        displa(list([list1(q_mequal), pol, cons(list1(q_mnctimes), cdr(v))]))
         |> ignore
       } else {
         format(t, "~%soln ~A is not correct ****************", [int(i)])

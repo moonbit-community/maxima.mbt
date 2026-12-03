@@ -143,7 +143,7 @@ fn warn_undefined_variable(form : Value) -> Value raise {
 
 ///|
 /// WARN-UNDECLARED
-fn warn_undeclared(form : Value, comment? : Value = Nil) -> Value raise {
+fn warn_undeclared(form : Value, comment~ : Value = Nil) -> Value raise {
   if tr_warnp(symval(q_d_tr_warn_undeclared)) is Nil {
     return Nil
   }
@@ -170,7 +170,7 @@ fn warn_undeclared(form : Value, comment? : Value = Nil) -> Value raise {
 
 ///|
 /// WARN-MEVAL
-fn warn_meval(form : Value, comment? : Value = Nil) -> Value raise {
+fn warn_meval(form : Value, comment~ : Value = Nil) -> Value raise {
   if tr_warnp(symval(q_d_tr_warn_meval)).truthy() {
     tr_format(
       Str("warning: emit call to MEVAL for expression: ~:M~%"),
@@ -191,7 +191,7 @@ fn warn_mode(
   var_ : Value,
   mode : Value,
   newmode : Value,
-  comment? : Value = Nil,
+  comment~ : Value = Nil,
 ) -> Value raise {
   if eq(mode, newmode) {
     return t
@@ -219,7 +219,7 @@ fn warn_mode(
 
 ///|
 /// WARN-FEXPR
-fn warn_fexpr(form : Value, comment? : Value = Nil) -> Value raise {
+fn warn_fexpr(form : Value, comment~ : Value = Nil) -> Value raise {
   if tr_warnp(symval(q_d_tr_warn_fexpr)).truthy() &&
     member_equal(form, symval(q_ear_warned_fexprs)) is Nil {
     set(q_ear_warned_fexprs, cons(form, symval(q_ear_warned_fexprs))) |> ignore
@@ -253,7 +253,10 @@ fn macsyma_special_macro_p(fcn : Value) -> Value raise {
 ///|
 /// MACSYMA-SPECIAL-OP-P
 fn macsyma_special_op_p(f : Value) -> Value raise {
-  getl(f, list([q_fsubr, q_fexpr, q_mfexpr_star, q_mfexpr_stars, q_n_starfexpr]))
+  getl(
+    f,
+    list([q_fsubr, q_fexpr, q_mfexpr_star, q_mfexpr_stars, q_n_starfexpr]),
+  )
 }
 
 // ---------------------------------------------------------------------------
@@ -439,13 +442,15 @@ fn tr_mdefine_toplevel(form : Value) -> Value raise {
     with_special(
       q_ear_tr_free_vars_to_capture,
       union_(cdar(args), symval(q_ear_tr_free_vars_to_capture)),
-      () => tr_mdefine_toplevel(
-        list3(
-          car(form),
-          car(args),
-          list3(list1(q_lambda), cons(list1(q_mlist), cdr(args)), body),
-        ),
-      ),
+      () => {
+        tr_mdefine_toplevel(
+          list3(
+            car(form),
+            car(args),
+            list3(list1(q_lambda), cons(list1(q_mlist), cdr(args)), body),
+          ),
+        )
+      },
     )
   } else if memq(tr_unique, a_args).truthy() {
     // WHAT IS "BAD" ABOUT THE ARGUMENT LIST HERE ??
@@ -468,7 +473,7 @@ fn tr_mdefine_toplevel(form : Value) -> Value raise {
     let t_form = {
       let once = get(name, q_once_translated)
       putprop(name, t, q_once_translated) |> ignore
-      defer (putprop(name, once, q_once_translated) |> ignore)
+      defer putprop(name, once, q_once_translated) |> ignore
       tr_lambda(t_expr, Nil)
     }
     let desc_header = list([
@@ -592,13 +597,13 @@ fn translate_function(name : Value) -> Value raise {
 
 ///|
 /// PUNT-TO-MEVAL
-fn punt_to_meval(form : Value, mode? : Value = q_d_any) -> Value raise {
+fn punt_to_meval(form : Value, mode~ : Value = q_d_any) -> Value raise {
   cons(mode, list2(q_meval, transl__quote(form)))
 }
 
 ///|
 /// TRFAIL
-fn trfail(x : Value, msg? : Value = Nil) -> Value raise {
+fn trfail(x : Value, msg~ : Value = Nil) -> Value raise {
   tr_format(Str("Error: failed to translate ~:@M~%"), list1(x)) |> ignore
   if msg.truthy() {
     tr_format(Str("Message: ~A~%"), list1(msg)) |> ignore
@@ -698,8 +703,7 @@ fn translate_macexpr_toplevel(form : Value) -> Value raise {
     let trl = tr_mdefine_toplevel(form)
     if symval(q_tr_abort).truthy() {
       tr_format(Str("error: failed to translate ~:@M~%"), list1(name)) |> ignore
-      tr_format(Str("note: keep going and hope for the best.~%"), Nil)
-      |> ignore
+      tr_format(Str("note: keep going and hope for the best.~%"), Nil) |> ignore
       list2(q_meval_star, transl__quote(form))
     } else {
       trl
@@ -802,22 +806,15 @@ fn toplevel_optimize_1(form : Value) -> Value raise {
     get(op, q_autoload).truthy() &&
     // check for all reasonable definitions, $OPTIMIZE and MACRO already
     // checked.
-    !(
-      get_lisp_fun_type(op).truthy() ||
-      getl(
-        op,
-        list([
-          q_translate,
-          q_mfexpr_star,
-          q_mfexpr_stars,
-          q_fsubr,
-          q_fexpr,
-          q_n_starfexpr,
-          q_macro,
-        ]),
-      ).truthy() ||
-      mgetl(op, list1(q_mexpr)).truthy()
-    ) {
+    !(get_lisp_fun_type(op).truthy() ||
+    getl(
+      op,
+      list([
+        q_translate, q_mfexpr_star, q_mfexpr_stars, q_fsubr, q_fexpr, q_n_starfexpr,
+        q_macro,
+      ]),
+    ).truthy() ||
+    mgetl(op, list1(q_mexpr)).truthy()) {
     load_function(op, t) |> ignore
     // to loop.
     return cons(car(form), cdr(form))
@@ -960,13 +957,17 @@ fn tr_macsyma_user_function_call(
         list2(function, form),
       )
       |> ignore
-      tr_format(Str("note: instead I'll translate it as: ~:M~%"), list1(new_form))
+      tr_format(
+        Str("note: instead I'll translate it as: ~:M~%"),
+        list1(new_form),
+      )
       |> ignore
       translate(new_form)
     } else {
       // MFUNCTION-CALL cleverely punts this question to a FSUBR in the
       // interpreter, and a macro in the compiler.
-      if list_member(caar(form), symval(q_ear_untranslated_functions_called)) is Nil {
+      if list_member(caar(form), symval(q_ear_untranslated_functions_called))
+        is Nil {
         set(
           q_ear_untranslated_functions_called,
           cons(caar(form), symval(q_ear_untranslated_functions_called)),
@@ -1055,10 +1056,7 @@ fn tr_infamous_noun_form(form : Value) -> Value raise {
     list1(caar(form))
   }
   let args = tr_args(cdr(form))
-  cons(
-    q_d_any,
-    list2(q_simplify, cons(q_list, cons(transl__quote(op), args))),
-  )
+  cons(q_d_any, list2(q_simplify, cons(q_list, cons(transl__quote(op), args))))
 }
 
 ///|
@@ -1102,10 +1100,10 @@ fn d_declare_translated(fns : Value) -> Value raise {
     let ok = symbolp(v) ||
       (
         stringp(v) &&
-        {
+        ({
           v = d_verbify(v)
           v.truthy()
-        }
+        })
       )
     if ok {
       putprop(v, t, q_once_translated) |> ignore

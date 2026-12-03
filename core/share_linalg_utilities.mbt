@@ -16,12 +16,14 @@ fn inform(level : Value, pck : Value, msg : Value, arg : Value) -> Value raise {
 }
 
 ///|
-fn d_require_nonempty_matrix(m : Value, pos : Value, fun : Value) -> Value raise {
-  if !(
-      d_matrixp(m).truthy() &&
-      num_gt(d_length(m), Fix(0L)) &&
-      num_gt(d_length(d_first(m)), Fix(0L))
-    ) {
+fn d_require_nonempty_matrix(
+  m : Value,
+  pos : Value,
+  fun : Value,
+) -> Value raise {
+  if !(d_matrixp(m).truthy() &&
+    num_gt(d_length(m), Fix(0L)) &&
+    num_gt(d_length(d_first(m)), Fix(0L))) {
     merr("The ~:M argument of the function ~:M must be a nonempty matrix", [
       pos, fun,
     ])
@@ -50,7 +52,11 @@ fn d_require_matrix(m : Value, pos : Value, fun : Value) -> Value raise {
 }
 
 ///|
-fn d_require_unblockedmatrix(m : Value, pos : Value, fun : Value) -> Value raise {
+fn d_require_unblockedmatrix(
+  m : Value,
+  pos : Value,
+  fun : Value,
+) -> Value raise {
   if !d_matrixp(m).truthy() || d_blockmatrixp(m).truthy() {
     merr("The ~:M argument of the function ~:M must be an unblocked matrix", [
       pos, fun,
@@ -77,7 +83,11 @@ fn array_elem(m : Value, i : Value, j : Value) -> Value raise {
 }
 
 ///|
-fn d_require_symmetric_matrix(m : Value, pos : Value, fun : Value) -> Value raise {
+fn d_require_symmetric_matrix(
+  m : Value,
+  pos : Value,
+  fun : Value,
+) -> Value raise {
   if !d_matrixp(m).truthy() {
     merr("The ~:M argument to ~:M must be a matrix", [pos, fun]) |> ignore
   }
@@ -130,10 +140,9 @@ fn d_require_selfadjoint_matrix(
     |> ignore
   }
   if !d_zeromatrixp(sub(m, d_ctranspose(m))).truthy() {
-    merr(
-      "The ~:M argument to ~:M must be a selfadjoint (hermitian) matrix",
-      [pos, fun],
-    )
+    merr("The ~:M argument to ~:M must be a selfadjoint (hermitian) matrix", [
+      pos, fun,
+    ])
     |> ignore
   }
   q_d_done
@@ -195,7 +204,7 @@ fn full_matrix_map(fn_ : Value, m : Value) -> Value raise {
 }
 
 ///|
-fn d_zerofor(mat : Value, fld_name? : Value = q_d_generalring) -> Value raise {
+fn d_zerofor(mat : Value, fld_name~ : Value = q_d_generalring) -> Value raise {
   let fld = d_require_ring(fld_name, q_d_second, q_d_zerofor)
   let add_id = share_mring__call(fld, "mring-to-maxima", [
     share_mring__call(fld, "add-id", []),
@@ -218,7 +227,7 @@ fn zerofor(mat : Value, zero : Value) -> Value raise {
 /// non-matrix. When 'mat' is a matrix, each entry of 'mat' can be a square
 /// matrix -- thus 'mat' can be a blocked Maxima matrix, to any (finite)
 /// depth.
-fn d_identfor(mat : Value, fld_name? : Value = q_d_generalring) -> Value raise {
+fn d_identfor(mat : Value, fld_name~ : Value = q_d_generalring) -> Value raise {
   let fld = d_require_ring(fld_name, q_d_second, q_d_zerofor)
   let add_id = share_mring__call(fld, "mring-to-maxima", [
     share_mring__call(fld, "add-id", []),
@@ -270,10 +279,9 @@ fn d_ctranspose(m : Value) -> Value raise {
     q_d_transpose,
     list1(
       full_matrix_map(
-        lfunc("conjugate", args => simplifya(
-          list2(list1(q_d_conjugate), args[0]),
-          Nil,
-        )),
+        lfunc("conjugate", args => {
+          simplifya(list2(list1(q_d_conjugate), args[0]), Nil)
+        }),
         m,
       ),
     ),
@@ -299,7 +307,7 @@ fn share_linalg_utilities__call(fn_ : Value, x : Value) -> Value raise {
 }
 
 ///|
-fn array_to_row_list(mat : Value, fn_? : Value = q_identity) -> Value raise {
+fn array_to_row_list(mat : Value, fn_~ : Value = q_identity) -> Value raise {
   let r = array_dimension(mat, 0)
   let c = array_dimension(mat, 1)
   let mut acc : Value = Nil
@@ -315,7 +323,10 @@ fn array_to_row_list(mat : Value, fn_? : Value = q_identity) -> Value raise {
 }
 
 ///|
-fn array_to_maxima_matrix(mat : Value, fn_? : Value = q_identity) -> Value raise {
+fn array_to_maxima_matrix(
+  mat : Value,
+  fn_~ : Value = q_identity,
+) -> Value raise {
   cons(
     list1(q_d_matrix),
     mapcar(s => cons(list1(q_mlist), s), array_to_row_list(mat, fn_~)),
@@ -323,7 +334,7 @@ fn array_to_maxima_matrix(mat : Value, fn_? : Value = q_identity) -> Value raise
 }
 
 ///|
-fn array_to_maxima_list(ar : Value, fn_? : Value = q_identity) -> Value raise {
+fn array_to_maxima_list(ar : Value, fn_~ : Value = q_identity) -> Value raise {
   cons(
     list1(q_mlist),
     mapcar(x => share_linalg_utilities__call(fn_, x), vector_to_list(ar)),
@@ -333,8 +344,8 @@ fn array_to_maxima_list(ar : Value, fn_? : Value = q_identity) -> Value raise {
 ///|
 fn maxima_to_array(
   mat : Value,
-  fn_? : Value = q_identity,
-  typ? : Value = Nil,
+  fn_~ : Value = q_identity,
+  typ~ : Value = Nil,
 ) -> Value raise {
   ignore(typ)
   let r = d_matrix_size(mat)

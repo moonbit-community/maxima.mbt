@@ -69,7 +69,10 @@ fn share_loader__core_source_p(path : String) -> Bool raise {
 /// (the loader does `($load "stem")` and Maxima finds `stem.mac` next to
 /// it): load it with $load. Members that are Lisp files without a port are
 /// loaded by the Lisp evaluator.
-fn share_loader__load_maxima_member(path : String, member : String) -> Unit raise {
+fn share_loader__load_maxima_member(
+  path : String,
+  member : String,
+) -> Unit raise {
   let dir = match path.rev_find("/") {
     Some(i) => path.substring(end=i)
     None => "."

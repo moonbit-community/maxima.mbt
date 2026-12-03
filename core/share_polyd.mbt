@@ -53,9 +53,9 @@ fn which_centrals_to_add() -> Value raise {
 /// far degree.
 fn find_number_of_centrals(
   n : Value,
-  from_degree? : Value = Fix(2L),
-  to_degree? : Value = Fix(10L),
-  reset_centrals_so_far? : Value = Nil,
+  from_degree~ : Value = Fix(2L),
+  to_degree~ : Value = Fix(10L),
+  reset_centrals_so_far~ : Value = Nil,
 ) -> Value raise {
   let mut from_degree = from_degree
   if reset_centrals_so_far.truthy() {
@@ -163,9 +163,9 @@ fn monomials_and_rank_function_agree(n : Value) -> Value raise {
 /// Look for centrals thru degree to-degree then mod them out.
 fn d_check_a_case(
   relations : Value,
-  to_degree? : Value = Fix(10L),
-  rank_function? : Value = q_d_global_dimension_3,
-  variables? : Value = Nil,
+  to_degree~ : Value = Fix(10L),
+  rank_function~ : Value = q_d_global_dimension_3,
+  variables~ : Value = Nil,
 ) -> Value raise {
   let mut to_degree = to_degree
   let mut ones_to_add : Value = Nil
@@ -276,9 +276,7 @@ fn d_check_a_case(
   )
   |> ignore
   displa(symval(q_d_centrals_so_far)) |> ignore
-  let tem = cdddr(
-    polyc__delete_equal(Fix(0L), nth(6, symval(q_d_last_answer))),
-  )
+  let tem = cdddr(polyc__delete_equal(Fix(0L), nth(6, symval(q_d_last_answer))))
   format(
     t,
     "~%The dimension of the spaces of monomials in degrees 0 through ~D are~%",
@@ -303,7 +301,7 @@ fn d_check_programs(list_relations : Value) -> Value raise {
 fn new_convert_relation_to_dot_simp(
   relat : Value,
   ordering? : Value,
-  then_simplify? : Value = Nil,
+  then_simplify~ : Value = Nil,
 ) -> Value raise {
   let ordering = match ordering {
     Some(o) => o
@@ -336,7 +334,9 @@ fn new_convert_relation_to_dot_simp(
 /// This is only for $new_fast_dotsimp: tried to avoid calling itself and
 /// added an unwind protect so that the dotsimps don't get screwed up if
 /// you abort part way thru.
-fn d_simplify_dot_simplifications(from_degree? : Value = Fix(0L)) -> Value raise {
+fn d_simplify_dot_simplifications(
+  from_degree~ : Value = Fix(0L),
+) -> Value raise {
   ignore(from_degree)
   if !eq(symval(q_d_new_fast_dotsimp), t) {
     raise LispError::SimpleError(
@@ -361,14 +361,10 @@ fn d_simplify_dot_simplifications(from_degree? : Value = Fix(0L)) -> Value raise
     try {
       set(
         q_d_dot_simplifications,
-        append(
-          firstn(int(i), symval(q_d_dot_simplifications)),
-          cddr(v),
-        ),
+        append(firstn(int(i), symval(q_d_dot_simplifications)), cddr(v)),
       )
       |> ignore
-      if d_must_replacep(car(v)).truthy() ||
-        d_must_replacep(second(v)).truthy() {
+      if d_must_replacep(car(v)).truthy() || d_must_replacep(second(v)).truthy() {
         let mut relat = if symval(q_d_new_fast_dotsimp).truthy() {
           header_poly(n__(car(v), second(v)))
         } else {
@@ -440,12 +436,14 @@ fn hilbert(n : Value, l : Value) -> Value raise {
 /// For 2 3 and 4 variables we have unique sequences so we plug them in
 /// here.
 fn our_dimensions(n : Value) -> Value raise {
-  let ints = (xs : Array[Int]) => list(xs.map(x => int(x)))
+  let ints = (xs : Array[Int32]) => list(xs.map(x => int(x)))
   match length(cdr(symval(q_d_current_variables))) {
     0 => fsignal(list1(Str("no variables")))
     1 => Fix(1L)
-    2 => dimension_from_sequence(ints([1, 2, 2, 1]), ints([1, 2, 1]), n, Fix(2L))
-    3 => dimension_from_sequence(ints([1, 3, 3, 1]), ints([1, 1, 1]), n, Fix(3L))
+    2 =>
+      dimension_from_sequence(ints([1, 2, 2, 1]), ints([1, 2, 1]), n, Fix(2L))
+    3 =>
+      dimension_from_sequence(ints([1, 3, 3, 1]), ints([1, 1, 1]), n, Fix(3L))
     4 =>
       dimension_from_sequence(
         ints([1, 4, 6, 4, 1]),
@@ -493,7 +491,9 @@ fn dimension_from_sequence(
         answ,
         num_mul(
           num_mul(expt(Fix(-1L), int(i)), car(u)),
-          dimension_from_sequence(list_powers, list_degree_maps, j, number_variables),
+          dimension_from_sequence(
+            list_powers, list_degree_maps, j, number_variables,
+          ),
         ),
       )
       deg_map = cdr(deg_map)
@@ -531,7 +531,12 @@ fn hilbert_modulo(l : Value) -> Value raise {
     list3(
       q_lambda,
       list1(q_n),
-      list4(q_apply, list2(q_quote, q_hilbert), q_n, list2(q_quote, copy_list(l))),
+      list4(
+        q_apply,
+        list2(q_quote, q_hilbert),
+        q_n,
+        list2(q_quote, copy_list(l)),
+      ),
     )
   } else {
     hilbert_modulo(mapcar(x => d_nc_degree(x), l))
@@ -620,7 +625,9 @@ fn d_try(u : Value) -> Value raise {
   set(q_d_rank_function, Nil) |> ignore
   d_check_overlaps(Fix(10L), add_to_simps=t, maybe_reset=Nil) |> ignore
   for i in 1..<8 {
-    let tem = cdr(d_fast_central_elements(symval(q_d_current_variables), int(i)))
+    let tem = cdr(
+      d_fast_central_elements(symval(q_d_current_variables), int(i)),
+    )
     if tem.truthy() {
       for v in tem.iter() {
         d_add_relation_to_dot_simplifications(v) |> ignore

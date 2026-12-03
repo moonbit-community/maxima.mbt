@@ -171,10 +171,9 @@ fn select_maximum_reduced_prime_implicants(
     let max_reduction = car(b)
     acc.add(
       remove_if(
-        minterm => !num_eq(
-          Fix(share_n_ck_simplifier__count2(minterm)),
-          max_reduction,
-        ),
+        minterm => {
+          !num_eq(Fix(share_n_ck_simplifier__count2(minterm)), max_reduction)
+        },
         car(a),
       ),
     )

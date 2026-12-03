@@ -2,28 +2,57 @@
 // share/fftpack5/lisp/rfftmb.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine RFFTMB (share/fftpack5/lisp/rfftmb.lisp).
-pub fn rfftmb(lot : Int, jump : Int, n : Int, inc : Int, r : FixedArray[Double], lenr : Int, wsave : FixedArray[Double], wsave_off : Int, lensav : Int, work : FixedArray[Double], lenwrk : Int, ier : Int) -> Int {
+pub fn rfftmb(
+  lot : Int32,
+  jump : Int32,
+  n : Int32,
+  inc : Int32,
+  r : FixedArray[Double],
+  lenr : Int32,
+  wsave : FixedArray[Double],
+  wsave_off : Int32,
+  lensav : Int32,
+  work : FixedArray[Double],
+  lenwrk : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
   ier = 0
-  if lenr < ((((lot + (-1)) * jump) + (inc * (n + (-1)))) + 1) {
+  if lenr < (lot + -1) * jump + inc * (n + -1) + 1 {
     ier = 1
     xerfft("RFFTMB ", 6)
-  } else if lensav < ((n + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4) {
+  } else if lensav <
+    n +
+    f_int(
+      Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+      f_log(2.0),
+    ) +
+    4 {
     ier = 2
     xerfft("RFFTMB ", 8)
-  } else if lenwrk < (lot * n) {
+  } else if lenwrk < lot * n {
     ier = 3
     xerfft("RFFTMB ", 10)
-  } else if !(xercon(inc, jump, n, lot)) {
+  } else if !xercon(inc, jump, n, lot) {
     ier = 4
-    xerfft("RFFTMB ", (-1))
+    xerfft("RFFTMB ", -1)
   }
   if n == 1 {
     return ier
   }
-  mrftb1(lot, jump, n, inc, r, work, wsave, wsave_off, wsave, wsave_off + ((n + 1) - 1))
+  mrftb1(
+    lot,
+    jump,
+    n,
+    inc,
+    r,
+    work,
+    wsave,
+    wsave_off,
+    wsave,
+    wsave_off + (n + 1 - 1),
+  )
   ier
 }

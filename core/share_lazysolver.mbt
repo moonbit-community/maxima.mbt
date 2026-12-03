@@ -11,10 +11,14 @@ fn variablep(e : Value) -> Value raise {
 ///|
 /// Check that sol is a solution to eqs and that nz is nonvanishing.
 fn d_checksolution(sol : Value, eqs : Value, nz? : Value) -> Value raise {
-  share_odelin__checksolution(sol, eqs, match nz {
-    Some(v) => v
-    None => list1(list1(q_mlist))
-  })
+  share_odelin__checksolution(
+    sol,
+    eqs,
+    match nz {
+      Some(v) => v
+      None => list1(list1(q_mlist))
+    },
+  )
 }
 
 ///|
@@ -41,10 +45,14 @@ fn my_freeof(unks : Value, q : Value) -> Value raise {
 /// solutions. To return the 'simplest' solution, the putative solutions are
 /// sorted using 'my-expr-size.
 fn d_checkedalgsys(eqs : Value, vars : Value, nz? : Value) -> Value raise {
-  share_odelin__checkedalgsys(eqs, vars, match nz {
-    Some(v) => v
-    None => list1(list1(q_mlist))
-  })
+  share_odelin__checkedalgsys(
+    eqs,
+    vars,
+    match nz {
+      Some(v) => v
+      None => list1(list1(q_mlist))
+    },
+  )
 }
 
 ///|
@@ -58,11 +66,21 @@ fn unks_in_eq(eq_ : Value, unks : Value) -> Value raise {
 }
 
 ///|
-fn d_aalgsys(e_eqs : Value, eqs : Value, unks : Value, nz? : Value) -> Value raise {
-  share_odelin__aalgsys(e_eqs, eqs, unks, match nz {
-    Some(v) => v
-    None => list1(list1(q_mlist))
-  })
+fn d_aalgsys(
+  e_eqs : Value,
+  eqs : Value,
+  unks : Value,
+  nz? : Value,
+) -> Value raise {
+  share_odelin__aalgsys(
+    e_eqs,
+    eqs,
+    unks,
+    match nz {
+      Some(v) => v
+      None => list1(list1(q_mlist))
+    },
+  )
 }
 
 ///|

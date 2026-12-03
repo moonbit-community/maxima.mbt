@@ -2,7 +2,6 @@
 // share/minpack/lisp/enorm.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let enorm_one : Double = 1.0
 
@@ -17,7 +16,7 @@ let enorm_rgiant : Double = 1.304e+19
 
 ///|
 /// Translated from MINPACK routine ENORM (share/minpack/lisp/enorm.lisp).
-pub fn enorm(n : Int, x : FixedArray[Double], x_off : Int) -> Double {
+pub fn enorm(n : Int32, x : FixedArray[Double], x_off : Int32) -> Double {
   let mut agiant : Double = 0.0
   let mut floatn : Double = 0.0
   let mut s1 : Double = 0.0
@@ -26,7 +25,7 @@ pub fn enorm(n : Int, x : FixedArray[Double], x_off : Int) -> Double {
   let mut xabs : Double = 0.0
   let mut x1max : Double = 0.0
   let mut x3max : Double = 0.0
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   let mut enorm_v : Double = 0.0
   let mut pc2 = 0
   tb1~: while true {
@@ -47,7 +46,7 @@ pub fn enorm(n : Int, x : FixedArray[Double], x_off : Int) -> Double {
             match pc5 {
               0 => {
                 xabs = d_abs(x[x_off + (i - 1)])
-                if (xabs > enorm_rdwarf) && (xabs < agiant) {
+                if xabs > enorm_rdwarf && xabs < agiant {
                   pc5 = 7
                   continue tb4~
                 }
@@ -59,13 +58,13 @@ pub fn enorm(n : Int, x : FixedArray[Double], x_off : Int) -> Double {
                   pc5 = 1
                   continue tb4~
                 }
-                s1 = enorm_one + (s1 * (d_sq(x1max / xabs)))
+                s1 = enorm_one + s1 * d_sq(x1max / xabs)
                 x1max = xabs
                 pc5 = 2
                 continue tb4~
               }
               1 => {
-                s1 = s1 + (d_sq(xabs / x1max))
+                s1 = s1 + d_sq(xabs / x1max)
                 pc5 = 2
                 continue tb4~
               }
@@ -78,14 +77,14 @@ pub fn enorm(n : Int, x : FixedArray[Double], x_off : Int) -> Double {
                   pc5 = 4
                   continue tb4~
                 }
-                s3 = enorm_one + (s3 * (d_sq(x3max / xabs)))
+                s3 = enorm_one + s3 * d_sq(x3max / xabs)
                 x3max = xabs
                 pc5 = 5
                 continue tb4~
               }
               4 => {
                 if xabs != enorm_zero {
-                  s3 = s3 + (d_sq(xabs / x3max))
+                  s3 = s3 + d_sq(xabs / x3max)
                 }
                 pc5 = 5
                 continue tb4~
@@ -94,11 +93,9 @@ pub fn enorm(n : Int, x : FixedArray[Double], x_off : Int) -> Double {
                 pc5 = 6
                 continue tb4~
               }
-              6 => {
-                break tb4~
-              }
+              6 => break tb4~
               7 => {
-                s2 = s2 + (xabs * xabs)
+                s2 = s2 + xabs * xabs
                 break tb4~
               }
               _ => panic()
@@ -111,7 +108,7 @@ pub fn enorm(n : Int, x : FixedArray[Double], x_off : Int) -> Double {
           pc2 = 1
           continue tb1~
         }
-        enorm_v = x1max * (f_sqrt((s1 + ((s2 / x1max) / x1max))))
+        enorm_v = x1max * f_sqrt(s1 + s2 / x1max / x1max)
         pc2 = 4
         continue tb1~
       }
@@ -121,16 +118,16 @@ pub fn enorm(n : Int, x : FixedArray[Double], x_off : Int) -> Double {
           continue tb1~
         }
         if s2 >= x3max {
-          enorm_v = f_sqrt((s2 * (enorm_one + ((x3max / s2) * (x3max * s3)))))
+          enorm_v = f_sqrt(s2 * (enorm_one + x3max / s2 * (x3max * s3)))
         }
         if s2 < x3max {
-          enorm_v = f_sqrt((x3max * ((s2 / x3max) + (x3max * s3))))
+          enorm_v = f_sqrt(x3max * (s2 / x3max + x3max * s3))
         }
         pc2 = 3
         continue tb1~
       }
       2 => {
-        enorm_v = x3max * (f_sqrt(s3))
+        enorm_v = x3max * f_sqrt(s3)
         pc2 = 3
         continue tb1~
       }
@@ -143,9 +140,7 @@ pub fn enorm(n : Int, x : FixedArray[Double], x_off : Int) -> Double {
         pc2 = 5
         continue tb1~
       }
-      5 => {
-        return enorm_v
-      }
+      5 => return enorm_v
       _ => panic()
     }
   }

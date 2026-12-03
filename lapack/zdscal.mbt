@@ -2,17 +2,22 @@
 // share/lapack/{blas,lapack}/zdscal.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine ZDSCAL (share/lapack/{blas,lapack}/zdscal.lisp).
-pub fn zdscal(n : Int, da : Double, zx : FixedArray[Complex], zx_off : Int, incx : Int) -> Unit {
-  let mut i : Int = 0
-  let mut ix : Int = 0
+pub fn zdscal(
+  n : Int32,
+  da : Double,
+  zx : FixedArray[Complex],
+  zx_off : Int32,
+  incx : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut ix : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        if (n <= 0) || (incx <= 0) {
+        if n <= 0 || incx <= 0 {
           return
         }
         if incx == 1 {
@@ -40,9 +45,7 @@ pub fn zdscal(n : Int, da : Double, zx : FixedArray[Complex], zx_off : Int, incx
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

@@ -2,59 +2,71 @@
 // share/fftpack5/lisp/sint1i.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine SINT1I (share/fftpack5/lisp/sint1i.lisp).
-pub fn sint1i(n : Int, wsave : FixedArray[Double], lensav : Int, ier : Int) -> Int {
+pub fn sint1i(
+  n : Int32,
+  wsave : FixedArray[Double],
+  lensav : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut ier1 : Int = 0
-  let mut lnsv : Int = 0
-  let mut k : Int = 0
+  let mut ier1 : Int32 = 0
+  let mut lnsv : Int32 = 0
+  let mut k : Int32 = 0
   let mut dt : Double = 0.0
-  let mut np1 : Int = 0
-  let mut ns2 : Int = 0
+  let mut np1 : Int32 = 0
+  let mut ns2 : Int32 = 0
   let mut pi_ : Double = 0.0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         ier = 0
-        if lensav < ((((n / 2) + n) + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4) {
+        if lensav <
+          n / 2 +
+          n +
+          f_int(
+            Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4 {
           ier = 2
           xerfft("SINT1I", 3)
           pc2 = 1
           continue tb1~
         }
-        pi_ = 4.0 * (f_atan(1.0))
+        pi_ = 4.0 * f_atan(1.0)
         if n <= 1 {
           return ier
         }
         ns2 = n / 2
         np1 = n + 1
-        dt = pi_ / ((Float::from_int(np1)).to_double())
+        dt = pi_ / Float::from_int(np1).to_double()
         let mut cnt3 = i_max(0, (ns2 - 1 + 1) / 1)
         k = 1
         while cnt3 > 0 {
-          wsave[k - 1] = 2.0 * (f_sin(((k.to_double()) * dt)))
+          wsave[k - 1] = 2.0 * f_sin(k.to_double() * dt)
           k = k + 1
           cnt3 = cnt3 - 1
         }
-        lnsv = (np1 + (f_int((((Float::from_double(f_log((Float::from_int(np1)).to_double()))).to_double()) / (f_log(2.0)))))) + 4
-        let mv4 = rfft1i(np1, wsave, (ns2 + 1) - 1, lnsv, ier1)
+        lnsv = np1 +
+          f_int(
+            Float::from_double(f_log(Float::from_int(np1).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4
+        let mv4 = rfft1i(np1, wsave, ns2 + 1 - 1, lnsv, ier1)
         ier1 = mv4
         if ier1 != 0 {
           ier = 20
-          xerfft("SINT1I", (-5))
+          xerfft("SINT1I", -5)
         }
         pc2 = 1
         continue tb1~
       }
-      1 => {
-        return ier
-      }
-      2 => {
-        return ier
-      }
+      1 => return ier
+      2 => return ier
       _ => panic()
     }
   }

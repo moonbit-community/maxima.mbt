@@ -71,18 +71,10 @@ fn simp__pctdouble_factorial(
     gfact(z, num_floor(num_div(z, Fix(2L))).0, Fix(2L))
   } else if mnump(z).truthy() &&
     eq(d_sign(z), q_d_neg) &&
-    zerop1(
-      sub(
-        simplify(mk(q_p_truncate, [div(z, Fix(2L))])),
-        div(z, Fix(2L)),
-      ),
-    ).truthy() {
+    zerop1(sub(simplify(mk(q_p_truncate, [div(z, Fix(2L))])), div(z, Fix(2L)))).truthy() {
     // Even negative integer or real representation. Not defined.
     simp_domain_error(
-      list([
-        Str("double_factorial: double_factorial(~:M) is undefined."),
-        z,
-      ]),
+      list([Str("double_factorial: double_factorial(~:M) is undefined."), z]),
     )
   } else if integerp(z) && minusp(z) {
     // odd negative integer. Evaluate.
@@ -178,16 +170,18 @@ fn bfloat_double_factorial(z : Value) -> Value raise {
   let bigfloat1 = d_bfloat(symval(q_ear_bigfloatone))
   let bigfloat2 = add2(bigfloat1, bigfloat1)
   let bigfloat4 = add2(bigfloat2, bigfloat2)
-  with_special(q_d_ratprint, Nil, () => cmul(
-    cpower(
-      cdiv(bigfloat2, pival),
-      cdiv(sub(bigfloat1, simplify(mk(q_p_cos, [cmul(pival, z)]))), bigfloat4),
-    ),
+  with_special(q_d_ratprint, Nil, () => {
     cmul(
-      cpower(bigfloat2, cdiv(z, bigfloat2)),
-      simplify(mk(q_p_gamma, [add2(bigfloat1, cdiv(z, bigfloat2))])),
-    ),
-  ))
+      cpower(
+        cdiv(bigfloat2, pival),
+        cdiv(sub(bigfloat1, simplify(mk(q_p_cos, [cmul(pival, z)]))), bigfloat4),
+      ),
+      cmul(
+        cpower(bigfloat2, cdiv(z, bigfloat2)),
+        simplify(mk(q_p_gamma, [add2(bigfloat1, cdiv(z, bigfloat2))])),
+      ),
+    )
+  })
 }
 
 // ---------------------------------------------------------------------------
@@ -232,10 +226,7 @@ fn gamma1__gamma_incomplete_grad_a(a : Value, z : Value) -> Value raise {
     // (functions.wolfram.com), only for a>0.
     let g = ftake(q_p_gamma, [a])
     let d = addn_([
-      mul2(
-        sub(ftake(q_p_gamma_incomplete, [a, z]), g),
-        ftake(q_p_log, [z]),
-      ),
+      mul2(sub(ftake(q_p_gamma_incomplete, [a, z]), g), ftake(q_p_log, [z])),
       muln_([
         power(g, Fix(2L)),
         ftake(q_d_hypergeometric_regularized, [
@@ -245,13 +236,7 @@ fn gamma1__gamma_incomplete_grad_a(a : Value, z : Value) -> Value raise {
         ]),
         power(z, a),
       ]),
-      mul2(
-        ftake(q_mqapply, [
-          list2(list2(q_d_psi, q_array), Fix(0L)),
-          a,
-        ]),
-        g,
-      ),
+      mul2(ftake(q_mqapply, [list2(list2(q_d_psi, q_array), Fix(0L)), a]), g),
     ])
     comm__grad_final.val = true
     d
@@ -322,22 +307,13 @@ fn simplim_pctgamma_incomplete(
     z = caddr(expr)
     if d_featurep(a, q_d_integer).truthy() && eq(t, mgrp(Fix(0L), a)) {
       // gamma_incomplete(a,z) = z^a/(-a) + ... for a negative integer a
-      limit(
-        div(ftake(q_mexpt, [z, a]), mul2(Fix(-1L), a)),
-        var_,
-        val,
-        q_think,
-      )
+      limit(div(ftake(q_mexpt, [z, a]), mul2(Fix(-1L), a)), var_, val, q_think)
     } else if d_featurep(a, q_d_integer).truthy() && eq(t, mgqp(Fix(0L), a)) {
       // gamma_incomplete(0,z) = -log(z) + ...
       a = sub(Fix(0L), a)
       limit(
         div(
-          mul3(
-            Fix(-1L),
-            ftake(q_mexpt, [Fix(-1L), a]),
-            ftake(q_p_log, [z]),
-          ),
+          mul3(Fix(-1L), ftake(q_mexpt, [Fix(-1L), a]), ftake(q_p_log, [z])),
           ftake(q_mfactorial, [a]),
         ),
         var_,
@@ -478,10 +454,7 @@ fn gamma_incomplete_lower_expand(a : Value, z : Value) -> Value raise {
     // gamma_incomplete_lower(a,z) can be simplified if a is a positive
     // integer.  Since gamma_incomplete_lower(a,z) = gamma(a) -
     // gamma_incomplete(a,z), use gamma_incomplete to get the result.
-    sub(
-      ftake_star(q_p_gamma, [a]),
-      take(list1(q_p_gamma_incomplete), [a, z]),
-    )
+    sub(ftake_star(q_p_gamma, [a]), take(list1(q_p_gamma_incomplete), [a, z]))
   } else if gamma_expand && alike1(a, symval(q_n1_sl_sl2)).truthy() {
     // A&S 6.5.12:
     //
@@ -507,22 +480,28 @@ fn gamma_incomplete_lower_expand(a : Value, z : Value) -> Value raise {
           simplify(mk(q_d_pochhammer, [a, n])),
           simplify(mk(q_p_gamma_incomplete_lower, [a, z])),
         ),
-        mul3(power(z, a), power(q_d__pcte, mul2(Fix(-1L), z)), {
-          let gamma_a_plus_n = ftake_star(q_p_gamma, [add2(a, n)])
-          let index = gensumindex()
-          with_special(q_d_simpsum, t, () => simpsum1(
-            mul2(
-              div(
-                gamma_a_plus_n,
-                ftake_star(q_p_gamma, [addn_([a, index, Fix(1L)])]),
-              ),
-              power(z, index),
-            ),
-            index,
-            Fix(0L),
-            add2(n, Fix(-1L)),
-          ))
-        }),
+        mul3(
+          power(z, a),
+          power(q_d__pcte, mul2(Fix(-1L), z)),
+          {
+            let gamma_a_plus_n = ftake_star(q_p_gamma, [add2(a, n)])
+            let index = gensumindex()
+            with_special(q_d_simpsum, t, () => {
+              simpsum1(
+                mul2(
+                  div(
+                    gamma_a_plus_n,
+                    ftake_star(q_p_gamma, [addn_([a, index, Fix(1L)])]),
+                  ),
+                  power(z, index),
+                ),
+                index,
+                Fix(0L),
+                add2(n, Fix(-1L)),
+              )
+            })
+          },
+        ),
       )
     } else if num_lt(n, Fix(0L)) {
       n = num_neg(n)
@@ -534,25 +513,27 @@ fn gamma_incomplete_lower_expand(a : Value, z : Value) -> Value raise {
       //       * sum(gamma(a-n)/gamma(a-k)*z^(-k),k,0,n-1)
       let gamma_a_n = ftake_star(q_p_gamma, [sub(a, n)])
       let index = gensumindex()
-      with_special(q_d_simpsum, t, () => add2(
-        mul2(
-          div(gamma_a_n, mk(q_p_gamma, [a])),
-          simplify(mk(q_p_gamma_incomplete_lower, [a, z])),
-        ),
-        mul3(
-          power(z, sub(a, Fix(1L))),
-          power(q_d__pcte, mul2(Fix(-1L), z)),
-          simpsum1(
-            mul2(
-              div(gamma_a_n, ftake_star(q_p_gamma, [sub(a, index)])),
-              power(z, mul2(Fix(-1L), index)),
-            ),
-            index,
-            Fix(0L),
-            add2(n, Fix(-1L)),
+      with_special(q_d_simpsum, t, () => {
+        add2(
+          mul2(
+            div(gamma_a_n, mk(q_p_gamma, [a])),
+            simplify(mk(q_p_gamma_incomplete_lower, [a, z])),
           ),
-        ),
-      ))
+          mul3(
+            power(z, sub(a, Fix(1L))),
+            power(q_d__pcte, mul2(Fix(-1L), z)),
+            simpsum1(
+              mul2(
+                div(gamma_a_n, ftake_star(q_p_gamma, [sub(a, index)])),
+                power(z, mul2(Fix(-1L), index)),
+              ),
+              index,
+              Fix(0L),
+              add2(n, Fix(-1L)),
+            ),
+          ),
+        )
+      })
     } else {
       Nil
     }
@@ -614,10 +595,9 @@ fn gamma1__simp_gamma_incomplete(
   z : Value,
 ) -> Value raise {
   let mut a = a0
-  let give_up = () => eqtest(
-    cons(list1(q_p_gamma_incomplete), list2(a0, z)),
-    form,
-  )
+  let give_up = () => {
+    eqtest(cons(list1(q_p_gamma_incomplete), list2(a0, z)), form)
+  }
   let args = list2(a, z)
   // Check for specific values
   if zerop1(z).truthy() {
@@ -658,19 +638,13 @@ fn gamma1__simp_gamma_incomplete(
       // the numerical routine for the Exponential Integral E(n,z). The
       // routine is called with a positive integer!.
       a = truncate1(a)
-      complexify(
-        num_mul(expt(z, a), expintegral_e(num_sub(Fix(1L), a), z)),
-      )
+      complexify(num_mul(expt(z, a), expintegral_e(num_sub(Fix(1L), a), z)))
     } else {
       complexify(gamma_h_incomplete(a, z))
     }
   } else if complex_float_numerical_eval_p(args).truthy() {
     if gamma1__debug() {
-      format(
-        t,
-        "~&SIMP-GAMMA-INCOMPLETE in complex-float-numerical-eval-p~%",
-        [],
-      )
+      format(t, "~&SIMP-GAMMA-INCOMPLETE in complex-float-numerical-eval-p~%", [])
       |> ignore
     }
     // a and z are Maxima numbers, at least one is a complex value and we
@@ -687,9 +661,7 @@ fn gamma1__simp_gamma_incomplete(
       ) {
       // Call expintegral-e. See comment above.
       ca = truncate1(realpart(ca))
-      complexify(
-        num_mul(expt(cz, ca), expintegral_e(num_sub(Fix(1L), ca), cz)),
-      )
+      complexify(num_mul(expt(cz, ca), expintegral_e(num_sub(Fix(1L), ca), cz)))
     } else {
       complexify(gamma_h_incomplete(ca, cz))
     }
@@ -735,9 +707,7 @@ fn gamma1__simp_gamma_incomplete(
         eq(d_sign(d_realpart(ca)), q_d_zero) ||
         (
           eq(
-            d_sign(
-              sub(d_realpart(ca), ftake(q_p_truncate, [d_realpart(ca)])),
-            ),
+            d_sign(sub(d_realpart(ca), ftake(q_p_truncate, [d_realpart(ca)]))),
             q_d_zero,
           ) &&
           eq(d_sign(d_realpart(ca)), q_d_neg)
@@ -745,11 +715,7 @@ fn gamma1__simp_gamma_incomplete(
       ) {
       // Call bfloat-expintegral-e. See comment above.
       if gamma1__debug() {
-        format(
-          t,
-          "~& bigfloat-numerical-eval-p calls bfloat-expintegral-e~%",
-          [],
-        )
+        format(t, "~& bigfloat-numerical-eval-p calls bfloat-expintegral-e~%", [])
         |> ignore
       }
       a = ftake(q_p_truncate, [d_realpart(a)])
@@ -765,10 +731,7 @@ fn gamma1__simp_gamma_incomplete(
     let sgn = d_sign(a)
     if eq(sgn, q_d_zero) {
       addn_([
-        mul2(
-          Fix(-1L),
-          simplify(mk(q_p_expintegral_ei, [mul2(Fix(-1L), z)])),
-        ),
+        mul2(Fix(-1L), simplify(mk(q_p_expintegral_ei, [mul2(Fix(-1L), z)]))),
         mul2(
           gamma1__rat_half(),
           sub(
@@ -779,21 +742,25 @@ fn gamma1__simp_gamma_incomplete(
         mul2(Fix(-1L), simplify(mk(q_p_log, [z]))),
       ])
     } else if gamma1__sign_in(sgn, [q_d_pos, q_d_pz]) {
-      mul3(simplify(mk(q_p_gamma, [a])), power(q_d__pcte, mul2(Fix(-1L), z)), {
-        let index = gensumindex()
-        simpsum1(
-          div(
-            power(z, index),
-            // Simplify gamma, but do not expand to avoid division by zero.
-            with_special(q_d_gamma_expand, Nil, () => simplify(
-              mk(q_p_gamma, [add2(index, Fix(1L))]),
-            )),
-          ),
-          index,
-          Fix(0L),
-          sub(a, Fix(1L)),
-        )
-      })
+      mul3(
+        simplify(mk(q_p_gamma, [a])),
+        power(q_d__pcte, mul2(Fix(-1L), z)),
+        {
+          let index = gensumindex()
+          simpsum1(
+            div(
+              power(z, index),
+              // Simplify gamma, but do not expand to avoid division by zero.
+              with_special(q_d_gamma_expand, Nil, () => {
+                simplify(mk(q_p_gamma, [add2(index, Fix(1L))]))
+              }),
+            ),
+            index,
+            Fix(0L),
+            sub(a, Fix(1L)),
+          )
+        },
+      )
     } else if gamma1__sign_in(sgn, [q_d_neg, q_d_nz]) {
       sub(
         mul2(
@@ -813,18 +780,21 @@ fn gamma1__simp_gamma_incomplete(
             simplify(mk(q_p_log, [z])),
           ]),
         ),
-        mul2(power(q_d__pcte, mul2(Fix(-1L), z)), {
-          let index = gensumindex()
-          simpsum1(
-            div(
-              power(z, addn_([index, a, Fix(-1L)])),
-              simplify(mk(q_d_pochhammer, [a, index])),
-            ),
-            index,
-            Fix(1L),
-            mul2(Fix(-1L), a),
-          )
-        }),
+        mul2(
+          power(q_d__pcte, mul2(Fix(-1L), z)),
+          {
+            let index = gensumindex()
+            simpsum1(
+              div(
+                power(z, addn_([index, a, Fix(-1L)])),
+                simplify(mk(q_d_pochhammer, [a, index])),
+              ),
+              index,
+              Fix(1L),
+              mul2(Fix(-1L), a),
+            )
+          },
+        ),
       )
     } else {
       give_up()
@@ -923,22 +893,26 @@ fn gamma1__simp_gamma_incomplete(
           simplify(mk(q_d_pochhammer, [a, n])),
           simplify(mk(q_p_gamma_incomplete, [a, z])),
         ),
-        mul3(power(q_d__pcte, mul2(Fix(-1L), z)), power(z, a), {
-          let gamma_a_plus_n = ftake_star(q_p_gamma, [add2(a, n)])
-          let index = gensumindex()
-          simpsum1(
-            mul2(
-              div(
-                gamma_a_plus_n,
-                ftake_star(q_p_gamma, [addn_([a, index, Fix(1L)])]),
+        mul3(
+          power(q_d__pcte, mul2(Fix(-1L), z)),
+          power(z, a),
+          {
+            let gamma_a_plus_n = ftake_star(q_p_gamma, [add2(a, n)])
+            let index = gensumindex()
+            simpsum1(
+              mul2(
+                div(
+                  gamma_a_plus_n,
+                  ftake_star(q_p_gamma, [addn_([a, index, Fix(1L)])]),
+                ),
+                power(z, index),
               ),
-              power(z, index),
-            ),
-            index,
-            Fix(0L),
-            add2(n, Fix(-1L)),
-          )
-        }),
+              index,
+              Fix(0L),
+              add2(n, Fix(-1L)),
+            )
+          },
+        ),
       )
     } else if num_lt(n, Fix(0L)) {
       n = num_neg(n)
@@ -949,24 +923,25 @@ fn gamma1__simp_gamma_incomplete(
       //     -z^(a-n)*sum(z^k/pochhammer(a-n,k+1),k,0,n-1)
       sub(
         div(
-          mul2(
-            power(Fix(-1L), n),
-            simplify(mk(q_p_gamma_incomplete, [a, z])),
-          ),
+          mul2(power(Fix(-1L), n), simplify(mk(q_p_gamma_incomplete, [a, z]))),
           simplify(mk(q_d_pochhammer, [sub(Fix(1L), a), n])),
         ),
-        mul3(power(q_d__pcte, mul2(Fix(-1L), z)), power(z, sub(a, n)), {
-          let index = gensumindex()
-          simpsum1(
-            div(
-              power(z, index),
-              simplify(mk(q_d_pochhammer, [sub(a, n), add2(index, Fix(1L))])),
-            ),
-            index,
-            Fix(0L),
-            sub(n, Fix(1L)),
-          )
-        }),
+        mul3(
+          power(q_d__pcte, mul2(Fix(-1L), z)),
+          power(z, sub(a, n)),
+          {
+            let index = gensumindex()
+            simpsum1(
+              div(
+                power(z, index),
+                simplify(mk(q_d_pochhammer, [sub(a, n), add2(index, Fix(1L))])),
+              ),
+              index,
+              Fix(0L),
+              sub(n, Fix(1L)),
+            )
+          },
+        ),
       )
     } else {
       Nil
@@ -1042,7 +1017,7 @@ fn gamma1__simp_gamma_incomplete(
 fn gamma_h_incomplete(
   a : Value,
   x : Value,
-  regularized? : Value = Nil,
+  regularized~ : Value = Nil,
 ) -> Value raise {
   let x = num_add(
     x,
@@ -1060,11 +1035,13 @@ fn gamma_h_incomplete(
   // factor carefully to avoid unnecessary overflow if possible.
   let factor = if regularized.truthy() {
     let r = try_float_computation(
-      lfunc("gamma-incomplete-factor", _ => if complexp(a) {
-        num_div(num_mul(expt(x, a), lexp(num_neg(x))), gamma_lanczos(a))
-      } else {
-        // gammafloat is more accurate for real values of a.
-        num_div(num_mul(expt(x, a), lexp(num_neg(x))), gammafloat(a))
+      lfunc("gamma-incomplete-factor", _ => {
+        if complexp(a) {
+          num_div(num_mul(expt(x, a), lexp(num_neg(x))), gamma_lanczos(a))
+        } else {
+          // gammafloat is more accurate for real values of a.
+          num_div(num_mul(expt(x, a), lexp(num_neg(x))), gammafloat(a))
+        }
       }),
     )
     if r.truthy() {
@@ -1082,10 +1059,9 @@ fn gamma_h_incomplete(
     }
   } else {
     let r = try_float_computation(
-      lfunc("gamma-incomplete-factor", _ => num_mul(
-        expt(x, a),
-        lexp(num_neg(x)),
-      )),
+      lfunc("gamma-incomplete-factor", _ => {
+        num_mul(expt(x, a), lexp(num_neg(x)))
+      }),
     )
     if r.truthy() {
       r
@@ -1171,19 +1147,21 @@ fn p_gamma_h_incomplete(a : Value, x : Value) -> (Value, Value) raise {
           (gamma1__q_debug_cf_eval, symval(q_ear_debug_gamma)),
           (gamma1__q_max_cf_iterations, symval(q_ear_gamma_incomplete_maxit)),
         ],
-        () => bf_inv(
-          bf_lentz(
-            lfunc("gamma-incomplete-cf-b", args => bf_add(arg(args, 0), a)),
-            lfunc("gamma-incomplete-cf-a", args => {
-              let n = arg(args, 0)
-              if evenp(n) {
-                bf_mul(ash(n, -1), x)
-              } else {
-                bf_neg(bf_mul(bf_add(a, ash(n, -1)), x))
-              }
-            }),
-          ),
-        ),
+        () => {
+          bf_inv(
+            bf_lentz(
+              lfunc("gamma-incomplete-cf-b", args => bf_add(arg(args, 0), a)),
+              lfunc("gamma-incomplete-cf-a", args => {
+                let n = arg(args, 0)
+                if evenp(n) {
+                  bf_mul(ash(n, -1), x)
+                } else {
+                  bf_neg(bf_mul(bf_add(a, ash(n, -1)), x))
+                }
+              }),
+            ),
+          )
+        },
       )
       (v, t)
     } else {
@@ -1197,14 +1175,7 @@ fn p_gamma_h_incomplete(a : Value, x : Value) -> (Value, Value) raise {
       let mut c = num_div(Flo(1.0), gm_min)
       let mut d = {
         let b0 = num_sub(b, Flo(2.0))
-        num_div(
-          Flo(1.0),
-          if num_lt(num_abs(b0), gm_min) {
-            gm_min
-          } else {
-            b0
-          },
-        )
+        num_div(Flo(1.0), if num_lt(num_abs(b0), gm_min) { gm_min } else { b0 })
       }
       let mut h = d
       let mut del : Value = Flo(0.0)
@@ -1372,7 +1343,11 @@ fn bfloat_gamma_incomplete(a : Value, x : Value) -> Value raise {
         del = mul2(d, c)
         h = mul2(h, del)
         if eq(d_sign(sub(gamma1__mabs(sub(del, Flo(1.0))), gm_eps)), q_d_neg) {
-          return mul3(h, power(x, a), power(d_bfloat(q_d__pcte), mul2(Fix(-1L), x)))
+          return mul3(
+            h,
+            power(x, a),
+            power(d_bfloat(q_d__pcte), mul2(Fix(-1L), x)),
+          )
         }
         i = i + 1
         an = mul2(int(i), sub(a, int(i)))
@@ -1429,7 +1404,11 @@ fn bfloat_gamma_incomplete(a : Value, x : Value) -> Value raise {
         return sub(
           simplify(mk(q_p_gamma, [a])),
           d_rectform(
-            mul3(sum, power(x, a), power(d_bfloat(q_d__pcte), mul2(Fix(-1L), x))),
+            mul3(
+              sum,
+              power(x, a),
+              power(d_bfloat(q_d__pcte), mul2(Fix(-1L), x)),
+            ),
           ),
         )
       }
@@ -1474,15 +1453,11 @@ fn complex_bfloat_gamma_incomplete(a : Value, x : Value) -> Value raise {
       ),
       q_d_pos,
     ) {
-    if !(
-        eq(d_sign(d_realpart(x)), q_d_neg) &&
-        eq(
-          d_sign(
-            sub(gamma1__mabs(d_imagpart(x)), gamma1__mabs(d_realpart(x))),
-          ),
-          q_d_neg,
-        )
-      ) {
+    if !(eq(d_sign(d_realpart(x)), q_d_neg) &&
+      eq(
+        d_sign(sub(gamma1__mabs(d_imagpart(x)), gamma1__mabs(d_realpart(x)))),
+        q_d_neg,
+      )) {
       // Expansion in continued fractions of the Incomplete Gamma function
       if gamma1__debug() {
         format(t, "~&in continued fractions:~%", []) |> ignore
@@ -1655,10 +1630,12 @@ fn simp__pctgamma_incomplete_generalized(
   let z2 = simpcheck(nth(3, form), p__pctsimpflag)
   let b = bind(q_d_simpsum, t)
   defer unbind(b)
-  let give_up = () => eqtest(
-    cons(list1(q_p_gamma_incomplete_generalized), list3(a, z1, z2)),
-    form,
-  )
+  let give_up = () => {
+    eqtest(
+      cons(list1(q_p_gamma_incomplete_generalized), list3(a, z1, z2)),
+      form,
+    )
+  }
   let args = list3(a, z1, z2)
   // Check for specific values
   if zerop1(z2).truthy() {
@@ -1700,7 +1677,9 @@ fn simp__pctgamma_incomplete_generalized(
     let ca = complex(d_float(d_realpart(a)), i=d_float(d_imagpart(a)))
     let cz1 = complex(d_float(d_realpart(z1)), i=d_float(d_imagpart(z1)))
     let cz2 = complex(d_float(d_realpart(z2)), i=d_float(d_imagpart(z2)))
-    complexify(num_sub(gamma_h_incomplete(ca, cz1), gamma_h_incomplete(ca, cz2)))
+    complexify(
+      num_sub(gamma_h_incomplete(ca, cz1), gamma_h_incomplete(ca, cz2)),
+    )
   } else if bigfloat_numerical_eval_p(args).truthy() {
     sub(
       bfloat_gamma_incomplete(d_bfloat(a), d_bfloat(z1)),
@@ -1735,30 +1714,37 @@ fn simp__pctgamma_incomplete_generalized(
         simplify(mk(q_d_pochhammer, [a, n])),
         addn_([
           simplify(mk(q_p_gamma_incomplete_generalized, [a, z1, z2])),
-          mul2(power(q_d__pcte, mul2(Fix(-1L), z1)), {
-            let index = gensumindex()
-            simpsum1(
-              div(
-                power(z1, addn_([a, index, Fix(-1L)])),
-                simplify(mk(q_d_pochhammer, [a, index])),
-              ),
-              index,
-              Fix(1L),
-              n,
-            )
-          }),
-          mul3(Fix(-1L), power(q_d__pcte, mul2(Fix(-1L), z2)), {
-            let index = gensumindex()
-            simpsum1(
-              div(
-                power(z2, addn_([a, index, Fix(-1L)])),
-                simplify(mk(q_d_pochhammer, [a, index])),
-              ),
-              index,
-              Fix(1L),
-              n,
-            )
-          }),
+          mul2(
+            power(q_d__pcte, mul2(Fix(-1L), z1)),
+            {
+              let index = gensumindex()
+              simpsum1(
+                div(
+                  power(z1, addn_([a, index, Fix(-1L)])),
+                  simplify(mk(q_d_pochhammer, [a, index])),
+                ),
+                index,
+                Fix(1L),
+                n,
+              )
+            },
+          ),
+          mul3(
+            Fix(-1L),
+            power(q_d__pcte, mul2(Fix(-1L), z2)),
+            {
+              let index = gensumindex()
+              simpsum1(
+                div(
+                  power(z2, addn_([a, index, Fix(-1L)])),
+                  simplify(mk(q_d_pochhammer, [a, index])),
+                ),
+                index,
+                Fix(1L),
+                n,
+              )
+            },
+          ),
         ]),
       )
     } else if num_lt(n, Fix(0L)) {
@@ -1771,30 +1757,37 @@ fn simp__pctgamma_incomplete_generalized(
           ),
           simplify(mk(q_p_gamma_incomplete_generalized, [a, z1, z2])),
         ),
-        mul3(Fix(-1L), power(q_d__pcte, mul2(Fix(-1L), z1)), {
-          let index = gensumindex()
-          simpsum1(
-            div(
-              power(z1, addn_([a, index, num_neg(n), Fix(-1L)])),
-              simplify(mk(q_d_pochhammer, [sub(a, n), index])),
-            ),
-            index,
-            Fix(1L),
-            n,
-          )
-        }),
-        mul2(power(q_d__pcte, mul2(Fix(-1L), z2)), {
-          let index = gensumindex()
-          simpsum1(
-            div(
-              power(z2, addn_([a, index, num_neg(n), Fix(-1L)])),
-              simplify(mk(q_d_pochhammer, [sub(a, n), index])),
-            ),
-            index,
-            Fix(1L),
-            n,
-          )
-        }),
+        mul3(
+          Fix(-1L),
+          power(q_d__pcte, mul2(Fix(-1L), z1)),
+          {
+            let index = gensumindex()
+            simpsum1(
+              div(
+                power(z1, addn_([a, index, num_neg(n), Fix(-1L)])),
+                simplify(mk(q_d_pochhammer, [sub(a, n), index])),
+              ),
+              index,
+              Fix(1L),
+              n,
+            )
+          },
+        ),
+        mul2(
+          power(q_d__pcte, mul2(Fix(-1L), z2)),
+          {
+            let index = gensumindex()
+            simpsum1(
+              div(
+                power(z2, addn_([a, index, num_neg(n), Fix(-1L)])),
+                simplify(mk(q_d_pochhammer, [sub(a, n), index])),
+              ),
+              index,
+              Fix(1L),
+              n,
+            )
+          },
+        ),
       ])
     } else {
       Nil
@@ -1860,10 +1853,9 @@ fn simp__pctgamma_incomplete_regularized(
   let z = simpcheck(nth(2, form), p__pctsimpflag)
   let b = bind(q_d_simpsum, t)
   defer unbind(b)
-  let give_up = () => eqtest(
-    cons(list1(q_p_gamma_incomplete_regularized), list2(a, z)),
-    form,
-  )
+  let give_up = () => {
+    eqtest(cons(list1(q_p_gamma_incomplete_regularized), list2(a, z)), form)
+  }
   let args = list2(a, z)
   // Check for specific values
   if zerop1(z).truthy() {
@@ -1913,27 +1905,33 @@ fn simp__pctgamma_incomplete_regularized(
       mul2(q_d__pcti, d_bfloat(d_imagpart(z))),
     )
     d_rectform(
-      div(complex_bfloat_gamma_incomplete(ca, cz), simplify(mk(q_p_gamma, [ca]))),
+      div(
+        complex_bfloat_gamma_incomplete(ca, cz),
+        simplify(mk(q_p_gamma, [ca])),
+      ),
     )
   } else if symval(q_d_gamma_expand).truthy() && integerp(a) {
     // Check for transformations and argument simplification
     // An integer. Expand the expression.
     let sgn = d_sign(a)
     if gamma1__sign_in(sgn, [q_d_pos, q_d_pz]) {
-      mul2(power(q_d__pcte, mul2(Fix(-1L), z)), {
-        let index = gensumindex()
-        simpsum1(
-          div(
-            power(z, index),
-            with_special(q_d_gamma_expand, Nil, () => simplify(
-              mk(q_p_gamma, [add2(index, Fix(1L))]),
-            )),
-          ),
-          index,
-          Fix(0L),
-          sub(a, Fix(1L)),
-        )
-      })
+      mul2(
+        power(q_d__pcte, mul2(Fix(-1L), z)),
+        {
+          let index = gensumindex()
+          simpsum1(
+            div(
+              power(z, index),
+              with_special(q_d_gamma_expand, Nil, () => {
+                simplify(mk(q_p_gamma, [add2(index, Fix(1L))]))
+              }),
+            ),
+            index,
+            Fix(0L),
+            sub(a, Fix(1L)),
+          )
+        },
+      )
     } else if gamma1__sign_in(sgn, [q_d_neg, q_d_nz]) {
       Fix(0L)
     } else {
@@ -2099,10 +2097,7 @@ fn simp__pctgamma_incomplete_regularized(
     //   = 1 - gamma_incomplete_lower(a,z)/gamma(a)
     sub(
       Fix(1L),
-      div(
-        ftake(q_p_gamma_incomplete_lower, [a, z]),
-        ftake(q_p_gamma, [a]),
-      ),
+      div(ftake(q_p_gamma_incomplete_lower, [a, z]), ftake(q_p_gamma, [a])),
     )
   } else {
     give_up()
@@ -2128,10 +2123,7 @@ fn init_gamma() -> Unit raise {
   defmvar(
     q_d_erf_representation,
     val=Nil,
-    list([
-      kw("setting-list"),
-      list([Nil, t, q_p_erf, q_p_erfc, q_p_erfi]),
-    ]),
+    list([kw("setting-list"), list([Nil, t, q_p_erf, q_p_erfc, q_p_erfi])]),
   )
   |> ignore
   defmvar(q_d_erf__pctiargs, val=Nil, Nil) |> ignore
@@ -2146,17 +2138,9 @@ fn init_gamma() -> Unit raise {
   |> ignore
   set_lbp_and_rbp(q_d_op_bang_bang, Fix(160L), Nil) |> ignore
   // Pretty-printer display double_factorial(n) as n!! .
-  setf_get(
-    q_p_double_factorial,
-    q_dissym,
-    list2(Char('!'), Char('!')),
-  )
+  setf_get(q_p_double_factorial, q_dissym, list2(Char('!'), Char('!')))
   |> ignore
-  setf_get(
-    q_d_double_factorial,
-    q_dissym,
-    list2(Char('!'), Char('!')),
-  )
+  setf_get(q_d_double_factorial, q_dissym, list2(Char('!'), Char('!')))
   |> ignore
   setf_get(q_p_double_factorial, q_dimension, q_dimension_postfix) |> ignore
   setf_get(q_d_double_factorial, q_dimension, q_dimension_postfix) |> ignore
@@ -2173,22 +2157,18 @@ fn init_gamma() -> Unit raise {
   ])
   // *debug-gamma* is a literal defvar (gen_vars).
   // Incomplete Gamma distributes over bags
-  putprop(q_p_gamma_incomplete, gamma1__bags(), q_distribute_over)
-  |> ignore
+  putprop(q_p_gamma_incomplete, gamma1__bags(), q_distribute_over) |> ignore
   putprop(
-    q_p_gamma_incomplete,
-    q_conjugate_gamma_incomplete,
-    q_conjugate_function,
+    q_p_gamma_incomplete, q_conjugate_gamma_incomplete, q_conjugate_function,
   )
   |> ignore
   // Derivative of the Incomplete Gamma function
   gamma1__defgrad(q_p_gamma_incomplete, [
     list2(q_d_a, q_d_z),
     // wrt a
-    lfunc("gamma_incomplete-grad-a", args => gamma1__gamma_incomplete_grad_a(
-      arg(args, 0),
-      arg(args, 1),
-    )),
+    lfunc("gamma_incomplete-grad-a", args => {
+      gamma1__gamma_incomplete_grad_a(arg(args, 0), arg(args, 1))
+    }),
     // wrt z
     maxima_lit("-(%e^-z*z^(a-1))"),
   ])
@@ -2202,9 +2182,7 @@ fn init_gamma() -> Unit raise {
   )
   |> ignore
   putprop(
-    q_p_gamma_incomplete,
-    q_simplim_pctgamma_incomplete,
-    q_simplim_pctfunction,
+    q_p_gamma_incomplete, q_simplim_pctgamma_incomplete, q_simplim_pctfunction,
   )
   |> ignore
   // Lower incomplete gamma
@@ -2224,16 +2202,10 @@ fn init_gamma() -> Unit raise {
   )
   // Generalized Incomplete Gamma function
   putprop(
-    q_p_gamma_incomplete_generalized,
-    q_conjugate_gamma_incomplete_generalized,
-    q_conjugate_function,
+    q_p_gamma_incomplete_generalized, q_conjugate_gamma_incomplete_generalized, q_conjugate_function,
   )
   |> ignore
-  putprop(
-    q_p_gamma_incomplete_generalized,
-    gamma1__bags(),
-    q_distribute_over,
-  )
+  putprop(q_p_gamma_incomplete_generalized, gamma1__bags(), q_distribute_over)
   |> ignore
   gamma1__defgrad(q_p_gamma_incomplete_generalized, [
     list3(q_d_a, q_d_z1, q_d_z2),
@@ -2250,16 +2222,10 @@ fn init_gamma() -> Unit raise {
   ])
   // Regularized Incomplete Gamma function
   putprop(
-    q_p_gamma_incomplete_regularized,
-    q_conjugate_gamma_incomplete_regularized,
-    q_conjugate_function,
+    q_p_gamma_incomplete_regularized, q_conjugate_gamma_incomplete_regularized, q_conjugate_function,
   )
   |> ignore
-  putprop(
-    q_p_gamma_incomplete_regularized,
-    gamma1__bags(),
-    q_distribute_over,
-  )
+  putprop(q_p_gamma_incomplete_regularized, gamma1__bags(), q_distribute_over)
   |> ignore
   gamma1__defgrad(q_p_gamma_incomplete_regularized, [
     list2(q_d_a, q_d_z),

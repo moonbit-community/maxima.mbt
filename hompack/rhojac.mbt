@@ -2,25 +2,38 @@
 // share/{hompack/lisp,lapack/blas}/rhojac.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine RHOJAC (share/{hompack/lisp,lapack/blas}/rhojac.lisp).
-pub fn rhojac(a : FixedArray[Double], a_off : Int, lambda_ : Double, x : FixedArray[Double], x_off : Int, v : FixedArray[Double], v_off : Int, k : Int, par : FixedArray[Double], par_off : Int, ipar : FixedArray[Int], ipar_off : Int) -> Double {
+pub fn rhojac(
+  a : FixedArray[Double],
+  a_off : Int32,
+  lambda_ : Double,
+  x : FixedArray[Double],
+  x_off : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  k : Int32,
+  par : FixedArray[Double],
+  par_off : Int32,
+  ipar : FixedArray[Int32],
+  ipar_off : Int32,
+) -> Double {
   let mut lambda_ = lambda_
-  let mut j : Int = 0
-  let mut n : Int = 0
-  let mut n2 : Int = 0
+  let mut j : Int32 = 0
+  let mut n : Int32 = 0
+  let mut n2 : Int32 = 0
   n = ipar[ipar_off + (1 - 1)]
   n2 = 2 * n
   if k == 1 {
-    if lambda_ < ((Float::from_double(0.0)).to_double()) {
-      lambda_ = (Float::from_double(0.0)).to_double()
+    if lambda_ < Float::from_double(0.0).to_double() {
+      lambda_ = Float::from_double(0.0).to_double()
     }
     hfunp(a, a_off, lambda_, x, x_off, par, par_off, ipar, ipar_off)
     let mut cnt2 = i_max(0, (n2 - 1 + 1) / 1)
     j = 1
     while cnt2 > 0 {
-      v[v_off + (j - 1)] = par[par_off + ((ipar[ipar_off + (8 - 1)] + (j - 1)) - 1)]
+      v[v_off + (j - 1)] = par[par_off +
+        (ipar[ipar_off + (8 - 1)] + (j - 1) - 1)]
       j = j + 1
       cnt2 = cnt2 - 1
     }
@@ -29,7 +42,8 @@ pub fn rhojac(a : FixedArray[Double], a_off : Int, lambda_ : Double, x : FixedAr
     let mut cnt3 = i_max(0, (n2 - 1 + 1) / 1)
     j = 1
     while cnt3 > 0 {
-      v[v_off + (j - 1)] = par[par_off + (((ipar[ipar_off + (7 - 1)] + (j - 1)) + (n2 * (k - 2))) - 1)]
+      v[v_off + (j - 1)] = par[par_off +
+        (ipar[ipar_off + (7 - 1)] + (j - 1) + n2 * (k - 2) - 1)]
       j = j + 1
       cnt3 = cnt3 - 1
     }

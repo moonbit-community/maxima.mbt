@@ -2,21 +2,26 @@
 // share/{hompack/lisp,lapack/blas}/mfacds.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine MFACDS (share/{hompack/lisp,lapack/blas}/mfacds.lisp).
-pub fn mfacds(nn : Int, q : FixedArray[Double], q_off : Int, lenaa : Int, maxa : FixedArray[Int]) -> Unit {
-  let mut i : Int = 0
-  let mut imax : Int = 0
-  let mut lenq : Int = 0
-  let mut nq : Int = 0
+pub fn mfacds(
+  nn : Int32,
+  q : FixedArray[Double],
+  q_off : Int32,
+  lenaa : Int32,
+  maxa : FixedArray[Int32],
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut imax : Int32 = 0
+  let mut lenq : Int32 = 0
+  let mut nq : Int32 = 0
   nq = nn + 1
-  imax = (maxa[(nn + 2) - 1] - lenaa) - 2
-  lenq = maxa[(nn + 2) - 1] - 1
+  imax = maxa[nn + 2 - 1] - lenaa - 2
+  lenq = maxa[nn + 2 - 1] - 1
   let mut cnt2 = i_max(0, (imax - 1 + 1) / 1)
   i = 1
   while cnt2 > 0 {
-    q[q_off + ((lenaa + i) - 1)] = (Float::from_double(0.0)).to_double()
+    q[q_off + (lenaa + i - 1)] = Float::from_double(0.0).to_double()
     i = i + 1
     cnt2 = cnt2 - 1
   }

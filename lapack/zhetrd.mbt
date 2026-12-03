@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zhetrd.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zhetrd_one : Double = 1.0
 
@@ -11,34 +10,48 @@ let zhetrd_cone : Complex = cplx(1.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZHETRD (share/lapack/{blas,lapack}/zhetrd.lisp).
-pub fn zhetrd(uplo : String, n : Int, a : FixedArray[Complex], lda : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : Int, tau : FixedArray[Complex], tau_off : Int, work : FixedArray[Complex], work_off : Int, lwork : Int, info : Int) -> Int {
+pub fn zhetrd(
+  uplo : String,
+  n : Int32,
+  a : FixedArray[Complex],
+  lda : Int32,
+  d : FixedArray[Double],
+  e : FixedArray[Double],
+  e_off : Int32,
+  tau : FixedArray[Complex],
+  tau_off : Int32,
+  work : FixedArray[Complex],
+  work_off : Int32,
+  lwork : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
-  let mut i : Int = 0
-  let mut iinfo : Int = 0
-  let mut iws : Int = 0
-  let mut j : Int = 0
-  let mut kk : Int = 0
-  let mut ldwork : Int = 0
-  let mut lwkopt : Int = 0
-  let mut nb : Int = 0
-  let mut nbmin : Int = 0
-  let mut nx : Int = 0
+  let mut i : Int32 = 0
+  let mut iinfo : Int32 = 0
+  let mut iws : Int32 = 0
+  let mut j : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut ldwork : Int32 = 0
+  let mut lwkopt : Int32 = 0
+  let mut nb : Int32 = 0
+  let mut nbmin : Int32 = 0
+  let mut nx : Int32 = 0
   let mut lquery : Bool = false
   let mut upper : Bool = false
   info = 0
   upper = lsame(uplo, "U")
-  lquery = lwork == (-1)
-  if !upper && !(lsame(uplo, "L")) {
+  lquery = lwork == -1
+  if !upper && !lsame(uplo, "L") {
     info = -1
   } else if n < 0 {
     info = -2
-  } else if lda < (i_max(1, n)) {
+  } else if lda < i_max(1, n) {
     info = -4
-  } else if (lwork < 1) && !lquery {
+  } else if lwork < 1 && !lquery {
     info = -9
   }
   if info == 0 {
-    nb = ilaenv(1, "ZHETRD", uplo, n, (-1), (-1), (-1))
+    nb = ilaenv(1, "ZHETRD", uplo, n, -1, -1, -1)
     lwkopt = n * nb
     work[work_off + (1 - 1)] = cplx(lwkopt.to_double(), 0.0)
   }
@@ -54,14 +67,14 @@ pub fn zhetrd(uplo : String, n : Int, a : FixedArray[Complex], lda : Int, d : Fi
   }
   nx = n
   iws = 1
-  if (nb > 1) && (nb < n) {
-    nx = i_max(nb, ilaenv(3, "ZHETRD", uplo, n, (-1), (-1), (-1)))
+  if nb > 1 && nb < n {
+    nx = i_max(nb, ilaenv(3, "ZHETRD", uplo, n, -1, -1, -1))
     if nx < n {
       ldwork = n
       iws = ldwork * nb
       if lwork < iws {
-        nb = i_max((lwork / ldwork), 1)
-        nbmin = ilaenv(2, "ZHETRD", uplo, n, (-1), (-1), (-1))
+        nb = i_max(lwork / ldwork, 1)
+        nbmin = ilaenv(2, "ZHETRD", uplo, n, -1, -1, -1)
         if nb < nbmin {
           nx = n
         }
@@ -73,45 +86,118 @@ pub fn zhetrd(uplo : String, n : Int, a : FixedArray[Complex], lda : Int, d : Fi
     nb = 1
   }
   if upper {
-    kk = n - (((((n - nx) + nb) - 1) / nb) * nb)
+    kk = n - (n - nx + nb - 1) / nb * nb
     let step3 = -nb
-    let mut cnt2 = i_max(0, ((kk + 1) - ((n + (-nb)) + 1) + step3) / step3)
-    i = (n + (-nb)) + 1
+    let mut cnt2 = i_max(0, (kk + 1 - (n + -nb + 1) + step3) / step3)
+    i = n + -nb + 1
     while cnt2 > 0 {
-      zlatrd(uplo, ((i + nb) - 1), nb, a, 0, lda, e, e_off, tau, tau_off, work, work_off, ldwork)
-      zher2k(uplo, "No transpose", (i - 1), nb, c_neg(zhetrd_cone), a, (1 - 1) + lda * (i - 1), lda, work, work_off, ldwork, zhetrd_one, a, 0, lda)
-      let mut cnt4 = i_max(0, (((i + nb) + (-1)) - i + 1) / 1)
+      zlatrd(
+        uplo,
+        i + nb - 1,
+        nb,
+        a,
+        0,
+        lda,
+        e,
+        e_off,
+        tau,
+        tau_off,
+        work,
+        work_off,
+        ldwork,
+      )
+      zher2k(
+        uplo,
+        "No transpose",
+        i - 1,
+        nb,
+        c_neg(zhetrd_cone),
+        a,
+        1 - 1 + lda * (i - 1),
+        lda,
+        work,
+        work_off,
+        ldwork,
+        zhetrd_one,
+        a,
+        0,
+        lda,
+      )
+      let mut cnt4 = i_max(0, (i + nb + -1 - i + 1) / 1)
       j = i
       while cnt4 > 0 {
-        a[((j - 1) - 1) + lda * (j - 1)] = cplx(e[e_off + ((j - 1) - 1)], 0.0)
-        d[j - 1] = a[(j - 1) + lda * (j - 1)].re
+        a[j - 1 - 1 + lda * (j - 1)] = cplx(e[e_off + (j - 1 - 1)], 0.0)
+        d[j - 1] = a[j - 1 + lda * (j - 1)].re
         j = j + 1
         cnt4 = cnt4 - 1
       }
-      i = i + (-nb)
+      i = i + -nb
       cnt2 = cnt2 - 1
     }
     let mv5 = zhetd2(uplo, kk, a, 0, lda, d, 0, e, e_off, tau, tau_off, iinfo)
     iinfo = mv5
   } else {
     let step7 = nb
-    let mut cnt6 = i_max(0, ((n + (-nx)) - 1 + step7) / step7)
+    let mut cnt6 = i_max(0, (n + -nx - 1 + step7) / step7)
     i = 1
     while cnt6 > 0 {
-      zlatrd(uplo, ((n - i) + 1), nb, a, (i - 1) + lda * (i - 1), lda, e, e_off + (i - 1), tau, tau_off + (i - 1), work, work_off, ldwork)
-      zher2k(uplo, "No transpose", (((n - i) - nb) + 1), nb, c_neg(zhetrd_cone), a, ((i + nb) - 1) + lda * (i - 1), lda, work, work_off + ((nb + 1) - 1), ldwork, zhetrd_one, a, ((i + nb) - 1) + lda * ((i + nb) - 1), lda)
-      let mut cnt8 = i_max(0, (((i + nb) + (-1)) - i + 1) / 1)
+      zlatrd(
+        uplo,
+        n - i + 1,
+        nb,
+        a,
+        i - 1 + lda * (i - 1),
+        lda,
+        e,
+        e_off + (i - 1),
+        tau,
+        tau_off + (i - 1),
+        work,
+        work_off,
+        ldwork,
+      )
+      zher2k(
+        uplo,
+        "No transpose",
+        n - i - nb + 1,
+        nb,
+        c_neg(zhetrd_cone),
+        a,
+        i + nb - 1 + lda * (i - 1),
+        lda,
+        work,
+        work_off + (nb + 1 - 1),
+        ldwork,
+        zhetrd_one,
+        a,
+        i + nb - 1 + lda * (i + nb - 1),
+        lda,
+      )
+      let mut cnt8 = i_max(0, (i + nb + -1 - i + 1) / 1)
       j = i
       while cnt8 > 0 {
-        a[((j + 1) - 1) + lda * (j - 1)] = cplx(e[e_off + (j - 1)], 0.0)
-        d[j - 1] = a[(j - 1) + lda * (j - 1)].re
+        a[j + 1 - 1 + lda * (j - 1)] = cplx(e[e_off + (j - 1)], 0.0)
+        d[j - 1] = a[j - 1 + lda * (j - 1)].re
         j = j + 1
         cnt8 = cnt8 - 1
       }
       i = i + nb
       cnt6 = cnt6 - 1
     }
-    let mv9 = zhetd2(uplo, ((n - i) + 1), a, (i - 1) + lda * (i - 1), lda, d, i - 1, e, e_off + (i - 1), tau, tau_off + (i - 1), iinfo)
+    let mv9 = zhetd2(
+      uplo,
+      n - i + 1,
+      a,
+      i - 1 + lda * (i - 1),
+      lda,
+      d,
+      i - 1,
+      e,
+      e_off + (i - 1),
+      tau,
+      tau_off + (i - 1),
+      iinfo,
+    )
     iinfo = mv9
   }
   work[work_off + (1 - 1)] = cplx(lwkopt.to_double(), 0.0)

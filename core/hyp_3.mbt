@@ -158,10 +158,7 @@ fn thno33(n : Value, m : Value, x : Value) -> Value raise {
     take(list1(q_d_pochhammer), [Fix(1L), m_n]),
   )
   // M(1,3/2,-z) = exp(-z)*M(1/2,3/2,z)
-  let hgferf = mul2(
-    power(q_d__pcte, mul2(Fix(-1L), yannis)),
-    hyprederf(yannis),
-  )
+  let hgferf = mul2(power(q_d__pcte, mul2(Fix(-1L), yannis)), hyprederf(yannis))
   // diff(M(1,3/2,z),z,m-n)
   let diff1 = meval(mk(q_d_diff, [hgferf, yannis, m_n]))
   // exp(z)*M(m-n+1,m-n+3/2,-z)
@@ -342,7 +339,12 @@ fn fpqform(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
 ///                 n
 /// F(a+n,b;c;z) = sum z^k/poch(a,k)*binomial(n,k)*poch(b,k)*F(b+k;;z)
 ///                k=0
-fn splitpfq(l : Value, arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
+fn splitpfq(
+  l : Value,
+  arg_l1 : Value,
+  arg_l2 : Value,
+  arg : Value,
+) -> Value raise {
   let a1 = first(l)
   let k = second(l)
   let mut result : Value = Fix(0L)
@@ -397,10 +399,7 @@ fn splitpfq(l : Value, arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value rai
 ///|
 /// binomial(k,count)
 fn combin(k : Value, count : Value) -> Value raise {
-  div(
-    factorial(k),
-    mul2(factorial(count), factorial(sub(k, count))),
-  )
+  div(factorial(k), mul2(factorial(count), factorial(sub(k, count))))
 }
 
 ///|
@@ -446,44 +445,43 @@ fn step4_a(a : Value, b : Value, c : Value, arg : Value) -> Value raise {
   let m = caddr(alglist)
   let n = sub(c, inv(Fix(2L)))
   with_specials(
-    [
-      (q_d_ratsimpexpons, symval(q_d_true)),
-      (q_d_ratprint, symval(q_d_false)),
-    ],
-    () => if hyp_integerp(add2(aprime, inv(Fix(2L)))).truthy() {
-      // At this point, we have F(a'+m,-a';1/2+n;z) where m and n are
-      // integers.
-      //
-      // Ok. We have a problem if aprime + 1/2 is an integer. We can't
-      // always use the algorithm below because we have F(1/2,-1/2;1/2;z)
-      // which is 1F0(-1/2;;z) so the derivation isn't quite right. Also,
-      // sometimes we'll end up with a division by zero.
-      //
-      // Thus, We need to do something else. So, use A&S 15.3.3 to change
-      // the problem:
-      //
-      // F(a,b;c;z) = (1-z)^(c-a-b)*F(c-a, c-b; c; z)
-      //
-      // which is
-      //
-      // F('a+m,-a';1/2+n;z) = (1-z)^(1/2+n-m)*F(1/2+n-a'-m,1/2+n+a';1/2+n;z)
-      //
-      // Recall that a' + 1/2 is an integer. Thus we have
-      // F(<int>,<int>,1/2+n;z), which we know how to handle in step4-int.
-      gered1(list2(a, b), list1(c), q_hgfsimp, arg)
-    } else {
-      // Ok, this uses F(a,-a;1/2;z). Since there are 2 possible
-      // representations (A&S 15.1.11 and 15.1.17), we check the sign of
-      // the arg (as done in trig-log-1) to select which form we want to
-      // use.
-      let newf = if equal(checksigntm(arg), q_d_positive) {
-        trig_log_1_pos(aprime, q_ell)
-      } else if equal(checksigntm(arg), q_d_negative) {
-        trig_log_1_neg(mul2(Fix(-1L), aprime), aprime, q_ell)
+    [(q_d_ratsimpexpons, symval(q_d_true)), (q_d_ratprint, symval(q_d_false))],
+    () => {
+      if hyp_integerp(add2(aprime, inv(Fix(2L)))).truthy() {
+        // At this point, we have F(a'+m,-a';1/2+n;z) where m and n are
+        // integers.
+        //
+        // Ok. We have a problem if aprime + 1/2 is an integer. We can't
+        // always use the algorithm below because we have F(1/2,-1/2;1/2;z)
+        // which is 1F0(-1/2;;z) so the derivation isn't quite right. Also,
+        // sometimes we'll end up with a division by zero.
+        //
+        // Thus, We need to do something else. So, use A&S 15.3.3 to change
+        // the problem:
+        //
+        // F(a,b;c;z) = (1-z)^(c-a-b)*F(c-a, c-b; c; z)
+        //
+        // which is
+        //
+        // F('a+m,-a';1/2+n;z) = (1-z)^(1/2+n-m)*F(1/2+n-a'-m,1/2+n+a';1/2+n;z)
+        //
+        // Recall that a' + 1/2 is an integer. Thus we have
+        // F(<int>,<int>,1/2+n;z), which we know how to handle in step4-int.
+        gered1(list2(a, b), list1(c), q_hgfsimp, arg)
       } else {
-        Nil
+        // Ok, this uses F(a,-a;1/2;z). Since there are 2 possible
+        // representations (A&S 15.1.11 and 15.1.17), we check the sign of
+        // the arg (as done in trig-log-1) to select which form we want to
+        // use.
+        let newf = if equal(checksigntm(arg), q_d_positive) {
+          trig_log_1_pos(aprime, q_ell)
+        } else if equal(checksigntm(arg), q_d_negative) {
+          trig_log_1_neg(mul2(Fix(-1L), aprime), aprime, q_ell)
+        } else {
+          Nil
+        }
+        subst(arg, q_ell, algiii(newf, m, n, aprime))
       }
-      subst(arg, q_ell, algiii(newf, m, n, aprime))
     },
   )
 }
@@ -911,11 +909,7 @@ fn f82(fun : Value, m : Value, n : Value, a : Value) -> Value raise {
     hyp__diff(
       mul2(
         power(sub(Fix(1L), q_ell), sub(sub(n, a), inv(Fix(2L)))),
-        hyp__diff(
-          mul2(power(q_ell, inv(Fix(-2L))), fun),
-          q_ell,
-          num_sub(n, m),
-        ),
+        hyp__diff(mul2(power(q_ell, inv(Fix(-2L))), fun), q_ell, num_sub(n, m)),
       ),
       q_ell,
       m,

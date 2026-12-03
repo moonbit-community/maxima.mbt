@@ -2,19 +2,18 @@
 // share/odepack/src/ixsav.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let ixsav_lunit : Ref[Int32] = { val: -1, }
 
 ///|
-let ixsav_lunit : Ref[Int] = { val: -1 }
-
-///|
-let ixsav_mesflg : Ref[Int] = { val: 1 }
+let ixsav_mesflg : Ref[Int32] = { val: 1, }
 
 ///|
 /// Translated from ODEPACK routine IXSAV (share/odepack/src/ixsav.lisp).
-pub fn ixsav(ipar : Int, ivalue : Int, iset : Bool) -> Int {
-  let mut ixsav_v : Int = 0
+pub fn ixsav(ipar : Int32, ivalue : Int32, iset : Bool) -> Int32 {
+  let mut ixsav_v : Int32 = 0
   if ipar == 1 {
-    if ixsav_lunit.val == (-1) {
+    if ixsav_lunit.val == -1 {
       ixsav_lunit.val = iumach()
     }
     ixsav_v = ixsav_lunit.val

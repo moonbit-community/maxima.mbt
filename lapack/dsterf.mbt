@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dsterf.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dsterf_zero : Double = 0.0
 
@@ -16,11 +15,17 @@ let dsterf_two : Double = 2.0
 let dsterf_three : Double = 3.0
 
 ///|
-let dsterf_maxit : Int = 30
+let dsterf_maxit : Int32 = 30
 
 ///|
 /// Translated from BLAS/LAPACK routine DSTERF (share/lapack/{blas,lapack}/dsterf.lisp).
-pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : Int, info : Int) -> Int {
+pub fn dsterf(
+  n : Int32,
+  d : FixedArray[Double],
+  e : FixedArray[Double],
+  e_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut alpha : Double = 0.0
   let mut anorm : Double = 0.0
@@ -42,16 +47,16 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
   let mut sigma : Double = 0.0
   let mut ssfmax : Double = 0.0
   let mut ssfmin : Double = 0.0
-  let mut i : Int = 0
-  let mut iscale : Int = 0
-  let mut jtot : Int = 0
-  let mut l : Int = 0
-  let mut l1 : Int = 0
-  let mut lend : Int = 0
-  let mut lendsv : Int = 0
-  let mut lsv : Int = 0
-  let mut m : Int = 0
-  let mut nmaxit : Int = 0
+  let mut i : Int32 = 0
+  let mut iscale : Int32 = 0
+  let mut jtot : Int32 = 0
+  let mut l : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut lend : Int32 = 0
+  let mut lendsv : Int32 = 0
+  let mut lsv : Int32 = 0
+  let mut m : Int32 = 0
+  let mut nmaxit : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -69,8 +74,8 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
         eps2 = eps * eps
         safmin = dlamch("S")
         safmax = dsterf_one / safmin
-        ssfmax = (f_sqrt(safmax)) / dsterf_three
-        ssfmin = (f_sqrt(safmin)) / eps2
+        ssfmax = f_sqrt(safmax) / dsterf_three
+        ssfmin = f_sqrt(safmin) / eps2
         nmaxit = n * dsterf_maxit
         sigma = dsterf_zero
         jtot = 0
@@ -84,12 +89,13 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
           continue tb1~
         }
         if l1 > 1 {
-          e[e_off + ((l1 - 1) - 1)] = dsterf_zero
+          e[e_off + (l1 - 1 - 1)] = dsterf_zero
         }
-        let mut cnt3 = i_max(0, ((n + (-1)) - l1 + 1) / 1)
+        let mut cnt3 = i_max(0, (n + -1 - l1 + 1) / 1)
         m = l1
         while cnt3 > 0 {
-          if (d_abs(e[e_off + (m - 1)])) <= (((f_sqrt(d_abs(d[m - 1]))) * (f_sqrt(d_abs(d[(m + 1) - 1])))) * eps) {
+          if d_abs(e[e_off + (m - 1)]) <=
+            f_sqrt(d_abs(d[m - 1])) * f_sqrt(d_abs(d[m + 1 - 1])) * eps {
             e[e_off + (m - 1)] = dsterf_zero
             pc2 = 2
             continue tb1~
@@ -111,29 +117,77 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
           pc2 = 1
           continue tb1~
         }
-        anorm = dlanst("I", ((lend - l) + 1), d, l - 1, e, e_off + (l - 1))
+        anorm = dlanst("I", lend - l + 1, d, l - 1, e, e_off + (l - 1))
         iscale = 0
         if anorm > ssfmax {
           iscale = 1
-          let mv4 = dlascl("G", 0, 0, anorm, ssfmax, ((lend - l) + 1), 1, d, l - 1, n, info)
+          let mv4 = dlascl(
+            "G",
+            0,
+            0,
+            anorm,
+            ssfmax,
+            lend - l + 1,
+            1,
+            d,
+            l - 1,
+            n,
+            info,
+          )
           info = mv4
-          let mv5 = dlascl("G", 0, 0, anorm, ssfmax, (lend - l), 1, e, e_off + (l - 1), n, info)
+          let mv5 = dlascl(
+            "G",
+            0,
+            0,
+            anorm,
+            ssfmax,
+            lend - l,
+            1,
+            e,
+            e_off + (l - 1),
+            n,
+            info,
+          )
           info = mv5
         } else if anorm < ssfmin {
           iscale = 2
-          let mv6 = dlascl("G", 0, 0, anorm, ssfmin, ((lend - l) + 1), 1, d, l - 1, n, info)
+          let mv6 = dlascl(
+            "G",
+            0,
+            0,
+            anorm,
+            ssfmin,
+            lend - l + 1,
+            1,
+            d,
+            l - 1,
+            n,
+            info,
+          )
           info = mv6
-          let mv7 = dlascl("G", 0, 0, anorm, ssfmin, (lend - l), 1, e, e_off + (l - 1), n, info)
+          let mv7 = dlascl(
+            "G",
+            0,
+            0,
+            anorm,
+            ssfmin,
+            lend - l,
+            1,
+            e,
+            e_off + (l - 1),
+            n,
+            info,
+          )
           info = mv7
         }
-        let mut cnt8 = i_max(0, ((lend + (-1)) - l + 1) / 1)
+        let mut cnt8 = i_max(0, (lend + -1 - l + 1) / 1)
         i = l
         while cnt8 > 0 {
           e[e_off + (i - 1)] = e[e_off + (i - 1)] * e[e_off + (i - 1)]
           i = i + 1
           cnt8 = cnt8 - 1
         }
-        if (d_abs(d[lend - 1])) < (d_abs(d[l - 1])) {
+        if d_abs(d[lend - 1]) < d_abs(d[l - 1]) {
           lend = lsv
           l = lendsv
         }
@@ -147,10 +201,11 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
               }
               1 => {
                 if l != lend {
-                  let mut cnt11 = i_max(0, ((lend + (-1)) - l + 1) / 1)
+                  let mut cnt11 = i_max(0, (lend + -1 - l + 1) / 1)
                   m = l
                   while cnt11 > 0 {
-                    if (d_abs(e[e_off + (m - 1)])) <= (eps2 * (d_abs((d[m - 1] * d[(m + 1) - 1])))) {
+                    if d_abs(e[e_off + (m - 1)]) <=
+                      eps2 * d_abs(d[m - 1] * d[m + 1 - 1]) {
                       pc10 = 2
                       continue tb9~
                     }
@@ -171,13 +226,19 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
                   pc10 = 3
                   continue tb9~
                 }
-                if m == (l + 1) {
+                if m == l + 1 {
                   rte = f_sqrt(e[e_off + (l - 1)])
-                  let (mv12, mv13) = dlae2(d[l - 1], rte, d[(l + 1) - 1], rt1, rt2)
+                  let (mv12, mv13) = dlae2(
+                    d[l - 1],
+                    rte,
+                    d[l + 1 - 1],
+                    rt1,
+                    rt2,
+                  )
                   rt1 = mv12
                   rt2 = mv13
                   d[l - 1] = rt1
-                  d[(l + 1) - 1] = rt2
+                  d[l + 1 - 1] = rt2
                   e[e_off + (l - 1)] = dsterf_zero
                   l = l + 2
                   if l <= lend {
@@ -193,34 +254,34 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
                 }
                 jtot = jtot + 1
                 rte = f_sqrt(e[e_off + (l - 1)])
-                sigma = (d[(l + 1) - 1] - p) / (dsterf_two * rte)
+                sigma = (d[l + 1 - 1] - p) / (dsterf_two * rte)
                 r = dlapy2(sigma, dsterf_one)
-                sigma = p - (rte / (sigma + (d_sign(r, sigma))))
+                sigma = p - rte / (sigma + d_sign(r, sigma))
                 c = dsterf_one
                 s = dsterf_zero
                 gamma = d[m - 1] - sigma
                 p = gamma * gamma
-                let mut cnt14 = i_max(0, (l - (m + (-1)) + -1) / -1)
-                i = m + (-1)
+                let mut cnt14 = i_max(0, (l - (m + -1) + -1) / -1)
+                i = m + -1
                 while cnt14 > 0 {
                   bb = e[e_off + (i - 1)]
                   r = p + bb
-                  if i != (m - 1) {
-                    e[e_off + ((i + 1) - 1)] = s * r
+                  if i != m - 1 {
+                    e[e_off + (i + 1 - 1)] = s * r
                   }
                   oldc = c
                   c = p / r
                   s = bb / r
                   oldgam = gamma
                   alpha = d[i - 1]
-                  gamma = (c * (alpha - sigma)) - (s * oldgam)
-                  d[(i + 1) - 1] = oldgam + (alpha - gamma)
+                  gamma = c * (alpha - sigma) - s * oldgam
+                  d[i + 1 - 1] = oldgam + (alpha - gamma)
                   if c != dsterf_zero {
-                    p = (gamma * gamma) / c
+                    p = gamma * gamma / c
                   } else {
                     p = oldc * bb
                   }
-                  i = i + (-1)
+                  i = i + -1
                   cnt14 = cnt14 - 1
                 }
                 e[e_off + (l - 1)] = s * p
@@ -250,14 +311,15 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
                 continue tb15~
               }
               1 => {
-                let mut cnt17 = i_max(0, ((lend + 1) - l + -1) / -1)
+                let mut cnt17 = i_max(0, (lend + 1 - l + -1) / -1)
                 m = l
                 while cnt17 > 0 {
-                  if (d_abs(e[e_off + ((m - 1) - 1)])) <= (eps2 * (d_abs((d[m - 1] * d[(m - 1) - 1])))) {
+                  if d_abs(e[e_off + (m - 1 - 1)]) <=
+                    eps2 * d_abs(d[m - 1] * d[m - 1 - 1]) {
                     pc16 = 2
                     continue tb15~
                   }
-                  m = m + (-1)
+                  m = m + -1
                   cnt17 = cnt17 - 1
                 }
                 m = lend
@@ -266,21 +328,27 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
               }
               2 => {
                 if m > lend {
-                  e[e_off + ((m - 1) - 1)] = dsterf_zero
+                  e[e_off + (m - 1 - 1)] = dsterf_zero
                 }
                 p = d[l - 1]
                 if m == l {
                   pc16 = 3
                   continue tb15~
                 }
-                if m == (l + (-1)) {
-                  rte = f_sqrt(e[e_off + ((l - 1) - 1)])
-                  let (mv18, mv19) = dlae2(d[l - 1], rte, d[(l - 1) - 1], rt1, rt2)
+                if m == l + -1 {
+                  rte = f_sqrt(e[e_off + (l - 1 - 1)])
+                  let (mv18, mv19) = dlae2(
+                    d[l - 1],
+                    rte,
+                    d[l - 1 - 1],
+                    rt1,
+                    rt2,
+                  )
                   rt1 = mv18
                   rt2 = mv19
                   d[l - 1] = rt1
-                  d[(l - 1) - 1] = rt2
-                  e[e_off + ((l - 1) - 1)] = dsterf_zero
+                  d[l - 1 - 1] = rt2
+                  e[e_off + (l - 1 - 1)] = dsterf_zero
                   l = l - 2
                   if l >= lend {
                     pc16 = 1
@@ -294,38 +362,38 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
                   continue tb1~
                 }
                 jtot = jtot + 1
-                rte = f_sqrt(e[e_off + ((l - 1) - 1)])
-                sigma = (d[(l - 1) - 1] - p) / (dsterf_two * rte)
+                rte = f_sqrt(e[e_off + (l - 1 - 1)])
+                sigma = (d[l - 1 - 1] - p) / (dsterf_two * rte)
                 r = dlapy2(sigma, dsterf_one)
-                sigma = p - (rte / (sigma + (d_sign(r, sigma))))
+                sigma = p - rte / (sigma + d_sign(r, sigma))
                 c = dsterf_one
                 s = dsterf_zero
                 gamma = d[m - 1] - sigma
                 p = gamma * gamma
-                let mut cnt20 = i_max(0, ((l + (-1)) - m + 1) / 1)
+                let mut cnt20 = i_max(0, (l + -1 - m + 1) / 1)
                 i = m
                 while cnt20 > 0 {
                   bb = e[e_off + (i - 1)]
                   r = p + bb
                   if i != m {
-                    e[e_off + ((i - 1) - 1)] = s * r
+                    e[e_off + (i - 1 - 1)] = s * r
                   }
                   oldc = c
                   c = p / r
                   s = bb / r
                   oldgam = gamma
-                  alpha = d[(i + 1) - 1]
-                  gamma = (c * (alpha - sigma)) - (s * oldgam)
+                  alpha = d[i + 1 - 1]
+                  gamma = c * (alpha - sigma) - s * oldgam
                   d[i - 1] = oldgam + (alpha - gamma)
                   if c != dsterf_zero {
-                    p = (gamma * gamma) / c
+                    p = gamma * gamma / c
                   } else {
                     p = oldc * bb
                   }
                   i = i + 1
                   cnt20 = cnt20 - 1
                 }
-                e[e_off + ((l - 1) - 1)] = s * p
+                e[e_off + (l - 1 - 1)] = s * p
                 d[l - 1] = sigma + gamma
                 pc16 = 1
                 continue tb15~
@@ -349,18 +417,42 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
       }
       3 => {
         if iscale == 1 {
-          let mv21 = dlascl("G", 0, 0, ssfmax, anorm, ((lendsv - lsv) + 1), 1, d, lsv - 1, n, info)
+          let mv21 = dlascl(
+            "G",
+            0,
+            0,
+            ssfmax,
+            anorm,
+            lendsv - lsv + 1,
+            1,
+            d,
+            lsv - 1,
+            n,
+            info,
+          )
           info = mv21
         }
         if iscale == 2 {
-          let mv22 = dlascl("G", 0, 0, ssfmin, anorm, ((lendsv - lsv) + 1), 1, d, lsv - 1, n, info)
+          let mv22 = dlascl(
+            "G",
+            0,
+            0,
+            ssfmin,
+            anorm,
+            lendsv - lsv + 1,
+            1,
+            d,
+            lsv - 1,
+            n,
+            info,
+          )
           info = mv22
         }
         if jtot < nmaxit {
           pc2 = 1
           continue tb1~
         }
-        let mut cnt23 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+        let mut cnt23 = i_max(0, (n + -1 - 1 + 1) / 1)
         i = 1
         while cnt23 > 0 {
           if e[e_off + (i - 1)] != dsterf_zero {
@@ -378,12 +470,8 @@ pub fn dsterf(n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : I
         pc2 = 5
         continue tb1~
       }
-      5 => {
-        return info
-      }
-      6 => {
-        return info
-      }
+      5 => return info
+      6 => return info
       _ => panic()
     }
   }

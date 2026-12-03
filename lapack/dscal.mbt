@@ -2,19 +2,24 @@
 // share/lapack/{blas,lapack}/dscal.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DSCAL (share/lapack/{blas,lapack}/dscal.lisp).
-pub fn dscal(n : Int, da : Double, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Unit {
-  let mut i : Int = 0
-  let mut m : Int = 0
-  let mut mp1 : Int = 0
-  let mut nincx : Int = 0
+pub fn dscal(
+  n : Int32,
+  da : Double,
+  dx : FixedArray[Double],
+  dx_off : Int32,
+  incx : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut m : Int32 = 0
+  let mut mp1 : Int32 = 0
+  let mut nincx : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        if (n <= 0) || (incx <= 0) {
+        if n <= 0 || incx <= 0 {
           return
         }
         if incx == 1 {
@@ -57,18 +62,16 @@ pub fn dscal(n : Int, da : Double, dx : FixedArray[Double], dx_off : Int, incx :
         i = mp1
         while cnt6 > 0 {
           dx[dx_off + (i - 1)] = da * dx[dx_off + (i - 1)]
-          dx[dx_off + ((i + 1) - 1)] = da * dx[dx_off + ((i + 1) - 1)]
-          dx[dx_off + ((i + 2) - 1)] = da * dx[dx_off + ((i + 2) - 1)]
-          dx[dx_off + ((i + 3) - 1)] = da * dx[dx_off + ((i + 3) - 1)]
-          dx[dx_off + ((i + 4) - 1)] = da * dx[dx_off + ((i + 4) - 1)]
+          dx[dx_off + (i + 1 - 1)] = da * dx[dx_off + (i + 1 - 1)]
+          dx[dx_off + (i + 2 - 1)] = da * dx[dx_off + (i + 2 - 1)]
+          dx[dx_off + (i + 3 - 1)] = da * dx[dx_off + (i + 3 - 1)]
+          dx[dx_off + (i + 4 - 1)] = da * dx[dx_off + (i + 4 - 1)]
           i = i + 5
           cnt6 = cnt6 - 1
         }
         return
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

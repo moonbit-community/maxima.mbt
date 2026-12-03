@@ -19,7 +19,9 @@
 let share_grobner__q_kw_buchberger : Value = sym(":buchberger")
 
 ///|
-let share_grobner__q_kw_parallel_buchberger : Value = sym(":parallel-buchberger")
+let share_grobner__q_kw_parallel_buchberger : Value = sym(
+  ":parallel-buchberger",
+)
 
 ///|
 let share_grobner__q_kw_gebauer_moeller : Value = sym(":gebauer_moeller")
@@ -54,7 +56,7 @@ let share_grobner__q_kw_minimal_length : Value = sym(":minimal-length")
 // Multiple-value side channel for monomial orders
 
 ///|
-let share_grobner__mv2 : Ref[Value] = { val: Nil }
+let share_grobner__mv2 : Ref[Value] = { val: Nil, }
 
 ///|
 /// Wrap a two-valued monomial order as a Lisp function value. The second
@@ -84,12 +86,9 @@ fn share_grobner__call_order(
 }
 
 ///|
-let share_grobner__lex_fn : Value = share_grobner__order_fn("lex>", (
-  p,
-  q,
-  s,
-  e,
-) => lex_gt(p, q, start?=s, end?=e))
+let share_grobner__lex_fn : Value = share_grobner__order_fn("lex>", (p, q, s, e) => {
+  lex_gt(p, q, start?=s, end?=e)
+})
 
 ///|
 let share_grobner__grlex_fn : Value = share_grobner__order_fn("grlex>", (
@@ -100,16 +99,20 @@ let share_grobner__grlex_fn : Value = share_grobner__order_fn("grlex>", (
 ) => grlex_gt(p, q, start?=s, end?=e))
 
 ///|
-let share_grobner__grevlex_fn : Value = share_grobner__order_fn(
-  "grevlex>",
-  (p, q, s, e) => grevlex_gt(p, q, start?=s, end?=e),
-)
+let share_grobner__grevlex_fn : Value = share_grobner__order_fn("grevlex>", (
+  p,
+  q,
+  s,
+  e,
+) => grevlex_gt(p, q, start?=s, end?=e))
 
 ///|
-let share_grobner__invlex_fn : Value = share_grobner__order_fn(
-  "invlex>",
-  (p, q, s, e) => invlex_gt(p, q, start?=s, end?=e),
-)
+let share_grobner__invlex_fn : Value = share_grobner__order_fn("invlex>", (
+  p,
+  q,
+  s,
+  e,
+) => invlex_gt(p, q, start?=s, end?=e))
 
 ///|
 let share_grobner__elimination_order_1_fn : Value = share_grobner__order_fn(
@@ -118,29 +121,27 @@ let share_grobner__elimination_order_1_fn : Value = share_grobner__order_fn(
 )
 
 ///|
-let share_grobner__lt_fn : Value = lfunc("<", args => lbool(
-  num_lt(arg(args, 0), arg(args, 1)),
-))
+let share_grobner__lt_fn : Value = lfunc("<", args => {
+  lbool(num_lt(arg(args, 0), arg(args, 1)))
+})
 
 ///|
-let share_grobner__le_fn : Value = lfunc("<=", args => lbool(
-  !num_lt(arg(args, 1), arg(args, 0)),
-))
+let share_grobner__le_fn : Value = lfunc("<=", args => {
+  lbool(!num_lt(arg(args, 1), arg(args, 0)))
+})
 
 ///|
 let share_grobner__identity_fn : Value = lfunc("identity", args => arg(args, 0))
 
 ///|
-let share_grobner__sugar_pair_key_fn : Value = lfunc("sugar-pair-key", args => sugar_pair_key(
-  arg(args, 0),
-  arg(args, 1),
-))
+let share_grobner__sugar_pair_key_fn : Value = lfunc("sugar-pair-key", args => {
+  sugar_pair_key(arg(args, 0), arg(args, 1))
+})
 
 ///|
-let share_grobner__sugar_order_fn : Value = lfunc("sugar-order", args => sugar_order(
-  arg(args, 0),
-  arg(args, 1),
-))
+let share_grobner__sugar_order_fn : Value = lfunc("sugar-order", args => {
+  sugar_order(arg(args, 0), arg(args, 1))
+})
 
 ///|
 let share_grobner__reverse_monomial_order_fn : Value = lfunc(
@@ -209,7 +210,7 @@ fn grobner_makelist_1(
   var_ : Value,
   lo : Value,
   hi : Value,
-  step? : Value = Fix(1L),
+  step~ : Value = Fix(1L),
 ) -> Value raise {
   ignore(var_)
   let c = Collector::new()
@@ -241,16 +242,18 @@ fn share_grobner__ex(v : Value) -> Int64 raise {
 }
 
 ///|
-fn share_grobner__melt(d : Array[Value], i : Int) -> Int64 raise {
+fn share_grobner__melt(d : Array[Value], i : Int32) -> Int64 raise {
   if i < 0 || i >= d.length() {
-    raise LispError::SimpleError("Invalid index \{i} for a monomial of length \{d.length()}")
+    raise LispError::SimpleError(
+      "Invalid index \{i} for a monomial of length \{d.length()}",
+    )
   }
   share_grobner__ex(d[i])
 }
 
 ///|
 fn share_grobner__mk(d : Array[Value]) -> Value {
-  Vec({ data: d, dims: [d.length()], fill: None, elt: "fixnum" })
+  Vec({ data: d, dims: [d.length()], fill: None, elt: "fixnum", })
 }
 
 ///|
@@ -347,8 +350,8 @@ fn share_grobner__imin(a : Int64, b : Int64) -> Int64 {
 /// macro `(make-monom dim &key initial-contents initial-element)`
 fn make_monom(
   dim : Value,
-  initial_contents? : Value = Nil,
-  initial_element? : Value = Fix(0L),
+  initial_contents~ : Value = Nil,
+  initial_element~ : Value = Fix(0L),
 ) -> Value raise {
   let n = to_int(dim)
   if initial_contents is Nil {
@@ -361,7 +364,9 @@ fn make_monom(
       },
     )
     if d.length() != n {
-      raise LispError::SimpleError("make-monom: initial-contents has the wrong length")
+      raise LispError::SimpleError(
+        "make-monom: initial-contents has the wrong length",
+      )
     }
     share_grobner__mk(d)
   }
@@ -379,7 +384,7 @@ fn monom_dimension(m : Value) -> Value raise {
 }
 
 ///|
-fn share_grobner__length_seq(m : Value) -> Int raise {
+fn share_grobner__length_seq(m : Value) -> Int32 raise {
   match m {
     Vec(_) => share_grobner__md(m).length()
     _ => length(m)
@@ -389,7 +394,7 @@ fn share_grobner__length_seq(m : Value) -> Int raise {
 ///|
 fn monom_total_degree(
   m : Value,
-  start? : Value = Fix(0L),
+  start~ : Value = Fix(0L),
   end? : Value,
 ) -> Value raise {
   let d = share_grobner__md(m)
@@ -426,8 +431,9 @@ fn monom_divides_p(m1 : Value, m2 : Value) -> Value raise {
 
 ///|
 fn monom_divides_monom_lcm_p(m1 : Value, m2 : Value, m3 : Value) -> Value raise {
-  share_grobner__every4(m1, m2, m3, m3, (x, y, z, _) => x <=
-    share_grobner__imax(y, z))
+  share_grobner__every4(m1, m2, m3, m3, (x, y, z, _) => {
+    x <= share_grobner__imax(y, z)
+  })
 }
 
 ///|
@@ -437,8 +443,9 @@ fn monom_lcm_divides_monom_lcm_p(
   m3 : Value,
   m4 : Value,
 ) -> Value raise {
-  share_grobner__every4(m1, m2, m3, m4, (x, y, z, w) => share_grobner__imax(x, y) <=
-    share_grobner__imax(z, w))
+  share_grobner__every4(m1, m2, m3, m4, (x, y, z, w) => {
+    share_grobner__imax(x, y) <= share_grobner__imax(z, w)
+  })
 }
 
 ///|
@@ -448,8 +455,9 @@ fn monom_lcm_equal_monom_lcm_p(
   m3 : Value,
   m4 : Value,
 ) -> Value raise {
-  share_grobner__every4(m1, m2, m3, m4, (x, y, z, w) => share_grobner__imax(x, y) ==
-    share_grobner__imax(z, w))
+  share_grobner__every4(m1, m2, m3, m4, (x, y, z, w) => {
+    share_grobner__imax(x, y) == share_grobner__imax(z, w)
+  })
 }
 
 ///|
@@ -537,7 +545,7 @@ fn monom_exponents(m : Value) -> Value raise {
 fn lex_gt(
   p : Value,
   q : Value,
-  start? : Value = Fix(0L),
+  start~ : Value = Fix(0L),
   end? : Value,
 ) -> (Value, Value) raise {
   let pd = share_grobner__md(p)
@@ -565,7 +573,7 @@ fn lex_gt(
 fn grlex_gt(
   p : Value,
   q : Value,
-  start? : Value = Fix(0L),
+  start~ : Value = Fix(0L),
   end? : Value,
 ) -> (Value, Value) raise {
   let e = match end {
@@ -588,7 +596,7 @@ fn grlex_gt(
 fn grevlex_gt(
   p : Value,
   q : Value,
-  start? : Value = Fix(0L),
+  start~ : Value = Fix(0L),
   end? : Value,
 ) -> (Value, Value) raise {
   let e = match end {
@@ -611,7 +619,7 @@ fn grevlex_gt(
 fn revlex_gt(
   p : Value,
   q : Value,
-  start? : Value = Fix(0L),
+  start~ : Value = Fix(0L),
   end? : Value,
 ) -> (Value, Value) raise {
   let pd = share_grobner__md(p)
@@ -640,7 +648,7 @@ fn revlex_gt(
 fn invlex_gt(
   p : Value,
   q : Value,
-  start? : Value = Fix(0L),
+  start~ : Value = Fix(0L),
   end? : Value,
 ) -> (Value, Value) raise {
   let pd = share_grobner__md(p)
@@ -700,10 +708,7 @@ fn elimination_order(k : Value) -> Value raise {
     )
     if equal.truthy() {
       share_grobner__call_order(symval(q_ear_secondary_elimination_order), [
-        p,
-        q,
-        k,
-        end,
+        p, q, k, end,
       ])
     } else {
       (primary, Nil)
@@ -716,7 +721,7 @@ fn elimination_order(k : Value) -> Value raise {
 fn elimination_order_1(
   p : Value,
   q : Value,
-  start? : Value = Fix(0L),
+  start~ : Value = Fix(0L),
   end? : Value,
 ) -> (Value, Value) raise {
   let e = match end {
@@ -744,7 +749,7 @@ fn elimination_order_1(
 // Priority queues
 
 ///|
-fn priority_queue_make_heap(element_type? : Value = q_fixnum) -> Value raise {
+fn priority_queue_make_heap(element_type~ : Value = q_fixnum) -> Value raise {
   let elt = if eq(element_type, q_fixnum) { "fixnum" } else { "t" }
   make_array(
     [to_int(symval(q_ear_priority_queue_allocation_size))],
@@ -765,7 +770,7 @@ fn share_grobner__pq_test(pq : Value) -> Value raise {
 
 ///|
 fn make_priority_queue(
-  element_type? : Value = q_fixnum,
+  element_type~ : Value = q_fixnum,
   test_? : Value,
   element_key? : Value,
 ) -> Value raise {
@@ -779,10 +784,9 @@ fn make_priority_queue(
   }
   make_struct("priority-queue", [
     priority_queue_make_heap(element_type~),
-    lfunc("priority-queue-test", args => funcall(tst, [
-      funcall(key, [arg(args, 1)]),
-      funcall(key, [arg(args, 0)]),
-    ])),
+    lfunc("priority-queue-test", args => {
+      funcall(tst, [funcall(key, [arg(args, 1)]), funcall(key, [arg(args, 0)])])
+    }),
   ])
 }
 
@@ -822,7 +826,9 @@ fn priority_queue_upheap(a : Value, k : Value, test_? : Value) -> Value raise {
   let mut k = to_int(k)
   let v = aref1(a, k)
   if !(0 < k && k < fill_pointer(a)) {
-    raise LispError::SimpleError("The assertion (< 0 K (FILL-POINTER A)) failed.")
+    raise LispError::SimpleError(
+      "The assertion (< 0 K (FILL-POINTER A)) failed.",
+    )
   }
   while true {
     let parent = k >> 1
@@ -877,7 +883,10 @@ fn priority_queue_downheap(a : Value, k : Value, test_? : Value) -> Value raise 
 }
 
 ///|
-fn priority_queue_heap_remove(a : Value, test_? : Value) -> (Value, Value) raise {
+fn priority_queue_heap_remove(
+  a : Value,
+  test_? : Value,
+) -> (Value, Value) raise {
   let v = aref1(a, 1)
   if fill_pointer(a) <= 1 {
     raise LispError::SimpleError("Empty queue.")
@@ -970,15 +979,19 @@ fn share_grobner__ring_of_integers() -> Value {
     lfunc("unit", _ => Fix(1L)),
     lfunc("zerop", args => lbool(zerop(arg(args, 0)))),
     lfunc("+", args => num_add(arg(args, 0), arg(args, 1))),
-    lfunc("-", args => if args.length() == 1 {
-      num_neg(arg(args, 0))
-    } else {
-      num_sub(arg(args, 0), arg(args, 1))
+    lfunc("-", args => {
+      if args.length() == 1 {
+        num_neg(arg(args, 0))
+      } else {
+        num_sub(arg(args, 0), arg(args, 1))
+      }
     }),
-    lfunc("-", args => if args.length() == 1 {
-      num_neg(arg(args, 0))
-    } else {
-      num_sub(arg(args, 0), arg(args, 1))
+    lfunc("-", args => {
+      if args.length() == 1 {
+        num_neg(arg(args, 0))
+      } else {
+        num_sub(arg(args, 0), arg(args, 1))
+      }
     }),
     lfunc("*", args => num_mul(arg(args, 0), arg(args, 1))),
     lfunc("/", args => num_div(arg(args, 0), arg(args, 1))),
@@ -1004,10 +1017,12 @@ fn share_grobner__expression_ring() -> Value {
       }
       expr
     }),
-    lfunc("unit", _ => if symval(q_modulus).truthy() {
-      d_rat(Fix(1L), Nil)
-    } else {
-      Fix(1L)
+    lfunc("unit", _ => {
+      if symval(q_modulus).truthy() {
+        d_rat(Fix(1L), Nil)
+      } else {
+        Fix(1L)
+      }
     }),
     lfunc("zerop", args => {
       let expr = arg(args, 0)
@@ -1030,9 +1045,7 @@ fn share_grobner__expression_ring() -> Value {
     lfunc("lcm", args => {
       let x = arg(args, 0)
       let y = arg(args, 1)
-      sratsimp(
-        m_sl_sl(m_star(list([x, y])), a2=second(d_ezgcd(list([x, y])))),
-      )
+      sratsimp(m_sl_sl(m_star(list([x, y])), a2=second(d_ezgcd(list([x, y])))))
     }),
     lfunc("ezgcd", args => cdr(d_ezgcd(list([arg(args, 0), arg(args, 1)])))),
     lfunc("gcd", args => second(d_ezgcd(list([arg(args, 0), arg(args, 1)])))),
@@ -1062,7 +1075,7 @@ fn make_term_variable(
   ring : Value,
   nvars : Value,
   pos : Value,
-  power? : Value = Fix(1L),
+  power~ : Value = Fix(1L),
   coeff? : Value,
 ) -> Value raise {
   let coeff = match coeff {
@@ -1178,10 +1191,12 @@ fn monom_times_termlist(m : Value, f : Value) -> Value raise {
 ///|
 fn termlist_uminus(ring : Value, f : Value) -> Value raise {
   mapcar(
-    x => share_grobner__make_term(
-      share_grobner__term_monom(x),
-      share_grobner__ruminus(ring, share_grobner__term_coeff(x)),
-    ),
+    x => {
+      share_grobner__make_term(
+        share_grobner__term_monom(x),
+        share_grobner__ruminus(ring, share_grobner__term_coeff(x)),
+      )
+    },
     f,
   )
 }
@@ -1323,12 +1338,14 @@ fn termlist_expt(ring : Value, poly : Value, n : Value) -> Value raise {
 
 ///|
 /// Eliminate first K variables from a polynomial P.
-fn termlist_contract(p : Value, k? : Value = Fix(1L)) -> Value raise {
+fn termlist_contract(p : Value, k~ : Value = Fix(1L)) -> Value raise {
   mapcar(
-    term => share_grobner__make_term(
-      monom_contract(k, share_grobner__term_monom(term)),
-      share_grobner__term_coeff(term),
-    ),
+    term => {
+      share_grobner__make_term(
+        monom_contract(k, share_grobner__term_monom(term)),
+        share_grobner__term_coeff(term),
+      )
+    },
     p,
   )
 }
@@ -1341,10 +1358,12 @@ fn termlist_extend(p : Value, m? : Value) -> Value raise {
     None => make_monom(Fix(1L), initial_element=Fix(0L))
   }
   mapcar(
-    term => share_grobner__make_term(
-      monom_append(m, share_grobner__term_monom(term)),
-      share_grobner__term_coeff(term),
-    ),
+    term => {
+      share_grobner__make_term(
+        monom_append(m, share_grobner__term_monom(term)),
+        share_grobner__term_coeff(term),
+      )
+    },
     p,
   )
 }
@@ -1353,13 +1372,15 @@ fn termlist_extend(p : Value, m? : Value) -> Value raise {
 /// Add N variables to P by inserting zero powers in front of each monomial.
 fn termlist_add_variables(p : Value, n : Value) -> Value raise {
   mapcar(
-    term => share_grobner__make_term(
-      monom_append(
-        make_monom(n, initial_element=Fix(0L)),
-        share_grobner__term_monom(term),
-      ),
-      share_grobner__term_coeff(term),
-    ),
+    term => {
+      share_grobner__make_term(
+        monom_append(
+          make_monom(n, initial_element=Fix(0L)),
+          share_grobner__term_monom(term),
+        ),
+        share_grobner__term_coeff(term),
+      )
+    },
     p,
   )
 }
@@ -1368,7 +1389,7 @@ fn termlist_add_variables(p : Value, n : Value) -> Value raise {
 // Polynomials: struct slots termlist sugar.
 
 ///|
-let share_grobner__poly_counter : Ref[Int64] = { val: 0L }
+let share_grobner__poly_counter : Ref[Int64] = { val: 0L, }
 
 ///|
 /// A POLY structure: slots termlist, sugar, and (port only) a serial
@@ -1401,7 +1422,7 @@ fn share_grobner__make_variable(
   ring : Value,
   nvars : Value,
   pos : Value,
-  power? : Value = Fix(1L),
+  power~ : Value = Fix(1L),
 ) -> Value raise {
   let termlist = list1(make_term_variable(ring, nvars, pos, power~))
   share_grobner__new_poly(termlist, power)
@@ -1584,16 +1605,13 @@ fn poly_append(plist : Value) -> Value raise {
 
 ///|
 fn poly_nreverse(p : Value) -> Value raise {
-  share_grobner__set_poly_termlist(
-    p,
-    nreverse(share_grobner__poly_termlist(p)),
-  )
+  share_grobner__set_poly_termlist(p, nreverse(share_grobner__poly_termlist(p)))
   |> ignore
   p
 }
 
 ///|
-fn poly_contract(p : Value, k? : Value = Fix(1L)) -> Value raise {
+fn poly_contract(p : Value, k~ : Value = Fix(1L)) -> Value raise {
   share_grobner__make_poly_from_termlist(
     termlist_contract(share_grobner__poly_termlist(p), k~),
     sugar=share_grobner__poly_sugar(p),
@@ -1719,7 +1737,7 @@ fn coerce_coeff(ring : Value, expr : Value, vars : Value) -> Value raise {
 }
 
 ///|
-fn share_grobner__position_equalp(x : Value, l : Value) -> Int {
+fn share_grobner__position_equalp(x : Value, l : Value) -> Int32 {
   let mut i = 0
   for y in l.iter() {
     if equalp(x, y) {
@@ -1736,7 +1754,10 @@ fn share_grobner__reduce(
   l : Value,
 ) -> Value raise {
   match l {
-    Nil => raise LispError::SimpleError("reduce: empty sequence with no initial value")
+    Nil =>
+      raise LispError::SimpleError(
+        "reduce: empty sequence with no initial value",
+      )
     _ => {
       let mut acc = car(l)
       for x in cdr(l).iter() {
@@ -1752,7 +1773,7 @@ fn poly_eval(
   ring : Value,
   expr : Value,
   vars : Value,
-  list_marker? : Value = q_op_lb,
+  list_marker~ : Value = q_op_lb,
 ) -> Value raise {
   let p_eval = fn(a : Value) -> Value raise { poly_eval(ring, a, vars) }
   let p_eval_list = fn(args : Value) -> Value raise { mapcar(p_eval, args) }
@@ -1841,10 +1862,12 @@ fn poly_primitive_part(ring : Value, p : Value) -> (Value, Value) raise {
     (
       share_grobner__make_poly_from_termlist(
         mapcar(
-          x => share_grobner__make_term(
-            share_grobner__term_monom(x),
-            share_grobner__rdiv(ring, share_grobner__term_coeff(x), c),
-          ),
+          x => {
+            share_grobner__make_term(
+              share_grobner__term_monom(x),
+              share_grobner__rdiv(ring, share_grobner__term_coeff(x), c),
+            )
+          },
           share_grobner__poly_termlist(p),
         ),
         sugar=share_grobner__poly_sugar(p),
@@ -2034,10 +2057,8 @@ fn normal_form(
   let mut r = share_grobner__make_poly_zero()
   let mut c = share_grobner__runit(ring)
   let mut division_count : Value = Fix(0L)
-  while !(
-      share_grobner__zerop(f) ||
-      (top_reduction_only.truthy() && !share_grobner__zerop(r))
-    ) {
+  while !(share_grobner__zerop(f) ||
+        (top_reduction_only.truthy() && !share_grobner__zerop(r))) {
     let (f1, r1, c1, d1) = normal_form_step(ring, fl, f, r, c, division_count)
     f = f1
     r = r1
@@ -2062,8 +2083,8 @@ fn normal_form(
 fn buchberger_criterion(ring : Value, g : Value) -> Value raise {
   let n = length(g)
   let c = Collector::new()
-  for i in 0..=(n - 2) {
-    for j in (i + 1)..=(n - 1) {
+  for i in 0..<=(n - 2) {
+    for j in (i + 1)..<=(n - 1) {
       c.add(
         normal_form(
           ring,
@@ -2083,10 +2104,8 @@ fn grobner_test(ring : Value, g : Value, f : Value) -> Value raise {
   share_grobner__dbg("~&GROBNER CHECK: ", [])
   let stat1 = buchberger_criterion(ring, g)
   let c = Collector::new()
-  for i in 0..=(length(f) - 1) {
-    c.add(
-      normal_form(ring, copy_tree(elt(f, i)), g, top_reduction_only=Nil).0,
-    )
+  for i in 0..<=(length(f) - 1) {
+    c.add(normal_form(ring, copy_tree(elt(f, i)), g, top_reduction_only=Nil).0)
   }
   let stat2 = every(share_grobner__zerop, c.result())
   with_special(q_d_poly_grobner_debug, Nil, () => {
@@ -2094,7 +2113,9 @@ fn grobner_test(ring : Value, g : Value, f : Value) -> Value raise {
       raise LispError::SimpleError("Buchberger criterion failed.")
     }
     if !stat2 {
-      raise LispError::SimpleError("Original polys not in ideal spanned by Grobner.")
+      raise LispError::SimpleError(
+        "Original polys not in ideal spanned by Grobner.",
+      )
     }
   })
   share_grobner__dbg("~&GROBNER CHECK END", [])
@@ -2113,8 +2134,12 @@ fn sugar_pair_key(p : Value, q : Value) -> Value raise {
   cons(
     Fix(
       share_grobner__imax(
-        d - share_grobner__ex(monom_sugar(poly_lm(p))) + share_grobner__isugar(p),
-        d - share_grobner__ex(monom_sugar(poly_lm(q))) + share_grobner__isugar(q),
+        d -
+        share_grobner__ex(monom_sugar(poly_lm(p))) +
+        share_grobner__isugar(p),
+        d -
+        share_grobner__ex(monom_sugar(poly_lm(q))) +
+        share_grobner__isugar(q),
       ),
     ),
     lcm,
@@ -2177,13 +2202,13 @@ fn pair_queue_initialize(pq : Value, f : Value, start : Value) -> Value raise {
   let start = to_int(start)
   let s = length(f) - 1
   let c = Collector::new()
-  for i in 0..=(start - 1) {
-    for j in start..=s {
+  for i in 0..<=(start - 1) {
+    for j in start..<=s {
       c.add(share_grobner__make_pair(elt(f, i), elt(f, j)))
     }
   }
-  for i in start..=(s - 1) {
-    for j in (i + 1)..=s {
+  for i in start..<=(s - 1) {
+    for j in (i + 1)..<=s {
       c.add(share_grobner__make_pair(elt(f, i), elt(f, j)))
     }
   }
@@ -2234,7 +2259,7 @@ fn share_grobner__done_key(f : Value, g : Value) -> Value raise {
 
 ///|
 /// Mark the pairs of F[0..START-1] as done.
-fn share_grobner__init_done(f : Value, start : Int) -> Value raise {
+fn share_grobner__init_done(f : Value, start : Int32) -> Value raise {
   let b_done = make_hash_table(kind=Eql)
   for i in 0..<(start - 1) {
     for j in (i + 1)..<start {
@@ -2278,15 +2303,15 @@ fn buchberger(
       ()
     } else {
       let mut sp = normal_form(
-        ring,
-        spoly(
           ring,
-          share_grobner__pair_first(pair),
-          share_grobner__pair_second(pair),
-        ),
-        f,
-        top_reduction_only~,
-      ).0
+          spoly(
+            ring,
+            share_grobner__pair_first(pair),
+            share_grobner__pair_second(pair),
+          ),
+          f,
+          top_reduction_only~,
+        ).0
       if share_grobner__zerop(sp) {
         ()
       } else {
@@ -2298,12 +2323,14 @@ fn buchberger(
         }
         share_grobner__dbgl(
           "~&Sugar: ~d Polynomials: ~d; Pairs left: ~d; Pairs done: ~d;",
-          () => [
-            share_grobner__pair_sugar(pair),
-            int(length(f)),
-            pair_queue_size(b),
-            int(hash_table_count(b_done)),
-          ],
+          () => {
+            [
+              share_grobner__pair_sugar(pair),
+              int(length(f)),
+              pair_queue_size(b),
+              int(hash_table_count(b_done)),
+            ]
+          },
         )
       }
     }
@@ -2385,12 +2412,14 @@ fn parallel_buchberger(
           }
           share_grobner__dbgl(
             "~&Sugar: ~d Polynomials: ~d; Pairs left: ~d; Pairs done: ~d;",
-            () => [
-              share_grobner__pair_sugar(pair),
-              int(length(f)),
-              pair_queue_size(b),
-              int(hash_table_count(b_done)),
-            ],
+            () => {
+              [
+                share_grobner__pair_sugar(pair),
+                int(length(f)),
+                pair_queue_size(b),
+                int(hash_table_count(b_done)),
+              ]
+            },
           )
         }
         sethash(
@@ -2426,12 +2455,7 @@ fn parallel_buchberger(
             break
           }
           let (p1, sp1, c1, d1) = normal_form_step(
-            ring,
-            f,
-            p,
-            sp,
-            c,
-            division_count,
+            ring, f, p, sp, c, division_count,
           )
           p = p1
           sp = sp1
@@ -2465,7 +2489,11 @@ fn criterion_1(pair : Value) -> Value raise {
 /// T if the leading monomial of some element P of PARTIAL-BASIS divides
 /// the LCM of the leading monomials of the polynomials of PAIR, and P
 /// paired with each of them has already been treated (is in B-DONE).
-fn criterion_2(pair : Value, b_done : Value, partial_basis : Value) -> Value raise {
+fn criterion_2(
+  pair : Value,
+  b_done : Value,
+  partial_basis : Value,
+) -> Value raise {
   let f = share_grobner__pair_first(pair)
   let g = share_grobner__pair_second(pair)
   // 0 = :before, 1 = :in-the-middle, 2 = :after. Pairs (I J) have I before
@@ -2537,21 +2565,19 @@ fn gebauer_moeller(
     let g1 = share_grobner__pair_first(pair)
     let g2 = share_grobner__pair_second(pair)
     let mut h = normal_form(
-      ring,
-      spoly(ring, g1, g2),
-      g,
-      top_reduction_only=Nil, // Always fully reduce!
-    ).0
+        ring,
+        spoly(ring, g1, g2),
+        g,
+        top_reduction_only=Nil, // Always fully reduce!
+      ).0
     if !share_grobner__zerop(h) {
       h = poly_primitive_part(ring, h).0
       let (gn, bn) = gebauer_moeller_update(g, b, h)
       g = gn
       b = bn
-      share_grobner__dbgl("~&Sugar: ~d Polynomials: ~d; Pairs left: ~d~%", () => [
-        share_grobner__pair_sugar(pair),
-        int(length(g)),
-        pair_queue_size(b),
-      ])
+      share_grobner__dbgl("~&Sugar: ~d Polynomials: ~d; Pairs left: ~d~%", () => {
+        [share_grobner__pair_sugar(pair), int(length(g)), pair_queue_size(b)]
+      })
     }
   }
   share_grobner__dbg("~&GROBNER END", [])

@@ -465,17 +465,21 @@ fn mformat_open(
 /// text argument is `(quote text)`, a ~M argument is `(progn x)` or
 /// `(getop x)`, and the other arguments are the mformat argument values.
 fn mforma__run_open_code(code : Value) -> Value raise {
-  let marg = (x : Value) => if consp(x) && eq(car(x), q_getop) {
-    getop(cadr(x))
-  } else if consp(x) && eq(car(x), q_progn) {
-    cadr(x)
-  } else {
-    x
+  let marg = (x : Value) => {
+    if consp(x) && eq(car(x), q_getop) {
+      getop(cadr(x))
+    } else if consp(x) && eq(car(x), q_progn) {
+      cadr(x)
+    } else {
+      x
+    }
   }
-  let text = (x : Value) => if consp(x) && eq(car(x), q_quote) {
-    cadr(x)
-  } else {
-    x
+  let text = (x : Value) => {
+    if consp(x) && eq(car(x), q_quote) {
+      cadr(x)
+    } else {
+      x
+    }
   }
   let mut result : Value = Nil
   for f in cdr(code).iter() {

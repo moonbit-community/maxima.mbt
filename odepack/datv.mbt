@@ -2,14 +2,63 @@
 // share/odepack/src/datv.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DATV (share/odepack/src/datv.lisp).
-pub fn datv(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[Double], savf_off : Int, v : FixedArray[Double], v_off : Int, wght : FixedArray[Double], wght_off : Int, ftem : FixedArray[Double], ftem_off : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, psol : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Int], Int, FixedArray[Double], Int, Int, Int) -> Int raise, z : FixedArray[Double], z_off : Int, vtem : FixedArray[Double], vtem_off : Int, wp : FixedArray[Double], wp_off : Int, iwp : FixedArray[Int], iwp_off : Int, hl0 : Double, jpre : Int, ier : Int, npsl : Int) -> (Double, Int, Int) raise {
+pub fn datv(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  wght : FixedArray[Double],
+  wght_off : Int32,
+  ftem : FixedArray[Double],
+  ftem_off : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  psol : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  z : FixedArray[Double],
+  z_off : Int32,
+  vtem : FixedArray[Double],
+  vtem_off : Int32,
+  wp : FixedArray[Double],
+  wp_off : Int32,
+  iwp : FixedArray[Int32],
+  iwp_off : Int32,
+  hl0 : Double,
+  jpre : Int32,
+  ier : Int32,
+  npsl : Int32,
+) -> (Double, Int32, Int32) raise {
   let mut hl0 = hl0
   let mut ier = ier
   let mut npsl = npsl
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   let mut tempn : Double = 0.0
   let mut rnorm : Double = 0.0
   let mut fac : Double = 0.0
@@ -20,7 +69,8 @@ pub fn datv(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[Dou
         let mut cnt3 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          vtem[vtem_off + (i - 1)] = v[v_off + (i - 1)] / wght[wght_off + (i - 1)]
+          vtem[vtem_off + (i - 1)] = v[v_off + (i - 1)] /
+            wght[wght_off + (i - 1)]
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -42,7 +92,25 @@ pub fn datv(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[Dou
         continue tb1~
       }
       1 => {
-        let mv5 = psol(neq, dls001_part_0[216], y, 0, savf, savf_off, ftem, ftem_off, hl0, wp, wp_off, iwp, iwp_off, vtem, vtem_off, 2, ier)
+        let mv5 = psol(
+          neq,
+          dls001_part_0[216],
+          y,
+          0,
+          savf,
+          savf_off,
+          ftem,
+          ftem_off,
+          hl0,
+          wp,
+          wp_off,
+          iwp,
+          iwp_off,
+          vtem,
+          vtem_off,
+          2,
+          ier,
+        )
         ier = mv5
         npsl = npsl + 1
         if ier != 0 {
@@ -51,7 +119,8 @@ pub fn datv(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[Dou
         let mut cnt6 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt6 > 0 {
-          z[z_off + (i - 1)] = vtem[vtem_off + (i - 1)] * wght[wght_off + (i - 1)]
+          z[z_off + (i - 1)] = vtem[vtem_off + (i - 1)] *
+            wght[wght_off + (i - 1)]
           i = i + 1
           cnt6 = cnt6 - 1
         }
@@ -61,7 +130,7 @@ pub fn datv(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[Dou
         let mut cnt7 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
-          y[i - 1] = z[z_off + (i - 1)] + (vtem[vtem_off + (i - 1)] * rnorm)
+          y[i - 1] = z[z_off + (i - 1)] + vtem[vtem_off + (i - 1)] * rnorm
           i = i + 1
           cnt7 = cnt7 - 1
         }
@@ -76,22 +145,42 @@ pub fn datv(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[Dou
         let mut cnt8 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt8 > 0 {
-          z[z_off + (i - 1)] = ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]
+          z[z_off + (i - 1)] = ftem[ftem_off + (i - 1)] -
+            savf[savf_off + (i - 1)]
           i = i + 1
           cnt8 = cnt8 - 1
         }
         let mut cnt9 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
-          z[z_off + (i - 1)] = vtem[vtem_off + (i - 1)] - (fac * z[z_off + (i - 1)])
+          z[z_off + (i - 1)] = vtem[vtem_off + (i - 1)] -
+            fac * z[z_off + (i - 1)]
           i = i + 1
           cnt9 = cnt9 - 1
         }
-        if (jpre == 0) || (jpre == 2) {
+        if jpre == 0 || jpre == 2 {
           pc2 = 3
           continue tb1~
         }
-        let mv10 = psol(neq, dls001_part_0[216], y, 0, savf, savf_off, ftem, ftem_off, hl0, wp, wp_off, iwp, iwp_off, z, z_off, 1, ier)
+        let mv10 = psol(
+          neq,
+          dls001_part_0[216],
+          y,
+          0,
+          savf,
+          savf_off,
+          ftem,
+          ftem_off,
+          hl0,
+          wp,
+          wp_off,
+          iwp,
+          iwp_off,
+          z,
+          z_off,
+          1,
+          ier,
+        )
         ier = mv10
         npsl = npsl + 1
         if ier != 0 {
@@ -110,9 +199,7 @@ pub fn datv(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[Dou
         }
         return (hl0, ier, npsl)
       }
-      4 => {
-        return (hl0, ier, npsl)
-      }
+      4 => return (hl0, ier, npsl)
       _ => panic()
     }
   }

@@ -2,20 +2,93 @@
 // share/odepack/src/dsetpk.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DSETPK (share/odepack/src/dsetpk.lisp).
-pub fn dsetpk(neq : FixedArray[Int], y : FixedArray[Double], ysv : FixedArray[Double], ysv_off : Int, ewt : FixedArray[Double], ewt_off : Int, ftem : FixedArray[Double], ftem_off : Int, savf : FixedArray[Double], savf_off : Int, jok : Int, wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_off : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, jac : ((FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, Int, FixedArray[Double], Int, FixedArray[Int], Int, Int) -> Int raise) -> Int raise {
+pub fn dsetpk(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  ysv : FixedArray[Double],
+  ysv_off : Int32,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+  ftem : FixedArray[Double],
+  ftem_off : Int32,
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  jok : Int32,
+  wm : FixedArray[Double],
+  wm_off : Int32,
+  iwm : FixedArray[Int32],
+  iwm_off : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  jac : (
+    (
+      FixedArray[Int32],
+      Double,
+      FixedArray[Double],
+      Int32,
+      FixedArray[Double],
+      Int32,
+    ) -> Unit raise,
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Double,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+) -> Int32 raise {
   let mut jok = jok
-  let mut ier : Int = 0
+  let mut ier : Int32 = 0
   let mut hl0 : Double = 0.0
   dls001_part_1[13] = 0
   dls001_part_1[15] = 0
-  if jok == (-1) {
+  if jok == -1 {
     dls001_part_1[15] = 1
   }
   hl0 = dls001_part_0[210] * dls001_part_0[211]
-  let mv2 = jac(f, neq, dls001_part_0[216], y, 0, ysv, ysv_off, ewt, ewt_off, savf, savf_off, ftem, ftem_off, hl0, jok, wm, wm_off + (dlpk01_part_1[2] - 1), iwm, iwm_off + (dlpk01_part_1[3] - 1), ier)
+  let mv2 = jac(
+    f,
+    neq,
+    dls001_part_0[216],
+    y,
+    0,
+    ysv,
+    ysv_off,
+    ewt,
+    ewt_off,
+    savf,
+    savf_off,
+    ftem,
+    ftem_off,
+    hl0,
+    jok,
+    wm,
+    wm_off + (dlpk01_part_1[2] - 1),
+    iwm,
+    iwm_off + (dlpk01_part_1[3] - 1),
+    ier,
+  )
   ier = mv2
   dls001_part_1[35] = dls001_part_1[35] + 1
   if ier == 0 {

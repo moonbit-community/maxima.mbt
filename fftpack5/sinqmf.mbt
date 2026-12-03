@@ -2,41 +2,58 @@
 // share/fftpack5/lisp/sinqmf.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine SINQMF (share/fftpack5/lisp/sinqmf.lisp).
-pub fn sinqmf(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double], lenx : Int, wsave : FixedArray[Double], lensav : Int, work : FixedArray[Double], lenwrk : Int, ier : Int) -> Int {
+pub fn sinqmf(
+  lot : Int32,
+  jump : Int32,
+  n : Int32,
+  inc : Int32,
+  x : FixedArray[Double],
+  lenx : Int32,
+  wsave : FixedArray[Double],
+  lensav : Int32,
+  work : FixedArray[Double],
+  lenwrk : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut ier1 : Int = 0
+  let mut ier1 : Int32 = 0
   let mut xhold : Double = 0.0
-  let mut m : Int = 0
-  let mut kc : Int = 0
-  let mut k : Int = 0
-  let mut lj : Int = 0
-  let mut ns2 : Int = 0
+  let mut m : Int32 = 0
+  let mut kc : Int32 = 0
+  let mut k : Int32 = 0
+  let mut lj : Int32 = 0
+  let mut ns2 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         ier = 0
-        if lenx < ((((lot + (-1)) * jump) + (inc * (n + (-1)))) + 1) {
+        if lenx < (lot + -1) * jump + inc * (n + -1) + 1 {
           ier = 1
           xerfft("SINQMF", 6)
           pc2 = 1
           continue tb1~
-        } else if lensav < (((2 * n) + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4) {
+        } else if lensav <
+          2 * n +
+          f_int(
+            Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4 {
           ier = 2
           xerfft("SINQMF", 8)
           pc2 = 1
           continue tb1~
-        } else if lenwrk < (lot * n) {
+        } else if lenwrk < lot * n {
           ier = 3
           xerfft("SINQMF", 10)
           pc2 = 1
           continue tb1~
-        } else if !(xercon(inc, jump, n, lot)) {
+        } else if !xercon(inc, jump, n, lot) {
           ier = 4
-          xerfft("SINQMF", (-1))
+          xerfft("SINQMF", -1)
           pc2 = 1
           continue tb1~
         }
@@ -44,7 +61,7 @@ pub fn sinqmf(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
           return ier
         }
         ns2 = n / 2
-        lj = ((lot - 1) * jump) + 1
+        lj = (lot - 1) * jump + 1
         let mut cnt3 = i_max(0, (ns2 - 1 + 1) / 1)
         k = 1
         while cnt3 > 0 {
@@ -53,20 +70,22 @@ pub fn sinqmf(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
           let mut cnt4 = i_max(0, (lj - 1 + step5) / step5)
           m = 1
           while cnt4 > 0 {
-            xhold = x[(m - 1) + inc * (k - 1)]
-            x[(m - 1) + inc * (k - 1)] = x[(m - 1) + inc * ((kc + 1) - 1)]
-            x[(m - 1) + inc * ((kc + 1) - 1)] = xhold
+            xhold = x[m - 1 + inc * (k - 1)]
+            x[m - 1 + inc * (k - 1)] = x[m - 1 + inc * (kc + 1 - 1)]
+            x[m - 1 + inc * (kc + 1 - 1)] = xhold
             m = m + jump
             cnt4 = cnt4 - 1
           }
           k = k + 1
           cnt3 = cnt3 - 1
         }
-        let mv6 = cosqmf(lot, jump, n, inc, x, lenx, wsave, lensav, work, lenwrk, ier1)
+        let mv6 = cosqmf(
+          lot, jump, n, inc, x, lenx, wsave, lensav, work, lenwrk, ier1,
+        )
         ier1 = mv6
         if ier1 != 0 {
           ier = 20
-          xerfft("SINQMF", (-5))
+          xerfft("SINQMF", -5)
           pc2 = 1
           continue tb1~
         }
@@ -77,7 +96,7 @@ pub fn sinqmf(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
           let mut cnt8 = i_max(0, (lj - 1 + step9) / step9)
           m = 1
           while cnt8 > 0 {
-            x[(m - 1) + inc * (k - 1)] = -x[(m - 1) + inc * (k - 1)]
+            x[m - 1 + inc * (k - 1)] = -x[m - 1 + inc * (k - 1)]
             m = m + jump
             cnt8 = cnt8 - 1
           }
@@ -87,12 +106,8 @@ pub fn sinqmf(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         pc2 = 1
         continue tb1~
       }
-      1 => {
-        return ier
-      }
-      2 => {
-        return ier
-      }
+      1 => return ier
+      2 => return ier
       _ => panic()
     }
   }

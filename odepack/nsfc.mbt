@@ -2,39 +2,79 @@
 // share/odepack/src/nsfc.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine NSFC (share/odepack/src/nsfc.lisp).
-pub fn nsfc(n : Int, r : FixedArray[Int], r_off : Int, ic : FixedArray[Int], ic_off : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_off : Int, jlmax : Int, il : FixedArray[Int], il_off : Int, jl : FixedArray[Int], jl_off : Int, ijl : FixedArray[Int], ijl_off : Int, jumax : Int, iu : FixedArray[Int], iu_off : Int, ju : FixedArray[Int], ju_off : Int, iju : FixedArray[Int], iju_off : Int, q : FixedArray[Int], q_off : Int, ira : FixedArray[Int], ira_off : Int, jra : FixedArray[Int], jra_off : Int, irac : FixedArray[Int], irac_off : Int, irl : FixedArray[Int], irl_off : Int, jrl : FixedArray[Int], jrl_off : Int, iru : FixedArray[Int], iru_off : Int, jru : FixedArray[Int], jru_off : Int, flag : Int) -> Int {
+pub fn nsfc(
+  n : Int32,
+  r : FixedArray[Int32],
+  r_off : Int32,
+  ic : FixedArray[Int32],
+  ic_off : Int32,
+  ia : FixedArray[Int32],
+  ia_off : Int32,
+  ja : FixedArray[Int32],
+  ja_off : Int32,
+  jlmax : Int32,
+  il : FixedArray[Int32],
+  il_off : Int32,
+  jl : FixedArray[Int32],
+  jl_off : Int32,
+  ijl : FixedArray[Int32],
+  ijl_off : Int32,
+  jumax : Int32,
+  iu : FixedArray[Int32],
+  iu_off : Int32,
+  ju : FixedArray[Int32],
+  ju_off : Int32,
+  iju : FixedArray[Int32],
+  iju_off : Int32,
+  q : FixedArray[Int32],
+  q_off : Int32,
+  ira : FixedArray[Int32],
+  ira_off : Int32,
+  jra : FixedArray[Int32],
+  jra_off : Int32,
+  irac : FixedArray[Int32],
+  irac_off : Int32,
+  irl : FixedArray[Int32],
+  irl_off : Int32,
+  jrl : FixedArray[Int32],
+  jrl_off : Int32,
+  iru : FixedArray[Int32],
+  iru_off : Int32,
+  jru : FixedArray[Int32],
+  jru_off : Int32,
+  flag : Int32,
+) -> Int32 {
   let mut flag = flag
-  let mut cend : Int = 0
-  let mut qm : Int = 0
-  let mut rend : Int = 0
-  let mut rk : Int = 0
-  let mut vj : Int = 0
-  let mut jairai : Int = 0
-  let mut irai : Int = 0
-  let mut irul : Int = 0
-  let mut i1 : Int = 0
-  let mut irll : Int = 0
-  let mut j : Int = 0
-  let mut jtmp : Int = 0
-  let mut long : Int = 0
-  let mut jmax : Int = 0
-  let mut jmin : Int = 0
-  let mut i : Int = 0
-  let mut lasti : Int = 0
-  let mut lastid : Int = 0
-  let mut m : Int = 0
-  let mut luk : Int = 0
-  let mut jaiak : Int = 0
-  let mut iak : Int = 0
-  let mut k : Int = 0
-  let mut juptr : Int = 0
-  let mut jumin : Int = 0
-  let mut jlptr : Int = 0
-  let mut jlmin : Int = 0
-  let mut np1 : Int = 0
+  let mut cend : Int32 = 0
+  let mut qm : Int32 = 0
+  let mut rend : Int32 = 0
+  let mut rk : Int32 = 0
+  let mut vj : Int32 = 0
+  let mut jairai : Int32 = 0
+  let mut irai : Int32 = 0
+  let mut irul : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut irll : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jtmp : Int32 = 0
+  let mut long : Int32 = 0
+  let mut jmax : Int32 = 0
+  let mut jmin : Int32 = 0
+  let mut i : Int32 = 0
+  let mut lasti : Int32 = 0
+  let mut lastid : Int32 = 0
+  let mut m : Int32 = 0
+  let mut luk : Int32 = 0
+  let mut jaiak : Int32 = 0
+  let mut iak : Int32 = 0
+  let mut k : Int32 = 0
+  let mut juptr : Int32 = 0
+  let mut jumin : Int32 = 0
+  let mut jlptr : Int32 = 0
+  let mut jlmin : Int32 = 0
+  let mut np1 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -61,7 +101,7 @@ pub fn nsfc(n : Int, r : FixedArray[Int], r_off : Int, ic : FixedArray[Int], ic_
         while cnt4 > 0 {
           rk = r[r_off + (k - 1)]
           iak = ia[ia_off + (rk - 1)]
-          if iak >= ia[ia_off + ((rk + 1) - 1)] {
+          if iak >= ia[ia_off + (rk + 1 - 1)] {
             pc2 = 1
             continue tb1~
           }
@@ -136,7 +176,10 @@ pub fn nsfc(n : Int, r : FixedArray[Int], r_off : Int, ic : FixedArray[Int], ic_
                 }
                 qm = np1
                 jmin = irl[irl_off + (i - 1)]
-                jmax = ((ijl[ijl_off + (i - 1)] + il[il_off + ((i + 1) - 1)]) - il[il_off + (i - 1)]) - 1
+                jmax = ijl[ijl_off + (i - 1)] +
+                  il[il_off + (i + 1 - 1)] -
+                  il[il_off + (i - 1)] -
+                  1
                 long = jmax - jmin
                 if long < 0 {
                   pc7 = 4
@@ -292,12 +335,12 @@ pub fn nsfc(n : Int, r : FixedArray[Int], r_off : Int, ic : FixedArray[Int], ic_
               }
               10 => {
                 irl[irl_off + (k - 1)] = ijl[ijl_off + (k - 1)]
-                il[il_off + ((k + 1) - 1)] = il[il_off + (k - 1)] + luk
+                il[il_off + (k + 1 - 1)] = il[il_off + (k - 1)] + luk
                 q[q_off + (np1 - 1)] = np1
                 luk = -1
                 rk = r[r_off + (k - 1)]
                 jmin = ira[ira_off + (k - 1)]
-                jmax = ia[ia_off + ((rk + 1) - 1)] - 1
+                jmax = ia[ia_off + (rk + 1 - 1)] - 1
                 if jmin > jmax {
                   pc7 = 11
                   continue tb6~
@@ -357,7 +400,10 @@ pub fn nsfc(n : Int, r : FixedArray[Int], r_off : Int, ic : FixedArray[Int], ic_
                 i1 = jrl[jrl_off + (i - 1)]
                 qm = np1
                 jmin = iru[iru_off + (i - 1)]
-                jmax = ((iju[iju_off + (i - 1)] + iu[iu_off + ((i + 1) - 1)]) - iu[iu_off + (i - 1)]) - 1
+                jmax = iju[iju_off + (i - 1)] +
+                  iu[iu_off + (i + 1 - 1)] -
+                  iu[iu_off + (i - 1)] -
+                  1
                 long = jmax - jmin
                 if long < 0 {
                   pc7 = 12
@@ -369,7 +415,9 @@ pub fn nsfc(n : Int, r : FixedArray[Int], r_off : Int, ic : FixedArray[Int], ic_
                   continue tb6~
                 }
                 long = long + 1
-                cend = (ijl[ijl_off + (i - 1)] + il[il_off + ((i + 1) - 1)]) - il[il_off + (i - 1)]
+                cend = ijl[ijl_off + (i - 1)] +
+                  il[il_off + (i + 1 - 1)] -
+                  il[il_off + (i - 1)]
                 irl[irl_off + (i - 1)] = irl[irl_off + (i - 1)] + 1
                 if irl[irl_off + (i - 1)] >= cend {
                   pc7 = 13
@@ -429,7 +477,7 @@ pub fn nsfc(n : Int, r : FixedArray[Int], r_off : Int, ic : FixedArray[Int], ic_
                 continue tb6~
               }
               15 => {
-                if il[il_off + ((k + 1) - 1)] <= il[il_off + (k - 1)] {
+                if il[il_off + (k + 1 - 1)] <= il[il_off + (k - 1)] {
                   pc7 = 16
                   continue tb6~
                 }
@@ -536,7 +584,7 @@ pub fn nsfc(n : Int, r : FixedArray[Int], r_off : Int, ic : FixedArray[Int], ic_
               }
               20 => {
                 iru[iru_off + (k - 1)] = iju[iju_off + (k - 1)]
-                iu[iu_off + ((k + 1) - 1)] = iu[iu_off + (k - 1)] + luk
+                iu[iu_off + (k + 1 - 1)] = iu[iu_off + (k - 1)] + luk
                 i = k
                 pc7 = 21
                 continue tb6~
@@ -547,7 +595,9 @@ pub fn nsfc(n : Int, r : FixedArray[Int], r_off : Int, ic : FixedArray[Int], ic_
                   pc7 = 22
                   continue tb6~
                 }
-                rend = (iju[iju_off + (i - 1)] + iu[iu_off + ((i + 1) - 1)]) - iu[iu_off + (i - 1)]
+                rend = iju[iju_off + (i - 1)] +
+                  iu[iu_off + (i + 1 - 1)] -
+                  iu[iu_off + (i - 1)]
                 if iru[iru_off + (i - 1)] >= rend {
                   pc7 = 23
                   continue tb6~
@@ -584,7 +634,8 @@ pub fn nsfc(n : Int, r : FixedArray[Int], r_off : Int, ic : FixedArray[Int], ic_
               25 => {
                 i1 = jra[jra_off + (i - 1)]
                 ira[ira_off + (i - 1)] = ira[ira_off + (i - 1)] + 1
-                if ira[ira_off + (i - 1)] >= (ia[ia_off + ((r[r_off + (i - 1)] + 1) - 1)]) {
+                if ira[ira_off + (i - 1)] >=
+                  ia[ia_off + (r[r_off + (i - 1)] + 1 - 1)] {
                   pc7 = 26
                   continue tb6~
                 }
@@ -623,24 +674,22 @@ pub fn nsfc(n : Int, r : FixedArray[Int], r_off : Int, ic : FixedArray[Int], ic_
         return flag
       }
       2 => {
-        flag = (2 * n) + rk
+        flag = 2 * n + rk
         return flag
       }
       3 => {
-        flag = (3 * n) + k
+        flag = 3 * n + k
         return flag
       }
       4 => {
-        flag = (5 * n) + k
+        flag = 5 * n + k
         return flag
       }
       5 => {
-        flag = (6 * n) + k
+        flag = 6 * n + k
         return flag
       }
-      6 => {
-        return flag
-      }
+      6 => return flag
       _ => panic()
     }
   }

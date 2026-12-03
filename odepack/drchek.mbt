@@ -2,14 +2,37 @@
 // share/odepack/src/drchek.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DRCHEK (share/odepack/src/drchek.lisp).
-pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int) -> Unit raise, neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Double], yh_off : Int, nyh : Int, g0 : FixedArray[Double], g0_off : Int, g1 : FixedArray[Double], g1_off : Int, gx : FixedArray[Double], gx_off : Int, jroot : FixedArray[Int], irt : Int) -> Int raise {
+pub fn drchek(
+  job : Int32,
+  g : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  yh : FixedArray[Double],
+  yh_off : Int32,
+  nyh : Int32,
+  g0 : FixedArray[Double],
+  g0_off : Int32,
+  g1 : FixedArray[Double],
+  g1_off : Int32,
+  gx : FixedArray[Double],
+  gx_off : Int32,
+  jroot : FixedArray[Int32],
+  irt : Int32,
+) -> Int32 raise {
   let mut irt = irt
-  let mut jflag : Int = 0
-  let mut iflag : Int = 0
-  let mut i : Int = 0
+  let mut jflag : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut i : Int32 = 0
   let mut x : Double = 0.0
   let mut temp2 : Double = 0.0
   let mut temp1 : Double = 0.0
@@ -28,7 +51,9 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
           i = i + 1
           cnt3 = cnt3 - 1
         }
-        hming = (((d_abs(dls001_part_0[216])) + (d_abs(dls001_part_0[211]))) * dls001_part_0[217]) * 100.0
+        hming = (d_abs(dls001_part_0[216]) + d_abs(dls001_part_0[211])) *
+          dls001_part_0[217] *
+          100.0
         match job {
           1 => {
             pc2 = 1
@@ -55,7 +80,7 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         let mut cnt4 = i_max(0, (dlsr01_part_1[7] - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          if (d_abs(g0[g0_off + (i - 1)])) <= 0.0 {
+          if d_abs(g0[g0_off + (i - 1)]) <= 0.0 {
             zroot = true
           }
           i = i + 1
@@ -71,7 +96,7 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         let mut cnt5 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          y[i - 1] = y[i - 1] + (temp2 * yh[yh_off + ((i - 1) + nyh * (2 - 1))])
+          y[i - 1] = y[i - 1] + temp2 * yh[yh_off + (i - 1 + nyh * (2 - 1))]
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -81,7 +106,7 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         let mut cnt6 = i_max(0, (dlsr01_part_1[7] - 1 + 1) / 1)
         i = 1
         while cnt6 > 0 {
-          if (d_abs(g0[g0_off + (i - 1)])) <= 0.0 {
+          if d_abs(g0[g0_off + (i - 1)]) <= 0.0 {
             zroot = true
           }
           i = i + 1
@@ -94,9 +119,7 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         irt = -1
         return irt
       }
-      2 => {
-        return irt
-      }
+      2 => return irt
       3 => {
         if dlsr01_part_1[5] == 0 {
           pc2 = 6
@@ -110,7 +133,7 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         let mut cnt8 = i_max(0, (dlsr01_part_1[7] - 1 + 1) / 1)
         i = 1
         while cnt8 > 0 {
-          if (d_abs(g0[g0_off + (i - 1)])) <= 0.0 {
+          if d_abs(g0[g0_off + (i - 1)]) <= 0.0 {
             zroot = true
           }
           i = i + 1
@@ -122,7 +145,7 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         }
         temp1 = d_sign(hming, dls001_part_0[211])
         dlsr01_part_0[2] = dlsr01_part_0[2] + temp1
-        if ((dlsr01_part_0[2] - dls001_part_0[216]) * dls001_part_0[211]) < 0.0 {
+        if (dlsr01_part_0[2] - dls001_part_0[216]) * dls001_part_0[211] < 0.0 {
           pc2 = 4
           continue tb1~
         }
@@ -130,7 +153,7 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         let mut cnt9 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
-          y[i - 1] = y[i - 1] + (temp2 * yh[yh_off + ((i - 1) + nyh * (2 - 1))])
+          y[i - 1] = y[i - 1] + temp2 * yh[yh_off + (i - 1 + nyh * (2 - 1))]
           i = i + 1
           cnt9 = cnt9 - 1
         }
@@ -151,7 +174,7 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         i = 1
         while cnt11 > 0 {
           tb12~: while true {
-            if (d_abs(g0[g0_off + (i - 1)])) > 0.0 {
+            if d_abs(g0[g0_off + (i - 1)]) > 0.0 {
               break tb12~
             }
             jroot[i - 1] = 1
@@ -177,16 +200,18 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         continue tb1~
       }
       7 => {
-        if (dlsr01_part_1[6] == 2) || (dlsr01_part_1[6] == 3) || (dlsr01_part_1[6] == 5) {
+        if dlsr01_part_1[6] == 2 ||
+          dlsr01_part_1[6] == 3 ||
+          dlsr01_part_1[6] == 5 {
           pc2 = 8
           continue tb1~
         }
-        if ((dlsr01_part_0[4] - dls001_part_0[216]) * dls001_part_0[211]) >= 0.0 {
+        if (dlsr01_part_0[4] - dls001_part_0[216]) * dls001_part_0[211] >= 0.0 {
           pc2 = 8
           continue tb1~
         }
         t1 = dlsr01_part_0[4]
-        if ((t1 - dlsr01_part_0[2]) * dls001_part_0[211]) <= 0.0 {
+        if (t1 - dlsr01_part_0[2]) * dls001_part_0[211] <= 0.0 {
           pc2 = 12
           continue tb1~
         }
@@ -200,7 +225,7 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         let mut cnt14 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt14 > 0 {
-          y[i - 1] = yh[yh_off + ((i - 1) + nyh * (1 - 1))]
+          y[i - 1] = yh[yh_off + (i - 1 + nyh * (1 - 1))]
           i = i + 1
           cnt14 = cnt14 - 1
         }
@@ -215,7 +240,21 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         continue tb1~
       }
       10 => {
-        let (mv15, mv16, mv17, mv18) = droots(dlsr01_part_1[7], hming, jflag, dlsr01_part_0[2], t1, g0, g0_off, g1, g1_off, gx, gx_off, x, jroot)
+        let (mv15, mv16, mv17, mv18) = droots(
+          dlsr01_part_1[7],
+          hming,
+          jflag,
+          dlsr01_part_0[2],
+          t1,
+          g0,
+          g0_off,
+          g1,
+          g1_off,
+          gx,
+          gx_off,
+          x,
+          jroot,
+        )
         jflag = mv15
         dlsr01_part_0[2] = mv16
         t1 = mv17
@@ -243,12 +282,8 @@ pub fn drchek(job : Int, g : (FixedArray[Int], Double, FixedArray[Double], Int, 
         irt = 1
         return irt
       }
-      12 => {
-        return irt
-      }
-      13 => {
-        return irt
-      }
+      12 => return irt
+      13 => return irt
       _ => panic()
     }
   }

@@ -18,7 +18,7 @@
 ///|
 priv struct LeLoop {
   toks : Array[Value]
-  mut i : Int
+  mut i : Int32
   mut name : Value
   bindings : Array[Value]
   prologue : Array[Value]
@@ -36,7 +36,12 @@ priv struct LeLoop {
 ///|
 fn le__loop_kw(x : Value) -> String {
   match x {
-    Sym(s) => if s.name.has_prefix(":") { s.name.substring(start=1) } else { s.name }
+    Sym(s) =>
+      if s.name.has_prefix(":") {
+        s.name.substring(start=1)
+      } else {
+        s.name
+      }
     _ => ""
   }
 }
@@ -92,7 +97,7 @@ fn le__loop_pattern_vars(pat : Value, out : Array[Value]) -> Unit {
   match pat {
     Nil => ()
     Sym(_) => out.push(pat)
-    Cons({ car, cdr }) => {
+    Cons({ car, cdr, }) => {
       le__loop_pattern_vars(car, out)
       le__loop_pattern_vars(cdr, out)
     }
@@ -106,7 +111,7 @@ fn le__loop_destructure(pat : Value, val : Value, out : Array[Value]) -> Unit {
   match pat {
     Nil => ()
     Sym(_) => out.push(list3(sym("setq"), pat, val))
-    Cons({ car, cdr }) => {
+    Cons({ car, cdr, }) => {
       le__loop_destructure(car, list2(sym("car"), val), out)
       le__loop_destructure(cdr, list2(sym("cdr"), val), out)
     }
@@ -138,7 +143,12 @@ fn LeLoop::bind_pattern(self : LeLoop, pat : Value, init : Value) -> Unit {
 }
 
 ///|
-fn LeLoop::assign(self : LeLoop, pat : Value, val : Value, out : Array[Value]) -> Unit {
+fn LeLoop::assign(
+  self : LeLoop,
+  pat : Value,
+  val : Value,
+  out : Array[Value],
+) -> Unit {
   ignore(self)
   match pat {
     Sym(_) => out.push(list3(sym("setq"), pat, val))
@@ -198,7 +208,9 @@ fn LeLoop::parse_for(self : LeLoop) -> Unit raise {
         list3(sym("funcall"), by, g)
       }
       self.body.push(self.not_first([list3(sym("setq"), g, step)]))
-      self.body.push(list3(sym("when"), list2(sym("atom"), g), le__loop_go_end()))
+      self.body.push(
+        list3(sym("when"), list2(sym("atom"), g), le__loop_go_end()),
+      )
       let out = []
       if kw == "in" {
         self.assign(pat, list2(sym("car"), g), out)
@@ -248,7 +260,9 @@ fn LeLoop::parse_for(self : LeLoop) -> Unit raise {
       for v in vars {
         self.bindings.push(list2(v, Nil))
       }
-      self.body.push(self.not_first([list3(sym("setq"), gi, list2(sym("1+"), gi))]))
+      self.body.push(
+        self.not_first([list3(sym("setq"), gi, list2(sym("1+"), gi))]),
+      )
       self.body.push(
         list3(
           sym("when"),
@@ -280,11 +294,16 @@ fn LeLoop::parse_for(self : LeLoop) -> Unit raise {
       }
       let g = le__gensym("list")
       let (lst, key) = match what {
-        "hash-key" | "hash-keys" => (list2(sym("si::hash-table-pairs"), src), true)
+        "hash-key" | "hash-keys" =>
+          (list2(sym("si::hash-table-pairs"), src), true)
         "hash-value" | "hash-values" =>
           (list2(sym("si::hash-table-pairs"), src), false)
-        "symbol" | "symbols" | "present-symbol" | "present-symbols" | "external-symbol" | "external-symbols" =>
-          (list1(sym("si::all-symbols")), true)
+        "symbol"
+        | "symbols"
+        | "present-symbol"
+        | "present-symbols"
+        | "external-symbol"
+        | "external-symbols" => (list1(sym("si::all-symbols")), true)
         "element" | "elements" => (list2(sym("si::sequence-list"), src), true)
         _ => {
           le__error("loop: unsupported iteration being " + what) |> ignore
@@ -297,8 +316,12 @@ fn LeLoop::parse_for(self : LeLoop) -> Unit raise {
       if !(other is Nil) {
         self.bindings.push(list2(other, Nil))
       }
-      self.body.push(self.not_first([list3(sym("setq"), g, list2(sym("cdr"), g))]))
-      self.body.push(list3(sym("when"), list2(sym("atom"), g), le__loop_go_end()))
+      self.body.push(
+        self.not_first([list3(sym("setq"), g, list2(sym("cdr"), g))]),
+      )
+      self.body.push(
+        list3(sym("when"), list2(sym("atom"), g), le__loop_go_end()),
+      )
       if pairs {
         let (mine, theirs) = if key { ("car", "cdr") } else { ("cdr", "car") }
         self.body.push(
@@ -373,7 +396,11 @@ fn LeLoop::parse_for(self : LeLoop) -> Unit raise {
       }
       self.body.push(
         self.not_first([
-          list3(sym("setq"), var_, list3(sym(if down { "-" } else { "+" }), var_, gstep)),
+          list3(
+            sym("setq"),
+            var_,
+            list3(sym(if down { "-" } else { "+" }), var_, gstep),
+          ),
         ]),
       )
       match lim {
@@ -522,11 +549,23 @@ fn LeLoop::parse_clause(self : LeLoop, it : Value?) -> Array[Value] raise {
     "until" => [list3(sym("when"), self.next(), le__loop_go_end())]
     "always" => {
       self.result = t
-      [list3(sym("unless"), self.next(), list3(sym("return-from"), self.name, Nil))]
+      [
+        list3(
+          sym("unless"),
+          self.next(),
+          list3(sym("return-from"), self.name, Nil),
+        ),
+      ]
     }
     "never" => {
       self.result = t
-      [list3(sym("when"), self.next(), list3(sym("return-from"), self.name, Nil))]
+      [
+        list3(
+          sym("when"),
+          self.next(),
+          list3(sym("return-from"), self.name, Nil),
+        ),
+      ]
     }
     "thereis" => {
       let g = le__gensym("v")
@@ -569,7 +608,9 @@ fn LeLoop::parse_clause(self : LeLoop, it : Value?) -> Array[Value] raise {
       ]
     }
     _ => {
-      le__error("loop: unknown clause " + prin1_to_string(self.toks[self.i - 1]))
+      le__error(
+        "loop: unknown clause " + prin1_to_string(self.toks[self.i - 1]),
+      )
       |> ignore
       []
     }
@@ -577,7 +618,10 @@ fn LeLoop::parse_clause(self : LeLoop, it : Value?) -> Array[Value] raise {
 }
 
 ///|
-fn LeLoop::parse_conditional_body(self : LeLoop, it : Value?) -> Array[Value] raise {
+fn LeLoop::parse_conditional_body(
+  self : LeLoop,
+  it : Value?,
+) -> Array[Value] raise {
   let r = []
   for x in self.parse_clause(it) {
     r.push(x)
@@ -600,7 +644,10 @@ fn le__m_loop(form : Value, _env : LeEnv) -> Value raise {
     return list3(
       sym("block"),
       Nil,
-      cons(sym("tagbody"), cons(top, append(list(toks), list1(list2(sym("go"), top))))),
+      cons(
+        sym("tagbody"),
+        cons(top, append(list(toks), list1(list2(sym("go"), top)))),
+      ),
     )
   }
   let first = le__gensym("first")

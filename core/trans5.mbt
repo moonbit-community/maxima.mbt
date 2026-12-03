@@ -35,12 +35,15 @@ fn trans5__tr_display(form : Value) -> Value raise {
 /// pushed on the VALUE-ALIST (<expression> . <gensym>).
 fn make_values(expr_args : Value) -> Value raise {
   mapcar(
-    arg => if atom(arg) || memq(car(arg), list2(q_trd_msymeval, q_quote)).truthy() {
-      arg
-    } else {
-      let sym_ = gensym()
-      set(q_value_alist, cons(cons(arg, sym_), symval(q_value_alist))) |> ignore
-      sym_
+    arg => {
+      if atom(arg) || memq(car(arg), list2(q_trd_msymeval, q_quote)).truthy() {
+        arg
+      } else {
+        let sym_ = gensym()
+        set(q_value_alist, cons(cons(arg, sym_), symval(q_value_alist)))
+        |> ignore
+        sym_
+      }
     },
     expr_args,
   )
@@ -68,7 +71,10 @@ fn object_for_display_hack(exp_ : Value) -> Value raise {
     trans5__make_ob(
       cons(
         q_list,
-        cons(list3(q_list_star, car(vals), transl__quote(list1(q_array))), cdr(vals)),
+        cons(
+          list3(q_list_star, car(vals), transl__quote(list1(q_array))),
+          cdr(vals),
+        ),
       ),
       cons(q_marrayref, vals),
     )
@@ -221,16 +227,18 @@ fn trans5__tr_applyb2(form : Value) -> Value raise {
 /// DEF%TR $BUILDQ: this nice translation property written by REH.
 fn trans5__tr_buildq(form : Value) -> Value raise {
   let alist = mapcar(
-    var_ => if atom(var_) {
-      list3(q_cons, transl__quote(var_), dtranslate(var_))
-    } else if eq(caar(var_), q_msetq) {
-      list3(q_cons, transl__quote(cadr(var_)), dtranslate(caddr(var_)))
-    } else {
-      tr_abort() |> ignore
-      tr_format(
-        Str("error: found unhandled variable ~:M in 'buildq'.~%"),
-        list1(var_),
-      )
+    var_ => {
+      if atom(var_) {
+        list3(q_cons, transl__quote(var_), dtranslate(var_))
+      } else if eq(caar(var_), q_msetq) {
+        list3(q_cons, transl__quote(cadr(var_)), dtranslate(caddr(var_)))
+      } else {
+        tr_abort() |> ignore
+        tr_format(
+          Str("error: found unhandled variable ~:M in 'buildq'.~%"),
+          list1(var_),
+        )
+      }
     },
     cdr(cadr(form)),
   )

@@ -144,7 +144,11 @@ fn trigo__hyper_tail(form : Value, op : Value, y : Value) -> Value raise {
 }
 
 ///|
-fn simp__pctsinh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctsinh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_sinh)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, false)
@@ -167,7 +171,11 @@ fn simp__pctsinh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
 }
 
 ///|
-fn simp__pctcosh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctcosh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_cosh)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -190,7 +198,11 @@ fn simp__pctcosh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
 }
 
 ///|
-fn simp__pcttanh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pcttanh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_tanh)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -213,7 +225,11 @@ fn simp__pcttanh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
 }
 
 ///|
-fn simp__pctcoth(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctcoth(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_coth)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -247,7 +263,11 @@ fn simp__pctcoth(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
 }
 
 ///|
-fn simp__pctcsch(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctcsch(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_csch)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -281,7 +301,11 @@ fn simp__pctcsch(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
 }
 
 ///|
-fn simp__pctsech(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctsech(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_sech)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -347,7 +371,11 @@ fn trigo__in_range(a : Value, b : Value) -> Bool raise {
 }
 
 ///|
-fn simp__pctasin(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctasin(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_asin)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -386,7 +414,10 @@ fn simp__pctasin(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
     }
   }
   if symval(q_d__pctiargs).truthy() && multiplep(y, q_d__pcti).truthy() {
-    return mul2(q_d__pcti, ftake_star(q_p_asinh, [coeff(y, q_d__pcti, Fix(1L))]))
+    return mul2(
+      q_d__pcti,
+      ftake_star(q_p_asinh, [coeff(y, q_d__pcti, Fix(1L))]),
+    )
   }
   if !atom(y) && memq(caar(y), list2(q_p_cos, q_p_sin)).truthy() {
     if d_constantp(cadr(y)).truthy() {
@@ -429,7 +460,11 @@ fn simp__pctasin(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
 }
 
 ///|
-fn simp__pctacos(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctacos(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_acos)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -505,7 +540,11 @@ fn simp__pctacos(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
 }
 
 ///|
-fn simp__pctacot(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctacot(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_acot)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -583,7 +622,11 @@ fn trigo__two_invsqrt3() -> Value {
 }
 
 ///|
-fn simp__pctacsc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctacsc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_acsc)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -645,7 +688,11 @@ fn simp__pctacsc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
 }
 
 ///|
-fn simp__pctasec(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctasec(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_asec)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -697,7 +744,11 @@ fn simp__pctasec(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
 }
 
 ///|
-fn simp__pctasinh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctasinh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_asinh)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -718,7 +769,11 @@ fn simp__pctasinh(form : Value, y : Value, p__pctsimpflag : Value) -> Value rais
 }
 
 ///|
-fn simp__pctacosh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctacosh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_acosh)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -736,7 +791,11 @@ fn simp__pctacosh(form : Value, y : Value, p__pctsimpflag : Value) -> Value rais
 }
 
 ///|
-fn simp__pctatanh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctatanh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_atanh)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -766,14 +825,19 @@ fn simp__pctatanh(form : Value, y : Value, p__pctsimpflag : Value) -> Value rais
 }
 
 ///|
-fn simp__pctacoth(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctacoth(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_acoth)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
   if v.truthy() {
     return v
   }
-  if symval(q_d__pctpiargs).truthy() && (equal(y, Fix(1L)) || equal(y, Fix(-1L))) {
+  if symval(q_d__pctpiargs).truthy() &&
+    (equal(y, Fix(1L)) || equal(y, Fix(-1L))) {
     let v = domain_error(y, q_acoth)
     if v.truthy() {
       return v
@@ -794,7 +858,11 @@ fn simp__pctacoth(form : Value, y : Value, p__pctsimpflag : Value) -> Value rais
 }
 
 ///|
-fn simp__pctacsch(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctacsch(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_acsch)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -822,7 +890,11 @@ fn simp__pctacsch(form : Value, y : Value, p__pctsimpflag : Value) -> Value rais
 }
 
 ///|
-fn simp__pctasech(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctasech(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_asech)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = trigo__numeric(form, y, true)
@@ -1060,9 +1132,14 @@ fn sin_slcos_times(
       result,
     )
     let new_binom = num_truncate(
-      num_prod([flag, num_sub(num_sub(end, i), Fix(1L)), num_sub(end, i), binom]),
-      b=num_mul(num_add(Fix(2L), i), one_plus(i)),
-    ).0
+        num_prod([
+          flag,
+          num_sub(num_sub(end, i), Fix(1L)),
+          num_sub(end, i),
+          binom,
+        ]),
+        b=num_mul(num_add(Fix(2L), i), one_plus(i)),
+      ).0
     i = num_add(Fix(2L), i)
     binom = new_binom
   }
@@ -1088,15 +1165,15 @@ fn tan_times(l : Value, n : Value, f : Value, flag : Value) -> Value raise {
       den
     } else {
       binom = num_truncate(
-        num_prod([flag, num_sub(end, i), binom]),
-        b=one_plus(i),
-      ).0
+          num_prod([flag, num_sub(end, i), binom]),
+          b=one_plus(i),
+        ).0
       cons(mul2(binom, power(f, one_plus(i))), den)
     }
     let new_binom = num_truncate(
-      num_mul(num_sub(num_sub(end, i), Fix(1L)), binom),
-      b=num_add(Fix(2L), i),
-    ).0
+        num_mul(num_sub(num_sub(end, i), Fix(1L)), binom),
+        b=num_add(Fix(2L), i),
+      ).0
     i = num_add(Fix(2L), i)
     binom = new_binom
   }
@@ -1122,15 +1199,15 @@ fn cot_times(l : Value, n : Value, f : Value, flag : Value) -> Value raise {
       den
     } else {
       binom = num_truncate(
-        num_mul(i, binom),
-        b=num_add(num_sub(end, i), Fix(1L)),
-      ).0
+          num_mul(i, binom),
+          b=num_add(num_sub(end, i), Fix(1L)),
+        ).0
       cons(mul2(binom, power(f, one_minus(i))), den)
     }
     let new_binom = num_truncate(
-      num_prod([flag, one_minus(i), binom]),
-      b=num_add(num_sub(end, i), Fix(2L)),
-    ).0
+        num_prod([flag, one_minus(i), binom]),
+        b=num_add(num_sub(end, i), Fix(2L)),
+      ).0
     i = num_sub(i, Fix(2L))
     binom = new_binom
   }

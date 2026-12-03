@@ -88,7 +88,7 @@ fn lisp_array_alike1(x : Value, y : Value) -> Value raise {
 
 ///|
 /// `(row-major-aref x i)`
-fn simp_utils__row_major_aref(x : Value, i : Int) -> Value raise {
+fn simp_utils__row_major_aref(x : Value, i : Int32) -> Value raise {
   match x {
     Vec(a) => a.data[i]
     Str(s) => Char(char_at(s, i))
@@ -119,9 +119,12 @@ fn alike1(x : Value, y : Value) -> Value raise {
     return t
   }
   match x {
-    Cons({ car: car_x, cdr: cdr_x }) =>
+    Cons({ car: car_x, cdr: cdr_x, }) =>
       match (car_x, y) {
-        (Cons({ car: op, cdr: cdar_x }), Cons({ car: Cons(_) as car_y, cdr: cdr_y })) if eq(op, car(car_y)) =>
+        (
+          Cons({ car: op, cdr: cdar_x, }),
+          Cons({ car: Cons(_) as car_y, cdr: cdr_y, }),
+        ) if eq(op, car(car_y)) =>
           if eq(op, q_mrat) {
             like(x, y)
           } else if eq(op, q_mpois) {
@@ -135,8 +138,16 @@ fn alike1(x : Value, y : Value) -> Value raise {
               if eq(car_x, car_y) {
                 t
               } else {
-                let rest_x = if eq(q_simp, cadar(x)) { cddar(x) } else { cdar(x) }
-                let rest_y = if eq(q_simp, cadar(y)) { cddar(y) } else { cdar(y) }
+                let rest_x = if eq(q_simp, cadar(x)) {
+                  cddar(x)
+                } else {
+                  cdar(x)
+                }
+                let rest_y = if eq(q_simp, cadar(y)) {
+                  cddar(y)
+                } else {
+                  cdar(y)
+                }
                 lbool(
                   num_eq(car(rest_x), car(rest_y)) &&
                   eq(cadr(rest_x), cadr(rest_y)),
@@ -145,8 +156,7 @@ fn alike1(x : Value, y : Value) -> Value raise {
             } else {
               Nil
             }
-          } else if eq(car_x, car_y) ||
-            eq(memqarr(cdar_x), memqarr(cdr(car_y))) {
+          } else if eq(car_x, car_y) || eq(memqarr(cdar_x), memqarr(cdr(car_y))) {
             // General case: First check for CARs being EQ (see EQTEST).
             // If not, just check whether both have or don't have the ARRAY flag.
             alike(cdr_x, cdr_y)
@@ -185,9 +195,9 @@ fn alike(x : Value, y : Value) -> Value raise {
   let mut y = y
   while true {
     match x {
-      Cons({ car: xa, cdr: xd }) => {
+      Cons({ car: xa, cdr: xd, }) =>
         match y {
-          Cons({ car: ya, cdr: yd }) => {
+          Cons({ car: ya, cdr: yd, }) => {
             if !alike1(xa, ya).truthy() {
               return Nil
             }
@@ -196,7 +206,6 @@ fn alike(x : Value, y : Value) -> Value raise {
           }
           _ => return Nil
         }
-      }
       _ => return lbool(equal(x, y))
     }
   }
@@ -228,10 +237,15 @@ fn margs(form : Value) -> Value raise {
 ///|
 fn atomchk(e : Value, fun : Value, n2ndp : Value) -> Value raise {
   if atom(e) || eq(caar(e), q_bigfloat) {
-    merr(
-      "~:M: ~Margument must be a non-atomic expression; found ~M",
-      [fun, if n2ndp.truthy() { Str("2nd ") } else { Str("") }, e],
-    )
+    merr("~:M: ~Margument must be a non-atomic expression; found ~M", [
+      fun,
+      if n2ndp.truthy() {
+        Str("2nd ")
+      } else {
+        Str("")
+      },
+      e,
+    ])
   } else {
     Nil
   }

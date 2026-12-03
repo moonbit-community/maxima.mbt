@@ -49,7 +49,7 @@ fn d_lc0(l1 : Value) -> Value raise {
 }
 
 ///|
-fn d_levi_civita(l1 : Value, l2? : Value = Nil) -> Value raise {
+fn d_levi_civita(l1 : Value, l2~ : Value = Nil) -> Value raise {
   if l2 is Nil {
     d_lc0(l1)
   } else if like(l1, list1(list1(q_mlist))).truthy() {
@@ -117,11 +117,7 @@ fn d_lc_l(e : Value) -> (Value, Value) raise {
         share_itensor__ml(l),
         list1(share_itensor__sm()),
       ),
-      list3(
-        list2(q_mexpt, q_simp),
-        meval(list2(q_mfactorial, nn)),
-        Fix(-1L),
-      ),
+      list3(list2(q_mexpt, q_simp), meval(list2(q_mfactorial, nn)), Fix(-1L)),
     ),
     t,
   )
@@ -157,11 +153,7 @@ fn d_lc_u(e : Value) -> (Value, Value) raise {
         list1(share_itensor__sm()),
         share_itensor__ml(l),
       ),
-      list3(
-        list2(q_mexpt, q_simp),
-        meval(list2(q_mfactorial, nn)),
-        Fix(-1L),
-      ),
+      list3(list2(q_mexpt, q_simp), meval(list2(q_mfactorial, nn)), Fix(-1L)),
     ),
     t,
   )
@@ -296,10 +288,7 @@ fn d_flush(n : Value) -> Value raise {
   } else {
     let l = cdr(n)
     if !every(v => symbolp(v), l) {
-      merr(
-        "All arguments but the first must be names of\nindexed objects",
-        [],
-      )
+      merr("All arguments but the first must be names of\nindexed objects", [])
     } else {
       flush(nth(0, n), l, t)
     }
@@ -315,10 +304,7 @@ fn d_flushd(n : Value) -> Value raise {
   } else {
     let l = cdr(n)
     if !every(v => symbolp(v), l) {
-      merr(
-        "All arguments but the first must be names of\nindexed objects",
-        [],
-      )
+      merr("All arguments but the first must be names of\nindexed objects", [])
     } else {
       flush(nth(0, n), l, Nil)
     }
@@ -362,10 +348,7 @@ fn d_flushnd(e : Value, name : Value, n : Value) -> Value raise {
       e
     }
   } else {
-    subst0(
-      cons(list1(caar(e)), mapcar(q => d_flushnd(q, name, n), cdr(e))),
-      e,
-    )
+    subst0(cons(list1(caar(e)), mapcar(q => d_flushnd(q, name, n), cdr(e))), e)
   }
 }
 
@@ -417,35 +400,37 @@ fn reorder(e : Value) -> Value raise {
     cons(
       list1(q_mtimes),
       mapcar(
-        x => if rpobj(x).truthy() {
-          let x = d_renorm(x)
-          let allsym = symval(q_d_allsym).truthy()
-          nconc(
-            list3(
-              car(x), // ($f simp)
-              share_itensor__ml(
-                if allsym {
-                  itensor_sort(copy_tree(cdadr(x)))
-                } else {
-                  cdadr(x)
-                },
-              ), // ($a $b)
-              share_itensor__ml(
-                if allsym {
-                  itensor_sort(copy_tree(cdaddr(x)))
-                } else {
-                  cdaddr(x)
-                },
-              ),
-            ), // ($c $d)
-            if symval(q_d_iframe_flag).truthy() {
-              cdddr(x)
-            } else {
-              itensor_sort(copy_tree(cdddr(x)))
-            },
-          ) // ($e $f)
-        } else {
-          x
+        x => {
+          if rpobj(x).truthy() {
+            let x = d_renorm(x)
+            let allsym = symval(q_d_allsym).truthy()
+            nconc(
+              list3(
+                car(x), // ($f simp)
+                share_itensor__ml(
+                  if allsym {
+                    itensor_sort(copy_tree(cdadr(x)))
+                  } else {
+                    cdadr(x)
+                  },
+                ), // ($a $b)
+                share_itensor__ml(
+                  if allsym {
+                    itensor_sort(copy_tree(cdaddr(x)))
+                  } else {
+                    cdaddr(x)
+                  },
+                ),
+              ), // ($c $d)
+              if symval(q_d_iframe_flag).truthy() {
+                cdddr(x)
+              } else {
+                itensor_sort(copy_tree(cdddr(x)))
+              },
+            ) // ($e $f)
+          } else {
+            x
+          }
         },
         if eq(caar(e), q_mtimes) {
           cdr(e)
@@ -660,7 +645,11 @@ fn select(tensor : Value, l1 : Value, l2 : Value, l3 : Value) -> Value raise {
         d_idiff(list2(select(tensor, l1, l2, cdr(l3)), car(l3)))
       } else {
         append(
-          list3(list2(tensor, q_simp), share_itensor__ml(l1), share_itensor__ml(l2)),
+          list3(
+            list2(tensor, q_simp),
+            share_itensor__ml(l1),
+            share_itensor__ml(l2),
+          ),
           l3,
         )
       }
@@ -839,21 +828,22 @@ fn changename(
     e
   } else if rpobj(e).truthy() {
     if eq(caar(e), a) &&
-      (
-        if indspec.truthy() {
-          equal(int(length(cdadr(e))), ncov) &&
-          equal(int(length(cdaddr(e))), ncontr)
-        } else {
-          true
-        }
-      ) {
+      (if indspec.truthy() {
+        equal(int(length(cdadr(e))), ncov) &&
+        equal(int(length(cdaddr(e))), ncontr)
+      } else {
+        true
+      }) {
       cons(cons(b, cdar(e)), cdr(e))
     } else {
       e
     }
   } else {
     mysubst0(
-      cons(car(e), mapcar(q => changename(a, indspec, ncov, ncontr, b, q), cdr(e))),
+      cons(
+        car(e),
+        mapcar(q => changename(a, indspec, ncov, ncontr, b, q), cdr(e)),
+      ),
       e,
     )
   }
@@ -907,7 +897,7 @@ fn listoftens(e : Value) -> Value raise {
 }
 
 ///|
-fn numlist(n? : Value = Fix(1L)) -> Value raise {
+fn numlist(n~ : Value = Fix(1L)) -> Value raise {
   let c = Collector::new()
   let mut i = n
   while num_le(i, symval(q_d_dim)) {
@@ -934,7 +924,9 @@ fn d_showcomps(e : Value) -> Value raise {
     d_ishow(
       share_itensor__ml(
         mapcar(
-          i => meval(list3(list1(q_d_ev), e, list3(list1(q_mequal), car(ind), i))),
+          i => {
+            meval(list3(list1(q_d_ev), e, list3(list1(q_mequal), car(ind), i)))
+          },
           numlist(),
         ),
       ),
@@ -948,19 +940,23 @@ fn d_showcomps(e : Value) -> Value raise {
         cons(
           list2(q_d_matrix, q_simp),
           mapcar(
-            j => share_itensor__ml(
-              mapcar(
-                i => meval(
-                  list4(
-                    list1(q_d_ev),
-                    e,
-                    list3(list1(q_mequal), car(ind), i),
-                    list3(list1(q_mequal), cadr(ind), j),
-                  ),
+            j => {
+              share_itensor__ml(
+                mapcar(
+                  i => {
+                    meval(
+                      list4(
+                        list1(q_d_ev),
+                        e,
+                        list3(list1(q_mequal), car(ind), i),
+                        list3(list1(q_mequal), cadr(ind), j),
+                      ),
+                    )
+                  },
+                  numlist(),
                 ),
-                numlist(),
-              ),
-            ),
+              )
+            },
             numlist(),
           ),
         ),
@@ -1021,10 +1017,7 @@ fn d_hodge(e : Value) -> Value raise {
     list3(
       list1(q_d_levi_civita),
       share_itensor__empty_ml(),
-      cons(
-        list2(q_mlist, q_simp),
-        append(reverse(idx1), cdadr(d_indices(e))),
-      ),
+      cons(list2(q_mlist, q_simp), append(reverse(idx1), cdadr(d_indices(e)))),
     ),
   )
   let mut l : Value = Nil
@@ -1044,7 +1037,11 @@ fn d_hodge(e : Value) -> Value raise {
 
 ///|
 /// "name-ncov-ncontr": the symbol carrying the symmetries of a tensor.
-fn share_itensor__symname(name : Value, ncov : Value, ncontr : Value) -> Value raise {
+fn share_itensor__symname(
+  name : Value,
+  ncov : Value,
+  ncontr : Value,
+) -> Value raise {
   implode(
     append_n([
       exploden(name),
@@ -1107,9 +1104,7 @@ fn share_itensor__i_dependencies(l : Value) -> Value raise {
       merr("depends: argument must be a non-atomic expression; found ~M", [z])
       |> ignore
     } else if eq(caar(z), q_mqapply) || memq(q_array, cdar(z)).truthy() {
-      merr("depends: argument cannot be a subscripted expression; found ~M", [
-        z,
-      ])
+      merr("depends: argument cannot be a subscripted expression; found ~M", [z])
       |> ignore
     } else {
       let mut zz = z

@@ -20,9 +20,13 @@ fn d_distri_lect(d_pol : Value, d_lvar : Value) -> Value raise {
 /// on ordonne dans l'ordre lexicographique decroissant.
 fn distri_lect(d_pol : Value, lvar : Value) -> Value raise {
   // LVAR is special: EXPOMON reads it
-  with_special(q_lvar, lvar, () => somme_coef(
-    sort_list(exposants(d_expand(d_pol), lvar), (a, b) => lex_mon(cdr(a), cdr(b)).truthy()),
-  ))
+  with_special(q_lvar, lvar, () => {
+    somme_coef(
+      sort_list(exposants(d_expand(d_pol), lvar), (a, b) => {
+        lex_mon(cdr(a), cdr(b)).truthy()
+      }),
+    )
+  })
 }
 
 ///|
@@ -61,10 +65,12 @@ fn somme_coef2(c : Value, m : Value, pol_dist : Value) -> Value raise {
 
 ///|
 fn exposants(pol : Value, lvar : Value) -> Value raise {
-  with_special(q_lvar, lvar, () => if listp(pol) && equal(q_mplus, caar(pol)) {
-    mapcar(x => expomon(x), cdr(pol))
-  } else {
-    list1(expomon(pol))
+  with_special(q_lvar, lvar, () => {
+    if listp(pol) && equal(q_mplus, caar(pol)) {
+      mapcar(x => expomon(x), cdr(pol))
+    } else {
+      list1(expomon(pol))
+    }
   })
 }
 
@@ -104,10 +110,8 @@ fn expomon(mon : Value) -> Value raise {
     }
   } else {
     if listp(mon) && equal(q_mtimes, caar(mon)) {
-      if !(
-          (listp(cadr(mon)) && equal(q_mexpt, caar(cadr(mon)))) ||
-          member_equal(cadr(mon), lvar).truthy()
-        ) {
+      if !((listp(cadr(mon)) && equal(q_mexpt, caar(cadr(mon)))) ||
+        member_equal(cadr(mon), lvar).truthy()) {
         // le coefficient, eventuellement rationnel, est different de 1
         mapc(x => lvarexpo(x) |> ignore, cddr(mon)) |> ignore
         setf_get(q_var_expo, q_coe, cadr(mon)) |> ignore

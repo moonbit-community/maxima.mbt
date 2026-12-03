@@ -194,7 +194,9 @@ fn d_charsets_elementp(x : Value, a : Value) -> Value raise {
     if d_listp(x).truthy() {
       if symval(q_d_charsets_set_elements_can_be_sets).truthy() {
         lbool(
-          member_if_test(x, margs(a), (u, v) => d_charsets_setequality(u, v).truthy()).truthy(),
+          member_if_test(x, margs(a), (u, v) => {
+            d_charsets_setequality(u, v).truthy()
+          }).truthy(),
         )
       } else {
         lbool(member_if_test(x, margs(a), charsets_set__elem_eq).truthy())
@@ -235,9 +237,7 @@ fn d_charsets_dupe(e : Value, n : Value) -> Value raise {
 /// Return true if and only if the lists a and b are disjoint.
 fn d_charsets_disjointp(a : Value, b : Value) -> Value raise {
   if d_listp(a).truthy() && d_listp(b).truthy() {
-    lbool(
-      intersection(margs(a), margs(b), pred2=charsets_set__elem_eq) is Nil,
-    )
+    lbool(intersection(margs(a), margs(b), pred2=charsets_set__elem_eq) is Nil)
   } else {
     merr("Both arguments to `disjointp' must be lists.", [])
   }

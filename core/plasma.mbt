@@ -85,7 +85,9 @@ fn d_nzeta(z : Value) -> Value raise {
   let y = d_imagpart(z)
   if numberp(x) && numberp(y) {
     let w = z_function(lfloat(x), lfloat(y))
-    simplify(mk(q_mplus, [second(w), simplify(mk(q_mtimes, [q_d__pcti, third(w)]))]))
+    simplify(
+      mk(q_mplus, [second(w), simplify(mk(q_mtimes, [q_d__pcti, third(w)]))]),
+    )
   } else {
     mk_simp(q_d_nzeta, [z])
   }

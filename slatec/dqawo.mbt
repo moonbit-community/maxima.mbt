@@ -2,23 +2,40 @@
 // src/numerical/slatec/dqawo.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAWO (numerical/slatec/dqawo.lisp).
-pub fn dqawo(f : (Double) -> Double raise, a : Double, b : Double, omega : Double, integr : Int, epsabs : Double, epsrel : Double, result : Double, abserr : Double, neval : Int, ier : Int, leniw : Int, maxp1 : Int, lenw : Int, last_ : Int, iwork : FixedArray[Int], work : FixedArray[Double]) -> (Int, Double, Double, Int, Int, Int) raise {
+pub fn dqawo(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  omega : Double,
+  integr : Int32,
+  epsabs : Double,
+  epsrel : Double,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  leniw : Int32,
+  maxp1 : Int32,
+  lenw : Int32,
+  last_ : Int32,
+  iwork : FixedArray[Int32],
+  work : FixedArray[Double],
+) -> (Int32, Double, Double, Int32, Int32, Int32) raise {
   let mut integr = integr
   let mut result = result
   let mut abserr = abserr
   let mut neval = neval
   let mut ier = ier
   let mut last_ = last_
-  let mut limit : Int = 0
-  let mut lvl : Int = 0
-  let mut l1 : Int = 0
-  let mut l2 : Int = 0
-  let mut l3 : Int = 0
-  let mut l4 : Int = 0
-  let mut momcom : Int = 0
+  let mut limit : Int32 = 0
+  let mut lvl : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut l3 : Int32 = 0
+  let mut l4 : Int32 = 0
+  let mut momcom : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -28,7 +45,7 @@ pub fn dqawo(f : (Double) -> Double raise, a : Double, b : Double, omega : Doubl
         last_ = 0
         result = 0.0
         abserr = 0.0
-        if (leniw < 2) || (maxp1 < 1) || (lenw < ((leniw * 2) + (maxp1 * 25))) {
+        if leniw < 2 || maxp1 < 1 || lenw < leniw * 2 + maxp1 * 25 {
           pc2 = 1
           continue tb1~
         }
@@ -37,7 +54,38 @@ pub fn dqawo(f : (Double) -> Double raise, a : Double, b : Double, omega : Doubl
         l2 = limit + l1
         l3 = limit + l2
         l4 = limit + l3
-        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9) = dqawoe(f, a, b, omega, integr, epsabs, epsrel, limit, 1, maxp1, result, abserr, neval, ier, last_, work, 1 - 1, work, l1 - 1, work, l2 - 1, work, l3 - 1, iwork, 1 - 1, iwork, l1 - 1, momcom, work, l4 - 1)
+        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9) = dqawoe(
+          f,
+          a,
+          b,
+          omega,
+          integr,
+          epsabs,
+          epsrel,
+          limit,
+          1,
+          maxp1,
+          result,
+          abserr,
+          neval,
+          ier,
+          last_,
+          work,
+          1 - 1,
+          work,
+          l1 - 1,
+          work,
+          l2 - 1,
+          work,
+          l3 - 1,
+          iwork,
+          1 - 1,
+          iwork,
+          l1 - 1,
+          momcom,
+          work,
+          l4 - 1,
+        )
         integr = mv3
         result = mv4
         abserr = mv5
@@ -58,9 +106,7 @@ pub fn dqawo(f : (Double) -> Double raise, a : Double, b : Double, omega : Doubl
         }
         return (integr, result, abserr, neval, ier, last_)
       }
-      2 => {
-        return (integr, result, abserr, neval, ier, last_)
-      }
+      2 => return (integr, result, abserr, neval, ier, last_)
       _ => panic()
     }
   }

@@ -47,7 +47,10 @@ fn crf(x : Value, y : Value, z : Value) -> Value raise {
             int(1),
             num_mul(
               e2,
-              num_sub(num_sub(num_mul(c1, e2), ellipt__q(1, 10)), num_mul(c2, e3)),
+              num_sub(
+                num_sub(num_mul(c1, e2), ellipt__q(1, 10)),
+                num_mul(c2, e3),
+              ),
             ),
           ),
           num_mul(c3, e3),
@@ -323,17 +326,13 @@ fn simp__pctelliptic_f(
     return maxima_to(elliptic_f(bf_to(d_float(phi)), bf_to(d_float(m))))
   }
   if bigfloat_numerical_eval_p(list2(phi, m)).truthy() {
-    return maxima_to(
-      bf_bf_elliptic_f(bf_to(d_bfloat(phi)), bf_to(d_bfloat(m))),
-    )
+    return maxima_to(bf_bf_elliptic_f(bf_to(d_bfloat(phi)), bf_to(d_bfloat(m))))
   }
   let args = complex_bigfloat_numerical_eval_p(list2(phi, m))
   if args.truthy() {
     let phi = first(args)
     let m = second(args)
-    return maxima_to(
-      bf_bf_elliptic_f(bf_to(d_bfloat(phi)), bf_to(d_bfloat(m))),
-    )
+    return maxima_to(bf_bf_elliptic_f(bf_to(d_bfloat(phi)), bf_to(d_bfloat(m))))
   }
   if zerop1(phi).truthy() {
     int(0)
@@ -388,17 +387,13 @@ fn simp__pctelliptic_e(
     )
   }
   if bigfloat_numerical_eval_p(list2(phi, m)).truthy() {
-    return maxima_to(
-      bf_bf_elliptic_e(bf_to(d_bfloat(phi)), bf_to(d_bfloat(m))),
-    )
+    return maxima_to(bf_bf_elliptic_e(bf_to(d_bfloat(phi)), bf_to(d_bfloat(m))))
   }
   let args = complex_bigfloat_numerical_eval_p(list2(phi, m))
   if args.truthy() {
     let phi = first(args)
     let m = second(args)
-    return maxima_to(
-      bf_bf_elliptic_e(bf_to(d_bfloat(phi)), bf_to(d_bfloat(m))),
-    )
+    return maxima_to(bf_bf_elliptic_e(bf_to(d_bfloat(phi)), bf_to(d_bfloat(m))))
   }
   if zerop1(phi).truthy() {
     return int(0)
@@ -466,7 +461,11 @@ fn simp__pctelliptic_e(
 // and handles specific values of the function.
 
 ///|
-fn simplim_pctelliptic_kc(expr : Value, var_ : Value, val : Value) -> Value raise {
+fn simplim_pctelliptic_kc(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise {
   // Look for the limit of the argument
   let m = limit(cadr(expr), var_, val, q_think)
   if onep1(m).truthy() {
@@ -761,10 +760,7 @@ fn simp__pctelliptic_pi(
     if eq(s, q_d_positive) {
       div(
         ftake(q_p_atanh, [
-          mul2(
-            power(add2(n, int(-1)), ellipt__mq(1, 2)),
-            ftake(q_p_tan, [phi]),
-          ),
+          mul2(power(add2(n, int(-1)), ellipt__mq(1, 2)), ftake(q_p_tan, [phi])),
         ]),
         power(add2(n, int(-1)), ellipt__mq(1, 2)),
       )
@@ -1032,10 +1028,7 @@ fn simp__pctcarlson_rd(
     // Rd(x,y,y) = 3/(2*(y-x))*(Rc(x, y) - sqrt(x)/y)
     return mul2(
       div(int(3), mul2(int(2), sub(y, x))),
-      sub(
-        ftake(q_p_carlson_rc, [x, y]),
-        div(power(x, ellipt__mq(1, 2)), y),
-      ),
+      sub(ftake(q_p_carlson_rc, [x, y]), div(power(x, ellipt__mq(1, 2)), y)),
     )
   }
   if alike1(x, y).truthy() {
@@ -1130,14 +1123,7 @@ fn ellipt__some_perm(
   z : Value,
   pred : (Value, Value, Value) -> Value raise,
 ) -> Value raise {
-  let perms = [
-    (x, y, z),
-    (x, z, y),
-    (y, x, z),
-    (y, z, x),
-    (z, x, y),
-    (z, y, x),
-  ]
+  let perms = [(x, y, z), (x, z, y), (y, x, z), (y, z, x), (z, x, y), (z, y, x)]
   for p in perms {
     let v = pred(p.0, p.1, p.2)
     if v.truthy() {
@@ -1162,11 +1148,13 @@ fn simp__pctcarlson_rf(
     maxima_to(bf_bf_rf(bf_to(x), bf_to(y), bf_to(z)))
   }
 
-  let i_minus_i_0 = (x : Value, y : Value, z : Value) => lbool(
-    eq(x, q_d__pcti) &&
-    alike1(y, mul2(int(-1), q_d__pcti)).truthy() &&
-    eql(z, int(0)),
-  )
+  let i_minus_i_0 = (x : Value, y : Value, z : Value) => {
+    lbool(
+      eq(x, q_d__pcti) &&
+      alike1(y, mul2(int(-1), q_d__pcti)).truthy() &&
+      eql(z, int(0)),
+    )
+  }
   // See https://dlmf.nist.gov/19.20.i
   if alike1(x, y).truthy() && alike1(y, z).truthy() {
     // Rf(x,x,x) = x^(-1/2)
@@ -1174,18 +1162,14 @@ fn simp__pctcarlson_rf(
   }
   if zerop1(x).truthy() && alike1(y, z).truthy() {
     // Rf(0,y,y) = 1/2*%pi*y^(-1/2)
-    return muln_([
-      ellipt__mq(1, 2),
-      q_d__pctpi,
-      power(y, ellipt__mq(-1, 2)),
-    ])
+    return muln_([ellipt__mq(1, 2), q_d__pctpi, power(y, ellipt__mq(-1, 2))])
   }
   if alike1(y, z).truthy() {
     return ftake(q_p_carlson_rc, [x, y])
   }
-  if ellipt__some_perm(x, y, z, (x, y, z) => lbool(
-      zerop1(x).truthy() && eql(y, int(1)) && eql(z, int(2)),
-    )).truthy() {
+  if ellipt__some_perm(x, y, z, (x, y, z) => {
+      lbool(zerop1(x).truthy() && eql(y, int(1)) && eql(z, int(2)))
+    }).truthy() {
     // Rf(0,1,2) = (gamma(1/4))^2/(4*sqrt(2*%pi))
     //
     // And Rf is symmetric in all the args, so check every permutation
@@ -1209,12 +1193,13 @@ fn simp__pctcarlson_rf(
       mul2(int(4), power(q_d__pctpi, ellipt__mq(1, 2))),
     )
   }
-  let args = ellipt__some_perm(x, y, z, (x, y, z) => if zerop1(x).truthy() &&
-    eql(z, int(1)) {
-    // Check that x = 0 and z = 1, and return y.
-    y
-  } else {
-    Nil
+  let args = ellipt__some_perm(x, y, z, (x, y, z) => {
+    if zerop1(x).truthy() && eql(z, int(1)) {
+      // Check that x = 0 and z = 1, and return y.
+      y
+    } else {
+      Nil
+    }
   })
   if args.truthy() {
     // Rf(0,1-m,1) = elliptic_kc(m).

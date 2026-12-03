@@ -2,9 +2,8 @@
 // share/lapack/{blas,lapack}/dlasd4.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let dlasd4_maxit : Int = 20
+let dlasd4_maxit : Int32 = 20
 
 ///|
 let dlasd4_zero : Double = 0.0
@@ -29,7 +28,21 @@ let dlasd4_ten : Double = 10.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASD4 (share/lapack/{blas,lapack}/dlasd4.lisp).
-pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedArray[Double], z_off : Int, delta : FixedArray[Double], delta_off : Int, rho : Double, sigma : Double, work : FixedArray[Double], work_off : Int, info : Int) -> (Double, Int) {
+pub fn dlasd4(
+  n : Int32,
+  i : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  delta : FixedArray[Double],
+  delta_off : Int32,
+  rho : Double,
+  sigma : Double,
+  work : FixedArray[Double],
+  work_off : Int32,
+  info : Int32,
+) -> (Double, Int32) {
   let mut sigma = sigma
   let mut info = info
   let dd : FixedArray[Double] = FixedArray::make(3, 0.0)
@@ -62,13 +75,13 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
   let mut temp1 : Double = 0.0
   let mut temp2 : Double = 0.0
   let mut w : Double = 0.0
-  let mut ii : Int = 0
-  let mut iim1 : Int = 0
-  let mut iip1 : Int = 0
-  let mut ip1 : Int = 0
-  let mut iter : Int = 0
-  let mut j : Int = 0
-  let mut niter : Int = 0
+  let mut ii : Int32 = 0
+  let mut iim1 : Int32 = 0
+  let mut iip1 : Int32 = 0
+  let mut ip1 : Int32 = 0
+  let mut iter : Int32 = 0
+  let mut j : Int32 = 0
+  let mut niter : Int32 = 0
   let mut orgati : Bool = false
   let mut swtch : Bool = false
   let mut swtch3 : Bool = false
@@ -78,13 +91,18 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
       0 => {
         info = 0
         if n == 1 {
-          sigma = f_sqrt(((d[d_off + (1 - 1)] * d[d_off + (1 - 1)]) + ((rho * z[z_off + (1 - 1)]) * z[z_off + (1 - 1)])))
+          sigma = f_sqrt(
+            d[d_off + (1 - 1)] * d[d_off + (1 - 1)] +
+            rho * z[z_off + (1 - 1)] * z[z_off + (1 - 1)],
+          )
           delta[delta_off + (1 - 1)] = dlasd4_one
           work[work_off + (1 - 1)] = dlasd4_one
           return (sigma, info)
         }
         if n == 2 {
-          let mv3 = dlasd5(i, d, d_off, z, z_off, delta, delta_off, rho, sigma, work, work_off)
+          let mv3 = dlasd5(
+            i, d, d_off, z, z_off, delta, delta_off, rho, sigma, work, work_off,
+          )
           sigma = mv3
           return (sigma, info)
         }
@@ -94,57 +112,99 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
           ii = n - 1
           niter = 1
           temp = rho / dlasd4_two
-          temp1 = temp / (d[d_off + (n - 1)] + (f_sqrt(((d[d_off + (n - 1)] * d[d_off + (n - 1)]) + temp))))
+          temp1 = temp /
+            (
+              d[d_off + (n - 1)] +
+              f_sqrt(d[d_off + (n - 1)] * d[d_off + (n - 1)] + temp)
+            )
           let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt4 > 0 {
-            work[work_off + (j - 1)] = (d[d_off + (j - 1)] + d[d_off + (n - 1)]) + temp1
-            delta[delta_off + (j - 1)] = (d[d_off + (j - 1)] - d[d_off + (n - 1)]) - temp1
+            work[work_off + (j - 1)] = d[d_off + (j - 1)] +
+              d[d_off + (n - 1)] +
+              temp1
+            delta[delta_off + (j - 1)] = d[d_off + (j - 1)] -
+              d[d_off + (n - 1)] -
+              temp1
             j = j + 1
             cnt4 = cnt4 - 1
           }
           psi = dlasd4_zero
-          let mut cnt5 = i_max(0, ((n + (-2)) - 1 + 1) / 1)
+          let mut cnt5 = i_max(0, (n + -2 - 1 + 1) / 1)
           j = 1
           while cnt5 > 0 {
-            psi = psi + ((z[z_off + (j - 1)] * z[z_off + (j - 1)]) / (delta[delta_off + (j - 1)] * work[work_off + (j - 1)]))
+            psi = psi +
+              z[z_off + (j - 1)] *
+              z[z_off + (j - 1)] /
+              (delta[delta_off + (j - 1)] * work[work_off + (j - 1)])
             j = j + 1
             cnt5 = cnt5 - 1
           }
           c = rhoinv + psi
-          w = (c + ((z[z_off + (ii - 1)] * z[z_off + (ii - 1)]) / (delta[delta_off + (ii - 1)] * work[work_off + (ii - 1)]))) + ((z[z_off + (n - 1)] * z[z_off + (n - 1)]) / (delta[delta_off + (n - 1)] * work[work_off + (n - 1)]))
+          w = c +
+            z[z_off + (ii - 1)] *
+            z[z_off + (ii - 1)] /
+            (delta[delta_off + (ii - 1)] * work[work_off + (ii - 1)]) +
+            z[z_off + (n - 1)] *
+            z[z_off + (n - 1)] /
+            (delta[delta_off + (n - 1)] * work[work_off + (n - 1)])
           if w <= dlasd4_zero {
-            temp1 = f_sqrt(((d[d_off + (n - 1)] * d[d_off + (n - 1)]) + rho))
-            temp = ((z[z_off + ((n - 1) - 1)] * z[z_off + ((n - 1) - 1)]) / ((d[d_off + ((n - 1) - 1)] + temp1) * ((d[d_off + (n - 1)] - d[d_off + ((n - 1) - 1)]) + (rho / (d[d_off + (n - 1)] + temp1))))) + ((z[z_off + (n - 1)] * z[z_off + (n - 1)]) / rho)
+            temp1 = f_sqrt(d[d_off + (n - 1)] * d[d_off + (n - 1)] + rho)
+            temp = z[z_off + (n - 1 - 1)] *
+              z[z_off + (n - 1 - 1)] /
+              (
+                (d[d_off + (n - 1 - 1)] + temp1) *
+                (
+                  d[d_off + (n - 1)] -
+                  d[d_off + (n - 1 - 1)] +
+                  rho / (d[d_off + (n - 1)] + temp1)
+                )
+              ) +
+              z[z_off + (n - 1)] * z[z_off + (n - 1)] / rho
             if c <= temp {
               tau = rho
             } else {
-              delsq = (d[d_off + (n - 1)] - d[d_off + ((n - 1) - 1)]) * (d[d_off + (n - 1)] + d[d_off + ((n - 1) - 1)])
-              a = (((-c) * delsq) + (z[z_off + ((n - 1) - 1)] * z[z_off + ((n - 1) - 1)])) + (z[z_off + (n - 1)] * z[z_off + (n - 1)])
-              b = (z[z_off + (n - 1)] * z[z_off + (n - 1)]) * delsq
+              delsq = (d[d_off + (n - 1)] - d[d_off + (n - 1 - 1)]) *
+                (d[d_off + (n - 1)] + d[d_off + (n - 1 - 1)])
+              a = -c * delsq +
+                z[z_off + (n - 1 - 1)] * z[z_off + (n - 1 - 1)] +
+                z[z_off + (n - 1)] * z[z_off + (n - 1)]
+              b = z[z_off + (n - 1)] * z[z_off + (n - 1)] * delsq
               if a < dlasd4_zero {
-                tau = (dlasd4_two * b) / ((f_sqrt(((a * a) + ((dlasd4_four * b) * c)))) - a)
+                tau = dlasd4_two * b / (f_sqrt(a * a + dlasd4_four * b * c) - a)
               } else {
-                tau = (a + (f_sqrt(((a * a) + ((dlasd4_four * b) * c))))) / (dlasd4_two * c)
+                tau = (a + f_sqrt(a * a + dlasd4_four * b * c)) /
+                  (dlasd4_two * c)
               }
             }
           } else {
-            delsq = (d[d_off + (n - 1)] - d[d_off + ((n - 1) - 1)]) * (d[d_off + (n - 1)] + d[d_off + ((n - 1) - 1)])
-            a = (((-c) * delsq) + (z[z_off + ((n - 1) - 1)] * z[z_off + ((n - 1) - 1)])) + (z[z_off + (n - 1)] * z[z_off + (n - 1)])
-            b = (z[z_off + (n - 1)] * z[z_off + (n - 1)]) * delsq
+            delsq = (d[d_off + (n - 1)] - d[d_off + (n - 1 - 1)]) *
+              (d[d_off + (n - 1)] + d[d_off + (n - 1 - 1)])
+            a = -c * delsq +
+              z[z_off + (n - 1 - 1)] * z[z_off + (n - 1 - 1)] +
+              z[z_off + (n - 1)] * z[z_off + (n - 1)]
+            b = z[z_off + (n - 1)] * z[z_off + (n - 1)] * delsq
             if a < dlasd4_zero {
-              tau = (dlasd4_two * b) / ((f_sqrt(((a * a) + ((dlasd4_four * b) * c)))) - a)
+              tau = dlasd4_two * b / (f_sqrt(a * a + dlasd4_four * b * c) - a)
             } else {
-              tau = (a + (f_sqrt(((a * a) + ((dlasd4_four * b) * c))))) / (dlasd4_two * c)
+              tau = (a + f_sqrt(a * a + dlasd4_four * b * c)) / (dlasd4_two * c)
             }
           }
-          eta = tau / (d[d_off + (n - 1)] + (f_sqrt(((d[d_off + (n - 1)] * d[d_off + (n - 1)]) + tau))))
+          eta = tau /
+            (
+              d[d_off + (n - 1)] +
+              f_sqrt(d[d_off + (n - 1)] * d[d_off + (n - 1)] + tau)
+            )
           sigma = d[d_off + (n - 1)] + eta
           let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt6 > 0 {
-            delta[delta_off + (j - 1)] = (d[d_off + (j - 1)] - d[d_off + (i - 1)]) - eta
-            work[work_off + (j - 1)] = (d[d_off + (j - 1)] + d[d_off + (i - 1)]) + eta
+            delta[delta_off + (j - 1)] = d[d_off + (j - 1)] -
+              d[d_off + (i - 1)] -
+              eta
+            work[work_off + (j - 1)] = d[d_off + (j - 1)] +
+              d[d_off + (i - 1)] +
+              eta
             j = j + 1
             cnt6 = cnt6 - 1
           }
@@ -154,48 +214,57 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
           let mut cnt7 = i_max(0, (ii - 1 + 1) / 1)
           j = 1
           while cnt7 > 0 {
-            temp = z[z_off + (j - 1)] / (delta[delta_off + (j - 1)] * work[work_off + (j - 1)])
-            psi = psi + (z[z_off + (j - 1)] * temp)
-            dpsi = dpsi + (temp * temp)
+            temp = z[z_off + (j - 1)] /
+              (delta[delta_off + (j - 1)] * work[work_off + (j - 1)])
+            psi = psi + z[z_off + (j - 1)] * temp
+            dpsi = dpsi + temp * temp
             erretm = erretm + psi
             j = j + 1
             cnt7 = cnt7 - 1
           }
           erretm = d_abs(erretm)
-          temp = z[z_off + (n - 1)] / (delta[delta_off + (n - 1)] * work[work_off + (n - 1)])
+          temp = z[z_off + (n - 1)] /
+            (delta[delta_off + (n - 1)] * work[work_off + (n - 1)])
           phi = z[z_off + (n - 1)] * temp
           dphi = temp * temp
-          erretm = ((((dlasd4_eight * ((-psi) - phi)) + erretm) - phi) + rhoinv) + ((d_abs(tau)) * (dpsi + dphi))
-          w = (rhoinv + phi) + psi
-          if (d_abs(w)) <= (eps * erretm) {
+          erretm = dlasd4_eight * (-psi - phi) +
+            erretm -
+            phi +
+            rhoinv +
+            d_abs(tau) * (dpsi + dphi)
+          w = rhoinv + phi + psi
+          if d_abs(w) <= eps * erretm {
             pc2 = 1
             continue tb1~
           }
           niter = niter + 1
-          dtnsq1 = work[work_off + ((n - 1) - 1)] * delta[delta_off + ((n - 1) - 1)]
+          dtnsq1 = work[work_off + (n - 1 - 1)] * delta[delta_off + (n - 1 - 1)]
           dtnsq = work[work_off + (n - 1)] * delta[delta_off + (n - 1)]
-          c = (w - (dtnsq1 * dpsi)) - (dtnsq * dphi)
-          a = ((dtnsq + dtnsq1) * w) + (((-dtnsq) * dtnsq1) * (dpsi + dphi))
-          b = (dtnsq * dtnsq1) * w
+          c = w - dtnsq1 * dpsi - dtnsq * dphi
+          a = (dtnsq + dtnsq1) * w + -dtnsq * dtnsq1 * (dpsi + dphi)
+          b = dtnsq * dtnsq1 * w
           if c < dlasd4_zero {
             c = d_abs(c)
           }
           if c == dlasd4_zero {
-            eta = rho - (sigma * sigma)
+            eta = rho - sigma * sigma
           } else if a >= dlasd4_zero {
-            eta = (a + (f_sqrt(d_abs(((a * a) + (((-dlasd4_four) * b) * c)))))) / (dlasd4_two * c)
+            eta = (a + f_sqrt(d_abs(a * a + -dlasd4_four * b * c))) /
+              (dlasd4_two * c)
           } else {
-            eta = (dlasd4_two * b) / (a - (f_sqrt(d_abs(((a * a) + (((-dlasd4_four) * b) * c))))))
+            eta = dlasd4_two *
+              b /
+              (a - f_sqrt(d_abs(a * a + -dlasd4_four * b * c)))
           }
-          if (w * eta) > dlasd4_zero {
-            eta = (-w) / (dpsi + dphi)
+          if w * eta > dlasd4_zero {
+            eta = -w / (dpsi + dphi)
           }
           temp = eta - dtnsq
           if temp > rho {
             eta = rho + dtnsq
           }
           tau = tau + eta
-          eta = eta / (sigma + (f_sqrt((eta + (sigma * sigma)))))
+          eta = eta / (sigma + f_sqrt(eta + sigma * sigma))
           let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt8 > 0 {
@@ -211,46 +280,56 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
           let mut cnt9 = i_max(0, (ii - 1 + 1) / 1)
           j = 1
           while cnt9 > 0 {
-            temp = z[z_off + (j - 1)] / (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
-            psi = psi + (z[z_off + (j - 1)] * temp)
-            dpsi = dpsi + (temp * temp)
+            temp = z[z_off + (j - 1)] /
+              (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
+            psi = psi + z[z_off + (j - 1)] * temp
+            dpsi = dpsi + temp * temp
             erretm = erretm + psi
             j = j + 1
             cnt9 = cnt9 - 1
           }
           erretm = d_abs(erretm)
-          temp = z[z_off + (n - 1)] / (work[work_off + (n - 1)] * delta[delta_off + (n - 1)])
+          temp = z[z_off + (n - 1)] /
+            (work[work_off + (n - 1)] * delta[delta_off + (n - 1)])
           phi = z[z_off + (n - 1)] * temp
           dphi = temp * temp
-          erretm = ((((dlasd4_eight * ((-psi) - phi)) + erretm) - phi) + rhoinv) + ((d_abs(tau)) * (dpsi + dphi))
-          w = (rhoinv + phi) + psi
+          erretm = dlasd4_eight * (-psi - phi) +
+            erretm -
+            phi +
+            rhoinv +
+            d_abs(tau) * (dpsi + dphi)
+          w = rhoinv + phi + psi
           iter = niter + 1
           let mut cnt10 = i_max(0, (dlasd4_maxit - iter + 1) / 1)
           niter = iter
           while cnt10 > 0 {
-            if (d_abs(w)) <= (eps * erretm) {
+            if d_abs(w) <= eps * erretm {
               pc2 = 1
               continue tb1~
             }
-            dtnsq1 = work[work_off + ((n - 1) - 1)] * delta[delta_off + ((n - 1) - 1)]
+            dtnsq1 = work[work_off + (n - 1 - 1)] *
+              delta[delta_off + (n - 1 - 1)]
             dtnsq = work[work_off + (n - 1)] * delta[delta_off + (n - 1)]
-            c = (w - (dtnsq1 * dpsi)) - (dtnsq * dphi)
-            a = ((dtnsq + dtnsq1) * w) + (((-dtnsq1) * dtnsq) * (dpsi + dphi))
-            b = (dtnsq1 * dtnsq) * w
+            c = w - dtnsq1 * dpsi - dtnsq * dphi
+            a = (dtnsq + dtnsq1) * w + -dtnsq1 * dtnsq * (dpsi + dphi)
+            b = dtnsq1 * dtnsq * w
             if a >= dlasd4_zero {
-              eta = (a + (f_sqrt(d_abs(((a * a) + (((-dlasd4_four) * b) * c)))))) / (dlasd4_two * c)
+              eta = (a + f_sqrt(d_abs(a * a + -dlasd4_four * b * c))) /
+                (dlasd4_two * c)
             } else {
-              eta = (dlasd4_two * b) / (a - (f_sqrt(d_abs(((a * a) + (((-dlasd4_four) * b) * c))))))
+              eta = dlasd4_two *
+                b /
+                (a - f_sqrt(d_abs(a * a + -dlasd4_four * b * c)))
             }
-            if (w * eta) > dlasd4_zero {
-              eta = (-w) / (dpsi + dphi)
+            if w * eta > dlasd4_zero {
+              eta = -w / (dpsi + dphi)
             }
             temp = eta - dtnsq
             if temp <= dlasd4_zero {
               eta = eta / dlasd4_two
             }
             tau = tau + eta
-            eta = eta / (sigma + (f_sqrt((eta + (sigma * sigma)))))
+            eta = eta / (sigma + f_sqrt(eta + sigma * sigma))
             let mut cnt11 = i_max(0, (n - 1 + 1) / 1)
             j = 1
             while cnt11 > 0 {
@@ -266,19 +345,25 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
             let mut cnt12 = i_max(0, (ii - 1 + 1) / 1)
             j = 1
             while cnt12 > 0 {
-              temp = z[z_off + (j - 1)] / (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
-              psi = psi + (z[z_off + (j - 1)] * temp)
-              dpsi = dpsi + (temp * temp)
+              temp = z[z_off + (j - 1)] /
+                (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
+              psi = psi + z[z_off + (j - 1)] * temp
+              dpsi = dpsi + temp * temp
               erretm = erretm + psi
               j = j + 1
               cnt12 = cnt12 - 1
             }
             erretm = d_abs(erretm)
-            temp = z[z_off + (n - 1)] / (work[work_off + (n - 1)] * delta[delta_off + (n - 1)])
+            temp = z[z_off + (n - 1)] /
+              (work[work_off + (n - 1)] * delta[delta_off + (n - 1)])
             phi = z[z_off + (n - 1)] * temp
             dphi = temp * temp
-            erretm = ((((dlasd4_eight * ((-psi) - phi)) + erretm) - phi) + rhoinv) + ((d_abs(tau)) * (dpsi + dphi))
-            w = (rhoinv + phi) + psi
+            erretm = dlasd4_eight * (-psi - phi) +
+              erretm -
+              phi +
+              rhoinv +
+              d_abs(tau) * (dpsi + dphi)
+            w = rhoinv + phi + psi
             niter = niter + 1
             cnt10 = cnt10 - 1
           }
@@ -288,59 +373,98 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
         } else {
           niter = 1
           ip1 = i + 1
-          delsq = (d[d_off + (ip1 - 1)] - d[d_off + (i - 1)]) * (d[d_off + (ip1 - 1)] + d[d_off + (i - 1)])
+          delsq = (d[d_off + (ip1 - 1)] - d[d_off + (i - 1)]) *
+            (d[d_off + (ip1 - 1)] + d[d_off + (i - 1)])
           delsq2 = delsq / dlasd4_two
-          temp = delsq2 / (d[d_off + (i - 1)] + (f_sqrt(((d[d_off + (i - 1)] * d[d_off + (i - 1)]) + delsq2))))
+          temp = delsq2 /
+            (
+              d[d_off + (i - 1)] +
+              f_sqrt(d[d_off + (i - 1)] * d[d_off + (i - 1)] + delsq2)
+            )
           let mut cnt13 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt13 > 0 {
-            work[work_off + (j - 1)] = (d[d_off + (j - 1)] + d[d_off + (i - 1)]) + temp
-            delta[delta_off + (j - 1)] = (d[d_off + (j - 1)] - d[d_off + (i - 1)]) - temp
+            work[work_off + (j - 1)] = d[d_off + (j - 1)] +
+              d[d_off + (i - 1)] +
+              temp
+            delta[delta_off + (j - 1)] = d[d_off + (j - 1)] -
+              d[d_off + (i - 1)] -
+              temp
             j = j + 1
             cnt13 = cnt13 - 1
           }
           psi = dlasd4_zero
-          let mut cnt14 = i_max(0, ((i + (-1)) - 1 + 1) / 1)
+          let mut cnt14 = i_max(0, (i + -1 - 1 + 1) / 1)
           j = 1
           while cnt14 > 0 {
-            psi = psi + ((z[z_off + (j - 1)] * z[z_off + (j - 1)]) / (work[work_off + (j - 1)] * delta[delta_off + (j - 1)]))
+            psi = psi +
+              z[z_off + (j - 1)] *
+              z[z_off + (j - 1)] /
+              (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
             j = j + 1
             cnt14 = cnt14 - 1
           }
           phi = dlasd4_zero
-          let mut cnt15 = i_max(0, ((i + 2) - n + -1) / -1)
+          let mut cnt15 = i_max(0, (i + 2 - n + -1) / -1)
           j = n
           while cnt15 > 0 {
-            phi = phi + ((z[z_off + (j - 1)] * z[z_off + (j - 1)]) / (work[work_off + (j - 1)] * delta[delta_off + (j - 1)]))
-            j = j + (-1)
+            phi = phi +
+              z[z_off + (j - 1)] *
+              z[z_off + (j - 1)] /
+              (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
+            j = j + -1
             cnt15 = cnt15 - 1
           }
-          c = (rhoinv + psi) + phi
-          w = (c + ((z[z_off + (i - 1)] * z[z_off + (i - 1)]) / (work[work_off + (i - 1)] * delta[delta_off + (i - 1)]))) + ((z[z_off + (ip1 - 1)] * z[z_off + (ip1 - 1)]) / (work[work_off + (ip1 - 1)] * delta[delta_off + (ip1 - 1)]))
+          c = rhoinv + psi + phi
+          w = c +
+            z[z_off + (i - 1)] *
+            z[z_off + (i - 1)] /
+            (work[work_off + (i - 1)] * delta[delta_off + (i - 1)]) +
+            z[z_off + (ip1 - 1)] *
+            z[z_off + (ip1 - 1)] /
+            (work[work_off + (ip1 - 1)] * delta[delta_off + (ip1 - 1)])
           if w > dlasd4_zero {
             orgati = true
             sg2lb = dlasd4_zero
             sg2ub = delsq2
-            a = ((c * delsq) + (z[z_off + (i - 1)] * z[z_off + (i - 1)])) + (z[z_off + (ip1 - 1)] * z[z_off + (ip1 - 1)])
-            b = (z[z_off + (i - 1)] * z[z_off + (i - 1)]) * delsq
+            a = c * delsq +
+              z[z_off + (i - 1)] * z[z_off + (i - 1)] +
+              z[z_off + (ip1 - 1)] * z[z_off + (ip1 - 1)]
+            b = z[z_off + (i - 1)] * z[z_off + (i - 1)] * delsq
             if a > dlasd4_zero {
-              tau = (dlasd4_two * b) / (a + (f_sqrt(d_abs(((a * a) + (((-dlasd4_four) * b) * c))))))
+              tau = dlasd4_two *
+                b /
+                (a + f_sqrt(d_abs(a * a + -dlasd4_four * b * c)))
             } else {
-              tau = (a - (f_sqrt(d_abs(((a * a) + (((-dlasd4_four) * b) * c)))))) / (dlasd4_two * c)
+              tau = (a - f_sqrt(d_abs(a * a + -dlasd4_four * b * c))) /
+                (dlasd4_two * c)
             }
-            eta = tau / (d[d_off + (i - 1)] + (f_sqrt(((d[d_off + (i - 1)] * d[d_off + (i - 1)]) + tau))))
+            eta = tau /
+              (
+                d[d_off + (i - 1)] +
+                f_sqrt(d[d_off + (i - 1)] * d[d_off + (i - 1)] + tau)
+              )
           } else {
             orgati = false
             sg2lb = -delsq2
             sg2ub = dlasd4_zero
-            a = ((c * delsq) - (z[z_off + (i - 1)] * z[z_off + (i - 1)])) - (z[z_off + (ip1 - 1)] * z[z_off + (ip1 - 1)])
-            b = (z[z_off + (ip1 - 1)] * z[z_off + (ip1 - 1)]) * delsq
+            a = c * delsq -
+              z[z_off + (i - 1)] * z[z_off + (i - 1)] -
+              z[z_off + (ip1 - 1)] * z[z_off + (ip1 - 1)]
+            b = z[z_off + (ip1 - 1)] * z[z_off + (ip1 - 1)] * delsq
             if a < dlasd4_zero {
-              tau = (dlasd4_two * b) / (a - (f_sqrt(d_abs(((a * a) + ((dlasd4_four * b) * c))))))
+              tau = dlasd4_two *
+                b /
+                (a - f_sqrt(d_abs(a * a + dlasd4_four * b * c)))
             } else {
-              tau = (-(a + (f_sqrt(d_abs(((a * a) + ((dlasd4_four * b) * c))))))) / (dlasd4_two * c)
+              tau = -(a + f_sqrt(d_abs(a * a + dlasd4_four * b * c))) /
+                (dlasd4_two * c)
             }
-            eta = tau / (d[d_off + (ip1 - 1)] + (f_sqrt(d_abs(((d[d_off + (ip1 - 1)] * d[d_off + (ip1 - 1)]) + tau)))))
+            eta = tau /
+              (
+                d[d_off + (ip1 - 1)] +
+                f_sqrt(d_abs(d[d_off + (ip1 - 1)] * d[d_off + (ip1 - 1)] + tau))
+              )
           }
           if orgati {
             ii = i
@@ -348,8 +472,12 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
             let mut cnt16 = i_max(0, (n - 1 + 1) / 1)
             j = 1
             while cnt16 > 0 {
-              work[work_off + (j - 1)] = (d[d_off + (j - 1)] + d[d_off + (i - 1)]) + eta
-              delta[delta_off + (j - 1)] = (d[d_off + (j - 1)] - d[d_off + (i - 1)]) - eta
+              work[work_off + (j - 1)] = d[d_off + (j - 1)] +
+                d[d_off + (i - 1)] +
+                eta
+              delta[delta_off + (j - 1)] = d[d_off + (j - 1)] -
+                d[d_off + (i - 1)] -
+                eta
               j = j + 1
               cnt16 = cnt16 - 1
             }
@@ -359,8 +487,12 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
             let mut cnt17 = i_max(0, (n - 1 + 1) / 1)
             j = 1
             while cnt17 > 0 {
-              work[work_off + (j - 1)] = (d[d_off + (j - 1)] + d[d_off + (ip1 - 1)]) + eta
-              delta[delta_off + (j - 1)] = (d[d_off + (j - 1)] - d[d_off + (ip1 - 1)]) - eta
+              work[work_off + (j - 1)] = d[d_off + (j - 1)] +
+                d[d_off + (ip1 - 1)] +
+                eta
+              delta[delta_off + (j - 1)] = d[d_off + (j - 1)] -
+                d[d_off + (ip1 - 1)] -
+                eta
               j = j + 1
               cnt17 = cnt17 - 1
             }
@@ -373,9 +505,10 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
           let mut cnt18 = i_max(0, (iim1 - 1 + 1) / 1)
           j = 1
           while cnt18 > 0 {
-            temp = z[z_off + (j - 1)] / (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
-            psi = psi + (z[z_off + (j - 1)] * temp)
-            dpsi = dpsi + (temp * temp)
+            temp = z[z_off + (j - 1)] /
+              (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
+            psi = psi + z[z_off + (j - 1)] * temp
+            dpsi = dpsi + temp * temp
             erretm = erretm + psi
             j = j + 1
             cnt18 = cnt18 - 1
@@ -386,33 +519,37 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
           let mut cnt19 = i_max(0, (iip1 - n + -1) / -1)
           j = n
           while cnt19 > 0 {
-            temp = z[z_off + (j - 1)] / (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
-            phi = phi + (z[z_off + (j - 1)] * temp)
-            dphi = dphi + (temp * temp)
+            temp = z[z_off + (j - 1)] /
+              (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
+            phi = phi + z[z_off + (j - 1)] * temp
+            dphi = dphi + temp * temp
             erretm = erretm + phi
-            j = j + (-1)
+            j = j + -1
             cnt19 = cnt19 - 1
           }
-          w = (rhoinv + phi) + psi
+          w = rhoinv + phi + psi
           swtch3 = false
           if orgati {
             if w < dlasd4_zero {
               swtch3 = true
             }
-          } else {
-            if w > dlasd4_zero {
-              swtch3 = true
-            }
+          } else if w > dlasd4_zero {
+            swtch3 = true
           }
-          if (ii == 1) || (ii == n) {
+          if ii == 1 || ii == n {
             swtch3 = false
           }
-          temp = z[z_off + (ii - 1)] / (work[work_off + (ii - 1)] * delta[delta_off + (ii - 1)])
-          dw = (dpsi + dphi) + (temp * temp)
+          temp = z[z_off + (ii - 1)] /
+            (work[work_off + (ii - 1)] * delta[delta_off + (ii - 1)])
+          dw = dpsi + dphi + temp * temp
           temp = z[z_off + (ii - 1)] * temp
           w = w + temp
-          erretm = ((((dlasd4_eight * (phi - psi)) + erretm) + (dlasd4_two * rhoinv)) + (dlasd4_three * (d_abs(temp)))) + ((d_abs(tau)) * dw)
-          if (d_abs(w)) <= (eps * erretm) {
+          erretm = dlasd4_eight * (phi - psi) +
+            erretm +
+            dlasd4_two * rhoinv +
+            dlasd4_three * d_abs(temp) +
+            d_abs(tau) * dw
+          if d_abs(w) <= eps * erretm {
             pc2 = 1
             continue tb1~
           }
@@ -426,48 +563,61 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
             dtipsq = work[work_off + (ip1 - 1)] * delta[delta_off + (ip1 - 1)]
             dtisq = work[work_off + (i - 1)] * delta[delta_off + (i - 1)]
             if orgati {
-              c = (w - (dtipsq * dw)) + (delsq * (d_sq(z[z_off + (i - 1)] / dtisq)))
+              c = w - dtipsq * dw + delsq * d_sq(z[z_off + (i - 1)] / dtisq)
             } else {
-              c = (w - (dtisq * dw)) - (delsq * (d_sq(z[z_off + (ip1 - 1)] / dtipsq)))
+              c = w - dtisq * dw - delsq * d_sq(z[z_off + (ip1 - 1)] / dtipsq)
             }
-            a = ((dtipsq + dtisq) * w) + (((-dtipsq) * dtisq) * dw)
-            b = (dtipsq * dtisq) * w
+            a = (dtipsq + dtisq) * w + -dtipsq * dtisq * dw
+            b = dtipsq * dtisq * w
             if c == dlasd4_zero {
               if a == dlasd4_zero {
                 if orgati {
-                  a = (z[z_off + (i - 1)] * z[z_off + (i - 1)]) + ((dtipsq * dtipsq) * (dpsi + dphi))
+                  a = z[z_off + (i - 1)] * z[z_off + (i - 1)] +
+                    dtipsq * dtipsq * (dpsi + dphi)
                 } else {
-                  a = (z[z_off + (ip1 - 1)] * z[z_off + (ip1 - 1)]) + ((dtisq * dtisq) * (dpsi + dphi))
+                  a = z[z_off + (ip1 - 1)] * z[z_off + (ip1 - 1)] +
+                    dtisq * dtisq * (dpsi + dphi)
                 }
               }
               eta = b / a
             } else if a <= dlasd4_zero {
-              eta = (a - (f_sqrt(d_abs(((a * a) + (((-dlasd4_four) * b) * c)))))) / (dlasd4_two * c)
+              eta = (a - f_sqrt(d_abs(a * a + -dlasd4_four * b * c))) /
+                (dlasd4_two * c)
             } else {
-              eta = (dlasd4_two * b) / (a + (f_sqrt(d_abs(((a * a) + (((-dlasd4_four) * b) * c))))))
+              eta = dlasd4_two *
+                b /
+                (a + f_sqrt(d_abs(a * a + -dlasd4_four * b * c)))
             }
           } else {
             dtiim = work[work_off + (iim1 - 1)] * delta[delta_off + (iim1 - 1)]
             dtiip = work[work_off + (iip1 - 1)] * delta[delta_off + (iip1 - 1)]
-            temp = (rhoinv + psi) + phi
+            temp = rhoinv + psi + phi
             if orgati {
               temp1 = z[z_off + (iim1 - 1)] / dtiim
               temp1 = temp1 * temp1
-              c = (temp - (dtiip * (dpsi + dphi))) + (((-(d[d_off + (iim1 - 1)] - d[d_off + (iip1 - 1)])) * (d[d_off + (iim1 - 1)] + d[d_off + (iip1 - 1)])) * temp1)
+              c = temp -
+                dtiip * (dpsi + dphi) +
+                -(d[d_off + (iim1 - 1)] - d[d_off + (iip1 - 1)]) *
+                (d[d_off + (iim1 - 1)] + d[d_off + (iip1 - 1)]) *
+                temp1
               zz[1 - 1] = z[z_off + (iim1 - 1)] * z[z_off + (iim1 - 1)]
               if dpsi < temp1 {
-                zz[3 - 1] = (dtiip * dtiip) * dphi
+                zz[3 - 1] = dtiip * dtiip * dphi
               } else {
-                zz[3 - 1] = (dtiip * dtiip) * ((dpsi - temp1) + dphi)
+                zz[3 - 1] = dtiip * dtiip * (dpsi - temp1 + dphi)
               }
             } else {
               temp1 = z[z_off + (iip1 - 1)] / dtiip
               temp1 = temp1 * temp1
-              c = (temp - (dtiim * (dpsi + dphi))) + (((-(d[d_off + (iip1 - 1)] - d[d_off + (iim1 - 1)])) * (d[d_off + (iim1 - 1)] + d[d_off + (iip1 - 1)])) * temp1)
+              c = temp -
+                dtiim * (dpsi + dphi) +
+                -(d[d_off + (iip1 - 1)] - d[d_off + (iim1 - 1)]) *
+                (d[d_off + (iim1 - 1)] + d[d_off + (iip1 - 1)]) *
+                temp1
               if dphi < temp1 {
-                zz[1 - 1] = (dtiim * dtiim) * dpsi
+                zz[1 - 1] = dtiim * dtiim * dpsi
               } else {
-                zz[1 - 1] = (dtiim * dtiim) * (dpsi + (dphi - temp1))
+                zz[1 - 1] = dtiim * dtiim * (dpsi + (dphi - temp1))
               }
               zz[3 - 1] = z[z_off + (iip1 - 1)] * z[z_off + (iip1 - 1)]
             }
@@ -483,8 +633,8 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
               continue tb1~
             }
           }
-          if (w * eta) >= dlasd4_zero {
-            eta = (-w) / dw
+          if w * eta >= dlasd4_zero {
+            eta = -w / dw
           }
           if orgati {
             temp1 = work[work_off + (i - 1)] * delta[delta_off + (i - 1)]
@@ -493,7 +643,7 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
             temp1 = work[work_off + (ip1 - 1)] * delta[delta_off + (ip1 - 1)]
             temp = eta - temp1
           }
-          if (temp > sg2ub) || (temp < sg2lb) {
+          if temp > sg2ub || temp < sg2lb {
             if w < dlasd4_zero {
               eta = (sg2ub - tau) / dlasd4_two
             } else {
@@ -501,7 +651,7 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
             }
           }
           tau = tau + eta
-          eta = eta / (sigma + (f_sqrt(((sigma * sigma) + eta))))
+          eta = eta / (sigma + f_sqrt(sigma * sigma + eta))
           prew = w
           sigma = sigma + eta
           let mut cnt22 = i_max(0, (n - 1 + 1) / 1)
@@ -518,9 +668,10 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
           let mut cnt23 = i_max(0, (iim1 - 1 + 1) / 1)
           j = 1
           while cnt23 > 0 {
-            temp = z[z_off + (j - 1)] / (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
-            psi = psi + (z[z_off + (j - 1)] * temp)
-            dpsi = dpsi + (temp * temp)
+            temp = z[z_off + (j - 1)] /
+              (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
+            psi = psi + z[z_off + (j - 1)] * temp
+            dpsi = dpsi + temp * temp
             erretm = erretm + psi
             j = j + 1
             cnt23 = cnt23 - 1
@@ -531,18 +682,24 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
           let mut cnt24 = i_max(0, (iip1 - n + -1) / -1)
           j = n
           while cnt24 > 0 {
-            temp = z[z_off + (j - 1)] / (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
-            phi = phi + (z[z_off + (j - 1)] * temp)
-            dphi = dphi + (temp * temp)
+            temp = z[z_off + (j - 1)] /
+              (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
+            phi = phi + z[z_off + (j - 1)] * temp
+            dphi = dphi + temp * temp
             erretm = erretm + phi
-            j = j + (-1)
+            j = j + -1
             cnt24 = cnt24 - 1
           }
-          temp = z[z_off + (ii - 1)] / (work[work_off + (ii - 1)] * delta[delta_off + (ii - 1)])
-          dw = (dpsi + dphi) + (temp * temp)
+          temp = z[z_off + (ii - 1)] /
+            (work[work_off + (ii - 1)] * delta[delta_off + (ii - 1)])
+          dw = dpsi + dphi + temp * temp
           temp = z[z_off + (ii - 1)] * temp
-          w = ((rhoinv + phi) + psi) + temp
-          erretm = ((((dlasd4_eight * (phi - psi)) + erretm) + (dlasd4_two * rhoinv)) + (dlasd4_three * (d_abs(temp)))) + ((d_abs(tau)) * dw)
+          w = rhoinv + phi + psi + temp
+          erretm = dlasd4_eight * (phi - psi) +
+            erretm +
+            dlasd4_two * rhoinv +
+            dlasd4_three * d_abs(temp) +
+            d_abs(tau) * dw
           if w <= dlasd4_zero {
             sg2lb = d_max(sg2lb, tau)
           } else {
@@ -550,19 +707,17 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
           }
           swtch = false
           if orgati {
-            if (-w) > ((d_abs(prew)) / dlasd4_ten) {
+            if -w > d_abs(prew) / dlasd4_ten {
               swtch = true
             }
-          } else {
-            if w > ((d_abs(prew)) / dlasd4_ten) {
-              swtch = true
-            }
+          } else if w > d_abs(prew) / dlasd4_ten {
+            swtch = true
           }
           iter = niter + 1
           let mut cnt25 = i_max(0, (dlasd4_maxit - iter + 1) / 1)
           niter = iter
           while cnt25 > 0 {
-            if (d_abs(w)) <= (eps * erretm) {
+            if d_abs(w) <= eps * erretm {
               pc2 = 1
               continue tb1~
             }
@@ -571,74 +726,87 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
               dtisq = work[work_off + (i - 1)] * delta[delta_off + (i - 1)]
               if !swtch {
                 if orgati {
-                  c = (w - (dtipsq * dw)) + (delsq * (d_sq(z[z_off + (i - 1)] / dtisq)))
+                  c = w - dtipsq * dw + delsq * d_sq(z[z_off + (i - 1)] / dtisq)
                 } else {
-                  c = (w - (dtisq * dw)) - (delsq * (d_sq(z[z_off + (ip1 - 1)] / dtipsq)))
+                  c = w -
+                    dtisq * dw -
+                    delsq * d_sq(z[z_off + (ip1 - 1)] / dtipsq)
                 }
               } else {
-                temp = z[z_off + (ii - 1)] / (work[work_off + (ii - 1)] * delta[delta_off + (ii - 1)])
+                temp = z[z_off + (ii - 1)] /
+                  (work[work_off + (ii - 1)] * delta[delta_off + (ii - 1)])
                 if orgati {
-                  dpsi = dpsi + (temp * temp)
+                  dpsi = dpsi + temp * temp
                 } else {
-                  dphi = dphi + (temp * temp)
+                  dphi = dphi + temp * temp
                 }
-                c = (w - (dtisq * dpsi)) - (dtipsq * dphi)
+                c = w - dtisq * dpsi - dtipsq * dphi
               }
-              a = ((dtipsq + dtisq) * w) + (((-dtipsq) * dtisq) * dw)
-              b = (dtipsq * dtisq) * w
+              a = (dtipsq + dtisq) * w + -dtipsq * dtisq * dw
+              b = dtipsq * dtisq * w
               if c == dlasd4_zero {
                 if a == dlasd4_zero {
                   if !swtch {
                     if orgati {
-                      a = (z[z_off + (i - 1)] * z[z_off + (i - 1)]) + ((dtipsq * dtipsq) * (dpsi + dphi))
+                      a = z[z_off + (i - 1)] * z[z_off + (i - 1)] +
+                        dtipsq * dtipsq * (dpsi + dphi)
                     } else {
-                      a = (z[z_off + (ip1 - 1)] * z[z_off + (ip1 - 1)]) + ((dtisq * dtisq) * (dpsi + dphi))
+                      a = z[z_off + (ip1 - 1)] * z[z_off + (ip1 - 1)] +
+                        dtisq * dtisq * (dpsi + dphi)
                     }
                   } else {
-                    a = ((dtisq * dtisq) * dpsi) + ((dtipsq * dtipsq) * dphi)
+                    a = dtisq * dtisq * dpsi + dtipsq * dtipsq * dphi
                   }
                 }
                 eta = b / a
               } else if a <= dlasd4_zero {
-                eta = (a - (f_sqrt(d_abs(((a * a) + (((-dlasd4_four) * b) * c)))))) / (dlasd4_two * c)
+                eta = (a - f_sqrt(d_abs(a * a + -dlasd4_four * b * c))) /
+                  (dlasd4_two * c)
               } else {
-                eta = (dlasd4_two * b) / (a + (f_sqrt(d_abs(((a * a) + (((-dlasd4_four) * b) * c))))))
+                eta = dlasd4_two *
+                  b /
+                  (a + f_sqrt(d_abs(a * a + -dlasd4_four * b * c)))
               }
             } else {
-              dtiim = work[work_off + (iim1 - 1)] * delta[delta_off + (iim1 - 1)]
-              dtiip = work[work_off + (iip1 - 1)] * delta[delta_off + (iip1 - 1)]
-              temp = (rhoinv + psi) + phi
+              dtiim = work[work_off + (iim1 - 1)] *
+                delta[delta_off + (iim1 - 1)]
+              dtiip = work[work_off + (iip1 - 1)] *
+                delta[delta_off + (iip1 - 1)]
+              temp = rhoinv + psi + phi
               if swtch {
-                c = (temp - (dtiim * dpsi)) - (dtiip * dphi)
-                zz[1 - 1] = (dtiim * dtiim) * dpsi
-                zz[3 - 1] = (dtiip * dtiip) * dphi
-              } else {
-                if orgati {
-                  temp1 = z[z_off + (iim1 - 1)] / dtiim
-                  temp1 = temp1 * temp1
-                  temp2 = ((d[d_off + (iim1 - 1)] - d[d_off + (iip1 - 1)]) * (d[d_off + (iim1 - 1)] + d[d_off + (iip1 - 1)])) * temp1
-                  c = (temp - (dtiip * (dpsi + dphi))) - temp2
-                  zz[1 - 1] = z[z_off + (iim1 - 1)] * z[z_off + (iim1 - 1)]
-                  if dpsi < temp1 {
-                    zz[3 - 1] = (dtiip * dtiip) * dphi
-                  } else {
-                    zz[3 - 1] = (dtiip * dtiip) * ((dpsi - temp1) + dphi)
-                  }
+                c = temp - dtiim * dpsi - dtiip * dphi
+                zz[1 - 1] = dtiim * dtiim * dpsi
+                zz[3 - 1] = dtiip * dtiip * dphi
+              } else if orgati {
+                temp1 = z[z_off + (iim1 - 1)] / dtiim
+                temp1 = temp1 * temp1
+                temp2 = (d[d_off + (iim1 - 1)] - d[d_off + (iip1 - 1)]) *
+                  (d[d_off + (iim1 - 1)] + d[d_off + (iip1 - 1)]) *
+                  temp1
+                c = temp - dtiip * (dpsi + dphi) - temp2
+                zz[1 - 1] = z[z_off + (iim1 - 1)] * z[z_off + (iim1 - 1)]
+                if dpsi < temp1 {
+                  zz[3 - 1] = dtiip * dtiip * dphi
                 } else {
-                  temp1 = z[z_off + (iip1 - 1)] / dtiip
-                  temp1 = temp1 * temp1
-                  temp2 = ((d[d_off + (iip1 - 1)] - d[d_off + (iim1 - 1)]) * (d[d_off + (iim1 - 1)] + d[d_off + (iip1 - 1)])) * temp1
-                  c = (temp - (dtiim * (dpsi + dphi))) - temp2
-                  if dphi < temp1 {
-                    zz[1 - 1] = (dtiim * dtiim) * dpsi
-                  } else {
-                    zz[1 - 1] = (dtiim * dtiim) * (dpsi + (dphi - temp1))
-                  }
-                  zz[3 - 1] = z[z_off + (iip1 - 1)] * z[z_off + (iip1 - 1)]
+                  zz[3 - 1] = dtiip * dtiip * (dpsi - temp1 + dphi)
                 }
+              } else {
+                temp1 = z[z_off + (iip1 - 1)] / dtiip
+                temp1 = temp1 * temp1
+                temp2 = (d[d_off + (iip1 - 1)] - d[d_off + (iim1 - 1)]) *
+                  (d[d_off + (iim1 - 1)] + d[d_off + (iip1 - 1)]) *
+                  temp1
+                c = temp - dtiim * (dpsi + dphi) - temp2
+                if dphi < temp1 {
+                  zz[1 - 1] = dtiim * dtiim * dpsi
+                } else {
+                  zz[1 - 1] = dtiim * dtiim * (dpsi + (dphi - temp1))
+                }
+                zz[3 - 1] = z[z_off + (iip1 - 1)] * z[z_off + (iip1 - 1)]
               }
               dd[1 - 1] = dtiim
-              dd[2 - 1] = delta[delta_off + (ii - 1)] * work[work_off + (ii - 1)]
+              dd[2 - 1] = delta[delta_off + (ii - 1)] *
+                work[work_off + (ii - 1)]
               dd[3 - 1] = dtiip
               let (mv26, mv27) = dlaed6(niter, orgati, c, dd, zz, w, eta, info)
               eta = mv26
@@ -648,8 +816,8 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
                 continue tb1~
               }
             }
-            if (w * eta) >= dlasd4_zero {
-              eta = (-w) / dw
+            if w * eta >= dlasd4_zero {
+              eta = -w / dw
             }
             if orgati {
               temp1 = work[work_off + (i - 1)] * delta[delta_off + (i - 1)]
@@ -658,7 +826,7 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
               temp1 = work[work_off + (ip1 - 1)] * delta[delta_off + (ip1 - 1)]
               temp = eta - temp1
             }
-            if (temp > sg2ub) || (temp < sg2lb) {
+            if temp > sg2ub || temp < sg2lb {
               if w < dlasd4_zero {
                 eta = (sg2ub - tau) / dlasd4_two
               } else {
@@ -666,7 +834,7 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
               }
             }
             tau = tau + eta
-            eta = eta / (sigma + (f_sqrt(((sigma * sigma) + eta))))
+            eta = eta / (sigma + f_sqrt(sigma * sigma + eta))
             sigma = sigma + eta
             let mut cnt28 = i_max(0, (n - 1 + 1) / 1)
             j = 1
@@ -683,9 +851,10 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
             let mut cnt29 = i_max(0, (iim1 - 1 + 1) / 1)
             j = 1
             while cnt29 > 0 {
-              temp = z[z_off + (j - 1)] / (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
-              psi = psi + (z[z_off + (j - 1)] * temp)
-              dpsi = dpsi + (temp * temp)
+              temp = z[z_off + (j - 1)] /
+                (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
+              psi = psi + z[z_off + (j - 1)] * temp
+              dpsi = dpsi + temp * temp
               erretm = erretm + psi
               j = j + 1
               cnt29 = cnt29 - 1
@@ -696,19 +865,25 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
             let mut cnt30 = i_max(0, (iip1 - n + -1) / -1)
             j = n
             while cnt30 > 0 {
-              temp = z[z_off + (j - 1)] / (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
-              phi = phi + (z[z_off + (j - 1)] * temp)
-              dphi = dphi + (temp * temp)
+              temp = z[z_off + (j - 1)] /
+                (work[work_off + (j - 1)] * delta[delta_off + (j - 1)])
+              phi = phi + z[z_off + (j - 1)] * temp
+              dphi = dphi + temp * temp
               erretm = erretm + phi
-              j = j + (-1)
+              j = j + -1
               cnt30 = cnt30 - 1
             }
-            temp = z[z_off + (ii - 1)] / (work[work_off + (ii - 1)] * delta[delta_off + (ii - 1)])
-            dw = (dpsi + dphi) + (temp * temp)
+            temp = z[z_off + (ii - 1)] /
+              (work[work_off + (ii - 1)] * delta[delta_off + (ii - 1)])
+            dw = dpsi + dphi + temp * temp
             temp = z[z_off + (ii - 1)] * temp
-            w = ((rhoinv + phi) + psi) + temp
-            erretm = ((((dlasd4_eight * (phi - psi)) + erretm) + (dlasd4_two * rhoinv)) + (dlasd4_three * (d_abs(temp)))) + ((d_abs(tau)) * dw)
-            if ((w * prew) > dlasd4_zero) && ((d_abs(w)) > ((d_abs(prew)) / dlasd4_ten)) {
+            w = rhoinv + phi + psi + temp
+            erretm = dlasd4_eight * (phi - psi) +
+              erretm +
+              dlasd4_two * rhoinv +
+              dlasd4_three * d_abs(temp) +
+              d_abs(tau) * dw
+            if w * prew > dlasd4_zero && d_abs(w) > d_abs(prew) / dlasd4_ten {
               swtch = !swtch
             }
             if w <= dlasd4_zero {
@@ -724,12 +899,8 @@ pub fn dlasd4(n : Int, i : Int, d : FixedArray[Double], d_off : Int, z : FixedAr
         pc2 = 1
         continue tb1~
       }
-      1 => {
-        return (sigma, info)
-      }
-      2 => {
-        return (sigma, info)
-      }
+      1 => return (sigma, info)
+      2 => return (sigma, info)
       _ => panic()
     }
   }

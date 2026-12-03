@@ -8,8 +8,8 @@
 /// Maxima's own definitions, which are kept.
 let le__maxima_shadowed : Set[String] = Set::from_array([
   "float", "functionp", "array", "exp", "signum", "asin", "acos", "asinh", "acosh",
-  "atanh", "tanh", "cosh", "sinh", "tan", "break", "gcd", "continue", "random",
-  "make-random-state", "random-state-p",
+  "atanh", "tanh", "cosh", "sinh", "tan", "break", "gcd", "continue", "random", "make-random-state",
+  "random-state-p",
 ])
 
 ///|
@@ -31,7 +31,7 @@ fn le__def_weak(name : String, f : (Array[Value]) -> Value raise) -> Unit {
 }
 
 ///|
-fn le__arg(a : Array[Value], i : Int) -> Value {
+fn le__arg(a : Array[Value], i : Int32) -> Value {
   if i < a.length() {
     a[i]
   } else {
@@ -41,7 +41,7 @@ fn le__arg(a : Array[Value], i : Int) -> Value {
 
 ///|
 /// Keyword argument `name` among `a[start:]`.
-fn le__kwarg(a : Array[Value], start : Int, name : String) -> Value? {
+fn le__kwarg(a : Array[Value], start : Int32, name : String) -> Value? {
   let mut i = start
   while i + 1 < a.length() {
     match a[i] {
@@ -54,7 +54,12 @@ fn le__kwarg(a : Array[Value], start : Int, name : String) -> Value? {
 }
 
 ///|
-fn le__kwarg_or(a : Array[Value], start : Int, name : String, d : Value) -> Value {
+fn le__kwarg_or(
+  a : Array[Value],
+  start : Int32,
+  name : String,
+  d : Value,
+) -> Value {
   match le__kwarg(a, start, name) {
     Some(v) => v
     None => d
@@ -74,7 +79,7 @@ fn le__call2(f : Value, x : Value, y : Value) -> Value raise {
 
 ///|
 /// The :KEY function of a sequence function call.
-fn le__key_fn(a : Array[Value], start : Int) -> ((Value) -> Value raise)? {
+fn le__key_fn(a : Array[Value], start : Int32) -> ((Value) -> Value raise)? {
   match le__kwarg(a, start, ":key") {
     Some(Nil) | None => None
     Some(k) => Some(x => le__call1(k, x))
@@ -84,7 +89,7 @@ fn le__key_fn(a : Array[Value], start : Int) -> ((Value) -> Value raise)? {
 ///|
 /// The element comparison of a two-list set function (:TEST and :KEY
 /// applied to both elements).
-fn le__pred2(a : Array[Value], start : Int) -> (Value, Value) -> Bool raise {
+fn le__pred2(a : Array[Value], start : Int32) -> (Value, Value) -> Bool raise {
   let tst = le__test_fn(a, start)
   let key = le__key_fn(a, start)
   (x, y) => tst(le__apply_key(key, x), le__apply_key(key, y))
@@ -100,7 +105,7 @@ fn le__apply_key(k : ((Value) -> Value raise)?, x : Value) -> Value raise {
 
 ///|
 /// The two-argument test (:TEST / :TEST-NOT, default EQL).
-fn le__test_fn(a : Array[Value], start : Int) -> (Value, Value) -> Bool raise {
+fn le__test_fn(a : Array[Value], start : Int32) -> (Value, Value) -> Bool raise {
   match le__kwarg(a, start, ":test") {
     Some(Nil) | None => ()
     Some(f) =>
@@ -143,7 +148,8 @@ fn le__seq_elems(s : Value) -> Array[Value] raise {
 /// A new sequence of the same kind as `like` with the given elements.
 fn le__seq_like(like : Value, elems : Array[Value]) -> Value {
   match like {
-    Str(_) => Str(chars_to_string(elems.map(c => if c is Char(ch) { ch } else { ' ' })))
+    Str(_) =>
+      Str(chars_to_string(elems.map(c => if c is Char(ch) { ch } else { ' ' })))
     Vec(v) if v.elt == "character" =>
       Str(chars_to_string(elems.map(c => if c is Char(ch) { ch } else { ' ' })))
     Vec(_) => vector(elems)
@@ -152,7 +158,11 @@ fn le__seq_like(like : Value, elems : Array[Value]) -> Value {
 }
 
 ///|
-fn le__start_end(a : Array[Value], start : Int, n : Int) -> (Int, Int) raise {
+fn le__start_end(
+  a : Array[Value],
+  start : Int32,
+  n : Int32,
+) -> (Int32, Int32) raise {
   let s = match le__kwarg(a, start, ":start") {
     Some(Nil) | None => 0
     Some(v) => to_int(v)
@@ -165,7 +175,7 @@ fn le__start_end(a : Array[Value], start : Int, n : Int) -> (Int, Int) raise {
 }
 
 ///|
-fn le__int(v : Value) -> Int raise {
+fn le__int(v : Value) -> Int32 raise {
   to_int(v)
 }
 
@@ -230,8 +240,8 @@ fn le__register_cl_lists() -> Unit {
   le__def("car", a => car_strict(le__arg(a, 0)))
   le__def("cdr", a => cdr_strict(le__arg(a, 0)))
   let nths = [
-    "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth",
-    "tenth",
+    "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth",
+    "ninth", "tenth",
   ]
   for i, name in nths {
     le__def(name, a => nth(i, le__arg(a, 0)))
@@ -263,7 +273,7 @@ fn le__register_cl_lists() -> Unit {
   })
   le__def("reverse", a => {
     match le__arg(a, 0) {
-      (Vec(_) | Str(_)) as x => le__seq_like(x, le__seq_elems(x).rev())
+      Vec(_) | Str(_) as x => le__seq_like(x, le__seq_elems(x).rev())
       x => reverse(x)
     }
   })
@@ -280,16 +290,12 @@ fn le__register_cl_lists() -> Unit {
       last(l)
     }
   })
-  le__def("butlast", a => butlast(le__arg(a, 0), n=if a.length() > 1 {
-    le__int(a[1])
-  } else {
-    1
-  }))
-  le__def("nbutlast", a => nbutlast(le__arg(a, 0), n=if a.length() > 1 {
-    le__int(a[1])
-  } else {
-    1
-  }))
+  le__def("butlast", a => {
+    butlast(le__arg(a, 0), n=if a.length() > 1 { le__int(a[1]) } else { 1 })
+  })
+  le__def("nbutlast", a => {
+    nbutlast(le__arg(a, 0), n=if a.length() > 1 { le__int(a[1]) } else { 1 })
+  })
   le__def("ldiff", a => ldiff(le__arg(a, 0), le__arg(a, 1)))
   le__def("tailp", a => le__bool(tailp(le__arg(a, 0), le__arg(a, 1))))
   le__def("acons", a => cons(cons(le__arg(a, 0), le__arg(a, 1)), le__arg(a, 2)))
@@ -302,19 +308,23 @@ fn le__register_cl_lists() -> Unit {
     }
     r
   })
-  le__def("copy-alist", a => mapcar(
-    x => match x {
-      Cons({ car, cdr }) => cons(car, cdr)
-      _ => x
-    },
-    le__arg(a, 0),
-  ))
+  le__def("copy-alist", a => {
+    mapcar(
+      x => {
+        match x {
+          Cons({ car, cdr, }) => cons(car, cdr)
+          _ => x
+        }
+      },
+      le__arg(a, 0),
+    )
+  })
   le__def("member", a => {
     let item = le__arg(a, 0)
     let tst = le__test_fn(a, 2)
     let key = le__key_fn(a, 2)
     let mut l = le__arg(a, 1)
-    while l is Cons({ car: x, cdr: rest }) {
+    while l is Cons({ car: x, cdr: rest, }) {
       if tst(item, le__apply_key(key, x)) {
         return l
       }
@@ -326,7 +336,7 @@ fn le__register_cl_lists() -> Unit {
     let f = le__arg(a, 0)
     let key = le__key_fn(a, 2)
     let mut l = le__arg(a, 1)
-    while l is Cons({ car: x, cdr: rest }) {
+    while l is Cons({ car: x, cdr: rest, }) {
       if le__call1(f, le__apply_key(key, x)).truthy() {
         return l
       }
@@ -338,7 +348,7 @@ fn le__register_cl_lists() -> Unit {
     let f = le__arg(a, 0)
     let key = le__key_fn(a, 2)
     let mut l = le__arg(a, 1)
-    while l is Cons({ car: x, cdr: rest }) {
+    while l is Cons({ car: x, cdr: rest, }) {
       if !le__call1(f, le__apply_key(key, x)).truthy() {
         return l
       }
@@ -349,7 +359,7 @@ fn le__register_cl_lists() -> Unit {
   le__def("si::memql", a => {
     let item = le__arg(a, 0)
     let mut l = le__arg(a, 1)
-    while l is Cons({ car: x, cdr: rest }) {
+    while l is Cons({ car: x, cdr: rest, }) {
       if eql(item, x) {
         return l
       }
@@ -410,23 +420,17 @@ fn le__register_cl_lists() -> Unit {
     }
     cons(item, l)
   })
-  le__def("union", a => union_(
-    le__arg(a, 0),
-    le__arg(a, 1),
-    pred2=le__pred2(a, 2),
-  ))
+  le__def("union", a => {
+    union_(le__arg(a, 0), le__arg(a, 1), pred2=le__pred2(a, 2))
+  })
   le__def("nunion", a => funcall(sym("union"), a))
-  le__def("intersection", a => intersection(
-    le__arg(a, 0),
-    le__arg(a, 1),
-    pred2=le__pred2(a, 2),
-  ))
+  le__def("intersection", a => {
+    intersection(le__arg(a, 0), le__arg(a, 1), pred2=le__pred2(a, 2))
+  })
   le__def("nintersection", a => funcall(sym("intersection"), a))
-  le__def("set-difference", a => set_difference(
-    le__arg(a, 0),
-    le__arg(a, 1),
-    pred2=le__pred2(a, 2),
-  ))
+  le__def("set-difference", a => {
+    set_difference(le__arg(a, 0), le__arg(a, 1), pred2=le__pred2(a, 2))
+  })
   le__def("nset-difference", a => funcall(sym("set-difference"), a))
   le__def("set-exclusive-or", a => {
     let p = le__pred2(a, 2)
@@ -458,7 +462,7 @@ fn le__register_cl_lists() -> Unit {
   le__def("get-properties", a => {
     let inds = le__arg(a, 1)
     let mut p = le__arg(a, 0)
-    while p is Cons({ car: k, cdr: Cons({ car: v, cdr: rest }) }) {
+    while p is Cons({ car: k, cdr: Cons({ car: v, cdr: rest, }), }) {
       if memq(k, inds).truthy() {
         return le__values([k, v, p])
       }
@@ -472,7 +476,7 @@ fn le__register_cl_lists() -> Unit {
     let ind = le__arg(a, 1)
     let v = le__arg(a, 2)
     let mut p = pl
-    while p is Cons({ car: k, cdr: Cons(c2) }) {
+    while p is Cons({ car: k, cdr: Cons(c2), }) {
       if eq(k, ind) {
         c2.car = v
         return pl
@@ -486,7 +490,7 @@ fn le__register_cl_lists() -> Unit {
     let ind = le__arg(a, 1)
     let mut prev : Value = Nil
     let mut p = pl
-    while p is Cons({ car: k, cdr: Cons({ cdr: rest, .. }) }) {
+    while p is Cons({ car: k, cdr: Cons({ cdr: rest, .. }), }) {
       if eq(k, ind) {
         if prev is Nil {
           return le__values([rest, t])
@@ -524,7 +528,7 @@ fn le__register_cl_lists() -> Unit {
         return new_
       }
       match x {
-        Cons({ car, cdr }) => {
+        Cons({ car, cdr, }) => {
           let a1 = walk(car)
           let d1 = walk(cdr)
           if physical_equal_value(a1, car) && physical_equal_value(d1, cdr) {
@@ -548,7 +552,7 @@ fn le__register_cl_lists() -> Unit {
         return new_
       }
       match x {
-        Cons({ car, cdr }) => cons(walk(car), walk(cdr))
+        Cons({ car, cdr, }) => cons(walk(car), walk(cdr))
         _ => x
       }
     }
@@ -565,7 +569,7 @@ fn le__register_cl_lists() -> Unit {
         }
       }
       match x {
-        Cons({ car, cdr }) => cons(walk(car), walk(cdr))
+        Cons({ car, cdr, }) => cons(walk(car), walk(cdr))
         _ => x
       }
     }
@@ -581,13 +585,17 @@ fn le__register_cl_lists() -> Unit {
     le__map_lists(a, false, false, false) |> ignore
     le__arg(a, 1)
   })
-  le__def("mapcan", a => nconc_n(list_to_array(le__map_lists(a, false, false, true))))
+  le__def("mapcan", a => {
+    nconc_n(list_to_array(le__map_lists(a, false, false, true)))
+  })
   le__def("maplist", a => le__map_lists(a, true, false, true))
   le__def("mapl", a => {
     le__map_lists(a, true, false, false) |> ignore
     le__arg(a, 1)
   })
-  le__def("mapcon", a => nconc_n(list_to_array(le__map_lists(a, true, false, true))))
+  le__def("mapcon", a => {
+    nconc_n(list_to_array(le__map_lists(a, true, false, true)))
+  })
 }
 
 ///|
@@ -603,7 +611,7 @@ fn le__map_lists(
   let r = Collector::new()
   if ls.length() == 1 {
     let mut l = ls[0]
-    while l is Cons({ car: x, cdr: rest }) {
+    while l is Cons({ car: x, cdr: rest, }) {
       let v = le__funcall(f, [if tails { l } else { x }])
       if collect {
         r.add(v)
@@ -671,13 +679,19 @@ fn le__register_cl_sequences() -> Unit {
     }
     match ty {
       Sym({ name: "string" | "simple-string" | "base-string", .. }) =>
-        Str(chars_to_string(elems.map(c => if c is Char(ch) { ch } else { ' ' })))
+        Str(
+          chars_to_string(elems.map(c => if c is Char(ch) { ch } else { ' ' })),
+        )
       Sym({ name: "list", .. }) => list(elems)
       Cons({ car: Sym({ name: "vector" | "array" | "simple-array", .. }), .. })
       | Sym({ name: "vector" | "simple-vector", .. }) => vector(elems)
       _ =>
         if elems.iter().all(x => x is Char(_)) {
-          Str(chars_to_string(elems.map(c => if c is Char(ch) { ch } else { ' ' })))
+          Str(
+            chars_to_string(
+              elems.map(c => if c is Char(ch) { ch } else { ' ' }),
+            ),
+          )
         } else {
           list(elems)
         }
@@ -712,8 +726,12 @@ fn le__register_cl_sequences() -> Unit {
     if from_end {
       for x in elems {
         let kx = le__apply_key(key, x)
-        if !keep.iter().any(y => tst(le__apply_key(key, y) catch { _ => y }, kx) catch {
-            _ => false
+        if !keep
+          .iter()
+          .any(y => {
+            tst(le__apply_key(key, y) catch { _ => y }, kx) catch {
+              _ => false
+            }
           }) {
           keep.push(x)
         }
@@ -743,9 +761,9 @@ fn le__register_cl_sequences() -> Unit {
     let from_end = le__kwarg_or(a, 2, ":from-end", Nil).truthy()
     let elems0 = le__seq_elems(s)
     let (st, en) = le__start_end(a, 2, elems0.length())
-    let elems = elems0[st:en].to_array().map(x => le__apply_key(key, x) catch {
-      _ => x
-    })
+    let elems = elems0[st:en]
+      .to_array()
+      .map(x => le__apply_key(key, x) catch { _ => x })
     let init = le__kwarg(a, 2, ":initial-value")
     if from_end {
       let mut acc = match init {
@@ -783,7 +801,10 @@ fn le__register_cl_sequences() -> Unit {
   le__def("every", a => {
     let f = le__arg(a, 0)
     let seqs = a[1:].to_array().map(s => le__seq_elems(s) catch { _ => [] })
-    let n = seqs.fold(init=if seqs.length() == 0 { 0 } else { seqs[0].length() }, (m, s) => m.min(s.length()))
+    let n = seqs.fold(
+      init=if seqs.length() == 0 { 0 } else { seqs[0].length() },
+      (m, s) => m.min(s.length()),
+    )
     for i in 0..<n {
       if !le__funcall(f, seqs.map(s => s[i])).truthy() {
         return Nil
@@ -794,7 +815,10 @@ fn le__register_cl_sequences() -> Unit {
   le__def("some", a => {
     let f = le__arg(a, 0)
     let seqs = a[1:].to_array().map(s => le__seq_elems(s) catch { _ => [] })
-    let n = seqs.fold(init=if seqs.length() == 0 { 0 } else { seqs[0].length() }, (m, s) => m.min(s.length()))
+    let n = seqs.fold(
+      init=if seqs.length() == 0 { 0 } else { seqs[0].length() },
+      (m, s) => m.min(s.length()),
+    )
     for i in 0..<n {
       let v = le__funcall(f, seqs.map(s => s[i]))
       if v.truthy() {
@@ -809,7 +833,10 @@ fn le__register_cl_sequences() -> Unit {
     let ty = le__arg(a, 0)
     let f = le__arg(a, 1)
     let seqs = a[2:].to_array().map(s => le__seq_elems(s) catch { _ => [] })
-    let n = seqs.fold(init=if seqs.length() == 0 { 0 } else { seqs[0].length() }, (m, s) => m.min(s.length()))
+    let n = seqs.fold(
+      init=if seqs.length() == 0 { 0 } else { seqs[0].length() },
+      (m, s) => m.min(s.length()),
+    )
     let out = []
     for i in 0..<n {
       out.push(le__funcall(f, seqs.map(s => s[i])))
@@ -935,7 +962,7 @@ fn le__register_cl_sequences() -> Unit {
 }
 
 ///|
-fn le__find(a : Array[Value], want_pos : Bool, mode : Int) -> Value raise {
+fn le__find(a : Array[Value], want_pos : Bool, mode : Int32) -> Value raise {
   let item = le__arg(a, 0)
   let elems = le__seq_elems(le__arg(a, 1))
   let tst = le__test_fn(a, 2)
@@ -967,7 +994,7 @@ fn le__find(a : Array[Value], want_pos : Bool, mode : Int) -> Value raise {
 }
 
 ///|
-fn le__count(a : Array[Value], mode : Int) -> Value raise {
+fn le__count(a : Array[Value], mode : Int32) -> Value raise {
   let item = le__arg(a, 0)
   let elems = le__seq_elems(le__arg(a, 1))
   let tst = le__test_fn(a, 2)
@@ -989,7 +1016,7 @@ fn le__count(a : Array[Value], mode : Int) -> Value raise {
 }
 
 ///|
-fn le__remove(a : Array[Value], mode : Int) -> Value raise {
+fn le__remove(a : Array[Value], mode : Int32) -> Value raise {
   let item = le__arg(a, 0)
   let s = le__arg(a, 1)
   let elems = le__seq_elems(s)
@@ -1024,7 +1051,7 @@ fn le__remove(a : Array[Value], mode : Int) -> Value raise {
 }
 
 ///|
-fn le__substitute(a : Array[Value], mode : Int) -> Value raise {
+fn le__substitute(a : Array[Value], mode : Int32) -> Value raise {
   let new_ = le__arg(a, 0)
   let item = le__arg(a, 1)
   let s = le__arg(a, 2)
@@ -1050,11 +1077,9 @@ fn le__sort(a : Array[Value]) -> Value raise {
   let s = le__arg(a, 0)
   let pred = le__arg(a, 1)
   let key = le__key_fn(a, 2)
-  let lt = (x : Value, y : Value) => le__call2(
-      pred,
-      le__apply_key(key, x),
-      le__apply_key(key, y),
-    ).truthy()
+  let lt = (x : Value, y : Value) => {
+    le__call2(pred, le__apply_key(key, x), le__apply_key(key, y)).truthy()
+  }
   match s {
     Vec(v) => {
       let n = match v.fill {
@@ -1086,13 +1111,15 @@ fn le__coerce(x : Value, ty : Value) -> Value raise {
         Str(_) => x
         _ => le__seq_like(Str(""), le__seq_elems(x))
       }
-    "vector" | "simple-vector" | "array" | "simple-array" => vector(le__seq_elems(x))
-    "float" | "double-float" | "single-float" | "flonum" | "long-float" | "short-float" | "real" =>
-      if complexp(x) {
-        x
-      } else {
-        lfloat(x)
-      }
+    "vector" | "simple-vector" | "array" | "simple-array" =>
+      vector(le__seq_elems(x))
+    "float"
+    | "double-float"
+    | "single-float"
+    | "flonum"
+    | "long-float"
+    | "short-float"
+    | "real" => if complexp(x) { x } else { lfloat(x) }
     "character" => Char(le__char(x))
     "complex" => if complexp(x) { x } else { complex(x) }
     "function" =>
@@ -1181,19 +1208,21 @@ fn le__register_cl_numbers() -> Unit {
     let (m, e, s) = integer_decode_float(to_double(le__arg(a, 0)))
     le__values([from_big(m), int(e), int(s)])
   })
-  le__def("scale-float", a => Flo(
-    scale_float(to_double(le__arg(a, 0)), le__int(le__arg(a, 1))),
-  ))
+  le__def("scale-float", a => {
+    Flo(scale_float(to_double(le__arg(a, 0)), le__int(le__arg(a, 1))))
+  })
   le__def("float-sign", a => {
     let x = to_double(le__arg(a, 0))
     let m = if a.length() > 1 { to_double(a[1]).abs() } else { 1.0 }
     Flo(if dsignbit(x) { -m } else { m })
   })
   le__def("float-digits", _ => Fix(53L))
-  le__def("float-precision", a => if to_double(le__arg(a, 0)) == 0.0 {
-    Fix(0L)
-  } else {
-    Fix(53L)
+  le__def("float-precision", a => {
+    if to_double(le__arg(a, 0)) == 0.0 {
+      Fix(0L)
+    } else {
+      Fix(53L)
+    }
   })
   le__def("float-radix", _ => Fix(2L))
   le__def("numberp", a => le__bool(numberp(le__arg(a, 0))))
@@ -1223,7 +1252,8 @@ fn le__register_cl_numbers() -> Unit {
           while i < en && digit_char_p(chars[i], radix~) is Some(_) {
             i += 1
           }
-          match parse_integer(chars_to_string(chars[start:i].to_array()), radix~) {
+          match
+            parse_integer(chars_to_string(chars[start:i].to_array()), radix~) {
             Some(n) => le__values([n, int(i)])
             None => le__values([Nil, int(i)])
           }
@@ -1281,12 +1311,16 @@ fn le__rand_next() -> UInt64 {
 fn le__random(lim : Value) -> Value raise {
   match lim {
     Flo(d) => Flo((le__rand_next() >> 11).to_double() / 9007199254740992.0 * d)
-    Fix(n) if n > 0L => Fix((le__rand_next() % n.reinterpret_as_uint64()).reinterpret_as_int64())
+    Fix(n) if n > 0L =>
+      Fix((le__rand_next() % n.reinterpret_as_uint64()).reinterpret_as_int64())
     Big(_) => {
       // combine 62-bit chunks
       let mut acc : Value = Fix(0L)
       for _ in 0..<(integer_length(lim) / 60 + 2) {
-        acc = num_add(ash(acc, 60), Fix((le__rand_next() >> 4).reinterpret_as_int64()))
+        acc = num_add(
+          ash(acc, 60),
+          Fix((le__rand_next() >> 4).reinterpret_as_int64()),
+        )
       }
       num_mod(acc, lim)
     }
@@ -1295,7 +1329,11 @@ fn le__random(lim : Value) -> Value raise {
 }
 
 ///|
-fn le__char_cmp(a : Array[Value], f : (Int, Int) -> Bool, fold : Bool) -> Value raise {
+fn le__char_cmp(
+  a : Array[Value],
+  f : (Int32, Int32) -> Bool,
+  fold : Bool,
+) -> Value raise {
   for i in 0..<(a.length() - 1) {
     let mut x = le__char(a[i])
     let mut y = le__char(a[i + 1])
@@ -1314,7 +1352,7 @@ fn le__char_cmp(a : Array[Value], f : (Int, Int) -> Bool, fold : Bool) -> Value 
 fn le__str_cmp(
   a : Array[Value],
   fold : Bool,
-  ok : (Int) -> Bool,
+  ok : (Int32) -> Bool,
   want_index : Bool,
 ) -> Value raise {
   let s1 = string_chars(le__str(le__arg(a, 0)))
@@ -1334,13 +1372,7 @@ fn le__str_cmp(
   let mut cmp = 0
   while true {
     if i >= en1 || j >= en2 {
-      cmp = if i >= en1 && j >= en2 {
-        0
-      } else if i >= en1 {
-        -1
-      } else {
-        1
-      }
+      cmp = if i >= en1 && j >= en2 { 0 } else if i >= en1 { -1 } else { 1 }
       break
     }
     let mut c1 = s1[i]
@@ -1371,7 +1403,10 @@ fn le__str_cmp(
 fn le__string_trim_bag(bag : Value) -> String raise {
   match bag {
     Str(s) => s
-    _ => chars_to_string(le__seq_elems(bag).map(c => le__char(c) catch { _ => ' ' }))
+    _ =>
+      chars_to_string(
+        le__seq_elems(bag).map(c => le__char(c) catch { _ => ' ' }),
+      )
   }
 }
 
@@ -1506,15 +1541,25 @@ fn le__register_cl_strings() -> Unit {
   })
   le__def("nstring-upcase", a => funcall(sym("string-upcase"), a))
   le__def("nstring-downcase", a => funcall(sym("string-downcase"), a))
-  le__def("string-trim", a => Str(
-    string_trim(le__string_trim_bag(le__arg(a, 0)), le__str(le__arg(a, 1))),
-  ))
-  le__def("string-left-trim", a => Str(
-    string_left_trim(le__string_trim_bag(le__arg(a, 0)), le__str(le__arg(a, 1))),
-  ))
-  le__def("string-right-trim", a => Str(
-    string_right_trim(le__string_trim_bag(le__arg(a, 0)), le__str(le__arg(a, 1))),
-  ))
+  le__def("string-trim", a => {
+    Str(string_trim(le__string_trim_bag(le__arg(a, 0)), le__str(le__arg(a, 1))))
+  })
+  le__def("string-left-trim", a => {
+    Str(
+      string_left_trim(
+        le__string_trim_bag(le__arg(a, 0)),
+        le__str(le__arg(a, 1)),
+      ),
+    )
+  })
+  le__def("string-right-trim", a => {
+    Str(
+      string_right_trim(
+        le__string_trim_bag(le__arg(a, 0)),
+        le__str(le__arg(a, 1)),
+      ),
+    )
+  })
   le__def("make-string", a => {
     let n = le__int(le__arg(a, 0))
     let c = match le__kwarg(a, 1, ":initial-element") {
@@ -1548,9 +1593,9 @@ fn le__hash_test(v : Value) -> HashTest {
 
 ///|
 fn le__register_cl_hash() -> Unit {
-  le__def("make-hash-table", a => make_hash_table(
-    kind=le__hash_test(le__kwarg_or(a, 0, ":test", Nil)),
-  ))
+  le__def("make-hash-table", a => {
+    make_hash_table(kind=le__hash_test(le__kwarg_or(a, 0, ":test", Nil)))
+  })
   le__def("gethash", a => {
     let (v, found) = gethash2(le__arg(a, 0), le__arg(a, 1))
     if found {
@@ -1574,22 +1619,26 @@ fn le__register_cl_hash() -> Unit {
   })
   le__def("hash-table-count", a => int(hash_table_count(le__arg(a, 0))))
   le__def("hash-table-p", a => le__bool(hash_table_p(le__arg(a, 0))))
-  le__def("hash-table-test", a => match le__arg(a, 0) {
-    Hash(h) =>
-      sym(
-        match h.kind {
-          Eq => "eq"
-          Eql => "eql"
-          Equal => "equal"
-          Equalp => "equalp"
-        },
-      )
-    _ => Nil
+  le__def("hash-table-test", a => {
+    match le__arg(a, 0) {
+      Hash(h) =>
+        sym(
+          match h.kind {
+            Eq => "eq"
+            Eql => "eql"
+            Equal => "equal"
+            Equalp => "equalp"
+          },
+        )
+      _ => Nil
+    }
   })
   le__def("hash-table-size", a => int(hash_table_count(le__arg(a, 0))))
-  le__def("si::hash-table-pairs", a => match le__arg(a, 0) {
-    Hash(h) => list(h.entries().map(e => cons(e.0, e.1)))
-    _ => Nil
+  le__def("si::hash-table-pairs", a => {
+    match le__arg(a, 0) {
+      Hash(h) => list(h.entries().map(e => cons(e.0, e.1)))
+      _ => Nil
+    }
   })
   le__def("sxhash", a => int(hash_equal(le__arg(a, 0))))
 }

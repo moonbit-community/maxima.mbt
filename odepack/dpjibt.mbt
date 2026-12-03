@@ -2,32 +2,89 @@
 // share/odepack/src/dpjibt.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DPJIBT (share/odepack/src/dpjibt.lisp).
-pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Double], yh_off : Int, nyh : Int, ewt : FixedArray[Double], ewt_off : Int, rtem : FixedArray[Double], rtem_off : Int, savr : FixedArray[Double], savr_off : Int, s : FixedArray[Double], wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_off : Int, res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Int raise, jac : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, adda : (FixedArray[Int], Double, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise) -> Unit raise {
-  let mut nb : Int = 0
-  let mut mwid : Int = 0
-  let mut mbsq : Int = 0
-  let mut mb : Int = 0
-  let mut lpc : Int = 0
-  let mut lpb : Int = 0
-  let mut lblox : Int = 0
-  let mut lenp : Int = 0
-  let mut k1 : Int = 0
-  let mut k : Int = 0
-  let mut j2 : Int = 0
-  let mut j1 : Int = 0
-  let mut j : Int = 0
-  let mut ires : Int = 0
-  let mut ipc : Int = 0
-  let mut ipb : Int = 0
-  let mut ipa : Int = 0
-  let mut iic : Int = 0
-  let mut iib : Int = 0
-  let mut iia : Int = 0
-  let mut ier : Int = 0
-  let mut i : Int = 0
+pub fn dpjibt(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  yh : FixedArray[Double],
+  yh_off : Int32,
+  nyh : Int32,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+  rtem : FixedArray[Double],
+  rtem_off : Int32,
+  savr : FixedArray[Double],
+  savr_off : Int32,
+  s : FixedArray[Double],
+  wm : FixedArray[Double],
+  wm_off : Int32,
+  iwm : FixedArray[Int32],
+  iwm_off : Int32,
+  res : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  adda : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+) -> Unit raise {
+  let mut nb : Int32 = 0
+  let mut mwid : Int32 = 0
+  let mut mbsq : Int32 = 0
+  let mut mb : Int32 = 0
+  let mut lpc : Int32 = 0
+  let mut lpb : Int32 = 0
+  let mut lblox : Int32 = 0
+  let mut lenp : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut j2 : Int32 = 0
+  let mut j1 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ires : Int32 = 0
+  let mut ipc : Int32 = 0
+  let mut ipb : Int32 = 0
+  let mut ipa : Int32 = 0
+  let mut iic : Int32 = 0
+  let mut iib : Int32 = 0
+  let mut iia : Int32 = 0
+  let mut ier : Int32 = 0
+  let mut i : Int32 = 0
   let mut srur : Double = 0.0
   let mut r : Double = 0.0
   let mut hl0 : Double = 0.0
@@ -74,16 +131,31 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt4 = i_max(0, (lenp - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          wm[wm_off + ((i + 2) - 1)] = 0.0
+          wm[wm_off + (i + 2 - 1)] = 0.0
           i = i + 1
           cnt4 = cnt4 - 1
         }
-        jac(neq, dls001_part_0[216], y, 0, s, 0, mb, nb, wm, wm_off + (3 - 1), wm, wm_off + (lpb - 1), wm, wm_off + (lpc - 1))
+        jac(
+          neq,
+          dls001_part_0[216],
+          y,
+          0,
+          s,
+          0,
+          mb,
+          nb,
+          wm,
+          wm_off + (3 - 1),
+          wm,
+          wm_off + (lpb - 1),
+          wm,
+          wm_off + (lpc - 1),
+        )
         con = -hl0
         let mut cnt5 = i_max(0, (lenp - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          wm[wm_off + ((i + 2) - 1)] = wm[wm_off + ((i + 2) - 1)] * con
+          wm[wm_off + (i + 2 - 1)] = wm[wm_off + (i + 2 - 1)] * con
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -104,7 +176,7 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt7 = i_max(0, (lenp - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
-          wm[wm_off + ((2 + i) - 1)] = 0.0
+          wm[wm_off + (2 + i - 1)] = 0.0
           i = i + 1
           cnt7 = cnt7 - 1
         }
@@ -114,17 +186,27 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt9 = i_max(0, (mb - 1 + 1) / 1)
           j = 1
           while cnt9 > 0 {
-            j1 = j + ((k - 1) * mb)
+            j1 = j + (k - 1) * mb
             let step11 = mwid
             let mut cnt10 = i_max(0, (dls001_part_1[31] - j1 + step11) / step11)
             i = j1
             while cnt10 > 0 {
-              r = d_max((srur * (d_abs(y[i - 1]))), (0.01 / ewt[ewt_off + (i - 1)]))
+              r = d_max(srur * d_abs(y[i - 1]), 0.01 / ewt[ewt_off + (i - 1)])
               y[i - 1] = y[i - 1] + r
               i = i + mwid
               cnt10 = cnt10 - 1
             }
-            let mv12 = res(neq, dls001_part_0[216], y, 0, s, 0, rtem, rtem_off, ires)
+            let mv12 = res(
+              neq,
+              dls001_part_0[216],
+              y,
+              0,
+              s,
+              0,
+              rtem,
+              rtem_off,
+              ires,
+            )
             ires = mv12
             dls001_part_1[34] = dls001_part_1[34] + 1
             if ires > 1 {
@@ -134,7 +216,8 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
             let mut cnt13 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
             i = 1
             while cnt13 > 0 {
-              rtem[rtem_off + (i - 1)] = rtem[rtem_off + (i - 1)] - savr[savr_off + (i - 1)]
+              rtem[rtem_off + (i - 1)] = rtem[rtem_off + (i - 1)] -
+                savr[savr_off + (i - 1)]
               i = i + 1
               cnt13 = cnt13 - 1
             }
@@ -147,15 +230,20 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
               tb16~: while true {
                 match pc17 {
                   0 => {
-                    y[i - 1] = yh[yh_off + ((i - 1) + nyh * (1 - 1))]
-                    r = d_max((srur * (d_abs(y[i - 1]))), (0.01 / ewt[ewt_off + (i - 1)]))
-                    fac = (-hl0) / r
+                    y[i - 1] = yh[yh_off + (i - 1 + nyh * (1 - 1))]
+                    r = d_max(
+                      srur * d_abs(y[i - 1]),
+                      0.01 / ewt[ewt_off + (i - 1)],
+                    )
+                    fac = -hl0 / r
                     iia = i - j
-                    ipa = (2 + ((j - 1) * mb)) + ((k1 - 1) * mbsq)
+                    ipa = 2 + (j - 1) * mb + (k1 - 1) * mbsq
                     let mut cnt18 = i_max(0, (mb - 1 + 1) / 1)
                     j2 = 1
                     while cnt18 > 0 {
-                      wm[wm_off + ((ipa + j2) - 1)] = rtem[rtem_off + ((iia + j2) - 1)] * fac
+                      wm[wm_off + (ipa + j2 - 1)] = rtem[rtem_off +
+                        (iia + j2 - 1)] *
+                        fac
                       j2 = j2 + 1
                       cnt18 = cnt18 - 1
                     }
@@ -164,11 +252,13 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
                       continue tb16~
                     }
                     iib = iia - mb
-                    ipb = (ipa + lblox) - mbsq
+                    ipb = ipa + lblox - mbsq
                     let mut cnt19 = i_max(0, (mb - 1 + 1) / 1)
                     j2 = 1
                     while cnt19 > 0 {
-                      wm[wm_off + ((ipb + j2) - 1)] = rtem[rtem_off + ((iib + j2) - 1)] * fac
+                      wm[wm_off + (ipb + j2 - 1)] = rtem[rtem_off +
+                        (iib + j2 - 1)] *
+                        fac
                       j2 = j2 + 1
                       cnt19 = cnt19 - 1
                     }
@@ -181,11 +271,13 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
                       continue tb16~
                     }
                     iic = iia + mb
-                    ipc = (ipa + (2 * lblox)) + mbsq
+                    ipc = ipa + 2 * lblox + mbsq
                     let mut cnt20 = i_max(0, (mb - 1 + 1) / 1)
                     j2 = 1
                     while cnt20 > 0 {
-                      wm[wm_off + ((ipc + j2) - 1)] = rtem[rtem_off + ((iic + j2) - 1)] * fac
+                      wm[wm_off + (ipc + j2 - 1)] = rtem[rtem_off +
+                        (iic + j2 - 1)] *
+                        fac
                       j2 = j2 + 1
                       cnt20 = cnt20 - 1
                     }
@@ -197,11 +289,12 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
                       pc17 = 3
                       continue tb16~
                     }
-                    ipc = (ipa - (2 * mbsq)) + (2 * lblox)
+                    ipc = ipa - 2 * mbsq + 2 * lblox
                     let mut cnt21 = i_max(0, (mb - 1 + 1) / 1)
                     j2 = 1
                     while cnt21 > 0 {
-                      wm[wm_off + ((ipc + j2) - 1)] = rtem[rtem_off + (j2 - 1)] * fac
+                      wm[wm_off + (ipc + j2 - 1)] = rtem[rtem_off + (j2 - 1)] *
+                        fac
                       j2 = j2 + 1
                       cnt21 = cnt21 - 1
                     }
@@ -209,16 +302,18 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
                     continue tb16~
                   }
                   3 => {
-                    if k1 != (nb - 2) {
+                    if k1 != nb - 2 {
                       pc17 = 4
                       continue tb16~
                     }
                     iib = dls001_part_1[31] - mb
-                    ipb = (ipa + (2 * mbsq)) + lblox
+                    ipb = ipa + 2 * mbsq + lblox
                     let mut cnt22 = i_max(0, (mb - 1 + 1) / 1)
                     j2 = 1
                     while cnt22 > 0 {
-                      wm[wm_off + ((ipb + j2) - 1)] = rtem[rtem_off + ((iib + j2) - 1)] * fac
+                      wm[wm_off + (ipb + j2 - 1)] = rtem[rtem_off +
+                        (iib + j2 - 1)] *
+                        fac
                       j2 = j2 + 1
                       cnt22 = cnt22 - 1
                     }
@@ -242,7 +337,17 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           cnt8 = cnt8 - 1
         }
         ires = 1
-        let mv23 = res(neq, dls001_part_0[216], y, 0, s, 0, savr, savr_off, ires)
+        let mv23 = res(
+          neq,
+          dls001_part_0[216],
+          y,
+          0,
+          s,
+          0,
+          savr,
+          savr_off,
+          ires,
+        )
         ires = mv23
         dls001_part_1[34] = dls001_part_1[34] + 1
         if ires > 1 {
@@ -253,8 +358,33 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       3 => {
-        adda(neq, dls001_part_0[216], y, 0, mb, nb, wm, wm_off + (3 - 1), wm, wm_off + (lpb - 1), wm, wm_off + (lpc - 1))
-        let mv24 = ddecbt(mb, nb, wm, wm_off + (3 - 1), wm, wm_off + (lpb - 1), wm, wm_off + (lpc - 1), iwm, iwm_off + (21 - 1), ier)
+        adda(
+          neq,
+          dls001_part_0[216],
+          y,
+          0,
+          mb,
+          nb,
+          wm,
+          wm_off + (3 - 1),
+          wm,
+          wm_off + (lpb - 1),
+          wm,
+          wm_off + (lpc - 1),
+        )
+        let mv24 = ddecbt(
+          mb,
+          nb,
+          wm,
+          wm_off + (3 - 1),
+          wm,
+          wm_off + (lpb - 1),
+          wm,
+          wm_off + (lpc - 1),
+          iwm,
+          iwm_off + (21 - 1),
+          ier,
+        )
         ier = mv24
         if ier != 0 {
           dls001_part_1[13] = 1
@@ -265,9 +395,7 @@ pub fn dpjibt(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         dls001_part_1[13] = ires
         return
       }
-      5 => {
-        return
-      }
+      5 => return
       _ => panic()
     }
   }

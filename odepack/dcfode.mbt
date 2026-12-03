@@ -2,10 +2,15 @@
 // share/odepack/src/dcfode.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DCFODE (share/odepack/src/dcfode.lisp).
-pub fn dcfode(meth : Int, elco : FixedArray[Double], elco_off : Int, tesco : FixedArray[Double], tesco_off : Int) -> Unit {
+pub fn dcfode(
+  meth : Int32,
+  elco : FixedArray[Double],
+  elco_off : Int32,
+  tesco : FixedArray[Double],
+  tesco_off : Int32,
+) -> Unit {
   let pc : FixedArray[Double] = FixedArray::make(12, 0.0)
   let mut agamq : Double = 0.0
   let mut fnq : Double = 0.0
@@ -16,11 +21,11 @@ pub fn dcfode(meth : Int, elco : FixedArray[Double], elco_off : Int, tesco : Fix
   let mut rq1fac : Double = 0.0
   let mut tsign : Double = 0.0
   let mut xpin : Double = 0.0
-  let mut i : Int = 0
-  let mut ib : Int = 0
-  let mut nq : Int = 0
-  let mut nqm1 : Int = 0
-  let mut nqp1 : Int = 0
+  let mut i : Int32 = 0
+  let mut ib : Int32 = 0
+  let mut nq : Int32 = 0
+  let mut nqm1 : Int32 = 0
+  let mut nqp1 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -40,19 +45,19 @@ pub fn dcfode(meth : Int, elco : FixedArray[Double], elco_off : Int, tesco : Fix
         continue tb1~
       }
       1 => {
-        elco[elco_off + ((1 - 1) + 13 * (1 - 1))] = 1.0
-        elco[elco_off + ((2 - 1) + 13 * (1 - 1))] = 1.0
-        tesco[tesco_off + ((1 - 1) + 3 * (1 - 1))] = 0.0
-        tesco[tesco_off + ((2 - 1) + 3 * (1 - 1))] = 2.0
-        tesco[tesco_off + ((1 - 1) + 3 * (2 - 1))] = 1.0
-        tesco[tesco_off + ((3 - 1) + 3 * (12 - 1))] = 0.0
+        elco[elco_off + (1 - 1 + 13 * (1 - 1))] = 1.0
+        elco[elco_off + (2 - 1 + 13 * (1 - 1))] = 1.0
+        tesco[tesco_off + (1 - 1 + 3 * (1 - 1))] = 0.0
+        tesco[tesco_off + (2 - 1 + 3 * (1 - 1))] = 2.0
+        tesco[tesco_off + (1 - 1 + 3 * (2 - 1))] = 1.0
+        tesco[tesco_off + (3 - 1 + 3 * (12 - 1))] = 0.0
         pc[1 - 1] = 1.0
         rqfac = 1.0
         let mut cnt3 = i_max(0, (12 - 2 + 1) / 1)
         nq = 2
         while cnt3 > 0 {
           rq1fac = rqfac
-          rqfac = rqfac / (nq.to_double())
+          rqfac = rqfac / nq.to_double()
           nqm1 = nq - 1
           fnqm1 = nqm1.to_double()
           nqp1 = nq + 1
@@ -61,7 +66,7 @@ pub fn dcfode(meth : Int, elco : FixedArray[Double], elco_off : Int, tesco : Fix
           ib = 1
           while cnt4 > 0 {
             i = nqp1 - ib
-            pc[i - 1] = pc[(i - 1) - 1] + (fnqm1 * pc[i - 1])
+            pc[i - 1] = pc[i - 1 - 1] + fnqm1 * pc[i - 1]
             ib = ib + 1
             cnt4 = cnt4 - 1
           }
@@ -73,27 +78,31 @@ pub fn dcfode(meth : Int, elco : FixedArray[Double], elco_off : Int, tesco : Fix
           i = 2
           while cnt5 > 0 {
             tsign = -tsign
-            pint = pint + ((tsign * pc[i - 1]) / (i.to_double()))
-            xpin = xpin + ((tsign * pc[i - 1]) / ((i + 1).to_double()))
+            pint = pint + tsign * pc[i - 1] / i.to_double()
+            xpin = xpin + tsign * pc[i - 1] / (i + 1).to_double()
             i = i + 1
             cnt5 = cnt5 - 1
           }
-          elco[elco_off + ((1 - 1) + 13 * (nq - 1))] = pint * rq1fac
-          elco[elco_off + ((2 - 1) + 13 * (nq - 1))] = 1.0
+          elco[elco_off + (1 - 1 + 13 * (nq - 1))] = pint * rq1fac
+          elco[elco_off + (2 - 1 + 13 * (nq - 1))] = 1.0
           let mut cnt6 = i_max(0, (nq - 2 + 1) / 1)
           i = 2
           while cnt6 > 0 {
-            elco[elco_off + (((i + 1) - 1) + 13 * (nq - 1))] = (rq1fac * pc[i - 1]) / (i.to_double())
+            elco[elco_off + (i + 1 - 1 + 13 * (nq - 1))] = rq1fac *
+              pc[i - 1] /
+              i.to_double()
             i = i + 1
             cnt6 = cnt6 - 1
           }
           agamq = rqfac * xpin
           ragq = 1.0 / agamq
-          tesco[tesco_off + ((2 - 1) + 3 * (nq - 1))] = ragq
+          tesco[tesco_off + (2 - 1 + 3 * (nq - 1))] = ragq
           if nq < 12 {
-            tesco[tesco_off + ((1 - 1) + 3 * (nqp1 - 1))] = (ragq * rqfac) / (nqp1.to_double())
+            tesco[tesco_off + (1 - 1 + 3 * (nqp1 - 1))] = ragq *
+              rqfac /
+              nqp1.to_double()
           }
-          tesco[tesco_off + ((3 - 1) + 3 * (nqm1 - 1))] = ragq
+          tesco[tesco_off + (3 - 1 + 3 * (nqm1 - 1))] = ragq
           nq = nq + 1
           cnt3 = cnt3 - 1
         }
@@ -111,8 +120,8 @@ pub fn dcfode(meth : Int, elco : FixedArray[Double], elco_off : Int, tesco : Fix
           let mut cnt8 = i_max(0, (nq - 1 + 1) / 1)
           ib = 1
           while cnt8 > 0 {
-            i = (nq + 2) - ib
-            pc[i - 1] = pc[(i - 1) - 1] + (fnq * pc[i - 1])
+            i = nq + 2 - ib
+            pc[i - 1] = pc[i - 1 - 1] + fnq * pc[i - 1]
             ib = ib + 1
             cnt8 = cnt8 - 1
           }
@@ -120,23 +129,23 @@ pub fn dcfode(meth : Int, elco : FixedArray[Double], elco_off : Int, tesco : Fix
           let mut cnt9 = i_max(0, (nqp1 - 1 + 1) / 1)
           i = 1
           while cnt9 > 0 {
-            elco[elco_off + ((i - 1) + 13 * (nq - 1))] = pc[i - 1] / pc[2 - 1]
+            elco[elco_off + (i - 1 + 13 * (nq - 1))] = pc[i - 1] / pc[2 - 1]
             i = i + 1
             cnt9 = cnt9 - 1
           }
-          elco[elco_off + ((2 - 1) + 13 * (nq - 1))] = 1.0
-          tesco[tesco_off + ((1 - 1) + 3 * (nq - 1))] = rq1fac
-          tesco[tesco_off + ((2 - 1) + 3 * (nq - 1))] = (nqp1.to_double()) / elco[elco_off + ((1 - 1) + 13 * (nq - 1))]
-          tesco[tesco_off + ((3 - 1) + 3 * (nq - 1))] = ((nq + 2).to_double()) / elco[elco_off + ((1 - 1) + 13 * (nq - 1))]
+          elco[elco_off + (2 - 1 + 13 * (nq - 1))] = 1.0
+          tesco[tesco_off + (1 - 1 + 3 * (nq - 1))] = rq1fac
+          tesco[tesco_off + (2 - 1 + 3 * (nq - 1))] = nqp1.to_double() /
+            elco[elco_off + (1 - 1 + 13 * (nq - 1))]
+          tesco[tesco_off + (3 - 1 + 3 * (nq - 1))] = (nq + 2).to_double() /
+            elco[elco_off + (1 - 1 + 13 * (nq - 1))]
           rq1fac = rq1fac / fnq
           nq = nq + 1
           cnt7 = cnt7 - 1
         }
         return
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

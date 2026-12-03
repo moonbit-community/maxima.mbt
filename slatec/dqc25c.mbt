@@ -2,13 +2,25 @@
 // src/numerical/slatec/dqc25c.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let dqc25c_x : FixedArray[Double] = [0.9914448613738104, 0.9659258262890683, 0.9238795325112867, 0.8660254037844386, 0.7933533402912352, 0.7071067811865476, 0.6087614290087207, 0.5, 0.3826834323650898, 0.25881904510252074, 0.1305261922200516]
+let dqc25c_x : FixedArray[Double] = [
+  0.9914448613738104, 0.9659258262890683, 0.9238795325112867, 0.8660254037844386,
+  0.7933533402912352, 0.7071067811865476, 0.6087614290087207, 0.5, 0.3826834323650898,
+  0.25881904510252074, 0.1305261922200516,
+]
 
 ///|
 /// Translated from SLATEC routine DQC25C (numerical/slatec/dqc25c.lisp).
-pub fn dqc25c(f : (Double) -> Double raise, a : Double, b : Double, c : Double, result : Double, abserr : Double, krul : Int, neval : Int) -> (Double, Double, Double, Int, Int) raise {
+pub fn dqc25c(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  c : Double,
+  result : Double,
+  abserr : Double,
+  krul : Int32,
+  neval : Int32,
+) -> (Double, Double, Double, Int32, Int32) raise {
   let mut c = c
   let mut result = result
   let mut abserr = abserr
@@ -17,10 +29,10 @@ pub fn dqc25c(f : (Double) -> Double raise, a : Double, b : Double, c : Double, 
   let fval : FixedArray[Double] = FixedArray::make(25, 0.0)
   let cheb12 : FixedArray[Double] = FixedArray::make(13, 0.0)
   let cheb24 : FixedArray[Double] = FixedArray::make(25, 0.0)
-  let mut i : Int = 0
-  let mut isym : Int = 0
-  let mut k : Int = 0
-  let mut kp : Int = 0
+  let mut i : Int32 = 0
+  let mut isym : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kp : Int32 = 0
   let mut ak22 : Double = 0.0
   let mut amom0 : Double = 0.0
   let mut amom1 : Double = 0.0
@@ -40,13 +52,15 @@ pub fn dqc25c(f : (Double) -> Double raise, a : Double, b : Double, c : Double, 
   tb1~: while true {
     match pc2 {
       0 => {
-        cc = (((2.0 * c) - b) - a) / (b - a)
-        if (d_abs(cc)) < 1.1 {
+        cc = (2.0 * c - b - a) / (b - a)
+        if d_abs(cc) < 1.1 {
           pc2 = 1
           continue tb1~
         }
         krul = krul - 1
-        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = dqk15w(f, dqwgtc, c, p2, p3, p4, kp, a, b, result, abserr, resabs, resasc)
+        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = dqk15w(
+          f, dqwgtc, c, p2, p3, p4, kp, a, b, result, abserr, resabs, resasc,
+        )
         c = mv3
         p2 = mv4
         p3 = mv5
@@ -67,34 +81,34 @@ pub fn dqc25c(f : (Double) -> Double raise, a : Double, b : Double, c : Double, 
         hlgth = 0.5 * (b - a)
         centr = 0.5 * (b + a)
         neval = 25
-        fval[1 - 1] = 0.5 * (f((hlgth + centr)))
+        fval[1 - 1] = 0.5 * f(hlgth + centr)
         fval[13 - 1] = f(centr)
-        fval[25 - 1] = 0.5 * (f((centr - hlgth)))
+        fval[25 - 1] = 0.5 * f(centr - hlgth)
         let mut cnt12 = i_max(0, (12 - 2 + 1) / 1)
         i = 2
         while cnt12 > 0 {
-          u = hlgth * dqc25c_x[(i - 1) - 1]
+          u = hlgth * dqc25c_x[i - 1 - 1]
           isym = 26 - i
-          fval[i - 1] = f((u + centr))
-          fval[isym - 1] = f((centr - u))
+          fval[i - 1] = f(u + centr)
+          fval[isym - 1] = f(centr - u)
           i = i + 1
           cnt12 = cnt12 - 1
         }
         dqcheb(dqc25c_x, fval, cheb12, cheb24)
-        amom0 = f_log(d_abs(((1.0 - cc) / (1.0 + cc))))
-        amom1 = 2.0 + (cc * amom0)
-        res12 = (cheb12[1 - 1] * amom0) + (cheb12[2 - 1] * amom1)
-        res24 = (cheb24[1 - 1] * amom0) + (cheb24[2 - 1] * amom1)
+        amom0 = f_log(d_abs((1.0 - cc) / (1.0 + cc)))
+        amom1 = 2.0 + cc * amom0
+        res12 = cheb12[1 - 1] * amom0 + cheb12[2 - 1] * amom1
+        res24 = cheb24[1 - 1] * amom0 + cheb24[2 - 1] * amom1
         let mut cnt13 = i_max(0, (13 - 3 + 1) / 1)
         k = 3
         while cnt13 > 0 {
-          amom2 = ((2.0 * cc) * amom1) - amom0
+          amom2 = 2.0 * cc * amom1 - amom0
           ak22 = ((k - 2) * (k - 2)).to_double()
-          if ((k / 2) * 2) == k {
-            amom2 = amom2 + ((-4.0) / (ak22 - 1.0))
+          if k / 2 * 2 == k {
+            amom2 = amom2 + -4.0 / (ak22 - 1.0)
           }
-          res12 = res12 + (cheb12[k - 1] * amom2)
-          res24 = res24 + (cheb24[k - 1] * amom2)
+          res12 = res12 + cheb12[k - 1] * amom2
+          res24 = res24 + cheb24[k - 1] * amom2
           amom0 = amom1
           amom1 = amom2
           k = k + 1
@@ -103,28 +117,24 @@ pub fn dqc25c(f : (Double) -> Double raise, a : Double, b : Double, c : Double, 
         let mut cnt14 = i_max(0, (25 - 14 + 1) / 1)
         k = 14
         while cnt14 > 0 {
-          amom2 = ((2.0 * cc) * amom1) - amom0
+          amom2 = 2.0 * cc * amom1 - amom0
           ak22 = ((k - 2) * (k - 2)).to_double()
-          if ((k / 2) * 2) == k {
-            amom2 = amom2 + ((-4.0) / (ak22 - 1.0))
+          if k / 2 * 2 == k {
+            amom2 = amom2 + -4.0 / (ak22 - 1.0)
           }
-          res24 = res24 + (cheb24[k - 1] * amom2)
+          res24 = res24 + cheb24[k - 1] * amom2
           amom0 = amom1
           amom1 = amom2
           k = k + 1
           cnt14 = cnt14 - 1
         }
         result = res24
-        abserr = d_abs((res24 - res12))
+        abserr = d_abs(res24 - res12)
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return (c, result, abserr, krul, neval)
-      }
-      3 => {
-        return (c, result, abserr, krul, neval)
-      }
+      2 => return (c, result, abserr, krul, neval)
+      3 => return (c, result, abserr, krul, neval)
       _ => panic()
     }
   }

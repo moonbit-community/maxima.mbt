@@ -31,7 +31,13 @@ fn d_ele2pui0(max_ : Value, d_lelem : Value) -> Value raise {
 ///|
 /// si il n'y a rien a changer avec card numerique
 fn ele2pui(max_ : Value, lelem : Value) -> Value raise {
-  d_e_calbasepui(car(lelem), int(2), max_, list2(cadr(lelem), car(lelem)), lelem)
+  d_e_calbasepui(
+    car(lelem),
+    int(2),
+    max_,
+    list2(cadr(lelem), car(lelem)),
+    lelem,
+  )
 }
 
 ///|
@@ -67,7 +73,13 @@ fn puireduc_init(max_ : Value, lpui : Value) -> Value raise {
   } else if !numberp(card) || !num_lt(card, max_) {
     rangpi2(max_, lpui, l)
   } else if num_lt(card, l) {
-    d_e_calbasepui(card, l, max_, reverse(lpui), pui2ele(card, lpui, q_d_girard))
+    d_e_calbasepui(
+      card,
+      l,
+      max_,
+      reverse(lpui),
+      pui2ele(card, lpui, q_d_girard),
+    )
   } else {
     let lpui = rangpi2(card, lpui, l)
     d_e_calbasepui(
@@ -112,12 +124,22 @@ fn d_puireduc0(
 }
 
 ///|
-fn puireduc(min_ : Value, max_ : Value, lpui : Value, lelem : Value) -> Value raise {
+fn puireduc(
+  min_ : Value,
+  max_ : Value,
+  lpui : Value,
+  lelem : Value,
+) -> Value raise {
   d_pm_ei2(min_, max_, lpui, d_debut(q_d_e, lelem, max_))
 }
 
 ///|
-fn d_pm_ei2(min_ : Value, max_ : Value, lpui : Value, lelem : Value) -> Value raise {
+fn d_pm_ei2(
+  min_ : Value,
+  max_ : Value,
+  lpui : Value,
+  lelem : Value,
+) -> Value raise {
   let card = car(lelem)
   let l1 = length(lpui)
   let args = if l1 == 0 || l1 == 1 {
@@ -168,7 +190,12 @@ fn d_e_calbasepui(
 
 ///|
 /// Calcul de la m-ieme fonction puissance
-fn d_e_calpui(card : Value, rlpui : Value, lelem : Value, pn : Value) -> Value raise {
+fn d_e_calpui(
+  card : Value,
+  rlpui : Value,
+  lelem : Value,
+  pn : Value,
+) -> Value raise {
   let mut j = int(1)
   let mut base = cdr(lelem)
   let mut rbase = rlpui
@@ -418,24 +445,36 @@ fn girard_pui2ele(max_ : Value, lpui : Value) -> Value raise {
 }
 
 ///|
-fn d_elereduc0(min_ : Value, max_ : Value, lelem : Value, lpui : Value) -> Value raise {
+fn d_elereduc0(
+  min_ : Value,
+  max_ : Value,
+  lelem : Value,
+  lpui : Value,
+) -> Value raise {
   share_sym_chbase__mlist(elereduc(min_, max_, cdr(lelem), cdr(lpui)))
 }
 
 ///|
-fn elereduc(min_ : Value, max_ : Value, lelem : Value, lpui : Value) -> Value raise {
+fn elereduc(
+  min_ : Value,
+  max_ : Value,
+  lelem : Value,
+  lpui : Value,
+) -> Value raise {
   d_troncelem(min_, max_, lelem, d_debut(q_d_p, lpui, max_))
 }
 
 ///|
-fn d_troncelem(min_ : Value, max_ : Value, lelem : Value, lpui : Value) -> Value raise {
+fn d_troncelem(
+  min_ : Value,
+  max_ : Value,
+  lelem : Value,
+  lpui : Value,
+) -> Value raise {
   let card = car(lpui)
   if num_lt(card, max_) {
     if num_lt(card, min_) {
-      nconc(
-        lelem,
-        share_sym__make_list(one_plus(num_sub(max_, min_)), int(0)),
-      )
+      nconc(lelem, share_sym__make_list(one_plus(num_sub(max_, min_)), int(0)))
     } else {
       nconc(
         d_p_baselem(min_, card, lelem, lpui),
@@ -448,7 +487,12 @@ fn d_troncelem(min_ : Value, max_ : Value, lelem : Value, lpui : Value) -> Value
 }
 
 ///|
-fn d_p_baselem(min_ : Value, max_ : Value, lelem : Value, lpui : Value) -> Value raise {
+fn d_p_baselem(
+  min_ : Value,
+  max_ : Value,
+  lelem : Value,
+  lpui : Value,
+) -> Value raise {
   let l1 = length(lelem)
   let args = if l1 == 0 || l1 == 1 {
     d_ep_rallonge(int(2), min_, max_, list2(car(lpui), cadr(lpui)), lpui)
@@ -686,7 +730,12 @@ fn c_calbasepui(
 // sur les elementaires on ne completera que jusqu'a ce cardinal.
 
 ///|
-fn d_complbase(base : Value, rlist : Value, i : Value, sup : Value) -> Value raise {
+fn d_complbase(
+  base : Value,
+  rlist : Value,
+  i : Value,
+  sup : Value,
+) -> Value raise {
   let card = car(last(rlist))
   if equal(q_d_e, base) && num_lt(card, one_minus(sup)) {
     // forcement numerique
@@ -697,11 +746,21 @@ fn d_complbase(base : Value, rlist : Value, i : Value, sup : Value) -> Value rai
 }
 
 ///|
-fn d_complbase2(base : Value, rlist : Value, i : Value, sup : Value) -> Value raise {
+fn d_complbase2(
+  base : Value,
+  rlist : Value,
+  i : Value,
+  sup : Value,
+) -> Value raise {
   if eql(i, sup) {
     rlist
   } else {
-    d_complbase(base, cons(share_sym__concat([base, i]), rlist), one_plus(i), sup)
+    d_complbase(
+      base,
+      cons(share_sym__concat([base, i]), rlist),
+      one_plus(i),
+      sup,
+    )
   }
 }
 
@@ -759,8 +818,7 @@ fn init_share_chbase() -> Unit raise {
     item_text="(($pui2comp) $max $listpi)",
   )
   share_sym__defmexpr(
-    q_d_elereduc,
-    "((lambda ()) ((mlist) $min $max $listei $listpi) ((mprog) (($operation)) (($elereduc0) $min $max $listei $listpi)))",
+    q_d_elereduc, "((lambda ()) ((mlist) $min $max $listei $listpi) ((mprog) (($operation)) (($elereduc0) $min $max $listei $listpi)))",
   )
   share_sym__defmexpr(
     q_d_comp2ele,

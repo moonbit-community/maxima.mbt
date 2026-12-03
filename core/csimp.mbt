@@ -20,10 +20,7 @@ fn d_demoivre(exp_ : Value) -> Value raise {
 ///|
 fn demoivre(l0 : Value) -> Value raise {
   if symval(q_d_exponentialize).truthy() {
-    merr(
-      "demoivre: 'demoivre' and 'exponentialize' cannot both be true.",
-      [],
-    )
+    merr("demoivre: 'demoivre' and 'exponentialize' cannot both be true.", [])
   } else {
     let l = islinear(l0, q_d__pcti)
     if l.truthy() && !equal(car(l), Fix(0L)) {
@@ -192,55 +189,57 @@ fn numden_var(e0 : Value, var1 : Value) -> (Value, Value) raise {
 
 ///|
 fn fmt(exp_ : Value) -> Value raise {
-  with_special(q_nn_star, Nil, () => if atom(exp_) {
-    exp_
-  } else if mnump(exp_).truthy() {
-    exp_
-  } else if eq(caar(exp_), q_mexpt) {
-    if mnump(caddr(exp_)).truthy() && eq(d_sign(caddr(exp_)), q_d_neg) {
-      list([
-        list1(q_mquotient),
-        Fix(1L),
-        if equal(caddr(exp_), Fix(-1L)) {
-          fmt(cadr(exp_))
-        } else {
+  with_special(q_nn_star, Nil, () => {
+    if atom(exp_) {
+      exp_
+    } else if mnump(exp_).truthy() {
+      exp_
+    } else if eq(caar(exp_), q_mexpt) {
+      if mnump(caddr(exp_)).truthy() && eq(d_sign(caddr(exp_)), q_d_neg) {
+        list([
+          list1(q_mquotient),
+          Fix(1L),
+          if equal(caddr(exp_), Fix(-1L)) {
+            fmt(cadr(exp_))
+          } else {
+            list([
+              list1(caar(exp_)),
+              fmt(cadr(exp_)),
+              timesk(Fix(-1L), caddr(exp_)),
+            ])
+          },
+        ])
+      } else if atom(caddr(exp_)) {
+        list([list1(caar(exp_)), fmt(cadr(exp_)), caddr(exp_)])
+      } else if ({
+          set(q_nn_star, sratsimp(caddr(exp_))) |> ignore
+          let nn = symval(q_nn_star)
+          mtimesp(nn).truthy() &&
+          mnump(cadr(nn)).truthy() &&
+          eq(d_sign(cadr(nn)), q_d_neg)
+        }) {
+        let nn = symval(q_nn_star)
+        list([
+          list1(q_mquotient),
+          Fix(1L),
           list([
             list1(caar(exp_)),
             fmt(cadr(exp_)),
-            timesk(Fix(-1L), caddr(exp_)),
-          ])
-        },
-      ])
-    } else if atom(caddr(exp_)) {
-      list([list1(caar(exp_)), fmt(cadr(exp_)), caddr(exp_)])
-    } else if {
-        set(q_nn_star, sratsimp(caddr(exp_))) |> ignore
-        let nn = symval(q_nn_star)
-        mtimesp(nn).truthy() &&
-        mnump(cadr(nn)).truthy() &&
-        eq(d_sign(cadr(nn)), q_d_neg)
-      } {
-      let nn = symval(q_nn_star)
-      list([
-        list1(q_mquotient),
-        Fix(1L),
-        list([
-          list1(caar(exp_)),
-          fmt(cadr(exp_)),
-          if equal(cadr(nn), Fix(-1L)) {
-            cons(list1(q_mtimes), cddr(nn))
-          } else {
-            neg(nn)
-          },
-        ]),
-      ])
-    } else if eq(caar(symval(q_nn_star)), q_mplus) {
-      fmt(spexp(cdr(symval(q_nn_star)), cadr(exp_)))
+            if equal(cadr(nn), Fix(-1L)) {
+              cons(list1(q_mtimes), cddr(nn))
+            } else {
+              neg(nn)
+            },
+          ]),
+        ])
+      } else if eq(caar(symval(q_nn_star)), q_mplus) {
+        fmt(spexp(cdr(symval(q_nn_star)), cadr(exp_)))
+      } else {
+        cons(ncons(caar(exp_)), mapcar(x => fmt(x), cdr(exp_)))
+      }
     } else {
-      cons(ncons(caar(exp_)), mapcar(x => fmt(x), cdr(exp_)))
+      cons(delsimp(car(exp_)), mapcar(x => fmt(x), cdr(exp_)))
     }
-  } else {
-    cons(delsimp(car(exp_)), mapcar(x => fmt(x), cdr(exp_)))
   })
 }
 
@@ -282,7 +281,7 @@ fn csimp__infix_op_p(op : Value) -> Bool raise {
     "%mlessp", "%mleqp", "%mequal", "%mnotequal", "%equal", "%notequal", "%mgeqp",
     "%mgreaterp",
     // := ::= : :: ->
-    "mdefine", "mdefmacro", "msetq", "mset", "marrow", "%mdefine", "%mdefmacro",
+     "mdefine", "mdefmacro", "msetq", "mset", "marrow", "%mdefine", "%mdefmacro",
     "%msetq", "%mset", "%marrow",
   ]
   for o in ops {
@@ -366,9 +365,7 @@ fn p_especial(e : Value) -> Value raise {
         kk = div(sub(d_expand(e), k), muln_([q_d__pcti, q_d__pctpi, y]))
         // Return if kk is not an integer or kk is ONE, but y not an integer
         // or a half integral value.
-        if !(
-            integerp(kk) || (onep1(kk).truthy() && integerp(add2(y, y)))
-          ) {
+        if !(integerp(kk) || (onep1(kk).truthy() && integerp(add2(y, y)))) {
           return true
         }
         j = trigred(y)
@@ -427,12 +424,7 @@ fn trigred(r : Value) -> Value raise {
 ///|
 fn polyinx(exp_ : Value, x0 : Value, ind : Value) -> Value raise {
   with_specials(
-    [
-      (q_genvar, Nil),
-      (q_varlist, Nil),
-      (q_var, Nil),
-      (q_d_ratfac, Nil),
-    ],
+    [(q_genvar, Nil), (q_varlist, Nil), (q_var, Nil), (q_d_ratfac, Nil)],
     () => {
       set(q_var, x0) |> ignore
       if numberp(exp_) {

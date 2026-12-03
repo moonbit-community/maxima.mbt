@@ -11,19 +11,21 @@
 fn d_dgemm(
   a : Value,
   b : Value,
-  c? : Value = Nil,
-  transpose_a? : Value = Nil,
-  transpose_b? : Value = Nil,
-  alpha? : Value = Flo(1.0),
-  beta? : Value = Flo(0.0),
+  c~ : Value = Nil,
+  transpose_a~ : Value = Nil,
+  transpose_b~ : Value = Nil,
+  alpha~ : Value = Flo(1.0),
+  beta~ : Value = Flo(0.0),
 ) -> Value raise {
   let cp = c.truthy()
   let betap = !(beta is Flo(0.0))
   let mut beta = beta
-  let maybe_transpose_dims = (transp : Value, row : Int, col : Int) => if transp.truthy() {
-    (col, row)
-  } else {
-    (row, col)
+  let maybe_transpose_dims = (transp : Value, row : Int32, col : Int32) => {
+    if transp.truthy() {
+      (col, row)
+    } else {
+      (row, col)
+    }
   }
   let (a_nrows_v, a_ncols_v) = maxima_matrix_dims(a)
   let a_nrows = to_int(a_nrows_v)

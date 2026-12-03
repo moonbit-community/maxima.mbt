@@ -13,10 +13,7 @@ fn xmaxima_color(colors : Value, c : Value) -> Value raise {
     if !integerp(c) {
       c = round1(c)
     }
-    c = nth(
-      to_int(num_mod(num_sub(c, Fix(1L)), int(length(colors)))),
-      colors,
-    )
+    c = nth(to_int(num_mod(num_sub(c, Fix(1L)), int(length(colors)))), colors)
   }
   rgb_color(c)
 }
@@ -288,13 +285,10 @@ fn xmaxima_def__plot2d_command(
   plot__prune_legends(points_lists, options)
   let st = make_string_output_stream()
   let f = (ctl : String, args : Array[Value]) => format(st, ctl, args) |> ignore
-  if !(
-      getf(options, q_d_logy).truthy() ||
-      (getf(options, q_d_y).truthy() && listp(getf(options, q_d_y)))
-    ) {
+  if !(getf(options, q_d_logy).truthy() ||
+    (getf(options, q_d_y).truthy() && listp(getf(options, q_d_y)))) {
     match plot__auto_yrange(points_lists, options) {
-      Some((ymin, ymax)) =>
-        f(" {yrange ~,,,,,,'eg ~,,,,,,'eg}~%", [ymin, ymax])
+      Some((ymin, ymax)) => f(" {yrange ~,,,,,,'eg ~,,,,,,'eg}~%", [ymin, ymax])
       None => ()
     }
   }
@@ -311,7 +305,7 @@ fn xmaxima_def__plot2d_command(
   if !listp(styles) {
     styles = list1(styles)
   }
-  let style_for = (i : Int) => {
+  let style_for = (i : Int32) => {
     let style = if styles.truthy() {
       nth(i % length(styles), styles)
     } else {
@@ -444,7 +438,7 @@ fn xmaxima_def__plot_shipout(
 }
 
 ///|
-fn d_tcl_output(lis : Value, i : Value, skip? : Value = Fix(2L)) -> Value raise {
+fn d_tcl_output(lis : Value, i : Value, skip~ : Value = Fix(2L)) -> Value raise {
   if !fixnump(i) {
     merr("tcl_ouput: second argument must be an integer; found ~M", [i])
     |> ignore
@@ -502,12 +496,12 @@ fn output_points_tcl(st : Value, ar : Value, m : Value) -> Value raise {
   // x y z are done separately:
   let len = length(ar)
   let mv = to_int(m)
-  for off in 0..=2 {
+  for off in 0..<=2 {
     let mut i = off
     format(st, "~%{", []) |> ignore
     while i < len {
       format(st, "~%{", []) |> ignore
-      for _ in 0..=mv {
+      for _ in 0..<=mv {
         if floatp(aref1(ar, i)) {
           format(st, "~,,,,,,'eg ", [aref1(ar, i)]) |> ignore
         } else {

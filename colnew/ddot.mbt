@@ -2,15 +2,22 @@
 // share/colnew/lisp/ddot.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine DDOT (share/colnew/lisp/ddot.lisp).
-pub fn ddot(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int, dy : FixedArray[Double], dy_off : Int, incy : Int) -> Double {
-  let mut i : Int = 0
-  let mut ix : Int = 0
-  let mut iy : Int = 0
-  let mut m : Int = 0
-  let mut mp1 : Int = 0
+pub fn ddot(
+  n : Int32,
+  dx : FixedArray[Double],
+  dx_off : Int32,
+  incx : Int32,
+  dy : FixedArray[Double],
+  dy_off : Int32,
+  incy : Int32,
+) -> Double {
+  let mut i : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut iy : Int32 = 0
+  let mut m : Int32 = 0
+  let mut mp1 : Int32 = 0
   let mut dtemp : Double = 0.0
   let mut ddot_v : Double = 0.0
   let mut pc2 = 0
@@ -22,22 +29,22 @@ pub fn ddot(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int, dy : Fix
         if n <= 0 {
           return ddot_v
         }
-        if (incx == 1) && (incy == 1) {
+        if incx == 1 && incy == 1 {
           pc2 = 1
           continue tb1~
         }
         ix = 1
         iy = 1
         if incx < 0 {
-          ix = ((1 - n) * incx) + 1
+          ix = (1 - n) * incx + 1
         }
         if incy < 0 {
-          iy = ((1 - n) * incy) + 1
+          iy = (1 - n) * incy + 1
         }
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          dtemp = dtemp + (dx[dx_off + (ix - 1)] * dy[dy_off + (iy - 1)])
+          dtemp = dtemp + dx[dx_off + (ix - 1)] * dy[dy_off + (iy - 1)]
           ix = ix + incx
           iy = iy + incy
           i = i + 1
@@ -55,7 +62,7 @@ pub fn ddot(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int, dy : Fix
         let mut cnt4 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          dtemp = dtemp + (dx[dx_off + (i - 1)] * dy[dy_off + (i - 1)])
+          dtemp = dtemp + dx[dx_off + (i - 1)] * dy[dy_off + (i - 1)]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -71,7 +78,12 @@ pub fn ddot(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int, dy : Fix
         let mut cnt5 = i_max(0, (n - mp1 + 5) / 5)
         i = mp1
         while cnt5 > 0 {
-          dtemp = ((((dtemp + (dx[dx_off + (i - 1)] * dy[dy_off + (i - 1)])) + (dx[dx_off + ((i + 1) - 1)] * dy[dy_off + ((i + 1) - 1)])) + (dx[dx_off + ((i + 2) - 1)] * dy[dy_off + ((i + 2) - 1)])) + (dx[dx_off + ((i + 3) - 1)] * dy[dy_off + ((i + 3) - 1)])) + (dx[dx_off + ((i + 4) - 1)] * dy[dy_off + ((i + 4) - 1)])
+          dtemp = dtemp +
+            dx[dx_off + (i - 1)] * dy[dy_off + (i - 1)] +
+            dx[dx_off + (i + 1 - 1)] * dy[dy_off + (i + 1 - 1)] +
+            dx[dx_off + (i + 2 - 1)] * dy[dy_off + (i + 2 - 1)] +
+            dx[dx_off + (i + 3 - 1)] * dy[dy_off + (i + 3 - 1)] +
+            dx[dx_off + (i + 4 - 1)] * dy[dy_off + (i + 4 - 1)]
           i = i + 5
           cnt5 = cnt5 - 1
         }
@@ -82,9 +94,7 @@ pub fn ddot(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int, dy : Fix
         ddot_v = dtemp
         return ddot_v
       }
-      4 => {
-        return ddot_v
-      }
+      4 => return ddot_v
       _ => panic()
     }
   }

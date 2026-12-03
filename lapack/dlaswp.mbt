@@ -2,35 +2,43 @@
 // share/lapack/{blas,lapack}/dlaswp.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DLASWP (share/lapack/{blas,lapack}/dlaswp.lisp).
-pub fn dlaswp(n : Int, a : FixedArray[Double], a_off : Int, lda : Int, k1 : Int, k2 : Int, ipiv : FixedArray[Int], incx : Int) -> Unit {
+pub fn dlaswp(
+  n : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  k1 : Int32,
+  k2 : Int32,
+  ipiv : FixedArray[Int32],
+  incx : Int32,
+) -> Unit {
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut i1 : Int = 0
-  let mut i2 : Int = 0
-  let mut inc : Int = 0
-  let mut ip : Int = 0
-  let mut ix : Int = 0
-  let mut ix0 : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut n32 : Int = 0
+  let mut i : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut inc : Int32 = 0
+  let mut ip : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut ix0 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut n32 : Int32 = 0
   if incx > 0 {
     ix0 = k1
     i1 = k1
     i2 = k2
     inc = 1
   } else if incx < 0 {
-    ix0 = 1 + ((1 - k2) * incx)
+    ix0 = 1 + (1 - k2) * incx
     i1 = k2
     i2 = k1
     inc = -1
   } else {
     return
   }
-  n32 = (n / 32) * 32
+  n32 = n / 32 * 32
   if n32 != 0 {
     let mut cnt2 = i_max(0, (n32 - 1 + 32) / 32)
     j = 1
@@ -42,12 +50,13 @@ pub fn dlaswp(n : Int, a : FixedArray[Double], a_off : Int, lda : Int, k1 : Int,
       while cnt3 > 0 {
         ip = ipiv[ix - 1]
         if ip != i {
-          let mut cnt5 = i_max(0, ((j + 31) - j + 1) / 1)
+          let mut cnt5 = i_max(0, (j + 31 - j + 1) / 1)
           k = j
           while cnt5 > 0 {
-            temp = a[a_off + ((i - 1) + lda * (k - 1))]
-            a[a_off + ((i - 1) + lda * (k - 1))] = a[a_off + ((ip - 1) + lda * (k - 1))]
-            a[a_off + ((ip - 1) + lda * (k - 1))] = temp
+            temp = a[a_off + (i - 1 + lda * (k - 1))]
+            a[a_off + (i - 1 + lda * (k - 1))] = a[a_off +
+              (ip - 1 + lda * (k - 1))]
+            a[a_off + (ip - 1 + lda * (k - 1))] = temp
             k = k + 1
             cnt5 = cnt5 - 1
           }
@@ -72,9 +81,10 @@ pub fn dlaswp(n : Int, a : FixedArray[Double], a_off : Int, lda : Int, k1 : Int,
         let mut cnt8 = i_max(0, (n - n32 + 1) / 1)
         k = n32
         while cnt8 > 0 {
-          temp = a[a_off + ((i - 1) + lda * (k - 1))]
-          a[a_off + ((i - 1) + lda * (k - 1))] = a[a_off + ((ip - 1) + lda * (k - 1))]
-          a[a_off + ((ip - 1) + lda * (k - 1))] = temp
+          temp = a[a_off + (i - 1 + lda * (k - 1))]
+          a[a_off + (i - 1 + lda * (k - 1))] = a[a_off +
+            (ip - 1 + lda * (k - 1))]
+          a[a_off + (ip - 1 + lda * (k - 1))] = temp
           k = k + 1
           cnt8 = cnt8 - 1
         }

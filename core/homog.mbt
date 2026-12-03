@@ -59,7 +59,10 @@ fn hlinsolve(mat : Value) -> Value raise {
   let n = length(mat) - 1
   let m = length(car(mat))
   let car_mat = car(mat)
-  let mut mat = mapcar(x => mapcar2((a, b) => num_sub(a, b), car_mat, x), cdr(mat))
+  let mut mat = mapcar(
+    x => mapcar2((a, b) => num_sub(a, b), car_mat, x),
+    cdr(mat),
+  )
   let arr = make_array([1 + (if m > n { m } else { n }), 2 + m], initial=int(0))
   // solving for m vars
   let mut ml = mat
@@ -87,19 +90,19 @@ fn hlinsolve(mat : Value) -> Value raise {
   // # dependent vars = # indep equations
   // # indep vars = m - # dependent vars
   let ndepvar = n - length(car(mat))
-  for i in (n + 1)..=m {
-    for j in (ndepvar + 1)..=m {
+  for i in (n + 1)..<=m {
+    for j in (ndepvar + 1)..<=m {
       aset(arr, [i, j], int(0)) |> ignore
     }
   }
   let det = num_abs(aref(arr, [1, 1]))
-  for i in (ndepvar + 1)..=m {
+  for i in (ndepvar + 1)..<=m {
     aset(arr, [i, i], det) |> ignore
   }
   let a11 = aref(arr, [1, 1])
   if numberp(a11) && plusp(a11) {
-    for i in 1..=ndepvar {
-      for j in (ndepvar + 1)..=m {
+    for i in 1..<=ndepvar {
+      for j in (ndepvar + 1)..<=m {
         aset(arr, [i, j], num_neg(aref(arr, [i, j]))) |> ignore
       }
     }
@@ -165,8 +168,7 @@ fn hreduce(p : Value, vl? : Value, hl? : Value) -> Value raise {
   }
   let hl = match hl {
     Some(v) => v
-    None =>
-      set(q_n_starhmat, hlinsolve(ltermvec(p, symval(q_n_starhvar), Nil)))
+    None => set(q_n_starhmat, hlinsolve(ltermvec(p, symval(q_n_starhvar), Nil)))
   }
   if pcoefp(p).truthy() {
     p

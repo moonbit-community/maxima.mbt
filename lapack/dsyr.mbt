@@ -2,39 +2,46 @@
 // share/lapack/{blas,lapack}/dsyr.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dsyr_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DSYR (share/lapack/{blas,lapack}/dsyr.lisp).
-pub fn dsyr(uplo : String, n : Int, alpha : Double, x : FixedArray[Double], incx : Int, a : FixedArray[Double], lda : Int) -> Unit {
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut ix : Int = 0
-  let mut j : Int = 0
-  let mut jx : Int = 0
-  let mut kx : Int = 0
+pub fn dsyr(
+  uplo : String,
+  n : Int32,
+  alpha : Double,
+  x : FixedArray[Double],
+  incx : Int32,
+  a : FixedArray[Double],
+  lda : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jx : Int32 = 0
+  let mut kx : Int32 = 0
   let mut temp : Double = 0.0
   info = 0
-  if !(lsame(uplo, "U")) && !(lsame(uplo, "L")) {
+  if !lsame(uplo, "U") && !lsame(uplo, "L") {
     info = 1
   } else if n < 0 {
     info = 2
   } else if incx == 0 {
     info = 5
-  } else if lda < (i_max(1, n)) {
+  } else if lda < i_max(1, n) {
     info = 7
   }
   if info != 0 {
     xerbla("DSYR  ", info)
     return
   }
-  if (n == 0) || (alpha == dsyr_zero) {
+  if n == 0 || alpha == dsyr_zero {
     return
   }
   if incx <= 0 {
-    kx = 1 - ((n - 1) * incx)
+    kx = 1 - (n - 1) * incx
   } else if incx != 1 {
     kx = 1
   }
@@ -48,7 +55,8 @@ pub fn dsyr(uplo : String, n : Int, alpha : Double, x : FixedArray[Double], incx
           let mut cnt3 = i_max(0, (j - 1 + 1) / 1)
           i = 1
           while cnt3 > 0 {
-            a[(i - 1) + lda * (j - 1)] = a[(i - 1) + lda * (j - 1)] + (x[i - 1] * temp)
+            a[i - 1 + lda * (j - 1)] = a[i - 1 + lda * (j - 1)] +
+              x[i - 1] * temp
             i = i + 1
             cnt3 = cnt3 - 1
           }
@@ -67,7 +75,8 @@ pub fn dsyr(uplo : String, n : Int, alpha : Double, x : FixedArray[Double], incx
           let mut cnt5 = i_max(0, (j - 1 + 1) / 1)
           i = 1
           while cnt5 > 0 {
-            a[(i - 1) + lda * (j - 1)] = a[(i - 1) + lda * (j - 1)] + (x[ix - 1] * temp)
+            a[i - 1 + lda * (j - 1)] = a[i - 1 + lda * (j - 1)] +
+              x[ix - 1] * temp
             ix = ix + incx
             i = i + 1
             cnt5 = cnt5 - 1
@@ -78,45 +87,43 @@ pub fn dsyr(uplo : String, n : Int, alpha : Double, x : FixedArray[Double], incx
         cnt4 = cnt4 - 1
       }
     }
+  } else if incx == 1 {
+    let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt6 > 0 {
+      if x[j - 1] != dsyr_zero {
+        temp = alpha * x[j - 1]
+        let mut cnt7 = i_max(0, (n - j + 1) / 1)
+        i = j
+        while cnt7 > 0 {
+          a[i - 1 + lda * (j - 1)] = a[i - 1 + lda * (j - 1)] + x[i - 1] * temp
+          i = i + 1
+          cnt7 = cnt7 - 1
+        }
+      }
+      j = j + 1
+      cnt6 = cnt6 - 1
+    }
   } else {
-    if incx == 1 {
-      let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt6 > 0 {
-        if x[j - 1] != dsyr_zero {
-          temp = alpha * x[j - 1]
-          let mut cnt7 = i_max(0, (n - j + 1) / 1)
-          i = j
-          while cnt7 > 0 {
-            a[(i - 1) + lda * (j - 1)] = a[(i - 1) + lda * (j - 1)] + (x[i - 1] * temp)
-            i = i + 1
-            cnt7 = cnt7 - 1
-          }
+    jx = kx
+    let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt8 > 0 {
+      if x[jx - 1] != dsyr_zero {
+        temp = alpha * x[jx - 1]
+        ix = jx
+        let mut cnt9 = i_max(0, (n - j + 1) / 1)
+        i = j
+        while cnt9 > 0 {
+          a[i - 1 + lda * (j - 1)] = a[i - 1 + lda * (j - 1)] + x[ix - 1] * temp
+          ix = ix + incx
+          i = i + 1
+          cnt9 = cnt9 - 1
         }
-        j = j + 1
-        cnt6 = cnt6 - 1
       }
-    } else {
-      jx = kx
-      let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt8 > 0 {
-        if x[jx - 1] != dsyr_zero {
-          temp = alpha * x[jx - 1]
-          ix = jx
-          let mut cnt9 = i_max(0, (n - j + 1) / 1)
-          i = j
-          while cnt9 > 0 {
-            a[(i - 1) + lda * (j - 1)] = a[(i - 1) + lda * (j - 1)] + (x[ix - 1] * temp)
-            ix = ix + incx
-            i = i + 1
-            cnt9 = cnt9 - 1
-          }
-        }
-        jx = jx + incx
-        j = j + 1
-        cnt8 = cnt8 - 1
-      }
+      jx = jx + incx
+      j = j + 1
+      cnt8 = cnt8 - 1
     }
   }
 }

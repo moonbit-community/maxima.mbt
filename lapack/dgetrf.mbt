@@ -2,62 +2,117 @@
 // share/lapack/{blas,lapack}/dgetrf.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dgetrf_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DGETRF (share/lapack/{blas,lapack}/dgetrf.lisp).
-pub fn dgetrf(m : Int, n : Int, a : FixedArray[Double], lda : Int, ipiv : FixedArray[Int], info : Int) -> Int {
+pub fn dgetrf(
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Double],
+  lda : Int32,
+  ipiv : FixedArray[Int32],
+  info : Int32,
+) -> Int32 {
   let mut info = info
-  let mut i : Int = 0
-  let mut iinfo : Int = 0
-  let mut j : Int = 0
-  let mut jb : Int = 0
-  let mut nb : Int = 0
+  let mut i : Int32 = 0
+  let mut iinfo : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jb : Int32 = 0
+  let mut nb : Int32 = 0
   info = 0
   if m < 0 {
     info = -1
   } else if n < 0 {
     info = -2
-  } else if lda < (i_max(1, m)) {
+  } else if lda < i_max(1, m) {
     info = -4
   }
   if info != 0 {
     xerbla("DGETRF", -info)
     return info
   }
-  if (m == 0) || (n == 0) {
+  if m == 0 || n == 0 {
     return info
   }
-  nb = ilaenv(1, "DGETRF", " ", m, n, (-1), (-1))
-  if (nb <= 1) || (nb >= (i_min(m, n))) {
+  nb = ilaenv(1, "DGETRF", " ", m, n, -1, -1)
+  if nb <= 1 || nb >= i_min(m, n) {
     let mv2 = dgetf2(m, n, a, 0, lda, ipiv, 0, info)
     info = mv2
   } else {
     let step4 = nb
-    let mut cnt3 = i_max(0, ((i_min(m, n)) - 1 + step4) / step4)
+    let mut cnt3 = i_max(0, (i_min(m, n) - 1 + step4) / step4)
     j = 1
     while cnt3 > 0 {
-      jb = i_min((((i_min(m, n)) - j) + 1), nb)
-      let mv5 = dgetf2(((m - j) + 1), jb, a, (j - 1) + lda * (j - 1), lda, ipiv, j - 1, iinfo)
+      jb = i_min(i_min(m, n) - j + 1, nb)
+      let mv5 = dgetf2(
+        m - j + 1,
+        jb,
+        a,
+        j - 1 + lda * (j - 1),
+        lda,
+        ipiv,
+        j - 1,
+        iinfo,
+      )
       iinfo = mv5
-      if (info == 0) && (iinfo > 0) {
-        info = (iinfo + j) - 1
+      if info == 0 && iinfo > 0 {
+        info = iinfo + j - 1
       }
-      let mut cnt6 = i_max(0, ((i_min(m, ((j + jb) + (-1)))) - j + 1) / 1)
+      let mut cnt6 = i_max(0, (i_min(m, j + jb + -1) - j + 1) / 1)
       i = j
       while cnt6 > 0 {
-        ipiv[i - 1] = (j - 1) + ipiv[i - 1]
+        ipiv[i - 1] = j - 1 + ipiv[i - 1]
         i = i + 1
         cnt6 = cnt6 - 1
       }
-      dlaswp((j - 1), a, 0, lda, j, ((j + jb) - 1), ipiv, 1)
-      if (j + jb) <= n {
-        dlaswp((((n - j) - jb) + 1), a, (1 - 1) + lda * ((j + jb) - 1), lda, j, ((j + jb) - 1), ipiv, 1)
-        dtrsm("Left", "Lower", "No transpose", "Unit", jb, (((n - j) - jb) + 1), dgetrf_one, a, (j - 1) + lda * (j - 1), lda, a, (j - 1) + lda * ((j + jb) - 1), lda)
-        if (j + jb) <= m {
-          dgemm("No transpose", "No transpose", (((m - j) - jb) + 1), (((n - j) - jb) + 1), jb, -dgetrf_one, a, ((j + jb) - 1) + lda * (j - 1), lda, a, (j - 1) + lda * ((j + jb) - 1), lda, dgetrf_one, a, ((j + jb) - 1) + lda * ((j + jb) - 1), lda)
+      dlaswp(j - 1, a, 0, lda, j, j + jb - 1, ipiv, 1)
+      if j + jb <= n {
+        dlaswp(
+          n - j - jb + 1,
+          a,
+          1 - 1 + lda * (j + jb - 1),
+          lda,
+          j,
+          j + jb - 1,
+          ipiv,
+          1,
+        )
+        dtrsm(
+          "Left",
+          "Lower",
+          "No transpose",
+          "Unit",
+          jb,
+          n - j - jb + 1,
+          dgetrf_one,
+          a,
+          j - 1 + lda * (j - 1),
+          lda,
+          a,
+          j - 1 + lda * (j + jb - 1),
+          lda,
+        )
+        if j + jb <= m {
+          dgemm(
+            "No transpose",
+            "No transpose",
+            m - j - jb + 1,
+            n - j - jb + 1,
+            jb,
+            -dgetrf_one,
+            a,
+            j + jb - 1 + lda * (j - 1),
+            lda,
+            a,
+            j - 1 + lda * (j + jb - 1),
+            lda,
+            dgetrf_one,
+            a,
+            j + jb - 1 + lda * (j + jb - 1),
+            lda,
+          )
         }
       }
       j = j + nb

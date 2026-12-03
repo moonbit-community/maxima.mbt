@@ -2,17 +2,24 @@
 // src/numerical/slatec/dgtsl.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DGTSL (numerical/slatec/dgtsl.lisp).
-pub fn dgtsl(n : Int, c : FixedArray[Double], d : FixedArray[Double], e : FixedArray[Double], b : FixedArray[Double], b_off : Int, info : Int) -> Int {
+pub fn dgtsl(
+  n : Int32,
+  c : FixedArray[Double],
+  d : FixedArray[Double],
+  e : FixedArray[Double],
+  b : FixedArray[Double],
+  b_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut t_ : Double = 0.0
-  let mut k : Int = 0
-  let mut kb : Int = 0
-  let mut kp1 : Int = 0
-  let mut nm1 : Int = 0
-  let mut nm2 : Int = 0
+  let mut k : Int32 = 0
+  let mut kb : Int32 = 0
+  let mut kp1 : Int32 = 0
+  let mut nm1 : Int32 = 0
+  let mut nm2 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -35,7 +42,7 @@ pub fn dgtsl(n : Int, c : FixedArray[Double], d : FixedArray[Double], e : FixedA
             match pc5 {
               0 => {
                 kp1 = k + 1
-                if (d_abs(c[kp1 - 1])) < (d_abs(c[k - 1])) {
+                if d_abs(c[kp1 - 1]) < d_abs(c[k - 1]) {
                   pc5 = 1
                   continue tb4~
                 }
@@ -64,11 +71,12 @@ pub fn dgtsl(n : Int, c : FixedArray[Double], d : FixedArray[Double], e : FixedA
                 continue tb1~
               }
               2 => {
-                t_ = (-c[kp1 - 1]) / c[k - 1]
-                c[kp1 - 1] = d[kp1 - 1] + (t_ * d[k - 1])
-                d[kp1 - 1] = e[kp1 - 1] + (t_ * e[k - 1])
+                t_ = -c[kp1 - 1] / c[k - 1]
+                c[kp1 - 1] = d[kp1 - 1] + t_ * d[k - 1]
+                d[kp1 - 1] = e[kp1 - 1] + t_ * e[k - 1]
                 e[kp1 - 1] = 0.0
-                b[b_off + (kp1 - 1)] = b[b_off + (kp1 - 1)] + (t_ * b[b_off + (k - 1)])
+                b[b_off + (kp1 - 1)] = b[b_off + (kp1 - 1)] +
+                  t_ * b[b_off + (k - 1)]
                 break tb4~
               }
               _ => panic()
@@ -96,7 +104,10 @@ pub fn dgtsl(n : Int, c : FixedArray[Double], d : FixedArray[Double], e : FixedA
           pc2 = 4
           continue tb1~
         }
-        b[b_off + (nm1 - 1)] = (b[b_off + (nm1 - 1)] - (d[nm1 - 1] * b[b_off + (n - 1)])) / c[nm1 - 1]
+        b[b_off + (nm1 - 1)] = (
+            b[b_off + (nm1 - 1)] - d[nm1 - 1] * b[b_off + (n - 1)]
+          ) /
+          c[nm1 - 1]
         if nm2 < 1 {
           pc2 = 3
           continue tb1~
@@ -104,8 +115,13 @@ pub fn dgtsl(n : Int, c : FixedArray[Double], d : FixedArray[Double], e : FixedA
         let mut cnt6 = i_max(0, (nm2 - 1 + 1) / 1)
         kb = 1
         while cnt6 > 0 {
-          k = (nm2 - kb) + 1
-          b[b_off + (k - 1)] = ((b[b_off + (k - 1)] - (d[k - 1] * b[b_off + ((k + 1) - 1)])) - (e[k - 1] * b[b_off + ((k + 2) - 1)])) / c[k - 1]
+          k = nm2 - kb + 1
+          b[b_off + (k - 1)] = (
+              b[b_off + (k - 1)] -
+              d[k - 1] * b[b_off + (k + 1 - 1)] -
+              e[k - 1] * b[b_off + (k + 2 - 1)]
+            ) /
+            c[k - 1]
           kb = kb + 1
           cnt6 = cnt6 - 1
         }
@@ -124,12 +140,8 @@ pub fn dgtsl(n : Int, c : FixedArray[Double], d : FixedArray[Double], e : FixedA
         pc2 = 6
         continue tb1~
       }
-      6 => {
-        return info
-      }
-      7 => {
-        return info
-      }
+      6 => return info
+      7 => return info
       _ => panic()
     }
   }

@@ -1,7 +1,7 @@
 // Port of src/mstuff.lisp: sort, makelist, sublist.
 
 ///|
-fn d_sort(l : Value, f? : Value = q_lessthan) -> Value raise {
+fn d_sort(l : Value, f~ : Value = q_lessthan) -> Value raise {
   with_special(q_d_prederror, t, () => {
     let mut llist = l
     if !d_listp(llist).truthy() {
@@ -14,7 +14,10 @@ fn d_sort(l : Value, f? : Value = q_lessthan) -> Value raise {
       llist = mapcar(x => ratdisrep(x), llist)
     }
     simplifya(
-      cons(list1(q_mlist), sort_list(llist, (a, b) => funcall(comparfun, [a, b]).truthy())),
+      cons(
+        list1(q_mlist),
+        sort_list(llist, (a, b) => funcall(comparfun, [a, b]).truthy()),
+      ),
       t,
     )
   })
@@ -23,15 +26,19 @@ fn d_sort(l : Value, f? : Value = q_lessthan) -> Value raise {
 ///|
 fn mfunction1(fun : Value) -> Value raise {
   if functionp(fun) {
-    lfunc("mfunction1", args => mevalp(funcall(fun, [arg(args, 0), arg(args, 1)])))
+    lfunc("mfunction1", args => {
+      mevalp(funcall(fun, [arg(args, 0), arg(args, 1)]))
+    })
   } else {
-    lfunc("mfunction1", args => mevalp(
-      list3(
-        list1(fun),
-        list2(list1(q_mquote), arg(args, 0)),
-        list2(list1(q_mquote), arg(args, 1)),
-      ),
-    ))
+    lfunc("mfunction1", args => {
+      mevalp(
+        list3(
+          list1(fun),
+          list2(list1(q_mquote), arg(args, 0)),
+          list2(list1(q_mquote), arg(args, 1)),
+        ),
+      )
+    })
   }
 }
 
@@ -98,9 +105,7 @@ fn mstuff__makelist_body(x : Value) -> Value raise {
         let ans = Collector::new()
         let mut m = int(1)
         while !num_gt(m, b) {
-          ans.add(
-            meval(mstuff__ev_form(form, [mk(q_mequal, [arg_, m])])),
-          )
+          ans.add(meval(mstuff__ev_form(form, [mk(q_mequal, [arg_, m])])))
           m = num_add(m, int(1))
         }
         return cons(list1(q_mlist), ans.result())
@@ -116,9 +121,9 @@ fn mstuff__makelist_body(x : Value) -> Value raise {
     arg_ = second(x)
     let a = meval(third(x))
     let b = meval(fourth(x))
-    let d = with_special(q_d_simp, t, () => d_float(
-      meval(mk(q_mplus, [b, mk(q_mtimes, [a, int(-1)])])),
-    ))
+    let d = with_special(q_d_simp, t, () => {
+      d_float(meval(mk(q_mplus, [b, mk(q_mtimes, [a, int(-1)])])))
+    })
     if numberp(d) {
       lv = interval2(a, int(1), d)
     } else {
@@ -133,14 +138,16 @@ fn mstuff__makelist_body(x : Value) -> Value raise {
     let a = meval(third(x))
     let b = meval(fourth(x))
     let c = meval(fifth(x))
-    let d = with_special(q_d_simp, t, () => d_float(
-      meval(
-        mk(q_mtimes, [
-          mk(q_mplus, [b, mk(q_mtimes, [a, int(-1)])]),
-          mk(q_mexpt, [c, int(-1)]),
-        ]),
-      ),
-    ))
+    let d = with_special(q_d_simp, t, () => {
+      d_float(
+        meval(
+          mk(q_mtimes, [
+            mk(q_mplus, [b, mk(q_mtimes, [a, int(-1)])]),
+            mk(q_mexpt, [c, int(-1)]),
+          ]),
+        ),
+      )
+    })
     if numberp(d) {
       lv = interval2(a, c, d)
     } else {

@@ -2,17 +2,33 @@
 // share/odepack/src/nroc.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine NROC (share/odepack/src/nroc.lisp).
-pub fn nroc(n : Int, ic : FixedArray[Int], ic_off : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_off : Int, a : FixedArray[Double], a_off : Int, jar : FixedArray[Int], jar_off : Int, ar : FixedArray[Double], ar_off : Int, p : FixedArray[Int], p_off : Int, flag : Int) -> Int {
+pub fn nroc(
+  n : Int32,
+  ic : FixedArray[Int32],
+  ic_off : Int32,
+  ia : FixedArray[Int32],
+  ia_off : Int32,
+  ja : FixedArray[Int32],
+  ja_off : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  jar : FixedArray[Int32],
+  jar_off : Int32,
+  ar : FixedArray[Double],
+  ar_off : Int32,
+  p : FixedArray[Int32],
+  p_off : Int32,
+  flag : Int32,
+) -> Int32 {
   let mut flag = flag
-  let mut i : Int = 0
-  let mut newj : Int = 0
-  let mut j : Int = 0
-  let mut jmax : Int = 0
-  let mut jmin : Int = 0
-  let mut k : Int = 0
+  let mut i : Int32 = 0
+  let mut newj : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jmax : Int32 = 0
+  let mut jmin : Int32 = 0
+  let mut k : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -22,11 +38,11 @@ pub fn nroc(n : Int, ic : FixedArray[Int], ic_off : Int, ia : FixedArray[Int], i
         while cnt3 > 0 {
           tb4~: while true {
             jmin = ia[ia_off + (k - 1)]
-            jmax = ia[ia_off + ((k + 1) - 1)] - 1
+            jmax = ia[ia_off + (k + 1 - 1)] - 1
             if jmin > jmax {
               break tb4~
             }
-            p[p_off + ((n + 1) - 1)] = n + 1
+            p[p_off + (n + 1 - 1)] = n + 1
             let mut cnt5 = i_max(0, (jmax - jmin + 1) / 1)
             j = jmin
             while cnt5 > 0 {
@@ -87,9 +103,7 @@ pub fn nroc(n : Int, ic : FixedArray[Int], ic_off : Int, ia : FixedArray[Int], i
         flag = n + k
         return flag
       }
-      2 => {
-        return flag
-      }
+      2 => return flag
       _ => panic()
     }
   }

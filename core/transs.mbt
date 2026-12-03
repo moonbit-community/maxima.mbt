@@ -24,8 +24,18 @@ fn transs__needs_escape(name : String) -> Bool {
   let mut all_dots = true
   for c in name {
     match c {
-      ' ' | '(' | ')' | '"' | ';' | '\'' | '`' | ',' | '|' | '\\' | '\n' | '\t' =>
-        return true
+      ' '
+      | '('
+      | ')'
+      | '"'
+      | ';'
+      | '\''
+      | '`'
+      | ','
+      | '|'
+      | '\\'
+      | '\n'
+      | '\t' => return true
       _ => ()
     }
     if c != '.' {
@@ -80,11 +90,13 @@ fn transs__print(sb : StringBuilder, x : Value, pretty~ : Bool = false) -> Unit 
     Fix(n) => sb.write_string(n.to_string() + ".")
     Big(b) => sb.write_string(b.to_string() + ".")
     Ratio(n, d) => sb.write_string("#10r" + n.to_string() + "/" + d.to_string())
-    Cons({ car: Sym({ name: "quote", .. }), cdr: Cons({ car: q, cdr: Nil }) }) if pretty => {
+    Cons({ car: Sym({ name: "quote", .. }), cdr: Cons({ car: q, cdr: Nil, }), }) if pretty => {
       sb.write_char('\'')
       transs__print(sb, q, pretty~)
     }
-    Cons({ car: Sym({ name: "function", .. }), cdr: Cons({ car: q, cdr: Nil }) }) if pretty => {
+    Cons(
+      { car: Sym({ name: "function", .. }), cdr: Cons({ car: q, cdr: Nil, }), },
+    ) if pretty => {
       sb.write_string("#'")
       transs__print(sb, q, pretty~)
     }
@@ -140,25 +152,29 @@ fn transs__flat(x : Value, pretty~ : Bool = true) -> String {
 }
 
 ///|
-let transs__line_width : Int = 80
+let transs__line_width : Int32 = 80
 
 ///|
 /// Pretty print X at column COL: a form that does not fit on the line is
 /// written with its operator and first argument on the first line and each
 /// further element on its own line, indented.
-fn transs__pprint(sb : StringBuilder, x : Value, col : Int) -> Unit {
+fn transs__pprint(sb : StringBuilder, x : Value, col : Int32) -> Unit {
   let flat = transs__flat(x)
-  if col + flat.length() <= transs__line_width || !consp(x) || !(cdr(x) is Cons(_)) {
+  if col + flat.length() <= transs__line_width ||
+    !consp(x) ||
+    !(cdr(x) is Cons(_)) {
     sb.write_string(flat)
     return
   }
   match x {
-    Cons({ car: Sym({ name: "quote", .. }), cdr: Cons({ car: q, cdr: Nil }) }) => {
+    Cons({ car: Sym({ name: "quote", .. }), cdr: Cons({ car: q, cdr: Nil, }), }) => {
       sb.write_char('\'')
       transs__pprint(sb, q, col + 1)
       return
     }
-    Cons({ car: Sym({ name: "function", .. }), cdr: Cons({ car: q, cdr: Nil }) }) => {
+    Cons(
+      { car: Sym({ name: "function", .. }), cdr: Cons({ car: q, cdr: Nil, }), },
+    ) => {
       sb.write_string("#'")
       transs__pprint(sb, q, col + 2)
       return
@@ -176,7 +192,7 @@ fn transs__pprint(sb : StringBuilder, x : Value, col : Int) -> Unit {
     sb.write_string(h)
     // the first argument stays on the operator's line
     match rest {
-      Cons({ car: a, cdr: r }) => {
+      Cons({ car: a, cdr: r, }) => {
         sb.write_char(' ')
         transs__pprint(sb, a, col + 1 + h.length() + 1)
         rest = r
@@ -186,7 +202,7 @@ fn transs__pprint(sb : StringBuilder, x : Value, col : Int) -> Unit {
   }
   while true {
     match rest {
-      Cons({ car: a, cdr: r }) => {
+      Cons({ car: a, cdr: r, }) => {
         sb.write_char('\n')
         sb.write_string(" ".repeat(indent))
         transs__pprint(sb, a, indent)
@@ -239,13 +255,11 @@ fn d_compfile(forms : Value) -> Value raise {
     set(q_transl_file, out) |> ignore
     // UNWIND-PROTECT: the file is closed (kept) also when the translation
     // exits abnormally, and deleted when T-ERROR is set.
-    defer {
-      if t_error is Nil {
-        write_file(out_file_name, get_output_stream_string(out)) catch {
-          _ => ()
-        }
+    defer (if t_error is Nil {
+      write_file(out_file_name, get_output_stream_string(out)) catch {
+        _ => ()
       }
-    }
+    })
     dskfn__with_io_syntax(() => {
       if memq(q_d_all, forms).truthy() || memq(q_d_functions, forms).truthy() {
         forms = mapcar(x => caar(x), cdr(symval(q_d_functions)))
@@ -293,8 +307,8 @@ fn compile_function(f : Value) -> Value raise {
 /// $COMPILE_FILE
 fn d_compile_file(
   input_file : Value,
-  bin_file? : Value = Nil,
-  translation_output_file? : Value = Nil,
+  bin_file~ : Value = Nil,
+  translation_output_file~ : Value = Nil,
 ) -> Value raise {
   let mut input_file = maxima_string(input_file)
   let mut bin_file = bin_file
@@ -318,9 +332,7 @@ fn d_compile_file(
   let out = if bin_file.truthy() {
     princ_to_string(bin_file)
   } else {
-    princ_to_string(
-      alter_pathname(input_file, list2(q_kw_type, Str("fasl"))),
-    )
+    princ_to_string(alter_pathname(input_file, list2(q_kw_type, Str("fasl"))))
   }
   let bin_file = (fn() -> Value raise {
     write_file(out, read_file(princ_to_string(input_file)))
@@ -339,7 +351,10 @@ fn maxima_string(symb : Value) -> Value raise {
 
 ///|
 /// $TRANSLATE_FILE
-fn d_translate_file(input_file : Value, output_file? : Value = Nil) -> Value raise {
+fn d_translate_file(
+  input_file : Value,
+  output_file~ : Value = Nil,
+) -> Value raise {
   let input_file = maxima_string(input_file)
   let output_file = if output_file.truthy() {
     maxima_string(output_file)
@@ -407,7 +422,8 @@ fn alter_pathname(pathname : Value, options : Value) -> Value raise {
   let dir = s.substring(end=slash)
   let file = s.substring(start=slash)
   let (name0, type0) : (String, String?) = match file.rev_find(".") {
-    Some(i) if i > 0 => (file.substring(end=i), Some(file.substring(start=i + 1)))
+    Some(i) if i > 0 =>
+      (file.substring(end=i), Some(file.substring(start=i + 1)))
     _ => (file, None)
   }
   let mut name = name0
@@ -517,7 +533,10 @@ fn insert_necessary_function_declares(stream : Value) -> Value raise {
     )
     |> ignore
     mgrind(
-      cons(list1(q_mlist), nreverse(symval(q_ear_untranslated_functions_called))),
+      cons(
+        list1(q_mlist),
+        nreverse(symval(q_ear_untranslated_functions_called)),
+      ),
       stream,
     )
     |> ignore
@@ -602,7 +621,10 @@ fn translate_file(in_file_name : Value, out_file_name : Value) -> Value raise {
       },
       list2(q_kw_type, Str("LISP")),
     )
-    let warn_file = alter_pathname(in_file_name, list2(q_kw_type, Str("UNLISP")))
+    let warn_file = alter_pathname(
+      in_file_name,
+      list2(q_kw_type, Str("UNLISP")),
+    )
     let in_name = princ_to_string(in_file_name)
     let in_stream = open_input_file(in_name)
     let out_stream = make_string_output_stream()
@@ -641,7 +663,10 @@ fn translate_file(in_file_name : Value, out_file_name : Value) -> Value raise {
       princ_to_string(translated_file),
       get_output_stream_string(out_stream),
     )
-    write_file(princ_to_string(warn_file), get_output_stream_string(warn_stream))
+    write_file(
+      princ_to_string(warn_file),
+      get_output_stream_string(warn_stream),
+    )
     // BATCH1 calls TRANSLATE-MACEXPR-toplevel on each expression read.
     list4(list1(q_mlist), Str(in_name), translated_file, warn_file)
   })
@@ -711,10 +736,11 @@ fn d_compile(form : Value) -> Value raise {
 
 ///|
 fn init_transs() -> Unit raise {
-  for v in [
-    q_d_tr_file_tty_messagesp, q_transl_file, q_d_compgrind, q_d_tr_true_name_of_file_being_translated,
-    q_d_tr_state_vars,
-  ] {
+  for
+    v in [
+      q_d_tr_file_tty_messagesp, q_transl_file, q_d_compgrind, q_d_tr_true_name_of_file_being_translated,
+      q_d_tr_state_vars,
+    ] {
     defmvar(v, val=symval(v), Nil) |> ignore
   }
 }
