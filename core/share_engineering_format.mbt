@@ -20,7 +20,7 @@ fn share_engineering_format__format_e(
   let ds = if digits.length() <= n {
     digits + "0".repeat(n - digits.length())
   } else {
-    let head = digits.substring(end=n)
+    let head = digits[:n].to_owned()
     if digits[n] >= '5' {
       let bytes = head.to_array()
       let mut i = n - 1
@@ -45,8 +45,8 @@ fn share_engineering_format__format_e(
     }
   }
   let ilen = ds.length() - nfrac
-  let ip = ds.substring(end=ilen)
-  let fp = ds.substring(start=ilen)
+  let ip = ds[:ilen].to_owned()
+  let fp = ds[ilen:].to_owned()
   let ex = e - k
   sign +
   ip +
@@ -101,7 +101,7 @@ fn engineering_format(x : Value) -> Value raise {
       Some(i) => i
       None => result.length() - 1
     }
-    let es = result.substring(start=epos + 1)
+    let es = result[epos + 1:].to_owned()
     let expo = match parse_integer(es) {
       Some(v) => to_int(v)
       None =>

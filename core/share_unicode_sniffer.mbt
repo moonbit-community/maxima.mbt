@@ -121,7 +121,7 @@ fn d_inferred_encoding(f : Value) -> Value raise {
 /// The CL symbol name of a keyword (port name ":utf-8" -> "UTF-8").
 fn share_unicode_sniffer__cl_keyword_name(e : Value) -> String raise {
   let n = symbol_name(e)
-  invert_case(if n.has_prefix(":") { n.substring(start=1) } else { n })
+  invert_case(if n.has_prefix(":") { n[1:].to_owned() } else { n })
 }
 
 ///|

@@ -173,14 +173,8 @@ fn toplevel__dollimit(args : Value) -> Value raise {
     set(q_ear_old_integer_info, symval(q_ear_integer_info)) |> ignore
     set(q_ear_integer_info, Nil) |> ignore
   }
-  let r = limit__toplevel_body(args) catch {
-    e => {
-      restore_assumptions() |> ignore
-      raise e
-    }
-  }
-  restore_assumptions() |> ignore
-  r
+  defer restore_assumptions() |> ignore
+  limit__toplevel_body(args)
 }
 
 ///|
@@ -421,7 +415,7 @@ fn limit_context(var_ : Value, val : Value, direction : Value) -> Value raise {
   let bs = bind_all([(q_var, var_), (q_val, val)])
   defer unbind_all(bs)
   if symval(q_limit_top).truthy() {
-    let a = assume(
+    let a = assume_(
       ftake(q_mgreaterp, [q_prin_inf, symval(q_ear_large_positive_number)]),
     )
     set(
@@ -449,21 +443,21 @@ fn make_limit_assumptions(
     Nil
   } else if eq(val, q_d_inf) {
     cons(
-      assume(ftake(q_mgreaterp, [var_, symval(q_ear_large_positive_number)])),
+      assume_(ftake(q_mgreaterp, [var_, symval(q_ear_large_positive_number)])),
       new_assumptions,
     )
   } else if eq(val, q_d_minf) {
     cons(
-      assume(
+      assume_(
         ftake(q_mgreaterp, [num_neg(symval(q_ear_large_positive_number)), var_]),
       ),
       new_assumptions,
     )
   } else if eq(direction, q_d_plus) {
     // All limits around 0
-    cons(assume(ftake(q_mgreaterp, [var_, Fix(0L)])), new_assumptions)
+    cons(assume_(ftake(q_mgreaterp, [var_, Fix(0L)])), new_assumptions)
   } else if eq(direction, q_d_minus) {
-    cons(assume(ftake(q_mgreaterp, [Fix(0L), var_])), new_assumptions)
+    cons(assume_(ftake(q_mgreaterp, [Fix(0L), var_])), new_assumptions)
   } else {
     Nil
   }

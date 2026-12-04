@@ -14,16 +14,16 @@ priv struct LePlace {
 
 ///|
 /// Accessors defined by DEFSTRUCT: name -> slot index.
-let le__struct_accessors : Map[String, Int32] = Map::new()
+let le__struct_accessors : Map[String, Int32] = Map([])
 
 ///|
 /// DEFSETF short form: access function name -> update function.
-let le__defsetf_short : Map[String, Value] = Map::new()
+let le__defsetf_short : Map[String, Value] = Map([])
 
 ///|
 /// DEFSETF long form: access function name -> expander function of
 /// (argument variables, store variable).
-let le__defsetf_long : Map[String, Value] = Map::new()
+let le__defsetf_long : Map[String, Value] = Map([])
 
 ///|
 fn le__call_form(head : Value, args : Array[Value]) -> Value {
@@ -52,13 +52,13 @@ fn le__store_fn_place(
 /// Is `name` of the form c[ad]{2,}r? Returns the letters.
 fn le__cxr_letters(name : String) -> String? {
   if name.length() >= 4 && name.has_prefix("c") && name.has_suffix("r") {
-    let mid = name.substring(start=1, end=name.length() - 1)
+    let mid = name[1:name.length() - 1]
     for c in mid {
       if c != 'a' && c != 'd' {
         return None
       }
     }
-    Some(mid)
+    Some(mid.to_owned())
   } else {
     None
   }
@@ -210,8 +210,8 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
       match le__cxr_letters(h.name) {
         Some(letters) => {
           // (cadr x) = (car (cdr x))
-          let first = letters.substring(end=1)
-          let inner = "c" + letters.substring(start=1) + "r"
+          let first = letters[:1].to_owned()
+          let inner = "c" + letters[1:].to_owned() + "r"
           return le__place(
             list2(
               sym(if first == "a" { "car" } else { "cdr" }),

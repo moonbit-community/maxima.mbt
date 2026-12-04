@@ -244,7 +244,7 @@ fn d_fmin_cobyla(
     f
   })
   let (neval, ierr) = with_special(q_ear_calcfc, calcfc, () => {
-    @cobyla.calcfc_hook.val = fn(nn, mm, xv, _f, con, co) {
+    @cobyla.calcfc_hook.val = (nn, mm, xv, _f, con, co) => {
       // CALCFC's arrays as Lisp vectors: X, and the section of the work
       // array that holds the constraint values.
       let xa = make_array([xv.length()], initial=Flo(0.0), elt="double-float")

@@ -149,7 +149,7 @@ fn meqp(a : Value, b : Value, csign~ : Value = t) -> Value raise {
   } else {
     // Bind the SIGN specials: DCOMPARE sets them, and MEQP is called from
     // inside sign computations that must keep their own.
-    compar__with_signs(fn() {
+    compar__with_signs(() => {
       let a = specrepcheck(a)
       let b = specrepcheck(b)
       let indefinites = symval(q_indefinites)
@@ -567,7 +567,7 @@ fn sign1(x : Value) -> Value raise {
   // signs asked for there are those of real values, under the domain outside.
   let rd = symval(q_ear_risplit_domain)
   let dom = if rd.truthy() { rd } else { symval(q_d_domain) }
-  with_special(q_d_domain, dom, fn() {
+  with_special(q_d_domain, dom, () => {
     let x = specrepcheck(x)
     let x = infsimp_star(x)
     let sgn = sign_complex_float(x)
@@ -626,7 +626,7 @@ fn sign1(x : Value) -> Value raise {
     let done = !atom(x) &&
       !mnump(x).truthy() &&
       equal(x, exp) &&
-      with_special(q_ear_compsplt_for_sign, t, fn() {
+      with_special(q_ear_compsplt_for_sign, t, () => {
         let (lhs, rhs) = compsplt(x)
         dcompare(lhs, rhs) |> ignore
         let sg = compar__sign()
@@ -660,7 +660,7 @@ fn sign1(x : Value) -> Value raise {
 ///|
 fn numer(x : Value) -> Value raise {
   // $numer currently has no effect on $float, but is proposed to.
-  with_specials([(q_d_numer, t), (q_d_ratprint, Nil)], fn() {
+  with_specials([(q_d_numer, t), (q_d_ratprint, Nil)], () => {
     // Catch a Lisp error, if a floating point overflow occurs.
     let result = with_special(q_errset, Nil, () => errset(() => d_float(x)))
     match result {
@@ -1190,7 +1190,7 @@ fn signdiff(x : Value) -> Value raise {
 /// If EXPR is a power of base Q (or EXPR = Q, exponent 1), returns the
 /// exponent. Otherwise returns NIL. Equality is checked via MEQP.
 fn expt_of_base(expr : Value, q : Value) -> Value raise {
-  with_specials([(q_d_ratprint, Nil), (q_ear_in_expt_of_base, t)], fn() {
+  with_specials([(q_d_ratprint, Nil), (q_ear_in_expt_of_base, t)], () => {
     if mexptp(expr).truthy() {
       if eq(t, meqp(cadr(expr), q)) {
         caddr(expr)
@@ -1541,7 +1541,7 @@ fn signsum(x : Value) -> Value raise {
 
 ///|
 fn signfactor(x : Value) -> Value raise {
-  with_special(q_factored, t, fn() {
+  with_special(q_factored, t, () => {
     let y0 = factor_linear_sum(x)
     let y = if y0.truthy() { y0 } else { factor_if_small(x) }
     if mplusp(y).truthy() || num_gt(conssize(y), Fix(50L)) {
@@ -1921,7 +1921,7 @@ fn sign_log(x : Value) -> Value raise {
 
 ///|
 fn sign_mabs(x : Value) -> Value raise {
-  with_special(q_ear_complexsign, t, fn() {
+  with_special(q_ear_complexsign, t, () => {
     sign(cadr(x)) |> ignore
     let sg = compar__sign()
     if compar__in(sg, [q_d_pos, q_d_zero]) {

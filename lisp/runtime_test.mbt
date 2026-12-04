@@ -1,4 +1,90 @@
 ///|
+using @lisp {
+  type LispError,
+  type Value,
+  append,
+  append_file,
+  ash,
+  cadr,
+  car,
+  close_output_pipe,
+  console_reader,
+  current_directory,
+  eq,
+  expt,
+  float_to_string,
+  format_to_string,
+  gethash,
+  int,
+  integer_length,
+  intern,
+  intersection,
+  isqrt,
+  lacos,
+  lacosh,
+  lasin,
+  lasinh,
+  latan,
+  latanh,
+  lcos,
+  lcosh,
+  lexp,
+  list,
+  llog,
+  lread,
+  lread_from_string,
+  lread_source_all,
+  lread_stream,
+  lsin,
+  lsinh,
+  lsqrt,
+  ltan,
+  ltanh,
+  make_hash_table,
+  make_ratio,
+  make_string_input_stream,
+  nreverse,
+  num_add,
+  num_compare,
+  num_div,
+  num_floor,
+  num_gcd,
+  num_lt,
+  num_mul,
+  num_round,
+  num_sub,
+  num_truncate,
+  open_output_file,
+  open_output_pipe,
+  physical_equal_value,
+  pipe_write_string,
+  prin1_to_string,
+  princ_to_string,
+  ratio_to_double,
+  rational,
+  rationalize,
+  read_char,
+  read_file,
+  read_file_bytes,
+  run_shell_command,
+  set,
+  set_difference,
+  sethash,
+  shell_command_output,
+  sort_list,
+  standard_input,
+  stream_column,
+  sym,
+  t,
+  terpri,
+  to_double,
+  union_,
+  with_special,
+  write_file_bytes,
+  write_string,
+}
+
+///|
 test "numbers" {
   let big = expt(int(2), int(100))
   inspect(big, content="1267650600228229401496703205376")
@@ -1682,11 +1768,10 @@ test "format ~E ~G like sbcl" {
 }
 
 ///|
-/// Read all forms of Lisp source text (with the source reader).
-fn read_src(s : String) -> Array[Value] raise {
-  let r = []
-  lread_source_all(s, x => r.push(x))
-  r
+fn read_src_forms(s : String) -> Array[String] raise {
+  let forms = []
+  lread_source_all(s, x => forms.push(x))
+  forms.map(Show::to_string)
 }
 
 ///|
@@ -1714,33 +1799,38 @@ test "source reader: backquote, dispatch macros, packages" {
 ///|
 test "source reader: features, read-base, read-from-string" {
   set(sym("*features*"), list([sym(":foo"), sym(":bar")])) |> ignore
-  inspect(
-    try! read_src(
+  assert_eq(
+    try! read_src_forms(
       "(#+foo a #-foo b #+(or baz bar) c #+(and foo (not bar)) d #-(or baz) e)",
     ),
-    content="[(a c e)]",
+    ["(a c e)"],
   )
   set(sym("*read-base*"), Fix(2L)) |> ignore
-  inspect(try! read_src("(10 11. 1.5 z)"), content="[(2 11 1.5 z)]")
+  assert_eq(try! read_src_forms("(10 11. 1.5 z)"), ["(2 11 1.5 z)"])
   set(sym("*read-base*"), Fix(16L)) |> ignore
-  inspect(try! read_src("(ff 10 face g)"), content="[(255 16 64206 g)]")
+  assert_eq(try! read_src_forms("(ff 10 face g)"), ["(255 16 64206 g)"])
   set(sym("*read-base*"), Fix(10L)) |> ignore
   let (v, pos) = try! lread_from_string("(a b) c")
-  inspect((v, pos), content="((a b), 6)")
+  inspect(v, content="(a b)")
+  assert_eq(pos, 6)
   let (v2, pos2) = try! lread_from_string("  foo", start=1)
-  inspect((v2, pos2), content="(foo, 5)")
+  inspect(v2, content="foo")
+  assert_eq(pos2, 5)
   let st = make_string_input_stream("1 (2) \"three\"")
   let a = try! lread_stream(st)
   let b = try! lread_stream(st)
   let c = try! lread_stream(st)
   let d = try! lread_stream(st, eof_error=false, eof_value=sym(":eof"))
-  inspect([a, b, c, d], content="[1, (2), \"three\", :eof]")
+  inspect(a, content="1")
+  inspect(b, content="(2)")
+  inspect(c, content="\"three\"")
+  inspect(d, content=":eof")
 }
 
 ///|
 test "process primitives" {
   inspect(run_shell_command("exit 3"), content="3")
-  inspect(shell_command_output("printf hello"), content="(0, hello)")
+  assert_eq(shell_command_output("printf hello"), (0, "hello"))
   assert_true(current_directory().length() > 0)
 }
 
@@ -1814,9 +1904,9 @@ test "output pipes" {
   assert_true(pipe_write_string(h, "line 1\n"))
   assert_true(pipe_write_string(h, "line 2\n"))
   inspect(close_output_pipe(h), content="0")
-  inspect(
+  assert_eq(
     shell_command_output("cat '" + file + "'; rm -f '" + file + "'"),
-    content="(0, line 1\nline 2\n)",
+    (0, "line 1\nline 2\n"),
   )
   // writing to a process that has exited fails instead of raising SIGPIPE
   let h2 = open_output_pipe("exit 0")

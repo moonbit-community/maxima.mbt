@@ -613,7 +613,7 @@ fn maxima_integerp(x : Value) -> Value raise {
     }
   }
   let x_op = if consp(x) && consp(car(x)) { caar(x) } else { Nil }
-  with_special(q_d_prederror, Nil, fn() {
+  with_special(q_d_prederror, Nil, () => {
     if x_op is Nil {
       Nil
     } else if !symbolp(x_op) {
@@ -913,7 +913,7 @@ fn compar__resolve_object(z : Value) -> Value raise {
 /// six states of the walk ("X = N", "X > N", ...). MGQP and MLQP record that
 /// the target was reached along a ">=" and a "<=" path.
 fn dcomp(x : Value, y : Value) -> Value raise {
-  with_specials([(q_mgqp, Nil), (q_mlqp, Nil)], fn() {
+  with_specials([(q_mgqp, Nil), (q_mlqp, Nil)], () => {
     let mut x = x
     let mut y = y
     if mnump(x).truthy() {
@@ -1472,7 +1472,7 @@ fn daddnq(flag : Value, x : Value) -> Value raise {
 
 ///|
 fn tdpos(x : Value) -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     daddgr(t, x) |> ignore
     push_special(cons(x, q_d_pos), q_ear_local_signs)
   })
@@ -1480,7 +1480,7 @@ fn tdpos(x : Value) -> Value raise {
 
 ///|
 fn tdneg(x : Value) -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     daddgr(t, neg(x)) |> ignore
     push_special(cons(x, q_d_neg), q_ear_local_signs)
   })
@@ -1488,7 +1488,7 @@ fn tdneg(x : Value) -> Value raise {
 
 ///|
 fn tdzero(x : Value) -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     daddeq(t, x) |> ignore
     push_special(cons(x, q_d_zero), q_ear_local_signs)
   })
@@ -1496,7 +1496,7 @@ fn tdzero(x : Value) -> Value raise {
 
 ///|
 fn tdpn(x : Value) -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     daddnq(t, x) |> ignore
     push_special(cons(x, q_d_pn), q_ear_local_signs)
   })
@@ -1504,7 +1504,7 @@ fn tdpn(x : Value) -> Value raise {
 
 ///|
 fn tdpz(x : Value) -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     daddgq(t, x) |> ignore
     push_special(cons(x, q_d_pz), q_ear_local_signs)
   })
@@ -1764,7 +1764,7 @@ fn compsplt(x : Value) -> (Value, Value) raise {
 
 ///|
 fn compsplt_single(x : Value) -> (Value, Value) raise {
-  with_special(q_success, Nil, fn() {
+  with_special(q_success, Nil, () => {
     let mut exp = list2(x, Fix(0L))
     while !(symval(q_success).truthy() || symbols(cadr(exp)).truthy()) {
       if atom(car(exp)) {
@@ -1853,7 +1853,7 @@ fn splitsum(exp_ : Value) -> Value raise {
 ///|
 fn splitprod(exp_ : Value) -> Value raise {
   // The DO binds SIGN, MINUS, EVENS and ODDS (specials) to NIL.
-  compar__with_signs(fn() {
+  compar__with_signs(() => {
     let mut flipsign = false
     let mut lhs1 = car(exp_)
     let mut rhs1 = cadr(exp_)
@@ -1901,7 +1901,7 @@ fn initialize_numeric_constant(c : Value) -> Value raise {
 ///|
 /// Adds database assumptions for $zeroa and $zerob to the global context.
 fn initialize_zeroab(c : Value) -> Value raise {
-  with_specials([(q_context, q_d_global), (q_p_initiallearnflag, t)], fn() {
+  with_specials([(q_context, q_d_global), (q_p_initiallearnflag, t)], () => {
     if eq(c, q_d_zeroa) {
       learn(mk(q_mgreaterp, [q_d_zeroa, Fix(0L)]), t)
     } else if eq(c, q_d_zerob) {
@@ -1967,7 +1967,7 @@ fn init_compar() -> Unit raise {
     (q_p_erf, compar__sign_fn("sign-erf", x => sign(cadr(x)))),
     (
       q_d_li,
-      compar__sign_fn("sign-li", fn(x) {
+      compar__sign_fn("sign-li", x => {
         let z = first(margs(x))
         let n = cadadr(x)
         if mnump(n).truthy() &&
@@ -2009,7 +2009,7 @@ fn init_compar() -> Unit raise {
     ] {
     putprop(s, t, q_integer_valued) |> ignore
   }
-  with_special(q_context, q_d_global, fn() {
+  with_special(q_context, q_d_global, () => {
     mapc(
       p => true_star(p) |> ignore,
       lread(

@@ -440,7 +440,7 @@ fn limit_sum_of_powers(e : Value, x : Value, pt : Value) -> Value raise {
         let _ = Some(d_killcontext(list1(cntx))) catch { _ => None }
       }
       putprop(g, t, q_internal) |> ignore // ask no questions about the gensym
-      assume(ftake(q_mgreaterp, [g, symval(q_ear_large_positive_number)]))
+      assume_(ftake(q_mgreaterp, [g, symval(q_ear_large_positive_number)]))
       |> ignore
       limit_sum_of_powers(
         resimplify(maxima_substitute(div(Fix(1L), g), x, e)),

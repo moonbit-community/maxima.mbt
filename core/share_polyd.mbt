@@ -358,7 +358,8 @@ fn d_simplify_dot_simplifications(
   let mut i = 1
   while v is Cons(_) {
     let mut start_over = false
-    try {
+    {
+      defer set(q_d_dot_simplifications, dot_simps) |> ignore
       set(
         q_d_dot_simplifications,
         append(firstn(int(i), symval(q_d_dot_simplifications)), cddr(v)),
@@ -380,13 +381,7 @@ fn d_simplify_dot_simplifications(
         resimplify = true
         start_over = true
       }
-    } catch {
-      e => {
-        set(q_d_dot_simplifications, dot_simps) |> ignore
-        raise e
-      }
     }
-    set(q_d_dot_simplifications, dot_simps) |> ignore
     if start_over {
       break
     }

@@ -1554,7 +1554,8 @@ fn substitute_real_symbols_for_genvar(a_list~ : Value = Nil) -> Value raise {
 ///|
 fn d_nilpotent(d_f : Value) -> Value raise {
   let old_simps = symval(q_ear_poly_simplifications)
-  let r = with_special(q_ear_conclusion, Nil, () => {
+  defer set(q_ear_poly_simplifications, old_simps) |> ignore
+  with_special(q_ear_conclusion, Nil, () => {
     let me = sub_star(mul_star(list2(d_f, q_d_ggggg)), Fix(1L))
     let mee = new_rat(me)
     add_to_poly_simplifications(mee) |> ignore
@@ -1564,14 +1565,7 @@ fn d_nilpotent(d_f : Value) -> Value raise {
     } else {
       Nil
     }
-  }) catch {
-    e => {
-      set(q_ear_poly_simplifications, old_simps) |> ignore
-      raise e
-    }
-  }
-  set(q_ear_poly_simplifications, old_simps) |> ignore
-  r
+  })
 }
 
 ///|

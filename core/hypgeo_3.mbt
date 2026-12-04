@@ -1204,7 +1204,7 @@ fn lt_ltp(
   // Convert the special function to a hypgergeometric function.  L1 is
   // the special function converted to the hypergeometric function.
   // d*x^m*%e^a*x looks for that factor in the expanded form.
-  let l1 = ref(flg, index, arg)
+  let l1 = ref_(flg, index, arg)
   let l = m2_d_starx_hatm_star_pcte_hata_starx(
     d_factor(mul2(rest_, car(l1))),
     hypgeo__var(),
@@ -1230,7 +1230,7 @@ fn lt_ltp(
 ///
 /// The result is a list of 2 elements: The first element is a
 /// multiplier; the second, the hypergeometric function itself.
-fn ref(flg : Value, index : Value, arg : Value) -> Value raise {
+fn ref_(flg : Value, index : Value, arg : Value) -> Value raise {
   if eq(flg, q_onej) {
     j1tf(index, arg)
   } else if eq(flg, q_twoj) {

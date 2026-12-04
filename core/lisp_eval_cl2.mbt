@@ -42,11 +42,11 @@ let le__condition_parents : Map[String, Array[String]] = {
 
 ///|
 /// :report functions of condition types.
-let le__condition_reports : Map[String, Value] = Map::new()
+let le__condition_reports : Map[String, Value] = Map([])
 
 ///|
 /// Slot names of DEFINE-CONDITION types (with their initargs).
-let le__condition_slots : Map[String, Array[(Value, Value)]] = Map::new()
+let le__condition_slots : Map[String, Array[(Value, Value)]] = Map([])
 
 ///|
 fn le__subtype_name(t1 : String, t2 : String) -> Bool {
@@ -501,11 +501,17 @@ fn le__handler_bind_fn(a : Array[Value]) -> Value raise {
   let thunk = le__arg(a, 0)
   let types = le__arg(a, 1)
   let fns = le__arg(a, 2)
-  le__handlers.push(HBind(types, fns))
   let depth = le__handlers.length()
-  let r = le__funcall(thunk, []) catch {
-    e => {
-      le__handlers.truncate(depth - 1)
+  le__handlers.push(HBind(types, fns))
+  let result = {
+    defer le__handlers.truncate(depth)
+    Ok(le__funcall(thunk, [])) catch {
+      e => Err(e)
+    }
+  }
+  match result {
+    Ok(v) => v
+    Err(e) => {
       // an error from ported code (it did not go through SIGNAL): run the
       // handlers now; they may exit non-locally
       if !(e is LispError::Throw(_, _)) {
@@ -525,8 +531,6 @@ fn le__handler_bind_fn(a : Array[Value]) -> Value raise {
       raise e
     }
   }
-  le__handlers.truncate(depth - 1)
-  r
 }
 
 ///|
@@ -650,11 +654,11 @@ fn le__register_conditions() -> Unit {
 // Structures
 
 ///|
-let le__struct_parents : Map[String, String] = Map::new()
+let le__struct_parents : Map[String, String] = Map([])
 
 ///|
 /// Slots (name, default form) of DEFSTRUCT types, by name.
-let le__struct_slots : Map[String, Array[(Value, Value)]] = Map::new()
+let le__struct_slots : Map[String, Array[(Value, Value)]] = Map([])
 
 ///|
 fn le__struct_option(opts : Value, name : String) -> Value? {
@@ -1416,12 +1420,11 @@ fn le__close(s : Value) -> Value raise {
 fn le__path_parts(p : String) -> (String, String, String) {
   // (directory with trailing /, name, type)
   let (dir, base) = match p.rev_find("/") {
-    Some(i) => (p.substring(end=i + 1), p.substring(start=i + 1))
+    Some(i) => (p[:i + 1].to_owned(), p[i + 1:].to_owned())
     None => ("", p)
   }
   match base.rev_find(".") {
-    Some(i) if i > 0 =>
-      (dir, base.substring(end=i), base.substring(start=i + 1))
+    Some(i) if i > 0 => (dir, base[:i].to_owned(), base[i + 1:].to_owned())
     _ => (dir, base, "")
   }
 }
@@ -1914,7 +1917,7 @@ fn le__decode_time(ut : Int64) -> Value {
 
 ///|
 /// Methods of generic functions: name -> list of (specializers, function).
-let le__methods : Map[String, Array[(Array[Value], Value)]] = Map::new()
+let le__methods : Map[String, Array[(Array[Value], Value)]] = Map([])
 
 ///|
 fn le__specializer_ok(x : Value, spec : Value) -> Bool raise {

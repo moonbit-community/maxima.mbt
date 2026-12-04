@@ -228,7 +228,7 @@ fn le__register_cl_lists() -> Unit {
     "cddadr", "cdddar", "cddddr",
   ]
   for name in combos {
-    let letters = string_chars(name.substring(start=1, end=name.length() - 1))
+    let letters = string_chars(name[1:name.length() - 1].to_owned())
     le__def(name, a => {
       let mut x = le__arg(a, 0)
       for k = letters.length() - 1; k >= 0; k = k - 1 {

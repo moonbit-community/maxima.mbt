@@ -259,14 +259,8 @@ fn simp_fn__unwind_protect(
   body : () -> Value raise,
   cleanup : () -> Unit raise,
 ) -> Value raise {
-  let r = body() catch {
-    e => {
-      cleanup()
-      raise e
-    }
-  }
-  cleanup()
-  r
+  defer cleanup()
+  body()
 }
 
 ///|

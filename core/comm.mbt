@@ -621,9 +621,9 @@ fn sdiffgrad(e : Value, x : Value) -> Value raise {
       } else if functionp_(car(l1)).truthy() {
         comm__grad_final.val = false
         let d = apply(car(l1), cdr(e))
-        let final = comm__grad_final.val
+        let is_final = comm__grad_final.val
         comm__grad_final.val = false
-        if final {
+        if is_final {
           d
         } else {
           d_psubstitute(subst, d)

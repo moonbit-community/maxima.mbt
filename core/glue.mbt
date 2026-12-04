@@ -21,11 +21,19 @@ fn rest_args(args : Array[Value], n : Int32) -> Value {
 }
 
 ///|
+/// These offsets count UTF-16 units, even when a cut splits a surrogate pair.
+fn slice_code_units(s : String, start : Int32, end? : Int32) -> String {
+  let end = end.unwrap_or(s.length())
+  guard! 0 <= start && start <= end && end <= s.length()
+  s.unsafe_substring(start~, end~)
+}
+
+///|
 /// Value of keyword argument `:name` in `args[start:]`, if supplied.
 fn key_arg(args : Array[Value], start : Int32, name : String) -> Value? {
   // defmfun &key arguments arrive from Maxima as equations `name=value`
   // (see defmfun-check.lisp); from Lisp callers as `:name value`.
-  let mname = "$" + name.substring(start=1)
+  let mname = "$" + slice_code_units(name, 1)
   for i in start..<args.length() {
     let a = args[i]
     if is_op(a, q_mequal) {
@@ -33,8 +41,8 @@ fn key_arg(args : Array[Value], start : Int32, name : String) -> Value? {
       // %beta
       match cadr(a) {
         Sym(s) if s.name == mname => return Some(caddr(a))
-        Sym(s) if s.name.has_prefix("%") &&
-          "$" + s.name.substring(start=1) == mname => return Some(caddr(a))
+        Sym(s) if s.name.has_prefix("%") && "$" + s.name[1:].to_owned() == mname =>
+          return Some(caddr(a))
         _ => ()
       }
     }
@@ -109,7 +117,7 @@ fn arity_error(
   max : Int32,
 ) -> Value raise {
   let fname = if name.has_prefix("$") || name.has_prefix("%") {
-    name.substring(start=1)
+    name[1:].to_owned()
   } else {
     name
   }

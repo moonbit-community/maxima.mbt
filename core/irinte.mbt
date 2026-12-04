@@ -145,7 +145,7 @@ fn intir3(exp_ : Value, x : Value) -> Value raise {
     let f = cdras(q_f, assoclist)
     let g = cdras(q_g, assoclist)
     let r0 = cdras(q_r0, assoclist)
-    assume(mk(q_d_notequal, [e, Fix(0L)])) |> ignore
+    assume_(mk(q_d_notequal, [e, Fix(0L)])) |> ignore
     return intir3_r0test(assoclist, x, e, f, g, r0)
   }
   Nil

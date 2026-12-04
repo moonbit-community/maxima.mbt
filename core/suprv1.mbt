@@ -17,7 +17,7 @@ fn suprv1__fmt(dest : Value, ctl : String, args : Array[Value]) -> Value raise {
   if dest.truthy() && ctl.has_prefix("~&") {
     let st = if eq(dest, t) { symval(standard_output) } else { dest }
     fresh_line(stream=st) |> ignore
-    ctl = ctl.substring(start=2)
+    ctl = ctl[2:].to_owned()
   }
   if eq(dest, t) {
     format(symval(standard_output), ctl, args)
@@ -160,20 +160,13 @@ fn suprv1__load_lisp_file(path : String) -> Value raise {
 /// WITH-TOP-LEVEL-ENVIRONMENT: make sure that clearsign is called after the
 /// evaluation.
 fn suprv1__with_top_level_environment(f : () -> Value raise) -> Value raise {
-  let r = with_specials([(q_ear_refchkl, Nil), (q_ear_checkfactors, Nil)], () => {
+  defer clearsign() |> ignore
+  with_specials([(q_ear_refchkl, Nil), (q_ear_checkfactors, Nil)], () => {
     if symval(q_d_ratvarswitch).truthy() {
       set(q_varlist, cdr(symval(q_d_ratvars))) |> ignore
     }
     f()
-  }) catch {
-    e => {
-      // Clear the facts from asksign and friends.
-      clearsign() |> ignore
-      raise e
-    }
-  }
-  clearsign() |> ignore
-  r
+  })
 }
 
 ///|
@@ -210,14 +203,8 @@ fn mcatch(form : Value) -> Value raise {
 fn suprv1__mcatch(f : () -> Value raise) -> Value raise {
   let mc = cons(symval(q_bindlist), symval(q_loclist))
   with_special(q_mcatch, mc, () => {
-    let r = catch_tag(q_mcatch, () => suprv1__rat_error_to_merror(f)) catch {
-      e => {
-        errlfun1(mc) |> ignore
-        raise e
-      }
-    }
-    errlfun1(mc) |> ignore
-    r
+    defer errlfun1(mc) |> ignore
+    catch_tag(q_mcatch, () => suprv1__rat_error_to_merror(f))
   })
 }
 
@@ -273,7 +260,7 @@ fn makelabel(x : Value) -> Value raise {
 ///|
 fn printlabel() -> Value raise {
   let s = princ_to_string(symval(q_ear_linelabel))
-  mtell_open(Str("(~A) "), list1(Str(s.substring(start=1))))
+  mtell_open(Str("(~A) "), list1(Str(slice_code_units(s, 1))))
 }
 
 ///|
@@ -1082,13 +1069,13 @@ fn d_alias(form : Value) -> Value raise {
     let a = car(form)
     let b = cadr(form)
     form = cddr(form)
-    l = cons(alias(a, b), l)
+    l = cons(alias_(a, b), l)
   }
   cons(list2(q_mlist, q_simp), nreverse(l))
 }
 
 ///|
-fn alias(x : Value, y : Value) -> Value raise {
+fn alias_(x : Value, y : Value) -> Value raise {
   nonsymchk(x, q_d_alias) |> ignore
   nonsymchk(y, q_d_alias) |> ignore
   if eq(x, y) {

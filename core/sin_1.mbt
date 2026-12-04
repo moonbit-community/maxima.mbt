@@ -13,7 +13,7 @@
 // `@op`, `@newvar`, `@trigarg`, `@offset`) replaced by `subst`.
 
 ///|
-let sin__pat_cache : Map[String, Value] = {}
+let sin__pat_cache : Map[String, Value] = Map([])
 
 ///|
 /// Parse (once) the pattern text and substitute the placeholders.
@@ -1052,7 +1052,7 @@ fn make_new_var(prefix : Value, expr~ : Value = Nil) -> Value raise {
   let new_var = sin__gensym(prefix)
   putprop(new_var, t, q_internal) |> ignore
   if expr.truthy() {
-    assume(ftake(q_d_equal, [new_var, expr])) |> ignore
+    assume_(ftake(q_d_equal, [new_var, expr])) |> ignore
     let expr_sign = d_csign(expr)
     if memq(expr_sign, list([q_d_complex, q_d_imaginary])).truthy() {
       declare1(list1(new_var), t, expr_sign, q_kind) |> ignore
@@ -1079,7 +1079,7 @@ fn make_new_var(prefix : Value, expr~ : Value = Nil) -> Value raise {
         Nil
       }
       if rel.truthy() {
-        assume(ftake(rel, [new_var, Fix(0L)])) |> ignore
+        assume_(ftake(rel, [new_var, Fix(0L)])) |> ignore
       }
     }
   }

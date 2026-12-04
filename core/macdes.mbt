@@ -181,7 +181,7 @@ fn create_list1(form : Value, l : Value) -> Value raise {
   }
   lis = meval(lis)
   let vars = list1(var1)
-  mlisp__mbinding(vars, vars, Nil, fn() {
+  mlisp__mbinding(vars, vars, Nil, () => {
     if numberp(lis) {
       let top = meval(car(l))
       l = cdr(l)

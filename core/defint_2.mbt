@@ -393,7 +393,7 @@ fn mtosc(grand : Value, ivar : Value) -> Value raise {
     // initial-analysis.  If individual terms of the expansion have
     // poles, the poles must cancel each other out, so we can ignore
     // them.
-    with_special(q_d_intanalysis, Nil, fn() {
+    with_special(q_d_intanalysis, Nil, () => {
       try_defint(div_star(addn(ratterms, Nil), d), ivar, q_d_minf, q_d_inf)
     })
   } else {
@@ -615,12 +615,12 @@ fn ztoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
     }
   }
   // on
-  temp = with_special(q_ear_mtoinf, Nil, fn() { ggr(grand, t, ivar) })
+  temp = with_special(q_ear_mtoinf, Nil, () => ggr(grand, t, ivar))
   if temp.truthy() {
     return temp
   } else if mplusp(grand).truthy() {
-    ans = with_special(q_ear_nodiverg, t, fn() {
-      defint__catch_divergent(fn() {
+    ans = with_special(q_ear_nodiverg, t, () => {
+      defint__catch_divergent(() => {
         defint__andmapcar(g => ztoinf(g, ivar, ll, ul), cdr(grand))
       })
     })
@@ -660,13 +660,13 @@ fn ztorat(n : Value, d : Value, s : Value, ivar : Value) -> Value raise {
       return s1
     }
   }
-  let n1 = with_special(q_plogabs, Nil, fn() {
+  let n1 = with_special(q_plogabs, Nil, () => {
     keyhole(
       // It's very important here to bind VAR because the PLOG
       // simplifier checks for VAR.  Without this, the simplifier
       // converts plog(-x) to log(x)+%i*%pi, which messes up the keyhole
       // routine.
-      with_special(q_var, ivar, fn() {
+      with_special(q_var, ivar, () => {
         mul2_star(mk(q_p_plog, [defint__mneg(ivar)]), n)
       }),
       d,
@@ -979,7 +979,7 @@ fn linpower(exp_ : Value, ivar : Value) -> Value raise {
   if !polyp_var(defint__exp(), ivar).truthy() {
     return Nil
   }
-  with_special(q_varlist, list1(ivar), fn() {
+  with_special(q_varlist, list1(ivar), () => {
     newvar(defint__exp()) |> ignore
     linpart = cadr(ratrep_star(defint__exp()))
     if atom(linpart) {
@@ -1164,7 +1164,7 @@ fn ggrm(e : Value, ivar : Value) -> Value raise {
       polyp_var(poly, ivar).truthy()
     }) &&
     ({
-      l = catch_tag(q_ggrm, fn() { ggr(power(q_d__pcte, expo0), Nil, ivar) })
+      l = catch_tag(q_ggrm, () => ggr(power(q_d__pcte, expo0), Nil, ivar))
       l.truthy()
     }) {
     set(q_ear_mtoinf, Nil) |> ignore
@@ -1230,7 +1230,7 @@ fn keyhole(n : Value, d : Value, ivar : Value) -> Value raise {
     }),
   )
   if res.truthy() {
-    with_special(q_rsn_star, t, fn() {
+    with_special(q_rsn_star, t, () => {
       d_rectform(
         d_multthru(
           add2_star(
@@ -1630,7 +1630,7 @@ fn intsc1(a : Value, b : Value, e : Value, ivar : Value) -> Value raise {
     return Nil
   }
   // Multiples of 2*%pi in limits.
-  let d = with_special(q_d_float, Nil, fn() { div_star(limit_diff, pi2) })
+  let d = with_special(q_d_float, Nil, () => div_star(limit_diff, pi2))
   if integerp(d) {
     ans = intsc(e, pi2, ivar).0
     if ans.truthy() {
@@ -1718,7 +1718,7 @@ fn intsc1(a : Value, b : Value, e : Value, ivar : Value) -> Value raise {
 fn try_intsc(sc : Value, b : Value, ivar : Value) -> Value raise {
   let b0 = bind(q_ear_nodiverg, t)
   defer unbind(b0)
-  let ans = defint__catch_divergent(fn() { intsc(sc, b, ivar).0 })
+  let ans = defint__catch_divergent(() => intsc(sc, b, ivar).0)
   if eq(ans, q_divergent) {
     Nil
   } else {
@@ -1861,7 +1861,7 @@ fn intsc0(sc : Value, b : Value, ivar : Value) -> Value raise {
 fn intsc_antideriv(sc : Value, b : Value, ivar : Value) -> Value raise {
   let old_assumptions = symval(q_ear_defint_assumptions)
   defint__up(
-    fn() {
+    () => {
       make_defint_assumptions(q_noask, ivar, Fix(0L), b) |> ignore
       let f = antideriv(sc, ivar)
       if f.truthy() {
@@ -1870,7 +1870,7 @@ fn intsc_antideriv(sc : Value, b : Value, ivar : Value) -> Value raise {
         Nil
       }
     },
-    fn() {
+    () => {
       restore_defint_assumptions(
         old_assumptions,
         symval(q_ear_defint_assumptions),
@@ -1933,9 +1933,7 @@ fn try_intsubs(
   defer unbind(b_exp)
   let b0 = bind(q_ear_nodiverg, t)
   defer unbind(b0)
-  let ans = defint__catch_divergent(fn() {
-    intsubs(defint__exp(), ll, ul, ivar)
-  })
+  let ans = defint__catch_divergent(() => intsubs(defint__exp(), ll, ul, ivar))
   if eq(ans, q_divergent) {
     Nil
   } else {
@@ -1954,7 +1952,7 @@ fn try_defint(
   defer unbind(b_exp)
   let b0 = bind(q_ear_nodiverg, t)
   defer unbind(b0)
-  let ans = defint__catch_divergent(fn() { defint(defint__exp(), ivar, ll, ul) })
+  let ans = defint__catch_divergent(() => defint(defint__exp(), ivar, ll, ul))
   if eq(ans, q_divergent) {
     Nil
   } else {

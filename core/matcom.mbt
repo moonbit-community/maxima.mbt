@@ -21,7 +21,7 @@
 // MULTIPLE-VALUE-BIND on (MCALL rule expr).
 
 ///|
-let matcom__mv_fns : Map[String, (Array[Value]) -> (Value, Value) raise] = Map::new()
+let matcom__mv_fns : Map[String, (Array[Value]) -> (Value, Value) raise] = Map([])
 
 ///|
 let matcom__fn_counter : Ref[Int32] = { val: 0, }

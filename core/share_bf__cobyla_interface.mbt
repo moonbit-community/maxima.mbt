@@ -106,8 +106,9 @@ impl @cobyla.BfReal for BfCobylaValue with fn format_directive(a, d) {
   if !d.has_suffix("/bigfloat:format-e/") {
     return princ_to_string(a.0)
   }
-  let body = d.substring(
-    start=1,
+  let body = slice_code_units(
+    d,
+    1,
     end=d.length() - "/bigfloat:format-e/".length(),
   )
   if !(numeric__bfp(a.0) || numeric__cbfp(a.0)) {

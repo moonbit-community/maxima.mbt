@@ -117,9 +117,7 @@ fn le__m_defmfun(form : Value, _env : LeEnv) -> Value raise {
       cons(list_star([sym("defun"), name, ll2, body]), list(add_props)),
     )
   }
-  let implv = sym(
-    le__port_name(le__port_name(sname).substring(start=1) + "-IMPL"),
-  )
+  let implv = sym(le__port_name(le__port_name(sname)[1:].to_owned() + "-IMPL"))
   let p = le__defmfun_ll(ll)
   let keyp = p.keys.length() > 0
   let header = list1(name)

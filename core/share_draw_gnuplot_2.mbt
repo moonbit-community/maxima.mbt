@@ -1034,12 +1034,12 @@ fn share_draw__tube(
       }
       let r = funcall(radius, [tt])
       // calculate the unitary normal vector
-      let mut module = lsqrt(
+      let mut magnitude = lsqrt(
         num_sum([num_mul(nx, nx), num_mul(ny, ny), num_mul(nz, nz)]),
       )
-      nx = num_div(nx, module)
-      ny = num_div(ny, module)
-      nz = num_div(nz, module)
+      nx = num_div(nx, magnitude)
+      ny = num_div(ny, magnitude)
+      nz = num_div(nz, magnitude)
       // calculate unitary vector perpendicular to n=(nx,ny,nz)
       // ux.nx+uy.ny+uz.nz=0 => ux=-t(ny+nz)/nx, uy=uz=t
       // let's take t=1
@@ -1052,12 +1052,12 @@ fn share_draw__tube(
       } else {
         (num_neg(num_div(num_add(ny, nz), nx)), Flo(1.0), Flo(1.0))
       }
-      module = lsqrt(
+      magnitude = lsqrt(
         num_sum([num_mul(ux0, ux0), num_mul(uy0, uy0), num_mul(uz0, uz0)]),
       )
-      let mut ux = num_div(ux0, module)
-      let mut uy = num_div(uy0, module)
-      let mut uz = num_div(uz0, module)
+      let mut ux = num_div(ux0, magnitude)
+      let mut uy = num_div(uy0, magnitude)
+      let mut uz = num_div(uz0, magnitude)
       if num_gt(tt, tmin) &&
         num_lt(
           num_sum([num_mul(uxold, ux), num_mul(uyold, uy), num_mul(uzold, uz)]),

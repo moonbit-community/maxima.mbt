@@ -879,14 +879,8 @@ fn trigint(expr : Value, var2 : Value) -> Value raise {
 fn sin__with_new_context(f : () -> Value raise) -> Value raise {
   let my_context = gensym(prefix=invert_case("$CTXT"))
   d_supcontext(list([my_context, symval(q_context)])) |> ignore
-  let r = f() catch {
-    e => {
-      d_killcontext(list1(my_context)) |> ignore
-      raise e
-    }
-  }
-  d_killcontext(list1(my_context)) |> ignore
-  r
+  defer d_killcontext(list1(my_context)) |> ignore
+  f()
 }
 
 ///|
@@ -1067,9 +1061,9 @@ fn intsum1(
   ul : Value,
   var2 : Value,
 ) -> Value raise {
-  assume(mk(q_mgeqp, [idx, ll])) |> ignore
+  assume_(mk(q_mgeqp, [idx, ll])) |> ignore
   if !eq(ul, q_d_inf) {
-    assume(mk(q_mgeqp, [ul, idx])) |> ignore
+    assume_(mk(q_mgeqp, [ul, idx])) |> ignore
   }
   simplifya(mk(q_p_sum, [integrator(expr, var2), idx, ll, ul]), t)
 }

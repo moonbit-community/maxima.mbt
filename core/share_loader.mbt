@@ -12,7 +12,7 @@ fn share_loader__key(path : String) -> String {
   let n = parts.length()
   let base = parts[n - 1]
   let stem = match base.rev_find(".") {
-    Some(i) => base.substring(end=i)
+    Some(i) => base[:i].to_owned()
     None => base
   }
   if n >= 2 {
@@ -61,7 +61,7 @@ fn share_loader__core_source_p(path : String) -> Bool raise {
   let dir = if srcdir.has_suffix("/") { srcdir } else { srcdir + "/" }
   path.has_prefix(dir) &&
   path.has_suffix(".lisp") &&
-  !path.substring(start=dir.length()).contains("/")
+  !path[dir.length():].contains("/")
 }
 
 ///|
@@ -71,15 +71,15 @@ fn share_loader__core_source_p(path : String) -> Bool raise {
 /// loaded by the Lisp evaluator.
 fn share_loader__load_maxima_member(
   path : String,
-  member : String,
+  member_key : String,
 ) -> Unit raise {
   let dir = match path.rev_find("/") {
-    Some(i) => path.substring(end=i)
+    Some(i) => path[:i].to_owned()
     None => "."
   }
-  let stem = match member.rev_find("/") {
-    Some(i) => member.substring(start=i + 1)
-    None => member
+  let stem = match member_key.rev_find("/") {
+    Some(i) => member_key[i + 1:].to_owned()
+    None => member_key
   }
   let lisp = dir + "/" + stem + ".lisp"
   if probe_file(lisp) {
@@ -96,8 +96,8 @@ fn share_loader__load_maxima_member(
 ///|
 /// Top-level forms of a loader file between its loads of group members,
 /// run after loading MEMBER.
-fn share_loader__group_forms(key : String, member : String) -> Unit raise {
-  match (key, member) {
+fn share_loader__group_forms(key : String, member_key : String) -> Unit raise {
+  match (key, member_key) {
     // load-sym-lisp-files.lisp: ($operation) after ($load "ecrivain")
     ("sym/load-sym-lisp-files", "sym/ecrivain") => d_operation() |> ignore
     _ => ()

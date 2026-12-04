@@ -1453,7 +1453,7 @@ fn d_orderless(l : Value) -> Value raise {
 fn makorder(l : Value, char_ : Value) -> Value raise {
   let mut n = 101
   for x in l.iter() {
-    alias(
+    alias_(
       x,
       implode(
         nconc_n([list1(char_), mexploden(int(n)), exploden(stripdollar(x))]),

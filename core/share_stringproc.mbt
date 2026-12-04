@@ -88,7 +88,7 @@ fn share_stringproc__enc_canon(enc : Value) -> (String, String) raise {
   }
   let n = string_downcase(
     if n0.has_prefix(":") {
-      n0.substring(start=1)
+      n0[1:].to_owned()
     } else {
       n0
     },
@@ -1115,7 +1115,7 @@ fn d_flength(stream : Value) -> Value raise {
 ///|
 /// Number of characters consumed from an input stream.
 fn share_stringproc__input_chars_read(st : LStream) -> Int32 {
-  string_length(st.input.substring(end=st.pos)) - st.unread.length()
+  string_length(slice_code_units(st.input, 0, end=st.pos)) - st.unread.length()
 }
 
 ///|
@@ -1533,9 +1533,9 @@ fn share_stringproc__name_char(name : String) -> Char? {
   // U+XXXX, UXXXX
   if up.has_prefix("U") && cs.length() > 1 {
     let hex = if up.has_prefix("U+") {
-      up.substring(start=2)
+      up[2:].to_owned()
     } else {
-      up.substring(start=1)
+      up[1:].to_owned()
     }
     match parse_integer(hex, radix=16) {
       Some(Fix(n)) if n >= 0L && n < 0x110000L && hex.length() > 0 =>

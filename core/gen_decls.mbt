@@ -8387,7 +8387,7 @@ declare fn d_alias(form : Value) -> Value raise
 
 ///|
 /// defun alias -- suprv1.lisp:503
-declare fn alias(x : Value, y : Value) -> Value raise
+declare fn alias_(x : Value, y : Value) -> Value raise
 
 ///|
 /// defun remalias -- suprv1.lisp:514
@@ -15562,7 +15562,7 @@ declare fn d_assume(x : Value) -> Value raise
 
 ///|
 /// defun assume -- compar.lisp:576
-declare fn assume(pat : Value) -> Value raise
+declare fn assume_(pat : Value) -> Value raise
 
 ///|
 /// defun assume-kind -- compar.lisp:591
@@ -21980,7 +21980,7 @@ declare fn lt_ltp(
 
 ///|
 /// defun ref -- hypgeo.lisp:3451
-declare fn ref(flg : Value, index : Value, arg : Value) -> Value raise
+declare fn ref_(flg : Value, index : Value, arg : Value) -> Value raise
 
 ///|
 /// defun ref-fpq -- hypgeo.lisp:3483

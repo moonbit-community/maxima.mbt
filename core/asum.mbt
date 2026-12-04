@@ -671,9 +671,9 @@ fn mevalsumarg(
   if apparently_integer(low).truthy() {
     meval(list3(list1(q_d_declare), gensym_ind, q_d_integer)) |> ignore
   }
-  assume(list3(list1(q_mgeqp), gensym_ind, low)) |> ignore
+  assume_(list3(list1(q_mgeqp), gensym_ind, low)) |> ignore
   if !eq(hi, q_d_inf) {
-    assume(list3(list1(q_mgeqp), hi, gensym_ind)) |> ignore
+    assume_(list3(list1(q_mgeqp), hi, gensym_ind)) |> ignore
   }
   with_special(q_msump, t, fn() raise {
     let mut summand = if !atom(expr) &&

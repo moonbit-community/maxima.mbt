@@ -733,7 +733,7 @@ fn break_dbm_loop(at : Value) -> Value raise {
             )
             |> ignore
             finish_output(stream=dbg)
-            let mut resume = false
+            let mut should_resume = false
             let val = catch_tag(q_macsyma_quit, () => {
               let res = dbm_read(
                 stream=mdebug__debug_input(),
@@ -744,7 +744,7 @@ fn break_dbm_loop(at : Value) -> Value raise {
               if consp(res) && mdebug__keywordp(car(res)) {
                 let value = break_call(car(res), cdr(res), q_break_command)
                 if eq(value, q_kw_resume) {
-                  resume = true
+                  should_resume = true
                 }
               } else if physical_equal_value(res, symval(q_ear_top_eof)) {
                 funcall(get(kw("top"), q_break_command), []) |> ignore
@@ -756,7 +756,7 @@ fn break_dbm_loop(at : Value) -> Value raise {
               }
               Nil
             })
-            if resume {
+            if should_resume {
               break
             }
             if eql(val, q_top) {

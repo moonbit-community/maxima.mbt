@@ -561,7 +561,7 @@ fn falsep(pat : Value) -> Value raise {
 
 ///|
 fn isp(pat : Value) -> Value raise {
-  let r = errset(fn() {
+  let r = errset(() => {
     let v = truep(pat)
     if v.truthy() {
       v
@@ -946,7 +946,7 @@ fn dintnum(x : Value) -> Value raise {
     push_special(x, q_ear_nobjects) |> ignore
     return x
   }
-  with_special(q_context, q_d_global, fn() {
+  with_special(q_context, q_d_global, () => {
     let mut lis = symval(q_ear_nobjects)
     while true {
       if cdr(lis) is Nil {
@@ -965,7 +965,7 @@ fn dintnum(x : Value) -> Value raise {
         // X goes strictly between (CAR LIS) and (CADR LIS). Drop the edge
         // leaving (CAR LIS) so that the number nodes stay a chain.
         db__unlink_edge_below(car(lis))
-        with_special(q_context, q_global, fn() {
+        with_special(q_context, q_global, () => {
           fact(q_mgrp, car(lis), x) |> ignore
           fact(q_mgrp, x, cadr(lis))
         })
@@ -1218,7 +1218,7 @@ fn db_gc_nobjects() -> Value raise {
   )
   |> ignore
   // ... and lay it again over what is left (*NOBJECTS* is sorted descending).
-  with_special(q_context, q_global, fn() {
+  with_special(q_context, q_global, () => {
     let mut l = symval(q_ear_nobjects)
     while cdr(l).truthy() {
       fact(

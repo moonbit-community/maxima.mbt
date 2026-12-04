@@ -318,7 +318,7 @@ fn unitcir(grand : Value, ivar : Value) -> Value raise {
       lfunc("unitcir-region", args => {
         let pt = arg(args, 0)
         // Is pt stricly inside the unit circle?
-        sgn.val = with_special(q_limitp, Nil, fn() {
+        sgn.val = with_special(q_limitp, Nil, () => {
           d_asksign(add2_star(Fix(-1L), cabs(pt)))
         })
         lbool(eq(sgn.val, q_d_neg))
@@ -839,7 +839,7 @@ fn rectzto_pctpi2(
   // It seems as if polelist returns a list of several items.  The first
   // element is a list consisting of the pole and (z - pole).  We don't
   // care about this, so we take the rest of the result.
-  let pl = with_special(q_ear_leadcoef, Nil, fn() {
+  let pl = with_special(q_ear_leadcoef, Nil, () => {
     cdr(
       polelist_var(
         q_z_star,
@@ -961,7 +961,7 @@ fn pin_pctex(exp_ : Value, ivar : Value) -> Value raise {
     if notinvolve_var(defint__exp(), ivar, list([q_p_sinh, q_p_cosh, q_p_tanh])).truthy() {
       defint__exp()
     } else {
-      with_special(q_d_exponentialize, t, fn() {
+      with_special(q_d_exponentialize, t, () => {
         set(q_exp, d_expand(defint__exp()))
       })
     },
@@ -1190,7 +1190,7 @@ fn dintlog(
     // form, the answer has to be 0.
     return Fix(0L)
   }
-  let mut ans = with_special(q_d_gamma_expand, t, fn() {
+  let mut ans = with_special(q_d_gamma_expand, t, () => {
     logx1(defint__exp(), ll, ul, ivar)
   })
   if ans.truthy() && free(ans, q_p_limit).truthy() {
@@ -1322,8 +1322,8 @@ fn ggr(e : Value, ind : Value, ivar : Value) -> Value raise {
     e = d_expand(e)
     if mplusp(e).truthy() &&
       ({
-        e = with_special(q_ear_nodiverg, t, fn() {
-          defint__catch_divergent(fn() {
+        e = with_special(q_ear_nodiverg, t, () => {
+          defint__catch_divergent(() => {
             defint__andmapcar(j => ggr(j, Nil, ivar), cdr(e))
           })
         })
@@ -1489,7 +1489,7 @@ fn bx_star_starn_plusa(e : Value, ivar : Value) -> Value raise {
 fn bx_star_starn(e : Value, ivar : Value) -> Value raise {
   let n = xexponget(e, ivar)
   if n.truthy() {
-    let e = with_specials([(q_d_maxposex, Fix(1L)), (q_d_maxnegex, Fix(1L))], fn() {
+    let e = with_specials([(q_d_maxposex, Fix(1L)), (q_d_maxnegex, Fix(1L))], () => {
       d_expand(div_star(e, power(ivar, n)))
     })
     if !among(ivar, e).truthy() {
@@ -1821,14 +1821,14 @@ fn log_imag_0_2_pctpi(x : Value) -> Value raise {
 fn p_i_out_of_denom(exp_ : Value) -> Value raise {
   let b_exp = bind(q_exp, exp_)
   defer unbind(b_exp)
-  let (num, denom) = defint__dqd(fn() { num_denom_split(defint__exp()) })
+  let (num, denom) = defint__dqd(() => num_denom_split(defint__exp()))
   if among(q_d__pcti, denom).truthy() {
     // Multiply the denominator by it's conjugate to get rid of %i.
     let den_conj = maxima_substitute(defint__mneg(q_d__pcti), q_d__pcti, denom)
     let new_denom = sratsimp(mul2_star(denom, den_conj))
     let new_exp = sratsimp(div_star(mul2_star(num, den_conj), new_denom))
     // If the new denominator still contains %i, just give up.
-    if among(q_d__pcti, defint__dqd(fn() { d_denom(new_exp) })).truthy() {
+    if among(q_d__pcti, defint__dqd(() => d_denom(new_exp))).truthy() {
       defint__exp()
     } else {
       new_exp
@@ -1853,13 +1853,13 @@ fn poles_in_interval(
   defer unbind(b_exp)
   let e = defint__exp()
   let denom = if mplusp(e).truthy() {
-    defint__dqd(fn() { d_denom(sratsimp(e)) })
+    defint__dqd(() => d_denom(sratsimp(e)))
   } else if mexptp(e).truthy() &&
     free(caddr(e), ivar).truthy() &&
     eq(d_asksign(caddr(e)), q_d_neg) {
     power_star(cadr(e), defint__mneg(caddr(e)))
   } else {
-    defint__dqd(fn() { d_denom(e) })
+    defint__dqd(() => d_denom(e))
   }
   let mut roots = real_roots(denom, ivar)
   let ll_pole = limit_pole(defint__exp(), ivar, ll, q_d_plus)
@@ -2292,7 +2292,7 @@ fn defint_log_exp(
   set(
     q_ear_global_defint_assumptions,
     cons(
-      assume(mk(q_mgreaterp, [var1, Fix(0L)])),
+      assume_(mk(q_mgreaterp, [var1, Fix(0L)])),
       symval(q_ear_global_defint_assumptions),
     ),
   )
@@ -2308,7 +2308,7 @@ fn defint_log_exp(
     let w = cdras(q_w, x)
     let m = cdras(q_m, x)
     let s = cdras(q_s, x)
-    with_special(q_d_gamma_expand, Nil, fn() {
+    with_special(q_d_gamma_expand, Nil, () => {
       // No expansion of Gamma functions.
       if debug {
         format(t, "~&DEFINT-LOG-EXP-1:~%", []) |> ignore
@@ -2420,7 +2420,7 @@ fn defint_log_exp(
     result = Nil
   }
   // Simplify result and set $gamma_expand to global value
-  with_special(q_d_gamma_expand, symval(q_d_gamma_expand), fn() {
+  with_special(q_d_gamma_expand, symval(q_d_gamma_expand), () => {
     sratsimp(result)
   })
 }

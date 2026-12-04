@@ -970,7 +970,7 @@ fn d_declare(l : Value) -> Value raise {
       declare1(vars, t, stripdollar(prop), Nil) |> ignore
     } else if eq(prop, q_d_noun) {
       for var_ in vars.iter() {
-        alias(getopr(var_), d_nounify(var_)) |> ignore
+        alias_(getopr(var_), d_nounify(var_)) |> ignore
       }
     } else if eq(prop, q_d_nonscalar) ||
       eq(prop, q_d_scalar) ||

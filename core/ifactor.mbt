@@ -723,14 +723,10 @@ fn d_primep(n : Value) -> Value raise {
 }
 
 ///|
-let ifactor__b1 : Value = from_big(
-  @bigint.BigInt::from_string("318665857834031151167461"),
-)
+let ifactor__b1 : Value = from_big(318665857834031151167461N)
 
 ///|
-let ifactor__b2 : Value = from_big(
-  @bigint.BigInt::from_string("3317044064679887385961981"),
-)
+let ifactor__b2 : Value = from_big(3317044064679887385961981N)
 
 ///|
 fn primep(n : Value) -> Value raise {

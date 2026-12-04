@@ -309,22 +309,22 @@ fn register_cl_functions() -> Unit {
   cl__def("pathname-name", a => {
     let p = lstring(arg(a, 0))
     let base = match p.rev_find("/") {
-      Some(i) => p.substring(start=i + 1)
-      None => p
+      Some(i) => p[i + 1:]
+      None => p[:]
     }
     match base.rev_find(".") {
-      Some(i) if i > 0 => Str(base.substring(end=i))
-      _ => Str(base)
+      Some(i) if i > 0 => Str(base[:i].to_owned())
+      _ => Str(base.to_owned())
     }
   })
   cl__def("pathname-type", a => {
     let p = lstring(arg(a, 0))
     let base = match p.rev_find("/") {
-      Some(i) => p.substring(start=i + 1)
-      None => p
+      Some(i) => p[i + 1:]
+      None => p[:]
     }
     match base.rev_find(".") {
-      Some(i) if i > 0 => Str(base.substring(start=i + 1))
+      Some(i) if i > 0 => Str(base[i + 1:].to_owned())
       _ => Nil
     }
   })

@@ -44,8 +44,8 @@ fn mload__parse(s : String) -> Mload__Path {
     {
       abs,
       dirs,
-      name: Some(last.substring(end=dot)),
-      type_: Some(last.substring(start=dot + 1)),
+      name: Some(last[:dot].to_owned()),
+      type_: Some(last[dot + 1:].to_owned()),
     }
   } else {
     { abs, dirs, name: Some(last), type_: None, }
@@ -373,7 +373,7 @@ fn get_dirs(path : Value) -> Value raise {
 fn unix_like_basename(path : Value) -> Value raise {
   let mut s = mload__str(path)
   if s.has_suffix("/") {
-    s = s.substring(end=s.length() - 1)
+    s = s[:s.length() - 1].to_owned()
   }
   let mut pos = -1
   for i = s.length() - 1; i >= 0; i = i - 1 {
@@ -382,7 +382,7 @@ fn unix_like_basename(path : Value) -> Value raise {
       break
     }
   }
-  Str(s.substring(start=pos + 1))
+  Str(s[pos + 1:].to_owned())
 }
 
 ///|
@@ -390,11 +390,11 @@ fn unix_like_basename(path : Value) -> Value raise {
 fn unix_like_dirname(path : Value) -> Value raise {
   let mut s = mload__str(path)
   if s.has_suffix("/") {
-    s = s.substring(end=s.length() - 1)
+    s = s[:s.length() - 1].to_owned()
   }
   for i = s.length() - 1; i >= 0; i = i - 1 {
     if s[i] == '/' || s[i] == '\\' {
-      return Str(s.substring(end=i))
+      return Str(s[:i].to_owned())
     }
   }
   Str(".")
@@ -1124,28 +1124,19 @@ fn test_batch(
         let tmp_output = make_string_output_stream()
         let save_output = symval(standard_output)
         set(standard_output, tmp_output) |> ignore
-        let mut test_start_run_time : Value = Fix(0L)
-        let mut test_start_real_time : Value = Fix(0L)
-        let mut test_end_run_time : Value = Fix(0L)
-        let mut test_end_real_time : Value = Fix(0L)
-        let result = (fn() -> Value raise {
-          test_start_run_time = macsys__run_time()
-          test_start_real_time = macsys__real_time()
+        let (result, start_run, start_real, end_run, end_real) = {
+          defer set(standard_output, save_output) |> ignore
+          let start_run = macsys__run_time()
+          let start_real = macsys__real_time()
           let r = with_special(q_d_errormsg, t, () => {
             meval_star(list([list1(q_d_errcatch), third(expr)]))
           })
           let r = if d_emptyp(r).truthy() { q_error_catch } else { second(r) }
-          test_end_run_time = macsys__run_time()
-          test_end_real_time = macsys__real_time()
+          let end_run = macsys__run_time()
+          let end_real = macsys__real_time()
           set(q_d_op_pct, r) |> ignore
-          r
-        })() catch {
-          e => {
-            set(standard_output, save_output) |> ignore
-            raise e
-          }
+          (r, start_run, start_real, end_run, end_real)
         }
-        set(standard_output, save_output) |> ignore
         let next = mread(list([strm, q_eof]))
         if eq(next, q_eof) {
           merr("batch: missing expected result in test script.", []) |> ignore
@@ -1175,11 +1166,11 @@ fn test_batch(
           if eq(showtime, q_d_all) {
             suprv1__fmt(out, "~%Time:  ~,3F sec (~,3F elapsed)", [
               Flo(
-                to_double(num_sub(test_end_run_time, test_start_run_time)) /
+                to_double(num_sub(end_run, start_run)) /
                 macsys__units_per_second,
               ),
               Flo(
-                to_double(num_sub(test_end_real_time, test_start_real_time)) /
+                to_double(num_sub(end_real, start_real)) /
                 macsys__units_per_second,
               ),
             ])
@@ -1397,7 +1388,7 @@ fn mload__delete_duplicates(l : Value) -> Value {
 fn d_file_search(name : Value, paths~ : Value = Nil) -> Value raise {
   let mut name = name
   if symbolp(name) && symbol_name(name).has_prefix("$") {
-    name = Str(princ_to_string(name).substring(start=1))
+    name = Str(princ_to_string(name)[1:].to_owned())
   }
   if symbolp(name) {
     name = Str(symbol_name(name))
@@ -1752,7 +1743,7 @@ fn enable_some_lisp_warnings() -> Value raise {
 /// Like stripdollar, but less heavy.
 fn simple_remove_dollarsign(x : Value) -> Value raise {
   if symbolp(x) {
-    Str(princ_to_string(x).substring(start=1))
+    Str(slice_code_units(princ_to_string(x), 1))
   } else {
     x
   }
@@ -2011,7 +2002,7 @@ fn d_run_testsuite(
         )
         suprv1__fmt(t, "Running tests in ~a: ", [
           if symbolp(test_file) {
-            Str(princ_to_string(test_file).substring(start=1))
+            Str(slice_code_units(princ_to_string(test_file), 1))
           } else {
             test_file
           },

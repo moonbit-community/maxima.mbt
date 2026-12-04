@@ -12,17 +12,8 @@ fn laplac__rat(n : Int32, d : Int32) -> Value {
 fn[T] laplac__with_new_context(f : () -> T raise) -> T raise {
   let my_context = gensym(prefix="$ctxt")
   d_supcontext(list2(my_context, symval(q_context))) |> ignore
-  try f() catch {
-    e => {
-      d_killcontext(list1(my_context)) |> ignore
-      raise e
-    }
-  } noraise {
-    v => {
-      d_killcontext(list1(my_context)) |> ignore
-      v
-    }
-  }
+  defer d_killcontext(list1(my_context)) |> ignore
+  f()
 }
 
 ///|

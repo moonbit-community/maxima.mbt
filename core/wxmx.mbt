@@ -181,12 +181,12 @@ fn wxmx_stored_member(
     wxmx_read_u32(stream) |> ignore // uncompressed size
     let name_length = wxmx_read_u16(stream)
     let extra_length = wxmx_read_u16(stream)
-    let member = if extra_length.truthy() {
+    let entry = if extra_length.truthy() {
       wxmx_read_octets(stream, name_length)
     } else {
       Nil
     }
-    if member is Nil {
+    if entry is Nil {
       return Nil
     }
     wxmx_skip(stream, extra_length) |> ignore
@@ -194,7 +194,7 @@ fn wxmx_stored_member(
     // data descriptor, and leaves zeroes here.  Then there is nothing to
     // skip the member by.
     let flag3 = logbitp(3, flags)
-    if lstring(name) == lstring(wxmx_member_name(member)) {
+    if lstring(name) == lstring(wxmx_member_name(entry)) {
       if !eql(method_, Fix(0L)) {
         merr(
           "Cannot read the .wxmx worksheet ~A: its ~A is stored compressed, which needs a .zip decompressor.",
@@ -213,7 +213,7 @@ fn wxmx_stored_member(
     } else if flag3 {
       merr(
         "Cannot read the .wxmx worksheet ~A: the member ~A ahead of ~A does not record its size, which needs a full .zip reader.",
-        [filename, wxmx_member_name(member), name],
+        [filename, wxmx_member_name(entry), name],
       )
       |> ignore
     } else {

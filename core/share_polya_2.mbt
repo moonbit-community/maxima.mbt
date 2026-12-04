@@ -1420,8 +1420,8 @@ fn set_up_graded_relations(
   let poly_vectors = aref1(gr, d)
   if !equal(polya__pv(poly_vectors, "relations"), new_relations) ||
     !equal(polya__pv(poly_vectors, "variables"), the_variables) {
-    let mut finished = false
-    try {
+    {
+      errdefer polya__set_pv(poly_vectors, "relations", Nil) |> ignore
       format(t, "~%Calculating relations in degree ~A of", [deg]) |> ignore
       displa(new_relations) |> ignore
       polya__set_pv(poly_vectors, "relations", new_relations) |> ignore
@@ -1436,14 +1436,6 @@ fn set_up_graded_relations(
       )
       |> ignore
       pv_set_up_sparse_matrix_from_rows(poly_vectors) |> ignore
-      finished = true
-    } catch {
-      e => {
-        if !finished {
-          polya__set_pv(poly_vectors, "relations", Nil) |> ignore
-        }
-        raise e
-      }
     }
     pv_reduce(poly_vectors)
   } else {

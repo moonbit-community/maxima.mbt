@@ -1166,14 +1166,8 @@ fn series__mbinding(
   body : () -> Value raise,
 ) -> Value raise {
   mbind(vars, vals, Nil) |> ignore
-  let r = body() catch {
-    e => {
-      munbind(vars) |> ignore
-      raise e
-    }
-  }
-  munbind(vars) |> ignore
-  r
+  defer munbind(vars) |> ignore
+  body()
 }
 
 ///|

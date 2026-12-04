@@ -1560,7 +1560,6 @@ fn share_module_loader(stem : String) -> (() -> Unit raise)? {
     "lisp/fftpack5" => Some(share_load_fftpack5_lisp_fftpack5)
     "lapack/lapack-package" => Some(share_load_lapack_lapack_package)
     "blas/blas-package" => Some(share_load_blas_package)
-    "lapack/lapack-package" => Some(share_load_lapack_lapack_lapack_package)
     "minpack/minpack-package" => Some(share_load_minpack_package)
     "cobyla/cobyla-package" => Some(share_load_cobyla_package)
     "to_poly_solve/topoly" => Some(share_load_topoly)

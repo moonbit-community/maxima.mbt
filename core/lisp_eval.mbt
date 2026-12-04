@@ -146,7 +146,7 @@ fn le__undefined_function(s : Value) -> Value raise {
 
 ///|
 /// Names proclaimed special at run time (DEFVAR, DECLAIM, ...).
-let le__proclaimed : Set[String] = Set::new()
+let le__proclaimed : Set[String] = Set([])
 
 ///|
 fn le__special_p(s : Symbol) -> Bool {
@@ -629,7 +629,7 @@ fn le__inline_op(name : String, n : Int32) -> ((Value, Value) -> Value raise)? {
 ///|
 /// The function cells of the inlined operations as the evaluator set them
 /// up (an inline call checks that the cell has not been redefined).
-let le__inline_cells : Map[Int32, LFunc] = Map::new()
+let le__inline_cells : Map[Int32, LFunc] = Map([])
 
 ///|
 fn le__comp_global_call(

@@ -382,7 +382,7 @@ fn d_save_sound_wav() -> Value raise {
     d_sconcat(list([fname, Str(".wav")])),
     preserve_file=t,
   )
-  let out = @buffer.new()
+  let out = @buffer.Buffer()
   let write16 = (i : Int64) => {
     out.write_byte((i & 0xffL).to_byte())
     out.write_byte(((i >> 8) & 0xffL).to_byte())

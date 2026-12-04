@@ -69,25 +69,16 @@ fn share_fourier_elim__with_context(
 ) -> Value raise {
   let save_context = symval(q_d_context)
   let new_context = gensym()
-  let cleanup = fn() raise {
+  defer {
     if d_member(new_context, symval(q_d_contexts)).truthy() {
       d_killcontext(list1(new_context)) |> ignore
     }
     set(q_d_context, save_context) |> ignore
   }
-  let r = (fn() raise {
-    if make_new {
-      d_newcontext(list1(new_context)) |> ignore
-    }
-    f()
-  })() catch {
-    e => {
-      cleanup()
-      raise e
-    }
+  if make_new {
+    d_newcontext(list1(new_context)) |> ignore
   }
-  cleanup()
-  r
+  f()
 }
 
 ///|

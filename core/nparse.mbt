@@ -1710,7 +1710,7 @@ fn mopstrip(x : Value) -> Value raise {
       let name = symbol_name(x)
       if name.length() > 0 &&
         (char_at(name, 0) == '$' || char_at(name, 0) == '%') {
-        Str(name.substring(start=1))
+        Str(name[1:].to_owned())
       } else {
         Str(name)
       }
@@ -2305,7 +2305,7 @@ fn maxima_lit(s : String) -> Value raise {
     None => {
       let mut src = string_left_trim(" \t\n\r", s)
       if src.has_prefix("$") {
-        src = src.substring(start=1)
+        src = src[1:].to_owned()
       }
       if !(src.contains("$") || src.contains(";")) {
         src = src + "$"

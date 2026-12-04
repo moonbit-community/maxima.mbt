@@ -844,7 +844,7 @@ fn neldermead_regrid(
   let dmin2 = (a : Double, b : Double) => if b < a { b } else { a }
   for i in 0..<n {
     let a = to_double(aref1(dmin, i)).abs() / (sl * 250.0 * nd)
-    let b = dmin_norm / (sl * 250.0 * nd.pow(3.0 / 2.0))
+    let b = dmin_norm / (sl * 250.0 * @math.pow(nd, 3.0 / 2.0))
     let v = dmax(
       dmax(
         dmin2(dmax(a, b), to_double(aref1(delta, i))),
@@ -1097,5 +1097,5 @@ fn init_share_neldermead() -> Unit raise {
   set(q_ear_biglambda, Flo(0.5 / eps)) |> ignore
   set(q_ear_tau_r, Flo(2.0 * eps)) |> ignore
   // (expt least-positive-double-float (/ 1.0d0 3.0d0))
-  set(q_ear_tau_a, Flo(4.9406564584124654e-324.pow(1.0 / 3.0))) |> ignore
+  set(q_ear_tau_a, Flo(@math.pow(4.9406564584124654e-324, 1.0 / 3.0))) |> ignore
 }

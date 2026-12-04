@@ -178,14 +178,8 @@ fn d_risch(exp_ : Value, risch_var : Value) -> Value raise {
   with_special(q_ear_integrator_level, Fix(0L), () => {
     let my_context = gensym(prefix="$ctxt")
     d_supcontext(list2(my_context, symval(q_context))) |> ignore
-    let r = rischint(exp_, risch_var) catch {
-      e => {
-        d_killcontext(list1(my_context)) |> ignore
-        raise e
-      }
-    }
-    d_killcontext(list1(my_context)) |> ignore
-    r
+    defer d_killcontext(list1(my_context)) |> ignore
+    rischint(exp_, risch_var)
   })
 }
 

@@ -565,7 +565,7 @@ fn read_colour(f : Value) -> Value raise {
         } else {
           let s = lstring(color_table_value)
           color_bits = match
-            parse_integer(s.view(start_offset=1).to_owned(), radix=16) {
+            parse_integer(s.exact_view(start=1).to_owned(), radix=16) {
             Some(v) => v
             None => raise LispError::SimpleError("parse-integer: junk in " + s)
           }

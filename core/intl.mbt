@@ -90,8 +90,14 @@ fn intl_locate_domain_file(
   let path = (loc : String, base : Value) => {
     lstring(string(base)) + loc + "/LC_MESSAGES/" + lstring(domain) + ".mo"
   }
-  let alias = gethash(locale, symval(q_ear_locale_aliases))
-  let locale = lstring(if alias.truthy() { alias } else { locale })
+  let locale_alias = gethash(locale, symval(q_ear_locale_aliases))
+  let locale = lstring(
+    if locale_alias.truthy() {
+      locale_alias
+    } else {
+      locale
+    },
+  )
   let bases = if listp(locale_dir) { locale_dir } else { list1(locale_dir) }
   let cs = string_chars(locale)
   let cut = (c : Char) => {

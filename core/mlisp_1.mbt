@@ -831,21 +831,20 @@ fn mbind(lamvars : Value, fnargs : Value, fnname : Value) -> Value raise {
       },
     )
     |> ignore
-    let v = with_special(q_ear_merror_signals__dolerror_p, t, () => {
-      mbind_doit(lamvars, fnargs, fnname)
-    }) catch {
-      e => {
-        let bl = symval(q_bindlist)
-        if !eq(bl, old_bindlist) {
-          munbind(nreverse(ldiff(bl, old_bindlist))) |> ignore
-        }
-        if fnname.truthy() {
-          pop_mlambda_call_stack(fnname~) |> ignore
-        }
-        raise e
+    errdefer {
+      let bl = symval(q_bindlist)
+      if !eq(bl, old_bindlist) {
+        munbind(nreverse(ldiff(bl, old_bindlist))) |> ignore
+      }
+      if fnname.truthy() {
+        pop_mlambda_call_stack(fnname~) |> ignore
       }
     }
-    Some(v)
+    Some(
+      with_special(q_ear_merror_signals__dolerror_p, t, () => {
+        mbind_doit(lamvars, fnargs, fnname)
+      }),
+    )
   } catch {
     LispError::Condition(s, _, payload) if s.name == "maxima-$error" => {
       merror(cadr(payload), cddr(payload)) |> ignore

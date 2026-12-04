@@ -143,7 +143,7 @@ fn stripdollar(x : Value) -> Value raise {
     _ => return x
   }
   if name.length() > 0 && (name.has_prefix("$") || name.has_prefix("%")) {
-    sym(name.substring(start=1))
+    sym(name[1:].to_owned())
   } else {
     x
   }

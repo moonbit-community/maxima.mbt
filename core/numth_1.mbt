@@ -185,7 +185,7 @@ fn d_divsum(n : Value, k~ : Value = Fix(1L)) -> Value raise {
 ///|
 /// divsum assumes its arguments to be non-negative integers.
 fn divsum(n : Value, k : Value) -> Value raise {
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     if num_le(n, Fix(1L)) {
       Fix(1L)
     } else if zerop(k) {
@@ -226,7 +226,7 @@ fn d_totient(n : Value) -> Value raise {
 ///|
 /// totient assumes its argument to be an integer.
 fn totient(n : Value) -> Value raise {
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     if num_lt(n, Fix(2L)) {
       n
     } else {
@@ -429,7 +429,7 @@ fn gcfactor(a : Value, b : Value) -> Value raise {
   if zerop(a) && zerop(b) {
     return list2(Fix(0L), Fix(1L))
   }
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     let mut e1 : Value = Fix(0L)
     let mut e2 : Value = Fix(0L)
     let mut econt : Value = Fix(0L)
@@ -649,7 +649,7 @@ fn zn_h_order(x : Value, n : Value, ord : Value, fs_ord : Value) -> Value raise 
 ///
 /// returns a list of the form (phi ((p1 e1) ... (pk ek)))
 fn totient_with_factors(n : Value) -> Value raise {
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     let mut phi : Value = Fix(1L)
     let mut fs : Value = Nil
     let fs_n = get_factor_list(n)
@@ -807,7 +807,7 @@ fn cyclic_p(n : Value) -> Value raise {
       return Nil
     }
   }
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     let mut len = 0
     let (n1, fs) = get_small_factors(n)
     let n = n1
@@ -1002,7 +1002,7 @@ fn d_zn_log(
       )
     } else {
       let ord = d_zn_order(g, n)
-      numth__nofaclim(fn() { cons(ord, get_factor_list(ord)) })
+      numth__nofaclim(() => cons(ord, get_factor_list(ord)))
     }
     if zerop(num_mod(num_sub(a, num_mul(g, g)), n)) {
       Fix(2L)
@@ -1247,7 +1247,7 @@ fn zn_characteristic_factors(
   m : Value,
   lambda_only~ : Value = Nil,
 ) -> Value raise {
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     let pe_list = get_factor_list(m) // def. 29 part A
     let shanks_phi = sort_list(
       // part D
@@ -1299,7 +1299,7 @@ fn zn_shanks_phi_step_bc(pe : Value) -> Value raise {
       qd = nconc(qd, list1(list2(Fix(2L), num_sub(e, Fix(2L)))))
     }
   } else {
-    qd = numth__nofaclim(fn() { get_factor_list(one_minus(p)) })
+    qd = numth__nofaclim(() => get_factor_list(one_minus(p)))
     if num_gt(e, Fix(1L)) {
       qd = nconc(qd, list1(list2(p, one_minus(e))))
     }
@@ -1346,7 +1346,7 @@ fn d_zn_factor_generators(m : Value) -> Value raise {
 /// The proof of theorem 44 contains the construction of the factor
 /// generators.
 fn zn_factor_generators(m : Value) -> Value raise {
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     let mut fs = numth__sort_car(get_factor_list(m))
     let mut pe = car(fs)
     let mut p = car(pe)
@@ -1527,7 +1527,7 @@ fn zn_nrt(a : Value, r : Value, n : Value, fs_n~ : Value = Nil) -> Value raise {
   let mut a = a
   let mut fs_n = fs_n
   if !fs_n.truthy() {
-    fs_n = numth__nofaclim(fn() { get_factor_list(n) })
+    fs_n = numth__nofaclim(() => get_factor_list(n))
   }
   a = num_mod(a, n)
   if every(x => onep(x).truthy(), mapcar(x => second(x), fs_n)) {
@@ -1645,7 +1645,7 @@ fn zq_nrt(a : Value, r : Value, p : Value, q : Value) -> Value raise {
     let ord = num_mul(one_minus(p), numth__trunc(q, p))
     rts = list1(power_mod(a, inv_mod(r, ord), q)) //   unique solution
   } else {
-    rts = numth__nofaclim(fn() {
+    rts = numth__nofaclim(() => {
       let mut rs = get_factor_list(r)
       rs = numth__sort_car(rs)
       rs = numth__apply_nconc(

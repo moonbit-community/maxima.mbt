@@ -68,7 +68,7 @@ fn transs__print(sb : StringBuilder, x : Value, pretty~ : Bool = false) -> Unit 
         // package name.
         sb.write_string(
           if cl.has_prefix("CL::") {
-            "COMMON-LISP:" + cl.substring(start=4)
+            "COMMON-LISP:" + cl[4:].to_owned()
           } else {
             cl
           },
@@ -403,9 +403,9 @@ fn transs__pathname_type(p : Value) -> String {
     Some(i) => i + 1
     None => 0
   }
-  let name = s.substring(start=slash)
+  let name = s[slash:].to_owned()
   match name.rev_find(".") {
-    Some(i) if i > 0 => name.substring(start=i + 1)
+    Some(i) if i > 0 => name[i + 1:].to_owned()
     _ => ""
   }
 }
@@ -419,11 +419,10 @@ fn alter_pathname(pathname : Value, options : Value) -> Value raise {
     Some(i) => i + 1
     None => 0
   }
-  let dir = s.substring(end=slash)
-  let file = s.substring(start=slash)
+  let dir = s[:slash].to_owned()
+  let file = s[slash:].to_owned()
   let (name0, type0) : (String, String?) = match file.rev_find(".") {
-    Some(i) if i > 0 =>
-      (file.substring(end=i), Some(file.substring(start=i + 1)))
+    Some(i) if i > 0 => (file[:i].to_owned(), Some(file[i + 1:].to_owned()))
     _ => (file, None)
   }
   let mut name = name0

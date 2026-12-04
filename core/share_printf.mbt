@@ -923,7 +923,7 @@ fn bprintf(
     }
     let mut xps = lstring(mfuncall(q_d_string, list1(xp)))
     if minusp(xp) {
-      xps = xps.substring(start=1)
+      xps = xps[1:].to_owned()
     }
     let xpl = string_length(xps)
     if ed.truthy() && to_int(ed) > xpl {
@@ -1072,7 +1072,7 @@ fn share_printf__parse_dir(
       let s = sb.to_string()
       let v = parse_integer(
         if s.has_prefix("+") {
-          s.substring(start=1)
+          s[1:].to_owned()
         } else {
           s
         },
@@ -2766,17 +2766,8 @@ fn share_printf__directive(
       share_printf__max_params(p, 0)
       let (_, ci, cd) = share_printf__find_close(ctl, d.next, ')')
       let sub = { sb: StringBuilder::StringBuilder(), col: out.col, }
-      let flush = fn() {
-        let s = share_printf__case(sub.sb.to_string(), d.colon, d.at)
-        out.put(s)
-      }
-      share_printf__interpret(ctl, d.next, ci, a, sub) catch {
-        e => {
-          flush()
-          raise e
-        }
-      }
-      flush()
+      defer out.put(share_printf__case(sub.sb.to_string(), d.colon, d.at))
+      share_printf__interpret(ctl, d.next, ci, a, sub)
       cd.next
     }
     '[' => {

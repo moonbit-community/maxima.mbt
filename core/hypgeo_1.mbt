@@ -49,17 +49,8 @@ fn hypgeo__unwind(
   body : () -> Value raise,
   cleanup : () -> Unit raise,
 ) -> Value raise {
-  try body() catch {
-    e => {
-      cleanup()
-      raise e
-    }
-  } noraise {
-    v => {
-      cleanup()
-      v
-    }
-  }
+  defer cleanup()
+  body()
 }
 
 ///|

@@ -388,10 +388,10 @@ fn lt_exec(u0 : Value, e : Value, f : Value) -> Value raise {
         i = j
       }
       if !eq(t, csign(lo)) {
-        assume(ftake(q_mgeqp, [i, lo])) |> ignore
+        assume_(ftake(q_mgeqp, [i, lo])) |> ignore
       }
       if !eq(t, csign(hi)) {
-        assume(ftake(q_mleqp, [i, hi])) |> ignore
+        assume_(ftake(q_mleqp, [i, hi])) |> ignore
       }
       mul2(cdras(q_c, ls), hypgeo__take(q_p_sum, [sendexec(ef, v), i, lo, hi]))
     })

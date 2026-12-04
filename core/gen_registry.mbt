@@ -4085,7 +4085,7 @@ fn register_generated_functions() -> Unit {
   register_mspec(q_d_playback, d_playback)
   defun(q_listargp, args => listargp(arg(args, 0)))
   register_mspec(q_d_alias, d_alias)
-  defun(q_alias, args => alias(arg(args, 0), arg(args, 1)))
+  defun(q_alias, args => alias_(arg(args, 0), arg(args, 1)))
   defun(q_remalias, args => remalias(arg(args, 0), remp?=args.get(1)))
   defun(q_fullstrip, args => fullstrip(arg(args, 0)))
   defun(q_fullstrip1, args => fullstrip1(arg(args, 0)))
@@ -7046,7 +7046,7 @@ fn register_generated_functions() -> Unit {
   defun(q_is_mand, args => is_mand(arg(args, 0), arg(args, 1)))
   defun(q_is_mor, args => is_mor(arg(args, 0), arg(args, 1)))
   register_mspec(q_d_assume, d_assume)
-  defun(q_assume, args => assume(arg(args, 0)))
+  defun(q_assume, args => assume_(arg(args, 0)))
   defun(q_assume_kind, args => assume_kind(arg(args, 0)))
   defun(q_learnablep, args => learnablep(arg(args, 0)))
   defun(q_learn, args => learn(arg(args, 0), arg(args, 1)))
@@ -9856,7 +9856,7 @@ fn register_generated_functions() -> Unit {
   defun(q_lt_ltp, args => {
     lt_ltp(arg(args, 0), arg(args, 1), arg(args, 2), arg(args, 3))
   })
-  defun(q_ref, args => ref(arg(args, 0), arg(args, 1), arg(args, 2)))
+  defun(q_ref, args => ref_(arg(args, 0), arg(args, 1), arg(args, 2)))
   defun(q_ref_fpq, args => ref_fpq(arg(args, 0), arg(args, 1), arg(args, 2)))
   defun(q_mtf, args => mtf(arg(args, 0), arg(args, 1), arg(args, 2)))
   defun(q_pjactf, args => {

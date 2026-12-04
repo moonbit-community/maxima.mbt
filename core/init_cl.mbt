@@ -23,7 +23,7 @@ fn init_cl__maxima_tree_p(dir : String) -> Bool {
 fn init_cl__dirname(path : String) -> String {
   match path.rev_find("/") {
     Some(0) => "/"
-    Some(i) => path.substring(end=i)
+    Some(i) => path[:i].to_owned()
     None => "."
   }
 }
@@ -187,11 +187,7 @@ fn maxima_parse_dirstring(str : Value) -> Value raise {
   let sep = if string_search("\\", s) >= 0 { "\\" } else { "/" }
   let s = string_right_trim(sep, s) + sep
   // The device and directory components of the pathname (POSIX: no device).
-  let comps = s
-    .split("/")
-    .map(v => v.to_owned())
-    .filter(v => v != "")
-    .collect()
+  let comps = s.split("/").map(v => v.to_owned()).filter(v => v != "").collect()
   Str("/" + init_cl__combine_path(comps))
 }
 

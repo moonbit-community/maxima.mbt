@@ -376,9 +376,9 @@ fn maybe_simplifya(x : Value, z : Value) -> Value raise {
 
 ///|
 fn maybe_simplifya_protected(x : Value, z : Value) -> Value raise {
-  with_specials([(q_errcatch, t), (q_d_errormsg, Nil)], fn() {
+  with_specials([(q_errcatch, t), (q_d_errormsg, Nil)], () => {
     match
-      errset(fn() {
+      errset(() => {
         maybe_simplifya(x, z) |> ignore
         x
       }) {
@@ -667,13 +667,13 @@ fn d_assume(x : Value) -> Value raise {
   let nl = []
   for e in cdr(x).iter() {
     if atom(e) {
-      nl.push(assume(meval(e)))
+      nl.push(assume_(meval(e)))
     } else if eq(q_mand, caar(e)) {
       for l in cdr(e).iter() {
-        nl.push(assume(meval(l)))
+        nl.push(assume_(meval(l)))
       }
     } else if eq(q_mnot, caar(e)) {
-      nl.push(assume(meval(pred_reverse(cadr(e)))))
+      nl.push(assume_(meval(pred_reverse(cadr(e)))))
     } else if eq(q_mor, caar(e)) {
       merr("assume: argument cannot be an 'or' expression; found ~M", [e])
       |> ignore
@@ -690,7 +690,7 @@ fn d_assume(x : Value) -> Value raise {
       )
       |> ignore
     } else {
-      nl.push(assume(meval(e)))
+      nl.push(assume_(meval(e)))
     }
   }
   cons(list1(q_mlist), list(nl))
@@ -709,7 +709,7 @@ fn compar__not_equal_to_notequal(pat : Value) -> Value {
 }
 
 ///|
-fn assume(pat : Value) -> Value raise {
+fn assume_(pat : Value) -> Value raise {
   let pat = compar__not_equal_to_notequal(pat)
   if !learnablep(pat).truthy() {
     q_d_meaningless
@@ -937,7 +937,7 @@ fn forget(pat : Value) -> Value raise {
 fn forget1(pat : Value) -> Value raise {
   let pat = compar__not_equal_to_notequal(pat)
   if learnablep(pat).truthy() {
-    with_specials([(q_ear_fact_removed, Nil), (q_ear_fact_protected, Nil)], fn() {
+    with_specials([(q_ear_fact_removed, Nil), (q_ear_fact_protected, Nil)], () => {
       let result = learn(pat, Nil)
       if symval(q_ear_fact_removed).truthy() {
         result
@@ -962,7 +962,7 @@ fn restore_facts(factl : Value) -> Value raise {
     } else if eq(caar(fact), q_d_par) {
       ()
     } else {
-      assume(fact) |> ignore
+      assume_(fact) |> ignore
     }
   }
   Nil
@@ -1104,7 +1104,7 @@ fn d_asksign(exp_ : Value) -> Value raise {
 
 ///|
 fn asksign_p_or_n(e : Value) -> Value raise {
-  let fact = assume(mk(q_d_notequal, [e, Fix(0L)]))
+  let fact = assume_(mk(q_d_notequal, [e, Fix(0L)]))
   compar__unwind(() => d_asksign(e), () => forget(fact) |> ignore)
 }
 
@@ -1170,7 +1170,7 @@ fn d_sign(x : Value) -> Value raise {
       (q_evens, Nil),
       (q_factored, Nil),
     ],
-    fn() {
+    () => {
       sign01(
         if symval(q_limitp).truthy() {
           restorelim(x)
@@ -1280,7 +1280,7 @@ fn nmr(a : Value) -> Value raise {
 /// Get the sign of EPSILON-like terms. Could be made MUCH hairier.
 fn eps_sign(b : Value) -> Value raise {
   // unset limitp to prevent infinite recursion
-  with_special(q_limitp, Nil, fn() {
+  with_special(q_limitp, Nil, () => {
     let mut temp1 : Value = Nil
     let mut temp2 : Value = Nil
     let mut temp3 : Value = Nil
@@ -1581,7 +1581,7 @@ fn compar__ensure_sign_base(
 /// global context $initial. clearsign removes them after the evaluation
 /// phase (called from meval*); they are recorded in *LOCAL-SIGNS*.
 fn clearsign() -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     for cons_pair in symval(q_ear_local_signs).iter() {
       let x = car(cons_pair)
       let sgn = cdr(cons_pair)

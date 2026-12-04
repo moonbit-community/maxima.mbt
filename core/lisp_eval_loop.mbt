@@ -38,7 +38,7 @@ fn le__loop_kw(x : Value) -> String {
   match x {
     Sym(s) =>
       if s.name.has_prefix(":") {
-        s.name.substring(start=1)
+        s.name[1:].to_owned()
       } else {
         s.name
       }

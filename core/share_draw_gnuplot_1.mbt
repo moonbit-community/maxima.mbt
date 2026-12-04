@@ -1514,9 +1514,9 @@ fn share_draw__vect(arg1 : Value, arg2 : Value) -> Value raise {
   let mut dy = d_float(caddr(arg2))
   if get_option(q_d_unit_vectors).truthy() &&
     (!num_eq(dx, Fix(0L)) || !num_eq(dy, Fix(0L))) {
-    let module = lsqrt(num_add(num_mul(dx, dx), num_mul(dy, dy)))
-    dx = num_div(dx, module)
-    dy = num_div(dy, module)
+    let magnitude = lsqrt(num_add(num_mul(dx, dx), num_mul(dy, dy)))
+    dx = num_div(dx, magnitude)
+    dy = num_div(dy, magnitude)
   }
   let xdx = d_float(num_add(xo, dx))
   let ydy = d_float(num_add(yo, dy))
@@ -1573,12 +1573,12 @@ fn share_draw__vect3d(arg1 : Value, arg2 : Value) -> Value raise {
   let mut dz = d_float(cadddr(arg2))
   if get_option(q_d_unit_vectors).truthy() &&
     (!num_eq(dx, Fix(0L)) || !num_eq(dy, Fix(0L)) || !num_eq(dz, Fix(0L))) {
-    let module = lsqrt(
+    let magnitude = lsqrt(
       num_sum([num_mul(dx, dx), num_mul(dy, dy), num_mul(dz, dz)]),
     )
-    dx = num_div(dx, module)
-    dy = num_div(dy, module)
-    dz = num_div(dz, module)
+    dx = num_div(dx, magnitude)
+    dy = num_div(dy, magnitude)
+    dz = num_div(dz, magnitude)
   }
   let xdx = d_float(num_add(xo, dx))
   let ydy = d_float(num_add(yo, dy))

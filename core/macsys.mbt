@@ -821,7 +821,7 @@ fn nsubstring(x : Value, y : Value) -> Value raise {
 
 ///|
 fn filestrip(x : Value) -> Value raise {
-  Str(princ_to_string(car(x)).substring(start=1))
+  Str(slice_code_units(princ_to_string(car(x)), 1))
 }
 
 ///|
@@ -843,18 +843,11 @@ fn d_with_stdout(arg : Value) -> Value raise {
   let append_ = eq(symval(q_d_file_output_append), q_d_true) ||
     eq(symval(q_d_file_output_append), t)
   let s = make_string_output_stream()
-  let write = () => {
+  defer {
     let old = if append_ && probe_file(fname) { read_file(fname) } else { "" }
     write_file(fname, old + get_output_stream_string(s))
   }
-  let result = with_special(standard_output, s, run) catch {
-    e => {
-      write()
-      raise e
-    }
-  }
-  write()
-  result
+  with_special(standard_output, s, run)
 }
 
 ///|

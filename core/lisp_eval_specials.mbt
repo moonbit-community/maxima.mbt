@@ -2036,7 +2036,7 @@ fn le__maxima_specials() -> Set[String] {
   match le__maxima_specials_set.val {
     Some(s) => s
     None => {
-      let s : Set[String] = Set::new()
+      let s : Set[String] = Set([])
       for line in le__maxima_specials_text.split("\n") {
         if line.length() > 0 {
           s.insert(line.to_owned())

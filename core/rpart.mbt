@@ -624,15 +624,9 @@ fn absarg1(arg0 : Value) -> Value raise {
       if symval(q_implicit_real).truthy() {
         cons(arg, Fix(0L))
       } else {
-        let fact = assume(list([list1(q_d_notequal), arg, Fix(0L)]))
-        let r = absarg(arg) catch {
-          e => {
-            forget(fact) |> ignore
-            raise e
-          }
-        }
-        forget(fact) |> ignore
-        r
+        let fact = assume_(list([list1(q_d_notequal), arg, Fix(0L)]))
+        defer forget(fact) |> ignore
+        absarg(arg)
       }
     } else {
       absarg(arg)

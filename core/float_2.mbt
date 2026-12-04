@@ -3,22 +3,22 @@
 // precision), and the elementary functions exp, log, sin, cos, tan, atan.
 
 ///|
-let float__table_fpe : Map[Int64, Value] = {}
+let float__table_fpe : Map[Int64, Value] = Map([])
 
 ///|
-let float__table_fppi : Map[Int64, Value] = {}
+let float__table_fppi : Map[Int64, Value] = Map([])
 
 ///|
-let float__table_fpgamma : Map[Int64, Value] = {}
+let float__table_fpgamma : Map[Int64, Value] = Map([])
 
 ///|
-let float__table_fplog2 : Map[Int64, Value] = {}
+let float__table_fplog2 : Map[Int64, Value] = Map([])
 
 ///|
-let float__table_fpcatalan : Map[Int64, Value] = {}
+let float__table_fpcatalan : Map[Int64, Value] = Map([])
 
 ///|
-let float__table_fpphi : Map[Int64, Value] = {}
+let float__table_fpphi : Map[Int64, Value] = Map([])
 
 ///|
 /// The memoizing closure of float.lisp's MEMOIZE macrolet: look up the

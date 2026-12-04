@@ -907,8 +907,8 @@ fn commac__decode_universal_time(
   tz : Value,
 ) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
   let tz : Value = if tz is Nil { Fix(0L) } else { tz }
-  let local = floor1(num_sub(ut, num_mul(tz, Fix(3600L))))
-  let (days, secs) = num_floor(local, b=Fix(86400L))
+  let local_time = floor1(num_sub(ut, num_mul(tz, Fix(3600L))))
+  let (days, secs) = num_floor(local_time, b=Fix(86400L))
   let days = to_int64(days)
   let secs = to_int64(secs)
   let (y, m, d) = commac__civil_from_days(days - commac__days_1900_1970)

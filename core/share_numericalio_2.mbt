@@ -733,11 +733,11 @@ fn read_struct_name_stem(file_name : Value) -> Value raise {
     _ => ""
   }
   let mut base = match path.rev_find("/") {
-    Some(i) => path.substring(start=i + 1)
+    Some(i) => path[i + 1:].to_owned()
     None => path
   }
   match base.rev_find(".") {
-    Some(i) if i > 0 => base = base.substring(end=i)
+    Some(i) if i > 0 => base = base[:i].to_owned()
     _ => ()
   }
   let cs = string_chars(base).map(c => {

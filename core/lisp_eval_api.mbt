@@ -123,12 +123,12 @@ fn le__init() -> Unit raise {
 
 ///|
 /// The multiple-valued wrappers installed by `le__wrap_mv_functions`.
-let le__mv_wrapped : Map[Int32, LFunc] = Map::new()
+let le__mv_wrapped : Map[Int32, LFunc] = Map([])
 
 ///|
 /// Symbols whose function was defined by interpreted code (not to be
 /// replaced by a wrapper).
-let le__interpreted_defuns : Set[Int32] = Set::new()
+let le__interpreted_defuns : Set[Int32] = Set([])
 
 ///|
 /// Replace the function cells of the ported multiple-valued functions
@@ -228,16 +228,15 @@ fn le__prelude_macros() -> Set[String] {
   match le__prelude_macro_names.val {
     Some(s) => s
     None => {
-      let s : Set[String] = Set::new()
+      let s : Set[String] = Set([])
       for line in le__prelude.split("\n") {
-        let l = line.to_owned()
-        if l.has_prefix("(defmacro ") {
-          let rest = l.substring(start=10)
+        if line.has_prefix("(defmacro ") {
+          let rest = line[10:]
           let name = match rest.find(" ") {
-            Some(i) => rest.substring(end=i)
+            Some(i) => rest[:i]
             None => rest
           }
-          s.insert(name)
+          s.insert(name.to_owned())
         }
       }
       le__prelude_macro_names.val = Some(s)

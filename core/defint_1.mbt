@@ -35,14 +35,8 @@ fn defint__up(
   body : () -> Value raise,
   cleanup : () -> Unit raise,
 ) -> Value raise {
-  let v = body() catch {
-    e => {
-      cleanup()
-      raise e
-    }
-  }
-  cleanup()
-  v
+  defer cleanup()
+  body()
 }
 
 ///|
@@ -89,7 +83,7 @@ fn defint__catch_divergent(f : () -> Value raise) -> Value raise {
 ///|
 /// `(catch 'pin%ex (pin%ex e ivar))`
 fn defint__catch_pin(e : Value, ivar : Value) -> Value raise {
-  catch_tag(q_pin_pctex, fn() { pin_pctex(e, ivar) })
+  catch_tag(q_pin_pctex, fn() raise { pin_pctex(e, ivar) })
 }
 
 ///|
@@ -125,12 +119,12 @@ fn d_defint(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
   let my_context = gensym(prefix="$ctxt")
   mfuncall(q_d_supcontext, list2(my_context, symval(q_context))) |> ignore
   defint__up(
-    fn() {
-      defint__up(fn() { defint__defint_top(ivar, ll, ul) }, fn() {
+    fn() raise {
+      defint__up(fn() raise { defint__defint_top(ivar, ll, ul) }, fn() raise {
         forget_global_assumptions() |> ignore
       })
     },
-    fn() { d_killcontext(list1(my_context)) |> ignore },
+    fn() raise { d_killcontext(list1(my_context)) |> ignore },
   )
 }
 
@@ -240,7 +234,7 @@ fn sinintp(expr : Value, ivar : Value) -> Value raise {
   let b0 = bind(q_limitp, Nil)
   defer unbind(b0)
   let expr = factor(expr)
-  let (numer, denom) = defint__dqd(fn() { num_denom_split(expr) })
+  let (numer, denom) = defint__dqd(fn() raise { num_denom_split(expr) })
   if polyinx(numer, ivar, Nil).truthy() {
     if polyinx(denom, ivar, Nil).truthy() &&
       deg_lessp(denom, ivar, Fix(2L)).truthy() {
@@ -356,7 +350,7 @@ fn get_limit(
 fn limit_no_err(argvec : Value) -> Value raise {
   let b0 = bind(q_errorsw, t)
   defer unbind(b0)
-  let ans = catch_tag(q_errorsw, fn() { d_limit(argvec) })
+  let ans = catch_tag(q_errorsw, fn() raise { d_limit(argvec) })
   if eq(ans, t) {
     Nil
   } else {
@@ -642,7 +636,7 @@ fn defint(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise {
     (q_d_logabs, Nil),
   ])
   defer unbind_all(bs)
-  defint__up(fn() { defint__defint_body(ivar, ll, ul) }, fn() {
+  defint__up(fn() raise { defint__defint_body(ivar, ll, ul) }, fn() raise {
     restore_defint_assumptions(
       old_assumptions,
       symval(q_ear_current_assumptions),
@@ -706,7 +700,7 @@ fn defint__defint_body(ivar0 : Value, ll0 : Value, ul0 : Value) -> Value raise {
     ) {
     // Call ANTIDERIV with logabs disabled, because the Risch algorithm
     // assumes the integral of 1/x is log(x), not log(abs(x)).
-    ans = with_special(q_d_logabs, Nil, fn() { antideriv(e, ivar) })
+    ans = with_special(q_d_logabs, Nil, fn() raise { antideriv(e, ivar) })
     if ans.truthy() {
       ans = intsubs(ans, ll, ul, ivar)
       return if ans.truthy() { mul2_star(c, ans) } else { Nil }
@@ -832,7 +826,7 @@ fn method_by_limits(
   let (ca, ll, ul) = make_defint_assumptions(q_noask, ivar, ll0, ul0)
   set(q_ear_current_assumptions, ca) |> ignore
   defint__up(
-    fn() {
+    fn() raise {
       if eq(ul, q_d_inf) && eq(ll, q_d_minf) {
         let v = mtoinf(defint__exp(), ivar, ll, ul)
         if v.truthy() {
@@ -855,7 +849,7 @@ fn method_by_limits(
       }
       dintegrate(defint__exp(), ivar, ll, ul)
     },
-    fn() {
+    fn() raise {
       restore_defint_assumptions(
         old_assumptions,
         symval(q_ear_defint_assumptions),
@@ -918,7 +912,7 @@ fn dintegrate(
   if !ratp(defint__exp(), ivar).truthy() {
     let mut ans = with_specials(
       [(q_d_trigexpandtimes, Nil), (q_d_trigexpandplus, t)],
-      fn() { d_trigexpand(defint__exp()) },
+      fn() raise { d_trigexpand(defint__exp()) },
     )
     if ans.truthy() {
       ans = d_expand(ans)
@@ -932,7 +926,7 @@ fn dintegrate(
   }
   // Call ANTIDERIV with logabs disabled, because the Risch algorithm
   // assumes the integral of 1/x is log(x), not log(abs(x)).
-  let ans = with_special(q_d_logabs, Nil, fn() {
+  let ans = with_special(q_d_logabs, Nil, fn() raise {
     antideriv(defint__exp(), ivar)
   })
   if ans.truthy() {
@@ -1213,7 +1207,7 @@ fn intbyterm(
   defer unbind(b_nd)
   let saved_exp = defint__exp()
   if mplusp(defint__exp()).truthy() {
-    let mut ans = defint__catch_divergent(fn() {
+    let mut ans = defint__catch_divergent(fn() raise {
       defint__andmapcar(
         new_exp => defint(new_exp, ivar, ll, ul),
         cdr(defint__exp()),
@@ -1222,7 +1216,7 @@ fn intbyterm(
     if ans is Nil {
       Nil
     } else if eq(ans, q_divergent) {
-      with_special(q_ear_nodiverg, Nil, fn() {
+      with_special(q_ear_nodiverg, Nil, fn() raise {
         ans = antideriv(saved_exp, ivar)
         if ans.truthy() {
           intsubs(ans, ll, ul, ivar)
@@ -1312,19 +1306,19 @@ fn make_defint_assumptions(
     d_sign(d_limit(list1(add2_star(ul, defint__mneg(ll)))))
   }
   if eq(sign_ul_ll, q_d_pos) {
-    let a1 = assume(mk(q_mgreaterp, [ivar, ll]))
-    let a2 = assume(mk(q_mgreaterp, [ul, ivar]))
+    let a1 = assume_(mk(q_mgreaterp, [ivar, ll]))
+    let a2 = assume_(mk(q_mgreaterp, [ul, ivar]))
     set(q_ear_defint_assumptions, list2(a1, a2)) |> ignore
   } else if eq(sign_ul_ll, q_d_neg) {
-    let a1 = assume(mk(q_mgreaterp, [ivar, ul]))
-    let a2 = assume(mk(q_mgreaterp, [ll, ivar]))
+    let a1 = assume_(mk(q_mgreaterp, [ivar, ul]))
+    let a2 = assume_(mk(q_mgreaterp, [ll, ivar]))
     set(q_ear_defint_assumptions, list2(a1, a2)) |> ignore
   }
   let v = if eq(sign_ll, q_d_pos) && eq(sign_ul, q_d_pos) {
-    let a = assume(mk(q_mgreaterp, [ivar, Fix(0L)]))
+    let a = assume_(mk(q_mgreaterp, [ivar, Fix(0L)]))
     set(q_ear_defint_assumptions, cons(a, symval(q_ear_defint_assumptions)))
   } else if eq(sign_ll, q_d_neg) && eq(sign_ul, q_d_neg) {
-    let a = assume(mk(q_mgreaterp, [Fix(0L), ivar]))
+    let a = assume_(mk(q_mgreaterp, [Fix(0L), ivar]))
     set(q_ear_defint_assumptions, cons(a, symval(q_ear_defint_assumptions)))
   } else {
     symval(q_ear_defint_assumptions)
@@ -1341,7 +1335,7 @@ fn restore_defint_assumptions(
     forget(a) |> ignore
   }
   for a in old_assumptions.iter() {
-    assume(a) |> ignore
+    assume_(a) |> ignore
   }
   t
 }
@@ -1351,7 +1345,7 @@ fn make_global_assumptions() -> Value raise {
   set(
     q_ear_global_defint_assumptions,
     cons(
-      assume(mk(q_mgreaterp, [q_ear_z, Fix(0L)])),
+      assume_(mk(q_mgreaterp, [q_ear_z, Fix(0L)])),
       symval(q_ear_global_defint_assumptions),
     ),
   )
@@ -1361,7 +1355,7 @@ fn make_global_assumptions() -> Value raise {
   set(
     q_ear_global_defint_assumptions,
     cons(
-      assume(mk(q_mgreaterp, [q_epsilon, Fix(0L)])),
+      assume_(mk(q_mgreaterp, [q_epsilon, Fix(0L)])),
       symval(q_ear_global_defint_assumptions),
     ),
   )
@@ -1369,7 +1363,7 @@ fn make_global_assumptions() -> Value raise {
   set(
     q_ear_global_defint_assumptions,
     cons(
-      assume(mk(q_mlessp, [q_epsilon, Flo(1.0e-8)])),
+      assume_(mk(q_mlessp, [q_epsilon, Flo(1.0e-8)])),
       symval(q_ear_global_defint_assumptions),
     ),
   )
@@ -1379,7 +1373,7 @@ fn make_global_assumptions() -> Value raise {
   set(
     q_ear_global_defint_assumptions,
     cons(
-      assume(mk(q_mgreaterp, [q_prin_inf, Flo(1.0e8)])),
+      assume_(mk(q_mgreaterp, [q_prin_inf, Flo(1.0e8)])),
       symval(q_ear_global_defint_assumptions),
     ),
   )
@@ -1493,7 +1487,7 @@ fn intsubs(e : Value, a : Value, b : Value, ivar : Value) -> Value raise {
   // DISCONTINUITIES is asked once, here: Its answer says both where to
   // split and, passed on to WHOLE-INTSUBS, whether plain substitution at
   // the ends of a piece, instead of taking limits, is safe.
-  let sexp = with_special(q_d_algebraic, t, fn() { sratsimp(e) })
+  let sexp = with_special(q_d_algebraic, t, fn() raise { sratsimp(e) })
   let discont = if symval(q_d_intanalysis).truthy() {
     discontinuities(sexp, ivar)
   } else {
@@ -1745,7 +1739,7 @@ fn whole_intsubs(
   // just always use the limits returned by MAKE-DEFINT-ASSUMPTIONS.
   let (ca, a, b) = make_defint_assumptions(q_ask, ivar, a, b) // get forceful!
   set(q_ear_current_assumptions, ca) |> ignore
-  with_special(q_d_algebraic, t, fn() {
+  with_special(q_d_algebraic, t, fn() raise {
     let e = sratsimp(e)
     let v = limit_subs(e, a, b, ivar)
     if v.truthy() {
@@ -1783,7 +1777,7 @@ fn easy_subs(
       // by INTSUBS, knows more, such as the branch cut of a power with a
       // non-integer exponent.
       !discontinuousp.truthy() &&
-      free(defint__dqd(fn() { d_denom(e) }), ivar).truthy()
+      free(defint__dqd(fn() raise { d_denom(e) }), ivar).truthy()
     ) {
     // It's easy if we have a polynomial.  I (rtoy) think it's also easy
     // if the denominator is free of the integration variable and also if
@@ -1906,7 +1900,9 @@ fn atan_pole1(
       return Nil
     }
     let pole = poles_in_interval(
-      with_special(q_d_algebraic, t, fn() { sratsimp(cadr(defint__exp())) }),
+      with_special(q_d_algebraic, t, fn() raise {
+        sratsimp(cadr(defint__exp()))
+      }),
       ivar,
       ll,
       ul,

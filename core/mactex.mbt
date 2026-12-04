@@ -147,7 +147,7 @@ fn quote_chars(sym_ : Value, ch_str : Value) -> Value raise {
 /// reaches the new definition through the function cell. The functions
 /// below that are called directly (not through a TEX property) first look
 /// here for such a definition, keyed by the Lisp function name.
-let mactex__redefined : Map[String, (Array[Value]) -> Value raise] = Map::new()
+let mactex__redefined : Map[String, (Array[Value]) -> Value raise] = Map([])
 
 ///|
 fn quote__pct(sym_ : Value) -> Value raise {

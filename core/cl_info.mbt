@@ -510,7 +510,7 @@ fn cl_info__merge_path(filename : String, dir_name : Value) -> String {
   } else {
     // (merge-pathnames name dir): the directory part of DIR.
     match dir.rev_find("/") {
-      Some(k) => dir.substring(end=k + 1) + filename
+      Some(k) => dir[:k + 1].to_owned() + filename
       None => filename
     }
   }

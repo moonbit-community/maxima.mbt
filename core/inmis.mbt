@@ -21,7 +21,7 @@ fn unknown(f : Value) -> Value raise {
 
 ///|
 fn d_listofvars(e : Value) -> Value raise {
-  with_special(q_listofvars, list1(list1(q_mlist)), fn() {
+  with_special(q_listofvars, list1(list1(q_mlist)), () => {
     let mut e = e
     if d_ratp(e).truthy() {
       if memq(q_trunc, cddar(e)).truthy() {
@@ -143,7 +143,7 @@ fn d_reset(l : Value) -> Value raise {
 ///|
 fn reset_do_the_work(args : Value, reset_verbose : Value) -> Value raise {
   let actually_reset = list1(list1(q_mlist))
-  with_special(q_d_lispdisp, t, fn() {
+  with_special(q_d_lispdisp, t, () => {
     let table = symval(q_ear_variable_initial_values)
     if args.truthy() {
       for key in args.iter() {

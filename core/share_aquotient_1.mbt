@@ -43,17 +43,9 @@ fn aquotient__working_modulo(
   body : () -> Value raise,
 ) -> Value raise {
   let old_tellrats = list_previous_tellrats(list_of_monic_polynomials)
-  let r = (fn() raise {
-    set_tellrats(list_of_monic_polynomials) |> ignore
-    body()
-  })() catch {
-    e => {
-      undo_tellrats(old_tellrats) |> ignore
-      raise e
-    }
-  }
-  undo_tellrats(old_tellrats) |> ignore
-  r
+  defer undo_tellrats(old_tellrats) |> ignore
+  set_tellrats(list_of_monic_polynomials) |> ignore
+  body()
 }
 
 ///|

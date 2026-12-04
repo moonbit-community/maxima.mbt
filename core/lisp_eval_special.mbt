@@ -741,18 +741,12 @@ fn le__sf_unwind_protect(
   let pc = le__comp(car(args), env, mv)
   let cc = le__comp_progn(cdr(args), env, false)
   f => {
-    let r = pc(f) catch {
-      e => {
-        let saved = le__mv.val
-        cc(f) |> ignore
-        le__mv.val = saved
-        raise e
-      }
+    defer {
+      let saved = le__mv.val
+      cc(f) |> ignore
+      le__mv.val = saved
     }
-    let saved = le__mv.val
-    cc(f) |> ignore
-    le__mv.val = saved
-    r
+    pc(f)
   }
 }
 
@@ -945,7 +939,7 @@ fn le__sf_declare(
 
 ///|
 /// Functions defined with DEFUN (SETF name), by name.
-let le__setf_functions : Map[String, Value] = Map::new()
+let le__setf_functions : Map[String, Value] = Map([])
 
 ///|
 /// Install a function in a symbol's function cell (as DEFUN does).

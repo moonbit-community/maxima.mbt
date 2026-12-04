@@ -119,18 +119,13 @@ fn dsksetup(x : Value, fn_ : Value, fname : Value) -> Value raise {
     }
     let list_ = list1(car(x))
     let x = cdr(x)
-    let write = () => {
-      let old = if append_ && probe_file(path) { read_file(path) } else { "" }
-      write_file(path, old + get_output_stream_string(savefile))
-    }
-    let r = mload__errset(() => dskstore(x, list_)) catch {
-      e => {
-        write()
-        raise e
+    {
+      defer {
+        let old = if append_ && probe_file(path) { read_file(path) } else { "" }
+        write_file(path, old + get_output_stream_string(savefile))
       }
+      mload__errset(() => dskstore(x, list_)) |> ignore
     }
-    ignore(r)
-    write()
     Str(suprv1__truename(path))
   })
 }
