@@ -51,7 +51,7 @@ fn mcoerce(x : Value, ntype : Value) -> Value raise {
 /// argument args must be a CL list. Return the identifier for the function.
 fn expr_to_compiled_fun(e : Value, ntype : Value, args : Value) -> Value raise {
   let mut ntype = ntype
-  if !member(
+  if !list_member(
       ntype,
       list([q_d_any, q_d_boolean, q_d_fixnum, q_d_number, q_d_rational, q_d_float]),
     ).truthy() {

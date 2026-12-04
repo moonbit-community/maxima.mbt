@@ -769,7 +769,7 @@ fn atom_to_ir(form : Value) -> Value raise {
     list3(q_num, share_pytranslate__sym_ir("math.e"), Fix(0L))
   } else if eq(form, q_d_inf) {
     list3(q_num, share_pytranslate__sym_ir("math.inf"), Fix(0L))
-  } else if member(form, symval(q_ear_symbols_directly_convert)).truthy() {
+  } else if list_member(form, symval(q_ear_symbols_directly_convert)).truthy() {
     symbol_to_ir(form)
   } else {
     symbol_to_dictionary_ir(form)
@@ -797,7 +797,7 @@ fn cons_to_ir(form : Value) -> Value raise {
       append(
         list2(
           q_funcall,
-          if member(caar(form), symval(q_ear_symbols_directly_convert)).truthy() {
+          if list_member(caar(form), symval(q_ear_symbols_directly_convert)).truthy() {
             symbol_to_ir(caar(form))
           } else {
             list3(

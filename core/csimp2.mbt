@@ -1089,7 +1089,7 @@ fn d_entermatrix(rows : Value, columns : Value) -> Value raise {
         )
         |> ignore
         sym_ = retrieve(Str("Answer 1, 2, 3 or 4 : "), Nil)
-        if member(sym_, list([Fix(1L), Fix(2L), Fix(3L), Fix(4L)])).truthy() {
+        if list_member(sym_, list([Fix(1L), Fix(2L), Fix(3L), Fix(4L)])).truthy() {
           state = 1
         }
       }

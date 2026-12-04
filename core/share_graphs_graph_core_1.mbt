@@ -1249,9 +1249,9 @@ fn d_is_edge_in_graph(e : Value, gr : Value) -> Value raise {
 ///|
 fn is_h_edge_h_in_h_graph(e : Value, gr : Value) -> Value raise {
   if share_graphs__graph_p(gr) {
-    lbool(member(cadr(e), neighbors(car(e), gr)).truthy())
+    lbool(list_member(cadr(e), neighbors(car(e), gr)).truthy())
   } else {
-    lbool(member(cadr(e), out_h_neighbors(car(e), gr)).truthy())
+    lbool(list_member(cadr(e), out_h_neighbors(car(e), gr)).truthy())
   }
 }
 
@@ -2027,7 +2027,7 @@ fn d_line_graph(gr : Value) -> Value raise {
     for j in (i + 1)..<nn {
       let e = car(rassoc(int(i), edge_list))
       let f = car(rassoc(int(j), edge_list))
-      if member(car(e), f).truthy() || member(cadr(e), f).truthy() {
+      if list_member(car(e), f).truthy() || list_member(cadr(e), f).truthy() {
         add_h_edge(list([int(i), int(j)]), g) |> ignore
       }
     }
@@ -2221,7 +2221,7 @@ fn d_induced_subgraph(vl : Value, gr : Value) -> Value raise {
   for e in share_graphs__graph_edges(gr).iter() {
     let u = car(e)
     let v = cadr(e)
-    if member(u, v_l).truthy() && member(v, v_l).truthy() {
+    if list_member(u, v_l).truthy() && list_member(v, v_l).truthy() {
       add_h_edge(e, g) |> ignore
     }
   }

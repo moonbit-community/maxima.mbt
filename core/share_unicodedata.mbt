@@ -116,7 +116,7 @@ fn share_unicodedata__unicode_alphabetp(c : Value) -> Value raise {
 fn share_unicodedata__alphabetp(n : Value) -> Value raise {
   match n {
     Char(c) =>
-      if alpha_char_p(c) || member(n, symval(q_ear_alphabet)).truthy() {
+      if alpha_char_p(c) || list_member(n, symval(q_ear_alphabet)).truthy() {
         share_unicodedata__stack.val = Nil
         t
       } else {

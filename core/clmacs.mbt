@@ -114,7 +114,7 @@ fn status(option : Value, item~ : Value = Nil) -> Value raise {
   if symbol_name(option) == "feature" {
     let k = kw(lstring(string(item)))
     if boundp(q_ear_features) {
-      member(k, symval(q_ear_features))
+      list_member(k, symval(q_ear_features))
     } else {
       Nil
     }

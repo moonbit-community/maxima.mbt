@@ -76,7 +76,7 @@ fn share_mring__f0(name : String, f : () -> Value raise) -> Value {
 ///|
 fn d_require_ring(ringname : Value, pos : Value, fun : Value) -> Value raise {
   if d_member(ringname, symval(q_d__pctmrings)).truthy() ||
-    member(ringname, symval(q_ear_gf_rings)).truthy() {
+    list_member(ringname, symval(q_ear_gf_rings)).truthy() {
     get(ringname, q_ring)
   } else {
     merr("The ~:M argument of the function '~:M' must be the name of a ring", [
@@ -260,7 +260,7 @@ fn ring_eval(e : Value, fld : Value) -> Value raise {
 
 ///|
 fn d_ringeval(e : Value) -> Value raise {
-  let found = car(member(meval(nth(2, e)), symval(q_d__pctmrings)))
+  let found = car(list_member(meval(nth(2, e)), symval(q_d__pctmrings)))
   let fld = get(if found.truthy() { found } else { q_d_generalring }, q_ring)
   share_mring__call(fld, "mring-to-maxima", [ring_eval(nth(1, e), fld)])
 }

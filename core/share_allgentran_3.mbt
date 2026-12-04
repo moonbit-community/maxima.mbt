@@ -660,7 +660,7 @@ fn cproc(def : Value) -> Value raise {
   let mut paramtypes : Value = Nil
   let mut vartypes : Value = Nil
   for dec in symtabget(name, q_ear_decs).iter() {
-    if member(car(dec), params).truthy() {
+    if list_member(car(dec), params).truthy() {
       paramtypes = aconc(paramtypes, dec)
     } else {
       vartypes = aconc(vartypes, dec)
@@ -1273,7 +1273,7 @@ fn gentranoutpush(flist : Value, outp : Value) -> Value raise {
       }
     } else {
       for p in fp.iter() {
-        if !member(p, symval(q_ear_outstk)).truthy() {
+        if !list_member(p, symval(q_ear_outstk)).truthy() {
           pushstk(p) |> ignore
         }
       }
@@ -1299,9 +1299,9 @@ fn gentranshut(flist : Value) -> Value raise {
   } else {
     let currout = symval(q_ear_currout)
     let trm = if car(currout).truthy() {
-      member(car(currout), flist).truthy()
+      list_member(car(currout), flist).truthy()
     } else {
-      cdr(currout).iter().all(f => member(f, flist).truthy())
+      cdr(currout).iter().all(f => list_member(f, flist).truthy())
     }
     let fp = mapcar(f => filpr(f, symval(q_ear_outstk)), flist)
     for p in fp.iter() {
@@ -1323,7 +1323,7 @@ fn gentranshut(flist : Value) -> Value raise {
 /// [Close,] delete.
 fn gentranpop(flist : Value) -> Value raise {
   let flist = preproc(flist)
-  if member(q_d_all, flist).truthy() {
+  if list_member(q_d_all, flist).truthy() {
     while length(symval(q_ear_outstk)) > 1 {
       gentranpop(list1(Nil)) |> ignore
     }
@@ -1333,14 +1333,14 @@ fn gentranpop(flist : Value) -> Value raise {
   if onep(int(length(flist))).truthy() {
     let fp = filpr(car(flist), symval(q_ear_outstk))
     popstk(fp) |> ignore
-    if !member(fp, symval(q_ear_outstk)).truthy() {
+    if !list_member(fp, symval(q_ear_outstk)).truthy() {
       allgentran__close(cdr(fp))
     }
   } else {
     let fp = mapcar(f => filpr(f, symval(q_ear_outstk)), flist)
     popstk(pfilpr(flist, symval(q_ear_outstk))) |> ignore
     for p in fp.iter() {
-      if !member(p, symval(q_ear_outstk)).truthy() {
+      if !list_member(p, symval(q_ear_outstk)).truthy() {
         allgentran__close(cdr(p))
       }
     }
@@ -1468,7 +1468,7 @@ fn d_gendecs(name : Value) -> Value raise {
 /// terminal, $all every open file.
 fn fargstonames(args : Value, openp : Value) -> Value raise {
   let args = mapcan(
-    a => if member(a, list2(Nil, Fix(0L))).truthy() {
+    a => if list_member(a, list2(Nil, Fix(0L))).truthy() {
       let co = symval(q_ear_currout)
       if car(co).truthy() {
         list1(car(co))
@@ -1505,7 +1505,7 @@ fn fargstonames(args : Value, openp : Value) -> Value raise {
   )
   let mut names : Value = Nil
   for z in args.iter() {
-    if !member(z, names).truthy() {
+    if !list_member(z, names).truthy() {
       names = cons(z, names)
     }
   }
@@ -1543,7 +1543,7 @@ fn gentranswitch2(exp_ : Value) -> Value raise {
   if atom(exp_) {
     list1(exp_)
   } else if listp(car(exp_)) &&
-    member(caar(exp_), list2(q_gentran_off, q_d_gentran_off)).truthy() {
+    list_member(caar(exp_), list2(q_gentran_off, q_d_gentran_off)).truthy() {
     for f in cdr(exp_).iter() {
       onoff(list1(f), Nil) |> ignore
     }
@@ -1657,7 +1657,7 @@ fn preproc1(exp_ : Value) -> Value raise {
     }
   }
   let op = stripdollar1(caar(exp_))
-  if member(op, list([q_lsetq, q_rsetq, q_lrsetq])).truthy() {
+  if list_member(op, list([q_lsetq, q_rsetq, q_lrsetq])).truthy() {
     // (($lsetq  ~) (name d1 d2 ... dn) exp)
     //   -->  ((msetq) ((name) (($eval) d1) ... (($eval) dn)) exp)
     // (($rsetq  ~) var exp)
@@ -1666,13 +1666,13 @@ fn preproc1(exp_ : Value) -> Value raise {
     //   -->  ((msetq) (name (($eval) d1) ... (($eval) dn)) (($eval) exp))
     let mut lhs = cadr(exp_)
     let mut rhs = caddr(exp_)
-    if member(op, list2(q_lsetq, q_lrsetq)).truthy() && listp(lhs) {
+    if list_member(op, list2(q_lsetq, q_lrsetq)).truthy() && listp(lhs) {
       lhs = cons(
         list1(caar(lhs)),
         mapcar(s => list2(list1(q_d_eval), s), cdr(lhs)),
       )
     }
-    if member(op, list2(q_rsetq, q_lrsetq)).truthy() {
+    if list_member(op, list2(q_rsetq, q_lrsetq)).truthy() {
       rhs = list2(list1(q_d_eval), rhs)
     }
     return preproc1(list3(list1(q_msetq), lhs, rhs))
@@ -1707,7 +1707,7 @@ fn preproc1(exp_ : Value) -> Value raise {
     let mut exp_ = car(preproc1(cdr(exp_)))
     exp_ = preprocdec(exp_)
     for var_ in cdr(exp_).iter() {
-      if member(car(exp_), list2(q_subroutine, q_function)).truthy() {
+      if list_member(car(exp_), list2(q_subroutine, q_function)).truthy() {
         symtabput(var_, q_ear_type, car(exp_)) |> ignore
       } else {
         symtabput(
@@ -1748,7 +1748,7 @@ fn preproc1(exp_ : Value) -> Value raise {
     }
     return preproc1(reverse(e))
   }
-  if member(op, list([q_subroutine, q_function, q_cprocedure])).truthy() {
+  if list_member(op, list([q_subroutine, q_function, q_cprocedure])).truthy() {
     // store subprogram name, (subprogram type), (return value type),
     // parameter list in the symbol table:
     // (($subroutine/$function/$cprocedure) {&type} (($name) $p1..$pn))

@@ -1616,7 +1616,7 @@ fn declare_index_properties_1(x : Value, l : Value) -> Value raise {
     |> ignore
   }
   if !every(
-      y => member(y, cdr(symval(q_d_known_index_properties))).truthy(),
+      y => list_member(y, cdr(symval(q_d_known_index_properties))).truthy(),
       cdr(l),
     ) {
     merr(

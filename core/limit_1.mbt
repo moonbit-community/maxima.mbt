@@ -745,11 +745,11 @@ fn count_atoms_matching(predicate : Value, expr : Value) -> Value raise {
     } else {
       Fix(0L)
     }
-  } else if member(caar(expr), symval(q_dummy_variable_operators)).truthy() {
+  } else if list_member(caar(expr), symval(q_dummy_variable_operators)).truthy() {
     // Don't count atoms that occur as a limit of %integrate, %sum, %product,
     // %limit etc.
     count_atoms_matching(predicate, cadr(expr))
-  } else if member(q_array, car(expr)).truthy() {
+  } else if list_member(q_array, car(expr)).truthy() {
     // Ignore array indices
     Fix(0L)
   } else {
@@ -832,7 +832,7 @@ fn simpinf_ic(exp_ : Value, infinity_count? : Value = Nil) -> Value raise {
 /// zeroa * inf = und etc. Each of ARGUMENTS is either a number, computed
 /// successfully by the recursive SIMPINF call, or maybe a %LIMIT noun-form.
 fn simpinf_times(arguments : Value) -> Value raise {
-  if member(Fix(0L), arguments).truthy() {
+  if list_member(Fix(0L), arguments).truthy() {
     if find_if(x => infinityp(x).truthy(), arguments).truthy() {
       q_d_und
     } else if every(x => atom(x), arguments) {
@@ -840,7 +840,7 @@ fn simpinf_times(arguments : Value) -> Value raise {
     } else {
       limit__exp()
     }
-  } else if member(q_d_infinity, arguments).truthy() {
+  } else if list_member(q_d_infinity, arguments).truthy() {
     if every(x => atom(x), arguments) {
       q_d_infinity
     } else {
@@ -939,7 +939,7 @@ fn limit__delete_duplicates_eql(l : Value) -> Value {
   let mut p = l
   while p is Cons(_) {
     let x = car(p)
-    if !member(x, cdr(p)).truthy() {
+    if !list_member(x, cdr(p)).truthy() {
       c.add(x)
     }
     p = cdr(p)
@@ -1285,7 +1285,7 @@ fn expand_trigs(x : Value, var_ : Value) -> Value raise {
   } else if (eq(caar(x), q_p_sin) || eq(caar(x), q_p_cos)) &&
     !free(cadr(x), var_).truthy() {
     d_trigexpand(x)
-  } else if member(q_array, car(x)).truthy() {
+  } else if list_member(q_array, car(x)).truthy() {
     // Some kind of array reference. Return it.
     x
   } else {

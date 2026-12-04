@@ -238,7 +238,7 @@ fn matcom__call(head : Value, args : Array[Value]) -> Value raise {
   } else if eq(head, q_equal) {
     lbool(equal(a0, a1))
   } else if eq(head, q_member) {
-    member(a0, a1)
+    list_member(a0, a1)
   } else if eq(head, q_list) {
     list(args)
   } else if eq(head, q_cons) {

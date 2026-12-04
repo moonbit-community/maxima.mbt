@@ -232,7 +232,7 @@ fn d_array(x : Value) -> Value raise {
     if symval(q_d_use_fast_arrays).truthy() {
       // Only the known type keywords denote an element type; any other
       // symbol is a (symbolic) dimension.
-      let typep = member(
+      let typep = list_member(
         cadr(x),
         list([q_d_any, q_d_fixnum, q_d_flonum, q_d_float, q_d_hashed, q_d_functional]),
       ).truthy()
@@ -1725,7 +1725,7 @@ fn mlisp__setting_list(var_ : Value, possible_values : Value) -> Unit {
     var_,
     lfunc("setting-list", args => {
       let v = arg(args, 1)
-      if member(v, possible_values) is Nil {
+      if list_member(v, possible_values) is Nil {
         mseterr(
           arg(args, 0),
           v,

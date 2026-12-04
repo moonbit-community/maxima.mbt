@@ -677,7 +677,7 @@ fn d_fourier_elim(l : Value, vars : Value) -> Value raise {
         acc = delete(q_d_emptyset, acc)
         if acc is Nil {
           q_d_emptyset
-        } else if member(t, acc).truthy() {
+        } else if list_member(t, acc).truthy() {
           q_d_universalset
         } else {
           share_fourier_elim__opapply(q_mor, acc)

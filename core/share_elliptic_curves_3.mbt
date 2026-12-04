@@ -382,7 +382,7 @@ fn ec_atkin(l : Value, glj : Value, x_hatp : Value, p : Value) -> Value raise {
               let rts = zn_nrt(z, ec__i(2), l, fs_n=list1(list2(l, Fix(1L))))
               for rt in rts.iter() {
                 let rt = num_mod(num_mul(ec__i(2), rt), l)
-                if member(rt, cs) is Nil {
+                if list_member(rt, cs) is Nil {
                   nr = one_plus(nr)
                   cs = cons(rt, cs)
                 }

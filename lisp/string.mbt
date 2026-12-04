@@ -39,7 +39,7 @@ pub fn lstring(x : Value) -> String {
       }
       sb.to_string()
     }
-    Sym(s) => if is_keyword_name(s.name) { s.name.substring(start=1) } else { s.name }
+    Sym(s) => if is_keyword_name(s.name) { s.name[1:].to_owned() } else { s.name }
     Nil => "nil"
     Char(c) => c.to_string()
     _ => ""

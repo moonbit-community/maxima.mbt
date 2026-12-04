@@ -1604,8 +1604,8 @@ fn intsc1(a : Value, b : Value, e : Value, ivar : Value) -> Value raise {
   let limit_diff = add2_star(b, mul2_star(Fix(-1L), a))
   let pi2 = symval(q_p_pi2)
   if !period(pi2, e, ivar).truthy() ||
-    member(a, symval(q_ear_infinities)).truthy() ||
-    member(b, symval(q_ear_infinities)).truthy() ||
+    list_member(a, symval(q_ear_infinities)).truthy() ||
+    list_member(b, symval(q_ear_infinities)).truthy() ||
     !(d_constantp(a).truthy() && d_constantp(b).truthy()) {
     // Exit if b or a is not a constant or if the integrand doesn't
     // appear to have a period of 2 pi.

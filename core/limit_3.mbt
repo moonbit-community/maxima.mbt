@@ -519,7 +519,7 @@ fn simplimit(exp_ : Value, var_ : Value, val : Value) -> Value raise {
   } else if eq(opr, q_mqapply) && eq(subfunname(exp_), q_d_psi) {
     simplim_dolpsi(subfunsubs(exp_), subfunargs(exp_), val)
   } else if eq(opr, var_) &&
-    member(q_array, car(exp_)).truthy() &&
+    list_member(q_array, car(exp_)).truthy() &&
     every(sub_exp => free(sub_exp, var_).truthy(), cdr(exp_)) {
     exp_ // LIMIT(B[I],B,INF); -> B[I]
   } else if symval(q_d_limsubst).truthy() {
@@ -1047,7 +1047,7 @@ fn simplimplus_dominance(
     }
   } else {
     let ratios = mapcar(term => simplimplus_term_ratio(term, i), terms)
-    if member(Nil, ratios).truthy() {
+    if list_member(Nil, ratios).truthy() {
       throw_tag(q_limit, t)
     } else if every(x => zerop2(x).truthy(), ratios) {
       // The infinities dominate. An infinity term still keeps the sum from
@@ -1059,7 +1059,7 @@ fn simplimplus_dominance(
       }
     } else if some(x => infinityp(x).truthy(), ratios) {
       answer
-    } else if member(q_d_und, ratios).truthy() {
+    } else if list_member(q_d_und, ratios).truthy() {
       q_d_und
     } else if !limit__memq(ilim, [q_d_inf, q_d_minf]) {
       // infinity has no direction to dominate with.

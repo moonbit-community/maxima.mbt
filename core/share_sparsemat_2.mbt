@@ -1211,8 +1211,8 @@ fn convert_to_sparse_matrix(
   let mut i = old_index_base
   for v0 in row_list_matrix.iter() {
     let v = if d_listp(v0).truthy() { cdr(v0) } else { v0 }
-    if (!ruse || member(i, rows_to_use).truthy()) &&
-      (!rnuse || !member(i, rows_not_to_use).truthy()) {
+    if (!ruse || list_member(i, rows_to_use).truthy()) &&
+      (!rnuse || !list_member(i, rows_not_to_use).truthy()) {
       let mut count = 0
       for u in v.iter() {
         if !d_zerop(u).truthy() {
@@ -1224,8 +1224,8 @@ fn convert_to_sparse_matrix(
       let mut jj = num_sub(renumber_columns, Fix(1L))
       let mut j = old_index_base
       for w in v.iter() {
-        if (!cuse || member(j, columns_to_use).truthy()) &&
-          (!cnuse || !member(j, columns_not_to_use).truthy()) {
+        if (!cuse || list_member(j, columns_to_use).truthy()) &&
+          (!cnuse || !list_member(j, columns_not_to_use).truthy()) {
           if renumber_columns.truthy() {
             jj = one_plus(jj)
           } else {

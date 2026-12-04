@@ -242,7 +242,7 @@ fn sheafa__select_columns(row : Value, cols_to_take : Value) -> Value raise {
   let new_row = Collector::new()
   let mut i = 1
   for v in cdr(row).iter() {
-    if member(int(i), cols_to_take).truthy() {
+    if list_member(int(i), cols_to_take).truthy() {
       new_row.add(v)
     }
     i += 1
@@ -697,7 +697,7 @@ fn find_good_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise 
     list_factors = q_done_unit_ideal
   } else {
     let terms = terms.result()
-    if member(Fix(1L), terms) is Nil {
+    if list_member(Fix(1L), terms) is Nil {
       sheafa__set_ldata_eqns(ldata, terms) |> ignore
     } else {
       sheafa__set_ldata_usedup(ldata, Fix(1L)) |> ignore
@@ -778,7 +778,7 @@ fn order_dichotomy(dich : Value) -> Value raise {
   let res = Collector::new()
   let mut i = length(all_factors)
   while i >= 0 {
-    if member(int(i), mult).truthy() {
+    if list_member(int(i), mult).truthy() {
       let mut mv = mult
       let mut dv = dich
       while mv is Cons(_) && dv is Cons(_) {

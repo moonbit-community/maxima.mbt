@@ -72,7 +72,7 @@ impl BfReal for Double with neg(a) {
 ///|
 impl BfReal for Double with expt(a, b) {
   // (expt x 2) only
-  guard b == 2.0
+  guard! b == 2.0
   a * a
 }
 
@@ -175,15 +175,17 @@ fn bf_test_run(
     bf_test_fc(p, k => x[k], (k, v) => con[co + k] = v)
   }
   let r1 = cobyla(n, m, x, rhobeg, rhoend, iprint, maxfun, w, iact, 0)
-  let s1 = "\{r1} \{bf_test_bits(x.iter())} \{bf_test_bits(w.iter())} \{out.to_string()}"
+  let s1 = "\{bf_test_bits(x.iter())} \{bf_test_bits(w.iter())} \{out.to_string()}"
   out.reset()
   // the bigfloat-package code on doubles
   let xb = x0.copy()
   let wb = Array::make(size, 0.0)
   let iactb = FixedArray::make(m + 1, 0)
   let r2 = bf_cobyla(n, m, xb, rhobeg, rhoend, iprint, maxfun, wb, iactb, 0)
-  let s2 = "\{r2} \{bf_test_bits(xb.iter())} \{bf_test_bits(wb.iter())} \{out.to_string()}"
+  let s2 = "\{bf_test_bits(xb.iter())} \{bf_test_bits(wb.iter())} \{out.to_string()}"
   @f2cl.output_hook.val = saved
+  assert_eq(r2.0, r1.0)
+  assert_eq(r2.1, r1.1)
   (s1, s2)
 }
 

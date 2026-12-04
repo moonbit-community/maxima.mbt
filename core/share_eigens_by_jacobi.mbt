@@ -9,7 +9,7 @@
 
 ///|
 fn d_eigens_by_jacobi(mm : Value, fld_name? : Value = q_d_floatfield) -> Value raise {
-  if !member(fld_name, list2(q_d_floatfield, q_d_bigfloatfield)).truthy() {
+  if !list_member(fld_name, list2(q_d_floatfield, q_d_bigfloatfield)).truthy() {
     merr("The field must either be 'floatfield' or 'bigfloatfield'", [])
     |> ignore
   }

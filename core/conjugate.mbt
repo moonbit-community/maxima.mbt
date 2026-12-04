@@ -468,7 +468,7 @@ fn manifestly_complex_p(e : Value) -> Value raise {
 ///|
 fn manifestly_nonreal_p(e : Value) -> Value raise {
   if symbolp(e) {
-    let m = member(e, list([q_d_und, q_d_ind, t, Nil]))
+    let m = list_member(e, list([q_d_und, q_d_ind, t, Nil]))
     if m.truthy() {
       return m
     }

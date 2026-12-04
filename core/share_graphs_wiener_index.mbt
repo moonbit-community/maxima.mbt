@@ -55,7 +55,7 @@ fn d_floyd_warshall(g : Value, options : Value) -> Value raise {
             default=Fix(1L),
             not_present=my_inf,
           )
-        } else if member(nth(i, vrts), neighbors(nth(j, vrts), g)).truthy() {
+        } else if list_member(nth(i, vrts), neighbors(nth(j, vrts), g)).truthy() {
           Fix(1L)
         } else {
           my_inf

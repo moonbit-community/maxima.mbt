@@ -267,7 +267,7 @@ fn pmmcond1(s : Value) -> Value raise {
 
 ///|
 fn pmidop(s : Value) -> Value raise {
-  lbool(listp(s) && !member(car(s), symval(q_ear_reswds)).truthy())
+  lbool(listp(s) && !list_member(car(s), symval(q_ear_reswds)).truthy())
 }
 
 ///|
@@ -542,7 +542,7 @@ fn pmstring(s : Value) -> Value raise {
 
 ///|
 fn pmid(s : Value) -> Value raise {
-  lbool(atom(s) && !member(s, list2(t, Nil)).truthy())
+  lbool(atom(s) && !list_member(s, list2(t, Nil)).truthy())
 }
 
 // ---------------------------------------------------------------------------
@@ -941,7 +941,7 @@ fn numprintlen(exp_ : Value) -> Value raise {
 fn fortcode(forms : Value) -> Value raise {
   mapcan(
     f => if atom(f) {
-      if member(f, list2(q_d_begin_group, q_d_end_group)).truthy() {
+      if list_member(f, list2(q_d_begin_group, q_d_end_group)).truthy() {
         Nil
       } else {
         fortexp(f)
@@ -1193,7 +1193,7 @@ fn fortranprecedence(op : Value) -> Value raise {
 fn fortstmt(stmt : Value) -> Value raise {
   if null(stmt) {
     Nil
-  } else if member(stmt, list2(q_d_begin_group, q_d_end_group)).truthy() {
+  } else if list_member(stmt, list2(q_d_begin_group, q_d_end_group)).truthy() {
     Nil
   } else if lisplabelp(stmt).truthy() {
     fortstmtno(stmt)
@@ -1445,9 +1445,9 @@ fn allgentran__do_loop_p(
   var_.truthy() &&
   lo.truthy() &&
   equal(car(nextexp), q_plus) &&
-  member(var_, nextexp).truthy() &&
-  member(car(exitcond), list2(q_greaterp, q_lessp)).truthy() &&
-  member(var_, exitcond).truthy()
+  list_member(var_, nextexp).truthy() &&
+  list_member(car(exitcond), list2(q_greaterp, q_lessp)).truthy() &&
+  list_member(var_, exitcond).truthy()
 }
 
 ///|

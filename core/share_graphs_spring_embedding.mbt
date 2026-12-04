@@ -91,7 +91,7 @@ fn random_positions(v_list : Value, dimension : Value) -> Value raise {
     }
   }
   for v in v_list.iter() {
-    if !member(v, fixed).truthy() {
+    if !list_member(v, fixed).truthy() {
       let x = num_sub(fw, mt_random(num_mul(Fix(2L), fw)))
       let y = num_sub(fw, mt_random(num_mul(Fix(2L), fw)))
       let z = num_sub(fw, mt_random(num_mul(Fix(2L), fw)))
@@ -242,7 +242,7 @@ fn d_spring_embedding(
 
         // Limit the displacement
         for v in vertices(g).iter() {
-          if !member(v, fixed).truthy() {
+          if !list_member(v, fixed).truthy() {
             let v_disp = gethash(v, vertex_displacement)
             let v_disp = mapcar(u => num_div(u, Fix(2L)), v_disp)
             let v_disp_abs = share_graphs__cl_sqrt(

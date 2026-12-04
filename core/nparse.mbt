@@ -81,7 +81,7 @@ fn alphabetp(n : Value) -> Value raise {
       if alpha_char_p(c) {
         t
       } else {
-        member(n, symval(q_ear_alphabet))
+        list_member(n, symval(q_ear_alphabet))
       }
     _ => Nil
   }
@@ -292,7 +292,7 @@ fn aliaslookup(op : Value) -> Value raise {
 
 ///|
 fn gobble_whitespace() -> Value raise {
-  while member(parse_tyipeek(), symval(q_ear_whitespace_chars)).truthy() {
+  while list_member(parse_tyipeek(), symval(q_ear_whitespace_chars)).truthy() {
     parse_tyi() |> ignore
   }
   Nil
@@ -391,7 +391,7 @@ fn operator_terminated_p(sym_ : Value) -> Value raise {
   if !alphabetp(Char(char_at(name, 1))).truthy() {
     return t
   }
-  member(parse_tyipeek(), symval(q_ear_whitespace_chars))
+  list_member(parse_tyipeek(), symval(q_ear_whitespace_chars))
 }
 
 ///|
@@ -697,7 +697,7 @@ fn scan_digits(
   while true {
     let c = parse_tyipeek()
     if !nparse__digitp_rb(c) {
-      if member(c, continuation_q).truthy() {
+      if list_member(c, continuation_q).truthy() {
         let ch = match parse_tyi() {
           Char(x) => Value::Char(char_upcase(x))
           v => v

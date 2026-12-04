@@ -129,7 +129,7 @@ fn foreach(
   ])
   let fcn = cdr(assoc(kw2, cdr(assoc(kw1, table))))
   let fn_form = list2(q_function, list3(q_lambda, list1(elt_), stmt))
-  if member(fcn, list2(q_mapc, q_map)).truthy() {
+  if list_member(fcn, list2(q_mapc, q_map)).truthy() {
     list3(q_progn, list3(fcn, fn_form, lst), Nil)
   } else {
     list3(fcn, fn_form, lst)
@@ -365,7 +365,7 @@ fn procforttem() -> Value raise {
 fn procfortcomm() -> Value raise {
   while true {
     let c0 = allgentran__rc()
-    if !member(c0, list([Char('c'), Char('C'), Char('*')])).truthy() {
+    if !list_member(c0, list([Char('c'), Char('C'), Char('*')])).truthy() {
       return c0
     }
     pprin2(c0) |> ignore
@@ -497,7 +497,7 @@ fn procactive() -> Value raise {
     let vexp = d_readvexp(symval(q_ear_currin))
     let vexptrm = symval(q_n_starvexptrm)
     meval(vexp) |> ignore
-    if member(vexptrm, list2(Char('\u{0}'), Char('>'))).truthy() {
+    if list_member(vexptrm, list2(Char('\u{0}'), Char('>'))).truthy() {
       let c = allgentran__rc()
       if equal(c, symval(q_ear_cr)) {
         return allgentran__rc()
@@ -534,7 +534,7 @@ fn d_readvexp(in_ : Value) -> Value raise {
     } else {
       gentranerr(q_e, Nil, Str("single > after active statement")) |> ignore
     }
-  } else if member(test_, list([Char(';'), Char('$'), Char('\u{0}')])).truthy() {
+  } else if list_member(test_, list([Char(';'), Char('$'), Char('\u{0}')])).truthy() {
     set(q_n_starvexptrm, test_) |> ignore
   }
   set(q_n_starvexptrm, Char('$')) |> ignore
@@ -555,7 +555,7 @@ fn concat2(str1 : Value, str2 : Value) -> Value raise {
 ///|
 fn outpath(fname : Value) -> Value raise {
   if symval(q_d_genoutpath).truthy() &&
-    !member(fname, list([q_d_all, t, Nil])).truthy() {
+    !list_member(fname, list([q_d_all, t, Nil])).truthy() {
     concat2(symval(q_d_genoutpath), fname)
   } else {
     fname
@@ -584,7 +584,7 @@ fn tempvar(type_ : Value) -> Value raise {
   if symval(q_d_tempvartype).truthy() {
     set(q_d_tempvartype, stripdollar1(symval(q_d_tempvartype))) |> ignore
   }
-  if member(type_, list2(Nil, Fix(0L))).truthy() {
+  if list_member(type_, list2(Nil, Fix(0L))).truthy() {
     type_ = symval(q_d_tempvartype)
   }
   if type_.truthy() {
@@ -596,7 +596,7 @@ fn tempvar(type_ : Value) -> Value raise {
   while true {
     tvar = implode(append(exploden(symval(q_d_tempvarname)), explode(num)))
     if markedvarp(tvar).truthy() ||
-      !member(getvartype(tvar), list2(type_, Nil)).truthy() {
+      !list_member(getvartype(tvar), list2(type_, Nil)).truthy() {
       num = num_add(Fix(1L), num)
       continue
     }
@@ -668,7 +668,7 @@ fn symtabput(name : Value, type_ : Value, value : Value) -> Value raise {
   let st = symval(q_ear_symboltable)
   let name = if name.truthy() { name } else { car(st) }
   set(q_ear_symboltable, cons(name, delete1(name, st))) |> ignore
-  if member(type_, list2(q_ear_type, q_ear_params)).truthy() {
+  if list_member(type_, list2(q_ear_type, q_ear_params)).truthy() {
     put(name, type_, value)
   } else if type_.truthy() {
     let v = type_
@@ -704,7 +704,7 @@ fn symtabget(name : Value, type_ : Value) -> Value raise {
   }
   if !name.truthy() {
     symval(q_ear_symboltable)
-  } else if member(type_, list([q_ear_type, q_ear_params, q_ear_decs])).truthy() {
+  } else if list_member(type_, list([q_ear_type, q_ear_params, q_ear_decs])).truthy() {
     get(name, type_)
   } else {
     assoc(type_, get(name, q_ear_decs))
@@ -718,7 +718,7 @@ fn symtabrem(name : Value, type_ : Value) -> Value raise {
   if !type_.truthy() {
     let r = delete1(name, st)
     set(q_ear_symboltable, if r.truthy() { r } else { list1(q_ear_main) })
-  } else if member(type_, list([q_ear_type, q_ear_params, q_ear_decs])).truthy() {
+  } else if list_member(type_, list([q_ear_type, q_ear_params, q_ear_decs])).truthy() {
     remprop(name, type_)
   } else {
     let v = type_
@@ -760,7 +760,7 @@ fn d_setgentranlang(a : Value) -> Value raise {
 
 ///|
 fn imptype(var_ : Value) -> Value raise {
-  if member(
+  if list_member(
       car(exploden(var_)),
       list([
         Char('i'),
@@ -806,7 +806,7 @@ fn delinstk(pr : Value) -> Value raise {
 ///|
 /// Remove all occurrences of a filepair from the output file stack.
 fn delstk(pr : Value) -> Value raise {
-  while member(pr, cdr(reverse(symval(q_ear_outstk)))).truthy() {
+  while list_member(pr, cdr(reverse(symval(q_ear_outstk)))).truthy() {
     popstk(pr) |> ignore
   }
   Nil
@@ -1004,7 +1004,7 @@ fn lispcondp(stmt : Value) -> Value raise {
 ///|
 fn lispdefp(form : Value) -> Value raise {
   if listp(form) {
-    member(car(form), symval(q_ear_lispdefops))
+    list_member(car(form), symval(q_ear_lispdefops))
   } else {
     Nil
   }
@@ -1020,7 +1020,7 @@ fn lispexpp(form : Value) -> Value raise {
   if atom(form) {
     return t
   }
-  let m = member(
+  let m = list_member(
     car(form),
     append(symval(q_ear_lisparithexpops), symval(q_ear_lisplogexpops)),
   )
@@ -1028,7 +1028,7 @@ fn lispexpp(form : Value) -> Value raise {
     return m
   }
   lbool(
-    !member(
+    !list_member(
       car(form),
       append(
         append(symval(q_ear_lispstmtops), symval(q_ear_lispstmtgpops)),
@@ -1058,12 +1058,12 @@ fn lisplogexpp(form : Value) -> Value raise {
   if atom(form) {
     return t
   }
-  let m = member(car(form), symval(q_ear_lisplogexpops))
+  let m = list_member(car(form), symval(q_ear_lisplogexpops))
   if m.truthy() {
     return m
   }
   lbool(
-    !member(
+    !list_member(
       car(form),
       append(
         append(symval(q_ear_lisparithexpops), symval(q_ear_lispstmtops)),
@@ -1097,13 +1097,13 @@ fn lispstmtp(form : Value) -> Value raise {
   if atom(form) {
     return t
   }
-  let m = member(car(form), symval(q_ear_lispstmtops))
+  let m = list_member(car(form), symval(q_ear_lispstmtops))
   if m.truthy() {
     return m
   }
   lbool(
     atom(car(form)) &&
-    !member(
+    !list_member(
       car(form),
       append(
         append(symval(q_ear_lisparithexpops), symval(q_ear_lisplogexpops)),
@@ -1116,7 +1116,7 @@ fn lispstmtp(form : Value) -> Value raise {
 ///|
 fn lispstmtgpp(form : Value) -> Value raise {
   if listp(form) {
-    member(car(form), symval(q_ear_lispstmtgpops))
+    list_member(car(form), symval(q_ear_lispstmtgpops))
   } else {
     Nil
   }
@@ -1175,7 +1175,7 @@ fn implicitp(type_ : Value) -> Value raise {
 
 ///|
 fn inttypep(type_ : Value) -> Value raise {
-  let m = member(type_, list([q_integer, q_int, q_long, q_short]))
+  let m = list_member(type_, list([q_integer, q_int, q_long, q_short]))
   if m.truthy() {
     return m
   }
@@ -1243,7 +1243,7 @@ fn insertcommas(lst : Value) -> Value raise {
 /// MEVALP without the call to MERROR.
 fn noerrmevalp(pred : Value) -> Value raise {
   let ans = mevalp1(pred)
-  if member(ans, list2(t, Nil)).truthy() {
+  if list_member(ans, list2(t, Nil)).truthy() {
     ans
   } else {
     q_d_unknown
@@ -1489,7 +1489,7 @@ fn safe_caar(x : Value) -> Value raise {
 /// Translate forms from Maxima's internal representation into Lisp.
 fn franz(form : Value) -> Value raise {
   mapcar(
-    f => if member(f, list2(q_d_begin_group, q_d_end_group)).truthy() {
+    f => if list_member(f, list2(q_d_begin_group, q_d_end_group)).truthy() {
       f
     } else if macexpp(f).truthy() {
       franzexp(f, Fix(0L), f)
@@ -1641,7 +1641,7 @@ fn franzexp(exp_ : Value, ind : Value, context : Value) -> Value raise {
     }
   } else {
     // mark undeclared array indices for [...] in C
-    if member(q_array, car(exp_)).truthy() {
+    if list_member(q_array, car(exp_)).truthy() {
       put(stripdollar1(caar(exp_)), q_array, t) |> ignore
     }
     cons(
@@ -1697,7 +1697,7 @@ fn itemtype(item : Value) -> Value raise {
 ///|
 /// A purely syntactic mechanism to display floats as doubles.
 fn dfix(c : Value) -> Value raise {
-  if member(c, list([Char('e'), Char('d'), Char('E'), Char('D')])).truthy() {
+  if list_member(c, list([Char('e'), Char('d'), Char('E'), Char('D')])).truthy() {
     Char('d')
   } else {
     c
@@ -1709,7 +1709,7 @@ fn double(num : Value) -> Value raise {
   if floatp(num) {
     let mut dnum = exploden(num)
     dnum = mapcar(c => dfix(c), dnum)
-    if !member(Char('d'), dnum).truthy() {
+    if !list_member(Char('d'), dnum).truthy() {
       dnum = append(dnum, list2(Char('d'), Char('0')))
     }
     implode(dnum)
@@ -1743,18 +1743,18 @@ fn simptimes1(terms : Value) -> Value raise {
   let one = list2(Fix(1L), Flo(1.0))
   let mut terms = mapcan(
     trm => if atom(trm) {
-      if member(trm, one).truthy() {
+      if list_member(trm, one).truthy() {
         Nil
-      } else if member(trm, list2(Fix(-1L), Flo(-1.0))).truthy() {
+      } else if list_member(trm, list2(Fix(-1L), Flo(-1.0))).truthy() {
         neg = !neg
         Nil
       } else {
         list1(trm)
       }
-    } else if eq(car(trm), q_minus) && member(cadr(trm), one).truthy() {
+    } else if eq(car(trm), q_minus) && list_member(cadr(trm), one).truthy() {
       neg = !neg
       Nil
-    } else if eq(car(trm), q_quotient) && member(cadr(trm), one).truthy() {
+    } else if eq(car(trm), q_quotient) && list_member(cadr(trm), one).truthy() {
       denoms = aconc(denoms, caddr(trm))
       Nil
     } else {
@@ -1796,7 +1796,7 @@ fn simptimes2(terms : Value) -> Value raise {
 ///|
 /// The Lisp equivalent of a statement.
 fn franzstmt(stmt : Value) -> Value raise {
-  if member(safe_caar(stmt), list2(q_msetq, q_mdo)).truthy() {
+  if list_member(safe_caar(stmt), list2(q_msetq, q_mdo)).truthy() {
     set(q_lefttype, exptype(cadr(stmt))) |> ignore
   }
   if null(stmt) {
@@ -2284,7 +2284,7 @@ fn macstmtp(stmt : Value) -> Value raise {
     t
   } else if atom(car(stmt)) {
     Nil
-  } else if member(
+  } else if list_member(
       caar(stmt),
       list([
         q_mcond,
@@ -2310,7 +2310,7 @@ fn macstmtp(stmt : Value) -> Value raise {
 fn macstmtgpp(stmt : Value) -> Value raise {
   if null(stmt) || atom(stmt) || atom(car(stmt)) {
     Nil
-  } else if member(caar(stmt), list([q_mprog, q_mprogn, q_d_ev])).truthy() {
+  } else if list_member(caar(stmt), list([q_mprog, q_mprogn, q_d_ev])).truthy() {
     t
   } else {
     Nil

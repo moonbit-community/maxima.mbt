@@ -101,7 +101,7 @@ fn logarc(f : Value, x : Value) -> Value raise {
 fn partial_logarc(e : Value, l : Value) -> Value raise {
   if atom(e) {
     e
-  } else if arcp(caar(e)).truthy() && member(caar(e), l) is Nil {
+  } else if arcp(caar(e)).truthy() && list_member(caar(e), l) is Nil {
     logarc(caar(e), partial_logarc(cadr(e), l))
   } else {
     recur_apply(

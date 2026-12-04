@@ -289,7 +289,7 @@ fn properties(x : Value) -> Value raise {
     // AT THIS POINT WE MIGHT WANT TO TRY TO TEST ALL CHARS IN STRING ...
     let s = lstring(x)
     return if s.length() > 0 &&
-      member(Char(char_at(s, 0)), symval(q_ear_alphabet)).truthy() {
+      list_member(Char(char_at(s, 0)), symval(q_ear_alphabet)).truthy() {
       list2(list1(q_mlist), q_d_alphabetic)
     } else {
       list1(list1(q_mlist))

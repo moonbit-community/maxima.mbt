@@ -394,7 +394,7 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
         } else if at {
           let low = string_downcase(s)
           if low.length() > 0 {
-            string_upcase(low.substring(end=1)) + low.substring(start=1)
+            string_upcase(low[:1].to_owned()) + low[1:].to_owned()
           } else {
             low
           }
@@ -596,7 +596,7 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
 ///|
 fn group_digits(s : String) -> String {
   let neg = s.has_prefix("-")
-  let digits = if neg { s.substring(start=1) } else { s }
+  let digits = if neg { s[1:] } else { s[:] }
   let sb = StringBuilder::new()
   let n = digits.length()
   for i in 0..<n {
@@ -651,9 +651,8 @@ pub fn format_fixed(x : Double, w : Int?, d : Int?, plus : Bool) -> String {
       } else {
         digits
       }
-      let ip = padded.substring(end=padded.length() - dn)
-      let fp = padded.substring(start=padded.length() - dn)
-      sign + ip + "." + fp
+      let split = padded.length() - dn
+      "\{sign}\{padded[:split]}.\{padded[split:]}"
     }
     None => {
       let s = float_to_string(a)
@@ -665,7 +664,7 @@ pub fn format_fixed(x : Double, w : Int?, d : Int?, plus : Bool) -> String {
         } else if e >= digits.length() {
           digits + "0".repeat(e - digits.length()) + ".0"
         } else {
-          digits.substring(end=e) + "." + digits.substring(start=e)
+          "\{digits[:e]}.\{digits[e:]}"
         }
         ignore(w)
         sign + body
@@ -712,19 +711,14 @@ pub fn format_exp(x : Double, d : Int?) -> String {
         sign + m + "." + expstr
       } else {
         let ms = if m.length() <= dn { "0".repeat(dn + 1 - m.length()) + m } else { m }
-        sign +
-        ms.substring(end=ms.length() - dn) +
-        "." +
-        ms.substring(start=ms.length() - dn) +
-        expstr
+        let split = ms.length() - dn
+        "\{sign}\{ms[:split]}.\{ms[split:]}\{expstr}"
       }
     }
-    None =>
-      sign +
-      digits.substring(end=1) +
-      "." +
-      (if digits.length() > 1 { digits.substring(start=1) } else { "0" }) +
-      expstr
+    None => {
+      let frac = if digits.length() > 1 { digits[1:] } else { "0"[:] }
+      "\{sign}\{digits[:1]}.\{frac}\{expstr}"
+    }
   }
 }
 
@@ -838,21 +832,21 @@ fn cardinal_english(n : BigInt) -> String {
 fn ordinal_english(n : Int) -> String {
   let c = cardinal_english(BigInt::from_int(n))
   if c.has_suffix("one") {
-    c.substring(end=c.length() - 3) + "first"
+    "\{c[:c.length() - 3]}first"
   } else if c.has_suffix("two") {
-    c.substring(end=c.length() - 3) + "second"
+    "\{c[:c.length() - 3]}second"
   } else if c.has_suffix("three") {
-    c.substring(end=c.length() - 5) + "third"
+    "\{c[:c.length() - 5]}third"
   } else if c.has_suffix("five") {
-    c.substring(end=c.length() - 4) + "fifth"
+    "\{c[:c.length() - 4]}fifth"
   } else if c.has_suffix("eight") {
     c + "h"
   } else if c.has_suffix("nine") {
-    c.substring(end=c.length() - 1) + "th"
+    "\{c[:c.length() - 1]}th"
   } else if c.has_suffix("twelve") {
-    c.substring(end=c.length() - 2) + "fth"
+    "\{c[:c.length() - 2]}fth"
   } else if c.has_suffix("y") {
-    c.substring(end=c.length() - 1) + "ieth"
+    "\{c[:c.length() - 1]}ieth"
   } else {
     c + "th"
   }

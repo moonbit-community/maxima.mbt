@@ -1411,7 +1411,7 @@ fn make_scene_2d(args : Value) -> Value raise {
   let parts : Array[Value] = []
   if !(
       symval(q_ear_multiplot_is_active).truthy() ||
-      member(
+      list_member(
         get_option(q_d_terminal),
         list([
           q_d_eps, q_d_epslatex, q_d_epslatex_standalone, q_d_cairolatex_pdf,
@@ -2008,7 +2008,7 @@ fn draw_gnuplot(args : Value) -> Value raise {
   }
   let terminal = get_option(q_d_terminal)
   let isanimatedgif = equal(terminal, q_d_animated_gif)
-  let ismultipage = member(
+  let ismultipage = list_member(
     terminal,
     list([
       q_d_multipage_pdf, q_d_multipage_pdfcairo, q_d_multipage_eps, q_d_multipage_eps_color,
@@ -2291,7 +2291,7 @@ fn draw_gnuplot(args : Value) -> Value raise {
         f("set origin ~a, ~a~%", [origin1, origin2])
         if !(
             symval(q_ear_multiplot_is_active).truthy() ||
-            member(
+            list_member(
               get_option(q_d_terminal),
               list([
                 q_d_epslatex, q_d_epslatex_standalone, q_d_cairolatex_pdf, q_d_cairolatex_pdf_standalone,
@@ -2441,7 +2441,7 @@ fn draw_gnuplot(args : Value) -> Value raise {
     }
     write_file(lstring(gfn), get_output_stream_string(cmdstorage))
     // get the plot
-    let screen = member(
+    let screen = list_member(
       get_option(q_d_terminal),
       list([q_d_screen, q_d_aquaterm, q_d_wxt, q_d_x11, q_d_qt, q_d_windows]),
     ).truthy()
@@ -2624,7 +2624,7 @@ fn d_draw_file(opts : Value) -> Value raise {
 /// only the newest window is active. This function activates any other
 /// previous window at will.
 fn d_activate_window(term : Value, num : Value) -> Value raise {
-  if !member(term, list([q_d_screen, q_d_wxt, q_d_aquaterm])).truthy() ||
+  if !list_member(term, list([q_d_screen, q_d_wxt, q_d_aquaterm])).truthy() ||
     !integerp(num) ||
     num_lt(num, Fix(0L)) {
     merr("draw: Incorrect terminal or window number", []) |> ignore

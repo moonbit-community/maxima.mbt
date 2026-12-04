@@ -50,9 +50,9 @@ jobs:
           git diff --exit-code -- '*.mbti'
 
   core-unit:
-    # Compiling core's test binaries needs ~13 GB of memory: more than the
-    # macOS runners have. The SLATEC value tests are bit-exact against SBCL
-    # on macOS (see the build job), so only the others run here.
+    # Use native debug here to avoid the release C optimizer on core's large
+    # test driver. The build and Maxima test suite jobs still exercise release.
+    # SLATEC's reference values are bit-exact against macOS, not Linux.
     name: Core unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -65,8 +65,8 @@ jobs:
       - name: Fetch the Maxima source tree
         run: tools/fetch-maxima.sh
       - run: moon update
-      - run: moon test --release core -f 'lisp eval*'
-      - run: moon test --release core -f 'smoke*'
+      - run: /usr/bin/time -v moon test -j 1 core -f 'lisp eval*'
+      - run: /usr/bin/time -v moon test -j 1 core -f 'smoke*'
 
   testsuite:
     name: Maxima test suite (${{ matrix.suite }})

@@ -1126,7 +1126,7 @@ fn d_linear_variables(
   for v in vari.iter() {
     for weqn in dim_3__zip(var_eqns, eqns) {
       let (w, eqn) = weqn
-      if member(v, w).truthy() {
+      if list_member(v, w).truthy() {
         setf_car(mon, v) |> ignore
         let tem = pcoeff(eqn, mon)
         if num_gt(pdegree(eqn, v), int(1)) {
@@ -1134,7 +1134,7 @@ fn d_linear_variables(
         } else if numberp(tem) {
           ()
         } else if constants.truthy() &&
-          every(x => member(x, constants).truthy(), list_variables(tem)) {
+          every(x => list_member(x, constants).truthy(), list_variables(tem)) {
           ()
         } else {
           vari = delete(v, vari)
@@ -1284,10 +1284,10 @@ fn repeat_ok1(i : Value, j : Value, lis : Value, nrepeats : Value) -> Value rais
   if eql(i, j) {
     n = int(1)
   }
-  if member(i, lis).truthy() {
+  if list_member(i, lis).truthy() {
     n = num_add(n, int(1))
   }
-  if member(j, lis).truthy() {
+  if list_member(j, lis).truthy() {
     n = num_add(n, int(1))
   }
   if num_gt(n, nrepeats) {
@@ -1295,7 +1295,7 @@ fn repeat_ok1(i : Value, j : Value, lis : Value, nrepeats : Value) -> Value rais
   } else {
     let mut x = lis
     while consp(x) {
-      if member(car(x), cdr(x)).truthy() {
+      if list_member(car(x), cdr(x)).truthy() {
         n = num_add(n, int(1))
       }
       x = cdr(x)
@@ -1353,7 +1353,7 @@ fn extract_cof1(f : Value, vars : Value) -> Value raise {
   if !affine_polynomialp(f).truthy() {
     f = numerator(f)
   }
-  if member(car(f), vars).truthy() {
+  if list_member(car(f), vars).truthy() {
     let c = Collector::new()
     let mut l = cdr(f)
     while consp(l) {

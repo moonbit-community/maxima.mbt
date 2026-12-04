@@ -886,7 +886,7 @@ fn init_sinint() -> Unit raise {
     lfunc("integrate_use_rootsof-assign", args => {
       let var_ = arg(args, 0)
       let val = arg(args, 1)
-      if member(val, possible_values) is Nil {
+      if list_member(val, possible_values) is Nil {
         mseterr(
           var_,
           val,

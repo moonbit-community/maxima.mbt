@@ -327,7 +327,7 @@ fn ezgcd(pfl : Value, vl : Value, modulus : Value) -> Value raise {
   let mut pfl = pfl
   let mut temp = numberinlistp(pfl)
   if temp.truthy() {
-    if member(Fix(1L), pfl).truthy() || member(Fix(-1L), pfl).truthy() {
+    if list_member(Fix(1L), pfl).truthy() || list_member(Fix(-1L), pfl).truthy() {
       return cons(Fix(1L), pfl)
     }
     let temp = oldgcdl(temp, remove_equal(temp, pfl))
@@ -768,7 +768,7 @@ fn fastcont(p : Value) -> Value raise {
     set(q_genvar, oldgenvar) |> ignore
     let temp = numberinlistp(tppl)
     if temp.truthy() {
-      if member(Fix(1L), tppl).truthy() || member(Fix(-1L), tppl).truthy() {
+      if list_member(Fix(1L), tppl).truthy() || list_member(Fix(-1L), tppl).truthy() {
         ans = Fix(1L)
       } else {
         ans = oldgcdl(temp, remove_equal(temp, tppl))

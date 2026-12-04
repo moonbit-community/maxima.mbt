@@ -882,11 +882,11 @@ fn mpr_num(atom_ : Value) -> Value raise {
   }
   let r = exploden(atom_)
   let exponent = {
-    let e = member(Char('e'), r)
+    let e = list_member(Char('e'), r)
     if e.truthy() {
       e
     } else {
-      member(Char('E'), r)
+      list_member(Char('E'), r)
     }
   }
   if exponent is Nil {
@@ -897,11 +897,11 @@ fn mpr_num(atom_ : Value) -> Value raise {
   } else {
     let rr = reverse(r)
     let m = {
-      let e = member(Char('e'), rr)
+      let e = list_member(Char('e'), rr)
       if e.truthy() {
         e
       } else {
-        member(Char('E'), rr)
+        list_member(Char('E'), rr)
       }
     }
     let firstpart = nreverse(cdr(m))

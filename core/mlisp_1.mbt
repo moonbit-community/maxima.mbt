@@ -161,7 +161,7 @@ fn mapply1(fn_ : Value, args : Value, fnname : Value, form : Value) -> Value rai
       ])
       |> ignore
     }
-    if member(Fix(0L), args).truthy() {
+    if list_member(Fix(0L), args).truthy() {
       merr("apply: no such ~M element: ~M", [
         Str(if eq(caar(fn_), q_mlist) { "list" } else { "matrix" }),
         cons(list1(q_mlist), args),

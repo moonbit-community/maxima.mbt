@@ -41,7 +41,7 @@ fn simp__pctlog(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise 
     return r
   }
   // Check evaluation in bigfloat precision.
-  if !member(q_simp, cdar(form)).truthy() {
+  if !list_member(q_simp, cdar(form)).truthy() {
     let r = big_float_eval(mop(form), y)
     if r.truthy() {
       return r
@@ -126,7 +126,7 @@ fn simp__pctlog(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise 
 /// It's called by ORDMEXPT in cases where (TAKE '(%LOG) ...) could result
 /// in infinite recursion.
 fn simpln1(w : Value) -> Value raise {
-  let simped = lbool(member(q_simp, cdar(w)).truthy())
+  let simped = lbool(list_member(q_simp, cdar(w)).truthy())
   // Don't lie to SIMPLIFYA (2nd arg)!
   simplifya(
     list3(list1(q_mtimes), caddr(w), simplifya(list2(list1(q_p_log), cadr(w)), simped)),
@@ -404,7 +404,7 @@ fn simptimes(x : Value, w : Value, z : Value) -> Value raise {
       } else if eq(caar(w), q_mrat) {
         if eqnflag.truthy() ||
           matrixflag.truthy() ||
-          (sumflag.truthy() && !member(q_trunc, cdar(w)).truthy()) ||
+          (sumflag.truthy() && !list_member(q_trunc, cdar(w)).truthy()) ||
           spsimpcases(cdr(x), w).truthy() {
           w = ratdisrep(w)
           continue
@@ -524,7 +524,7 @@ fn spsimpcases(l : Value, e : Value) -> Value raise {
   for u in l.iter() {
     if mbagp(u).truthy() ||
       (
-        !atom(u) && eq(caar(u), q_p_sum) && !member(q_trunc, cdar(e)).truthy()
+        !atom(u) && eq(caar(u), q_p_sum) && !list_member(q_trunc, cdar(e)).truthy()
       ) {
       return t
     }

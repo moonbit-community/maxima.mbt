@@ -320,12 +320,12 @@ fn ffloat_to_string(
   let out = StringBuilder::new()
   let len = string.length()
   if (e == 0 && exponent_zero is Some(_)) || e > 0 {
-    out.write_string(string.substring(end=len.min(e)))
+    out.write_view(string[:len.min(e)])
     for _ in 0..<(e - len) {
       out.write_char('0')
     }
     out.write_char('.')
-    out.write_string(string.substring(start=len.min(e)))
+    out.write_view(string[len.min(e):])
     match fdigits {
       Some(fd) =>
         for _ in 0..<(fd - (len - len.min(e))) {
@@ -341,7 +341,7 @@ fn ffloat_to_string(
     match fdigits {
       Some(fd) => {
         let end = len.min(fmin.unwrap_or(0).max(fd + e))
-        out.write_string(string.substring(end=end.max(0)))
+        out.write_view(string[:end.max(0)])
         for _ in 0..<(fd + e - len) {
           out.write_char('0')
         }

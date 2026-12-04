@@ -86,7 +86,7 @@ fn reduce_to_prime_implicants(numvar : Value, minterms : Value) -> Value raise {
     }
     let cov = covered
     minterms = remove_duplicates(
-      remove_if(implicant => member(implicant, cov).truthy(), implicants),
+      remove_if(implicant => list_member(implicant, cov).truthy(), implicants),
       pred2=(a, b) => equal(a, b),
     )
   }
@@ -270,7 +270,7 @@ fn transform_to_intermediate(
 ) -> Value raise {
   if consp(expr) &&
     consp(car(expr)) &&
-    member(caar(expr), list([q_mand, q_mor, q_mnot])).truthy() {
+    list_member(caar(expr), list([q_mand, q_mor, q_mnot])).truthy() {
     cons(
       car(expr),
       mapcar(x => transform_to_intermediate(x, substitution_table), cdr(expr)),

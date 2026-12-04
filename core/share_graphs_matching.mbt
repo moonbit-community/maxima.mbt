@@ -169,7 +169,7 @@ fn get_cover_from_matching(gr : Value, a : Value, matching : Value) -> Value rai
       }
     }
     maphash(
-      (u, v) => if member(v, a).truthy() {
+      (u, v) => if list_member(v, a).truthy() {
         if gethash(v, prev) is Nil {
           cov = cons(v, cov)
         } else {
@@ -283,7 +283,7 @@ fn maximum_matching_general(gr : Value) -> Value raise {
                 sethash(v_main, dfsnum, int(dfsnum_curr)) |> ignore
                 dfsnum_curr = dfsnum_curr + 1
               }
-              if member(w_main, unmatched_vertices).truthy() &&
+              if list_member(w_main, unmatched_vertices).truthy() &&
                 !num_eq(w_main, first_vertex) {
                 // we found an augmented path
                 sethash(w_main, prev, v) |> ignore

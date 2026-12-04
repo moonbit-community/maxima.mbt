@@ -284,7 +284,7 @@ fn mathml_atom(x : Value, l : Value, r : Value) -> Value raise {
     }
   } else {
     // adapted from mactex.lisp
-    let s = if member(
+    let s = if list_member(
         marray_type(x),
         list([q_array, q_hash_table, q_d_functional]),
       ).truthy() {

@@ -737,7 +737,7 @@ fn primep(n : Value) -> Value raise {
   } else if evenp(n) {
     lbool(num_eq(n, Fix(2L)))
   } else if num_le(n, symval(q_ear_largest_small_prime)) {
-    if member(n, symval(q_ear_small_primes)).truthy() {
+    if list_member(n, symval(q_ear_small_primes)).truthy() {
       t
     } else {
       Nil
@@ -758,7 +758,7 @@ fn primep(n : Value) -> Value raise {
     primep_small(n, ifactor__bases(12))
   } else if num_lt(n, ifactor__b2) {
     primep_small(n, ifactor__bases(13))
-  } else if member(n, symval(q_ear_large_primes)).truthy() {
+  } else if list_member(n, symval(q_ear_large_primes)).truthy() {
     t
   } else {
     primep_prob(n)
@@ -1137,7 +1137,7 @@ fn ifactor__boolean_setting(var_ : Value) -> Unit raise {
     var_,
     lfunc("boolean-setting", args => {
       let v = arg(args, 1)
-      if member(v, list2(t, Nil)) is Nil {
+      if list_member(v, list2(t, Nil)) is Nil {
         let names = [princ_to_string(stripdollar(t)), princ_to_string(stripdollar(Nil))]
         mseterr(
           arg(args, 0),

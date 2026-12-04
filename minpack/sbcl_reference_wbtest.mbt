@@ -106,15 +106,12 @@ fn quote_text(t : String) -> String {
 fn ref_case(body : (StringBuilder) -> Unit raise) -> String raise {
   let s = StringBuilder()
   let text = StringBuilder()
-  let saved = @f2cl.output_hook.val
-  @f2cl.output_hook.val = t => text.write_string(t)
-  body(s) catch {
-    e => {
-      @f2cl.output_hook.val = saved
-      raise e
-    }
+  {
+    let saved = @f2cl.output_hook.val
+    @f2cl.output_hook.val = t => text.write_string(t)
+    defer { @f2cl.output_hook.val = saved }
+    body(s)
   }
-  @f2cl.output_hook.val = saved
   s.write_string(" s\"" + quote_text(text.to_string()) + "\"")
   s.to_string()
 }

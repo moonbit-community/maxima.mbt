@@ -287,7 +287,7 @@ fn defmfun_keywords(
       // The valid keywords are always verb forms ($foo), so we need to
       // convert OPT to a verb form to be able to match the keywords.
       if valid_keywords is Nil ||
-        member(d_verbify(opt), valid_keywords).truthy() {
+        list_member(d_verbify(opt), valid_keywords).truthy() {
         let v = d_verbify(opt)
         let name = symbol_name(v)
         list2(kw(name.substring(start=1)), val)

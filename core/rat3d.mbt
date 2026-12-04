@@ -853,7 +853,7 @@ fn retfactor(x : Value, fn_ : Value, l : Value) -> Value raise {
       a = cddr(a)
     } else {
       a = map2c(q_retfactor1, a)
-      if member(Fix(0L), a).truthy() {
+      if list_member(Fix(0L), a).truthy() {
         return Fix(0L)
       }
       a = with_specials(

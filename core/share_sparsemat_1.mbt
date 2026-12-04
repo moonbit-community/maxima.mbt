@@ -792,7 +792,7 @@ fn sp_reset_list_of_all_columns_occurring(sp_mat : Value) -> Value raise {
     let n = length(this_row)
     for jj = 0; jj < n; jj = jj + 2 {
       let ind = aref1(this_row, jj)
-      if ind.truthy() && !member(ind, temp).truthy() {
+      if ind.truthy() && !list_member(ind, temp).truthy() {
         c.add(ind)
       }
     }

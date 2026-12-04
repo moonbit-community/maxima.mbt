@@ -713,7 +713,7 @@ fn oldcontent2(x : Value, gcd_ : Value) -> Value raise {
 ///|
 fn contsort(x : Value) -> Value raise {
   let x = coefl(x)
-  if member(Fix(1L), x).truthy() {
+  if list_member(Fix(1L), x).truthy() {
     list1(Fix(1L))
   } else if cdr(x) is Nil {
     x

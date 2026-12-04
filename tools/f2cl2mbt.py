@@ -1828,7 +1828,7 @@ def call_code(ctx, fsym, args, funcall=False):
         if isinstance(pt, tuple) and pt[0] == "A":
             base, off, at = array_arg(ctx, a)
             if at != pt:
-                return array_type_error(ctx, at, pt, i, name), slots
+                return array_type_error(ctx, at, pt, i, name, slots), slots
             out.append(base)
             if cd is not None and cd.needs_off.get(pnames[i]):
                 out.append(off)
@@ -1837,7 +1837,7 @@ def call_code(ctx, fsym, args, funcall=False):
         elif isinstance(pt, tuple) and pt[0] == "AO":
             base, off, at = array_arg(ctx, a)
             if at != ("A", pt[1]):
-                return array_type_error(ctx, at, pt, i, name), slots
+                return array_type_error(ctx, at, pt, i, name, slots), slots
             out.append(base)
             out.append(off)
         elif isinstance(pt, tuple) and pt[0] == "FN":
@@ -1861,15 +1861,18 @@ LISP_ELEM = {"D": "DOUBLE-FLOAT", "I": "(SIGNED-BYTE 32)", "C": "(COMPLEX DOUBLE
              "B": "T", "F": "SINGLE-FLOAT"}
 
 
-def array_type_error(ctx, at, pt, i, name):
+def array_type_error(ctx, at, pt, i, name, slots):
     """A call passing an array of the wrong element type (Fortran storage
     association, e.g. DLSODES passing part of RWORK as DSTODE's IWM): SBCL
     signals a TYPE-ERROR on entry to the callee."""
     if not ctx.fd.raises:
         raise TransError("array type mismatch %s %s arg %d of %s in non-raising %s" % (
             at, pt, i, name, ctx.fd.name))
-    return 'fail("TYPE-ERROR: argument %d of %s: an array of %s is not of type (ARRAY %s)")' % (
+    code = 'fail("TYPE-ERROR: argument %d of %s: an array of %s is not of type (ARRAY %s)")' % (
         i + 1, name.upper(), LISP_ELEM[at[1]], LISP_ELEM[pt[1]])
+    if len(slots) > 1:
+        return "(%s : %s)" % (code, ret_type([t for _, t in slots]))
+    return code
 
 
 def fn_value(name, sig):
@@ -3521,15 +3524,12 @@ fn quote_text(t : String) -> String {
 fn ref_case(body : (StringBuilder) -> Unit raise) -> String raise {
   let s = StringBuilder()
   let text = StringBuilder()
-  let saved = @f2cl.output_hook.val
-  @f2cl.output_hook.val = t => text.write_string(t)
-  body(s) catch {
-    e => {
-      @f2cl.output_hook.val = saved
-      raise e
-    }
+  {
+    let saved = @f2cl.output_hook.val
+    @f2cl.output_hook.val = t => text.write_string(t)
+    defer { @f2cl.output_hook.val = saved }
+    body(s)
   }
-  @f2cl.output_hook.val = saved
   s.write_string(" s\\"" + quote_text(text.to_string()) + "\\"")
   s.to_string()
 }
@@ -3861,30 +3861,14 @@ ODEPACK_REF_LISP = r"""
 
 ODEPACK_REF_MBT = """
 ///|
-fn rob_f(
-  _neq : FixedArray[Int],
-  _t : Double,
-  y : FixedArray[Double],
-  yo : Int,
-  ydot : FixedArray[Double],
-  dofs : Int,
-) -> Unit raise {
+let rob_f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_neq, _t, y, yo, ydot, dofs) => {
   ydot[dofs + 0] = -0.04 * y[yo + 0] + 1.0e4 * y[yo + 1] * y[yo + 2]
   ydot[dofs + 2] = 3.0e7 * y[yo + 1] * y[yo + 1]
   ydot[dofs + 1] = -ydot[dofs + 0] - ydot[dofs + 2]
 }
 
 ///|
-fn rob_jac(
-  _neq : FixedArray[Int],
-  _t : Double,
-  y : FixedArray[Double],
-  _ml : Int,
-  _mu : Int,
-  pd : FixedArray[Double],
-  po : Int,
-  nrpd : Int,
-) -> Unit raise {
+let rob_jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise = (_neq, _t, y, _ml, _mu, pd, po, nrpd) => {
   pd[po + 0] = -0.04
   pd[po + 1] = 0.04
   pd[po + 2] = 0.0
@@ -3897,29 +3881,13 @@ fn rob_jac(
 }
 
 ///|
-fn osc_f(
-  _neq : FixedArray[Int],
-  t : Double,
-  y : FixedArray[Double],
-  yo : Int,
-  ydot : FixedArray[Double],
-  dofs : Int,
-) -> Unit raise {
+let osc_f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_neq, t, y, yo, ydot, dofs) => {
   ydot[dofs + 0] = y[yo + 1]
   ydot[dofs + 1] = -1.0 * y[yo + 0] - 0.1 * y[yo + 1] - @f2cl.f_sin(t)
 }
 
 ///|
-fn osc_jac(
-  _neq : FixedArray[Int],
-  _t : Double,
-  _y : FixedArray[Double],
-  _ml : Int,
-  _mu : Int,
-  pd : FixedArray[Double],
-  po : Int,
-  nrpd : Int,
-) -> Unit raise {
+let osc_jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise = (_neq, _t, _y, _ml, _mu, pd, po, nrpd) => {
   pd[po + 0] = 0.0
   pd[po + 1] = -1.0
   pd[po + nrpd] = 1.0
@@ -4180,33 +4148,13 @@ fn ode_loop(
 }
 
 ///|
-fn rob_g(
-  neq : FixedArray[Int],
-  _t : Double,
-  y : FixedArray[Double],
-  yo : Int,
-  _ng : Int,
-  gout : FixedArray[Double],
-  go : Int,
-) -> Unit raise {
+let rob_g : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int) -> Unit raise = (neq, _t, y, yo, _ng, gout, go) => {
   gout[go] = y[yo] - 1.0e-4
   gout[go + 1] = y[yo + neq[0] - 1] - 1.0e-2
 }
 
 ///|
-fn rob_jacs(
-  _neq : FixedArray[Int],
-  _t : Double,
-  y : FixedArray[Double],
-  yo : Int,
-  j : Int,
-  _ian : FixedArray[Int],
-  _iano : Int,
-  _jan : FixedArray[Int],
-  _jano : Int,
-  pdj : FixedArray[Double],
-  po : Int,
-) -> Unit raise {
+let rob_jacs : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Int], Int, FixedArray[Int], Int, FixedArray[Double], Int) -> Unit raise = (_neq, _t, y, yo, j, _ian, _iano, _jan, _jano, pdj, po) => {
   match j {
     1 => {
       pdj[po] = -0.04
@@ -4227,17 +4175,7 @@ fn rob_jacs(
 }
 
 ///|
-fn rob_res(
-  _neq : FixedArray[Int],
-  _t : Double,
-  y : FixedArray[Double],
-  yo : Int,
-  s : FixedArray[Double],
-  so : Int,
-  r : FixedArray[Double],
-  ro : Int,
-  ires : Int,
-) -> Int raise {
+let rob_res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Int raise = (_neq, _t, y, yo, s, so, r, ro, ires) => {
   let y0 = y[yo]
   let y1 = y[yo + 1]
   let y2 = y[yo + 2]
@@ -4251,17 +4189,7 @@ fn rob_res(
 }
 
 ///|
-fn rob_adda(
-  _neq : FixedArray[Int],
-  _t : Double,
-  _y : FixedArray[Double],
-  _yo : Int,
-  _ml : Int,
-  _mu : Int,
-  p : FixedArray[Double],
-  po : Int,
-  nrowp : Int,
-) -> Unit raise {
+let rob_adda : (FixedArray[Int], Double, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, Int) -> Unit raise = (_neq, _t, _y, _yo, _ml, _mu, p, po, nrowp) => {
   for i in 0..<3 {
     p[po + i + i * nrowp] = p[po + i + i * nrowp] + 1.0
   }
@@ -4290,19 +4218,7 @@ fn rob_jaci(
 }
 
 ///|
-fn rob_addas(
-  _neq : FixedArray[Int],
-  _t : Double,
-  _y : FixedArray[Double],
-  _yo : Int,
-  j : Int,
-  _ian : FixedArray[Int],
-  _iano : Int,
-  _jan : FixedArray[Int],
-  _jano : Int,
-  p : FixedArray[Double],
-  po : Int,
-) -> Unit raise {
+let rob_addas : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Int], Int, FixedArray[Int], Int, FixedArray[Double], Int) -> Unit raise = (_neq, _t, _y, _yo, j, _ian, _iano, _jan, _jano, p, po) => {
   p[po + j - 1] = p[po + j - 1] + 1.0
 }
 
@@ -4326,17 +4242,7 @@ fn rob_jacis(
 }
 
 ///|
-fn heat_res(
-  neq : FixedArray[Int],
-  _t : Double,
-  y : FixedArray[Double],
-  yo : Int,
-  s : FixedArray[Double],
-  so : Int,
-  r : FixedArray[Double],
-  ro : Int,
-  ires : Int,
-) -> Int raise {
+let heat_res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Int raise = (neq, _t, y, yo, s, so, r, ro, ires) => {
   let n = neq[0]
   for i in 0..<n {
     let yl = if i > 0 { y[yo + i - 1] } else { 0.0 }
@@ -4347,42 +4253,14 @@ fn heat_res(
 }
 
 ///|
-fn heat_adda(
-  _neq : FixedArray[Int],
-  _t : Double,
-  _y : FixedArray[Double],
-  _yo : Int,
-  _mb : Int,
-  nb : Int,
-  pa : FixedArray[Double],
-  pao : Int,
-  _pb : FixedArray[Double],
-  _pbo : Int,
-  _pc : FixedArray[Double],
-  _pco : Int,
-) -> Unit raise {
+let heat_adda : (FixedArray[Int], Double, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_neq, _t, _y, _yo, _mb, nb, pa, pao, _pb, _pbo, _pc, _pco) => {
   for k in 0..<nb {
     pa[pao + k] = pa[pao + k] + 1.0
   }
 }
 
 ///|
-fn heat_jac(
-  _neq : FixedArray[Int],
-  _t : Double,
-  _y : FixedArray[Double],
-  _yo : Int,
-  _s : FixedArray[Double],
-  _so : Int,
-  _mb : Int,
-  nb : Int,
-  pa : FixedArray[Double],
-  pao : Int,
-  pb : FixedArray[Double],
-  pbo : Int,
-  pc : FixedArray[Double],
-  pco : Int,
-) -> Unit raise {
+let heat_jac : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_neq, _t, _y, _yo, _s, _so, _mb, nb, pa, pao, pb, pbo, pc, pco) => {
   for k in 0..<nb {
     pa[pao + k] = -2.0
     pb[pbo + k] = if k < nb - 1 { 1.0 } else { 0.0 }
@@ -4391,76 +4269,17 @@ fn heat_jac(
 }
 
 ///|
-fn id_jac(
-  _f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise,
-  _neq : FixedArray[Int],
-  _t : Double,
-  _y : FixedArray[Double],
-  _yo : Int,
-  _ysv : FixedArray[Double],
-  _ysvo : Int,
-  _rewt : FixedArray[Double],
-  _rewto : Int,
-  _fty : FixedArray[Double],
-  _ftyo : Int,
-  _v : FixedArray[Double],
-  _vo : Int,
-  _hl0 : Double,
-  _wp : FixedArray[Double],
-  _wpo : Int,
-  _iwp : FixedArray[Int],
-  _iwpo : Int,
-  _ier : Int,
-) -> Int raise {
+let id_jac : ((FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Int], Int, Int) -> Int raise = (_f, _neq, _t, _y, _yo, _ysv, _ysvo, _rewt, _rewto, _fty, _ftyo, _v, _vo, _hl0, _wp, _wpo, _iwp, _iwpo, _ier) => {
   0
 }
 
 ///|
-fn id_jack(
-  _f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise,
-  _neq : FixedArray[Int],
-  _t : Double,
-  _y : FixedArray[Double],
-  _yo : Int,
-  _ysv : FixedArray[Double],
-  _ysvo : Int,
-  _rewt : FixedArray[Double],
-  _rewto : Int,
-  _fty : FixedArray[Double],
-  _ftyo : Int,
-  _v : FixedArray[Double],
-  _vo : Int,
-  _hl0 : Double,
-  _jok : Int,
-  _wp : FixedArray[Double],
-  _wpo : Int,
-  _iwp : FixedArray[Int],
-  _iwpo : Int,
-  _ier : Int,
-) -> Int raise {
+let id_jack : ((FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, Int, FixedArray[Double], Int, FixedArray[Int], Int, Int) -> Int raise = (_f, _neq, _t, _y, _yo, _ysv, _ysvo, _rewt, _rewto, _fty, _ftyo, _v, _vo, _hl0, _jok, _wp, _wpo, _iwp, _iwpo, _ier) => {
   0
 }
 
 ///|
-fn id_psol(
-  _neq : FixedArray[Int],
-  _t : Double,
-  _y : FixedArray[Double],
-  _yo : Int,
-  _fty : FixedArray[Double],
-  _ftyo : Int,
-  _wk : FixedArray[Double],
-  _wko : Int,
-  _hl0 : Double,
-  _wp : FixedArray[Double],
-  _wpo : Int,
-  _iwp : FixedArray[Int],
-  _iwpo : Int,
-  _b : FixedArray[Double],
-  _bo : Int,
-  _lr : Int,
-  _ier : Int,
-) -> Int raise {
+let id_psol : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Int], Int, FixedArray[Double], Int, Int, Int) -> Int raise = (_neq, _t, _y, _yo, _fty, _ftyo, _wk, _wko, _hl0, _wp, _wpo, _iwp, _iwpo, _b, _bo, _lr, _ier) => {
   0
 }
 
@@ -5158,7 +4977,7 @@ HOMPACK_REF_LISP = r"""
 
 HOMPACK_REF_MBT = """
 ///|
-fn ex2_f(x : FixedArray[Double], xo : Int, v : FixedArray[Double], vo : Int) -> Unit raise {
+let ex2_f : (FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, xo, v, vo) => {
   let x1 = x[xo]
   let x2 = x[xo + 1]
   let x3 = x[xo + 2]
@@ -5173,13 +4992,7 @@ fn ex2_f(x : FixedArray[Double], xo : Int, v : FixedArray[Double], vo : Int) -> 
 }
 
 ///|
-fn ex2_fjac(
-  x : FixedArray[Double],
-  xo : Int,
-  v : FixedArray[Double],
-  vo : Int,
-  k : Int,
-) -> Unit raise {
+let ex2_fjac : (FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Unit raise = (x, xo, v, vo, k) => {
   let mut p = 1.0
   for j in 0..<5 {
     if j != k - 1 {
@@ -5193,7 +5006,7 @@ fn ex2_fjac(
 }
 
 ///|
-fn circ_f(x : FixedArray[Double], xo : Int, v : FixedArray[Double], vo : Int) -> Unit raise {
+let circ_f : (FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, xo, v, vo) => {
   let x1 = x[xo]
   let x2 = x[xo + 1]
   v[vo] = x1 * x1 + x2 * x2 - 4.0
@@ -5201,13 +5014,7 @@ fn circ_f(x : FixedArray[Double], xo : Int, v : FixedArray[Double], vo : Int) ->
 }
 
 ///|
-fn circ_fjac(
-  x : FixedArray[Double],
-  xo : Int,
-  v : FixedArray[Double],
-  vo : Int,
-  k : Int,
-) -> Unit raise {
+let circ_fjac : (FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Unit raise = (x, xo, v, vo, k) => {
   let x1 = x[xo]
   let x2 = x[xo + 1]
   if k == 1 {
@@ -5693,12 +5500,12 @@ COLNEW_REF_LISP = r"""
 
 COLNEW_REF_MBT = """
 ///|
-fn p1_fsub(x : Double, z : FixedArray[Double], zo : Int, f : FixedArray[Double], fo : Int) -> Unit raise {
+let p1_fsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, z, zo, f, fo) => {
   f[fo] = (1.0 - 6.0 * x * x * z[zo + 3] - 6.0 * x * z[zo + 2]) / (x * x * x)
 }
 
 ///|
-fn p1_dfsub(x : Double, _z : FixedArray[Double], _zo : Int, df : FixedArray[Double], o : Int) -> Unit raise {
+let p1_dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, _z, _zo, df, o) => {
   df[o] = 0.0
   df[o + 1] = 0.0
   df[o + 2] = -6.0 * x / (x * x * x)
@@ -5706,12 +5513,12 @@ fn p1_dfsub(x : Double, _z : FixedArray[Double], _zo : Int, df : FixedArray[Doub
 }
 
 ///|
-fn p1_gsub(i : Int, z : FixedArray[Double], zo : Int, _d : Double) -> Double raise {
+let p1_gsub : (Int, FixedArray[Double], Int, Double) -> Double raise = (i, z, zo, _d) => {
   z[zo + (if i % 2 == 1 { 0 } else { 2 })]
 }
 
 ///|
-fn p1_dgsub(i : Int, _z : FixedArray[Double], _zo : Int, dg : FixedArray[Double], o : Int) -> Unit raise {
+let p1_dgsub : (Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (i, _z, _zo, dg, o) => {
   for k in 0..<4 {
     dg[o + k] = 0.0
   }
@@ -5734,7 +5541,7 @@ let p2_eps4mu : Double = p2_eps * p2_eps * p2_eps * p2_eps / p2_dmu
 let p2_xt : Double = (2.0 * (p2_gamma - 1.0) / p2_gamma).sqrt()
 
 ///|
-fn p2_fsub(x : Double, z : FixedArray[Double], zo : Int, f : FixedArray[Double], fo : Int) -> Unit raise {
+let p2_fsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, z, zo, f, fo) => {
   let z1 = z[zo]
   let z2 = z[zo + 1]
   let z3 = z[zo + 2]
@@ -5745,7 +5552,7 @@ fn p2_fsub(x : Double, z : FixedArray[Double], zo : Int, f : FixedArray[Double],
 }
 
 ///|
-fn p2_dfsub(x : Double, z : FixedArray[Double], zo : Int, df : FixedArray[Double], o : Int) -> Unit raise {
+let p2_dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, z, zo, df, o) => {
   let z1 = z[zo]
   let z3 = z[zo + 2]
   df[o] = 1.0 / (x * x) + (1.0 + z3 / x) / p2_eps4mu
@@ -5759,7 +5566,7 @@ fn p2_dfsub(x : Double, z : FixedArray[Double], zo : Int, df : FixedArray[Double
 }
 
 ///|
-fn p2_gsub(i : Int, z : FixedArray[Double], zo : Int, _d : Double) -> Double raise {
+let p2_gsub : (Int, FixedArray[Double], Int, Double) -> Double raise = (i, z, zo, _d) => {
   match i {
     1 => z[zo]
     2 => z[zo + 2]
@@ -5769,7 +5576,7 @@ fn p2_gsub(i : Int, z : FixedArray[Double], zo : Int, _d : Double) -> Double rai
 }
 
 ///|
-fn p2_dgsub(i : Int, _z : FixedArray[Double], _zo : Int, dg : FixedArray[Double], o : Int) -> Unit raise {
+let p2_dgsub : (Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (i, _z, _zo, dg, o) => {
   for k in 0..<4 {
     dg[o + k] = 0.0
   }
@@ -5785,7 +5592,7 @@ fn p2_dgsub(i : Int, _z : FixedArray[Double], _zo : Int, dg : FixedArray[Double]
 }
 
 ///|
-fn p2_guess(x : Double, z : FixedArray[Double], zo : Int, dm : FixedArray[Double], o : Int) -> Unit raise {
+let p2_guess : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, z, zo, dm, o) => {
   let cons = p2_gamma * x * (1.0 - 0.5 * x * x)
   let dcons = p2_gamma * (1.0 - 1.5 * x * x)
   let d2cons = -3.0 * p2_gamma * x
@@ -5819,7 +5626,7 @@ let p3_s : Ref[Double] = { val: 0.2 }
 let p3_l : Ref[Double] = { val: 60.0 }
 
 ///|
-fn p3_fsub(_x : Double, z : FixedArray[Double], zo : Int, f : FixedArray[Double], fo : Int) -> Unit raise {
+let p3_fsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_x, z, zo, f, fo) => {
   let z1 = z[zo]
   let z2 = z[zo + 1]
   let z3 = z[zo + 2]
@@ -5835,7 +5642,7 @@ fn p3_fsub(_x : Double, z : FixedArray[Double], zo : Int, f : FixedArray[Double]
 }
 
 ///|
-fn p3_dfsub(_x : Double, z : FixedArray[Double], zo : Int, df : FixedArray[Double], o : Int) -> Unit raise {
+let p3_dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_x, z, zo, df, o) => {
   let z1 = z[zo]
   let z2 = z[zo + 1]
   let z3 = z[zo + 2]
@@ -5858,7 +5665,7 @@ fn p3_dfsub(_x : Double, z : FixedArray[Double], zo : Int, df : FixedArray[Doubl
 }
 
 ///|
-fn p3_gsub(i : Int, z : FixedArray[Double], zo : Int, _d : Double) -> Double raise {
+let p3_gsub : (Int, FixedArray[Double], Int, Double) -> Double raise = (i, z, zo, _d) => {
   match i {
     1 => z[zo]
     2 => z[zo + 2]
@@ -5869,7 +5676,7 @@ fn p3_gsub(i : Int, z : FixedArray[Double], zo : Int, _d : Double) -> Double rai
 }
 
 ///|
-fn p3_dgsub(i : Int, _z : FixedArray[Double], _zo : Int, dg : FixedArray[Double], o : Int) -> Unit raise {
+let p3_dgsub : (Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (i, _z, _zo, dg, o) => {
   for k in 0..<5 {
     dg[o + k] = 0.0
   }
@@ -5883,7 +5690,7 @@ fn p3_dgsub(i : Int, _z : FixedArray[Double], _zo : Int, dg : FixedArray[Double]
 }
 
 ///|
-fn p3_guess(x : Double, z : FixedArray[Double], zo : Int, dm : FixedArray[Double], o : Int) -> Unit raise {
+let p3_guess : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (x, z, zo, dm, o) => {
   let l = p3_l.val
   let e = @f2cl.f_exp(-(l * x))
   z[zo] = 1.0 - e

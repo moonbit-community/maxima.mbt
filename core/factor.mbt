@@ -244,7 +244,7 @@ fn cgcdlist(l : Value) -> Value raise {
     Nil
   } else if cdr(l) is Nil {
     num_abs(car(l))
-  } else if member(Fix(1L), l).truthy() || member(Fix(-1L), l).truthy() {
+  } else if list_member(Fix(1L), l).truthy() || list_member(Fix(-1L), l).truthy() {
     Fix(1L)
   } else if cddr(l) is Nil {
     num_gcd(car(l), cadr(l))
@@ -498,7 +498,7 @@ fn constacl(p : Value) -> Value raise {
     }
   } else if every(x => numberp(x), cdr(p)) {
     let p = oddelm(p)
-    if member(Fix(1L), p).truthy() {
+    if list_member(Fix(1L), p).truthy() {
       throw_tag(q_cnt, Fix(1L))
     } else {
       cdr(p)

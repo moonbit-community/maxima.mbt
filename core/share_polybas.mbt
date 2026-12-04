@@ -738,7 +738,7 @@ fn zl_union(l : Value) -> Value raise {
       let c = Collector::new()
       let mut v = car(l)
       while v is Cons(_) {
-        if member(car(v), cdr(v)) is Nil {
+        if list_member(car(v), cdr(v)) is Nil {
           c.add(car(v))
         }
         v = cdr(v)
@@ -749,7 +749,7 @@ fn zl_union(l : Value) -> Value raise {
       let sec = second(l)
       let c = Collector::new()
       for v in car(l).iter() {
-        if member(v, sec) is Nil {
+        if list_member(v, sec) is Nil {
           c.add(v)
         }
       }

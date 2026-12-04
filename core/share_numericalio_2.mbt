@@ -763,7 +763,7 @@ fn read_struct_field_name(field : Value) -> Value raise {
 fn read_struct_repeated_name(fields : Value) -> Value raise {
   let mut rest = fields
   while rest is Cons(_) {
-    if member(car(rest), cdr(rest)).truthy() {
+    if list_member(car(rest), cdr(rest)).truthy() {
       return car(rest)
     }
     rest = cdr(rest)
@@ -900,7 +900,7 @@ fn fast_separator_char(sep_ch : Value) -> Value raise {
 
 ///|
 fn share_numericalio__whitespacep(c : Char) -> Bool raise {
-  member(Char(c), symval(q_ear_whitespace_chars)).truthy()
+  list_member(Char(c), symval(q_ear_whitespace_chars)).truthy()
 }
 
 ///|

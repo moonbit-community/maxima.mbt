@@ -508,7 +508,7 @@ fn share_simplex_algorithm__boolean_assign() -> Value {
     let var_ = arg(args, 0)
     let val = arg(args, 1)
     let possible_values = list2(t, Nil)
-    if member(val, possible_values) is Nil {
+    if list_member(val, possible_values) is Nil {
       mseterr(
         var_,
         val,

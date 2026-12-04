@@ -1474,7 +1474,7 @@ fn init_expintegral() -> Unit raise {
     lfunc("expintexpand-assign", args => {
       let var_ = arg(args, 0)
       let val = arg(args, 1)
-      if member(val, possible_values) is Nil {
+      if list_member(val, possible_values) is Nil {
         mseterr(
           var_,
           val,
@@ -1498,7 +1498,7 @@ fn init_expintegral() -> Unit raise {
     lfunc("expintrep-assign", args => {
       let var_ = arg(args, 0)
       let val = arg(args, 1)
-      let ok = val is Nil || member(val, symval(q_ear_expintflag)).truthy()
+      let ok = val is Nil || list_member(val, symval(q_ear_expintflag)).truthy()
       let reason = format_to_string(
         "~%  must be false or one of~{~<~%    ~1,80:; ~A~>~^,~}",
         [

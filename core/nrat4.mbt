@@ -140,7 +140,7 @@ fn ratcoef(exp_ : Value, var_ : Value) -> Value raise {
   if onep1(cdr(exp_)).truthy() &&
     onep1(cdr(var_)).truthy() &&
     pureprod(car(var_)).truthy() &&
-    member(leadcoefficient(car(var_)), list2(Fix(1L), Fix(-1L))).truthy() {
+    list_member(leadcoefficient(car(var_)), list2(Fix(1L), Fix(-1L))).truthy() {
     return pdis_star(prodcoef(car(var_), car(exp_)))
   }
   exp_ = ratquotient(exp_, var_)

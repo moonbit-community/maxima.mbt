@@ -1524,7 +1524,7 @@ fn d_status(form : Value) -> Value raise {
 fn suprv1__sstatus(keyword : Value, item : Value) -> Value raise {
   if equal(keyword, q_d_feature) {
     let k = d_mkey(item)
-    if !member(k, symval(q_ear_features)).truthy() {
+    if !list_member(k, symval(q_ear_features)).truthy() {
       set(q_ear_features, cons(k, symval(q_ear_features))) |> ignore
     }
     t

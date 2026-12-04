@@ -46,7 +46,7 @@ fn subst_except_second_arg(x : Value, y : Value, z : Value) -> Value raise {
     }
     list([
       remove(q_simp, car(z)),
-      if member(y, mapcar(e => second(e), at_eqns_list)).truthy() {
+      if list_member(y, mapcar(e => second(e), at_eqns_list)).truthy() {
         second(z)
       } else {
         subst1(x, y, second(z))
@@ -83,7 +83,7 @@ fn subst_except_second_arg(x : Value, y : Value, z : Value) -> Value raise {
     append(
       list2(
         remove(q_simp, car(z)), // ensure resimplification after substitution
-        if member(y, diff_vars).truthy() {
+        if list_member(y, diff_vars).truthy() {
           second(z)
         } else {
           subst1(x, y, second(z))

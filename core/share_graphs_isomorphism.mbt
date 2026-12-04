@@ -110,13 +110,13 @@ fn extend_isomorphism_graphs(
     return Nil
   } else {
     for v in vertices(gr1).iter() {
-      if !member(v, m1).truthy() {
+      if !list_member(v, m1).truthy() {
         n_set = cons(v, n_set)
       }
     }
     let mut m_set : Value = Nil
     for v in vertices(gr2).iter() {
-      if !member(v, m2).truthy() {
+      if !list_member(v, m2).truthy() {
         m_set = cons(v, m_set)
       }
     }
@@ -136,11 +136,11 @@ fn extend_isomorphism_graphs(
       if !ok {
         break
       }
-      if member(x, neighbors(n, gr1)).truthy() {
-        if !member(gethash(x, mapping), neighbors(m, gr2)).truthy() {
+      if list_member(x, neighbors(n, gr1)).truthy() {
+        if !list_member(gethash(x, mapping), neighbors(m, gr2)).truthy() {
           ok = false
         }
-      } else if member(gethash(x, mapping), neighbors(m, gr2)).truthy() {
+      } else if list_member(gethash(x, mapping), neighbors(m, gr2)).truthy() {
         ok = false
       }
     }
@@ -153,14 +153,14 @@ fn extend_isomorphism_graphs(
       // compute new out sets
       for v in m1_prime.iter() {
         for u in neighbors(v, gr1).iter() {
-          if !(member(u, out1_prime).truthy() || member(u, m1_prime).truthy()) {
+          if !(list_member(u, out1_prime).truthy() || list_member(u, m1_prime).truthy()) {
             out1_prime = cons(u, out1_prime)
           }
         }
       }
       for v in m2_prime.iter() {
         for u in neighbors(v, gr2).iter() {
-          if !(member(u, out2_prime).truthy() || member(u, m2_prime).truthy()) {
+          if !(list_member(u, out2_prime).truthy() || list_member(u, m2_prime).truthy()) {
             out2_prime = cons(u, out2_prime)
           }
         }
@@ -254,13 +254,13 @@ fn extend_isomorphism_digraphs(
     m = share_graphs__min_list(in2)
   } else {
     for v in vertices(gr1).iter() {
-      if !member(v, m1).truthy() {
+      if !list_member(v, m1).truthy() {
         n_set = cons(v, n_set)
       }
     }
     let mut m_set : Value = Nil
     for v in vertices(gr2).iter() {
-      if !member(v, m2).truthy() {
+      if !list_member(v, m2).truthy() {
         m_set = cons(v, m_set)
       }
     }
@@ -285,11 +285,11 @@ fn extend_isomorphism_digraphs(
         break
       }
       for _ in 0..<2 {
-        if member(x, out_h_neighbors(n, gr1)).truthy() {
-          if !member(gethash(x, mapping), out_h_neighbors(m, gr2)).truthy() {
+        if list_member(x, out_h_neighbors(n, gr1)).truthy() {
+          if !list_member(gethash(x, mapping), out_h_neighbors(m, gr2)).truthy() {
             ok = false
           }
-        } else if member(gethash(x, mapping), out_h_neighbors(m, gr2)).truthy() {
+        } else if list_member(gethash(x, mapping), out_h_neighbors(m, gr2)).truthy() {
           ok = false
         }
       }
@@ -305,24 +305,24 @@ fn extend_isomorphism_digraphs(
       // compute new out sets
       for v in m1_prime.iter() {
         for u in in_h_neighbors(v, gr1).iter() {
-          if !(member(u, in1_prime).truthy() || member(u, m1_prime).truthy()) {
+          if !(list_member(u, in1_prime).truthy() || list_member(u, m1_prime).truthy()) {
             in1_prime = cons(u, in1_prime)
           }
         }
         for u in out_h_neighbors(v, gr1).iter() {
-          if !(member(u, out1_prime).truthy() || member(u, m1_prime).truthy()) {
+          if !(list_member(u, out1_prime).truthy() || list_member(u, m1_prime).truthy()) {
             out1_prime = cons(u, out1_prime)
           }
         }
       }
       for v in m2_prime.iter() {
         for u in in_h_neighbors(v, gr2).iter() {
-          if !(member(u, in2_prime).truthy() || member(u, m2_prime).truthy()) {
+          if !(list_member(u, in2_prime).truthy() || list_member(u, m2_prime).truthy()) {
             in2_prime = cons(u, in2_prime)
           }
         }
         for u in out_h_neighbors(v, gr2).iter() {
-          if !(member(u, out2_prime).truthy() || member(u, m2_prime).truthy()) {
+          if !(list_member(u, out2_prime).truthy() || list_member(u, m2_prime).truthy()) {
             out2_prime = cons(u, out2_prime)
           }
         }

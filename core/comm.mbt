@@ -230,11 +230,11 @@ fn i__doldependencies(l : Value) -> Value raise {
       let mut y : Value = Nil
       while zz is Cons(_) {
         let v = cadr(zz)
-        if d_subvarp(v).truthy() && !member(caar(v), y).truthy() {
+        if d_subvarp(v).truthy() && !list_member(caar(v), y).truthy() {
           y = cons(v, y)
         } else if !symbolp(v) {
           merr("depends: argument must be a symbol; found ~M", [v]) |> ignore
-        } else if v.truthy() && !member(v, y).truthy() {
+        } else if v.truthy() && !list_member(v, y).truthy() {
           y = cons(v, y)
         }
         zz = cdr(zz)
@@ -1928,7 +1928,7 @@ fn coeff_contains_powers(e : Value, var_ : Value) -> Value raise {
   } else if eq(caar(e), q_mexpt) {
     alike1(cadr(e), var_)
   } else if eq(caar(e), q_mtimes) {
-    member(t, mapcar(e => coeff_contains_powers(e, var_), cdr(e)))
+    list_member(t, mapcar(e => coeff_contains_powers(e, var_), cdr(e)))
   } else {
     Nil
   }
