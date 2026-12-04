@@ -5,9 +5,9 @@
 ///|
 priv struct FmtState {
   ctl : Array[Char]
-  mut i : Int
+  mut i : Int32
   args : Array[Value]
-  mut ai : Int
+  mut ai : Int32
   out : StringBuilder
   hook : ((Char, Bool, Bool, Array[Value?], Value, StringBuilder) -> Bool raise)?
 }
@@ -34,7 +34,7 @@ pub fn format_to_string(
     i: 0,
     args,
     ai: 0,
-    out: StringBuilder::new(),
+    out: StringBuilder::StringBuilder(),
     hook,
   }
   fmt_run(st, st.ctl.length()) |> ignore
@@ -71,9 +71,9 @@ pub fn format(dest : Value, ctl : String, args : Array[Value]) -> Value raise {
 /// list of `~;` separator positions.
 fn fmt_find_close(
   ctl : Array[Char],
-  start : Int,
+  start : Int32,
   close : Char,
-) -> (Int, Array[(Int, Bool)]) raise LispError {
+) -> (Int32, Array[(Int32, Bool)]) raise LispError {
   let seps = []
   let mut depth = 0
   let mut i = start
@@ -83,9 +83,18 @@ fn fmt_find_close(
       let mut colon = false
       // skip params and modifiers
       while j < ctl.length() &&
-            (ctl[j].is_ascii_digit() || ctl[j] == ',' || ctl[j] == '\'' ||
-            ctl[j] == ':' || ctl[j] == '@' || ctl[j] == 'v' || ctl[j] == 'V' ||
-            ctl[j] == '#' || ctl[j] == '-' || ctl[j] == '+') {
+            (
+              ctl[j].is_ascii_digit() ||
+              ctl[j] == ',' ||
+              ctl[j] == '\'' ||
+              ctl[j] == ':' ||
+              ctl[j] == '@' ||
+              ctl[j] == 'v' ||
+              ctl[j] == 'V' ||
+              ctl[j] == '#' ||
+              ctl[j] == '-' ||
+              ctl[j] == '+'
+            ) {
         if ctl[j] == '\'' {
           j += 1
         }
@@ -118,12 +127,21 @@ fn fmt_find_close(
 
 ///|
 /// Skip past a directive starting at `~` index i; returns index after it.
-fn fmt_directive_end(ctl : Array[Char], i : Int) -> Int {
+fn fmt_directive_end(ctl : Array[Char], i : Int32) -> Int32 {
   let mut j = i + 1
   while j < ctl.length() &&
-        (ctl[j].is_ascii_digit() || ctl[j] == ',' || ctl[j] == '\'' ||
-        ctl[j] == ':' || ctl[j] == '@' || ctl[j] == 'v' || ctl[j] == 'V' ||
-        ctl[j] == '#' || ctl[j] == '-' || ctl[j] == '+') {
+        (
+          ctl[j].is_ascii_digit() ||
+          ctl[j] == ',' ||
+          ctl[j] == '\'' ||
+          ctl[j] == ':' ||
+          ctl[j] == '@' ||
+          ctl[j] == 'v' ||
+          ctl[j] == 'V' ||
+          ctl[j] == '#' ||
+          ctl[j] == '-' ||
+          ctl[j] == '+'
+        ) {
     if ctl[j] == '\'' {
       j += 1
     }
@@ -139,7 +157,7 @@ priv suberror FmtEscape {
 
 ///|
 /// Run directives from st.i up to `end`. Returns false if `~^` escaped.
-fn fmt_run(st : FmtState, end : Int) -> Bool raise {
+fn fmt_run(st : FmtState, end : Int32) -> Bool raise {
   while st.i < end {
     let c = st.ctl[st.i]
     if c != '~' {
@@ -155,7 +173,7 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
     while st.i < end {
       let ch = st.ctl[st.i]
       if ch.is_ascii_digit() || ch == '-' || ch == '+' {
-        let sb = StringBuilder::new()
+        let sb = StringBuilder::StringBuilder()
         sb.write_char(ch)
         st.i += 1
         while st.i < end && st.ctl[st.i].is_ascii_digit() {
@@ -323,12 +341,11 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
         }
         st.out.write_string(" ".repeat(n.max(1)))
       }
-      '\n' => {
+      '\n' =>
         // skip following whitespace
         while st.i < end && (st.ctl[st.i] == ' ' || st.ctl[st.i] == '\t') {
           st.i += 1
         }
-      }
       'p' => {
         let arg = if colon { st.args[st.ai - 1] } else { st.next_arg() }
         let plural = !(arg is Fix(1L))
@@ -369,13 +386,10 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
           st.out.write_string(format_to_string(sub, subargs, hook?=st.hook))
         }
       }
-      '^' =>
-        if st.ai >= st.args.length() {
-          raise FmtUpAndOut
-        }
+      '^' => if st.ai >= st.args.length() { raise FmtUpAndOut }
       '(' => {
         let (close, _) = fmt_find_close(st.ctl, st.i, ')')
-        let sub = StringBuilder::new()
+        let sub = StringBuilder::StringBuilder()
         let st2 = {
           ctl: st.ctl,
           i: st.i,
@@ -439,7 +453,8 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
             Some(Fix(n)) => n.to_int()
             _ => to_int(st.next_arg())
           }
-          if n >= 0 && n < starts.length() &&
+          if n >= 0 &&
+            n < starts.length() &&
             !(default_clause >= 0 && n >= default_clause) {
             n
           } else if default_clause >= 0 {
@@ -562,7 +577,7 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
       '<' => {
         // justification: just output the segments concatenated
         let (close, _) = fmt_find_close(st.ctl, st.i, '>')
-        let sub = StringBuilder::new()
+        let sub = StringBuilder::StringBuilder()
         let st2 = {
           ctl: st.ctl,
           i: st.i,
@@ -597,7 +612,7 @@ fn fmt_run(st : FmtState, end : Int) -> Bool raise {
 fn group_digits(s : String) -> String {
   let neg = s.has_prefix("-")
   let digits = if neg { s[1:] } else { s[:] }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let n = digits.length()
   for i in 0..<n {
     if i > 0 && (n - i) % 3 == 0 {
@@ -610,7 +625,7 @@ fn group_digits(s : String) -> String {
 
 ///|
 fn capitalize_words(s : String) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut start = true
   for c in s {
     if alphanumericp(c) {
@@ -626,8 +641,8 @@ fn capitalize_words(s : String) -> String {
 
 ///|
 /// Fixed-point float formatting (`~w,dF`).
-pub fn format_fixed(x : Double, w : Int?, d : Int?, plus : Bool) -> String {
-  let sign = if x < 0.0 || dsignbit(x) && x == 0.0 {
+pub fn format_fixed(x : Double, w : Int32?, d : Int32?, plus : Bool) -> String {
+  let sign = if x < 0.0 || (dsignbit(x) && x == 0.0) {
     "-"
   } else if plus {
     "+"
@@ -679,7 +694,7 @@ pub fn format_fixed(x : Double, w : Int?, d : Int?, plus : Bool) -> String {
 /// Exponential float formatting (`~,dE`), as SBCL: the exponent is chosen
 /// before rounding (so 9.999 with d=2 prints "10.00e+0") and the mantissa
 /// is rounded half-up from the exact value.
-pub fn format_exp(x : Double, d : Int?) -> String {
+pub fn format_exp(x : Double, d : Int32?) -> String {
   let sign = if x < 0.0 { "-" } else { "" }
   if x == 0.0 {
     return match d {
@@ -710,7 +725,11 @@ pub fn format_exp(x : Double, d : Int?) -> String {
       if dn == 0 {
         sign + m + "." + expstr
       } else {
-        let ms = if m.length() <= dn { "0".repeat(dn + 1 - m.length()) + m } else { m }
+        let ms = if m.length() <= dn {
+          "0".repeat(dn + 1 - m.length()) + m
+        } else {
+          m
+        }
         let split = ms.length() - dn
         "\{sign}\{ms[:split]}.\{ms[split:]}\{expstr}"
       }
@@ -725,7 +744,7 @@ pub fn format_exp(x : Double, d : Int?) -> String {
 ///|
 /// General float formatting (`~w,dG`), as CLHS/SBCL: fixed notation with
 /// ee=4 trailing spaces when 0.1 <= |x| < 10^dd, else ~E.
-pub fn format_general(x : Double, w : Int?, d : Int?) -> String {
+pub fn format_general(x : Double, w : Int32?, d : Int32?) -> String {
   let a = x.abs()
   let (digits, e) = if x == 0.0 { ("0", 1) } else { float_digits(a) }
   let n = if x == 0.0 { 0 } else { e }
@@ -752,10 +771,12 @@ pub fn format_general(x : Double, w : Int?, d : Int?) -> String {
 }
 
 ///|
-fn roman(n : Int) -> String {
+fn roman(n : Int32) -> String {
   let vals = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1]
-  let syms = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"]
-  let sb = StringBuilder::new()
+  let syms = [
+    "M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I",
+  ]
+  let sb = StringBuilder::StringBuilder()
   let mut m = n
   for i, v in vals {
     while m >= v {
@@ -779,7 +800,7 @@ let tens_names : Array[String] = [
 ]
 
 ///|
-fn cardinal_small(n : Int) -> String {
+fn cardinal_small(n : Int32) -> String {
   if n < 20 {
     small_names[n]
   } else if n < 100 {
@@ -829,7 +850,7 @@ fn cardinal_english(n : BigInt) -> String {
 }
 
 ///|
-fn ordinal_english(n : Int) -> String {
+fn ordinal_english(n : Int32) -> String {
   let c = cardinal_english(BigInt::from_int(n))
   if c.has_suffix("one") {
     "\{c[:c.length() - 3]}first"

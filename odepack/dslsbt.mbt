@@ -2,19 +2,40 @@
 // share/odepack/src/dslsbt.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DSLSBT (share/odepack/src/dslsbt.lisp).
-pub fn dslsbt(wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_off : Int, x : FixedArray[Double], x_off : Int, tem : FixedArray[Double], tem_off : Int) -> Unit {
-  let mut lblox : Int = 0
-  let mut lpb : Int = 0
-  let mut lpc : Int = 0
-  let mut mb : Int = 0
-  let mut nb : Int = 0
+pub fn dslsbt(
+  wm : FixedArray[Double],
+  wm_off : Int32,
+  iwm : FixedArray[Int32],
+  iwm_off : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  tem : FixedArray[Double],
+  tem_off : Int32,
+) -> Unit {
+  let mut lblox : Int32 = 0
+  let mut lpb : Int32 = 0
+  let mut lpc : Int32 = 0
+  let mut mb : Int32 = 0
+  let mut nb : Int32 = 0
   mb = iwm[iwm_off + (1 - 1)]
   nb = iwm[iwm_off + (2 - 1)]
-  lblox = (mb * mb) * nb
+  lblox = mb * mb * nb
   lpb = 3 + lblox
   lpc = lpb + lblox
-  dsolbt(mb, nb, wm, wm_off + (3 - 1), wm, wm_off + (lpb - 1), wm, wm_off + (lpc - 1), x, x_off, iwm, iwm_off + (21 - 1))
+  dsolbt(
+    mb,
+    nb,
+    wm,
+    wm_off + (3 - 1),
+    wm,
+    wm_off + (lpb - 1),
+    wm,
+    wm_off + (lpc - 1),
+    x,
+    x_off,
+    iwm,
+    iwm_off + (21 - 1),
+  )
 }

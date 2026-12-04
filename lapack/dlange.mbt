@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlange.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlange_one : Double = 1.0
 
@@ -11,14 +10,23 @@ let dlange_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLANGE (share/lapack/{blas,lapack}/dlange.lisp).
-pub fn dlange(norm : String, m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, work : FixedArray[Double], work_off : Int) -> Double {
+pub fn dlange(
+  norm : String,
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+) -> Double {
   let mut scale : Double = 0.0
   let mut sum : Double = 0.0
   let mut value : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
   let mut dlange_v : Double = 0.0
-  if (i_min(m, n)) == 0 {
+  if i_min(m, n) == 0 {
     value = dlange_zero
   } else if lsame(norm, "M") {
     value = dlange_zero
@@ -28,14 +36,14 @@ pub fn dlange(norm : String, m : Int, n : Int, a : FixedArray[Double], a_off : I
       let mut cnt3 = i_max(0, (m - 1 + 1) / 1)
       i = 1
       while cnt3 > 0 {
-        value = d_max(value, d_abs(a[a_off + ((i - 1) + lda * (j - 1))]))
+        value = d_max(value, d_abs(a[a_off + (i - 1 + lda * (j - 1))]))
         i = i + 1
         cnt3 = cnt3 - 1
       }
       j = j + 1
       cnt2 = cnt2 - 1
     }
-  } else if lsame(norm, "O") || (norm == "1") {
+  } else if lsame(norm, "O") || norm == "1" {
     value = dlange_zero
     let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
     j = 1
@@ -44,7 +52,7 @@ pub fn dlange(norm : String, m : Int, n : Int, a : FixedArray[Double], a_off : I
       let mut cnt5 = i_max(0, (m - 1 + 1) / 1)
       i = 1
       while cnt5 > 0 {
-        sum = sum + (d_abs(a[a_off + ((i - 1) + lda * (j - 1))]))
+        sum = sum + d_abs(a[a_off + (i - 1 + lda * (j - 1))])
         i = i + 1
         cnt5 = cnt5 - 1
       }
@@ -66,7 +74,8 @@ pub fn dlange(norm : String, m : Int, n : Int, a : FixedArray[Double], a_off : I
       let mut cnt8 = i_max(0, (m - 1 + 1) / 1)
       i = 1
       while cnt8 > 0 {
-        work[work_off + (i - 1)] = work[work_off + (i - 1)] + (d_abs(a[a_off + ((i - 1) + lda * (j - 1))]))
+        work[work_off + (i - 1)] = work[work_off + (i - 1)] +
+          d_abs(a[a_off + (i - 1 + lda * (j - 1))])
         i = i + 1
         cnt8 = cnt8 - 1
       }
@@ -87,13 +96,20 @@ pub fn dlange(norm : String, m : Int, n : Int, a : FixedArray[Double], a_off : I
     let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
     j = 1
     while cnt10 > 0 {
-      let (mv11, mv12) = dlassq(m, a, a_off + ((1 - 1) + lda * (j - 1)), 1, scale, sum)
+      let (mv11, mv12) = dlassq(
+        m,
+        a,
+        a_off + (1 - 1 + lda * (j - 1)),
+        1,
+        scale,
+        sum,
+      )
       scale = mv11
       sum = mv12
       j = j + 1
       cnt10 = cnt10 - 1
     }
-    value = scale * (f_sqrt(sum))
+    value = scale * f_sqrt(sum)
   }
   dlange_v = value
   dlange_v

@@ -7,7 +7,11 @@
 // (GPL v2 or later)
 
 ///|
-fn find_option(opt : Value, options : Value, default? : Value = Nil) -> Value raise {
+fn find_option(
+  opt : Value,
+  options : Value,
+  default~ : Value = Nil,
+) -> Value raise {
   for o in options.iter() {
     if eq(o, opt) {
       return t
@@ -353,7 +357,12 @@ fn d_wiener_index(g : Value, options : Value) -> Value raise {
       d_xreduce(
         Str("+"),
         d_flatten(
-          d_args(d_johnson(g, list1(share_graphs__ml(list([q_d_weighted, weighted]))))),
+          d_args(
+            d_johnson(
+              g,
+              list1(share_graphs__ml(list([q_d_weighted, weighted]))),
+            ),
+          ),
         ),
       ),
       Fix(2L),
@@ -364,7 +373,10 @@ fn d_wiener_index(g : Value, options : Value) -> Value raise {
         Str("+"),
         d_flatten(
           d_args(
-            d_floyd_warshall(g, list1(share_graphs__ml(list([q_d_weighted, weighted])))),
+            d_floyd_warshall(
+              g,
+              list1(share_graphs__ml(list([q_d_weighted, weighted]))),
+            ),
           ),
         ),
       ),

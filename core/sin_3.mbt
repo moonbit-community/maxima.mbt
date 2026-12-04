@@ -409,7 +409,9 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
           power(q_d__pctpi, half()),
           power(e_, muln_([Fix(-2L), sa(), sb()])),
           add2(
-            ftake(q_p_erfc, [add2(div(sb(), var2), muln_([Fix(-1L), var2, sa()]))]),
+            ftake(q_p_erfc, [
+              add2(div(sb(), var2), muln_([Fix(-1L), var2, sa()])),
+            ]),
             muln_([
               Fix(-1L),
               power(e_, muln_([Fix(4L), sa(), sb()])),
@@ -542,10 +544,7 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
       ),
     )
     let f3 = power(a, mul2(Fix(-1L), add2(n, Fix(1L))))
-    let f4 = power(
-      power(e_, addn_([mul3(a, var2, var2), mul2(b, var2), c])),
-      u,
-    )
+    let f4 = power(power(e_, addn_([mul3(a, var2, var2), mul2(b, var2), c])), u)
     let index = gensumindex()
     let f5 = with_special(q_d_simpsum, t, () => {
       let bz = () => add2(b, mul3(Fix(2L), a, var2))
@@ -610,10 +609,7 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
                 power(mul2(ab(), sin__lg(d)), add2(index1, index2)),
                 power(
                   mul3(div(Fix(-1L), b), power(ab(), Fix(2L)), sin__lg(d)),
-                  mul2(
-                    div(Fix(-1L), Fix(2L)),
-                    addn_([index1, index2, Fix(1L)]),
-                  ),
+                  mul2(div(Fix(-1L), Fix(2L)), addn_([index1, index2, Fix(1L)])),
                 ),
                 add2(
                   muln_([
@@ -677,11 +673,7 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
       e_,
       add2(
         div(muln_([Fix(-1L), u, a, a]), mul2(Fix(4L), b)),
-        mul3(
-          Fix(-1L),
-          u,
-          add2(mul2(a, power(var2, half())), mul2(b, var2)),
-        ),
+        mul3(Fix(-1L), u, add2(mul2(a, power(var2, half())), mul2(b, var2))),
       ),
     )
     let f3 = power(b, mul2(Fix(-2L), add2(n, Fix(1L))))
@@ -712,10 +704,7 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
                 ab(),
                 take(gi, [
                   div(addn_([index1, index2, Fix(1L)]), Fix(2L)),
-                  div(
-                    mul3(Fix(-1L), u, power(ab(), Fix(2L))),
-                    mul2(Fix(4L), b),
-                  ),
+                  div(mul3(Fix(-1L), u, power(ab(), Fix(2L))), mul2(Fix(4L), b)),
                 ]),
               ),
               muln_([
@@ -724,10 +713,7 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
                 mul2(Fix(2L), b),
                 take(gi, [
                   div(addn_([index1, index2, Fix(2L)]), Fix(2L)),
-                  div(
-                    mul3(Fix(-1L), u, power(ab(), Fix(2L))),
-                    mul2(Fix(4L), b),
-                  ),
+                  div(mul3(Fix(-1L), u, power(ab(), Fix(2L))), mul2(Fix(4L), b)),
                 ]),
               ]),
             ),
@@ -797,10 +783,7 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
     let v = sin__as(q_v, w)
     let q = sin__as(q_q, w)
     let u = sin__as(q_u, w)
-    sin__dbg(
-      "~&Type 7-1: z^v*(%e^(b*z^r+e))^q*(%e^(c*z^r+g))^u : w = ~A~%",
-      w,
-    )
+    sin__dbg("~&Type 7-1: z^v*(%e^(b*z^r+e))^q*(%e^(c*z^r+g))^u : w = ~A~%", w)
     let bc = () => add2(mul2(b, q), mul2(c, u))
     return muln_([
       const_,
@@ -813,10 +796,7 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
         mul3(Fix(-1L), power(var2, r), bc()),
         div(mul2(Fix(-1L), add2(v, Fix(1L))), r),
       ),
-      take(gi, [
-        div(add2(v, Fix(1L)), r),
-        mul3(Fix(-1L), power(var2, r), bc()),
-      ]),
+      take(gi, [div(add2(v, Fix(1L)), r), mul3(Fix(-1L), power(var2, r), bc())]),
     ])
   }
 
@@ -855,10 +835,7 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
           power(q_d__pctpi, half()),
           power(
             e_,
-            mul2(
-              Fix(-1L),
-              div(power(bl(), Fix(2L)), mul2(Fix(4L), dl())),
-            ),
+            mul2(Fix(-1L), div(power(bl(), Fix(2L)), mul2(Fix(4L), dl()))),
           ),
           ftake(q_p_erfi, [
             div(
@@ -899,20 +876,19 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
     }
     let du = () => add2(mul2(d, u), mul2(f, v))
     let sq = () => power(var2, half())
-    let x = () => addn_([
-      mul2(b, u),
-      muln_([Fix(2L), d, u, sq()]),
-      mul2(v, add2(c, mul3(Fix(2L), f, sq()))),
-    ])
+    let x = () => {
+      addn_([
+        mul2(b, u),
+        muln_([Fix(2L), d, u, sq()]),
+        mul2(v, add2(c, mul3(Fix(2L), f, sq()))),
+      ])
+    }
     return muln_([
       const_,
       div(Fix(1L), Fix(2L)),
       power(du(), div(Fix(-3L), Fix(2L))),
       muln_([
-        power(
-          e_,
-          mul3(Fix(-1L), power(x(), Fix(2L)), inv(mul2(Fix(4L), du()))),
-        ),
+        power(e_, mul3(Fix(-1L), power(x(), Fix(2L)), inv(mul2(Fix(4L), du())))),
         power(power(e_, addn_([mul2(b, sq()), e, mul2(d, var2)])), u),
         power(power(e_, addn_([mul2(c, sq()), g, mul2(f, var2)])), v),
         add2(
@@ -995,44 +971,45 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
     }
     let dl = () => add2(mul2(d, sin__lg(a)), mul2(f, sin__lg(h)))
     let bl = () => add2(mul2(b, sin__lg(a)), mul2(c, sin__lg(h)))
-    let zz = () => add2(
-      mul2(add2(d, mul3(Fix(2L), b, var2)), sin__lg(a)),
-      mul2(add2(f, mul3(Fix(2L), c, var2)), sin__lg(h)),
-    )
+    let zz = () => {
+      add2(
+        mul2(add2(d, mul3(Fix(2L), b, var2)), sin__lg(a)),
+        mul2(add2(f, mul3(Fix(2L), c, var2)), sin__lg(h)),
+      )
+    }
     let f1 = div(Fix(-1L), Fix(2L))
     let f2 = power(a, e)
     let f3 = power(h, g)
     let f4 = power(e_, div(power(dl(), Fix(2L)), mul2(Fix(-4L), bl())))
     let f5 = power(bl(), mul2(Fix(-1L), add2(n, Fix(1L))))
     let index = gensumindex()
-    let f6 = with_special(q_d_simpsum, t, () => mfuncall(
-      q_d_sum,
-      list([
-        muln_([
-          power(Fix(2L), sub(index, n)),
-          ftake(q_p_binomial, [n, index]),
-          power(
-            add2(
-              mul3(Fix(-1L), d, sin__lg(a)),
-              mul3(Fix(-1L), f, sin__lg(h)),
+    let f6 = with_special(q_d_simpsum, t, () => {
+      mfuncall(
+        q_d_sum,
+        list([
+          muln_([
+            power(Fix(2L), sub(index, n)),
+            ftake(q_p_binomial, [n, index]),
+            power(
+              add2(mul3(Fix(-1L), d, sin__lg(a)), mul3(Fix(-1L), f, sin__lg(h))),
+              sub(n, index),
             ),
-            sub(n, index),
-          ),
-          power(zz(), add2(index, Fix(1L))),
-          power(
-            mul2(Fix(-1L), div(power(zz(), Fix(2L)), bl())),
-            div(add2(index, Fix(1L)), Fix(-2L)),
-          ),
-          ftake(q_p_gamma_incomplete, [
-            div(add2(index, Fix(1L)), Fix(2L)),
-            mul2(Fix(-1L), div(power(zz(), Fix(2L)), mul2(Fix(4L), bl()))),
+            power(zz(), add2(index, Fix(1L))),
+            power(
+              mul2(Fix(-1L), div(power(zz(), Fix(2L)), bl())),
+              div(add2(index, Fix(1L)), Fix(-2L)),
+            ),
+            ftake(q_p_gamma_incomplete, [
+              div(add2(index, Fix(1L)), Fix(2L)),
+              mul2(Fix(-1L), div(power(zz(), Fix(2L)), mul2(Fix(4L), bl()))),
+            ]),
           ]),
+          index,
+          Fix(0L),
+          n,
         ]),
-        index,
-        Fix(0L),
-        n,
-      ]),
-    ))
+      )
+    })
     return muln_([const_, f1, f2, f3, f4, f5, f6])
   }
 
@@ -1055,11 +1032,7 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
     let u = sin__as(q_u, w)
     let n = sin__as(q_n, w)
     if sin__debug() {
-      format(
-        t,
-        "~&Type 9-1: z^n*(%e^(b*z^2+d*z+e))^q*(%e^(c*z^2+f*z+g))^u",
-        [],
-      )
+      format(t, "~&Type 9-1: z^n*(%e^(b*z^2+d*z+e))^q*(%e^(c*z^2+f*z+g))^u", [])
       |> ignore
       format(t, "~&   : w = ~A~%", [w]) |> ignore
     }
@@ -1081,42 +1054,44 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
     let f4 = power(power(e_, add2(e, mul2(var2, add2(d, mul2(b, var2))))), q)
     let f5 = power(power(e_, add2(g, mul2(var2, add2(f, mul2(c, var2))))), u)
     let index = gensumindex()
-    let f6 = with_special(q_d_simpsum, t, () => dosum(
-      muln_([
-        power(Fix(2L), sub(index, n)),
-        power(bq(), neg(add2(n, div(Fix(1L), Fix(2L))))),
-        power(add2(neg(mul2(d, q)), neg(mul2(f, u))), sub(n, index)),
-        power(
-          addn_([mul2(d, q), mul2(f, u), mul3(Fix(2L), var2, bq())]),
-          add2(index, Fix(1L)),
-        ),
-        power(
-          div(
-            power(
-              addn_([mul2(d, q), mul2(f, u), mul3(Fix(2L), bq(), var2)]),
-              Fix(2L),
-            ),
-            neg(bq()),
+    let f6 = with_special(q_d_simpsum, t, () => {
+      dosum(
+        muln_([
+          power(Fix(2L), sub(index, n)),
+          power(bq(), neg(add2(n, div(Fix(1L), Fix(2L))))),
+          power(add2(neg(mul2(d, q)), neg(mul2(f, u))), sub(n, index)),
+          power(
+            addn_([mul2(d, q), mul2(f, u), mul3(Fix(2L), var2, bq())]),
+            add2(index, Fix(1L)),
           ),
-          mul2(div(Fix(-1L), Fix(2L)), add2(index, Fix(1L))),
-        ),
-        take(list1(q_p_binomial), [n, index]),
-        take(gi, [
-          div(add2(index, Fix(1L)), Fix(2L)),
-          div(
-            power(
-              addn_([mul2(d, q), mul2(f, u), mul3(Fix(2L), bq(), var2)]),
-              Fix(2L),
+          power(
+            div(
+              power(
+                addn_([mul2(d, q), mul2(f, u), mul3(Fix(2L), bq(), var2)]),
+                Fix(2L),
+              ),
+              neg(bq()),
             ),
-            mul2(Fix(-4L), bq()),
+            mul2(div(Fix(-1L), Fix(2L)), add2(index, Fix(1L))),
           ),
+          take(list1(q_p_binomial), [n, index]),
+          take(gi, [
+            div(add2(index, Fix(1L)), Fix(2L)),
+            div(
+              power(
+                addn_([mul2(d, q), mul2(f, u), mul3(Fix(2L), bq(), var2)]),
+                Fix(2L),
+              ),
+              mul2(Fix(-4L), bq()),
+            ),
+          ]),
         ]),
-      ]),
-      index,
-      Fix(0L),
-      n,
-      t,
-    ))
+        index,
+        Fix(0L),
+        n,
+        t,
+      )
+    })
     return muln_([const_, f1, f2, f3, f4, f5, f6])
   }
 
@@ -1145,11 +1120,13 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
     }
     let dl = () => add2(mul2(d, sin__lg(a)), mul2(f, sin__lg(h)))
     let bl = () => add2(mul2(b, sin__lg(a)), mul2(c, sin__lg(h)))
-    let yy = () => addn_([
-      mul2(b, sin__lg(a)),
-      mul2(c, sin__lg(h)),
-      mul3(Fix(2L), power(var2, half()), dl()),
-    ])
+    let yy = () => {
+      addn_([
+        mul2(b, sin__lg(a)),
+        mul2(c, sin__lg(h)),
+        mul3(Fix(2L), power(var2, half()), dl()),
+      ])
+    }
     let f1 = power(Fix(2L), add2(mul2(Fix(-2L), n), Fix(-1L)))
     let f2 = power(a, e)
     let f3 = power(h, g)
@@ -1157,49 +1134,51 @@ fn integrate_exp_special(expr : Value, var2 : Value) -> Value raise {
     let f5 = power(dl(), mul2(Fix(-2L), add2(n, Fix(1L))))
     let index1 = gensumindex()
     let index2 = gensumindex()
-    let f6 = with_special(q_d_simpsum, t, () => dosum(
+    let f6 = with_special(q_d_simpsum, t, () => {
       dosum(
-        muln_([
-          power(Fix(-1L), sub(index1, index2)),
-          power(Fix(4L), index1),
-          ftake(q_p_binomial, [index1, index2]),
-          ftake(q_p_binomial, [n, index1]),
-          power(bl(), sub(mul2(Fix(2L), n), add2(index1, index2))),
-          power(yy(), add2(index1, index2)),
-          power(
-            mul2(Fix(-1L), div(power(yy(), Fix(2L)), dl())),
-            mul2(div(Fix(-1L), Fix(2L)), addn_([index1, index2, Fix(1L)])),
-          ),
-          add2(
-            mul3(
-              ftake(q_p_gamma_incomplete, [
-                mul2(div(Fix(1L), Fix(2L)), addn_([index1, index2, Fix(1L)])),
-                mul2(div(Fix(-1L), Fix(4L)), div(power(yy(), Fix(2L)), dl())),
-              ]),
-              bl(),
-              yy(),
+        dosum(
+          muln_([
+            power(Fix(-1L), sub(index1, index2)),
+            power(Fix(4L), index1),
+            ftake(q_p_binomial, [index1, index2]),
+            ftake(q_p_binomial, [n, index1]),
+            power(bl(), sub(mul2(Fix(2L), n), add2(index1, index2))),
+            power(yy(), add2(index1, index2)),
+            power(
+              mul2(Fix(-1L), div(power(yy(), Fix(2L)), dl())),
+              mul2(div(Fix(-1L), Fix(2L)), addn_([index1, index2, Fix(1L)])),
             ),
-            muln_([
-              Fix(2L),
-              ftake(q_p_gamma_incomplete, [
-                mul2(div(Fix(1L), Fix(2L)), addn_([index1, index2, Fix(2L)])),
-                mul2(div(Fix(-1L), Fix(4L)), div(power(yy(), Fix(2L)), dl())),
+            add2(
+              mul3(
+                ftake(q_p_gamma_incomplete, [
+                  mul2(div(Fix(1L), Fix(2L)), addn_([index1, index2, Fix(1L)])),
+                  mul2(div(Fix(-1L), Fix(4L)), div(power(yy(), Fix(2L)), dl())),
+                ]),
+                bl(),
+                yy(),
+              ),
+              muln_([
+                Fix(2L),
+                ftake(q_p_gamma_incomplete, [
+                  mul2(div(Fix(1L), Fix(2L)), addn_([index1, index2, Fix(2L)])),
+                  mul2(div(Fix(-1L), Fix(4L)), div(power(yy(), Fix(2L)), dl())),
+                ]),
+                dl(),
+                power(mul2(Fix(-1L), div(power(yy(), Fix(2L)), dl())), half()),
               ]),
-              dl(),
-              power(mul2(Fix(-1L), div(power(yy(), Fix(2L)), dl())), half()),
-            ]),
-          ),
-        ]),
-        index2,
-        Fix(0L),
+            ),
+          ]),
+          index2,
+          Fix(0L),
+          index1,
+          t,
+        ),
         index1,
+        Fix(0L),
+        n,
         t,
-      ),
-      index1,
-      Fix(0L),
-      n,
-      t,
-    ))
+      )
+    })
     return muln_([const_, f1, f2, f3, f4, f5, f6])
   }
 
@@ -1327,11 +1306,14 @@ fn facsum_exponent(expr : Value, var2 : Value) -> Value raise {
       result = cons(
         cons(
           list1(q_mexpt),
-          cons(cadr(l), if equal(Fix(1L), den) {
-            list1(num)
-          } else {
-            list1(d_multthru(inv(den), e2=num))
-          }),
+          cons(
+            cadr(l),
+            if equal(Fix(1L), den) {
+              list1(num)
+            } else {
+              list1(d_multthru(inv(den), e2=num))
+            },
+          ),
         ),
         result,
       )

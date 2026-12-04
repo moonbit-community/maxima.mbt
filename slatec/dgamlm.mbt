@@ -2,7 +2,6 @@
 // src/numerical/slatec/dgamlm.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DGAMLM (numerical/slatec/dgamlm.lisp).
 pub fn dgamlm(xmin : Double, xmax : Double) -> (Double, Double) {
@@ -12,7 +11,7 @@ pub fn dgamlm(xmin : Double, xmax : Double) -> (Double, Double) {
   let mut alnsml : Double = 0.0
   let mut xln : Double = 0.0
   let mut xold : Double = 0.0
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -24,8 +23,11 @@ pub fn dgamlm(xmin : Double, xmax : Double) -> (Double, Double) {
         while cnt3 > 0 {
           xold = xmin
           xln = f_log(xmin)
-          xmin = xmin + (((-xmin) * (((((xmin + 0.5) * xln) - xmin) - 0.2258) + alnsml)) / ((xmin * xln) + 0.5))
-          if (d_abs((xmin - xold))) < 0.005 {
+          xmin = xmin +
+            -xmin *
+            ((xmin + 0.5) * xln - xmin - 0.2258 + alnsml) /
+            (xmin * xln + 0.5)
+          if d_abs(xmin - xold) < 0.005 {
             pc2 = 1
             continue tb1~
           }
@@ -45,8 +47,11 @@ pub fn dgamlm(xmin : Double, xmax : Double) -> (Double, Double) {
         while cnt4 > 0 {
           xold = xmax
           xln = f_log(xmax)
-          xmax = xmax + (((-xmax) * (((((xmax - 0.5) * xln) - xmax) + 0.9189) - alnbig)) / ((xmax * xln) - 0.5))
-          if (d_abs((xmax - xold))) < 0.005 {
+          xmax = xmax +
+            -xmax *
+            ((xmax - 0.5) * xln - xmax + 0.9189 - alnbig) /
+            (xmax * xln - 0.5)
+          if d_abs(xmax - xold) < 0.005 {
             pc2 = 2
             continue tb1~
           }
@@ -59,12 +64,10 @@ pub fn dgamlm(xmin : Double, xmax : Double) -> (Double, Double) {
       }
       2 => {
         xmax = xmax - 0.01
-        xmin = d_max(xmin, (1.0 - xmax))
+        xmin = d_max(xmin, 1.0 - xmax)
         return (xmin, xmax)
       }
-      3 => {
-        return (xmin, xmax)
-      }
+      3 => return (xmin, xmax)
       _ => panic()
     }
   }

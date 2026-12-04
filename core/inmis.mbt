@@ -21,7 +21,7 @@ fn unknown(f : Value) -> Value raise {
 
 ///|
 fn d_listofvars(e : Value) -> Value raise {
-  with_special(q_listofvars, list1(list1(q_mlist)), fn() {
+  with_special(q_listofvars, list1(list1(q_mlist)), () => {
     let mut e = e
     if d_ratp(e).truthy() {
       if memq(q_trunc, cddar(e)).truthy() {
@@ -72,8 +72,10 @@ fn atomvars(e : Value) -> Value raise {
     (
       symval(q_d_listconstvars).truthy() ||
       // Do not add constants or boolean values to list of vars.
-      (!d_constantp(e).truthy() &&
-      !(eq(e, t) || eq(e, q_d_true) || e is Nil || eq(e, q_d_false)))
+      (
+        !d_constantp(e).truthy() &&
+        !(eq(e, t) || eq(e, q_d_true) || e is Nil || eq(e, q_d_false))
+      )
     ) {
     add2lnc(e, symval(q_listofvars))
   } else if atom(e) {
@@ -113,20 +115,16 @@ fn maybe_reset(
       !alike1(symval(key), val).truthy()
     }) {
     if reset_verbose.truthy() {
-      let displa_val = if non_maxima {
-        cons(list1(q_mprogn), val)
-      } else {
-        val
-      }
+      let displa_val = if non_maxima { cons(list1(q_mprogn), val) } else { val }
       displa(mk(q_mtext, [Str("reset: bind "), key, Str(" to "), displa_val]))
       |> ignore
     }
     nconc(actually_reset, list1(key)) |> ignore
     // Bind a copy: code like ADD2LNC changes some of these lists in place,
     // which must not change the stored initial value.
-    with_special(q_munbindp, t, () => meval(
-      mk(q_msetq, [key, mk(q_mquote, [copy_tree(val)])]),
-    ))
+    with_special(q_munbindp, t, () => {
+      meval(mk(q_msetq, [key, mk(q_mquote, [copy_tree(val)])]))
+    })
   } else {
     Nil
   }
@@ -145,7 +143,7 @@ fn d_reset(l : Value) -> Value raise {
 ///|
 fn reset_do_the_work(args : Value, reset_verbose : Value) -> Value raise {
   let actually_reset = list1(list1(q_mlist))
-  with_special(q_d_lispdisp, t, fn() {
+  with_special(q_d_lispdisp, t, () => {
     let table = symval(q_ear_variable_initial_values)
     if args.truthy() {
       for key in args.iter() {
@@ -156,8 +154,9 @@ fn reset_do_the_work(args : Value, reset_verbose : Value) -> Value raise {
       }
     } else {
       maphash(
-        (key, val) => maybe_reset(key, val, actually_reset, reset_verbose)
-          |> ignore,
+        (key, val) => {
+          maybe_reset(key, val, actually_reset, reset_verbose) |> ignore
+        },
         table,
       )
     }

@@ -12,7 +12,7 @@ fn reset_vgp() -> Value raise {
   set(q_ear_varlist, Nil) |> ignore
   let xxx = with_special(q_ear_print_radix, Nil, () => {
     let c = Collector::new()
-    for i in 1..=30 {
+    for i in 1..<=30 {
       c.add(add_newvar(Value::Sym(intern("$x" + i.to_string()))).0)
     }
     c.result()
@@ -201,10 +201,7 @@ fn polyc__lastn(n : Value, a_list : Value) -> Value raise {
 
 ///|
 fn choose(m : Value, n : Value) -> Value raise {
-  quot(
-    factorial(m),
-    num_mul(factorial(n), factorial(num_sub(m, n))),
-  )
+  quot(factorial(m), num_mul(factorial(n), factorial(num_sub(m, n))))
 }
 
 ///|
@@ -332,10 +329,7 @@ fn new_sublis(subs : Value, expr : Value) -> Value raise {
 
 ///|
 fn remove_from__stargenpairs_star(expr : Value) -> Value raise {
-  set(
-    q_ear_genvar,
-    polyc__delete_equal(get_genvar(expr), symval(q_ear_genvar)),
-  )
+  set(q_ear_genvar, polyc__delete_equal(get_genvar(expr), symval(q_ear_genvar)))
   |> ignore
   let mut i = 0
   for v in list_to_array(symval(q_ear_genpairs)) {
@@ -387,17 +381,11 @@ fn polyc__homework(a_list : Value) -> Value raise {
   for v in cdr(a_list).iter() {
     if symbolp(v) {
       work = meval_star(v)
-      set(
-        q_d_homework_done,
-        append(symval(q_d_homework_done), list1(work)),
-      )
+      set(q_d_homework_done, append(symval(q_d_homework_done), list1(work)))
       |> ignore
     } else {
       work = v
-      set(
-        q_d_homework_done,
-        append(symval(q_d_homework_done), list1(work)),
-      )
+      set(q_d_homework_done, append(symval(q_d_homework_done), list1(work)))
       |> ignore
     }
     format(t, "~%Working on ...", []) |> ignore
@@ -451,10 +439,7 @@ fn d_unipotent_invariant_vectors(
     i = num_add(i, Fix(1L))
   }
   let eqns = cons(list1(q_mlist), c.result())
-  let answer = d_fast_linsolve(
-    eqns,
-    variables=d_firstn(n2, symval(q_d_aaaa)),
-  )
+  let answer = d_fast_linsolve(eqns, variables=d_firstn(n2, symval(q_d_aaaa)))
   d_separate_parameters(d_sublis(answer, d_firstn(n2, symval(q_d_aaaa))), Nil)
 }
 
@@ -506,7 +491,7 @@ fn d_standard_rep(mat : Value, v : Value) -> Value raise {
 }
 
 ///|
-fn d_unlist_matrix_entries(vect : Value, size? : Value = Nil) -> Value raise {
+fn d_unlist_matrix_entries(vect : Value, size~ : Value = Nil) -> Value raise {
   let size = if size.truthy() {
     size
   } else {
@@ -553,7 +538,11 @@ fn defrep(name : Value, argu : Value, body : Value) -> Value raise {
     list3(
       q_cond,
       list2(
-        list3(q_setq, info, list3(q_get, qname, list2(q_quote, q_representation))),
+        list3(
+          q_setq,
+          info,
+          list3(q_get, qname, list2(q_quote, q_representation)),
+        ),
         list3(
           q_sub_list,
           list([q_list, list2(q_first, info), mat, list2(q_second, info), v]),
@@ -591,7 +580,14 @@ fn defrep(name : Value, argu : Value, body : Value) -> Value raise {
 
 ///|
 fn d_tensor4(mat : Value, v : Value) -> Value raise {
-  d_tensor_product_representation(q_d_tensor2, Fix(4L), q_d_tensor2, Fix(4L), mat, v)
+  d_tensor_product_representation(
+    q_d_tensor2,
+    Fix(4L),
+    q_d_tensor2,
+    Fix(4L),
+    mat,
+    v,
+  )
 }
 
 ///|
@@ -731,7 +727,11 @@ fn d_standard_basis(n : Value) -> Value raise {
 }
 
 ///|
-fn d_find_highest_weight_vectors(rep : Value, n1 : Value, n2 : Value) -> Value raise {
+fn d_find_highest_weight_vectors(
+  rep : Value,
+  n1 : Value,
+  n2 : Value,
+) -> Value raise {
   let uni_vectors = d_unipotent_invariant_vectors(rep, n1, n2)
   let answer = d_diagonalize_torus(rep, n1, n2, uni_vectors)
   list3(list1(q_mlist), uni_vectors, answer)
@@ -750,16 +750,13 @@ fn d_diagonalize_torus(
   let mut diag = d_ident(n1)
   let mut i : Value = Fix(1L)
   while num_le(i, n1) {
-    diag = d_setelmx(
-      nth(to_int(i) - 1, symval(q_ear_some_primes)),
-      i,
-      i,
-      diag,
-    )
+    diag = d_setelmx(nth(to_int(i) - 1, symval(q_ear_some_primes)), i, i, diag)
     i = num_add(i, Fix(1L))
   }
   let dg = diag
-  let tem = lfunc("lambda", args => mfuncall(representation, list2(dg, arg(args, 0))))
+  let tem = lfunc("lambda", args => {
+    mfuncall(representation, list2(dg, arg(args, 0)))
+  })
   let mat = d_find_matrix_of_operator(tem, basis)
   let cpoly = d_charpoly(mat, q_d_x)
   let answer = d_solve(cpoly, varl=list1(q_d_x))
@@ -836,7 +833,7 @@ fn d_general_matrix(n : Value, a_list : Value) -> Value raise {
 }
 
 ///|
-fn exponent_vector(n : Value, length_vector? : Value = Fix(10L)) -> Value raise {
+fn exponent_vector(n : Value, length_vector~ : Value = Fix(10L)) -> Value raise {
   if numberp(n) {
     let c = Collector::new()
     let mut j : Value = Fix(0L)
@@ -957,8 +954,7 @@ fn check_vgp_correspond() -> Value raise {
   let mut v = symval(q_varlist)
   let mut w = symval(q_genvar)
   while v is Cons(_) && w is Cons(_) {
-    if !equal(car(v), get(car(w), q_disrep)) ||
-      !eq(car(w), get_genvar(car(v))) {
+    if !equal(car(v), get(car(w), q_disrep)) || !eq(car(w), get_genvar(car(v))) {
       merror(Str("bad ~A and ~A"), list2(car(v), car(w))) |> ignore
     }
     v = cdr(v)
@@ -1217,7 +1213,7 @@ fn d_case_rep(mat : Value, vect : Value, triple : Value) -> Value raise {
     |> ignore
     amacros__show("IND-USED", ind_used)
     let terms = Collector::new()
-    for i in 1..=length(ind_used) {
+    for i in 1..<=length(ind_used) {
       terms.add(mul_star(list2(nth(i, vect), nth(i - 1, relat_mat))))
     }
     let vmmm = meval_star(cons(list1(q_mplus), terms.result()))
@@ -1294,9 +1290,5 @@ fn init_share_polyc() -> Unit raise {
     }
   })
   defun(q_d_numberp, args => polyc__numberp(arg(args, 0)), name="$numberp")
-  defun(
-    q_lastn,
-    args => polyc__lastn(arg(args, 0), arg(args, 1)),
-    name="lastn",
-  )
+  defun(q_lastn, args => polyc__lastn(arg(args, 0), arg(args, 1)), name="lastn")
 }

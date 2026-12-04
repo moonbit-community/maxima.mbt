@@ -36,9 +36,7 @@ fn free_lisp_vars(exp_ : Value) -> Value raise {
       list2(free_lisp_vars(car(exp_)), free_lisp_vars_of_argl(cdr(exp_))),
     )
   } else {
-    barfo(
-      Str("encountered an unrecognized Lisp expression in FREE-LISP-VARS."),
-    )
+    barfo(Str("encountered an unrecognized Lisp expression in FREE-LISP-VARS."))
   }
 }
 
@@ -101,8 +99,8 @@ fn difference_var_sets(s1 : Value, s2 : Value) -> Value raise {
 fn trans3__append_all(lists : Value) -> Value {
   match lists {
     Nil => Nil
-    Cons({ car: l, cdr: Nil }) => l
-    Cons({ car: l, cdr: rest }) => append(l, trans3__append_all(rest))
+    Cons({ car: l, cdr: Nil, }) => l
+    Cons({ car: l, cdr: rest, }) => append(l, trans3__append_all(rest))
     _ => Nil
   }
 }
@@ -190,7 +188,10 @@ fn trans3__flv_do(form : Value) -> Value raise {
   let body = trans3__tagbody_vars(cdddr(form))
   let end_ = free_lisp_vars_of_argl(caddr(form))
   let steps = union_var_set(
-    mapcar(e => if consp(e) { free_lisp_vars(caddr(e)) } else { Nil }, cadr(form)),
+    mapcar(
+      e => if consp(e) { free_lisp_vars(caddr(e)) } else { Nil },
+      cadr(form),
+    ),
   )
   let b = difference_var_sets(
     sum_var_sets(list3(body, end_, steps)),
@@ -306,14 +307,16 @@ fn gen_tr_lambda(form : Value) -> Value raise {
     return Nil
   }
   let mut arg_info = mapcar(
-    v => if mdefparam(v).truthy() {
-      Nil
-    } else if op_equalp(v, list1(q_mlist)).truthy() &&
-      mdefparam(cadr(v)).truthy() &&
-      cddr(v) is Nil {
-      t
-    } else {
-      q_ear_bad
+    v => {
+      if mdefparam(v).truthy() {
+        Nil
+      } else if op_equalp(v, list1(q_mlist)).truthy() &&
+        mdefparam(cadr(v)).truthy() &&
+        cddr(v) is Nil {
+        t
+      } else {
+        q_ear_bad
+      }
     },
     cdr(cadr(form)),
   )
@@ -332,7 +335,9 @@ fn gen_tr_lambda(form : Value) -> Value raise {
     let dup = find_duplicate(cdadr(form), test_=q_eq, key=q_mparam)
     if dup.truthy() {
       tr_format(
-        Str("error: ~M occurs more than once in lambda expression parameter list"),
+        Str(
+          "error: ~M occurs more than once in lambda expression parameter list",
+        ),
         list1(mparam(dup)),
       )
       |> ignore
@@ -410,12 +415,12 @@ fn init_trans3() -> Unit raise {
   for u in [q_m_tlambda, q_m_tlambda_amp] {
     putprop(u, q_free_lisp_vars_m_tlambda, q_free_lisp_vars) |> ignore
   }
-  putprop(q_m_tlambda_ampenv, q_free_lisp_vars_m_tlambda_ampenv, q_free_lisp_vars)
+  putprop(
+    q_m_tlambda_ampenv, q_free_lisp_vars_m_tlambda_ampenv, q_free_lisp_vars,
+  )
   |> ignore
   putprop(
-    q_m_tlambda_ampenv_amp,
-    q_free_lisp_vars_m_tlambda_ampenv,
-    q_free_lisp_vars,
+    q_m_tlambda_ampenv_amp, q_free_lisp_vars_m_tlambda_ampenv, q_free_lisp_vars,
   )
   |> ignore
   transl__deftr(q_lambda, trans3__tr_lambda)

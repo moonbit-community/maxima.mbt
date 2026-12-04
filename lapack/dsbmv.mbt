@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dsbmv.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dsbmv_one : Double = 1.0
 
@@ -11,28 +10,40 @@ let dsbmv_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DSBMV (share/lapack/{blas,lapack}/dsbmv.lisp).
-pub fn dsbmv(uplo : String, n : Int, k : Int, alpha : Double, a : FixedArray[Double], lda : Int, x : FixedArray[Double], incx : Int, beta : Double, y : FixedArray[Double], incy : Int) -> Unit {
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut ix : Int = 0
-  let mut iy : Int = 0
-  let mut j : Int = 0
-  let mut jx : Int = 0
-  let mut jy : Int = 0
-  let mut kplus1 : Int = 0
-  let mut kx : Int = 0
-  let mut ky : Int = 0
-  let mut l : Int = 0
+pub fn dsbmv(
+  uplo : String,
+  n : Int32,
+  k : Int32,
+  alpha : Double,
+  a : FixedArray[Double],
+  lda : Int32,
+  x : FixedArray[Double],
+  incx : Int32,
+  beta : Double,
+  y : FixedArray[Double],
+  incy : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut iy : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jx : Int32 = 0
+  let mut jy : Int32 = 0
+  let mut kplus1 : Int32 = 0
+  let mut kx : Int32 = 0
+  let mut ky : Int32 = 0
+  let mut l : Int32 = 0
   let mut temp1 : Double = 0.0
   let mut temp2 : Double = 0.0
   info = 0
-  if !(lsame(uplo, "U")) && !(lsame(uplo, "L")) {
+  if !lsame(uplo, "U") && !lsame(uplo, "L") {
     info = 1
   } else if n < 0 {
     info = 2
   } else if k < 0 {
     info = 3
-  } else if lda < (k + 1) {
+  } else if lda < k + 1 {
     info = 6
   } else if incx == 0 {
     info = 8
@@ -43,18 +54,18 @@ pub fn dsbmv(uplo : String, n : Int, k : Int, alpha : Double, a : FixedArray[Dou
     xerbla("DSBMV ", info)
     return
   }
-  if (n == 0) || ((alpha == dsbmv_zero) && (beta == dsbmv_one)) {
+  if n == 0 || (alpha == dsbmv_zero && beta == dsbmv_one) {
     return
   }
   if incx > 0 {
     kx = 1
   } else {
-    kx = 1 - ((n - 1) * incx)
+    kx = 1 - (n - 1) * incx
   }
   if incy > 0 {
     ky = 1
   } else {
-    ky = 1 - ((n - 1) * incy)
+    ky = 1 - (n - 1) * incy
   }
   if beta != dsbmv_one {
     if incy == 1 {
@@ -103,22 +114,24 @@ pub fn dsbmv(uplo : String, n : Int, k : Int, alpha : Double, a : FixedArray[Dou
   }
   if lsame(uplo, "U") {
     kplus1 = k + 1
-    if (incx == 1) && (incy == 1) {
+    if incx == 1 && incy == 1 {
       let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
       j = 1
       while cnt6 > 0 {
         temp1 = alpha * x[j - 1]
         temp2 = dsbmv_zero
         l = kplus1 - j
-        let mut cnt7 = i_max(0, ((j + (-1)) - (i_max(1, (j + (-k)))) + 1) / 1)
-        i = i_max(1, (j + (-k)))
+        let mut cnt7 = i_max(0, (j + -1 - i_max(1, j + -k) + 1) / 1)
+        i = i_max(1, j + -k)
         while cnt7 > 0 {
-          y[i - 1] = y[i - 1] + (temp1 * a[((l + i) - 1) + lda * (j - 1)])
-          temp2 = temp2 + (a[((l + i) - 1) + lda * (j - 1)] * x[i - 1])
+          y[i - 1] = y[i - 1] + temp1 * a[l + i - 1 + lda * (j - 1)]
+          temp2 = temp2 + a[l + i - 1 + lda * (j - 1)] * x[i - 1]
           i = i + 1
           cnt7 = cnt7 - 1
         }
-        y[j - 1] = (y[j - 1] + (temp1 * a[(kplus1 - 1) + lda * (j - 1)])) + (alpha * temp2)
+        y[j - 1] = y[j - 1] +
+          temp1 * a[kplus1 - 1 + lda * (j - 1)] +
+          alpha * temp2
         j = j + 1
         cnt6 = cnt6 - 1
       }
@@ -133,17 +146,19 @@ pub fn dsbmv(uplo : String, n : Int, k : Int, alpha : Double, a : FixedArray[Dou
         ix = kx
         iy = ky
         l = kplus1 - j
-        let mut cnt9 = i_max(0, ((j + (-1)) - (i_max(1, (j + (-k)))) + 1) / 1)
-        i = i_max(1, (j + (-k)))
+        let mut cnt9 = i_max(0, (j + -1 - i_max(1, j + -k) + 1) / 1)
+        i = i_max(1, j + -k)
         while cnt9 > 0 {
-          y[iy - 1] = y[iy - 1] + (temp1 * a[((l + i) - 1) + lda * (j - 1)])
-          temp2 = temp2 + (a[((l + i) - 1) + lda * (j - 1)] * x[ix - 1])
+          y[iy - 1] = y[iy - 1] + temp1 * a[l + i - 1 + lda * (j - 1)]
+          temp2 = temp2 + a[l + i - 1 + lda * (j - 1)] * x[ix - 1]
           ix = ix + incx
           iy = iy + incy
           i = i + 1
           cnt9 = cnt9 - 1
         }
-        y[jy - 1] = (y[jy - 1] + (temp1 * a[(kplus1 - 1) + lda * (j - 1)])) + (alpha * temp2)
+        y[jy - 1] = y[jy - 1] +
+          temp1 * a[kplus1 - 1 + lda * (j - 1)] +
+          alpha * temp2
         jx = jx + incx
         jy = jy + incy
         if j > k {
@@ -154,55 +169,53 @@ pub fn dsbmv(uplo : String, n : Int, k : Int, alpha : Double, a : FixedArray[Dou
         cnt8 = cnt8 - 1
       }
     }
+  } else if incx == 1 && incy == 1 {
+    let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt10 > 0 {
+      temp1 = alpha * x[j - 1]
+      temp2 = dsbmv_zero
+      y[j - 1] = y[j - 1] + temp1 * a[1 - 1 + lda * (j - 1)]
+      l = 1 - j
+      let mut cnt11 = i_max(0, (i_min(n, j + k) - (j + 1) + 1) / 1)
+      i = j + 1
+      while cnt11 > 0 {
+        y[i - 1] = y[i - 1] + temp1 * a[l + i - 1 + lda * (j - 1)]
+        temp2 = temp2 + a[l + i - 1 + lda * (j - 1)] * x[i - 1]
+        i = i + 1
+        cnt11 = cnt11 - 1
+      }
+      y[j - 1] = y[j - 1] + alpha * temp2
+      j = j + 1
+      cnt10 = cnt10 - 1
+    }
   } else {
-    if (incx == 1) && (incy == 1) {
-      let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt10 > 0 {
-        temp1 = alpha * x[j - 1]
-        temp2 = dsbmv_zero
-        y[j - 1] = y[j - 1] + (temp1 * a[(1 - 1) + lda * (j - 1)])
-        l = 1 - j
-        let mut cnt11 = i_max(0, ((i_min(n, (j + k))) - (j + 1) + 1) / 1)
-        i = j + 1
-        while cnt11 > 0 {
-          y[i - 1] = y[i - 1] + (temp1 * a[((l + i) - 1) + lda * (j - 1)])
-          temp2 = temp2 + (a[((l + i) - 1) + lda * (j - 1)] * x[i - 1])
-          i = i + 1
-          cnt11 = cnt11 - 1
-        }
-        y[j - 1] = y[j - 1] + (alpha * temp2)
-        j = j + 1
-        cnt10 = cnt10 - 1
+    jx = kx
+    jy = ky
+    let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt12 > 0 {
+      temp1 = alpha * x[jx - 1]
+      temp2 = dsbmv_zero
+      y[jy - 1] = y[jy - 1] + temp1 * a[1 - 1 + lda * (j - 1)]
+      l = 1 - j
+      ix = jx
+      iy = jy
+      let mut cnt13 = i_max(0, (i_min(n, j + k) - (j + 1) + 1) / 1)
+      i = j + 1
+      while cnt13 > 0 {
+        ix = ix + incx
+        iy = iy + incy
+        y[iy - 1] = y[iy - 1] + temp1 * a[l + i - 1 + lda * (j - 1)]
+        temp2 = temp2 + a[l + i - 1 + lda * (j - 1)] * x[ix - 1]
+        i = i + 1
+        cnt13 = cnt13 - 1
       }
-    } else {
-      jx = kx
-      jy = ky
-      let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt12 > 0 {
-        temp1 = alpha * x[jx - 1]
-        temp2 = dsbmv_zero
-        y[jy - 1] = y[jy - 1] + (temp1 * a[(1 - 1) + lda * (j - 1)])
-        l = 1 - j
-        ix = jx
-        iy = jy
-        let mut cnt13 = i_max(0, ((i_min(n, (j + k))) - (j + 1) + 1) / 1)
-        i = j + 1
-        while cnt13 > 0 {
-          ix = ix + incx
-          iy = iy + incy
-          y[iy - 1] = y[iy - 1] + (temp1 * a[((l + i) - 1) + lda * (j - 1)])
-          temp2 = temp2 + (a[((l + i) - 1) + lda * (j - 1)] * x[ix - 1])
-          i = i + 1
-          cnt13 = cnt13 - 1
-        }
-        y[jy - 1] = y[jy - 1] + (alpha * temp2)
-        jx = jx + incx
-        jy = jy + incy
-        j = j + 1
-        cnt12 = cnt12 - 1
-      }
+      y[jy - 1] = y[jy - 1] + alpha * temp2
+      jx = jx + incx
+      jy = jy + incy
+      j = j + 1
+      cnt12 = cnt12 - 1
     }
   }
 }

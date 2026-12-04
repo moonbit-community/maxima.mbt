@@ -2,25 +2,24 @@
 // src/numerical/slatec/dcsevl.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dcsevl_onepl : Ref[Double] = { val: 0.0, }
 
 ///|
-let dcsevl_onepl : Ref[Double] = { val: 0.0 }
-
-///|
-let dcsevl_first_ : Ref[Bool] = { val: true }
+let dcsevl_first_ : Ref[Bool] = { val: true, }
 
 ///|
 /// Translated from SLATEC routine DCSEVL (numerical/slatec/dcsevl.lisp).
-pub fn dcsevl(x : Double, cs : FixedArray[Double], n : Int) -> Double {
+pub fn dcsevl(x : Double, cs : FixedArray[Double], n : Int32) -> Double {
   let mut b0 : Double = 0.0
   let mut b1 : Double = 0.0
   let mut b2 : Double = 0.0
   let mut twox : Double = 0.0
   let mut dcsevl_v : Double = 0.0
-  let mut ni : Int = 0
-  let mut i : Int = 0
+  let mut ni : Int32 = 0
+  let mut i : Int32 = 0
   if dcsevl_first_.val {
-    dcsevl_onepl.val = 1.0 + (d1mach(4))
+    dcsevl_onepl.val = 1.0 + d1mach(4)
   }
   dcsevl_first_.val = false
   if n < 1 {
@@ -29,7 +28,7 @@ pub fn dcsevl(x : Double, cs : FixedArray[Double], n : Int) -> Double {
   if n > 1000 {
     xermsg("SLATEC", "DCSEVL", "NUMBER OF TERMS  >  1000", 3, 2)
   }
-  if (d_abs(x)) > dcsevl_onepl.val {
+  if d_abs(x) > dcsevl_onepl.val {
     xermsg("SLATEC", "DCSEVL", "X OUTSIDE THE INTERVAL (-1,+1)", 1, 1)
   }
   b1 = 0.0
@@ -40,8 +39,8 @@ pub fn dcsevl(x : Double, cs : FixedArray[Double], n : Int) -> Double {
   while cnt2 > 0 {
     b2 = b1
     b1 = b0
-    ni = (n + 1) - i
-    b0 = ((twox * b1) - b2) + cs[ni - 1]
+    ni = n + 1 - i
+    b0 = twox * b1 - b2 + cs[ni - 1]
     i = i + 1
     cnt2 = cnt2 - 1
   }

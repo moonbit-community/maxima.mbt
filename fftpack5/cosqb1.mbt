@@ -2,22 +2,28 @@
 // share/fftpack5/lisp/cosqb1.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine COSQB1 (share/fftpack5/lisp/cosqb1.lisp).
-pub fn cosqb1(n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Double], work : FixedArray[Double], ier : Int) -> Int {
+pub fn cosqb1(
+  n : Int32,
+  inc : Int32,
+  x : FixedArray[Double],
+  wsave : FixedArray[Double],
+  work : FixedArray[Double],
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut kc : Int = 0
-  let mut k : Int = 0
-  let mut ier1 : Int = 0
-  let mut lnwk : Int = 0
-  let mut lnsv : Int = 0
-  let mut lenx : Int = 0
-  let mut modn : Int = 0
+  let mut kc : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ier1 : Int32 = 0
+  let mut lnwk : Int32 = 0
+  let mut lnsv : Int32 = 0
+  let mut lenx : Int32 = 0
+  let mut modn : Int32 = 0
   let mut xim1 : Double = 0.0
-  let mut i : Int = 0
-  let mut np2 : Int = 0
-  let mut ns2 : Int = 0
+  let mut i : Int32 = 0
+  let mut np2 : Int32 = 0
+  let mut ns2 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -28,31 +34,48 @@ pub fn cosqb1(n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Dou
         let mut cnt3 = i_max(0, (n - 3 + 2) / 2)
         i = 3
         while cnt3 > 0 {
-          xim1 = x[(1 - 1) + inc * ((i - 1) - 1)] + x[(1 - 1) + inc * (i - 1)]
-          x[(1 - 1) + inc * (i - 1)] = 0.5 * (x[(1 - 1) + inc * ((i - 1) - 1)] - x[(1 - 1) + inc * (i - 1)])
-          x[(1 - 1) + inc * ((i - 1) - 1)] = 0.5 * xim1
+          xim1 = x[1 - 1 + inc * (i - 1 - 1)] + x[1 - 1 + inc * (i - 1)]
+          x[1 - 1 + inc * (i - 1)] = 0.5 *
+            (x[1 - 1 + inc * (i - 1 - 1)] - x[1 - 1 + inc * (i - 1)])
+          x[1 - 1 + inc * (i - 1 - 1)] = 0.5 * xim1
           i = i + 2
           cnt3 = cnt3 - 1
         }
-        x[(1 - 1) + inc * (1 - 1)] = 0.5 * x[(1 - 1) + inc * (1 - 1)]
+        x[1 - 1 + inc * (1 - 1)] = 0.5 * x[1 - 1 + inc * (1 - 1)]
         modn = i_mod(n, 2)
         if modn != 0 {
           pc2 = 1
           continue tb1~
         }
-        x[(1 - 1) + inc * (n - 1)] = 0.5 * x[(1 - 1) + inc * (n - 1)]
+        x[1 - 1 + inc * (n - 1)] = 0.5 * x[1 - 1 + inc * (n - 1)]
         pc2 = 1
         continue tb1~
       }
       1 => {
-        lenx = (inc * (n - 1)) + 1
-        lnsv = (n + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4
+        lenx = inc * (n - 1) + 1
+        lnsv = n +
+          f_int(
+            Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4
         lnwk = n
-        let mv4 = rfft1b(n, inc, x, lenx, wsave, (n + 1) - 1, lnsv, work, lnwk, ier1)
+        let mv4 = rfft1b(
+          n,
+          inc,
+          x,
+          lenx,
+          wsave,
+          n + 1 - 1,
+          lnsv,
+          work,
+          lnwk,
+          ier1,
+        )
         ier1 = mv4
         if ier1 != 0 {
           ier = 20
-          xerfft("COSQB1", (-5))
+          xerfft("COSQB1", -5)
           pc2 = 3
           continue tb1~
         }
@@ -60,8 +83,10 @@ pub fn cosqb1(n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Dou
         k = 2
         while cnt5 > 0 {
           kc = np2 - k
-          work[k - 1] = (wsave[(k - 1) - 1] * x[(1 - 1) + inc * (kc - 1)]) + (wsave[(kc - 1) - 1] * x[(1 - 1) + inc * (k - 1)])
-          work[kc - 1] = (wsave[(k - 1) - 1] * x[(1 - 1) + inc * (k - 1)]) - (wsave[(kc - 1) - 1] * x[(1 - 1) + inc * (kc - 1)])
+          work[k - 1] = wsave[k - 1 - 1] * x[1 - 1 + inc * (kc - 1)] +
+            wsave[kc - 1 - 1] * x[1 - 1 + inc * (k - 1)]
+          work[kc - 1] = wsave[k - 1 - 1] * x[1 - 1 + inc * (k - 1)] -
+            wsave[kc - 1 - 1] * x[1 - 1 + inc * (kc - 1)]
           k = k + 1
           cnt5 = cnt5 - 1
         }
@@ -69,7 +94,8 @@ pub fn cosqb1(n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Dou
           pc2 = 2
           continue tb1~
         }
-        x[(1 - 1) + inc * ((ns2 + 1) - 1)] = wsave[ns2 - 1] * (x[(1 - 1) + inc * ((ns2 + 1) - 1)] + x[(1 - 1) + inc * ((ns2 + 1) - 1)])
+        x[1 - 1 + inc * (ns2 + 1 - 1)] = wsave[ns2 - 1] *
+          (x[1 - 1 + inc * (ns2 + 1 - 1)] + x[1 - 1 + inc * (ns2 + 1 - 1)])
         pc2 = 2
         continue tb1~
       }
@@ -78,21 +104,18 @@ pub fn cosqb1(n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Dou
         k = 2
         while cnt6 > 0 {
           kc = np2 - k
-          x[(1 - 1) + inc * (k - 1)] = work[k - 1] + work[kc - 1]
-          x[(1 - 1) + inc * (kc - 1)] = work[k - 1] - work[kc - 1]
+          x[1 - 1 + inc * (k - 1)] = work[k - 1] + work[kc - 1]
+          x[1 - 1 + inc * (kc - 1)] = work[k - 1] - work[kc - 1]
           k = k + 1
           cnt6 = cnt6 - 1
         }
-        x[(1 - 1) + inc * (1 - 1)] = x[(1 - 1) + inc * (1 - 1)] + x[(1 - 1) + inc * (1 - 1)]
+        x[1 - 1 + inc * (1 - 1)] = x[1 - 1 + inc * (1 - 1)] +
+          x[1 - 1 + inc * (1 - 1)]
         pc2 = 3
         continue tb1~
       }
-      3 => {
-        return ier
-      }
-      4 => {
-        return ier
-      }
+      3 => return ier
+      4 => return ier
       _ => panic()
     }
   }

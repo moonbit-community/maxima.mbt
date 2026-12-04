@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zlartg.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zlartg_two : Double = 2.0
 
@@ -22,12 +21,18 @@ fn zlartg_abs1(ff : Complex) -> Double {
 
 ///|
 fn zlartg_abssq(ff : Complex) -> Double {
-  (ff.re * ff.re) + (ff.im * ff.im)
+  ff.re * ff.re + ff.im * ff.im
 }
 
 ///|
 /// Translated from BLAS/LAPACK routine ZLARTG (share/lapack/{blas,lapack}/zlartg.lisp).
-pub fn zlartg(f : Complex, g : Complex, cs : Double, sn : Complex, r : Complex) -> (Double, Complex, Complex) {
+pub fn zlartg(
+  f : Complex,
+  g : Complex,
+  cs : Double,
+  sn : Complex,
+  r : Complex,
+) -> (Double, Complex, Complex) {
   let mut cs = cs
   let mut sn = sn
   let mut r = r
@@ -46,11 +51,14 @@ pub fn zlartg(f : Complex, g : Complex, cs : Double, sn : Complex, r : Complex) 
   let mut safmn2 : Double = 0.0
   let mut safmx2 : Double = 0.0
   let mut scale : Double = 0.0
-  let mut i : Int = 0
-  let mut count_ : Int = 0
+  let mut i : Int32 = 0
+  let mut count_ : Int32 = 0
   safmin = dlamch("S")
   eps = dlamch("E")
-  safmn2 = f_pow(dlamch("B"), (f_int((((f_log((safmin / eps))) / (f_log(dlamch("B")))) / zlartg_two))).to_double())
+  safmn2 = f_pow(
+    dlamch("B"),
+    f_int(f_log(safmin / eps) / f_log(dlamch("B")) / zlartg_two).to_double(),
+  )
   safmx2 = zlartg_one / safmn2
   scale = d_max(zlartg_abs1(f), zlartg_abs1(g))
   fs = f
@@ -109,18 +117,18 @@ pub fn zlartg(f : Complex, g : Complex, cs : Double, sn : Complex, r : Complex) 
   }
   f2 = zlartg_abssq(fs)
   g2 = zlartg_abssq(gs)
-  if f2 <= ((d_max(g2, zlartg_one)) * safmin) {
+  if f2 <= d_max(g2, zlartg_one) * safmin {
     if c_eq(f, zlartg_czero) {
       cs = zlartg_zero
       r = cplx(dlapy2(g.re, g.im), 0.0)
       d = dlapy2(gs.re, gs.im)
-      sn = cplx(gs.re / d, (-gs.im) / d)
+      sn = cplx(gs.re / d, -gs.im / d)
       return (cs, sn, r)
     }
     f2s = dlapy2(fs.re, fs.im)
     g2s = f_sqrt(g2)
     cs = f2s / g2s
-    if (zlartg_abs1(f)) > zlartg_one {
+    if zlartg_abs1(f) > zlartg_one {
       d = dlapy2(f.re, f.im)
       ff = cplx(f.re / d, f.im / d)
     } else {
@@ -129,10 +137,10 @@ pub fn zlartg(f : Complex, g : Complex, cs : Double, sn : Complex, r : Complex) 
       d = dlapy2(dr, di)
       ff = cplx(dr / d, di / d)
     }
-    sn = c_mul(ff, cplx(gs.re / g2s, (-gs.im) / g2s))
+    sn = c_mul(ff, cplx(gs.re / g2s, -gs.im / g2s))
     r = c_add(d_mul_c(cs, f), c_mul(sn, g))
   } else {
-    f2s = f_sqrt((zlartg_one + (g2 / f2)))
+    f2s = f_sqrt(zlartg_one + g2 / f2)
     r = cplx(f2s * fs.re, f2s * fs.im)
     cs = zlartg_one / f2s
     d = f2 + g2
@@ -148,7 +156,7 @@ pub fn zlartg(f : Complex, g : Complex, cs : Double, sn : Complex, r : Complex) 
           cnt6 = cnt6 - 1
         }
       } else {
-        let mut cnt7 = i_max(0, ((-count_) - 1 + 1) / 1)
+        let mut cnt7 = i_max(0, (-count_ - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
           r = c_mul_d(r, safmn2)

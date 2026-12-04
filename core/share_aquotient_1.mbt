@@ -43,17 +43,9 @@ fn aquotient__working_modulo(
   body : () -> Value raise,
 ) -> Value raise {
   let old_tellrats = list_previous_tellrats(list_of_monic_polynomials)
-  let r = (fn() raise {
-    set_tellrats(list_of_monic_polynomials) |> ignore
-    body()
-  })() catch {
-    e => {
-      undo_tellrats(old_tellrats) |> ignore
-      raise e
-    }
-  }
-  undo_tellrats(old_tellrats) |> ignore
-  r
+  defer undo_tellrats(old_tellrats) |> ignore
+  set_tellrats(list_of_monic_polynomials) |> ignore
+  body()
 }
 
 ///|
@@ -63,7 +55,7 @@ fn aquotient__term_op(
   f : Value,
   g : Value,
   op : (Value, Value) -> Value raise,
-  shift? : Value = Nil,
+  shift~ : Value = Nil,
 ) -> Value raise {
   psimp(p__var(f), aquotient__plain_term_op(cdr(f), g, op, shift~))
 }
@@ -75,7 +67,7 @@ fn aquotient__plain_term_op(
   terms_f : Value,
   g : Value,
   op : (Value, Value) -> Value raise,
-  shift? : Value = Nil,
+  shift~ : Value = Nil,
 ) -> Value raise {
   let c = Collector::new()
   let mut p = terms_f
@@ -94,7 +86,11 @@ fn aquotient__plain_term_op(
 
 ///|
 /// ADD-ONE-TERM
-fn aquotient__add_one_term(deg : Value, cof : Value, terms : Value) -> Value raise {
+fn aquotient__add_one_term(
+  deg : Value,
+  cof : Value,
+  terms : Value,
+) -> Value raise {
   if pzerop(cof).truthy() {
     terms
   } else {
@@ -104,7 +100,7 @@ fn aquotient__add_one_term(deg : Value, cof : Value, terms : Value) -> Value rai
 
 ///|
 /// `(make-polynomial :var var :terms terms)`
-fn make_polynomial(var_? : Value = Nil, terms? : Value = Nil) -> Value raise {
+fn make_polynomial(var_~ : Value = Nil, terms~ : Value = Nil) -> Value raise {
   psimp(var_, terms)
 }
 
@@ -235,12 +231,13 @@ fn afp_terms_times(terms_f : Value, terms_g : Value) -> Value raise {
               state = 2
             }
           }
-          2 => {
+          2 =>
             if cdr(tail).truthy() && num_gt(cadr(tail), prod_exp) {
               tail = cddr(tail)
               state = 2
             } else if cdr(tail) is Nil || num_lt(cadr(tail), prod_exp) {
-              setf_cdr(tail, cons(prod_exp, cons(prod_cof, cdr(tail)))) |> ignore
+              setf_cdr(tail, cons(prod_exp, cons(prod_cof, cdr(tail))))
+              |> ignore
               tail = cddr(tail)
               state = 3
             } else {
@@ -253,7 +250,6 @@ fn afp_terms_times(terms_f : Value, terms_g : Value) -> Value raise {
               }
               state = 3
             }
-          }
           _ => {
             // next-product
             terms_g = cddr(terms_g)
@@ -347,15 +343,18 @@ fn afp_terms_plus(terms_f : Value, terms_g : Value) -> Value raise {
     if pzerop(e).truthy() {
       afp_terms_plus(cddr(terms_f), cddr(terms_g))
     } else {
-      cons(
-        car(terms_f),
-        cons(e, afp_terms_plus(cddr(terms_f), cddr(terms_g))),
-      )
+      cons(car(terms_f), cons(e, afp_terms_plus(cddr(terms_f), cddr(terms_g))))
     }
   } else if num_gt(car(terms_f), car(terms_g)) {
-    cons(car(terms_f), cons(cadr(terms_f), afp_terms_plus(terms_g, cddr(terms_f))))
+    cons(
+      car(terms_f),
+      cons(cadr(terms_f), afp_terms_plus(terms_g, cddr(terms_f))),
+    )
   } else {
-    cons(car(terms_g), cons(cadr(terms_g), afp_terms_plus(terms_f, cddr(terms_g))))
+    cons(
+      car(terms_g),
+      cons(cadr(terms_g), afp_terms_plus(terms_f, cddr(terms_g))),
+    )
   }
 }
 
@@ -443,7 +442,10 @@ fn afp_terms_constant_main_differ(const_ : Value, main_ : Value) -> Value raise 
   } else {
     cons(
       car(main_),
-      cons(afp_minus(cadr(main_)), afp_terms_constant_main_differ(const_, cddr(main_))),
+      cons(
+        afp_minus(cadr(main_)),
+        afp_terms_constant_main_differ(const_, cddr(main_)),
+      ),
     )
   }
 }
@@ -496,16 +498,11 @@ fn afp_quotient(f : Value, g : Value) -> Value raise {
       q.add(quot)
       let minus_quot = pminus(quot)
       // -fn/gm
-      f = pplus(
-        f,
-        aquotient__term_op(g, minus_quot, ptimes, shift=deg_dif),
-      )
+      f = pplus(f, aquotient__term_op(g, minus_quot, ptimes, shift=deg_dif))
       if numberp(f) && zerop(f) {
         break
       }
-      if numberp(f) ||
-        !eq(main_var, p__var(f)) ||
-        num_lt(p__deg(f), p__deg(g)) {
+      if numberp(f) || !eq(main_var, p__var(f)) || num_lt(p__deg(f), p__deg(g)) {
         quotient_not_exact() |> ignore
       }
     }
@@ -563,10 +560,7 @@ fn afp_pseudo_quotient(f : Value, g : Value) -> (Value, Value, Value) raise {
     } else if numberp(p__cof(g)) && eql(num_abs(p__cof(g)), Fix(1L)) {
       f
     } else {
-      creqd = pexpt(
-        p__cof(g),
-        num_add(Fix(1L), num_sub(p__deg(f), p__deg(g))),
-      )
+      creqd = pexpt(p__cof(g), num_add(Fix(1L), num_sub(p__deg(f), p__deg(g))))
       ptimes(f, creqd)
     }
     let q = Collector::new()
@@ -983,7 +977,7 @@ fn afp_pctimes(poly : Value, number : Value) -> Value raise {
 ///|
 /// TIM wraps its body in CL TIME, whose report goes to *trace-output*;
 /// here the body is just evaluated.
-fn test_times(f : Value, g : Value, empty? : Value = Nil) -> Value raise {
+fn test_times(f : Value, g : Value, empty~ : Value = Nil) -> Value raise {
   if symval(q_modulus).truthy() {
     aquotient__iassert(
       equal(afp_times(f, g), remove_zero_coefficients(ptimes(f, g))),
@@ -1096,10 +1090,7 @@ fn d_list_poles_of_sum(sum : Value) -> Value raise {
   if numberp(sum) {
     return list([list([q_mlist, q_simp]), Fix(0L), Fix(0L)])
   }
-  aquotient__check_arg(
-    consp(sum) && eql(caar(sum), q_mplus),
-    "macsyma sum",
-  )
+  aquotient__check_arg(consp(sum) && eql(caar(sum), q_mplus), "macsyma sum")
   let pol = symval(q_d_e_poles)
   let c = Collector::new()
   for u in cdr(pol).iter() {

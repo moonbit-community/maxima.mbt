@@ -9,7 +9,7 @@
 
 ///|
 /// (ldb (byte size pos) x)
-fn share_numericalio__ldb(size : Int, pos : Int, x : Value) -> Value raise {
+fn share_numericalio__ldb(size : Int32, pos : Int32, x : Value) -> Value raise {
   logand(ash(x, -pos), num_sub(ash(Fix(1L), size), Fix(1L)))
 }
 
@@ -17,15 +17,12 @@ fn share_numericalio__ldb(size : Int, pos : Int, x : Value) -> Value raise {
 /// (dpb new (byte size pos) x)
 fn share_numericalio__dpb(
   new : Value,
-  size : Int,
-  pos : Int,
+  size : Int32,
+  pos : Int32,
   x : Value,
 ) -> Value raise {
   let mask = num_sub(ash(Fix(1L), size), Fix(1L))
-  logior(
-    logand(x, lognot(ash(mask, pos))),
-    ash(logand(new, mask), pos),
-  )
+  logior(logand(x, lognot(ash(mask, pos))), ash(logand(new, mask), pos))
 }
 
 ///|
@@ -143,16 +140,8 @@ fn extract_smashed_float_64_from_integer(
   if eql(x, Fix(0L)) {
     (Fix(0L), Fix(0L), Fix(0L))
   } else {
-    let significand = share_numericalio__dpb(
-      x,
-      52,
-      0,
-      Fix(0x10000000000000L),
-    )
-    let exponent = num_sub(
-      share_numericalio__ldb(11, 52, x),
-      Fix(1023L + 52L),
-    )
+    let significand = share_numericalio__dpb(x, 52, 0, Fix(0x10000000000000L))
+    let exponent = num_sub(share_numericalio__ldb(11, 52, x), Fix(1023L + 52L))
     let sign = if eql(share_numericalio__ldb(1, 63, x), Fix(0L)) {
       Value::Fix(1L)
     } else {
@@ -193,7 +182,8 @@ fn read_float_64(s : Value) -> Value raise {
 fn define_external_byte_order(x : Value) -> Value raise {
   if !(eq(x, q_kw_msb) || eq(x, q_kw_lsb)) {
     raise LispError::SimpleError(
-      "The value of X is " + prin1_to_string(x) +
+      "The value of X is " +
+      prin1_to_string(x) +
       ", which is not of type EXTERNAL-BYTE-ORDER.",
     )
   }
@@ -238,20 +228,12 @@ fn write_unsigned_integer(
   if eq(order, q_kw_lsb) {
     if !num_eq(nb_bytes, Fix(0L)) {
       share_numericalio__write_byte(logand(quantity, Fix(0xffL)), s)
-      write_unsigned_integer(
-        ash(quantity, -8),
-        num_sub(nb_bytes, Fix(1L)),
-        s,
-      )
+      write_unsigned_integer(ash(quantity, -8), num_sub(nb_bytes, Fix(1L)), s)
       |> ignore
     }
   } else if eq(order, q_kw_msb) {
     if !num_eq(nb_bytes, Fix(0L)) {
-      write_unsigned_integer(
-        ash(quantity, -8),
-        num_sub(nb_bytes, Fix(1L)),
-        s,
-      )
+      write_unsigned_integer(ash(quantity, -8), num_sub(nb_bytes, Fix(1L)), s)
       |> ignore
       share_numericalio__write_byte(logand(quantity, Fix(0xffL)), s)
     }

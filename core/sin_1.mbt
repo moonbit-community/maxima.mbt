@@ -13,7 +13,7 @@
 // `@op`, `@newvar`, `@trigarg`, `@offset`) replaced by `subst`.
 
 ///|
-let sin__pat_cache : Map[String, Value] = {}
+let sin__pat_cache : Map[String, Value] = Map([])
 
 ///|
 /// Parse (once) the pattern text and substitute the placeholders.
@@ -109,9 +109,7 @@ fn rat8(ex : Value, var2 : Value) -> Value raise {
 ///|
 /// Predicate for m2 pattern matcher
 fn rat8prime(c : Value, var2 : Value) -> Value raise {
-  lbool(
-    rat8(c, var2).truthy() && (!mnump(c).truthy() || !zerop1(c).truthy()),
-  )
+  lbool(rat8(c, var2).truthy() && (!mnump(c).truthy() || !zerop1(c).truthy()))
 }
 
 ///|
@@ -164,10 +162,7 @@ fn expand_base_of_exp(e : Value, x : Value) -> Value raise {
   if d_mapatom(e).truthy() {
     e
   } else if mexptp(e).truthy() && !freeof(x, e).truthy() {
-    ftake(q_mexpt, [
-      d_expand(second(e), expop=Fix(1L), expon=Fix(0L)),
-      third(e),
-    ])
+    ftake(q_mexpt, [d_expand(second(e), expop=Fix(1L), expon=Fix(0L)), third(e)])
   } else {
     recur_apply(
       lfunc("expand-base-of-exp", args => expand_base_of_exp(arg(args, 0), x)),
@@ -410,16 +405,14 @@ fn intform(expres : Value, var2 : Value) -> Value raise {
     // integrate(sqrt(x+1/x-2),x,0,1).  We were replacing
     // sqrt((x-1)^2) with x - 1, which is totally wrong since 0 <= x
     // <= 1.
-    let e = with_special(q_d_radexpand, symval(q_d_radexpand), () => maxima_substitute(
-      w,
-      cadr(expres),
-      sin__exp(),
-    ))
+    let e = with_special(q_d_radexpand, symval(q_d_radexpand), () => {
+      maxima_substitute(w, cadr(expres), sin__exp())
+    })
     set(q_ear_exp, e) |> ignore
     return intform(
-      with_special(q_d_radexpand, q_d_all, () => simplify(
-        mk(q_mexpt, [w, caddr(expres)]),
-      )),
+      with_special(q_d_radexpand, q_d_all, () => {
+        simplify(mk(q_mexpt, [w, caddr(expres)]))
+      }),
       var2,
     )
   }
@@ -431,7 +424,7 @@ fn intform(expres : Value, var2 : Value) -> Value raise {
 fn integrator(
   ear_exp : Value,
   var2 : Value,
-  stack? : Value = Nil,
+  stack~ : Value = Nil,
 ) -> Value raise {
   let b1 = bind(q_ear_exp, ear_exp)
   defer unbind(b1)
@@ -465,7 +458,7 @@ fn integrator(
       ),
     )
     |> ignore
-    return mul2_star(const_, integrator(sin__exp(), var2, stack=stack))
+    return mul2_star(const_, integrator(sin__exp(), var2, stack~))
   }
   // First stage, Method II: Integrate sums.
   if !atom(sin__exp()) && eq(caar(sin__exp()), q_p_sum) {
@@ -510,11 +503,14 @@ fn integrator(
     if y is Nil {
       // Method 8: Rational functions
       let pl = powerlist(sin__exp(), var2)
-      return mul2_star(const_, if pl.truthy() {
-        pl
-      } else {
-        ratint(sin__exp(), var2)
-      })
+      return mul2_star(
+        const_,
+        if pl.truthy() {
+          pl
+        } else {
+          ratint(sin__exp(), var2)
+        },
+      )
     }
   }
   // special
@@ -527,20 +523,20 @@ fn integrator(
   let mut integrand : Value = Nil
   let ok = arcpart.truthy() &&
     !member_if(s => alike1(s, coef).truthy(), stack).truthy() &&
-    {
+    ({
       w = integrator(coef, var2, stack=cons(coef, stack))
       !isinop(w, q_p_integrate).truthy()
-    } &&
-    {
+    }) &&
+    ({
       integrand = mul2(w, sdiff(arcpart, var2))
       integrand.truthy()
-    } &&
+    }) &&
     !member_if(s => alike1(s, integrand).truthy(), stack).truthy() &&
-    {
+    ({
       let integ = integrand
       y = integrator(integ, var2, stack=cons(integrand, stack))
       !isinop(y, q_p_integrate).truthy()
-    }
+    })
   if ok {
     return add2_star(
       mk(q_mtimes, [const_, w, arcpart]),
@@ -551,15 +547,15 @@ fn integrator(
     y = scep(sin__exp(), var2)
     if y.truthy() {
       if cddr(y).truthy() {
-        integrator(d_trigreduce(sin__exp()), var2, stack=stack)
+        integrator(d_trigreduce(sin__exp()), var2, stack~)
       } else {
         sce_int(car(y), cadr(y), var2)
       }
     } else if num_lt(symval(q_ear_integrator_level), Fix(4L)) &&
-      {
+      ({
         y = d_expand(sin__exp())
         !alike1(sin__exp(), y).truthy()
-      } {
+      }) {
       // I don't understand why we do this. This
       // causes the stack overflow in Bug
       // 1487703, because we keep expanding *exp*
@@ -568,15 +564,15 @@ fn integrator(
       // break this we keep track how how many
       // times we've tried this and give up
       // after 4 (arbitrarily selected) times.
-      integrator(y, var2, stack=stack)
+      integrator(y, var2, stack~)
     } else if !sin__powerl.val.truthy() &&
-      {
+      ({
         y = powerlist(sin__exp(), var2)
         y.truthy()
-      } {
+      }) {
       y
     } else if !symval(q_ear_in_risch_p).truthy() && // Not called from rischint
-      {
+      ({
         // Call RISCHINT, dynamically binding $TRIGINVERSES to
         // '$ALL if we earlier remembered to do so.
         let ti = if symval(q_ear_risch_use_triginv_all).truthy() {
@@ -584,26 +580,23 @@ fn integrator(
         } else {
           symval(q_d_triginverses)
         }
-        y = with_special(q_d_triginverses, ti, () => rischint(
-          sin__exp(),
-          var2,
-        ))
+        y = with_special(q_d_triginverses, ti, () => rischint(sin__exp(), var2))
         y.truthy()
-      } &&
-      {
+      }) &&
+      ({
         // rischint has not found an integral but
         // returns a noun form. Do not return that
         // noun form as result at this point, but
         // store it for later use.
         result = y
         result.truthy()
-      } &&
+      }) &&
       !isinop(y, q_p_integrate).truthy() {
       y
-    } else if {
+    } else if ({
         y = integrate_exp_special(sin__exp(), var2)
         y.truthy()
-      } {
+      }) {
       // Maxima found an integral for a power function
       y
     } else if result.truthy() {
@@ -755,10 +748,7 @@ fn integrate1(expr : Value, var2 : Value) -> Value raise {
   while !(terms is Nil) {
     // don't gen li's for parts of integrand
     let term = car(terms)
-    ans = cons(
-      with_special(q_d_liflag, Nil, () => integrator(term, var2)),
-      ans,
-    )
+    ans = cons(with_special(q_d_liflag, Nil, () => integrator(term, var2)), ans)
     if !symval(q_ear_in_risch_p).truthy() && // Not called from rischint
       !free(car(ans), q_p_integrate).truthy() &&
       cdr(terms).truthy() {
@@ -815,11 +805,14 @@ fn sce_int(expr : Value, s_c : Value, var2 : Value) -> Value raise {
   } else {
     mul2(
       div(expr, abs_val),
-      add2(mul2(e_coef, s_c), if eq(caar(s_c), q_p_sin) {
-        mul2_star(neg(sc_coef), mk(q_p_cos, [sc_arg]))
-      } else {
-        mul2_star(sc_coef, mk(q_p_sin, [sc_arg]))
-      }),
+      add2(
+        mul2(e_coef, s_c),
+        if eq(caar(s_c), q_p_sin) {
+          mul2_star(neg(sc_coef), mk(q_p_cos, [sc_arg]))
+        } else {
+          mul2_star(sc_coef, mk(q_p_sin, [sc_arg]))
+        },
+      ),
     )
   }
 }
@@ -870,12 +863,7 @@ fn checkderiv1(
     Nil // Say it doesn't apply here
   } else {
     // Else we check later terms
-    checkderiv1(
-      expr,
-      cddr(wrt),
-      cons(cadr(wrt), cons(car(wrt), old_wrt)),
-      var2,
-    )
+    checkderiv1(expr, cddr(wrt), cons(cadr(wrt), cons(car(wrt), old_wrt)), var2)
   }
 }
 
@@ -922,10 +910,10 @@ fn integrallookups(expr : Value, var2 : Value) -> Value raise {
           if form.truthy() &&
             (
               !functionp_(form).truthy() ||
-              {
+              ({
                 form = apply(form, real_args)
                 form.truthy()
-              }
+              })
             ) {
             if sin__debug() {
               format(t, "~&INTEGRALLOOKUPS: Found integral ~A.~%", [caar(expr)])
@@ -1059,12 +1047,12 @@ fn denomfind(x : Value) -> Value raise {
 /// - adding a declaration that the new variable is '$COMPLEX/'$IMAGINARY if
 ///   EXPR's sign, as determined by $CSIGN, is '$COMPLEX/'$IMAGINARY, or
 ///   adding an assumption about the new variable's sign.
-fn make_new_var(prefix : Value, expr? : Value = Nil) -> Value raise {
+fn make_new_var(prefix : Value, expr~ : Value = Nil) -> Value raise {
   let expr = simplify(expr)
   let new_var = sin__gensym(prefix)
   putprop(new_var, t, q_internal) |> ignore
   if expr.truthy() {
-    assume(ftake(q_d_equal, [new_var, expr])) |> ignore
+    assume_(ftake(q_d_equal, [new_var, expr])) |> ignore
     let expr_sign = d_csign(expr)
     if memq(expr_sign, list([q_d_complex, q_d_imaginary])).truthy() {
       declare1(list1(new_var), t, expr_sign, q_kind) |> ignore
@@ -1091,7 +1079,7 @@ fn make_new_var(prefix : Value, expr? : Value = Nil) -> Value raise {
         Nil
       }
       if rel.truthy() {
-        assume(ftake(rel, [new_var, Fix(0L)])) |> ignore
+        assume_(ftake(rel, [new_var, Fix(0L)])) |> ignore
       }
     }
   }
@@ -1167,13 +1155,7 @@ fn superexpt(
     ),
   )
   d_multthru(
-    substint(
-      subst_expr,
-      new_var,
-      integrator(integrand, new_var),
-      var2,
-      expr,
-    ),
+    substint(subst_expr, new_var, integrator(integrand, new_var), var2, expr),
   )
 }
 
@@ -1473,8 +1455,7 @@ fn init_sin() -> Unit raise {
   putprop(q_p_cot, list2(list1(q_x), q_integrate_cot), q_integral) |> ignore
   putprop(q_p_coth, list2(list1(q_x), q_integrate_coth), q_integral) |> ignore
   putprop(q_p_csch, list2(list1(q_x), q_integrate_csch), q_integral) |> ignore
-  putprop(q_p_acoth, list2(list1(q_x), q_integrate_acoth), q_integral)
-  |> ignore
+  putprop(q_p_acoth, list2(list1(q_x), q_integrate_acoth), q_integral) |> ignore
   putprop(
     q_mexpt,
     list3(list2(q_x, q_n), q_integrate_mexpt_1, q_integrate_mexpt_2),

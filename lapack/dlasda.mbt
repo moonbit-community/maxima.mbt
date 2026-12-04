@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlasda.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasda_zero : Double = 0.0
 
@@ -11,56 +10,97 @@ let dlasda_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASDA (share/lapack/{blas,lapack}/dlasda.lisp).
-pub fn dlasda(icompq : Int, smlsiz : Int, n : Int, sqre : Int, d : FixedArray[Double], d_off : Int, e : FixedArray[Double], e_off : Int, u : FixedArray[Double], u_off : Int, ldu : Int, vt : FixedArray[Double], vt_off : Int, k : FixedArray[Int], k_off : Int, difl : FixedArray[Double], difl_off : Int, difr : FixedArray[Double], difr_off : Int, z : FixedArray[Double], z_off : Int, poles : FixedArray[Double], poles_off : Int, givptr : FixedArray[Int], givptr_off : Int, givcol : FixedArray[Int], givcol_off : Int, ldgcol : Int, perm : FixedArray[Int], perm_off : Int, givnum : FixedArray[Double], givnum_off : Int, c : FixedArray[Double], c_off : Int, s : FixedArray[Double], s_off : Int, work : FixedArray[Double], work_off : Int, iwork : FixedArray[Int], info : Int) -> Int {
+pub fn dlasda(
+  icompq : Int32,
+  smlsiz : Int32,
+  n : Int32,
+  sqre : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  e : FixedArray[Double],
+  e_off : Int32,
+  u : FixedArray[Double],
+  u_off : Int32,
+  ldu : Int32,
+  vt : FixedArray[Double],
+  vt_off : Int32,
+  k : FixedArray[Int32],
+  k_off : Int32,
+  difl : FixedArray[Double],
+  difl_off : Int32,
+  difr : FixedArray[Double],
+  difr_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  poles : FixedArray[Double],
+  poles_off : Int32,
+  givptr : FixedArray[Int32],
+  givptr_off : Int32,
+  givcol : FixedArray[Int32],
+  givcol_off : Int32,
+  ldgcol : Int32,
+  perm : FixedArray[Int32],
+  perm_off : Int32,
+  givnum : FixedArray[Double],
+  givnum_off : Int32,
+  c : FixedArray[Double],
+  c_off : Int32,
+  s : FixedArray[Double],
+  s_off : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  iwork : FixedArray[Int32],
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut alpha : Double = 0.0
   let mut beta : Double = 0.0
-  let mut i : Int = 0
-  let mut i1 : Int = 0
-  let mut ic : Int = 0
-  let mut idxq : Int = 0
-  let mut idxqi : Int = 0
-  let mut im1 : Int = 0
-  let mut inode : Int = 0
-  let mut itemp : Int = 0
-  let mut iwk : Int = 0
-  let mut j : Int = 0
-  let mut lf : Int = 0
-  let mut ll : Int = 0
-  let mut lvl : Int = 0
-  let mut lvl2 : Int = 0
-  let mut m : Int = 0
-  let mut ncc : Int = 0
-  let mut nd : Int = 0
-  let mut ndb1 : Int = 0
-  let mut ndiml : Int = 0
-  let mut ndimr : Int = 0
-  let mut nl : Int = 0
-  let mut nlf : Int = 0
-  let mut nlp1 : Int = 0
-  let mut nlvl : Int = 0
-  let mut nr : Int = 0
-  let mut nrf : Int = 0
-  let mut nrp1 : Int = 0
-  let mut nru : Int = 0
-  let mut nwork1 : Int = 0
-  let mut nwork2 : Int = 0
-  let mut smlszp : Int = 0
-  let mut sqrei : Int = 0
-  let mut vf : Int = 0
-  let mut vfi : Int = 0
-  let mut vl : Int = 0
-  let mut vli : Int = 0
+  let mut i : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut ic : Int32 = 0
+  let mut idxq : Int32 = 0
+  let mut idxqi : Int32 = 0
+  let mut im1 : Int32 = 0
+  let mut inode : Int32 = 0
+  let mut itemp : Int32 = 0
+  let mut iwk : Int32 = 0
+  let mut j : Int32 = 0
+  let mut lf : Int32 = 0
+  let mut ll : Int32 = 0
+  let mut lvl : Int32 = 0
+  let mut lvl2 : Int32 = 0
+  let mut m : Int32 = 0
+  let mut ncc : Int32 = 0
+  let mut nd : Int32 = 0
+  let mut ndb1 : Int32 = 0
+  let mut ndiml : Int32 = 0
+  let mut ndimr : Int32 = 0
+  let mut nl : Int32 = 0
+  let mut nlf : Int32 = 0
+  let mut nlp1 : Int32 = 0
+  let mut nlvl : Int32 = 0
+  let mut nr : Int32 = 0
+  let mut nrf : Int32 = 0
+  let mut nrp1 : Int32 = 0
+  let mut nru : Int32 = 0
+  let mut nwork1 : Int32 = 0
+  let mut nwork2 : Int32 = 0
+  let mut smlszp : Int32 = 0
+  let mut sqrei : Int32 = 0
+  let mut vf : Int32 = 0
+  let mut vfi : Int32 = 0
+  let mut vl : Int32 = 0
+  let mut vli : Int32 = 0
   info = 0
-  if (icompq < 0) || (icompq > 1) {
+  if icompq < 0 || icompq > 1 {
     info = -1
   } else if smlsiz < 3 {
     info = -2
   } else if n < 0 {
     info = -3
-  } else if (sqre < 0) || (sqre > 1) {
+  } else if sqre < 0 || sqre > 1 {
     info = -4
-  } else if ldu < (n + sqre) {
+  } else if ldu < n + sqre {
     info = -8
   } else if ldgcol < n {
     info = -17
@@ -72,10 +112,16 @@ pub fn dlasda(icompq : Int, smlsiz : Int, n : Int, sqre : Int, d : FixedArray[Do
   m = n + sqre
   if n <= smlsiz {
     if icompq == 0 {
-      let mv2 = dlasdq("U", sqre, n, 0, 0, 0, d, d_off, e, e_off, vt, vt_off, ldu, u, u_off, ldu, u, u_off, ldu, work, work_off, info)
+      let mv2 = dlasdq(
+        "U", sqre, n, 0, 0, 0, d, d_off, e, e_off, vt, vt_off, ldu, u, u_off, ldu,
+        u, u_off, ldu, work, work_off, info,
+      )
       info = mv2
     } else {
-      let mv3 = dlasdq("U", sqre, n, m, n, 0, d, d_off, e, e_off, vt, vt_off, ldu, u, u_off, ldu, u, u_off, ldu, work, work_off, info)
+      let mv3 = dlasdq(
+        "U", sqre, n, m, n, 0, d, d_off, e, e_off, vt, vt_off, ldu, u, u_off, ldu,
+        u, u_off, ldu, work, work_off, info,
+      )
       info = mv3
     }
     return info
@@ -91,8 +137,19 @@ pub fn dlasda(icompq : Int, smlsiz : Int, n : Int, sqre : Int, d : FixedArray[Do
   vf = 1
   vl = vf + m
   nwork1 = vl + m
-  nwork2 = nwork1 + (smlszp * smlszp)
-  let (mv4, mv5) = dlasdt(n, nlvl, nd, iwork, inode - 1, iwork, ndiml - 1, iwork, ndimr - 1, smlsiz)
+  nwork2 = nwork1 + smlszp * smlszp
+  let (mv4, mv5) = dlasdt(
+    n,
+    nlvl,
+    nd,
+    iwork,
+    inode - 1,
+    iwork,
+    ndiml - 1,
+    iwork,
+    ndimr - 1,
+    smlsiz,
+  )
   nlvl = mv4
   nd = mv5
   ndb1 = (nd + 1) / 2
@@ -100,30 +157,135 @@ pub fn dlasda(icompq : Int, smlsiz : Int, n : Int, sqre : Int, d : FixedArray[Do
   i = ndb1
   while cnt6 > 0 {
     i1 = i - 1
-    ic = iwork[(inode + i1) - 1]
-    nl = iwork[(ndiml + i1) - 1]
+    ic = iwork[inode + i1 - 1]
+    nl = iwork[ndiml + i1 - 1]
     nlp1 = nl + 1
-    nr = iwork[(ndimr + i1) - 1]
+    nr = iwork[ndimr + i1 - 1]
     nlf = ic - nl
     nrf = ic + 1
-    idxqi = (idxq + nlf) - 2
-    vfi = (vf + nlf) - 1
-    vli = (vl + nlf) - 1
+    idxqi = idxq + nlf - 2
+    vfi = vf + nlf - 1
+    vli = vl + nlf - 1
     sqrei = 1
     if icompq == 0 {
-      dlaset("A", nlp1, nlp1, dlasda_zero, dlasda_one, work, work_off + (nwork1 - 1), smlszp)
-      let mv7 = dlasdq("U", sqrei, nl, nlp1, nru, ncc, d, d_off + (nlf - 1), e, e_off + (nlf - 1), work, work_off + (nwork1 - 1), smlszp, work, work_off + (nwork2 - 1), nl, work, work_off + (nwork2 - 1), nl, work, work_off + (nwork2 - 1), info)
+      dlaset(
+        "A",
+        nlp1,
+        nlp1,
+        dlasda_zero,
+        dlasda_one,
+        work,
+        work_off + (nwork1 - 1),
+        smlszp,
+      )
+      let mv7 = dlasdq(
+        "U",
+        sqrei,
+        nl,
+        nlp1,
+        nru,
+        ncc,
+        d,
+        d_off + (nlf - 1),
+        e,
+        e_off + (nlf - 1),
+        work,
+        work_off + (nwork1 - 1),
+        smlszp,
+        work,
+        work_off + (nwork2 - 1),
+        nl,
+        work,
+        work_off + (nwork2 - 1),
+        nl,
+        work,
+        work_off + (nwork2 - 1),
+        info,
+      )
       info = mv7
-      itemp = nwork1 + (nl * smlszp)
-      dcopy(nlp1, work, work_off + (nwork1 - 1), 1, work, work_off + (vfi - 1), 1)
-      dcopy(nlp1, work, work_off + (itemp - 1), 1, work, work_off + (vli - 1), 1)
+      itemp = nwork1 + nl * smlszp
+      dcopy(
+        nlp1,
+        work,
+        work_off + (nwork1 - 1),
+        1,
+        work,
+        work_off + (vfi - 1),
+        1,
+      )
+      dcopy(
+        nlp1,
+        work,
+        work_off + (itemp - 1),
+        1,
+        work,
+        work_off + (vli - 1),
+        1,
+      )
     } else {
-      dlaset("A", nl, nl, dlasda_zero, dlasda_one, u, u_off + ((nlf - 1) + ldu * (1 - 1)), ldu)
-      dlaset("A", nlp1, nlp1, dlasda_zero, dlasda_one, vt, vt_off + ((nlf - 1) + ldu * (1 - 1)), ldu)
-      let mv8 = dlasdq("U", sqrei, nl, nlp1, nl, ncc, d, d_off + (nlf - 1), e, e_off + (nlf - 1), vt, vt_off + ((nlf - 1) + ldu * (1 - 1)), ldu, u, u_off + ((nlf - 1) + ldu * (1 - 1)), ldu, u, u_off + ((nlf - 1) + ldu * (1 - 1)), ldu, work, work_off + (nwork1 - 1), info)
+      dlaset(
+        "A",
+        nl,
+        nl,
+        dlasda_zero,
+        dlasda_one,
+        u,
+        u_off + (nlf - 1 + ldu * (1 - 1)),
+        ldu,
+      )
+      dlaset(
+        "A",
+        nlp1,
+        nlp1,
+        dlasda_zero,
+        dlasda_one,
+        vt,
+        vt_off + (nlf - 1 + ldu * (1 - 1)),
+        ldu,
+      )
+      let mv8 = dlasdq(
+        "U",
+        sqrei,
+        nl,
+        nlp1,
+        nl,
+        ncc,
+        d,
+        d_off + (nlf - 1),
+        e,
+        e_off + (nlf - 1),
+        vt,
+        vt_off + (nlf - 1 + ldu * (1 - 1)),
+        ldu,
+        u,
+        u_off + (nlf - 1 + ldu * (1 - 1)),
+        ldu,
+        u,
+        u_off + (nlf - 1 + ldu * (1 - 1)),
+        ldu,
+        work,
+        work_off + (nwork1 - 1),
+        info,
+      )
       info = mv8
-      dcopy(nlp1, vt, vt_off + ((nlf - 1) + ldu * (1 - 1)), 1, work, work_off + (vfi - 1), 1)
-      dcopy(nlp1, vt, vt_off + ((nlf - 1) + ldu * (nlp1 - 1)), 1, work, work_off + (vli - 1), 1)
+      dcopy(
+        nlp1,
+        vt,
+        vt_off + (nlf - 1 + ldu * (1 - 1)),
+        1,
+        work,
+        work_off + (vfi - 1),
+        1,
+      )
+      dcopy(
+        nlp1,
+        vt,
+        vt_off + (nlf - 1 + ldu * (nlp1 - 1)),
+        1,
+        work,
+        work_off + (vli - 1),
+        1,
+      )
     }
     if info != 0 {
       return info
@@ -131,11 +293,11 @@ pub fn dlasda(icompq : Int, smlsiz : Int, n : Int, sqre : Int, d : FixedArray[Do
     let mut cnt9 = i_max(0, (nl - 1 + 1) / 1)
     j = 1
     while cnt9 > 0 {
-      iwork[(idxqi + j) - 1] = j
+      iwork[idxqi + j - 1] = j
       j = j + 1
       cnt9 = cnt9 - 1
     }
-    if (i == nd) && (sqre == 0) {
+    if i == nd && sqre == 0 {
       sqrei = 0
     } else {
       sqrei = 1
@@ -145,19 +307,124 @@ pub fn dlasda(icompq : Int, smlsiz : Int, n : Int, sqre : Int, d : FixedArray[Do
     vli = vli + nlp1
     nrp1 = nr + sqrei
     if icompq == 0 {
-      dlaset("A", nrp1, nrp1, dlasda_zero, dlasda_one, work, work_off + (nwork1 - 1), smlszp)
-      let mv10 = dlasdq("U", sqrei, nr, nrp1, nru, ncc, d, d_off + (nrf - 1), e, e_off + (nrf - 1), work, work_off + (nwork1 - 1), smlszp, work, work_off + (nwork2 - 1), nr, work, work_off + (nwork2 - 1), nr, work, work_off + (nwork2 - 1), info)
+      dlaset(
+        "A",
+        nrp1,
+        nrp1,
+        dlasda_zero,
+        dlasda_one,
+        work,
+        work_off + (nwork1 - 1),
+        smlszp,
+      )
+      let mv10 = dlasdq(
+        "U",
+        sqrei,
+        nr,
+        nrp1,
+        nru,
+        ncc,
+        d,
+        d_off + (nrf - 1),
+        e,
+        e_off + (nrf - 1),
+        work,
+        work_off + (nwork1 - 1),
+        smlszp,
+        work,
+        work_off + (nwork2 - 1),
+        nr,
+        work,
+        work_off + (nwork2 - 1),
+        nr,
+        work,
+        work_off + (nwork2 - 1),
+        info,
+      )
       info = mv10
-      itemp = nwork1 + ((nrp1 - 1) * smlszp)
-      dcopy(nrp1, work, work_off + (nwork1 - 1), 1, work, work_off + (vfi - 1), 1)
-      dcopy(nrp1, work, work_off + (itemp - 1), 1, work, work_off + (vli - 1), 1)
+      itemp = nwork1 + (nrp1 - 1) * smlszp
+      dcopy(
+        nrp1,
+        work,
+        work_off + (nwork1 - 1),
+        1,
+        work,
+        work_off + (vfi - 1),
+        1,
+      )
+      dcopy(
+        nrp1,
+        work,
+        work_off + (itemp - 1),
+        1,
+        work,
+        work_off + (vli - 1),
+        1,
+      )
     } else {
-      dlaset("A", nr, nr, dlasda_zero, dlasda_one, u, u_off + ((nrf - 1) + ldu * (1 - 1)), ldu)
-      dlaset("A", nrp1, nrp1, dlasda_zero, dlasda_one, vt, vt_off + ((nrf - 1) + ldu * (1 - 1)), ldu)
-      let mv11 = dlasdq("U", sqrei, nr, nrp1, nr, ncc, d, d_off + (nrf - 1), e, e_off + (nrf - 1), vt, vt_off + ((nrf - 1) + ldu * (1 - 1)), ldu, u, u_off + ((nrf - 1) + ldu * (1 - 1)), ldu, u, u_off + ((nrf - 1) + ldu * (1 - 1)), ldu, work, work_off + (nwork1 - 1), info)
+      dlaset(
+        "A",
+        nr,
+        nr,
+        dlasda_zero,
+        dlasda_one,
+        u,
+        u_off + (nrf - 1 + ldu * (1 - 1)),
+        ldu,
+      )
+      dlaset(
+        "A",
+        nrp1,
+        nrp1,
+        dlasda_zero,
+        dlasda_one,
+        vt,
+        vt_off + (nrf - 1 + ldu * (1 - 1)),
+        ldu,
+      )
+      let mv11 = dlasdq(
+        "U",
+        sqrei,
+        nr,
+        nrp1,
+        nr,
+        ncc,
+        d,
+        d_off + (nrf - 1),
+        e,
+        e_off + (nrf - 1),
+        vt,
+        vt_off + (nrf - 1 + ldu * (1 - 1)),
+        ldu,
+        u,
+        u_off + (nrf - 1 + ldu * (1 - 1)),
+        ldu,
+        u,
+        u_off + (nrf - 1 + ldu * (1 - 1)),
+        ldu,
+        work,
+        work_off + (nwork1 - 1),
+        info,
+      )
       info = mv11
-      dcopy(nrp1, vt, vt_off + ((nrf - 1) + ldu * (1 - 1)), 1, work, work_off + (vfi - 1), 1)
-      dcopy(nrp1, vt, vt_off + ((nrf - 1) + ldu * (nrp1 - 1)), 1, work, work_off + (vli - 1), 1)
+      dcopy(
+        nrp1,
+        vt,
+        vt_off + (nrf - 1 + ldu * (1 - 1)),
+        1,
+        work,
+        work_off + (vfi - 1),
+        1,
+      )
+      dcopy(
+        nrp1,
+        vt,
+        vt_off + (nrf - 1 + ldu * (nrp1 - 1)),
+        1,
+        work,
+        work_off + (vli - 1),
+        1,
+      )
     }
     if info != 0 {
       return info
@@ -165,7 +432,7 @@ pub fn dlasda(icompq : Int, smlsiz : Int, n : Int, sqre : Int, d : FixedArray[Do
     let mut cnt12 = i_max(0, (nr - 1 + 1) / 1)
     j = 1
     while cnt12 > 0 {
-      iwork[(idxqi + j) - 1] = j
+      iwork[idxqi + j - 1] = j
       j = j + 1
       cnt12 = cnt12 - 1
     }
@@ -176,21 +443,21 @@ pub fn dlasda(icompq : Int, smlsiz : Int, n : Int, sqre : Int, d : FixedArray[Do
   let mut cnt13 = i_max(0, (1 - nlvl + -1) / -1)
   lvl = nlvl
   while cnt13 > 0 {
-    lvl2 = (lvl * 2) - 1
+    lvl2 = lvl * 2 - 1
     if lvl == 1 {
       lf = 1
       ll = 1
     } else {
-      lf = i_pow(2, (lvl - 1))
-      ll = (2 * lf) - 1
+      lf = i_pow(2, lvl - 1)
+      ll = 2 * lf - 1
     }
     let mut cnt14 = i_max(0, (ll - lf + 1) / 1)
     i = lf
     while cnt14 > 0 {
       im1 = i - 1
-      ic = iwork[(inode + im1) - 1]
-      nl = iwork[(ndiml + im1) - 1]
-      nr = iwork[(ndimr + im1) - 1]
+      ic = iwork[inode + im1 - 1]
+      nl = iwork[ndiml + im1 - 1]
+      nr = iwork[ndimr + im1 - 1]
       nlf = ic - nl
       nrf = ic + 1
       if i == ll {
@@ -198,13 +465,53 @@ pub fn dlasda(icompq : Int, smlsiz : Int, n : Int, sqre : Int, d : FixedArray[Do
       } else {
         sqrei = 1
       }
-      vfi = (vf + nlf) - 1
-      vli = (vl + nlf) - 1
-      idxqi = (idxq + nlf) - 1
+      vfi = vf + nlf - 1
+      vli = vl + nlf - 1
+      idxqi = idxq + nlf - 1
       alpha = d[d_off + (ic - 1)]
       beta = e[e_off + (ic - 1)]
       if icompq == 0 {
-        let (mv15, mv16, mv17, mv18, mv19, mv20, mv21) = dlasd6(icompq, nl, nr, sqrei, d, d_off + (nlf - 1), work, work_off + (vfi - 1), work, work_off + (vli - 1), alpha, beta, iwork, idxqi - 1, perm, perm_off, givptr[givptr_off + (1 - 1)], givcol, givcol_off, ldgcol, givnum, givnum_off, ldu, poles, poles_off, difl, difl_off, difr, difr_off, z, z_off, k[k_off + (1 - 1)], c[c_off + (1 - 1)], s[s_off + (1 - 1)], work, work_off + (nwork1 - 1), iwork, iwk - 1, info)
+        let (mv15, mv16, mv17, mv18, mv19, mv20, mv21) = dlasd6(
+          icompq,
+          nl,
+          nr,
+          sqrei,
+          d,
+          d_off + (nlf - 1),
+          work,
+          work_off + (vfi - 1),
+          work,
+          work_off + (vli - 1),
+          alpha,
+          beta,
+          iwork,
+          idxqi - 1,
+          perm,
+          perm_off,
+          givptr[givptr_off + (1 - 1)],
+          givcol,
+          givcol_off,
+          ldgcol,
+          givnum,
+          givnum_off,
+          ldu,
+          poles,
+          poles_off,
+          difl,
+          difl_off,
+          difr,
+          difr_off,
+          z,
+          z_off,
+          k[k_off + (1 - 1)],
+          c[c_off + (1 - 1)],
+          s[s_off + (1 - 1)],
+          work,
+          work_off + (nwork1 - 1),
+          iwork,
+          iwk - 1,
+          info,
+        )
         alpha = mv15
         beta = mv16
         givptr[givptr_off + (1 - 1)] = mv17
@@ -214,7 +521,47 @@ pub fn dlasda(icompq : Int, smlsiz : Int, n : Int, sqre : Int, d : FixedArray[Do
         info = mv21
       } else {
         j = j - 1
-        let (mv22, mv23, mv24, mv25, mv26, mv27, mv28) = dlasd6(icompq, nl, nr, sqrei, d, d_off + (nlf - 1), work, work_off + (vfi - 1), work, work_off + (vli - 1), alpha, beta, iwork, idxqi - 1, perm, perm_off + ((nlf - 1) + ldgcol * (lvl - 1)), givptr[givptr_off + (j - 1)], givcol, givcol_off + ((nlf - 1) + ldgcol * (lvl2 - 1)), ldgcol, givnum, givnum_off + ((nlf - 1) + ldu * (lvl2 - 1)), ldu, poles, poles_off + ((nlf - 1) + ldu * (lvl2 - 1)), difl, difl_off + ((nlf - 1) + ldu * (lvl - 1)), difr, difr_off + ((nlf - 1) + ldu * (lvl2 - 1)), z, z_off + ((nlf - 1) + ldu * (lvl - 1)), k[k_off + (j - 1)], c[c_off + (j - 1)], s[s_off + (j - 1)], work, work_off + (nwork1 - 1), iwork, iwk - 1, info)
+        let (mv22, mv23, mv24, mv25, mv26, mv27, mv28) = dlasd6(
+          icompq,
+          nl,
+          nr,
+          sqrei,
+          d,
+          d_off + (nlf - 1),
+          work,
+          work_off + (vfi - 1),
+          work,
+          work_off + (vli - 1),
+          alpha,
+          beta,
+          iwork,
+          idxqi - 1,
+          perm,
+          perm_off + (nlf - 1 + ldgcol * (lvl - 1)),
+          givptr[givptr_off + (j - 1)],
+          givcol,
+          givcol_off + (nlf - 1 + ldgcol * (lvl2 - 1)),
+          ldgcol,
+          givnum,
+          givnum_off + (nlf - 1 + ldu * (lvl2 - 1)),
+          ldu,
+          poles,
+          poles_off + (nlf - 1 + ldu * (lvl2 - 1)),
+          difl,
+          difl_off + (nlf - 1 + ldu * (lvl - 1)),
+          difr,
+          difr_off + (nlf - 1 + ldu * (lvl2 - 1)),
+          z,
+          z_off + (nlf - 1 + ldu * (lvl - 1)),
+          k[k_off + (j - 1)],
+          c[c_off + (j - 1)],
+          s[s_off + (j - 1)],
+          work,
+          work_off + (nwork1 - 1),
+          iwork,
+          iwk - 1,
+          info,
+        )
         alpha = mv22
         beta = mv23
         givptr[givptr_off + (j - 1)] = mv24
@@ -229,7 +576,7 @@ pub fn dlasda(icompq : Int, smlsiz : Int, n : Int, sqre : Int, d : FixedArray[Do
       i = i + 1
       cnt14 = cnt14 - 1
     }
-    lvl = lvl + (-1)
+    lvl = lvl + -1
     cnt13 = cnt13 - 1
   }
   info

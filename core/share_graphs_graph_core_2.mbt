@@ -108,7 +108,12 @@ fn d_reachable_vertices(v : Value, gr : Value) -> Value raise {
 
 ///|
 /// `(setf (nth (1+ i) (nth (1+ j) m)) v)` with i, j the canonical names.
-fn share_graphs__mat_set(m : Value, j : Value, i : Value, v : Value) -> Unit raise {
+fn share_graphs__mat_set(
+  m : Value,
+  j : Value,
+  i : Value,
+  v : Value,
+) -> Unit raise {
   share_graphs__setf_nth(to_int(i) + 1, nth(to_int(j) + 1, m), v) |> ignore
 }
 
@@ -144,7 +149,10 @@ fn d_adjacency_matrix(gr : Value) -> Value raise {
 ///|
 fn d_laplacian_matrix(gr : Value) -> Value raise {
   require_graph(q_laplacian_matrix, Fix(1L), gr) |> ignore
-  let m = d_zeromatrix(share_graphs__graph_order(gr), share_graphs__graph_order(gr))
+  let m = d_zeromatrix(
+    share_graphs__graph_order(gr),
+    share_graphs__graph_order(gr),
+  )
   let names = get_canonical_names(vertices(gr))
   for v in share_graphs__graph_vertices(gr).iter() {
     share_graphs__mat_set(
@@ -452,7 +460,10 @@ fn dfs_bicomponents(gr : Value, w : Value) -> Value raise {
   sethash(w, low_pt, symval(q_ear_dfs_bicomp_depth)) |> ignore
   for u in neighbors(w, gr).iter() {
     if num_lt(gethash(u, num), gethash(w, num)) {
-      set(q_ear_dfs_bicomp_edges, cons(list([w, u]), symval(q_ear_dfs_bicomp_edges)))
+      set(
+        q_ear_dfs_bicomp_edges,
+        cons(list([w, u]), symval(q_ear_dfs_bicomp_edges)),
+      )
       |> ignore
     }
     if num_eq(Fix(0L), gethash(u, num)) {
@@ -467,7 +478,8 @@ fn dfs_bicomponents(gr : Value, w : Value) -> Value raise {
           set(q_ear_dfs_bicomp_edges, cdr(edges_)) |> ignore
           comp = cons(e, comp)
         }
-        set(q_ear_bicomponents, cons(comp, symval(q_ear_bicomponents))) |> ignore
+        set(q_ear_bicomponents, cons(comp, symval(q_ear_bicomponents)))
+        |> ignore
       } else {
         sethash(w, low_pt, num_min(gethash(w, low_pt), gethash(u, low_pt)))
         |> ignore
@@ -519,7 +531,8 @@ fn dfs_strong_components(gr : Value, v : Value) -> Value raise {
   let low = symval(q_ear_scon_low)
   sethash(v, dfn, symval(q_ear_scon_depth)) |> ignore
   sethash(v, low, symval(q_ear_scon_depth)) |> ignore
-  set(q_ear_scon_vrt, share_graphs__remove1(v, symval(q_ear_scon_vrt))) |> ignore
+  set(q_ear_scon_vrt, share_graphs__remove1(v, symval(q_ear_scon_vrt)))
+  |> ignore
   set(q_ear_scon_st, cons(v, symval(q_ear_scon_st))) |> ignore
   for u in neighbors(v, gr).iter() {
     if gethash(u, dfn).truthy() {
@@ -621,14 +634,17 @@ fn d_max_flow(net : Value, source : Value, sink : Value) -> Value raise {
       for w in out_h_neighbors(v, net).iter() {
         let vw = list([v, w])
         if gethash(w, lbls) is Nil &&
-          mlsp(gethash(vw, flow), {
-            let ew = get_h_edge_h_weight(vw, net)
-            if ew.truthy() {
-              ew
-            } else {
-              Fix(1L)
-            }
-          }).truthy() {
+          mlsp(
+            gethash(vw, flow),
+            {
+              let ew = get_h_edge_h_weight(vw, net)
+              if ew.truthy() {
+                ew
+              } else {
+                Fix(1L)
+              }
+            },
+          ).truthy() {
           let ew = get_h_edge_h_weight(vw, net)
           sethash(
             w,
@@ -636,7 +652,14 @@ fn d_max_flow(net : Value, source : Value, sink : Value) -> Value raise {
             mfuncall(
               q_d_min,
               list([
-                sub_star(if ew.truthy() { ew } else { Fix(1L) }, gethash(vw, flow)),
+                sub_star(
+                  if ew.truthy() {
+                    ew
+                  } else {
+                    Fix(1L)
+                  },
+                  gethash(vw, flow),
+                ),
                 gethash(v, d),
               ]),
             ),
@@ -772,7 +795,10 @@ fn graph_edges_with_weights(gr : Value) -> Value raise {
   let edges = share_graphs__graph_edges(gr)
   let mut edges_with_weights : Value = Nil
   for e in edges.iter() {
-    edges_with_weights = cons(list([e, edge_weight_1(e, gr)]), edges_with_weights)
+    edges_with_weights = cons(
+      list([e, edge_weight_1(e, gr)]),
+      edges_with_weights,
+    )
   }
   edges_with_weights
 }
@@ -899,15 +925,18 @@ fn d_hamilton_path(gr : Value) -> Value raise {
   for v in vertices(gr).iter() {
     for u in neighbors(v, grc).iter() {
       if num_lt(v, u) {
-        let found = with_specials([(q_ear_v0, v), (q_ear_hamilton_cycle, Nil)], () => {
-          let part = list([u, v])
-          hamilton_h_cycle(part, gr) |> ignore
-          if symval(q_ear_hamilton_cycle).truthy() {
-            Some(share_graphs__ml(cdr(reverse(symval(q_ear_hamilton_cycle)))))
-          } else {
-            None
-          }
-        })
+        let found = with_specials(
+          [(q_ear_v0, v), (q_ear_hamilton_cycle, Nil)],
+          () => {
+            let part = list([u, v])
+            hamilton_h_cycle(part, gr) |> ignore
+            if symval(q_ear_hamilton_cycle).truthy() {
+              Some(share_graphs__ml(cdr(reverse(symval(q_ear_hamilton_cycle)))))
+            } else {
+              None
+            }
+          },
+        )
         if found is Some(r) {
           return r
         }
@@ -968,13 +997,14 @@ fn d_max_clique(gr : Value) -> Value raise {
   require_graph(q_max_clique, Fix(1L), gr) |> ignore
   set(q_ear_maximum_clique, Nil) |> ignore
   let h = d_copy_graph(gr)
-  while !(
-      num_ge(
-        int(length(symval(q_ear_maximum_clique))),
-        share_graphs__graph_order(h),
-      ) ||
-      num_gt(int(length(symval(q_ear_maximum_clique))), d_first(d_max_degree(h)))
-    ) {
+  while !(num_ge(
+          int(length(symval(q_ear_maximum_clique))),
+          share_graphs__graph_order(h),
+        ) ||
+        num_gt(
+          int(length(symval(q_ear_maximum_clique))),
+          d_first(d_max_degree(h)),
+        )) {
     let coloring = greedy_color(h)
     let v = funcall(q_d_second, [d_max_degree(h)])
     extend_clique(list1(v), neighbors(v, h), coloring, h) |> ignore
@@ -1152,9 +1182,11 @@ fn dsatur(g : Value) -> Value raise {
   let dsat = make_hash_table()
   let uncolored = make_hash_table()
   let gi = (k : Value, tbl : Value) => to_int(gethash(k, tbl))
-  let used = (v : Value, c : Int) => to_int(
-    share_graphs__gethash_d(list([v, int(c)]), number_of_used_colors, Fix(0L)),
-  )
+  let used = (v : Value, c : Int32) => {
+    to_int(
+      share_graphs__gethash_d(list([v, int(c)]), number_of_used_colors, Fix(0L)),
+    )
+  }
 
   // Prepare data
   for v in clique.iter() {
@@ -1174,7 +1206,8 @@ fn dsatur(g : Value) -> Value raise {
   for v in clique.iter() {
     for u in neighbors(v, g).iter() {
       share_graphs__incf_hash(u, uncolored, Fix(-1L)) |> ignore
-      sethash(list([u, gethash(v, f)]), number_of_used_colors, Fix(1L)) |> ignore
+      sethash(list([u, gethash(v, f)]), number_of_used_colors, Fix(1L))
+      |> ignore
       share_graphs__incf_hash(u, dsat, Fix(1L)) |> ignore
     }
   }
@@ -1252,7 +1285,11 @@ fn dsatur(g : Value) -> Value raise {
       k = gi(x, f)
       // Delete the color of x
       for v in neighbors(x, g).iter() {
-        share_graphs__incf_hash(list([v, int(k)]), number_of_used_colors, Fix(-1L))
+        share_graphs__incf_hash(
+          list([v, int(k)]),
+          number_of_used_colors,
+          Fix(-1L),
+        )
         |> ignore
         share_graphs__incf_hash(v, uncolored, Fix(1L)) |> ignore
         if used(v, k) == 0 {
@@ -1318,7 +1355,11 @@ fn greedy_clique(g : Value) -> Value raise {
 }
 
 ///|
-fn extend_greedy_clique(clique : Value, neigh : Value, g : Value) -> Value raise {
+fn extend_greedy_clique(
+  clique : Value,
+  neigh : Value,
+  g : Value,
+) -> Value raise {
   if 0 == length(neigh) {
     return clique
   }
@@ -1355,9 +1396,11 @@ fn d_hash_table() -> Value raise {
 }
 
 ///|
-fn d_get_hash(elt_ : Value, ht : Value, default? : Value = Nil) -> Value raise {
+fn d_get_hash(elt_ : Value, ht : Value, default~ : Value = Nil) -> Value raise {
   if !hash_table_p(ht) {
-    share_graphs__error([Str("Second argument to `get_hash' is not a hash table!")])
+    share_graphs__error([
+      Str("Second argument to `get_hash' is not a hash table!"),
+    ])
     |> ignore
   }
   share_graphs__gethash_d(elt_, ht, default)
@@ -1366,7 +1409,9 @@ fn d_get_hash(elt_ : Value, ht : Value, default? : Value = Nil) -> Value raise {
 ///|
 fn d_set_hash(elt_ : Value, ht : Value, value : Value) -> Value raise {
   if !hash_table_p(ht) {
-    share_graphs__error([Str("Second argument to `set_hash' is not a hash table!")])
+    share_graphs__error([
+      Str("Second argument to `set_hash' is not a hash table!"),
+    ])
     |> ignore
   }
   sethash(elt_, ht, value) |> ignore
@@ -1428,15 +1473,12 @@ fn init_share_graph_core() -> Unit raise {
       share_graphs__graph_size(args[0]),
     ])
   })
-  @lisp.struct_print_functions["digraph"] = lfunc(
-    "digraph-print-function",
-    args => {
-      format(args[1], "DIGRAPH(~a vertices, ~a arcs)", [
-        share_graphs__digraph_order(args[0]),
-        share_graphs__digraph_size(args[0]),
-      ])
-    },
-  )
+  @lisp.struct_print_functions["digraph"] = lfunc("digraph-print-function", args => {
+    format(args[1], "DIGRAPH(~a vertices, ~a arcs)", [
+      share_graphs__digraph_order(args[0]),
+      share_graphs__digraph_size(args[0]),
+    ])
+  })
   // (defvar *dfs-bicomp-num* ()) ... (defvar *maximum-clique* ())
   defvar_init(q_ear_dfs_bicomp_num, Nil)
   defvar_init(q_ear_dfs_bicomp_low_pt, Nil)

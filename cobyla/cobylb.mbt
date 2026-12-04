@@ -2,16 +2,46 @@
 // share/cobyla/lisp/cobylb.lisp (f2cl translation of Powell's COBYLA).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COBYLA routine COBYLB (share/cobyla/lisp/cobylb.lisp).
-pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Double, rhoend : Double, iprint : Int, maxfun : Int, con : FixedArray[Double], con_off : Int, sim : FixedArray[Double], sim_off : Int, simi : FixedArray[Double], simi_off : Int, datmat : FixedArray[Double], datmat_off : Int, a : FixedArray[Double], a_off : Int, vsig : FixedArray[Double], vsig_off : Int, veta : FixedArray[Double], veta_off : Int, sigbar : FixedArray[Double], sigbar_off : Int, dx : FixedArray[Double], dx_off : Int, w : FixedArray[Double], w_off : Int, iact : FixedArray[Int], ierr : Int) -> (Int, Int) raise {
+pub fn cobylb(
+  n : Int32,
+  m : Int32,
+  mpp : Int32,
+  x : FixedArray[Double],
+  rhobeg : Double,
+  rhoend : Double,
+  iprint : Int32,
+  maxfun : Int32,
+  con : FixedArray[Double],
+  con_off : Int32,
+  sim : FixedArray[Double],
+  sim_off : Int32,
+  simi : FixedArray[Double],
+  simi_off : Int32,
+  datmat : FixedArray[Double],
+  datmat_off : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  vsig : FixedArray[Double],
+  vsig_off : Int32,
+  veta : FixedArray[Double],
+  veta_off : Int32,
+  sigbar : FixedArray[Double],
+  sigbar_off : Int32,
+  dx : FixedArray[Double],
+  dx_off : Int32,
+  w : FixedArray[Double],
+  w_off : Int32,
+  iact : FixedArray[Int32],
+  ierr : Int32,
+) -> (Int32, Int32) raise {
   let mut maxfun = maxfun
   let mut ierr = ierr
   let mut cmax : Double = 0.0
   let mut cmin : Double = 0.0
   let mut denom : Double = 0.0
-  let mut l : Int = 0
+  let mut l : Int32 = 0
   let mut edgmax : Double = 0.0
   let mut ratio : Double = 0.0
   let mut trured : Double = 0.0
@@ -22,13 +52,13 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
   let mut prerec : Double = 0.0
   let mut barmu : Double = 0.0
   let mut resnew : Double = 0.0
-  let mut ifull : Int = 0
-  let mut ivmd : Int = 0
-  let mut idxnew : Int = 0
-  let mut isdirn : Int = 0
-  let mut ivmc : Int = 0
-  let mut izdota : Int = 0
-  let mut iz : Int = 0
+  let mut ifull : Int32 = 0
+  let mut ivmd : Int32 = 0
+  let mut idxnew : Int32 = 0
+  let mut isdirn : Int32 = 0
+  let mut ivmc : Int32 = 0
+  let mut izdota : Int32 = 0
+  let mut iz : Int32 = 0
   let mut dxsign : Double = 0.0
   let mut sum : Double = 0.0
   let mut cvmaxm : Double = 0.0
@@ -37,30 +67,30 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
   let mut wsig : Double = 0.0
   let mut pareta : Double = 0.0
   let mut parsig : Double = 0.0
-  let mut iflag : Int = 0
+  let mut iflag : Int32 = 0
   let mut error_ : Double = 0.0
   let mut tempa : Double = 0.0
-  let mut nbest : Int = 0
+  let mut nbest : Int32 = 0
   let mut phimin : Double = 0.0
-  let mut k : Int = 0
+  let mut k : Int32 = 0
   let mut resmax : Double = 0.0
   let mut f : Double = 0.0
-  let mut ibrnch : Int = 0
-  let mut jdrop : Int = 0
-  let mut j : Int = 0
-  let mut i : Int = 0
+  let mut ibrnch : Int32 = 0
+  let mut jdrop : Int32 = 0
+  let mut j : Int32 = 0
+  let mut i : Int32 = 0
   let mut temp : Double = 0.0
-  let mut nfvals : Int = 0
+  let mut nfvals : Int32 = 0
   let mut parmu : Double = 0.0
   let mut rho : Double = 0.0
   let mut delta : Double = 0.0
   let mut gamma : Double = 0.0
   let mut beta : Double = 0.0
   let mut alpha : Double = 0.0
-  let mut mp : Int = 0
-  let mut np : Int = 0
-  let mut iptemp : Int = 0
-  let mut iptem : Int = 0
+  let mut mp : Int32 = 0
+  let mut np : Int32 = 0
+  let mut iptemp : Int32 = 0
+  let mut iptem : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -79,24 +109,36 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         if iprint >= 2 {
           let fa3 : Array[FArg] = []
           fa3.push(AD(rho))
-          fformat(-1, [Lit("~%"), Lit("~3@T"), Lit("The initial value of RHO is"), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Lit("~2@T"), Lit("and PARMU is set to zero."), Lit("~%")], fa3)
+          fformat(
+            -1,
+            [
+              Lit("~%"),
+              Lit("~3@T"),
+              Lit("The initial value of RHO is"),
+              Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+              Lit("~2@T"),
+              Lit("and PARMU is set to zero."),
+              Lit("~%"),
+            ],
+            fa3,
+          )
         }
         nfvals = 0
         temp = 1.0 / rho
         let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          sim[sim_off + ((i - 1) + n * (np - 1))] = x[i - 1]
+          sim[sim_off + (i - 1 + n * (np - 1))] = x[i - 1]
           let mut cnt5 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt5 > 0 {
-            sim[sim_off + ((i - 1) + n * (j - 1))] = 0.0
-            simi[simi_off + ((i - 1) + n * (j - 1))] = 0.0
+            sim[sim_off + (i - 1 + n * (j - 1))] = 0.0
+            simi[simi_off + (i - 1 + n * (j - 1))] = 0.0
             j = j + 1
             cnt5 = cnt5 - 1
           }
-          sim[sim_off + ((i - 1) + n * (i - 1))] = rho
-          simi[simi_off + ((i - 1) + n * (i - 1))] = temp
+          sim[sim_off + (i - 1 + n * (i - 1))] = rho
+          simi[simi_off + (i - 1 + n * (i - 1))] = temp
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -106,10 +148,20 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         continue tb1~
       }
       1 => {
-        if (nfvals >= maxfun) && (nfvals > 0) {
+        if nfvals >= maxfun && nfvals > 0 {
           if iprint >= 1 {
             let fa6 : Array[FArg] = []
-            fformat(-1, [Lit("~%"), Lit("~3@T"), Lit("Return from subroutine COBYLA because the "), Lit("MAXFUN limit has been reached."), Lit("~%")], fa6)
+            fformat(
+              -1,
+              [
+                Lit("~%"),
+                Lit("~3@T"),
+                Lit("Return from subroutine COBYLA because the "),
+                Lit("MAXFUN limit has been reached."),
+                Lit("~%"),
+              ],
+              fa6,
+            )
           }
           ierr = 1
           pc2 = 7
@@ -128,7 +180,7 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             cnt8 = cnt8 - 1
           }
         }
-        if (nfvals == (iprint + (-1))) || (iprint == 3) {
+        if nfvals == iprint + -1 || iprint == 3 {
           let fa9 : Array[FArg] = []
           fa9.push(AI(nfvals))
           fa9.push(AD(f))
@@ -138,7 +190,28 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             fa9.push(AD(x[di10 - 1]))
             di10 = di10 + 1
           }
-          fformat(-1, [Lit("~%"), Lit("~3@T"), Lit("NFVALS ="), Rep(1, [Dir("~5D")]), Lit("~3@T"), Lit("F ="), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Lit("~4@T"), Lit("MAXCV ="), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Lit("~%"), Lit("~3@T"), Lit("X ="), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Rep(4, [Dir("~15,6,2,1,'*,,'EE")]), Lit("~%")], fa9)
+          fformat(
+            -1,
+            [
+              Lit("~%"),
+              Lit("~3@T"),
+              Lit("NFVALS ="),
+              Rep(1, [Dir("~5D")]),
+              Lit("~3@T"),
+              Lit("F ="),
+              Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+              Lit("~4@T"),
+              Lit("MAXCV ="),
+              Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+              Lit("~%"),
+              Lit("~3@T"),
+              Lit("X ="),
+              Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+              Rep(4, [Dir("~15,6,2,1,'*,,'EE")]),
+              Lit("~%"),
+            ],
+            fa9,
+          )
           if iptem < n {
             let fa11 : Array[FArg] = []
             let mut di12 = iptemp
@@ -146,7 +219,15 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
               fa11.push(AD(x[di12 - 1]))
               di12 = di12 + 1
             }
-            fformat(-1, [Rep(1, [Dir("~19,6,2,1,'*,,'EE")]), Rep(4, [Dir("~15,6,2,1,'*,,'EE")]), Lit("~%")], fa11)
+            fformat(
+              -1,
+              [
+                Rep(1, [Dir("~19,6,2,1,'*,,'EE")]),
+                Rep(4, [Dir("~15,6,2,1,'*,,'EE")]),
+                Lit("~%"),
+              ],
+              fa11,
+            )
           }
         }
         con[con_off + (mp - 1)] = f
@@ -158,7 +239,8 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         let mut cnt13 = i_max(0, (mpp - 1 + 1) / 1)
         k = 1
         while cnt13 > 0 {
-          datmat[datmat_off + ((k - 1) + mpp * (jdrop - 1))] = con[con_off + (k - 1)]
+          datmat[datmat_off + (k - 1 + mpp * (jdrop - 1))] = con[con_off +
+            (k - 1)]
           k = k + 1
           cnt13 = cnt13 - 1
         }
@@ -167,31 +249,33 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
           continue tb1~
         }
         if jdrop <= n {
-          if datmat[datmat_off + ((mp - 1) + mpp * (np - 1))] <= f {
-            x[jdrop - 1] = sim[sim_off + ((jdrop - 1) + n * (np - 1))]
+          if datmat[datmat_off + (mp - 1 + mpp * (np - 1))] <= f {
+            x[jdrop - 1] = sim[sim_off + (jdrop - 1 + n * (np - 1))]
           } else {
-            sim[sim_off + ((jdrop - 1) + n * (np - 1))] = x[jdrop - 1]
+            sim[sim_off + (jdrop - 1 + n * (np - 1))] = x[jdrop - 1]
             let mut cnt14 = i_max(0, (mpp - 1 + 1) / 1)
             k = 1
             while cnt14 > 0 {
-              datmat[datmat_off + ((k - 1) + mpp * (jdrop - 1))] = datmat[datmat_off + ((k - 1) + mpp * (np - 1))]
-              datmat[datmat_off + ((k - 1) + mpp * (np - 1))] = con[con_off + (k - 1)]
+              datmat[datmat_off + (k - 1 + mpp * (jdrop - 1))] = datmat[datmat_off +
+                (k - 1 + mpp * (np - 1))]
+              datmat[datmat_off + (k - 1 + mpp * (np - 1))] = con[con_off +
+                (k - 1)]
               k = k + 1
               cnt14 = cnt14 - 1
             }
             let mut cnt15 = i_max(0, (jdrop - 1 + 1) / 1)
             k = 1
             while cnt15 > 0 {
-              sim[sim_off + ((jdrop - 1) + n * (k - 1))] = -rho
-              temp = (Float::from_double(0.0)).to_double()
+              sim[sim_off + (jdrop - 1 + n * (k - 1))] = -rho
+              temp = Float::from_double(0.0).to_double()
               let mut cnt16 = i_max(0, (jdrop - k + 1) / 1)
               i = k
               while cnt16 > 0 {
-                temp = temp - simi[simi_off + ((i - 1) + n * (k - 1))]
+                temp = temp - simi[simi_off + (i - 1 + n * (k - 1))]
                 i = i + 1
                 cnt16 = cnt16 - 1
               }
-              simi[simi_off + ((jdrop - 1) + n * (k - 1))] = temp
+              simi[simi_off + (jdrop - 1 + n * (k - 1))] = temp
               k = k + 1
               cnt15 = cnt15 - 1
             }
@@ -212,17 +296,20 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         continue tb1~
       }
       3 => {
-        phimin = datmat[datmat_off + ((mp - 1) + mpp * (np - 1))] + (parmu * datmat[datmat_off + ((mpp - 1) + mpp * (np - 1))])
+        phimin = datmat[datmat_off + (mp - 1 + mpp * (np - 1))] +
+          parmu * datmat[datmat_off + (mpp - 1 + mpp * (np - 1))]
         nbest = np
         let mut cnt17 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt17 > 0 {
-          temp = datmat[datmat_off + ((mp - 1) + mpp * (j - 1))] + (parmu * datmat[datmat_off + ((mpp - 1) + mpp * (j - 1))])
+          temp = datmat[datmat_off + (mp - 1 + mpp * (j - 1))] +
+            parmu * datmat[datmat_off + (mpp - 1 + mpp * (j - 1))]
           if temp < phimin {
             nbest = j
             phimin = temp
-          } else if (temp == phimin) && (parmu == 0.0) {
-            if datmat[datmat_off + ((mpp - 1) + mpp * (j - 1))] < datmat[datmat_off + ((mpp - 1) + mpp * (nbest - 1))] {
+          } else if temp == phimin && parmu == 0.0 {
+            if datmat[datmat_off + (mpp - 1 + mpp * (j - 1))] <
+              datmat[datmat_off + (mpp - 1 + mpp * (nbest - 1))] {
               nbest = j
             }
           }
@@ -233,28 +320,33 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
           let mut cnt18 = i_max(0, (mpp - 1 + 1) / 1)
           i = 1
           while cnt18 > 0 {
-            temp = datmat[datmat_off + ((i - 1) + mpp * (np - 1))]
-            datmat[datmat_off + ((i - 1) + mpp * (np - 1))] = datmat[datmat_off + ((i - 1) + mpp * (nbest - 1))]
-            datmat[datmat_off + ((i - 1) + mpp * (nbest - 1))] = temp
+            temp = datmat[datmat_off + (i - 1 + mpp * (np - 1))]
+            datmat[datmat_off + (i - 1 + mpp * (np - 1))] = datmat[datmat_off +
+              (i - 1 + mpp * (nbest - 1))]
+            datmat[datmat_off + (i - 1 + mpp * (nbest - 1))] = temp
             i = i + 1
             cnt18 = cnt18 - 1
           }
           let mut cnt19 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt19 > 0 {
-            temp = sim[sim_off + ((i - 1) + n * (nbest - 1))]
-            sim[sim_off + ((i - 1) + n * (nbest - 1))] = 0.0
-            sim[sim_off + ((i - 1) + n * (np - 1))] = sim[sim_off + ((i - 1) + n * (np - 1))] + temp
+            temp = sim[sim_off + (i - 1 + n * (nbest - 1))]
+            sim[sim_off + (i - 1 + n * (nbest - 1))] = 0.0
+            sim[sim_off + (i - 1 + n * (np - 1))] = sim[sim_off +
+              (i - 1 + n * (np - 1))] +
+              temp
             tempa = 0.0
             let mut cnt20 = i_max(0, (n - 1 + 1) / 1)
             k = 1
             while cnt20 > 0 {
-              sim[sim_off + ((i - 1) + n * (k - 1))] = sim[sim_off + ((i - 1) + n * (k - 1))] - temp
-              tempa = tempa - simi[simi_off + ((k - 1) + n * (i - 1))]
+              sim[sim_off + (i - 1 + n * (k - 1))] = sim[sim_off +
+                (i - 1 + n * (k - 1))] -
+                temp
+              tempa = tempa - simi[simi_off + (k - 1 + n * (i - 1))]
               k = k + 1
               cnt20 = cnt20 - 1
             }
-            simi[simi_off + ((nbest - 1) + n * (i - 1))] = tempa
+            simi[simi_off + (nbest - 1 + n * (i - 1))] = tempa
             i = i + 1
             cnt19 = cnt19 - 1
           }
@@ -273,7 +365,9 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             let mut cnt23 = i_max(0, (n - 1 + 1) / 1)
             k = 1
             while cnt23 > 0 {
-              temp = temp + (simi[simi_off + ((i - 1) + n * (k - 1))] * sim[sim_off + ((k - 1) + n * (j - 1))])
+              temp = temp +
+                simi[simi_off + (i - 1 + n * (k - 1))] *
+                sim[sim_off + (k - 1 + n * (j - 1))]
               k = k + 1
               cnt23 = cnt23 - 1
             }
@@ -287,7 +381,17 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         if error_ > 0.1 {
           if iprint >= 1 {
             let fa24 : Array[FArg] = []
-            fformat(-1, [Lit("~%"), Lit("~3@T"), Lit("Return from subroutine COBYLA because "), Lit("rounding errors are becoming damaging."), Lit("~%")], fa24)
+            fformat(
+              -1,
+              [
+                Lit("~%"),
+                Lit("~3@T"),
+                Lit("Return from subroutine COBYLA because "),
+                Lit("rounding errors are becoming damaging."),
+                Lit("~%"),
+              ],
+              fa24,
+            )
           }
           ierr = 2
           pc2 = 7
@@ -296,11 +400,12 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         let mut cnt25 = i_max(0, (mp - 1 + 1) / 1)
         k = 1
         while cnt25 > 0 {
-          con[con_off + (k - 1)] = -datmat[datmat_off + ((k - 1) + mpp * (np - 1))]
+          con[con_off + (k - 1)] = -datmat[datmat_off + (k - 1 + mpp * (np - 1))]
           let mut cnt26 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt26 > 0 {
-            w[w_off + (j - 1)] = datmat[datmat_off + ((k - 1) + mpp * (j - 1))] + con[con_off + (k - 1)]
+            w[w_off + (j - 1)] = datmat[datmat_off + (k - 1 + mpp * (j - 1))] +
+              con[con_off + (k - 1)]
             j = j + 1
             cnt26 = cnt26 - 1
           }
@@ -311,14 +416,15 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             let mut cnt28 = i_max(0, (n - 1 + 1) / 1)
             j = 1
             while cnt28 > 0 {
-              temp = temp + (w[w_off + (j - 1)] * simi[simi_off + ((j - 1) + n * (i - 1))])
+              temp = temp +
+                w[w_off + (j - 1)] * simi[simi_off + (j - 1 + n * (i - 1))]
               j = j + 1
               cnt28 = cnt28 - 1
             }
             if k == mp {
               temp = -temp
             }
-            a[a_off + ((i - 1) + n * (k - 1))] = temp
+            a[a_off + (i - 1 + n * (k - 1))] = temp
             i = i + 1
             cnt27 = cnt27 - 1
           }
@@ -336,20 +442,25 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
           let mut cnt30 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt30 > 0 {
-            wsig = wsig + (simi[simi_off + ((j - 1) + n * (i - 1))] * simi[simi_off + ((j - 1) + n * (i - 1))])
-            weta = weta + (sim[sim_off + ((i - 1) + n * (j - 1))] * sim[sim_off + ((i - 1) + n * (j - 1))])
+            wsig = wsig +
+              simi[simi_off + (j - 1 + n * (i - 1))] *
+              simi[simi_off + (j - 1 + n * (i - 1))]
+            weta = weta +
+              sim[sim_off + (i - 1 + n * (j - 1))] *
+              sim[sim_off + (i - 1 + n * (j - 1))]
             i = i + 1
             cnt30 = cnt30 - 1
           }
-          vsig[vsig_off + (j - 1)] = 1.0 / (f_sqrt(wsig))
+          vsig[vsig_off + (j - 1)] = 1.0 / f_sqrt(wsig)
           veta[veta_off + (j - 1)] = f_sqrt(weta)
-          if (vsig[vsig_off + (j - 1)] < parsig) || (veta[veta_off + (j - 1)] > pareta) {
+          if vsig[vsig_off + (j - 1)] < parsig ||
+            veta[veta_off + (j - 1)] > pareta {
             iflag = 0
           }
           j = j + 1
           cnt29 = cnt29 - 1
         }
-        if (ibrnch == 1) || (iflag == 1) {
+        if ibrnch == 1 || iflag == 1 {
           pc2 = 4
           continue tb1~
         }
@@ -377,11 +488,12 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             cnt32 = cnt32 - 1
           }
         }
-        temp = (gamma * rho) * vsig[vsig_off + (jdrop - 1)]
+        temp = gamma * rho * vsig[vsig_off + (jdrop - 1)]
         let mut cnt33 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt33 > 0 {
-          dx[dx_off + (i - 1)] = temp * simi[simi_off + ((jdrop - 1) + n * (i - 1))]
+          dx[dx_off + (i - 1)] = temp *
+            simi[simi_off + (jdrop - 1 + n * (i - 1))]
           i = i + 1
           cnt33 = cnt33 - 1
         }
@@ -394,20 +506,20 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
           let mut cnt35 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt35 > 0 {
-            sum = sum + (a[a_off + ((i - 1) + n * (k - 1))] * dx[dx_off + (i - 1)])
+            sum = sum + a[a_off + (i - 1 + n * (k - 1))] * dx[dx_off + (i - 1)]
             i = i + 1
             cnt35 = cnt35 - 1
           }
           if k < mp {
-            temp = datmat[datmat_off + ((k - 1) + mpp * (np - 1))]
-            cvmaxp = d_max(cvmaxp, ((-temp) - sum))
-            cvmaxm = d_max(cvmaxm, (sum - temp))
+            temp = datmat[datmat_off + (k - 1 + mpp * (np - 1))]
+            cvmaxp = d_max(cvmaxp, -temp - sum)
+            cvmaxm = d_max(cvmaxm, sum - temp)
           }
           k = k + 1
           cnt34 = cnt34 - 1
         }
         dxsign = 1.0
-        if (parmu * (cvmaxp - cvmaxm)) > (sum + sum) {
+        if parmu * (cvmaxp - cvmaxm) > sum + sum {
           dxsign = -1.0
         }
         temp = 0.0
@@ -415,15 +527,18 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         i = 1
         while cnt36 > 0 {
           dx[dx_off + (i - 1)] = dxsign * dx[dx_off + (i - 1)]
-          sim[sim_off + ((i - 1) + n * (jdrop - 1))] = dx[dx_off + (i - 1)]
-          temp = temp + (simi[simi_off + ((jdrop - 1) + n * (i - 1))] * dx[dx_off + (i - 1)])
+          sim[sim_off + (i - 1 + n * (jdrop - 1))] = dx[dx_off + (i - 1)]
+          temp = temp +
+            simi[simi_off + (jdrop - 1 + n * (i - 1))] * dx[dx_off + (i - 1)]
           i = i + 1
           cnt36 = cnt36 - 1
         }
         let mut cnt37 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt37 > 0 {
-          simi[simi_off + ((jdrop - 1) + n * (i - 1))] = simi[simi_off + ((jdrop - 1) + n * (i - 1))] / temp
+          simi[simi_off + (jdrop - 1 + n * (i - 1))] = simi[simi_off +
+            (jdrop - 1 + n * (i - 1))] /
+            temp
           i = i + 1
           cnt37 = cnt37 - 1
         }
@@ -435,19 +550,23 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             let mut cnt39 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt39 > 0 {
-              temp = temp + (simi[simi_off + ((j - 1) + n * (i - 1))] * dx[dx_off + (i - 1)])
+              temp = temp +
+                simi[simi_off + (j - 1 + n * (i - 1))] * dx[dx_off + (i - 1)]
               i = i + 1
               cnt39 = cnt39 - 1
             }
             let mut cnt40 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt40 > 0 {
-              simi[simi_off + ((j - 1) + n * (i - 1))] = simi[simi_off + ((j - 1) + n * (i - 1))] - (temp * simi[simi_off + ((jdrop - 1) + n * (i - 1))])
+              simi[simi_off + (j - 1 + n * (i - 1))] = simi[simi_off +
+                (j - 1 + n * (i - 1))] -
+                temp * simi[simi_off + (jdrop - 1 + n * (i - 1))]
               i = i + 1
               cnt40 = cnt40 - 1
             }
           }
-          x[j - 1] = sim[sim_off + ((j - 1) + n * (np - 1))] + dx[dx_off + (j - 1)]
+          x[j - 1] = sim[sim_off + (j - 1 + n * (np - 1))] +
+            dx[dx_off + (j - 1)]
           j = j + 1
           cnt38 = cnt38 - 1
         }
@@ -458,23 +577,47 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
       }
       4 => {
         iz = 1
-        izdota = iz + (n * n)
+        izdota = iz + n * n
         ivmc = izdota + n
         isdirn = ivmc + mp
         idxnew = isdirn + n
         ivmd = idxnew + n
-        let mv41 = trstlp(n, m, a, a_off, con, con_off, rho, dx, dx_off, ifull, iact, w, w_off + (iz - 1), w, w_off + (izdota - 1), w, w_off + (ivmc - 1), w, w_off + (isdirn - 1), w, w_off + (idxnew - 1), w, w_off + (ivmd - 1))
+        let mv41 = trstlp(
+          n,
+          m,
+          a,
+          a_off,
+          con,
+          con_off,
+          rho,
+          dx,
+          dx_off,
+          ifull,
+          iact,
+          w,
+          w_off + (iz - 1),
+          w,
+          w_off + (izdota - 1),
+          w,
+          w_off + (ivmc - 1),
+          w,
+          w_off + (isdirn - 1),
+          w,
+          w_off + (idxnew - 1),
+          w,
+          w_off + (ivmd - 1),
+        )
         ifull = mv41
         if ifull == 0 {
           temp = 0.0
           let mut cnt42 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt42 > 0 {
-            temp = temp + (dx[dx_off + (i - 1)] * dx[dx_off + (i - 1)])
+            temp = temp + dx[dx_off + (i - 1)] * dx[dx_off + (i - 1)]
             i = i + 1
             cnt42 = cnt42 - 1
           }
-          if temp < ((0.25 * rho) * rho) {
+          if temp < 0.25 * rho * rho {
             ibrnch = 1
             pc2 = 6
             continue tb1~
@@ -489,7 +632,7 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
           let mut cnt44 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt44 > 0 {
-            sum = sum - (a[a_off + ((i - 1) + n * (k - 1))] * dx[dx_off + (i - 1)])
+            sum = sum - a[a_off + (i - 1 + n * (k - 1))] * dx[dx_off + (i - 1)]
             i = i + 1
             cnt44 = cnt44 - 1
           }
@@ -500,28 +643,41 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
           cnt43 = cnt43 - 1
         }
         barmu = 0.0
-        prerec = datmat[datmat_off + ((mpp - 1) + mpp * (np - 1))] - resnew
+        prerec = datmat[datmat_off + (mpp - 1 + mpp * (np - 1))] - resnew
         if prerec > 0.0 {
           barmu = sum / prerec
         }
-        if parmu < (1.5 * barmu) {
+        if parmu < 1.5 * barmu {
           parmu = 2.0 * barmu
           if iprint >= 2 {
             let fa45 : Array[FArg] = []
             fa45.push(AD(parmu))
-            fformat(-1, [Lit("~%"), Lit("~3@T"), Lit("Increase in PARMU to"), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Lit("~%")], fa45)
+            fformat(
+              -1,
+              [
+                Lit("~%"),
+                Lit("~3@T"),
+                Lit("Increase in PARMU to"),
+                Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+                Lit("~%"),
+              ],
+              fa45,
+            )
           }
-          phi = datmat[datmat_off + ((mp - 1) + mpp * (np - 1))] + (parmu * datmat[datmat_off + ((mpp - 1) + mpp * (np - 1))])
+          phi = datmat[datmat_off + (mp - 1 + mpp * (np - 1))] +
+            parmu * datmat[datmat_off + (mpp - 1 + mpp * (np - 1))]
           let mut cnt46 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt46 > 0 {
-            temp = datmat[datmat_off + ((mp - 1) + mpp * (j - 1))] + (parmu * datmat[datmat_off + ((mpp - 1) + mpp * (j - 1))])
+            temp = datmat[datmat_off + (mp - 1 + mpp * (j - 1))] +
+              parmu * datmat[datmat_off + (mpp - 1 + mpp * (j - 1))]
             if temp < phi {
               pc2 = 3
               continue tb1~
             }
-            if (temp == phi) && (parmu == ((Float::from_double(0.0)).to_double())) {
-              if datmat[datmat_off + ((mpp - 1) + mpp * (j - 1))] < datmat[datmat_off + ((mpp - 1) + mpp * (np - 1))] {
+            if temp == phi && parmu == Float::from_double(0.0).to_double() {
+              if datmat[datmat_off + (mpp - 1 + mpp * (j - 1))] <
+                datmat[datmat_off + (mpp - 1 + mpp * (np - 1))] {
                 pc2 = 3
                 continue tb1~
               }
@@ -530,11 +686,12 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             cnt46 = cnt46 - 1
           }
         }
-        prerem = (parmu * prerec) - sum
+        prerem = parmu * prerec - sum
         let mut cnt47 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt47 > 0 {
-          x[i - 1] = sim[sim_off + ((i - 1) + n * (np - 1))] + dx[dx_off + (i - 1)]
+          x[i - 1] = sim[sim_off + (i - 1 + n * (np - 1))] +
+            dx[dx_off + (i - 1)]
           i = i + 1
           cnt47 = cnt47 - 1
         }
@@ -543,16 +700,17 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         continue tb1~
       }
       5 => {
-        vmold = datmat[datmat_off + ((mp - 1) + mpp * (np - 1))] + (parmu * datmat[datmat_off + ((mpp - 1) + mpp * (np - 1))])
-        vmnew = f + (parmu * resmax)
+        vmold = datmat[datmat_off + (mp - 1 + mpp * (np - 1))] +
+          parmu * datmat[datmat_off + (mpp - 1 + mpp * (np - 1))]
+        vmnew = f + parmu * resmax
         trured = vmold - vmnew
-        if (parmu == 0.0) && (f == datmat[datmat_off + ((mp - 1) + mpp * (np - 1))]) {
+        if parmu == 0.0 && f == datmat[datmat_off + (mp - 1 + mpp * (np - 1))] {
           prerem = prerec
-          trured = datmat[datmat_off + ((mpp - 1) + mpp * (np - 1))] - resmax
+          trured = datmat[datmat_off + (mpp - 1 + mpp * (np - 1))] - resmax
         }
         ratio = 0.0
-        if trured <= ((Float::from_double(0.0)).to_double()) {
-          ratio = (Float::from_double(1.0)).to_double()
+        if trured <= Float::from_double(0.0).to_double() {
+          ratio = Float::from_double(1.0).to_double()
         }
         jdrop = 0
         let mut cnt48 = i_max(0, (n - 1 + 1) / 1)
@@ -562,7 +720,8 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
           let mut cnt49 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt49 > 0 {
-            temp = temp + (simi[simi_off + ((j - 1) + n * (i - 1))] * dx[dx_off + (i - 1)])
+            temp = temp +
+              simi[simi_off + (j - 1 + n * (i - 1))] * dx[dx_off + (i - 1)]
             i = i + 1
             cnt49 = cnt49 - 1
           }
@@ -580,14 +739,18 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         let mut cnt50 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt50 > 0 {
-          if (sigbar[sigbar_off + (j - 1)] >= parsig) || (sigbar[sigbar_off + (j - 1)] >= vsig[vsig_off + (j - 1)]) {
+          if sigbar[sigbar_off + (j - 1)] >= parsig ||
+            sigbar[sigbar_off + (j - 1)] >= vsig[vsig_off + (j - 1)] {
             temp = veta[veta_off + (j - 1)]
             if trured > 0.0 {
               temp = 0.0
               let mut cnt51 = i_max(0, (n - 1 + 1) / 1)
               i = 1
               while cnt51 > 0 {
-                temp = temp + (d_sq(dx[dx_off + (i - 1)] - sim[sim_off + ((i - 1) + n * (j - 1))]))
+                temp = temp +
+                  d_sq(
+                    dx[dx_off + (i - 1)] - sim[sim_off + (i - 1 + n * (j - 1))],
+                  )
                 i = i + 1
                 cnt51 = cnt51 - 1
               }
@@ -612,15 +775,18 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         let mut cnt52 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt52 > 0 {
-          sim[sim_off + ((i - 1) + n * (jdrop - 1))] = dx[dx_off + (i - 1)]
-          temp = temp + (simi[simi_off + ((jdrop - 1) + n * (i - 1))] * dx[dx_off + (i - 1)])
+          sim[sim_off + (i - 1 + n * (jdrop - 1))] = dx[dx_off + (i - 1)]
+          temp = temp +
+            simi[simi_off + (jdrop - 1 + n * (i - 1))] * dx[dx_off + (i - 1)]
           i = i + 1
           cnt52 = cnt52 - 1
         }
         let mut cnt53 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt53 > 0 {
-          simi[simi_off + ((jdrop - 1) + n * (i - 1))] = simi[simi_off + ((jdrop - 1) + n * (i - 1))] / temp
+          simi[simi_off + (jdrop - 1 + n * (i - 1))] = simi[simi_off +
+            (jdrop - 1 + n * (i - 1))] /
+            temp
           i = i + 1
           cnt53 = cnt53 - 1
         }
@@ -632,14 +798,17 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             let mut cnt55 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt55 > 0 {
-              temp = temp + (simi[simi_off + ((j - 1) + n * (i - 1))] * dx[dx_off + (i - 1)])
+              temp = temp +
+                simi[simi_off + (j - 1 + n * (i - 1))] * dx[dx_off + (i - 1)]
               i = i + 1
               cnt55 = cnt55 - 1
             }
             let mut cnt56 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt56 > 0 {
-              simi[simi_off + ((j - 1) + n * (i - 1))] = simi[simi_off + ((j - 1) + n * (i - 1))] - (temp * simi[simi_off + ((jdrop - 1) + n * (i - 1))])
+              simi[simi_off + (j - 1 + n * (i - 1))] = simi[simi_off +
+                (j - 1 + n * (i - 1))] -
+                temp * simi[simi_off + (jdrop - 1 + n * (i - 1))]
               i = i + 1
               cnt56 = cnt56 - 1
             }
@@ -650,11 +819,12 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         let mut cnt57 = i_max(0, (mpp - 1 + 1) / 1)
         k = 1
         while cnt57 > 0 {
-          datmat[datmat_off + ((k - 1) + mpp * (jdrop - 1))] = con[con_off + (k - 1)]
+          datmat[datmat_off + (k - 1 + mpp * (jdrop - 1))] = con[con_off +
+            (k - 1)]
           k = k + 1
           cnt57 = cnt57 - 1
         }
-        if (trured > 0.0) && (trured >= (0.1 * prerem)) {
+        if trured > 0.0 && trured >= 0.1 * prerem {
           pc2 = 3
           continue tb1~
         }
@@ -669,7 +839,7 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         }
         if rho > rhoend {
           rho = 0.5 * rho
-          if rho <= (1.5 * rhoend) {
+          if rho <= 1.5 * rhoend {
             rho = rhoend
           }
           if parmu > 0.0 {
@@ -677,18 +847,18 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             let mut cnt58 = i_max(0, (mp - 1 + 1) / 1)
             k = 1
             while cnt58 > 0 {
-              cmin = datmat[datmat_off + ((k - 1) + mpp * (np - 1))]
+              cmin = datmat[datmat_off + (k - 1 + mpp * (np - 1))]
               cmax = cmin
               let mut cnt59 = i_max(0, (n - 1 + 1) / 1)
               i = 1
               while cnt59 > 0 {
-                cmin = d_min(cmin, datmat[datmat_off + ((k - 1) + mpp * (i - 1))])
-                cmax = d_max(cmax, datmat[datmat_off + ((k - 1) + mpp * (i - 1))])
+                cmin = d_min(cmin, datmat[datmat_off + (k - 1 + mpp * (i - 1))])
+                cmax = d_max(cmax, datmat[datmat_off + (k - 1 + mpp * (i - 1))])
                 i = i + 1
                 cnt59 = cnt59 - 1
               }
-              if (k <= m) && (cmin < (0.5 * cmax)) {
-                temp = (d_max(cmax, 0.0)) - cmin
+              if k <= m && cmin < 0.5 * cmax {
+                temp = d_max(cmax, 0.0) - cmin
                 if denom <= 0.0 {
                   denom = temp
                 } else {
@@ -700,7 +870,7 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             }
             if denom == 0.0 {
               parmu = 0.0
-            } else if (cmax + (-cmin)) < (parmu * denom) {
+            } else if cmax + -cmin < parmu * denom {
               parmu = (cmax - cmin) / denom
             }
           }
@@ -708,19 +878,52 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             let fa60 : Array[FArg] = []
             fa60.push(AD(rho))
             fa60.push(AD(parmu))
-            fformat(-1, [Lit("~%"), Lit("~3@T"), Lit("Reduction in RHO to"), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Lit("  and PARMU ="), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Lit("~%")], fa60)
+            fformat(
+              -1,
+              [
+                Lit("~%"),
+                Lit("~3@T"),
+                Lit("Reduction in RHO to"),
+                Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+                Lit("  and PARMU ="),
+                Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+                Lit("~%"),
+              ],
+              fa60,
+            )
           }
           if iprint == 2 {
             let fa61 : Array[FArg] = []
             fa61.push(AI(nfvals))
-            fa61.push(AD(datmat[datmat_off + ((mp - 1) + mpp * (np - 1))]))
-            fa61.push(AD(datmat[datmat_off + ((mpp - 1) + mpp * (np - 1))]))
+            fa61.push(AD(datmat[datmat_off + (mp - 1 + mpp * (np - 1))]))
+            fa61.push(AD(datmat[datmat_off + (mpp - 1 + mpp * (np - 1))]))
             let mut di62 = 1
             while di62 <= iptem {
-              fa61.push(AD(sim[sim_off + ((di62 - 1) + n * (np - 1))]))
+              fa61.push(AD(sim[sim_off + (di62 - 1 + n * (np - 1))]))
               di62 = di62 + 1
             }
-            fformat(-1, [Lit("~%"), Lit("~3@T"), Lit("NFVALS ="), Rep(1, [Dir("~5D")]), Lit("~3@T"), Lit("F ="), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Lit("~4@T"), Lit("MAXCV ="), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Lit("~%"), Lit("~3@T"), Lit("X ="), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Rep(4, [Dir("~15,6,2,1,'*,,'EE")]), Lit("~%")], fa61)
+            fformat(
+              -1,
+              [
+                Lit("~%"),
+                Lit("~3@T"),
+                Lit("NFVALS ="),
+                Rep(1, [Dir("~5D")]),
+                Lit("~3@T"),
+                Lit("F ="),
+                Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+                Lit("~4@T"),
+                Lit("MAXCV ="),
+                Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+                Lit("~%"),
+                Lit("~3@T"),
+                Lit("X ="),
+                Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+                Rep(4, [Dir("~15,6,2,1,'*,,'EE")]),
+                Lit("~%"),
+              ],
+              fa61,
+            )
             if iptem < n {
               let fa63 : Array[FArg] = []
               let mut di64 = iptemp
@@ -728,7 +931,15 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
                 fa63.push(AD(x[di64 - 1]))
                 di64 = di64 + 1
               }
-              fformat(-1, [Rep(1, [Dir("~19,6,2,1,'*,,'EE")]), Rep(4, [Dir("~15,6,2,1,'*,,'EE")]), Lit("~%")], fa63)
+              fformat(
+                -1,
+                [
+                  Rep(1, [Dir("~19,6,2,1,'*,,'EE")]),
+                  Rep(4, [Dir("~15,6,2,1,'*,,'EE")]),
+                  Lit("~%"),
+                ],
+                fa63,
+              )
             }
           }
           pc2 = 3
@@ -736,7 +947,16 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         }
         if iprint >= 1 {
           let fa65 : Array[FArg] = []
-          fformat(-1, [Lit("~%"), Lit("~3@T"), Lit("Normal return from subroutine COBYLA"), Lit("~%")], fa65)
+          fformat(
+            -1,
+            [
+              Lit("~%"),
+              Lit("~3@T"),
+              Lit("Normal return from subroutine COBYLA"),
+              Lit("~%"),
+            ],
+            fa65,
+          )
         }
         if ifull == 1 {
           pc2 = 8
@@ -749,12 +969,12 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
         let mut cnt66 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt66 > 0 {
-          x[i - 1] = sim[sim_off + ((i - 1) + n * (np - 1))]
+          x[i - 1] = sim[sim_off + (i - 1 + n * (np - 1))]
           i = i + 1
           cnt66 = cnt66 - 1
         }
-        f = datmat[datmat_off + ((mp - 1) + mpp * (np - 1))]
-        resmax = datmat[datmat_off + ((mpp - 1) + mpp * (np - 1))]
+        f = datmat[datmat_off + (mp - 1 + mpp * (np - 1))]
+        resmax = datmat[datmat_off + (mpp - 1 + mpp * (np - 1))]
         pc2 = 8
         continue tb1~
       }
@@ -769,7 +989,28 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
             fa67.push(AD(x[di68 - 1]))
             di68 = di68 + 1
           }
-          fformat(-1, [Lit("~%"), Lit("~3@T"), Lit("NFVALS ="), Rep(1, [Dir("~5D")]), Lit("~3@T"), Lit("F ="), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Lit("~4@T"), Lit("MAXCV ="), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Lit("~%"), Lit("~3@T"), Lit("X ="), Rep(1, [Dir("~13,6,2,1,'*,,'EE")]), Rep(4, [Dir("~15,6,2,1,'*,,'EE")]), Lit("~%")], fa67)
+          fformat(
+            -1,
+            [
+              Lit("~%"),
+              Lit("~3@T"),
+              Lit("NFVALS ="),
+              Rep(1, [Dir("~5D")]),
+              Lit("~3@T"),
+              Lit("F ="),
+              Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+              Lit("~4@T"),
+              Lit("MAXCV ="),
+              Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+              Lit("~%"),
+              Lit("~3@T"),
+              Lit("X ="),
+              Rep(1, [Dir("~13,6,2,1,'*,,'EE")]),
+              Rep(4, [Dir("~15,6,2,1,'*,,'EE")]),
+              Lit("~%"),
+            ],
+            fa67,
+          )
           if iptem < n {
             let fa69 : Array[FArg] = []
             let mut di70 = iptemp
@@ -777,15 +1018,21 @@ pub fn cobylb(n : Int, m : Int, mpp : Int, x : FixedArray[Double], rhobeg : Doub
               fa69.push(AD(x[di70 - 1]))
               di70 = di70 + 1
             }
-            fformat(-1, [Rep(1, [Dir("~19,6,2,1,'*,,'EE")]), Rep(4, [Dir("~15,6,2,1,'*,,'EE")]), Lit("~%")], fa69)
+            fformat(
+              -1,
+              [
+                Rep(1, [Dir("~19,6,2,1,'*,,'EE")]),
+                Rep(4, [Dir("~15,6,2,1,'*,,'EE")]),
+                Lit("~%"),
+              ],
+              fa69,
+            )
           }
         }
         maxfun = nfvals
         return (maxfun, ierr)
       }
-      9 => {
-        return (maxfun, ierr)
-      }
+      9 => return (maxfun, ierr)
       _ => panic()
     }
   }

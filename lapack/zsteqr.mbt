@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zsteqr.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zsteqr_zero : Double = 0.0
 
@@ -22,11 +21,22 @@ let zsteqr_czero : Complex = cplx(0.0, 0.0)
 let zsteqr_cone : Complex = cplx(1.0, 0.0)
 
 ///|
-let zsteqr_maxit : Int = 30
+let zsteqr_maxit : Int32 = 30
 
 ///|
 /// Translated from BLAS/LAPACK routine ZSTEQR (share/lapack/{blas,lapack}/zsteqr.lisp).
-pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : Int, z : FixedArray[Complex], ldz : Int, work : FixedArray[Double], work_off : Int, info : Int) -> Int {
+pub fn zsteqr(
+  compz : String,
+  n : Int32,
+  d : FixedArray[Double],
+  e : FixedArray[Double],
+  e_off : Int32,
+  z : FixedArray[Complex],
+  ldz : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut anorm : Double = 0.0
   let mut b : Double = 0.0
@@ -45,26 +55,26 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
   let mut ssfmax : Double = 0.0
   let mut ssfmin : Double = 0.0
   let mut tst : Double = 0.0
-  let mut i : Int = 0
-  let mut icompz : Int = 0
-  let mut ii : Int = 0
-  let mut iscale : Int = 0
-  let mut j : Int = 0
-  let mut jtot : Int = 0
-  let mut k : Int = 0
-  let mut l : Int = 0
-  let mut l1 : Int = 0
-  let mut lend : Int = 0
-  let mut lendm1 : Int = 0
-  let mut lendp1 : Int = 0
-  let mut lendsv : Int = 0
-  let mut lm1 : Int = 0
-  let mut lsv : Int = 0
-  let mut m : Int = 0
-  let mut mm : Int = 0
-  let mut mm1 : Int = 0
-  let mut nm1 : Int = 0
-  let mut nmaxit : Int = 0
+  let mut i : Int32 = 0
+  let mut icompz : Int32 = 0
+  let mut ii : Int32 = 0
+  let mut iscale : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jtot : Int32 = 0
+  let mut k : Int32 = 0
+  let mut l : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut lend : Int32 = 0
+  let mut lendm1 : Int32 = 0
+  let mut lendp1 : Int32 = 0
+  let mut lendsv : Int32 = 0
+  let mut lm1 : Int32 = 0
+  let mut lsv : Int32 = 0
+  let mut m : Int32 = 0
+  let mut mm : Int32 = 0
+  let mut mm1 : Int32 = 0
+  let mut nm1 : Int32 = 0
+  let mut nmaxit : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -83,7 +93,7 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
           info = -1
         } else if n < 0 {
           info = -2
-        } else if (ldz < 1) || ((icompz > 0) && (ldz < (i_max(1, n)))) {
+        } else if ldz < 1 || (icompz > 0 && ldz < i_max(1, n)) {
           info = -6
         }
         if info != 0 {
@@ -95,7 +105,7 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
         }
         if n == 1 {
           if icompz == 2 {
-            z[(1 - 1) + ldz * (1 - 1)] = zsteqr_cone
+            z[1 - 1 + ldz * (1 - 1)] = zsteqr_cone
           }
           return info
         }
@@ -103,8 +113,8 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
         eps2 = eps * eps
         safmin = dlamch("S")
         safmax = zsteqr_one / safmin
-        ssfmax = (f_sqrt(safmax)) / zsteqr_three
-        ssfmin = (f_sqrt(safmin)) / eps2
+        ssfmax = f_sqrt(safmax) / zsteqr_three
+        ssfmin = f_sqrt(safmin) / eps2
         if icompz == 2 {
           zlaset("Full", n, n, zsteqr_czero, zsteqr_cone, z, 0, ldz)
         }
@@ -121,7 +131,7 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
           continue tb1~
         }
         if l1 > 1 {
-          e[e_off + ((l1 - 1) - 1)] = zsteqr_zero
+          e[e_off + (l1 - 1 - 1)] = zsteqr_zero
         }
         if l1 <= nm1 {
           let mut cnt3 = i_max(0, (nm1 - l1 + 1) / 1)
@@ -132,7 +142,8 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
               pc2 = 2
               continue tb1~
             }
-            if tst <= (((f_sqrt(d_abs(d[m - 1]))) * (f_sqrt(d_abs(d[(m + 1) - 1])))) * eps) {
+            if tst <=
+              f_sqrt(d_abs(d[m - 1])) * f_sqrt(d_abs(d[m + 1 - 1])) * eps {
               e[e_off + (m - 1)] = zsteqr_zero
               pc2 = 2
               continue tb1~
@@ -155,7 +166,7 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
           pc2 = 1
           continue tb1~
         }
-        anorm = dlanst("I", ((lend - l) + 1), d, l - 1, e, e_off + (l - 1))
+        anorm = dlanst("I", lend - l + 1, d, l - 1, e, e_off + (l - 1))
         iscale = 0
         if anorm == zsteqr_zero {
           pc2 = 1
@@ -163,18 +174,66 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
         }
         if anorm > ssfmax {
           iscale = 1
-          let mv4 = dlascl("G", 0, 0, anorm, ssfmax, ((lend - l) + 1), 1, d, l - 1, n, info)
+          let mv4 = dlascl(
+            "G",
+            0,
+            0,
+            anorm,
+            ssfmax,
+            lend - l + 1,
+            1,
+            d,
+            l - 1,
+            n,
+            info,
+          )
           info = mv4
-          let mv5 = dlascl("G", 0, 0, anorm, ssfmax, (lend - l), 1, e, e_off + (l - 1), n, info)
+          let mv5 = dlascl(
+            "G",
+            0,
+            0,
+            anorm,
+            ssfmax,
+            lend - l,
+            1,
+            e,
+            e_off + (l - 1),
+            n,
+            info,
+          )
           info = mv5
         } else if anorm < ssfmin {
           iscale = 2
-          let mv6 = dlascl("G", 0, 0, anorm, ssfmin, ((lend - l) + 1), 1, d, l - 1, n, info)
+          let mv6 = dlascl(
+            "G",
+            0,
+            0,
+            anorm,
+            ssfmin,
+            lend - l + 1,
+            1,
+            d,
+            l - 1,
+            n,
+            info,
+          )
           info = mv6
-          let mv7 = dlascl("G", 0, 0, anorm, ssfmin, (lend - l), 1, e, e_off + (l - 1), n, info)
+          let mv7 = dlascl(
+            "G",
+            0,
+            0,
+            anorm,
+            ssfmin,
+            lend - l,
+            1,
+            e,
+            e_off + (l - 1),
+            n,
+            info,
+          )
           info = mv7
         }
-        if (d_abs(d[lend - 1])) < (d_abs(d[l - 1])) {
+        if d_abs(d[lend - 1]) < d_abs(d[l - 1]) {
           lend = lsv
           l = lendsv
         }
@@ -193,7 +252,8 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
                   m = l
                   while cnt10 > 0 {
                     tst = d_sq(d_abs(e[e_off + (m - 1)]))
-                    if tst <= (((eps2 * (d_abs(d[m - 1]))) * (d_abs(d[(m + 1) - 1]))) + safmin) {
+                    if tst <=
+                      eps2 * d_abs(d[m - 1]) * d_abs(d[m + 1 - 1]) + safmin {
                       pc9 = 2
                       continue tb8~
                     }
@@ -214,23 +274,50 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
                   pc9 = 3
                   continue tb8~
                 }
-                if m == (l + 1) {
+                if m == l + 1 {
                   if icompz > 0 {
-                    let (mv11, mv12, mv13, mv14) = dlaev2(d[l - 1], e[e_off + (l - 1)], d[(l + 1) - 1], rt1, rt2, c, s)
+                    let (mv11, mv12, mv13, mv14) = dlaev2(
+                      d[l - 1],
+                      e[e_off + (l - 1)],
+                      d[l + 1 - 1],
+                      rt1,
+                      rt2,
+                      c,
+                      s,
+                    )
                     rt1 = mv11
                     rt2 = mv12
                     c = mv13
                     s = mv14
                     work[work_off + (l - 1)] = c
-                    work[work_off + (((n - 1) + l) - 1)] = s
-                    zlasr("R", "V", "B", n, 2, work, work_off + (l - 1), work, work_off + (((n + (-1)) + l) - 1), z, (1 - 1) + ldz * (l - 1), ldz)
+                    work[work_off + (n - 1 + l - 1)] = s
+                    zlasr(
+                      "R",
+                      "V",
+                      "B",
+                      n,
+                      2,
+                      work,
+                      work_off + (l - 1),
+                      work,
+                      work_off + (n + -1 + l - 1),
+                      z,
+                      1 - 1 + ldz * (l - 1),
+                      ldz,
+                    )
                   } else {
-                    let (mv15, mv16) = dlae2(d[l - 1], e[e_off + (l - 1)], d[(l + 1) - 1], rt1, rt2)
+                    let (mv15, mv16) = dlae2(
+                      d[l - 1],
+                      e[e_off + (l - 1)],
+                      d[l + 1 - 1],
+                      rt1,
+                      rt2,
+                    )
                     rt1 = mv15
                     rt2 = mv16
                   }
                   d[l - 1] = rt1
-                  d[(l + 1) - 1] = rt2
+                  d[l + 1 - 1] = rt2
                   e[e_off + (l - 1)] = zsteqr_zero
                   l = l + 2
                   if l <= lend {
@@ -245,9 +332,9 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
                   continue tb1~
                 }
                 jtot = jtot + 1
-                g = (d[(l + 1) - 1] - p) / (zsteqr_two * e[e_off + (l - 1)])
+                g = (d[l + 1 - 1] - p) / (zsteqr_two * e[e_off + (l - 1)])
                 r = dlapy2(g, zsteqr_one)
-                g = (d[m - 1] - p) + (e[e_off + (l - 1)] / (g + (d_sign(r, g))))
+                g = d[m - 1] - p + e[e_off + (l - 1)] / (g + d_sign(r, g))
                 s = zsteqr_one
                 c = zsteqr_one
                 p = zsteqr_zero
@@ -261,24 +348,37 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
                   c = mv18
                   s = mv19
                   r = mv20
-                  if i != (m - 1) {
-                    e[e_off + ((i + 1) - 1)] = r
+                  if i != m - 1 {
+                    e[e_off + (i + 1 - 1)] = r
                   }
-                  g = d[(i + 1) - 1] - p
-                  r = ((d[i - 1] - g) * s) + ((zsteqr_two * c) * b)
+                  g = d[i + 1 - 1] - p
+                  r = (d[i - 1] - g) * s + zsteqr_two * c * b
                   p = s * r
-                  d[(i + 1) - 1] = g + p
-                  g = (c * r) - b
+                  d[i + 1 - 1] = g + p
+                  g = c * r - b
                   if icompz > 0 {
                     work[work_off + (i - 1)] = c
-                    work[work_off + (((n - 1) + i) - 1)] = -s
+                    work[work_off + (n - 1 + i - 1)] = -s
                   }
-                  i = i + (-1)
+                  i = i + -1
                   cnt17 = cnt17 - 1
                 }
                 if icompz > 0 {
-                  mm = (m - l) + 1
-                  zlasr("R", "V", "B", n, mm, work, work_off + (l - 1), work, work_off + (((n + (-1)) + l) - 1), z, (1 - 1) + ldz * (l - 1), ldz)
+                  mm = m - l + 1
+                  zlasr(
+                    "R",
+                    "V",
+                    "B",
+                    n,
+                    mm,
+                    work,
+                    work_off + (l - 1),
+                    work,
+                    work_off + (n + -1 + l - 1),
+                    z,
+                    1 - 1 + ldz * (l - 1),
+                    ldz,
+                  )
                 }
                 d[l - 1] = d[l - 1] - p
                 e[e_off + (l - 1)] = g
@@ -312,12 +412,13 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
                   let mut cnt23 = i_max(0, (lendp1 - l + -1) / -1)
                   m = l
                   while cnt23 > 0 {
-                    tst = d_sq(d_abs(e[e_off + ((m - 1) - 1)]))
-                    if tst <= (((eps2 * (d_abs(d[m - 1]))) * (d_abs(d[(m - 1) - 1]))) + safmin) {
+                    tst = d_sq(d_abs(e[e_off + (m - 1 - 1)]))
+                    if tst <=
+                      eps2 * d_abs(d[m - 1]) * d_abs(d[m - 1 - 1]) + safmin {
                       pc22 = 2
                       continue tb21~
                     }
-                    m = m + (-1)
+                    m = m + -1
                     cnt23 = cnt23 - 1
                   }
                 }
@@ -327,31 +428,58 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
               }
               2 => {
                 if m > lend {
-                  e[e_off + ((m - 1) - 1)] = zsteqr_zero
+                  e[e_off + (m - 1 - 1)] = zsteqr_zero
                 }
                 p = d[l - 1]
                 if m == l {
                   pc22 = 3
                   continue tb21~
                 }
-                if m == (l + (-1)) {
+                if m == l + -1 {
                   if icompz > 0 {
-                    let (mv24, mv25, mv26, mv27) = dlaev2(d[(l - 1) - 1], e[e_off + ((l - 1) - 1)], d[l - 1], rt1, rt2, c, s)
+                    let (mv24, mv25, mv26, mv27) = dlaev2(
+                      d[l - 1 - 1],
+                      e[e_off + (l - 1 - 1)],
+                      d[l - 1],
+                      rt1,
+                      rt2,
+                      c,
+                      s,
+                    )
                     rt1 = mv24
                     rt2 = mv25
                     c = mv26
                     s = mv27
                     work[work_off + (m - 1)] = c
-                    work[work_off + (((n - 1) + m) - 1)] = s
-                    zlasr("R", "V", "F", n, 2, work, work_off + (m - 1), work, work_off + (((n + (-1)) + m) - 1), z, (1 - 1) + ldz * ((l - 1) - 1), ldz)
+                    work[work_off + (n - 1 + m - 1)] = s
+                    zlasr(
+                      "R",
+                      "V",
+                      "F",
+                      n,
+                      2,
+                      work,
+                      work_off + (m - 1),
+                      work,
+                      work_off + (n + -1 + m - 1),
+                      z,
+                      1 - 1 + ldz * (l - 1 - 1),
+                      ldz,
+                    )
                   } else {
-                    let (mv28, mv29) = dlae2(d[(l - 1) - 1], e[e_off + ((l - 1) - 1)], d[l - 1], rt1, rt2)
+                    let (mv28, mv29) = dlae2(
+                      d[l - 1 - 1],
+                      e[e_off + (l - 1 - 1)],
+                      d[l - 1],
+                      rt1,
+                      rt2,
+                    )
                     rt1 = mv28
                     rt2 = mv29
                   }
-                  d[(l - 1) - 1] = rt1
+                  d[l - 1 - 1] = rt1
                   d[l - 1] = rt2
-                  e[e_off + ((l - 1) - 1)] = zsteqr_zero
+                  e[e_off + (l - 1 - 1)] = zsteqr_zero
                   l = l - 2
                   if l >= lend {
                     pc22 = 1
@@ -365,9 +493,9 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
                   continue tb1~
                 }
                 jtot = jtot + 1
-                g = (d[(l - 1) - 1] - p) / (zsteqr_two * e[e_off + ((l - 1) - 1)])
+                g = (d[l - 1 - 1] - p) / (zsteqr_two * e[e_off + (l - 1 - 1)])
                 r = dlapy2(g, zsteqr_one)
-                g = (d[m - 1] - p) + (e[e_off + ((l - 1) - 1)] / (g + (d_sign(r, g))))
+                g = d[m - 1] - p + e[e_off + (l - 1 - 1)] / (g + d_sign(r, g))
                 s = zsteqr_one
                 c = zsteqr_one
                 p = zsteqr_zero
@@ -382,23 +510,36 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
                   s = mv32
                   r = mv33
                   if i != m {
-                    e[e_off + ((i - 1) - 1)] = r
+                    e[e_off + (i - 1 - 1)] = r
                   }
                   g = d[i - 1] - p
-                  r = ((d[(i + 1) - 1] - g) * s) + ((zsteqr_two * c) * b)
+                  r = (d[i + 1 - 1] - g) * s + zsteqr_two * c * b
                   p = s * r
                   d[i - 1] = g + p
-                  g = (c * r) - b
+                  g = c * r - b
                   if icompz > 0 {
                     work[work_off + (i - 1)] = c
-                    work[work_off + (((n - 1) + i) - 1)] = s
+                    work[work_off + (n - 1 + i - 1)] = s
                   }
                   i = i + 1
                   cnt30 = cnt30 - 1
                 }
                 if icompz > 0 {
-                  mm = (l - m) + 1
-                  zlasr("R", "V", "F", n, mm, work, work_off + (m - 1), work, work_off + (((n + (-1)) + m) - 1), z, (1 - 1) + ldz * (m - 1), ldz)
+                  mm = l - m + 1
+                  zlasr(
+                    "R",
+                    "V",
+                    "F",
+                    n,
+                    mm,
+                    work,
+                    work_off + (m - 1),
+                    work,
+                    work_off + (n + -1 + m - 1),
+                    z,
+                    1 - 1 + ldz * (m - 1),
+                    ldz,
+                  )
                 }
                 d[l - 1] = d[l - 1] - p
                 e[e_off + (lm1 - 1)] = g
@@ -424,18 +565,66 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
       }
       3 => {
         if iscale == 1 {
-          let mv34 = dlascl("G", 0, 0, ssfmax, anorm, ((lendsv - lsv) + 1), 1, d, lsv - 1, n, info)
+          let mv34 = dlascl(
+            "G",
+            0,
+            0,
+            ssfmax,
+            anorm,
+            lendsv - lsv + 1,
+            1,
+            d,
+            lsv - 1,
+            n,
+            info,
+          )
           info = mv34
-          let mv35 = dlascl("G", 0, 0, ssfmax, anorm, (lendsv - lsv), 1, e, e_off + (lsv - 1), n, info)
+          let mv35 = dlascl(
+            "G",
+            0,
+            0,
+            ssfmax,
+            anorm,
+            lendsv - lsv,
+            1,
+            e,
+            e_off + (lsv - 1),
+            n,
+            info,
+          )
           info = mv35
         } else if iscale == 2 {
-          let mv36 = dlascl("G", 0, 0, ssfmin, anorm, ((lendsv - lsv) + 1), 1, d, lsv - 1, n, info)
+          let mv36 = dlascl(
+            "G",
+            0,
+            0,
+            ssfmin,
+            anorm,
+            lendsv - lsv + 1,
+            1,
+            d,
+            lsv - 1,
+            n,
+            info,
+          )
           info = mv36
-          let mv37 = dlascl("G", 0, 0, ssfmin, anorm, (lendsv - lsv), 1, e, e_off + (lsv - 1), n, info)
+          let mv37 = dlascl(
+            "G",
+            0,
+            0,
+            ssfmin,
+            anorm,
+            lendsv - lsv,
+            1,
+            e,
+            e_off + (lsv - 1),
+            n,
+            info,
+          )
           info = mv37
         }
         if jtot == nmaxit {
-          let mut cnt38 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+          let mut cnt38 = i_max(0, (n + -1 - 1 + 1) / 1)
           i = 1
           while cnt38 > 0 {
             if e[e_off + (i - 1)] != zsteqr_zero {
@@ -473,7 +662,7 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
             if k != i {
               d[k - 1] = d[i - 1]
               d[i - 1] = p
-              zswap(n, z, (1 - 1) + ldz * (i - 1), 1, z, (1 - 1) + ldz * (k - 1), 1)
+              zswap(n, z, 1 - 1 + ldz * (i - 1), 1, z, 1 - 1 + ldz * (k - 1), 1)
             }
             ii = ii + 1
             cnt40 = cnt40 - 1
@@ -481,9 +670,7 @@ pub fn zsteqr(compz : String, n : Int, d : FixedArray[Double], e : FixedArray[Do
         }
         return info
       }
-      5 => {
-        return info
-      }
+      5 => return info
       _ => panic()
     }
   }

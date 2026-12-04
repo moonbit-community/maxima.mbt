@@ -18,10 +18,12 @@ fn share_fourier_elim__opapply(op : Value, args : Value) -> Value raise {
 /// MAX-TO-ABS of to_poly.lisp.
 fn share_fourier_elim__max_to_abs(e : Value) -> Value raise {
   reduce(
-    (a, b) => div(
-      add(list2(add(list2(a, b)), take(list1(q_mabs), [sub(a, b)]))),
-      Fix(2L),
-    ),
+    (a, b) => {
+      div(
+        add(list2(add(list2(a, b)), take(list1(q_mabs), [sub(a, b)]))),
+        Fix(2L),
+      )
+    },
     e,
   )
 }
@@ -30,10 +32,9 @@ fn share_fourier_elim__max_to_abs(e : Value) -> Value raise {
 /// MIN-TO-ABS of to_poly.lisp.
 fn share_fourier_elim__min_to_abs(e : Value) -> Value raise {
   reduce(
-    (a, b) => div(
-      sub(add(list2(a, b)), take(list1(q_mabs), [sub(a, b)])),
-      Fix(2L),
-    ),
+    (a, b) => {
+      div(sub(add(list2(a, b)), take(list1(q_mabs), [sub(a, b)])), Fix(2L))
+    },
     e,
   )
 }
@@ -68,25 +69,16 @@ fn share_fourier_elim__with_context(
 ) -> Value raise {
   let save_context = symval(q_d_context)
   let new_context = gensym()
-  let cleanup = fn() raise {
+  defer {
     if d_member(new_context, symval(q_d_contexts)).truthy() {
       d_killcontext(list1(new_context)) |> ignore
     }
     set(q_d_context, save_context) |> ignore
   }
-  let r = (fn() raise {
-    if make_new {
-      d_newcontext(list1(new_context)) |> ignore
-    }
-    f()
-  })() catch {
-    e => {
-      cleanup()
-      raise e
-    }
+  if make_new {
+    d_newcontext(list1(new_context)) |> ignore
   }
-  cleanup()
-  r
+  f()
 }
 
 ///|
@@ -223,17 +215,13 @@ fn in_real_domain(e : Value) -> Value raise {
   } else if op_equalp(
       e,
       list([
-        q_mplus,
-        q_mtimes,
-        q_p_atan,
-        q_p_cos,
-        q_p_sin,
-        q_p_cosh,
-        q_p_sinh,
-        q_p_asinh,
+        q_mplus, q_mtimes, q_p_atan, q_p_cos, q_p_sin, q_p_cosh, q_p_sinh, q_p_asinh,
       ]),
     ).truthy() {
-    share_fourier_elim__opapply(q_mand, mapcar(s => in_real_domain(s), margs(e)))
+    share_fourier_elim__opapply(
+      q_mand,
+      mapcar(s => in_real_domain(s), margs(e)),
+    )
   } else if op_equalp(e, list2(q_p_acos, q_p_asin)).truthy() {
     let e = car(margs(e))
     share_fourier_elim__opapply(
@@ -248,9 +236,17 @@ fn in_real_domain(e : Value) -> Value raise {
     let x = car(margs(e))
     let n = cadr(margs(e))
     if share_fourier_elim__is_str(d_compare(n, Fix(0L)), ["<", "<="]) {
-      take(list1(q_mand), [m_neq(x, Fix(0L)), in_real_domain(x), in_real_domain(n)])
+      take(list1(q_mand), [
+        m_neq(x, Fix(0L)),
+        in_real_domain(x),
+        in_real_domain(n),
+      ])
     } else {
-      take(list1(q_mand), [m_neq(x, Fix(0L)), in_real_domain(x), in_real_domain(n)])
+      take(list1(q_mand), [
+        m_neq(x, Fix(0L)),
+        in_real_domain(x),
+        in_real_domain(n),
+      ])
     }
   } else {
     m_eq(e, take(list1(q_d_conjugate), [e]))
@@ -307,10 +303,9 @@ fn splitify(e : Value) -> Value raise {
     for ek in es.iter() {
       acc = cons(
         reduce(
-          (a, b) => list2(
-            f(car(a), car(b)),
-            take(list1(q_mand), [cadr(a), cadr(b)]),
-          ),
+          (a, b) => {
+            list2(f(car(a), car(b)), take(list1(q_mand), [cadr(a), cadr(b)]))
+          },
           ek,
         ),
         acc,
@@ -326,8 +321,8 @@ fn splitify(e : Value) -> Value raise {
 fn fe_gt(
   a : Value,
   b : Value,
-  expand? : Value = Nil,
-  use_splitify? : Value = t,
+  expand~ : Value = Nil,
+  use_splitify~ : Value = t,
 ) -> Value raise {
   let mut a = d_ratdisrep(a)
   let mut b = d_ratdisrep(b)
@@ -426,7 +421,7 @@ fn fe_gt(
       acc = cons(
         cons(
           list1(q_mand),
-          cons(fe_gt(car(zk), Fix(0L), expand=expand, use_splitify=Nil), cdr(zk)),
+          cons(fe_gt(car(zk), Fix(0L), expand~, use_splitify=Nil), cdr(zk)),
         ),
         acc,
       )
@@ -439,7 +434,7 @@ fn fe_gt(
 }
 
 ///|
-fn m_eq(a : Value, b : Value, use_splitify? : Value = t) -> Value raise {
+fn m_eq(a : Value, b : Value, use_splitify~ : Value = t) -> Value raise {
   let mut z = sub(a, b)
   let sgn = compare_using_empty_context(a, b)
   z = if freeof_floats(z).truthy() { d_factor(z) } else { z }
@@ -494,7 +489,10 @@ fn m_eq(a : Value, b : Value, use_splitify? : Value = t) -> Value raise {
     let mut acc : Value = Nil
     for zk in z_split.iter() {
       acc = cons(
-        cons(list1(q_mand), cons(m_eq(car(zk), Fix(0L), use_splitify=Nil), cdr(zk))),
+        cons(
+          list1(q_mand),
+          cons(m_eq(car(zk), Fix(0L), use_splitify=Nil), cdr(zk)),
+        ),
         acc,
       )
     }
@@ -586,16 +584,15 @@ fn d_affine_p(p : Value, vl : Value) -> Value raise {
     let den = d_ratdenom(rat)
     let denvars = caddr(car(minimize_varlist(den)))
     // everything in denvars must be freeof vl
-    if !every(
-        term => every(v_ => freeof(v_, term).truthy(), vl),
-        denvars,
-      ) {
+    if !every(term => every(v_ => freeof(v_, term).truthy(), vl), denvars) {
       return Nil
     }
     // everything in numvars must be either in vl or freeof vl
     if !every(
-        term => memalike(term, vl).truthy() ||
-          every(v_ => freeof(v_, term).truthy(), vl),
+        term => {
+          memalike(term, vl).truthy() ||
+          every(v_ => freeof(v_, term).truthy(), vl)
+        },
         numvars,
       ) {
       return Nil
@@ -765,7 +762,10 @@ fn fourier_elim(pos : Value, vars : Value) -> Value raise {
     if some(s => s is Nil, pos) {
       q_d_emptyset
     } else {
-      share_fourier_elim__opapply(q_mlist, post_fourier_elim_simp(append(acc, pos)))
+      share_fourier_elim__opapply(
+        q_mlist,
+        post_fourier_elim_simp(append(acc, pos)),
+      )
     }
   }
 }
@@ -808,7 +808,7 @@ fn simplify_fe_args(pos : Value) -> Value raise {
 fn fourier_elim_one_variable(
   pos : Value,
   x : Value,
-  need_simp? : Value = t,
+  need_simp~ : Value = t,
 ) -> Value raise {
   let mut pos = pos
   let mut acc : Value = Nil

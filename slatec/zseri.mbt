@@ -2,7 +2,6 @@
 // src/numerical/slatec/zseri.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zseri_zeror : Double = 0.0
 
@@ -17,20 +16,32 @@ let zseri_conei : Double = 0.0
 
 ///|
 /// Translated from SLATEC routine ZSERI (numerical/slatec/zseri.lisp).
-pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, tol : Double, elim : Double, alim : Double) -> Int {
+pub fn zseri(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> Int32 {
   let mut nz = nz
   let wr : FixedArray[Double] = FixedArray::make(2, 0.0)
   let wi : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let mut i : Int = 0
-  let mut ib : Int = 0
-  let mut idum : Int = 0
-  let mut iflag : Int = 0
-  let mut il : Int = 0
-  let mut k : Int = 0
-  let mut l : Int = 0
-  let mut m : Int = 0
-  let mut nn : Int = 0
-  let mut nw : Int = 0
+  let mut i : Int32 = 0
+  let mut ib : Int32 = 0
+  let mut idum : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut il : Int32 = 0
+  let mut k : Int32 = 0
+  let mut l : Int32 = 0
+  let mut m : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut nw : Int32 = 0
   let mut aa : Double = 0.0
   let mut acz : Double = 0.0
   let mut ak : Double = 0.0
@@ -74,7 +85,7 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           pc2 = 10
           continue tb1~
         }
-        arm = 1000.0 * (d1mach(1))
+        arm = 1000.0 * d1mach(1)
         rtr1 = f_sqrt(arm)
         crscr = 1.0
         iflag = 0
@@ -107,16 +118,20 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         continue tb1~
       }
       2 => {
-        dfnu = fnu + ((nn - 1).to_double())
+        dfnu = fnu + (nn - 1).to_double()
         fnup = dfnu + 1.0
         ak1r = ckr * dfnu
         ak1i = cki * dfnu
-        ak = { let (mv8, mv9) = dgamln(fnup, idum); idum = mv9; mv8 }
+        ak = {
+          let (mv8, mv9) = dgamln(fnup, idum)
+          idum = mv9
+          mv8
+        }
         ak1r = ak1r - ak
         if kode == 2 {
           ak1r = ak1r - zr
         }
-        if ak1r > (-elim) {
+        if ak1r > -elim {
           pc2 = 4
           continue tb1~
         }
@@ -139,7 +154,7 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         continue tb1~
       }
       4 => {
-        if ak1r > (-alim) {
+        if ak1r > -alim {
           pc2 = 5
           continue tb1~
         }
@@ -155,9 +170,9 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         if iflag == 1 {
           aa = aa * ss
         }
-        coefr = aa * (f_cos(ak1i))
-        coefi = aa * (f_sin(ak1i))
-        atol = (tol * acz) / fnup
+        coefr = aa * f_cos(ak1i)
+        coefi = aa * f_sin(ak1i)
+        atol = tol * acz / fnup
         il = i_min(2, nn)
         let mut cnt10 = i_max(0, (il - 1 + 1) / 1)
         i = 1
@@ -166,11 +181,11 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           tb11~: while true {
             match pc12 {
               0 => {
-                dfnu = fnu + ((nn - i).to_double())
+                dfnu = fnu + (nn - i).to_double()
                 fnup = dfnu + 1.0
                 s1r = zseri_coner
                 s1i = zseri_conei
-                if acz < (tol * fnup) {
+                if acz < tol * fnup {
                   pc12 = 2
                   continue tb11~
                 }
@@ -184,15 +199,15 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
               }
               1 => {
                 rs = 1.0 / s
-                str = (ak1r * czr) - (ak1i * czi)
-                sti = (ak1r * czi) + (ak1i * czr)
+                str = ak1r * czr - ak1i * czi
+                sti = ak1r * czi + ak1i * czr
                 ak1r = str * rs
                 ak1i = sti * rs
                 s1r = s1r + ak1r
                 s1i = s1i + ak1i
                 s = s + ak
                 ak = ak + 2.0
-                aa = (aa * acz) * rs
+                aa = aa * acz * rs
                 if aa > atol {
                   pc12 = 1
                   continue tb11~
@@ -201,8 +216,8 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
                 continue tb11~
               }
               2 => {
-                s2r = (s1r * coefr) - (s1i * coefi)
-                s2i = (s1r * coefi) + (s1i * coefr)
+                s2r = s1r * coefr - s1i * coefi
+                s2i = s1r * coefi + s1i * coefr
                 wr[i - 1] = s2r
                 wi[i - 1] = s2i
                 if iflag == 0 {
@@ -219,7 +234,7 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
                 continue tb11~
               }
               3 => {
-                m = (nn - i) + 1
+                m = nn - i + 1
                 yr[m - 1] = s2r * crscr
                 yi[m - 1] = s2i * crscr
                 if i == il {
@@ -245,7 +260,7 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         ak = k.to_double()
         raz = 1.0 / az
         str = zr * raz
-        sti = (-zi) * raz
+        sti = -zi * raz
         rzr = (str + str) * raz
         rzi = (sti + sti) * raz
         if iflag == 1 {
@@ -260,8 +275,10 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         let mut cnt16 = i_max(0, (nn - ib + 1) / 1)
         i = ib
         while cnt16 > 0 {
-          yr[k - 1] = ((ak + fnu) * ((rzr * yr[(k + 1) - 1]) - (rzi * yi[(k + 1) - 1]))) + yr[(k + 2) - 1]
-          yi[k - 1] = ((ak + fnu) * ((rzr * yi[(k + 1) - 1]) + (rzi * yr[(k + 1) - 1]))) + yi[(k + 2) - 1]
+          yr[k - 1] = (ak + fnu) * (rzr * yr[k + 1 - 1] - rzi * yi[k + 1 - 1]) +
+            yr[k + 2 - 1]
+          yi[k - 1] = (ak + fnu) * (rzr * yi[k + 1 - 1] + rzi * yr[k + 1 - 1]) +
+            yi[k + 2 - 1]
           ak = ak - 1.0
           k = k - 1
           i = i + 1
@@ -279,8 +296,8 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         while cnt17 > 0 {
           ckr = s2r
           cki = s2i
-          s2r = s1r + ((ak + fnu) * ((rzr * ckr) - (rzi * cki)))
-          s2i = s1i + ((ak + fnu) * ((rzr * cki) + (rzi * ckr)))
+          s2r = s1r + (ak + fnu) * (rzr * ckr - rzi * cki)
+          s2i = s1i + (ak + fnu) * (rzr * cki + rzi * ckr)
           s1r = ckr
           s1i = cki
           ckr = s2r * crscr
@@ -289,7 +306,7 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           yi[k - 1] = cki
           ak = ak - 1.0
           k = k - 1
-          if (zabs(ckr, cki)) > ascle {
+          if zabs(ckr, cki) > ascle {
             pc2 = 8
             continue tb1~
           }
@@ -344,9 +361,7 @@ pub fn zseri(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         nz = -nz
         return nz
       }
-      13 => {
-        return nz
-      }
+      13 => return nz
       _ => panic()
     }
   }

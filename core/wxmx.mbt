@@ -24,7 +24,7 @@ let wxmx__local_file_header : Int64 = 0x04034b50L
 ///|
 /// An XML reference is short: &thisisnotareference; in a text cell must
 /// not swallow the text that follows it looking for a semicolon.
-let wxmx__reference_length : Int = 12
+let wxmx__reference_length : Int32 = 12
 
 ///|
 /// (with-open-file (stream filename :element-type '(unsigned-byte 8)))
@@ -35,7 +35,12 @@ fn wxmx__open_octet_stream(path : String) -> Value raise {
     octets.push(Fix(b.to_int64()))
   }
   make_struct("wxmx-octet-stream", [
-    Vec({ data: octets, dims: [octets.length()], fill: None, elt: "(unsigned-byte 8)" }),
+    Vec({
+      data: octets,
+      dims: [octets.length()],
+      fill: None,
+      elt: "(unsigned-byte 8)",
+    }),
     Fix(0L),
   ])
 }
@@ -49,12 +54,12 @@ fn wxmx__stream_data(stream : Value) -> Array[Value] raise {
 }
 
 ///|
-fn wxmx__stream_pos(stream : Value) -> Int raise {
+fn wxmx__stream_pos(stream : Value) -> Int32 raise {
   to_int(struct_ref(stream, 1))
 }
 
 ///|
-fn wxmx__set_stream_pos(stream : Value, pos : Int) -> Unit raise {
+fn wxmx__set_stream_pos(stream : Value, pos : Int32) -> Unit raise {
   struct_set(stream, 1, int(pos)) |> ignore
 }
 
@@ -106,9 +111,9 @@ fn wxmx_read_octets(stream : Value, count : Value) -> Value raise {
     return Nil
   }
   let n = to_int(count)
-  let octets = data[pos:pos + n].to_array()
+  let octets = data[pos:pos + n].to_owned()
   wxmx__set_stream_pos(stream, pos + n)
-  Vec({ data: octets, dims: [n], fill: None, elt: "(unsigned-byte 8)" })
+  Vec({ data: octets, dims: [n], fill: None, elt: "(unsigned-byte 8)", })
 }
 
 ///|
@@ -131,7 +136,7 @@ fn wxmx_skip(stream : Value, count : Value) -> Value raise {
 
 ///|
 /// The octets of an octet vector.
-fn wxmx__octets(octets : Value) -> Array[Int] raise {
+fn wxmx__octets(octets : Value) -> Array[Int32] raise {
   match octets {
     Vec(a) => a.data.map(v => to_int(v))
     _ => []
@@ -143,9 +148,9 @@ fn wxmx__octets(octets : Value) -> Array[Int] raise {
 /// are UTF-8 or CP437; the ones we look for are plain ASCII, where the two
 /// agree.
 fn wxmx_member_name(octets : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for b in wxmx__octets(octets) {
-    sb.write_char(Int::unsafe_to_char(b))
+    sb.write_char(Int32::unsafe_to_char(b))
   }
   Str(sb.to_string())
 }
@@ -154,7 +159,11 @@ fn wxmx_member_name(octets : Value) -> Value raise {
 /// Return the contents of the archive member NAME of the .zip file open on
 /// STREAM as a vector of octets, or NIL if there is no such member.
 /// FILENAME names the archive in error messages.
-fn wxmx_stored_member(stream : Value, name : Value, filename : Value) -> Value raise {
+fn wxmx_stored_member(
+  stream : Value,
+  name : Value,
+  filename : Value,
+) -> Value raise {
   while true {
     let sig = wxmx_read_u32(stream)
     if !eql(sig, Fix(wxmx__local_file_header)) {
@@ -172,12 +181,12 @@ fn wxmx_stored_member(stream : Value, name : Value, filename : Value) -> Value r
     wxmx_read_u32(stream) |> ignore // uncompressed size
     let name_length = wxmx_read_u16(stream)
     let extra_length = wxmx_read_u16(stream)
-    let member = if extra_length.truthy() {
+    let entry = if extra_length.truthy() {
       wxmx_read_octets(stream, name_length)
     } else {
       Nil
     }
-    if member is Nil {
+    if entry is Nil {
       return Nil
     }
     wxmx_skip(stream, extra_length) |> ignore
@@ -185,7 +194,7 @@ fn wxmx_stored_member(stream : Value, name : Value, filename : Value) -> Value r
     // data descriptor, and leaves zeroes here.  Then there is nothing to
     // skip the member by.
     let flag3 = logbitp(3, flags)
-    if lstring(name) == lstring(wxmx_member_name(member)) {
+    if lstring(name) == lstring(wxmx_member_name(entry)) {
       if !eql(method_, Fix(0L)) {
         merr(
           "Cannot read the .wxmx worksheet ~A: its ~A is stored compressed, which needs a .zip decompressor.",
@@ -204,7 +213,7 @@ fn wxmx_stored_member(stream : Value, name : Value, filename : Value) -> Value r
     } else if flag3 {
       merr(
         "Cannot read the .wxmx worksheet ~A: the member ~A ahead of ~A does not record its size, which needs a full .zip reader.",
-        [filename, wxmx_member_name(member), name],
+        [filename, wxmx_member_name(entry), name],
       )
       |> ignore
     } else {
@@ -217,7 +226,7 @@ fn wxmx_stored_member(stream : Value, name : Value, filename : Value) -> Value r
 ///|
 /// Whether code point CODE is a character (CHAR-CODE-LIMIT, and no
 /// surrogates, as in SBCL).
-fn wxmx__char_code_p(c : Int) -> Bool {
+fn wxmx__char_code_p(c : Int32) -> Bool {
   c >= 0 && c < 0x110000 && !(c >= 0xd800 && c < 0xe000)
 }
 
@@ -227,7 +236,7 @@ fn wxmx__char_code_p(c : Int) -> Bool {
 fn wxmx_code_char(code : Value) -> Value raise {
   match code {
     Fix(c) if c >= 0L && c < 0x110000L && wxmx__char_code_p(c.to_int()) =>
-      Char(Int::unsafe_to_char(c.to_int()))
+      Char(Int32::unsafe_to_char(c.to_int()))
     _ => Char('?')
   }
 }
@@ -239,7 +248,7 @@ fn wxmx_code_char(code : Value) -> Value raise {
 fn wxmx_utf_8_string(octets : Value) -> Value raise {
   let octets = wxmx__octets(octets)
   let length = octets.length()
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut i = 0
   while i < length {
     let byte = octets[i]
@@ -258,7 +267,7 @@ fn wxmx_utf_8_string(octets : Value) -> Value raise {
     } else {
       -1
     }
-    let mut code : Int? = if continuations < 0 {
+    let mut code : Int32? = if continuations < 0 {
       None
     } else if continuations == 0 {
       Some(byte)
@@ -328,15 +337,15 @@ fn wxmx_push_reference(name : Value, string_ : Value) -> Value raise {
   } else if n == "apos" {
     Fix(39L)
   } else if hexadecimal {
-    wxmx_parse_integer(Str(chars_to_string(chars[2:].to_array())), Fix(16L))
+    wxmx_parse_integer(Str(chars_to_string(chars[2:].to_owned())), Fix(16L))
   } else if digits {
-    wxmx_parse_integer(Str(chars_to_string(chars[1:].to_array())), Fix(10L))
+    wxmx_parse_integer(Str(chars_to_string(chars[1:].to_owned())), Fix(10L))
   } else {
     Nil
   }
   match code {
     Fix(c) if c >= 0L && c < 0x110000L && wxmx__char_code_p(c.to_int()) =>
-      wxmx__push_char(string_, Int::unsafe_to_char(c.to_int()))
+      wxmx__push_char(string_, Int32::unsafe_to_char(c.to_int()))
     _ => {
       wxmx__push_char(string_, '&')
       for character in chars {
@@ -368,7 +377,12 @@ fn wxmx__xml_chars(xml : Value) -> Array[Char] raise {
 ///|
 /// Push the text XML holds between START and END onto STRING, resolving the
 /// XML references in it.
-fn wxmx_push_text(xml : Value, start : Value, end : Value, string_ : Value) -> Value raise {
+fn wxmx_push_text(
+  xml : Value,
+  start : Value,
+  end : Value,
+  string_ : Value,
+) -> Value raise {
   let cs = wxmx__xml_chars(xml)
   let end = to_int(end)
   let mut i = to_int(start)
@@ -389,7 +403,7 @@ fn wxmx_push_text(xml : Value, start : Value, end : Value, string_ : Value) -> V
     }
     if semicolon >= 0 {
       wxmx_push_reference(
-        Str(chars_to_string(cs[i + 1:semicolon].to_array())),
+        Str(chars_to_string(cs[i + 1:semicolon].to_owned())),
         string_,
       )
       |> ignore
@@ -404,7 +418,12 @@ fn wxmx_push_text(xml : Value, start : Value, end : Value, string_ : Value) -> V
 
 ///|
 /// `(search pattern xml :start2 start :end2 end)`, or -1.
-fn wxmx__search(pattern : String, xml : Array[Char], start : Int, end : Int) -> Int {
+fn wxmx__search(
+  pattern : String,
+  xml : Array[Char],
+  start : Int32,
+  end : Int32,
+) -> Int32 {
   let p = string_chars(pattern)
   let mut i = start
   while i + p.length() <= end {
@@ -426,7 +445,12 @@ fn wxmx__search(pattern : String, xml : Array[Char], start : Int, end : Int) -> 
 ///|
 /// Push the text of the <line> elements XML holds between START and END
 /// onto STRING, one line each.
-fn wxmx_push_lines(xml : Value, start : Value, end : Value, string_ : Value) -> Value raise {
+fn wxmx_push_lines(
+  xml : Value,
+  start : Value,
+  end : Value,
+  string_ : Value,
+) -> Value raise {
   let cs = wxmx__xml_chars(xml)
   let end = to_int(end)
   let mut i = to_int(start)
@@ -453,7 +477,7 @@ fn wxmx_push_lines(xml : Value, start : Value, end : Value, string_ : Value) -> 
 ///|
 /// (coerce string 'simple-string) of a character vector.
 fn wxmx__simple_string(string_ : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let n = fill_pointer(string_)
   for i in 0..<n {
     match aref1(string_, i) {

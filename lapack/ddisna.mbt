@@ -2,13 +2,19 @@
 // share/lapack/{blas,lapack}/ddisna.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let ddisna_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DDISNA (share/lapack/{blas,lapack}/ddisna.lisp).
-pub fn ddisna(job : String, m : Int, n : Int, d : FixedArray[Double], sep : FixedArray[Double], info : Int) -> Int {
+pub fn ddisna(
+  job : String,
+  m : Int32,
+  n : Int32,
+  d : FixedArray[Double],
+  sep : FixedArray[Double],
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut anorm : Double = 0.0
   let mut eps : Double = 0.0
@@ -16,8 +22,8 @@ pub fn ddisna(job : String, m : Int, n : Int, d : FixedArray[Double], sep : Fixe
   let mut oldgap : Double = 0.0
   let mut safmin : Double = 0.0
   let mut thresh : Double = 0.0
-  let mut i : Int = 0
-  let mut k : Int = 0
+  let mut i : Int32 = 0
+  let mut k : Int32 = 0
   let mut decr : Bool = false
   let mut eigen : Bool = false
   let mut incr : Bool = false
@@ -43,24 +49,24 @@ pub fn ddisna(job : String, m : Int, n : Int, d : FixedArray[Double], sep : Fixe
   } else {
     incr = true
     decr = true
-    let mut cnt2 = i_max(0, ((k + (-1)) - 1 + 1) / 1)
+    let mut cnt2 = i_max(0, (k + -1 - 1 + 1) / 1)
     i = 1
     while cnt2 > 0 {
       if incr {
-        incr = incr && (d[i - 1] <= d[(i + 1) - 1])
+        incr = incr && d[i - 1] <= d[i + 1 - 1]
       }
       if decr {
-        decr = decr && (d[i - 1] >= d[(i + 1) - 1])
+        decr = decr && d[i - 1] >= d[i + 1 - 1]
       }
       i = i + 1
       cnt2 = cnt2 - 1
     }
-    if sing && (k > 0) {
+    if sing && k > 0 {
       if incr {
-        incr = incr && (ddisna_zero <= d[1 - 1])
+        incr = incr && ddisna_zero <= d[1 - 1]
       }
       if decr {
-        decr = decr && (d[k - 1] >= ddisna_zero)
+        decr = decr && d[k - 1] >= ddisna_zero
       }
     }
     if !(incr || decr) {
@@ -77,12 +83,12 @@ pub fn ddisna(job : String, m : Int, n : Int, d : FixedArray[Double], sep : Fixe
   if k == 1 {
     sep[1 - 1] = dlamch("O")
   } else {
-    oldgap = d_abs((d[2 - 1] - d[1 - 1]))
+    oldgap = d_abs(d[2 - 1] - d[1 - 1])
     sep[1 - 1] = oldgap
-    let mut cnt3 = i_max(0, ((k + (-1)) - 2 + 1) / 1)
+    let mut cnt3 = i_max(0, (k + -1 - 2 + 1) / 1)
     i = 2
     while cnt3 > 0 {
-      newgap = d_abs((d[(i + 1) - 1] - d[i - 1]))
+      newgap = d_abs(d[i + 1 - 1] - d[i - 1])
       sep[i - 1] = d_min(oldgap, newgap)
       oldgap = newgap
       i = i + 1
@@ -91,7 +97,7 @@ pub fn ddisna(job : String, m : Int, n : Int, d : FixedArray[Double], sep : Fixe
     sep[k - 1] = oldgap
   }
   if sing {
-    if (left && (m > n)) || (right && (m < n)) {
+    if (left && m > n) || (right && m < n) {
       if incr {
         sep[1 - 1] = d_min(sep[1 - 1], d[1 - 1])
       }
@@ -106,7 +112,7 @@ pub fn ddisna(job : String, m : Int, n : Int, d : FixedArray[Double], sep : Fixe
   if anorm == ddisna_zero {
     thresh = eps
   } else {
-    thresh = d_max((eps * anorm), safmin)
+    thresh = d_max(eps * anorm, safmin)
   }
   let mut cnt4 = i_max(0, (k - 1 + 1) / 1)
   i = 1

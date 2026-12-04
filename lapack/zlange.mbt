@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zlange.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zlange_one : Double = 1.0
 
@@ -11,14 +10,21 @@ let zlange_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine ZLANGE (share/lapack/{blas,lapack}/zlange.lisp).
-pub fn zlange(norm : String, m : Int, n : Int, a : FixedArray[Complex], lda : Int, work : FixedArray[Double]) -> Double {
+pub fn zlange(
+  norm : String,
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Complex],
+  lda : Int32,
+  work : FixedArray[Double],
+) -> Double {
   let mut scale : Double = 0.0
   let mut sum : Double = 0.0
   let mut value : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
   let mut zlange_v : Double = 0.0
-  if (i_min(m, n)) == 0 {
+  if i_min(m, n) == 0 {
     value = zlange_zero
   } else if lsame(norm, "M") {
     value = zlange_zero
@@ -28,14 +34,14 @@ pub fn zlange(norm : String, m : Int, n : Int, a : FixedArray[Complex], lda : In
       let mut cnt3 = i_max(0, (m - 1 + 1) / 1)
       i = 1
       while cnt3 > 0 {
-        value = d_max(value, c_abs(a[(i - 1) + lda * (j - 1)]))
+        value = d_max(value, c_abs(a[i - 1 + lda * (j - 1)]))
         i = i + 1
         cnt3 = cnt3 - 1
       }
       j = j + 1
       cnt2 = cnt2 - 1
     }
-  } else if lsame(norm, "O") || (norm == "1") {
+  } else if lsame(norm, "O") || norm == "1" {
     value = zlange_zero
     let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
     j = 1
@@ -44,7 +50,7 @@ pub fn zlange(norm : String, m : Int, n : Int, a : FixedArray[Complex], lda : In
       let mut cnt5 = i_max(0, (m - 1 + 1) / 1)
       i = 1
       while cnt5 > 0 {
-        sum = sum + (c_abs(a[(i - 1) + lda * (j - 1)]))
+        sum = sum + c_abs(a[i - 1 + lda * (j - 1)])
         i = i + 1
         cnt5 = cnt5 - 1
       }
@@ -66,7 +72,7 @@ pub fn zlange(norm : String, m : Int, n : Int, a : FixedArray[Complex], lda : In
       let mut cnt8 = i_max(0, (m - 1 + 1) / 1)
       i = 1
       while cnt8 > 0 {
-        work[i - 1] = work[i - 1] + (c_abs(a[(i - 1) + lda * (j - 1)]))
+        work[i - 1] = work[i - 1] + c_abs(a[i - 1 + lda * (j - 1)])
         i = i + 1
         cnt8 = cnt8 - 1
       }
@@ -87,13 +93,13 @@ pub fn zlange(norm : String, m : Int, n : Int, a : FixedArray[Complex], lda : In
     let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
     j = 1
     while cnt10 > 0 {
-      let (mv11, mv12) = zlassq(m, a, (1 - 1) + lda * (j - 1), 1, scale, sum)
+      let (mv11, mv12) = zlassq(m, a, 1 - 1 + lda * (j - 1), 1, scale, sum)
       scale = mv11
       sum = mv12
       j = j + 1
       cnt10 = cnt10 - 1
     }
-    value = scale * (f_sqrt(sum))
+    value = scale * f_sqrt(sum)
   }
   zlange_v = value
   zlange_v

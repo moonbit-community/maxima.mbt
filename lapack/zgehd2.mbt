@@ -2,42 +2,86 @@
 // share/lapack/{blas,lapack}/zgehd2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zgehd2_one : Complex = cplx(1.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZGEHD2 (share/lapack/{blas,lapack}/zgehd2.lisp).
-pub fn zgehd2(n : Int, ilo : Int, ihi : Int, a : FixedArray[Complex], a_off : Int, lda : Int, tau : FixedArray[Complex], tau_off : Int, work : FixedArray[Complex], work_off : Int, info : Int) -> Int {
+pub fn zgehd2(
+  n : Int32,
+  ilo : Int32,
+  ihi : Int32,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  tau : FixedArray[Complex],
+  tau_off : Int32,
+  work : FixedArray[Complex],
+  work_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut alpha : Complex = cplx(0.0, 0.0)
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   let dconjg_ : Float = Float::from_double(0.0)
   info = 0
   if n < 0 {
     info = -1
-  } else if (ilo < 1) || (ilo > (i_max(1, n))) {
+  } else if ilo < 1 || ilo > i_max(1, n) {
     info = -2
-  } else if (ihi < (i_min(ilo, n))) || (ihi > n) {
+  } else if ihi < i_min(ilo, n) || ihi > n {
     info = -3
-  } else if lda < (i_max(1, n)) {
+  } else if lda < i_max(1, n) {
     info = -5
   }
   if info != 0 {
     xerbla("ZGEHD2", -info)
     return info
   }
-  let mut cnt2 = i_max(0, ((ihi + (-1)) - ilo + 1) / 1)
+  let mut cnt2 = i_max(0, (ihi + -1 - ilo + 1) / 1)
   i = ilo
   while cnt2 > 0 {
-    alpha = a[a_off + (((i + 1) - 1) + lda * (i - 1))]
-    let (mv3, mv4) = zlarfg((ihi - i), alpha, a, a_off + (((i_min((i + 2), n)) - 1) + lda * (i - 1)), 1, tau[tau_off + (i - 1)])
+    alpha = a[a_off + (i + 1 - 1 + lda * (i - 1))]
+    let (mv3, mv4) = zlarfg(
+      ihi - i,
+      alpha,
+      a,
+      a_off + (i_min(i + 2, n) - 1 + lda * (i - 1)),
+      1,
+      tau[tau_off + (i - 1)],
+    )
     alpha = mv3
     tau[tau_off + (i - 1)] = mv4
-    a[a_off + (((i + 1) - 1) + lda * (i - 1))] = zgehd2_one
-    let _ = zlarf("Right", ihi, (ihi - i), a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1, tau[tau_off + (i - 1)], a, a_off + ((1 - 1) + lda * ((i + 1) - 1)), lda, work, work_off)
-    let _ = zlarf("Left", (ihi - i), (n - i), a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1, c_conj(tau[tau_off + (i - 1)]), a, a_off + (((i + 1) - 1) + lda * ((i + 1) - 1)), lda, work, work_off)
-    a[a_off + (((i + 1) - 1) + lda * (i - 1))] = alpha
+    a[a_off + (i + 1 - 1 + lda * (i - 1))] = zgehd2_one
+    let _ = zlarf(
+      "Right",
+      ihi,
+      ihi - i,
+      a,
+      a_off + (i + 1 - 1 + lda * (i - 1)),
+      1,
+      tau[tau_off + (i - 1)],
+      a,
+      a_off + (1 - 1 + lda * (i + 1 - 1)),
+      lda,
+      work,
+      work_off,
+    )
+    let _ = zlarf(
+      "Left",
+      ihi - i,
+      n - i,
+      a,
+      a_off + (i + 1 - 1 + lda * (i - 1)),
+      1,
+      c_conj(tau[tau_off + (i - 1)]),
+      a,
+      a_off + (i + 1 - 1 + lda * (i + 1 - 1)),
+      lda,
+      work,
+      work_off,
+    )
+    a[a_off + (i + 1 - 1 + lda * (i - 1))] = alpha
     i = i + 1
     cnt2 = cnt2 - 1
   }

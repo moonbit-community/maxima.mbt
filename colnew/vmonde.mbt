@@ -2,15 +2,19 @@
 // share/colnew/lisp/vmonde.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine VMONDE (share/colnew/lisp/vmonde.lisp).
-pub fn vmonde(rho : FixedArray[Double], coef : FixedArray[Double], coef_off : Int, k : Int) -> Unit {
-  let mut i : Int = 0
-  let mut ifac : Int = 0
-  let mut j : Int = 0
-  let mut km1 : Int = 0
-  let mut kmi : Int = 0
+pub fn vmonde(
+  rho : FixedArray[Double],
+  coef : FixedArray[Double],
+  coef_off : Int32,
+  k : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut ifac : Int32 = 0
+  let mut j : Int32 = 0
+  let mut km1 : Int32 = 0
+  let mut kmi : Int32 = 0
   if k == 1 {
     return
   }
@@ -22,7 +26,10 @@ pub fn vmonde(rho : FixedArray[Double], coef : FixedArray[Double], coef_off : In
     let mut cnt3 = i_max(0, (kmi - 1 + 1) / 1)
     j = 1
     while cnt3 > 0 {
-      coef[coef_off + (j - 1)] = (coef[coef_off + ((j + 1) - 1)] - coef[coef_off + (j - 1)]) / (rho[(j + i) - 1] - rho[j - 1])
+      coef[coef_off + (j - 1)] = (
+          coef[coef_off + (j + 1 - 1)] - coef[coef_off + (j - 1)]
+        ) /
+        (rho[j + i - 1] - rho[j - 1])
       j = j + 1
       cnt3 = cnt3 - 1
     }
@@ -33,18 +40,19 @@ pub fn vmonde(rho : FixedArray[Double], coef : FixedArray[Double], coef_off : In
   let mut cnt4 = i_max(0, (km1 - 1 + 1) / 1)
   i = 1
   while cnt4 > 0 {
-    kmi = (k + 1) - i
+    kmi = k + 1 - i
     let mut cnt5 = i_max(0, (kmi - 2 + 1) / 1)
     j = 2
     while cnt5 > 0 {
-      coef[coef_off + (j - 1)] = coef[coef_off + (j - 1)] - (rho[((j + i) - 1) - 1] * coef[coef_off + ((j - 1) - 1)])
+      coef[coef_off + (j - 1)] = coef[coef_off + (j - 1)] -
+        rho[j + i - 1 - 1] * coef[coef_off + (j - 1 - 1)]
       j = j + 1
       cnt5 = cnt5 - 1
     }
-    coef[coef_off + (kmi - 1)] = (ifac.to_double()) * coef[coef_off + (kmi - 1)]
+    coef[coef_off + (kmi - 1)] = ifac.to_double() * coef[coef_off + (kmi - 1)]
     ifac = ifac * i
     i = i + 1
     cnt4 = cnt4 - 1
   }
-  coef[coef_off + (1 - 1)] = (ifac.to_double()) * coef[coef_off + (1 - 1)]
+  coef[coef_off + (1 - 1)] = ifac.to_double() * coef[coef_off + (1 - 1)]
 }

@@ -12,10 +12,11 @@ let share_lll__q_sol : Value = sym("*sol*")
 ///|
 /// (make-array (list n) :initial-contents l): the contents must have the
 /// array's length.
-fn share_lll__vector_of(n : Int, l : Value) -> Value raise {
+fn share_lll__vector_of(n : Int32, l : Value) -> Value raise {
   if length(l) != n {
     raise LispError::SimpleError(
-      "There are " + length(l).to_string() +
+      "There are " +
+      length(l).to_string() +
       " elements in the :INITIAL-CONTENTS, but the vector length is " +
       n.to_string() +
       ".",
@@ -145,11 +146,7 @@ fn gso(f : Value, mu : Value) -> Value raise {
           ),
         )
         |> ignore
-        aset1(
-          g,
-          j,
-          vsub(aref1(g, j), smul(aref(mu, [j, k]), aref1(g, k))),
-        )
+        aset1(g, j, vsub(aref1(g, j), smul(aref(mu, [j, k]), aref1(g, k))))
         |> ignore
       }
     }
@@ -171,19 +168,12 @@ fn lll(f : Value) -> Value raise {
   let mut gg = gso(g, mu)
   while !(i >= n) {
     for j = i - 1; j >= 0; j = j - 1 {
-      aset1(
-        g,
-        i,
-        vsub(aref1(g, i), smul(nint(aref(mu, [i, j])), aref1(g, j))),
-      )
+      aset1(g, i, vsub(aref1(g, i), smul(nint(aref(mu, [i, j])), aref1(g, j))))
       |> ignore
       gg = gso(g, mu)
     }
     if i > 0 &&
-      num_gt(
-        norm2(aref1(gg, i - 1)),
-        num_mul(int(2), norm2(aref1(gg, i))),
-      ) {
+      num_gt(norm2(aref1(gg, i - 1)), num_mul(int(2), norm2(aref1(gg, i)))) {
       let temp = aref1(g, i - 1)
       aset1(g, i - 1, aref1(g, i)) |> ignore
       aset1(g, i, temp) |> ignore
@@ -202,7 +192,7 @@ fn nint(q : Value) -> Value raise {
 }
 
 ///|
-fn share_lll__vec2(a : Int, b : Int) -> Value {
+fn share_lll__vec2(a : Int32, b : Int32) -> Value {
   vector([int(a), int(b)])
 }
 
@@ -235,7 +225,7 @@ fn integerrelations(l : Value) -> Value raise {
   let mut optres : Value = Nil
   let f = make_array([n + 1])
   aset1(f, 0, make_array([n + 1], initial=int(0))) |> ignore
-  for i in 1..=n {
+  for i in 1..<=n {
     let z = make_array([n + 1], initial=int(0))
     aset1(z, 0, nth(i - 1, l)) |> ignore
     aset1(z, i, int(1)) |> ignore
@@ -244,7 +234,7 @@ fn integerrelations(l : Value) -> Value raise {
   let g = lll(f)
   // most-positive-fixnum
   optdef = Fix(4611686018427387903L)
-  for k in 1..=n {
+  for k in 1..<=n {
     let mut def = int(0)
     let mut res : Value = Nil
     for i = n; i >= 1; i = i - 1 {
@@ -262,13 +252,7 @@ fn integerrelations(l : Value) -> Value raise {
 ///|
 fn test5() -> Value raise {
   print(Str("Should give ((3 -7 4) 0)")) |> ignore
-  integerrelations(
-    list([
-      Fix(5707963267L),
-      Fix(4142135623L),
-      Fix(2967764890L),
-    ]),
-  )
+  integerrelations(list([Fix(5707963267L), Fix(4142135623L), Fix(2967764890L)]))
 }
 
 ///|
@@ -278,14 +262,14 @@ fn nkomma(a : Value) -> Value raise {
 
 ///|
 /// X is a list of floats or doubles.
-fn floatrelations(x : Value, digits? : Value = Fix(10L)) -> Value raise {
+fn floatrelations(x : Value, digits~ : Value = Fix(10L)) -> Value raise {
   let nkommastellen = (x : Value) => {
     // x ist float
     let mut s = 0
     while !num_lt(
-        num_abs(nkomma(num_mul(x, expt(Flo(10.0), int(s))))),
-        expt(Flo(0.1), digits),
-      ) {
+            num_abs(nkomma(num_mul(x, expt(Flo(10.0), int(s))))),
+            expt(Flo(0.1), digits),
+          ) {
       s = s + 1
     }
     int(s)
@@ -334,24 +318,24 @@ fn max2str(expr : Value) -> Value raise {
 
 ///|
 /// X is a float or double.
-fn convert2algnum(x : Value, digits? : Value = Fix(10L)) -> Value raise {
+fn convert2algnum(x : Value, digits~ : Value = Fix(10L)) -> Value raise {
   let nn = 6 // maximal search degree
   let mut opt : Value = Nil
   let mut mini : Value = Flo(0.0)
   let var_ = d_gensym(x=Str("v"))
-  for n in 2..=nn {
+  for n in 2..<=nn {
     if opt.truthy() {
       break
     }
     let xs = Collector::new()
-    for i in 0..=n {
+    for i in 0..<=n {
       xs.add(expt(x, int(i)))
     }
     let res = floatrelations(xs.result(), digits~)
     let def = cadr(res)
     if num_lt(num_abs(def), expt(Flo(10.0), num_neg(digits))) {
       let mut pol = int(0)
-      for i in 0..=n {
+      for i in 0..<=n {
         pol = mksum(pol, mkprod(nth(i, car(res)), mkexpt(var_, int(i))))
       }
       let mut sol = meval(d_solve(mkeq(pol, int(0)), varl=var_))

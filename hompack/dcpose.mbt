@@ -2,27 +2,43 @@
 // share/{hompack/lisp,lapack/blas}/dcpose.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine DCPOSE (share/{hompack/lisp,lapack/blas}/dcpose.lisp).
-pub fn dcpose(ndim : Int, n : Int, qr : FixedArray[Double], alpha : FixedArray[Double], pivot : FixedArray[Int], ierr : Int, y : FixedArray[Double], sum : FixedArray[Double]) -> Int {
+pub fn dcpose(
+  ndim : Int32,
+  n : Int32,
+  qr : FixedArray[Double],
+  alpha : FixedArray[Double],
+  pivot : FixedArray[Int32],
+  ierr : Int32,
+  y : FixedArray[Double],
+  sum : FixedArray[Double],
+) -> Int32 {
   let mut ierr = ierr
   let mut beta : Double = 0.0
   let mut sigma : Double = 0.0
   let mut alphak : Double = 0.0
   let mut qrkk : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut jbar : Int = 0
-  let mut k : Int = 0
-  let mut kp1 : Int = 0
-  let mut np1 : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jbar : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kp1 : Int32 = 0
+  let mut np1 : Int32 = 0
   ierr = 0
   np1 = n + 1
   let mut cnt2 = i_max(0, (np1 - 1 + 1) / 1)
   j = 1
   while cnt2 > 0 {
-    sum[j - 1] = ddot(n, qr, (1 - 1) + ndim * (j - 1), 1, qr, (1 - 1) + ndim * (j - 1), 1)
+    sum[j - 1] = ddot(
+      n,
+      qr,
+      1 - 1 + ndim * (j - 1),
+      1,
+      qr,
+      1 - 1 + ndim * (j - 1),
+      1,
+    )
     pivot[j - 1] = j
     j = j + 1
     cnt2 = cnt2 - 1
@@ -63,9 +79,9 @@ pub fn dcpose(ndim : Int, n : Int, qr : FixedArray[Double], alpha : FixedArray[D
           let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt8 > 0 {
-            sigma = qr[(i - 1) + ndim * (k - 1)]
-            qr[(i - 1) + ndim * (k - 1)] = qr[(i - 1) + ndim * (jbar - 1)]
-            qr[(i - 1) + ndim * (jbar - 1)] = sigma
+            sigma = qr[i - 1 + ndim * (k - 1)]
+            qr[i - 1 + ndim * (k - 1)] = qr[i - 1 + ndim * (jbar - 1)]
+            qr[i - 1 + ndim * (jbar - 1)] = sigma
             i = i + 1
             cnt8 = cnt8 - 1
           }
@@ -73,8 +89,16 @@ pub fn dcpose(ndim : Int, n : Int, qr : FixedArray[Double], alpha : FixedArray[D
           continue tb4~
         }
         1 => {
-          sigma = ddot(((n - k) + 1), qr, (k - 1) + ndim * (k - 1), 1, qr, (k - 1) + ndim * (k - 1), 1)
-          if sigma != ((Float::from_double(0.0)).to_double()) {
+          sigma = ddot(
+            n - k + 1,
+            qr,
+            k - 1 + ndim * (k - 1),
+            1,
+            qr,
+            k - 1 + ndim * (k - 1),
+            1,
+          )
+          if sigma != Float::from_double(0.0).to_double() {
             pc5 = 2
             continue tb4~
           }
@@ -85,18 +109,27 @@ pub fn dcpose(ndim : Int, n : Int, qr : FixedArray[Double], alpha : FixedArray[D
           if k == n {
             break tb4~
           }
-          qrkk = qr[(k - 1) + ndim * (k - 1)]
-          alphak = -(f_sqrt(sigma))
-          if qrkk < ((Float::from_double(0.0)).to_double()) {
+          qrkk = qr[k - 1 + ndim * (k - 1)]
+          alphak = -f_sqrt(sigma)
+          if qrkk < Float::from_double(0.0).to_double() {
             alphak = -alphak
           }
           alpha[k - 1] = alphak
-          beta = ((Float::from_double(1.0)).to_double()) / (sigma - (qrkk * alphak))
-          qr[(k - 1) + ndim * (k - 1)] = qrkk - alphak
+          beta = Float::from_double(1.0).to_double() / (sigma - qrkk * alphak)
+          qr[k - 1 + ndim * (k - 1)] = qrkk - alphak
           let mut cnt9 = i_max(0, (np1 - kp1 + 1) / 1)
           j = kp1
           while cnt9 > 0 {
-            y[j - 1] = beta * (ddot(((n - k) + 1), qr, (k - 1) + ndim * (k - 1), 1, qr, (k - 1) + ndim * (j - 1), 1))
+            y[j - 1] = beta *
+              ddot(
+                n - k + 1,
+                qr,
+                k - 1 + ndim * (k - 1),
+                1,
+                qr,
+                k - 1 + ndim * (j - 1),
+                1,
+              )
             j = j + 1
             cnt9 = cnt9 - 1
           }
@@ -106,11 +139,13 @@ pub fn dcpose(ndim : Int, n : Int, qr : FixedArray[Double], alpha : FixedArray[D
             let mut cnt11 = i_max(0, (n - k + 1) / 1)
             i = k
             while cnt11 > 0 {
-              qr[(i - 1) + ndim * (j - 1)] = qr[(i - 1) + ndim * (j - 1)] - (qr[(i - 1) + ndim * (k - 1)] * y[j - 1])
+              qr[i - 1 + ndim * (j - 1)] = qr[i - 1 + ndim * (j - 1)] -
+                qr[i - 1 + ndim * (k - 1)] * y[j - 1]
               i = i + 1
               cnt11 = cnt11 - 1
             }
-            sum[j - 1] = sum[j - 1] - (qr[(k - 1) + ndim * (j - 1)] * qr[(k - 1) + ndim * (j - 1)])
+            sum[j - 1] = sum[j - 1] -
+              qr[k - 1 + ndim * (j - 1)] * qr[k - 1 + ndim * (j - 1)]
             j = j + 1
             cnt10 = cnt10 - 1
           }
@@ -122,6 +157,6 @@ pub fn dcpose(ndim : Int, n : Int, qr : FixedArray[Double], alpha : FixedArray[D
     k = k + 1
     cnt3 = cnt3 - 1
   }
-  alpha[n - 1] = qr[(n - 1) + ndim * (n - 1)]
+  alpha[n - 1] = qr[n - 1 + ndim * (n - 1)]
   ierr
 }

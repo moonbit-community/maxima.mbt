@@ -2,7 +2,6 @@
 // share/odepack/src/dumach.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DUMACH (share/odepack/src/dumach.lisp).
 pub fn dumach() -> Double {
@@ -28,9 +27,7 @@ pub fn dumach() -> Double {
         dumach_v = u * 2.0
         return dumach_v
       }
-      2 => {
-        return dumach_v
-      }
+      2 => return dumach_v
       _ => panic()
     }
   }

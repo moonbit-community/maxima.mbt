@@ -2,7 +2,6 @@
 // share/minpack/lisp/qrsolv.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let qrsolv_p5 : Double = 0.5
 
@@ -14,7 +13,23 @@ let qrsolv_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine QRSOLV (share/minpack/lisp/qrsolv.lisp).
-pub fn qrsolv(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : FixedArray[Int], diag : FixedArray[Double], diag_off : Int, qtb : FixedArray[Double], qtb_off : Int, x : FixedArray[Double], x_off : Int, sdiag : FixedArray[Double], sdiag_off : Int, wa : FixedArray[Double], wa_off : Int) -> Unit {
+pub fn qrsolv(
+  n : Int32,
+  r : FixedArray[Double],
+  r_off : Int32,
+  ldr : Int32,
+  ipvt : FixedArray[Int32],
+  diag : FixedArray[Double],
+  diag_off : Int32,
+  qtb : FixedArray[Double],
+  qtb_off : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  sdiag : FixedArray[Double],
+  sdiag_off : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+) -> Unit {
   let mut cos : Double = 0.0
   let mut cotan : Double = 0.0
   let mut qtbpj : Double = 0.0
@@ -22,13 +37,13 @@ pub fn qrsolv(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fi
   let mut sum : Double = 0.0
   let mut tan : Double = 0.0
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut jp1 : Int = 0
-  let mut k : Int = 0
-  let mut kp1 : Int = 0
-  let mut l : Int = 0
-  let mut nsing : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jp1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kp1 : Int32 = 0
+  let mut l : Int32 = 0
+  let mut nsing : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -39,11 +54,12 @@ pub fn qrsolv(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fi
           let mut cnt4 = i_max(0, (n - j + 1) / 1)
           i = j
           while cnt4 > 0 {
-            r[r_off + ((i - 1) + ldr * (j - 1))] = r[r_off + ((j - 1) + ldr * (i - 1))]
+            r[r_off + (i - 1 + ldr * (j - 1))] = r[r_off +
+              (j - 1 + ldr * (i - 1))]
             i = i + 1
             cnt4 = cnt4 - 1
           }
-          x[x_off + (j - 1)] = r[r_off + ((j - 1) + ldr * (j - 1))]
+          x[x_off + (j - 1)] = r[r_off + (j - 1 + ldr * (j - 1))]
           wa[wa_off + (j - 1)] = qtb[qtb_off + (j - 1)]
           j = j + 1
           cnt3 = cnt3 - 1
@@ -79,27 +95,34 @@ pub fn qrsolv(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fi
                         if sdiag[sdiag_off + (k - 1)] == qrsolv_zero {
                           break tb10~
                         }
-                        if (d_abs(r[r_off + ((k - 1) + ldr * (k - 1))])) >= (d_abs(sdiag[sdiag_off + (k - 1)])) {
+                        if d_abs(r[r_off + (k - 1 + ldr * (k - 1))]) >=
+                          d_abs(sdiag[sdiag_off + (k - 1)]) {
                           pc11 = 1
                           continue tb10~
                         }
-                        cotan = r[r_off + ((k - 1) + ldr * (k - 1))] / sdiag[sdiag_off + (k - 1)]
-                        sin = qrsolv_p5 / (f_sqrt((qrsolv_p25 + (qrsolv_p25 * (cotan * cotan)))))
+                        cotan = r[r_off + (k - 1 + ldr * (k - 1))] /
+                          sdiag[sdiag_off + (k - 1)]
+                        sin = qrsolv_p5 /
+                          f_sqrt(qrsolv_p25 + qrsolv_p25 * (cotan * cotan))
                         cos = sin * cotan
                         pc11 = 2
                         continue tb10~
                       }
                       1 => {
-                        tan = sdiag[sdiag_off + (k - 1)] / r[r_off + ((k - 1) + ldr * (k - 1))]
-                        cos = qrsolv_p5 / (f_sqrt((qrsolv_p25 + (qrsolv_p25 * (tan * tan)))))
+                        tan = sdiag[sdiag_off + (k - 1)] /
+                          r[r_off + (k - 1 + ldr * (k - 1))]
+                        cos = qrsolv_p5 /
+                          f_sqrt(qrsolv_p25 + qrsolv_p25 * (tan * tan))
                         sin = cos * tan
                         pc11 = 2
                         continue tb10~
                       }
                       2 => {
-                        r[r_off + ((k - 1) + ldr * (k - 1))] = (cos * r[r_off + ((k - 1) + ldr * (k - 1))]) + (sin * sdiag[sdiag_off + (k - 1)])
-                        temp = (cos * wa[wa_off + (k - 1)]) + (sin * qtbpj)
-                        qtbpj = ((-sin) * wa[wa_off + (k - 1)]) + (cos * qtbpj)
+                        r[r_off + (k - 1 + ldr * (k - 1))] = cos *
+                          r[r_off + (k - 1 + ldr * (k - 1))] +
+                          sin * sdiag[sdiag_off + (k - 1)]
+                        temp = cos * wa[wa_off + (k - 1)] + sin * qtbpj
+                        qtbpj = -sin * wa[wa_off + (k - 1)] + cos * qtbpj
                         wa[wa_off + (k - 1)] = temp
                         kp1 = k + 1
                         if n < kp1 {
@@ -108,9 +131,12 @@ pub fn qrsolv(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fi
                         let mut cnt12 = i_max(0, (n - kp1 + 1) / 1)
                         i = kp1
                         while cnt12 > 0 {
-                          temp = (cos * r[r_off + ((i - 1) + ldr * (k - 1))]) + (sin * sdiag[sdiag_off + (i - 1)])
-                          sdiag[sdiag_off + (i - 1)] = ((-sin) * r[r_off + ((i - 1) + ldr * (k - 1))]) + (cos * sdiag[sdiag_off + (i - 1)])
-                          r[r_off + ((i - 1) + ldr * (k - 1))] = temp
+                          temp = cos * r[r_off + (i - 1 + ldr * (k - 1))] +
+                            sin * sdiag[sdiag_off + (i - 1)]
+                          sdiag[sdiag_off + (i - 1)] = -sin *
+                            r[r_off + (i - 1 + ldr * (k - 1))] +
+                            cos * sdiag[sdiag_off + (i - 1)]
+                          r[r_off + (i - 1 + ldr * (k - 1))] = temp
                           i = i + 1
                           cnt12 = cnt12 - 1
                         }
@@ -126,8 +152,8 @@ pub fn qrsolv(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fi
                 continue tb6~
               }
               1 => {
-                sdiag[sdiag_off + (j - 1)] = r[r_off + ((j - 1) + ldr * (j - 1))]
-                r[r_off + ((j - 1) + ldr * (j - 1))] = x[x_off + (j - 1)]
+                sdiag[sdiag_off + (j - 1)] = r[r_off + (j - 1 + ldr * (j - 1))]
+                r[r_off + (j - 1 + ldr * (j - 1))] = x[x_off + (j - 1)]
                 break tb6~
               }
               _ => panic()
@@ -140,7 +166,7 @@ pub fn qrsolv(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fi
         let mut cnt13 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt13 > 0 {
-          if (sdiag[sdiag_off + (j - 1)] == qrsolv_zero) && (nsing == n) {
+          if sdiag[sdiag_off + (j - 1)] == qrsolv_zero && nsing == n {
             nsing = j - 1
           }
           if nsing < n {
@@ -160,7 +186,7 @@ pub fn qrsolv(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fi
           tb15~: while true {
             match pc16 {
               0 => {
-                j = (nsing - k) + 1
+                j = nsing - k + 1
                 sum = qrsolv_zero
                 jp1 = j + 1
                 if nsing < jp1 {
@@ -170,7 +196,8 @@ pub fn qrsolv(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fi
                 let mut cnt17 = i_max(0, (nsing - jp1 + 1) / 1)
                 i = jp1
                 while cnt17 > 0 {
-                  sum = sum + (r[r_off + ((i - 1) + ldr * (j - 1))] * wa[wa_off + (i - 1)])
+                  sum = sum +
+                    r[r_off + (i - 1 + ldr * (j - 1))] * wa[wa_off + (i - 1)]
                   i = i + 1
                   cnt17 = cnt17 - 1
                 }
@@ -178,7 +205,8 @@ pub fn qrsolv(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fi
                 continue tb15~
               }
               1 => {
-                wa[wa_off + (j - 1)] = (wa[wa_off + (j - 1)] - sum) / sdiag[sdiag_off + (j - 1)]
+                wa[wa_off + (j - 1)] = (wa[wa_off + (j - 1)] - sum) /
+                  sdiag[sdiag_off + (j - 1)]
                 break tb15~
               }
               _ => panic()
@@ -203,9 +231,7 @@ pub fn qrsolv(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fi
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

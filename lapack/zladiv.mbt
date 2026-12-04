@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zladiv.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine ZLADIV (share/lapack/{blas,lapack}/zladiv.lisp).
 pub fn zladiv(x : Complex, y : Complex) -> Complex {

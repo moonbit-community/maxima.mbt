@@ -3,7 +3,7 @@
 
 ///|
 /// `((rat) n d)` (unsimplified literal, as quoted in the Lisp source)
-fn laplac__rat(n : Int, d : Int) -> Value {
+fn laplac__rat(n : Int32, d : Int32) -> Value {
   mk(q_rat, [int(n), int(d)])
 }
 
@@ -12,17 +12,8 @@ fn laplac__rat(n : Int, d : Int) -> Value {
 fn[T] laplac__with_new_context(f : () -> T raise) -> T raise {
   let my_context = gensym(prefix="$ctxt")
   d_supcontext(list2(my_context, symval(q_context))) |> ignore
-  f() catch {
-    e => {
-      d_killcontext(list1(my_context)) |> ignore
-      raise e
-    }
-  } noraise {
-    v => {
-      d_killcontext(list1(my_context)) |> ignore
-      v
-    }
-  }
+  defer d_killcontext(list1(my_context)) |> ignore
+  f()
 }
 
 ///|
@@ -130,7 +121,7 @@ fn laplace(
   fun : Value,
   time_var : Value,
   parm : Value,
-  dvar? : Value = Nil,
+  dvar~ : Value = Nil,
 ) -> Value raise {
   // Handles easy cases and calls appropriate function on others.
   if mbagp(fun).truthy() {
@@ -384,11 +375,7 @@ fn laplac__e_case_quad(ab : Value, parm : Value) -> Value raise {
   )
   if !equal(cadr(ab), int(0)) {
     result = maxima_substitute(
-      list3(
-        list1(q_mplus),
-        parm,
-        list3(list1(q_mtimes), int(-1), cadr(ab)),
-      ),
+      list3(list1(q_mplus), parm, list3(list1(q_mtimes), int(-1), cadr(ab))),
       parm,
       result,
     )
@@ -715,7 +702,13 @@ fn lapsin(
   let ab = islinear(cadr(fun), time_var)
   if ab.truthy() {
     if rest_.truthy() {
-      compose(laptimes(rest_, time_var, parm), parm, trigswitch, car(ab), cdr(ab))
+      compose(
+        laptimes(rest_, time_var, parm),
+        parm,
+        trigswitch,
+        car(ab),
+        cdr(ab),
+      )
     } else {
       simptimes(
         list3(
@@ -1579,11 +1572,7 @@ fn ilt3(
     Nil,
   )
   let c = power(c, int(-1))
-  discrim = simptimes(
-    lapprod([discrim, ilt, laplac__rat(1, 2), c]),
-    int(1),
-    t,
-  )
+  discrim = simptimes(lapprod([discrim, ilt, laplac__rat(1, 2), c]), int(1), t)
   simptimes(
     lapprod([
       c,

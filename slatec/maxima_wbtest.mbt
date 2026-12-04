@@ -6,7 +6,7 @@
 // src/csimp2.lisp, src/expintegral.lisp, numerical/slatec/quadpack.lisp).
 
 ///|
-fn quad_list(r : (Double, Double, Int, Int, Int)) -> String {
+fn quad_list(r : (Double, Double, Int32, Int32, Int32)) -> String {
   let (result, abserr, neval, ier, _last) = r
   "[\{result},\{abserr},\{neval},\{ier}]"
 }
@@ -154,9 +154,29 @@ test "maxima: QUADPACK" {
   let limit = 200
   let lenw = 4 * limit
   let work : FixedArray[Double] = FixedArray::make(lenw, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(limit, 0)
-  let qags = fn(f : (Double) -> Double raise, a : Double, b : Double, limit : Int) raise {
-    dqags(f, a, b, 0.0, 1.0e-8, 0.0, 0.0, 0, 0, limit, 4 * limit, 0, iwork, work)
+  let iwork : FixedArray[Int32] = FixedArray::make(limit, 0)
+  let qags = fn(
+    f : (Double) -> Double raise,
+    a : Double,
+    b : Double,
+    limit : Int32,
+  ) raise {
+    dqags(
+      f,
+      a,
+      b,
+      0.0,
+      1.0e-8,
+      0.0,
+      0.0,
+      0,
+      0,
+      limit,
+      4 * limit,
+      0,
+      iwork,
+      work,
+    )
   }
   // quad_qags(x^2,x,0,1)
   assert_eq(
@@ -299,7 +319,7 @@ test "maxima: QUADPACK oscillatory and singular points" {
   let maxp1 = 100
   let lenw = 2 * leniw + 25 * maxp1
   let work : FixedArray[Double] = FixedArray::make(lenw, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(leniw, 0)
+  let iwork : FixedArray[Int32] = FixedArray::make(leniw, 0)
   let (_, r, e, n, i, _) = dqawf(
     x => f_exp(-1.0 * x),
     0.0,
@@ -354,7 +374,7 @@ test "maxima: QUADPACK oscillatory and singular points" {
   let lenw = 2 * leniw - npts2
   let p : FixedArray[Double] = [0.3, 0.0, 0.0]
   let work : FixedArray[Double] = FixedArray::make(lenw, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(leniw, 0)
+  let iwork : FixedArray[Int32] = FixedArray::make(leniw, 0)
   assert_eq(
     quad_list(
       dqagp(
@@ -386,7 +406,7 @@ suberror IntegrandFailed
 ///|
 test "QUADPACK propagates errors raised by the integrand" {
   let work : FixedArray[Double] = FixedArray::make(800, 0.0)
-  let iwork : FixedArray[Int] = FixedArray::make(200, 0)
+  let iwork : FixedArray[Int32] = FixedArray::make(200, 0)
   let mut calls = 0
   let f = fn(x : Double) -> Double raise {
     calls += 1
@@ -396,7 +416,9 @@ test "QUADPACK propagates errors raised by the integrand" {
     f_pow(x, -0.5)
   }
   let raised = try {
-    let _ = dqags(f, 0.0, 1.0, 0.0, 1.0e-8, 0.0, 0.0, 0, 0, 200, 800, 0, iwork, work)
+    let _ = dqags(
+      f, 0.0, 1.0, 0.0, 1.0e-8, 0.0, 0.0, 0, 0, 200, 800, 0, iwork, work,
+    )
     false
   } catch {
     IntegrandFailed => true

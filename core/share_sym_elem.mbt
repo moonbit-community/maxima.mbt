@@ -73,9 +73,7 @@ fn d_elem_init(valei : Value, sym_ : Value, d_lvar : Value) -> Value raise {
       e_red1(
         cdr(valei),
         lgparts(
-          ch2repol(
-            mac2lisp(meval(list3(list1(q_d_cont2part), sym_, d_lvar))),
-          ),
+          ch2repol(mac2lisp(meval(list3(list1(q_d_cont2part), sym_, d_lvar)))),
         ),
       )
     }
@@ -231,18 +229,20 @@ fn devel1(j : Value, coei_ : Value, lgi_ : Value, card : Value) -> Value raise {
   with_specials([(q_coei, coei_), (q_lgi, lgi_)], () => {
     let coej = share_sym__mult(coei_, nth(to_int(lgi_), symval(q_listei)))
     let nblib = num_sub(card, lgi_)
-    with_special(q_nblib, nblib, () => nconc(
-      if plusp(nblib) {
-        devel2(j, nblib, cons(Nil, Nil))
-      } else {
-        Nil
-      },
-      if !numberp(coej) || !zerop(coej) {
-        list1(list_star([num_sub(lgi_, symval(q_nb1)), coej, j]))
-      } else {
-        Nil
-      },
-    ))
+    with_special(q_nblib, nblib, () => {
+      nconc(
+        if plusp(nblib) {
+          devel2(j, nblib, cons(Nil, Nil))
+        } else {
+          Nil
+        },
+        if !numberp(coej) || !zerop(coej) {
+          list1(list_star([num_sub(lgi_, symval(q_nb1)), coej, j]))
+        } else {
+          Nil
+        },
+      )
+    })
   })
 }
 
@@ -283,9 +283,7 @@ fn devel3(
     if j is Nil {
       rplacd(
         pilesol,
-        list1(
-          ramsolfin(nbpui1, num_add(nbpui1, symval(q_nb1)), solu),
-        ),
+        list1(ramsolfin(nbpui1, num_add(nbpui1, symval(q_nb1)), solu)),
       )
       |> ignore
       if pile is Nil {

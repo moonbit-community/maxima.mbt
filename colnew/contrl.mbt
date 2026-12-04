@@ -2,40 +2,88 @@
 // share/colnew/lisp/contrl.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine CONTRL (share/colnew/lisp/contrl.lisp).
-pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double], xiold_off : Int, z : FixedArray[Double], z_off : Int, dmz : FixedArray[Double], dmz_off : Int, rhs : FixedArray[Double], rhs_off : Int, delz : FixedArray[Double], delz_off : Int, deldmz : FixedArray[Double], deldmz_off : Int, dqz : FixedArray[Double], dqz_off : Int, dqdmz : FixedArray[Double], dqdmz_off : Int, g : FixedArray[Double], g_off : Int, w : FixedArray[Double], w_off : Int, v : FixedArray[Double], v_off : Int, valstr : FixedArray[Double], valstr_off : Int, slope : FixedArray[Double], slope_off : Int, scale : FixedArray[Double], scale_off : Int, dscale : FixedArray[Double], dscale_off : Int, accum : FixedArray[Double], accum_off : Int, ipvtg : FixedArray[Int], ipvtg_off : Int, integs : FixedArray[Int], integs_off : Int, ipvtw : FixedArray[Int], ipvtw_off : Int, nfxpnt : Int, fixpnt : FixedArray[Double], iflag : Int, fsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, gsub : (Int, FixedArray[Double], Int, Double) -> Double raise, dgsub : (Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, guess : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise) -> Int raise {
+pub fn contrl(
+  xi : FixedArray[Double],
+  xi_off : Int32,
+  xiold : FixedArray[Double],
+  xiold_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  dmz : FixedArray[Double],
+  dmz_off : Int32,
+  rhs : FixedArray[Double],
+  rhs_off : Int32,
+  delz : FixedArray[Double],
+  delz_off : Int32,
+  deldmz : FixedArray[Double],
+  deldmz_off : Int32,
+  dqz : FixedArray[Double],
+  dqz_off : Int32,
+  dqdmz : FixedArray[Double],
+  dqdmz_off : Int32,
+  g : FixedArray[Double],
+  g_off : Int32,
+  w : FixedArray[Double],
+  w_off : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  valstr : FixedArray[Double],
+  valstr_off : Int32,
+  slope : FixedArray[Double],
+  slope_off : Int32,
+  scale : FixedArray[Double],
+  scale_off : Int32,
+  dscale : FixedArray[Double],
+  dscale_off : Int32,
+  accum : FixedArray[Double],
+  accum_off : Int32,
+  ipvtg : FixedArray[Int32],
+  ipvtg_off : Int32,
+  integs : FixedArray[Int32],
+  integs_off : Int32,
+  ipvtw : FixedArray[Int32],
+  ipvtw_off : Int32,
+  nfxpnt : Int32,
+  fixpnt : FixedArray[Double],
+  iflag : Int32,
+  fsub : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  dfsub : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  gsub : (Int32, FixedArray[Double], Int32, Double) -> Double raise,
+  dgsub : (Int32, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  guess : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+) -> Int32 raise {
   let mut iflag = iflag
-  let mut ifin : Int = 0
-  let lj : Int = 0
-  let mut j : Int = 0
+  let mut ifin : Int32 = 0
+  let lj : Int32 = 0
+  let mut j : Int32 = 0
   let mut fact : Double = 0.0
   let mut factor : Double = 0.0
   let mut arg : Double = 0.0
   let mut anfix : Double = 0.0
   let mut anorm : Double = 0.0
-  let mut ipred : Int = 0
+  let mut ipred : Int32 = 0
   let mut rlxold : Double = 0.0
   let mut andif : Double = 0.0
   let mut anscl : Double = 0.0
-  let mut np1 : Int = 0
-  let mut iz : Int = 0
-  let mut inz : Int = 0
-  let mut it : Int = 0
-  let mut ifrz : Int = 0
+  let mut np1 : Int32 = 0
+  let mut iz : Int32 = 0
+  let mut inz : Int32 = 0
+  let mut it : Int32 = 0
+  let mut ifrz : Int32 = 0
   let mut rnold : Double = 0.0
-  let mut ifreez : Int = 0
+  let mut ifreez : Int32 = 0
   let mut relax : Double = 0.0
   let mut rnorm : Double = 0.0
-  let mut msing : Int = 0
-  let mut noconv : Int = 0
-  let mut icor : Int = 0
-  let mut iconv : Int = 0
-  let mut imesh : Int = 0
-  let mut i : Int = 0
+  let mut msing : Int32 = 0
+  let mut noconv : Int32 = 0
+  let mut icor : Int32 = 0
+  let mut iconv : Int32 = 0
+  let mut imesh : Int32 = 0
+  let mut i : Int32 = 0
   let mut check : Double = 0.0
-  let mut lmtfrz : Int = 0
+  let mut lmtfrz : Int32 = 0
   let mut rstart : Double = 0.0
   let mut relmin : Double = 0.0
   let dummy : FixedArray[Double] = FixedArray::make(1, 0.0)
@@ -71,7 +119,12 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
           pc2 = 4
           continue tb1~
         }
-        let (mv4, mv5) = lsyslv(msing, xi, xi_off, xiold, xiold_off, dummy, 0, dummy, 0, z, z_off, dmz, dmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dummy, 0, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnorm, 0, fsub, dfsub, gsub, dgsub, guess)
+        let (mv4, mv5) = lsyslv(
+          msing, xi, xi_off, xiold, xiold_off, dummy, 0, dummy, 0, z, z_off, dmz,
+          dmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dummy, 0, integs,
+          integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnorm, 0, fsub, dfsub,
+          gsub, dgsub, guess,
+        )
         msing = mv4
         rnorm = mv5
         if msing == 0 {
@@ -88,7 +141,16 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         }
         if colout_part_1[1] < 1 {
           let fa6 : Array[FArg] = []
-          fformat(colout_part_1[0], [Lit("~%"), Lit("~%"), Lit(" A LOCAL ELIMINATION MATRIX IS SINGULAR "), Lit("~%")], fa6)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("~%"),
+              Lit("~%"),
+              Lit(" A LOCAL ELIMINATION MATRIX IS SINGULAR "),
+              Lit("~%"),
+            ],
+            fa6,
+          )
         }
         pc2 = 26
         continue tb1~
@@ -96,14 +158,23 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
       3 => {
         if colout_part_1[1] < 1 {
           let fa7 : Array[FArg] = []
-          fformat(colout_part_1[0], [Lit("~%"), Lit("~%"), Lit(" THE GLOBAL BVP-MATRIX IS SINGULAR "), Lit("~%")], fa7)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("~%"),
+              Lit("~%"),
+              Lit(" THE GLOBAL BVP-MATRIX IS SINGULAR "),
+              Lit("~%"),
+            ],
+            fa7,
+          )
         }
         iflag = 0
         return iflag
       }
       4 => {
         relax = 1.0
-        if (colnln_part_0[3] == 1) || (colnln_part_0[3] == (-1)) {
+        if colnln_part_0[3] == 1 || colnln_part_0[3] == -1 {
           relax = rstart
         }
         if iconv == 0 {
@@ -111,18 +182,37 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
           continue tb1~
         }
         ifreez = 0
-        let (mv8, mv9) = lsyslv(msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, delz, delz_off, deldmz, deldmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dqdmz, dqdmz_off, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnold, 1, fsub, dfsub, gsub, dgsub, guess)
+        let (mv8, mv9) = lsyslv(
+          msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, delz, delz_off,
+          deldmz, deldmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dqdmz,
+          dqdmz_off, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnold,
+          1, fsub, dfsub, gsub, dgsub, guess,
+        )
         msing = mv8
         rnold = mv9
         if colout_part_1[1] < 0 {
           let fa10 : Array[FArg] = []
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" FIXED JACOBIAN ITERATIONS,"), Lit("~%")], fa10)
+          fformat(
+            colout_part_1[0],
+            [Lit("~%"), Lit(" FIXED JACOBIAN ITERATIONS,"), Lit("~%")],
+            fa10,
+          )
         }
         if colout_part_1[1] < 0 {
           let fa11 : Array[FArg] = []
           fa11.push(AI(colnln_part_0[1]))
           fa11.push(AD(rnold))
-          fformat(colout_part_1[0], [Lit(" ITERATION = "), Rep(1, [Dir("~3D")]), Lit("  NORM (RHS) = "), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit("~%")], fa11)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit(" ITERATION = "),
+              Rep(1, [Dir("~3D")]),
+              Lit("  NORM (RHS) = "),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit("~%"),
+            ],
+            fa11,
+          )
         }
         pc2 = 6
         continue tb1~
@@ -132,10 +222,57 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
           let fa12 : Array[FArg] = []
           fa12.push(AI(colnln_part_0[1]))
           fa12.push(AD(rnorm))
-          fformat(colout_part_1[0], [Lit(" ITERATION = "), Rep(1, [Dir("~3D")]), Lit("  NORM (RHS) = "), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit("~%")], fa12)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit(" ITERATION = "),
+              Rep(1, [Dir("~3D")]),
+              Lit("  NORM (RHS) = "),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit("~%"),
+            ],
+            fa12,
+          )
         }
         rnold = rnorm
-        let (mv13, mv14) = lsyslv(msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, delz, delz_off, deldmz, deldmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dummy, 0, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnorm, (3 + ifreez), fsub, dfsub, gsub, dgsub, guess)
+        let (mv13, mv14) = lsyslv(
+          msing,
+          xi,
+          xi_off,
+          xiold,
+          xiold_off,
+          z,
+          z_off,
+          dmz,
+          dmz_off,
+          delz,
+          delz_off,
+          deldmz,
+          deldmz_off,
+          g,
+          g_off,
+          w,
+          w_off,
+          v,
+          v_off,
+          rhs,
+          rhs_off,
+          dummy,
+          0,
+          integs,
+          integs_off,
+          ipvtg,
+          ipvtg_off,
+          ipvtw,
+          ipvtw_off,
+          rnorm,
+          3 + ifreez,
+          fsub,
+          dfsub,
+          gsub,
+          dgsub,
+          guess,
+        )
         msing = mv13
         rnorm = mv14
         pc2 = 6
@@ -166,11 +303,17 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         let mut cnt16 = i_max(0, (colapr_part_0[4] - 1 + 1) / 1)
         i = 1
         while cnt16 > 0 {
-          dmz[dmz_off + (i - 1)] = dmz[dmz_off + (i - 1)] + deldmz[deldmz_off + (i - 1)]
+          dmz[dmz_off + (i - 1)] = dmz[dmz_off + (i - 1)] +
+            deldmz[deldmz_off + (i - 1)]
           i = i + 1
           cnt16 = cnt16 - 1
         }
-        let (mv17, mv18) = lsyslv(msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, delz, delz_off, deldmz, deldmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dummy, 0, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnorm, 2, fsub, dfsub, gsub, dgsub, guess)
+        let (mv17, mv18) = lsyslv(
+          msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, delz, delz_off,
+          deldmz, deldmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dummy,
+          0, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnorm, 2, fsub,
+          dfsub, gsub, dgsub, guess,
+        )
         msing = mv17
         rnorm = mv18
         if rnorm < colout_part_0[0] {
@@ -194,7 +337,7 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         if ifrz >= lmtfrz {
           ifreez = 0
         }
-        if rnold < (4.0 * rnorm) {
+        if rnold < 4.0 * rnorm {
           ifreez = 0
         }
         let mut cnt19 = i_max(0, (colest_part_1[80] - 1 + 1) / 1)
@@ -205,7 +348,8 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
           let mut cnt20 = i_max(0, (colapr_part_0[3] - inz + step21) / step21)
           iz = inz
           while cnt20 > 0 {
-            if (d_abs(delz[delz_off + (iz - 1)])) > (colest_part_0[120 + (it - 1)] * ((d_abs(z[z_off + (iz - 1)])) + 1.0)) {
+            if d_abs(delz[delz_off + (iz - 1)]) >
+              colest_part_0[120 + (it - 1)] * (d_abs(z[z_off + (iz - 1)]) + 1.0) {
               pc2 = 5
               continue tb1~
             }
@@ -218,7 +362,18 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         if colout_part_1[1] < 1 {
           let fa22 : Array[FArg] = []
           fa22.push(AI(colnln_part_0[1]))
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" CONVERGENCE AFTER"), Rep(1, [Dir("~3D")]), Lit(" ITERATIONS"), Lit("~%"), Lit("~%")], fa22)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("~%"),
+              Lit(" CONVERGENCE AFTER"),
+              Rep(1, [Dir("~3D")]),
+              Lit(" ITERATIONS"),
+              Lit("~%"),
+              Lit("~%"),
+            ],
+            fa22,
+          )
         }
         pc2 = 21
         continue tb1~
@@ -228,11 +383,25 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
           let fa23 : Array[FArg] = []
           fa23.push(AI(colnln_part_0[1]))
           fa23.push(AD(rnorm))
-          fformat(colout_part_1[0], [Lit(" ITERATION = "), Rep(1, [Dir("~3D")]), Lit("  NORM (RHS) = "), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit("~%")], fa23)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit(" ITERATION = "),
+              Rep(1, [Dir("~3D")]),
+              Lit("  NORM (RHS) = "),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit("~%"),
+            ],
+            fa23,
+          )
         }
         if colout_part_1[1] < 0 {
           let fa24 : Array[FArg] = []
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" SWITCH TO DAMPED NEWTON ITERATION,"), Lit("~%")], fa24)
+          fformat(
+            colout_part_1[0],
+            [Lit("~%"), Lit(" SWITCH TO DAMPED NEWTON ITERATION,"), Lit("~%")],
+            fa24,
+          )
         }
         iconv = 0
         relax = rstart
@@ -246,7 +415,8 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         let mut cnt26 = i_max(0, (colapr_part_0[4] - 1 + 1) / 1)
         i = 1
         while cnt26 > 0 {
-          dmz[dmz_off + (i - 1)] = dmz[dmz_off + (i - 1)] - deldmz[deldmz_off + (i - 1)]
+          dmz[dmz_off + (i - 1)] = dmz[dmz_off + (i - 1)] -
+            deldmz[deldmz_off + (i - 1)]
           i = i + 1
           cnt26 = cnt26 - 1
         }
@@ -266,9 +436,18 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
       10 => {
         if colout_part_1[1] < 0 {
           let fa28 : Array[FArg] = []
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" FULL DAMPED NEWTON ITERATION,"), Lit("~%")], fa28)
+          fformat(
+            colout_part_1[0],
+            [Lit("~%"), Lit(" FULL DAMPED NEWTON ITERATION,"), Lit("~%")],
+            fa28,
+          )
         }
-        let (mv29, mv30) = lsyslv(msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, delz, delz_off, deldmz, deldmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dqdmz, dqdmz_off, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnold, 1, fsub, dfsub, gsub, dgsub, guess)
+        let (mv29, mv30) = lsyslv(
+          msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, delz, delz_off,
+          deldmz, deldmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dqdmz,
+          dqdmz_off, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnold,
+          1, fsub, dfsub, gsub, dgsub, guess,
+        )
         msing = mv29
         rnold = mv30
         if msing != 0 {
@@ -278,7 +457,19 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         if colnln_part_0[4] == 1 {
           colnln_part_0[4] = 0
         }
-        skale(colapr_part_0[0], colord_part_0[2], colord_part_0[3], z, z_off, xi, xi_off, scale, scale_off, dscale, dscale_off)
+        skale(
+          colapr_part_0[0],
+          colord_part_0[2],
+          colord_part_0[3],
+          z,
+          z_off,
+          xi,
+          xi_off,
+          scale,
+          scale_off,
+          dscale,
+          dscale_off,
+        )
         pc2 = 12
         continue tb1~
       }
@@ -288,24 +479,45 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
           pc2 = 23
           continue tb1~
         }
-        skale(colapr_part_0[0], colord_part_0[2], colord_part_0[3], z, z_off, xi, xi_off, scale, scale_off, dscale, dscale_off)
+        skale(
+          colapr_part_0[0],
+          colord_part_0[2],
+          colord_part_0[3],
+          z,
+          z_off,
+          xi,
+          xi_off,
+          scale,
+          scale_off,
+          dscale,
+          dscale_off,
+        )
         anscl = 0.0
         let mut cnt31 = i_max(0, (colapr_part_0[3] - 1 + 1) / 1)
         i = 1
         while cnt31 > 0 {
-          anscl = anscl + (d_sq(delz[delz_off + (i - 1)] * scale[scale_off + (i - 1)]))
+          anscl = anscl +
+            d_sq(delz[delz_off + (i - 1)] * scale[scale_off + (i - 1)])
           i = i + 1
           cnt31 = cnt31 - 1
         }
         let mut cnt32 = i_max(0, (colapr_part_0[4] - 1 + 1) / 1)
         i = 1
         while cnt32 > 0 {
-          anscl = anscl + (d_sq(deldmz[deldmz_off + (i - 1)] * dscale[dscale_off + (i - 1)]))
+          anscl = anscl +
+            d_sq(deldmz[deldmz_off + (i - 1)] * dscale[dscale_off + (i - 1)])
           i = i + 1
           cnt32 = cnt32 - 1
         }
-        anscl = f_sqrt((anscl / ((colapr_part_0[3] + colapr_part_0[4]).to_double())))
-        let (mv33, mv34) = lsyslv(msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, delz, delz_off, deldmz, deldmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dummy, 0, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnorm, 3, fsub, dfsub, gsub, dgsub, guess)
+        anscl = f_sqrt(
+          anscl / (colapr_part_0[3] + colapr_part_0[4]).to_double(),
+        )
+        let (mv33, mv34) = lsyslv(
+          msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, delz, delz_off,
+          deldmz, deldmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dummy,
+          0, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnorm, 3, fsub,
+          dfsub, gsub, dgsub, guess,
+        )
         msing = mv33
         rnorm = mv34
         if msing != 0 {
@@ -316,19 +528,30 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         let mut cnt35 = i_max(0, (colapr_part_0[3] - 1 + 1) / 1)
         i = 1
         while cnt35 > 0 {
-          andif = andif + (d_sq((dqz[dqz_off + (i - 1)] - delz[delz_off + (i - 1)]) * scale[scale_off + (i - 1)]))
+          andif = andif +
+            d_sq(
+              (dqz[dqz_off + (i - 1)] - delz[delz_off + (i - 1)]) *
+              scale[scale_off + (i - 1)],
+            )
           i = i + 1
           cnt35 = cnt35 - 1
         }
         let mut cnt36 = i_max(0, (colapr_part_0[4] - 1 + 1) / 1)
         i = 1
         while cnt36 > 0 {
-          andif = andif + (d_sq((dqdmz[dqdmz_off + (i - 1)] - deldmz[deldmz_off + (i - 1)]) * dscale[dscale_off + (i - 1)]))
+          andif = andif +
+            d_sq(
+              (dqdmz[dqdmz_off + (i - 1)] - deldmz[deldmz_off + (i - 1)]) *
+              dscale[dscale_off + (i - 1)],
+            )
           i = i + 1
           cnt36 = cnt36 - 1
         }
-        andif = f_sqrt(((andif / ((colapr_part_0[3] + colapr_part_0[4]).to_double())) + colout_part_0[0]))
-        relax = (relax * anscl) / andif
+        andif = f_sqrt(
+          andif / (colapr_part_0[3] + colapr_part_0[4]).to_double() +
+          colout_part_0[0],
+        )
+        relax = relax * anscl / andif
         if relax > 1.0 {
           relax = 1.0
         }
@@ -342,14 +565,16 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         let mut cnt37 = i_max(0, (colapr_part_0[3] - 1 + 1) / 1)
         i = 1
         while cnt37 > 0 {
-          z[z_off + (i - 1)] = z[z_off + (i - 1)] + (relax * delz[delz_off + (i - 1)])
+          z[z_off + (i - 1)] = z[z_off + (i - 1)] +
+            relax * delz[delz_off + (i - 1)]
           i = i + 1
           cnt37 = cnt37 - 1
         }
         let mut cnt38 = i_max(0, (colapr_part_0[4] - 1 + 1) / 1)
         i = 1
         while cnt38 > 0 {
-          dmz[dmz_off + (i - 1)] = dmz[dmz_off + (i - 1)] + (relax * deldmz[deldmz_off + (i - 1)])
+          dmz[dmz_off + (i - 1)] = dmz[dmz_off + (i - 1)] +
+            relax * deldmz[deldmz_off + (i - 1)]
           i = i + 1
           cnt38 = cnt38 - 1
         }
@@ -357,10 +582,20 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         continue tb1~
       }
       13 => {
-        let (mv39, mv40) = lsyslv(msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, dqz, dqz_off, dqdmz, dqdmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dummy, 0, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnorm, 2, fsub, dfsub, gsub, dgsub, guess)
+        let (mv39, mv40) = lsyslv(
+          msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, dqz, dqz_off,
+          dqdmz, dqdmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dummy, 0,
+          integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnorm, 2, fsub,
+          dfsub, gsub, dgsub, guess,
+        )
         msing = mv39
         rnorm = mv40
-        let (mv41, mv42) = lsyslv(msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, dqz, dqz_off, dqdmz, dqdmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dummy, 0, integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnorm, 4, fsub, dfsub, gsub, dgsub, guess)
+        let (mv41, mv42) = lsyslv(
+          msing, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, dqz, dqz_off,
+          dqdmz, dqdmz_off, g, g_off, w, w_off, v, v_off, rhs, rhs_off, dummy, 0,
+          integs, integs_off, ipvtg, ipvtg_off, ipvtw, ipvtw_off, rnorm, 4, fsub,
+          dfsub, gsub, dgsub, guess,
+        )
         msing = mv41
         rnorm = mv42
         anorm = 0.0
@@ -368,21 +603,29 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         let mut cnt43 = i_max(0, (colapr_part_0[3] - 1 + 1) / 1)
         i = 1
         while cnt43 > 0 {
-          anorm = anorm + (d_sq(delz[delz_off + (i - 1)] * scale[scale_off + (i - 1)]))
-          anfix = anfix + (d_sq(dqz[dqz_off + (i - 1)] * scale[scale_off + (i - 1)]))
+          anorm = anorm +
+            d_sq(delz[delz_off + (i - 1)] * scale[scale_off + (i - 1)])
+          anfix = anfix +
+            d_sq(dqz[dqz_off + (i - 1)] * scale[scale_off + (i - 1)])
           i = i + 1
           cnt43 = cnt43 - 1
         }
         let mut cnt44 = i_max(0, (colapr_part_0[4] - 1 + 1) / 1)
         i = 1
         while cnt44 > 0 {
-          anorm = anorm + (d_sq(deldmz[deldmz_off + (i - 1)] * dscale[dscale_off + (i - 1)]))
-          anfix = anfix + (d_sq(dqdmz[dqdmz_off + (i - 1)] * dscale[dscale_off + (i - 1)]))
+          anorm = anorm +
+            d_sq(deldmz[deldmz_off + (i - 1)] * dscale[dscale_off + (i - 1)])
+          anfix = anfix +
+            d_sq(dqdmz[dqdmz_off + (i - 1)] * dscale[dscale_off + (i - 1)])
           i = i + 1
           cnt44 = cnt44 - 1
         }
-        anorm = f_sqrt((anorm / ((colapr_part_0[3] + colapr_part_0[4]).to_double())))
-        anfix = f_sqrt((anfix / ((colapr_part_0[3] + colapr_part_0[4]).to_double())))
+        anorm = f_sqrt(
+          anorm / (colapr_part_0[3] + colapr_part_0[4]).to_double(),
+        )
+        anfix = f_sqrt(
+          anfix / (colapr_part_0[3] + colapr_part_0[4]).to_double(),
+        )
         if icor == 1 {
           pc2 = 14
           continue tb1~
@@ -395,7 +638,28 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
           fa45.push(AD(anfix))
           fa45.push(AD(rnold))
           fa45.push(AD(rnorm))
-          fformat(colout_part_1[0], [Lit(" ITERATION = "), Rep(1, [Dir("~3D")]), Lit("  RELAXATION FACTOR = "), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit("~%"), Lit(" NORM OF SCALED RHS CHANGES FROM "), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit(" TO"), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit("~%"), Lit(" NORM   OF   RHS  CHANGES  FROM  "), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit(" TO"), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit("~%")], fa45)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit(" ITERATION = "),
+              Rep(1, [Dir("~3D")]),
+              Lit("  RELAXATION FACTOR = "),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit("~%"),
+              Lit(" NORM OF SCALED RHS CHANGES FROM "),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit(" TO"),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit("~%"),
+              Lit(" NORM   OF   RHS  CHANGES  FROM  "),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit(" TO"),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit("~%"),
+            ],
+            fa45,
+          )
         }
         pc2 = 15
         continue tb1~
@@ -408,14 +672,33 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
           fa46.push(AD(anfix))
           fa46.push(AD(rnold))
           fa46.push(AD(rnorm))
-          fformat(colout_part_1[0], [Lit(" RELAXATION FACTOR CORRECTED TO RELAX = "), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit("~%"), Lit(" NORM OF SCALED RHS CHANGES FROM "), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit(" TO"), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit("~%"), Lit(" NORM   OF   RHS  CHANGES  FROM  "), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit(" TO"), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Rep(1, [Dir("~10,2,2,0,'*,,'DE")]), Lit("~%")], fa46)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit(" RELAXATION FACTOR CORRECTED TO RELAX = "),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit("~%"),
+              Lit(" NORM OF SCALED RHS CHANGES FROM "),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit(" TO"),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit("~%"),
+              Lit(" NORM   OF   RHS  CHANGES  FROM  "),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit(" TO"),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Rep(1, [Dir("~10,2,2,0,'*,,'DE")]),
+              Lit("~%"),
+            ],
+            fa46,
+          )
         }
         pc2 = 15
         continue tb1~
       }
       15 => {
         icor = 0
-        if (anfix < colout_part_0[0]) || (rnorm < colout_part_0[0]) {
+        if anfix < colout_part_0[0] || rnorm < colout_part_0[0] {
           pc2 = 20
           continue tb1~
         }
@@ -440,17 +723,17 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
           continue tb1~
         }
         ipred = 0
-        arg = (((anfix / anorm) - 1.0) / relax) + 1.0
+        arg = (anfix / anorm - 1.0) / relax + 1.0
         if arg < 0.0 {
           pc2 = 11
           continue tb1~
         }
-        if arg <= ((0.25 * relax) + (0.125 * (relax * relax))) {
+        if arg <= 0.25 * relax + 0.125 * (relax * relax) {
           pc2 = 17
           continue tb1~
         }
-        factor = (f_sqrt((1.0 + (8.0 * arg)))) - 1.0
-        if (d_abs((factor - 1.0))) < (0.1 * factor) {
+        factor = f_sqrt(1.0 + 8.0 * arg) - 1.0
+        if d_abs(factor - 1.0) < 0.1 * factor {
           pc2 = 11
           continue tb1~
         }
@@ -480,14 +763,16 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         let mut cnt47 = i_max(0, (colapr_part_0[3] - 1 + 1) / 1)
         i = 1
         while cnt47 > 0 {
-          z[z_off + (i - 1)] = z[z_off + (i - 1)] + (fact * delz[delz_off + (i - 1)])
+          z[z_off + (i - 1)] = z[z_off + (i - 1)] +
+            fact * delz[delz_off + (i - 1)]
           i = i + 1
           cnt47 = cnt47 - 1
         }
         let mut cnt48 = i_max(0, (colapr_part_0[4] - 1 + 1) / 1)
         i = 1
         while cnt48 > 0 {
-          dmz[dmz_off + (i - 1)] = dmz[dmz_off + (i - 1)] + (fact * deldmz[deldmz_off + (i - 1)])
+          dmz[dmz_off + (i - 1)] = dmz[dmz_off + (i - 1)] +
+            fact * deldmz[deldmz_off + (i - 1)]
           i = i + 1
           cnt48 = cnt48 - 1
         }
@@ -504,7 +789,8 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
           let mut cnt50 = i_max(0, (colapr_part_0[3] - inz + step51) / step51)
           iz = inz
           while cnt50 > 0 {
-            if (d_abs(dqz[dqz_off + (iz - 1)])) > (colest_part_0[120 + (it - 1)] * ((d_abs(z[z_off + (iz - 1)])) + 1.0)) {
+            if d_abs(dqz[dqz_off + (iz - 1)]) >
+              colest_part_0[120 + (it - 1)] * (d_abs(z[z_off + (iz - 1)]) + 1.0) {
               pc2 = 11
               continue tb1~
             }
@@ -517,7 +803,18 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         if colout_part_1[1] < 1 {
           let fa52 : Array[FArg] = []
           fa52.push(AI(colnln_part_0[1]))
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" CONVERGENCE AFTER"), Rep(1, [Dir("~3D")]), Lit(" ITERATIONS"), Lit("~%"), Lit("~%")], fa52)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("~%"),
+              Lit(" CONVERGENCE AFTER"),
+              Rep(1, [Dir("~3D")]),
+              Lit(" ITERATIONS"),
+              Lit("~%"),
+              Lit("~%"),
+            ],
+            fa52,
+          )
         }
         let mut cnt53 = i_max(0, (colapr_part_0[3] - 1 + 1) / 1)
         i = 1
@@ -529,7 +826,8 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         let mut cnt54 = i_max(0, (colapr_part_0[4] - 1 + 1) / 1)
         i = 1
         while cnt54 > 0 {
-          dmz[dmz_off + (i - 1)] = dmz[dmz_off + (i - 1)] + dqdmz[dqdmz_off + (i - 1)]
+          dmz[dmz_off + (i - 1)] = dmz[dmz_off + (i - 1)] +
+            dqdmz[dqdmz_off + (i - 1)]
           i = i + 1
           cnt54 = cnt54 - 1
         }
@@ -537,13 +835,25 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         continue tb1~
       }
       20 => {
-        if ((anfix < colout_part_0[0]) || (rnorm < colout_part_0[0])) && (colout_part_1[1] < 1) {
+        if (anfix < colout_part_0[0] || rnorm < colout_part_0[0]) &&
+          colout_part_1[1] < 1 {
           let fa55 : Array[FArg] = []
           fa55.push(AI(colnln_part_0[1]))
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" CONVERGENCE AFTER"), Rep(1, [Dir("~3D")]), Lit(" ITERATIONS"), Lit("~%"), Lit("~%")], fa55)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("~%"),
+              Lit(" CONVERGENCE AFTER"),
+              Rep(1, [Dir("~3D")]),
+              Lit(" ITERATIONS"),
+              Lit("~%"),
+              Lit("~%"),
+            ],
+            fa55,
+          )
         }
         iconv = 1
-        if colnln_part_0[3] == (-1) {
+        if colnln_part_0[3] == -1 {
           colnln_part_0[3] = 0
         }
         pc2 = 21
@@ -559,14 +869,27 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         while cnt56 > 0 {
           let fa57 : Array[FArg] = []
           fa57.push(AI(j))
-          fformat(colout_part_1[0], [Lit(" MESH VALUES FOR Z("), Rep(1, [Dir("~2D")]), Lit("),"), Lit("~%")], fa57)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit(" MESH VALUES FOR Z("),
+              Rep(1, [Dir("~2D")]),
+              Lit("),"),
+              Lit("~%"),
+            ],
+            fa57,
+          )
           let fa58 : Array[FArg] = []
           let mut di59 = j
           while di59 <= colapr_part_0[3] {
             fa58.push(AD(z[z_off + (di59 - 1)]))
             di59 = di59 + colord_part_0[2]
           }
-          fformat(colout_part_1[0], [Lit(" "), Rep(8, [Dir("~15,7,2,0,'*,,'DE")]), Lit("~%")], fa58)
+          fformat(
+            colout_part_1[0],
+            [Lit(" "), Rep(8, [Dir("~15,7,2,0,'*,,'DE")]), Lit("~%")],
+            fa58,
+          )
           j = j + 1
           cnt56 = cnt56 - 1
         }
@@ -576,10 +899,12 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
       22 => {
         ifin = 1
         if imesh == 2 {
-          let mv60 = errchk(xi, xi_off, z, z_off, dmz, dmz_off, valstr, valstr_off, ifin)
+          let mv60 = errchk(
+            xi, xi_off, z, z_off, dmz, dmz_off, valstr, valstr_off, ifin,
+          )
           ifin = mv60
         }
-        if (imesh == 1) || ((ifin == 0) && (colnln_part_0[3] != 2)) {
+        if imesh == 1 || (ifin == 0 && colnln_part_0[3] != 2) {
           pc2 = 26
           continue tb1~
         }
@@ -590,7 +915,18 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         if colout_part_1[1] < 1 {
           let fa61 : Array[FArg] = []
           fa61.push(AI(colnln_part_0[1]))
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" NO CONVERGENCE AFTER "), Rep(1, [Dir("~3D")]), Lit(" ITERATIONS"), Lit("~%"), Lit("~%")], fa61)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("~%"),
+              Lit(" NO CONVERGENCE AFTER "),
+              Rep(1, [Dir("~3D")]),
+              Lit(" ITERATIONS"),
+              Lit("~%"),
+              Lit("~%"),
+            ],
+            fa61,
+          )
         }
         pc2 = 25
         continue tb1~
@@ -600,7 +936,20 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
           let fa62 : Array[FArg] = []
           fa62.push(AD(relax))
           fa62.push(AD(relmin))
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" NO CONVERGENCE.  RELAXATION FACTOR ="), Rep(1, [Dir("~10,3,2,0,'*,,'DE")]), Lit(" IS TOO SMALL (LESS THAN"), Rep(1, [Dir("~10,3,2,0,'*,,'DE")]), Lit(")"), Lit("~%"), Lit("~%")], fa62)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("~%"),
+              Lit(" NO CONVERGENCE.  RELAXATION FACTOR ="),
+              Rep(1, [Dir("~10,3,2,0,'*,,'DE")]),
+              Lit(" IS TOO SMALL (LESS THAN"),
+              Rep(1, [Dir("~10,3,2,0,'*,,'DE")]),
+              Lit(")"),
+              Lit("~%"),
+              Lit("~%"),
+            ],
+            fa62,
+          )
         }
         pc2 = 25
         continue tb1~
@@ -608,7 +957,7 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
       25 => {
         iflag = -2
         noconv = noconv + 1
-        if (colnln_part_0[3] == 2) && (noconv > 1) {
+        if colnln_part_0[3] == 2 && noconv > 1 {
           return iflag
         }
         if colnln_part_0[3] == 0 {
@@ -628,13 +977,19 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         }
         colapr_part_0[1] = colapr_part_0[0]
         imesh = 1
-        if (iconv == 0) || (colmsh_part_0[1] >= colmsh_part_0[2]) || (colmsh_part_0[3] >= colmsh_part_0[2]) {
+        if iconv == 0 ||
+          colmsh_part_0[1] >= colmsh_part_0[2] ||
+          colmsh_part_0[3] >= colmsh_part_0[2] {
           imesh = 2
         }
-        if (colmsh_part_0[3] >= colmsh_part_0[2]) && (colmsh_part_0[1] < colmsh_part_0[2]) {
+        if colmsh_part_0[3] >= colmsh_part_0[2] &&
+          colmsh_part_0[1] < colmsh_part_0[2] {
           colmsh_part_0[3] = 1
         }
-        let mv64 = newmsh(imesh, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, valstr, valstr_off, slope, slope_off, accum, accum_off, nfxpnt, fixpnt)
+        let mv64 = newmsh(
+          imesh, xi, xi_off, xiold, xiold_off, z, z_off, dmz, dmz_off, valstr, valstr_off,
+          slope, slope_off, accum, accum_off, nfxpnt, fixpnt,
+        )
         imesh = mv64
         if colapr_part_0[0] <= colapr_part_0[2] {
           pc2 = 27
@@ -642,13 +997,25 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         }
         colapr_part_0[0] = colapr_part_0[0] / 2
         iflag = -1
-        if (iconv == 0) && (colout_part_1[1] < 1) {
+        if iconv == 0 && colout_part_1[1] < 1 {
           let fa65 : Array[FArg] = []
-          fformat(colout_part_1[0], [Lit("  (NO CONVERGENCE)"), Lit("~%")], fa65)
+          fformat(
+            colout_part_1[0],
+            [Lit("  (NO CONVERGENCE)"), Lit("~%")],
+            fa65,
+          )
         }
-        if (iconv == 1) && (colout_part_1[1] < 1) {
+        if iconv == 1 && colout_part_1[1] < 1 {
           let fa66 : Array[FArg] = []
-          fformat(colout_part_1[0], [Lit("  (PROBABLY TOLERANCES TOO STRINGENT, OR NMAX TOO "), Lit("SMALL)"), Lit("~%")], fa66)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("  (PROBABLY TOLERANCES TOO STRINGENT, OR NMAX TOO "),
+              Lit("SMALL)"),
+              Lit("~%"),
+            ],
+            fa66,
+          )
         }
         return iflag
       }
@@ -662,9 +1029,7 @@ pub fn contrl(xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double],
         pc2 = 1
         continue tb1~
       }
-      28 => {
-        return iflag
-      }
+      28 => return iflag
       _ => panic()
     }
   }

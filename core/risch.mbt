@@ -31,7 +31,7 @@ fn risch__rneg(a : Value) -> Value raise {
 }
 
 ///|
-fn risch__i(n : Int) -> Value {
+fn risch__i(n : Int32) -> Value {
   int(n)
 }
 
@@ -77,10 +77,9 @@ fn risch__errcatch_tags(f : () -> Value raise) -> Value raise {
   f() catch {
     LispError::Throw(tag, v) if eq(tag, q_rat_err) => merror(car(v), cdr(v))
     LispError::Throw(tag, _) if eq(tag, q_macsyma_quit) || eq(tag, q_errorsw) =>
-      with_special(q_ear_merror_signals__dolerror_p, t, () => merr(
-        "An error was caught by errcatch.",
-        [],
-      ))
+      with_special(q_ear_merror_signals__dolerror_p, t, () => {
+        merr("An error was caught by errcatch.", [])
+      })
     e => raise e
   }
 }
@@ -179,14 +178,8 @@ fn d_risch(exp_ : Value, risch_var : Value) -> Value raise {
   with_special(q_ear_integrator_level, Fix(0L), () => {
     let my_context = gensym(prefix="$ctxt")
     d_supcontext(list2(my_context, symval(q_context))) |> ignore
-    let r = rischint(exp_, risch_var) catch {
-      e => {
-        d_killcontext(list1(my_context)) |> ignore
-        raise e
-      }
-    }
-    d_killcontext(list1(my_context)) |> ignore
-    r
+    defer d_killcontext(list1(my_context)) |> ignore
+    rischint(exp_, risch_var)
   })
 }
 
@@ -259,7 +252,7 @@ fn spderivative1(
 }
 
 ///|
-fn polylogp(exp_ : Value, sub? : Value = Nil) -> Value raise {
+fn polylogp(exp_ : Value, sub~ : Value = Nil) -> Value raise {
   lbool(
     mqapplyp(exp_).truthy() &&
     eq(subfunname(exp_), q_d_li) &&
@@ -342,9 +335,11 @@ fn rischint(exp_ : Value, risch_intvar : Value) -> Value raise {
       if atom(cdr(z)) {
         disrep(car(z), risch_ratform)
       } else {
-        with_specials([(q_d_logsimp, t), (q_d__pcte_to_numlog, t)], () => simplify(
-          cons(list1(q_mplus), cons(disrep(car(z), risch_ratform), cdr(z))),
-        ))
+        with_specials([(q_d_logsimp, t), (q_d__pcte_to_numlog, t)], () => {
+          simplify(
+            cons(list1(q_mplus), cons(disrep(car(z), risch_ratform), cdr(z))),
+          )
+        })
       }
     },
   )
@@ -453,9 +448,9 @@ fn hypertrigint1(
   if isinop(result, q_p_integrate).truthy() {
     // Found an integral. Evaluate the result again.  *IN-RISCH-P* makes
     // sure that we do not call rischint again from the integrator.
-    with_special(q_ear_in_risch_p, t, () => meval(
-      list3(list1(q_d_ev), result, q_d_nouns),
-    ))
+    with_special(q_ear_in_risch_p, t, () => {
+      meval(list3(list1(q_d_ev), result, q_d_nouns))
+    })
   } else {
     result
   }
@@ -481,10 +476,9 @@ fn trigin1(risch__starexp : Value, risch_var : Value) -> Value raise {
       // back to trigonometric functions.  RISPLIT can ask sign() about an
       // expression that is not real, which throws to SIGN-IMAG-ERR here.
       // The integral is then left unevaluated.
-      let s = with_special(q_sign_imag_errp, Nil, () => catch_tag(
-        q_sign_imag_err,
-        () => risplit(yyy),
-      ))
+      let s = with_special(q_sign_imag_errp, Nil, () => {
+        catch_tag(q_sign_imag_err, () => risplit(yyy))
+      })
       if !(s is Cons(_)) {
         return list3(list1(q_p_integrate), risch__starexp, risch_var)
       }
@@ -492,10 +486,9 @@ fn trigin1(risch__starexp : Value, risch_var : Value) -> Value raise {
       let yyy_im0 = cdr(s)
       // E is locally constant iff its derivative vanishes.
       fn locally_const_p(e : Value) -> Value raise {
-        let e = with_specials([(q_d_exponentialize, t), (q_d_logarc, t)], () => radcan1(
-          resimplify(e),
-          risch_var,
-        ))
+        let e = with_specials([(q_d_exponentialize, t), (q_d_logarc, t)], () => {
+          radcan1(resimplify(e), risch_var)
+        })
         lbool(
           freeof(risch_var, e).truthy() ||
           zerop1(radcan1(sdiff(e, risch_var), risch_var)).truthy(),
@@ -503,12 +496,16 @@ fn trigin1(risch__starexp : Value, risch_var : Value) -> Value raise {
       }
 
       // Strip locally constant parts (unsolved integrals survive this).
-      let yyy_re : Value = if car(risch__errcatch(() => locally_const_p(yyy_re0))).truthy() {
+      let yyy_re : Value = if car(
+          risch__errcatch(() => locally_const_p(yyy_re0)),
+        ).truthy() {
         Fix(0L)
       } else {
         yyy_re0
       }
-      let yyy_im : Value = if car(risch__errcatch(() => locally_const_p(yyy_im0))).truthy() {
+      let yyy_im : Value = if car(
+          risch__errcatch(() => locally_const_p(yyy_im0)),
+        ).truthy() {
         Fix(0L)
       } else {
         yyy_im0
@@ -523,9 +520,9 @@ fn trigin1(risch__starexp : Value, risch_var : Value) -> Value raise {
       )
       // The result can contain solvable integrals. Look for this case.
       if isinop(result, q_p_integrate).truthy() {
-        with_special(q_ear_in_risch_p, t, () => sratsimp(
-          meval(list3(list1(q_d_ev), result, q_d_nouns)),
-        ))
+        with_special(q_ear_in_risch_p, t, () => {
+          sratsimp(meval(list3(list1(q_d_ev), result, q_d_nouns)))
+        })
       } else {
         result
       }
@@ -552,15 +549,22 @@ fn tryrisch(
     risch_expflag = t
   }
   let (y0, risch_logptdx, ei) = rischlogdprog(
-    exp_, risch_ratform, risch_intvar, risch_liflag, risch_var, risch_expflag,
-    risch_mainvar, risch_expint, risch_degree,
+    exp_, risch_ratform, risch_intvar, risch_liflag, risch_var, risch_expflag, risch_mainvar,
+    risch_expint, risch_degree,
   )
   let mut risch_y = y0
   let mut risch_expint = ei
   for rat in risch_logptdx.iter() {
     let (v, ei2, es2) = rischlogeprog_mv(
-      rat, risch_ratform, Nil, risch_intvar, risch_expstuff, risch_var, risch_expflag,
-      risch_mainvar, risch_expint,
+      rat,
+      risch_ratform,
+      Nil,
+      risch_intvar,
+      risch_expstuff,
+      risch_var,
+      risch_expflag,
+      risch_mainvar,
+      risch_expint,
     )
     risch_expint = ei2
     risch_expstuff = es2
@@ -616,10 +620,7 @@ fn rischfprog(
   let a = cdr(ratrep_star(dprog_ret))
   let vl = symval(q_varlist)
   let b = with_specials(
-    [
-      (q_varlist, vl),
-      (q_genvar, subseq(symval(q_genvar), 0, end=length(vl))),
-    ],
+    [(q_varlist, vl), (q_genvar, subseq(symval(q_genvar), 0, end=length(vl)))],
     () => mapcar(p => eprog(p, risch_ratform, risch_var, Nil), risch_logptdx),
   )
   cons(a, b)
@@ -640,8 +641,7 @@ fn rischlogdprog(
   let mut risch_expint = risch_expint
   let mut ans = cons(Fix(0L), Fix(1L))
   let mut risch_logptdx : Value = Nil
-  if pcoefp(cdr(ratarg)).truthy() ||
-    pointergp(risch_var, cadr(ratarg)).truthy() {
+  if pcoefp(cdr(ratarg)).truthy() || pointergp(risch_var, cadr(ratarg)).truthy() {
     let (v, ei) = rischlogpoly(
       ratarg, risch_ratform, risch_intvar, risch_liflag, risch_var, risch_expflag,
       risch_mainvar, risch_expint, risch_degree,
@@ -687,10 +687,7 @@ fn rischlogdprog(
           risch__rt(cdr(thebpg), ratdenominator(deriv)),
         )
         let thebot = pexpt(arootf, kxv)
-        ans = risch__rp(
-          ans,
-          ratqu(risch__rneg(prod2), risch__rt(kxv, thebot)),
-        )
+        ans = risch__rp(ans, ratqu(risch__rneg(prod2), risch__rt(kxv, thebot)))
         thetop = risch__rp(
           prod1,
           ratqu(spderivative(prod2, risch_mainvar), kxv),
@@ -720,11 +717,7 @@ fn rischlogdprog(
     risch_wholepart, risch_ratform, risch_intvar, risch_liflag, risch_var, risch_expflag,
     risch_mainvar, risch_expint, risch_degree,
   )
-  (
-    rischadd(list1(ratqu(thetop, ratdenominator(ans))), v),
-    risch_logptdx,
-    ei,
-  )
+  (rischadd(list1(ratqu(thetop, ratdenominator(ans))), v), risch_logptdx, ei)
 }
 
 ///|
@@ -1001,10 +994,9 @@ fn getfncoeff_mv(
         return impl_(cdr(a))
       }
       if matanp(newfn).truthy() && memq(q_d__pcti, symval(q_varlist)).truthy() {
-        with_specials([(q_d_logarc, t), (q_d_logexpand, q_d_all)], () => rplaca(
-          a,
-          d_expand(resimplify(car(a))),
-        ))
+        with_specials([(q_d_logarc, t), (q_d_logexpand, q_d_all)], () => {
+          rplaca(a, d_expand(resimplify(car(a))))
+        })
         |> ignore
         return impl_(a)
       }
@@ -1024,13 +1016,11 @@ fn getfncoeff_mv(
       while vl is Cons(_) {
         if !atom(car(vl)) &&
           alike1(leadop(car(vl)), leadop(newfn)).truthy() &&
-          (
-            if mlogp(newfn).truthy() {
-              logequiv(car(vl), newfn, risch_intvar).truthy()
-            } else {
-              alike1(car(vl), newfn).truthy()
-            }
-          ) {
+          (if mlogp(newfn).truthy() {
+            logequiv(car(vl), newfn, risch_intvar).truthy()
+          } else {
+            alike1(car(vl), newfn).truthy()
+          }) {
           rplaca(cddar(a), car(vl)) |> ignore
           break
         }
@@ -1534,7 +1524,10 @@ fn rischexpvar(
       while true {
         // l3
         lcm = risch__rp(
-          risch__rt(car(risch_y), pexpt(list3(risch_mainvar, Fix(1L), Fix(1L)), k)),
+          risch__rt(
+            car(risch_y),
+            pexpt(list3(risch_mainvar, Fix(1L), Fix(1L)), k),
+          ),
           lcm,
         )
         k = one_plus(k)
@@ -1577,19 +1570,22 @@ fn rischexpvar(
       risch_var,
     )
     // DENOM MAY BE 0
-    let yd = risch__rt(ratdenominator(tt), if zerop(risch_alphar) {
-      polcoef(s, risch_gamma, risch_var)
-    } else {
-      match denom_mode {
-        0 => ratti(risch_alphar, polcoef(r, risch_beta, risch_var), t)
-        1 => polcoef(s, risch_gamma, risch_var)
-        _ =>
-          ratpl(
-            ratti(risch_alphar, polcoef(r, risch_beta, risch_var), t),
-            polcoef(s, risch_gamma, risch_var),
-          )
-      }
-    })
+    let yd = risch__rt(
+      ratdenominator(tt),
+      if zerop(risch_alphar) {
+        polcoef(s, risch_gamma, risch_var)
+      } else {
+        match denom_mode {
+          0 => ratti(risch_alphar, polcoef(r, risch_beta, risch_var), t)
+          1 => polcoef(s, risch_gamma, risch_var)
+          _ =>
+            ratpl(
+              ratti(risch_alphar, polcoef(r, risch_beta, risch_var), t),
+              polcoef(s, risch_gamma, risch_var),
+            )
+        }
+      },
+    )
     let mut yalpha : Value = Nil
     if rzerop(yd).truthy() {
       if pzerop(yn).truthy() {
@@ -1715,15 +1711,8 @@ fn lsa(mm : Value) -> (Value, Value) raise {
     // with the symbol *JM*.
     mtoa(q_ear_jm, int(length(mm)), int(d), mm) |> ignore
     let risch_m = tfgeli(q_ear_jm, int(length(mm)), int(d))
-    if (
-        car(risch_m) is Nil &&
-        cadr(risch_m) is Nil &&
-        length(mm) < d - 1
-      ) ||
-      (
-        car(risch_m).truthy() &&
-        length(car(risch_m)) > length(mm) - (d - 1)
-      ) {
+    if (car(risch_m) is Nil && cadr(risch_m) is Nil && length(mm) < d - 1) ||
+      (car(risch_m).truthy() && length(car(risch_m)) > length(mm) - (d - 1)) {
       return (q_singular, risch_m)
     } else if cadr(risch_m).truthy() {
       return (q_inconsistent, risch_m)
@@ -1848,11 +1837,11 @@ fn rischexplog(
     return if flag is Nil { rzero() } else { rischzero() }
   }
   let p = findpr(
-    cdr(partfrac(a, risch_var)),
-    cdr(partfrac(f, risch_var)),
-    risch_y,
-    risch_mainvar,
-  ).0
+      cdr(partfrac(a, risch_var)),
+      cdr(partfrac(f, risch_var)),
+      risch_y,
+      risch_mainvar,
+    ).0
   let mut lcm = plcm(ratdenominator(a), p)
   risch_y = ratpl(spderivative(cons(Fix(1L), p), risch_mainvar), ratqu(f, p))
   lcm = plcm(lcm, ratdenominator(risch_y))
@@ -2037,7 +2026,15 @@ fn rischexplog(
     } else if st == s_back {
       if minusp(mu) {
         return if flag.truthy() {
-          cxerfarg(rzero(), expg, n, a, risch_ratform, risch_intvar, risch_mainvar)
+          cxerfarg(
+            rzero(),
+            expg,
+            n,
+            a,
+            risch_ratform,
+            risch_intvar,
+            risch_mainvar,
+          )
         } else {
           Nil
         }
@@ -2179,7 +2176,15 @@ fn rischexplog(
       return if flag is Nil {
         Nil
       } else if fromlsa {
-        cxerfarg(rzero(), expg, n, a, risch_ratform, risch_intvar, risch_mainvar)
+        cxerfarg(
+          rzero(),
+          expg,
+          n,
+          a,
+          risch_ratform,
+          risch_intvar,
+          risch_mainvar,
+        )
       } else {
         cxerfarg(
           ratqu(risch__rt(risch_y, rexpg_n()), p),
@@ -2215,10 +2220,7 @@ fn rischexplog(
       st = s_rmuloop
     } else if st == s_rmuloop {
       vector = cons(
-        ratqu(
-          polcoef(ratnumerator(temp), rmu, risch_var),
-          ratdenominator(temp),
-        ),
+        ratqu(polcoef(ratnumerator(temp), rmu, risch_var), ratdenominator(temp)),
         vector,
       )
       rmu = one_minus(rmu)
@@ -2451,7 +2453,9 @@ fn cxerfarg(
       let exparg = cadr(x)
       let exppoly = caddr(x)
       let nerf = {
-        let v = erfarg2(exparg, coef, risch_ratform, risch_intvar, risch_mainvar)
+        let v = erfarg2(
+          exparg, coef, risch_ratform, risch_intvar, risch_mainvar,
+        )
         if v.truthy() {
           v
         } else {
@@ -2582,9 +2586,9 @@ fn intsetup(exp_ : Value, risch__starvar : Value) -> (Value, Value) raise {
             cons(
               risch__starvar,
               nreverse(
-                sort_list(append(dlist, Nil), (a, b) => intgreat(
-                    a, b, risch__starvar,
-                  ).truthy()),
+                sort_list(append(dlist, Nil), (a, b) => {
+                  intgreat(a, b, risch__starvar).truthy()
+                }),
               ),
             ),
           ),

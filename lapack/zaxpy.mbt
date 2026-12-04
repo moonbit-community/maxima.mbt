@@ -2,13 +2,21 @@
 // share/lapack/{blas,lapack}/zaxpy.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine ZAXPY (share/lapack/{blas,lapack}/zaxpy.lisp).
-pub fn zaxpy(n : Int, za : Complex, zx : FixedArray[Complex], zx_off : Int, incx : Int, zy : FixedArray[Complex], zy_off : Int, incy : Int) -> Unit {
-  let mut i : Int = 0
-  let mut ix : Int = 0
-  let mut iy : Int = 0
+pub fn zaxpy(
+  n : Int32,
+  za : Complex,
+  zx : FixedArray[Complex],
+  zx_off : Int32,
+  incx : Int32,
+  zy : FixedArray[Complex],
+  zy_off : Int32,
+  incy : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut iy : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -16,25 +24,28 @@ pub fn zaxpy(n : Int, za : Complex, zx : FixedArray[Complex], zx_off : Int, incx
         if n <= 0 {
           return
         }
-        if (dcabs1(za)) == 0.0 {
+        if dcabs1(za) == 0.0 {
           return
         }
-        if (incx == 1) && (incy == 1) {
+        if incx == 1 && incy == 1 {
           pc2 = 1
           continue tb1~
         }
         ix = 1
         iy = 1
         if incx < 0 {
-          ix = ((1 - n) * incx) + 1
+          ix = (1 - n) * incx + 1
         }
         if incy < 0 {
-          iy = ((1 - n) * incy) + 1
+          iy = (1 - n) * incy + 1
         }
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          zy[zy_off + (iy - 1)] = c_add(zy[zy_off + (iy - 1)], c_mul(za, zx[zx_off + (ix - 1)]))
+          zy[zy_off + (iy - 1)] = c_add(
+            zy[zy_off + (iy - 1)],
+            c_mul(za, zx[zx_off + (ix - 1)]),
+          )
           ix = ix + incx
           iy = iy + incy
           i = i + 1
@@ -46,15 +57,16 @@ pub fn zaxpy(n : Int, za : Complex, zx : FixedArray[Complex], zx_off : Int, incx
         let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          zy[zy_off + (i - 1)] = c_add(zy[zy_off + (i - 1)], c_mul(za, zx[zx_off + (i - 1)]))
+          zy[zy_off + (i - 1)] = c_add(
+            zy[zy_off + (i - 1)],
+            c_mul(za, zx[zx_off + (i - 1)]),
+          )
           i = i + 1
           cnt4 = cnt4 - 1
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

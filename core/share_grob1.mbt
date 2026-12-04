@@ -36,7 +36,11 @@ fn grob1__sum(l : Value) -> Value raise {
 
 ///|
 /// `(mapcar f a b)`: stops at the shorter list.
-fn grob1__map2(f : (Value, Value) -> Value raise, a : Value, b : Value) -> Value raise {
+fn grob1__map2(
+  f : (Value, Value) -> Value raise,
+  a : Value,
+  b : Value,
+) -> Value raise {
   let c = Collector::new()
   let mut a = a
   let mut b = b
@@ -63,11 +67,11 @@ fn grob1__ordexp(a : Value, b : Value) -> Bool raise {
 ///|
 /// Maclisp QUOTIENT on integers.
 fn grob1__quotient(a : Value, b : Value) -> Value raise {
-  num_truncate(a, b=b).0
+  num_truncate(a, b~).0
 }
 
 ///|
-fn d_stand(d_liste : Value, ordre? : Value = q_ordlex) -> Value raise {
+fn d_stand(d_liste : Value, ordre~ : Value = q_ordlex) -> Value raise {
   let lis = lire(d_liste, ordre)
   let base = grob1__grobner(lis, ordre)
   cons(list1(q_mlist), mapcar(w => d_decode_poly(w, Nil), base))
@@ -124,10 +128,11 @@ fn lire(mliste : Value, ordexp0 : Value) -> Value raise {
     lisp_error("bad rat form") |> ignore
   }
   mapcar(
-    u => sort_list(lire2(cadr(u), reverse(cadddr(caadr(mliste)))), (v, w) => ordexp(
-        cdr(v),
-        cdr(w),
-      ).truthy()),
+    u => {
+      sort_list(lire2(cadr(u), reverse(cadddr(caadr(mliste)))), (v, w) => {
+        ordexp(cdr(v), cdr(w)).truthy()
+      })
+    },
     cdr(mliste),
   )
 }
@@ -198,10 +203,7 @@ fn ordpairs(p1 : Value, p2 : Value) -> Value raise {
       equal(exp1, exp2) &&
       (
         grob1__ordexp(caadr(p2), caadr(p1)) ||
-        (
-          equal(caadr(p1), caadr(p2)) &&
-          grob1__ordexp(cdadr(p2), cdadr(p1))
-        )
+        (equal(caadr(p1), caadr(p2)) && grob1__ordexp(cdadr(p2), cdadr(p1)))
       )
     ),
   )
@@ -254,7 +256,9 @@ fn n_gpol(p1 : Value, p2 : Value) -> Value raise {
       }
       q = cdr(q)
     } else {
-      p = cdr(rplacd(p, cons(cons(macmoins(Fix(0L), caar(q)), cdar(q)), cdr(p))))
+      p = cdr(
+        rplacd(p, cons(cons(macmoins(Fix(0L), caar(q)), cdar(q)), cdr(p))),
+      )
       q = cdr(q)
     }
   }
@@ -520,16 +524,16 @@ fn grob1__critere3(exp : Value, exp1 : Value, exp2 : Value) -> Value raise {
     } else if grob1__ordexp(exph, exp) {
       return Nil
     } else if !minusp(grob1__min(grob1__minus(exp, exph))) &&
-      {
+      ({
         let exph1 = grob1__map2((x, y) => num_max(x, y), exph, exp1)
         grob1__ordexp(exp, exph1) ||
         (equal(exp, exph1) && grob1__ordexp(exp2, exph))
-      } &&
-      {
+      }) &&
+      ({
         let exph2 = grob1__map2((x, y) => num_max(x, y), exph, exp2)
         grob1__ordexp(exp, exph2) ||
         (equal(exp, exph2) && grob1__ordexp(exp1, exph))
-      } {
+      }) {
       return l1
     }
     l1 = l3
@@ -602,7 +606,9 @@ fn grob1__grobner(gener : Value, ordexp0 : Value) -> Value raise {
   }
   let paires = cons(
     Nil,
-    sort_list(pc.result(), (a, b) => funcall(symval(q_ordpairs), [a, b]).truthy()),
+    sort_list(pc.result(), (a, b) => {
+      funcall(symval(q_ordpairs), [a, b]).truthy()
+    }),
   )
   // parcourir les paires
   let mut l = vivier(paires)
@@ -890,13 +896,12 @@ fn sousp(mon : Value, esc : Value) -> Value raise {
 /// standard
 fn umat(basli : Value, base : Value) -> Value raise {
   mapcar(
-    u => divise(
-      cons(
-        cons(Fix(1L), rplaca(copy_tree(u), num_add(car(u), Fix(1L)))),
-        Nil,
-      ),
-      base,
-    ),
+    u => {
+      divise(
+        cons(cons(Fix(1L), rplaca(copy_tree(u), num_add(car(u), Fix(1L)))), Nil),
+        base,
+      )
+    },
     basli,
   )
 }
@@ -938,18 +943,22 @@ fn elimpol(base : Value, ordexp0 : Value, var1 : Value) -> Value raise {
   defer unbind(bd)
   set(q_d_ratmx, t) |> ignore
   let esc = escalier(base)
-  with_special(q_d_ratmx, t, () => if dim_1(esc).truthy() {
-    Fix(1L)
-  } else if dim0(esc).truthy() {
-    d_charpoly(
-      matmac(
-        sort_list(sous_esc(esc), (a, b) => funcall(symval(q_ordexp), [a, b]).truthy()),
-        base,
-      ),
-      var1,
-    )
-  } else {
-    Str("dimension positive")
+  with_special(q_d_ratmx, t, () => {
+    if dim_1(esc).truthy() {
+      Fix(1L)
+    } else if dim0(esc).truthy() {
+      d_charpoly(
+        matmac(
+          sort_list(sous_esc(esc), (a, b) => {
+            funcall(symval(q_ordexp), [a, b]).truthy()
+          }),
+          base,
+        ),
+        var1,
+      )
+    } else {
+      Str("dimension positive")
+    }
   })
 }
 
@@ -977,9 +986,9 @@ fn decpol(a : Value) -> Value raise {
 
 ///|
 fn decode(lpol : Value, lvar : Value) -> Value raise {
-  with_special(q_lvar, lvar, () => meval(
-    cons(list1(q_mlist), mapcar(x => decpol(x), lpol)),
-  ))
+  with_special(q_lvar, lvar, () => {
+    meval(cons(list1(q_mlist), mapcar(x => decpol(x), lpol)))
+  })
 }
 
 ///|

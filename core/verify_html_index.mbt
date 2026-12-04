@@ -28,11 +28,7 @@ fn verify_html_index__code_pairs() -> Array[(Value, Value)] raise {
           rx_pregexp_quote(Str(c.to_string()))
         }
         let code = rx_pregexp_quote(
-          Str(
-            string_downcase(
-              format_to_string("_~4,'0x", [int(c.to_int())]),
-            ),
-          ),
+          Str(string_downcase(format_to_string("_~4,'0x", [int(c.to_int())]))),
         )
         pairs.push((code, regexp_quoted))
       }
@@ -72,9 +68,11 @@ fn get_text_topics() -> Value raise {
   let text_topics = symval(q_ear_text_topics)
   clrhash(text_topics) |> ignore
   maphash(
-    (_k, v) => for table in v.iter() {
-      // We don't care what the value is.
-      maphash((topic, _v) => sethash(topic, text_topics, t) |> ignore, table)
+    (_k, v) => {
+      for table in v.iter() {
+        // We don't care what the value is.
+        maphash((topic, _v) => sethash(topic, text_topics, t) |> ignore, table)
+      }
     },
     symval(q_ear_info_tables),
   )
@@ -115,7 +113,10 @@ fn verify_html_index() -> Value raise {
         format(
           Nil,
           "Number of HTML entries (~A) does not match text entries (~A)~%",
-          [int(hash_table_count(html_index)), int(hash_table_count(text_topics))],
+          [
+            int(hash_table_count(html_index)),
+            int(hash_table_count(text_topics)),
+          ],
         ),
       ),
     )
@@ -148,7 +149,7 @@ fn verify_html_index() -> Value raise {
       format(s, "~D ~A:~% ~{~S~^ ~}", [
         int(length(diffs)),
         Str(prefix_msg),
-        list(list_to_array(diffs)[0:displayed_length].to_array()),
+        list(list_to_array(diffs)[0:displayed_length].to_owned()),
       ])
       |> ignore
       if diff_length > max_display_length {
@@ -169,10 +170,8 @@ fn verify_html_index() -> Value raise {
   )
   // Return true if there a no extra or missing entries.
   lbool(
-    !(
-      symval(q_ear_extra_html_entries).truthy() ||
-      symval(q_ear_missing_html_entries).truthy()
-    ),
+    !(symval(q_ear_extra_html_entries).truthy() ||
+    symval(q_ear_missing_html_entries).truthy()),
   )
 }
 
@@ -180,7 +179,7 @@ fn verify_html_index() -> Value raise {
 /// Undocumented Maxima function to verify the HTML index so it can be
 /// easily run from the REPL.  Mostly for debugging.  The optional arg TIMEP
 /// will call TIME to show how long it took to run the verification.
-fn d_verify_html_index(timep? : Value = Nil) -> Value raise {
+fn d_verify_html_index(timep~ : Value = Nil) -> Value raise {
   if timep.truthy() {
     // (time (verify-html-index))
     let t0 = cpu_time()

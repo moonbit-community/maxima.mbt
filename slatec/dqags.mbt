@@ -2,19 +2,33 @@
 // src/numerical/slatec/dqags.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAGS (numerical/slatec/dqags.lisp).
-pub fn dqags(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Double, epsrel : Double, result : Double, abserr : Double, neval : Int, ier : Int, limit : Int, lenw : Int, last_ : Int, iwork : FixedArray[Int], work : FixedArray[Double]) -> (Double, Double, Int, Int, Int) raise {
+pub fn dqags(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  epsabs : Double,
+  epsrel : Double,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  limit : Int32,
+  lenw : Int32,
+  last_ : Int32,
+  iwork : FixedArray[Int32],
+  work : FixedArray[Double],
+) -> (Double, Double, Int32, Int32, Int32) raise {
   let mut result = result
   let mut abserr = abserr
   let mut neval = neval
   let mut ier = ier
   let mut last_ = last_
-  let mut lvl : Int = 0
-  let mut l1 : Int = 0
-  let mut l2 : Int = 0
-  let mut l3 : Int = 0
+  let mut lvl : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut l3 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -24,14 +38,35 @@ pub fn dqags(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Doub
         last_ = 0
         result = 0.0
         abserr = 0.0
-        if (limit < 1) || (lenw < (limit * 4)) {
+        if limit < 1 || lenw < limit * 4 {
           pc2 = 1
           continue tb1~
         }
         l1 = limit + 1
         l2 = limit + l1
         l3 = limit + l2
-        let (mv3, mv4, mv5, mv6, mv7) = dqagse(f, a, b, epsabs, epsrel, limit, result, abserr, neval, ier, work, 1 - 1, work, l1 - 1, work, l2 - 1, work, l3 - 1, iwork, last_)
+        let (mv3, mv4, mv5, mv6, mv7) = dqagse(
+          f,
+          a,
+          b,
+          epsabs,
+          epsrel,
+          limit,
+          result,
+          abserr,
+          neval,
+          ier,
+          work,
+          1 - 1,
+          work,
+          l1 - 1,
+          work,
+          l2 - 1,
+          work,
+          l3 - 1,
+          iwork,
+          last_,
+        )
         result = mv3
         abserr = mv4
         neval = mv5
@@ -50,9 +85,7 @@ pub fn dqags(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Doub
         }
         return (result, abserr, neval, ier, last_)
       }
-      2 => {
-        return (result, abserr, neval, ier, last_)
-      }
+      2 => return (result, abserr, neval, ier, last_)
       _ => panic()
     }
   }

@@ -2,45 +2,98 @@
 // share/{hompack/lisp,lapack/blas}/rootqs.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 fn rootqs_dd01(p0 : Double, p1 : Double, dels : Double) -> Double {
-  (p1 + (-p0)) / dels
+  (p1 + -p0) / dels
 }
 
 ///|
-fn rootqs_dd001(p0 : Double, pp0 : Double, p1 : Double, dels : Double) -> Double {
-  ((rootqs_dd01(p0, p1, dels)) - pp0) / dels
+fn rootqs_dd001(
+  p0 : Double,
+  pp0 : Double,
+  p1 : Double,
+  dels : Double,
+) -> Double {
+  (rootqs_dd01(p0, p1, dels) - pp0) / dels
 }
 
 ///|
-fn rootqs_dd011(p0 : Double, p1 : Double, pp1 : Double, dels : Double) -> Double {
-  (pp1 - (rootqs_dd01(p0, p1, dels))) / dels
+fn rootqs_dd011(
+  p0 : Double,
+  p1 : Double,
+  pp1 : Double,
+  dels : Double,
+) -> Double {
+  (pp1 - rootqs_dd01(p0, p1, dels)) / dels
 }
 
 ///|
-fn rootqs_dd0011(p0 : Double, pp0 : Double, p1 : Double, pp1 : Double, dels : Double) -> Double {
-  ((rootqs_dd011(p0, p1, pp1, dels)) - (rootqs_dd001(p0, pp0, p1, dels))) / dels
+fn rootqs_dd0011(
+  p0 : Double,
+  pp0 : Double,
+  p1 : Double,
+  pp1 : Double,
+  dels : Double,
+) -> Double {
+  (rootqs_dd011(p0, p1, pp1, dels) - rootqs_dd001(p0, pp0, p1, dels)) / dels
 }
 
 ///|
-fn rootqs_qofs(p0 : Double, pp0 : Double, p1 : Double, pp1 : Double, dels : Double, s : Double) -> Double {
-  ((((((rootqs_dd0011(p0, pp0, p1, pp1, dels)) * (s - dels)) + (rootqs_dd001(p0, pp0, p1, dels))) * s) + pp0) * s) + p0
+fn rootqs_qofs(
+  p0 : Double,
+  pp0 : Double,
+  p1 : Double,
+  pp1 : Double,
+  dels : Double,
+  s : Double,
+) -> Double {
+  (
+    (
+      rootqs_dd0011(p0, pp0, p1, pp1, dels) * (s - dels) +
+      rootqs_dd001(p0, pp0, p1, dels)
+    ) *
+    s +
+    pp0
+  ) *
+  s +
+  p0
 }
 
 ///|
 /// Translated from HOMPACK routine ROOTQS (share/{hompack/lisp,lapack/blas}/rootqs.lisp).
-pub fn rootqs(n : Int, nfe : Int, iflag : Int, lenqr : Int, relerr : Double, abserr : Double, y : FixedArray[Double], yp : FixedArray[Double], yold : FixedArray[Double], ypold : FixedArray[Double], a : FixedArray[Double], qr : FixedArray[Double], pivot : FixedArray[Int], pp : FixedArray[Double], rhovec : FixedArray[Double], z : FixedArray[Double], dz : FixedArray[Double], work : FixedArray[Double], work_off : Int, par : FixedArray[Double], ipar : FixedArray[Int]) -> (Int, Int) raise {
+pub fn rootqs(
+  n : Int32,
+  nfe : Int32,
+  iflag : Int32,
+  lenqr : Int32,
+  relerr : Double,
+  abserr : Double,
+  y : FixedArray[Double],
+  yp : FixedArray[Double],
+  yold : FixedArray[Double],
+  ypold : FixedArray[Double],
+  a : FixedArray[Double],
+  qr : FixedArray[Double],
+  pivot : FixedArray[Int32],
+  pp : FixedArray[Double],
+  rhovec : FixedArray[Double],
+  z : FixedArray[Double],
+  dz : FixedArray[Double],
+  work : FixedArray[Double],
+  work_off : Int32,
+  par : FixedArray[Double],
+  ipar : FixedArray[Int32],
+) -> (Int32, Int32) raise {
   let mut nfe = nfe
   let mut iflag = iflag
   let mut brack : Bool = false
-  let mut istep : Int = 0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut lcode : Int = 0
-  let mut limit : Int = 0
-  let mut np1 : Int = 0
-  let mut zu : Int = 0
+  let mut istep : Int32 = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut lcode : Int32 = 0
+  let mut limit : Int32 = 0
+  let mut np1 : Int32 = 0
+  let mut zu : Int32 = 0
   let mut aerr : Double = 0.0
   let mut dels : Double = 0.0
   let mut one : Double = 0.0
@@ -62,18 +115,18 @@ pub fn rootqs(n : Int, nfe : Int, iflag : Int, lenqr : Int, relerr : Double, abs
   tb1~: while true {
     match pc2 {
       0 => {
-        one = (Float::from_double(1.0)).to_double()
-        zero = (Float::from_double(0.0)).to_double()
+        one = Float::from_double(1.0).to_double()
+        zero = Float::from_double(0.0).to_double()
         u = d1mach(4)
         rerr = d_max(relerr, u)
         aerr = d_max(abserr, zero)
         np1 = n + 1
-        limit = 2 * ((f_int(-(f_log10(aerr + (rerr * (dnrm2(np1, y, 0, 1))))))) + 1)
+        limit = 2 * (f_int(-f_log10(aerr + rerr * dnrm2(np1, y, 0, 1))) + 1)
         zu = n + 2
         dcopy(np1, y, 0, 1, dz, 0, 1)
         daxpy(np1, -one, yold, 0, 1, dz, 0, 1)
         dels = dnrm2(np1, dz, 0, 1)
-        sa = (Float::from_double(0.0)).to_double()
+        sa = Float::from_double(0.0).to_double()
         sb = dels
         lcode = 1
         pc2 = 1
@@ -89,7 +142,15 @@ pub fn rootqs(n : Int, nfe : Int, iflag : Int, lenqr : Int, relerr : Double, abs
           pc2 = 2
           continue tb1~
         }
-        qsout = (rootqs_qofs(yold[np1 - 1], ypold[np1 - 1], y[np1 - 1], yp[np1 - 1], dels, sout)) - ((Float::from_double(1.0)).to_double())
+        qsout = rootqs_qofs(
+            yold[np1 - 1],
+            ypold[np1 - 1],
+            y[np1 - 1],
+            yp[np1 - 1],
+            dels,
+            sout,
+          ) -
+          Float::from_double(1.0).to_double()
         pc2 = 1
         continue tb1~
       }
@@ -101,7 +162,14 @@ pub fn rootqs(n : Int, nfe : Int, iflag : Int, lenqr : Int, relerr : Double, abs
         let mut cnt7 = i_max(0, (np1 - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
-          z[i - 1] = rootqs_qofs(yold[i - 1], ypold[i - 1], y[i - 1], yp[i - 1], dels, sa)
+          z[i - 1] = rootqs_qofs(
+            yold[i - 1],
+            ypold[i - 1],
+            y[i - 1],
+            yp[i - 1],
+            dels,
+            sa,
+          )
           i = i + 1
           cnt7 = cnt7 - 1
         }
@@ -111,26 +179,29 @@ pub fn rootqs(n : Int, nfe : Int, iflag : Int, lenqr : Int, relerr : Double, abs
         istep = 1
         while cnt8 > 0 {
           tb9~: while true {
-            let mut cnt10 = i_max(0, (((zu + (2 * n)) + 1) - zu + 1) / 1)
+            let mut cnt10 = i_max(0, (zu + 2 * n + 1 - zu + 1) / 1)
             j = zu
             while cnt10 > 0 {
-              work[work_off + (j - 1)] = (Float::from_double(0.0)).to_double()
+              work[work_off + (j - 1)] = Float::from_double(0.0).to_double()
               j = j + 1
               cnt10 = cnt10 - 1
             }
             lambda_ = z[np1 - 1]
-            if iflag == (-2) {
-              rhojs(a, 0, lambda_, z, 0, qr, 0, lenqr, pivot, 0, pp, 0, par, 0, ipar, 0)
+            if iflag == -2 {
+              rhojs(
+                a, 0, lambda_, z, 0, qr, 0, lenqr, pivot, 0, pp, 0, par, 0, ipar,
+                0,
+              )
               let mv11 = rho(a, 0, lambda_, z, 0, rhovec, 0, par, 0, ipar, 0)
               lambda_ = mv11
-            } else if iflag == (-1) {
+            } else if iflag == -1 {
               fjacs(z, 0, qr, 0, lenqr, pivot, 0)
               dscal(lenqr, lambda_, qr, 0, 1)
-              sigma = ((Float::from_double(1.0)).to_double()) - lambda_
+              sigma = Float::from_double(1.0).to_double() - lambda_
               let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
               j = 1
               while cnt12 > 0 {
-                qr[pivot[j - 1] - 1] = (qr[pivot[j - 1] - 1]) + sigma
+                qr[pivot[j - 1] - 1] = qr[pivot[j - 1] - 1] + sigma
                 j = j + 1
                 cnt12 = cnt12 - 1
               }
@@ -146,7 +217,8 @@ pub fn rootqs(n : Int, nfe : Int, iflag : Int, lenqr : Int, relerr : Double, abs
               let mut cnt13 = i_max(0, (n - 1 + 1) / 1)
               j = 1
               while cnt13 > 0 {
-                qr[pivot[j - 1] - 1] = (qr[pivot[j - 1] - 1]) + ((Float::from_double(1.0)).to_double())
+                qr[pivot[j - 1] - 1] = qr[pivot[j - 1] - 1] +
+                  Float::from_double(1.0).to_double()
                 j = j + 1
                 cnt13 = cnt13 - 1
               }
@@ -156,23 +228,30 @@ pub fn rootqs(n : Int, nfe : Int, iflag : Int, lenqr : Int, relerr : Double, abs
               daxpy(n, -one, a, 0, 1, pp, 0, 1)
               daxpy(n, -lambda_, pp, 0, 1, rhovec, 0, 1)
             }
-            rhovec[np1 - 1] = (Float::from_double(0.0)).to_double()
+            rhovec[np1 - 1] = Float::from_double(0.0).to_double()
             nfe = nfe + 1
-            let mv14 = pcgqs(n, qr, lenqr, pivot, pp, yp, rhovec, dz, work, work_off, iflag)
+            let mv14 = pcgqs(
+              n, qr, lenqr, pivot, pp, yp, rhovec, dz, work, work_off, iflag,
+            )
             iflag = mv14
             if iflag > 0 {
               return (nfe, iflag)
             }
             daxpy(np1, one, dz, 0, 1, z, 0, 1)
-            if ((d_abs((z[np1 - 1] + ((-(Float::from_double(1.0))).to_double())))) <= (rerr + aerr)) && ((dnrm2(np1, dz, 0, 1)) <= ((rerr * (dnrm2(n, z, 0, 1))) + aerr)) {
+            if d_abs(z[np1 - 1] + (-Float::from_double(1.0)).to_double()) <=
+              rerr + aerr &&
+              dnrm2(np1, dz, 0, 1) <= rerr * dnrm2(n, z, 0, 1) + aerr {
               return (nfe, iflag)
             }
-            if (d_abs((z[np1 - 1] - ((Float::from_double(1.0)).to_double())))) < (rerr + aerr) {
+            if d_abs(z[np1 - 1] - Float::from_double(1.0).to_double()) <
+              rerr + aerr {
               break tb9~
             }
             dcopy(np1, y, 0, 1, yold, 0, 1)
             dcopy(np1, z, 0, 1, y, 0, 1)
-            if ((yold[np1 - 1] + ((-(Float::from_double(1.0))).to_double())) * (y[np1 - 1] + ((-(Float::from_double(1.0))).to_double()))) > 0.0 {
+            if (yold[np1 - 1] + (-Float::from_double(1.0)).to_double()) *
+              (y[np1 - 1] + (-Float::from_double(1.0)).to_double()) >
+              0.0 {
               brack = false
             } else {
               brack = true
@@ -181,13 +260,15 @@ pub fn rootqs(n : Int, nfe : Int, iflag : Int, lenqr : Int, relerr : Double, abs
             dcopy(np1, y, 0, 1, dz, 0, 1)
             daxpy(np1, -one, ypold, 0, 1, dz, 0, 1)
             dels = dnrm2(np1, dz, 0, 1)
-            sa = (((Float::from_double(1.0)).to_double()) - y[np1 - 1]) / (yold[np1 - 1] - y[np1 - 1])
+            sa = (Float::from_double(1.0).to_double() - y[np1 - 1]) /
+              (yold[np1 - 1] - y[np1 - 1])
             dcopy(np1, yold, 0, 1, dz, 0, 1)
             daxpy(np1, -one, y, 0, 1, dz, 0, 1)
             dscal(np1, sa, dz, 0, 1)
             if !brack {
-              if (dnrm2(np1, dz, 0, 1)) > dels {
-                sa = (((Float::from_double(1.0)).to_double()) - y[np1 - 1]) / (ypold[np1 - 1] - y[np1 - 1])
+              if dnrm2(np1, dz, 0, 1) > dels {
+                sa = (Float::from_double(1.0).to_double() - y[np1 - 1]) /
+                  (ypold[np1 - 1] - y[np1 - 1])
                 dcopy(np1, ypold, 0, 1, dz, 0, 1)
                 daxpy(np1, -one, y, 0, 1, dz, 0, 1)
                 dscal(np1, sa, dz, 0, 1)
@@ -203,9 +284,7 @@ pub fn rootqs(n : Int, nfe : Int, iflag : Int, lenqr : Int, relerr : Double, abs
         iflag = 6
         return (nfe, iflag)
       }
-      3 => {
-        return (nfe, iflag)
-      }
+      3 => return (nfe, iflag)
       _ => panic()
     }
   }

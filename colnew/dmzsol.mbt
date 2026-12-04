@@ -2,15 +2,24 @@
 // share/colnew/lisp/dmzsol.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine DMZSOL (share/colnew/lisp/dmzsol.lisp).
-pub fn dmzsol(kd : Int, mstar : Int, n : Int, v : FixedArray[Double], v_off : Int, z : FixedArray[Double], z_off : Int, dmz : FixedArray[Double], dmz_off : Int) -> Unit {
-  let mut l : Int = 0
+pub fn dmzsol(
+  kd : Int32,
+  mstar : Int32,
+  n : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  dmz : FixedArray[Double],
+  dmz_off : Int32,
+) -> Unit {
+  let mut l : Int32 = 0
   let mut fact : Double = 0.0
-  let mut j : Int = 0
-  let mut i : Int = 0
-  let mut jz : Int = 0
+  let mut j : Int32 = 0
+  let mut i : Int32 = 0
+  let mut jz : Int32 = 0
   jz = 1
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
   i = 1
@@ -22,7 +31,9 @@ pub fn dmzsol(kd : Int, mstar : Int, n : Int, v : FixedArray[Double], v_off : In
       let mut cnt4 = i_max(0, (kd - 1 + 1) / 1)
       l = 1
       while cnt4 > 0 {
-        dmz[dmz_off + ((l - 1) + kd * (i - 1))] = dmz[dmz_off + ((l - 1) + kd * (i - 1))] + (fact * v[v_off + ((l - 1) + kd * (jz - 1))])
+        dmz[dmz_off + (l - 1 + kd * (i - 1))] = dmz[dmz_off +
+          (l - 1 + kd * (i - 1))] +
+          fact * v[v_off + (l - 1 + kd * (jz - 1))]
         l = l + 1
         cnt4 = cnt4 - 1
       }

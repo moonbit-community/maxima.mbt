@@ -122,7 +122,7 @@ fn nparse__synerr_line_number(fp : Value) -> Value raise {
       let input = s.input
       let len = input.length()
       s.unread.clear()
-      let endpos = fn(start : Int) -> Int {
+      let endpos = fn(start : Int32) -> Int32 {
         if start >= len {
           len
         } else {
@@ -179,11 +179,7 @@ fn mread_synerr(format_string : Value, l : Value) -> Value raise {
   let ps = symval(q_ear_parse_stream)
   let stdin_p = parse_stream_standard_input_p(ps).truthy()
   let fp = if !stdin_p { nparse__file_position(ps) } else { Nil }
-  let file = if !stdin_p {
-    cadr(symval(q_ear_current_line_info))
-  } else {
-    Nil
-  }
+  let file = if !stdin_p { cadr(symval(q_ear_current_line_info)) } else { Nil }
   with_special(standard_output, symval(error_output), fn() raise {
     if file.truthy() && symval(q_d_report_synerr_line).truthy() {
       // print the file, line and column information
@@ -475,11 +471,7 @@ fn scan_token(flag : Value) -> Value raise {
     if nparse__is_eof(c) ||
       (
         flag &&
-        !(
-          nparse__digitp_rb(c) ||
-          alphabetp(c).truthy() ||
-          nparse__chr(c, '\\')
-        )
+        !(nparse__digitp_rb(c) || alphabetp(c).truthy() || nparse__chr(c, '\\'))
       ) {
       // Read at least one char ...
       return nreverse(if l is Nil { list1(parse_tyi()) } else { l })
@@ -505,7 +497,7 @@ fn scan_macsyma_string() -> Value raise {
 }
 
 ///|
-fn scan_string(init_? : Value = Nil) -> Value raise {
+fn scan_string(init_~ : Value = Nil) -> Value raise {
   let buf = StringBuilder()
   match init_ {
     Char(c) => buf.write_char(c)
@@ -557,18 +549,17 @@ fn readlist(lis : Value) -> Value raise {
 ///|
 fn nparse__exponent_marker_p(c : Value) -> Bool {
   match c {
-    Char(
-      'E' | 'e' | 'F' | 'f' | 'B' | 'b' | 'D' | 'd' | 'S' | 's' | 'L' | 'l'
-    ) => true
+    Char('E' | 'e' | 'F' | 'f' | 'B' | 'b' | 'D' | 'd' | 'S' | 's' | 'L' | 'l') =>
+      true
     _ => false
   }
 }
 
 ///|
 fn nparse__number_markers(dot : Bool) -> Value {
-  let cs = [
-    'E', 'e', 'F', 'f', 'B', 'b', 'D', 'd', 'S', 's', 'L', 'l',
-  ].map(c => Value::Char(c))
+  let cs = ['E', 'e', 'F', 'f', 'B', 'b', 'D', 'd', 'S', 's', 'L', 'l'].map(c => {
+    Value::Char(c)
+  })
   if dot {
     cons(Char('.'), list(cs))
   } else {
@@ -579,7 +570,9 @@ fn nparse__number_markers(dot : Bool) -> Value {
 ///|
 /// The definition of MAKE-NUMBER installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let nparse__redefined_make_number : Ref[((Value) -> Value raise)?] = Ref::new(None)
+let nparse__redefined_make_number : Ref[((Value) -> Value raise)?] = Ref::Ref(
+  None,
+)
 
 ///|
 /// WARNING: MAKE-NUMBER destructively modifies its argument!
@@ -628,30 +621,26 @@ fn make_number(data : Value) -> Value raise {
       symval(q_ear_fast_bfloat_extra_bits),
       int(@math.ceil(dlog(to_double(exp_)) / dlog(2.0)).to_int()),
     )
-    let result = with_special(
-      q_fpprec,
-      num_add(symval(q_fpprec), extra_prec),
-      fn() raise {
-        let mant = num_add(
-          num_mul(int_part, expt(Fix(10L), int(frac_len))),
-          frac_part,
-        )
-        let bf_mant = bcons(intofp(mant))
-        let p = power(
-          bcons(intofp(Fix(10L))),
-          num_sub(
-            if nparse__chr(exp_sign, '-') {
-              num_neg(exp_)
-            } else {
-              exp_
-            },
-            int(frac_len),
-          ),
-        )
-        // Compute the product using extra precision.
-        mul2(bf_mant, p)
-      },
-    )
+    let result = with_special(q_fpprec, num_add(symval(q_fpprec), extra_prec), fn() raise {
+      let mant = num_add(
+        num_mul(int_part, expt(Fix(10L), int(frac_len))),
+        frac_part,
+      )
+      let bf_mant = bcons(intofp(mant))
+      let p = power(
+        bcons(intofp(Fix(10L))),
+        num_sub(
+          if nparse__chr(exp_sign, '-') {
+            num_neg(exp_)
+          } else {
+            exp_
+          },
+          int(frac_len),
+        ),
+      )
+      // Compute the product using extra precision.
+      mul2(bf_mant, p)
+    })
     // Now round the product back to the desired precision.
     with_special(q_fpprec, num_sub(symval(q_fpprec), extra_prec), fn() raise {
       bigfloatp(result)
@@ -660,10 +649,7 @@ fn make_number(data : Value) -> Value raise {
     // For bigfloats, turn them into rational numbers then convert to
     // bigfloat. Fix for the 0.25b0 # 2.5b-1 bug (R. J. Fateman).
     let ratio = num_mul(
-      num_add(
-        int_part,
-        num_mul(frac_part, expt(Fix(10L), int(-frac_len))),
-      ),
+      num_add(int_part, num_mul(frac_part, expt(Fix(10L), int(-frac_len)))),
       expt(
         Fix(10L),
         if nparse__chr(exp_sign, '-') {
@@ -691,7 +677,7 @@ fn scan_digits(
   data : Value,
   continuation_q : Value,
   continuation : Value,
-  exponent_p? : Value = Nil,
+  exponent_p~ : Value = Nil,
 ) -> Value raise {
   let mut l : Value = Nil
   while true {
@@ -1032,7 +1018,11 @@ fn collision_lookup(
 }
 
 ///|
-fn collision_check(op : Value, active_bitmask : Value, key : Value) -> Value raise {
+fn collision_check(
+  op : Value,
+  active_bitmask : Value,
+  key : Value,
+) -> Value raise {
   let key_bitmask = get(key, op)
   if key_bitmask is Nil {
     mread_synerr(
@@ -1233,7 +1223,7 @@ fn mread_prompter(stream : Value, char_ : Value) -> Value raise {
 /// aa && bb && jim:3;
 fn mread_raw(
   ear_parse_stream : Value,
-  ear_mread_eof_obj? : Value = Nil,
+  ear_mread_eof_obj~ : Value = Nil,
 ) -> Value raise {
   with_specials(
     [
@@ -1503,8 +1493,9 @@ fn suspicious_mprogn_p(right : Value) -> Value raise {
   if d_listp(car(right)).truthy() {
     lbool(
       every(
-        e => symbolp(e) ||
-          (consp(e) && eq(caar(e), q_msetq) && symbolp(second(e))),
+        e => {
+          symbolp(e) || (consp(e) && eq(caar(e), q_msetq) && symbolp(second(e)))
+        },
         rest(car(right)),
       ),
     )
@@ -1543,7 +1534,10 @@ fn nparse__quote_nud(op : Value) -> Value raise {
   }
   let right = parse(q_d_any, Fix(190L))
   if atom(right) ||
-    memq(caar(right), list([q_mquote, q_mlist, q_d_set, q_mprog, q_mprogn, q_lambda])).truthy() {
+    memq(
+      caar(right),
+      list([q_mquote, q_mlist, q_d_set, q_mprog, q_mprogn, q_lambda]),
+    ).truthy() {
     list3(q_d_any, mheader(q_d_op_quo), right)
   } else if eq(q_mqapply, caar(right)) {
     if eq(caaadr(right), q_lambda) {
@@ -1551,7 +1545,10 @@ fn nparse__quote_nud(op : Value) -> Value raise {
     } else {
       rplaca(
         cdr(right),
-        cons(cons(d_nounify(caaadr(right)), nparse__cdaadr(right)), cdadr(right)),
+        cons(
+          cons(d_nounify(caaadr(right)), nparse__cdaadr(right)),
+          cdadr(right),
+        ),
       )
       |> ignore
       cons(q_d_any, right)
@@ -1713,7 +1710,7 @@ fn mopstrip(x : Value) -> Value raise {
       let name = symbol_name(x)
       if name.length() > 0 &&
         (char_at(name, 0) == '$' || char_at(name, 0) == '%') {
-        Str(name.substring(start=1))
+        Str(name[1:].to_owned())
       } else {
         Str(name)
       }
@@ -1735,9 +1732,9 @@ let nparse__q_true : Value = sym("true")
 ///|
 fn d_prefix(
   operator : Value,
-  rbp? : Value = Fix(180L),
-  rpos? : Value = q_d_any,
-  pos? : Value = q_d_any,
+  rbp~ : Value = Fix(180L),
+  rpos~ : Value = q_d_any,
+  pos~ : Value = q_d_any,
 ) -> Value raise {
   def_operator(
     operator,
@@ -1760,9 +1757,9 @@ fn d_prefix(
 ///|
 fn d_postfix(
   operator : Value,
-  lbp? : Value = Fix(180L),
-  lpos? : Value = q_d_any,
-  pos? : Value = q_d_any,
+  lbp~ : Value = Fix(180L),
+  lpos~ : Value = q_d_any,
+  pos~ : Value = q_d_any,
 ) -> Value raise {
   def_operator(
     operator,
@@ -1785,11 +1782,11 @@ fn d_postfix(
 ///|
 fn d_infix(
   operator : Value,
-  lbp? : Value = Fix(180L),
-  rbp? : Value = Fix(180L),
-  lpos? : Value = q_d_any,
-  rpos? : Value = q_d_any,
-  pos? : Value = q_d_any,
+  lbp~ : Value = Fix(180L),
+  rbp~ : Value = Fix(180L),
+  lpos~ : Value = q_d_any,
+  rpos~ : Value = q_d_any,
+  pos~ : Value = q_d_any,
 ) -> Value raise {
   def_operator(
     operator,
@@ -1812,9 +1809,9 @@ fn d_infix(
 ///|
 fn d_nary(
   operator : Value,
-  bp? : Value = Fix(180L),
-  argpos? : Value = q_d_any,
-  pos? : Value = q_d_any,
+  bp~ : Value = Fix(180L),
+  argpos~ : Value = q_d_any,
+  pos~ : Value = q_d_any,
 ) -> Value raise {
   def_operator(
     operator,
@@ -1838,8 +1835,8 @@ fn d_nary(
 fn d_matchfix(
   operator : Value,
   match_ : Value,
-  argpos? : Value = q_d_any,
-  pos? : Value = q_d_any,
+  argpos~ : Value = q_d_any,
+  pos~ : Value = q_d_any,
 ) -> Value raise {
   // shouldn't MATCH be optional?
   def_operator(
@@ -1861,7 +1858,7 @@ fn d_matchfix(
 }
 
 ///|
-fn d_nofix(operator : Value, pos? : Value = q_d_any) -> Value raise {
+fn d_nofix(operator : Value, pos~ : Value = q_d_any) -> Value raise {
   def_operator(
     operator,
     pos,
@@ -1919,21 +1916,19 @@ fn def_operator(
   let mut dissym = cdr(exploden(op))
   let mut match_ = match_
   if match_ is Nil {
-    dissym = append_n(
-      [
-        if sp1.truthy() {
-          list1(Char(' '))
-        } else {
-          Nil
-        },
-        dissym,
-        if sp2.truthy() {
-          list1(Char(' '))
-        } else {
-          Nil
-        },
-      ],
-    )
+    dissym = append_n([
+      if sp1.truthy() {
+        list1(Char(' '))
+      } else {
+        Nil
+      },
+      dissym,
+      if sp2.truthy() {
+        list1(Char(' '))
+      } else {
+        Nil
+      },
+    ])
   } else {
     if stringp(match_) {
       match_ = define_symbol(match_)
@@ -2008,10 +2003,11 @@ fn kill_operator(op : Value) -> Value raise {
     undefine_symbol(opr) |> ignore
     remopr(opr) |> ignore
     rempropchk(opr) |> ignore
-    for x in [
-      q_nud, q_nud_expr, q_nud_subr, q_led, q_led_expr, q_led_subr, q_lbp, q_rbp,
-      q_lpos, q_rpos, q_pos, q_grind, q_dimension, q_dissym, q_op, q_verb,
-    ] {
+    for
+      x in [
+        q_nud, q_nud_expr, q_nud_subr, q_led, q_led_expr, q_led_subr, q_lbp, q_rbp,
+        q_lpos, q_rpos, q_pos, q_grind, q_dimension, q_dissym, q_op, q_verb,
+      ] {
       remprop(op, x) |> ignore
     }
     for x in [q_dimension, q_dissym, q_lbp, q_rbp, q_noun] {
@@ -2051,7 +2047,8 @@ fn nparse__instream_stream_name(x : Value) -> Value raise {
 /// itself for a pathname string, else nil.
 fn nparse__namestring(x : Value) -> Value {
   match x {
-    Stream(s) => if s.name != "" && s.name != "*terminal-io*" {
+    Stream(s) =>
+      if s.name != "" && s.name != "*terminal-io*" {
         Str(s.name)
       } else {
         Nil
@@ -2134,8 +2131,10 @@ fn add_lineinfo(lis : Value) -> Value raise {
   let ps = symval(q_ear_parse_stream)
   if atom(lis) ||
     eq(ps, symval(q_ear_parse_string_input_stream)) ||
-    (eq(symval(q_ear_parse_window), symval(standard_input)) &&
-    find_stream(ps) is Nil) {
+    (
+      eq(symval(q_ear_parse_window), symval(standard_input)) &&
+      find_stream(ps) is Nil
+    ) {
     return lis
   }
   let st = get_instream(ps)
@@ -2168,7 +2167,10 @@ fn strip_lineinfo(expr : Value) -> Value raise {
   if atom(expr) || specrepp(expr).truthy() {
     expr
   } else {
-    cons(strip_lineinfo_op(car(expr)), mapcar(e => strip_lineinfo(e), cdr(expr)))
+    cons(
+      strip_lineinfo_op(car(expr)),
+      mapcar(e => strip_lineinfo(e), cdr(expr)),
+    )
   }
 }
 
@@ -2303,7 +2305,7 @@ fn maxima_lit(s : String) -> Value raise {
     None => {
       let mut src = string_left_trim(" \t\n\r", s)
       if src.has_prefix("$") {
-        src = src.substring(start=1)
+        src = src[1:].to_owned()
       }
       if !(src.contains("$") || src.contains(";")) {
         src = src + "$"
@@ -2413,8 +2415,7 @@ fn init_nparse() -> Unit raise {
   def_mheader(q_d_op_lb, list1(q_mlist)) |> ignore
   def_pos(q_d_op_lb, q_d_any) |> ignore
   def_lpos(q_d_op_lb, q_d_any) |> ignore
-  putprop(q_d_op_lb, nparse__led_fun("$[-led", nparse__lb_led), q_led)
-  |> ignore
+  putprop(q_d_op_lb, nparse__led_fun("$[-led", nparse__lb_led), q_led) |> ignore
   set_lbp_and_rbp(q_d_op_lb, Fix(200L), Nil) |> ignore
   // )
   def_nud_equiv(q_d_op_u0029, f_delim_err) |> ignore
@@ -2441,12 +2442,13 @@ fn init_nparse() -> Unit raise {
   |> ignore
   set_lbp_and_rbp(q_d_op_quo_quo, Nil, Nil) |> ignore
   // assignment operators
-  for e in [
-    (q_d_op_col, q_msetq),
-    (q_d_op_col_col, q_mset),
-    (q_d_op_col_eq, q_mdefine),
-    (q_d_op_col_col_eq, q_mdefmacro),
-  ] {
+  for
+    e in [
+      (q_d_op_col, q_msetq),
+      (q_d_op_col_col, q_mset),
+      (q_d_op_col_eq, q_mdefine),
+      (q_d_op_col_col_eq, q_mdefmacro),
+    ] {
     def_led_equiv(e.0, f_parse_infix) |> ignore
     def_lbp(e.0, Fix(180L)) |> ignore
     def_rbp(e.0, Fix(20L)) |> ignore
@@ -2531,14 +2533,15 @@ fn init_nparse() -> Unit raise {
   def_rpos(q_d_op_h_, q_d_expr) |> ignore
   def_mheader(q_d_op_h_, list1(q_mminus)) |> ignore
   // relational operators
-  for e in [
-    (q_d_op_eq, q_mequal),
-    (q_d_op_hash, q_mnotequal),
-    (q_d_op_gt, q_mgreaterp),
-    (q_d_op_gt_eq, q_mgeqp),
-    (q_d_op_lt, q_mlessp),
-    (q_d_op_lt_eq, q_mleqp),
-  ] {
+  for
+    e in [
+      (q_d_op_eq, q_mequal),
+      (q_d_op_hash, q_mnotequal),
+      (q_d_op_gt, q_mgreaterp),
+      (q_d_op_gt_eq, q_mgeqp),
+      (q_d_op_lt, q_mlessp),
+      (q_d_op_lt_eq, q_mleqp),
+    ] {
     def_led_equiv(e.0, f_parse_infix) |> ignore
     def_lbp(e.0, Fix(80L)) |> ignore
     def_rbp(e.0, Fix(80L)) |> ignore
@@ -2593,39 +2596,43 @@ fn init_nparse() -> Unit raise {
   set_lbp_and_rbp(q_d_if, Nil, Nil) |> ignore
   // do
   def_mheader(q_d_do, list1(q_mdo)) |> ignore
-  for k in [
-    q_d_for, q_d_from, q_d_step, q_d_next, q_d_thru, q_d_unless, q_d_while, q_d_do,
-  ] {
+  for
+    k in [
+      q_d_for, q_d_from, q_d_step, q_d_next, q_d_thru, q_d_unless, q_d_while, q_d_do,
+    ] {
     def_lbp(k, Fix(25L)) |> ignore
   }
-  for k in [
-    q_d_for, q_d_from, q_d_step, q_d_next, q_d_thru, q_d_unless, q_d_while, q_d_do,
-  ] {
+  for
+    k in [
+      q_d_for, q_d_from, q_d_step, q_d_next, q_d_thru, q_d_unless, q_d_while, q_d_do,
+    ] {
     def_nud_equiv(k, f_parse_do) |> ignore
   }
-  for e in [
-    (q_d_do, 25L),
-    (q_d_for, 200L),
-    (q_d_from, 95L),
-    (q_d_in, 95L),
-    (q_d_step, 95L),
-    (q_d_next, 45L),
-    (q_d_thru, 95L),
-    (q_d_unless, 45L),
-    (q_d_while, 45L),
-  ] {
+  for
+    e in [
+      (q_d_do, 25L),
+      (q_d_for, 200L),
+      (q_d_from, 95L),
+      (q_d_in, 95L),
+      (q_d_step, 95L),
+      (q_d_next, 45L),
+      (q_d_thru, 95L),
+      (q_d_unless, 45L),
+      (q_d_while, 45L),
+    ] {
     def_rbp(e.0, Fix(e.1)) |> ignore
   }
-  for e in [
-    (q_d_do, q_d_any),
-    (q_d_for, q_d_any),
-    (q_d_from, q_d_any),
-    (q_d_step, q_d_expr),
-    (q_d_next, q_d_any),
-    (q_d_thru, q_d_expr),
-    (q_d_unless, q_d_clause),
-    (q_d_while, q_d_clause),
-  ] {
+  for
+    e in [
+      (q_d_do, q_d_any),
+      (q_d_for, q_d_any),
+      (q_d_from, q_d_any),
+      (q_d_step, q_d_expr),
+      (q_d_next, q_d_any),
+      (q_d_thru, q_d_expr),
+      (q_d_unless, q_d_clause),
+      (q_d_while, q_d_clause),
+    ] {
     def_rpos(e.0, e.1) |> ignore
   }
   def_collisions(
@@ -2662,9 +2669,9 @@ fn init_nparse() -> Unit raise {
         "+", "-", "*", "^", "<", "=", ">", "(", ")", "[", "]", ",", ":", "!", "#",
         "'", ";", "$", "&",
         // Two character
-        "**", "^^", ":=", "::", "!!", "<=", ">=", "''", "&&",
+         "**", "^^", ":=", "::", "!!", "<=", ">=", "''", "&&",
         // Three character
-        "::=",
+         "::=",
       ].map(s => sym(s)),
     ),
   )

@@ -44,8 +44,8 @@ fn arcp(func : Value) -> Value raise {
   if memq(
       func,
       list([
-        q_p_asin, q_p_acos, q_p_atan, q_p_acsc, q_p_asec, q_p_acot, q_p_asinh,
-        q_p_acosh, q_p_atanh, q_p_acsch, q_p_asech, q_p_acoth,
+        q_p_asin, q_p_acos, q_p_atan, q_p_acsc, q_p_asec, q_p_acot, q_p_asinh, q_p_acosh,
+        q_p_atanh, q_p_acsch, q_p_asech, q_p_acoth,
       ]),
     ).truthy() {
     t
@@ -367,9 +367,15 @@ fn trigi__fill_flonum_op() -> Unit raise {
       }
     }),
   )
-  frob(q_p_coth, trigi__guarded("coth", q_coth, x => num_div(Fix(1L), ltanh(x))))
+  frob(
+    q_p_coth,
+    trigi__guarded("coth", q_coth, x => num_div(Fix(1L), ltanh(x))),
+  )
   frob(q_p_acosh, trigi__fn1("acosh", x => lacosh(x)))
-  frob(q_p_asinh, trigi__fn1("maxima-branch-asinh", x => maxima_branch_asinh(x)))
+  frob(
+    q_p_asinh,
+    trigi__fn1("maxima-branch-asinh", x => maxima_branch_asinh(x)),
+  )
   frob(q_p_atanh, trigi__guarded("atanh", q_atanh, x => maxima_branch_atanh(x)))
   frob(
     q_p_asech,
@@ -381,12 +387,8 @@ fn trigi__fill_flonum_op() -> Unit raise {
       // logarc(acsch(x)) = log(1/x+sqrt(1/x^2+1)). For very small x use
       // log(2)-log(x) to avoid overflow of 2/x.
       let absx = num_abs(x)
-      if floatp(x) &&
-        num_lt(absx, Flo(least_positive_normalized_double_float)) {
-        trigi__float_sign(
-          x,
-          num_sub(llog(Flo(2.0)), llog(num_abs(x))),
-        )
+      if floatp(x) && num_lt(absx, Flo(least_positive_normalized_double_float)) {
+        trigi__float_sign(x, num_sub(llog(Flo(2.0)), llog(num_abs(x))))
       } else {
         maxima_branch_asinh(num_div(Fix(1L), x))
       }
@@ -451,11 +453,13 @@ fn big_float_recip(bop : Value, f : Value) -> Value raise {
     if zerop1(x).truthy() && (y is Nil || zerop1(y).truthy()) {
       Nil
     } else {
-      let ans = trigi__ignore_errors(() => if y.truthy() {
-        let d = add2(mul2(x, x), mul2(y, y))
-        funcall(bop, [div(x, d), div(neg(y), d)])
-      } else {
-        funcall(bop, [div(Fix(1L), x)])
+      let ans = trigi__ignore_errors(() => {
+        if y.truthy() {
+          let d = add2(mul2(x, x), mul2(y, y))
+          funcall(bop, [div(x, d), div(neg(y), d)])
+        } else {
+          funcall(bop, [div(Fix(1L), x)])
+        }
       })
       if ans.truthy() {
         ans
@@ -564,7 +568,7 @@ fn odd_function_reflect_nonzero(op : Value, x : Value) -> Value raise {
 /// When b is nil, do not apply the reflection rule. For trigonometric like
 /// functions, b is $trigsign. This function uses 'great' to decide when to
 /// apply the rule.
-fn apply_reflection_simp(op : Value, x : Value, b? : Value = t) -> Value raise {
+fn apply_reflection_simp(op : Value, x : Value, b~ : Value = t) -> Value raise {
   let f = get(op, q_reflection_rule)
   if b.truthy() && f.truthy() && great(neg(x), x).truthy() {
     funcall(f, [op, x])
@@ -659,19 +663,13 @@ fn trigi__complex_number_p(
 fn flonum_eval(op : Value, z : Value) -> Value raise {
   let op = gethash(op, symval(q_ear_flonum_op))
   if op.truthy() {
-    let (bool, r0, i0) = trigi__complex_number_p(z, x => float_or_rational_p(x).truthy())
+    let (bool, r0, i0) = trigi__complex_number_p(z, x => {
+      float_or_rational_p(x).truthy()
+    })
     if bool && (symval(q_d_numer).truthy() || floatp(r0) || floatp(i0)) {
       let r = d_float(r0)
       let i = d_float(i0)
-      complexify(
-        funcall(op, [
-          if zerop(i) {
-            r
-          } else {
-            complex(r, i~)
-          },
-        ]),
-      )
+      complexify(funcall(op, [if zerop(i) { r } else { complex(r, i~) }]))
     } else {
       Nil
     }
@@ -683,7 +681,9 @@ fn flonum_eval(op : Value, z : Value) -> Value raise {
 ///|
 /// The definition of BIG-FLOAT-EVAL installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let trigi__redefined_big_float_eval : Ref[((Value, Value) -> Value raise)?] = Ref::new(None)
+let trigi__redefined_big_float_eval : Ref[((Value, Value) -> Value raise)?] = Ref::Ref(
+  None,
+)
 
 ///|
 /// Big float evaluation of trig-like functions for complex big floats uses
@@ -737,7 +737,11 @@ fn trigi__give_up(op : Value, args : Array[Value], form : Value) -> Value raise 
 /// Argument count check of a one-argument def-simplifier with parameter y.
 fn trigi__check1(form : Value, op : Value) -> Unit raise {
   if length(cdr(form)) != 1 {
-    wna_err(form, required_arg_count=Fix(1L), pretty_name=list2(list1(op), q_d_y))
+    wna_err(
+      form,
+      required_arg_count=Fix(1L),
+      pretty_name=list2(list1(op), q_d_y),
+    )
     |> ignore
   }
 }
@@ -973,9 +977,9 @@ fn trigi__const_or_int_coeff_p(term : Value, var_ : Value) -> Bool raise {
 fn get_const_or_int_terms(form : Value, var_ : Value) -> Value raise {
   coeff(
     filter_sum(
-      lfunc("get-const-or-int-terms", args => lbool(
-        trigi__const_or_int_coeff_p(arg(args, 0), var_),
-      )),
+      lfunc("get-const-or-int-terms", args => {
+        lbool(trigi__const_or_int_coeff_p(arg(args, 0), var_))
+      }),
       form,
       Fix(0L),
     ),
@@ -988,9 +992,9 @@ fn get_const_or_int_terms(form : Value, var_ : Value) -> Value raise {
 /// collect terms skipped by get-const-or-int-terms
 fn get_not_const_or_int_terms(form : Value, var_ : Value) -> Value raise {
   filter_sum(
-    lfunc("get-not-const-or-int-terms", args => lbool(
-      !trigi__const_or_int_coeff_p(arg(args, 0), var_),
-    )),
+    lfunc("get-not-const-or-int-terms", args => {
+      lbool(!trigi__const_or_int_coeff_p(arg(args, 0), var_))
+    }),
     form,
     Fix(0L),
   )
@@ -1104,9 +1108,9 @@ fn simp__pctcot(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise 
       domain_error(y, q_cot)
     } else if has_const_or_int_term(y, q_d__pctpi).truthy() {
       let z = handle__pctpiargs_trig(
-        lfunc("%piargs-tan/cot", _ => p_piargs_tan_slcot(
-          add2(symval(q_p_pi_sl_sl2), y),
-        )),
+        lfunc("%piargs-tan/cot", _ => {
+          p_piargs_tan_slcot(add2(symval(q_p_pi_sl_sl2), y))
+        }),
         y,
         q_p_cot,
       )
@@ -1326,9 +1330,9 @@ fn simp__pctsec(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise 
       Fix(1L)
     } else if has_const_or_int_term(y, q_d__pctpi).truthy() {
       handle__pctpiargs_trig(
-        lfunc("%piargs-csc/sec", _ => p_piargs_csc_slsec(
-          add2(symval(q_p_pi_sl_sl2), y),
-        )),
+        lfunc("%piargs-csc/sec", _ => {
+          p_piargs_csc_slsec(add2(symval(q_p_pi_sl_sl2), y))
+        }),
         y,
         q_p_sec,
       )
@@ -1442,7 +1446,11 @@ fn trigi__invsqrt3() -> Value {
 }
 
 ///|
-fn simp__pctatan(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctatan(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   trigi__check1(form, q_p_atan)
   let y = simpcheck(nth(1, form), p__pctsimpflag)
   let v = flonum_eval(mop(form), y)
@@ -1500,7 +1508,10 @@ fn simp__pctatan(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
   }
   if symval(q_d__pctiargs).truthy() && multiplep(y, q_d__pcti).truthy() {
     // atan(%i*y) -> %i*atanh(y)
-    return mul2(q_d__pcti, take(list1(q_p_atanh), [coeff(y, q_d__pcti, Fix(1L))]))
+    return mul2(
+      q_d__pcti,
+      take(list1(q_p_atanh), [coeff(y, q_d__pcti, Fix(1L))]),
+    )
   }
   if !atom(y) && memq(caar(y), list2(q_p_cot, q_p_tan)).truthy() {
     let v : Value = if d_constantp(cadr(y)).truthy() {
@@ -1541,10 +1552,7 @@ fn simp__pctatan(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
         csign(sub(cadr(y), symval(q_p_pi_sl_sl2))),
         list2(q_d_nz, q_d_neg),
       ).truthy() &&
-      memq(
-        csign(add2(cadr(y), symval(q_p_pi_sl_sl2))),
-        list2(q_d_pz, q_d_pos),
-      ).truthy() {
+      memq(csign(add2(cadr(y), symval(q_p_pi_sl_sl2))), list2(q_d_pz, q_d_pos)).truthy() {
       cadr(y)
     } else {
       Nil
@@ -1765,15 +1773,17 @@ fn rremainder(x : Value, y : Value) -> Value raise {
 
 ///|
 fn d_exponentialize(exp_ : Value) -> Value raise {
-  with_special(q_d_demoivre, Nil, () => if atom(exp_) {
-    exp_
-  } else if trigp(caar(exp_)).truthy() {
-    exponentialize(caar(exp_), d_exponentialize(cadr(exp_)))
-  } else {
-    recur_apply(
-      lfunc("$exponentialize", args => d_exponentialize(arg(args, 0))),
-      exp_,
-    )
+  with_special(q_d_demoivre, Nil, () => {
+    if atom(exp_) {
+      exp_
+    } else if trigp(caar(exp_)).truthy() {
+      exponentialize(caar(exp_), d_exponentialize(cadr(exp_)))
+    } else {
+      recur_apply(
+        lfunc("$exponentialize", args => d_exponentialize(arg(args, 0))),
+        exp_,
+      )
+    }
   })
 }
 
@@ -1794,17 +1804,11 @@ fn exponentialize(op : Value, arg : Value) -> Value raise {
   } else if eq(q_p_tan, op) {
     div(
       sub(power(e, mul2(i, arg)), power(e, muln_([Fix(-1L), i, arg]))),
-      mul2(
-        i,
-        add2(power(e, mul2(i, arg)), power(e, muln_([Fix(-1L), i, arg]))),
-      ),
+      mul2(i, add2(power(e, mul2(i, arg)), power(e, muln_([Fix(-1L), i, arg])))),
     )
   } else if eq(q_p_cot, op) {
     div(
-      mul2(
-        i,
-        add2(power(e, mul2(i, arg)), power(e, muln_([Fix(-1L), i, arg]))),
-      ),
+      mul2(i, add2(power(e, mul2(i, arg)), power(e, muln_([Fix(-1L), i, arg])))),
       sub(power(e, mul2(i, arg)), power(e, muln_([Fix(-1L), i, arg]))),
     )
   } else if eq(q_p_csc, op) {
@@ -1892,9 +1896,7 @@ fn mminusp_star(x : Value) -> Value raise {
   if m.truthy() {
     m
   } else {
-    lbool(
-      mminusp(x).truthy() && !memq(sign, list2(q_d_pos, q_d_pz)).truthy(),
-    )
+    lbool(mminusp(x).truthy() && !memq(sign, list2(q_d_pos, q_d_pz)).truthy())
   }
 }
 
@@ -2000,14 +2002,7 @@ fn polar_angle_if_sinusoids(x : Value, y : Value) -> Value raise {
 
     // When `(x,y)` isn't on the unit circle `z` will not be a product of
     // terms that are on the unit circle, and the `every` check will fail.
-    let theta = mapcar(
-      fn_,
-      if mtimesp(z).truthy() {
-        cdr(z)
-      } else {
-        list1(z)
-      },
-    )
+    let theta = mapcar(fn_, if mtimesp(z).truthy() { cdr(z) } else { list1(z) })
     if every(v => v.truthy(), theta) {
       reduce_angle_mod_2pi(fapply(q_mplus, theta))
     } else {
@@ -2043,7 +2038,11 @@ fn initialize_atan2_hashtable() -> Value raise {
 }
 
 ///|
-fn simp__pctatan2(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctatan2(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   if length(cdr(form)) != 2 {
     wna_err(
       form,
@@ -2210,7 +2209,10 @@ fn simp__pctatan2(form : Value, y : Value, p__pctsimpflag : Value) -> Value rais
               let y_op = caar(y_rest)
               if memq(y_op, sc).truthy() &&
                 !eq(x_op, y_op) &&
-                alike1(ftake(q_mabs, [x_numfactor]), ftake(q_mabs, [y_numfactor])).truthy() {
+                alike1(
+                  ftake(q_mabs, [x_numfactor]),
+                  ftake(q_mabs, [y_numfactor]),
+                ).truthy() {
                 let arg = cadr(x_rest)
                 if alike1(arg, cadr(y_rest)).truthy() {
                   return if eq(x_op, q_p_sin) {
@@ -2277,11 +2279,11 @@ fn init_trigi() -> Unit raise {
   // The trigonometric functions distribute over lists, matrices and
   // equations.
   let dist = list([q_mlist, q_d_matrix, q_mequal])
-  for x in [
-      q_p_sin, q_p_cos, q_p_tan, q_p_cot, q_p_csc, q_p_sec, q_p_sinh, q_p_cosh,
-      q_p_tanh, q_p_coth, q_p_csch, q_p_sech, q_p_asin, q_p_acos, q_p_atan, q_p_acot,
-      q_p_acsc, q_p_asec, q_p_asinh, q_p_acosh, q_p_atanh, q_p_acoth, q_p_acsch,
-      q_p_asech,
+  for
+    x in [
+      q_p_sin, q_p_cos, q_p_tan, q_p_cot, q_p_csc, q_p_sec, q_p_sinh, q_p_cosh, q_p_tanh,
+      q_p_coth, q_p_csch, q_p_sech, q_p_asin, q_p_acos, q_p_atan, q_p_acot, q_p_acsc,
+      q_p_asec, q_p_asinh, q_p_acosh, q_p_atanh, q_p_acoth, q_p_acsch, q_p_asech,
     ] {
     setf_get(x, q_distribute_over, dist) |> ignore
   }
@@ -2290,10 +2292,9 @@ fn init_trigi() -> Unit raise {
 
   // Put the reflection rule on the property list of the exponential-like
   // functions.
-  let pi_minus = lfunc("reflection-rule", args => sub(
-    q_d__pctpi,
-    take(list1(arg(args, 0)), [neg(arg(args, 1))]),
-  ))
+  let pi_minus = lfunc("reflection-rule", args => {
+    sub(q_d__pctpi, take(list1(arg(args, 0)), [neg(arg(args, 1))]))
+  })
   setf_get(q_p_cos, q_reflection_rule, q_even_function_reflect) |> ignore
   setf_get(q_p_sin, q_reflection_rule, q_odd_function_reflect) |> ignore
   setf_get(q_p_tan, q_reflection_rule, q_odd_function_reflect) |> ignore

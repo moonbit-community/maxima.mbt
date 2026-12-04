@@ -51,7 +51,11 @@ fn share_itensor__metric_head() -> Value {
 
 ///|
 /// `(list (cons $imetric '(simp)) cov con derivs...)`
-fn share_itensor__metric(cov : Value, con : Value, derivs : Array[Value]) -> Value {
+fn share_itensor__metric(
+  cov : Value,
+  con : Value,
+  derivs : Array[Value],
+) -> Value {
   list_star([share_itensor__metric_head(), cov, con, list(derivs)])
 }
 
@@ -122,9 +126,7 @@ fn ifnot(clause : Value) -> Value raise {
 /// Sets arguments to dummy indices
 fn d_idummy() -> Value raise {
   set(q_d_icounter, one_plus(symval(q_d_icounter))) |> ignore
-  sym(
-    format_to_string("~a~d", [symval(q_d_idummyx), symval(q_d_icounter)]),
-  )
+  sym(format_to_string("~a~d", [symval(q_d_idummyx), symval(q_d_icounter)]))
 }
 
 ///|
@@ -267,10 +269,12 @@ fn d_dispcon(a : Value) -> Value raise {
         if tmp.truthy() {
           share_itensor__ml(
             mapcar(
-              z => if eq(car(z), q_op_sp) {
-                list2(share_itensor__sm(), e)
-              } else {
-                list4(share_itensor__sm(), e, car(z), cdr(z))
+              z => {
+                if eq(car(z), q_op_sp) {
+                  list2(share_itensor__sm(), e)
+                } else {
+                  list4(share_itensor__sm(), e, car(z), cdr(z))
+                }
               },
               tmp,
             ),
@@ -625,43 +629,49 @@ fn covdiff(e : Value) -> Value raise {
     idiff(e, share_itensor__cd_x.val)
   } else if rpobj(e).truthy() {
     share_itensor__cd_temp.val = mapcar(
-      v => list3(
-        list1(q_mtimes),
+      v => {
         list3(
-          diffop(),
-          share_itensor__ml(
-            list2(share_itensor__cd_d.val, share_itensor__cd_x.val),
+          list1(q_mtimes),
+          list3(
+            diffop(),
+            share_itensor__ml(
+              list2(share_itensor__cd_d.val, share_itensor__cd_x.val),
+            ),
+            share_itensor__ml(list1(v)),
           ),
-          share_itensor__ml(list1(v)),
-        ),
-        consubst(share_itensor__cd_d.val, v, e),
-      ),
+          consubst(share_itensor__cd_d.val, v, e),
+        )
+      },
       conti(e),
     )
     let first = idiff(e, share_itensor__cd_x.val)
     let rest = if covi(e).truthy() || cdddr(e).truthy() {
       let l1 = mapcar(
-        v => list3(
-          list1(q_mtimes),
+        v => {
           list3(
-            diffop(),
-            share_itensor__ml(list2(v, share_itensor__cd_x.val)),
-            share_itensor__ml(list1(share_itensor__cd_d.val)),
-          ),
-          covsubst(share_itensor__cd_d.val, v, e),
-        ),
+            list1(q_mtimes),
+            list3(
+              diffop(),
+              share_itensor__ml(list2(v, share_itensor__cd_x.val)),
+              share_itensor__ml(list1(share_itensor__cd_d.val)),
+            ),
+            covsubst(share_itensor__cd_d.val, v, e),
+          )
+        },
         covi(e),
       )
       let l2 = mapcar(
-        v => list3(
-          list1(q_mtimes),
+        v => {
           list3(
-            diffop(),
-            share_itensor__ml(list2(v, share_itensor__cd_x.val)),
-            share_itensor__ml(list1(share_itensor__cd_d.val)),
-          ),
-          dersubst(share_itensor__cd_d.val, v, e),
-        ),
+            list1(q_mtimes),
+            list3(
+              diffop(),
+              share_itensor__ml(list2(v, share_itensor__cd_x.val)),
+              share_itensor__ml(list1(share_itensor__cd_d.val)),
+            ),
+            dersubst(share_itensor__cd_d.val, v, e),
+          )
+        },
         cdddr(e),
       )
       cons(
@@ -751,10 +761,7 @@ fn covdifftimes(l : Value, x : Value) -> Value raise {
       out,
       list1(
         simptimes(
-          cons(
-            list1(q_mtimes),
-            cons(d_covdiff(list2(sp, x)), append(left, l)),
-          ),
+          cons(list1(q_mtimes), cons(d_covdiff(list2(sp, x)), append(left, l))),
           Fix(1L),
           t,
         ),
@@ -1069,7 +1076,10 @@ fn d_contract(e : Value) -> Value raise {
       e,
     )
   } else {
-    mysubst0(simplifya(cons(car(e), mapcar(x => d_contract(x), cdr(e))), Nil), e)
+    mysubst0(
+      simplifya(cons(car(e), mapcar(x => d_contract(x), cdr(e))), Nil),
+      e,
+    )
   }
 }
 
@@ -1147,15 +1157,7 @@ fn contract5(e : Value) -> Value raise {
     i = cdr(i)
   }
   let c = nconc(
-    list3(
-      if f {
-        list1(symbol)
-      } else {
-        car(e)
-      },
-      cov,
-      con,
-    ),
+    list3(if f { list1(symbol) } else { car(e) }, cov, con),
     cdddr(e),
   )
   if f && eql(sgn, Fix(-1L)) {
@@ -1292,17 +1294,21 @@ fn contract4(l : Value) -> Value raise {
     state = 3
   }
   // contract3 may also return a negative result
-  let strip = (sf : Value) => mapcar(
-    x => if atom(x) {
-      x
-    } else if share_itensor__negprodp(x) {
-      l1 = cons(Fix(-1L), l1)
-      caddr(x)
-    } else {
-      x
-    },
-    sf,
-  )
+  let strip = (sf : Value) => {
+    mapcar(
+      x => {
+        if atom(x) {
+          x
+        } else if share_itensor__negprodp(x) {
+          l1 = cons(Fix(-1L), l1)
+          caddr(x)
+        } else {
+          x
+        }
+      },
+      sf,
+    )
+  }
   while true {
     if state == 1 {
       f = car(l2)
@@ -1376,7 +1382,7 @@ fn contract4(l : Value) -> Value raise {
 
 ///|
 /// Create a 'normalized' (i.e., old-style) rpobj
-fn d_renorm(e : Value, force? : Value = Nil) -> Value raise {
+fn d_renorm(e : Value, force~ : Value = Nil) -> Value raise {
   let mut force = force
   if !rpobj(e).truthy() {
     merr("Not an RPOBJ: ~M", [e]) |> ignore
@@ -1402,10 +1408,7 @@ fn d_renorm(e : Value, force? : Value = Nil) -> Value raise {
   }
   cons(
     car(e),
-    append(
-      list2(share_itensor__ml(v), share_itensor__ml(c)),
-      cdddr(e),
-    ),
+    append(list2(share_itensor__ml(v), share_itensor__ml(c)), cdddr(e)),
   )
 }
 
@@ -1502,7 +1505,7 @@ fn share_itensor__uncontractable(op : Value) -> Bool {
 
 ///|
 /// (+ (length (plusi x)) (length (minusi y)))
-fn share_itensor__nidx(x : Value, y : Value) -> Int raise {
+fn share_itensor__nidx(x : Value, y : Value) -> Int32 raise {
   length(plusi(x)) + length(minusi(y))
 }
 
@@ -1741,9 +1744,7 @@ fn contract1(f : Value, g : Value) -> Value raise {
   } else if list_member(car(cf), symval(q_christoffels)).truthy() {
     return Nil
   }
-  let mut fv = meval(
-    list3(cf, share_itensor__ml(a), share_itensor__ml(b)),
-  )
+  let mut fv = meval(list3(cf, share_itensor__ml(a), share_itensor__ml(b)))
   for x in e.iter() {
     fv = idiff(fv, x)
   }
@@ -1764,9 +1765,7 @@ fn d_kdelta(l1 : Value, l2 : Value) -> Value raise {
   let l2 = append(l2, minusi(l1))
   let l1 = plusi(l1)
   let lists = d_listp(l1).truthy() && d_listp(l2).truthy()
-  if lists &&
-    num_eq(d_length(l1), Fix(0L)) &&
-    num_eq(d_length(l2), Fix(2L)) {
+  if lists && num_eq(d_length(l1), Fix(0L)) && num_eq(d_length(l2), Fix(2L)) {
     if eq(cadr(l2), caddr(l2)) {
       Fix(1L)
     } else if numberp(cadr(l2)) && numberp(caddr(l2)) {
@@ -1810,7 +1809,7 @@ fn d_kdels(l1 : Value, l2 : Value) -> Value raise {
 }
 
 ///|
-fn delta(lower : Value, upper : Value, eps? : Value = Fix(-1L)) -> Value raise {
+fn delta(lower : Value, upper : Value, eps~ : Value = Fix(-1L)) -> Value raise {
   if lower is Nil {
     symval(q_d_dim)
   } else if cdr(lower) is Nil {

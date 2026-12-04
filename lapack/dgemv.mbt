@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dgemv.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dgemv_one : Double = 1.0
 
@@ -11,27 +10,42 @@ let dgemv_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DGEMV (share/lapack/{blas,lapack}/dgemv.lisp).
-pub fn dgemv(trans : String, m : Int, n : Int, alpha : Double, a : FixedArray[Double], a_off : Int, lda : Int, x : FixedArray[Double], x_off : Int, incx : Int, beta : Double, y : FixedArray[Double], y_off : Int, incy : Int) -> Unit {
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut ix : Int = 0
-  let mut iy : Int = 0
-  let mut j : Int = 0
-  let mut jx : Int = 0
-  let mut jy : Int = 0
-  let mut kx : Int = 0
-  let mut ky : Int = 0
-  let mut lenx : Int = 0
-  let mut leny : Int = 0
+pub fn dgemv(
+  trans : String,
+  m : Int32,
+  n : Int32,
+  alpha : Double,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  incx : Int32,
+  beta : Double,
+  y : FixedArray[Double],
+  y_off : Int32,
+  incy : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut iy : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jx : Int32 = 0
+  let mut jy : Int32 = 0
+  let mut kx : Int32 = 0
+  let mut ky : Int32 = 0
+  let mut lenx : Int32 = 0
+  let mut leny : Int32 = 0
   let mut temp : Double = 0.0
   info = 0
-  if !(lsame(trans, "N")) && !(lsame(trans, "T")) && !(lsame(trans, "C")) {
+  if !lsame(trans, "N") && !lsame(trans, "T") && !lsame(trans, "C") {
     info = 1
   } else if m < 0 {
     info = 2
   } else if n < 0 {
     info = 3
-  } else if lda < (i_max(1, m)) {
+  } else if lda < i_max(1, m) {
     info = 6
   } else if incx == 0 {
     info = 8
@@ -42,7 +56,7 @@ pub fn dgemv(trans : String, m : Int, n : Int, alpha : Double, a : FixedArray[Do
     xerbla("DGEMV ", info)
     return
   }
-  if (m == 0) || (n == 0) || ((alpha == dgemv_zero) && (beta == dgemv_one)) {
+  if m == 0 || n == 0 || (alpha == dgemv_zero && beta == dgemv_one) {
     return
   }
   if lsame(trans, "N") {
@@ -55,12 +69,12 @@ pub fn dgemv(trans : String, m : Int, n : Int, alpha : Double, a : FixedArray[Do
   if incx > 0 {
     kx = 1
   } else {
-    kx = 1 - ((lenx - 1) * incx)
+    kx = 1 - (lenx - 1) * incx
   }
   if incy > 0 {
     ky = 1
   } else {
-    ky = 1 - ((leny - 1) * incy)
+    ky = 1 - (leny - 1) * incy
   }
   if beta != dgemv_one {
     if incy == 1 {
@@ -118,7 +132,8 @@ pub fn dgemv(trans : String, m : Int, n : Int, alpha : Double, a : FixedArray[Do
           let mut cnt7 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt7 > 0 {
-            y[y_off + (i - 1)] = y[y_off + (i - 1)] + (temp * a[a_off + ((i - 1) + lda * (j - 1))])
+            y[y_off + (i - 1)] = y[y_off + (i - 1)] +
+              temp * a[a_off + (i - 1 + lda * (j - 1))]
             i = i + 1
             cnt7 = cnt7 - 1
           }
@@ -137,7 +152,8 @@ pub fn dgemv(trans : String, m : Int, n : Int, alpha : Double, a : FixedArray[Do
           let mut cnt9 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt9 > 0 {
-            y[y_off + (iy - 1)] = y[y_off + (iy - 1)] + (temp * a[a_off + ((i - 1) + lda * (j - 1))])
+            y[y_off + (iy - 1)] = y[y_off + (iy - 1)] +
+              temp * a[a_off + (i - 1 + lda * (j - 1))]
             iy = iy + incy
             i = i + 1
             cnt9 = cnt9 - 1
@@ -158,11 +174,11 @@ pub fn dgemv(trans : String, m : Int, n : Int, alpha : Double, a : FixedArray[Do
         let mut cnt11 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt11 > 0 {
-          temp = temp + (a[a_off + ((i - 1) + lda * (j - 1))] * x[x_off + (i - 1)])
+          temp = temp + a[a_off + (i - 1 + lda * (j - 1))] * x[x_off + (i - 1)]
           i = i + 1
           cnt11 = cnt11 - 1
         }
-        y[y_off + (jy - 1)] = y[y_off + (jy - 1)] + (alpha * temp)
+        y[y_off + (jy - 1)] = y[y_off + (jy - 1)] + alpha * temp
         jy = jy + incy
         j = j + 1
         cnt10 = cnt10 - 1
@@ -176,12 +192,12 @@ pub fn dgemv(trans : String, m : Int, n : Int, alpha : Double, a : FixedArray[Do
         let mut cnt13 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt13 > 0 {
-          temp = temp + (a[a_off + ((i - 1) + lda * (j - 1))] * x[x_off + (ix - 1)])
+          temp = temp + a[a_off + (i - 1 + lda * (j - 1))] * x[x_off + (ix - 1)]
           ix = ix + incx
           i = i + 1
           cnt13 = cnt13 - 1
         }
-        y[y_off + (jy - 1)] = y[y_off + (jy - 1)] + (alpha * temp)
+        y[y_off + (jy - 1)] = y[y_off + (jy - 1)] + alpha * temp
         jy = jy + incy
         j = j + 1
         cnt12 = cnt12 - 1

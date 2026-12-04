@@ -14,7 +14,7 @@
 priv struct LReader {
   s : LStream
   base_sensitive : Bool
-  labels : Map[Int, Value]
+  labels : Map[Int32, Value]
 }
 
 ///|
@@ -67,7 +67,7 @@ pub fn invert_case(name : String) -> String {
 ///|
 /// Read one Lisp datum from a string.
 pub fn lread(s : String) -> Value raise LispError {
-  let r = { s: out_or_in_stream(s), base_sensitive: false, labels: {} }
+  let r = { s: out_or_in_stream(s), base_sensitive: false, labels: {}, }
   match r.read_top() {
     Some(v) => v
     None => raise SimpleError("lread: unexpected end of input")
@@ -77,7 +77,7 @@ pub fn lread(s : String) -> Value raise LispError {
 ///|
 /// Read all data from a string.
 pub fn lread_all(s : String) -> Array[Value] raise LispError {
-  let r = { s: out_or_in_stream(s), base_sensitive: false, labels: {} }
+  let r = { s: out_or_in_stream(s), base_sensitive: false, labels: {}, }
   let out = []
   while r.read_top() is Some(v) {
     out.push(v)
@@ -89,11 +89,8 @@ pub fn lread_all(s : String) -> Array[Value] raise LispError {
 /// Read all forms of Lisp source text (honouring *read-base*, packages,
 /// features). `each` is called on every form as soon as it is read, so that
 /// IN-PACKAGE or a change of *READ-BASE* affects the following forms.
-pub fn lread_source_all(
-  s : String,
-  each : (Value) -> Unit raise,
-) -> Unit raise {
-  let r = { s: out_or_in_stream(s), base_sensitive: true, labels: {} }
+pub fn lread_source_all(s : String, each : (Value) -> Unit raise) -> Unit raise {
+  let r = { s: out_or_in_stream(s), base_sensitive: true, labels: {}, }
   while true {
     let v = r.read_top() catch {
       LispError::SimpleError(msg) =>
@@ -113,14 +110,14 @@ pub fn lread_source_all(
 /// raises an end-of-file error when `eof_error` is true.
 pub fn lread_stream(
   stream : Value,
-  eof_error? : Bool = true,
-  eof_value? : Value = Nil,
+  eof_error~ : Bool = true,
+  eof_value~ : Value = Nil,
 ) -> Value raise LispError {
   let st = match stream {
     Stream(st) => st
     _ => raise SimpleError("read: not a stream")
   }
-  let r = { s: st, base_sensitive: true, labels: {} }
+  let r = { s: st, base_sensitive: true, labels: {}, }
   match r.read_top() {
     Some(v) => {
       // READ consumes the whitespace character that ends the datum
@@ -144,12 +141,12 @@ pub fn lread_stream(
 /// index (in characters) of the first character not read.
 pub fn lread_from_string(
   s : String,
-  start? : Int = 0,
-  eof_error? : Bool = true,
-  eof_value? : Value = Nil,
-) -> (Value, Int) raise LispError {
+  start~ : Int32 = 0,
+  eof_error~ : Bool = true,
+  eof_value~ : Value = Nil,
+) -> (Value, Int32) raise LispError {
   let chars = string_chars(s)
-  let st = out_or_in_stream(chars_to_string(chars[start:].to_array()))
+  let st = out_or_in_stream(chars_to_string(chars[start:].to_owned()))
   let v = lread_stream(Stream(st), eof_error~, eof_value~)
   // the number of characters consumed, minus those pushed back
   let consumed_units = st.pos
@@ -262,7 +259,7 @@ fn LReader::read_inner(self : LReader) -> Value? raise LispError {
         _ => Some(list2(qq_unquote, self.read()))
       }
     '"' => {
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       while true {
         let d = self.next_or_eof()
         if d == '"' {
@@ -336,7 +333,7 @@ fn LReader::read_list(self : LReader, close : Char) -> Value raise LispError {
 
 ///|
 /// The current *READ-BASE* (10 for literal reading).
-fn LReader::base(self : LReader) -> Int {
+fn LReader::base(self : LReader) -> Int32 {
   if !self.base_sensitive {
     return 10
   }
@@ -353,7 +350,7 @@ fn LReader::base(self : LReader) -> Int {
 fn LReader::token(
   self : LReader,
 ) -> (String, Bool, String?, Bool) raise LispError {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut escaped = false
   let mut pkg : String? = None
   let mut internal = false
@@ -396,8 +393,13 @@ fn LReader::token(
 /// Packages whose symbols are the port's plain symbols.
 fn plain_package(p : String) -> Bool {
   match p {
-    "" | "maxima" | "cl" | "common-lisp" | "cl-user" | "common-lisp-user" | "user" =>
-      true
+    ""
+    | "maxima"
+    | "cl"
+    | "common-lisp"
+    | "cl-user"
+    | "common-lisp-user"
+    | "user" => true
     _ => false
   }
 }
@@ -550,7 +552,7 @@ fn feature_true(x : Value) -> Bool {
       }
       false
     }
-    Cons({ car: Sym(op), cdr: args }) => {
+    Cons({ car: Sym(op), cdr: args, }) => {
       let o = if op.name.has_prefix(":") {
         op.name[1:].to_owned()
       } else {
@@ -620,7 +622,7 @@ fn LReader::read_dispatch(self : LReader) -> Value? raise LispError {
     '\\' => {
       // a character: one char, or a name
       let first = self.next_or_eof()
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       sb.write_char(first)
       while self.peek() is Some(c) && !is_terminating(c) {
         sb.write_char(c)
@@ -700,7 +702,7 @@ fn LReader::read_dispatch(self : LReader) -> Value? raise LispError {
         self.next() |> ignore
         meval_flag = false
       }
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       while true {
         let c = self.next_or_eof()
         sb.write_char(c)
@@ -751,20 +753,20 @@ fn LReader::read_dispatch(self : LReader) -> Value? raise LispError {
       // SBCL prints strings readably as #A((n) BASE-CHAR . "text")
       if arg < 0 {
         match contents {
-          Cons({ car: Cons(_), cdr: Cons({ car: _, cdr: Str(_) as s }) }) =>
+          Cons({ car: Cons(_), cdr: Cons({ car: _, cdr: Str(_) as s, }), }) =>
             return Some(s)
           _ => ()
         }
       }
       let rank = if arg < 0 { 1 } else { arg }
-      let dims : Array[Int] = []
+      let dims : Array[Int32] = []
       let mut level = contents
       for _ in 0..<rank {
         dims.push(length(level))
         level = car(level)
       }
       let data : Array[Value] = []
-      fn flat(x : Value, k : Int) -> Unit {
+      fn flat(x : Value, k : Int32) -> Unit {
         if k == rank {
           data.push(x)
         } else {
@@ -789,7 +791,7 @@ fn LReader::read_dispatch(self : LReader) -> Value? raise LispError {
 }
 
 ///|
-fn LReader::read_radix(self : LReader, radix : Int) -> Value raise LispError {
+fn LReader::read_radix(self : LReader, radix : Int32) -> Value raise LispError {
   let (n, _, _, _) = self.token()
   let t = string_downcase(n)
   match parse_integer(t, radix~) {
@@ -843,7 +845,7 @@ pub fn parse_number_token(tok : String) -> Value? {
   // float: digits, optional '.', optional exponent with marker e/d/f/s/l
   let mut has_digit = false
   let mut ok = true
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut seen_exp = false
   for c in tok {
     if c.is_ascii_digit() {

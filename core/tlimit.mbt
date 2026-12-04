@@ -19,7 +19,12 @@ fn d_tlimit(args : Value) -> Value raise {
 }
 
 ///|
-fn d_tldefint(exp_ : Value, var_ : Value, ll : Value, ul : Value) -> Value raise {
+fn d_tldefint(
+  exp_ : Value,
+  var_ : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise {
   with_special(q_limit_using_taylor, t, () => d_ldefint(exp_, var_, ll, ul))
 }
 
@@ -32,17 +37,15 @@ fn tlimp(e : Value, x : Value) -> Value raise {
     return t
   }
   match e {
-    Cons({ car: Cons({ car: op, .. }), cdr: args }) => {
+    Cons({ car: Cons({ car: op, .. }), cdr: args, }) => {
       let ok1 = !among(x, e).truthy() ||
-        !(
-          eq(op, q_d_conjugate) ||
-          eq(op, q_d_ceiling) ||
-          eq(op, q_d_floor) ||
-          eq(op, q_d_unit_step) ||
-          eq(op, q_p_signum) ||
-          eq(op, q_p_acos) ||
-          eq(op, q_p_asin)
-        )
+        !(eq(op, q_d_conjugate) ||
+        eq(op, q_d_ceiling) ||
+        eq(op, q_d_floor) ||
+        eq(op, q_d_unit_step) ||
+        eq(op, q_p_signum) ||
+        eq(op, q_p_acos) ||
+        eq(op, q_p_asin))
       if !ok1 {
         return Nil
       }
@@ -70,10 +73,7 @@ fn logarc_atan2(e : Value) -> Value raise {
   if d_mapatom(e).truthy() {
     e
   } else if eq(caar(e), q_p_atan2) {
-    logarc(
-      q_p_atan2,
-      list([logarc_atan2(second(e)), logarc_atan2(third(e))]),
-    )
+    logarc(q_p_atan2, list([logarc_atan2(second(e)), logarc_atan2(third(e))]))
   } else {
     recur_apply(q_logarc_atan2, e)
   }
@@ -157,7 +157,7 @@ fn tlimit_taylor(
   x : Value,
   pt : Value,
   n : Value,
-  d? : Value = Fix(0L),
+  d~ : Value = Fix(0L),
 ) -> Value raise {
   let tle = lbool(!has_complex_singular_log_p(e, x, pt).truthy())
   let bs = bind_all([
@@ -200,7 +200,12 @@ fn tlimit_taylor(
 /// Facts learned by asksign during the Taylor expansion are stored in the
 /// initial context; equalities found there are substituted into the
 /// expression and the expansion is retried.
-fn taylim(e : Value, var_ : Value, val : Value, flag? : Value = Nil) -> Value raise {
+fn taylim(
+  e : Value,
+  var_ : Value,
+  val : Value,
+  flag~ : Value = Nil,
+) -> Value raise {
   ignore(flag)
   let bs = bind_all([
     (q_ear_already_processed_limits, symval(q_ear_already_processed_limits)),
@@ -236,14 +241,16 @@ fn taylim(e : Value, var_ : Value, val : Value, flag? : Value = Nil) -> Value ra
     // If Taylor succeeded, set taylored to true and dispatch methods on et;
     // otherwise dispatch methods on e.
     if et.truthy() {
-      with_special(q_taylored, t, () => limit_by_methods(
-        et,
-        var_,
-        val,
-        list([
-          q_limit_sum_of_powers, q_limit_method_think, q_limit1, q_limit_method_reciprocal_limit_point,
-        ]),
-      ))
+      with_special(q_taylored, t, () => {
+        limit_by_methods(
+          et,
+          var_,
+          val,
+          list([
+            q_limit_sum_of_powers, q_limit_method_think, q_limit1, q_limit_method_reciprocal_limit_point,
+          ]),
+        )
+      })
     } else {
       limit_by_methods(
         e,
@@ -292,12 +299,9 @@ fn limit_method_reciprocal_limit_point(
   let ee = maxima_substitute(div(Fix(1L), var_), var_, e)
   let new_val = liminv_new_val(val)
   if new_val.truthy() {
-    with_special(q_ear_preserve_direction, t, () => taylim(
-      ee,
-      var_,
-      new_val,
-      flag=Nil,
-    ))
+    with_special(q_ear_preserve_direction, t, () => {
+      taylim(ee, var_, new_val, flag=Nil)
+    })
   } else {
     throw_tag(q_limit, t)
   }
@@ -345,34 +349,36 @@ fn limit_by_methods(
   with_special(
     q_ear_limit_method_depth,
     one_plus(symval(q_ear_limit_method_depth)),
-    () => catch_tag(q_limit_found, () => {
-      for fn_ in methods.iter() {
-        // recursion guard
-        let u = symval(q_ear_universal_limit_variable)
-        let fingerprint = ftake(q_mlist, [
-          int(position(fn_, methods)),
-          maxima_substitute(u, x, e),
-          u,
-          pt,
-        ])
-        for f in symval(q_ear_already_processed_limits).iter() {
-          if alike1(fingerprint, f).truthy() {
-            throw_tag(q_limit, Nil) |> ignore
+    () => {
+      catch_tag(q_limit_found, () => {
+        for fn_ in methods.iter() {
+          // recursion guard
+          let u = symval(q_ear_universal_limit_variable)
+          let fingerprint = ftake(q_mlist, [
+            int(position(fn_, methods)),
+            maxima_substitute(u, x, e),
+            u,
+            pt,
+          ])
+          for f in symval(q_ear_already_processed_limits).iter() {
+            if alike1(fingerprint, f).truthy() {
+              throw_tag(q_limit, Nil) |> ignore
+            }
+          }
+          set(
+            q_ear_already_processed_limits,
+            cons(fingerprint, symval(q_ear_already_processed_limits)),
+          )
+          |> ignore
+          // run method
+          let ans = catch_tag(q_limit, () => funcall(fn_, [e, x, pt]))
+          if successful_limit_result_p(ans).truthy() {
+            throw_tag(q_limit_found, ans) |> ignore
           }
         }
-        set(
-          q_ear_already_processed_limits,
-          cons(fingerprint, symval(q_ear_already_processed_limits)),
-        )
-        |> ignore
-        // run method
-        let ans = catch_tag(q_limit, () => funcall(fn_, [e, x, pt]))
-        if successful_limit_result_p(ans).truthy() {
-          throw_tag(q_limit_found, ans) |> ignore
-        }
-      }
-      Nil
-    }),
+        Nil
+      })
+    },
   )
 }
 
@@ -401,10 +407,7 @@ fn sum_of_powers_p(e : Value, x : Value) -> Value raise {
     p
   } else if mtimesp(e).truthy() {
     lbool(
-      every(
-        q => freeof(x, q).truthy() || power_of_x_p(q, x).truthy(),
-        cdr(e),
-      ),
+      every(q => freeof(x, q).truthy() || power_of_x_p(q, x).truthy(), cdr(e)),
     )
   } else if mplusp(e).truthy() {
     lbool(every(q => sum_of_powers_p(q, x).truthy(), cdr(e)))
@@ -434,11 +437,10 @@ fn limit_sum_of_powers(e : Value, x : Value, pt : Value) -> Value raise {
       let cntx = d_supcontext(Nil)
       let g = gensym()
       defer {
-        let _ = try Some(d_killcontext(list1(cntx))) catch { _ => None }
-
+        let _ = Some(d_killcontext(list1(cntx))) catch { _ => None }
       }
       putprop(g, t, q_internal) |> ignore // ask no questions about the gensym
-      assume(ftake(q_mgreaterp, [g, symval(q_ear_large_positive_number)]))
+      assume_(ftake(q_mgreaterp, [g, symval(q_ear_large_positive_number)]))
       |> ignore
       limit_sum_of_powers(
         resimplify(maxima_substitute(div(Fix(1L), g), x, e)),
@@ -473,10 +475,7 @@ fn limit_sum_of_powers(e : Value, x : Value, pt : Value) -> Value raise {
     ll = sort_list(ll, (a, b) => eq(t, mgrp(cdr(a), cdr(b))))
     let pk = cdr(first(ll)) // pk is now the largest power
     // Process leading coefficients
-    ll = mapcar(
-      q => if eq(t, meqp(pk, cdr(q))) { car(q) } else { Fix(0L) },
-      ll,
-    )
+    ll = mapcar(q => if eq(t, meqp(pk, cdr(q))) { car(q) } else { Fix(0L) }, ll)
     let ck = fapply(q_mplus, ll) // ck is now the leading coefficient
     if eql(pk, Fix(0L)) {
       // Leading term is ck x^0, so limit is ck

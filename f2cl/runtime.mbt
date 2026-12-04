@@ -6,7 +6,7 @@
 /// D1MACH: double-precision machine constants exactly as f2cl-lib's D1MACH
 /// returns them under SBCL.  Note that (3) and (4) are derived from SBCL's
 /// DOUBLE-FLOAT-EPSILON, which is 2^-53 + 2^-105 (one ulp above 2^-53).
-pub fn d1mach(i : Int) -> Double {
+pub fn d1mach(i : Int32) -> Double {
   match i {
     1 => 4503599627370496L.reinterpret_as_double() // 2.2250738585072014e-308
     2 => 9218868437227405311L.reinterpret_as_double() // 1.7976931348623157e308
@@ -20,7 +20,7 @@ pub fn d1mach(i : Int) -> Double {
 ///|
 /// I1MACH: integer machine constants as f2cl-lib's I1MACH returns them under
 /// 64-bit SBCL (I1MACH(9), MOST-POSITIVE-FIXNUM, is `i1mach9_as_double`).
-pub fn i1mach(i : Int) -> Int {
+pub fn i1mach(i : Int32) -> Int32 {
   match i {
     1 => 5
     2 => 6
@@ -47,7 +47,7 @@ pub fn i1mach9_as_double() -> Double {
 }
 
 ///|
-pub fn i_abs(x : Int) -> Int {
+pub fn i_abs(x : Int32) -> Int32 {
   if x < 0 {
     -x
   } else {
@@ -62,7 +62,7 @@ pub fn d_abs(x : Double) -> Double {
 
 ///|
 /// CL MOD on integers (result has the sign of the divisor).
-pub fn i_mod(a : Int, b : Int) -> Int {
+pub fn i_mod(a : Int32, b : Int32) -> Int32 {
   let r = a % b
   if r != 0 && (r < 0) != (b < 0) {
     r + b
@@ -72,7 +72,7 @@ pub fn i_mod(a : Int, b : Int) -> Int {
 }
 
 ///|
-pub fn i_max(a : Int, b : Int) -> Int {
+pub fn i_max(a : Int32, b : Int32) -> Int32 {
   if a >= b {
     a
   } else {
@@ -81,7 +81,7 @@ pub fn i_max(a : Int, b : Int) -> Int {
 }
 
 ///|
-pub fn i_min(a : Int, b : Int) -> Int {
+pub fn i_min(a : Int32, b : Int32) -> Int32 {
   if a <= b {
     a
   } else {
@@ -128,7 +128,7 @@ pub fn s_min(a : Float, b : Float) -> Float {
 
 ///|
 /// f2cl-lib ISIGN.
-pub fn i_sign(x : Int, y : Int) -> Int {
+pub fn i_sign(x : Int32, y : Int32) -> Int32 {
   if y >= 0 {
     i_abs(x)
   } else {
@@ -146,7 +146,7 @@ pub fn d_sign(x : Double, y : Double) -> Double {
 
 ///|
 /// f2cl-lib INT on a double: truncation toward zero.
-pub fn f_int(x : Double) -> Int {
+pub fn f_int(x : Double) -> Int32 {
   x.to_int()
 }
 
@@ -158,7 +158,7 @@ pub fn f_aint(x : Double) -> Double {
 
 ///|
 /// f2cl-lib NINT: CL ROUND, which rounds halfway cases to even.
-pub fn f_nint(x : Double) -> Int {
+pub fn f_nint(x : Double) -> Int32 {
   let t = x.trunc()
   let r = x - t
   if r.abs() == 0.5 {
@@ -188,7 +188,7 @@ pub fn f_log10(x : Double) -> Double {
 
 ///|
 /// CL EXPT on integers (non-negative exponent).
-pub fn i_pow(b : Int, e : Int) -> Int {
+pub fn i_pow(b : Int32, e : Int32) -> Int32 {
   let mut r = 1
   let mut k = 0
   while k < e {

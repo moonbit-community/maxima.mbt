@@ -133,10 +133,9 @@ fn flatsize10(r : Value) -> Value raise {
 ///|
 /// (defun dim-bigfloat ...) of decfp-core.lisp.
 fn share_decfp_core__dim_bigfloat(form : Value, result : Value) -> Value raise {
-  with_special(q_d_lispdisp, Nil, () => dimension_atom(
-    maknam(decfpformat(form)),
-    result,
-  ))
+  with_special(q_d_lispdisp, Nil, () => {
+    dimension_atom(maknam(decfpformat(form)), result)
+  })
 }
 
 ///|
@@ -144,7 +143,10 @@ fn share_decfp_core__dim_bigfloat(form : Value, result : Value) -> Value raise {
 fn wxxml_bigfloat(x : Value, l : Value, r : Value) -> Value raise {
   append(
     l,
-    append(list1(Str("<n>")), append(decfpformat(x), append(list1(Str("</n>")), r))),
+    append(
+      list1(Str("<n>")),
+      append(decfpformat(x), append(list1(Str("</n>")), r)),
+    ),
   )
 }
 
@@ -162,7 +164,9 @@ fn decimalfpp(x : Value) -> Value raise {
 /// binary bigfloat predicate
 fn binaryfpp(x : Value) -> Value raise {
   lbool(
-    consp(x) && eq(caar(x), q_bigfloat) && list_member(q_decimal, cddar(x)) is Nil,
+    consp(x) &&
+    eq(caar(x), q_bigfloat) &&
+    list_member(q_decimal, cddar(x)) is Nil,
   )
 }
 
@@ -639,7 +643,10 @@ fn decfpplus(a : Value, b : Value) -> Value raise {
   } else if num_gt(exp, Fix(0L)) {
     list2(num_add(num_mul(expt(Fix(10L), exp), car(a)), car(b)), cadr(b))
   } else {
-    list2(num_add(num_mul(car(b), expt(Fix(10L), num_neg(exp))), car(a)), cadr(a))
+    list2(
+      num_add(num_mul(car(b), expt(Fix(10L), num_neg(exp))), car(a)),
+      cadr(a),
+    )
   }
 }
 
@@ -788,7 +795,14 @@ fn share_decfp_core__make_number(data : Value) -> Value raise {
           let bf_mant = bcons(intofp(mant))
           let p = power(
             bcons(intofp(Fix(10L))),
-            num_sub(if is_minus(exp_sign) { num_neg(exp_) } else { exp_ }, int(frac_len)),
+            num_sub(
+              if is_minus(exp_sign) {
+                num_neg(exp_)
+              } else {
+                exp_
+              },
+              int(frac_len),
+            ),
           )
           // Compute the product using extra precision.
           mul2(bf_mant, p)
@@ -814,7 +828,10 @@ fn share_decfp_core__make_number(data : Value) -> Value raise {
     let frac_len = length(third(data))
     let exp_sign = first(fifth(data))
     let exp_ = readlist(nth(5, data))
-    let bigmant = num_add(frac_part, num_mul(int_part, expt(Fix(10L), int(frac_len))))
+    let bigmant = num_add(
+      frac_part,
+      num_mul(int_part, expt(Fix(10L), int(frac_len))),
+    )
     let bigexp = num_sub(
       if is_minus(exp_sign) {
         num_neg(exp_)
@@ -911,7 +928,11 @@ fn share_decfp_core__big_float_eval(op : Value, z : Value) -> Value raise {
 /// A minimal evaluator for the forms ADVISE-FUN-SIMP compiles: the
 /// variable, numbers, and calls of a few CL functions (others are called
 /// through their function cells).
-fn share_decfp_core__eval(form : Value, var_ : Value, val : Value) -> Value raise {
+fn share_decfp_core__eval(
+  form : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise {
   if eq(form, var_) {
     return val
   }
@@ -976,11 +997,13 @@ fn advise_fun_simp(
 /// bigfloat arguments to rationals; remainder is always 0 in the
 /// rational field.
 fn share_decfp_core__remainder(x : Value, y : Value) -> Value raise {
-  let fix_arg = (v : Value) => if decimalfpp(v).truthy() {
-    let r = bigfloat2rat(v)
-    list3(list2(q_rat, q_simp), car(r), cdr(r))
-  } else {
-    v
+  let fix_arg = (v : Value) => {
+    if decimalfpp(v).truthy() {
+      let r = bigfloat2rat(v)
+      list3(list2(q_rat, q_simp), car(r), cdr(r))
+    } else {
+      v
+    }
   }
   funcall(symval(q_n_staroldremainder), [fix_arg(x), fix_arg(y)])
 }
@@ -1053,9 +1076,7 @@ fn share_decfp_core__fpration1(x : Value) -> Value raise {
       ).truthy() {
       return cons(num, den)
     }
-    let y = invertbigfloat(
-      bcons(fpdifference(cdr(xx), cdr(d_binarybfloat(a)))),
-    )
+    let y = invertbigfloat(bcons(fpdifference(cdr(xx), cdr(d_binarybfloat(a)))))
     a = fpentier(y)
     let new_num = num_add(num_mul(a, num), onum)
     let new_den = num_add(num_mul(a, den), oden)
@@ -1137,14 +1158,16 @@ fn init_share_decfp_core() -> Unit raise {
   let st = sym("*")
   let ex = sym("expt")
   let test_ = list2(q_decimalfpp, list2(q_cadr, f))
-  let val = (op : Value) => list2(
-    op,
-    list3(
-      st,
-      list2(q_cadadr, f),
-      list3(ex, Fix(10L), list2(q_caddr, list2(q_cadr, f))),
-    ),
-  )
+  let val = (op : Value) => {
+    list2(
+      op,
+      list3(
+        st,
+        list2(q_cadadr, f),
+        list3(ex, Fix(10L), list2(q_caddr, list2(q_cadr, f))),
+      ),
+    )
+  }
   advise_fun_simp(q_p_truncate, test_, f, val(t_)) |> ignore
   advise_fun_simp(q_d_floor, test_, f, val(fl)) |> ignore
   advise_fun_simp(q_d_ceiling, test_, f, val(ce)) |> ignore

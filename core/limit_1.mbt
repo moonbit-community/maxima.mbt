@@ -49,20 +49,20 @@ fn limit__errcatch(f : () -> Value raise) -> Value raise {
   let ec = cons(symval(q_bindlist), symval(q_loclist))
   let bs = bind_all([(q_errcatch, ec), (q_ear_mdebug, Nil)])
   defer unbind_all(bs)
-  let r : Result[Value, Error] = try Ok(f()) catch { e => Err(e) }
+  let r : Result[Value, Error] = Ok(f()) catch { e => Err(e) }
   match r {
     Ok(v) => list1(v)
     Err(LispError::Throw(tag, v)) =>
       if eq(tag, q_errorsw) || eq(tag, q_macsyma_quit) || eq(tag, q_rat_err) {
         // with-errcatch-tag-$errors: signal a Maxima error (for rat-err with
         // its own message), which the handler then cleans up after.
-        let _ = try Some(
-          with_special(q_ear_merror_signals__dolerror_p, t, () => if eq(
-            tag, q_rat_err,
-          ) {
-            apply(q_merror, v)
-          } else {
-            merr("An error was caught by errcatch.", [])
+        let _ = Some(
+          with_special(q_ear_merror_signals__dolerror_p, t, () => {
+            if eq(tag, q_rat_err) {
+              apply(q_merror, v)
+            } else {
+              merr("An error was caught by errcatch.", [])
+            }
           }),
         ) catch {
           _ => None
@@ -98,8 +98,7 @@ fn limit__errcatch(f : () -> Value raise) -> Value raise {
 fn putlimval(e : Value, v : Value) -> Value raise {
   let exp_ = mk(q_p_limit, [e, limit__var(), limit__val()])
   if assolike(exp_, symval(q_limit_answers)) is Nil {
-    set(q_limit_answers, cons(cons(exp_, v), symval(q_limit_answers)))
-    |> ignore
+    set(q_limit_answers, cons(cons(exp_, v), symval(q_limit_answers))) |> ignore
   }
   v
 }
@@ -114,9 +113,9 @@ fn getlimval(e : Value) -> Value raise {
 /// macro LIMIT-CATCH
 fn limit_catch(exp_ : Value, var_ : Value, val : Value) -> Value raise {
   with_special(q_errorsw, t, () => {
-    let ans = catch_tag(q_errorsw, () => catch_tag(q_limit, () => limit(
-      exp_, var_, val, q_think,
-    )))
+    let ans = catch_tag(q_errorsw, () => {
+      catch_tag(q_limit, () => limit(exp_, var_, val, q_think))
+    })
     if ans is Nil || eq(ans, t) {
       Nil
     } else {
@@ -174,14 +173,8 @@ fn toplevel__dollimit(args : Value) -> Value raise {
     set(q_ear_old_integer_info, symval(q_ear_integer_info)) |> ignore
     set(q_ear_integer_info, Nil) |> ignore
   }
-  let r = limit__toplevel_body(args) catch {
-    e => {
-      restore_assumptions() |> ignore
-      raise e
-    }
-  }
-  restore_assumptions() |> ignore
-  r
+  defer restore_assumptions() |> ignore
+  limit__toplevel_body(args)
 }
 
 ///|
@@ -235,9 +228,10 @@ fn limit__toplevel_body(args : Value) -> Value raise {
       |> ignore
     }
     if !(d_subvarp(limit__var()).truthy() || atom(limit__var())) {
-      merr("limit: variable must be a symbol or subscripted symbol; found: ~M", [
-        limit__var(),
-      ])
+      merr(
+        "limit: variable must be a symbol or subscripted symbol; found: ~M",
+        [limit__var()],
+      )
       |> ignore
     }
     set(q_val, infsimp(third(args))) |> ignore
@@ -290,8 +284,7 @@ fn limit__toplevel_body(args : Value) -> Value raise {
   if eq(limit__val(), q_d_minf) {
     set(q_val, q_d_inf) |> ignore
     set(q_origval, q_d_inf) |> ignore
-    set(q_exp, subin(mul2_star(Fix(-1L), limit__var()), limit__exp()))
-    |> ignore
+    set(q_exp, subin(mul2_star(Fix(-1L), limit__var()), limit__exp())) |> ignore
   }
   // Transform the limit value.
   if !infinityp(limit__val()).truthy() {
@@ -333,7 +326,11 @@ fn limit__toplevel_body(args : Value) -> Value raise {
   if !infinityp(limit__val()).truthy() && eq(dr, q_d_minus) {
     set(
       q_exp,
-      maxima_substitute(mul2(Fix(-1L), limit__var()), limit__var(), limit__exp()),
+      maxima_substitute(
+        mul2(Fix(-1L), limit__var()),
+        limit__var(),
+        limit__exp(),
+      ),
     )
     |> ignore
     dr = q_d_plus
@@ -355,9 +352,7 @@ fn limit__toplevel_body(args : Value) -> Value raise {
   set(
     q_exp,
     resimplify(
-      d_minfactorial(
-        extra_simp(d_expand(limit__exp(), expop~, expon=Fix(0L))),
-      ),
+      d_minfactorial(extra_simp(d_expand(limit__exp(), expop~, expon=Fix(0L)))),
     ),
   )
   |> ignore
@@ -370,21 +365,19 @@ fn limit__toplevel_body(args : Value) -> Value raise {
     ans = limit_catch(limit__exp(), limit__var(), limit__val())
     // try gruntz
     if !ans.truthy() {
-      ans = catch_tag(q_taylor_catch, () => with_special(
-        q_silent_taylor_flag,
-        t,
-        () => gruntz1(limit__exp(), limit__var(), limit__val(), Nil),
-      ))
+      ans = catch_tag(q_taylor_catch, () => {
+        with_special(q_silent_taylor_flag, t, () => {
+          gruntz1(limit__exp(), limit__var(), limit__val(), Nil)
+        })
+      })
     }
     // try taylor series expansion if simple limit didn't work
     if ans is Nil &&
       symval(q_d_tlimswitch).truthy() &&
       !symval(q_limit_using_taylor).truthy() {
-      ans = with_special(q_limit_using_taylor, t, () => limit_catch(
-        limit__exp(),
-        limit__var(),
-        limit__val(),
-      ))
+      ans = with_special(q_limit_using_taylor, t, () => {
+        limit_catch(limit__exp(), limit__var(), limit__val())
+      })
     }
   }
   if ans.truthy() {
@@ -422,7 +415,7 @@ fn limit_context(var_ : Value, val : Value, direction : Value) -> Value raise {
   let bs = bind_all([(q_var, var_), (q_val, val)])
   defer unbind_all(bs)
   if symval(q_limit_top).truthy() {
-    let a = assume(
+    let a = assume_(
       ftake(q_mgreaterp, [q_prin_inf, symval(q_ear_large_positive_number)]),
     )
     set(
@@ -450,24 +443,21 @@ fn make_limit_assumptions(
     Nil
   } else if eq(val, q_d_inf) {
     cons(
-      assume(ftake(q_mgreaterp, [var_, symval(q_ear_large_positive_number)])),
+      assume_(ftake(q_mgreaterp, [var_, symval(q_ear_large_positive_number)])),
       new_assumptions,
     )
   } else if eq(val, q_d_minf) {
     cons(
-      assume(
-        ftake(q_mgreaterp, [
-          num_neg(symval(q_ear_large_positive_number)),
-          var_,
-        ]),
+      assume_(
+        ftake(q_mgreaterp, [num_neg(symval(q_ear_large_positive_number)), var_]),
       ),
       new_assumptions,
     )
   } else if eq(direction, q_d_plus) {
     // All limits around 0
-    cons(assume(ftake(q_mgreaterp, [var_, Fix(0L)])), new_assumptions)
+    cons(assume_(ftake(q_mgreaterp, [var_, Fix(0L)])), new_assumptions)
   } else if eq(direction, q_d_minus) {
-    cons(assume(ftake(q_mgreaterp, [Fix(0L), var_])), new_assumptions)
+    cons(assume_(ftake(q_mgreaterp, [Fix(0L), var_])), new_assumptions)
   } else {
     Nil
   }
@@ -495,7 +485,7 @@ fn both_side(
   exp_ : Value,
   var_ : Value,
   val : Value,
-  preserve? : Value = Nil,
+  preserve~ : Value = Nil,
 ) -> Value raise {
   let bs = bind_all([
     (q_exp, exp_),
@@ -612,11 +602,9 @@ fn factosimp(e : Value) -> Value raise {
 /// zeroa, return 0. This function only does an asksign when
 /// *getsignl-asksign-ok* is true.
 fn getsignl(z : Value) -> Value raise {
-  let z = with_special(q_ear_preserve_direction, Nil, () => limit_catch(
-    z,
-    limit__var(),
-    limit__val(),
-  ))
+  let z = with_special(q_ear_preserve_direction, Nil, () => {
+    limit_catch(z, limit__var(), limit__val())
+  })
   if eq(z, q_d_ind) || eq(z, q_d_und) || eq(z, q_d_infinity) {
     // Don't call csign on ind, und, infinity, zeroa, or zerob.
     Nil
@@ -632,10 +620,9 @@ fn getsignl(z : Value) -> Value raise {
     let sgn = if symval(q_ear_getsignl_asksign_ok).truthy() &&
       freeof_extended_real(z).truthy() &&
       !eq(t, mnqp(d_imagpart(z), Fix(0L))) {
-      with_specials([(q_sign_imag_errp, Nil), (q_limitp, Nil)], () => catch_tag(
-        q_sign_imag_err,
-        () => d_asksign(z),
-      ))
+      with_specials([(q_sign_imag_errp, Nil), (q_limitp, Nil)], () => {
+        catch_tag(q_sign_imag_err, () => d_asksign(z))
+      })
     } else {
       d_csign(z)
     }
@@ -762,7 +749,7 @@ fn count_atoms_matching(predicate : Value, expr : Value) -> Value raise {
 }
 
 ///|
-fn simpinf_ic(exp_ : Value, infinity_count? : Value = Nil) -> Value raise {
+fn simpinf_ic(exp_ : Value, infinity_count~ : Value = Nil) -> Value raise {
   let b = bind(q_exp, exp_)
   defer unbind(b)
   if eql(infinity_count, Fix(0L)) {
@@ -1018,7 +1005,12 @@ fn has_float(e : Value) -> Value raise {
 /// converted to rational approximations, so this code dispatches
 /// `simplimit` when `exp` contains a floating point number.
 fn limit(exp_ : Value, var_ : Value, val : Value, ear_i : Value) -> Value raise {
-  let bs = bind_all([(q_exp, exp_), (q_var, var_), (q_val, val), (q_ear_i, ear_i)])
+  let bs = bind_all([
+    (q_exp, exp_),
+    (q_var, var_),
+    (q_val, val),
+    (q_ear_i, ear_i),
+  ])
   defer unbind_all(bs)
   if among(q_d_und, limit__exp()).truthy() {
     return q_d_und
@@ -1427,8 +1419,8 @@ fn hyperex(ex : Value) -> Value raise {
   if !involve(
       ex,
       list([
-        q_p_sin, q_p_cos, q_p_tan, q_p_asin, q_p_acos, q_p_atan, q_p_sinh, q_p_cosh, q_p_tanh,
-        q_p_asinh, q_p_acosh, q_p_atanh,
+        q_p_sin, q_p_cos, q_p_tan, q_p_asin, q_p_acos, q_p_atan, q_p_sinh, q_p_cosh,
+        q_p_tanh, q_p_asinh, q_p_acosh, q_p_atanh,
       ]),
     ).truthy() {
     ex
@@ -1461,8 +1453,8 @@ fn hyperex0(ex : Value) -> Value raise {
       Fix(2L),
     )
   } else if limit__memq(caar(ex), [
-      q_p_sin, q_p_cos, q_p_tan, q_p_asin, q_p_acos, q_p_atan, q_p_sinh, q_p_cosh, q_p_tanh,
-      q_p_asinh, q_p_acosh, q_p_atanh,
+      q_p_sin, q_p_cos, q_p_tan, q_p_asin, q_p_acos, q_p_atan, q_p_sinh, q_p_cosh,
+      q_p_tanh, q_p_asinh, q_p_acosh, q_p_atanh,
     ]) &&
     among(limit__var(), ex).truthy() {
     hyperex1(ex)

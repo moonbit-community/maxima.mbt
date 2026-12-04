@@ -4,7 +4,7 @@
 
 ///|
 /// Modulus used by the HASHER function - must be a power of 2.
-let mlisp__hasher_mod : Int = 32768
+let mlisp__hasher_mod : Int32 = 32768
 
 ///|
 /// `(symbol-array x)` = `(get x 'array)`.
@@ -14,13 +14,13 @@ fn mlisp__symbol_array(x : Value) -> Value {
 
 ///|
 /// Integer contents of a cell of a hashed-array vector.
-fn mlisp__aref_int(ary : Value, i : Int) -> Int raise {
+fn mlisp__aref_int(ary : Value, i : Int32) -> Int32 raise {
   to_int(aref1(ary, i))
 }
 
 ///|
 /// A fresh hashed-array vector (the HASHAR property's array).
-fn mlisp__new_hashar(nsubs : Int) -> Value raise {
+fn mlisp__new_hashar(nsubs : Int32) -> Value raise {
   let ary = gensym()
   putprop(ary, make_array([7], initial=Nil), q_array) |> ignore
   let a = mlisp__symbol_array(ary)
@@ -88,10 +88,7 @@ fn has_key_for_undeclared_array(a : Value, sub : Value) -> Value raise {
     |> ignore
   }
   let sub = cdr(sub)
-  let mut iteml = aref1(
-    ary,
-    3 + to_int(num_rem(hasher(sub), aref1(ary, 0))),
-  )
+  let mut iteml = aref1(ary, 3 + to_int(num_rem(hasher(sub), aref1(ary, 0))))
   while iteml.truthy() {
     if alike(caar(iteml), sub).truthy() {
       return t
@@ -234,7 +231,9 @@ fn d_array(x : Value) -> Value raise {
       // symbol is a (symbolic) dimension.
       let typep = list_member(
         cadr(x),
-        list([q_d_any, q_d_fixnum, q_d_flonum, q_d_float, q_d_hashed, q_d_functional]),
+        list([
+          q_d_any, q_d_fixnum, q_d_flonum, q_d_float, q_d_hashed, q_d_functional,
+        ]),
       ).truthy()
       let type_ = if typep { cadr(x) } else { q_d_any }
       let name = car(x)
@@ -317,7 +316,7 @@ fn d_array(x : Value) -> Value raise {
         |> ignore
       }
       let ncells = 2 + mlisp__aref_int(olda, 0)
-      for n in 3..=ncells {
+      for n in 3..<=ncells {
         for item in aref1(olda, n).iter() {
           let mut xs = car(item)
           let mut ys = diml
@@ -342,7 +341,11 @@ fn d_array(x : Value) -> Value raise {
             ])
             |> ignore
           }
-          aset(mlisp__symbol_array(new_), mlisp__int_indices(car(item)), cdr(item))
+          aset(
+            mlisp__symbol_array(new_),
+            mlisp__int_indices(car(item)),
+            cdr(item),
+          )
           |> ignore
         }
       }
@@ -393,11 +396,10 @@ fn arrstore(l : Value, r : Value) -> Value raise {
   if ary1.truthy() {
     let s = mlisp__symbol_array(ary1)
     if mlisp__aref_int(s, 2) != length(cdr(l)) {
-      merr("assignment: array ~:M has dimension ~:M, but it was called by ~:M", [
-        fun,
-        aref1(s, 2),
-        l,
-      ])
+      merr(
+        "assignment: array ~:M has dimension ~:M, but it was called by ~:M",
+        [fun, aref1(s, 2), l],
+      )
       |> ignore
     }
     let sub = mapcar(x => meval(x), cdr(l))
@@ -449,17 +451,19 @@ fn arrstore(l : Value, r : Value) -> Value raise {
       l = cdr(l)
     }
   }
-  let is_store = (a : Value) => mxorlistp(a).truthy() ||
+  let is_store = (a : Value) => {
+    mxorlistp(a).truthy() ||
     (arrayp(a) && !stringp(a)) ||
     hash_table_p(a) ||
     struct_typep(a, "mgenarray")
+  }
   if !mqapplyp &&
     (
       !boundp(fun) ||
-      {
+      ({
         ary = symval(fun)
         !is_store(ary)
-      }
+      })
     ) {
     if eq(fun, q_mqapply) || eq(fun, q_d_op_pct) {
       merr("assignment: cannot assign to ~M", [l]) |> ignore
@@ -530,12 +534,14 @@ fn arrfunp(x : Value) -> Value raise {
 
 ///|
 fn arrfuncall(arrfun : Value, subs : Value, form : Value) -> Value raise {
-  with_special(q_aexprp, t, () => if eq(car(arrfun), q_aexpr) {
-    mapply1(cadr(arrfun), subs, cadr(arrfun), form)
-  } else if eq(car(arrfun), q_a_subr) {
-    apply(cadr(arrfun), subs)
-  } else {
-    Nil
+  with_special(q_aexprp, t, () => {
+    if eq(car(arrfun), q_aexpr) {
+      mapply1(cadr(arrfun), subs, cadr(arrfun), form)
+    } else if eq(car(arrfun), q_a_subr) {
+      apply(cadr(arrfun), subs)
+    } else {
+      Nil
+    }
   })
 }
 
@@ -596,7 +602,7 @@ fn arraysize(fun : Value, n : Value) -> Value raise {
   aset1(new_, 1, aref1(old, 1)) |> ignore
   aset1(new_, 2, aref1(old, 2)) |> ignore
   let ncells = 2 + mlisp__aref_int(old, 0)
-  for indx in 3..=ncells {
+  for indx in 3..<=ncells {
     for item in aref1(old, indx).iter() {
       let i = 3 + to_int(num_rem(hasher(car(item)), int(n)))
       let y = aref1(new_, i)
@@ -629,10 +635,7 @@ fn dimcheck(ary : Value, sub : Value, fixpp : Value) -> Value raise {
       break
     }
     if x is Nil ||
-      (
-        fixnump(car(x)) &&
-        (num_lt(car(x), Fix(0L)) || !num_lt(car(x), car(y)))
-      ) {
+      (fixnump(car(x)) && (num_lt(car(x), Fix(0L)) || !num_lt(car(x), car(y)))) {
       y = Nil
       x = cons(Nil, t)
     } else if !fixnump(car(x)) {
@@ -708,10 +711,10 @@ fn mdefine(l : Value) -> Value raise {
     let mut fnname : Value = Nil
     let mut mqdef = false
     if atom(fun) ||
-      {
+      ({
         mqdef = eq(caar(fun), q_mqapply)
         mqdef && memq(q_array, cdar(fun)).truthy()
-      } {
+      }) {
       merr(
         "define: argument cannot be an atom or a subscripted memoizing function; found: ~M",
         [fun],
@@ -719,10 +722,10 @@ fn mdefine(l : Value) -> Value raise {
       |> ignore
     } else if mqdef {
       if atom(cadr(fun)) ||
-        {
+        ({
           ary = memq(q_array, cdr(caadr(fun)))
           ary is Nil
-        } {
+        }) {
         merr("define: expected a subscripted expression; found: ~M", [cadr(fun)])
         |> ignore
       }
@@ -734,7 +737,9 @@ fn mdefine(l : Value) -> Value raise {
         get(fnname, q_specsimp).truthy() {
         mtell(
           list([
-            Str("define: warning: redefining built-in subscripted function ~:M~%"),
+            Str(
+              "define: warning: redefining built-in subscripted function ~:M~%",
+            ),
             fnname,
           ]),
         )
@@ -805,9 +810,10 @@ fn mdefine(l : Value) -> Value raise {
           length(cdr(arraydims(cadr(ary))))
         }
         if nsubs != length(subs) {
-          merr("define: ~:M already defined with different number of subscripts.", [
-            fnname,
-          ])
+          merr(
+            "define: ~:M already defined with different number of subscripts.",
+            [fnname],
+          )
           |> ignore
         }
         mdefarray(fnname, subs, args, body, lbool(mqdef)) |> ignore
@@ -859,17 +865,15 @@ fn mdefarray(
   if hash_table_p(fun) {
     // PRETTY SURE THIS NEXT MESSAGE IS UNREACHABLE
     raise LispError::SimpleError(
-      format_to_string("~a is already a hash table.  Make it a function first", [
-        fun,
-      ]),
+      format_to_string(
+        "~a is already a hash table.  Make it a function first",
+        [fun],
+      ),
     )
   }
   if args is Nil && !mqdef.truthy() {
     mputprop(fun, mdefine1(subs, body), q_aexpr)
-  } else if every(
-      u => consp(u) || d_constantp(u).truthy() || stringp(u),
-      subs,
-    ) {
+  } else if every(u => consp(u) || d_constantp(u).truthy() || stringp(u), subs) {
     arrstore(cons(list1(fun), subs), mdefine1(args, body))
   } else {
     mdefchk(fun, subs, t, Nil) |> ignore
@@ -883,10 +887,7 @@ fn mspecfunp(fun : Value) -> Value raise {
     (
       getl_lm_fcn_prop(fun, list1(q_macro)).truthy() ||
       getl(fun, list1(q_mfexpr_star)).truthy() ||
-      (
-        symval(q_d_transrun).truthy() &&
-        get(fun, q_translated_mmacro).truthy()
-      ) ||
+      (symval(q_d_transrun).truthy() && get(fun, q_translated_mmacro).truthy()) ||
       mget(fun, q_mmacro).truthy()
     ) &&
     !get(fun, q_evok).truthy(),
@@ -899,7 +900,12 @@ fn mdefine1(args : Value, body : Value) -> Value raise {
 }
 
 ///|
-fn mdefchk(fun : Value, args : Value, ary : Value, mqdef : Value) -> Value raise {
+fn mdefchk(
+  fun : Value,
+  args : Value,
+  ary : Value,
+  mqdef : Value,
+) -> Value raise {
   let dup = find_duplicate(args, test_=mlisp__eq_fn, key=q_mparam)
   if dup.truthy() {
     merr("define: ~M occurs more than once in the parameter list", [mparam(dup)])
@@ -918,10 +924,10 @@ fn mdefchk(fun : Value, args : Value, ary : Value, mqdef : Value) -> Value raise
             mfexprp &&
             mquotep(car(l)).truthy() &&
             mdefparam(cadar(l)).truthy() &&
-            {
+            ({
               mfex = true
               true
-            }
+            })
           ) ||
           (
             mdeflistp(l).truthy() &&
@@ -931,16 +937,16 @@ fn mdefchk(fun : Value, args : Value, ary : Value, mqdef : Value) -> Value raise
                 mfexprp &&
                 mquotep(cadar(l)).truthy() &&
                 mdefparam(cadr(cadar(l))).truthy() &&
-                {
+                ({
                   mfex = true
                   true
-                }
+                })
               )
             ) &&
-            {
+            ({
               mlex = true
               true
-            }
+            })
           )
         )
       )
@@ -988,10 +994,7 @@ fn mopp(fun : Value) -> Value raise {
       // check the simplifier FUN had before them, last in its OLDRULES.
       (
         get(fun, q_operators).truthy() &&
-        (
-          !rulechk(fun).truthy() ||
-          car(last(mget(fun, q_oldrules))).truthy()
-        ) &&
+        (!rulechk(fun).truthy() || car(last(mget(fun, q_oldrules))).truthy()) &&
         !memq(fun, symval(q_rulefcnl)).truthy() &&
         !get(fun, q_opers).truthy()
       )
@@ -1063,21 +1066,23 @@ fn dispfun1(l : Value, flag : Value, maexprp : Value) -> Value raise {
   cons(
     list2(q_mlist, q_simp),
     mapcar(
-      fun => cadr(
-        d_ldisp(
-          list1(
-            consfundef(
-              if flag.truthy() {
-                caar(fun)
-              } else {
-                fun
-              },
-              maexprp,
-              Nil,
+      fun => {
+        cadr(
+          d_ldisp(
+            list1(
+              consfundef(
+                if flag.truthy() {
+                  caar(fun)
+                } else {
+                  fun
+                },
+                maexprp,
+                Nil,
+              ),
             ),
           ),
-        ),
-      ),
+        )
+      },
       l,
     ),
   )
@@ -1132,21 +1137,17 @@ fn consfundef(x : Value, maexprp : Value, stringp_ : Value) -> Value raise {
         list2(
           cons(
             list1(q_mqapply),
-            cons(cons(cons(name, list1(q_array)), cdr(cadadr(fun))), cdadr(body)),
+            cons(
+              cons(cons(name, list1(q_array)), cdr(cadadr(fun))),
+              cdadr(body),
+            ),
           ),
           caddr(body),
         )
       } else {
         list2(
           cons(
-            cons(
-              name,
-              if eq(car(fun), q_aexpr) {
-                list1(q_array)
-              } else {
-                Nil
-              },
-            ),
+            cons(name, if eq(car(fun), q_aexpr) { list1(q_array) } else { Nil }),
             cdr(cadadr(fun)),
           ),
           body,
@@ -1158,12 +1159,10 @@ fn consfundef(x : Value, maexprp : Value, stringp_ : Value) -> Value raise {
 
 ///|
 fn d_funmake(fun : Value, args : Value) -> Value raise {
-  if !(
-      stringp(fun) ||
-      symbolp(fun) ||
-      d_subvarp(fun).truthy() ||
-      (!atom(fun) && eq(caar(fun), q_lambda))
-    ) {
+  if !(stringp(fun) ||
+    symbolp(fun) ||
+    d_subvarp(fun).truthy() ||
+    (!atom(fun) && eq(caar(fun), q_lambda))) {
     merr(
       "funmake: first argument must be a symbol, subscripted symbol, string, or lambda expression; found: ~M",
       [fun],
@@ -1418,15 +1417,17 @@ fn mprog(prog : Value) -> Value raise {
     }
     if eq(vals, t) {
       vals = mapcar(
-        v => if atom(v) {
-          v
-        } else if eq(caar(v), q_msetq) {
-          meval(caddr(v))
-        } else {
-          merr(
-            "block: variable list must comprise only atoms and assignment expressions; found: ~M",
-            [v],
-          )
+        v => {
+          if atom(v) {
+            v
+          } else if eq(caar(v), q_msetq) {
+            meval(caddr(v))
+          } else {
+            merr(
+              "block: variable list must comprise only atoms and assignment expressions; found: ~M",
+              [v],
+            )
+          }
         },
         vars,
       )
@@ -1440,13 +1441,10 @@ fn mprog(prog : Value) -> Value raise {
     set(q_loclist, cons(Nil, symval(q_loclist))) |> ignore
     // Ensure that MUNLOCAL gets called so that we don't leak local
     // properties if we run into an error
-    defer {
-      munlocal() |> ignore
-    }
+    defer munlocal() |> ignore
     let mprogp = prog
-    mlisp__mbinding(vars, vals, Nil, () => with_specials(
-      [(q_mprogp, mprogp), (q_d_op_pct_pct, q_d_op_pct_pct)],
-      () => {
+    mlisp__mbinding(vars, vals, Nil, () => {
+      with_specials([(q_mprogp, mprogp), (q_d_op_pct_pct, q_d_op_pct_pct)], () => {
         let bindl = symval(q_bindlist)
         let mut val = q_d_done
         let mut retp = false
@@ -1488,13 +1486,13 @@ fn mprog(prog : Value) -> Value raise {
           p = cdr(p)
         }
         val
-      },
-    ))
+      })
+    })
   })
 }
 
 ///|
-fn mreturn(x? : Value = Nil, args : Value) -> Value raise {
+fn mreturn(x~ : Value = Nil, args : Value) -> Value raise {
   if args.truthy() {
     merr("return: too many arguments; found: ~M", [
       list_star([list1(q_mlist), x, args]),
@@ -1534,14 +1532,7 @@ fn rat(x : Value, y : Value) -> Value raise {
 
 ///|
 fn add2lnc(item : Value, llist : Value) -> Value raise {
-  if memalike(
-      item,
-      if d_listp(llist).truthy() {
-        cdr(llist)
-      } else {
-        llist
-      },
-    ).truthy() {
+  if memalike(item, if d_listp(llist).truthy() { cdr(llist) } else { llist }).truthy() {
     Nil
   } else {
     let mut llist = llist
@@ -1776,7 +1767,11 @@ fn init_mlisp() -> Unit raise {
   register_mspec(q_d_fullmap, mlisp__d_fullmap)
   register_mspec(q_d_matrixmap, mlisp__d_matrixmap)
   register_mspec(q_d_fullmapl, mlisp__d_fullmapl)
-  for s in [q_d_map, q_d_maplist, q_d_fullmap, q_d_matrixmap, q_d_fullmapl, q_d_outermap, q_d_apply] {
+  for
+    s in [
+      q_d_map, q_d_maplist, q_d_fullmap, q_d_matrixmap, q_d_fullmapl, q_d_outermap,
+      q_d_apply,
+    ] {
     putprop(s, t, q_evok) |> ignore
   }
   // Float constants (read as double-floats).

@@ -152,14 +152,14 @@ fn scanforc(e : Value) -> Value raise {
     // rat(a/b) -> a/b via ratdisrep
     scanforc(ratdisrep(e))
   } else if (eq(caar(e), q_mtimes) || eq(caar(e), q_mplus)) &&
-    {
+    ({
       // ban complex numbers
       let a = simplify(d_bothcoef(e, q_d__pcti))
       numberp(cadr(a)) &&
       numberp(caddr(a)) &&
       !zerop1(cadr(a)).truthy() &&
       merr("Take real and imaginary parts", []).truthy()
-    } {
+    }) {
     Nil
   } else {
     // in general do nothing, recurse

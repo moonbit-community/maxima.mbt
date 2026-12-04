@@ -40,9 +40,11 @@ fn fftpack5__type_error(v : Value, typ : String) -> Value raise {
 fn fftpack5__dvec(x : Value) -> FixedArray[Double] raise {
   match x {
     Vec(a) if a.elt == fftpack5__elt_d && a.dims.length() == 1 =>
-      FixedArray::makei(a.data.length(), k => match a.data[k] {
-        Flo(d) => d
-        _ => 0.0
+      FixedArray::makei(a.data.length(), k => {
+        match a.data[k] {
+          Flo(d) => d
+          _ => 0.0
+        }
       })
     _ => {
       fftpack5__type_error(x, "(SIMPLE-ARRAY DOUBLE-FLOAT (*))") |> ignore
@@ -56,9 +58,11 @@ fn fftpack5__dvec(x : Value) -> FixedArray[Double] raise {
 fn fftpack5__cvec(x : Value) -> FixedArray[@f2cl.Complex] raise {
   match x {
     Vec(a) if a.elt == fftpack5__elt_c && a.dims.length() == 1 =>
-      FixedArray::makei(a.data.length(), k => match a.data[k] {
-        Cplx(Flo(re), Flo(im)) => @f2cl.cplx(re, im)
-        _ => @f2cl.c_zero
+      FixedArray::makei(a.data.length(), k => {
+        match a.data[k] {
+          Cplx(Flo(re), Flo(im)) => @f2cl.cplx(re, im)
+          _ => @f2cl.c_zero
+        }
       })
     _ => {
       fftpack5__type_error(x, "(SIMPLE-ARRAY (COMPLEX DOUBLE-FLOAT) (*))")
@@ -88,7 +92,7 @@ fn fftpack5__store_c(x : Value, v : FixedArray[@f2cl.Complex]) -> Unit raise {
 
 ///|
 /// `(setf (aref x k) v)` for a DOUBLE-FLOAT array.
-fn fftpack5__set_d(x : Value, k : Int, v : Value) -> Unit raise {
+fn fftpack5__set_d(x : Value, k : Int32, v : Value) -> Unit raise {
   match v {
     Flo(_) => aset1(x, k, v) |> ignore
     _ => fftpack5__type_error(v, "DOUBLE-FLOAT") |> ignore
@@ -99,7 +103,7 @@ fn fftpack5__set_d(x : Value, k : Int, v : Value) -> Unit raise {
 /// `(setf (aref x k) v)` for a (COMPLEX DOUBLE-FLOAT) array: V is a number
 /// made by COMPLEX from two reals (a float, or a rational complex such as
 /// #C(0 1), which SBCL stores converted).
-fn fftpack5__set_c(x : Value, k : Int, v : Value) -> Unit raise {
+fn fftpack5__set_c(x : Value, k : Int32, v : Value) -> Unit raise {
   match v {
     Cplx(re, im) => aset1(x, k, Cplx(lfloat(re), lfloat(im))) |> ignore
     Fix(_) | Big(_) | Ratio(_, _) | Flo(_) =>
@@ -110,7 +114,7 @@ fn fftpack5__set_c(x : Value, k : Int, v : Value) -> Unit raise {
 
 ///|
 /// `(length x)` of a vector.
-fn fftpack5__len(x : Value) -> Int raise {
+fn fftpack5__len(x : Value) -> Int32 raise {
   as_array(x).data.length()
 }
 
@@ -156,7 +160,7 @@ fn fftpack5_convert_rfft(x : Value) -> Value raise {
   fftpack5__set_c(out, 0, complex(aref1(x, 0), i=Flo(0.0)))
   let last = if n % 2 == 0 { nhalf - 1 } else { nhalf }
   let mut k = 1
-  for j in 1..=last {
+  for j in 1..<=last {
     // Need to remove the factor of 2 that rfftf added.
     fftpack5__set_c(
       out,
@@ -240,7 +244,10 @@ fn fftpack5_inverse_rfft(x : Value, n : Value) -> Value raise {
   // Check to see if N is consistent with the length of X.  However, this
   // isn't foolproof.  For a real FFT of length 5, the FFT array has length
   // 3.  But a real FFT of length 4 also has an array length of 3.
-  if !num_eq(Fix(fftpack5__len(x).to_int64()), num_add(Fix(1L), floor1(num_div(n, Fix(2L))))) {
+  if !num_eq(
+      Fix(fftpack5__len(x).to_int64()),
+      num_add(Fix(1L), floor1(num_div(n, Fix(2L)))),
+    ) {
     raise LispError::SimpleError(
       format_to_string("Length of X (~A) is not compatible with N (~D)", [
         Fix(fftpack5__len(x).to_int64()),
@@ -341,9 +348,7 @@ fn fftpack5_test_rfft_mv(
   }
   noise_pwr = fftpack5__acc_sq(
     noise_pwr,
-    num_abs(
-      num_sub(aref1(xfrm, 0), num_mul(Flo(0.5), num_add(n, Fix(1L)))),
-    ),
+    num_abs(num_sub(aref1(xfrm, 0), num_mul(Flo(0.5), num_add(n, Fix(1L))))),
   )
   signal_pwr = fftpack5__acc_sq(
     signal_pwr,
@@ -375,10 +380,7 @@ fn fftpack5_test_rfft_mv(
       inv_noise_pwr,
       num_sub(aref1(inv, k), Fix((k + 1).to_int64())),
     )
-    inv_signal_pwr = fftpack5__acc_sq(
-      inv_signal_pwr,
-      Flo((k + 1).to_double()),
-    )
+    inv_signal_pwr = fftpack5__acc_sq(inv_signal_pwr, Flo((k + 1).to_double()))
   }
   (
     fftpack5__db(signal_pwr, noise_pwr),
@@ -391,7 +393,7 @@ fn fftpack5_test_rfft_mv(
 }
 
 ///|
-fn fftpack5_test_rfft(n : Value, verbose? : Value = Nil) -> Value raise {
+fn fftpack5_test_rfft(n : Value, verbose~ : Value = Nil) -> Value raise {
   fftpack5_test_rfft_mv(n, verbose).0
 }
 
@@ -526,9 +528,7 @@ fn fftpack5_test_cfft_mv(
   }
   noise_pwr = fftpack5__acc_sq(
     noise_pwr,
-    num_abs(
-      num_sub(aref1(xfrm, 0), num_mul(Flo(0.5), num_add(n, Fix(1L)))),
-    ),
+    num_abs(num_sub(aref1(xfrm, 0), num_mul(Flo(0.5), num_add(n, Fix(1L))))),
   )
   signal_pwr = fftpack5__acc_sq(
     signal_pwr,
@@ -560,10 +560,7 @@ fn fftpack5_test_cfft_mv(
       inv_noise_pwr,
       num_abs(num_sub(aref1(inv, k), Fix((k + 1).to_int64()))),
     )
-    inv_signal_pwr = fftpack5__acc_sq(
-      inv_signal_pwr,
-      Flo((k + 1).to_double()),
-    )
+    inv_signal_pwr = fftpack5__acc_sq(inv_signal_pwr, Flo((k + 1).to_double()))
   }
   (
     fftpack5__db(signal_pwr, noise_pwr),
@@ -576,7 +573,7 @@ fn fftpack5_test_cfft_mv(
 }
 
 ///|
-fn fftpack5_test_cfft(n : Value, verbose? : Value = Nil) -> Value raise {
+fn fftpack5_test_cfft(n : Value, verbose~ : Value = Nil) -> Value raise {
   fftpack5_test_cfft_mv(n, verbose).0
 }
 

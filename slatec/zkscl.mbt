@@ -2,7 +2,6 @@
 // src/numerical/slatec/zkscl.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zkscl_zeror : Double = 0.0
 
@@ -11,16 +10,29 @@ let zkscl_zeroi : Double = 0.0
 
 ///|
 /// Translated from SLATEC routine ZKSCL (numerical/slatec/zkscl.lisp).
-pub fn zkscl(zrr : Double, zri : Double, fnu : Double, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, rzr : Double, rzi : Double, ascle : Double, tol : Double, elim : Double) -> Int {
+pub fn zkscl(
+  zrr : Double,
+  zri : Double,
+  fnu : Double,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  rzr : Double,
+  rzi : Double,
+  ascle : Double,
+  tol : Double,
+  elim : Double,
+) -> Int32 {
   let mut nz = nz
   let cyr : FixedArray[Double] = FixedArray::make(2, 0.0)
   let cyi : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let mut i : Int = 0
-  let mut ic : Int = 0
-  let mut idum : Int = 0
-  let mut kk : Int = 0
-  let mut nn : Int = 0
-  let mut nw : Int = 0
+  let mut i : Int32 = 0
+  let mut ic : Int32 = 0
+  let mut idum : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut nw : Int32 = 0
   let mut acs : Double = 0.0
   let mut as_ : Double = 0.0
   let mut cki : Double = 0.0
@@ -55,11 +67,11 @@ pub fn zkscl(zrr : Double, zri : Double, fnu : Double, n : Int, yr : FixedArray[
             cyr[i - 1] = s1r
             cyi[i - 1] = s1i
             as_ = zabs(s1r, s1i)
-            acs = (f_log(as_)) - zrr
+            acs = f_log(as_) - zrr
             nz = nz + 1
             yr[i - 1] = zkscl_zeror
             yi[i - 1] = zkscl_zeroi
-            if acs < (-elim) {
+            if acs < -elim {
               break tb4~
             }
             let (mv5, mv6, mv7) = zlog(s1r, s1i, csr, csi, idum)
@@ -68,9 +80,9 @@ pub fn zkscl(zrr : Double, zri : Double, fnu : Double, n : Int, yr : FixedArray[
             idum = mv7
             csr = csr - zrr
             csi = csi - zri
-            str = (f_exp(csr)) / tol
-            csr = str * (f_cos(csi))
-            csi = str * (f_sin(csi))
+            str = f_exp(csr) / tol
+            csr = str * f_cos(csi)
+            csi = str * f_sin(csi)
             let mv8 = zuchk(csr, csi, nw, ascle, tol)
             nw = mv8
             if nw != 0 {
@@ -127,8 +139,8 @@ pub fn zkscl(zrr : Double, zri : Double, fnu : Double, n : Int, yr : FixedArray[
                 kk = i
                 csr = s2r
                 csi = s2i
-                s2r = ((ckr * csr) - (cki * csi)) + s1r
-                s2i = ((cki * csr) + (ckr * csi)) + s1i
+                s2r = ckr * csr - cki * csi + s1r
+                s2i = cki * csr + ckr * csi + s1i
                 s1r = csr
                 s1i = csi
                 ckr = ckr + rzr
@@ -139,7 +151,7 @@ pub fn zkscl(zrr : Double, zri : Double, fnu : Double, n : Int, yr : FixedArray[
                 nz = nz + 1
                 yr[i - 1] = zkscl_zeror
                 yi[i - 1] = zkscl_zeroi
-                if acs < (-elim) {
+                if acs < -elim {
                   pc11 = 1
                   continue tb10~
                 }
@@ -149,9 +161,9 @@ pub fn zkscl(zrr : Double, zri : Double, fnu : Double, n : Int, yr : FixedArray[
                 idum = mv14
                 csr = csr - zdr
                 csi = csi - zdi
-                str = (f_exp(csr)) / tol
-                csr = str * (f_cos(csi))
-                csi = str * (f_sin(csi))
+                str = f_exp(csr) / tol
+                csr = str * f_cos(csi)
+                csi = str * f_sin(csi)
                 let mv15 = zuchk(csr, csi, nw, ascle, tol)
                 nw = mv15
                 if nw != 0 {
@@ -161,7 +173,7 @@ pub fn zkscl(zrr : Double, zri : Double, fnu : Double, n : Int, yr : FixedArray[
                 yr[i - 1] = csr
                 yi[i - 1] = csi
                 nz = nz - 1
-                if ic == (kk - 1) {
+                if ic == kk - 1 {
                   pc2 = 2
                   continue tb1~
                 }
@@ -208,9 +220,7 @@ pub fn zkscl(zrr : Double, zri : Double, fnu : Double, n : Int, yr : FixedArray[
         }
         return nz
       }
-      4 => {
-        return nz
-      }
+      4 => return nz
       _ => panic()
     }
   }

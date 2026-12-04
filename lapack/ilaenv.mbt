@@ -2,16 +2,23 @@
 // share/lapack/{blas,lapack}/ilaenv.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine ILAENV (share/lapack/{blas,lapack}/ilaenv.lisp).
-pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 : Int, n4 : Int) -> Int {
-  let mut i : Int = 0
-  let mut ic : Int = 0
-  let mut iz : Int = 0
-  let mut nb : Int = 0
-  let mut nbmin : Int = 0
-  let mut nx : Int = 0
+pub fn ilaenv(
+  ispec : Int32,
+  name : String,
+  opts : String,
+  n1 : Int32,
+  n2 : Int32,
+  n3 : Int32,
+  n4 : Int32,
+) -> Int32 {
+  let mut i : Int32 = 0
+  let mut ic : Int32 = 0
+  let mut iz : Int32 = 0
+  let mut nb : Int32 = 0
+  let mut nbmin : Int32 = 0
+  let mut nx : Int32 = 0
   let mut subnam : String = "      "
   let mut c3 : String = "   "
   let mut c2 : String = "  "
@@ -19,7 +26,7 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
   let mut c1 : String = " "
   let mut cname : Bool = false
   let mut sname : Bool = false
-  let mut ilaenv_v : Int = 0
+  let mut ilaenv_v : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -79,43 +86,47 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
         subnam = f2cl_string(name, 6)
         ic = ichar(fstr_sub(subnam, 1, 1))
         iz = ichar("Z")
-        if (iz == 90) || (iz == 122) {
-          if (ic >= 97) && (ic <= 122) {
-            subnam = fstr_set(subnam, 1, 1, fchar((ic - 32)))
+        if iz == 90 || iz == 122 {
+          if ic >= 97 && ic <= 122 {
+            subnam = fstr_set(subnam, 1, 1, fchar(ic - 32))
             let mut cnt3 = i_max(0, (6 - 2 + 1) / 1)
             i = 2
             while cnt3 > 0 {
               ic = ichar(fstr_sub(subnam, i, i))
-              if (ic >= 97) && (ic <= 122) {
-                subnam = fstr_set(subnam, i, i, fchar((ic - 32)))
+              if ic >= 97 && ic <= 122 {
+                subnam = fstr_set(subnam, i, i, fchar(ic - 32))
               }
               i = i + 1
               cnt3 = cnt3 - 1
             }
           }
-        } else if (iz == 233) || (iz == 169) {
-          if ((ic >= 129) && (ic <= 137)) || ((ic >= 145) && (ic <= 153)) || ((ic >= 162) && (ic <= 169)) {
-            subnam = fstr_set(subnam, 1, 1, fchar((ic + 64)))
+        } else if iz == 233 || iz == 169 {
+          if (ic >= 129 && ic <= 137) ||
+            (ic >= 145 && ic <= 153) ||
+            (ic >= 162 && ic <= 169) {
+            subnam = fstr_set(subnam, 1, 1, fchar(ic + 64))
             let mut cnt4 = i_max(0, (6 - 2 + 1) / 1)
             i = 2
             while cnt4 > 0 {
               ic = ichar(fstr_sub(subnam, i, i))
-              if ((ic >= 129) && (ic <= 137)) || ((ic >= 145) && (ic <= 153)) || ((ic >= 162) && (ic <= 169)) {
-                subnam = fstr_set(subnam, i, i, fchar((ic + 64)))
+              if (ic >= 129 && ic <= 137) ||
+                (ic >= 145 && ic <= 153) ||
+                (ic >= 162 && ic <= 169) {
+                subnam = fstr_set(subnam, i, i, fchar(ic + 64))
               }
               i = i + 1
               cnt4 = cnt4 - 1
             }
           }
-        } else if (iz == 218) || (iz == 250) {
-          if (ic >= 225) && (ic <= 250) {
-            subnam = fstr_set(subnam, 1, 1, fchar((ic - 32)))
+        } else if iz == 218 || iz == 250 {
+          if ic >= 225 && ic <= 250 {
+            subnam = fstr_set(subnam, 1, 1, fchar(ic - 32))
             let mut cnt5 = i_max(0, (6 - 2 + 1) / 1)
             i = 2
             while cnt5 > 0 {
               ic = ichar(fstr_sub(subnam, i, i))
-              if (ic >= 225) && (ic <= 250) {
-                subnam = fstr_set(subnam, i, i, fchar((ic - 32)))
+              if ic >= 225 && ic <= 250 {
+                subnam = fstr_set(subnam, i, i, fchar(ic - 32))
               }
               i = i + 1
               cnt5 = cnt5 - 1
@@ -123,8 +134,8 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
           }
         }
         c1 = f2cl_string(fstr_sub(subnam, 1, 1), 1)
-        sname = (c1 == "S") || (c1 == "D")
-        cname = (c1 == "C") || (c1 == "Z")
+        sname = c1 == "S" || c1 == "D"
+        cname = c1 == "C" || c1 == "Z"
         if !(cname || sname) {
           return ilaenv_v
         }
@@ -158,7 +169,7 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
             } else {
               nb = 64
             }
-          } else if (c3 == "QRF") || (c3 == "RQF") || (c3 == "LQF") || (c3 == "QLF") {
+          } else if c3 == "QRF" || c3 == "RQF" || c3 == "LQF" || c3 == "QLF" {
             if sname {
               nb = 32
             } else {
@@ -198,12 +209,12 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
             } else {
               nb = 64
             }
-          } else if sname && (c3 == "TRD") {
+          } else if sname && c3 == "TRD" {
             nb = 32
-          } else if sname && (c3 == "GST") {
+          } else if sname && c3 == "GST" {
             nb = 64
           }
-        } else if cname && (c2 == "HE") {
+        } else if cname && c2 == "HE" {
           if c3 == "TRF" {
             nb = 64
           } else if c3 == "TRD" {
@@ -211,23 +222,47 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
           } else if c3 == "GST" {
             nb = 64
           }
-        } else if sname && (c2 == "OR") {
+        } else if sname && c2 == "OR" {
           if fstr_sub(c3, 1, 1) == "G" {
-            if (c4 == "QR") || (c4 == "RQ") || (c4 == "LQ") || (c4 == "QL") || (c4 == "HR") || (c4 == "TR") || (c4 == "BR") {
+            if c4 == "QR" ||
+              c4 == "RQ" ||
+              c4 == "LQ" ||
+              c4 == "QL" ||
+              c4 == "HR" ||
+              c4 == "TR" ||
+              c4 == "BR" {
               nb = 32
             }
           } else if fstr_sub(c3, 1, 1) == "M" {
-            if (c4 == "QR") || (c4 == "RQ") || (c4 == "LQ") || (c4 == "QL") || (c4 == "HR") || (c4 == "TR") || (c4 == "BR") {
+            if c4 == "QR" ||
+              c4 == "RQ" ||
+              c4 == "LQ" ||
+              c4 == "QL" ||
+              c4 == "HR" ||
+              c4 == "TR" ||
+              c4 == "BR" {
               nb = 32
             }
           }
-        } else if cname && (c2 == "UN") {
+        } else if cname && c2 == "UN" {
           if fstr_sub(c3, 1, 1) == "G" {
-            if (c4 == "QR") || (c4 == "RQ") || (c4 == "LQ") || (c4 == "QL") || (c4 == "HR") || (c4 == "TR") || (c4 == "BR") {
+            if c4 == "QR" ||
+              c4 == "RQ" ||
+              c4 == "LQ" ||
+              c4 == "QL" ||
+              c4 == "HR" ||
+              c4 == "TR" ||
+              c4 == "BR" {
               nb = 32
             }
           } else if fstr_sub(c3, 1, 1) == "M" {
-            if (c4 == "QR") || (c4 == "RQ") || (c4 == "LQ") || (c4 == "QL") || (c4 == "HR") || (c4 == "TR") || (c4 == "BR") {
+            if c4 == "QR" ||
+              c4 == "RQ" ||
+              c4 == "LQ" ||
+              c4 == "QL" ||
+              c4 == "HR" ||
+              c4 == "TR" ||
+              c4 == "BR" {
               nb = 32
             }
           }
@@ -239,12 +274,10 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
               } else {
                 nb = 32
               }
+            } else if n4 <= 64 {
+              nb = 1
             } else {
-              if n4 <= 64 {
-                nb = 1
-              } else {
-                nb = 32
-              }
+              nb = 32
             }
           }
         } else if c2 == "PB" {
@@ -255,12 +288,10 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
               } else {
                 nb = 32
               }
+            } else if n2 <= 64 {
+              nb = 1
             } else {
-              if n2 <= 64 {
-                nb = 1
-              } else {
-                nb = 32
-              }
+              nb = 32
             }
           }
         } else if c2 == "TR" {
@@ -279,7 +310,7 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
               nb = 64
             }
           }
-        } else if sname && (c2 == "ST") {
+        } else if sname && c2 == "ST" {
           if c3 == "EBZ" {
             nb = 1
           }
@@ -290,7 +321,7 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
       3 => {
         nbmin = 2
         if c2 == "GE" {
-          if (c3 == "QRF") || (c3 == "RQF") || (c3 == "LQF") || (c3 == "QLF") {
+          if c3 == "QRF" || c3 == "RQF" || c3 == "LQF" || c3 == "QLF" {
             if sname {
               nbmin = 2
             } else {
@@ -322,30 +353,54 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
             } else {
               nbmin = 8
             }
-          } else if sname && (c3 == "TRD") {
+          } else if sname && c3 == "TRD" {
             nbmin = 2
           }
-        } else if cname && (c2 == "HE") {
+        } else if cname && c2 == "HE" {
           if c3 == "TRD" {
             nbmin = 2
           }
-        } else if sname && (c2 == "OR") {
+        } else if sname && c2 == "OR" {
           if fstr_sub(c3, 1, 1) == "G" {
-            if (c4 == "QR") || (c4 == "RQ") || (c4 == "LQ") || (c4 == "QL") || (c4 == "HR") || (c4 == "TR") || (c4 == "BR") {
+            if c4 == "QR" ||
+              c4 == "RQ" ||
+              c4 == "LQ" ||
+              c4 == "QL" ||
+              c4 == "HR" ||
+              c4 == "TR" ||
+              c4 == "BR" {
               nbmin = 2
             }
           } else if fstr_sub(c3, 1, 1) == "M" {
-            if (c4 == "QR") || (c4 == "RQ") || (c4 == "LQ") || (c4 == "QL") || (c4 == "HR") || (c4 == "TR") || (c4 == "BR") {
+            if c4 == "QR" ||
+              c4 == "RQ" ||
+              c4 == "LQ" ||
+              c4 == "QL" ||
+              c4 == "HR" ||
+              c4 == "TR" ||
+              c4 == "BR" {
               nbmin = 2
             }
           }
-        } else if cname && (c2 == "UN") {
+        } else if cname && c2 == "UN" {
           if fstr_sub(c3, 1, 1) == "G" {
-            if (c4 == "QR") || (c4 == "RQ") || (c4 == "LQ") || (c4 == "QL") || (c4 == "HR") || (c4 == "TR") || (c4 == "BR") {
+            if c4 == "QR" ||
+              c4 == "RQ" ||
+              c4 == "LQ" ||
+              c4 == "QL" ||
+              c4 == "HR" ||
+              c4 == "TR" ||
+              c4 == "BR" {
               nbmin = 2
             }
           } else if fstr_sub(c3, 1, 1) == "M" {
-            if (c4 == "QR") || (c4 == "RQ") || (c4 == "LQ") || (c4 == "QL") || (c4 == "HR") || (c4 == "TR") || (c4 == "BR") {
+            if c4 == "QR" ||
+              c4 == "RQ" ||
+              c4 == "LQ" ||
+              c4 == "QL" ||
+              c4 == "HR" ||
+              c4 == "TR" ||
+              c4 == "BR" {
               nbmin = 2
             }
           }
@@ -356,7 +411,7 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
       4 => {
         nx = 0
         if c2 == "GE" {
-          if (c3 == "QRF") || (c3 == "RQF") || (c3 == "LQF") || (c3 == "QLF") {
+          if c3 == "QRF" || c3 == "RQF" || c3 == "LQF" || c3 == "QLF" {
             if sname {
               nx = 128
             } else {
@@ -376,22 +431,34 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
             }
           }
         } else if c2 == "SY" {
-          if sname && (c3 == "TRD") {
+          if sname && c3 == "TRD" {
             nx = 32
           }
-        } else if cname && (c2 == "HE") {
+        } else if cname && c2 == "HE" {
           if c3 == "TRD" {
             nx = 32
           }
-        } else if sname && (c2 == "OR") {
+        } else if sname && c2 == "OR" {
           if fstr_sub(c3, 1, 1) == "G" {
-            if (c4 == "QR") || (c4 == "RQ") || (c4 == "LQ") || (c4 == "QL") || (c4 == "HR") || (c4 == "TR") || (c4 == "BR") {
+            if c4 == "QR" ||
+              c4 == "RQ" ||
+              c4 == "LQ" ||
+              c4 == "QL" ||
+              c4 == "HR" ||
+              c4 == "TR" ||
+              c4 == "BR" {
               nx = 128
             }
           }
-        } else if cname && (c2 == "UN") {
+        } else if cname && c2 == "UN" {
           if fstr_sub(c3, 1, 1) == "G" {
-            if (c4 == "QR") || (c4 == "RQ") || (c4 == "LQ") || (c4 == "QL") || (c4 == "HR") || (c4 == "TR") || (c4 == "BR") {
+            if c4 == "QR" ||
+              c4 == "RQ" ||
+              c4 == "LQ" ||
+              c4 == "QL" ||
+              c4 == "HR" ||
+              c4 == "TR" ||
+              c4 == "BR" {
               nx = 128
             }
           }
@@ -408,7 +475,9 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
         return ilaenv_v
       }
       7 => {
-        ilaenv_v = f_int(((Float::from_int(i_min(n1, n2))) * (Float::from_double(1.6))).to_double())
+        ilaenv_v = f_int(
+          (Float::from_int(i_min(n1, n2)) * Float::from_double(1.6)).to_double(),
+        )
         return ilaenv_v
       }
       8 => {
@@ -437,9 +506,7 @@ pub fn ilaenv(ispec : Int, name : String, opts : String, n1 : Int, n2 : Int, n3 
         }
         return ilaenv_v
       }
-      13 => {
-        return ilaenv_v
-      }
+      13 => return ilaenv_v
       _ => panic()
     }
   }

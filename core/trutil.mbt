@@ -61,12 +61,9 @@ fn push_pre_transl_form(form : Value) -> Value raise {
   |> ignore
   if symval(q_ear_in_translate).truthy() {
     let mut winp = false
-    defer {
-      if !winp {
-        let _ = barfo(Str("Bad *pre-transl-forms*")) catch { _ => Nil }
-
-      }
-    }
+    defer (if !winp {
+      let _ = barfo(Str("Bad *pre-transl-forms*")) catch { _ => Nil }
+    })
     lisp_eval_form(form) |> ignore
     winp = true
     return t
@@ -77,7 +74,11 @@ fn push_pre_transl_form(form : Value) -> Value raise {
 ///|
 /// TR-NARGS-CHECK: the maclisp args info format is NIL meaning no info,
 /// probably a lexpr, or cons (min . max). Returns the number of arguments.
-fn tr_nargs_check(form : Value, args_p? : Value = Nil, nargs? : Value) -> Value raise {
+fn tr_nargs_check(
+  form : Value,
+  args_p~ : Value = Nil,
+  nargs? : Value,
+) -> Value raise {
   let nargs = match nargs {
     Some(n) => n
     None => int(length(cdr(form)))

@@ -135,14 +135,18 @@ fn share_graphs__min_list(l : Value) -> Value raise {
 
 ///|
 /// `(setf (nth n l) v)`
-fn share_graphs__setf_nth(n : Int, l : Value, v : Value) -> Value {
+fn share_graphs__setf_nth(n : Int32, l : Value, v : Value) -> Value {
   rplaca(nthcdr(n, l), v) |> ignore
   v
 }
 
 ///|
 /// `(gethash k table default)`
-fn share_graphs__gethash_d(k : Value, table : Value, default : Value) -> Value raise {
+fn share_graphs__gethash_d(
+  k : Value,
+  table : Value,
+  default : Value,
+) -> Value raise {
   let (v, found) = gethash2(k, table)
   if found {
     v
@@ -157,7 +161,7 @@ fn share_graphs__incf_hash(
   k : Value,
   table : Value,
   delta : Value,
-  default? : Value = Nil,
+  default~ : Value = Nil,
 ) -> Value raise {
   sethash(k, table, num_add(share_graphs__gethash_d(k, table, default), delta))
 }
@@ -288,7 +292,10 @@ fn share_graphs__graph_vertex_positions(x : Value) -> Value raise {
 }
 
 ///|
-fn share_graphs__set_graph_vertex_positions(x : Value, v : Value) -> Value raise {
+fn share_graphs__set_graph_vertex_positions(
+  x : Value,
+  v : Value,
+) -> Value raise {
   if !share_graphs__graph_p(x) {
     raise type_error(x, "graph")
   }
@@ -441,7 +448,10 @@ fn share_graphs__digraph_vertex_positions(x : Value) -> Value raise {
 }
 
 ///|
-fn share_graphs__set_digraph_vertex_positions(x : Value, v : Value) -> Value raise {
+fn share_graphs__set_digraph_vertex_positions(
+  x : Value,
+  v : Value,
+) -> Value raise {
   if !share_graphs__digraph_p(x) {
     raise type_error(x, "digraph")
   }
@@ -498,7 +508,6 @@ fn share_graphs__set_digraph_out_neighbors(x : Value, v : Value) -> Value raise 
   }
   struct_set(x, 8, v)
 }
-
 
 ///|
 fn require_graph(m : Value, ar : Value, gr : Value) -> Value raise {
@@ -738,7 +747,7 @@ fn d_is_vertex_in_graph(i : Value, gr : Value) -> Value raise {
 }
 
 ///|
-fn d_add_vertex(i : Value, gr? : Value = Nil) -> Value raise {
+fn d_add_vertex(i : Value, gr~ : Value = Nil) -> Value raise {
   let mut i = i
   let mut gr = gr
   if gr is Nil {
@@ -967,7 +976,9 @@ fn d_first_vertex(gr : Value) -> Value raise {
     share_graphs__digraph_order(gr)
   }
   if num_eq(Fix(0L), n) {
-    share_graphs__error([Str("first_vertex: no first vertex in an empty graph.")])
+    share_graphs__error([
+      Str("first_vertex: no first vertex in an empty graph."),
+    ])
   } else {
     car(vertices(gr))
   }
@@ -1045,7 +1056,11 @@ fn d_vertex_out_degree(v : Value, gr : Value) -> Value raise {
 }
 
 ///|
-fn d_get_vertex_label(v : Value, gr : Value, default? : Value = Nil) -> Value raise {
+fn d_get_vertex_label(
+  v : Value,
+  gr : Value,
+  default~ : Value = Nil,
+) -> Value raise {
   require_vertex(q_get_vertex_label, Fix(1L), v) |> ignore
   require_graph_or_digraph(q_get_vertex_label, Fix(2L), gr) |> ignore
   require_vertex_in_graph(q_vertex_label, v, gr) |> ignore
@@ -1312,7 +1327,10 @@ fn add_h_edge(e : Value, gr : Value) -> Value raise {
     let inb = share_graphs__digraph_in_neighbors(gr)
     sethash(u, onb, cons(v, gethash(u, onb))) |> ignore
     sethash(v, inb, cons(u, gethash(v, inb))) |> ignore
-    share_graphs__set_digraph_edges(gr, cons(e, share_graphs__digraph_edges(gr)))
+    share_graphs__set_digraph_edges(
+      gr,
+      cons(e, share_graphs__digraph_edges(gr)),
+    )
     |> ignore
     share_graphs__set_digraph_size(
       gr,
@@ -1453,8 +1471,8 @@ fn d_contract_edges(el : Value, gr : Value) -> Value raise {
 fn d_get_edge_weight(
   e : Value,
   gr : Value,
-  default? : Value = Nil,
-  not_present? : Value = Nil,
+  default~ : Value = Nil,
+  not_present~ : Value = Nil,
 ) -> Value raise {
   require_medge(q_get_edge_weight, Fix(1L), e) |> ignore
   require_graph_or_digraph(q_get_edge_weight, Fix(2L), gr) |> ignore
@@ -1540,7 +1558,11 @@ fn set_h_edge_h_weight(e : Value, w : Value, gr : Value) -> Value raise {
 }
 
 ///|
-fn d_connect_vertices(sources : Value, sinks : Value, gr : Value) -> Value raise {
+fn d_connect_vertices(
+  sources : Value,
+  sinks : Value,
+  gr : Value,
+) -> Value raise {
   require_graph(q_connect_vertices, Fix(3L), gr) |> ignore
   let sources = if d_listp(sources).truthy() {
     cdr(sources)
@@ -1613,7 +1635,10 @@ fn set_emptyp(set_ : Value) -> Value raise {
 ///|
 fn set_elements(set_ : Value) -> Value raise {
   let mut elts : Value = Nil
-  maphash((key, _) => elts = cons(key, elts), share_graphs__ht_set_content(set_))
+  maphash(
+    (key, _) => elts = cons(key, elts),
+    share_graphs__ht_set_content(set_),
+  )
   elts
 }
 
@@ -1639,7 +1664,11 @@ fn d_empty_digraph(n : Value) -> Value raise {
 }
 
 ///|
-fn d_create_graph(v_list : Value, e_list : Value, dir? : Value = Nil) -> Value raise {
+fn d_create_graph(
+  v_list : Value,
+  e_list : Value,
+  dir~ : Value = Nil,
+) -> Value raise {
   let mut directed = false
   // check if the graph is a directed graph
   if atom(dir) {
@@ -1706,7 +1735,10 @@ fn d_cycle_graph(n : Value) -> Value raise {
     )
     pos = cons(
       share_graphs__ml(
-        list([int(i), share_graphs__ml(list([ftake(q_p_cos, [x]), ftake(q_p_sin, [x])]))]),
+        list([
+          int(i),
+          share_graphs__ml(list([ftake(q_p_cos, [x]), ftake(q_p_sin, [x])])),
+        ]),
       ),
       pos,
     )
@@ -1735,7 +1767,9 @@ fn d_path_graph(n : Value) -> Value raise {
   }
   for i in 0..<nn {
     pos = cons(
-      share_graphs__ml(list([int(i), share_graphs__ml(list([int(i), Fix(0L)]))])),
+      share_graphs__ml(
+        list([int(i), share_graphs__ml(list([int(i), Fix(0L)]))]),
+      ),
       pos,
     )
   }
@@ -1753,7 +1787,7 @@ fn d_path_digraph(n : Value) -> Value raise {
 }
 
 ///|
-fn d_petersen_graph(n? : Value = Nil, d? : Value = Nil) -> Value raise {
+fn d_petersen_graph(n~ : Value = Nil, d~ : Value = Nil) -> Value raise {
   let mut n = n
   let mut d = d
   if d is Nil {
@@ -1786,7 +1820,10 @@ fn d_petersen_graph(n? : Value = Nil, d? : Value = Nil) -> Value raise {
     let x = num_div(num_mul(num_mul(Fix(2L), i), share_graphs__pi), n)
     positions = cons(
       share_graphs__ml(
-        list([i, share_graphs__ml(list([ftake(q_p_sin, [x]), ftake(q_p_cos, [x])]))]),
+        list([
+          i,
+          share_graphs__ml(list([ftake(q_p_sin, [x]), ftake(q_p_cos, [x])])),
+        ]),
       ),
       positions,
     )
@@ -1856,12 +1893,18 @@ fn d_complete_graph(n : Value) -> Value raise {
     let x = num_div(num_mul(num_mul(Fix(2L), int(i)), share_graphs__pi), n)
     pos = cons(
       share_graphs__ml(
-        list([int(i), share_graphs__ml(list([ftake(q_p_cos, [x]), ftake(q_p_sin, [x])]))]),
+        list([
+          int(i),
+          share_graphs__ml(list([ftake(q_p_cos, [x]), ftake(q_p_sin, [x])])),
+        ]),
       ),
       pos,
     )
   }
-  share_graphs__set_graph_vertex_positions(g, cons(list([q_mlist, q_simp]), pos))
+  share_graphs__set_graph_vertex_positions(
+    g,
+    cons(list([q_mlist, q_simp]), pos),
+  )
   |> ignore
   g
 }
@@ -1869,7 +1912,9 @@ fn d_complete_graph(n : Value) -> Value raise {
 ///|
 fn d_from_adjacency_matrix(m : Value) -> Value raise {
   if !d_matrixp(m).truthy() {
-    share_graphs__error([Str("Argument 1 to from_adjacency_matrix is not a matrix")])
+    share_graphs__error([
+      Str("Argument 1 to from_adjacency_matrix is not a matrix"),
+    ])
     |> ignore
   }
   if !num_eq(d_length(m), d_length(d_first(m))) {
@@ -1910,7 +1955,10 @@ fn graph_h_union(g1 : Value, g2 : Value) -> Value raise {
   require_graph(q_graph_union, Fix(1L), g1) |> ignore
   require_graph(q_graph_union, Fix(2L), g2) |> ignore
   let g = share_graphs__make_graph()
-  let n = num_add(Fix(1L), share_graphs__max_list(share_graphs__graph_vertices(g1)))
+  let n = num_add(
+    Fix(1L),
+    share_graphs__max_list(share_graphs__graph_vertices(g1)),
+  )
   for v in share_graphs__graph_vertices(g1).iter() {
     add_h_vertex(v, g) |> ignore
   }
@@ -1931,7 +1979,10 @@ fn d_graph_join(g1 : Value, g2 : Value) -> Value raise {
   require_graph(q_graph_join, Fix(1L), g1) |> ignore
   require_graph(q_graph_join, Fix(2L), g2) |> ignore
   let g = share_graphs__make_graph()
-  let n = num_add(Fix(1L), share_graphs__max_list(share_graphs__graph_vertices(g1)))
+  let n = num_add(
+    Fix(1L),
+    share_graphs__max_list(share_graphs__graph_vertices(g1)),
+  )
   for v in share_graphs__graph_vertices(g1).iter() {
     add_h_vertex(v, g) |> ignore
   }
@@ -2162,7 +2213,9 @@ fn d_random_tournament(n : Value) -> Value raise {
 ///|
 fn d_random_tree(n : Value) -> Value raise {
   if !(integerp(n) && num_ge(n, Fix(0L))) {
-    share_graphs__error([Str("Argument 1 to random_tree is not a positive integer")])
+    share_graphs__error([
+      Str("Argument 1 to random_tree is not a positive integer"),
+    ])
     |> ignore
   }
   let tr = d_empty_graph(n)
@@ -2200,7 +2253,9 @@ fn d_underlying_graph(gr : Value) -> Value raise {
 fn d_induced_subgraph(vl : Value, gr : Value) -> Value raise {
   require_graph(Fix(2L), q_induced_subgraph, gr) |> ignore
   if !d_listp(vl).truthy() {
-    share_graphs__error([Str("First argument to induced_subgraph is not a list.")])
+    share_graphs__error([
+      Str("First argument to induced_subgraph is not a list."),
+    ])
     |> ignore
   }
   let v_l = cdr(vl)
@@ -2247,7 +2302,10 @@ fn d_wheel_graph(n : Value) -> Value raise {
     let x = num_div(num_mul(num_mul(Fix(2L), int(i)), share_graphs__pi), n)
     positions = cons(
       share_graphs__ml(
-        list([int(i), share_graphs__ml(list([ftake(q_p_sin, [x]), ftake(q_p_cos, [x])]))]),
+        list([
+          int(i),
+          share_graphs__ml(list([ftake(q_p_sin, [x]), ftake(q_p_cos, [x])])),
+        ]),
       ),
       positions,
     )
@@ -2292,7 +2350,10 @@ fn d_circulant_graph(n : Value, l : Value) -> Value raise {
     let x = div_star(mul_star(list([Flo(2.0), int(i), share_graphs__pi])), n)
     positions = cons(
       share_graphs__ml(
-        list([int(i), share_graphs__ml(list([ftake(q_p_sin, [x]), ftake(q_p_cos, [x])]))]),
+        list([
+          int(i),
+          share_graphs__ml(list([ftake(q_p_sin, [x]), ftake(q_p_cos, [x])])),
+        ]),
       ),
       positions,
     )

@@ -2,13 +2,20 @@
 // share/{hompack/lisp,lapack/blas}/qimuds.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine QIMUDS (share/{hompack/lisp,lapack/blas}/qimuds.lisp).
-pub fn qimuds(q : FixedArray[Double], q_off : Int, f_v : FixedArray[Double], f_v_off : Int, maxa : FixedArray[Int], nn : Int, lenaa : Int) -> Unit {
-  let mut lenq : Int = 0
-  let mut nq : Int = 0
+pub fn qimuds(
+  q : FixedArray[Double],
+  q_off : Int32,
+  f_v : FixedArray[Double],
+  f_v_off : Int32,
+  maxa : FixedArray[Int32],
+  nn : Int32,
+  lenaa : Int32,
+) -> Unit {
+  let mut lenq : Int32 = 0
+  let mut nq : Int32 = 0
   nq = nn + 1
-  lenq = maxa[(nn + 2) - 1] - 1
+  lenq = maxa[nn + 2 - 1] - 1
   solvds(nq, q, q_off, lenq, maxa, f_v, f_v_off)
 }

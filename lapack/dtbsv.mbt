@@ -2,35 +2,44 @@
 // share/lapack/{blas,lapack}/dtbsv.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dtbsv_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DTBSV (share/lapack/{blas,lapack}/dtbsv.lisp).
-pub fn dtbsv(uplo : String, trans : String, diag : String, n : Int, k : Int, a : FixedArray[Double], lda : Int, x : FixedArray[Double], incx : Int) -> Unit {
+pub fn dtbsv(
+  uplo : String,
+  trans : String,
+  diag : String,
+  n : Int32,
+  k : Int32,
+  a : FixedArray[Double],
+  lda : Int32,
+  x : FixedArray[Double],
+  incx : Int32,
+) -> Unit {
   let mut nounit : Bool = false
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut ix : Int = 0
-  let mut j : Int = 0
-  let mut jx : Int = 0
-  let mut kplus1 : Int = 0
-  let mut kx : Int = 0
-  let mut l : Int = 0
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jx : Int32 = 0
+  let mut kplus1 : Int32 = 0
+  let mut kx : Int32 = 0
+  let mut l : Int32 = 0
   let mut temp : Double = 0.0
   info = 0
-  if !(lsame(uplo, "U")) && !(lsame(uplo, "L")) {
+  if !lsame(uplo, "U") && !lsame(uplo, "L") {
     info = 1
-  } else if !(lsame(trans, "N")) && !(lsame(trans, "T")) && !(lsame(trans, "C")) {
+  } else if !lsame(trans, "N") && !lsame(trans, "T") && !lsame(trans, "C") {
     info = 2
-  } else if !(lsame(diag, "U")) && !(lsame(diag, "N")) {
+  } else if !lsame(diag, "U") && !lsame(diag, "N") {
     info = 3
   } else if n < 0 {
     info = 4
   } else if k < 0 {
     info = 5
-  } else if lda < (k + 1) {
+  } else if lda < k + 1 {
     info = 7
   } else if incx == 0 {
     info = 9
@@ -44,7 +53,7 @@ pub fn dtbsv(uplo : String, trans : String, diag : String, n : Int, k : Int, a :
   }
   nounit = lsame(diag, "N")
   if incx <= 0 {
-    kx = 1 - ((n - 1) * incx)
+    kx = 1 - (n - 1) * incx
   } else if incx != 1 {
     kx = 1
   }
@@ -58,22 +67,22 @@ pub fn dtbsv(uplo : String, trans : String, diag : String, n : Int, k : Int, a :
           if x[j - 1] != dtbsv_zero {
             l = kplus1 - j
             if nounit {
-              x[j - 1] = x[j - 1] / a[(kplus1 - 1) + lda * (j - 1)]
+              x[j - 1] = x[j - 1] / a[kplus1 - 1 + lda * (j - 1)]
             }
             temp = x[j - 1]
-            let mut cnt3 = i_max(0, ((i_max(1, (j + (-k)))) - (j + (-1)) + -1) / -1)
-            i = j + (-1)
+            let mut cnt3 = i_max(0, (i_max(1, j + -k) - (j + -1) + -1) / -1)
+            i = j + -1
             while cnt3 > 0 {
-              x[i - 1] = x[i - 1] - (temp * a[((l + i) - 1) + lda * (j - 1)])
-              i = i + (-1)
+              x[i - 1] = x[i - 1] - temp * a[l + i - 1 + lda * (j - 1)]
+              i = i + -1
               cnt3 = cnt3 - 1
             }
           }
-          j = j + (-1)
+          j = j + -1
           cnt2 = cnt2 - 1
         }
       } else {
-        kx = kx + ((n - 1) * incx)
+        kx = kx + (n - 1) * incx
         jx = kx
         let mut cnt4 = i_max(0, (1 - n + -1) / -1)
         j = n
@@ -83,174 +92,168 @@ pub fn dtbsv(uplo : String, trans : String, diag : String, n : Int, k : Int, a :
             ix = kx
             l = kplus1 - j
             if nounit {
-              x[jx - 1] = x[jx - 1] / a[(kplus1 - 1) + lda * (j - 1)]
+              x[jx - 1] = x[jx - 1] / a[kplus1 - 1 + lda * (j - 1)]
             }
             temp = x[jx - 1]
-            let mut cnt5 = i_max(0, ((i_max(1, (j + (-k)))) - (j + (-1)) + -1) / -1)
-            i = j + (-1)
+            let mut cnt5 = i_max(0, (i_max(1, j + -k) - (j + -1) + -1) / -1)
+            i = j + -1
             while cnt5 > 0 {
-              x[ix - 1] = x[ix - 1] - (temp * a[((l + i) - 1) + lda * (j - 1)])
+              x[ix - 1] = x[ix - 1] - temp * a[l + i - 1 + lda * (j - 1)]
               ix = ix - incx
-              i = i + (-1)
+              i = i + -1
               cnt5 = cnt5 - 1
             }
           }
           jx = jx - incx
-          j = j + (-1)
+          j = j + -1
           cnt4 = cnt4 - 1
         }
       }
-    } else {
-      if incx == 1 {
-        let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
-        j = 1
-        while cnt6 > 0 {
-          if x[j - 1] != dtbsv_zero {
-            l = 1 - j
-            if nounit {
-              x[j - 1] = x[j - 1] / a[(1 - 1) + lda * (j - 1)]
-            }
-            temp = x[j - 1]
-            let mut cnt7 = i_max(0, ((i_min(n, (j + k))) - (j + 1) + 1) / 1)
-            i = j + 1
-            while cnt7 > 0 {
-              x[i - 1] = x[i - 1] - (temp * a[((l + i) - 1) + lda * (j - 1)])
-              i = i + 1
-              cnt7 = cnt7 - 1
-            }
-          }
-          j = j + 1
-          cnt6 = cnt6 - 1
-        }
-      } else {
-        jx = kx
-        let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
-        j = 1
-        while cnt8 > 0 {
-          kx = kx + incx
-          if x[jx - 1] != dtbsv_zero {
-            ix = kx
-            l = 1 - j
-            if nounit {
-              x[jx - 1] = x[jx - 1] / a[(1 - 1) + lda * (j - 1)]
-            }
-            temp = x[jx - 1]
-            let mut cnt9 = i_max(0, ((i_min(n, (j + k))) - (j + 1) + 1) / 1)
-            i = j + 1
-            while cnt9 > 0 {
-              x[ix - 1] = x[ix - 1] - (temp * a[((l + i) - 1) + lda * (j - 1)])
-              ix = ix + incx
-              i = i + 1
-              cnt9 = cnt9 - 1
-            }
-          }
-          jx = jx + incx
-          j = j + 1
-          cnt8 = cnt8 - 1
-        }
-      }
-    }
-  } else {
-    if lsame(uplo, "U") {
-      kplus1 = k + 1
-      if incx == 1 {
-        let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
-        j = 1
-        while cnt10 > 0 {
-          temp = x[j - 1]
-          l = kplus1 - j
-          let mut cnt11 = i_max(0, ((j + (-1)) - (i_max(1, (j + (-k)))) + 1) / 1)
-          i = i_max(1, (j + (-k)))
-          while cnt11 > 0 {
-            temp = temp - (a[((l + i) - 1) + lda * (j - 1)] * x[i - 1])
-            i = i + 1
-            cnt11 = cnt11 - 1
-          }
+    } else if incx == 1 {
+      let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
+      j = 1
+      while cnt6 > 0 {
+        if x[j - 1] != dtbsv_zero {
+          l = 1 - j
           if nounit {
-            temp = temp / a[(kplus1 - 1) + lda * (j - 1)]
+            x[j - 1] = x[j - 1] / a[1 - 1 + lda * (j - 1)]
           }
-          x[j - 1] = temp
-          j = j + 1
-          cnt10 = cnt10 - 1
+          temp = x[j - 1]
+          let mut cnt7 = i_max(0, (i_min(n, j + k) - (j + 1) + 1) / 1)
+          i = j + 1
+          while cnt7 > 0 {
+            x[i - 1] = x[i - 1] - temp * a[l + i - 1 + lda * (j - 1)]
+            i = i + 1
+            cnt7 = cnt7 - 1
+          }
         }
-      } else {
-        jx = kx
-        let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
-        j = 1
-        while cnt12 > 0 {
-          temp = x[jx - 1]
+        j = j + 1
+        cnt6 = cnt6 - 1
+      }
+    } else {
+      jx = kx
+      let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
+      j = 1
+      while cnt8 > 0 {
+        kx = kx + incx
+        if x[jx - 1] != dtbsv_zero {
           ix = kx
-          l = kplus1 - j
-          let mut cnt13 = i_max(0, ((j + (-1)) - (i_max(1, (j + (-k)))) + 1) / 1)
-          i = i_max(1, (j + (-k)))
-          while cnt13 > 0 {
-            temp = temp - (a[((l + i) - 1) + lda * (j - 1)] * x[ix - 1])
+          l = 1 - j
+          if nounit {
+            x[jx - 1] = x[jx - 1] / a[1 - 1 + lda * (j - 1)]
+          }
+          temp = x[jx - 1]
+          let mut cnt9 = i_max(0, (i_min(n, j + k) - (j + 1) + 1) / 1)
+          i = j + 1
+          while cnt9 > 0 {
+            x[ix - 1] = x[ix - 1] - temp * a[l + i - 1 + lda * (j - 1)]
             ix = ix + incx
             i = i + 1
-            cnt13 = cnt13 - 1
+            cnt9 = cnt9 - 1
           }
-          if nounit {
-            temp = temp / a[(kplus1 - 1) + lda * (j - 1)]
-          }
-          x[jx - 1] = temp
-          jx = jx + incx
-          if j > k {
-            kx = kx + incx
-          }
-          j = j + 1
-          cnt12 = cnt12 - 1
         }
+        jx = jx + incx
+        j = j + 1
+        cnt8 = cnt8 - 1
+      }
+    }
+  } else if lsame(uplo, "U") {
+    kplus1 = k + 1
+    if incx == 1 {
+      let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
+      j = 1
+      while cnt10 > 0 {
+        temp = x[j - 1]
+        l = kplus1 - j
+        let mut cnt11 = i_max(0, (j + -1 - i_max(1, j + -k) + 1) / 1)
+        i = i_max(1, j + -k)
+        while cnt11 > 0 {
+          temp = temp - a[l + i - 1 + lda * (j - 1)] * x[i - 1]
+          i = i + 1
+          cnt11 = cnt11 - 1
+        }
+        if nounit {
+          temp = temp / a[kplus1 - 1 + lda * (j - 1)]
+        }
+        x[j - 1] = temp
+        j = j + 1
+        cnt10 = cnt10 - 1
       }
     } else {
-      if incx == 1 {
-        let mut cnt14 = i_max(0, (1 - n + -1) / -1)
-        j = n
-        while cnt14 > 0 {
-          temp = x[j - 1]
-          l = 1 - j
-          let mut cnt15 = i_max(0, ((j + 1) - (i_min(n, (j + k))) + -1) / -1)
-          i = i_min(n, (j + k))
-          while cnt15 > 0 {
-            temp = temp - (a[((l + i) - 1) + lda * (j - 1)] * x[i - 1])
-            i = i + (-1)
-            cnt15 = cnt15 - 1
-          }
-          if nounit {
-            temp = temp / a[(1 - 1) + lda * (j - 1)]
-          }
-          x[j - 1] = temp
-          j = j + (-1)
-          cnt14 = cnt14 - 1
+      jx = kx
+      let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
+      j = 1
+      while cnt12 > 0 {
+        temp = x[jx - 1]
+        ix = kx
+        l = kplus1 - j
+        let mut cnt13 = i_max(0, (j + -1 - i_max(1, j + -k) + 1) / 1)
+        i = i_max(1, j + -k)
+        while cnt13 > 0 {
+          temp = temp - a[l + i - 1 + lda * (j - 1)] * x[ix - 1]
+          ix = ix + incx
+          i = i + 1
+          cnt13 = cnt13 - 1
         }
-      } else {
-        kx = kx + ((n - 1) * incx)
-        jx = kx
-        let mut cnt16 = i_max(0, (1 - n + -1) / -1)
-        j = n
-        while cnt16 > 0 {
-          temp = x[jx - 1]
-          ix = kx
-          l = 1 - j
-          let mut cnt17 = i_max(0, ((j + 1) - (i_min(n, (j + k))) + -1) / -1)
-          i = i_min(n, (j + k))
-          while cnt17 > 0 {
-            temp = temp - (a[((l + i) - 1) + lda * (j - 1)] * x[ix - 1])
-            ix = ix - incx
-            i = i + (-1)
-            cnt17 = cnt17 - 1
-          }
-          if nounit {
-            temp = temp / a[(1 - 1) + lda * (j - 1)]
-          }
-          x[jx - 1] = temp
-          jx = jx - incx
-          if (n - j) >= k {
-            kx = kx - incx
-          }
-          j = j + (-1)
-          cnt16 = cnt16 - 1
+        if nounit {
+          temp = temp / a[kplus1 - 1 + lda * (j - 1)]
         }
+        x[jx - 1] = temp
+        jx = jx + incx
+        if j > k {
+          kx = kx + incx
+        }
+        j = j + 1
+        cnt12 = cnt12 - 1
       }
+    }
+  } else if incx == 1 {
+    let mut cnt14 = i_max(0, (1 - n + -1) / -1)
+    j = n
+    while cnt14 > 0 {
+      temp = x[j - 1]
+      l = 1 - j
+      let mut cnt15 = i_max(0, (j + 1 - i_min(n, j + k) + -1) / -1)
+      i = i_min(n, j + k)
+      while cnt15 > 0 {
+        temp = temp - a[l + i - 1 + lda * (j - 1)] * x[i - 1]
+        i = i + -1
+        cnt15 = cnt15 - 1
+      }
+      if nounit {
+        temp = temp / a[1 - 1 + lda * (j - 1)]
+      }
+      x[j - 1] = temp
+      j = j + -1
+      cnt14 = cnt14 - 1
+    }
+  } else {
+    kx = kx + (n - 1) * incx
+    jx = kx
+    let mut cnt16 = i_max(0, (1 - n + -1) / -1)
+    j = n
+    while cnt16 > 0 {
+      temp = x[jx - 1]
+      ix = kx
+      l = 1 - j
+      let mut cnt17 = i_max(0, (j + 1 - i_min(n, j + k) + -1) / -1)
+      i = i_min(n, j + k)
+      while cnt17 > 0 {
+        temp = temp - a[l + i - 1 + lda * (j - 1)] * x[ix - 1]
+        ix = ix - incx
+        i = i + -1
+        cnt17 = cnt17 - 1
+      }
+      if nounit {
+        temp = temp / a[1 - 1 + lda * (j - 1)]
+      }
+      x[jx - 1] = temp
+      jx = jx - incx
+      if n - j >= k {
+        kx = kx - incx
+      }
+      j = j + -1
+      cnt16 = cnt16 - 1
     }
   }
 }

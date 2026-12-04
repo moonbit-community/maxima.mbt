@@ -246,11 +246,9 @@ fn share_itensor__sdiff_metric(e : Value, x : Value) -> Value? raise {
   let xder = length(cdddr(x))
   let mt = () => list2(q_mtimes, q_simp)
   let em = () => share_itensor__empty_ml()
-  let gl = (a : Value, b : Value) => share_itensor__metric(
-    share_itensor__msl([a, b]),
-    em(),
-    [],
-  )
+  let gl = (a : Value, b : Value) => {
+    share_itensor__metric(share_itensor__msl([a, b]), em(), [])
+  }
   let e0 = nth(0, cdadr(e))
   let e1 = nth(1, cdadr(e))
   if ecov == 2 && econ == 0 && eder == 0 && xcov == 0 && xcon == 2 && xder == 0 {
@@ -409,11 +407,16 @@ fn share_itensor__sdiff_tensor(e : Value, x : Value) -> Value raise {
         Fix(1L),
         append_n([
           mapcar2(
-            (x, y) => if sdiff_negindexp(x).truthy() {
-              // -j in e, -b in x: dT^j/dT^b = kdelta([b],[j])
-              share_itensor__kd1(sdiff_negindex_base(y), sdiff_negindex_base(x))
-            } else {
-              share_itensor__kd1(x, y)
+            (x, y) => {
+              if sdiff_negindexp(x).truthy() {
+                // -j in e, -b in x: dT^j/dT^b = kdelta([b],[j])
+                share_itensor__kd1(
+                  sdiff_negindex_base(y),
+                  sdiff_negindex_base(x),
+                )
+              } else {
+                share_itensor__kd1(x, y)
+              }
             },
             cdadr(e),
             cdadr(x),
@@ -427,7 +430,7 @@ fn share_itensor__sdiff_tensor(e : Value, x : Value) -> Value raise {
   let bound = boundp(q_d_imetric)
   let g = symval(q_d_imetric)
   if (
-      // catchall symbols constructed from the metric tensor
+    // catchall symbols constructed from the metric tensor
       bound &&
       eq(caar(x), g) &&
       memq(
@@ -436,7 +439,7 @@ fn share_itensor__sdiff_tensor(e : Value, x : Value) -> Value raise {
       ).truthy()
     ) ||
     (
-      // d(some covi)/d(cov metric)
+    // d(some covi)/d(cov metric)
       bound &&
       !eq(caar(e), g) &&
       eq(caar(x), g) &&
@@ -446,7 +449,7 @@ fn share_itensor__sdiff_tensor(e : Value, x : Value) -> Value raise {
       length(cdadr(e)) + length(cdddr(e)) > 0
     ) ||
     (
-      // d(some conti)/d(cont metric)
+    // d(some conti)/d(cont metric)
       bound &&
       !eq(caar(e), g) &&
       eq(caar(x), g) &&
@@ -456,7 +459,7 @@ fn share_itensor__sdiff_tensor(e : Value, x : Value) -> Value raise {
       length(cdaddr(e)) > 0
     ) ||
     (
-      // da([a,b],y)/da([m,n],k) with a+b=m+n, y=k
+    // da([a,b],y)/da([m,n],k) with a+b=m+n, y=k
       depends(caar(e), caar(x)).truthy() &&
       length(cdadr(e)) + length(cdaddr(e)) ==
       length(cdadr(x)) + length(cdaddr(x)) &&
@@ -494,8 +497,7 @@ fn share_itensor__every2(
 fn share_itensor__sdiff(e : Value, x : Value) -> Value raise {
   let r : Value = if mnump(e).truthy() {
     Fix(0L)
-  } else if alike1(e, x).truthy() &&
-    !(rpobj(e).truthy() && rpobj(x).truthy()) {
+  } else if alike1(e, x).truthy() && !(rpobj(e).truthy() && rpobj(x).truthy()) {
     Fix(1L)
   } else if atom(e) || memq(q_array, cdar(e)).truthy() {
     chainrule1(e, x)
@@ -637,20 +639,13 @@ fn idiffexpt1(e : Value, x : Value) -> Value raise {
 ///|
 fn idiffexpt(e : Value, x : Value) -> Value raise {
   if mnump(caddr(e)).truthy() {
-    mul3(
-      caddr(e),
-      power(cadr(e), addk(caddr(e), Fix(-1L))),
-      idiff(cadr(e), x),
-    )
+    mul3(caddr(e), power(cadr(e), addk(caddr(e), Fix(-1L))), idiff(cadr(e), x))
   } else {
     mul2(
       e,
       add2(
         mul3(power(cadr(e), Fix(-1L)), caddr(e), idiff(cadr(e), x)),
-        mul2(
-          simplifya(list2(list1(q_p_log), cadr(e)), t),
-          idiff(caddr(e), x),
-        ),
+        mul2(simplifya(list2(list1(q_p_log), cadr(e)), t), idiff(caddr(e), x)),
       ),
     )
   }
@@ -665,7 +660,8 @@ fn idiffint(e : Value, x : Value) -> Value raise {
       mul2(cadr(e), idiff(caddr(e), x))
     } else {
       let a = idiff(cadr(e), x)
-      if d_constantp(a).truthy() || (atom(caddr(e)) && free(a, caddr(e)).truthy()) {
+      if d_constantp(a).truthy() ||
+        (atom(caddr(e)) && free(a, caddr(e)).truthy()) {
         mul2(a, caddr(e))
       } else {
         simplifya(list3(list1(q_p_integrate), a, caddr(e)), t)
@@ -849,9 +845,7 @@ fn idiffncexpt(e : Value, x : Value) -> Value raise {
 
 ///|
 fn idiffsumprod(e : Value, x : Value) -> Value raise {
-  if !atom(x) ||
-    free(cadddr(e), x) is Nil ||
-    free(car(cddddr(e)), x) is Nil {
+  if !atom(x) || free(cadddr(e), x) is Nil || free(car(cddddr(e)), x) is Nil {
     idiff_pctderiv(list3(e, x, Fix(1L)))
   } else if eq(caddr(e), x) {
     Fix(0L)
@@ -883,10 +877,7 @@ fn idiffsumprod(e : Value, x : Value) -> Value raise {
 fn idiffgrad(e : Value, x : Value) -> Value raise {
   let fun = caar(e)
   if eq(fun, q_mqapply) && zl_get(caaadr(e), q_grad).truthy() {
-    return idiffgrad(
-      cons(cons(caaadr(e), Nil), append(cdadr(e), cddr(e))),
-      x,
-    )
+    return idiffgrad(cons(cons(caaadr(e), Nil), append(cdadr(e), cddr(e))), x)
   }
   let grad : Value = if eq(fun, q_mqapply) { Nil } else { zl_get(fun, q_grad) }
   if eq(fun, q_mqapply) || grad is Nil {
@@ -903,14 +894,7 @@ fn idiffgrad(e : Value, x : Value) -> Value raise {
     let mut a = args
     let mut l2 : Value = Nil
     while l1.truthy() {
-      l2 = cons(
-        if equal(car(a), Fix(0L)) {
-          Fix(0L)
-        } else {
-          car(l1)
-        },
-        l2,
-      )
+      l2 = cons(if equal(car(a), Fix(0L)) { Fix(0L) } else { car(l1) }, l2)
       l1 = cdr(l1)
       a = cdr(a)
     }

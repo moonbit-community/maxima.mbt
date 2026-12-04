@@ -2,34 +2,43 @@
 // share/odepack/src/dgbfa.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DGBFA (share/odepack/src/dgbfa.lisp).
-pub fn dgbfa(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : Int, mu : Int, ipvt : FixedArray[Int], ipvt_off : Int, info : Int) -> Int {
+pub fn dgbfa(
+  abd : FixedArray[Double],
+  abd_off : Int32,
+  lda : Int32,
+  n : Int32,
+  ml : Int32,
+  mu : Int32,
+  ipvt : FixedArray[Int32],
+  ipvt_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
-  let mut i : Int = 0
-  let mut i0 : Int = 0
-  let mut j : Int = 0
-  let mut ju : Int = 0
-  let mut jz : Int = 0
-  let mut j0 : Int = 0
-  let mut j1 : Int = 0
-  let mut k : Int = 0
-  let mut kp1 : Int = 0
-  let mut l : Int = 0
-  let mut lm : Int = 0
-  let mut m : Int = 0
-  let mut mm : Int = 0
-  let mut nm1 : Int = 0
+  let mut i : Int32 = 0
+  let mut i0 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ju : Int32 = 0
+  let mut jz : Int32 = 0
+  let mut j0 : Int32 = 0
+  let mut j1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kp1 : Int32 = 0
+  let mut l : Int32 = 0
+  let mut lm : Int32 = 0
+  let mut m : Int32 = 0
+  let mut mm : Int32 = 0
+  let mut nm1 : Int32 = 0
   let mut t_ : Double = 0.0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        m = (ml + mu) + 1
+        m = ml + mu + 1
         info = 0
         j0 = mu + 2
-        j1 = (i_min(n, m)) - 1
+        j1 = i_min(n, m) - 1
         if j1 < j0 {
           pc2 = 1
           continue tb1~
@@ -37,11 +46,11 @@ pub fn dgbfa(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
         let mut cnt3 = i_max(0, (j1 - j0 + 1) / 1)
         jz = j0
         while cnt3 > 0 {
-          i0 = (m + 1) - jz
+          i0 = m + 1 - jz
           let mut cnt4 = i_max(0, (ml - i0 + 1) / 1)
           i = i0
           while cnt4 > 0 {
-            abd[abd_off + ((i - 1) + lda * (jz - 1))] = 0.0
+            abd[abd_off + (i - 1 + lda * (jz - 1))] = 0.0
             i = i + 1
             cnt4 = cnt4 - 1
           }
@@ -79,7 +88,7 @@ pub fn dgbfa(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
                 let mut cnt8 = i_max(0, (ml - 1 + 1) / 1)
                 i = 1
                 while cnt8 > 0 {
-                  abd[abd_off + ((i - 1) + lda * (jz - 1))] = 0.0
+                  abd[abd_off + (i - 1 + lda * (jz - 1))] = 0.0
                   i = i + 1
                   cnt8 = cnt8 - 1
                 }
@@ -87,10 +96,12 @@ pub fn dgbfa(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
                 continue tb6~
               }
               1 => {
-                lm = i_min(ml, (n - k))
-                l = ((idamax((lm + 1), abd, abd_off + ((m - 1) + lda * (k - 1)), 1)) + m) - 1
-                ipvt[ipvt_off + (k - 1)] = (l + k) - m
-                if abd[abd_off + ((l - 1) + lda * (k - 1))] == 0.0 {
+                lm = i_min(ml, n - k)
+                l = idamax(lm + 1, abd, abd_off + (m - 1 + lda * (k - 1)), 1) +
+                  m -
+                  1
+                ipvt[ipvt_off + (k - 1)] = l + k - m
+                if abd[abd_off + (l - 1 + lda * (k - 1))] == 0.0 {
                   pc7 = 4
                   continue tb6~
                 }
@@ -98,16 +109,17 @@ pub fn dgbfa(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
                   pc7 = 2
                   continue tb6~
                 }
-                t_ = abd[abd_off + ((l - 1) + lda * (k - 1))]
-                abd[abd_off + ((l - 1) + lda * (k - 1))] = abd[abd_off + ((m - 1) + lda * (k - 1))]
-                abd[abd_off + ((m - 1) + lda * (k - 1))] = t_
+                t_ = abd[abd_off + (l - 1 + lda * (k - 1))]
+                abd[abd_off + (l - 1 + lda * (k - 1))] = abd[abd_off +
+                  (m - 1 + lda * (k - 1))]
+                abd[abd_off + (m - 1 + lda * (k - 1))] = t_
                 pc7 = 2
                 continue tb6~
               }
               2 => {
-                t_ = (-1.0) / abd[abd_off + ((m - 1) + lda * (k - 1))]
-                dscal(lm, t_, abd, abd_off + (((m + 1) - 1) + lda * (k - 1)), 1)
-                ju = i_min(i_max(ju, (mu + ipvt[ipvt_off + (k - 1)])), n)
+                t_ = -1.0 / abd[abd_off + (m - 1 + lda * (k - 1))]
+                dscal(lm, t_, abd, abd_off + (m + 1 - 1 + lda * (k - 1)), 1)
+                ju = i_min(i_max(ju, mu + ipvt[ipvt_off + (k - 1)]), n)
                 mm = m
                 if ju < kp1 {
                   pc7 = 3
@@ -122,18 +134,28 @@ pub fn dgbfa(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
                       0 => {
                         l = l - 1
                         mm = mm - 1
-                        t_ = abd[abd_off + ((l - 1) + lda * (j - 1))]
+                        t_ = abd[abd_off + (l - 1 + lda * (j - 1))]
                         if l == mm {
                           pc11 = 1
                           continue tb10~
                         }
-                        abd[abd_off + ((l - 1) + lda * (j - 1))] = abd[abd_off + ((mm - 1) + lda * (j - 1))]
-                        abd[abd_off + ((mm - 1) + lda * (j - 1))] = t_
+                        abd[abd_off + (l - 1 + lda * (j - 1))] = abd[abd_off +
+                          (mm - 1 + lda * (j - 1))]
+                        abd[abd_off + (mm - 1 + lda * (j - 1))] = t_
                         pc11 = 1
                         continue tb10~
                       }
                       1 => {
-                        daxpy(lm, t_, abd, abd_off + (((m + 1) - 1) + lda * (k - 1)), 1, abd, abd_off + (((mm + 1) - 1) + lda * (j - 1)), 1)
+                        daxpy(
+                          lm,
+                          t_,
+                          abd,
+                          abd_off + (m + 1 - 1 + lda * (k - 1)),
+                          1,
+                          abd,
+                          abd_off + (mm + 1 - 1 + lda * (j - 1)),
+                          1,
+                        )
                         break tb10~
                       }
                       _ => panic()
@@ -145,9 +167,7 @@ pub fn dgbfa(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
                 pc7 = 3
                 continue tb6~
               }
-              3 => {
-                break tb6~
-              }
+              3 => break tb6~
               4 => {
                 info = k
                 break tb6~
@@ -163,14 +183,12 @@ pub fn dgbfa(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
       }
       2 => {
         ipvt[ipvt_off + (n - 1)] = n
-        if abd[abd_off + ((m - 1) + lda * (n - 1))] == 0.0 {
+        if abd[abd_off + (m - 1 + lda * (n - 1))] == 0.0 {
           info = n
         }
         return info
       }
-      3 => {
-        return info
-      }
+      3 => return info
       _ => panic()
     }
   }

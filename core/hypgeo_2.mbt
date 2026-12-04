@@ -40,9 +40,9 @@ fn defintegrate(expr : Value, var2 : Value) -> Value raise {
   // Expand the form with $exponentialize to convert trig and hyperbolic
   // functions to exponential functions that we can handle.  At first
   // factor the integrand.
-  let form = with_special(q_d_exponentialize, t, () => d_factor(
-    resimplify(expr),
-  ))
+  let form = with_special(q_d_exponentialize, t, () => {
+    d_factor(resimplify(expr))
+  })
 
   // Because we call defintegrate recursively, we add code to end the
   // recursion safely.
@@ -113,10 +113,7 @@ fn defintegrate(expr : Value, var2 : Value) -> Value raise {
       mul2(
         c,
         addn_([
-          mul2(
-            addn_([s, a, a]),
-            hypgeo__take(q_p_log, [addn_([s, a, a])]),
-          ),
+          mul2(addn_([s, a, a]), hypgeo__take(q_p_log, [addn_([s, a, a])])),
           mul2(s, hypgeo__take(q_p_log, [s])),
           mul3(int(-2), add2(s, a), hypgeo__take(q_p_log, [add2(s, a)])),
         ]),
@@ -329,18 +326,15 @@ fn negtest(l : Value, s : Value) -> Value raise {
         let result = ltscale(u, c, int(0), e, f0)
         // $SPECINT binds $RADEXPAND to '$ALL, which would split
         // (-%i)^(-psey) into (-1)^(-3*psey/2) and leave the principal branch.
-        with_special(q_d_radexpand, t, () => maxima_substitute(
-          mul2(int(-1), s),
-          hypgeo__par(),
-          result,
-        ))
+        with_special(q_d_radexpand, t, () => {
+          maxima_substitute(mul2(int(-1), s), hypgeo__par(), result)
+        })
       },
       // We forget the rule after the calculation, even after an error.
-      () => mfuncall(
-        q_d_forget,
-        list1(mk(q_mgreaterp, [hypgeo__par(), int(0)])),
-      )
-      |> ignore,
+      () => {
+        mfuncall(q_d_forget, list1(mk(q_mgreaterp, [hypgeo__par(), int(0)])))
+        |> ignore
+      },
     )
   }
   hypgeo__flag(q_other_defint_to_follow_negtest)
@@ -394,20 +388,17 @@ fn lt_exec(u0 : Value, e : Value, f : Value) -> Value raise {
         i = j
       }
       if !eq(t, csign(lo)) {
-        assume(ftake(q_mgeqp, [i, lo])) |> ignore
+        assume_(ftake(q_mgeqp, [i, lo])) |> ignore
       }
       if !eq(t, csign(hi)) {
-        assume(ftake(q_mleqp, [i, hi])) |> ignore
+        assume_(ftake(q_mleqp, [i, hi])) |> ignore
       }
-      mul2(
-        cdras(q_c, ls),
-        hypgeo__take(q_p_sum, [sendexec(ef, v), i, lo, hi]),
-      )
+      mul2(cdras(q_c, ls), hypgeo__take(q_p_sum, [sendexec(ef, v), i, lo, hi]))
     })
   }
   l = m2_unit_step(u, hypgeo__var())
   if l.truthy() &&
-    {
+    ({
       let sgn = d_csign(cdras(q_a, l))
       // Ask for an unknown sign of a real shift, as LAPHSTEP does.
       list_member(sgn, list([q_d_pos, q_d_pz, q_d_zero])).truthy() ||
@@ -415,13 +406,16 @@ fn lt_exec(u0 : Value, e : Value, f : Value) -> Value raise {
         list_member(sgn, list([q_d_pn, q_d_pnz])).truthy() &&
         list_member(d_asksign(cdras(q_a, l)), list([q_d_pos, q_d_zero])).truthy()
       )
-    } {
+    }) {
     // unit_step(t+a) with a >= 0 is 1 for t > 0, so drop it.
-    return sendexec(cdras(q_u, l), if equal(e, int(0)) {
-      int(1)
-    } else {
-      power(q_d__pcte, mul2(e, f))
-    })
+    return sendexec(
+      cdras(q_u, l),
+      if equal(e, int(0)) {
+        int(1)
+      } else {
+        power(q_d__pcte, mul2(e, f))
+      },
+    )
   }
   l = m2_unit_step(u, hypgeo__var())
   if l.truthy() {
@@ -506,23 +500,22 @@ fn lt_unitstep_exp(u : Value) -> Value raise {
   if bc.truthy() && lt_real_p(b).truthy() && lt_real_p(c).truthy() {
     let full = () => sendexec(v, int(1))
     // v(t)*unit_step(t-t0) with t0 = log(c)/b
-    let shifted = () => mul2(
-      power(c, div(mul2(int(-1), hypgeo__par()), b)),
-      sendexec(
-        maxima_substitute(
-          add2(hypgeo__var(), div(hypgeo__take(q_p_log, [c]), b)),
-          hypgeo__var(),
-          v,
+    let shifted = () => {
+      mul2(
+        power(c, div(mul2(int(-1), hypgeo__par()), b)),
+        sendexec(
+          maxima_substitute(
+            add2(hypgeo__var(), div(hypgeo__take(q_p_log, [c]), b)),
+            hypgeo__var(),
+            v,
+          ),
+          int(1),
         ),
-        int(1),
-      ),
-    )
+      )
+    }
     // c <= 0, or b > 0 and c <= 1: the step is 1 for t > 0.
     if !eq(d_asksign(c), q_d_pos) ||
-      (
-        eq(d_asksign(b), q_d_pos) &&
-        !eq(d_asksign(sub(c, int(1))), q_d_pos)
-      ) {
+      (eq(d_asksign(b), q_d_pos) && !eq(d_asksign(sub(c, int(1))), q_d_pos)) {
       return full()
     }
     // b < 0 and c >= 1: the step is 0 for t > 0.
@@ -662,17 +655,10 @@ fn f35p147(c : Value, v0 : Value, a : Value) -> Value raise {
     hypgeo__take(q_p_gamma, [add2(v, v)]),
     power(int(2), sub(int(1), v)), // Is this supposed to be here?
     power(hypgeo__par(), mul2(int(-1), v)),
-    power(
-      q_d__pcte,
-      muln_([a, a, hypgeo__r(1, 8), inv(hypgeo__par())]),
-    ),
+    power(q_d__pcte, muln_([a, a, hypgeo__r(1, 8), inv(hypgeo__par())])),
     // We need an additional factor -1 to get the expected results.
     dtford(
-      mul3(
-        int(-1),
-        a,
-        inv(power(mul2(int(2), hypgeo__par()), hypgeo__r(1, 2))),
-      ),
+      mul3(int(-1), a, inv(power(mul2(int(2), hypgeo__par()), hypgeo__r(1, 2)))),
       mul2(int(-2), v),
     ),
   ])
@@ -822,20 +808,12 @@ fn simpktf(z : Value, v : Value) -> Value raise {
       mul3(
         power(dz2, mul2(int(-1), v)),
         inv(hypgeo__take(q_p_gamma, [sub(int(1), v)])),
-        hgfsimp_exec(
-          Nil,
-          list1(sub(int(1), v)),
-          mul3(z, z, hypgeo__r(1, 4)),
-        ),
+        hgfsimp_exec(Nil, list1(sub(int(1), v)), mul3(z, z, hypgeo__r(1, 4))),
       ),
       mul3(
         power(dz2, v),
         inv(hypgeo__take(q_p_gamma, [add2(v, int(1))])),
-        hgfsimp_exec(
-          Nil,
-          list1(add2(v, int(1))),
-          mul3(z, z, hypgeo__r(1, 4)),
-        ),
+        hgfsimp_exec(Nil, list1(add2(v, int(1))), mul3(z, z, hypgeo__r(1, 4))),
       ),
     ),
   ])
@@ -912,15 +890,9 @@ fn lt_atan(rest_ : Value, arg : Value) -> Value raise {
       rest_,
       inv(hypgeo__par()),
       add2(
+        mul2(hypgeo__take(q_p_expintegral_ci, [p]), hypgeo__take(q_p_sin, [p])),
         mul2(
-          hypgeo__take(q_p_expintegral_ci, [p]),
-          hypgeo__take(q_p_sin, [p]),
-        ),
-        mul2(
-          sub(
-            div(q_d__pctpi, int(2)),
-            hypgeo__take(q_p_expintegral_si, [p]),
-          ),
+          sub(div(q_d__pctpi, int(2)), hypgeo__take(q_p_expintegral_si, [p])),
           hypgeo__take(q_p_cos, [p]),
         ),
       ),
@@ -1732,9 +1704,9 @@ fn lt_sf_log(u : Value) -> Value raise {
     // We transform to the hypergeometric representation.
     // Because we have Logarithmic terms in the transformation,
     // we switch on the flag $logexpand and do a ratsimp.
-    return with_special(q_d_logexpand, q_d_super, () => sratsimp(
-      sendexec(rest_, expintegral_ci_to_hypergeometric(arg1)),
-    ))
+    return with_special(q_d_logexpand, q_d_super, () => {
+      sratsimp(sendexec(rest_, expintegral_ci_to_hypergeometric(arg1)))
+    })
   }
 
   // Laplace transform of expintegral_chi
@@ -1742,9 +1714,9 @@ fn lt_sf_log(u : Value) -> Value raise {
   if l.truthy() {
     let arg1 = cdras(q_w, l)
     let rest_ = cdras(q_u, l)
-    return with_special(q_d_logexpand, q_d_super, () => sratsimp(
-      sendexec(rest_, expintegral_chi_to_hypergeometric(arg1)),
-    ))
+    return with_special(q_d_logexpand, q_d_super, () => {
+      sratsimp(sendexec(rest_, expintegral_chi_to_hypergeometric(arg1)))
+    })
   }
 
   // Laplace transform of Complete elliptic integral of the first kind

@@ -3,12 +3,12 @@
 
 ///|
 /// `(aref v i)` of a double-float vector, as a Double.
-fn la__ref(v : Value, i : Int) -> Double raise {
+fn la__ref(v : Value, i : Int32) -> Double raise {
   to_double(aref1(v, i))
 }
 
 ///|
-fn neldermead_ip(v : Value, w : Value, start? : Value = Fix(0L)) -> Value raise {
+fn neldermead_ip(v : Value, w : Value, start~ : Value = Fix(0L)) -> Value raise {
   let l = length(v)
   let start = to_int(start)
   let mut ax = 0.0
@@ -19,7 +19,7 @@ fn neldermead_ip(v : Value, w : Value, start? : Value = Fix(0L)) -> Value raise 
 }
 
 ///|
-fn neldermead_norm(v : Value, start? : Value = Fix(0L)) -> Value raise {
+fn neldermead_norm(v : Value, start~ : Value = Fix(0L)) -> Value raise {
   Flo(to_double(neldermead_ip(v, v, start~)).sqrt())
 }
 
@@ -31,7 +31,7 @@ fn neldermead_make_matrix(m : Value, n : Value) -> Value raise {
 ///|
 fn neldermead_make_vector(
   n : Value,
-  initial_element? : Value = Flo(0.0),
+  initial_element~ : Value = Flo(0.0),
 ) -> Value raise {
   make_array([to_int(n)], initial=initial_element)
 }
@@ -65,7 +65,7 @@ fn neldermead_v_plusw_starc(v : Value, w : Value, c : Value) -> Value raise {
 /// Givens QR factorization of MAT, in place: returns (R, Q).
 fn neldermead_qr_factorization(
   mat : Value,
-  with_q? : Value = t,
+  with_q~ : Value = t,
 ) -> (Value, Value) raise {
   let dims = array_dimensions(mat)
   let m = to_int(car(dims))
@@ -79,7 +79,7 @@ fn neldermead_qr_factorization(
   } else {
     Nil
   }
-  let get = (a : Value, i : Int, j : Int) => to_double(aref(a, [i, j]))
+  let get = (a : Value, i : Int32, j : Int32) => to_double(aref(a, [i, j]))
   for i in 0..<(m - 1) {
     for j in (i + 1)..<m {
       let a = get(mat, i, i)

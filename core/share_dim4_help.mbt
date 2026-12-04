@@ -26,7 +26,7 @@ fn dim4_help__assert(ok : Bool, form : String) -> Unit raise {
 }
 
 ///|
-fn d_complexity(v : Value, sum? : Value = Nil) -> Value raise {
+fn d_complexity(v : Value, sum~ : Value = Nil) -> Value raise {
   if eql(v, int(0)) {
     if sum.truthy() {
       int(-1)
@@ -185,8 +185,8 @@ fn d_eliminate_pivot(mat : Value, i : Value, j : Value) -> Value raise {
 fn dim4_help__psublis(
   a_list : Value,
   poly : Value,
-  denom? : Value = Fix(1L),
-  palist? : Value = Nil,
+  denom~ : Value = Fix(1L),
+  palist~ : Value = Nil,
 ) -> Value raise {
   let mut palist = palist
   if !palist.truthy() {
@@ -213,7 +213,10 @@ fn dim4_help__psublis(
 }
 
 ///|
-fn d_eliminate_pivot_list_hack(matrix : Value, pivot_list : Value) -> Value raise {
+fn d_eliminate_pivot_list_hack(
+  matrix : Value,
+  pivot_list : Value,
+) -> Value raise {
   let mut matrix = matrix
   let mut l = cdr(pivot_list)
   while consp(l) {
@@ -239,7 +242,7 @@ fn d_get_relation_matrix(relations : Value, mons : Value) -> Value raise {
 }
 
 ///|
-fn dim4_help__set_nth(i : Int, l : Value, v : Value) -> Unit raise {
+fn dim4_help__set_nth(i : Int32, l : Value, v : Value) -> Unit raise {
   let cell = nthcdr(i, l)
   if cell is Nil {
     raise LispError::SimpleError(
@@ -364,7 +367,7 @@ fn d_invertible_pivots(mat : Value, g : Value) -> Value raise {
 }
 
 ///|
-fn d_reduce_by_complexity(mat? : Value = Nil) -> Value raise {
+fn d_reduce_by_complexity(mat~ : Value = Nil) -> Value raise {
   set(q_d_current, if mat.truthy() { mat } else { symval(q_d_current) })
   |> ignore
   let i = d_best_row(mat)
@@ -386,7 +389,7 @@ fn d_sort_complexity(list_ : Value) -> Value raise {
 ///|
 /// Cancel a gcd of AGCD and the rest of the elements of LIS.  If LIS is a
 /// list of lists call this function on each of the lists independently.
-fn d_p_projective(lis : Value, agcd? : Value = Nil) -> Value raise {
+fn d_p_projective(lis : Value, agcd~ : Value = Nil) -> Value raise {
   let mut agcd = agcd
   let mut zero_row = true
   dim4_help__assert(mbagp(lis).truthy(), "(MBAGP LIS)")
@@ -415,10 +418,7 @@ fn d_p_projective(lis : Value, agcd? : Value = Nil) -> Value raise {
       set(
         q_d_gcds_used,
         d_append(
-          list2(
-            symval(q_d_gcds_used),
-            list2(list1(q_mlist), header_poly(agcd)),
-          ),
+          list2(symval(q_d_gcds_used), list2(list1(q_mlist), header_poly(agcd))),
         ),
       )
       |> ignore
@@ -435,7 +435,10 @@ fn d_p_projective(lis : Value, agcd? : Value = Nil) -> Value raise {
 ///|
 fn d_cancel_pivot(lis : Value, piv : Value) -> Value raise {
   let piv = st_rat(piv)
-  dim4_help__assert(affine_polynomialp(piv).truthy(), "(AFFINE-POLYNOMIALP PIV)")
+  dim4_help__assert(
+    affine_polynomialp(piv).truthy(),
+    "(AFFINE-POLYNOMIALP PIV)",
+  )
   if mbagp(lis).truthy() {
     cons(car(lis), mapcar(w => d_cancel_pivot(w, piv), cdr(lis)))
   } else {
@@ -553,7 +556,7 @@ fn monoms(polys : Value, degs : Value, cross? : Value) -> Value raise {
     let c = Collector::new()
     for v in monoms(cdr(polys), cdr(degs)).iter() {
       let top = to_int(car(degs))
-      for j in 0..=top {
+      for j in 0..<=top {
         c.add(dim4_help__ntimes(pexpt(car(polys), int(j)), v))
       }
     }
@@ -587,13 +590,18 @@ fn d_extract_c_equations(poly : Value, vars_to_exclude : Value) -> Value raise {
 ///|
 fn init_share_dim4_help() -> Unit raise {
   // (push 'hilbert_4 *all-rank-functions*)
-  set(q_ear_all_rank_functions, cons(q_hilbert_4, symval(q_ear_all_rank_functions)))
+  set(
+    q_ear_all_rank_functions,
+    cons(q_hilbert_4, symval(q_ear_all_rank_functions)),
+  )
   |> ignore
   // dim4-help.lisp redefines $psublis.
-  defun(q_d_psublis, args => dim4_help__psublis(
-    arg(args, 0),
-    arg(args, 1),
-    denom?=args.get(2),
-    palist?=args.get(3),
-  ))
+  defun(q_d_psublis, args => {
+    dim4_help__psublis(
+      arg(args, 0),
+      arg(args, 1),
+      denom?=args.get(2),
+      palist?=args.get(3),
+    )
+  })
 }

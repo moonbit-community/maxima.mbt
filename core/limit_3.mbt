@@ -6,7 +6,10 @@
 /// A subset U of the complex numbers is *bounded away from zero* if |U| has a
 /// positive lower bound. We determine if a set U is bounded away from zero
 /// by showing that |U| > tiny-positive.
-fn bounded_away_from_zero(e : Value, tiny_positive? : Value = Nil) -> Value raise {
+fn bounded_away_from_zero(
+  e : Value,
+  tiny_positive~ : Value = Nil,
+) -> Value raise {
   // Default tiny-positive to 1/*large-positive-number*.
   let tiny_positive = if tiny_positive.truthy() {
     tiny_positive
@@ -102,7 +105,12 @@ fn limit_ind_to_power(bas : Value, expo : Value, el : Value) -> Value raise {
 }
 
 ///|
-fn simplimexpt(bas : Value, expo : Value, bl : Value, el : Value) -> Value raise {
+fn simplimexpt(
+  bas : Value,
+  expo : Value,
+  bl : Value,
+  el : Value,
+) -> Value raise {
   let mut bas = bas
   let mut el = el
   if eq(bl, q_d_und) || eq(el, q_d_und) {
@@ -146,9 +154,11 @@ fn simplimexpt(bas : Value, expo : Value, bl : Value, el : Value) -> Value raise
         }
       } else if mtimesp(bas).truthy() &&
         some(
-          f => eq(limit(f, limit__var(), limit__val(), q_think), q_d_ind) &&
+          f => {
+            eq(limit(f, limit__var(), limit__val(), q_think), q_d_ind) &&
             mnump(ftake(q_mabs, [f])).truthy() &&
-            limit__memq(d_csign(f), [q_d_complex, q_d_imaginary]),
+            limit__memq(d_csign(f), [q_d_complex, q_d_imaginary])
+          },
           cdr(bas),
         ) {
         // A zero with no direction: The modulus of BAS^EXPO still diverges.
@@ -538,9 +548,7 @@ fn simplimit(exp_ : Value, var_ : Value, val : Value) -> Value raise {
 
 ///|
 fn liminv(e : Value) -> Value raise {
-  let e = resimplify(
-    subst(div_star(Fix(1L), limit__var()), limit__var(), e),
-  )
+  let e = resimplify(subst(div_star(Fix(1L), limit__var()), limit__var(), e))
   let new_val = if eq(limit__val(), q_d_zeroa) {
     q_d_inf
   } else if eq(limit__val(), q_d_zerob) {
@@ -549,9 +557,9 @@ fn liminv(e : Value) -> Value raise {
     Nil
   }
   if new_val.truthy() {
-    with_special(q_ear_preserve_direction, t, () => toplevel__dollimit(
-      list([e, limit__var(), new_val]),
-    ))
+    with_special(q_ear_preserve_direction, t, () => {
+      toplevel__dollimit(list([e, limit__var(), new_val]))
+    })
   } else {
     throw_tag(q_limit, t)
   }
@@ -583,10 +591,9 @@ fn simplimtimes(exp_ : Value) -> Value raise {
   let mut constant_infty = false
   let mut ind_prod : Value = Fix(1L)
   for term in exp_.iter() {
-    let y = with_special(q_loginprod_q, involve(term, list1(q_p_log)), () => catch_tag(
-      q_lip_q,
-      () => limit(term, limit__var(), limit__val(), q_think),
-    ))
+    let y = with_special(q_loginprod_q, involve(term, list1(q_p_log)), () => {
+      catch_tag(q_lip_q, () => limit(term, limit__var(), limit__val(), q_think))
+    })
     if y is Nil {
       // Limit failed
       return throw_tag(q_limit, t)
@@ -607,7 +614,9 @@ fn simplimtimes(exp_ : Value) -> Value raise {
         // A zero without a side leaves the product without one.
         zf = Fix(0L)
       }
-    } else if !limit__memq(y, [q_d_inf, q_d_minf, q_d_infinity, q_d_ind, q_d_und]) {
+    } else if !limit__memq(y, [
+        q_d_inf, q_d_minf, q_d_infinity, q_d_ind, q_d_und,
+      ]) {
       // If the limit is not some form of infinity or undefined/indeterminate.
       prod = mul2_star(prod, y)
     } else if eq(y, q_d_und) {
@@ -758,9 +767,8 @@ fn simplimplus(exp_ : Value) -> Value raise {
   }
   set(q_simplimplus_problems, cons(exp_, symval(q_simplimplus_problems)))
   |> ignore
-  defer {
-    set(q_simplimplus_problems, cdr(symval(q_simplimplus_problems))) |> ignore
-  }
+  defer set(q_simplimplus_problems, cdr(symval(q_simplimplus_problems)))
+    |> ignore
   let ans = catch_tag(q_limit, () => simplimplus1(exp_))
   if ans is Nil || eq(ans, t) || among(q_p_limit, ans).truthy() {
     throw_tag(q_limit, t)
@@ -825,16 +833,16 @@ fn simplimplus1(exp_ : Value) -> Value raise {
     ans = risplit(infinityl_sum)
     let mut re = car(ans)
     let mut im = cdr(ans)
-    re = catch_tag(q_taylor_catch, () => with_special(
-      q_silent_taylor_flag,
-      t,
-      () => gruntz1(re, limit__var(), limit__val(), Nil),
-    ))
-    im = catch_tag(q_taylor_catch, () => with_special(
-      q_silent_taylor_flag,
-      t,
-      () => gruntz1(im, limit__var(), limit__val(), Nil),
-    ))
+    re = catch_tag(q_taylor_catch, () => {
+      with_special(q_silent_taylor_flag, t, () => {
+        gruntz1(re, limit__var(), limit__val(), Nil)
+      })
+    })
+    im = catch_tag(q_taylor_catch, () => {
+      with_special(q_silent_taylor_flag, t, () => {
+        gruntz1(im, limit__var(), limit__val(), Nil)
+      })
+    })
     r = if re is Nil || im is Nil {
       Nil
     } else if infinityp(im).truthy() {
@@ -944,7 +952,10 @@ fn simplimplus1(exp_ : Value) -> Value raise {
     } else {
       return q_d_und
     }
-  } else if !(infl.truthy() || minfl.truthy() || indl.truthy() || infinityl.truthy()) {
+  } else if !(infl.truthy() ||
+    minfl.truthy() ||
+    indl.truthy() ||
+    infinityl.truthy()) {
     // The side of a vanishing sum is unknown when a term tends to its limit
     // from an unknown side.
     return if undir && zerop1(ridofab(sum)).truthy() {
@@ -980,13 +991,12 @@ fn simplimplus1(exp_ : Value) -> Value raise {
     }
     let infl1 = infl
     let minfl1 = minfl
-    y = with_special(q_val, q_d_inf, () => if every(
-        j => radicalp(j, limit__var()).truthy(),
-        append(infl1, minfl1),
-      ) {
-      rheur(infl1, minfl1)
-    } else {
-      sheur(infl1, minfl1)
+    y = with_special(q_val, q_d_inf, () => {
+      if every(j => radicalp(j, limit__var()).truthy(), append(infl1, minfl1)) {
+        rheur(infl1, minfl1)
+      } else {
+        sheur(infl1, minfl1)
+      }
     })
   } else {
     y = limit(y, limit__var(), limit__val(), q_think)
@@ -1147,12 +1157,7 @@ fn sheur(l1 : Value, l2 : Value) -> Value raise {
       mapcar(num_term => div_star(num_term, car(l1)), append(l1, l2)),
       Nil,
     )
-    limit2(
-      new_num,
-      div_star(Fix(1L), car(l1)),
-      limit__var(),
-      limit__val(),
-    )
+    limit2(new_num, div_star(Fix(1L), car(l1)), limit__var(), limit__val())
   }
 }
 
@@ -1670,10 +1675,7 @@ fn isgreaterp(a : Value, b : Value) -> Value raise {
       ),
     )
   } else {
-    memq(
-      ta,
-      cdr(memq(tb, list([q_num, q_log, q_var, q_exp, q_fact, q_gen]))),
-    )
+    memq(ta, cdr(memq(tb, list([q_num, q_log, q_var, q_exp, q_fact, q_gen]))))
   }
 }
 
@@ -2046,7 +2048,12 @@ fn cnv(expl : Value, val : Value) -> Value raise {
 
 ///|
 /// We could replace pwtaylor with a call to (tlimit-taylor exp var l terms).
-fn pwtaylor(exp_ : Value, var_ : Value, l : Value, terms : Value) -> Value raise {
+fn pwtaylor(
+  exp_ : Value,
+  var_ : Value,
+  l : Value,
+  terms : Value,
+) -> Value raise {
   let bs = bind_all([(q_exp, exp_), (q_var, var_)])
   defer unbind_all(bs)
   let mut terms = terms
@@ -2317,7 +2324,13 @@ fn radlim(e : Value, n : Value, d : Value) -> Value raise {
 }
 
 ///|
-fn ratrad(e : Value, n : Value, d : Value, nl : Value, dl : Value) -> Value raise {
+fn ratrad(
+  e : Value,
+  n : Value,
+  d : Value,
+  nl : Value,
+  dl : Value,
+) -> Value raise {
   let mut n1 : Value = Nil
   let mut d1 : Value = Nil
   if equal(nl, Fix(0L)) {
@@ -2399,11 +2412,7 @@ fn maybe_asksign_real(e : Value) -> Value raise {
     } else {
       // LIMITP gives SIGN-PREP's normalization, but for a PRIN-INF
       // expression, SIGN-PREP answers about the limit, not the value.
-      let lp = if symval(q_limitp).truthy() {
-        free(e, q_prin_inf)
-      } else {
-        Nil
-      }
+      let lp = if symval(q_limitp).truthy() { free(e, q_prin_inf) } else { Nil }
       with_special(q_limitp, lp, () => d_sign(e))
     }
   })
@@ -2415,12 +2424,9 @@ fn maybe_asksign_real(e : Value) -> Value raise {
 fn simplimln(expr : Value, var_ : Value, val : Value) -> Value raise {
   let bs = bind_all([(q_var, var_), (q_val, val)])
   defer unbind_all(bs)
-  let mut arglim = with_special(q_ear_preserve_direction, t, () => limit(
-    cadr(expr),
-    var_,
-    val,
-    q_think,
-  ))
+  let mut arglim = with_special(q_ear_preserve_direction, t, () => {
+    limit(cadr(expr), var_, val, q_think)
+  })
   let mut dir : Value = Nil
   // When arglim is 0, try using behavior to determine if the limit is zerob
   // or zeroa.
@@ -2487,9 +2493,9 @@ fn simplimln(expr : Value, var_ : Value, val : Value) -> Value raise {
         // some cases don't reach the second pass where we would ask, because
         // Gruntz answers, and it does so incorrectly. So we just ask
         // forcefully.
-        sgn = with_special(q_ear_getsignl_asksign_ok, t, () => maybe_asksign_real(
-          xx,
-        ))
+        sgn = with_special(q_ear_getsignl_asksign_ok, t, () => {
+          maybe_asksign_real(xx)
+        })
       }
     }
     if eql(Fix(0L), yy) && eq(sgn, q_d_neg) {
@@ -2610,19 +2616,14 @@ fn simplimfact(expr : Value, var_ : Value, val : Value) -> Value raise {
     Fix(1L)
   } else if (
       maxima_integerp(arglim).truthy() ||
-      {
+      ({
         arg2 = integer_representation_p(arglim)
         arg2.truthy()
-      }
+      })
     ) &&
     eq(d_sign(arg2), q_d_neg) {
     // A negative integer or float or bigfloat representation.
-    let dir = limit(
-      add2(cadr(expr), mul2(Fix(-1L), arg2)),
-      var_,
-      val,
-      q_think,
-    )
+    let dir = limit(add2(cadr(expr), mul2(Fix(-1L), arg2)), var_, val, q_think)
     let even = mevenp(arg2).truthy()
     if (even && eq(dir, q_d_zeroa)) || (!even && eq(dir, q_d_zerob)) {
       q_d_minf
@@ -2698,13 +2699,11 @@ fn in_domain_of_atan(z : Value) -> Value raise {
   let x = car(z)
   let y = cdr(z) // z = x+%i*y
   lbool(
-    !(
-      eq(t, meqp(x, Fix(0L))) && // Re(z) = 0
-      (
-        eq(t, mgqp(Fix(-1L), y)) || // -1 >= Im(z)
-        eq(t, mgqp(y, Fix(1L)))
-      )
-    ),
+    !(eq(t, meqp(x, Fix(0L))) && // Re(z) = 0
+    (
+      eq(t, mgqp(Fix(-1L), y)) || // -1 >= Im(z)
+      eq(t, mgqp(y, Fix(1L)))
+    )),
   ) // Im(z) >= 1
 }
 
@@ -2738,18 +2737,12 @@ fn simplim_pctatan(e : Value, x : Value, pt : Value) -> Value raise {
 fn simplim_pctatan2(e : Value, v : Value, pt : Value) -> Value raise {
   let mut y = second(e)
   let mut x = third(e)
-  let mut xlim = with_special(q_ear_preserve_direction, t, () => limit(
-    x,
-    v,
-    pt,
-    q_think,
-  ))
-  let mut ylim = with_special(q_ear_preserve_direction, t, () => limit(
-    y,
-    v,
-    pt,
-    q_think,
-  ))
+  let mut xlim = with_special(q_ear_preserve_direction, t, () => {
+    limit(x, v, pt, q_think)
+  })
+  let mut ylim = with_special(q_ear_preserve_direction, t, () => {
+    limit(y, v, pt, q_think)
+  })
   if eql(Fix(0L), xlim) {
     let dir = behavior(x, v, pt)
     if eql(dir, Fix(1L)) {
@@ -2845,9 +2838,9 @@ fn simplimsch(sch : Value, arg : Value) -> Value raise {
   } else if eq(sch, q_p_sinh) && (eq(arg, q_d_zerob) || eq(arg, q_d_zeroa)) {
     arg
   } else {
-    with_special(q_d_exponentialize, t, () => resimplify(
-      list2(ncons(sch), ridofab(arg)),
-    ))
+    with_special(q_d_exponentialize, t, () => {
+      resimplify(list2(ncons(sch), ridofab(arg)))
+    })
   }
 }
 
@@ -2953,7 +2946,9 @@ fn branch_cut_limit(
 ///|
 fn simplim_pctasinh(e : Value, x : Value, pt : Value) -> Value raise {
   let mut lim = limit(cadr(e), x, pt, q_think)
-  if limit__memq(lim, [q_d_inf, q_d_minf, q_d_zeroa, q_d_zerob, q_d_ind, q_d_und]) {
+  if limit__memq(lim, [
+      q_d_inf, q_d_minf, q_d_zeroa, q_d_zerob, q_d_ind, q_d_und,
+    ]) {
     lim
   } else if eq(lim, q_d_infinity) {
     q_d_und
@@ -3075,9 +3070,9 @@ fn simplim_pctatanh(e : Value, x : Value, pt : Value) -> Value raise {
         Nil
       }
     } else {
-      let im = with_special(q_ear_preserve_direction, t, () => limit_catch(
-        imag, x, pt,
-      ))
+      let im = with_special(q_ear_preserve_direction, t, () => {
+        limit_catch(imag, x, pt)
+      })
       if limit__memq(im, [q_d_zeroa, q_d_inf]) {
         Fix(1L)
       } else if limit__memq(im, [q_d_zerob, q_d_minf]) {
@@ -3099,10 +3094,10 @@ fn simplim_pctatanh(e : Value, x : Value, pt : Value) -> Value raise {
     }
   } else if limit__memq(lim, [q_d_ind, q_d_und]) {
     q_d_und
-  } else if {
+  } else if ({
       lim = ridofab(lim)
       equal(lim, Fix(1L))
-    } {
+    }) {
     // The limit at 1 should be complex infinity because atanh(x) is complex
     // for x > 1, but inf if we're approaching 1 from below.
     if eql(Fix(-1L), behavior(sub(cadr(e), Fix(1L)), x, pt)) {

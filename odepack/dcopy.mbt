@@ -2,16 +2,23 @@
 // share/odepack/src/dcopy.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DCOPY (share/odepack/src/dcopy.lisp).
-pub fn dcopy(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int, dy : FixedArray[Double], dy_off : Int, incy : Int) -> Unit {
-  let mut ns : Int = 0
-  let mut mp1 : Int = 0
-  let mut m : Int = 0
-  let mut i : Int = 0
-  let mut iy : Int = 0
-  let mut ix : Int = 0
+pub fn dcopy(
+  n : Int32,
+  dx : FixedArray[Double],
+  dx_off : Int32,
+  incx : Int32,
+  dy : FixedArray[Double],
+  dy_off : Int32,
+  incy : Int32,
+) -> Unit {
+  let mut ns : Int32 = 0
+  let mut mp1 : Int32 = 0
+  let mut m : Int32 = 0
+  let mut i : Int32 = 0
+  let mut iy : Int32 = 0
+  let mut ix : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -39,10 +46,10 @@ pub fn dcopy(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int, dy : Fi
         ix = 1
         iy = 1
         if incx < 0 {
-          ix = ((1 - n) * incx) + 1
+          ix = (1 - n) * incx + 1
         }
         if incy < 0 {
-          iy = ((1 - n) * incy) + 1
+          iy = (1 - n) * incy + 1
         }
         let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
         i = 1
@@ -80,12 +87,12 @@ pub fn dcopy(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int, dy : Fi
         i = mp1
         while cnt6 > 0 {
           dy[dy_off + (i - 1)] = dx[dx_off + (i - 1)]
-          dy[dy_off + ((i + 1) - 1)] = dx[dx_off + ((i + 1) - 1)]
-          dy[dy_off + ((i + 2) - 1)] = dx[dx_off + ((i + 2) - 1)]
-          dy[dy_off + ((i + 3) - 1)] = dx[dx_off + ((i + 3) - 1)]
-          dy[dy_off + ((i + 4) - 1)] = dx[dx_off + ((i + 4) - 1)]
-          dy[dy_off + ((i + 5) - 1)] = dx[dx_off + ((i + 5) - 1)]
-          dy[dy_off + ((i + 6) - 1)] = dx[dx_off + ((i + 6) - 1)]
+          dy[dy_off + (i + 1 - 1)] = dx[dx_off + (i + 1 - 1)]
+          dy[dy_off + (i + 2 - 1)] = dx[dx_off + (i + 2 - 1)]
+          dy[dy_off + (i + 3 - 1)] = dx[dx_off + (i + 3 - 1)]
+          dy[dy_off + (i + 4 - 1)] = dx[dx_off + (i + 4 - 1)]
+          dy[dy_off + (i + 5 - 1)] = dx[dx_off + (i + 5 - 1)]
+          dy[dy_off + (i + 6 - 1)] = dx[dx_off + (i + 6 - 1)]
           i = i + 7
           cnt6 = cnt6 - 1
         }
@@ -103,9 +110,7 @@ pub fn dcopy(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int, dy : Fi
         }
         return
       }
-      5 => {
-        return
-      }
+      5 => return
       _ => panic()
     }
   }

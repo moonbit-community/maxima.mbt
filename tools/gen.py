@@ -15,7 +15,7 @@ ROOT = os.path.dirname(HERE)
 CORE = os.path.join(ROOT, "core")
 
 KEYWORDS = {
-    "var",
+    "var", "alias", "assume", "ref",
     "as", "else", "extern", "fn", "fnalias", "if", "let", "const", "match", "using",
     "mut", "type", "typealias", "struct", "enum", "trait", "traitalias", "derive",
     "while", "break", "continue", "import", "return", "throw", "raise", "try", "catch",
@@ -157,7 +157,11 @@ def moon_str(s):
             out.append("\\u{%x}" % ord(c))
         else:
             out.append(c)
-    return '"' + "".join(out) + '"'
+    literal = '"' + "".join(out) + '"'
+    if len(literal.encode()) > 60000:
+        chunks = (moon_str(s[i:i + 8192]) for i in range(0, len(s), 8192))
+        return "[\n" + ",\n".join(chunks) + '\n].join("")'
+    return literal
 
 
 def lit_expr(lit, symbols):
@@ -173,7 +177,7 @@ def lit_expr(lit, symbols):
         v = int(lit["v"])
         if -(2 ** 63) <= v < 2 ** 63:
             return "Fix(%dL)" % v
-        return 'from_big(@bigint.BigInt::from_string("%d"))' % v
+        return "Big(%dN)" % v
     if k == "float":
         v = lit["v"]
         if v in ("inf", "-inf", "nan"):

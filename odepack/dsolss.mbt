@@ -2,11 +2,19 @@
 // share/odepack/src/dsolss.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DSOLSS (share/odepack/src/dsolss.lisp).
-pub fn dsolss(wk : FixedArray[Double], wk_off : Int, iwk : FixedArray[Int], iwk_off : Int, x : FixedArray[Double], x_off : Int, tem : FixedArray[Double], tem_off : Int) -> Unit {
-  let mut i : Int = 0
+pub fn dsolss(
+  wk : FixedArray[Double],
+  wk_off : Int32,
+  iwk : FixedArray[Int32],
+  iwk_off : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  tem : FixedArray[Double],
+  tem_off : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
   let mut r : Double = 0.0
   let mut phl0 : Double = 0.0
   let mut hl0 : Double = 0.0
@@ -35,7 +43,33 @@ pub fn dsolss(wk : FixedArray[Double], wk_off : Int, iwk : FixedArray[Int], iwk_
         continue tb1~
       }
       1 => {
-        let (mv3, mv4) = cdrv(dls001_part_1[31], iwk, iwk_off + (dlss01_part_1[12] - 1), iwk, iwk_off + (dlss01_part_1[13] - 1), iwk, iwk_off + (dlss01_part_1[14] - 1), iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), wk, wk_off + (dlss01_part_1[17] - 1), x, x_off, x, x_off, dlss01_part_1[31], iwk, iwk_off + (dlss01_part_1[15] - 1), wk, wk_off + (dlss01_part_1[16] - 1), dlss01_part_1[1], 4, dls001_part_1[14])
+        let (mv3, mv4) = cdrv(
+          dls001_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[12] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[13] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[14] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[8] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[9] - 1),
+          wk,
+          wk_off + (dlss01_part_1[17] - 1),
+          x,
+          x_off,
+          x,
+          x_off,
+          dlss01_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[15] - 1),
+          wk,
+          wk_off + (dlss01_part_1[16] - 1),
+          dlss01_part_1[1],
+          4,
+          dls001_part_1[14],
+        )
         dlss01_part_1[1] = mv3
         dls001_part_1[14] = mv4
         if dls001_part_1[14] != 0 {
@@ -55,12 +89,12 @@ pub fn dsolss(wk : FixedArray[Double], wk_off : Int, iwk : FixedArray[Int], iwk_
         let mut cnt5 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          di = 1.0 - (r * (1.0 + ((-1.0) / wk[wk_off + ((i + 2) - 1)])))
-          if (d_abs(di)) == 0.0 {
+          di = 1.0 - r * (1.0 + -1.0 / wk[wk_off + (i + 2 - 1)])
+          if d_abs(di) == 0.0 {
             pc2 = 4
             continue tb1~
           }
-          wk[wk_off + ((i + 2) - 1)] = 1.0 / di
+          wk[wk_off + (i + 2 - 1)] = 1.0 / di
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -71,7 +105,7 @@ pub fn dsolss(wk : FixedArray[Double], wk_off : Int, iwk : FixedArray[Int], iwk_
         let mut cnt6 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt6 > 0 {
-          x[x_off + (i - 1)] = wk[wk_off + ((i + 2) - 1)] * x[x_off + (i - 1)]
+          x[x_off + (i - 1)] = wk[wk_off + (i + 2 - 1)] * x[x_off + (i - 1)]
           i = i + 1
           cnt6 = cnt6 - 1
         }
@@ -81,9 +115,7 @@ pub fn dsolss(wk : FixedArray[Double], wk_off : Int, iwk : FixedArray[Int], iwk_
         dls001_part_1[14] = 1
         return
       }
-      5 => {
-        return
-      }
+      5 => return
       _ => panic()
     }
   }

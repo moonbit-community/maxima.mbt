@@ -3,14 +3,14 @@
 ///|
 /// Unlike `signum`, we do not extend hstep to the complex plane. Maxima
 /// defines hstep(0) = 1/2, but the DLMF defines hstep(0) = 0.
-fn simp__pcthstep(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pcthstep(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   if length(cdr(form)) != 1 {
-    wna_err(
-      form,
-      required_arg_count=int(1),
-      pretty_name=mk(q_p_hstep, [q_d_z]),
-    )
+    wna_err(form, required_arg_count=int(1), pretty_name=mk(q_p_hstep, [q_d_z]))
     |> ignore
   }
   let mut z = simpcheck(nth(1, form), p__pctsimpflag)

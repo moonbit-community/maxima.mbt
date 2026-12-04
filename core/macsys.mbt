@@ -81,7 +81,9 @@ fn macsys__version() -> Value {
 
 ///|
 /// Decoded UTC time: (sec, min, hour, day, month, year) for Unix seconds.
-fn macsys__decode_time(secs : Int64) -> (Int, Int, Int, Int, Int, Int) {
+fn macsys__decode_time(
+  secs : Int64,
+) -> (Int32, Int32, Int32, Int32, Int32, Int32) {
   let days = secs / 86400L
   let rem = secs % 86400L
   let hour = (rem / 3600L).to_int()
@@ -102,7 +104,7 @@ fn macsys__decode_time(secs : Int64) -> (Int, Int, Int, Int, Int, Int) {
 }
 
 ///|
-fn macsys__now_decoded() -> (Int, Int, Int, Int, Int, Int) {
+fn macsys__now_decoded() -> (Int32, Int32, Int32, Int32, Int32, Int32) {
   macsys__decode_time(wall_time_ms().reinterpret_as_int64() / 1000L)
 }
 
@@ -118,7 +120,9 @@ fn toplevel_macsyma_eval(x : Value) -> Value raise {
 /// The function cell of TOPLEVEL-MACSYMA-EVAL. Share packages (share/contrib/unit/unit-functions.lisp) redefine
 /// it at load time, as CL Maxima does with DEFUN; callers in the port reach
 /// the current definition through this cell (None: the standard one).
-let macsys__toplevel_macsyma_eval_cell : Ref[((Value) -> Value raise)?] = Ref(None)
+let macsys__toplevel_macsyma_eval_cell : Ref[((Value) -> Value raise)?] = Ref(
+  None,
+)
 
 ///|
 fn macsys__toplevel_macsyma_eval_base(x : Value) -> Value raise {
@@ -127,7 +131,7 @@ fn macsys__toplevel_macsyma_eval_base(x : Value) -> Value raise {
 }
 
 ///|
-fn used_area(unused? : Value = Nil) -> Value raise {
+fn used_area(unused~ : Value = Nil) -> Value raise {
   ignore(unused)
   Fix(0L)
 }
@@ -184,8 +188,8 @@ let macsys__done_marker : Value = gensym(prefix="done")
 ///|
 fn continue_(
   input_stream? : Value,
-  batch_or_demo_flag? : Value = Nil,
-  one_shot? : Value = Nil,
+  batch_or_demo_flag~ : Value = Nil,
+  one_shot~ : Value = Nil,
 ) -> Value raise {
   let st = Ref(
     match input_stream {
@@ -209,14 +213,14 @@ fn continue_(
     let eof = list1(Nil)
     let mut finish = false
     while !finish {
-      let r = catch_tag(q_return_from_debugger, () => macsys__continue_once(
-        st, flag, eof,
-      ) catch {
-        e if suprv1__control_transfer(e) => raise e
-        e if is_maxima_error(e) => macsys__report_toplevel_error()
-        e => {
-          macsys__lisp_error(suprv1__error_text(e))
-          t
+      let r = catch_tag(q_return_from_debugger, () => {
+        macsys__continue_once(st, flag, eof) catch {
+          e if suprv1__control_transfer(e) => raise e
+          e if is_maxima_error(e) => macsys__report_toplevel_error()
+          e => {
+            macsys__lisp_error(suprv1__error_text(e))
+            t
+          }
         }
       })
       if physical_equal_value(r, macsys__done_marker) {
@@ -247,7 +251,8 @@ fn macsys__continue_once(
       let r = dbm_read(stream=st.val, eof_error_p=Nil, eof_value=eof)
       if consp(r) && mdebug__keywordp(car(r)) {
         break_call(car(r), cdr(r), q_break_command) |> ignore
-        if !flag.val.truthy() && !physical_equal_value(st.val, symval(standard_input)) {
+        if !flag.val.truthy() &&
+          !physical_equal_value(st.val, symval(standard_input)) {
           st.val = symval(standard_input)
         }
         continue
@@ -265,9 +270,9 @@ fn macsys__continue_once(
     set(c_tag, symval(q_d_op__)) |> ignore
   }
   if flag.val.truthy() && !symval(q_ear_suppress_input_echo).truthy() {
-    with_special(q_d_display2d, Nil, () => displa(
-      list([list1(q_mlabel), c_tag, symval(q_d_op__)]),
-    ))
+    with_special(q_d_display2d, Nil, () => {
+      displa(list([list1(q_mlabel), c_tag, symval(q_d_op__)]))
+    })
     |> ignore
   }
   let time_before = macsys__run_time()
@@ -284,10 +289,7 @@ fn macsys__continue_once(
     macsys__units_per_second
   let etime_used = to_double(num_sub(etime_after, etime_before)) /
     macsys__units_per_second
-  set(
-    q_accumulated_time,
-    num_add(symval(q_accumulated_time), Flo(time_used)),
-  )
+  set(q_accumulated_time, num_add(symval(q_accumulated_time), Flo(time_used)))
   |> ignore
   let d_tag = makelabel(symval(q_d_outchar))
   if !symval(q_d_nolabels).truthy() {
@@ -308,7 +310,9 @@ fn macsys__continue_once(
       ])
       |> ignore
     } else if total_bytes > 1024L {
-      suprv1__fmt(t, " using ~,3F KB.~%", [Flo(total_bytes.to_double() / 1024.0)])
+      suprv1__fmt(t, " using ~,3F KB.~%", [
+        Flo(total_bytes.to_double() / 1024.0),
+      ])
       |> ignore
     } else {
       suprv1__fmt(t, " using ~:D bytes.~%", [int64(total_bytes)]) |> ignore
@@ -389,35 +393,37 @@ fn d_break(arg_list : Value) -> Value raise {
 fn mbreak_loop() -> Value raise {
   with_specials(
     [(standard_input, console_in), (standard_output, symval(q_ear_debug_io))],
-    () => catch_tag(q_break_exit, () => {
-      suprv1__fmt(
-        t,
-        "~%Entering a Maxima break point. Type 'exit;' to resume.",
-        [],
-      )
-      |> ignore
-      while true {
-        fresh_line() |> ignore
-        let form = with_special(q_ear_mread_prompt, break_prompt(), () => mread(
-          list1(symval(standard_input)),
-        ))
-        if form is Nil {
-          // End of input: leave the break loop.
-          break
+    () => {
+      catch_tag(q_break_exit, () => {
+        suprv1__fmt(
+          t,
+          "~%Entering a Maxima break point. Type 'exit;' to resume.",
+          [],
+        )
+        |> ignore
+        while true {
+          fresh_line() |> ignore
+          let form = with_special(q_ear_mread_prompt, break_prompt(), () => {
+            mread(list1(symval(standard_input)))
+          })
+          if form is Nil {
+            // End of input: leave the break loop.
+            break
+          }
+          let r = caddr(form)
+          if eq(r, q_d_exit) {
+            throw_tag(q_break_exit, t) |> ignore
+          }
+          errset(() => displa(meval(r))) |> ignore
         }
-        let r = caddr(form)
-        if eq(r, q_d_exit) {
-          throw_tag(q_break_exit, t) |> ignore
-        }
-        errset(() => displa(meval(r))) |> ignore
-      }
-      Value::Nil
-    }),
+        Value::Nil
+      })
+    },
   )
 }
 
 ///|
-fn merrbreak(arg? : Value = Nil) -> Value raise {
+fn merrbreak(arg~ : Value = Nil) -> Value raise {
   suprv1__fmt(symval(q_ear_debug_io), "~%Merrbreak:~A", [arg]) |> ignore
   mbreak_loop()
 }
@@ -483,18 +489,17 @@ fn d_readonly(l : Value) -> Value raise {
   let prompt = if l.truthy() {
     string_right_trim(
       "n",
-      with_output_to_string(s => with_special(standard_output, s, () => d_print(
-        l,
-      ))
-      |> ignore),
+      with_output_to_string(s => {
+        with_special(standard_output, s, () => d_print(l)) |> ignore
+      }),
     )
   } else {
     ""
   }
   let prompt = format_prompt(Nil, Str("~A"), list1(Str(prompt)))
-  with_special(q_ear_mread_prompt, prompt, () => third(
-    mread(list1(symval(standard_input))),
-  ))
+  with_special(q_ear_mread_prompt, prompt, () => {
+    third(mread(list1(symval(standard_input))))
+  })
 }
 
 ///|
@@ -586,7 +591,9 @@ fn d_build_info() -> Value raise {
         } else {
           Str("")
         },
-        ensure_readably_printable_string(Str(macsys__lisp_implementation_type())),
+        ensure_readably_printable_string(
+          Str(macsys__lisp_implementation_type()),
+        ),
         ensure_readably_printable_string(
           Str(macsys__lisp_implementation_version()),
         ),
@@ -648,7 +655,7 @@ fn dimension_build_info(form : Value, result : Value) -> Value raise {
 ///|
 fn macsyma_top_level(
   input_stream? : Value,
-  batch_flag? : Value = Nil,
+  batch_flag~ : Value = Nil,
 ) -> Value raise {
   let input_stream = match input_stream {
     Some(s) => s
@@ -677,15 +684,17 @@ fn macsys__top_level(
   let finished = Ref(false)
   catch_tag(q_quit_to_lisp, () => {
     while !finished.val {
-      catch_tag(q_continue, () => catch_tag(q_macsyma_quit, () => {
-        continue_(input_stream~, batch_or_demo_flag=batch_flag) |> ignore
-        suprv1__fmt(t, lstring(symval(q_ear_maxima_epilog)), []) |> ignore
-        if exit {
-          bye() |> ignore
-        }
-        finished.val = true
-        Value::Nil
-      }))
+      catch_tag(q_continue, () => {
+        catch_tag(q_macsyma_quit, () => {
+          continue_(input_stream~, batch_or_demo_flag=batch_flag) |> ignore
+          suprv1__fmt(t, lstring(symval(q_ear_maxima_epilog)), []) |> ignore
+          if exit {
+            bye() |> ignore
+          }
+          finished.val = true
+          Value::Nil
+        })
+      })
       |> ignore
     }
     Value::Nil
@@ -712,8 +721,7 @@ fn maxima_banner() -> Value raise {
     [],
   )
   |> ignore
-  suprv1__fmt(t, "Dedicated to the memory of William Schelter.~%", [])
-  |> ignore
+  suprv1__fmt(t, "Dedicated to the memory of William Schelter.~%", []) |> ignore
   suprv1__fmt(
     t,
     "The function bug_report() provides bug reporting information.~%",
@@ -813,7 +821,7 @@ fn nsubstring(x : Value, y : Value) -> Value raise {
 
 ///|
 fn filestrip(x : Value) -> Value raise {
-  Str(princ_to_string(car(x)).substring(start=1))
+  Str(slice_code_units(princ_to_string(car(x)), 1))
 }
 
 ///|
@@ -835,23 +843,16 @@ fn d_with_stdout(arg : Value) -> Value raise {
   let append_ = eq(symval(q_d_file_output_append), q_d_true) ||
     eq(symval(q_d_file_output_append), t)
   let s = make_string_output_stream()
-  let write = () => {
+  defer {
     let old = if append_ && probe_file(fname) { read_file(fname) } else { "" }
     write_file(fname, old + get_output_stream_string(s))
   }
-  let result = with_special(standard_output, s, run) catch {
-    e => {
-      write()
-      raise e
-    }
-  }
-  write()
-  result
+  with_special(standard_output, s, run)
 }
 
 ///|
 fn d_sconcat(x : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for v in x.iter() {
     match v {
       Str(s) => sb.write_string(s)
@@ -876,13 +877,11 @@ fn d_system(args : Value) -> Value raise {
   let cmd = lstring(format(Nil, "~{~a~^ ~}", [args]))
   // (run-program "/bin/sh" (list "-c" cmd) :search t :output :stream)
   let (_, text) = shell_command_output(
-    "exec /bin/sh -c '" +
-    cmd.replace_all(old="'", new="'\\''") +
-    "' </dev/null",
+    "exec /bin/sh -c '" + cmd.replace_all(old="'", new="'\\''") + "' </dev/null",
   )
   // (loop for line = (read-line output-stream nil) while line
   //       do (format out "~a~%" line))
-  let lines = text.split("\n").map(v => v.to_string()).to_array()
+  let lines = text.split("\n").map(v => v.to_owned()).to_array()
   if lines.length() > 0 && lines[lines.length() - 1] == "" {
     lines.pop() |> ignore
   }
@@ -948,7 +947,7 @@ fn d_garbage_collect() -> Value raise {
 /// `maxima --batch-string=S`: each statement is echoed with its %i label,
 /// evaluated and displayed; errors are reported and processing continues.
 /// Returns when the input is exhausted (without calling BYE).
-fn maxima_batch_string(s : String, quiet? : Bool = false) -> Unit raise {
+fn maxima_batch_string(s : String, quiet~ : Bool = false) -> Unit raise {
   let stream = make_string_input_stream(s)
   displa__interactive.val = false
   if quiet {
@@ -968,7 +967,7 @@ fn maxima_batch_string(s : String, quiet? : Bool = false) -> Unit raise {
 
 ///|
 /// Run a Maxima batch file, like `maxima -b FILE`.
-fn maxima_batch_file(path : String, quiet? : Bool = false) -> Unit raise {
+fn maxima_batch_file(path : String, quiet~ : Bool = false) -> Unit raise {
   let stream = make_string_input_stream("batch(\"" + path + "\");")
   displa__interactive.val = false
   if quiet {
@@ -980,7 +979,7 @@ fn maxima_batch_file(path : String, quiet? : Bool = false) -> Unit raise {
 ///|
 /// Run the interactive read-eval-print loop on the console (prompts
 /// "(%i1) ", output labels "(%o1)"), until end of input or quit().
-fn maxima_interactive(quiet? : Bool = false) -> Unit raise {
+fn maxima_interactive(quiet~ : Bool = false) -> Unit raise {
   displa__interactive.val = true
   if quiet {
     set(q_ear_maxima_quiet, t) |> ignore
@@ -998,11 +997,15 @@ fn init_macsys() -> Unit raise {
   )
   // Declare a build_info structure, then remove it from the list of
   // user-defined structures.
-  let _ = (fn() -> Value raise { defstruct1(
-    lread(
-      "((%build_info) $version $timestamp $host $lisp_name $lisp_version $maxima_userdir $maxima_tempdir $maxima_objdir $maxima_frontend $maxima_frontend_version)",
-    ),
-  ) })() catch { _ => Value::Nil }
+  let _ = (fn() -> Value raise {
+    defstruct1(
+      lread(
+        "((%build_info) $version $timestamp $host $lisp_name $lisp_version $maxima_userdir $maxima_tempdir $maxima_objdir $maxima_frontend $maxima_frontend_version)",
+      ),
+    )
+  })() catch {
+    _ => Value::Nil
+  }
   set(
     q_d_structures,
     cons(

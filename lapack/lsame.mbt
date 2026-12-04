@@ -2,13 +2,12 @@
 // share/lapack/{blas,lapack}/lsame.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine LSAME (share/lapack/{blas,lapack}/lsame.lisp).
 pub fn lsame(ca : String, cb : String) -> Bool {
-  let mut inta : Int = 0
-  let mut intb : Int = 0
-  let mut zcode : Int = 0
+  let mut inta : Int32 = 0
+  let mut intb : Int32 = 0
+  let mut zcode : Int32 = 0
   let mut lsame_v : Bool = false
   lsame_v = ca == cb
   if lsame_v {
@@ -17,25 +16,29 @@ pub fn lsame(ca : String, cb : String) -> Bool {
   zcode = ichar("Z")
   inta = ichar(ca)
   intb = ichar(cb)
-  if (zcode == 90) || (zcode == 122) {
-    if (inta >= 97) && (inta <= 122) {
+  if zcode == 90 || zcode == 122 {
+    if inta >= 97 && inta <= 122 {
       inta = inta - 32
     }
-    if (intb >= 97) && (intb <= 122) {
+    if intb >= 97 && intb <= 122 {
       intb = intb - 32
     }
-  } else if (zcode == 233) || (zcode == 169) {
-    if ((inta >= 129) && (inta <= 137)) || ((inta >= 145) && (inta <= 153)) || ((inta >= 162) && (inta <= 169)) {
+  } else if zcode == 233 || zcode == 169 {
+    if (inta >= 129 && inta <= 137) ||
+      (inta >= 145 && inta <= 153) ||
+      (inta >= 162 && inta <= 169) {
       inta = inta + 64
     }
-    if ((intb >= 129) && (intb <= 137)) || ((intb >= 145) && (intb <= 153)) || ((intb >= 162) && (intb <= 169)) {
+    if (intb >= 129 && intb <= 137) ||
+      (intb >= 145 && intb <= 153) ||
+      (intb >= 162 && intb <= 169) {
       intb = intb + 64
     }
-  } else if (zcode == 218) || (zcode == 250) {
-    if (inta >= 225) && (inta <= 250) {
+  } else if zcode == 218 || zcode == 250 {
+    if inta >= 225 && inta <= 250 {
       inta = inta - 32
     }
-    if (intb >= 225) && (intb <= 250) {
+    if intb >= 225 && intb <= 250 {
       intb = intb - 32
     }
   }

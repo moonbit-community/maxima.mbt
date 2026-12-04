@@ -15,7 +15,7 @@ fn irinte__mhalf() -> Value {
 }
 
 ///|
-fn irinte__i(n : Int) -> Value {
+fn irinte__i(n : Int32) -> Value {
   int(n)
 }
 
@@ -145,7 +145,7 @@ fn intir3(exp_ : Value, x : Value) -> Value raise {
     let f = cdras(q_f, assoclist)
     let g = cdras(q_g, assoclist)
     let r0 = cdras(q_r0, assoclist)
-    assume(mk(q_d_notequal, [e, Fix(0L)])) |> ignore
+    assume_(mk(q_d_notequal, [e, Fix(0L)])) |> ignore
     return intir3_r0test(assoclist, x, e, f, g, r0)
   }
   Nil
@@ -480,10 +480,7 @@ fn pns_intir3(
   r0 : Value,
   e0 : Value,
 ) -> Value raise {
-  let discr = power(
-    sub(muln_([f, f]), muln_([Fix(4L), e, g])),
-    irinte__half(),
-  )
+  let discr = power(sub(muln_([f, f]), muln_([Fix(4L), e, g])), irinte__half())
   let p_r0_e0 = muln_([p, power(r0, e0)])
   let two_e_x_f = addn_([muln_([Fix(2L), e, x]), f])
   let two_e_d_invdisc = muln_([Fix(2L), e, d, inv(discr)])
@@ -648,11 +645,7 @@ fn carefulfactor(expr : Value, x : Value) -> Value raise {
   if symval(q_ear_globalcareflag) is Nil {
     d_factor(expr)
   } else {
-    restorex(
-      d_factor(power(div(cadr(expr), x), caddr(expr))),
-      x,
-      caddr(expr),
-    )
+    restorex(d_factor(power(div(cadr(expr), x), caddr(expr))), x, caddr(expr))
   }
 }
 
@@ -769,9 +762,7 @@ fn intira(funct : Value, x : Value) -> Value raise {
             nummnumn(poszpowlist, pluspowfo1, minuspowfo, c, b, a, x, ec_1),
           ]),
         ),
-        augmult(
-          muln_([d, denmnumn(negpowlist, minuspowfo, c, b, a, x, ec_1)]),
-        ),
+        augmult(muln_([d, denmnumn(negpowlist, minuspowfo, c, b, a, x, ec_1)])),
       ])
     }
     return addn_([
@@ -949,10 +940,7 @@ fn checksigntm(expr : Value) -> Value raise {
     if aslist is Nil {
       let old = symval(q_ear_checkcoefsignlist)
       let quest = checkflagandact(expr)
-      set(
-        q_ear_checkcoefsignlist,
-        append(old, list1(cons(expr, list1(quest)))),
-      )
+      set(q_ear_checkcoefsignlist, append(old, list1(cons(expr, list1(quest)))))
       |> ignore
       return quest
     }
@@ -1120,10 +1108,7 @@ fn den1(c : Value, b : Value, a : Value, x : Value) -> Value raise {
 /// Sign of the discriminant b^2-4*c*a of c*x^2+b*x+a.
 fn signdiscr(c : Value, b : Value, a : Value) -> Value raise {
   checksigntm(
-    simplifya(
-      addn_([power(b, Fix(2L)), muln_([Fix(-4L), c, a])]),
-      Nil,
-    ),
+    simplifya(addn_([power(b, Fix(2L)), muln_([Fix(-4L), c, a])]), Nil),
   )
 }
 
@@ -1141,9 +1126,7 @@ fn signdis1(c : Value, b : Value, a : Value) -> Value raise {
       q_d_nonzero
     }
   } else {
-    checksigntm(
-      power(addn_([muln_([b, b]), muln_([Fix(-4L), c, a])]), Fix(2L)),
-    )
+    checksigntm(power(addn_([muln_([b, b]), muln_([Fix(-4L), c, a])]), Fix(2L)))
   }
 }
 
@@ -1226,9 +1209,7 @@ fn nummnumn(
       0 => {
         if zerop(controlpow) {
           // Integrate R^(p-1/2)
-          result = augmult(
-            muln_([coef, numn(pluspowfo1, c, b, a, x, ec_1)]),
-          )
+          result = augmult(muln_([coef, numn(pluspowfo1, c, b, a, x, ec_1)]))
           count = Fix(1L)
           st = 6
           continue
@@ -1239,11 +1220,7 @@ fn nummnumn(
         // x*R^(p-1/2), G&R 2.260, m = 1
         res1 = addn_([
           augmult(
-            muln_([
-              expr,
-              expo,
-              power(num_sum([p, p, Fix(1L)]), Fix(-1L)),
-            ]),
+            muln_([expr, expo, power(num_sum([p, p, Fix(1L)]), Fix(-1L))]),
           ),
           augmult(
             muln_([
@@ -1386,12 +1363,7 @@ fn numn(
         ]),
       ),
       augmult(
-        muln_([
-          mk_simp(q_rat, [Fix(1L), Fix(8L)]),
-          exp1,
-          exp4,
-          den1(c, b, a, x),
-        ]),
+        muln_([mk_simp(q_rat, [Fix(1L), Fix(8L)]), exp1, exp4, den1(c, b, a, x)]),
       ),
     ])
   } else {
@@ -1510,9 +1482,7 @@ fn denmdenn(
         // General case 1/x^m/R^(p+1/2), G&R 2.268
         let exp2 = div(Fix(-1L), one_minus(m))
         partres = addn_([
-          augmult(
-            muln_([exp2, ea_1, power(x, one_plus(num_neg(m))), exp1]),
-          ),
+          augmult(muln_([exp2, ea_1, power(x, one_plus(num_neg(m))), exp1])),
           augmult(
             muln_([
               b,
@@ -1523,9 +1493,7 @@ fn denmdenn(
               res2,
             ]),
           ),
-          augmult(
-            muln_([c, ea_1, exp2, num_sum([p, p, m, Fix(-2L)]), res1]),
-          ),
+          augmult(muln_([c, ea_1, exp2, num_sum([p, p, m, Fix(-2L)]), res1])),
         ])
         m = one_plus(m)
         if num_gt(m, controlpow) {
@@ -1658,9 +1626,7 @@ fn den1denn(
         ]),
       ),
       augmult(muln_([ea_1, den1denn(one_minus(p), c, b, a, x, ec_1)])),
-      augmult(
-        muln_([Fix(-1L), irinte__half(), ea_1, b, denn(p, c, b, a, x)]),
-      ),
+      augmult(muln_([Fix(-1L), irinte__half(), ea_1, b, denn(p, c, b, a, x)])),
     ])
   }
 }
@@ -1824,21 +1790,11 @@ fn noconstquad(
               exp1,
               eb_1,
               exp2,
-              power(
-                polfoo(c, b, Fix(0L), x),
-                addn_([irinte__half(), exp3]),
-              ),
+              power(polfoo(c, b, Fix(0L), x), addn_([irinte__half(), exp3])),
             ]),
           ),
           augmult(
-            muln_([
-              Fix(-4L),
-              p,
-              c,
-              exp1,
-              eb_1,
-              denn(p, c, b, Fix(0L), x),
-            ]),
+            muln_([Fix(-4L), p, c, exp1, eb_1, denn(p, c, b, Fix(0L), x)]),
           ),
         ])
         if equal(controlpow, Fix(1L)) {
@@ -1863,10 +1819,7 @@ fn noconstquad(
               inv(num_sum([p, p, m, m, Fix(-1L)])),
               eb_1,
               power(x, muln_([Fix(-1L), m])),
-              power(
-                polfoo(c, b, Fix(0L), x),
-                addn_([irinte__half(), exp3]),
-              ),
+              power(polfoo(c, b, Fix(0L), x), addn_([irinte__half(), exp3])),
             ]),
           ),
           augmult(
@@ -1924,18 +1877,12 @@ fn trivial1(negpowlist : Value, p : Value, c : Value, x : Value) -> Value raise 
         muln_([
           power(
             x,
-            addn_([
-              num_mul(Fix(-2L), p),
-              muln_([Fix(-1L), caar(negpowlist)]),
-            ]),
+            addn_([num_mul(Fix(-2L), p), muln_([Fix(-1L), caar(negpowlist)])]),
           ),
           cadar(negpowlist),
           power(c, addn_([num_neg(p), irinte__mhalf()])),
           inv(
-            addn_([
-              num_mul(Fix(-2L), p),
-              muln_([Fix(-1L), caar(negpowlist)]),
-            ]),
+            addn_([num_mul(Fix(-2L), p), muln_([Fix(-1L), caar(negpowlist)])]),
           ),
         ]),
       ),
@@ -1991,9 +1938,7 @@ fn nummdenn(
         // coef*x/R^(p+1/2)
         res1 = addn_([
           augmult(muln_([Fix(-1L), ec_1, exp1, exp2])),
-          augmult(
-            muln_([b, irinte__mhalf(), ec_1, denn(p, c, b, a, x)]),
-          ),
+          augmult(muln_([b, irinte__mhalf(), ec_1, denn(p, c, b, a, x)])),
         ])
         if num_eq(controlpow, Fix(1L)) {
           result = addn_([result, augmult(muln_([coef, res1]))])
@@ -2072,9 +2017,7 @@ fn nummdenn(
                     b,
                     mk(q_rat, [Fix(1L), Fix(4L)]),
                     power(c, Fix(-2L)),
-                    mk(q_p_log, [
-                      power(power(exp4, Fix(2L)), irinte__half()),
-                    ]),
+                    mk(q_p_log, [power(power(exp4, Fix(2L)), irinte__half())]),
                   ]),
                 ),
               ),
@@ -2118,9 +2061,7 @@ fn nummdenn(
             inv(s),
             addn_([
               augmult(muln_([power(exp4, exp6), inv(exp6)])),
-              augmult(
-                muln_([Fix(-1L), b, ec_1, inv(exp7), power(exp4, exp7)]),
-              ),
+              augmult(muln_([Fix(-1L), b, ec_1, inv(exp7), power(exp4, exp7)])),
               augmult(
                 muln_([
                   b,
@@ -2157,10 +2098,7 @@ fn nummdenn(
                 power(x, one_minus(m)),
                 ec_1,
                 div(Fix(-1L), denom),
-                power(
-                  polfoo(c, b, a, x),
-                  addn_([irinte__half(), num_neg(p)]),
-                ),
+                power(polfoo(c, b, a, x), addn_([irinte__half(), num_neg(p)])),
               ]),
             ),
           ),
@@ -2329,11 +2267,7 @@ fn denmnumn(
               ]),
             ),
             augmult(
-              muln_([
-                c,
-                exp2,
-                numn(num_sub(pow, Fix(2L)), c, b, a, x, ec_1),
-              ]),
+              muln_([c, exp2, numn(num_sub(pow, Fix(2L)), c, b, a, x, ec_1)]),
             ),
           ])
         }
@@ -2341,11 +2275,7 @@ fn denmnumn(
           // integrate(sqrt(R)/x^2,x), G&R 2.267, eq. 2
           res2 = addn_([
             augmult(
-              muln_([
-                Fix(-1L),
-                power(polfoo(c, b, a, x), irinte__half()),
-                exp1,
-              ]),
+              muln_([Fix(-1L), power(polfoo(c, b, a, x), irinte__half()), exp1]),
             ),
             augmult(muln_([b, irinte__half(), den1den1(c, b, a, x, ec_1)])),
             augmult(muln_([c, den1(c, b, a, x)])),
@@ -2372,10 +2302,7 @@ fn denmnumn(
               div(Fix(-1L), one_minus(m)),
               ea_1,
               power(x, one_plus(num_neg(m))),
-              power(
-                polfoo(c, b, a, x),
-                addn_([div(p, Fix(2L)), Fix(1L)]),
-              ),
+              power(polfoo(c, b, a, x), addn_([div(p, Fix(2L)), Fix(1L)])),
             ]),
           ),
           augmult(
@@ -2450,7 +2377,10 @@ fn nonconstquadenum(
   while true {
     let m = caar(lst)
     let coef = cadar(lst)
-    result = addn_([result, augmult(muln_([coef, casegen(m, p, c, b, x, ec_1)]))])
+    result = addn_([
+      result,
+      augmult(muln_([coef, casegen(m, p, c, b, x, ec_1)])),
+    ])
     lst = cdr(lst)
     if lst is Nil {
       return result
@@ -2506,9 +2436,7 @@ fn casegen(
   } else {
     // (c*x^2+b*x)^(p-1/2)/x^m
     addn_([
-      augmult(
-        muln_([Fix(-1L), exp1, inv(num_sub(m, one_plus(p))), exp3]),
-      ),
+      augmult(muln_([Fix(-1L), exp1, inv(num_sub(m, one_plus(p))), exp3])),
       augmult(
         muln_([
           Fix(-1L),
@@ -2877,11 +2805,7 @@ fn den1numn(
       ),
       augmult(muln_([a, den1numn(num_add(p, Fix(-1L)), c, b, a, x, ec_1)])),
       augmult(
-        muln_([
-          b,
-          irinte__half(),
-          numn(num_add(p, Fix(-2L)), c, b, a, x, ec_1),
-        ]),
+        muln_([b, irinte__half(), numn(num_add(p, Fix(-2L)), c, b, a, x, ec_1)]),
       ),
     ])
   }

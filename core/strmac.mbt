@@ -47,7 +47,10 @@ fn make_mtimes_simp(args : Value) -> Value raise {
 }
 
 ///|
-fn make_mexpt(thing_being_raised_to_power : Value, expt_ : Value) -> Value raise {
+fn make_mexpt(
+  thing_being_raised_to_power : Value,
+  expt_ : Value,
+) -> Value raise {
   list3(list1(q_mexpt), thing_being_raised_to_power, expt_)
 }
 

@@ -5,7 +5,7 @@
 fn among(x : Value, l : Value) -> Value raise {
   match l {
     Nil => Nil
-    Cons({ car: a, cdr: d }) => {
+    Cons({ car: a, cdr: d, }) => {
       let r = among(x, a)
       if r.truthy() {
         r
@@ -59,7 +59,7 @@ fn memalike(x : Value, l : Value) -> Value raise {
     }
   } else {
     let mut l = l
-    while l is Cons({ car: a, cdr: d }) {
+    while l is Cons({ car: a, cdr: d, }) {
       if alike1(x, a).truthy() {
         return l
       }
@@ -72,7 +72,11 @@ fn memalike(x : Value, l : Value) -> Value raise {
 ///|
 /// Return the first duplicate element of the list LIST, or NIL if there
 /// are no duplicates present in LIST.
-fn find_duplicate(list_ : Value, test_? : Value, key? : Value = Nil) -> Value raise {
+fn find_duplicate(
+  list_ : Value,
+  test_? : Value,
+  key~ : Value = Nil,
+) -> Value raise {
   let mut seen : Value = Nil
   for e in list_.iter() {
     let i = if key.truthy() { funcall(key, [e]) } else { e }
@@ -126,7 +130,10 @@ fn subexpression_matches_p(predicate : Value, x : Value) -> Value raise {
 
 ///|
 fn subfunmakes(fun : Value, subl : Value, argl : Value) -> Value raise {
-  cons(list2(q_mqapply, q_simp), cons(cons(list3(fun, q_simp, q_array), subl), argl))
+  cons(
+    list2(q_mqapply, q_simp),
+    cons(cons(list3(fun, q_simp, q_array), subl), argl),
+  )
 }
 
 ///|

@@ -2,20 +2,28 @@
 // share/colnew/lisp/subfor.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine SUBFOR (share/colnew/lisp/subfor.lisp).
-pub fn subfor(w : FixedArray[Double], w_off : Int, ipivot : FixedArray[Int], ipivot_off : Int, nrow : Int, last_ : Int, x : FixedArray[Double], x_off : Int) -> Unit {
+pub fn subfor(
+  w : FixedArray[Double],
+  w_off : Int32,
+  ipivot : FixedArray[Int32],
+  ipivot_off : Int32,
+  nrow : Int32,
+  last_ : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+) -> Unit {
   let mut t_ : Double = 0.0
-  let mut ip : Int = 0
-  let mut k : Int = 0
-  let mut kp1 : Int = 0
-  let mut lstep : Int = 0
-  let mut i : Int = 0
+  let mut ip : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kp1 : Int32 = 0
+  let mut lstep : Int32 = 0
+  let mut i : Int32 = 0
   if nrow == 1 {
     return
   }
-  lstep = i_min((nrow - 1), last_)
+  lstep = i_min(nrow - 1, last_)
   let mut cnt2 = i_max(0, (lstep - 1 + 1) / 1)
   k = 1
   while cnt2 > 0 {
@@ -31,7 +39,8 @@ pub fn subfor(w : FixedArray[Double], w_off : Int, ipivot : FixedArray[Int], ipi
       let mut cnt4 = i_max(0, (nrow - kp1 + 1) / 1)
       i = kp1
       while cnt4 > 0 {
-        x[x_off + (i - 1)] = x[x_off + (i - 1)] + (w[w_off + ((i - 1) + nrow * (k - 1))] * t_)
+        x[x_off + (i - 1)] = x[x_off + (i - 1)] +
+          w[w_off + (i - 1 + nrow * (k - 1))] * t_
         i = i + 1
         cnt4 = cnt4 - 1
       }

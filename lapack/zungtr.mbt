@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zungtr.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zungtr_zero : Complex = cplx(0.0, 0.0)
 
@@ -11,35 +10,46 @@ let zungtr_one : Complex = cplx(1.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZUNGTR (share/lapack/{blas,lapack}/zungtr.lisp).
-pub fn zungtr(uplo : String, n : Int, a : FixedArray[Complex], lda : Int, tau : FixedArray[Complex], tau_off : Int, work : FixedArray[Complex], work_off : Int, lwork : Int, info : Int) -> (Int, Int) {
+pub fn zungtr(
+  uplo : String,
+  n : Int32,
+  a : FixedArray[Complex],
+  lda : Int32,
+  tau : FixedArray[Complex],
+  tau_off : Int32,
+  work : FixedArray[Complex],
+  work_off : Int32,
+  lwork : Int32,
+  info : Int32,
+) -> (Int32, Int32) {
   let mut lda = lda
   let mut info = info
-  let mut i : Int = 0
-  let mut iinfo : Int = 0
-  let mut j : Int = 0
-  let mut lwkopt : Int = 0
-  let mut nb : Int = 0
+  let mut i : Int32 = 0
+  let mut iinfo : Int32 = 0
+  let mut j : Int32 = 0
+  let mut lwkopt : Int32 = 0
+  let mut nb : Int32 = 0
   let mut lquery : Bool = false
   let mut upper : Bool = false
   info = 0
-  lquery = lwork == (-1)
+  lquery = lwork == -1
   upper = lsame(uplo, "U")
-  if !upper && !(lsame(uplo, "L")) {
+  if !upper && !lsame(uplo, "L") {
     info = -1
   } else if n < 0 {
     info = -2
-  } else if lda < (i_max(1, n)) {
+  } else if lda < i_max(1, n) {
     info = -4
-  } else if (lwork < (i_max(1, (n + (-1))))) && !lquery {
+  } else if lwork < i_max(1, n + -1) && !lquery {
     info = -7
   }
   if info == 0 {
     if upper {
-      nb = ilaenv(1, "ZUNGQL", " ", (n - 1), (n - 1), (n - 1), (-1))
+      nb = ilaenv(1, "ZUNGQL", " ", n - 1, n - 1, n - 1, -1)
     } else {
-      nb = ilaenv(1, "ZUNGQR", " ", (n - 1), (n - 1), (n - 1), (-1))
+      nb = ilaenv(1, "ZUNGQR", " ", n - 1, n - 1, n - 1, -1)
     }
-    lwkopt = (i_max(1, (n - 1))) * nb
+    lwkopt = i_max(1, n - 1) * nb
     work[work_off + (1 - 1)] = cplx(lwkopt.to_double(), 0.0)
   }
   if info != 0 {
@@ -53,56 +63,81 @@ pub fn zungtr(uplo : String, n : Int, a : FixedArray[Complex], lda : Int, tau : 
     return (lda, info)
   }
   if upper {
-    let mut cnt2 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+    let mut cnt2 = i_max(0, (n + -1 - 1 + 1) / 1)
     j = 1
     while cnt2 > 0 {
-      let mut cnt3 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
+      let mut cnt3 = i_max(0, (j + -1 - 1 + 1) / 1)
       i = 1
       while cnt3 > 0 {
-        a[(i - 1) + lda * (j - 1)] = a[(i - 1) + lda * ((j + 1) - 1)]
+        a[i - 1 + lda * (j - 1)] = a[i - 1 + lda * (j + 1 - 1)]
         i = i + 1
         cnt3 = cnt3 - 1
       }
-      a[(n - 1) + lda * (j - 1)] = zungtr_zero
+      a[n - 1 + lda * (j - 1)] = zungtr_zero
       j = j + 1
       cnt2 = cnt2 - 1
     }
-    let mut cnt4 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+    let mut cnt4 = i_max(0, (n + -1 - 1 + 1) / 1)
     i = 1
     while cnt4 > 0 {
-      a[(i - 1) + lda * (n - 1)] = zungtr_zero
+      a[i - 1 + lda * (n - 1)] = zungtr_zero
       i = i + 1
       cnt4 = cnt4 - 1
     }
-    a[(n - 1) + lda * (n - 1)] = zungtr_one
-    let (mv5, mv6) = zungql((n - 1), (n - 1), (n - 1), a, lda, tau, tau_off, work, work_off, lwork, iinfo)
+    a[n - 1 + lda * (n - 1)] = zungtr_one
+    let (mv5, mv6) = zungql(
+      n - 1,
+      n - 1,
+      n - 1,
+      a,
+      lda,
+      tau,
+      tau_off,
+      work,
+      work_off,
+      lwork,
+      iinfo,
+    )
     lda = mv5
     iinfo = mv6
   } else {
     let mut cnt7 = i_max(0, (2 - n + -1) / -1)
     j = n
     while cnt7 > 0 {
-      a[(1 - 1) + lda * (j - 1)] = zungtr_zero
+      a[1 - 1 + lda * (j - 1)] = zungtr_zero
       let mut cnt8 = i_max(0, (n - (j + 1) + 1) / 1)
       i = j + 1
       while cnt8 > 0 {
-        a[(i - 1) + lda * (j - 1)] = a[(i - 1) + lda * ((j - 1) - 1)]
+        a[i - 1 + lda * (j - 1)] = a[i - 1 + lda * (j - 1 - 1)]
         i = i + 1
         cnt8 = cnt8 - 1
       }
-      j = j + (-1)
+      j = j + -1
       cnt7 = cnt7 - 1
     }
-    a[(1 - 1) + lda * (1 - 1)] = zungtr_one
+    a[1 - 1 + lda * (1 - 1)] = zungtr_one
     let mut cnt9 = i_max(0, (n - 2 + 1) / 1)
     i = 2
     while cnt9 > 0 {
-      a[(i - 1) + lda * (1 - 1)] = zungtr_zero
+      a[i - 1 + lda * (1 - 1)] = zungtr_zero
       i = i + 1
       cnt9 = cnt9 - 1
     }
     if n > 1 {
-      let mv10 = zungqr((n - 1), (n - 1), (n - 1), a, (2 - 1) + lda * (2 - 1), lda, tau, tau_off, work, work_off, lwork, iinfo)
+      let mv10 = zungqr(
+        n - 1,
+        n - 1,
+        n - 1,
+        a,
+        2 - 1 + lda * (2 - 1),
+        lda,
+        tau,
+        tau_off,
+        work,
+        work_off,
+        lwork,
+        iinfo,
+      )
       abort("f2cl: NIL assigned to lda (a TYPE-ERROR in the Lisp)")
       iinfo = mv10
     }

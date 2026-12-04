@@ -9,5 +9,5 @@ import {
 }
 
 options(
-  "native-stub": ["stub.c"],
+  "native-stub": [ "stub.c" ],
 )

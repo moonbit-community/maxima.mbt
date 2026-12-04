@@ -2,24 +2,35 @@
 // share/odepack/src/dgbsl.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DGBSL (share/odepack/src/dgbsl.lisp).
-pub fn dgbsl(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : Int, mu : Int, ipvt : FixedArray[Int], ipvt_off : Int, b : FixedArray[Double], b_off : Int, job : Int) -> Unit {
-  let mut k : Int = 0
-  let mut kb : Int = 0
-  let mut l : Int = 0
-  let mut la : Int = 0
-  let mut lb : Int = 0
-  let mut lm : Int = 0
-  let mut m : Int = 0
-  let mut nm1 : Int = 0
+pub fn dgbsl(
+  abd : FixedArray[Double],
+  abd_off : Int32,
+  lda : Int32,
+  n : Int32,
+  ml : Int32,
+  mu : Int32,
+  ipvt : FixedArray[Int32],
+  ipvt_off : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  job : Int32,
+) -> Unit {
+  let mut k : Int32 = 0
+  let mut kb : Int32 = 0
+  let mut l : Int32 = 0
+  let mut la : Int32 = 0
+  let mut lb : Int32 = 0
+  let mut lm : Int32 = 0
+  let mut m : Int32 = 0
+  let mut nm1 : Int32 = 0
   let mut t_ : Double = 0.0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        m = (mu + ml) + 1
+        m = mu + ml + 1
         nm1 = n - 1
         if job != 0 {
           pc2 = 2
@@ -40,7 +51,7 @@ pub fn dgbsl(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
           tb4~: while true {
             match pc5 {
               0 => {
-                lm = i_min(ml, (n - k))
+                lm = i_min(ml, n - k)
                 l = ipvt[ipvt_off + (k - 1)]
                 t_ = b[b_off + (l - 1)]
                 if l == k {
@@ -53,7 +64,16 @@ pub fn dgbsl(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
                 continue tb4~
               }
               1 => {
-                daxpy(lm, t_, abd, abd_off + (((m + 1) - 1) + lda * (k - 1)), 1, b, b_off + ((k + 1) - 1), 1)
+                daxpy(
+                  lm,
+                  t_,
+                  abd,
+                  abd_off + (m + 1 - 1 + lda * (k - 1)),
+                  1,
+                  b,
+                  b_off + (k + 1 - 1),
+                  1,
+                )
                 break tb4~
               }
               _ => panic()
@@ -69,13 +89,23 @@ pub fn dgbsl(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
         let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
         kb = 1
         while cnt6 > 0 {
-          k = (n + 1) - kb
-          b[b_off + (k - 1)] = b[b_off + (k - 1)] / abd[abd_off + ((m - 1) + lda * (k - 1))]
-          lm = (i_min(k, m)) - 1
+          k = n + 1 - kb
+          b[b_off + (k - 1)] = b[b_off + (k - 1)] /
+            abd[abd_off + (m - 1 + lda * (k - 1))]
+          lm = i_min(k, m) - 1
           la = m - lm
           lb = k - lm
           t_ = -b[b_off + (k - 1)]
-          daxpy(lm, t_, abd, abd_off + ((la - 1) + lda * (k - 1)), 1, b, b_off + (lb - 1), 1)
+          daxpy(
+            lm,
+            t_,
+            abd,
+            abd_off + (la - 1 + lda * (k - 1)),
+            1,
+            b,
+            b_off + (lb - 1),
+            1,
+          )
           kb = kb + 1
           cnt6 = cnt6 - 1
         }
@@ -86,11 +116,20 @@ pub fn dgbsl(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
         let mut cnt7 = i_max(0, (n - 1 + 1) / 1)
         k = 1
         while cnt7 > 0 {
-          lm = (i_min(k, m)) - 1
+          lm = i_min(k, m) - 1
           la = m - lm
           lb = k - lm
-          t_ = ddot(lm, abd, abd_off + ((la - 1) + lda * (k - 1)), 1, b, b_off + (lb - 1), 1)
-          b[b_off + (k - 1)] = (b[b_off + (k - 1)] - t_) / abd[abd_off + ((m - 1) + lda * (k - 1))]
+          t_ = ddot(
+            lm,
+            abd,
+            abd_off + (la - 1 + lda * (k - 1)),
+            1,
+            b,
+            b_off + (lb - 1),
+            1,
+          )
+          b[b_off + (k - 1)] = (b[b_off + (k - 1)] - t_) /
+            abd[abd_off + (m - 1 + lda * (k - 1))]
           k = k + 1
           cnt7 = cnt7 - 1
         }
@@ -107,8 +146,17 @@ pub fn dgbsl(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
         while cnt8 > 0 {
           tb9~: while true {
             k = n - kb
-            lm = i_min(ml, (n - k))
-            b[b_off + (k - 1)] = b[b_off + (k - 1)] + (ddot(lm, abd, abd_off + (((m + 1) - 1) + lda * (k - 1)), 1, b, b_off + ((k + 1) - 1), 1))
+            lm = i_min(ml, n - k)
+            b[b_off + (k - 1)] = b[b_off + (k - 1)] +
+              ddot(
+                lm,
+                abd,
+                abd_off + (m + 1 - 1 + lda * (k - 1)),
+                1,
+                b,
+                b_off + (k + 1 - 1),
+                1,
+              )
             l = ipvt[ipvt_off + (k - 1)]
             if l == k {
               break tb9~
@@ -128,12 +176,8 @@ pub fn dgbsl(abd : FixedArray[Double], abd_off : Int, lda : Int, n : Int, ml : I
         pc2 = 4
         continue tb1~
       }
-      4 => {
-        return
-      }
-      5 => {
-        return
-      }
+      4 => return
+      5 => return
       _ => panic()
     }
   }

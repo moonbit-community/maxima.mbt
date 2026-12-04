@@ -43,13 +43,19 @@ fn compar__set4(s : Value, m : Value, o : Value, e : Value) -> Unit {
 ///|
 /// `(let (sign minus odds evens) ...)`
 fn[T] compar__with_signs(f : () -> T raise) -> T raise {
-  with_specials([(q_sign, Nil), (q_minus, Nil), (q_odds, Nil), (q_evens, Nil)], f)
+  with_specials(
+    [(q_sign, Nil), (q_minus, Nil), (q_odds, Nil), (q_evens, Nil)],
+    f,
+  )
 }
 
 ///|
 /// `(unwind-protect body cleanup)` where the cleanup may itself raise.
-fn compar__unwind(body : () -> Value raise, cleanup : () -> Unit raise) -> Value raise {
-  let r : Result[Value, Error] = try Ok(body()) catch { e => Err(e) }
+fn compar__unwind(
+  body : () -> Value raise,
+  cleanup : () -> Unit raise,
+) -> Value raise {
+  let r : Result[Value, Error] = Ok(body()) catch { e => Err(e) }
   cleanup()
   match r {
     Ok(v) => v
@@ -312,7 +318,7 @@ fn killcontext(x : Value) -> Value raise {
     remprop(q_d_initial, q_data) |> ignore
     t
   } else if !eq(symval(q_d_context), x) &&
-    {
+    ({
       // Refuse killing X if the current context or another activated
       // context is built on it. After CONTEXTMARK, the CMARK of X counts the
       // current and the activated contexts that are X or built on X.
@@ -324,7 +330,7 @@ fn killcontext(x : Value) -> Value raise {
       }
       let cm = zl_get(x, q_cmark)
       num_lt(Fix(own), if cm.truthy() { cm } else { Fix(0L) })
-    } {
+    }) {
     mtell(list([Str("killcontext: context ~M is currently active."), x]))
     |> ignore
     Nil
@@ -370,11 +376,12 @@ fn maybe_simplifya(x : Value, z : Value) -> Value raise {
 
 ///|
 fn maybe_simplifya_protected(x : Value, z : Value) -> Value raise {
-  with_specials([(q_errcatch, t), (q_d_errormsg, Nil)], fn() {
-    match errset(fn() {
-      maybe_simplifya(x, z) |> ignore
-      x
-    }) {
+  with_specials([(q_errcatch, t), (q_d_errormsg, Nil)], () => {
+    match
+      errset(() => {
+        maybe_simplifya(x, z) |> ignore
+        x
+      }) {
       Some(v) => v
       None => Nil
     }
@@ -660,13 +667,13 @@ fn d_assume(x : Value) -> Value raise {
   let nl = []
   for e in cdr(x).iter() {
     if atom(e) {
-      nl.push(assume(meval(e)))
+      nl.push(assume_(meval(e)))
     } else if eq(q_mand, caar(e)) {
       for l in cdr(e).iter() {
-        nl.push(assume(meval(l)))
+        nl.push(assume_(meval(l)))
       }
     } else if eq(q_mnot, caar(e)) {
-      nl.push(assume(meval(pred_reverse(cadr(e)))))
+      nl.push(assume_(meval(pred_reverse(cadr(e)))))
     } else if eq(q_mor, caar(e)) {
       merr("assume: argument cannot be an 'or' expression; found ~M", [e])
       |> ignore
@@ -683,7 +690,7 @@ fn d_assume(x : Value) -> Value raise {
       )
       |> ignore
     } else {
-      nl.push(assume(meval(e)))
+      nl.push(assume_(meval(e)))
     }
   }
   cons(list1(q_mlist), list(nl))
@@ -702,7 +709,7 @@ fn compar__not_equal_to_notequal(pat : Value) -> Value {
 }
 
 ///|
-fn assume(pat : Value) -> Value raise {
+fn assume_(pat : Value) -> Value raise {
   let pat = compar__not_equal_to_notequal(pat)
   if !learnablep(pat).truthy() {
     q_d_meaningless
@@ -745,9 +752,11 @@ fn learnablep(pat : Value) -> Value raise {
   lbool(
     !atom(pat) &&
     !atom(car(pat)) &&
-    (memq(caar(pat), symval(q_ear_learnable_operators)).truthy() ||
-    zl_get(caar(pat), q_learn).truthy() ||
-    zl_get(caar(pat), q_unlearn).truthy()),
+    (
+      memq(caar(pat), symval(q_ear_learnable_operators)).truthy() ||
+      zl_get(caar(pat), q_learn).truthy() ||
+      zl_get(caar(pat), q_unlearn).truthy()
+    ),
   )
 }
 
@@ -817,8 +826,7 @@ fn learn_abs(pat : Value, flag : Value) -> Value raise {
     ) &&
     // abs(x) < a holds iff x < a and -x < a both hold: always learn, but
     // unlearn only if the abs() relation is itself known.
-    (flag.truthy() ||
-    eq(t, mevalp2(pat, caar(pat), cadr(pat), caddr(pat)))) {
+    (flag.truthy() || eq(t, mevalp2(pat, caar(pat), cadr(pat), caddr(pat)))) {
     let oldcontext = symval(q_context)
     if eq(oldcontext, q_d_initial) {
       asscontext(Nil, q_d_learndata) |> ignore // switch to context $learndata
@@ -856,15 +864,17 @@ fn learn_numer(pat : Value, flag : Value) -> Value raise {
         expr = dum
       }
     } else if (eq(dum, q_numer) || eq(dum, q_symbol)) &&
-      {
+      ({
         dum = numer(a)
         dum is Nil ||
-        (numberp(dum) &&
-        {
-          expr = dum
-          num_lt(num_abs(dum), Flo(1.0e-6))
-        })
-      } {
+        (
+          numberp(dum) &&
+          ({
+            expr = dum
+            num_lt(num_abs(dum), Flo(1.0e-6))
+          })
+        )
+      }) {
       if symval(q_d_signbfloat).truthy() {
         dum = d_bfloat(a)
         if dum.truthy() && d_bfloatp(dum).truthy() {
@@ -927,7 +937,7 @@ fn forget(pat : Value) -> Value raise {
 fn forget1(pat : Value) -> Value raise {
   let pat = compar__not_equal_to_notequal(pat)
   if learnablep(pat).truthy() {
-    with_specials([(q_ear_fact_removed, Nil), (q_ear_fact_protected, Nil)], fn() {
+    with_specials([(q_ear_fact_removed, Nil), (q_ear_fact_protected, Nil)], () => {
       let result = learn(pat, Nil)
       if symval(q_ear_fact_removed).truthy() {
         result
@@ -952,7 +962,7 @@ fn restore_facts(factl : Value) -> Value raise {
     } else if eq(caar(fact), q_d_par) {
       ()
     } else {
-      assume(fact) |> ignore
+      assume_(fact) |> ignore
     }
   }
   Nil
@@ -1078,21 +1088,23 @@ fn d_asksign(exp_ : Value) -> Value raise {
       (q_evens, Nil),
       (q_factored, Nil),
     ],
-    () => asksign01(
-      if symval(q_limitp).truthy() {
-        restorelim(exp_)
-      } else if among(q_d__pcti, exp_).truthy() {
-        d_rectform(exp_)
-      } else {
-        exp_
-      },
-    ),
+    () => {
+      asksign01(
+        if symval(q_limitp).truthy() {
+          restorelim(exp_)
+        } else if among(q_d__pcti, exp_).truthy() {
+          d_rectform(exp_)
+        } else {
+          exp_
+        },
+      )
+    },
   )
 }
 
 ///|
 fn asksign_p_or_n(e : Value) -> Value raise {
-  let fact = assume(mk(q_d_notequal, [e, Fix(0L)]))
+  let fact = assume_(mk(q_d_notequal, [e, Fix(0L)]))
   compar__unwind(() => d_asksign(e), () => forget(fact) |> ignore)
 }
 
@@ -1134,10 +1146,9 @@ fn csign(x : Value) -> Value raise {
   if v.truthy() {
     return v
   }
-  with_specials([(q_sign_imag_errp, Nil), (q_limitp, Nil)], () => catch_tag(
-    q_sign_imag_err,
-    () => d_sign(x),
-  ))
+  with_specials([(q_sign_imag_errp, Nil), (q_limitp, Nil)], () => {
+    catch_tag(q_sign_imag_err, () => d_sign(x))
+  })
 }
 
 ///|
@@ -1159,7 +1170,7 @@ fn d_sign(x : Value) -> Value raise {
       (q_evens, Nil),
       (q_factored, Nil),
     ],
-    fn() {
+    () => {
       sign01(
         if symval(q_limitp).truthy() {
           restorelim(x)
@@ -1269,7 +1280,7 @@ fn nmr(a : Value) -> Value raise {
 /// Get the sign of EPSILON-like terms. Could be made MUCH hairier.
 fn eps_sign(b : Value) -> Value raise {
   // unset limitp to prevent infinite recursion
-  with_special(q_limitp, Nil, fn() {
+  with_special(q_limitp, Nil, () => {
     let mut temp1 : Value = Nil
     let mut temp2 : Value = Nil
     let mut temp3 : Value = Nil
@@ -1316,10 +1327,10 @@ fn eps_coef_sign(exp_ : Value, epskind : Value) -> Value raise {
   let eps_power = funcall(q_d_lopow, [exp_, epskind])
   let mut eps_coef : Value = Nil
   if !equal(eps_power, Fix(0L)) &&
-    {
+    ({
       eps_coef = ratcoeff(exp_, epskind, eps_power)
       !equal(eps_coef, Fix(0L))
-    } &&
+    }) &&
     eq(ask_integer(eps_power, q_d_integer), q_d_yes) {
     if eq(ask_integer(eps_power, q_d_even), q_d_yes) {
       d_sign(eps_coef)
@@ -1439,7 +1450,7 @@ fn asksign1(d_askexp : Value) -> Value raise {
   }
   set(q_sign, cdr(assol(symval(q_d_askexp), symval(q_ear_local_signs))))
   |> ignore
-  ensure_sign(symval(q_d_askexp), domain=domain, squared=squared)
+  ensure_sign(symval(q_d_askexp), domain~, squared~)
 }
 
 ///|
@@ -1454,7 +1465,7 @@ fn match_sign(
   squared : Value,
 ) -> Value raise {
   // Entries: (MATCH DOMAINS REGISTRAR SIGN SIGN-SQ)
-  let behaviour : Array[(Array[Value], Array[Value], Int, Value, Value)] = [
+  let behaviour : Array[(Array[Value], Array[Value], Int32, Value, Value)] = [
     (
       [q_d_pos, q_d__cp_, q_d_p, q_d_positive],
       [Nil, q_d_znz, q_d_pz, q_d_pn, q_d_pnz],
@@ -1512,7 +1523,11 @@ fn match_sign(
 /// the question ($pz, $nz, $pn, $znz); SQUARED means the sign of EXPR^2 is
 /// wanted. The special SIGN holds the best current guess; the result is
 /// stored with TDPOS/TDNEG/TDZERO/TDPN and SIGN is set.
-fn ensure_sign(expr : Value, domain? : Value = Nil, squared? : Value = Nil) -> Value raise {
+fn ensure_sign(
+  expr : Value,
+  domain~ : Value = Nil,
+  squared~ : Value = Nil,
+) -> Value raise {
   match compar__ensure_sign_cell.val {
     Some(f) => f(expr, domain, squared)
     None => compar__ensure_sign_base(expr, domain, squared)
@@ -1523,10 +1538,16 @@ fn ensure_sign(expr : Value, domain? : Value = Nil, squared? : Value = Nil) -> V
 /// The function cell of ENSURE-SIGN. Share packages (share/contrib/noninteractive/asksign1.lisp) redefine
 /// it at load time, as CL Maxima does with DEFUN; callers in the port reach
 /// the current definition through this cell (None: the standard one).
-let compar__ensure_sign_cell : Ref[((Value, Value, Value) -> Value raise)?] = Ref(None)
+let compar__ensure_sign_cell : Ref[((Value, Value, Value) -> Value raise)?] = Ref(
+  None,
+)
 
 ///|
-fn compar__ensure_sign_base(expr : Value, domain : Value, squared : Value) -> Value raise {
+fn compar__ensure_sign_base(
+  expr : Value,
+  domain : Value,
+  squared : Value,
+) -> Value raise {
   while true {
     let new_sign = match_sign(compar__sign(), domain, expr, squared)
     if new_sign.truthy() {
@@ -1560,7 +1581,7 @@ fn compar__ensure_sign_base(expr : Value, domain : Value, squared : Value) -> Va
 /// global context $initial. clearsign removes them after the evaluation
 /// phase (called from meval*); they are recorded in *LOCAL-SIGNS*.
 fn clearsign() -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     for cons_pair in symval(q_ear_local_signs).iter() {
       let x = car(cons_pair)
       let sgn = cdr(cons_pair)

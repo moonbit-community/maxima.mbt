@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlapy3.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlapy3_zero : Double = 0.0
 
@@ -19,9 +18,9 @@ pub fn dlapy3(x : Double, y : Double, z : Double) -> Double {
   zabs = d_abs(z)
   w = d_max(d_max(xabs, yabs), zabs)
   if w == dlapy3_zero {
-    dlapy3_v = (xabs + yabs) + zabs
+    dlapy3_v = xabs + yabs + zabs
   } else {
-    dlapy3_v = w * (f_sqrt((((d_sq(xabs / w)) + (d_sq(yabs / w))) + (d_sq(zabs / w)))))
+    dlapy3_v = w * f_sqrt(d_sq(xabs / w) + d_sq(yabs / w) + d_sq(zabs / w))
   }
   dlapy3_v
 }

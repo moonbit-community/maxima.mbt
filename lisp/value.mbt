@@ -40,7 +40,7 @@ pub(all) struct Cons {
 ///|
 pub(all) struct Symbol {
   name : String
-  id : Int
+  id : Int32
   mut value : Value
   mut bound : Bool
   mut func : LFunc?
@@ -63,26 +63,27 @@ pub(all) struct LFunc {
 /// A CL array. One-dimensional arrays use `dims = [n]`.
 pub(all) struct LArray {
   mut data : Array[Value]
-  mut dims : Array[Int]
+  mut dims : Array[Int32]
   /// Fill pointer, if any.
-  mut fill : Int?
+  mut fill : Int32?
   /// Element type tag: "t", "character", "fixnum", "double-float", "bit".
   elt : String
 }
 
 ///|
+#derive(Eq)
 pub(all) enum HashTest {
   Eq
   Eql
   Equal
   Equalp
-} derive(Eq)
+}
 
 ///|
 pub(all) struct LHash {
   kind : HashTest
-  buckets : Map[Int, Array[(Value, Value)]]
-  mut count : Int
+  buckets : Map[Int32, Array[(Value, Value)]]
+  mut count : Int32
   /// Insertion order for maphash.
   mut order : Array[Value]
 }
@@ -99,7 +100,7 @@ pub(all) struct LStruct {
 pub(all) struct LStream {
   /// Input buffer (for string/file input streams).
   mut input : String
-  mut pos : Int
+  mut pos : Int32
   /// Pushed-back characters (unread-char).
   unread : Array[Char]
   /// Output accumulator, if an output stream.
@@ -108,8 +109,8 @@ pub(all) struct LStream {
   name : String
   /// Output sink for console streams.
   sink : ((String) -> Unit)?
-  mut column : Int
-  mut line : Int
+  mut column : Int32
+  mut line : Int32
   is_input : Bool
   mut eof : Bool
 }
@@ -129,7 +130,7 @@ pub(all) suberror LispError {
 }
 
 ///|
-pub impl Show for LispError with output(self, logger) {
+pub impl Show for LispError with fn output(self, logger) {
   match self {
     Throw(tag, v) => logger.write_string("throw \{tag} \{v}")
     SimpleError(m) => logger.write_string(m)

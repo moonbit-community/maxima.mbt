@@ -2,11 +2,19 @@
 // share/odepack/src/dewset.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DEWSET (share/odepack/src/dewset.lisp).
-pub fn dewset(n : Int, itol : Int, rtol : FixedArray[Double], atol : FixedArray[Double], ycur : FixedArray[Double], ycur_off : Int, ewt : FixedArray[Double], ewt_off : Int) -> Unit {
-  let mut i : Int = 0
+pub fn dewset(
+  n : Int32,
+  itol : Int32,
+  rtol : FixedArray[Double],
+  atol : FixedArray[Double],
+  ycur : FixedArray[Double],
+  ycur_off : Int32,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -37,7 +45,8 @@ pub fn dewset(n : Int, itol : Int, rtol : FixedArray[Double], atol : FixedArray[
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          ewt[ewt_off + (i - 1)] = (rtol[1 - 1] * (d_abs(ycur[ycur_off + (i - 1)]))) + atol[1 - 1]
+          ewt[ewt_off + (i - 1)] = rtol[1 - 1] * d_abs(ycur[ycur_off + (i - 1)]) +
+            atol[1 - 1]
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -47,7 +56,8 @@ pub fn dewset(n : Int, itol : Int, rtol : FixedArray[Double], atol : FixedArray[
         let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          ewt[ewt_off + (i - 1)] = (rtol[1 - 1] * (d_abs(ycur[ycur_off + (i - 1)]))) + atol[i - 1]
+          ewt[ewt_off + (i - 1)] = rtol[1 - 1] * d_abs(ycur[ycur_off + (i - 1)]) +
+            atol[i - 1]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -57,7 +67,8 @@ pub fn dewset(n : Int, itol : Int, rtol : FixedArray[Double], atol : FixedArray[
         let mut cnt5 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          ewt[ewt_off + (i - 1)] = (rtol[i - 1] * (d_abs(ycur[ycur_off + (i - 1)]))) + atol[1 - 1]
+          ewt[ewt_off + (i - 1)] = rtol[i - 1] * d_abs(ycur[ycur_off + (i - 1)]) +
+            atol[1 - 1]
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -67,15 +78,14 @@ pub fn dewset(n : Int, itol : Int, rtol : FixedArray[Double], atol : FixedArray[
         let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt6 > 0 {
-          ewt[ewt_off + (i - 1)] = (rtol[i - 1] * (d_abs(ycur[ycur_off + (i - 1)]))) + atol[i - 1]
+          ewt[ewt_off + (i - 1)] = rtol[i - 1] * d_abs(ycur[ycur_off + (i - 1)]) +
+            atol[i - 1]
           i = i + 1
           cnt6 = cnt6 - 1
         }
         return
       }
-      5 => {
-        return
-      }
+      5 => return
       _ => panic()
     }
   }

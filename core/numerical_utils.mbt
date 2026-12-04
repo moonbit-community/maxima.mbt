@@ -44,7 +44,7 @@ fn numerical_utils__ntype(ntypep : Value, x : Value) -> Value raise {
 ///|
 /// Is argument u a complex number with real and imagpart satisfying
 /// predicate ntypep?  Primary value only; see `complex_number_p_mv`.
-fn complex_number_p(u : Value, ntypep? : Value = q_numberp) -> Value raise {
+fn complex_number_p(u : Value, ntypep~ : Value = q_numberp) -> Value raise {
   complex_number_p_mv(u, ntypep~).0
 }
 
@@ -52,7 +52,7 @@ fn complex_number_p(u : Value, ntypep? : Value = q_numberp) -> Value raise {
 /// COMPLEX-NUMBER-P with all three CL values (flag, realpart, imagpart).
 fn complex_number_p_mv(
   u : Value,
-  ntypep? : Value = q_numberp,
+  ntypep~ : Value = q_numberp,
 ) -> (Value, Value, Value) raise {
   let mut r : Value = Fix(0L)
   let mut i : Value = Fix(0L)
@@ -187,10 +187,7 @@ fn complex_float_numerical_eval_p(args : Value) -> Value raise {
   let mut flag = false
   let mut values : Value = Nil
   for ll in args.iter() {
-    let (bool, rll, ill) = complex_number_p_mv(
-      ll,
-      ntypep=q_float_or_rational_p,
-    )
+    let (bool, rll, ill) = complex_number_p_mv(ll, ntypep=q_float_or_rational_p)
     if !bool.truthy() {
       return Nil
     }

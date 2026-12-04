@@ -2,13 +2,26 @@
 // src/numerical/slatec/zwrsk.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine ZWRSK (numerical/slatec/zwrsk.lisp).
-pub fn zwrsk(zrr : Double, zri : Double, fnu : Double, kode : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, cwr : FixedArray[Double], cwi : FixedArray[Double], tol : Double, elim : Double, alim : Double) -> Int {
+pub fn zwrsk(
+  zrr : Double,
+  zri : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  cwr : FixedArray[Double],
+  cwi : FixedArray[Double],
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> Int32 {
   let mut nz = nz
-  let mut i : Int = 0
-  let mut nw : Int = 0
+  let mut i : Int32 = 0
+  let mut nw : Int32 = 0
   let mut act : Double = 0.0
   let mut acw : Double = 0.0
   let mut ascle : Double = 0.0
@@ -51,7 +64,7 @@ pub fn zwrsk(zrr : Double, zri : Double, fnu : Double, kode : Int, n : Int, yr :
       }
       1 => {
         acw = zabs(cwr[2 - 1], cwi[2 - 1])
-        ascle = (1000.0 * (d1mach(1))) / tol
+        ascle = 1000.0 * d1mach(1) / tol
         csclr = 1.0
         if acw > ascle {
           pc2 = 2
@@ -78,20 +91,20 @@ pub fn zwrsk(zrr : Double, zri : Double, fnu : Double, kode : Int, n : Int, yr :
         c2i = cwi[2 - 1] * csclr
         str = yr[1 - 1]
         sti = yi[1 - 1]
-        ptr = (str * c1r) - (sti * c1i)
-        pti = (str * c1i) + (sti * c1r)
+        ptr = str * c1r - sti * c1i
+        pti = str * c1i + sti * c1r
         ptr = ptr + c2r
         pti = pti + c2i
-        ctr = (zrr * ptr) - (zri * pti)
-        cti = (zrr * pti) + (zri * ptr)
+        ctr = zrr * ptr - zri * pti
+        cti = zrr * pti + zri * ptr
         act = zabs(ctr, cti)
         ract = 1.0 / act
         ctr = ctr * ract
-        cti = (-cti) * ract
+        cti = -cti * ract
         ptr = cinur * ract
         pti = cinui * ract
-        cinur = (ptr * ctr) - (pti * cti)
-        cinui = (ptr * cti) + (pti * ctr)
+        cinur = ptr * ctr - pti * cti
+        cinui = ptr * cti + pti * ctr
         yr[1 - 1] = cinur * csclr
         yi[1 - 1] = cinui * csclr
         if n == 1 {
@@ -100,8 +113,8 @@ pub fn zwrsk(zrr : Double, zri : Double, fnu : Double, kode : Int, n : Int, yr :
         let mut cnt4 = i_max(0, (n - 2 + 1) / 1)
         i = 2
         while cnt4 > 0 {
-          ptr = (str * cinur) - (sti * cinui)
-          cinui = (str * cinui) + (sti * cinur)
+          ptr = str * cinur - sti * cinui
+          cinui = str * cinui + sti * cinur
           cinur = ptr
           str = yr[i - 1]
           sti = yi[i - 1]
@@ -114,14 +127,12 @@ pub fn zwrsk(zrr : Double, zri : Double, fnu : Double, kode : Int, n : Int, yr :
       }
       4 => {
         nz = -1
-        if nw == (-2) {
+        if nw == -2 {
           nz = -2
         }
         return nz
       }
-      5 => {
-        return nz
-      }
+      5 => return nz
       _ => panic()
     }
   }

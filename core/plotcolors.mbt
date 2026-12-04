@@ -41,7 +41,7 @@ fn real01p(x : Value) -> Value raise {
 /// or 'Dark blue', all meaning darkblue.
 fn atom_to_downcased_string(val : Value) -> Value raise {
   let s = string_downcase(string_trim("\"", char_list_to_string(mstring(val))))
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in s {
     let n = c.to_int()
     if n != 32 && n != 45 && n != 95 {
@@ -242,10 +242,7 @@ fn plotcolorp(clr : Value) -> Value raise {
 fn plotcolors__parse_hex(s : String) -> Value raise {
   match parse_integer(s, radix=16) {
     Some(v) => v
-    None =>
-      raise LispError::SimpleError(
-        "junk in string \"" + s + "\"",
-      )
+    None => raise LispError::SimpleError("junk in string \"" + s + "\"")
   }
 }
 
@@ -253,10 +250,12 @@ fn plotcolors__parse_hex(s : String) -> Value raise {
 /// Given a color in the #rrggbb notation, returns a list with red, green
 /// and blue values between 0.0 and 1.0
 fn hex_to_numeric_list(str : Value) -> Value raise {
-  let comp = (i : Int) => num_div(
-    plotcolors__parse_hex(lstring(subseq(str, i, end=i + 2))),
-    Flo(255.0),
-  )
+  let comp = (i : Int32) => {
+    num_div(
+      plotcolors__parse_hex(lstring(subseq(str, i, end=i + 2))),
+      Flo(255.0),
+    )
+  }
   let r = comp(1)
   let g = comp(3)
   let b = comp(5)

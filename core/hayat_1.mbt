@@ -87,17 +87,15 @@ fn rcexpt(x : Value, y : Value) -> Value raise {
     rcone()
   } else if equal(cdr(y), Fix(1L)) && fixnump(car(y)) {
     ratexpt(x, car(y))
-  } else if symval(q_d_radexpand).truthy() &&
-    numberp(car(y)) &&
-    numberp(cdr(y)) {
+  } else if symval(q_d_radexpand).truthy() && numberp(car(y)) && numberp(cdr(y)) {
     if floatp(car(y)) {
       y = maxima_rationalize(quot(car(y), cdr(y)))
     }
     ratexpt(rcquo(rcexpt1(car(x), cdr(y)), rcexpt1(cdr(x), cdr(y))), car(y))
   } else {
-    with_special(q_d_keepfloat, Nil, () => prep1(
-      power_star(rcdisrep(x), rcdisrep(y)),
-    ))
+    with_special(q_d_keepfloat, Nil, () => {
+      prep1(power_star(rcdisrep(x), rcdisrep(y)))
+    })
   }
 }
 
@@ -114,7 +112,10 @@ fn rcexpt1(p : Value, n : Value) -> Value raise {
     let mut ans = rcone()
     while !(l is Nil) {
       if !equal(num_rem(cadr(l), n), Fix(0L)) {
-        ans = rctimes(ans, prep1(power_star(pdis(car(l)), n_starred(cadr(l), n))))
+        ans = rctimes(
+          ans,
+          prep1(power_star(pdis(car(l)), n_starred(cadr(l), n))),
+        )
       } else {
         // If pi<0, n=2m and n|ei then ei=2e and
         //	    (pi^ei)^(1/(2m)) = (-pi)^(e/m)
@@ -319,21 +320,23 @@ fn egcd(x : Value, y : Value) -> Value raise {
 ///|
 fn ord_vector(p : Value) -> Value raise {
   let vs = mapcar(datum => list1(int_gvar(datum)), symval(q_tlist))
-  with_special(q_vars, vs, () => if cdr(symval(q_vars)) is Nil {
-    list1(ps_le_star(p))
-  } else {
-    ord_vect1(p) |> ignore
-    mapcar(
-      x => {
-        let v = cdr(x)
-        if v.truthy() {
-          v
-        } else {
-          rczero()
-        }
-      },
-      symval(q_vars),
-    )
+  with_special(q_vars, vs, () => {
+    if cdr(symval(q_vars)) is Nil {
+      list1(ps_le_star(p))
+    } else {
+      ord_vect1(p) |> ignore
+      mapcar(
+        x => {
+          let v = cdr(x)
+          if v.truthy() {
+            v
+          } else {
+            rczero()
+          }
+        },
+        symval(q_vars),
+      )
+    }
   })
 }
 
@@ -358,11 +361,13 @@ fn ord_vect1(p : Value) -> Value raise {
 ///|
 fn trunc_vector(p : Value, min_q : Value) -> Value raise {
   let vs = mapcar(datum => list1(int_gvar(datum)), symval(q_tlist))
-  with_special(q_vars, vs, () => if cdr(symval(q_vars)) is Nil {
-    list1(if psp(p).truthy() { trunc_lvl(p) } else { Nil })
-  } else {
-    trunc_vect1(p, min_q) |> ignore
-    mapcar(x => cdr(x), symval(q_vars))
+  with_special(q_vars, vs, () => {
+    if cdr(symval(q_vars)) is Nil {
+      list1(if psp(p).truthy() { trunc_lvl(p) } else { Nil })
+    } else {
+      trunc_vect1(p, min_q) |> ignore
+      mapcar(x => cdr(x), symval(q_vars))
+    }
   })
 }
 
@@ -423,9 +428,7 @@ fn rcplus_bang(x : Value, y : Value) -> Value raise {
     rcplus(x, y)
   } else {
     prep1(
-      funcall(symval(q_taylor_simplifier), [
-        add2_star(rcdisrep(x), rcdisrep(y)),
-      ]),
+      funcall(symval(q_taylor_simplifier), [add2_star(rcdisrep(x), rcdisrep(y))]),
     )
   }
 }
@@ -461,9 +464,7 @@ fn rcdiff_bang(x : Value, y : Value) -> Value raise {
     rcdiff(x, y)
   } else {
     prep1(
-      funcall(symval(q_taylor_simplifier), [
-        sub_star(rcdisrep(x), rcdisrep(y)),
-      ]),
+      funcall(symval(q_taylor_simplifier), [sub_star(rcdisrep(x), rcdisrep(y))]),
     )
   }
 }
@@ -542,11 +543,7 @@ fn strip_zeroes(terms : Value, ps_q : Value) -> Value raise {
       }
     }
   } else {
-    pscheck(
-      gvar_o(terms),
-      poly_data(terms),
-      strip_zeroes(cdddr(terms), Nil),
-    )
+    pscheck(gvar_o(terms), poly_data(terms), strip_zeroes(cdddr(terms), Nil))
   }
 }
 
@@ -605,10 +602,9 @@ fn psplus2(
       if equal(le(n__term(xx)), le(n__term(yy))) {
         xx = n__term(xx)
         yy = n__term(yy)
-        c = hayat__with_least_term(lbool(n__term(ans) is Nil), () => psplus(
-          lc(xx),
-          lc(yy),
-        ))
+        c = hayat__with_least_term(lbool(n__term(ans) is Nil), () => {
+          psplus(lc(xx), lc(yy))
+        })
         if rczerop(c).truthy() {
           continue
         } else {
@@ -622,8 +618,7 @@ fn psplus2(
         add_term(a, term_or_e=lt(xx)) |> ignore
       }
       a = n__term(a)
-    } else if mono_term_q(yy).truthy() ||
-      e_gt(le(n__term(yy)), trunc).truthy() {
+    } else if mono_term_q(yy).truthy() || e_gt(le(n__term(yy)), trunc).truthy() {
       break
     } else {
       yy = n__term(yy)
@@ -667,10 +662,7 @@ fn psdiff2(
         if mono_term_q(yy).truthy() {
           break
         } else {
-          yy = cons(
-            Fix(0L),
-            mapcar(q => term(e(q), psminus(c(q))), cdr(yy)),
-          )
+          yy = cons(Fix(0L), mapcar(q => term(e(q), psminus(c(q))), cdr(yy)))
           state = 1
           continue
         }
@@ -682,10 +674,9 @@ fn psdiff2(
       if equal(le(n__term(xx)), le(n__term(yy))) {
         xx = n__term(xx)
         yy = n__term(yy)
-        cc = hayat__with_least_term(lbool(n__term(ans) is Nil), () => psdiff(
-          lc(xx),
-          lc(yy),
-        ))
+        cc = hayat__with_least_term(lbool(n__term(ans) is Nil), () => {
+          psdiff(lc(xx), lc(yy))
+        })
         if rczerop(cc).truthy() {
           continue
         } else {
@@ -699,8 +690,7 @@ fn psdiff2(
         add_term(a, term_or_e=lt(xx)) |> ignore
       }
       a = n__term(a)
-    } else if mono_term_q(yy).truthy() ||
-      e_gt(le(n__term(yy)), trunc).truthy() {
+    } else if mono_term_q(yy).truthy() || e_gt(le(n__term(yy)), trunc).truthy() {
       break
     } else {
       yy = n__term(yy)
@@ -802,7 +792,10 @@ fn pscoeff1(a : Value, b : Value, c : Value) -> Value raise {
         res
       }
     }
-    let hd = nconc(list([q_mrat, q_simp, mrat_varlist(a), mrat_genvar(a)]), tail)
+    let hd = nconc(
+      list([q_mrat, q_simp, mrat_varlist(a), mrat_genvar(a)]),
+      tail,
+    )
     cons(hd, pscoef(mrat_ps(a), int_gvar(get_datum(b)), prep1(c)))
   })
 }
@@ -870,10 +863,7 @@ fn psfloat1(p : Value, trunc : Value, l : Value, ans : Value) -> Value raise {
 
 ///|
 fn pstrunc(p : Value) -> Value raise {
-  pstrunc1(
-    p,
-    mapcar(q => cons(int_gvar(q), current_trunc(q)), symval(q_tlist)),
-  )
+  pstrunc1(p, mapcar(q => cons(int_gvar(q), current_trunc(q)), symval(q_tlist)))
 }
 
 ///|
@@ -948,7 +938,12 @@ fn pstimes_star1(xa : Value, ya : Value) -> Value raise {
 }
 
 ///|
-fn pstimes_star2(xa : Value, ya : Value, trunc : Value, ans : Value) -> Value raise {
+fn pstimes_star2(
+  xa : Value,
+  ya : Value,
+  trunc : Value,
+  ans : Value,
+) -> Value raise {
   let mut x = terms(xa)
   let yy = terms(ya)
   let mut y = yy
@@ -961,10 +956,10 @@ fn pstimes_star2(xa : Value, ya : Value, trunc : Value, ans : Value) -> Value ra
     match state {
       0 => {
         if y is Nil ||
-          {
+          ({
             e = e_plus(le(x), le(y))
             e_gt(e, trunc).truthy()
-          } {
+          }) {
           state = 1
           continue
         } else {
@@ -987,10 +982,10 @@ fn pstimes_star2(xa : Value, ya : Value, trunc : Value, ans : Value) -> Value ra
       }
       2 => {
         if y is Nil ||
-          {
+          ({
             e = e_plus(le(x), le(y))
             e_gt(e, trunc).truthy()
-          } {
+          }) {
           state = 1
           continue
         }
@@ -1106,10 +1101,10 @@ fn psmonsubst1(
     while true {
       let mut ee : Value = Nil
       if mono_term_q(l).truthy() ||
-        {
+        ({
           ee = e_star(e, le(n__term(l)))
           e_gt(ee, trunc).truthy()
-        } {
+        }) {
         break
       }
       l = n__term(l)
@@ -1201,10 +1196,7 @@ fn psexpt(p : Value, n : Value) -> Value raise {
     } else {
       pstimes(
         x,
-        psexpt(
-          prep1(power_star(get_inverse(gvar(p)), rcdisrep(n_s))),
-          ps_le(p),
-        ),
+        psexpt(prep1(power_star(get_inverse(gvar(p)), rcdisrep(n_s))), ps_le(p)),
       )
     }
   } else {
@@ -1439,11 +1431,15 @@ fn psdp(p : Value) -> Value raise {
     // (e.g. log(x) or %e^(-1/x)) whose derivative the DIFF property scheme
     // cannot express. RATDX re-expands such series before calling us, so
     // this is only reachable via TSDIFF.
-    merr("taylor: unable to differentiate series in ~:M", [
-      getdisrep(gvar_o(p)),
-    ])
+    merr("taylor: unable to differentiate series in ~:M", [getdisrep(gvar_o(p))])
   } else {
-    psdp1(gvar_o(p), trunc_lvl(p), cons(Fix(0L), terms(p)), list1(Fix(0L)), temp)
+    psdp1(
+      gvar_o(p),
+      trunc_lvl(p),
+      cons(Fix(0L), terms(p)),
+      list1(Fix(0L)),
+      temp,
+    )
   }
 }
 

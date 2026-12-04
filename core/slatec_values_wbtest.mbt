@@ -25,7 +25,10 @@ test "slatec values: functions and multiple values" {
     content="(2 nil nil nil)",
   )
   inspect(le_test("(multiple-value-list (slatec::fdump))"), content="nil")
-  inspect(le_test("(multiple-value-list (slatec::xerhlt \"x\"))"), content="(nil)")
+  inspect(
+    le_test("(multiple-value-list (slatec::xerhlt \"x\"))"),
+    content="(nil)",
+  )
   inspect(
     le_test(
       "(multiple-value-list (slatec::xgetua (make-array 5 :element-type 'f2cl-lib:integer4) 0))",
@@ -34,9 +37,7 @@ test "slatec values: functions and multiple values" {
   )
   // wrong argument types signal a TYPE-ERROR, as in SBCL
   inspect(
-    le_test(
-      "(handler-case (slatec::derf 1) (type-error () 'type-error))",
-    ),
+    le_test("(handler-case (slatec::derf 1) (type-error () 'type-error))"),
     content="type-error",
   )
   inspect(

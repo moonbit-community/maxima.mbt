@@ -17,10 +17,7 @@ fn opapply(op : Value, args : Value) -> Value raise {
 /// The next three functions convert max and min to abs functions.
 fn max_to_abs(e : Value) -> Value raise {
   reduce(
-    (a, b) => div(
-      add2(add2(a, b), take(list1(q_mabs), [sub(a, b)])),
-      Fix(2L),
-    ),
+    (a, b) => div(add2(add2(a, b), take(list1(q_mabs), [sub(a, b)])), Fix(2L)),
     e,
   )
 }
@@ -69,7 +66,7 @@ fn list_subst(l : Value, p : Value) -> Value raise {
 /// zero whenever p has a zero. When 1 is a member of vars, constant terms,
 /// such as sqrt(5) also get converted to polynomial form. The value of
 /// vars defaults to all variables including constants.
-fn d_to_poly(p : Value, vars? : Value = q_convert_all_vars) -> Value raise {
+fn d_to_poly(p : Value, vars~ : Value = q_convert_all_vars) -> Value raise {
   with_special(q_d_listconstvars, t, () => {
     let mut p = p
     let mut vars = vars
@@ -99,7 +96,10 @@ fn d_to_poly(p : Value, vars? : Value = q_convert_all_vars) -> Value raise {
     let q = mapcar(x => d_ratdenom(x), p)
     p = mapcar(x => d_ratnumer(x), p)
     let mut proviso = delete(t, mapcar(s => mnqp(s, Fix(0L)), q))
-    proviso = mapcar(s => maxima_substitute(q_mnotequal, q_d_notequal, s), proviso)
+    proviso = mapcar(
+      s => maxima_substitute(q_mnotequal, q_d_notequal, s),
+      proviso,
+    )
     p = mapcar(x => sratsimp(x), p)
     p = non_algebraic_subst_list(p, vars).0
     let non_alg = funcall(q_d_second, [p])
@@ -175,7 +175,10 @@ fn to_polynomial(p : Value, vars : Value, convert_cnst : Value) -> Value raise {
         let angle = div(q_d__pctpi, d_denom(n))
         inequal = cons(ftake(q_mlessp, [neg(angle), ph]), inequal)
         inequal = cons(ftake(q_mleqp, [ph, angle]), inequal)
-        np_subs = cons(ftake(q_mequal, [p, ftake(q_mexpt, [nv, d_num(n)])]), np_subs)
+        np_subs = cons(
+          ftake(q_mequal, [p, ftake(q_mexpt, [nv, d_num(n)])]),
+          np_subs,
+        )
         list([ftake(q_mexpt, [nv, d_num(n)]), subs, inequal, np_subs])
       } else {
         n = neg(n)
@@ -329,11 +332,13 @@ fn d_eliminate_using(eqs : Value, eq_ : Value, x : Value) -> Value raise {
   let x = require_maxima_variable(x, Str("$eliminate_using"))
   if !eqs
     .iter()
-    .all(s => d_polynomialp(
+    .all(s => {
+      d_polynomialp(
         s,
         list2(list1(q_mlist), x),
         coeffp=share_to_poly__coeffp(q_d_freeof, x),
-      ).truthy()) {
+      ).truthy()
+    }) {
     merror(
       Str(
         "The first argument to 'eliminate_using' must be a set or list of polynomials",
@@ -399,7 +404,11 @@ fn degree_upper_bound(p : Value, vars : Value) -> Value raise {
 }
 
 ///|
-fn unk_eliminate(eqs : Value, vars : Value, pivots? : Value = Nil) -> Value raise {
+fn unk_eliminate(
+  eqs : Value,
+  vars : Value,
+  pivots~ : Value = Nil,
+) -> Value raise {
   with_special(q_d_ratfac, Nil, () => {
     let mut n_min : Value = Nil
     let mut xeqs = list1(list1(q_d_set))
@@ -455,7 +464,10 @@ fn d_elim(eqs : Value, x : Value) -> Value raise {
   let mut eqs = eqs
   let mut x = x
   if d_listp(eqs).truthy() || d_setp(eqs).truthy() {
-    eqs = mapcar(s => d_ratexpand(suppress_multiple_zeros(meqhk(s))), margs(eqs))
+    eqs = mapcar(
+      s => d_ratexpand(suppress_multiple_zeros(meqhk(s))),
+      margs(eqs),
+    )
     eqs = margs(opapply(q_d_set, eqs))
   } else {
     merror(Str("The first argument to 'elim' must be a list or a set"), Nil)
@@ -475,7 +487,9 @@ fn d_elim(eqs : Value, x : Value) -> Value raise {
   let xx = x
   if !eqs
     .iter()
-    .all(s => d_polynomialp(s, xx, coeffp=share_to_poly__coeffp(q_d_lfreeof, xx)).truthy()) {
+    .all(s => {
+      d_polynomialp(s, xx, coeffp=share_to_poly__coeffp(q_d_lfreeof, xx)).truthy()
+    }) {
     merror(
       Str("Each member of the first argument to 'elim' must be a polynomial"),
       Nil,
@@ -860,28 +874,43 @@ fn d_nicedummies(e : Value) -> Value raise {
       if d_subvarp(s).truthy() {
         ()
       } else if get(s, q_integer_gentemp).truthy() {
-        let a = share_to_poly__symbolconc(symval(q_ear_integer_gentemp_prefix), z_k)
+        let a = share_to_poly__symbolconc(
+          symval(q_ear_integer_gentemp_prefix),
+          z_k,
+        )
         d_declare(list3(list1(q_d_declare), a, q_d_integer)) |> ignore
         z_k = z_k + 1L
         z_vars = cons(list3(list1(q_mequal), s, a), z_vars)
       } else if get(s, q_natural_gentemp).truthy() {
-        let a = share_to_poly__symbolconc(symval(q_ear_natural_gentemp_prefix), n_k)
+        let a = share_to_poly__symbolconc(
+          symval(q_ear_natural_gentemp_prefix),
+          n_k,
+        )
         d_declare(list3(list1(q_d_declare), a, q_d_integer)) |> ignore
         d_assume(list2(list1(q_d_assume), take(list1(q_mgeqp), [a, Fix(0L)])))
         |> ignore
         n_k = n_k + 1L
         n_vars = cons(list3(list1(q_mequal), s, a), n_vars)
       } else if get(s, q_real_gentemp).truthy() {
-        let a = share_to_poly__symbolconc(symval(q_ear_real_gentemp_prefix), r_k)
+        let a = share_to_poly__symbolconc(
+          symval(q_ear_real_gentemp_prefix),
+          r_k,
+        )
         r_k = r_k + 1L
         r_vars = cons(list3(list1(q_mequal), s, a), r_vars)
       } else if get(s, q_complex_gentemp).truthy() {
-        let a = share_to_poly__symbolconc(symval(q_ear_complex_gentemp_prefix), c_k)
+        let a = share_to_poly__symbolconc(
+          symval(q_ear_complex_gentemp_prefix),
+          c_k,
+        )
         d_declare(list3(list1(q_d_declare), a, q_d_complex)) |> ignore
         c_k = c_k + 1L
         c_vars = cons(list3(list1(q_mequal), s, a), c_vars)
       } else if get(s, q_general_gentemp).truthy() {
-        let a = share_to_poly__symbolconc(symval(q_ear_general_gentemp_prefix), g_k)
+        let a = share_to_poly__symbolconc(
+          symval(q_ear_general_gentemp_prefix),
+          g_k,
+        )
         g_k = g_k + 1L
         g_vars = cons(list3(list1(q_mequal), s, a), g_vars)
       }

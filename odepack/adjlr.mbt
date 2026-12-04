@@ -2,23 +2,30 @@
 // share/odepack/src/adjlr.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine ADJLR (share/odepack/src/adjlr.lisp).
-pub fn adjlr(n : Int, isp : FixedArray[Int], isp_off : Int, ldif : Int) -> Int {
+pub fn adjlr(
+  n : Int32,
+  isp : FixedArray[Int32],
+  isp_off : Int32,
+  ldif : Int32,
+) -> Int32 {
   let mut ldif = ldif
-  let mut ip : Int = 0
-  let mut jlmax : Int = 0
-  let mut jumax : Int = 0
-  let mut lnfc : Int = 0
-  let mut lsfc : Int = 0
-  let mut nzlu : Int = 0
-  ip = (2 * n) + 1
+  let mut ip : Int32 = 0
+  let mut jlmax : Int32 = 0
+  let mut jumax : Int32 = 0
+  let mut lnfc : Int32 = 0
+  let mut lsfc : Int32 = 0
+  let mut nzlu : Int32 = 0
+  ip = 2 * n + 1
   jlmax = isp[isp_off + (ip - 1)]
-  jumax = isp[isp_off + ((ip + ip) - 1)]
-  nzlu = ((isp[isp_off + ((n + 1) - 1)] - isp[isp_off + (1 - 1)]) + isp[isp_off + (((ip + n) + 1) - 1)]) - isp[isp_off + ((ip + 1) - 1)]
-  lsfc = ((12 * n) + 3) + (2 * (i_max(jlmax, jumax)))
-  lnfc = ((((9 * n) + 2) + jlmax) + jumax) + nzlu
-  ldif = i_max(0, (lsfc - lnfc))
+  jumax = isp[isp_off + (ip + ip - 1)]
+  nzlu = isp[isp_off + (n + 1 - 1)] -
+    isp[isp_off + (1 - 1)] +
+    isp[isp_off + (ip + n + 1 - 1)] -
+    isp[isp_off + (ip + 1 - 1)]
+  lsfc = 12 * n + 3 + 2 * i_max(jlmax, jumax)
+  lnfc = 9 * n + 2 + jlmax + jumax + nzlu
+  ldif = i_max(0, lsfc - lnfc)
   ldif
 }

@@ -16,7 +16,7 @@ fn d_circulant(lst : Value) -> Value raise {
 }
 
 ///|
-fn d_cauchy_matrix(p : Value, q? : Value = Nil) -> Value raise {
+fn d_cauchy_matrix(p : Value, q~ : Value = Nil) -> Value raise {
   d_require_list(p, q_d_first, q_d_cauchy_matrix) |> ignore
   let mut q = q
   if q.truthy() {
@@ -104,7 +104,7 @@ fn matrix_sign_sylvester(m : Value) -> Value raise {
   let mut p_sgn : Value = Nil
   let mut n_sgn : Value = Nil
   let n = to_int(d_first(d_matrix_size(m)))
-  for i in 1..=n {
+  for i in 1..<=n {
     let det = ratdisrep(newdet(m, int(i), Nil))
     p_sgn = cons(csign(det), p_sgn)
     n_sgn = cons(csign(mul2(power(Fix(-1L), int(i)), det)), n_sgn)
@@ -123,7 +123,7 @@ fn order_of_root(p : Value, x : Value, pt : Value) -> Value raise {
   let mut order = 0
   let mut p = d_expand(p)
   while alike1(Fix(0L), d_substitute(pt, x, expr=p)).truthy() &&
-    !alike1(Fix(0L), p).truthy() {
+        !alike1(Fix(0L), p).truthy() {
     order += 1
     p = d_expand(d_diff(list2(p, x)))
   }
@@ -197,10 +197,7 @@ fn d_sylvester_matrix(p : Value, q : Value, z : Value) -> Value raise {
         list3(list1(q_d_freeof), z, q_c),
       ),
     ).truthy() {
-    merr(
-      "The first two arguments to 'sylvester_matrix' must be polynomials",
-      [],
-    )
+    merr("The first two arguments to 'sylvester_matrix' must be polynomials", [])
     |> ignore
   }
   let p = d_ratexpand(p)
@@ -233,16 +230,18 @@ fn d_sylvester_matrix(p : Value, q : Value, z : Value) -> Value raise {
 }
 
 ///|
-fn d_krylov_matrix(v : Value, mat : Value, n? : Value = q_no_value) -> Value raise {
+fn d_krylov_matrix(
+  v : Value,
+  mat : Value,
+  n~ : Value = q_no_value,
+) -> Value raise {
   d_require_square_matrix(mat, q_d_second, q_d_krylov_matrix) |> ignore
   let mut v = v
   if d_listp(v).truthy() {
     v = d_transpose(v)
   }
-  if !(
-      d_matrixp(v).truthy() &&
-      num_eq(d_first(d_matrix_size(v)), share_lu__second(d_matrix_size(mat)))
-    ) {
+  if !(d_matrixp(v).truthy() &&
+    num_eq(d_first(d_matrix_size(v)), share_lu__second(d_matrix_size(mat)))) {
     merr("Incompatible matrix sizes", []) |> ignore
   }
   let mut n = n

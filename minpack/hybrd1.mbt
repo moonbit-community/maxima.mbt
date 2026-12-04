@@ -2,7 +2,6 @@
 // share/minpack/lisp/hybrd1.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let hybrd1_factor : Double = 100.0
 
@@ -14,26 +13,38 @@ let hybrd1_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine HYBRD1 (share/minpack/lisp/hybrd1.lisp).
-pub fn hybrd1(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> (Int, Int) raise, n : Int, x : FixedArray[Double], fvec : FixedArray[Double], tol : Double, info : Int, wa : FixedArray[Double], lwa : Int) -> (Int, Int) raise {
+pub fn hybrd1(
+  fcn : (Int32, FixedArray[Double], Int32, FixedArray[Double], Int32, Int32) -> (
+    Int32,
+    Int32,
+  ) raise,
+  n : Int32,
+  x : FixedArray[Double],
+  fvec : FixedArray[Double],
+  tol : Double,
+  info : Int32,
+  wa : FixedArray[Double],
+  lwa : Int32,
+) -> (Int32, Int32) raise {
   let mut n = n
   let mut info = info
   let mut epsfcn : Double = 0.0
   let mut xtol : Double = 0.0
-  let mut index_ : Int = 0
-  let mut j : Int = 0
-  let mut lr : Int = 0
-  let mut maxfev : Int = 0
-  let mut ml : Int = 0
-  let mut mode : Int = 0
-  let mut mu : Int = 0
-  let mut nfev : Int = 0
-  let mut nprint : Int = 0
+  let mut index_ : Int32 = 0
+  let mut j : Int32 = 0
+  let mut lr : Int32 = 0
+  let mut maxfev : Int32 = 0
+  let mut ml : Int32 = 0
+  let mut mode : Int32 = 0
+  let mut mu : Int32 = 0
+  let mut nfev : Int32 = 0
+  let mut nprint : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         info = 0
-        if (n <= 0) || (tol < hybrd1_zero) || (lwa < ((n * ((3 * n) + 13)) / 2)) {
+        if n <= 0 || tol < hybrd1_zero || lwa < n * (3 * n + 13) / 2 {
           pc2 = 1
           continue tb1~
         }
@@ -51,9 +62,42 @@ pub fn hybrd1(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int)
           cnt3 = cnt3 - 1
         }
         nprint = 0
-        lr = (n * (n + 1)) / 2
-        index_ = (6 * n) + lr
-        let (mv4, mv5, mv6) = hybrd(fcn, n, x, fvec, xtol, maxfev, ml, mu, epsfcn, wa, 1 - 1, mode, hybrd1_factor, nprint, info, nfev, wa, (index_ + 1) - 1, n, wa, ((6 * n) + 1) - 1, lr, wa, (n + 1) - 1, wa, ((2 * n) + 1) - 1, wa, ((3 * n) + 1) - 1, wa, ((4 * n) + 1) - 1, wa, ((5 * n) + 1) - 1)
+        lr = n * (n + 1) / 2
+        index_ = 6 * n + lr
+        let (mv4, mv5, mv6) = hybrd(
+          fcn,
+          n,
+          x,
+          fvec,
+          xtol,
+          maxfev,
+          ml,
+          mu,
+          epsfcn,
+          wa,
+          1 - 1,
+          mode,
+          hybrd1_factor,
+          nprint,
+          info,
+          nfev,
+          wa,
+          index_ + 1 - 1,
+          n,
+          wa,
+          6 * n + 1 - 1,
+          lr,
+          wa,
+          n + 1 - 1,
+          wa,
+          2 * n + 1 - 1,
+          wa,
+          3 * n + 1 - 1,
+          wa,
+          4 * n + 1 - 1,
+          wa,
+          5 * n + 1 - 1,
+        )
         n = mv4
         info = mv5
         nfev = mv6
@@ -68,9 +112,7 @@ pub fn hybrd1(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int)
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return (n, info)
-      }
+      2 => return (n, info)
       _ => panic()
     }
   }

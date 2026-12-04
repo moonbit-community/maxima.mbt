@@ -31,14 +31,16 @@ fn taylor_star(arg : Value, l : Value) -> Value raise {
 
 ///|
 fn tay_order(n : Value) -> Value raise {
-  with_specials([(q_d_float, Nil), (q_modulus, Nil)], () => if eq(n, q_d_inf) {
-    list1(inf())
-  } else if n is Nil {
-    wna_err(q_d_taylor)
-  } else if !mnump(n).truthy() {
-    merr("taylor: expansion order must be a number; found: ~:M", [n])
-  } else {
-    list1(prep1(n))
+  with_specials([(q_d_float, Nil), (q_modulus, Nil)], () => {
+    if eq(n, q_d_inf) {
+      list1(inf())
+    } else if n is Nil {
+      wna_err(q_d_taylor)
+    } else if !mnump(n).truthy() {
+      merr("taylor: expansion order must be a number; found: ~:M", [n])
+    } else {
+      list1(prep1(n))
+    }
   })
 }
 
@@ -56,7 +58,7 @@ fn parse_tay_args(l : Value) -> Value raise {
   } else if symbolp(car(l)) || !eq(caaar(l), q_mlist) {
     parse_tay_args1(list3(car(l), d_ratdisrep(cadr(l)), caddr(l))) |> ignore
     parse_tay_args(cdddr(l))
-  } else if {
+  } else if ({
       let mut ll = cddar(l)
       let mut found = false
       while !(ll is Nil) {
@@ -67,7 +69,7 @@ fn parse_tay_args(l : Value) -> Value raise {
         ll = cdr(ll)
       }
       found
-    } {
+    }) {
     parse_tay_args1(cdar(l)) |> ignore
     parse_tay_args(cdr(l))
   } else {
@@ -233,11 +235,13 @@ fn taylor1(e : Value, tlist : Value) -> Value raise {
       set(
         q_tlist,
         mapcan(
-          d => if tvar_q(datum_var(d)).truthy() {
-            list1(d)
-          } else {
-            sing_tvars = cons(d, sing_tvars)
-            Nil
+          d => {
+            if tvar_q(datum_var(d)).truthy() {
+              list1(d)
+            } else {
+              sing_tvars = cons(d, sing_tvars)
+              Nil
+            }
           },
           symval(q_tlist),
         ),
@@ -331,8 +335,7 @@ fn taylor1(e : Value, tlist : Value) -> Value raise {
       ratwtsetup(symval(q_tlist)) |> ignore
       setup_multivar_disrep(Nil) |> ignore
       set(q_mainvar_datum, car(last(symval(q_tlist)))) |> ignore
-      mapc(d => adjoin_sing_datum(d) |> ignore, sing_tvars)
-      |> ignore
+      mapc(d => adjoin_sing_datum(d) |> ignore, sing_tvars) |> ignore
       let ans = catch_tag(q_tay_err, () => taylor3(e))
       if atom(car(ans)) {
         tay_error(car(ans), cadr(ans))
@@ -375,9 +378,7 @@ fn taylor_simplifier_caller(exp_ : Value) -> Value raise {
 ///|
 fn taylor_simplify_recurse(ps : Value) -> Value raise {
   if pscoefp(ps).truthy() {
-    return taylor2(
-      funcall(symval(q_taylor_simplifier), [rcdisrep(ps)]),
-    )
+    return taylor2(funcall(symval(q_taylor_simplifier), [rcdisrep(ps)]))
   }
   let mut datum = ps_data(ps)
   // We must treat multivars like 1, since they'll reappear again when we
@@ -460,11 +461,13 @@ fn setup_multivar_disrep(mrat_q : Value) -> Value raise {
         set(q_genvar, mrat_genvar(mrat_q)) |> ignore
       }
       mapc(
-        datum => if switch(q_multivar, datum).truthy() {
-          multivars = cons(car(datum), multivars)
-          // All genvar's corresponding to internally generated multivars
-          // must "disappear" when disrep'd.
-          putprop(int_gvar(datum), Fix(1L), q_disrep) |> ignore
+        datum => {
+          if switch(q_multivar, datum).truthy() {
+            multivars = cons(car(datum), multivars)
+            // All genvar's corresponding to internally generated multivars
+            // must "disappear" when disrep'd.
+            putprop(int_gvar(datum), Fix(1L), q_disrep) |> ignore
+          }
         },
         if mrat_q.truthy() {
           mrat_tlist(mrat_q)
@@ -501,19 +504,16 @@ fn taylor3(e : Value) -> Value raise {
     cons(car(e), mapcar(x => taylor3(x), cdr(e)))
   } else if symval(q_tlist) is Nil &&
     !eq(symval(q_exact_poly), q_user_specified) {
-    xcons(
-      prep1(e),
-      list([q_mrat, q_simp, symval(q_varlist), symval(q_genvar)]),
-    )
+    xcons(prep1(e), list([q_mrat, q_simp, symval(q_varlist), symval(q_genvar)]))
   } else {
     xcons(
       if symval(q_taylor_simplifier) is Nil {
         taylor2(e)
       } else {
         let e = taylor2(e)
-        with_specials([(q_exact_poly, Nil), (q_trunc_constants_q, Nil)], () => taylor_simplify_recurse(
-          e,
-        ))
+        with_specials([(q_exact_poly, Nil), (q_trunc_constants_q, Nil)], () => {
+          taylor_simplify_recurse(e)
+        })
       },
       list([
         q_mrat,
@@ -567,7 +567,12 @@ fn tlist_merge(tlists : Value) -> Value raise {
           set(
             q_tlist,
             cons(
-              list4(datum_var(temp), trunc_stack(temp), exp_pt(temp), switches(temp)),
+              list4(
+                datum_var(temp),
+                trunc_stack(temp),
+                exp_pt(temp),
+                switches(temp),
+              ),
               symval(q_tlist),
             ),
           )
@@ -702,7 +707,7 @@ fn hayat__taylor2(e : Value) -> Value raise {
     }
   }
   if eq(op, q_p_at) ||
-    {
+    ({
       let mut l = mapcar(x => car(x), symval(q_tlist))
       let mut all_free = true
       while !(l is Nil) {
@@ -713,7 +718,7 @@ fn hayat__taylor2(e : Value) -> Value raise {
         l = cdr(l)
       }
       all_free
-    } {
+    }) {
     return newsym(e)
   }
   // Taylor series aren't exact
@@ -833,7 +838,11 @@ fn re_taylor_recurse(ps : Value) -> Value raise {
 }
 
 ///|
-fn var_expand(var2 : Value, exp_ : Value, dont_truncate_q : Value) -> Value raise {
+fn var_expand(
+  var2 : Value,
+  exp_ : Value,
+  dont_truncate_q : Value,
+) -> Value raise {
   // exp must be a rational integer
   let mut exp_ = with_specials(
     [(q_d_keepfloat, Nil), (q_d_float, Nil), (q_modulus, Nil)],
@@ -845,10 +854,10 @@ fn var_expand(var2 : Value, exp_ : Value, dont_truncate_q : Value) -> Value rais
   } else if hayat__memq_arr(exp_pt(temp), [q_d_inf, q_d_minf, q_d_infinity]) {
     if switch(q_d_asymp, temp).truthy() {
       merr("taylor: cannot create an asymptotic expansion at infinity.", [])
-    } else if {
+    } else if ({
         exp_ = rcminus(exp_)
         e_gt(exp_, current_trunc(temp)).truthy()
-      } {
+      }) {
       rczero()
     } else {
       make_ps(
@@ -893,10 +902,7 @@ fn var_expand(var2 : Value, exp_ : Value, dont_truncate_q : Value) -> Value rais
     }
     psexpt(
       psplus(
-        pstimes(
-          first,
-          cons(list3(int_gvar(temp), Fix(1L), Fix(1L)), Fix(1L)),
-        ),
+        pstimes(first, cons(list3(int_gvar(temp), Fix(1L), Fix(1L)), Fix(1L))),
         taylor2(exp_pt(temp)),
       ),
       exp_,
@@ -904,10 +910,10 @@ fn var_expand(var2 : Value, exp_ : Value, dont_truncate_q : Value) -> Value rais
   } else if numberp(exp_pt(temp)) && zerop(exp_pt(temp)) {
     let mut exp_gt_trunc_q = false
     if e_gt(exp_, current_trunc(temp)).truthy() &&
-      {
+      ({
         exp_gt_trunc_q = true
         true
-      } &&
+      }) &&
       !dont_truncate_q.truthy() {
       rczero()
     } else {
@@ -1063,10 +1069,10 @@ fn hayat__try_expansion(arg : Value, func : Value) -> Value raise {
         let mut ans = atrigh(arg, func)
         let mut sgn : Value = Nil
         if eq(funame, q_p_atan) &&
-          {
+          ({
             sgn = ps_lt_sign(psarg)
             hayat__memq_arr(sgn, [q_d_pos, q_d_neg])
-          } {
+          }) {
           let c0 = rcdisrep(
             if psp(ans).truthy() {
               psterm(terms(ans), rczero())
@@ -1099,21 +1105,20 @@ fn hayat__try_expansion(arg : Value, func : Value) -> Value raise {
     // The following form need not be executed if psarg is really exact.
     // The constant problem does not allow one to determine this now, so we
     // always have to execute this currently.
-    let arg_trunc = if !(trunc_lvl(psarg) is Nil) && e_eq(funord, rcone()).truthy() {
+    let arg_trunc = if !(trunc_lvl(psarg) is Nil) &&
+      e_eq(funord, rcone()).truthy() {
       temp
     } else {
       e_(temp, e2=e_star(e1_(funord), argord))
     }
     let ps0 = psarg
-    psarg = mhayat__let_pw(
-      get_datum(get_key_var(gvar(ps0))),
-      arg_trunc,
-      () => if trunc_lvl(ps0) is Nil || e_gt(arg_trunc, trunc_lvl(ps0)).truthy() {
+    psarg = mhayat__let_pw(get_datum(get_key_var(gvar(ps0))), arg_trunc, () => {
+      if trunc_lvl(ps0) is Nil || e_gt(arg_trunc, trunc_lvl(ps0)).truthy() {
         taylor2(arg)
       } else {
         pstrunc(ps0)
-      },
-    )
+      }
+    })
     // We must recalculate argord since pstrunc may have "picked" a coeff
     // out of a constant monomial; e.g. this occurs in
     // taylor(sin(x+y),x,0,0,y,0,1) where psarg is (Y+...)*X^0+... which
@@ -1124,10 +1129,9 @@ fn hayat__try_expansion(arg : Value, func : Value) -> Value raise {
         // Only convert these to logarithmic form (done by ATRIGH) when
         // DIFF-EXPAND would fail (singularity at the expansion point).
         let r = with_special(q_silent_taylor_flag, t, () => {
-          let ans = catch_tag(q_tay_err, () => diff_expand(
-            ftake(funame, [arg]),
-            symval(q_tlist),
-          ))
+          let ans = catch_tag(q_tay_err, () => {
+            diff_expand(ftake(funame, [arg]), symval(q_tlist))
+          })
           // Objects thrown to the TAY-ERR tag have an atomic CAR, that's
           // how we can detect that we caught an error.
           if !(consp(ans) && atom(car(ans))) {
@@ -1498,9 +1502,9 @@ fn atrigh(arg : Value, func : Value) -> Value raise {
 ///|
 /// This should be in symbolic-expand!
 fn tay_exponentialize(arg : Value, fun : Value) -> Value raise {
-  let arg = with_specials([(q_d_exponentialize, t), (q_d_logarc, t)], () => meval(
-    list2(list1(fun), arg),
-  ))
+  let arg = with_specials([(q_d_exponentialize, t), (q_d_logarc, t)], () => {
+    meval(list2(list1(fun), arg))
+  })
   taylor2(arg)
 }
 
@@ -1518,7 +1522,7 @@ fn tsplus(l : Value) -> Value raise {
 ///|
 fn ts_formula(form : Value, var2 : Value, pw : Value) -> Value raise {
   let datum = get_datum(get_key_var(car(var2)))
-  mhayat__let_pw(datum, pw, () => taylor2(
-    subst(get_inverse(car(var2)), q_sp2var, form),
-  ))
+  mhayat__let_pw(datum, pw, () => {
+    taylor2(subst(get_inverse(car(var2)), q_sp2var, form))
+  })
 }

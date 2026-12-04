@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlasd2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasd2_zero : Double = 0.0
 
@@ -17,7 +16,43 @@ let dlasd2_eight : Double = 8.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASD2 (share/lapack/{blas,lapack}/dlasd2.lisp).
-pub fn dlasd2(nl : Int, nr : Int, sqre : Int, k : Int, d : FixedArray[Double], d_off : Int, z : FixedArray[Double], z_off : Int, alpha : Double, beta : Double, u : FixedArray[Double], u_off : Int, ldu : Int, vt : FixedArray[Double], vt_off : Int, ldvt : Int, dsigma : FixedArray[Double], dsigma_off : Int, u2 : FixedArray[Double], u2_off : Int, ldu2 : Int, vt2 : FixedArray[Double], vt2_off : Int, ldvt2 : Int, idxp : FixedArray[Int], idxp_off : Int, idx : FixedArray[Int], idx_off : Int, idxc : FixedArray[Int], idxc_off : Int, idxq : FixedArray[Int], idxq_off : Int, coltyp : FixedArray[Int], coltyp_off : Int, info : Int) -> (Int, Int) {
+pub fn dlasd2(
+  nl : Int32,
+  nr : Int32,
+  sqre : Int32,
+  k : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  alpha : Double,
+  beta : Double,
+  u : FixedArray[Double],
+  u_off : Int32,
+  ldu : Int32,
+  vt : FixedArray[Double],
+  vt_off : Int32,
+  ldvt : Int32,
+  dsigma : FixedArray[Double],
+  dsigma_off : Int32,
+  u2 : FixedArray[Double],
+  u2_off : Int32,
+  ldu2 : Int32,
+  vt2 : FixedArray[Double],
+  vt2_off : Int32,
+  ldvt2 : Int32,
+  idxp : FixedArray[Int32],
+  idxp_off : Int32,
+  idx : FixedArray[Int32],
+  idx_off : Int32,
+  idxc : FixedArray[Int32],
+  idxc_off : Int32,
+  idxq : FixedArray[Int32],
+  idxq_off : Int32,
+  coltyp : FixedArray[Int32],
+  coltyp_off : Int32,
+  info : Int32,
+) -> (Int32, Int32) {
   let mut k = k
   let mut info = info
   let mut c : Double = 0.0
@@ -27,21 +62,21 @@ pub fn dlasd2(nl : Int, nr : Int, sqre : Int, k : Int, d : FixedArray[Double], d
   let mut tau : Double = 0.0
   let mut tol : Double = 0.0
   let mut z1 : Double = 0.0
-  let mut ct : Int = 0
-  let mut i : Int = 0
-  let mut idxi : Int = 0
-  let mut idxj : Int = 0
-  let mut idxjp : Int = 0
-  let mut j : Int = 0
-  let mut jp : Int = 0
-  let mut jprev : Int = 0
-  let mut k2 : Int = 0
-  let mut m : Int = 0
-  let mut n : Int = 0
-  let mut nlp1 : Int = 0
-  let mut nlp2 : Int = 0
-  let ctot : FixedArray[Int] = FixedArray::make(4, 0)
-  let psm : FixedArray[Int] = FixedArray::make(4, 0)
+  let mut ct : Int32 = 0
+  let mut i : Int32 = 0
+  let mut idxi : Int32 = 0
+  let mut idxj : Int32 = 0
+  let mut idxjp : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jp : Int32 = 0
+  let mut jprev : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut m : Int32 = 0
+  let mut n : Int32 = 0
+  let mut nlp1 : Int32 = 0
+  let mut nlp2 : Int32 = 0
+  let ctot : FixedArray[Int32] = FixedArray::make(4, 0)
+  let psm : FixedArray[Int32] = FixedArray::make(4, 0)
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -51,10 +86,10 @@ pub fn dlasd2(nl : Int, nr : Int, sqre : Int, k : Int, d : FixedArray[Double], d
           info = -1
         } else if nr < 1 {
           info = -2
-        } else if (sqre != 1) && (sqre != 0) {
+        } else if sqre != 1 && sqre != 0 {
           info = -3
         }
-        n = (nl + nr) + 1
+        n = nl + nr + 1
         m = n + sqre
         if ldu < n {
           info = -10
@@ -71,21 +106,22 @@ pub fn dlasd2(nl : Int, nr : Int, sqre : Int, k : Int, d : FixedArray[Double], d
         }
         nlp1 = nl + 1
         nlp2 = nl + 2
-        z1 = alpha * vt[vt_off + ((nlp1 - 1) + ldvt * (nlp1 - 1))]
+        z1 = alpha * vt[vt_off + (nlp1 - 1 + ldvt * (nlp1 - 1))]
         z[z_off + (1 - 1)] = z1
         let mut cnt3 = i_max(0, (1 - nl + -1) / -1)
         i = nl
         while cnt3 > 0 {
-          z[z_off + ((i + 1) - 1)] = alpha * vt[vt_off + ((i - 1) + ldvt * (nlp1 - 1))]
-          d[d_off + ((i + 1) - 1)] = d[d_off + (i - 1)]
-          idxq[idxq_off + ((i + 1) - 1)] = idxq[idxq_off + (i - 1)] + 1
-          i = i + (-1)
+          z[z_off + (i + 1 - 1)] = alpha *
+            vt[vt_off + (i - 1 + ldvt * (nlp1 - 1))]
+          d[d_off + (i + 1 - 1)] = d[d_off + (i - 1)]
+          idxq[idxq_off + (i + 1 - 1)] = idxq[idxq_off + (i - 1)] + 1
+          i = i + -1
           cnt3 = cnt3 - 1
         }
         let mut cnt4 = i_max(0, (m - nlp2 + 1) / 1)
         i = nlp2
         while cnt4 > 0 {
-          z[z_off + (i - 1)] = beta * vt[vt_off + ((i - 1) + ldvt * (nlp2 - 1))]
+          z[z_off + (i - 1)] = beta * vt[vt_off + (i - 1 + ldvt * (nlp2 - 1))]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -113,32 +149,44 @@ pub fn dlasd2(nl : Int, nr : Int, sqre : Int, k : Int, d : FixedArray[Double], d
         let mut cnt8 = i_max(0, (n - 2 + 1) / 1)
         i = 2
         while cnt8 > 0 {
-          dsigma[dsigma_off + (i - 1)] = d[d_off + (idxq[idxq_off + (i - 1)] - 1)]
-          u2[u2_off + ((i - 1) + ldu2 * (1 - 1))] = z[z_off + (idxq[idxq_off + (i - 1)] - 1)]
-          idxc[idxc_off + (i - 1)] = coltyp[coltyp_off + (idxq[idxq_off + (i - 1)] - 1)]
+          dsigma[dsigma_off + (i - 1)] = d[d_off +
+            (idxq[idxq_off + (i - 1)] - 1)]
+          u2[u2_off + (i - 1 + ldu2 * (1 - 1))] = z[z_off +
+            (idxq[idxq_off + (i - 1)] - 1)]
+          idxc[idxc_off + (i - 1)] = coltyp[coltyp_off +
+            (idxq[idxq_off + (i - 1)] - 1)]
           i = i + 1
           cnt8 = cnt8 - 1
         }
-        dlamrg(nl, nr, dsigma, dsigma_off + (2 - 1), 1, 1, idx, idx_off + (2 - 1))
+        dlamrg(
+          nl,
+          nr,
+          dsigma,
+          dsigma_off + (2 - 1),
+          1,
+          1,
+          idx,
+          idx_off + (2 - 1),
+        )
         let mut cnt9 = i_max(0, (n - 2 + 1) / 1)
         i = 2
         while cnt9 > 0 {
           idxi = 1 + idx[idx_off + (i - 1)]
           d[d_off + (i - 1)] = dsigma[dsigma_off + (idxi - 1)]
-          z[z_off + (i - 1)] = u2[u2_off + ((idxi - 1) + ldu2 * (1 - 1))]
+          z[z_off + (i - 1)] = u2[u2_off + (idxi - 1 + ldu2 * (1 - 1))]
           coltyp[coltyp_off + (i - 1)] = idxc[idxc_off + (idxi - 1)]
           i = i + 1
           cnt9 = cnt9 - 1
         }
         eps = dlamch("Epsilon")
         tol = d_max(d_abs(alpha), d_abs(beta))
-        tol = (dlasd2_eight * eps) * (d_max(d_abs(d[d_off + (n - 1)]), tol))
+        tol = dlasd2_eight * eps * d_max(d_abs(d[d_off + (n - 1)]), tol)
         k = 1
         k2 = n + 1
         let mut cnt10 = i_max(0, (n - 2 + 1) / 1)
         j = 2
         while cnt10 > 0 {
-          if (d_abs(z[z_off + (j - 1)])) <= tol {
+          if d_abs(z[z_off + (j - 1)]) <= tol {
             k2 = k2 - 1
             idxp[idxp_off + (k2 - 1)] = j
             coltyp[coltyp_off + (j - 1)] = 4
@@ -168,50 +216,68 @@ pub fn dlasd2(nl : Int, nr : Int, sqre : Int, k : Int, d : FixedArray[Double], d
           pc2 = 3
           continue tb1~
         }
-        if (d_abs(z[z_off + (j - 1)])) <= tol {
+        if d_abs(z[z_off + (j - 1)]) <= tol {
           k2 = k2 - 1
           idxp[idxp_off + (k2 - 1)] = j
           coltyp[coltyp_off + (j - 1)] = 4
-        } else {
-          if (d_abs((d[d_off + (j - 1)] + (-d[d_off + (jprev - 1)])))) <= tol {
-            s = z[z_off + (jprev - 1)]
-            c = z[z_off + (j - 1)]
-            tau = dlapy2(c, s)
-            c = c / tau
-            s = (-s) / tau
-            z[z_off + (j - 1)] = tau
-            z[z_off + (jprev - 1)] = dlasd2_zero
-            idxjp = idxq[idxq_off + ((idx[idx_off + (jprev - 1)] + 1) - 1)]
-            idxj = idxq[idxq_off + ((idx[idx_off + (j - 1)] + 1) - 1)]
-            if idxjp <= nlp1 {
-              idxjp = idxjp - 1
-            }
-            if idxj <= nlp1 {
-              idxj = idxj - 1
-            }
-            drot(n, u, u_off + ((1 - 1) + ldu * (idxjp - 1)), 1, u, u_off + ((1 - 1) + ldu * (idxj - 1)), 1, c, s)
-            drot(m, vt, vt_off + ((idxjp - 1) + ldvt * (1 - 1)), ldvt, vt, vt_off + ((idxj - 1) + ldvt * (1 - 1)), ldvt, c, s)
-            if coltyp[coltyp_off + (j - 1)] != coltyp[coltyp_off + (jprev - 1)] {
-              coltyp[coltyp_off + (j - 1)] = 3
-            }
-            coltyp[coltyp_off + (jprev - 1)] = 4
-            k2 = k2 - 1
-            idxp[idxp_off + (k2 - 1)] = jprev
-            jprev = j
-          } else {
-            k = k + 1
-            u2[u2_off + ((k - 1) + ldu2 * (1 - 1))] = z[z_off + (jprev - 1)]
-            dsigma[dsigma_off + (k - 1)] = d[d_off + (jprev - 1)]
-            idxp[idxp_off + (k - 1)] = jprev
-            jprev = j
+        } else if d_abs(d[d_off + (j - 1)] + -d[d_off + (jprev - 1)]) <= tol {
+          s = z[z_off + (jprev - 1)]
+          c = z[z_off + (j - 1)]
+          tau = dlapy2(c, s)
+          c = c / tau
+          s = -s / tau
+          z[z_off + (j - 1)] = tau
+          z[z_off + (jprev - 1)] = dlasd2_zero
+          idxjp = idxq[idxq_off + (idx[idx_off + (jprev - 1)] + 1 - 1)]
+          idxj = idxq[idxq_off + (idx[idx_off + (j - 1)] + 1 - 1)]
+          if idxjp <= nlp1 {
+            idxjp = idxjp - 1
           }
+          if idxj <= nlp1 {
+            idxj = idxj - 1
+          }
+          drot(
+            n,
+            u,
+            u_off + (1 - 1 + ldu * (idxjp - 1)),
+            1,
+            u,
+            u_off + (1 - 1 + ldu * (idxj - 1)),
+            1,
+            c,
+            s,
+          )
+          drot(
+            m,
+            vt,
+            vt_off + (idxjp - 1 + ldvt * (1 - 1)),
+            ldvt,
+            vt,
+            vt_off + (idxj - 1 + ldvt * (1 - 1)),
+            ldvt,
+            c,
+            s,
+          )
+          if coltyp[coltyp_off + (j - 1)] != coltyp[coltyp_off + (jprev - 1)] {
+            coltyp[coltyp_off + (j - 1)] = 3
+          }
+          coltyp[coltyp_off + (jprev - 1)] = 4
+          k2 = k2 - 1
+          idxp[idxp_off + (k2 - 1)] = jprev
+          jprev = j
+        } else {
+          k = k + 1
+          u2[u2_off + (k - 1 + ldu2 * (1 - 1))] = z[z_off + (jprev - 1)]
+          dsigma[dsigma_off + (k - 1)] = d[d_off + (jprev - 1)]
+          idxp[idxp_off + (k - 1)] = jprev
+          jprev = j
         }
         pc2 = 2
         continue tb1~
       }
       3 => {
         k = k + 1
-        u2[u2_off + ((k - 1) + ldu2 * (1 - 1))] = z[z_off + (jprev - 1)]
+        u2[u2_off + (k - 1 + ldu2 * (1 - 1))] = z[z_off + (jprev - 1)]
         dsigma[dsigma_off + (k - 1)] = d[d_off + (jprev - 1)]
         idxp[idxp_off + (k - 1)] = jprev
         pc2 = 4
@@ -252,18 +318,40 @@ pub fn dlasd2(nl : Int, nr : Int, sqre : Int, k : Int, d : FixedArray[Double], d
         while cnt14 > 0 {
           jp = idxp[idxp_off + (j - 1)]
           dsigma[dsigma_off + (j - 1)] = d[d_off + (jp - 1)]
-          idxj = idxq[idxq_off + (((idx[idx_off + ((idxp[idxp_off + (idxc[idxc_off + (j - 1)] - 1)]) - 1)]) + 1) - 1)]
+          idxj = idxq[idxq_off +
+            (
+              idx[idx_off +
+              (idxp[idxp_off + (idxc[idxc_off + (j - 1)] - 1)] - 1)] +
+              1 -
+              1
+            )]
           if idxj <= nlp1 {
             idxj = idxj - 1
           }
-          dcopy(n, u, u_off + ((1 - 1) + ldu * (idxj - 1)), 1, u2, u2_off + ((1 - 1) + ldu2 * (j - 1)), 1)
-          dcopy(m, vt, vt_off + ((idxj - 1) + ldvt * (1 - 1)), ldvt, vt2, vt2_off + ((j - 1) + ldvt2 * (1 - 1)), ldvt2)
+          dcopy(
+            n,
+            u,
+            u_off + (1 - 1 + ldu * (idxj - 1)),
+            1,
+            u2,
+            u2_off + (1 - 1 + ldu2 * (j - 1)),
+            1,
+          )
+          dcopy(
+            m,
+            vt,
+            vt_off + (idxj - 1 + ldvt * (1 - 1)),
+            ldvt,
+            vt2,
+            vt2_off + (j - 1 + ldvt2 * (1 - 1)),
+            ldvt2,
+          )
           j = j + 1
           cnt14 = cnt14 - 1
         }
         dsigma[dsigma_off + (1 - 1)] = dlasd2_zero
         hlftol = tol / dlasd2_two
-        if (d_abs(dsigma[dsigma_off + (2 - 1)])) <= hlftol {
+        if d_abs(dsigma[dsigma_off + (2 - 1)]) <= hlftol {
           dsigma[dsigma_off + (2 - 1)] = hlftol
         }
         if m > n {
@@ -276,43 +364,97 @@ pub fn dlasd2(nl : Int, nr : Int, sqre : Int, k : Int, d : FixedArray[Double], d
             c = z1 / z[z_off + (1 - 1)]
             s = z[z_off + (m - 1)] / z[z_off + (1 - 1)]
           }
+        } else if d_abs(z1) <= tol {
+          z[z_off + (1 - 1)] = tol
         } else {
-          if (d_abs(z1)) <= tol {
-            z[z_off + (1 - 1)] = tol
-          } else {
-            z[z_off + (1 - 1)] = z1
-          }
+          z[z_off + (1 - 1)] = z1
         }
-        dcopy((k - 1), u2, u2_off + ((2 - 1) + ldu2 * (1 - 1)), 1, z, z_off + (2 - 1), 1)
+        dcopy(
+          k - 1,
+          u2,
+          u2_off + (2 - 1 + ldu2 * (1 - 1)),
+          1,
+          z,
+          z_off + (2 - 1),
+          1,
+        )
         dlaset("A", n, 1, dlasd2_zero, dlasd2_zero, u2, u2_off, ldu2)
-        u2[u2_off + ((nlp1 - 1) + ldu2 * (1 - 1))] = dlasd2_one
+        u2[u2_off + (nlp1 - 1 + ldu2 * (1 - 1))] = dlasd2_one
         if m > n {
           let mut cnt15 = i_max(0, (nlp1 - 1 + 1) / 1)
           i = 1
           while cnt15 > 0 {
-            vt[vt_off + ((m - 1) + ldvt * (i - 1))] = (-s) * vt[vt_off + ((nlp1 - 1) + ldvt * (i - 1))]
-            vt2[vt2_off + ((1 - 1) + ldvt2 * (i - 1))] = c * vt[vt_off + ((nlp1 - 1) + ldvt * (i - 1))]
+            vt[vt_off + (m - 1 + ldvt * (i - 1))] = -s *
+              vt[vt_off + (nlp1 - 1 + ldvt * (i - 1))]
+            vt2[vt2_off + (1 - 1 + ldvt2 * (i - 1))] = c *
+              vt[vt_off + (nlp1 - 1 + ldvt * (i - 1))]
             i = i + 1
             cnt15 = cnt15 - 1
           }
           let mut cnt16 = i_max(0, (m - nlp2 + 1) / 1)
           i = nlp2
           while cnt16 > 0 {
-            vt2[vt2_off + ((1 - 1) + ldvt2 * (i - 1))] = s * vt[vt_off + ((m - 1) + ldvt * (i - 1))]
-            vt[vt_off + ((m - 1) + ldvt * (i - 1))] = c * vt[vt_off + ((m - 1) + ldvt * (i - 1))]
+            vt2[vt2_off + (1 - 1 + ldvt2 * (i - 1))] = s *
+              vt[vt_off + (m - 1 + ldvt * (i - 1))]
+            vt[vt_off + (m - 1 + ldvt * (i - 1))] = c *
+              vt[vt_off + (m - 1 + ldvt * (i - 1))]
             i = i + 1
             cnt16 = cnt16 - 1
           }
         } else {
-          dcopy(m, vt, vt_off + ((nlp1 - 1) + ldvt * (1 - 1)), ldvt, vt2, vt2_off + ((1 - 1) + ldvt2 * (1 - 1)), ldvt2)
+          dcopy(
+            m,
+            vt,
+            vt_off + (nlp1 - 1 + ldvt * (1 - 1)),
+            ldvt,
+            vt2,
+            vt2_off + (1 - 1 + ldvt2 * (1 - 1)),
+            ldvt2,
+          )
         }
         if m > n {
-          dcopy(m, vt, vt_off + ((m - 1) + ldvt * (1 - 1)), ldvt, vt2, vt2_off + ((m - 1) + ldvt2 * (1 - 1)), ldvt2)
+          dcopy(
+            m,
+            vt,
+            vt_off + (m - 1 + ldvt * (1 - 1)),
+            ldvt,
+            vt2,
+            vt2_off + (m - 1 + ldvt2 * (1 - 1)),
+            ldvt2,
+          )
         }
         if n > k {
-          dcopy((n - k), dsigma, dsigma_off + ((k + 1) - 1), 1, d, d_off + ((k + 1) - 1), 1)
-          dlacpy("A", n, (n - k), u2, u2_off + ((1 - 1) + ldu2 * ((k + 1) - 1)), ldu2, u, u_off + ((1 - 1) + ldu * ((k + 1) - 1)), ldu)
-          dlacpy("A", (n - k), m, vt2, vt2_off + (((k + 1) - 1) + ldvt2 * (1 - 1)), ldvt2, vt, vt_off + (((k + 1) - 1) + ldvt * (1 - 1)), ldvt)
+          dcopy(
+            n - k,
+            dsigma,
+            dsigma_off + (k + 1 - 1),
+            1,
+            d,
+            d_off + (k + 1 - 1),
+            1,
+          )
+          dlacpy(
+            "A",
+            n,
+            n - k,
+            u2,
+            u2_off + (1 - 1 + ldu2 * (k + 1 - 1)),
+            ldu2,
+            u,
+            u_off + (1 - 1 + ldu * (k + 1 - 1)),
+            ldu,
+          )
+          dlacpy(
+            "A",
+            n - k,
+            m,
+            vt2,
+            vt2_off + (k + 1 - 1 + ldvt2 * (1 - 1)),
+            ldvt2,
+            vt,
+            vt_off + (k + 1 - 1 + ldvt * (1 - 1)),
+            ldvt,
+          )
         }
         let mut cnt17 = i_max(0, (4 - 1 + 1) / 1)
         j = 1
@@ -323,9 +465,7 @@ pub fn dlasd2(nl : Int, nr : Int, sqre : Int, k : Int, d : FixedArray[Double], d
         }
         return (k, info)
       }
-      5 => {
-        return (k, info)
-      }
+      5 => return (k, info)
       _ => panic()
     }
   }

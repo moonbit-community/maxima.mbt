@@ -2,7 +2,6 @@
 // share/odepack/src/dumsum.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DUMSUM (share/odepack/src/dumsum.lisp).
 pub fn dumsum(a : Double, b : Double, c : Double) -> Double {

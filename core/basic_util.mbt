@@ -23,7 +23,10 @@ fn recur_apply(fun : Value, e : Value) -> Value raise {
 /// and we do not wish to subst 3 for x inside integrand.
 fn subst_except_second_arg(x : Value, y : Value, z : Value) -> Value raise {
   let op = caar(z)
-  if memq(op, list([q_p_integrate, q_p_sum, q_p_product, q_p_limit, q_p_laplace])).truthy() {
+  if memq(
+      op,
+      list([q_p_integrate, q_p_sum, q_p_product, q_p_limit, q_p_laplace]),
+    ).truthy() {
     append(
       list([
         remove(q_simp, car(z)), // ensure resimplification after substitution
@@ -53,7 +56,10 @@ fn subst_except_second_arg(x : Value, y : Value, z : Value) -> Value raise {
       },
       cons(
         list1(q_mlist),
-        mapcar(e => list([first(e), second(e), subst1(x, y, third(e))]), at_eqns_list),
+        mapcar(
+          e => list([first(e), second(e), subst1(x, y, third(e))]),
+          at_eqns_list,
+        ),
       ),
     ])
   } else if eq(op, q_p_derivative) {
@@ -75,7 +81,7 @@ fn subst_except_second_arg(x : Value, y : Value, z : Value) -> Value raise {
     let pairs = Collector::new()
     let mut v = diff_vars
     let mut n = diff_degrees.result()
-    while v is Cons({ car: vv, cdr: vd }) && n is Cons({ car: nn, cdr: nd }) {
+    while v is Cons({ car: vv, cdr: vd, }) && n is Cons({ car: nn, cdr: nd, }) {
       pairs.append_list(list2(vv, subst1(x, y, nn)))
       v = vd
       n = nd
@@ -148,16 +154,17 @@ fn subst1(x : Value, y : Value, z : Value) -> Value raise {
     if numberp(x) ||
       memq(x, list([t, Nil, q_d__pcte, q_d__pctpi, q_d__pcti])).truthy() ||
       (!atom(x) && !(eq(car(x), q_lambda) || eq(caar(x), q_lambda))) {
-      if (memq(q_array, cdar(z)).truthy() &&
-        (
-          (mnump(x).truthy() && symval(q_d_subnumsimp).truthy()) ||
-          (!mnump(x).truthy() && !atom(x))
-        )) ||
+      if (
+          memq(q_array, cdar(z)).truthy() &&
+          (
+            (mnump(x).truthy() && symval(q_d_subnumsimp).truthy()) ||
+            (!mnump(x).truthy() && !atom(x))
+          )
+        ) ||
         d_subvarp(x).truthy() {
-        with_special(q_substp, q_mqapply, () => subst0(
-          list_star([list1(q_mqapply), x, margs]),
-          z,
-        ))
+        with_special(q_substp, q_mqapply, () => {
+          subst0(list_star([list1(q_mqapply), x, margs]), z)
+        })
       } else {
         merr("subst: cannot substitute ~M for operator ~M in expression ~M", [
           x, y, z,
@@ -242,9 +249,9 @@ fn maxima_substitute(x : Value, y : Value, z : Value) -> Value raise {
     let mut y = y
     let mut z = z
     if mnump(y).truthy() && num_eq(signum1(y), Fix(1L)) {
-      z = with_specials([(q_d_sqrtdispflag, Nil), (q_d_pfeformat, t)], () => nformat_all(
-        z,
-      ))
+      z = with_specials([(q_d_sqrtdispflag, Nil), (q_d_pfeformat, t)], () => {
+        nformat_all(z)
+      })
     }
     let e = if atom(y) {
       if equal(y, Fix(-1L)) {
@@ -289,7 +296,7 @@ fn substitutel(l1 : Value, l2 : Value, e : Value) -> Value raise {
   let mut l1 = l1
   let mut l2 = l2
   let mut e = e
-  while l1 is Cons({ car: a, cdr: d }) {
+  while l1 is Cons({ car: a, cdr: d, }) {
     e = maxima_substitute(a, car(l2), e)
     l1 = d
     l2 = cdr(l2)

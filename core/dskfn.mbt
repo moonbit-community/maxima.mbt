@@ -5,13 +5,11 @@
 
 ///|
 fn infolstchk(x : Value) -> Value raise {
-  let iteml = if !(
-      x.truthy() &&
-      (
-        memq(car(x), list([q_d_all, q_d_contexts])).truthy() ||
-        memq(car(x), cdr(symval(q_d_infolists))).truthy()
-      )
-    ) {
+  let iteml = if !(x.truthy() &&
+    (
+      memq(car(x), list([q_d_all, q_d_contexts])).truthy() ||
+      memq(car(x), cdr(symval(q_d_infolists))).truthy()
+    )) {
     t
   } else if eq(car(x), q_d_all) {
     infolstchk(
@@ -27,7 +25,9 @@ fn infolstchk(x : Value) -> Value raise {
     reverse(cdr(symval(q_d_labels)))
   } else if memq(
       car(x),
-      list([q_d_functions, q_d_macros, q_d_gradefs, q_d_dependencies, q_d_structures]),
+      list([
+        q_d_functions, q_d_macros, q_d_gradefs, q_d_dependencies, q_d_structures,
+      ]),
     ).truthy() {
     mapcar(e => caar(e), cdr(symval(car(x))))
   } else if eq(car(x), q_d_contexts) {
@@ -63,14 +63,16 @@ fn dskfn__with_io_syntax(f : () -> Value raise) -> Value raise {
 /// The macro WITH-MAXIMA-IO-SYNTAX called as a function: FORMS is a list of
 /// Maxima forms (or a function value) evaluated with that syntax.
 fn with_maxima_io_syntax(forms : Value) -> Value raise {
-  dskfn__with_io_syntax(() => match forms {
-    Func(_) => funcall(forms, [])
-    _ => {
-      let mut v : Value = Nil
-      for f in forms.iter() {
-        v = meval(f)
+  dskfn__with_io_syntax(() => {
+    match forms {
+      Func(_) => funcall(forms, [])
+      _ => {
+        let mut v : Value = Nil
+        for f in forms.iter() {
+          v = meval(f)
+        }
+        v
       }
-      v
     }
   })
 }
@@ -117,18 +119,13 @@ fn dsksetup(x : Value, fn_ : Value, fname : Value) -> Value raise {
     }
     let list_ = list1(car(x))
     let x = cdr(x)
-    let write = () => {
-      let old = if append_ && probe_file(path) { read_file(path) } else { "" }
-      write_file(path, old + get_output_stream_string(savefile))
-    }
-    let r = mload__errset(() => dskstore(x, list_)) catch {
-      e => {
-        write()
-        raise e
+    {
+      defer {
+        let old = if append_ && probe_file(path) { read_file(path) } else { "" }
+        write_file(path, old + get_output_stream_string(savefile))
       }
+      mload__errset(() => dskstore(x, list_)) |> ignore
     }
-    ignore(r)
-    write()
     Str(suprv1__truename(path))
   })
 }
@@ -213,7 +210,8 @@ fn dskstore(x : Value, list_ : Value) -> Value raise {
       dskdefprop(rename, val, q_reversealias) |> ignore
       pradd2lnc(rename, q_d_aliases) |> ignore
       dskdefprop(val, rename, q_alias) |> ignore
-      if symval(q_greatorder).truthy() && !assq(q_greatorder, alrdystrd).truthy() {
+      if symval(q_greatorder).truthy() &&
+        !assq(q_greatorder, alrdystrd).truthy() {
         x = list_star([Nil, q_greatorder, cdr(x)])
       }
       if symval(q_lessorder).truthy() && !assq(q_lessorder, alrdystrd).truthy() {
@@ -297,7 +295,8 @@ fn dskstore(x : Value, list_ : Value) -> Value raise {
       dskdefprop(rename, grad, q_grad) |> ignore
       pradd2lnc(cons(list1(rename), car(grad)), q_d_gradefs) |> ignore
     }
-    if get(item, q_data).truthy() && !memq(item, cdr(symval(q_d_contexts))).truthy() {
+    if get(item, q_data).truthy() &&
+      !memq(item, cdr(symval(q_d_contexts))).truthy() {
       let facts = cdr(d_facts(ctxt=item))
       if facts.truthy() {
         fasprin(list([q_restore_facts, list([q_quote, facts])])) |> ignore
@@ -309,7 +308,8 @@ fn dskstore(x : Value, list_ : Value) -> Value raise {
     if memq(item, cdr(symval(q_d_contexts))).truthy() {
       let facts = with_special(q_context, item, () => cdr(d_facts(ctxt=item)))
       if facts.truthy() {
-        fasprint(t, list([q_dsksetq, q_d_context, list([q_quote, item])])) |> ignore
+        fasprint(t, list([q_dsksetq, q_d_context, list([q_quote, item])]))
+        |> ignore
         if memq(item, cdr(symval(q_d_activecontexts))).truthy() {
           fasprint(t, list([q_d_activate, list([q_quote, item])])) |> ignore
         }
@@ -318,16 +318,7 @@ fn dskstore(x : Value, list_ : Value) -> Value raise {
     }
     mpropschk(item, rename) |> ignore
     if !get(item, q_verb).truthy() {
-      nconc(
-        list_,
-        list1(
-          if nitemfl.truthy() {
-            nitemfl
-          } else {
-            getop(item)
-          },
-        ),
-      )
+      nconc(list_, list1(if nitemfl.truthy() { nitemfl } else { getop(item) }))
       |> ignore
     }
     x = cdr(x)
@@ -340,7 +331,7 @@ fn dskstore(x : Value, list_ : Value) -> Value raise {
 fn dskfn__nothing_to_store(item : Value) -> Bool raise {
   let unset = !boundp(item) ||
     (eq(item, q_d_ratvars) && symval(q_varlist) is Nil) ||
-    {
+    ({
       let val = symval(item)
       (eq(item, q_d_dontfactor) && cdr(val) is Nil) ||
       (
@@ -349,7 +340,7 @@ fn dskfn__nothing_to_store(item : Value) -> Bool raise {
       ) ||
       (eq(item, q_d_features) && alike(cdr(val), symval(q_featurel)).truthy()) ||
       (eq(item, q_d_default_let_rule_package) && eq(item, val))
-    }
+    })
   if !unset {
     return false
   }
@@ -361,7 +352,9 @@ fn dskfn__nothing_to_store(item : Value) -> Bool raise {
   }
   if getl(
       item,
-      list([q_operators, q_reversealias, q_grad, q_noun, q_verb, q_expr, q_op, q_data]),
+      list([
+        q_operators, q_reversealias, q_grad, q_noun, q_verb, q_expr, q_op, q_data,
+      ]),
     ).truthy() {
     return false
   }
@@ -370,9 +363,9 @@ fn dskfn__nothing_to_store(item : Value) -> Bool raise {
   }
   !memq(item, cdr(symval(q_d_contexts))).truthy() ||
   !eq(item, q_d_initial) ||
-  with_special(q_context, q_d_initial, () => lbool(
-    cdr(d_facts(ctxt=q_d_initial)) is Nil,
-  )).truthy()
+  with_special(q_context, q_d_initial, () => {
+    lbool(cdr(d_facts(ctxt=q_d_initial)) is Nil)
+  }).truthy()
 }
 
 ///|
@@ -381,7 +374,11 @@ fn dskatom(item : Value, rename : Value, val : Value) -> Value raise {
   if eq(item, q_d_ratvars) {
     fasprint(
       t,
-      list([q_setq, q_varlist, list([q_append, q_varlist, q(symval(q_varlist))])]),
+      list([
+        q_setq,
+        q_varlist,
+        list([q_append, q_varlist, q(symval(q_varlist))]),
+      ]),
     )
     |> ignore
     fasprint(
@@ -399,16 +396,18 @@ fn dskatom(item : Value, rename : Value, val : Value) -> Value raise {
     |> ignore
     pradd2lnc(item, q_d_myoptions) |> ignore
   } else if eq(item, q_tellratlist) {
-    fasprin(list([q_setq, q_tellratlist, list([q_nconc, q(val), q_tellratlist])]))
+    fasprin(
+      list([q_setq, q_tellratlist, list([q_nconc, q(val), q_tellratlist])]),
+    )
     |> ignore
     pradd2lnc(q_tellratlist, q_d_myoptions) |> ignore
   } else if eq(item, q_ear_alphabet) {
-    fasprin(list([q_setq, q_ear_alphabet, list([q_nconc, q(val), q_ear_alphabet])]))
+    fasprin(
+      list([q_setq, q_ear_alphabet, list([q_nconc, q(val), q_ear_alphabet])]),
+    )
     |> ignore
   } else if eq(item, q_n_starratweights) {
-    fasprin(
-      list([q_apply, list([q_function, q_d_ratweight]), q(dot2l(val))]),
-    )
+    fasprin(list([q_apply, list([q_function, q_d_ratweight]), q(dot2l(val))]))
     |> ignore
   } else if eq(item, q_d_features) {
     for var_ in cdr(symval(q_d_features)).iter() {
@@ -493,7 +492,12 @@ fn mpropschk(item : Value, rename : Value) -> Value raise {
 }
 
 ///|
-fn dskary(item : Value, rename : Value, val : Value, ind : Value) -> Value raise {
+fn dskary(
+  item : Value,
+  rename : Value,
+  val : Value,
+  ind : Value,
+) -> Value raise {
   // Some small forms ordinarily non-EQ for fasdump must be output in proper
   // sequence with the big mungeables.
   let ary = if eq(ind, q_array) && get(item, q_array).truthy() {
@@ -522,7 +526,8 @@ fn dskary(item : Value, rename : Value, val : Value, ind : Value) -> Value raise
     list_star([q_n_stararray, ary, list([q_quote, car(dims)]), cdr(dims)]),
   )
   |> ignore
-  fasprint(t, list([q_fillarray, ary, list([q_quote, listarray(val)])])) |> ignore
+  fasprint(t, list([q_fillarray, ary, list([q_quote, listarray(val)])]))
+  |> ignore
   let val1 = get(item, q_array_mode)
   if val1.truthy() {
     fasprint(t, list([q_defprop, cadr(rename), val1, q_array_mode])) |> ignore
@@ -532,11 +537,9 @@ fn dskary(item : Value, rename : Value, val : Value, ind : Value) -> Value raise
 
 ///|
 fn extopchk(item : Value, val : Value) -> Value raise {
-  if !(
-      get(item, q_nud).truthy() ||
-      get(item, q_led).truthy() ||
-      get(item, q_lbp).truthy()
-    ) {
+  if !(get(item, q_nud).truthy() ||
+    get(item, q_led).truthy() ||
+    get(item, q_lbp).truthy()) {
     return Nil
   }
   fasprin(list([q_define_symbol, list([q_quote, val])])) |> ignore

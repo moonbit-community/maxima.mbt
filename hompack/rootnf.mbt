@@ -2,44 +2,107 @@
 // share/{hompack/lisp,lapack/blas}/rootnf.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let rootnf_limit : Int = 20
+let rootnf_limit : Int32 = 20
 
 ///|
 fn rootnf_dd01(f0 : Double, f1 : Double, dels : Double) -> Double {
-  (f1 + (-f0)) / dels
+  (f1 + -f0) / dels
 }
 
 ///|
-fn rootnf_dd001(f0 : Double, fp0 : Double, f1 : Double, dels : Double) -> Double {
-  ((rootnf_dd01(f0, f1, dels)) - fp0) / dels
+fn rootnf_dd001(
+  f0 : Double,
+  fp0 : Double,
+  f1 : Double,
+  dels : Double,
+) -> Double {
+  (rootnf_dd01(f0, f1, dels) - fp0) / dels
 }
 
 ///|
-fn rootnf_dd011(f0 : Double, f1 : Double, fp1 : Double, dels : Double) -> Double {
-  (fp1 - (rootnf_dd01(f0, f1, dels))) / dels
+fn rootnf_dd011(
+  f0 : Double,
+  f1 : Double,
+  fp1 : Double,
+  dels : Double,
+) -> Double {
+  (fp1 - rootnf_dd01(f0, f1, dels)) / dels
 }
 
 ///|
-fn rootnf_dd0011(f0 : Double, fp0 : Double, f1 : Double, fp1 : Double, dels : Double) -> Double {
-  ((rootnf_dd011(f0, f1, fp1, dels)) - (rootnf_dd001(f0, fp0, f1, dels))) / dels
+fn rootnf_dd0011(
+  f0 : Double,
+  fp0 : Double,
+  f1 : Double,
+  fp1 : Double,
+  dels : Double,
+) -> Double {
+  (rootnf_dd011(f0, f1, fp1, dels) - rootnf_dd001(f0, fp0, f1, dels)) / dels
 }
 
 ///|
-fn rootnf_qofs(f0 : Double, fp0 : Double, f1 : Double, fp1 : Double, dels : Double, s : Double) -> Double {
-  ((((((rootnf_dd0011(f0, fp0, f1, fp1, dels)) * (s - dels)) + (rootnf_dd001(f0, fp0, f1, dels))) * s) + fp0) * s) + f0
+fn rootnf_qofs(
+  f0 : Double,
+  fp0 : Double,
+  f1 : Double,
+  fp1 : Double,
+  dels : Double,
+  s : Double,
+) -> Double {
+  (
+    (
+      rootnf_dd0011(f0, fp0, f1, fp1, dels) * (s - dels) +
+      rootnf_dd001(f0, fp0, f1, dels)
+    ) *
+    s +
+    fp0
+  ) *
+  s +
+  f0
 }
 
 ///|
 /// Translated from HOMPACK routine ROOTNF (share/{hompack/lisp,lapack/blas}/rootnf.lisp).
-pub fn rootnf(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double, y : FixedArray[Double], y_off : Int, yp : FixedArray[Double], yp_off : Int, yold : FixedArray[Double], yold_off : Int, ypold : FixedArray[Double], ypold_off : Int, a : FixedArray[Double], a_off : Int, qr : FixedArray[Double], qr_off : Int, alpha : FixedArray[Double], alpha_off : Int, tz : FixedArray[Double], tz_off : Int, pivot : FixedArray[Int], pivot_off : Int, w : FixedArray[Double], w_off : Int, wp : FixedArray[Double], wp_off : Int, par : FixedArray[Double], par_off : Int, ipar : FixedArray[Int], ipar_off : Int) -> (Int, Int) raise {
+pub fn rootnf(
+  n : Int32,
+  nfe : Int32,
+  iflag : Int32,
+  relerr : Double,
+  abserr : Double,
+  y : FixedArray[Double],
+  y_off : Int32,
+  yp : FixedArray[Double],
+  yp_off : Int32,
+  yold : FixedArray[Double],
+  yold_off : Int32,
+  ypold : FixedArray[Double],
+  ypold_off : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  qr : FixedArray[Double],
+  qr_off : Int32,
+  alpha : FixedArray[Double],
+  alpha_off : Int32,
+  tz : FixedArray[Double],
+  tz_off : Int32,
+  pivot : FixedArray[Int32],
+  pivot_off : Int32,
+  w : FixedArray[Double],
+  w_off : Int32,
+  wp : FixedArray[Double],
+  wp_off : Int32,
+  par : FixedArray[Double],
+  par_off : Int32,
+  ipar : FixedArray[Int32],
+  ipar_off : Int32,
+) -> (Int32, Int32) raise {
   let mut nfe = nfe
   let mut iflag = iflag
-  let mut judy : Int = 0
-  let mut jw : Int = 0
-  let mut lcode : Int = 0
-  let mut np1 : Int = 0
+  let mut judy : Int32 = 0
+  let mut jw : Int32 = 0
+  let mut lcode : Int32 = 0
+  let mut np1 : Int32 = 0
   let mut aerr : Double = 0.0
   let mut dels : Double = 0.0
   let f0 : Double = 0.0
@@ -67,19 +130,22 @@ pub fn rootnf(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double,
           let mut cnt5 = i_max(0, (np1 - 1 + 1) / 1)
           jw = 1
           while cnt5 > 0 {
-            tz[tz_off + (jw - 1)] = y[y_off + (jw - 1)] - yold[yold_off + (jw - 1)]
+            tz[tz_off + (jw - 1)] = y[y_off + (jw - 1)] -
+              yold[yold_off + (jw - 1)]
             jw = jw + 1
             cnt5 = cnt5 - 1
           }
           dels = dnrm2(np1, tz, tz_off, 1)
-          sa = (Float::from_double(0.0)).to_double()
+          sa = Float::from_double(0.0).to_double()
           sb = dels
           lcode = 1
           pc4 = 1
           continue tb3~
         }
         1 => {
-          let (mv6, mv7, mv8, mv9) = root(sout, qsout, sa, sb, rerr, aerr, lcode)
+          let (mv6, mv7, mv8, mv9) = root(
+            sout, qsout, sa, sb, rerr, aerr, lcode,
+          )
           sout = mv6
           sa = mv7
           sb = mv8
@@ -88,7 +154,15 @@ pub fn rootnf(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double,
             pc4 = 2
             continue tb3~
           }
-          qsout = (rootnf_qofs(yold[yold_off + (1 - 1)], ypold[ypold_off + (1 - 1)], y[y_off + (1 - 1)], yp[yp_off + (1 - 1)], dels, sout)) - ((Float::from_double(1.0)).to_double())
+          qsout = rootnf_qofs(
+              yold[yold_off + (1 - 1)],
+              ypold[ypold_off + (1 - 1)],
+              y[y_off + (1 - 1)],
+              yp[yp_off + (1 - 1)],
+              dels,
+              sout,
+            ) -
+            Float::from_double(1.0).to_double()
           pc4 = 1
           continue tb3~
         }
@@ -100,11 +174,22 @@ pub fn rootnf(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double,
           let mut cnt10 = i_max(0, (np1 - 1 + 1) / 1)
           jw = 1
           while cnt10 > 0 {
-            w[w_off + (jw - 1)] = rootnf_qofs(yold[yold_off + (jw - 1)], ypold[ypold_off + (jw - 1)], y[y_off + (jw - 1)], yp[yp_off + (jw - 1)], dels, sa)
+            w[w_off + (jw - 1)] = rootnf_qofs(
+              yold[yold_off + (jw - 1)],
+              ypold[ypold_off + (jw - 1)],
+              y[y_off + (jw - 1)],
+              yp[yp_off + (jw - 1)],
+              dels,
+              sa,
+            )
             jw = jw + 1
             cnt10 = cnt10 - 1
           }
-          let (mv11, mv12, mv13) = tangnf(sa, w, w_off, wp, wp_off, ypold, ypold_off, a, a_off, qr, qr_off, alpha, alpha_off, tz, tz_off, pivot, pivot_off, nfe, n, iflag, par, par_off, ipar, ipar_off)
+          let (mv11, mv12, mv13) = tangnf(
+            sa, w, w_off, wp, wp_off, ypold, ypold_off, a, a_off, qr, qr_off, alpha,
+            alpha_off, tz, tz_off, pivot, pivot_off, nfe, n, iflag, par, par_off,
+            ipar, ipar_off,
+          )
           sa = mv11
           nfe = mv12
           iflag = mv13
@@ -118,7 +203,11 @@ pub fn rootnf(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double,
             jw = jw + 1
             cnt14 = cnt14 - 1
           }
-          let (mv15, mv16, mv17) = tangnf(sa, w, w_off, wp, wp_off, ypold, ypold_off, a, a_off, qr, qr_off, alpha, alpha_off, tz, tz_off, pivot, pivot_off, nfe, n, iflag, par, par_off, ipar, ipar_off)
+          let (mv15, mv16, mv17) = tangnf(
+            sa, w, w_off, wp, wp_off, ypold, ypold_off, a, a_off, qr, qr_off, alpha,
+            alpha_off, tz, tz_off, pivot, pivot_off, nfe, n, iflag, par, par_off,
+            ipar, ipar_off,
+          )
           sa = mv15
           nfe = mv16
           iflag = mv17
@@ -132,7 +221,10 @@ pub fn rootnf(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double,
             jw = jw + 1
             cnt18 = cnt18 - 1
           }
-          if ((d_abs((w[w_off + (1 - 1)] + ((-(Float::from_double(1.0))).to_double())))) <= (rerr + aerr)) && ((dnrm2(n, tz, tz_off + (2 - 1), 1)) <= ((rerr * (dnrm2(n, w, w_off + (2 - 1), 1))) + aerr)) {
+          if d_abs(w[w_off + (1 - 1)] + (-Float::from_double(1.0)).to_double()) <=
+            rerr + aerr &&
+            dnrm2(n, tz, tz_off + (2 - 1), 1) <=
+            rerr * dnrm2(n, w, w_off + (2 - 1), 1) + aerr {
             let mut cnt19 = i_max(0, (np1 - 1 + 1) / 1)
             jw = 1
             while cnt19 > 0 {
@@ -142,7 +234,9 @@ pub fn rootnf(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double,
             }
             return (nfe, iflag)
           }
-          if ((yold[yold_off + (1 - 1)] + ((-(Float::from_double(1.0))).to_double())) * (w[w_off + (1 - 1)] + ((-(Float::from_double(1.0))).to_double()))) > ((Float::from_double(0.0)).to_double()) {
+          if (yold[yold_off + (1 - 1)] + (-Float::from_double(1.0)).to_double()) *
+            (w[w_off + (1 - 1)] + (-Float::from_double(1.0)).to_double()) >
+            Float::from_double(0.0).to_double() {
             let mut cnt20 = i_max(0, (np1 - 1 + 1) / 1)
             jw = 1
             while cnt20 > 0 {

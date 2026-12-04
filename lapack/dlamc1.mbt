@@ -2,25 +2,29 @@
 // share/lapack/{blas,lapack}/dlamc1.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dlamc1_lieee1 : Ref[Bool] = { val: false, }
 
 ///|
-let dlamc1_lieee1 : Ref[Bool] = { val: false }
+let dlamc1_lbeta : Ref[Int32] = { val: 0, }
 
 ///|
-let dlamc1_lbeta : Ref[Int] = { val: 0 }
+let dlamc1_lrnd : Ref[Bool] = { val: false, }
 
 ///|
-let dlamc1_lrnd : Ref[Bool] = { val: false }
+let dlamc1_lt_ : Ref[Int32] = { val: 0, }
 
 ///|
-let dlamc1_lt_ : Ref[Int] = { val: 0 }
-
-///|
-let dlamc1_first_ : Ref[Bool] = { val: true }
+let dlamc1_first_ : Ref[Bool] = { val: true, }
 
 ///|
 /// Translated from BLAS/LAPACK routine DLAMC1 (share/lapack/{blas,lapack}/dlamc1.lisp).
-pub fn dlamc1(beta : Int, t_ : Int, rnd : Bool, ieee1 : Bool) -> (Int, Int, Bool, Bool) {
+pub fn dlamc1(
+  beta : Int32,
+  t_ : Int32,
+  rnd : Bool,
+  ieee1 : Bool,
+) -> (Int32, Int32, Bool, Bool) {
   let mut beta = beta
   let mut t_ = t_
   let mut rnd = rnd
@@ -69,23 +73,23 @@ pub fn dlamc1(beta : Int, t_ : Int, rnd : Bool, ieee1 : Bool) -> (Int, Int, Bool
           qtr = one / 4.0
           savec = c
           c = dlamc3(c, -a)
-          dlamc1_lbeta.val = f_int((c + qtr))
+          dlamc1_lbeta.val = f_int(c + qtr)
           b = dlamc1_lbeta.val.to_double()
-          f = dlamc3((b / 2.0), ((-b) / 100.0))
+          f = dlamc3(b / 2.0, -b / 100.0)
           c = dlamc3(f, a)
           if c == a {
             dlamc1_lrnd.val = true
           } else {
             dlamc1_lrnd.val = false
           }
-          f = dlamc3((b / 2.0), (b / 100.0))
+          f = dlamc3(b / 2.0, b / 100.0)
           c = dlamc3(f, a)
-          if dlamc1_lrnd.val && (c == a) {
+          if dlamc1_lrnd.val && c == a {
             dlamc1_lrnd.val = false
           }
-          t1 = dlamc3((b / 2.0), a)
-          t2 = dlamc3((b / 2.0), savec)
-          dlamc1_lieee1.val = (t1 == a) && (t2 > savec) && dlamc1_lrnd.val
+          t1 = dlamc3(b / 2.0, a)
+          t2 = dlamc3(b / 2.0, savec)
+          dlamc1_lieee1.val = t1 == a && t2 > savec && dlamc1_lrnd.val
           dlamc1_lt_.val = 0
           a = 1.0
           c = 1.0
@@ -95,7 +99,7 @@ pub fn dlamc1(beta : Int, t_ : Int, rnd : Bool, ieee1 : Bool) -> (Int, Int, Bool
         3 => {
           if c == one {
             dlamc1_lt_.val = dlamc1_lt_.val + 1
-            a = a * (dlamc1_lbeta.val.to_double())
+            a = a * dlamc1_lbeta.val.to_double()
             c = dlamc3(a, one)
             c = dlamc3(c, -a)
             pc3 = 3

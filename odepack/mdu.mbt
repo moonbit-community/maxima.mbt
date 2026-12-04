@@ -2,24 +2,38 @@
 // share/odepack/src/mdu.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine MDU (share/odepack/src/mdu.lisp).
-pub fn mdu(ek : Int, dmin : Int, v : FixedArray[Int], v_off : Int, l : FixedArray[Int], l_off : Int, head : FixedArray[Int], head_off : Int, last_ : FixedArray[Int], last__off : Int, next : FixedArray[Int], next_off : Int, mark : FixedArray[Int], mark_off : Int) -> Int {
+pub fn mdu(
+  ek : Int32,
+  dmin : Int32,
+  v : FixedArray[Int32],
+  v_off : Int32,
+  l : FixedArray[Int32],
+  l_off : Int32,
+  head : FixedArray[Int32],
+  head_off : Int32,
+  last_ : FixedArray[Int32],
+  last__off : Int32,
+  next : FixedArray[Int32],
+  next_off : Int32,
+  mark : FixedArray[Int32],
+  mark_off : Int32,
+) -> Int32 {
   let mut dmin = dmin
-  let mut tag : Int = 0
-  let mut vi : Int = 0
-  let mut evi : Int = 0
-  let mut dvi : Int = 0
-  let mut s : Int = 0
-  let mut es : Int = 0
-  let mut b : Int = 0
-  let mut vb : Int = 0
-  let mut ilp : Int = 0
-  let mut ilpmax : Int = 0
-  let mut blp : Int = 0
-  let mut blpmax : Int = 0
-  let mut i : Int = 0
+  let mut tag : Int32 = 0
+  let mut vi : Int32 = 0
+  let mut evi : Int32 = 0
+  let mut dvi : Int32 = 0
+  let mut s : Int32 = 0
+  let mut es : Int32 = 0
+  let mut b : Int32 = 0
+  let mut vb : Int32 = 0
+  let mut ilp : Int32 = 0
+  let mut ilpmax : Int32 = 0
+  let mut blp : Int32 = 0
+  let mut blpmax : Int32 = 0
+  let mut i : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -126,7 +140,9 @@ pub fn mdu(ek : Int, dmin : Int, v : FixedArray[Int], v_off : Int, l : FixedArra
               }
               7 => {
                 evi = last_[last__off + (vi - 1)]
-                dvi = (last_[last__off + (ek - 1)] + last_[last__off + (evi - 1)]) + mark[mark_off + (evi - 1)]
+                dvi = last_[last__off + (ek - 1)] +
+                  last_[last__off + (evi - 1)] +
+                  mark[mark_off + (evi - 1)]
                 mark[mark_off + (evi - 1)] = 0
                 pc5 = 8
                 continue tb4~
@@ -152,12 +168,8 @@ pub fn mdu(ek : Int, dmin : Int, v : FixedArray[Int], v_off : Int, l : FixedArra
         pc2 = 1
         continue tb1~
       }
-      1 => {
-        return dmin
-      }
-      2 => {
-        return dmin
-      }
+      1 => return dmin
+      2 => return dmin
       _ => panic()
     }
   }

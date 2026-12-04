@@ -2,58 +2,65 @@
 // share/{hompack/lisp,lapack/blas}/root.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let root_ic : Ref[Int32] = { val: 0, }
 
 ///|
-let root_ic : Ref[Int] = { val: 0 }
+let root_kount : Ref[Int32] = { val: 0, }
 
 ///|
-let root_kount : Ref[Int] = { val: 0 }
+let root_a : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_a : Ref[Double] = { val: 0.0 }
+let root_acbs : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_acbs : Ref[Double] = { val: 0.0 }
+let root_acmb : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_acmb : Ref[Double] = { val: 0.0 }
+let root_ae : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_ae : Ref[Double] = { val: 0.0 }
+let root_cmb : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_cmb : Ref[Double] = { val: 0.0 }
+let root_fa : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_fa : Ref[Double] = { val: 0.0 }
+let root_fb : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_fb : Ref[Double] = { val: 0.0 }
+let root_fc : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_fc : Ref[Double] = { val: 0.0 }
+let root_fx : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_fx : Ref[Double] = { val: 0.0 }
+let root_p : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_p : Ref[Double] = { val: 0.0 }
+let root_q : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_q : Ref[Double] = { val: 0.0 }
+let root_re : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_re : Ref[Double] = { val: 0.0 }
+let root_tol : Ref[Double] = { val: 0.0, }
 
 ///|
-let root_tol : Ref[Double] = { val: 0.0 }
-
-///|
-let root_u : Ref[Double] = { val: 0.0 }
+let root_u : Ref[Double] = { val: 0.0, }
 
 ///|
 /// Translated from HOMPACK routine ROOT (share/{hompack/lisp,lapack/blas}/root.lisp).
-pub fn root(t_ : Double, ft : Double, b : Double, c : Double, relerr : Double, abserr : Double, iflag : Int) -> (Double, Double, Double, Int) {
+pub fn root(
+  t_ : Double,
+  ft : Double,
+  b : Double,
+  c : Double,
+  relerr : Double,
+  abserr : Double,
+  iflag : Int32,
+) -> (Double, Double, Double, Int32) {
   let mut t_ = t_
   let mut b = b
   let mut c = c
@@ -90,7 +97,7 @@ pub fn root(t_ : Double, ft : Double, b : Double, c : Double, relerr : Double, a
         root_re.val = d_max(relerr, root_u.val)
         root_ae.val = d_max(abserr, 0.0)
         root_ic.val = 0
-        root_acbs.val = d_abs((b - c))
+        root_acbs.val = d_abs(b - c)
         root_a.val = c
         t_ = root_a.val
         iflag = -1
@@ -111,7 +118,7 @@ pub fn root(t_ : Double, ft : Double, b : Double, c : Double, relerr : Double, a
         continue tb1~
       }
       4 => {
-        if (d_abs(root_fc.val)) >= (d_abs(root_fb.val)) {
+        if d_abs(root_fc.val) >= d_abs(root_fb.val) {
           pc2 = 5
           continue tb1~
         }
@@ -125,9 +132,9 @@ pub fn root(t_ : Double, ft : Double, b : Double, c : Double, relerr : Double, a
         continue tb1~
       }
       5 => {
-        root_cmb.val = ((Float::from_double(0.5)).to_double()) * (c - b)
+        root_cmb.val = Float::from_double(0.5).to_double() * (c - b)
         root_acmb.val = d_abs(root_cmb.val)
-        root_tol.val = (root_re.val * (d_abs(b))) + root_ae.val
+        root_tol.val = root_re.val * d_abs(b) + root_ae.val
         if root_acmb.val <= root_tol.val {
           pc2 = 12
           continue tb1~
@@ -138,7 +145,7 @@ pub fn root(t_ : Double, ft : Double, b : Double, c : Double, relerr : Double, a
         }
         root_p.val = (b - root_a.val) * root_fb.val
         root_q.val = root_fa.val - root_fb.val
-        if root_p.val >= ((Float::from_double(0.0)).to_double()) {
+        if root_p.val >= Float::from_double(0.0).to_double() {
           pc2 = 6
           continue tb1~
         }
@@ -155,7 +162,7 @@ pub fn root(t_ : Double, ft : Double, b : Double, c : Double, relerr : Double, a
           pc2 = 7
           continue tb1~
         }
-        if (((Float::from_double(8.0)).to_double()) * root_acmb.val) >= root_acbs.val {
+        if Float::from_double(8.0).to_double() * root_acmb.val >= root_acbs.val {
           pc2 = 9
           continue tb1~
         }
@@ -165,25 +172,25 @@ pub fn root(t_ : Double, ft : Double, b : Double, c : Double, relerr : Double, a
         continue tb1~
       }
       7 => {
-        if root_p.val > ((d_abs(root_q.val)) * root_tol.val) {
+        if root_p.val > d_abs(root_q.val) * root_tol.val {
           pc2 = 8
           continue tb1~
         }
-        b = b + (d_sign(root_tol.val, root_cmb.val))
+        b = b + d_sign(root_tol.val, root_cmb.val)
         pc2 = 10
         continue tb1~
       }
       8 => {
-        if root_p.val >= (root_cmb.val * root_q.val) {
+        if root_p.val >= root_cmb.val * root_q.val {
           pc2 = 9
           continue tb1~
         }
-        b = b + (root_p.val / root_q.val)
+        b = b + root_p.val / root_q.val
         pc2 = 10
         continue tb1~
       }
       9 => {
-        b = ((Float::from_double(0.5)).to_double()) * (c + b)
+        b = Float::from_double(0.5).to_double() * (c + b)
         pc2 = 10
         continue tb1~
       }
@@ -194,12 +201,12 @@ pub fn root(t_ : Double, ft : Double, b : Double, c : Double, relerr : Double, a
       }
       11 => {
         root_fb.val = ft
-        if root_fb.val == ((Float::from_double(0.0)).to_double()) {
+        if root_fb.val == Float::from_double(0.0).to_double() {
           pc2 = 13
           continue tb1~
         }
         root_kount.val = root_kount.val + 1
-        if (d_sign(1.0, root_fb.val)) != (d_sign(1.0, root_fc.val)) {
+        if d_sign(1.0, root_fb.val) != d_sign(1.0, root_fc.val) {
           pc2 = 4
           continue tb1~
         }
@@ -209,11 +216,11 @@ pub fn root(t_ : Double, ft : Double, b : Double, c : Double, relerr : Double, a
         continue tb1~
       }
       12 => {
-        if (d_sign(1.0, root_fb.val)) == (d_sign(1.0, root_fc.val)) {
+        if d_sign(1.0, root_fb.val) == d_sign(1.0, root_fc.val) {
           pc2 = 15
           continue tb1~
         }
-        if (d_abs(root_fb.val)) > root_fx.val {
+        if d_abs(root_fb.val) > root_fx.val {
           pc2 = 14
           continue tb1~
         }
@@ -236,9 +243,7 @@ pub fn root(t_ : Double, ft : Double, b : Double, c : Double, relerr : Double, a
         iflag = 5
         return (t_, b, c, iflag)
       }
-      17 => {
-        return (t_, b, c, iflag)
-      }
+      17 => return (t_, b, c, iflag)
       _ => panic()
     }
   }

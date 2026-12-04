@@ -2,19 +2,27 @@
 // share/lapack/{blas,lapack}/dgesv.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DGESV (share/lapack/{blas,lapack}/dgesv.lisp).
-pub fn dgesv(n : Int, nrhs : Int, a : FixedArray[Double], lda : Int, ipiv : FixedArray[Int], b : FixedArray[Double], ldb_ : Int, info : Int) -> Int {
+pub fn dgesv(
+  n : Int32,
+  nrhs : Int32,
+  a : FixedArray[Double],
+  lda : Int32,
+  ipiv : FixedArray[Int32],
+  b : FixedArray[Double],
+  ldb_ : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   info = 0
   if n < 0 {
     info = -1
   } else if nrhs < 0 {
     info = -2
-  } else if lda < (i_max(1, n)) {
+  } else if lda < i_max(1, n) {
     info = -4
-  } else if ldb_ < (i_max(1, n)) {
+  } else if ldb_ < i_max(1, n) {
     info = -7
   }
   if info != 0 {

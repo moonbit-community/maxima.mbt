@@ -2,11 +2,32 @@
 // share/odepack/src/datp.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DATP (share/odepack/src/datp.lisp).
-pub fn datp(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[Double], savf_off : Int, p : FixedArray[Double], p_off : Int, wght : FixedArray[Double], wght_off : Int, hl0 : Double, wk : FixedArray[Double], wk_off : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, w : FixedArray[Double], w_off : Int) -> Unit raise {
-  let mut i : Int = 0
+pub fn datp(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  p : FixedArray[Double],
+  p_off : Int32,
+  wght : FixedArray[Double],
+  wght_off : Int32,
+  hl0 : Double,
+  wk : FixedArray[Double],
+  wk_off : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  w : FixedArray[Double],
+  w_off : Int32,
+) -> Unit raise {
+  let mut i : Int32 = 0
   let mut rpnrm : Double = 0.0
   let mut pnrm : Double = 0.0
   let mut fac : Double = 0.0
@@ -16,7 +37,7 @@ pub fn datp(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[Dou
   let mut cnt2 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
   i = 1
   while cnt2 > 0 {
-    y[i - 1] = w[w_off + (i - 1)] + (p[p_off + (i - 1)] * rpnrm)
+    y[i - 1] = w[w_off + (i - 1)] + p[p_off + (i - 1)] * rpnrm
     i = i + 1
     cnt2 = cnt2 - 1
   }
@@ -27,7 +48,8 @@ pub fn datp(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[Dou
   let mut cnt3 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
   i = 1
   while cnt3 > 0 {
-    w[w_off + (i - 1)] = p[p_off + (i - 1)] - (fac * (wk[wk_off + (i - 1)] - savf[savf_off + (i - 1)]))
+    w[w_off + (i - 1)] = p[p_off + (i - 1)] -
+      fac * (wk[wk_off + (i - 1)] - savf[savf_off + (i - 1)])
     i = i + 1
     cnt3 = cnt3 - 1
   }

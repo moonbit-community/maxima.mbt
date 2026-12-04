@@ -155,9 +155,7 @@ fn symetrique_resolvante(
     // recherche de la fonction resolvante sous la forme
     // d'un polynome partitionne
     let fct_resolvante = cont2part_rep1(
-      d_expand(
-        meval(list3(list1(q_d_contract), d_fct_resolvante, d_list_var)),
-      ),
+      d_expand(meval(list3(list1(q_d_contract), d_fct_resolvante, d_list_var))),
       d_list_var,
     )
     let degre_resol = binomial(degre, longueur)
@@ -220,7 +218,11 @@ fn puissances_symetrique_resolvante(
 ///|
 /// Pour le cas qui nous interesse, il est indispensable de ne pas faire
 /// de remplacement physique sur la liste.
-fn complete_pui(n : Value, p : Value, puissance_resolvante : Value) -> Value raise {
+fn complete_pui(
+  n : Value,
+  p : Value,
+  puissance_resolvante : Value,
+) -> Value raise {
   mapcar(
     part => {
       // part=(part)(1) comme representation
@@ -246,7 +248,7 @@ fn linear_resolvante_init(
   d_pol : Value,
   d_var : Value,
   d_coeff : Value,
-  alternee? : Value = Nil,
+  alternee~ : Value = Nil,
 ) -> Value raise {
   linear_resolvante(cdr(d_coeff), polynome2ele(d_pol, d_var), alternee~)
 }
@@ -256,7 +258,7 @@ fn linear_resolvante_init(
 fn linear_resolvante(
   coeff : Value,
   elementaires : Value,
-  alternee? : Value = Nil,
+  alternee~ : Value = Nil,
 ) -> Value raise {
   meval(list1(list1(q_d_bidon2))) |> ignore
   let degre = car(elementaires)
@@ -272,14 +274,17 @@ fn linear_resolvante(
       p
     }
   }
-  let degre_resol = num_mul(binomial(degre, longueur), {
-    let d = int(length(permut_coeff))
-    if alternee.truthy() {
-      num_mul(int(2), d)
-    } else {
-      d
-    }
-  })
+  let degre_resol = num_mul(
+    binomial(degre, longueur),
+    {
+      let d = int(length(permut_coeff))
+      if alternee.truthy() {
+        num_mul(int(2), d)
+      } else {
+        d
+      }
+    },
+  )
   pui2polynome(
     q_d_y,
     cons(

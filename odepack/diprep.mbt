@@ -2,30 +2,61 @@
 // share/odepack/src/diprep.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 // Fortran COMMON /DLSS01/
 
 ///|
 let dlss01_part_0 : FixedArray[Double] = FixedArray::make(6, 0.0)
 
 ///|
-let dlss01_part_1 : FixedArray[Int] = FixedArray::make(34, 0)
+let dlss01_part_1 : FixedArray[Int32] = FixedArray::make(34, 0)
 
 ///|
 /// Translated from ODEPACK routine DIPREP (share/odepack/src/diprep.lisp).
-pub fn diprep(neq : FixedArray[Int], y : FixedArray[Double], rwork : FixedArray[Double], ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_off : Int, ipflag : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Int], Int, FixedArray[Int], Int, FixedArray[Double], Int) -> Unit raise) -> Int raise {
+pub fn diprep(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  rwork : FixedArray[Double],
+  ia : FixedArray[Int32],
+  ia_off : Int32,
+  ja : FixedArray[Int32],
+  ja_off : Int32,
+  ipflag : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+) -> Int32 raise {
   let mut ipflag = ipflag
-  let mut lyhn : Int = 0
-  let mut lyhd : Int = 0
-  let mut lewtn : Int = 0
-  let mut imax : Int = 0
-  let mut i : Int = 0
+  let mut lyhn : Int32 = 0
+  let mut lyhd : Int32 = 0
+  let mut lewtn : Int32 = 0
+  let mut imax : Int32 = 0
+  let mut i : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         ipflag = 0
-        let mv3 = fail("TYPE-ERROR: argument 10 of DPREP: an array of DOUBLE-FLOAT is not of type (ARRAY (SIGNED-BYTE 32))")
+        let mv3 = fail(
+          "TYPE-ERROR: argument 10 of DPREP: an array of DOUBLE-FLOAT is not of type (ARRAY (SIGNED-BYTE 32))",
+        )
         ipflag = mv3
         dlss01_part_1[20] = i_max(dlss01_part_1[21], dlss01_part_1[24])
         if ipflag < 0 {
@@ -40,11 +71,11 @@ pub fn diprep(neq : FixedArray[Int], y : FixedArray[Double], rwork : FixedArray[
           pc2 = 1
           continue tb1~
         }
-        imax = (lyhn - 1) + dlss01_part_1[19]
+        imax = lyhn - 1 + dlss01_part_1[19]
         let mut cnt4 = i_max(0, (imax - lyhn + 1) / 1)
         i = lyhn
         while cnt4 > 0 {
-          rwork[i - 1] = rwork[(i + lyhd) - 1]
+          rwork[i - 1] = rwork[i + lyhd - 1]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -66,7 +97,7 @@ pub fn diprep(neq : FixedArray[Int], y : FixedArray[Double], rwork : FixedArray[
         let mut cnt5 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          rwork[((i + lewtn) - 1) - 1] = rwork[((i + dls001_part_1[20]) - 1) - 1]
+          rwork[i + lewtn - 1 - 1] = rwork[i + dls001_part_1[20] - 1 - 1]
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -77,9 +108,7 @@ pub fn diprep(neq : FixedArray[Int], y : FixedArray[Double], rwork : FixedArray[
         dls001_part_1[20] = lewtn
         return ipflag
       }
-      3 => {
-        return ipflag
-      }
+      3 => return ipflag
       _ => panic()
     }
   }

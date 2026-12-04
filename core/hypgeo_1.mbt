@@ -23,7 +23,7 @@ let hypgeo__ph_par : Value = sym("hypgeo-par")
 
 ///|
 /// `((rat simp) n d)`
-fn hypgeo__r(n : Int, d : Int) -> Value {
+fn hypgeo__r(n : Int32, d : Int32) -> Value {
   mk_simp(q_rat, [int(n), int(d)])
 }
 
@@ -49,17 +49,8 @@ fn hypgeo__unwind(
   body : () -> Value raise,
   cleanup : () -> Unit raise,
 ) -> Value raise {
-  body() catch {
-    e => {
-      cleanup()
-      raise e
-    }
-  } noraise {
-    v => {
-      cleanup()
-      v
-    }
-  }
+  defer cleanup()
+  body()
 }
 
 ///|
@@ -189,19 +180,31 @@ fn has_not_alike1_p(expr : Value, x : Value) -> Value raise {
 ///|
 /// Lommel's little s[u,v](z) function.
 fn littleslommel(m : Value, n : Value, z : Value) -> Value raise {
-  list3(list2(q_mqapply, q_simp), list([list3(q_d__pcts, q_simp, q_array), m, n]), z)
+  list3(
+    list2(q_mqapply, q_simp),
+    list([list3(q_d__pcts, q_simp, q_array), m, n]),
+    z,
+  )
 }
 
 ///|
 /// Whittaker's M function
 fn mwhit(a : Value, i1 : Value, i2 : Value) -> Value raise {
-  list3(list2(q_mqapply, q_simp), list([list3(q_d__pctm, q_simp, q_array), i1, i2]), a)
+  list3(
+    list2(q_mqapply, q_simp),
+    list([list3(q_d__pctm, q_simp, q_array), i1, i2]),
+    a,
+  )
 }
 
 ///|
 /// Whittaker's W function
 fn wwhit(a : Value, i1 : Value, i2 : Value) -> Value raise {
-  list3(list2(q_mqapply, q_simp), list([list3(q_d__pctw, q_simp, q_array), i1, i2]), a)
+  list3(
+    list2(q_mqapply, q_simp),
+    list([list3(q_d__pctw, q_simp, q_array), i1, i2]),
+    a,
+  )
 }
 
 ///|
@@ -1061,7 +1064,10 @@ let hypgeo__p_m2_ltep : Value = try! lread(
 
 ///|
 fn m2_ltep(expr : Value, var2 : Value, par : Value) -> Value raise {
-  m2(expr, subst(par, hypgeo__ph_par, subst(var2, hypgeo__ph_var2, hypgeo__p_m2_ltep)))
+  m2(
+    expr,
+    subst(par, hypgeo__ph_par, subst(var2, hypgeo__ph_var2, hypgeo__p_m2_ltep)),
+  )
 }
 
 ///|
@@ -1230,8 +1236,21 @@ let hypgeo__p_m2_d_starx_hatm_star_pcte_hata_starx : Value = try! lread(
 )
 
 ///|
-fn m2_d_starx_hatm_star_pcte_hata_starx(expr : Value, var2 : Value, par : Value) -> Value raise {
-  m2(expr, subst(par, hypgeo__ph_par, subst(var2, hypgeo__ph_var2, hypgeo__p_m2_d_starx_hatm_star_pcte_hata_starx)))
+fn m2_d_starx_hatm_star_pcte_hata_starx(
+  expr : Value,
+  var2 : Value,
+  par : Value,
+) -> Value raise {
+  m2(
+    expr,
+    subst(
+      par,
+      hypgeo__ph_par,
+      subst(
+        var2, hypgeo__ph_var2, hypgeo__p_m2_d_starx_hatm_star_pcte_hata_starx,
+      ),
+    ),
+  )
 }
 
 ///|
@@ -1253,4 +1272,3 @@ let hypgeo__p_m2_a_starx_hatm_plusc : Value = try! lread(
 fn m2_a_starx_hatm_plusc(expr : Value, var2 : Value) -> Value raise {
   m2(expr, subst(var2, hypgeo__ph_var2, hypgeo__p_m2_a_starx_hatm_plusc))
 }
-

@@ -16,10 +16,9 @@
 fn share_asksign1__meval_star(e : Value) -> Value raise {
   with_special(q_d_e_pct, e, () => {
     let mcatch = cons(symval(q_bindlist), symval(q_loclist))
-    let r = catch_tag(q_mcatch, () => mfuncall(
-      share_noninteractive__q_meval1,
-      list1(symval(q_d_e_pct)),
-    ))
+    let r = catch_tag(q_mcatch, () => {
+      mfuncall(share_noninteractive__q_meval1, list1(symval(q_d_e_pct)))
+    })
     // Clear the facts from asksign and friends.
     clearsign() |> ignore
     errlfun1(mcatch) |> ignore

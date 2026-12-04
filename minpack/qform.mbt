@@ -2,7 +2,6 @@
 // share/minpack/lisp/qform.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let qform_one : Double = 1.0
 
@@ -11,16 +10,24 @@ let qform_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine QFORM (share/minpack/lisp/qform.lisp).
-pub fn qform(m : Int, n : Int, q : FixedArray[Double], q_off : Int, ldq : Int, wa : FixedArray[Double], wa_off : Int) -> Unit {
+pub fn qform(
+  m : Int32,
+  n : Int32,
+  q : FixedArray[Double],
+  q_off : Int32,
+  ldq : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+) -> Unit {
   let mut sum : Double = 0.0
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut jm1 : Int = 0
-  let mut k : Int = 0
-  let mut l : Int = 0
-  let mut minmn : Int = 0
-  let mut np1 : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jm1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut l : Int32 = 0
+  let mut minmn : Int32 = 0
+  let mut np1 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -37,7 +44,7 @@ pub fn qform(m : Int, n : Int, q : FixedArray[Double], q_off : Int, ldq : Int, w
           let mut cnt4 = i_max(0, (jm1 - 1 + 1) / 1)
           i = 1
           while cnt4 > 0 {
-            q[q_off + ((i - 1) + ldq * (j - 1))] = qform_zero
+            q[q_off + (i - 1 + ldq * (j - 1))] = qform_zero
             i = i + 1
             cnt4 = cnt4 - 1
           }
@@ -59,11 +66,11 @@ pub fn qform(m : Int, n : Int, q : FixedArray[Double], q_off : Int, ldq : Int, w
           let mut cnt6 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt6 > 0 {
-            q[q_off + ((i - 1) + ldq * (j - 1))] = qform_zero
+            q[q_off + (i - 1 + ldq * (j - 1))] = qform_zero
             i = i + 1
             cnt6 = cnt6 - 1
           }
-          q[q_off + ((j - 1) + ldq * (j - 1))] = qform_one
+          q[q_off + (j - 1 + ldq * (j - 1))] = qform_one
           j = j + 1
           cnt5 = cnt5 - 1
         }
@@ -75,16 +82,16 @@ pub fn qform(m : Int, n : Int, q : FixedArray[Double], q_off : Int, ldq : Int, w
         l = 1
         while cnt7 > 0 {
           tb8~: while true {
-            k = (minmn - l) + 1
+            k = minmn - l + 1
             let mut cnt9 = i_max(0, (m - k + 1) / 1)
             i = k
             while cnt9 > 0 {
-              wa[wa_off + (i - 1)] = q[q_off + ((i - 1) + ldq * (k - 1))]
-              q[q_off + ((i - 1) + ldq * (k - 1))] = qform_zero
+              wa[wa_off + (i - 1)] = q[q_off + (i - 1 + ldq * (k - 1))]
+              q[q_off + (i - 1 + ldq * (k - 1))] = qform_zero
               i = i + 1
               cnt9 = cnt9 - 1
             }
-            q[q_off + ((k - 1) + ldq * (k - 1))] = qform_one
+            q[q_off + (k - 1 + ldq * (k - 1))] = qform_one
             if wa[wa_off + (k - 1)] == qform_zero {
               break tb8~
             }
@@ -95,7 +102,8 @@ pub fn qform(m : Int, n : Int, q : FixedArray[Double], q_off : Int, ldq : Int, w
               let mut cnt11 = i_max(0, (m - k + 1) / 1)
               i = k
               while cnt11 > 0 {
-                sum = sum + (q[q_off + ((i - 1) + ldq * (j - 1))] * wa[wa_off + (i - 1)])
+                sum = sum +
+                  q[q_off + (i - 1 + ldq * (j - 1))] * wa[wa_off + (i - 1)]
                 i = i + 1
                 cnt11 = cnt11 - 1
               }
@@ -103,7 +111,9 @@ pub fn qform(m : Int, n : Int, q : FixedArray[Double], q_off : Int, ldq : Int, w
               let mut cnt12 = i_max(0, (m - k + 1) / 1)
               i = k
               while cnt12 > 0 {
-                q[q_off + ((i - 1) + ldq * (j - 1))] = q[q_off + ((i - 1) + ldq * (j - 1))] - (temp * wa[wa_off + (i - 1)])
+                q[q_off + (i - 1 + ldq * (j - 1))] = q[q_off +
+                  (i - 1 + ldq * (j - 1))] -
+                  temp * wa[wa_off + (i - 1)]
                 i = i + 1
                 cnt12 = cnt12 - 1
               }
@@ -119,9 +129,7 @@ pub fn qform(m : Int, n : Int, q : FixedArray[Double], q_off : Int, ldq : Int, w
         pc2 = 3
         continue tb1~
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

@@ -67,10 +67,14 @@ defined_fns = set(re.findall(r"^fn ([a-z_][a-z0-9_]*)\(", src, re.M))
 def is_ported(d):
     fs = [gen.fn_name(f["name"]) for f in d["functions"] if f["name"]]
     return not fs or any(f in defined_fns for f in fs)
+seen_keys = set()
 for d in share:
     if not is_ported(d):
         continue
     key = "/".join(d["file"].split("/")[-2:])
+    if key in seen_keys:
+        continue
+    seen_keys.add(key)
     lines.append("    %s => Some(share_load_%s)" % (gen.moon_str(key), gen.share_base(d["file"], db)))
 lines.append("    _ => None")
 lines.append("  }")

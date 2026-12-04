@@ -2,30 +2,70 @@
 // share/odepack/src/dprep.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DPREP (share/odepack/src/dprep.lisp).
-pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Double], yh_off : Int, savf : FixedArray[Double], savf_off : Int, ewt : FixedArray[Double], ewt_off : Int, ftem : FixedArray[Double], ftem_off : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_off : Int, wk : FixedArray[Double], wk_off : Int, iwk : FixedArray[Int], iwk_off : Int, ipper : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Int], Int, FixedArray[Int], Int, FixedArray[Double], Int) -> Unit raise) -> Int raise {
+pub fn dprep(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  yh : FixedArray[Double],
+  yh_off : Int32,
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+  ftem : FixedArray[Double],
+  ftem_off : Int32,
+  ia : FixedArray[Int32],
+  ia_off : Int32,
+  ja : FixedArray[Int32],
+  ja_off : Int32,
+  wk : FixedArray[Double],
+  wk_off : Int32,
+  iwk : FixedArray[Int32],
+  iwk_off : Int32,
+  ipper : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+) -> Int32 raise {
   let mut ipper = ipper
-  let mut nzsut : Int = 0
-  let mut np1 : Int = 0
-  let mut maxg : Int = 0
-  let mut liwk : Int = 0
-  let mut lenigp : Int = 0
-  let mut ldif : Int = 0
-  let mut kmin : Int = 0
-  let mut kmax : Int = 0
-  let mut knew : Int = 0
-  let mut k : Int = 0
-  let mut jfound : Int = 0
-  let mut j : Int = 0
-  let mut iptt2 : Int = 0
-  let mut iptt1 : Int = 0
-  let mut ipiu : Int = 0
-  let mut ipil : Int = 0
-  let mut ier : Int = 0
-  let mut ibr : Int = 0
-  let mut i : Int = 0
+  let mut nzsut : Int32 = 0
+  let mut np1 : Int32 = 0
+  let mut maxg : Int32 = 0
+  let mut liwk : Int32 = 0
+  let mut lenigp : Int32 = 0
+  let mut ldif : Int32 = 0
+  let mut kmin : Int32 = 0
+  let mut kmax : Int32 = 0
+  let mut knew : Int32 = 0
+  let mut k : Int32 = 0
+  let mut jfound : Int32 = 0
+  let mut j : Int32 = 0
+  let mut iptt2 : Int32 = 0
+  let mut iptt1 : Int32 = 0
+  let mut ipiu : Int32 = 0
+  let mut ipil : Int32 = 0
+  let mut ier : Int32 = 0
+  let mut ibr : Int32 = 0
+  let mut i : Int32 = 0
   let mut yj : Double = 0.0
   let mut fac : Double = 0.0
   let mut erwt : Double = 0.0
@@ -41,7 +81,7 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         dlss01_part_1[9] = dlss01_part_1[8] + np1
         dlss01_part_1[6] = dlss01_part_1[9] - 1
         liwk = dlss01_part_1[20] * dlss01_part_1[22]
-        if ((dlss01_part_1[9] + dls001_part_1[31]) - 1) > liwk {
+        if dlss01_part_1[9] + dls001_part_1[31] - 1 > liwk {
           pc2 = 9
           continue tb1~
         }
@@ -57,8 +97,8 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         i = 1
         while cnt3 > 0 {
           erwt = 1.0 / ewt[ewt_off + (i - 1)]
-          fac = 1.0 + (1.0 / ((i.to_double()) + 1.0))
-          y[i - 1] = y[i - 1] + (fac * (d_sign(erwt, y[i - 1])))
+          fac = 1.0 + 1.0 / (i.to_double() + 1.0)
+          y[i - 1] = y[i - 1] + fac * d_sign(erwt, y[i - 1])
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -110,7 +150,7 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
             match pc7 {
               0 => {
                 jfound = 0
-                kmax = ia[ia_off + ((j + 1) - 1)] - 1
+                kmax = ia[ia_off + (j + 1 - 1)] - 1
                 if kmin > kmax {
                   pc7 = 1
                   continue tb6~
@@ -149,7 +189,9 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
                 continue tb6~
               }
               2 => {
-                iwk[iwk_off + ((dlss01_part_1[8] + j) - 1)] = (knew + 1) - dlss01_part_1[9]
+                iwk[iwk_off + (dlss01_part_1[8] + j - 1)] = knew +
+                  1 -
+                  dlss01_part_1[9]
                 kmin = kmax + 1
                 break tb6~
               }
@@ -182,12 +224,24 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
             i = i + 1
             cnt10 = cnt10 - 1
           }
-          jac(neq, dls001_part_0[216], y, 0, j, iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), savf, savf_off)
+          jac(
+            neq,
+            dls001_part_0[216],
+            y,
+            0,
+            j,
+            iwk,
+            iwk_off + (dlss01_part_1[8] - 1),
+            iwk,
+            iwk_off + (dlss01_part_1[9] - 1),
+            savf,
+            savf_off,
+          )
           let mut cnt11 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
           i = 1
           while cnt11 > 0 {
             tb12~: while true {
-              if (d_abs(savf[savf_off + (i - 1)])) <= dlss01_part_0[5] {
+              if d_abs(savf[savf_off + (i - 1)]) <= dlss01_part_0[5] {
                 break tb12~
               }
               if i == j {
@@ -204,7 +258,7 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
             i = i + 1
             cnt11 = cnt11 - 1
           }
-          iwk[iwk_off + ((dlss01_part_1[8] + j) - 1)] = (k + 1) - dlss01_part_1[9]
+          iwk[iwk_off + (dlss01_part_1[8] + j - 1)] = k + 1 - dlss01_part_1[9]
           j = j + 1
           cnt9 = cnt9 - 1
         }
@@ -235,7 +289,7 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
           while cnt14 > 0 {
             tb15~: while true {
               dq = (ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]) / dyj
-              if (d_abs(dq)) <= dlss01_part_0[5] {
+              if d_abs(dq) <= dlss01_part_0[5] {
                 break tb15~
               }
               if i == j {
@@ -252,7 +306,7 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
             i = i + 1
             cnt14 = cnt14 - 1
           }
-          iwk[iwk_off + ((dlss01_part_1[8] + j) - 1)] = (k + 1) - dlss01_part_1[9]
+          iwk[iwk_off + (dlss01_part_1[8] + j - 1)] = k + 1 - dlss01_part_1[9]
           j = j + 1
           cnt13 = cnt13 - 1
         }
@@ -260,7 +314,7 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         continue tb1~
       }
       5 => {
-        if (dlss01_part_1[25] == 0) || (dlss01_part_1[2] != 1) {
+        if dlss01_part_1[25] == 0 || dlss01_part_1[2] != 1 {
           pc2 = 6
           continue tb1~
         }
@@ -275,7 +329,9 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         continue tb1~
       }
       6 => {
-        dlss01_part_1[30] = (iwk[iwk_off + ((dlss01_part_1[8] + dls001_part_1[31]) - 1)]) - 1
+        dlss01_part_1[30] = iwk[iwk_off +
+          (dlss01_part_1[8] + dls001_part_1[31] - 1)] -
+          1
         lenigp = 0
         dlss01_part_1[11] = dlss01_part_1[9] + dlss01_part_1[30]
         if dls001_part_1[26] != 2 {
@@ -288,12 +344,29 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         dlss01_part_1[11] = dlss01_part_1[10] + dls001_part_1[31]
         iptt1 = dlss01_part_1[11] + np1
         iptt2 = iptt1 + dls001_part_1[31]
-        dlss01_part_1[21] = (iptt2 + dls001_part_1[31]) - 1
+        dlss01_part_1[21] = iptt2 + dls001_part_1[31] - 1
         if dlss01_part_1[21] > liwk {
           pc2 = 10
           continue tb1~
         }
-        let (mv17, mv18) = jgroup(dls001_part_1[31], iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), maxg, dlss01_part_1[28], iwk, iwk_off + (dlss01_part_1[11] - 1), iwk, iwk_off + (dlss01_part_1[10] - 1), iwk, iwk_off + (iptt1 - 1), iwk, iwk_off + (iptt2 - 1), ier)
+        let (mv17, mv18) = jgroup(
+          dls001_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[8] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[9] - 1),
+          maxg,
+          dlss01_part_1[28],
+          iwk,
+          iwk_off + (dlss01_part_1[11] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[10] - 1),
+          iwk,
+          iwk_off + (iptt1 - 1),
+          iwk,
+          iwk_off + (iptt2 - 1),
+          ier,
+        )
         dlss01_part_1[28] = mv17
         ier = mv18
         if ier != 0 {
@@ -309,8 +382,8 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         dlss01_part_1[13] = dlss01_part_1[12]
         dlss01_part_1[14] = dlss01_part_1[13] + dls001_part_1[31]
         dlss01_part_1[15] = dlss01_part_1[14] + dls001_part_1[31]
-        dlss01_part_1[16] = ((dlss01_part_1[15] - 2) / dlss01_part_1[22]) + 2
-        dlss01_part_1[1] = (dlss01_part_1[20] + 1) - dlss01_part_1[16]
+        dlss01_part_1[16] = (dlss01_part_1[15] - 2) / dlss01_part_1[22] + 2
+        dlss01_part_1[1] = dlss01_part_1[20] + 1 - dlss01_part_1[16]
         if dlss01_part_1[1] < 0 {
           pc2 = 11
           continue tb1~
@@ -319,14 +392,31 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         let mut cnt19 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt19 > 0 {
-          iwk[iwk_off + ((ibr + i) - 1)] = i
+          iwk[iwk_off + (ibr + i - 1)] = i
           i = i + 1
           cnt19 = cnt19 - 1
         }
-        dlss01_part_1[31] = (liwk + 1) - dlss01_part_1[15]
-        let mv20 = odrv(dls001_part_1[31], iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), wk, wk_off, iwk, iwk_off + (dlss01_part_1[12] - 1), iwk, iwk_off + (dlss01_part_1[14] - 1), dlss01_part_1[31], iwk, iwk_off + (dlss01_part_1[15] - 1), 1, dlss01_part_1[3])
+        dlss01_part_1[31] = liwk + 1 - dlss01_part_1[15]
+        let mv20 = odrv(
+          dls001_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[8] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[9] - 1),
+          wk,
+          wk_off,
+          iwk,
+          iwk_off + (dlss01_part_1[12] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[14] - 1),
+          dlss01_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[15] - 1),
+          1,
+          dlss01_part_1[3],
+        )
         dlss01_part_1[3] = mv20
-        if dlss01_part_1[3] == ((11 * dls001_part_1[31]) + 1) {
+        if dlss01_part_1[3] == 11 * dls001_part_1[31] + 1 {
           pc2 = 12
           continue tb1~
         }
@@ -334,10 +424,19 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
           pc2 = 11
           continue tb1~
         }
-        dlss01_part_1[17] = (dlss01_part_1[20] + 1) - dlss01_part_1[30]
+        dlss01_part_1[17] = dlss01_part_1[20] + 1 - dlss01_part_1[30]
         dlss01_part_1[31] = dlss01_part_1[17] - dlss01_part_1[16]
-        dlss01_part_1[21] = (i_max(((12 * dls001_part_1[31]) / dlss01_part_1[22]), ((((6 * dls001_part_1[31]) / dlss01_part_1[22]) + (2 * dls001_part_1[31])) + dlss01_part_1[30]))) + 3
-        dlss01_part_1[21] = ((dlss01_part_1[21] + dlss01_part_1[16]) - 1) + dlss01_part_1[30]
+        dlss01_part_1[21] = i_max(
+            12 * dls001_part_1[31] / dlss01_part_1[22],
+            6 * dls001_part_1[31] / dlss01_part_1[22] +
+            2 * dls001_part_1[31] +
+            dlss01_part_1[30],
+          ) +
+          3
+        dlss01_part_1[21] = dlss01_part_1[21] +
+          dlss01_part_1[16] -
+          1 +
+          dlss01_part_1[30]
         if dlss01_part_1[21] > dlss01_part_1[20] {
           pc2 = 13
           continue tb1~
@@ -346,16 +445,42 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         let mut cnt21 = i_max(0, (dlss01_part_1[30] - 1 + 1) / 1)
         i = 1
         while cnt21 > 0 {
-          wk[wk_off + ((dlss01_part_1[4] + i) - 1)] = 0.0
+          wk[wk_off + (dlss01_part_1[4] + i - 1)] = 0.0
           i = i + 1
           cnt21 = cnt21 - 1
         }
-        dlss01_part_1[15] = (dlss01_part_1[22] * (dlss01_part_1[16] - 1)) + 1
-        let (mv22, mv23) = cdrv(dls001_part_1[31], iwk, iwk_off + (dlss01_part_1[12] - 1), iwk, iwk_off + (dlss01_part_1[13] - 1), iwk, iwk_off + (dlss01_part_1[14] - 1), iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), wk, wk_off + (dlss01_part_1[17] - 1), wk, wk_off + (dlss01_part_1[17] - 1), wk, wk_off + (dlss01_part_1[17] - 1), dlss01_part_1[31], iwk, iwk_off + (dlss01_part_1[15] - 1), wk, wk_off + (dlss01_part_1[16] - 1), dlss01_part_1[1], 5, dlss01_part_1[3])
+        dlss01_part_1[15] = dlss01_part_1[22] * (dlss01_part_1[16] - 1) + 1
+        let (mv22, mv23) = cdrv(
+          dls001_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[12] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[13] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[14] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[8] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[9] - 1),
+          wk,
+          wk_off + (dlss01_part_1[17] - 1),
+          wk,
+          wk_off + (dlss01_part_1[17] - 1),
+          wk,
+          wk_off + (dlss01_part_1[17] - 1),
+          dlss01_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[15] - 1),
+          wk,
+          wk_off + (dlss01_part_1[16] - 1),
+          dlss01_part_1[1],
+          5,
+          dlss01_part_1[3],
+        )
         dlss01_part_1[1] = mv22
         dlss01_part_1[3] = mv23
         dlss01_part_1[21] = dlss01_part_1[20] - dlss01_part_1[1]
-        if dlss01_part_1[3] == ((10 * dls001_part_1[31]) + 1) {
+        if dlss01_part_1[3] == 10 * dls001_part_1[31] + 1 {
           pc2 = 13
           continue tb1~
         }
@@ -364,45 +489,64 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
           continue tb1~
         }
         ipil = dlss01_part_1[15]
-        ipiu = (ipil + (2 * dls001_part_1[31])) + 1
-        dlss01_part_1[33] = (iwk[iwk_off + ((ipil + dls001_part_1[31]) - 1)]) - iwk[iwk_off + (ipil - 1)]
-        dlss01_part_1[32] = (iwk[iwk_off + ((ipiu + dls001_part_1[31]) - 1)]) - iwk[iwk_off + (ipiu - 1)]
+        ipiu = ipil + 2 * dls001_part_1[31] + 1
+        dlss01_part_1[33] = iwk[iwk_off + (ipil + dls001_part_1[31] - 1)] -
+          iwk[iwk_off + (ipil - 1)]
+        dlss01_part_1[32] = iwk[iwk_off + (ipiu + dls001_part_1[31] - 1)] -
+          iwk[iwk_off + (ipiu - 1)]
         if dlss01_part_1[22] > 1 {
           pc2 = 8
           continue tb1~
         }
-        let mv24 = adjlr(dls001_part_1[31], iwk, iwk_off + (dlss01_part_1[15] - 1), ldif)
+        let mv24 = adjlr(
+          dls001_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[15] - 1),
+          ldif,
+        )
         ldif = mv24
         dlss01_part_1[21] = dlss01_part_1[21] + ldif
         pc2 = 8
         continue tb1~
       }
       8 => {
-        if (dlss01_part_1[22] == 2) && (dlss01_part_1[30] == dls001_part_1[31]) {
+        if dlss01_part_1[22] == 2 && dlss01_part_1[30] == dls001_part_1[31] {
           dlss01_part_1[21] = dlss01_part_1[21] + 1
         }
-        dlss01_part_1[31] = (dlss01_part_1[31] + dlss01_part_1[21]) - dlss01_part_1[20]
-        dlss01_part_1[17] = (dlss01_part_1[21] + 1) - dlss01_part_1[30]
+        dlss01_part_1[31] = dlss01_part_1[31] +
+          dlss01_part_1[21] -
+          dlss01_part_1[20]
+        dlss01_part_1[17] = dlss01_part_1[21] + 1 - dlss01_part_1[30]
         dlss01_part_1[4] = dlss01_part_1[17] - 1
         ipper = 0
         return ipper
       }
       9 => {
         ipper = -1
-        dlss01_part_1[21] = 2 + (((2 * dls001_part_1[31]) + 1) / dlss01_part_1[22])
-        dlss01_part_1[21] = i_max((dlss01_part_1[20] + 1), dlss01_part_1[21])
+        dlss01_part_1[21] = 2 + (2 * dls001_part_1[31] + 1) / dlss01_part_1[22]
+        dlss01_part_1[21] = i_max(dlss01_part_1[20] + 1, dlss01_part_1[21])
         return ipper
       }
       10 => {
         ipper = -2
-        dlss01_part_1[21] = ((dlss01_part_1[21] - 1) / dlss01_part_1[22]) + 1
+        dlss01_part_1[21] = (dlss01_part_1[21] - 1) / dlss01_part_1[22] + 1
         return ipper
       }
       11 => {
         ipper = -3
-        let mv25 = cntnzu(dls001_part_1[31], iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), nzsut)
+        let mv25 = cntnzu(
+          dls001_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[8] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[9] - 1),
+          nzsut,
+        )
         nzsut = mv25
-        dlss01_part_1[21] = ((dlss01_part_1[20] - dlss01_part_1[1]) + ((((3 * dls001_part_1[31]) + (4 * nzsut)) - 1) / dlss01_part_1[22])) + 1
+        dlss01_part_1[21] = dlss01_part_1[20] -
+          dlss01_part_1[1] +
+          (3 * dls001_part_1[31] + 4 * nzsut - 1) / dlss01_part_1[22] +
+          1
         return ipper
       }
       12 => {
@@ -418,9 +562,7 @@ pub fn dprep(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         dlss01_part_1[21] = dlss01_part_1[20]
         return ipper
       }
-      15 => {
-        return ipper
-      }
+      15 => return ipper
       _ => panic()
     }
   }

@@ -30,9 +30,7 @@ fn simp_log_gamma(expr : Value, z : Value, simpflag : Value) -> Value raise {
       )
     ) {
     // We have zero, a negative integer or a float or bigfloat representation.
-    simp_domain_error(
-      list([Str("log_gamma: log_gamma(~:M) is undefined."), z]),
-    )
+    simp_domain_error(list([Str("log_gamma: log_gamma(~:M) is undefined."), z]))
   } else if eq(z, q_d_inf) {
     q_d_inf
   } else if float_numerical_eval_p(list1(z)).truthy() {
@@ -60,9 +58,10 @@ fn simp_log_gamma(expr : Value, z : Value, simpflag : Value) -> Value raise {
 ///|
 let gamma2__lanczos_c : Array[Double] = [
   0.99999999999999709182, 57.156235665862923517, -59.597960355475491248, 14.136097974741747174,
-  -0.49191381609762019978, 0.33994649984811888699e-4, 0.46523628927048575665e-4, -0.98374475304879564677e-4,
-  0.15808870322491248884e-3, -0.21026444172410488319e-3, 0.21743961811521264320e-3, -0.16431810653676389022e-3,
-  0.84418223983852743293e-4, -0.26190838401581408670e-4, 0.36899182659531622704e-5,
+  -0.49191381609762019978, 0.33994649984811888699e-4, 0.46523628927048575665e-4,
+  -0.98374475304879564677e-4, 0.15808870322491248884e-3, -0.21026444172410488319e-3,
+  0.21743961811521264320e-3, -0.16431810653676389022e-3, 0.84418223983852743293e-4,
+  -0.26190838401581408670e-4, 0.36899182659531622704e-5,
 ]
 
 ///|
@@ -82,7 +81,9 @@ fn log_gamma_lanczos(z : Value) -> Value raise {
     ])
     let b = llog(pi)
     let cc = num_neg(llog(num_neg(z)))
-    let d = num_neg(llog(lsin(num_mul(pi, num_sub(z, num_floor(realpart(z)).0)))))
+    let d = num_neg(
+      llog(lsin(num_mul(pi, num_sub(z, num_floor(realpart(z)).0)))),
+    )
     let e = num_prod([pi, i_one, num_floor(realpart(z)).0, signum(imagpart(z))])
     num_sub(
       num_add(num_add(num_add(num_add(a, b), cc), d), e),
@@ -102,10 +103,7 @@ fn log_gamma_lanczos(z : Value) -> Value raise {
       pp = pp - 1
     }
     num_add(
-      num_add(
-        llog(lsqrt(Flo(2.0 * @math.PI))),
-        llog(num_add(ss, Flo(c[0]))),
-      ),
+      num_add(llog(lsqrt(Flo(2.0 * @math.PI))), llog(num_add(ss, Flo(c[0])))),
       num_add(num_neg(zgh), num_mul(Fix(2L), lnzp)),
     )
   }
@@ -132,10 +130,7 @@ fn gamma2__log_gamma_reflect(
     ]),
     simplify(mk(q_p_log, [bigfloat_pct_pi])),
     mul2(Fix(-1L), simplify(mk(q_p_log, [mul2(Fix(-1L), z)]))),
-    mul2(
-      Fix(-1L),
-      simplify(mk(q_p_log, [simplify(mk(q_p_sin, [sinarg]))])),
-    ),
+    mul2(Fix(-1L), simplify(mk(q_p_log, [simplify(mk(q_p_sin, [sinarg]))]))),
     muln_([
       bigfloat_pct_pi,
       q_d__pcti,
@@ -165,10 +160,7 @@ fn bfloat_log_gamma(z : Value) -> Value raise {
     } else {
       let k = num_mul(
         Fix(2L),
-        num_add(
-          Fix(1L),
-          d_entier(num_mul(Flo(0.41), symval(q_d_fpprec))),
-        ),
+        num_add(Fix(1L), d_entier(num_mul(Flo(0.41), symval(q_d_fpprec)))),
       )
       let mut m = d_bfloat(symval(q_ear_bigfloatone))
       let z_plus_k = addn_([z, k, Fix(-1L)])
@@ -192,15 +184,10 @@ fn bfloat_log_gamma(z : Value) -> Value raise {
       }
       addn_([
         div(
-          simplify(
-            mk(q_p_log, [muln_([Fix(2L), bigfloat_pct_pi, z_plus_k])]),
-          ),
+          simplify(mk(q_p_log, [muln_([Fix(2L), bigfloat_pct_pi, z_plus_k])])),
           Fix(2L),
         ),
-        mul2(
-          z_plus_k,
-          addn_([simplify(mk(q_p_log, [z_plus_k])), x, Fix(-1L)]),
-        ),
+        mul2(z_plus_k, addn_([simplify(mk(q_p_log, [z_plus_k])), x, Fix(-1L)])),
         mul2(Fix(-1L), simplify(mk(q_p_log, [m]))),
       ])
     }
@@ -227,10 +214,7 @@ fn complex_bfloat_log_gamma(z : Value) -> Value raise {
     } else {
       let k = num_mul(
         Fix(2L),
-        num_add(
-          Fix(1L),
-          d_entier(num_mul(Flo(0.41), symval(q_d_fpprec))),
-        ),
+        num_add(Fix(1L), d_entier(num_mul(Flo(0.41), symval(q_d_fpprec)))),
       )
       let mut logm = d_bfloat(symval(q_ear_bigfloatzero))
       let z_plus_k = addn_([z, k, Fix(-1L)])
@@ -263,9 +247,7 @@ fn complex_bfloat_log_gamma(z : Value) -> Value raise {
       d_rectform(
         addn_([
           div(
-            simplify(
-              mk(q_p_log, [muln_([Fix(2L), bigfloat_pct_pi, z_plus_k])]),
-            ),
+            simplify(mk(q_p_log, [muln_([Fix(2L), bigfloat_pct_pi, z_plus_k])])),
             Fix(2L),
           ),
           mul2(
@@ -358,7 +340,10 @@ fn simp__pcterf(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise 
     return maxima_to(
       bf_bf_erf(
         bf_to(
-          add2(d_bfloat(d_realpart(z)), mul2(q_d__pcti, d_bfloat(d_imagpart(z)))),
+          add2(
+            d_bfloat(d_realpart(z)),
+            mul2(q_d__pcti, d_bfloat(d_imagpart(z))),
+          ),
         ),
       ),
     )
@@ -371,7 +356,10 @@ fn simp__pcterf(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise 
   if symval(q_d_erf__pctiargs).truthy() &&
     !symval(q_d_erf_representation).truthy() &&
     multiplep(z, q_d__pcti).truthy() {
-    return mul2(q_d__pcti, simplify(mk(q_p_erfi, [coeff(z, q_d__pcti, Fix(1L))])))
+    return mul2(
+      q_d__pcti,
+      simplify(mk(q_p_erfi, [coeff(z, q_d__pcti, Fix(1L))])),
+    )
   }
   let rz = apply_reflection_simp(mop(form), z, b=symval(q_d_trigsign))
   if rz.truthy() {
@@ -508,9 +496,7 @@ fn bf_bf_erf(z : Value) -> Value raise {
           lfunc("bf-erf-term", args => {
             let k = args[0]
             let k2 = bf_add(k, k)
-            bf_neg(
-              bf_op_sl(bf_sub(k2, Fix(1L)), list2(k, bf_add(k2, Fix(1L)))),
-            )
+            bf_neg(bf_op_sl(bf_sub(k2, Fix(1L)), list2(k, bf_add(k2, Fix(1L)))))
           }),
         ),
       ),
@@ -533,25 +519,27 @@ fn bf_bf_erf(z : Value) -> Value raise {
 fn bf_bf_erfc(z : Value) -> Value raise {
   // erfc(z) = 1/sqrt(pi)*gamma_incomplete_tail(1/2,z^2)       realpart(z) > 0
   //         = 2 - 1/sqrt(pi)*gamma_incomplete(1/2,z^2)        realpart(z) < 0
-  let gamma_inc = (z : Value) => if numberp(z) {
-    gamma_h_incomplete(Flo(0.5), z)
-  } else if bf_is_bigfloat(z) {
-    bf_to(
-      d_bfloat(
-        bfloat_gamma_incomplete(d_bfloat(symval(q_n1_sl_sl2)), maxima_to(z)),
-      ),
-    )
-  } else if bf_is_complex_bigfloat(z) {
-    bf_to(
-      d_bfloat(
-        complex_bfloat_gamma_incomplete(
-          d_bfloat(symval(q_n1_sl_sl2)),
-          maxima_to(z),
+  let gamma_inc = (z : Value) => {
+    if numberp(z) {
+      gamma_h_incomplete(Flo(0.5), z)
+    } else if bf_is_bigfloat(z) {
+      bf_to(
+        d_bfloat(
+          bfloat_gamma_incomplete(d_bfloat(symval(q_n1_sl_sl2)), maxima_to(z)),
         ),
-      ),
-    )
-  } else {
-    raise LispError::SimpleError("BF-ERFC: fell through ETYPECASE")
+      )
+    } else if bf_is_complex_bigfloat(z) {
+      bf_to(
+        d_bfloat(
+          complex_bfloat_gamma_incomplete(
+            d_bfloat(symval(q_n1_sl_sl2)),
+            maxima_to(z),
+          ),
+        ),
+      )
+    } else {
+      raise LispError::SimpleError("BF-ERFC: fell through ETYPECASE")
+    }
   }
   let pos = if bf_zerop(bf_realpart(z)) {
     !bf_minusp(bf_imagpart(z))
@@ -570,14 +558,12 @@ fn bf_bf_erfc(z : Value) -> Value raise {
 
 ///|
 fn gamma2__is_inf(z : Value) -> Bool raise {
-  eq(z, q_d_inf) ||
-  alike1(z, mk(q_mtimes, [Fix(-1L), q_d_minf])).truthy()
+  eq(z, q_d_inf) || alike1(z, mk(q_mtimes, [Fix(-1L), q_d_minf])).truthy()
 }
 
 ///|
 fn gamma2__is_minf(z : Value) -> Bool raise {
-  eq(z, q_d_minf) ||
-  alike1(z, mk(q_mtimes, [Fix(-1L), q_d_inf])).truthy()
+  eq(z, q_d_minf) || alike1(z, mk(q_mtimes, [Fix(-1L), q_d_inf])).truthy()
 }
 
 ///|
@@ -666,15 +652,14 @@ fn simp__pcterf_generalized(
     )
   } else if bigfloat_numerical_eval_p(list2(z1, z2)).truthy() {
     maxima_to(
-      bf_sub(
-        bf_bf_erf(bf_to(d_bfloat(z2))),
-        bf_bf_erf(bf_to(d_bfloat(z1))),
-      ),
+      bf_sub(bf_bf_erf(bf_to(d_bfloat(z2))), bf_bf_erf(bf_to(d_bfloat(z1)))),
     )
   } else if complex_bigfloat_numerical_eval_p(list2(z1, z2)).truthy() {
-    let cbf = (z : Value) => bf_to(
-      add2(d_bfloat(d_realpart(z)), mul2(q_d__pcti, d_bfloat(d_imagpart(z)))),
-    )
+    let cbf = (z : Value) => {
+      bf_to(
+        add2(d_bfloat(d_realpart(z)), mul2(q_d__pcti, d_bfloat(d_imagpart(z)))),
+      )
+    }
     maxima_to(bf_sub(bf_bf_erf(cbf(z2)), bf_bf_erf(cbf(z1))))
   } else if symval(q_d_trigsign).truthy() &&
     great(mul2(Fix(-1L), z1), z1).truthy() &&
@@ -744,7 +729,11 @@ fn simplim_pcterfc(expr : Value, var_ : Value, val : Value) -> Value raise {
 }
 
 ///|
-fn simp__pcterfc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pcterfc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   let z = gamma2__simp_arg1(form, q_p_erfc, p__pctsimpflag)
   let give_up = () => eqtest(mk(q_p_erfc, [z]), form)
@@ -842,7 +831,11 @@ fn bf_bf_erfi(z : Value) -> Value raise {
 }
 
 ///|
-fn simp__pcterfi(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pcterfi(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   let z = gamma2__simp_arg1(form, q_p_erfi, p__pctsimpflag)
   let give_up = () => eqtest(mk(q_p_erfi, [z]), form)
@@ -865,7 +858,10 @@ fn simp__pcterfi(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
     return tz
   }
   if symval(q_d_erf__pctiargs).truthy() && multiplep(z, q_d__pcti).truthy() {
-    return mul2(q_d__pcti, simplify(mk(q_p_erf, [coeff(z, q_d__pcti, Fix(1L))])))
+    return mul2(
+      q_d__pcti,
+      simplify(mk(q_p_erf, [coeff(z, q_d__pcti, Fix(1L))])),
+    )
   }
   let rz = apply_reflection_simp(mop(form), z, b=symval(q_d_trigsign))
   if rz.truthy() {
@@ -1006,7 +1002,12 @@ fn simp__pctinverse_erfc(
 // version of the routine in newton1.mac.
 
 ///|
-fn float_newton(expr : Value, var_ : Value, x0 : Value, eps : Value) -> Value raise {
+fn float_newton(
+  expr : Value,
+  var_ : Value,
+  x0 : Value,
+  eps : Value,
+) -> Value raise {
   let s = sdiff(expr, var_)
   let mut xn = x0
   let mut count = 0L
@@ -1025,7 +1026,12 @@ fn float_newton(expr : Value, var_ : Value, x0 : Value, eps : Value) -> Value ra
 }
 
 ///|
-fn bfloat_newton(expr : Value, var_ : Value, x0 : Value, eps : Value) -> Value raise {
+fn bfloat_newton(
+  expr : Value,
+  var_ : Value,
+  x0 : Value,
+  eps : Value,
+) -> Value raise {
   let s = sdiff(expr, var_)
   let mut xn = x0
   let mut count = 0L
@@ -1068,12 +1074,8 @@ fn bf_bf_inverse_erf(z : Value) -> Value raise {
       //   x = sqrt(-log(x*sqrt(%pi)*(1-z))
       let sp = bf_sqrt(bf_p_pi(z))
       let mut a = bf_sqrt(bf_neg(bf_log(bf_mul(sp, bf_sub(Fix(1L), z)))))
-      a = bf_sqrt(
-        bf_neg(bf_log(bf_mul(bf_mul(a, sp), bf_sub(Fix(1L), z)))),
-      )
-      a = bf_sqrt(
-        bf_neg(bf_log(bf_mul(bf_mul(a, sp), bf_sub(Fix(1L), z)))),
-      )
+      a = bf_sqrt(bf_neg(bf_log(bf_mul(bf_mul(a, sp), bf_sub(Fix(1L), z)))))
+      a = bf_sqrt(bf_neg(bf_log(bf_mul(bf_mul(a, sp), bf_sub(Fix(1L), z)))))
       a
     }
     if symval(q_ear_debug_newton).truthy() {
@@ -1174,10 +1176,8 @@ fn bf_bf_newton(
   let mut x = start
   let mut delta = bf_div(bf_sub(funcall(f, [start]), z), funcall(df, [start]))
   let mut count = 0L
-  while !(
-      bf_lt(bf_abs(delta), bf_mul(bf_abs(x), eps)) ||
-      num_gt(Fix(count), maxcount)
-    ) {
+  while !(bf_lt(bf_abs(delta), bf_mul(bf_abs(x), eps)) ||
+        num_gt(Fix(count), maxcount)) {
     if symval(q_ear_debug_newton).truthy() {
       format(t, "x = ~S, abs(delta) = ~S relerr = ~S~%", [
         x,
@@ -1231,9 +1231,7 @@ fn gamma2__init() -> Unit raise {
   putprop(q_p_erf, t, q_commutes_with_conjugate) |> ignore
   putprop(q_p_erf, q_odd_function_reflect, q_reflection_rule) |> ignore
   putprop(q_p_erf, gamma2__bags(), q_distribute_over) |> ignore
-  gamma2__defgrad(q_p_erf, list1(q_d_z), [
-    maxima_lit("(2*%e^-z^2)/sqrt(%pi)"),
-  ])
+  gamma2__defgrad(q_p_erf, list1(q_d_z), [maxima_lit("(2*%e^-z^2)/sqrt(%pi)")])
   putprop(
     q_p_erf,
     lread(
@@ -1263,9 +1261,7 @@ fn gamma2__init() -> Unit raise {
     maxima_lit("(2*%e^-z2^2)/sqrt(%pi)"),
   ])
   putprop(
-    q_p_erf_generalized,
-    q_simplim_pcterf_generalized,
-    q_simplim_pctfunction,
+    q_p_erf_generalized, q_simplim_pcterf_generalized, q_simplim_pctfunction,
   )
   |> ignore
 
@@ -1289,9 +1285,7 @@ fn gamma2__init() -> Unit raise {
   putprop(q_p_erfi, t, q_commutes_with_conjugate) |> ignore
   putprop(q_p_erfi, q_odd_function_reflect, q_reflection_rule) |> ignore
   putprop(q_p_erfi, gamma2__bags(), q_distribute_over) |> ignore
-  gamma2__defgrad(q_p_erfi, list1(q_d_z), [
-    maxima_lit("(2*%e^z^2)/sqrt(%pi)"),
-  ])
+  gamma2__defgrad(q_p_erfi, list1(q_d_z), [maxima_lit("(2*%e^z^2)/sqrt(%pi)")])
   putprop(
     q_p_erfi,
     lread(

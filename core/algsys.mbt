@@ -47,7 +47,8 @@ fn d_algsys(lhslist : Value, varxlist : Value) -> Value raise {
       ],
       () => {
         let mut varxl : Value = Nil
-        for var_ in cdr(
+        for
+          var_ in cdr(
             d_listofvars(list3(list2(q_mlist, q_simp), lhslist, varxlist)),
           ).iter() {
           if symbolp(var_) && !constant(var_).truthy() {
@@ -60,10 +61,12 @@ fn d_algsys(lhslist : Value, varxlist : Value) -> Value raise {
         set(
           q_ear_tvarxlist,
           mapcar(
-            q => if mnump(q).truthy() {
-              merr("algsys: variable cannot be a number; found ~M", [q])
-            } else {
-              caadr(ratf(q))
+            q => {
+              if mnump(q).truthy() {
+                merr("algsys: variable cannot be a number; found ~M", [q])
+              } else {
+                caadr(ratf(q))
+              }
             },
             cdr(varxlist),
           ),
@@ -75,11 +78,7 @@ fn d_algsys(lhslist : Value, varxlist : Value) -> Value raise {
         let mut solnlist : Value = Nil
         {
           let mut win = false
-          defer {
-            if win {
-              munbind(temp) |> ignore
-            }
-          }
+          defer (if win { munbind(temp) |> ignore })
           mbind(temp, temp, Nil) |> ignore
           win = true
           solnlist = mapcar(
@@ -90,9 +89,9 @@ fn d_algsys(lhslist : Value, varxlist : Value) -> Value raise {
         remorder(symval(q_ear_tvarxlist)) |> ignore
         solnlist = addmlist(solnlist)
         if numerflg.truthy() {
-          with_specials([(q_d_numer, t), (q_d_float, t)], () => resimplify(
-            solnlist,
-          ))
+          with_specials([(q_d_numer, t), (q_d_float, t)], () => {
+            resimplify(solnlist)
+          })
         } else {
           solnlist
         }
@@ -125,10 +124,7 @@ fn subsetl(l1 : Value, s2 : Value) -> Value raise {
   if equal(s2, list1(Nil)) {
     t
   } else {
-    member_if(
-      x => subsetp(x, s2, pred2=(a, b) => alike1(a, b).truthy()),
-      l1,
-    )
+    member_if(x => subsetp(x, s2, pred2=(a, b) => alike1(a, b).truthy()), l1)
   }
 }
 
@@ -158,10 +154,12 @@ fn algsys1(tlhslist : Value) -> Value raise {
   bakalevel(
     algsys(
       mapcar(
-        q => if among(vartorid, q).truthy() {
-          presultant(q, resulteq, vartorid)
-        } else {
-          q
+        q => {
+          if among(vartorid, q).truthy() {
+            presultant(q, resulteq, vartorid)
+          } else {
+            q
+          }
         },
         remove_equal(resulteq, tlhslist),
       ),
@@ -193,10 +191,7 @@ fn rootsp(asolnset : Value, eqn : Value) -> Value raise {
       lbool(
         num_lt(
           cabs(cadr(rr)),
-          num_mul(
-            symval(q_d_algdelta),
-            num_max(Fix(1L), cabs(caddr(rr))),
-          ),
+          num_mul(symval(q_d_algdelta), num_max(Fix(1L), cabs(caddr(rr)))),
         ),
       )
     } else {
@@ -448,10 +443,12 @@ fn combiney1(listofl : Value) -> Value raise {
     list1(Nil)
   } else {
     mapcan(
-      r => if intersection(car(listofl), r, pred2=(a, b) => equal(a, b)).truthy() {
-        list1(r)
-      } else {
-        mapcar(q => cons(q, r), car(listofl))
+      r => {
+        if intersection(car(listofl), r, pred2=(a, b) => equal(a, b)).truthy() {
+          list1(r)
+        } else {
+          mapcar(q => cons(q, r), car(listofl))
+        }
       },
       combiney1(cdr(listofl)),
     )
@@ -517,10 +514,8 @@ fn punivarp(poly : Value) -> Value raise {
   }
   let mut l = cdr_strict(poly)
   while !(l is Nil) {
-    if !(
-        numberp(cadr(l)) ||
-        (eq(caadr(l), symval(q_ear_ivar)) && punivarp(cadr(l)).truthy())
-      ) {
+    if !(numberp(cadr(l)) ||
+      (eq(caadr(l), symval(q_ear_ivar)) && punivarp(cadr(l)).truthy())) {
       return Nil
     }
     l = cddr(l)
@@ -579,9 +574,7 @@ fn baksubst(solnl : Value, lhsl : Value) -> Value raise {
   let lhsl = remove(
     t,
     mapcar(
-      q => car(
-        merrset(with_special(q_errset, t, () => baksubst1(solnl, q))),
-      ),
+      q => car(merrset(with_special(q_errset, t, () => baksubst1(solnl, q)))),
       lhsl,
     ),
   )
@@ -731,8 +724,7 @@ fn every_atom(pred : Value, x : Value) -> Value raise {
 fn exactonly(solnl : Value) -> Value raise {
   lbool(
     algsys__every_atom(
-      x => !floatp(x) &&
-        (symval(q_realonlyratnum) is Nil || !eq(x, q_rat)),
+      x => !floatp(x) && (symval(q_realonlyratnum) is Nil || !eq(x, q_rat)),
       solnl,
     ),
   )
@@ -748,13 +740,12 @@ fn mergesoln(asoln : Value, solnl : Value) -> Value raise {
   with_special(q_errorsw, t, () => {
     let out = Collector::new()
     for q in solnl.iter() {
-      let result = catch_tag(q_errorsw, () => append(
-        mapcar(
-          r => what_the__dolev(list2(r, cons(list1(q_mlist), q))),
-          asoln,
-        ),
-        q,
-      ))
+      let result = catch_tag(q_errorsw, () => {
+        append(
+          mapcar(r => what_the__dolev(list2(r, cons(list1(q_mlist), q))), asoln),
+          q,
+        )
+      })
       if eq(result, t) {
         errlfun1(unbind_) |> ignore
       }
@@ -788,39 +779,39 @@ fn callsolve1(pv : Value) -> Value raise {
       (q_n_starfailures, Nil),
       (q_d_programmode, t),
     ],
-    () => if symval(q_d_algexact).truthy() ||
-      !punivarp(poly).truthy() ||
-      biquadraticp(poly).truthy() {
-      // Call SOLVE to try to solve POLY. When it returns, the solutions it
-      // found end up in *ROOTS. *FAILURES contains expressions that, if
-      // solved, would lead to further solutions.
-      solve(pdis(poly), pdis(list3(var_, Fix(1L), Fix(1L))), Fix(1L))
-      |> ignore
-      if !(
-          symval(q_n_starroots).truthy() || symval(q_n_starfailures).truthy()
-        ) {
-        // We're certain there are no solutions
-        list1(Nil)
+    () => {
+      if symval(q_d_algexact).truthy() ||
+        !punivarp(poly).truthy() ||
+        biquadraticp(poly).truthy() {
+        // Call SOLVE to try to solve POLY. When it returns, the solutions it
+        // found end up in *ROOTS. *FAILURES contains expressions that, if
+        // solved, would lead to further solutions.
+        solve(pdis(poly), pdis(list3(var_, Fix(1L), Fix(1L))), Fix(1L))
+        |> ignore
+        if !(symval(q_n_starroots).truthy() || symval(q_n_starfailures).truthy()) {
+          // We're certain there are no solutions
+          list1(Nil)
+        } else {
+          // Try to find approximate solutions to the terms that SOLVE gave
+          // up on (in *FAILURES) and remove any roots from SOLVE that
+          // aren't known to be real if $REALONLY is true.
+          let a = mapcan(
+            q => callapprs(cadr(ratf(meqhk(q)))),
+            remove_mult(symval(q_n_starfailures)),
+          )
+          let b = mapcar(
+            x => list1(x),
+            if symval(q_d_realonly).truthy() {
+              realonly(remove_mult(symval(q_n_starroots)))
+            } else {
+              remove_mult(symval(q_n_starroots))
+            },
+          )
+          append(a, b)
+        }
       } else {
-        // Try to find approximate solutions to the terms that SOLVE gave
-        // up on (in *FAILURES) and remove any roots from SOLVE that
-        // aren't known to be real if $REALONLY is true.
-        let a = mapcan(
-          q => callapprs(cadr(ratf(meqhk(q)))),
-          remove_mult(symval(q_n_starfailures)),
-        )
-        let b = mapcar(
-          x => list1(x),
-          if symval(q_d_realonly).truthy() {
-            realonly(remove_mult(symval(q_n_starroots)))
-          } else {
-            remove_mult(symval(q_n_starroots))
-          },
-        )
-        append(a, b)
+        callapprs(poly)
       }
-    } else {
-      callapprs(poly)
     },
   )
 }
@@ -867,30 +858,29 @@ fn biquadp1(terms : Value) -> Value raise {
 /// (because $REALONLY is set). Otherwise, calls $ALLROOTS.
 fn callapprs(poly : Value) -> Value raise {
   if !punivarp(poly).truthy() {
-    merr(
-      "algsys: Couldn't reduce system to a polynomial in one variable.",
-      [],
-    )
+    merr("algsys: Couldn't reduce system to a polynomial in one variable.", [])
     |> ignore
   }
-  with_special(q_d_dispflag, Nil, () => if symval(q_d_realonly).truthy() {
-    let dis_var = pdis(list3(car(poly), Fix(1L), Fix(1L)))
-    mapcar(
-      q => list1(list3(list1(q_mequal), dis_var, rflot(q))),
-      sturm1(poly, cons(Fix(1L), symval(q_d_algepsilon))),
-    )
-  } else {
-    mapcar(
-      x => list1(x),
-      with_special(q_d_programmode, t, () => {
-        let roots = cdr(d_allroots(pdis(poly)))
-        if eq(caaar(roots), q_mequal) {
-          roots
-        } else {
-          cdr(roots)
-        }
-      }),
-    )
+  with_special(q_d_dispflag, Nil, () => {
+    if symval(q_d_realonly).truthy() {
+      let dis_var = pdis(list3(car(poly), Fix(1L), Fix(1L)))
+      mapcar(
+        q => list1(list3(list1(q_mequal), dis_var, rflot(q))),
+        sturm1(poly, cons(Fix(1L), symval(q_d_algepsilon))),
+      )
+    } else {
+      mapcar(
+        x => list1(x),
+        with_special(q_d_programmode, t, () => {
+          let roots = cdr(d_allroots(pdis(poly)))
+          if eq(caaar(roots), q_mequal) {
+            roots
+          } else {
+            cdr(roots)
+          }
+        }),
+      )
+    }
   })
 }
 
@@ -920,10 +910,12 @@ fn tayapprox(p : Value) -> Value raise {
   cons(
     list1(q_mplus),
     mapcar(
-      x => list2(
-        list1(q_mycabs),
-        pdis(ptimes(list3(x, Fix(1L), Fix(1L)), pderivative(p, x))),
-      ),
+      x => {
+        list2(
+          list1(q_mycabs),
+          pdis(ptimes(list3(x, Fix(1L), Fix(1L)), pderivative(p, x))),
+        )
+      },
       listovars(p),
     ),
   )

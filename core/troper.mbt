@@ -56,9 +56,7 @@ fn troper__tr_mplus(form : Value) -> Value raise {
 /// DEF%TR MTIMES
 fn troper__tr_mtimes(form : Value) -> Value raise {
   if equal(Fix(-1L), cadr(form)) {
-    return translate(
-      list2(list1(q_mminus), cons(list1(q_mtimes), cddr(form))),
-    )
+    return translate(list2(list1(q_mminus), cons(list1(q_mtimes), cddr(form))))
   }
   let r = translate_args_slunion_mode(cdr(form))
   let mode = car(r)
@@ -92,10 +90,7 @@ fn troper__tr_mquotient(form : Value) -> Value raise {
     }
     cons(q_d_float, cons(q_op_sl, args))
   } else if eq(mode, q_d_fixnum) && symval(q_d_tr_numer).truthy() {
-    cons(
-      q_d_float,
-      list3(q_op_sl, list2(q_float, arg1), list2(q_float, arg2)),
-    )
+    cons(q_d_float, list3(q_op_sl, list2(q_float, arg1), list2(q_float, arg2)))
   } else if memq(mode, list2(q_d_fixnum, q_d_rational)).truthy() {
     list4(q_d_rational, q_rremainder, arg1, arg2)
   } else {

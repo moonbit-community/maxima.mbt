@@ -18,10 +18,7 @@
 ///|
 /// (ldb (byte size pos) n)
 fn share_binsplit__ldb(size : Value, pos : Value, n : Value) -> Value raise {
-  logand(
-    ash(n, -to_int(pos)),
-    num_sub(ash(int(1), to_int(size)), int(1)),
-  )
+  logand(ash(n, -to_int(pos)), num_sub(ash(int(1), to_int(size)), int(1)))
 }
 
 ///|
@@ -213,10 +210,7 @@ fn split_bs_exp_u_sl2_hatz(
     zz = num_add(zl, zr)
     tt = num_mul(qr, tl)
     tt = if complexp(u) {
-      complex(
-        ash(realpart(tt), to_int(zr)),
-        i=ash(imagpart(tt), to_int(zr)),
-      )
+      complex(ash(realpart(tt), to_int(zr)), i=ash(imagpart(tt), to_int(zr)))
     } else {
       ash(tt, to_int(zr))
     }
@@ -275,8 +269,7 @@ fn d_bs_cot(x : Value) -> Value raise {
 /// 0 <= x <= pi/2
 fn bs_sincos(x : Value, fn_ : Value) -> Value raise {
   let xx = cdr(x)
-  if num_eq(int(0), car(xx)) ||
-    num_lt(cadr(xx), num_neg(symval(q_fpprec))) {
+  if num_eq(int(0), car(xx)) || num_lt(cadr(xx), num_neg(symval(q_fpprec))) {
     // x is zero within current prec
     return if eql(fn_, q_sin) {
       xx
@@ -310,20 +303,22 @@ fn bs_sincos(x : Value, fn_ : Value) -> Value raise {
   let res = share_binsplit__with_extra_prec(int(12), () => {
     // needs testing
     let x = cdr(bigfloatp(x))
-    bcons({
-      let (re, im) = bs_exp__pcti_starx_mv(x, symval(q_fpprec))
-      if eq(fn_, q_sin) {
-        im
-      } else if eq(fn_, q_cos) {
-        re
-      } else if eq(fn_, q_tan) {
-        fpquotient(im, re)
-      } else if eq(fn_, q_cot) {
-        fpquotient(re, im)
-      } else {
-        Nil
-      }
-    })
+    bcons(
+      {
+        let (re, im) = bs_exp__pcti_starx_mv(x, symval(q_fpprec))
+        if eq(fn_, q_sin) {
+          im
+        } else if eq(fn_, q_cos) {
+          re
+        } else if eq(fn_, q_tan) {
+          fpquotient(im, re)
+        } else if eq(fn_, q_cot) {
+          fpquotient(re, im)
+        } else {
+          Nil
+        }
+      },
+    )
   })
   bigfloatp(res)
 }
@@ -442,9 +437,9 @@ fn d_bs_expm1(x : Value) -> Value raise {
 fn bs_expm1(x : Value) -> Value raise {
   let x = bigfloatp(x)
   let extra = one_plus(num_neg(caddr(x)))
-  let res = share_binsplit__with_extra_prec(extra, () => bcons(
-    fpdifference(cdr(bs_exp(x)), fpone()),
-  ))
+  let res = share_binsplit__with_extra_prec(extra, () => {
+    bcons(fpdifference(cdr(bs_exp(x)), fpone()))
+  })
   bigfloatp(res)
 }
 
@@ -476,10 +471,7 @@ fn bs_exp(x : Value) -> Value raise {
         pos2 = int(0)
       }
       let u = share_binsplit__ldb(nr, pos2, mant)
-      res = fptimes_star(
-        res,
-        bs_exp_u_sl2_hat2_hatk(u, k, symval(q_fpprec)),
-      )
+      res = fptimes_star(res, bs_exp_u_sl2_hat2_hatk(u, k, symval(q_fpprec)))
       nr = pos1
       k = one_plus(k)
       pos1 = ash(pos1, 1)
@@ -534,7 +526,12 @@ fn bs_exp_u_sl2_hatz_series_size(kk : Value, prec : Value) -> Value raise {
 
 ///|
 /// compute exp(u/2^z), integer u,z
-fn bs_exp_u_sl2_hatz(u : Value, z : Value, kk : Value, prec : Value) -> Value raise {
+fn bs_exp_u_sl2_hatz(
+  u : Value,
+  z : Value,
+  kk : Value,
+  prec : Value,
+) -> Value raise {
   let mut u = u
   let mut z = z
   let mut i = 0

@@ -96,7 +96,7 @@ fn share_sregex__error(msg : String) -> LispError {
 
 ///|
 /// (char s i)
-fn share_sregex__char(s : Array[Char], i : Int) -> Char raise {
+fn share_sregex__char(s : Array[Char], i : Int32) -> Char raise {
   if i < 0 || i >= s.length() {
     raise share_sregex__error(
       "Invalid index \{i} for (SIMPLE-ARRAY CHARACTER (\{s.length()})), should be a non-negative integer below \{s.length()}.",
@@ -116,7 +116,11 @@ fn share_sregex__whitespacep(c : Char) -> Bool {
 }
 
 ///|
-fn share_sregex__read_pattern(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise {
+fn share_sregex__read_pattern(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   if i >= n {
     return (list2(share_sregex__k_or, list1(share_sregex__k_seq)), i)
   }
@@ -142,11 +146,17 @@ fn share_sregex__read_pattern(s : Array[Char], i : Int, n : Int) -> (Value, Int)
 }
 
 ///|
-fn share_sregex__read_branch(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise {
+fn share_sregex__read_branch(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let mut i = i
   let mut pieces : Value = Nil
   while true {
-    if i >= n || share_sregex__char(s, i) == '|' || share_sregex__char(s, i) == ')' {
+    if i >= n ||
+      share_sregex__char(s, i) == '|' ||
+      share_sregex__char(s, i) == ')' {
       return (cons(share_sregex__k_seq, nreverse(pieces)), i)
     }
     let (pc, i_new) = share_sregex__read_piece(s, i, n)
@@ -157,7 +167,11 @@ fn share_sregex__read_branch(s : Array[Char], i : Int, n : Int) -> (Value, Int) 
 }
 
 ///|
-fn share_sregex__read_piece(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise {
+fn share_sregex__read_piece(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let c = share_sregex__char(s, i)
   let mut i = i + 1
   match c {
@@ -183,7 +197,9 @@ fn share_sregex__read_piece(s : Array[Char], i : Int, n : Int) -> (Value, Int) r
           n,
         )
       } else {
-        raise share_sregex__error("pregexp-read-piece: char class ended too soon")
+        raise share_sregex__error(
+          "pregexp-read-piece: char class ended too soon",
+        )
       }
     }
     '(' => {
@@ -238,11 +254,11 @@ fn share_sregex__read_piece(s : Array[Char], i : Int, n : Int) -> (Value, Int) r
 ///|
 fn share_sregex__read_escaped_number(
   s : Array[Char],
-  i : Int,
-  n : Int,
-) -> (Value, Int)? raise {
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32)? raise {
   let mut i = i
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   while i < n && share_sregex__ascii_digit_p(share_sregex__char(s, i)) {
     sb.write_char(s[i])
     i += 1
@@ -259,7 +275,10 @@ fn share_sregex__read_escaped_number(
 }
 
 ///|
-fn share_sregex__read_escaped_char(s : Array[Char], i : Int) -> (Value, Int) raise {
+fn share_sregex__read_escaped_char(
+  s : Array[Char],
+  i : Int32,
+) -> (Value, Int32) raise {
   let c = share_sregex__char(s, i)
   let v = match c {
     'b' => share_sregex__k_wbdry
@@ -281,11 +300,11 @@ fn share_sregex__read_escaped_char(s : Array[Char], i : Int) -> (Value, Int) rai
 ///|
 fn share_sregex__read_posix_char_class(
   s : Array[Char],
-  i : Int,
-  n : Int,
-) -> (Value, Int) raise {
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let mut i = i
-  let r = StringBuilder::new()
+  let r = StringBuilder::StringBuilder()
   let mut negp = false
   while true {
     if i >= n {
@@ -320,7 +339,10 @@ fn share_sregex__read_posix_char_class(
 }
 
 ///|
-fn share_sregex__read_cluster_type(s : Array[Char], i : Int) -> (Value, Int) raise {
+fn share_sregex__read_cluster_type(
+  s : Array[Char],
+  i : Int32,
+) -> (Value, Int32) raise {
   let mut c = share_sregex__char(s, i)
   let mut i = i + 1
   if c != '?' {
@@ -376,7 +398,11 @@ fn share_sregex__read_cluster_type(s : Array[Char], i : Int) -> (Value, Int) rai
 }
 
 ///|
-fn share_sregex__read_subpattern(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise {
+fn share_sregex__read_subpattern(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let remember_space_sensitive_p = share_sregex__space_sensitive_p.val
   let (ctyp, i1) = share_sregex__read_cluster_type(s, i)
   let (re0, i2) = share_sregex__read_pattern(s, i1, n)
@@ -396,9 +422,9 @@ fn share_sregex__read_subpattern(s : Array[Char], i : Int, n : Int) -> (Value, I
 fn share_sregex__wrap_quantifier_if_any(
   re : Value,
   s : Array[Char],
-  i : Int,
-  n : Int,
-) -> (Value, Int) raise {
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let mut i = i
   while true {
     if i >= n {
@@ -429,7 +455,8 @@ fn share_sregex__wrap_quantifier_if_any(
           }
           let c = share_sregex__char(s, i)
           i += 1
-          if share_sregex__whitespacep(c) && !share_sregex__space_sensitive_p.val {
+          if share_sregex__whitespacep(c) &&
+            !share_sregex__space_sensitive_p.val {
             continue
           } else if c == '?' {
             non_greedy = t
@@ -451,10 +478,14 @@ fn share_sregex__wrap_quantifier_if_any(
 }
 
 ///|
-fn share_sregex__read_nums(s : Array[Char], i : Int, n : Int) -> (Value, Value, Int) raise {
+fn share_sregex__read_nums(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Value, Int32) raise {
   let mut i = i
-  let p = StringBuilder::new()
-  let q = StringBuilder::new()
+  let p = StringBuilder::StringBuilder()
+  let q = StringBuilder::StringBuilder()
   let mut reading = 1
   while true {
     if i >= n {
@@ -468,7 +499,8 @@ fn share_sregex__read_nums(s : Array[Char], i : Int, n : Int) -> (Value, Value, 
         q.write_char(c)
       }
       i += 1
-    } else if share_sregex__whitespacep(c) && !share_sregex__space_sensitive_p.val {
+    } else if share_sregex__whitespacep(c) &&
+      !share_sregex__space_sensitive_p.val {
       i += 1
     } else if c == ',' && reading == 1 {
       i += 1
@@ -494,7 +526,11 @@ fn share_sregex__read_nums(s : Array[Char], i : Int, n : Int) -> (Value, Value, 
 }
 
 ///|
-fn share_sregex__read_char_list(s : Array[Char], i : Int, n : Int) -> (Value, Int) raise {
+fn share_sregex__read_char_list(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> (Value, Int32) raise {
   let mut i = i
   let mut r : Value = Nil
   while true {
@@ -526,7 +562,11 @@ fn share_sregex__read_char_list(s : Array[Char], i : Int, n : Int) -> (Value, In
           if characterp(c_1) {
             r = cdr(r)
             r = cons(
-              list3(share_sregex__k_char_range, c_1, Char(share_sregex__char(s, i))),
+              list3(
+                share_sregex__k_char_range,
+                c_1,
+                Char(share_sregex__char(s, i)),
+              ),
               r,
             )
             i += 1
@@ -552,9 +592,9 @@ fn share_sregex__read_char_list(s : Array[Char], i : Int, n : Int) -> (Value, In
 fn share_sregex__string_match(
   s1 : Array[Char],
   s : Array[Char],
-  i : Int,
-  n : Int,
-  sk : (Int) -> Value raise,
+  i : Int32,
+  n : Int32,
+  sk : (Int32) -> Value raise,
   fk : () -> Value raise,
 ) -> Value raise {
   let n1 = s1.length()
@@ -586,19 +626,23 @@ fn share_sregex__string_match(
 }
 
 ///|
-fn share_sregex__at_word_boundary_p(s : Array[Char], i : Int, n : Int) -> Bool raise {
+fn share_sregex__at_word_boundary_p(
+  s : Array[Char],
+  i : Int32,
+  n : Int32,
+) -> Bool raise {
   i == 0 ||
-  i >= n || {
+  i >= n ||
+  ({
     let c_i = share_sregex__char(s, i)
     let c_i_minus_1 = share_sregex__char(s, i - 1)
     let c_i_is_word_p = share_sregex__in_char_class_p(c_i, share_sregex__k_word)
     let c_i_minus_1_is_word_p = share_sregex__in_char_class_p(
-      c_i_minus_1,
-      share_sregex__k_word,
+      c_i_minus_1, share_sregex__k_word,
     )
     (c_i_is_word_p && !c_i_minus_1_is_word_p) ||
     (!c_i_is_word_p && c_i_minus_1_is_word_p)
-  }
+  })
 }
 
 ///|
@@ -621,13 +665,16 @@ fn share_sregex__in_char_class_p(c : Char, char_class : Value) -> Bool raise {
     ":lower" => share_stringproc__lower_case_p(c)
     ":print" => c.to_int() >= 32
     ":punct" =>
-      c.to_int() >= 32 && !(share_sregex__whitespacep(c) || alpha_char_p(c) || digit)
+      c.to_int() >= 32 &&
+      !(share_sregex__whitespacep(c) || alpha_char_p(c) || digit)
     ":space" => share_sregex__whitespacep(c)
     ":upper" => share_stringproc__upper_case_p(c)
     ":word" => alpha_char_p(c) || digit || c == '_'
     ":xdigit" =>
       digit ||
-      ['a', 'b', 'c', 'd', 'e', 'f'].contains(share_stringproc__char_downcase(c))
+      ['a', 'b', 'c', 'd', 'e', 'f'].contains(
+        share_stringproc__char_downcase(c),
+      )
     _ => raise share_sregex__error("pregexp-check-if-in-char-class-p")
   }
 }
@@ -638,7 +685,8 @@ fn share_sregex__make_backref_list(re : Value) -> Array[(Value, Ref[Value])] {
     Cons(_) => {
       let re1 = car(re)
       let rest_backrefs = share_sregex__make_backref_list(cdr(re))
-      if physical_equal_value(re1, share_sregex__k_sub) || eq(re1, share_sregex__k_sub) {
+      if physical_equal_value(re1, share_sregex__k_sub) ||
+        eq(re1, share_sregex__k_sub) {
         let r : Array[(Value, Ref[Value])] = [(re, Ref(Nil))]
         for x in rest_backrefs {
           r.push(x)
@@ -659,8 +707,8 @@ fn share_sregex__make_backref_list(re : Value) -> Array[(Value, Ref[Value])] {
 ///|
 priv struct ShareSregexCtx {
   s : Array[Char]
-  mut n : Int
-  start : Int
+  mut n : Int32
+  start : Int32
   mut case_sensitive_p : Bool
   backrefs : Array[(Value, Ref[Value])]
 }
@@ -675,7 +723,12 @@ fn share_sregex__char_eq1(ctx : ShareSregexCtx, c1 : Char, c2 : Char) -> Bool {
 }
 
 ///|
-fn share_sregex__char_le1(ctx : ShareSregexCtx, c1 : Char, c2 : Char, c3 : Char) -> Bool {
+fn share_sregex__char_le1(
+  ctx : ShareSregexCtx,
+  c1 : Char,
+  c2 : Char,
+  c3 : Char,
+) -> Bool {
   if ctx.case_sensitive_p {
     c1 <= c2 && c2 <= c3
   } else {
@@ -696,8 +749,8 @@ fn share_sregex__op_is(re : Value, k : Value) -> Bool {
 fn share_sregex__match_loop(
   ctx : ShareSregexCtx,
   re : Value,
-  i : Int,
-  sk : (Int) -> Value raise,
+  i : Int32,
+  sk : (Int32) -> Value raise,
   fk : () -> Value raise,
 ) -> Value raise {
   let s = ctx.s
@@ -711,10 +764,18 @@ fn share_sregex__match_loop(
     return sk(i)
   }
   if eq(re, share_sregex__k_wbdry) {
-    return if share_sregex__at_word_boundary_p(s, i, ctx.n) { sk(i) } else { fk() }
+    return if share_sregex__at_word_boundary_p(s, i, ctx.n) {
+      sk(i)
+    } else {
+      fk()
+    }
   }
   if eq(re, share_sregex__k_not_wbdry) {
-    return if share_sregex__at_word_boundary_p(s, i, ctx.n) { fk() } else { sk(i) }
+    return if share_sregex__at_word_boundary_p(s, i, ctx.n) {
+      fk()
+    } else {
+      sk(i)
+    }
   }
   match re {
     Char(c) if i < ctx.n =>
@@ -757,9 +818,9 @@ fn share_sregex__match_loop(
         if chars is Nil {
           fk()
         } else {
-          share_sregex__match_loop(ctx, car(chars), i, sk, () => one_of_chars_loop(
-            cdr(chars),
-          ))
+          share_sregex__match_loop(ctx, car(chars), i, sk, () => {
+            one_of_chars_loop(cdr(chars))
+          })
         }
       }
       one_of_chars_loop(cdr(re))
@@ -771,11 +832,17 @@ fn share_sregex__match_loop(
       share_sregex__match_loop(ctx, cadr(re), i, _i1 => fk(), () => sk(i + 1))
     }
   } else if eq(op, share_sregex__k_seq) {
-    fn seq_loop(res : Value, i : Int) -> Value raise {
+    fn seq_loop(res : Value, i : Int32) -> Value raise {
       if res is Nil {
         sk(i)
       } else {
-        share_sregex__match_loop(ctx, car(res), i, i1 => seq_loop(cdr(res), i1), fk)
+        share_sregex__match_loop(
+          ctx,
+          car(res),
+          i,
+          i1 => seq_loop(cdr(res), i1),
+          fk,
+        )
       }
     }
     seq_loop(cdr(re), i)
@@ -805,14 +872,15 @@ fn share_sregex__match_loop(
     let k = to_int(cadr(re))
     if k < 0 || k >= ctx.backrefs.length() {
       raise share_sregex__error(
-        "pregexp-match-positions-aux: non-existent backref " + prin1_to_string(re),
+        "pregexp-match-positions-aux: non-existent backref " +
+        prin1_to_string(re),
       )
     }
     let backref = ctx.backrefs[k].1.val
     if backref.truthy() {
       let a = to_int(car(backref))
       let b = to_int(cdr(backref))
-      share_sregex__string_match(s[a:b].to_array(), s, i, ctx.n, sk, fk)
+      share_sregex__string_match(s[a:b].to_owned(), s, i, ctx.n, sk, fk)
     } else {
       sk(i)
     }
@@ -832,22 +900,32 @@ fn share_sregex__match_loop(
       },
       fk,
     )
-  } else if eq(op, share_sregex__k_lookahead) || eq(op, share_sregex__k_neg_lookahead) {
-    let found_it_p = share_sregex__match_loop(ctx, cadr(re), i, i1 => int(i1), () => Nil)
+  } else if eq(op, share_sregex__k_lookahead) ||
+    eq(op, share_sregex__k_neg_lookahead) {
+    let found_it_p = share_sregex__match_loop(ctx, cadr(re), i, i1 => int(i1), () => {
+      Nil
+    })
     let pos = eq(op, share_sregex__k_lookahead)
     if found_it_p.truthy() == pos {
       sk(i)
     } else {
       fk()
     }
-  } else if eq(op, share_sregex__k_lookbehind) || eq(op, share_sregex__k_neg_lookbehind) {
+  } else if eq(op, share_sregex__k_lookbehind) ||
+    eq(op, share_sregex__k_neg_lookbehind) {
     let n_actual = ctx.n
     ctx.n = i
     let found_it_p = share_sregex__match_loop(
       ctx,
       list([
         share_sregex__k_seq,
-        list([share_sregex__k_between, Nil, int(0), Nil, share_sregex__k_super_any]),
+        list([
+          share_sregex__k_between,
+          Nil,
+          int(0),
+          Nil,
+          share_sregex__k_super_any,
+        ]),
         cadr(re),
         share_sregex__k_eos,
       ]),
@@ -863,7 +941,9 @@ fn share_sregex__match_loop(
       fk()
     }
   } else if eq(op, share_sregex__k_no_backtrack) {
-    let found_it_p = share_sregex__match_loop(ctx, cadr(re), i, i1 => int(i1), () => Nil)
+    let found_it_p = share_sregex__match_loop(ctx, cadr(re), i, i1 => int(i1), () => {
+      Nil
+    })
     if found_it_p.truthy() {
       sk(to_int(found_it_p))
     } else {
@@ -892,8 +972,8 @@ fn share_sregex__match_loop(
     let q0 = nth(3, re)
     let re = nth(4, re)
     let could_loop_infinitely_p = !non_greedy_p && q0 is Nil
-    let q : Int? = if q0 is Nil { None } else { Some(to_int(q0) - p) }
-    fn q_loop(k : Int, i : Int) -> Value raise {
+    let q : Int32? = if q0 is Nil { None } else { Some(to_int(q0) - p) }
+    fn q_loop(k : Int32, i : Int32) -> Value raise {
       let fk = () => sk(i)
       match q {
         Some(qn) if k >= qn => return fk()
@@ -928,18 +1008,20 @@ fn share_sregex__match_loop(
         }
       }
     }
-    fn p_loop(k : Int, i : Int) -> Value raise {
+    fn p_loop(k : Int32, i : Int32) -> Value raise {
       if k < p {
         share_sregex__match_loop(
           ctx,
           re,
           i,
-          i1 => if could_loop_infinitely_p && i1 == i {
-            raise share_sregex__error(
-              "pregexp-match-positions-aux: greedy quantifier operand could be empty",
-            )
-          } else {
-            p_loop(k + 1, i1)
+          i1 => {
+            if could_loop_infinitely_p && i1 == i {
+              raise share_sregex__error(
+                "pregexp-match-positions-aux: greedy quantifier operand could be empty",
+              )
+            } else {
+              p_loop(k + 1, i1)
+            }
           },
           fk,
         )
@@ -957,9 +1039,9 @@ fn share_sregex__match_loop(
 fn share_sregex__match_positions_aux(
   re : Value,
   s : Array[Char],
-  start : Int,
-  n : Int,
-  i : Int,
+  start : Int32,
+  n : Int32,
+  i : Int32,
 ) -> Value raise {
   let ctx = {
     s,
@@ -999,14 +1081,19 @@ fn share_sregex__match_positions(
   let pat = if stringp(pat) { share_sregex__pregexp(pat) } else { pat }
   if !consp(pat) {
     raise share_sregex__error(
-      "pregexp-match-positions: pattern " + prin1_to_string(pat) +
+      "pregexp-match-positions: pattern " +
+      prin1_to_string(pat) +
       " must be compiled or string regexp",
     )
   }
   let s = share_stringproc__chars(str)
   let str_len = s.length()
   let start = if start is Nil { 0 } else { to_int(start) }
-  let end = if end is Nil || to_int(end) > str_len { str_len } else { to_int(end) }
+  let end = if end is Nil || to_int(end) > str_len {
+    str_len
+  } else {
+    to_int(end)
+  }
   let mut i = start
   while i <= end {
     let res = share_sregex__match_positions_aux(pat, s, start, end, i)
@@ -1030,10 +1117,12 @@ fn share_sregex__pregexp_match(
     return Nil
   }
   mapcar(
-    index_pair => if index_pair.truthy() {
-      share_stringproc__subseq(str, car(index_pair), cdr(index_pair))
-    } else {
-      Nil
+    index_pair => {
+      if index_pair.truthy() {
+        share_stringproc__subseq(str, car(index_pair), cdr(index_pair))
+      } else {
+        Nil
+      }
     },
     index_pairs,
   )
@@ -1077,10 +1166,10 @@ fn share_sregex__pregexp_split(pat : Value, str : Value) -> Value raise {
 fn share_sregex__replace_aux(
   str : Value,
   ins : Array[Char],
-  n : Int,
+  n : Int32,
   backrefs : Value,
 ) -> String raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut i = 0
   while true {
     if i >= n {
@@ -1090,14 +1179,17 @@ fn share_sregex__replace_aux(
     i += 1
     if c == '\\' {
       let mut mi = share_sregex__read_escaped_number(ins, i, n)
-      if mi is None && share_sregex__char(share_stringproc__chars(str), i) == '&' {
+      if mi is None &&
+        share_sregex__char(share_stringproc__chars(str), i) == '&' {
         mi = Some((int(0), i + 1))
       }
       match mi {
         Some((m, i1)) => {
           let backref = nth(to_int(m), backrefs)
           if backref.truthy() {
-            sb.write_string(lstring(share_stringproc__subseq(str, car(backref), cdr(backref))))
+            sb.write_string(
+              lstring(share_stringproc__subseq(str, car(backref), cdr(backref))),
+            )
           }
           i = i1
         }
@@ -1117,7 +1209,11 @@ fn share_sregex__replace_aux(
 }
 
 ///|
-fn share_sregex__pregexp_replace(pat : Value, str : Value, ins : Value) -> Value raise {
+fn share_sregex__pregexp_replace(
+  pat : Value,
+  str : Value,
+  ins : Value,
+) -> Value raise {
   let n = string_length(lstring(str))
   let pp = share_sregex__match_positions(pat, str, int(0), int(n))
   if pp is Nil {
@@ -1143,7 +1239,7 @@ fn share_sregex__pregexp_replace_star(
   let n = string_length(lstring(str))
   let insc = share_stringproc__chars(ins)
   let mut i = 0
-  let r = StringBuilder::new()
+  let r = StringBuilder::StringBuilder()
   while true {
     if i >= n {
       return Str(r.to_string())
@@ -1154,7 +1250,9 @@ fn share_sregex__pregexp_replace_star(
         // pat didn't match str at all: return original str
         str
       } else {
-        Str(r.to_string() + lstring(share_stringproc__subseq(str, int(i), int(n))))
+        Str(
+          r.to_string() + lstring(share_stringproc__subseq(str, int(i), int(n))),
+        )
       }
     }
     r.write_string(lstring(share_stringproc__subseq(str, int(i), caar(pp))))
@@ -1167,11 +1265,11 @@ fn share_sregex__pregexp_replace_star(
 ///|
 fn share_sregex__pregexp_quote(s : Value) -> Value raise {
   let cs = share_stringproc__chars(s)
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in cs {
-    if [
-        '\\', '.', '?', '*', '+', '|', '^', '$', '[', ']', '{', '}', '(', ')',
-      ].contains(c) {
+    if ['\\', '.', '?', '*', '+', '|', '^', '$', '[', ']', '{', '}', '(', ')'].contains(
+        c,
+      ) {
       sb.write_char('\\')
     }
     sb.write_char(c)
@@ -1190,7 +1288,11 @@ fn share_sregex__compiled_regex_p(x : Value) -> Bool {
 
 ///|
 /// Include the pattern so the printed object is more meaningful.
-fn compiled_regex_print(struct_ : Value, stream : Value, i : Value) -> Value raise {
+fn compiled_regex_print(
+  struct_ : Value,
+  stream : Value,
+  i : Value,
+) -> Value raise {
   ignore(i)
   format(stream, "Structure [COMPILED-REGEX for ~S]", [struct_ref(struct_, 1)])
 }
@@ -1201,7 +1303,11 @@ fn d_regex_compile(regex : Value) -> Value raise {
 }
 
 ///|
-fn regex_check_and_maybe_coerce(name : Value, regex : Value, args : Value) -> Value raise {
+fn regex_check_and_maybe_coerce(
+  name : Value,
+  regex : Value,
+  args : Value,
+) -> Value raise {
   let mut regex = regex
   if share_sregex__compiled_regex_p(regex) {
     regex = struct_ref(regex, 0)
@@ -1243,8 +1349,8 @@ fn regex_utf_8_pos_dec(ov : Value, off : Value, pos : Value) -> Value raise {
 fn d_regex_match_pos(
   regex : Value,
   str : Value,
-  start? : Value = Fix(1L),
-  end? : Value = Nil,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
 ) -> Value raise {
   let regex = regex_check_and_maybe_coerce(
     Str("regex_match_pos"),
@@ -1269,7 +1375,10 @@ fn d_regex_match_pos(
           let dec = regex_utf_8_pos_dec(ov, int(0), car(pos))
           rplacd(
             pos,
-            num_sub(cdr(pos), num_add(dec, regex_utf_8_pos_dec(ov, car(pos), cdr(pos)))),
+            num_sub(
+              cdr(pos),
+              num_add(dec, regex_utf_8_pos_dec(ov, car(pos), cdr(pos))),
+            ),
           )
           |> ignore
           rplaca(pos, num_sub(car(pos), dec)) |> ignore
@@ -1299,10 +1408,14 @@ fn d_regex_match_pos(
 fn d_regex_match(
   regex : Value,
   str : Value,
-  start? : Value = Fix(1L),
-  end? : Value = Nil,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
 ) -> Value raise {
-  let regex = regex_check_and_maybe_coerce(Str("regex_match"), regex, list1(str))
+  let regex = regex_check_and_maybe_coerce(
+    Str("regex_match"),
+    regex,
+    list1(str),
+  )
   let mut start = start
   let mut end = end
   let r = errset(() => {
@@ -1338,12 +1451,20 @@ fn d_regex_match(
 
 ///|
 fn d_regex_split(regex : Value, str : Value) -> Value raise {
-  let regex = regex_check_and_maybe_coerce(Str("regex_split"), regex, list1(str))
+  let regex = regex_check_and_maybe_coerce(
+    Str("regex_split"),
+    regex,
+    list1(str),
+  )
   cons(list2(q_mlist, q_simp), share_sregex__pregexp_split(regex, str))
 }
 
 ///|
-fn d_regex_subst_first(replacement : Value, regex : Value, str : Value) -> Value raise {
+fn d_regex_subst_first(
+  replacement : Value,
+  regex : Value,
+  str : Value,
+) -> Value raise {
   let regex = regex_check_and_maybe_coerce(
     Str("regex_subst_first"),
     regex,
@@ -1355,7 +1476,11 @@ fn d_regex_subst_first(replacement : Value, regex : Value, str : Value) -> Value
 ///|
 /// Argument order different to the order of pregexp-replace: new, old,
 /// str as in $ssubst.
-fn d_regex_subst(replacement : Value, regex : Value, str : Value) -> Value raise {
+fn d_regex_subst(
+  replacement : Value,
+  regex : Value,
+  str : Value,
+) -> Value raise {
   let regex = regex_check_and_maybe_coerce(
     Str("regex_subst"),
     regex,
@@ -1367,7 +1492,8 @@ fn d_regex_subst(replacement : Value, regex : Value, str : Value) -> Value raise
 ///|
 fn d_string_to_regex(str : Value) -> Value raise {
   if !stringp(str) {
-    gf_merror(Str("`string_to_regex': Argument must be a string."), Nil) |> ignore
+    gf_merror(Str("`string_to_regex': Argument must be a string."), Nil)
+    |> ignore
   }
   share_sregex__pregexp_quote(str)
 }

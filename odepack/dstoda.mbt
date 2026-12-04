@@ -2,29 +2,111 @@
 // share/odepack/src/dstoda.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let dstoda_sm1 : FixedArray[Double] = [0.5, 0.575, 0.55, 0.45, 0.35, 0.25, 0.2, 0.15, 0.1, 0.075, 0.05, 0.025]
+let dstoda_sm1 : FixedArray[Double] = [
+  0.5, 0.575, 0.55, 0.45, 0.35, 0.25, 0.2, 0.15, 0.1, 0.075, 0.05, 0.025,
+]
 
 ///|
 /// Translated from ODEPACK routine DSTODA (share/odepack/src/dstoda.lisp).
-pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Double], yh_off : Int, nyh : Int, yh1 : FixedArray[Double], yh1_off : Int, ewt : FixedArray[Double], ewt_off : Int, savf : FixedArray[Double], savf_off : Int, acor : FixedArray[Double], acor_off : Int, wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_off : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise, pjac : (FixedArray[Int], FixedArray[Double], FixedArray[Double], Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Int], Int, (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise) -> Unit raise, slvs : (FixedArray[Double], Int, FixedArray[Int], Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit) -> Int raise {
+pub fn dstoda(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  yh : FixedArray[Double],
+  yh_off : Int32,
+  nyh : Int32,
+  yh1 : FixedArray[Double],
+  yh1_off : Int32,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  acor : FixedArray[Double],
+  acor_off : Int32,
+  wm : FixedArray[Double],
+  wm_off : Int32,
+  iwm : FixedArray[Int32],
+  iwm_off : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Unit raise,
+  pjac : (
+    FixedArray[Int32],
+    FixedArray[Double],
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    (
+      FixedArray[Int32],
+      Double,
+      FixedArray[Double],
+      Int32,
+      FixedArray[Double],
+      Int32,
+    ) -> Unit raise,
+    (
+      FixedArray[Int32],
+      Double,
+      FixedArray[Double],
+      Int32,
+      Int32,
+      FixedArray[Double],
+      Int32,
+      Int32,
+    ) -> Unit raise,
+  ) -> Unit raise,
+  slvs : (
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit,
+) -> Int32 raise {
   let mut nyh = nyh
-  let mut newq : Int = 0
-  let mut ncf : Int = 0
-  let mut m : Int = 0
-  let mut jb : Int = 0
-  let mut j : Int = 0
-  let mut iret : Int = 0
-  let mut iredo : Int = 0
-  let mut i1 : Int = 0
-  let mut i : Int = 0
-  let mut nqm2 : Int = 0
-  let mut nqm1 : Int = 0
-  let mut lm2p1 : Int = 0
-  let mut lm2 : Int = 0
-  let mut lm1p1 : Int = 0
-  let mut lm1 : Int = 0
+  let mut newq : Int32 = 0
+  let mut ncf : Int32 = 0
+  let mut m : Int32 = 0
+  let mut jb : Int32 = 0
+  let mut j : Int32 = 0
+  let mut iret : Int32 = 0
+  let mut iredo : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i : Int32 = 0
+  let mut nqm2 : Int32 = 0
+  let mut nqm1 : Int32 = 0
+  let mut lm2p1 : Int32 = 0
+  let mut lm2 : Int32 = 0
+  let mut lm1p1 : Int32 = 0
+  let mut lm1 : Int32 = 0
   let mut told : Double = 0.0
   let mut rhup : Double = 0.0
   let mut rhsm : Double = 0.0
@@ -68,11 +150,11 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           pc2 = 7
           continue tb1~
         }
-        if dls001_part_1[16] == (-1) {
+        if dls001_part_1[16] == -1 {
           pc2 = 1
           continue tb1~
         }
-        if dls001_part_1[16] == (-2) {
+        if dls001_part_1[16] == -2 {
           pc2 = 3
           continue tb1~
         }
@@ -97,7 +179,9 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt3 = i_max(0, (5 - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          dlsa01_part_0[13 + (i - 1)] = dls001_part_0[173 + ((2 - 1) + 3 * (i - 1))] * dls001_part_0[15 + (((i + 1) - 1) + 13 * (i - 1))]
+          dlsa01_part_0[13 + (i - 1)] = dls001_part_0[173 +
+            (2 - 1 + 3 * (i - 1))] *
+            dls001_part_0[15 + (i + 1 - 1 + 13 * (i - 1))]
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -105,7 +189,8 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt4 = i_max(0, (12 - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          dlsa01_part_0[1 + (i - 1)] = dls001_part_0[173 + ((2 - 1) + 3 * (i - 1))] * dls001_part_0[15 + (((i + 1) - 1) + 13 * (i - 1))]
+          dlsa01_part_0[1 + (i - 1)] = dls001_part_0[173 + (2 - 1 + 3 * (i - 1))] *
+            dls001_part_0[15 + (i + 1 - 1 + 13 * (i - 1))]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -132,14 +217,17 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt5 = i_max(0, (dls001_part_1[18] - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          dls001_part_0[2 + (i - 1)] = dls001_part_0[15 + ((i - 1) + 13 * (dls001_part_1[32] - 1))]
+          dls001_part_0[2 + (i - 1)] = dls001_part_0[15 +
+            (i - 1 + 13 * (dls001_part_1[32] - 1))]
           i = i + 1
           cnt5 = cnt5 - 1
         }
         dls001_part_1[10] = dls001_part_1[32] * nyh
-        dls001_part_0[215] = (dls001_part_0[215] * dls001_part_0[2 + (1 - 1)]) / dls001_part_0[210]
+        dls001_part_0[215] = dls001_part_0[215] *
+          dls001_part_0[2 + (1 - 1)] /
+          dls001_part_0[210]
         dls001_part_0[210] = dls001_part_0[2 + (1 - 1)]
-        dls001_part_0[0] = 0.5 / ((dls001_part_1[32] + 2).to_double())
+        dls001_part_0[0] = 0.5 / (dls001_part_1[32] + 2).to_double()
         match iret {
           1 => {
             pc2 = 3
@@ -170,24 +258,25 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       4 => {
-        rh = d_max(rh, (dls001_part_0[212] / (d_abs(dls001_part_0[211]))))
+        rh = d_max(rh, dls001_part_0[212] / d_abs(dls001_part_0[211]))
         pc2 = 5
         continue tb1~
       }
       5 => {
         rh = d_min(rh, dls001_part_0[172])
-        rh = rh / (d_max(1.0, (((d_abs(dls001_part_0[211])) * dls001_part_0[213]) * rh)))
+        rh = rh /
+          d_max(1.0, d_abs(dls001_part_0[211]) * dls001_part_0[213] * rh)
         if dls001_part_1[25] == 2 {
           pc2 = 6
           continue tb1~
         }
         dlsa01_part_1[4] = 0
-        pdh = d_max(((d_abs(dls001_part_0[211])) * dlsa01_part_0[19]), 1.0e-06)
-        if ((rh * pdh) * 1.00001) < (dstoda_sm1[dls001_part_1[32] - 1]) {
+        pdh = d_max(d_abs(dls001_part_0[211]) * dlsa01_part_0[19], 1.0e-06)
+        if rh * pdh * 1.00001 < dstoda_sm1[dls001_part_1[32] - 1] {
           pc2 = 6
           continue tb1~
         }
-        rh = (dstoda_sm1[dls001_part_1[32] - 1]) / pdh
+        rh = dstoda_sm1[dls001_part_1[32] - 1] / pdh
         dlsa01_part_1[4] = 1
         pc2 = 6
         continue tb1~
@@ -201,7 +290,9 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt7 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
           i = 1
           while cnt7 > 0 {
-            yh[yh_off + ((i - 1) + nyh * (j - 1))] = yh[yh_off + ((i - 1) + nyh * (j - 1))] * r
+            yh[yh_off + (i - 1 + nyh * (j - 1))] = yh[yh_off +
+              (i - 1 + nyh * (j - 1))] *
+              r
             i = i + 1
             cnt7 = cnt7 - 1
           }
@@ -219,10 +310,10 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       7 => {
-        if (d_abs((dls001_part_0[215] - 1.0))) > dls001_part_0[209] {
+        if d_abs(dls001_part_0[215] - 1.0) > dls001_part_0[209] {
           dls001_part_1[7] = dls001_part_1[26]
         }
-        if dls001_part_1[33] >= (dls001_part_1[11] + dls001_part_1[29]) {
+        if dls001_part_1[33] >= dls001_part_1[11] + dls001_part_1[29] {
           dls001_part_1[7] = dls001_part_1[26]
         }
         dls001_part_0[216] = dls001_part_0[216] + dls001_part_0[211]
@@ -234,7 +325,8 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt9 = i_max(0, (dls001_part_1[10] - i1 + 1) / 1)
           i = i1
           while cnt9 > 0 {
-            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] + yh1[yh1_off + ((i + nyh) - 1)]
+            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] +
+              yh1[yh1_off + (i + nyh - 1)]
             i = i + 1
             cnt9 = cnt9 - 1
           }
@@ -252,7 +344,7 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt10 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt10 > 0 {
-          y[i - 1] = yh[yh_off + ((i - 1) + nyh * (1 - 1))]
+          y[i - 1] = yh[yh_off + (i - 1 + nyh * (1 - 1))]
           i = i + 1
           cnt10 = cnt10 - 1
         }
@@ -262,7 +354,10 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           pc2 = 9
           continue tb1~
         }
-        pjac(neq, y, yh, yh_off, nyh, ewt, ewt_off, acor, acor_off, savf, savf_off, wm, wm_off, iwm, iwm_off, f, jac)
+        pjac(
+          neq, y, yh, yh_off, nyh, ewt, ewt_off, acor, acor_off, savf, savf_off,
+          wm, wm_off, iwm, iwm_off, f, jac,
+        )
         dls001_part_1[7] = 0
         dls001_part_0[215] = 1.0
         dls001_part_1[11] = dls001_part_1[33]
@@ -293,7 +388,9 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt12 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt12 > 0 {
-          savf[savf_off + (i - 1)] = (dls001_part_0[211] * savf[savf_off + (i - 1)]) - yh[yh_off + ((i - 1) + nyh * (2 - 1))]
+          savf[savf_off + (i - 1)] = dls001_part_0[211] *
+            savf[savf_off + (i - 1)] -
+            yh[yh_off + (i - 1 + nyh * (2 - 1))]
           y[i - 1] = savf[savf_off + (i - 1)] - acor[acor_off + (i - 1)]
           i = i + 1
           cnt12 = cnt12 - 1
@@ -302,7 +399,8 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt13 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt13 > 0 {
-          y[i - 1] = yh[yh_off + ((i - 1) + nyh * (1 - 1))] + (dls001_part_0[2 + (1 - 1)] * savf[savf_off + (i - 1)])
+          y[i - 1] = yh[yh_off + (i - 1 + nyh * (1 - 1))] +
+            dls001_part_0[2 + (1 - 1)] * savf[savf_off + (i - 1)]
           acor[acor_off + (i - 1)] = savf[savf_off + (i - 1)]
           i = i + 1
           cnt13 = cnt13 - 1
@@ -314,7 +412,8 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt14 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt14 > 0 {
-          y[i - 1] = (dls001_part_0[211] * savf[savf_off + (i - 1)]) - (yh[yh_off + ((i - 1) + nyh * (2 - 1))] + acor[acor_off + (i - 1)])
+          y[i - 1] = dls001_part_0[211] * savf[savf_off + (i - 1)] -
+            (yh[yh_off + (i - 1 + nyh * (2 - 1))] + acor[acor_off + (i - 1)])
           i = i + 1
           cnt14 = cnt14 - 1
         }
@@ -332,7 +431,8 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         i = 1
         while cnt15 > 0 {
           acor[acor_off + (i - 1)] = acor[acor_off + (i - 1)] + y[i - 1]
-          y[i - 1] = yh[yh_off + ((i - 1) + nyh * (1 - 1))] + (dls001_part_0[2 + (1 - 1)] * acor[acor_off + (i - 1)])
+          y[i - 1] = yh[yh_off + (i - 1 + nyh * (1 - 1))] +
+            dls001_part_0[2 + (1 - 1)] * acor[acor_off + (i - 1)]
           i = i + 1
           cnt15 = cnt15 - 1
         }
@@ -340,11 +440,11 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       12 => {
-        if del <= ((100.0 * pnorm) * dls001_part_0[217]) {
+        if del <= 100.0 * pnorm * dls001_part_0[217] {
           pc2 = 17
           continue tb1~
         }
-        if (m == 0) && (dls001_part_1[25] == 1) {
+        if m == 0 && dls001_part_1[25] == 1 {
           pc2 = 14
           continue tb1~
         }
@@ -353,21 +453,29 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           continue tb1~
         }
         rm = 1024.0
-        if del <= (1024.0 * delp) {
+        if del <= 1024.0 * delp {
           rm = del / delp
         }
         rate = d_max(rate, rm)
-        dls001_part_0[1] = d_max((0.2 * dls001_part_0[1]), rm)
+        dls001_part_0[1] = d_max(0.2 * dls001_part_0[1], rm)
         pc2 = 13
         continue tb1~
       }
       13 => {
-        dcon = (del * (d_min(1.0, (1.5 * dls001_part_0[1])))) / ((dls001_part_0[173 + ((2 - 1) + 3 * (dls001_part_1[32] - 1))]) * dls001_part_0[0])
+        dcon = del *
+          d_min(1.0, 1.5 * dls001_part_0[1]) /
+          (
+            dls001_part_0[173 + (2 - 1 + 3 * (dls001_part_1[32] - 1))] *
+            dls001_part_0[0]
+          )
         if dcon > 1.0 {
           pc2 = 14
           continue tb1~
         }
-        dlsa01_part_0[18] = d_max(dlsa01_part_0[18], (rate / (d_abs((dls001_part_0[211] * dls001_part_0[2 + (1 - 1)])))))
+        dlsa01_part_0[18] = d_max(
+          dlsa01_part_0[18],
+          rate / d_abs(dls001_part_0[211] * dls001_part_0[2 + (1 - 1)]),
+        )
         if dlsa01_part_0[18] != 0.0 {
           dlsa01_part_0[19] = dlsa01_part_0[18]
         }
@@ -380,7 +488,7 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           pc2 = 15
           continue tb1~
         }
-        if (m >= 2) && (del > (2.0 * delp)) {
+        if m >= 2 && del > 2.0 * delp {
           pc2 = 15
           continue tb1~
         }
@@ -391,7 +499,7 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       15 => {
-        if (dls001_part_1[26] == 0) || (dls001_part_1[15] == 1) {
+        if dls001_part_1[26] == 0 || dls001_part_1[15] == 1 {
           pc2 = 16
           continue tb1~
         }
@@ -413,18 +521,19 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt17 = i_max(0, (dls001_part_1[10] - i1 + 1) / 1)
           i = i1
           while cnt17 > 0 {
-            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] - yh1[yh1_off + ((i + nyh) - 1)]
+            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] -
+              yh1[yh1_off + (i + nyh - 1)]
             i = i + 1
             cnt17 = cnt17 - 1
           }
           jb = jb + 1
           cnt16 = cnt16 - 1
         }
-        if (dls001_part_1[13] < 0) || (dls001_part_1[14] < 0) {
+        if dls001_part_1[13] < 0 || dls001_part_1[14] < 0 {
           pc2 = 42
           continue tb1~
         }
-        if (d_abs(dls001_part_0[211])) <= (dls001_part_0[212] * 1.00001) {
+        if d_abs(dls001_part_0[211]) <= dls001_part_0[212] * 1.00001 {
           pc2 = 41
           continue tb1~
         }
@@ -441,10 +550,11 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
       17 => {
         dls001_part_1[15] = 0
         if m == 0 {
-          dsm = del / (dls001_part_0[173 + ((2 - 1) + 3 * (dls001_part_1[32] - 1))])
+          dsm = del / dls001_part_0[173 + (2 - 1 + 3 * (dls001_part_1[32] - 1))]
         }
         if m > 0 {
-          dsm = (dmnorm(dls001_part_1[31], acor, acor_off, ewt, ewt_off)) / (dls001_part_0[173 + ((2 - 1) + 3 * (dls001_part_1[32] - 1))])
+          dsm = dmnorm(dls001_part_1[31], acor, acor_off, ewt, ewt_off) /
+            dls001_part_0[173 + (2 - 1 + 3 * (dls001_part_1[32] - 1))]
         }
         if dsm > 1.0 {
           pc2 = 26
@@ -462,7 +572,9 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt19 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
           i = 1
           while cnt19 > 0 {
-            yh[yh_off + ((i - 1) + nyh * (j - 1))] = yh[yh_off + ((i - 1) + nyh * (j - 1))] + (dls001_part_0[2 + (j - 1)] * acor[acor_off + (i - 1)])
+            yh[yh_off + (i - 1 + nyh * (j - 1))] = yh[yh_off +
+              (i - 1 + nyh * (j - 1))] +
+              dls001_part_0[2 + (j - 1)] * acor[acor_off + (i - 1)]
             i = i + 1
             cnt19 = cnt19 - 1
           }
@@ -482,7 +594,7 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           pc2 = 25
           continue tb1~
         }
-        if (dsm > ((100.0 * pnorm) * dls001_part_0[217])) && (dlsa01_part_0[18] != 0.0) {
+        if dsm > 100.0 * pnorm * dls001_part_0[217] && dlsa01_part_0[18] != 0.0 {
           pc2 = 18
           continue tb1~
         }
@@ -496,12 +608,12 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       18 => {
-        exsm = 1.0 / (dls001_part_1[18].to_double())
-        rh1 = 1.0 / ((1.2 * (f_pow(dsm, exsm))) + (1.2e-06))
+        exsm = 1.0 / dls001_part_1[18].to_double()
+        rh1 = 1.0 / (1.2 * f_pow(dsm, exsm) + 1.2e-06)
         rh1it = 2.0 * rh1
-        pdh = dlsa01_part_0[19] * (d_abs(dls001_part_0[211]))
-        if (pdh * rh1) > (1.0e-05) {
-          rh1it = (dstoda_sm1[dls001_part_1[32] - 1]) / pdh
+        pdh = dlsa01_part_0[19] * d_abs(dls001_part_0[211])
+        if pdh * rh1 > 1.0e-05 {
+          rh1it = dstoda_sm1[dls001_part_1[32] - 1] / pdh
         }
         rh1 = d_min(rh1, rh1it)
         if dls001_part_1[32] <= dlsa01_part_1[8] {
@@ -510,22 +622,33 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         }
         nqm2 = dlsa01_part_1[8]
         lm2 = dlsa01_part_1[8] + 1
-        exm2 = 1.0 / (lm2.to_double())
+        exm2 = 1.0 / lm2.to_double()
         lm2p1 = lm2 + 1
-        dm2 = (dmnorm(dls001_part_1[31], yh, yh_off + ((1 - 1) + nyh * (lm2p1 - 1)), ewt, ewt_off)) / (dlsa01_part_0[13 + (dlsa01_part_1[8] - 1)])
-        rh2 = 1.0 / ((1.2 * (f_pow(dm2, exm2))) + (1.2e-06))
+        dm2 = dmnorm(
+            dls001_part_1[31],
+            yh,
+            yh_off + (1 - 1 + nyh * (lm2p1 - 1)),
+            ewt,
+            ewt_off,
+          ) /
+          dlsa01_part_0[13 + (dlsa01_part_1[8] - 1)]
+        rh2 = 1.0 / (1.2 * f_pow(dm2, exm2) + 1.2e-06)
         pc2 = 20
         continue tb1~
       }
       19 => {
-        dm2 = dsm * ((dlsa01_part_0[1 + (dls001_part_1[32] - 1)]) / (dlsa01_part_0[13 + (dls001_part_1[32] - 1)]))
-        rh2 = 1.0 / ((1.2 * (f_pow(dm2, exsm))) + (1.2e-06))
+        dm2 = dsm *
+          (
+            dlsa01_part_0[1 + (dls001_part_1[32] - 1)] /
+            dlsa01_part_0[13 + (dls001_part_1[32] - 1)]
+          )
+        rh2 = 1.0 / (1.2 * f_pow(dm2, exsm) + 1.2e-06)
         nqm2 = dls001_part_1[32]
         pc2 = 20
         continue tb1~
       }
       20 => {
-        if rh2 < (dlsa01_part_0[20] * rh1) {
+        if rh2 < dlsa01_part_0[20] * rh1 {
           pc2 = 25
           continue tb1~
         }
@@ -544,23 +667,34 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       22 => {
-        exsm = 1.0 / (dls001_part_1[18].to_double())
+        exsm = 1.0 / dls001_part_1[18].to_double()
         if dlsa01_part_1[7] >= dls001_part_1[32] {
           pc2 = 23
           continue tb1~
         }
         nqm1 = dlsa01_part_1[7]
         lm1 = dlsa01_part_1[7] + 1
-        exm1 = 1.0 / (lm1.to_double())
+        exm1 = 1.0 / lm1.to_double()
         lm1p1 = lm1 + 1
-        dm1 = (dmnorm(dls001_part_1[31], yh, yh_off + ((1 - 1) + nyh * (lm1p1 - 1)), ewt, ewt_off)) / (dlsa01_part_0[1 + (dlsa01_part_1[7] - 1)])
-        rh1 = 1.0 / ((1.2 * (f_pow(dm1, exm1))) + (1.2e-06))
+        dm1 = dmnorm(
+            dls001_part_1[31],
+            yh,
+            yh_off + (1 - 1 + nyh * (lm1p1 - 1)),
+            ewt,
+            ewt_off,
+          ) /
+          dlsa01_part_0[1 + (dlsa01_part_1[7] - 1)]
+        rh1 = 1.0 / (1.2 * f_pow(dm1, exm1) + 1.2e-06)
         pc2 = 24
         continue tb1~
       }
       23 => {
-        dm1 = dsm * ((dlsa01_part_0[13 + (dls001_part_1[32] - 1)]) / (dlsa01_part_0[1 + (dls001_part_1[32] - 1)]))
-        rh1 = 1.0 / ((1.2 * (f_pow(dm1, exsm))) + (1.2e-06))
+        dm1 = dsm *
+          (
+            dlsa01_part_0[13 + (dls001_part_1[32] - 1)] /
+            dlsa01_part_0[1 + (dls001_part_1[32] - 1)]
+          )
+        rh1 = 1.0 / (1.2 * f_pow(dm1, exsm) + 1.2e-06)
         nqm1 = dls001_part_1[32]
         exm1 = exsm
         pc2 = 24
@@ -568,19 +702,19 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
       }
       24 => {
         rh1it = 2.0 * rh1
-        pdh = dlsa01_part_0[21] * (d_abs(dls001_part_0[211]))
-        if (pdh * rh1) > (1.0e-05) {
+        pdh = dlsa01_part_0[21] * d_abs(dls001_part_0[211])
+        if pdh * rh1 > 1.0e-05 {
           rh1it = dstoda_sm1[nqm1 - 1] / pdh
         }
         rh1 = d_min(rh1, rh1it)
-        rh2 = 1.0 / ((1.2 * (f_pow(dsm, exsm))) + (1.2e-06))
-        if (rh1 * dlsa01_part_0[20]) < (5.0 * rh2) {
+        rh2 = 1.0 / (1.2 * f_pow(dsm, exsm) + 1.2e-06)
+        if rh1 * dlsa01_part_0[20] < 5.0 * rh2 {
           pc2 = 25
           continue tb1~
         }
         alpha = d_max(0.001, rh1)
-        dm1 = (f_pow(alpha, exm1)) * dm1
-        if dm1 <= ((1000.0 * dls001_part_0[217]) * pnorm) {
+        dm1 = f_pow(alpha, exm1) * dm1
+        if dm1 <= 1000.0 * dls001_part_0[217] * pnorm {
           pc2 = 25
           continue tb1~
         }
@@ -611,7 +745,8 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt20 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt20 > 0 {
-          yh[yh_off + ((i - 1) + nyh * (dls001_part_1[8] - 1))] = acor[acor_off + (i - 1)]
+          yh[yh_off + (i - 1 + nyh * (dls001_part_1[8] - 1))] = acor[acor_off +
+            (i - 1)]
           i = i + 1
           cnt20 = cnt20 - 1
         }
@@ -629,7 +764,8 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt22 = i_max(0, (dls001_part_1[10] - i1 + 1) / 1)
           i = i1
           while cnt22 > 0 {
-            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] - yh1[yh1_off + ((i + nyh) - 1)]
+            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] -
+              yh1[yh1_off + (i + nyh - 1)]
             i = i + 1
             cnt22 = cnt22 - 1
           }
@@ -637,11 +773,11 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           cnt21 = cnt21 - 1
         }
         dls001_part_0[172] = 2.0
-        if (d_abs(dls001_part_0[211])) <= (dls001_part_0[212] * 1.00001) {
+        if d_abs(dls001_part_0[211]) <= dls001_part_0[212] * 1.00001 {
           pc2 = 40
           continue tb1~
         }
-        if dls001_part_1[17] <= (-3) {
+        if dls001_part_1[17] <= -3 {
           pc2 = 39
           continue tb1~
         }
@@ -659,27 +795,36 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt23 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt23 > 0 {
-          savf[savf_off + (i - 1)] = acor[acor_off + (i - 1)] - (yh[yh_off + ((i - 1) + nyh * (dls001_part_1[8] - 1))])
+          savf[savf_off + (i - 1)] = acor[acor_off + (i - 1)] -
+            yh[yh_off + (i - 1 + nyh * (dls001_part_1[8] - 1))]
           i = i + 1
           cnt23 = cnt23 - 1
         }
-        dup = (dmnorm(dls001_part_1[31], savf, savf_off, ewt, ewt_off)) / (dls001_part_0[173 + ((3 - 1) + 3 * (dls001_part_1[32] - 1))])
-        exup = 1.0 / ((dls001_part_1[18] + 1).to_double())
-        rhup = 1.0 / ((1.4 * (f_pow(dup, exup))) + (1.4e-06))
+        dup = dmnorm(dls001_part_1[31], savf, savf_off, ewt, ewt_off) /
+          dls001_part_0[173 + (3 - 1 + 3 * (dls001_part_1[32] - 1))]
+        exup = 1.0 / (dls001_part_1[18] + 1).to_double()
+        rhup = 1.0 / (1.4 * f_pow(dup, exup) + 1.4e-06)
         pc2 = 28
         continue tb1~
       }
       28 => {
-        exsm = 1.0 / (dls001_part_1[18].to_double())
-        rhsm = 1.0 / ((1.2 * (f_pow(dsm, exsm))) + (1.2e-06))
+        exsm = 1.0 / dls001_part_1[18].to_double()
+        rhsm = 1.0 / (1.2 * f_pow(dsm, exsm) + 1.2e-06)
         rhdn = 0.0
         if dls001_part_1[32] == 1 {
           pc2 = 29
           continue tb1~
         }
-        ddn = (dmnorm(dls001_part_1[31], yh, yh_off + ((1 - 1) + nyh * (dls001_part_1[18] - 1)), ewt, ewt_off)) / (dls001_part_0[173 + ((1 - 1) + 3 * (dls001_part_1[32] - 1))])
-        exdn = 1.0 / (dls001_part_1[32].to_double())
-        rhdn = 1.0 / ((1.3 * (f_pow(ddn, exdn))) + (1.3e-06))
+        ddn = dmnorm(
+            dls001_part_1[31],
+            yh,
+            yh_off + (1 - 1 + nyh * (dls001_part_1[18] - 1)),
+            ewt,
+            ewt_off,
+          ) /
+          dls001_part_0[173 + (1 - 1 + 3 * (dls001_part_1[32] - 1))]
+        exdn = 1.0 / dls001_part_1[32].to_double()
+        rhdn = 1.0 / (1.3 * f_pow(ddn, exdn) + 1.3e-06)
         pc2 = 29
         continue tb1~
       }
@@ -688,13 +833,13 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           pc2 = 30
           continue tb1~
         }
-        pdh = d_max(((d_abs(dls001_part_0[211])) * dlsa01_part_0[19]), 1.0e-06)
+        pdh = d_max(d_abs(dls001_part_0[211]) * dlsa01_part_0[19], 1.0e-06)
         if dls001_part_1[18] < dls001_part_1[8] {
-          rhup = d_min(rhup, ((dstoda_sm1[dls001_part_1[18] - 1]) / pdh))
+          rhup = d_min(rhup, dstoda_sm1[dls001_part_1[18] - 1] / pdh)
         }
-        rhsm = d_min(rhsm, ((dstoda_sm1[dls001_part_1[32] - 1]) / pdh))
+        rhsm = d_min(rhsm, dstoda_sm1[dls001_part_1[32] - 1] / pdh)
         if dls001_part_1[32] > 1 {
-          rhdn = d_min(rhdn, ((dstoda_sm1[(dls001_part_1[32] - 1) - 1]) / pdh))
+          rhdn = d_min(rhdn, dstoda_sm1[dls001_part_1[32] - 1 - 1] / pdh)
         }
         dlsa01_part_0[18] = 0.0
         pc2 = 30
@@ -725,7 +870,7 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
       32 => {
         newq = dls001_part_1[32] - 1
         rh = rhdn
-        if (dls001_part_1[17] < 0) && (rh > 1.0) {
+        if dls001_part_1[17] < 0 && rh > 1.0 {
           rh = 1.0
         }
         pc2 = 35
@@ -738,11 +883,13 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           pc2 = 34
           continue tb1~
         }
-        r = (dls001_part_0[2 + (dls001_part_1[18] - 1)]) / (dls001_part_1[18].to_double())
+        r = dls001_part_0[2 + (dls001_part_1[18] - 1)] /
+          dls001_part_1[18].to_double()
         let mut cnt24 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt24 > 0 {
-          yh[yh_off + ((i - 1) + nyh * ((newq + 1) - 1))] = acor[acor_off + (i - 1)] * r
+          yh[yh_off + (i - 1 + nyh * (newq + 1 - 1))] = acor[acor_off + (i - 1)] *
+            r
           i = i + 1
           cnt24 = cnt24 - 1
         }
@@ -759,7 +906,7 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           pc2 = 36
           continue tb1~
         }
-        if ((rh * pdh) * 1.00001) >= dstoda_sm1[newq - 1] {
+        if rh * pdh * 1.00001 >= dstoda_sm1[newq - 1] {
           pc2 = 37
           continue tb1~
         }
@@ -767,7 +914,7 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       36 => {
-        if (dls001_part_1[17] == 0) && (rh < 1.1) {
+        if dls001_part_1[17] == 0 && rh < 1.1 {
           pc2 = 34
           continue tb1~
         }
@@ -775,7 +922,7 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       37 => {
-        if dls001_part_1[17] <= (-2) {
+        if dls001_part_1[17] <= -2 {
           rh = d_min(rh, 0.2)
         }
         if newq == dls001_part_1[32] {
@@ -793,17 +940,17 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       39 => {
-        if dls001_part_1[17] == (-10) {
+        if dls001_part_1[17] == -10 {
           pc2 = 40
           continue tb1~
         }
         rh = 0.1
-        rh = d_max((dls001_part_0[212] / (d_abs(dls001_part_0[211]))), rh)
+        rh = d_max(dls001_part_0[212] / d_abs(dls001_part_0[211]), rh)
         dls001_part_0[211] = dls001_part_0[211] * rh
         let mut cnt25 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt25 > 0 {
-          y[i - 1] = yh[yh_off + ((i - 1) + nyh * (1 - 1))]
+          y[i - 1] = yh[yh_off + (i - 1 + nyh * (1 - 1))]
           i = i + 1
           cnt25 = cnt25 - 1
         }
@@ -812,7 +959,8 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt26 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt26 > 0 {
-          yh[yh_off + ((i - 1) + nyh * (2 - 1))] = dls001_part_0[211] * savf[savf_off + (i - 1)]
+          yh[yh_off + (i - 1 + nyh * (2 - 1))] = dls001_part_0[211] *
+            savf[savf_off + (i - 1)]
           i = i + 1
           cnt26 = cnt26 - 1
         }
@@ -849,7 +997,7 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       44 => {
-        r = 1.0 / (dls001_part_0[173 + ((2 - 1) + 3 * (dls001_part_1[36] - 1))])
+        r = 1.0 / dls001_part_0[173 + (2 - 1 + 3 * (dls001_part_1[36] - 1))]
         let mut cnt27 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt27 > 0 {
@@ -865,9 +1013,7 @@ pub fn dstoda(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         dls001_part_1[16] = 1
         return nyh
       }
-      46 => {
-        return nyh
-      }
+      46 => return nyh
       _ => panic()
     }
   }

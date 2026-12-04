@@ -2,10 +2,9 @@
 // src/numerical/slatec/d9upak.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine D9UPAK (numerical/slatec/d9upak.lisp).
-pub fn d9upak(x : Double, y : Double, n : Int) -> (Double, Int) {
+pub fn d9upak(x : Double, y : Double, n : Int32) -> (Double, Int32) {
   let mut y = y
   let mut n = n
   let mut absx : Double = 0.0
@@ -46,9 +45,7 @@ pub fn d9upak(x : Double, y : Double, n : Int) -> (Double, Int) {
         y = d_sign(absx, x)
         return (y, n)
       }
-      4 => {
-        return (y, n)
-      }
+      4 => return (y, n)
       _ => panic()
     }
   }

@@ -55,7 +55,7 @@ fn marray_type(x : Value) -> Value raise {
 }
 
 ///|
-fn ar__dims(l : Value) -> Array[Int] raise {
+fn ar__dims(l : Value) -> Array[Int32] raise {
   list_to_array(l).map(d => to_int(d))
 }
 
@@ -178,7 +178,7 @@ fn marray_type_unknown(x : Value) -> Value raise {
 }
 
 ///|
-fn ar__check_indices(ind1 : Value, inds : Value) -> Array[Int] raise {
+fn ar__check_indices(ind1 : Value, inds : Value) -> Array[Int32] raise {
   if !(integerp(ind1) && every(x => integerp(x), inds)) {
     bad_index_error(cons(ind1, inds)) |> ignore
   }

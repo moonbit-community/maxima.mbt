@@ -4,7 +4,7 @@
 
 ///|
 /// F2CL-STRING: `s` truncated or blank-padded to length `n`.
-pub fn f2cl_string(s : String, n : Int) -> String {
+pub fn f2cl_string(s : String, n : Int32) -> String {
   let cs = s.to_array()
   let sb = StringBuilder()
   for k in 0..<n {
@@ -15,7 +15,7 @@ pub fn f2cl_string(s : String, n : Int) -> String {
 
 ///|
 /// FREF-STRING: the substring S(A:B), i.e. (subseq s (1- a) b).
-pub fn fstr_sub(s : String, a : Int, b : Int) -> String {
+pub fn fstr_sub(s : String, a : Int32, b : Int32) -> String {
   let cs = s.to_array()
   let sb = StringBuilder()
   for k in (a - 1)..<b {
@@ -27,7 +27,7 @@ pub fn fstr_sub(s : String, a : Int, b : Int) -> String {
 ///|
 /// FSET-STRING: `s` with S(A:B) replaced by `v`, as
 /// (setf (subseq s (1- a) b) v) does (the shorter length is copied).
-pub fn fstr_set(s : String, a : Int, b : Int, v : String) -> String {
+pub fn fstr_set(s : String, a : Int32, b : Int32, v : String) -> String {
   let cs = s.to_array()
   let vs = v.to_array()
   let mut k = 0
@@ -40,12 +40,12 @@ pub fn fstr_set(s : String, a : Int, b : Int, v : String) -> String {
 
 ///|
 /// ICHAR: the character code of the first character.
-pub fn ichar(s : String) -> Int {
+pub fn ichar(s : String) -> Int32 {
   s.to_array()[0].to_int()
 }
 
 ///|
 /// CHAR (f2cl's FCHAR): the one-character string with code `i`.
-pub fn fchar(i : Int) -> String {
-  Int::unsafe_to_char(i).to_string()
+pub fn fchar(i : Int32) -> String {
+  Int32::unsafe_to_char(i).to_string()
 }

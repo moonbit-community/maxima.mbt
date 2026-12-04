@@ -2,35 +2,45 @@
 // share/fftpack5/lisp/msntb1.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine MSNTB1 (share/fftpack5/lisp/msntb1.lisp).
-pub fn msntb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Double], dsum : FixedArray[Double], xh : FixedArray[Double], work : Double, ier : Int) -> Int {
+pub fn msntb1(
+  lot : Int32,
+  jump : Int32,
+  n : Int32,
+  inc : Int32,
+  x : FixedArray[Double],
+  wsave : FixedArray[Double],
+  dsum : FixedArray[Double],
+  xh : FixedArray[Double],
+  work : Double,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   let mut fnp1s4 : Double = 0.0
-  let mut ier1 : Int = 0
-  let mut lnwk : Int = 0
-  let mut lnsv : Int = 0
-  let mut lnxh : Int = 0
-  let mut modn : Int = 0
+  let mut ier1 : Int32 = 0
+  let mut lnwk : Int32 = 0
+  let mut lnsv : Int32 = 0
+  let mut lnxh : Int32 = 0
+  let mut modn : Int32 = 0
   let mut t2 : Double = 0.0
   let mut t1 : Double = 0.0
-  let mut m1 : Int = 0
-  let mut kc : Int = 0
-  let mut k : Int = 0
-  let mut ns2 : Int = 0
-  let mut np1 : Int = 0
+  let mut m1 : Int32 = 0
+  let mut kc : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ns2 : Int32 = 0
+  let mut np1 : Int32 = 0
   let mut xhold : Double = 0.0
-  let mut m : Int = 0
+  let mut m : Int32 = 0
   let mut srt3s2 : Double = 0.0
-  let mut lj : Int = 0
+  let mut lj : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         ier = 0
-        lj = ((lot - 1) * jump) + 1
+        lj = (lot - 1) * jump + 1
         let aif3 = n - 2
         if aif3 < 0 {
           pc2 = 5
@@ -46,14 +56,15 @@ pub fn msntb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         continue tb1~
       }
       1 => {
-        srt3s2 = (f_sqrt(3.0)) / 2.0
+        srt3s2 = f_sqrt(3.0) / 2.0
         let step5 = jump
         let mut cnt4 = i_max(0, (lj - 1 + step5) / step5)
         m = 1
         while cnt4 > 0 {
-          xhold = srt3s2 * (x[(m - 1) + inc * (1 - 1)] + x[(m - 1) + inc * (2 - 1)])
-          x[(m - 1) + inc * (2 - 1)] = srt3s2 * (x[(m - 1) + inc * (1 - 1)] - x[(m - 1) + inc * (2 - 1)])
-          x[(m - 1) + inc * (1 - 1)] = xhold
+          xhold = srt3s2 * (x[m - 1 + inc * (1 - 1)] + x[m - 1 + inc * (2 - 1)])
+          x[m - 1 + inc * (2 - 1)] = srt3s2 *
+            (x[m - 1 + inc * (1 - 1)] - x[m - 1 + inc * (2 - 1)])
+          x[m - 1 + inc * (1 - 1)] = xhold
           m = m + jump
           cnt4 = cnt4 - 1
         }
@@ -73,10 +84,11 @@ pub fn msntb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
           m = 1
           while cnt7 > 0 {
             m1 = m1 + 1
-            t1 = x[(m - 1) + inc * (k - 1)] - x[(m - 1) + inc * (kc - 1)]
-            t2 = wsave[k - 1] * (x[(m - 1) + inc * (k - 1)] + x[(m - 1) + inc * (kc - 1)])
-            xh[(m1 - 1) + lot * ((k + 1) - 1)] = t1 + t2
-            xh[(m1 - 1) + lot * ((kc + 1) - 1)] = t2 - t1
+            t1 = x[m - 1 + inc * (k - 1)] - x[m - 1 + inc * (kc - 1)]
+            t2 = wsave[k - 1] *
+              (x[m - 1 + inc * (k - 1)] + x[m - 1 + inc * (kc - 1)])
+            xh[m1 - 1 + lot * (k + 1 - 1)] = t1 + t2
+            xh[m1 - 1 + lot * (kc + 1 - 1)] = t2 - t1
             m = m + jump
             cnt7 = cnt7 - 1
           }
@@ -94,7 +106,8 @@ pub fn msntb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         m = 1
         while cnt9 > 0 {
           m1 = m1 + 1
-          xh[(m1 - 1) + lot * ((ns2 + 2) - 1)] = 4.0 * x[(m - 1) + inc * ((ns2 + 1) - 1)]
+          xh[m1 - 1 + lot * (ns2 + 2 - 1)] = 4.0 *
+            x[m - 1 + inc * (ns2 + 1 - 1)]
           m = m + jump
           cnt9 = cnt9 - 1
         }
@@ -105,29 +118,48 @@ pub fn msntb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         let mut cnt11 = i_max(0, (lot - 1 + 1) / 1)
         m = 1
         while cnt11 > 0 {
-          xh[(m - 1) + lot * (1 - 1)] = 0.0
+          xh[m - 1 + lot * (1 - 1)] = 0.0
           m = m + 1
           cnt11 = cnt11 - 1
         }
-        lnxh = ((lot - 1) + (lot * (np1 - 1))) + 1
-        lnsv = (np1 + (f_int((((Float::from_double(f_log((Float::from_int(np1)).to_double()))).to_double()) / (f_log(2.0)))))) + 4
+        lnxh = lot - 1 + lot * (np1 - 1) + 1
+        lnsv = np1 +
+          f_int(
+            Float::from_double(f_log(Float::from_int(np1).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4
         lnwk = lot * np1
-        let mv12 = rfftmf(lot, 1, np1, lot, xh, lnxh, wsave, (ns2 + 1) - 1, lnsv, FixedArray::make(1, work), lnwk, ier1)
+        let mv12 = rfftmf(
+          lot,
+          1,
+          np1,
+          lot,
+          xh,
+          lnxh,
+          wsave,
+          ns2 + 1 - 1,
+          lnsv,
+          FixedArray::make(1, work),
+          lnwk,
+          ier1,
+        )
         ier1 = mv12
         if ier1 != 0 {
           ier = 20
-          xerfft("MSNTB1", (-5))
+          xerfft("MSNTB1", -5)
           pc2 = 5
           continue tb1~
         }
-        if (i_mod(np1, 2)) != 0 {
+        if i_mod(np1, 2) != 0 {
           pc2 = 4
           continue tb1~
         }
         let mut cnt13 = i_max(0, (lot - 1 + 1) / 1)
         m = 1
         while cnt13 > 0 {
-          xh[(m - 1) + lot * (np1 - 1)] = xh[(m - 1) + lot * (np1 - 1)] + xh[(m - 1) + lot * (np1 - 1)]
+          xh[m - 1 + lot * (np1 - 1)] = xh[m - 1 + lot * (np1 - 1)] +
+            xh[m - 1 + lot * (np1 - 1)]
           m = m + 1
           cnt13 = cnt13 - 1
         }
@@ -135,15 +167,15 @@ pub fn msntb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         continue tb1~
       }
       4 => {
-        fnp1s4 = ((Float::from_int(np1)).to_double()) / 4.0
+        fnp1s4 = Float::from_int(np1).to_double() / 4.0
         m1 = 0
         let step15 = jump
         let mut cnt14 = i_max(0, (lj - 1 + step15) / step15)
         m = 1
         while cnt14 > 0 {
           m1 = m1 + 1
-          x[(m - 1) + inc * (1 - 1)] = fnp1s4 * xh[(m1 - 1) + lot * (1 - 1)]
-          dsum[m1 - 1] = x[(m - 1) + inc * (1 - 1)]
+          x[m - 1 + inc * (1 - 1)] = fnp1s4 * xh[m1 - 1 + lot * (1 - 1)]
+          dsum[m1 - 1] = x[m - 1 + inc * (1 - 1)]
           m = m + jump
           cnt14 = cnt14 - 1
         }
@@ -156,9 +188,10 @@ pub fn msntb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
           m = 1
           while cnt17 > 0 {
             m1 = m1 + 1
-            x[(m - 1) + inc * ((i - 1) - 1)] = fnp1s4 * xh[(m1 - 1) + lot * (i - 1)]
-            dsum[m1 - 1] = dsum[m1 - 1] + (fnp1s4 * xh[(m1 - 1) + lot * ((i - 1) - 1)])
-            x[(m - 1) + inc * (i - 1)] = dsum[m1 - 1]
+            x[m - 1 + inc * (i - 1 - 1)] = fnp1s4 * xh[m1 - 1 + lot * (i - 1)]
+            dsum[m1 - 1] = dsum[m1 - 1] +
+              fnp1s4 * xh[m1 - 1 + lot * (i - 1 - 1)]
+            x[m - 1 + inc * (i - 1)] = dsum[m1 - 1]
             m = m + jump
             cnt17 = cnt17 - 1
           }
@@ -175,19 +208,15 @@ pub fn msntb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         m = 1
         while cnt19 > 0 {
           m1 = m1 + 1
-          x[(m - 1) + inc * (n - 1)] = fnp1s4 * xh[(m1 - 1) + lot * ((n + 1) - 1)]
+          x[m - 1 + inc * (n - 1)] = fnp1s4 * xh[m1 - 1 + lot * (n + 1 - 1)]
           m = m + jump
           cnt19 = cnt19 - 1
         }
         pc2 = 5
         continue tb1~
       }
-      5 => {
-        return ier
-      }
-      6 => {
-        return ier
-      }
+      5 => return ier
+      6 => return ier
       _ => panic()
     }
   }

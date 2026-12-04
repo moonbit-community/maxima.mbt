@@ -48,12 +48,11 @@ fn cobyla__check_args(
     )
     |> ignore
   }
-  if !(integerp(iprint) &&
-    num_le(Fix(0L), iprint) &&
-    num_le(iprint, Fix(3L))) {
-    merr("~M: iprint must be an integer between 0 and 3, inclusive, not: ~M~%", [
-      pretty, iprint,
-    ])
+  if !(integerp(iprint) && num_le(Fix(0L), iprint) && num_le(iprint, Fix(3L))) {
+    merr(
+      "~M: iprint must be an integer between 0 and 3, inclusive, not: ~M~%",
+      [pretty, iprint],
+    )
     |> ignore
   }
   if !(integerp(maxfun) && plusp(maxfun)) {
@@ -145,11 +144,11 @@ fn d_fmin_cobyla(
   f : Value,
   vars : Value,
   init_x : Value,
-  constraints? : Value = Nil,
-  rhobeg? : Value = Flo(1.0),
-  rhoend? : Value = Flo(1.0e-06),
-  iprint? : Value = Fix(0L),
-  maxfun? : Value = Fix(1000L),
+  constraints~ : Value = Nil,
+  rhobeg~ : Value = Flo(1.0),
+  rhoend~ : Value = Flo(1.0e-06),
+  iprint~ : Value = Fix(0L),
+  maxfun~ : Value = Fix(1000L),
 ) -> Value raise {
   let pretty = cobyla__pretty_fname(q_d_fmin_cobyla, Flo(1.0e-06))
   cobyla__check_args(pretty, vars, init_x, iprint, maxfun)
@@ -167,8 +166,7 @@ fn d_fmin_cobyla(
     let r = d_float(z)
     match r {
       Flo(d) => if k < n { x[k] = d }
-      _ =>
-        merr("~M: Does not evaluate to a float:  ~M", [pretty, z]) |> ignore
+      _ => merr("~M: Does not evaluate to a float:  ~M", [pretty, z]) |> ignore
     }
     k = k + 1
   }
@@ -178,7 +176,7 @@ fn d_fmin_cobyla(
     0.0,
   )
   // Integer work array for cobyla.
-  let iact : FixedArray[Int] = FixedArray::make(m + 1, 0)
+  let iact : FixedArray[Int32] = FixedArray::make(m + 1, 0)
   let fv = share_f2cl__coerce_float_fun(f, vars)
   let cv = share_f2cl__coerce_float_fun(normalized_constraints, vars)
   // Compute the function and the constraints at the given xval.  The
@@ -199,7 +197,7 @@ fn d_fmin_cobyla(
       |> ignore
     }
     if !every(v => floatp(v), cdr(c)) {
-      let bad_cons : Array[Int] = []
+      let bad_cons : Array[Int32] = []
       let mut k = 1
       for cval in cdr(c).iter() {
         if !floatp(cval) {
@@ -218,16 +216,18 @@ fn d_fmin_cobyla(
         ]),
       )
       |> ignore
-      let msg = with_output_to_string(msg => for index in bad_cons {
-        mformat(
-          list([
-            msg,
-            Str("Constraint ~M: ~M did not evaluate to a number.~%"),
-            Fix(index.to_int64()),
-            nth(index, normalized_constraints),
-          ]),
-        )
-        |> ignore
+      let msg = with_output_to_string(msg => {
+        for index in bad_cons {
+          mformat(
+            list([
+              msg,
+              Str("Constraint ~M: ~M did not evaluate to a number.~%"),
+              Fix(index.to_int64()),
+              nth(index, normalized_constraints),
+            ]),
+          )
+          |> ignore
+        }
       })
       merror(Str(msg), Nil) |> ignore
     }
@@ -244,14 +244,18 @@ fn d_fmin_cobyla(
     f
   })
   let (neval, ierr) = with_special(q_ear_calcfc, calcfc, () => {
-    @cobyla.calcfc_hook.val = fn(nn, mm, xv, _f, con, co) {
+    @cobyla.calcfc_hook.val = (nn, mm, xv, _f, con, co) => {
       // CALCFC's arrays as Lisp vectors: X, and the section of the work
       // array that holds the constraint values.
       let xa = make_array([xv.length()], initial=Flo(0.0), elt="double-float")
       for i, d in xv {
         aset1(xa, i, Flo(d)) |> ignore
       }
-      let ca = make_array([con.length() - co], initial=Flo(0.0), elt="double-float")
+      let ca = make_array(
+        [con.length() - co],
+        initial=Flo(0.0),
+        elt="double-float",
+      )
       for i in 0..<(con.length() - co) {
         aset1(ca, i, Flo(con[co + i])) |> ignore
       }

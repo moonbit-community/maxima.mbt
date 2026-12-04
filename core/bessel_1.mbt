@@ -118,7 +118,7 @@ fn bessel__dbesy1(x : Double) -> Value raise {
 fn bessel__dbesj(
   x : Double,
   alpha : Double,
-  n : Int,
+  n : Int32,
   y : FixedArray[Double],
 ) -> Unit raise {
   if x > 0.0 && alpha >= 0.0 && n >= 1 {
@@ -128,7 +128,7 @@ fn bessel__dbesj(
       bessel__overflow()
     }
     let ialp = alpha.trunc()
-    let fnu = (ialp + (n - 1).to_double()) + (alpha - ialp)
+    let fnu = ialp + (n - 1).to_double() + (alpha - ialp)
     if sxo2 > fnu + 1.0 && x > (if fnu > 20.0 { fnu } else { 20.0 }) {
       let tau = 1.34839972492648 * x.sqrt()
       let fnulim = if n == 1 { 60.0 } else { 100.0 }
@@ -160,8 +160,8 @@ fn bessel__int_string(v : Double) -> String raise {
 fn bessel__dbesi(
   x : Double,
   alpha : Double,
-  kode : Int,
-  n : Int,
+  kode : Int32,
+  n : Int32,
   y : FixedArray[Double],
 ) -> Unit raise {
   if x > 0.0 && alpha >= 0.0 && n >= 1 && (kode == 1 || kode == 2) {
@@ -179,7 +179,7 @@ fn bessel__dbesi(
 fn bessel__dbesy(
   x : Double,
   fnu : Double,
-  n : Int,
+  n : Int32,
   y : FixedArray[Double],
 ) -> Unit raise {
   let fn_ = fnu + n.to_double() - 1.0
@@ -198,8 +198,8 @@ fn bessel__dbesy(
 fn bessel__dbesk(
   x : Double,
   fnu : Double,
-  kode : Int,
-  n : Int,
+  kode : Int32,
+  n : Int32,
   y : FixedArray[Double],
 ) -> Unit raise {
   let fn_ = fnu + n.to_double() - 1.0
@@ -221,7 +221,7 @@ fn bessel__cfl(re : Double, im : Double) -> Value raise {
 ///|
 /// `(multiple-value-bind (n alpha) (floor x))` for a double x >= 0, as the
 /// number of terms (an Int) and the fractional order.
-fn bessel__floor_split(x : Double) -> (Int, Double) raise {
+fn bessel__floor_split(x : Double) -> (Int32, Double) raise {
   let (n, alpha) = num_floor(Flo(x))
   (to_int(n), to_double(alpha))
 }
@@ -288,7 +288,7 @@ fn bessel__exact_or_float(order : Value, arg : Value, v : Int64) -> Value raise 
 
 ///|
 /// `(when (plusp ierr) (format t "<name> ierr = ~A~%" ierr))`
-fn bessel__report_ierr(name : String, ierr : Int) -> Unit raise {
+fn bessel__report_ierr(name : String, ierr : Int32) -> Unit raise {
   if ierr > 0 {
     format(t, name + " ierr = ~A~%", [int(ierr)]) |> ignore
   }
@@ -304,15 +304,19 @@ fn bessel__complex_order_eval(
 ) -> Value raise {
   let order = d_float(order)
   let arg = d_float(arg)
-  with_specials([(q_d_numer, t), (q_d_float, t)], () => d_float(
-    d_rectform(f(order, arg)),
-  ))
+  with_specials([(q_d_numer, t), (q_d_float, t)], () => {
+    d_float(d_rectform(f(order, arg)))
+  })
 }
 
 ///|
 /// The `(%hypergeometric ((mlist)) ((mlist) b) z)` form, simplified.
 fn bessel__hyp0f1(b : Value, z : Value) -> Value raise {
-  take(list1(q_p_hypergeometric), [list1(list1(q_mlist)), list2(list1(q_mlist), b), z])
+  take(list1(q_p_hypergeometric), [
+    list1(list1(q_mlist)),
+    list2(list1(q_mlist), b),
+    z,
+  ])
 }
 
 // ---------------------------------------------------------------------------
@@ -339,9 +343,7 @@ fn max_numeric_ratio_p(e : Value, den : Value) -> Value raise {
 fn bessel_numerical_eval_p(order : Value, arg : Value) -> Value raise {
   if numberp(order) &&
     complex_number_p(arg).truthy() &&
-    (floatp(order) ||
-    floatp(d_realpart(arg)) ||
-    floatp(d_imagpart(arg))) {
+    (floatp(order) || floatp(d_realpart(arg)) || floatp(d_imagpart(arg))) {
     return t
   }
   lbool(
@@ -390,10 +392,16 @@ fn bessel_j_integral_2(v : Value, z : Value) -> Value raise {
     mk(q_mtimes, [
       mk(q_p_hypergeometric, [
         mk(q_mlist, [
-          mk(q_mplus, [bessel__urat(1, 2), mk(q_mtimes, [bessel__urat(1, 2), v])]),
+          mk(q_mplus, [
+            bessel__urat(1, 2),
+            mk(q_mtimes, [bessel__urat(1, 2), v]),
+          ]),
         ]),
         mk(q_mlist, [
-          mk(q_mplus, [bessel__urat(3, 2), mk(q_mtimes, [bessel__urat(1, 2), v])]),
+          mk(q_mplus, [
+            bessel__urat(3, 2),
+            mk(q_mtimes, [bessel__urat(1, 2), v]),
+          ]),
           mk(q_mplus, [Fix(1L), v]),
         ]),
         mk(q_mtimes, [bessel__urat(-1, 4), mk(q_mexpt, [z, Fix(2L)])]),
@@ -445,10 +453,7 @@ fn simp__pctbessel_j(
   bessel__check_arity(form, q_p_bessel_j, [bessel__q_d_order, bessel__q_d_arg])
   let order = simpcheck(nth(1, form), p__pctsimpflag)
   let arg = simpcheck(nth(2, form), p__pctsimpflag)
-  let give_up = () => eqtest(
-    cons(list1(q_p_bessel_j), list2(order, arg)),
-    form,
-  )
+  let give_up = () => eqtest(cons(list1(q_p_bessel_j), list2(order, arg)), form)
   if zerop1(arg).truthy() {
     // We handle the different case for zero arg carefully.
     let sgn = d_sign(d_realpart(order))
@@ -532,8 +537,7 @@ fn simp__pctbessel_j(
       ]),
       take(list1(q_p_bessel_j), [num_sub(order, Fix(2L)), arg]),
     )
-  } else if symval(q_d__pctiargs).truthy() &&
-    multiplep(arg, q_d__pcti).truthy() {
+  } else if symval(q_d__pctiargs).truthy() && multiplep(arg, q_d__pcti).truthy() {
     // bessel_j(v, %i*x) = (%i*x)^v/(x^v) * bessel_i(v, x)
     // (From http://functions.wolfram.com/03.01.27.0002.01)
     let x = coeff(arg, q_d__pcti, Fix(1L))
@@ -803,10 +807,7 @@ fn simp__pctbessel_y(
   bessel__check_arity(form, q_p_bessel_y, [bessel__q_d_order, bessel__q_d_arg])
   let order = simpcheck(nth(1, form), p__pctsimpflag)
   let arg = simpcheck(nth(2, form), p__pctsimpflag)
-  let give_up = () => eqtest(
-    cons(list1(q_p_bessel_y), list2(order, arg)),
-    form,
-  )
+  let give_up = () => eqtest(cons(list1(q_p_bessel_y), list2(order, arg)), form)
   if zerop1(arg).truthy() {
     // Domain error for a zero argument.
     simp_domain_error(

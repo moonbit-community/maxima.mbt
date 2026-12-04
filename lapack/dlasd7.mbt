@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlasd7.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasd7_zero : Double = 0.0
 
@@ -17,7 +16,49 @@ let dlasd7_eight : Double = 8.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASD7 (share/lapack/{blas,lapack}/dlasd7.lisp).
-pub fn dlasd7(icompq : Int, nl : Int, nr : Int, sqre : Int, k : Int, d : FixedArray[Double], d_off : Int, z : FixedArray[Double], z_off : Int, zw : FixedArray[Double], zw_off : Int, vf : FixedArray[Double], vf_off : Int, vfw : FixedArray[Double], vfw_off : Int, vl : FixedArray[Double], vl_off : Int, vlw : FixedArray[Double], vlw_off : Int, alpha : Double, beta : Double, dsigma : FixedArray[Double], dsigma_off : Int, idx : FixedArray[Int], idx_off : Int, idxp : FixedArray[Int], idxp_off : Int, idxq : FixedArray[Int], idxq_off : Int, perm : FixedArray[Int], perm_off : Int, givptr : Int, givcol : FixedArray[Int], givcol_off : Int, ldgcol : Int, givnum : FixedArray[Double], givnum_off : Int, ldgnum : Int, c : Double, s : Double, info : Int) -> (Int, Int, Double, Double, Int) {
+pub fn dlasd7(
+  icompq : Int32,
+  nl : Int32,
+  nr : Int32,
+  sqre : Int32,
+  k : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  zw : FixedArray[Double],
+  zw_off : Int32,
+  vf : FixedArray[Double],
+  vf_off : Int32,
+  vfw : FixedArray[Double],
+  vfw_off : Int32,
+  vl : FixedArray[Double],
+  vl_off : Int32,
+  vlw : FixedArray[Double],
+  vlw_off : Int32,
+  alpha : Double,
+  beta : Double,
+  dsigma : FixedArray[Double],
+  dsigma_off : Int32,
+  idx : FixedArray[Int32],
+  idx_off : Int32,
+  idxp : FixedArray[Int32],
+  idxp_off : Int32,
+  idxq : FixedArray[Int32],
+  idxq_off : Int32,
+  perm : FixedArray[Int32],
+  perm_off : Int32,
+  givptr : Int32,
+  givcol : FixedArray[Int32],
+  givcol_off : Int32,
+  ldgcol : Int32,
+  givnum : FixedArray[Double],
+  givnum_off : Int32,
+  ldgnum : Int32,
+  c : Double,
+  s : Double,
+  info : Int32,
+) -> (Int32, Int32, Double, Double, Int32) {
   let mut k = k
   let mut givptr = givptr
   let mut c = c
@@ -28,32 +69,32 @@ pub fn dlasd7(icompq : Int, nl : Int, nr : Int, sqre : Int, k : Int, d : FixedAr
   let mut tau : Double = 0.0
   let mut tol : Double = 0.0
   let mut z1 : Double = 0.0
-  let mut i : Int = 0
-  let mut idxi : Int = 0
-  let mut idxj : Int = 0
-  let mut idxjp : Int = 0
-  let mut j : Int = 0
-  let mut jp : Int = 0
-  let mut jprev : Int = 0
-  let mut k2 : Int = 0
-  let mut m : Int = 0
-  let mut n : Int = 0
-  let mut nlp1 : Int = 0
-  let mut nlp2 : Int = 0
+  let mut i : Int32 = 0
+  let mut idxi : Int32 = 0
+  let mut idxj : Int32 = 0
+  let mut idxjp : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jp : Int32 = 0
+  let mut jprev : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut m : Int32 = 0
+  let mut n : Int32 = 0
+  let mut nlp1 : Int32 = 0
+  let mut nlp2 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         info = 0
-        n = (nl + nr) + 1
+        n = nl + nr + 1
         m = n + sqre
-        if (icompq < 0) || (icompq > 1) {
+        if icompq < 0 || icompq > 1 {
           info = -1
         } else if nl < 1 {
           info = -2
         } else if nr < 1 {
           info = -3
-        } else if (sqre < 0) || (sqre > 1) {
+        } else if sqre < 0 || sqre > 1 {
           info = -4
         } else if ldgcol < n {
           info = -22
@@ -75,12 +116,12 @@ pub fn dlasd7(icompq : Int, nl : Int, nr : Int, sqre : Int, k : Int, d : FixedAr
         let mut cnt3 = i_max(0, (1 - nl + -1) / -1)
         i = nl
         while cnt3 > 0 {
-          z[z_off + ((i + 1) - 1)] = alpha * vl[vl_off + (i - 1)]
+          z[z_off + (i + 1 - 1)] = alpha * vl[vl_off + (i - 1)]
           vl[vl_off + (i - 1)] = dlasd7_zero
-          vf[vf_off + ((i + 1) - 1)] = vf[vf_off + (i - 1)]
-          d[d_off + ((i + 1) - 1)] = d[d_off + (i - 1)]
-          idxq[idxq_off + ((i + 1) - 1)] = idxq[idxq_off + (i - 1)] + 1
-          i = i + (-1)
+          vf[vf_off + (i + 1 - 1)] = vf[vf_off + (i - 1)]
+          d[d_off + (i + 1 - 1)] = d[d_off + (i - 1)]
+          idxq[idxq_off + (i + 1 - 1)] = idxq[idxq_off + (i - 1)] + 1
+          i = i + -1
           cnt3 = cnt3 - 1
         }
         vf[vf_off + (1 - 1)] = tau
@@ -102,14 +143,24 @@ pub fn dlasd7(icompq : Int, nl : Int, nr : Int, sqre : Int, k : Int, d : FixedAr
         let mut cnt6 = i_max(0, (n - 2 + 1) / 1)
         i = 2
         while cnt6 > 0 {
-          dsigma[dsigma_off + (i - 1)] = d[d_off + (idxq[idxq_off + (i - 1)] - 1)]
+          dsigma[dsigma_off + (i - 1)] = d[d_off +
+            (idxq[idxq_off + (i - 1)] - 1)]
           zw[zw_off + (i - 1)] = z[z_off + (idxq[idxq_off + (i - 1)] - 1)]
           vfw[vfw_off + (i - 1)] = vf[vf_off + (idxq[idxq_off + (i - 1)] - 1)]
           vlw[vlw_off + (i - 1)] = vl[vl_off + (idxq[idxq_off + (i - 1)] - 1)]
           i = i + 1
           cnt6 = cnt6 - 1
         }
-        dlamrg(nl, nr, dsigma, dsigma_off + (2 - 1), 1, 1, idx, idx_off + (2 - 1))
+        dlamrg(
+          nl,
+          nr,
+          dsigma,
+          dsigma_off + (2 - 1),
+          1,
+          1,
+          idx,
+          idx_off + (2 - 1),
+        )
         let mut cnt7 = i_max(0, (n - 2 + 1) / 1)
         i = 2
         while cnt7 > 0 {
@@ -123,13 +174,16 @@ pub fn dlasd7(icompq : Int, nl : Int, nr : Int, sqre : Int, k : Int, d : FixedAr
         }
         eps = dlamch("Epsilon")
         tol = d_max(d_abs(alpha), d_abs(beta))
-        tol = ((dlasd7_eight * dlasd7_eight) * eps) * (d_max(d_abs(d[d_off + (n - 1)]), tol))
+        tol = dlasd7_eight *
+          dlasd7_eight *
+          eps *
+          d_max(d_abs(d[d_off + (n - 1)]), tol)
         k = 1
         k2 = n + 1
         let mut cnt8 = i_max(0, (n - 2 + 1) / 1)
         j = 2
         while cnt8 > 0 {
-          if (d_abs(z[z_off + (j - 1)])) <= tol {
+          if d_abs(z[z_off + (j - 1)]) <= tol {
             k2 = k2 - 1
             idxp[idxp_off + (k2 - 1)] = j
             if j == n {
@@ -158,45 +212,43 @@ pub fn dlasd7(icompq : Int, nl : Int, nr : Int, sqre : Int, k : Int, d : FixedAr
           pc2 = 3
           continue tb1~
         }
-        if (d_abs(z[z_off + (j - 1)])) <= tol {
+        if d_abs(z[z_off + (j - 1)]) <= tol {
           k2 = k2 - 1
           idxp[idxp_off + (k2 - 1)] = j
-        } else {
-          if (d_abs((d[d_off + (j - 1)] + (-d[d_off + (jprev - 1)])))) <= tol {
-            s = z[z_off + (jprev - 1)]
-            c = z[z_off + (j - 1)]
-            tau = dlapy2(c, s)
-            z[z_off + (j - 1)] = tau
-            z[z_off + (jprev - 1)] = dlasd7_zero
-            c = c / tau
-            s = (-s) / tau
-            if icompq == 1 {
-              givptr = givptr + 1
-              idxjp = idxq[idxq_off + ((idx[idx_off + (jprev - 1)] + 1) - 1)]
-              idxj = idxq[idxq_off + ((idx[idx_off + (j - 1)] + 1) - 1)]
-              if idxjp <= nlp1 {
-                idxjp = idxjp - 1
-              }
-              if idxj <= nlp1 {
-                idxj = idxj - 1
-              }
-              givcol[givcol_off + ((givptr - 1) + ldgcol * (2 - 1))] = idxjp
-              givcol[givcol_off + ((givptr - 1) + ldgcol * (1 - 1))] = idxj
-              givnum[givnum_off + ((givptr - 1) + ldgnum * (2 - 1))] = c
-              givnum[givnum_off + ((givptr - 1) + ldgnum * (1 - 1))] = s
+        } else if d_abs(d[d_off + (j - 1)] + -d[d_off + (jprev - 1)]) <= tol {
+          s = z[z_off + (jprev - 1)]
+          c = z[z_off + (j - 1)]
+          tau = dlapy2(c, s)
+          z[z_off + (j - 1)] = tau
+          z[z_off + (jprev - 1)] = dlasd7_zero
+          c = c / tau
+          s = -s / tau
+          if icompq == 1 {
+            givptr = givptr + 1
+            idxjp = idxq[idxq_off + (idx[idx_off + (jprev - 1)] + 1 - 1)]
+            idxj = idxq[idxq_off + (idx[idx_off + (j - 1)] + 1 - 1)]
+            if idxjp <= nlp1 {
+              idxjp = idxjp - 1
             }
-            drot(1, vf, vf_off + (jprev - 1), 1, vf, vf_off + (j - 1), 1, c, s)
-            drot(1, vl, vl_off + (jprev - 1), 1, vl, vl_off + (j - 1), 1, c, s)
-            k2 = k2 - 1
-            idxp[idxp_off + (k2 - 1)] = jprev
-            jprev = j
-          } else {
-            k = k + 1
-            zw[zw_off + (k - 1)] = z[z_off + (jprev - 1)]
-            dsigma[dsigma_off + (k - 1)] = d[d_off + (jprev - 1)]
-            idxp[idxp_off + (k - 1)] = jprev
-            jprev = j
+            if idxj <= nlp1 {
+              idxj = idxj - 1
+            }
+            givcol[givcol_off + (givptr - 1 + ldgcol * (2 - 1))] = idxjp
+            givcol[givcol_off + (givptr - 1 + ldgcol * (1 - 1))] = idxj
+            givnum[givnum_off + (givptr - 1 + ldgnum * (2 - 1))] = c
+            givnum[givnum_off + (givptr - 1 + ldgnum * (1 - 1))] = s
           }
+          drot(1, vf, vf_off + (jprev - 1), 1, vf, vf_off + (j - 1), 1, c, s)
+          drot(1, vl, vl_off + (jprev - 1), 1, vl, vl_off + (j - 1), 1, c, s)
+          k2 = k2 - 1
+          idxp[idxp_off + (k2 - 1)] = jprev
+          jprev = j
+        } else {
+          k = k + 1
+          zw[zw_off + (k - 1)] = z[z_off + (jprev - 1)]
+          dsigma[dsigma_off + (k - 1)] = d[d_off + (jprev - 1)]
+          idxp[idxp_off + (k - 1)] = jprev
+          jprev = j
         }
         pc2 = 2
         continue tb1~
@@ -225,7 +277,8 @@ pub fn dlasd7(icompq : Int, nl : Int, nr : Int, sqre : Int, k : Int, d : FixedAr
           j = 2
           while cnt10 > 0 {
             jp = idxp[idxp_off + (j - 1)]
-            perm[perm_off + (j - 1)] = idxq[idxq_off + ((idx[idx_off + (jp - 1)] + 1) - 1)]
+            perm[perm_off + (j - 1)] = idxq[idxq_off +
+              (idx[idx_off + (jp - 1)] + 1 - 1)]
             if perm[perm_off + (j - 1)] <= nlp1 {
               perm[perm_off + (j - 1)] = perm[perm_off + (j - 1)] - 1
             }
@@ -233,10 +286,18 @@ pub fn dlasd7(icompq : Int, nl : Int, nr : Int, sqre : Int, k : Int, d : FixedAr
             cnt10 = cnt10 - 1
           }
         }
-        dcopy((n - k), dsigma, dsigma_off + ((k + 1) - 1), 1, d, d_off + ((k + 1) - 1), 1)
+        dcopy(
+          n - k,
+          dsigma,
+          dsigma_off + (k + 1 - 1),
+          1,
+          d,
+          d_off + (k + 1 - 1),
+          1,
+        )
         dsigma[dsigma_off + (1 - 1)] = dlasd7_zero
         hlftol = tol / dlasd7_two
-        if (d_abs(dsigma[dsigma_off + (2 - 1)])) <= hlftol {
+        if d_abs(dsigma[dsigma_off + (2 - 1)]) <= hlftol {
           dsigma[dsigma_off + (2 - 1)] = hlftol
         }
         if m > n {
@@ -247,25 +308,21 @@ pub fn dlasd7(icompq : Int, nl : Int, nr : Int, sqre : Int, k : Int, d : FixedAr
             z[z_off + (1 - 1)] = tol
           } else {
             c = z1 / z[z_off + (1 - 1)]
-            s = (-z[z_off + (m - 1)]) / z[z_off + (1 - 1)]
+            s = -z[z_off + (m - 1)] / z[z_off + (1 - 1)]
           }
           drot(1, vf, vf_off + (m - 1), 1, vf, vf_off + (1 - 1), 1, c, s)
           drot(1, vl, vl_off + (m - 1), 1, vl, vl_off + (1 - 1), 1, c, s)
+        } else if d_abs(z1) <= tol {
+          z[z_off + (1 - 1)] = tol
         } else {
-          if (d_abs(z1)) <= tol {
-            z[z_off + (1 - 1)] = tol
-          } else {
-            z[z_off + (1 - 1)] = z1
-          }
+          z[z_off + (1 - 1)] = z1
         }
-        dcopy((k - 1), zw, zw_off + (2 - 1), 1, z, z_off + (2 - 1), 1)
-        dcopy((n - 1), vfw, vfw_off + (2 - 1), 1, vf, vf_off + (2 - 1), 1)
-        dcopy((n - 1), vlw, vlw_off + (2 - 1), 1, vl, vl_off + (2 - 1), 1)
+        dcopy(k - 1, zw, zw_off + (2 - 1), 1, z, z_off + (2 - 1), 1)
+        dcopy(n - 1, vfw, vfw_off + (2 - 1), 1, vf, vf_off + (2 - 1), 1)
+        dcopy(n - 1, vlw, vlw_off + (2 - 1), 1, vl, vl_off + (2 - 1), 1)
         return (k, givptr, c, s, info)
       }
-      5 => {
-        return (k, givptr, c, s, info)
-      }
+      5 => return (k, givptr, c, s, info)
       _ => panic()
     }
   }

@@ -6,11 +6,7 @@
 /// Common loop of $lesses/$leqs/$greaters/$geqs: collect `doutern` of the
 /// `pick` side of each fact `((op) a b)` of x's data whose operator is `op`
 /// and whose `test` side is x.
-fn share_qualsp__scan(
-  x : Value,
-  op : Value,
-  test_second : Bool,
-) -> Value raise {
+fn share_qualsp__scan(x : Value, op : Value, test_second : Bool) -> Value raise {
   let x = dinternp(x)
   let mut nl : Value = Nil
   for f in get(x, q_data).iter() {
@@ -18,7 +14,7 @@ fn share_qualsp__scan(
     if eq(op, car(fact)) {
       if test_second && eq(x, caddr(fact)) {
         nl = cons(doutern(cadr(fact)), nl)
-      } else if (not(test_second)) && eq(x, cadr(fact)) {
+      } else if !test_second && eq(x, cadr(fact)) {
         nl = cons(doutern(caddr(fact)), nl)
       }
     }
@@ -53,7 +49,7 @@ fn share_qualsp__scan_sym(x : Value, op : Value) -> Value raise {
   let mut nl : Value = Nil
   for f in get(x, q_data).iter() {
     let fact = car(f)
-    if not(eq(op, car(fact))) {
+    if !eq(op, car(fact)) {
       continue
     } else if eq(x, cadr(fact)) {
       nl = cons(doutern(caddr(fact)), nl)

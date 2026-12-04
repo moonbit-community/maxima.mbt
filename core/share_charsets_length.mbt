@@ -11,7 +11,7 @@
 
 ///|
 /// `(length (write-to-string x))`
-fn charsets_length__wlen(x : Value) -> Int {
+fn charsets_length__wlen(x : Value) -> Int32 {
   prin1_to_string(x).length()
 }
 
@@ -208,9 +208,7 @@ fn charsets_polyrecur(x : Value, insum : Value) -> Value raise {
 /// Length function similar to maple one for lists of polynomials. In maple
 /// there is a header of length n+3 where n is the length or the set or list.
 fn d_charsets_length(x : Value) -> Value raise {
-  if listp(x) &&
-    listp(car(x)) &&
-    (eq(caar(x), q_mlist) || eq(caar(x), q_d_set)) {
+  if listp(x) && listp(car(x)) && (eq(caar(x), q_mlist) || eq(caar(x), q_d_set)) {
     num_add(
       int(3 + length(cdr(x))),
       charsets_length__sum(
@@ -228,7 +226,7 @@ fn d_charsets_length(x : Value) -> Value raise {
 /// Top-level forms of charsets_length.lisp: the DEFUN of
 /// $CHARSETS_POLYLENGTH.
 fn init_share_charsets_length() -> Unit raise {
-  defun(q_d_charsets_polylength, args => charsets_length__d_charsets_polylength(
-    arg(args, 0),
-  ))
+  defun(q_d_charsets_polylength, args => {
+    charsets_length__d_charsets_polylength(arg(args, 0))
+  })
 }

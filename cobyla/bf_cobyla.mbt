@@ -2,35 +2,76 @@
 // share/cobyla/lisp/bf-cobyla.lisp (f2cl translation of Powell's COBYLA, edited for bigfloat arithmetic).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COBYLA routine COBYLA (share/cobyla/lisp/bf-cobyla.lisp).
-pub fn [T : BfReal]bf_cobyla(n : Int, m : Int, x : Array[T], rhobeg : T, rhoend : T, iprint : Int, maxfun : Int, w : Array[T], iact : FixedArray[Int], ierr : Int) -> (Int, Int) raise {
+pub fn[T : BfReal] bf_cobyla(
+  n : Int32,
+  m : Int32,
+  x : Array[T],
+  rhobeg : T,
+  rhoend : T,
+  iprint : Int32,
+  maxfun : Int32,
+  w : Array[T],
+  iact : FixedArray[Int32],
+  ierr : Int32,
+) -> (Int32, Int32) raise {
   let mut maxfun = maxfun
   let mut ierr = ierr
-  let mut iwork : Int = 0
-  let mut idx : Int = 0
-  let mut isigb : Int = 0
-  let mut iveta : Int = 0
-  let mut ivsig : Int = 0
-  let mut ia : Int = 0
-  let mut idatm : Int = 0
-  let mut isimi : Int = 0
-  let mut isim : Int = 0
-  let mut icon : Int = 0
-  let mut mpp : Int = 0
+  let mut iwork : Int32 = 0
+  let mut idx : Int32 = 0
+  let mut isigb : Int32 = 0
+  let mut iveta : Int32 = 0
+  let mut ivsig : Int32 = 0
+  let mut ia : Int32 = 0
+  let mut idatm : Int32 = 0
+  let mut isimi : Int32 = 0
+  let mut isim : Int32 = 0
+  let mut icon : Int32 = 0
+  let mut mpp : Int32 = 0
   mpp = m + 2
   icon = 1
   isim = icon + mpp
-  isimi = (isim + (n * n)) + n
-  idatm = isimi + (n * n)
-  ia = (idatm + (n * mpp)) + mpp
-  ivsig = (ia + (m * n)) + n
+  isimi = isim + n * n + n
+  idatm = isimi + n * n
+  ia = idatm + n * mpp + mpp
+  ivsig = ia + m * n + n
   iveta = ivsig + n
   isigb = iveta + n
   idx = isigb + n
   iwork = idx + n
-  let (mv2, mv3) = bf_cobylb(n, m, mpp, x, rhobeg, rhoend, iprint, maxfun, w, icon - 1, w, isim - 1, w, isimi - 1, w, idatm - 1, w, ia - 1, w, ivsig - 1, w, iveta - 1, w, isigb - 1, w, idx - 1, w, iwork - 1, iact, ierr)
+  let (mv2, mv3) = bf_cobylb(
+    n,
+    m,
+    mpp,
+    x,
+    rhobeg,
+    rhoend,
+    iprint,
+    maxfun,
+    w,
+    icon - 1,
+    w,
+    isim - 1,
+    w,
+    isimi - 1,
+    w,
+    idatm - 1,
+    w,
+    ia - 1,
+    w,
+    ivsig - 1,
+    w,
+    iveta - 1,
+    w,
+    isigb - 1,
+    w,
+    idx - 1,
+    w,
+    iwork - 1,
+    iact,
+    ierr,
+  )
   maxfun = mv2
   ierr = mv3
   (maxfun, ierr)

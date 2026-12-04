@@ -105,7 +105,7 @@ fn sheafc__eqns_of(x : Value) -> Value raise {
 fn grobner_subset(
   id1 : Value,
   id2 : Value,
-  may_invert? : Value = Fix(1L),
+  may_invert~ : Value = Fix(1L),
 ) -> (Value, Value) raise {
   let unit_ideal = unit_idealp(id2, may_invert~)
   let mut answ = t
@@ -121,8 +121,8 @@ fn grobner_subset(
 ///|
 fn fast_grobner_basis(
   list_eqns : Value,
-  may_invert? : Value = Fix(1L),
-  string_for_inverse_name? : Value = Str(""),
+  may_invert~ : Value = Fix(1L),
+  string_for_inverse_name~ : Value = Str(""),
 ) -> (Value, Value) raise {
   let pcomplexity_of_inverses : Value = Fix(80L)
   let mut newvars : Value = Nil
@@ -154,7 +154,9 @@ fn fast_grobner_basis(
       let pol = car(f)
       let new = car(nv)
       if num_lt(pcomplexity(pol), pcomplexity_of_inverses) {
-        inverses.add(pdifference(ptimes(list([new, Fix(1L), Fix(1L)]), pol), Fix(1L)))
+        inverses.add(
+          pdifference(ptimes(list([new, Fix(1L), Fix(1L)]), pol), Fix(1L)),
+        )
       } else {
         sheafc__out(
           "~3%*******  That inverse was a little to complex to use: .. ****~3%",
@@ -165,10 +167,9 @@ fn fast_grobner_basis(
       f = cddr(f)
       nv = cdr(nv)
     }
-    let eqns = sort_list(
-      copy_list(append(inverses.result(), list_eqns)),
-      (a, b) => alphalessp(a, b).truthy(),
-    )
+    let eqns = sort_list(copy_list(append(inverses.result(), list_eqns)), (a, b) => {
+      alphalessp(a, b).truthy()
+    })
     set(q_ear_poly_simplifications, grobner_remember(eqns)) |> ignore
   } else {
     set(
@@ -229,14 +230,18 @@ fn contract_ideal_localization(
 ///|
 /// Has a side effect of setting the *poly-simplifications* to be the
 /// correct ones.
-fn unit_idealp(list_eqns : Value, may_invert? : Value = Fix(1L)) -> Value raise {
+fn unit_idealp(list_eqns : Value, may_invert~ : Value = Fix(1L)) -> Value raise {
   sheafc__out("~%Entering unit-ideal", [])
   if symval(q_ear_verbose_check_overlaps).truthy() {
     sheafa__show("(GEN-PCOMPLEXITY LIST-EQNS)", gen_pcomplexity(list_eqns))
     sheafa__show("(PCOMPLEXITY MAY-INVERT)", pcomplexity(may_invert))
   }
   let answer = catch_tag(q_took_too_long, () => {
-    fast_grobner_basis(list_eqns, may_invert~, string_for_inverse_name=Str("ZZ")).0
+    fast_grobner_basis(
+      list_eqns,
+      may_invert~,
+      string_for_inverse_name=Str("ZZ"),
+    ).0
   })
   if eq(answer, q_took_too_long) {
     set(
@@ -317,10 +322,12 @@ fn sort_key(
   key : Value,
   rest_key_arg : Value,
 ) -> Value raise {
-  sort_list(copy_list(data), (u, v) => funcall(pred, [
+  sort_list(copy_list(data), (u, v) => {
+    funcall(pred, [
       apply(key, cons(u, rest_key_arg)),
       apply(key, cons(v, rest_key_arg)),
-    ]).truthy())
+    ]).truthy()
+  })
 }
 
 ///|
@@ -368,18 +375,15 @@ fn open_refinement_for_list(zopen : Value, list_eqns : Value) -> Value raise {
     return list1(zopen)
   }
   for pol in list_eqns.iter() {
-    if !any_linearp(pol, gg).truthy() &&
-      gm_prepared(pol, inequal=gg).truthy() {
+    if !any_linearp(pol, gg).truthy() && gm_prepared(pol, inequal=gg).truthy() {
       let answ = best_open_cover(list_eqns, sheafa__zopen_inequality(zopen))
       sheafc__iassert(
         unit_idealp(answ, may_invert=sheafa__zopen_inequality(zopen)),
         sheafc__lit_iassert_form,
       )
       for gg1 in answ.iter() {
-        if !(
-            unit_idealp(list_eqns, may_invert=gg1).truthy() ||
-            linear_ldatap(sheafa__make_ldata(eqns=list_eqns), open_g=gg1).truthy()
-          ) {
+        if !(unit_idealp(list_eqns, may_invert=gg1).truthy() ||
+          linear_ldatap(sheafa__make_ldata(eqns=list_eqns), open_g=gg1).truthy()) {
           fsignal(list1(Str("This refinement is not sufficient."))) |> ignore
         }
       }
@@ -411,11 +415,11 @@ fn open_refinement_for_list(zopen : Value, list_eqns : Value) -> Value raise {
 /// (null (funcall test v w)) holds.
 fn eliminate_larger(
   a_list : Value,
-  key? : Value = q_identity,
-  test_? : Value = Nil,
-  test_not? : Value = Nil,
-  verify? : Value = Nil,
-  destructive? : Value = Nil,
+  key~ : Value = q_identity,
+  test_~ : Value = Nil,
+  test_not~ : Value = Nil,
+  verify~ : Value = Nil,
+  destructive~ : Value = Nil,
 ) -> Value raise {
   sheafc__eliminate(a_list, key, test_, test_not, verify, destructive, true)
 }
@@ -423,11 +427,11 @@ fn eliminate_larger(
 ///|
 fn eliminate_smaller(
   a_list : Value,
-  key? : Value = q_identity,
-  test_? : Value = Nil,
-  test_not? : Value = Nil,
-  verify? : Value = Nil,
-  destructive? : Value = Nil,
+  key~ : Value = q_identity,
+  test_~ : Value = Nil,
+  test_not~ : Value = Nil,
+  verify~ : Value = Nil,
+  destructive~ : Value = Nil,
 ) -> Value raise {
   sheafc__eliminate(a_list, key, test_, test_not, verify, destructive, false)
 }
@@ -466,7 +470,10 @@ fn sheafc__eliminate(
     for w in a_list.iter() {
       if i != j &&
         maybe_not(
-          funcall(test_, [sheafc__funcall_key(key, v), sheafc__funcall_key(key, w)]),
+          funcall(test_, [
+            sheafc__funcall_key(key, v),
+            sheafc__funcall_key(key, w),
+          ]),
         ) {
         answ = sheafc__delete_equal(if larger { w } else { v }, answ)
       }
@@ -576,11 +583,7 @@ fn normalize_pls(
       let refs = open_refinement_for_list(op, eqns)
       for op1 in refs.iter() {
         all_opens_data = cons(
-          list([
-            op1,
-            lis_ld,
-            sheafa__ldata_eqns(nth(to_int(ld_number), lis_ld)),
-          ]),
+          list([op1, lis_ld, sheafa__ldata_eqns(nth(to_int(ld_number), lis_ld))]),
           all_opens_data,
         )
       }
@@ -664,7 +667,7 @@ fn one_variablep(f : Value) -> Value raise {
 ///|
 fn ldata_simplify_homogeneous(
   ldata : Value,
-  may_invert? : Value = Fix(1L),
+  may_invert~ : Value = Fix(1L),
 ) -> Value raise {
   let mut used : Value = Nil
   let mut eqns : Value = Nil
@@ -863,7 +866,7 @@ fn refine_pls(pls : Value, list_eqns : Value) -> (Value, Value) raise {
 }
 
 ///|
-fn all_linearp(eqns : Value, inequal? : Value = Fix(1L)) -> Value raise {
+fn all_linearp(eqns : Value, inequal~ : Value = Fix(1L)) -> Value raise {
   for v in eqns.iter() {
     if !any_linearp(v, inequal).truthy() {
       return Nil
@@ -937,11 +940,7 @@ fn prepare_for_blowup(
   let from_open = open_for_equations
   let orig_eqns = eqns
   let pls = copy_list_structure(pls)
-  let ld = if ldatap(eqns).truthy() {
-    eqns
-  } else {
-    sheafa__make_ldata(eqns~)
-  }
+  let ld = if ldatap(eqns).truthy() { eqns } else { sheafa__make_ldata(eqns~) }
   let lis_eqns = Collector::new()
   let lis_int_inequal = Collector::new()
   let mut int_inequal : Value = Nil
@@ -972,10 +971,7 @@ fn prepare_for_blowup(
     }
     sheafc__out("~2%On open ~A the inequality is ", [int(op_number)])
     sheafc__fsh(sheafa__zopen_inequality(op))
-    sheafc__out(
-      " (before refinement).~%The translated equations are ",
-      [],
-    )
+    sheafc__out(" (before refinement).~%The translated equations are ", [])
     sheafc__fsh(sheafa__ldata_eqns(tem))
     sheafc__out(". ", [])
     ops = cdr(ops)
@@ -1002,7 +998,7 @@ fn prepare_for_blowup(
       sheafc__fsh(eqns)
       sheafc__out(" will correspond to ", [])
       let xs = Collector::new()
-      for k in 1..=length(eqns) {
+      for k in 1..<=length(eqns) {
         xs.add(xxx(int(k)))
       }
       sheafc__fsh(xs.result())
@@ -1044,13 +1040,11 @@ fn check_normalization(
     original_eqns = sheafa__make_ldata(eqns=original_eqns)
   }
   let answ = translate_component_and_reduce(
-    original_open,
-    norm_op,
-    original_eqns,
-  ).0
-  let answ = sort_list(copy_list(sheafa__ldata_eqns(answ)), (a, b) => alphalessp(
-      a, b,
-    ).truthy())
+      original_open, norm_op, original_eqns,
+    ).0
+  let answ = sort_list(copy_list(sheafa__ldata_eqns(answ)), (a, b) => {
+    alphalessp(a, b).truthy()
+  })
   let mut vs = answ
   let mut ws = symval(q_ear_xxx)
   while vs is Cons(_) && ws is Cons(_) {
@@ -1107,8 +1101,8 @@ fn blowup_pls(
   pls : Value,
   open_for_eqns : Value,
   eqns : Value,
-  simplify_homogeneous? : Value = Nil,
-  throw_out_components_in_exceptional_divisor? : Value = Nil,
+  simplify_homogeneous~ : Value = Nil,
+  throw_out_components_in_exceptional_divisor~ : Value = Nil,
 ) -> Value raise {
   if throw_out_components_in_exceptional_divisor.truthy() {
     raise LispError::SimpleError(
@@ -1136,9 +1130,7 @@ fn sheafc__blowup_pls(
   } else {
     int(length(eqns))
   }
-  sheafc__out("~%****      Blowing a subscheme of codimension ~A  *** ", [
-    codim,
-  ])
+  sheafc__out("~%****      Blowing a subscheme of codimension ~A  *** ", [codim])
   des(eqns) |> ignore
   blowup_sheaf(
     new_pls,
@@ -1152,8 +1144,8 @@ fn sheafc__blowup_pls(
 ///|
 fn blowup_keep_exceptional(
   pls : Value,
-  red_pls_list? : Value = Nil,
-  open_eqns_list? : Value = Nil,
+  red_pls_list~ : Value = Nil,
+  open_eqns_list~ : Value = Nil,
 ) -> Value raise {
   let mut open_ : Value = Nil
   let mut eqns : Value = Nil
@@ -1167,9 +1159,9 @@ fn blowup_keep_exceptional(
     open_ = car(open_eqns_list)
     eqns = cadr(open_eqns_list)
   }
-  with_special(q_ear_leave_unit_ldata, t, () => sheafc__blowup_pls(
-    pls, open_, eqns, t, t,
-  ))
+  with_special(q_ear_leave_unit_ldata, t, () => {
+    sheafc__blowup_pls(pls, open_, eqns, t, t)
+  })
 }
 
 ///|
@@ -1197,7 +1189,7 @@ fn blowup_pls_by_component_of_reduced(
 ///|
 /// Checks if the ldata eqns are in triangular linear form, that is if
 /// there's a linear variable in eqn1 not occurring in remaining eqns etc.
-fn linear_ldatap(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise {
+fn linear_ldatap(ldata : Value, open_g~ : Value = Fix(1L)) -> Value raise {
   let eqns = sheafa__ldata_eqns(ldata)
   let lv = Collector::new()
   for v in eqns.iter() {
@@ -1243,7 +1235,7 @@ fn linear_ldatap(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise {
 fn reduce_linear_ldata(
   ldata : Value,
   variables : Value,
-  open_g? : Value = Nil,
+  open_g~ : Value = Nil,
 ) -> Value raise {
   let eqns = reverse(sheafa__ldata_eqns(ldata))
   let vars = reverse(variables)
@@ -1270,8 +1262,8 @@ fn check_containment(
   ld1 : Value,
   ld2 : Value,
   dich_f : Value,
-  open_g? : Value = Fix(1L),
-  simplify? : Value = Nil,
+  open_g~ : Value = Fix(1L),
+  simplify~ : Value = Nil,
 ) -> Value raise {
   let _eqn1 = sheafc__eqns_of(ld1)
   let eqn2 = sheafc__eqns_of(ld2)
@@ -1294,7 +1286,7 @@ fn check_containment1(
   ld1 : Value,
   ld2 : Value,
   dich_f : Value,
-  open_g? : Value = Fix(1L),
+  open_g~ : Value = Fix(1L),
 ) -> Value raise {
   let eqn1 = sheafc__eqns_of(ld1)
   let eqn2 = sheafc__eqns_of(ld2)
@@ -1302,10 +1294,10 @@ fn check_containment1(
   let mut cont2 : Value = Nil
   if cont.truthy() {
     cont2 = grobner_subset(
-      cons(dich_f, eqn1),
-      cons(dich_f, eqn2),
-      may_invert=open_g,
-    ).0
+        cons(dich_f, eqn1),
+        cons(dich_f, eqn2),
+        may_invert=open_g,
+      ).0
   }
   if cont.truthy() {
     cont2
@@ -1338,7 +1330,11 @@ fn open_sub_scheme(pls : Value, op_numbers : Value) -> Value raise {
 }
 
 ///|
-fn intersect_ldata(ld1 : Value, ld2 : Value, open_g? : Value = Fix(1L)) -> Value raise {
+fn intersect_ldata(
+  ld1 : Value,
+  ld2 : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise {
   let b = bind(q_ear_refine_opens, Nil)
   defer unbind(b)
   let eqns = append(sheafa__ldata_eqns(ld1), sheafa__ldata_eqns(ld2))
@@ -1382,9 +1378,9 @@ fn delete_nth(n : Value, a_list : Value) -> Value raise {
 /// the ith variable in Answer occurs linearly in the ith equation.
 fn linear_triangularp(
   fns : Value,
-  variables_solved_for? : Value = Nil,
-  variables_in_prev_eqns? : Value = Nil,
-  varlist_of_fns? : Value = Nil,
+  variables_solved_for~ : Value = Nil,
+  variables_in_prev_eqns~ : Value = Nil,
+  varlist_of_fns~ : Value = Nil,
 ) -> Value raise {
   let mut varlist_of_fns = varlist_of_fns
   if varlist_of_fns is Nil {
@@ -1428,10 +1424,10 @@ fn linear_triangularp(
 /// arguments (from an earlier definition) are ignored.
 fn linear_solvedp(
   fns : Value,
-  variables_solved_for? : Value = Nil,
-  variables_in_prev_eqns? : Value = Nil,
-  order_functions? : Value = Nil,
-  varlist_of_fns? : Value = Nil,
+  variables_solved_for~ : Value = Nil,
+  variables_in_prev_eqns~ : Value = Nil,
+  order_functions~ : Value = Nil,
+  varlist_of_fns~ : Value = Nil,
 ) -> Value raise {
   ignore(variables_solved_for)
   ignore(variables_in_prev_eqns)
@@ -1450,8 +1446,7 @@ fn linear_solvedp(
         if eql(i, Fix(1L)) && memq(int(j), bad) is Nil {
           let mut hit = false
           for vv in all_degs.iter() {
-            if !physical_equal_value(degs, vv) &&
-              !zerop(nth(j, vv)) {
+            if !physical_equal_value(degs, vv) && !zerop(nth(j, vv)) {
               bad = cons(int(j), bad)
               hit = true
               break
@@ -1494,10 +1489,7 @@ fn plain_simplify_svar_ldata(pls : Value) -> Value raise {
       while opes is Cons(_) && dats is Cons(_) {
         let ope = car(opes)
         let ineq = num(
-          ratreduce(
-            sheafa__zopen_inequality(ope),
-            sheafa__zopen_inequality(op),
-          ),
+          ratreduce(sheafa__zopen_inequality(ope), sheafa__zopen_inequality(op)),
         )
         for ld in car(dats).iter() {
           all_dat.add(
@@ -1523,7 +1515,7 @@ fn plain_simplify_svar_ldata(pls : Value) -> Value raise {
 }
 
 ///|
-fn svar_simp(ld : Value, open_g? : Value = Fix(1L)) -> Value raise {
+fn svar_simp(ld : Value, open_g~ : Value = Fix(1L)) -> Value raise {
   simplify_svar_ldata(
     construct_pre_ldata_sheaves(
       opens=list1(make_normal_zopen(Nil, Fix(8L), open_g)),
@@ -1631,8 +1623,8 @@ fn reduce_jacobian(eqns : Value, variables? : Value) -> (Value, Value) raise {
 /// defaults here.
 fn non_singular_complete_intersection_p(
   eqns : Value,
-  open_g? : Value = Fix(1L),
-  use_simplification? : Value = t,
+  open_g~ : Value = Fix(1L),
+  use_simplification~ : Value = t,
 ) -> (Value, Value) raise {
   let variables = list_variables(eqns)
   let mut eqns = eqns
@@ -1666,16 +1658,18 @@ fn non_singular_complete_intersection_p(
 fn simplify_dichotomy(
   ldata : Value,
   fn_ : Value,
-  open_g? : Value = Fix(1L),
+  open_g~ : Value = Fix(1L),
 ) -> Value raise {
   let a = ldata_simplifications(
     sheafa__make_ldata(eqns=cons(fn_, sheafa__ldata_eqns(ldata))),
     open_g~,
   )
   let b = mapcar(
-    v => sheafa__make_ldata(
-      eqns=contract_ideal_localization(sheafa__ldata_eqns(v), fn_),
-    ),
+    v => {
+      sheafa__make_ldata(
+        eqns=contract_ideal_localization(sheafa__ldata_eqns(v), fn_),
+      )
+    },
     ldata_simplifications(ldata, open_g=sftimes(open_g, fn_)),
   )
   let answ = append(a, b)
@@ -1721,7 +1715,7 @@ fn show_divisors(pls : Value) -> Value raise {
 }
 
 ///|
-fn jacobian_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise {
+fn jacobian_dichotomy(ldata : Value, open_g~ : Value = Fix(1L)) -> Value raise {
   let (c_reqd, rank) = rank_generic_reduce_jacobian(sheafa__ldata_eqns(ldata))
   let gg = sftimes(open_g, sheafa__ldata_inequality(ldata))
   let answer = if may_invertp(c_reqd, gg).truthy() {
@@ -1773,14 +1767,16 @@ fn d_list_components(lis_ldat : Value) -> Value raise {
   cons(
     list1(q_mlist),
     mapcar(
-      v => cons(list1(q_mlist), mapcar(e => new_disrep(e), sheafa__ldata_eqns(v))),
+      v => {
+        cons(list1(q_mlist), mapcar(e => new_disrep(e), sheafa__ldata_eqns(v)))
+      },
       lis_ldat,
     ),
   )
 }
 
 ///|
-fn d_simple_solve(eqns : Value, open_g? : Value = Fix(1L)) -> Value raise {
+fn d_simple_solve(eqns : Value, open_g~ : Value = Fix(1L)) -> Value raise {
   let mut open_g = open_g
   let ld = sheafa__make_ldata(eqns=st_rat(eqns))
   let (to_invert0, rank) = rank_generic_reduce_jacobian(sheafa__ldata_eqns(ld))
@@ -1799,13 +1795,21 @@ fn d_simple_solve(eqns : Value, open_g? : Value = Fix(1L)) -> Value raise {
   if vari is Nil {
     fsignal(list1(Str("equations not linear-ldatap"))) |> ignore
   }
-  let solu = solve_simple_system(sheafa__ldata_eqns(ld), vari, invertible=open_g)
+  let solu = solve_simple_system(
+    sheafa__ldata_eqns(ld),
+    vari,
+    invertible=open_g,
+  )
   let c = Collector::new()
   let mut vs = vari
   let mut ws = solu
   while vs is Cons(_) && ws is Cons(_) {
     c.add(
-      list([list1(q_mequal), get(car(vs), q_disrep), new_disrep(st_rat(car(ws)))]),
+      list([
+        list1(q_mequal),
+        get(car(vs), q_disrep),
+        new_disrep(st_rat(car(ws))),
+      ]),
     )
     vs = cdr(vs)
     ws = cdr(ws)

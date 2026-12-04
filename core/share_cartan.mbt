@@ -166,7 +166,9 @@ fn d_init_cartan(c : Value) -> Value raise {
   let extsub = sym("$extsub")
   let extsubb = sym("$extsubb")
   let simp_list = list1(list2(q_mlist, q_simp))
-  meval(list([list1(q_msetq), list2(list2(extsub, q_array), int(1)), simp_list]))
+  meval(
+    list([list1(q_msetq), list2(list2(extsub, q_array), int(1)), simp_list]),
+  )
   |> ignore
   meval(
     list([list1(q_msetq), list2(list2(extsubb, q_array), int(1)), simp_list]),

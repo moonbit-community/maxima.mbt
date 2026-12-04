@@ -7,11 +7,11 @@ let le__initialized : Ref[Bool] = Ref(false)
 /// Install the reader hooks (#. and #$) that need the evaluator.
 fn le__init_reader_hooks() -> Unit {
   @lisp.read_eval_hook.val = form => lisp_eval_form(form)
-  @lisp.read_maxima_hook.val = text => with_special(
-    q_ear_mread_prompt,
-    Str(""),
-    () => macsyma_read_string(Str(text)),
-  )
+  @lisp.read_maxima_hook.val = text => {
+    with_special(q_ear_mread_prompt, Str(""), () => {
+      macsyma_read_string(Str(text))
+    })
+  }
 }
 
 ///|
@@ -47,10 +47,11 @@ fn le__init() -> Unit raise {
     )
     |> ignore
   }
-  for name in [
-    "*load-pathname*", "*load-truename*", "*compile-file-pathname*", "*load-verbose*",
-    "*load-print*", "*compile-verbose*", "*compile-print*",
-  ] {
+  for
+    name in [
+      "*load-pathname*", "*load-truename*", "*compile-file-pathname*", "*load-verbose*",
+      "*load-print*", "*compile-verbose*", "*compile-print*",
+    ] {
     if !boundp(sym(name)) {
       set(sym(name), Nil) |> ignore
     }
@@ -61,32 +62,38 @@ fn le__init() -> Unit raise {
   if !boundp(sym("*print-case*")) {
     set(sym("*print-case*"), sym(":upcase")) |> ignore
   }
-  for name in ["*print-pretty*", "*print-circle*", "*print-readably*", "*print-level*", "*print-length*", "*read-suppress*", "*break-on-signals*"] {
+  for
+    name in [
+      "*print-pretty*", "*print-circle*", "*print-readably*", "*print-level*", "*print-length*",
+      "*read-suppress*", "*break-on-signals*",
+    ] {
     if !boundp(sym(name)) {
       set(sym(name), Nil) |> ignore
     }
   }
-  for name in ["*print-escape*", "*print-gensym*", "*print-array*", "*read-eval*"] {
+  for
+    name in ["*print-escape*", "*print-gensym*", "*print-array*", "*read-eval*"] {
     if !boundp(sym(name)) {
       set(sym(name), t) |> ignore
     }
   }
-  for c in [
-    ("internal-time-units-per-second", Value::Fix(1000000L)),
-    ("pi", Flo(@math.PI)),
-    ("char-code-limit", Fix(1114112L)),
-    ("array-dimension-limit", Fix(4611686018427387901L)),
-    ("array-total-size-limit", Fix(4611686018427387901L)),
-    ("call-arguments-limit", Fix(4611686018427387903L)),
-    ("lambda-parameters-limit", Fix(4611686018427387903L)),
-    ("multiple-values-limit", Fix(1073741824L)),
-    ("boole-and", Fix(1L)),
-    ("boole-xor", Fix(6L)),
-    ("boole-ior", Fix(7L)),
-    ("single-float-epsilon", Flo(1.1102230246251568e-16)),
-    ("most-positive-single-float", Flo(1.7976931348623157e308)),
-    ("most-negative-single-float", Flo(-1.7976931348623157e308)),
-  ] {
+  for
+    c in [
+      ("internal-time-units-per-second", Value::Fix(1000000L)),
+      ("pi", Flo(@math.PI)),
+      ("char-code-limit", Fix(1114112L)),
+      ("array-dimension-limit", Fix(4611686018427387901L)),
+      ("array-total-size-limit", Fix(4611686018427387901L)),
+      ("call-arguments-limit", Fix(4611686018427387903L)),
+      ("lambda-parameters-limit", Fix(4611686018427387903L)),
+      ("multiple-values-limit", Fix(1073741824L)),
+      ("boole-and", Fix(1L)),
+      ("boole-xor", Fix(6L)),
+      ("boole-ior", Fix(7L)),
+      ("single-float-epsilon", Flo(1.1102230246251568e-16)),
+      ("most-positive-single-float", Flo(1.7976931348623157e308)),
+      ("most-negative-single-float", Flo(-1.7976931348623157e308)),
+    ] {
     if !boundp(sym(c.0)) {
       set(sym(c.0), c.1) |> ignore
     }
@@ -94,11 +101,12 @@ fn le__init() -> Unit raise {
   le__init_reader_hooks()
   le__wrap_mv_functions()
   // the function cells of the operations compiled inline
-  for name in [
-    "+", "-", "*", "<", ">", "<=", ">=", "=", "eq", "eql", "equal", "cons", "1+",
-    "1-", "car", "cdr", "cadr", "cddr", "caar", "cdar", "null", "not", "atom",
-    "consp",
-  ] {
+  for
+    name in [
+      "+", "-", "*", "<", ">", "<=", ">=", "=", "eq", "eql", "equal", "cons", "1+",
+      "1-", "car", "cdr", "cadr", "cddr", "caar", "cdar", "null", "not", "atom",
+      "consp",
+    ] {
     match intern(name) {
       { func: Some(lf), id, .. } => le__inline_cells[id] = lf
       _ => ()
@@ -115,12 +123,12 @@ fn le__init() -> Unit raise {
 
 ///|
 /// The multiple-valued wrappers installed by `le__wrap_mv_functions`.
-let le__mv_wrapped : Map[Int, LFunc] = Map::new()
+let le__mv_wrapped : Map[Int32, LFunc] = Map([])
 
 ///|
 /// Symbols whose function was defined by interpreted code (not to be
 /// replaced by a wrapper).
-let le__interpreted_defuns : Set[Int] = Set::new()
+let le__interpreted_defuns : Set[Int32] = Set([])
 
 ///|
 /// Replace the function cells of the ported multiple-valued functions
@@ -137,7 +145,7 @@ fn le__wrap_mv_functions() -> Unit {
           continue
         }
         let f = p.1
-        let w : LFunc = { name: s.name, call: args => le__values(f(args)) }
+        let w : LFunc = { name: s.name, call: args => le__values(f(args)), }
         s.func = Some(w)
         le__mv_wrapped[s.id] = w
       }
@@ -220,16 +228,15 @@ fn le__prelude_macros() -> Set[String] {
   match le__prelude_macro_names.val {
     Some(s) => s
     None => {
-      let s : Set[String] = Set::new()
+      let s : Set[String] = Set([])
       for line in le__prelude.split("\n") {
-        let l = line.to_string()
-        if l.has_prefix("(defmacro ") {
-          let rest = l.substring(start=10)
+        if line.has_prefix("(defmacro ") {
+          let rest = line[10:]
           let name = match rest.find(" ") {
-            Some(i) => rest.substring(end=i)
+            Some(i) => rest[:i]
             None => rest
           }
-          s.add(name)
+          s.insert(name.to_owned())
         }
       }
       le__prelude_macro_names.val = Some(s)
@@ -249,12 +256,11 @@ fn lisp_function_of_lambda(lform : Value) -> Value raise {
 /// Is the symbol the name of a Lisp macro? (CL MACRO-FUNCTION as a test)
 fn lisp_macro_p(s : Value) -> Bool raise {
   match s {
-    Sym(sy) => {
+    Sym(sy) =>
       get(s, le__q_macro_function).truthy() ||
       le__builtin_macros().contains(sy.name) ||
       (!le__initialized.val && le__prelude_macros().contains(sy.name)) ||
       (sy.func is None && le__maxima_macro_sources.contains(sy.name))
-    }
     _ => false
   }
 }

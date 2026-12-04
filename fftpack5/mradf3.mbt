@@ -2,24 +2,37 @@
 // share/fftpack5/lisp/mradf3.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine MRADF3 (share/fftpack5/lisp/mradf3.lisp).
-pub fn mradf3(m : Int, ido : Int, l1 : Int, cc : FixedArray[Double], im1 : Int, in1 : Int, ch : FixedArray[Double], im2 : Int, in2 : Int, wa1 : FixedArray[Double], wa1_off : Int, wa2 : FixedArray[Double], wa2_off : Int) -> Unit {
-  let mut ic : Int = 0
-  let mut i : Int = 0
-  let mut idp2 : Int = 0
-  let mut m1 : Int = 0
-  let mut m2 : Int = 0
-  let mut k : Int = 0
+pub fn mradf3(
+  m : Int32,
+  ido : Int32,
+  l1 : Int32,
+  cc : FixedArray[Double],
+  im1 : Int32,
+  in1 : Int32,
+  ch : FixedArray[Double],
+  im2 : Int32,
+  in2 : Int32,
+  wa1 : FixedArray[Double],
+  wa1_off : Int32,
+  wa2 : FixedArray[Double],
+  wa2_off : Int32,
+) -> Unit {
+  let mut ic : Int32 = 0
+  let mut i : Int32 = 0
+  let mut idp2 : Int32 = 0
+  let mut m1 : Int32 = 0
+  let mut m2 : Int32 = 0
+  let mut k : Int32 = 0
   let mut taui : Double = 0.0
   let mut taur : Double = 0.0
   let mut arg : Double = 0.0
-  let mut m2s : Int = 0
-  let mut m1d : Int = 0
-  m1d = ((m - 1) * im1) + 1
+  let mut m2s : Int32 = 0
+  let mut m1d : Int32 = 0
+  m1d = (m - 1) * im1 + 1
   m2s = 1 - im2
-  arg = ((2.0 * 4.0) * (f_atan(1.0))) / 3.0
+  arg = 2.0 * 4.0 * f_atan(1.0) / 3.0
   taur = f_cos(arg)
   taui = f_sin(arg)
   let mut cnt2 = i_max(0, (l1 - 1 + 1) / 1)
@@ -31,9 +44,26 @@ pub fn mradf3(m : Int, ido : Int, l1 : Int, cc : FixedArray[Double], im1 : Int, 
     m1 = 1
     while cnt3 > 0 {
       m2 = m2 + im2
-      ch[(m2 - 1) + in2 * ((1 - 1) + ido * ((1 - 1) + 3 * (k - 1)))] = cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (1 - 1)))] + (cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (2 - 1)))] + cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (3 - 1)))])
-      ch[(m2 - 1) + in2 * ((1 - 1) + ido * ((3 - 1) + 3 * (k - 1)))] = taui * (cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (3 - 1)))] - cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (2 - 1)))])
-      ch[(m2 - 1) + in2 * ((ido - 1) + ido * ((2 - 1) + 3 * (k - 1)))] = cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (1 - 1)))] + (taur * (cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (2 - 1)))] + cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (3 - 1)))]))
+      ch[m2 - 1 + in2 * (1 - 1 + ido * (1 - 1 + 3 * (k - 1)))] = cc[m1 -
+        1 +
+        in1 * (1 - 1 + ido * (k - 1 + l1 * (1 - 1)))] +
+        (
+          cc[m1 - 1 + in1 * (1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+          cc[m1 - 1 + in1 * (1 - 1 + ido * (k - 1 + l1 * (3 - 1)))]
+        )
+      ch[m2 - 1 + in2 * (1 - 1 + ido * (3 - 1 + 3 * (k - 1)))] = taui *
+        (
+          cc[m1 - 1 + in1 * (1 - 1 + ido * (k - 1 + l1 * (3 - 1)))] -
+          cc[m1 - 1 + in1 * (1 - 1 + ido * (k - 1 + l1 * (2 - 1)))]
+        )
+      ch[m2 - 1 + in2 * (ido - 1 + ido * (2 - 1 + 3 * (k - 1)))] = cc[m1 -
+        1 +
+        in1 * (1 - 1 + ido * (k - 1 + l1 * (1 - 1)))] +
+        taur *
+        (
+          cc[m1 - 1 + in1 * (1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+          cc[m1 - 1 + in1 * (1 - 1 + ido * (k - 1 + l1 * (3 - 1)))]
+        )
       m1 = m1 + im1
       cnt3 = cnt3 - 1
     }
@@ -57,12 +87,152 @@ pub fn mradf3(m : Int, ido : Int, l1 : Int, cc : FixedArray[Double], im1 : Int, 
       m1 = 1
       while cnt7 > 0 {
         m2 = m2 + im2
-        ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((1 - 1) + 3 * (k - 1)))] = cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (1 - 1)))] + (((wa1[wa1_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))]) + (wa1[wa1_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))])) + ((wa2[wa2_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (3 - 1)))]) + (wa2[wa2_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (3 - 1)))])))
-        ch[(m2 - 1) + in2 * ((i - 1) + ido * ((1 - 1) + 3 * (k - 1)))] = cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (1 - 1)))] + (((wa1[wa1_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))]) - (wa1[wa1_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))])) + ((wa2[wa2_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (3 - 1)))]) - (wa2[wa2_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (3 - 1)))])))
-        ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((3 - 1) + 3 * (k - 1)))] = (cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (1 - 1)))] + (taur * (((wa1[wa1_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))]) + (wa1[wa1_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))])) + ((wa2[wa2_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (3 - 1)))]) + (wa2[wa2_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (3 - 1)))]))))) + (taui * (((wa1[wa1_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))]) - (wa1[wa1_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))])) - ((wa2[wa2_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (3 - 1)))]) - (wa2[wa2_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (3 - 1)))]))))
-        ch[(m2 - 1) + in2 * (((ic - 1) - 1) + ido * ((2 - 1) + 3 * (k - 1)))] = (cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (1 - 1)))] + (taur * (((wa1[wa1_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))]) + (wa1[wa1_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))])) + ((wa2[wa2_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (3 - 1)))]) + (wa2[wa2_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (3 - 1)))]))))) - (taui * (((wa1[wa1_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))]) - (wa1[wa1_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))])) - ((wa2[wa2_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (3 - 1)))]) - (wa2[wa2_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (3 - 1)))]))))
-        ch[(m2 - 1) + in2 * ((i - 1) + ido * ((3 - 1) + 3 * (k - 1)))] = (cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (1 - 1)))] + (taur * (((wa1[wa1_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))]) - (wa1[wa1_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))])) + ((wa2[wa2_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (3 - 1)))]) - (wa2[wa2_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (3 - 1)))]))))) + (taui * (((wa2[wa2_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (3 - 1)))]) + (wa2[wa2_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (3 - 1)))])) - ((wa1[wa1_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))]) + (wa1[wa1_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))]))))
-        ch[(m2 - 1) + in2 * ((ic - 1) + ido * ((2 - 1) + 3 * (k - 1)))] = (taui * (((wa2[wa2_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (3 - 1)))]) + (wa2[wa2_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (3 - 1)))])) - ((wa1[wa1_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))]) + (wa1[wa1_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))])))) - (cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (1 - 1)))] + (taur * (((wa1[wa1_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))]) - (wa1[wa1_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))])) + ((wa2[wa2_off + ((i - 2) - 1)] * cc[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (3 - 1)))]) - (wa2[wa2_off + ((i - 1) - 1)] * cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (3 - 1)))])))))
+        ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (1 - 1 + 3 * (k - 1)))] = cc[m1 -
+          1 +
+          in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (1 - 1)))] +
+          (
+            wa1[wa1_off + (i - 2 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+            wa1[wa1_off + (i - 1 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+            (
+              wa2[wa2_off + (i - 2 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (3 - 1)))] +
+              wa2[wa2_off + (i - 1 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (3 - 1)))]
+            )
+          )
+        ch[m2 - 1 + in2 * (i - 1 + ido * (1 - 1 + 3 * (k - 1)))] = cc[m1 -
+          1 +
+          in1 * (i - 1 + ido * (k - 1 + l1 * (1 - 1)))] +
+          (
+            wa1[wa1_off + (i - 2 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))] -
+            wa1[wa1_off + (i - 1 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+            (
+              wa2[wa2_off + (i - 2 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (3 - 1)))] -
+              wa2[wa2_off + (i - 1 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (3 - 1)))]
+            )
+          )
+        ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (3 - 1 + 3 * (k - 1)))] = cc[m1 -
+          1 +
+          in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (1 - 1)))] +
+          taur *
+          (
+            wa1[wa1_off + (i - 2 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+            wa1[wa1_off + (i - 1 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+            (
+              wa2[wa2_off + (i - 2 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (3 - 1)))] +
+              wa2[wa2_off + (i - 1 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (3 - 1)))]
+            )
+          ) +
+          taui *
+          (
+            wa1[wa1_off + (i - 2 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))] -
+            wa1[wa1_off + (i - 1 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] -
+            (
+              wa2[wa2_off + (i - 2 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (3 - 1)))] -
+              wa2[wa2_off + (i - 1 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (3 - 1)))]
+            )
+          )
+        ch[m2 - 1 + in2 * (ic - 1 - 1 + ido * (2 - 1 + 3 * (k - 1)))] = cc[m1 -
+          1 +
+          in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (1 - 1)))] +
+          taur *
+          (
+            wa1[wa1_off + (i - 2 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+            wa1[wa1_off + (i - 1 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+            (
+              wa2[wa2_off + (i - 2 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (3 - 1)))] +
+              wa2[wa2_off + (i - 1 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (3 - 1)))]
+            )
+          ) -
+          taui *
+          (
+            wa1[wa1_off + (i - 2 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))] -
+            wa1[wa1_off + (i - 1 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] -
+            (
+              wa2[wa2_off + (i - 2 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (3 - 1)))] -
+              wa2[wa2_off + (i - 1 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (3 - 1)))]
+            )
+          )
+        ch[m2 - 1 + in2 * (i - 1 + ido * (3 - 1 + 3 * (k - 1)))] = cc[m1 -
+          1 +
+          in1 * (i - 1 + ido * (k - 1 + l1 * (1 - 1)))] +
+          taur *
+          (
+            wa1[wa1_off + (i - 2 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))] -
+            wa1[wa1_off + (i - 1 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+            (
+              wa2[wa2_off + (i - 2 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (3 - 1)))] -
+              wa2[wa2_off + (i - 1 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (3 - 1)))]
+            )
+          ) +
+          taui *
+          (
+            wa2[wa2_off + (i - 2 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (3 - 1)))] +
+            wa2[wa2_off + (i - 1 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (3 - 1)))] -
+            (
+              wa1[wa1_off + (i - 2 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+              wa1[wa1_off + (i - 1 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))]
+            )
+          )
+        ch[m2 - 1 + in2 * (ic - 1 + ido * (2 - 1 + 3 * (k - 1)))] = taui *
+          (
+            wa2[wa2_off + (i - 2 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (3 - 1)))] +
+            wa2[wa2_off + (i - 1 - 1)] *
+            cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (3 - 1)))] -
+            (
+              wa1[wa1_off + (i - 2 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+              wa1[wa1_off + (i - 1 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))]
+            )
+          ) -
+          (
+            cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (1 - 1)))] +
+            taur *
+            (
+              wa1[wa1_off + (i - 2 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))] -
+              wa1[wa1_off + (i - 1 - 1)] *
+              cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] +
+              (
+                wa2[wa2_off + (i - 2 - 1)] *
+                cc[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (3 - 1)))] -
+                wa2[wa2_off + (i - 1 - 1)] *
+                cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (3 - 1)))]
+              )
+            )
+          )
         m1 = m1 + im1
         cnt7 = cnt7 - 1
       }

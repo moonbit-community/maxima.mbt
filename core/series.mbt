@@ -17,7 +17,10 @@ fn d_powerseries(expr : Value, var_ : Value, pt : Value) -> Value raise {
 /// An error that can be raised deep in the bowels of POWERSERIES that we'll
 /// catch and return a noun form. The condition payload is the message list
 /// (MESSAGE . ARGUMENTS) or nil.
-fn powerseries_expansion_error(message? : Value = Nil, arguments : Value) -> Value raise {
+fn powerseries_expansion_error(
+  message~ : Value = Nil,
+  arguments : Value,
+) -> Value raise {
   raise LispError::Condition(
     intern("powerseries-expansion-error"),
     "powerseries-expansion-error",
@@ -42,22 +45,29 @@ fn powerseries(expr : Value, var_ : Value, pt : Value) -> Value raise {
   with_special(q_var, var_, () => {
     let pt = canonicalize_plus_inf(pt)
     let pt_zero = numberp(pt) && zerop(pt)
-    (if pt_zero && symbolp(var_) {
-      seriesexpand_star(expr)
-    } else if pt_zero {
-      sbstpt(expr, q_x, var_, var_)
-    } else if eq(pt, q_d_inf) {
-      sbstpt(expr, div_star(Fix(1L), q_x), var_, div_star(Fix(1L), var_))
-    } else if eq(pt, q_d_minf) {
-      sbstpt(
-        expr,
-        mul2_star(Fix(-1L), div_star(Fix(1L), q_x)),
-        var_,
-        mul2_star(Fix(-1L), div_star(Fix(1L), var_)),
-      )
-    } else {
-      sbstpt(expr, add2_star(q_x, pt), var_, simplifya(sub_star(var_, pt), Nil))
-    }) catch {
+    try {
+      if pt_zero && symbolp(var_) {
+        seriesexpand_star(expr)
+      } else if pt_zero {
+        sbstpt(expr, q_x, var_, var_)
+      } else if eq(pt, q_d_inf) {
+        sbstpt(expr, div_star(Fix(1L), q_x), var_, div_star(Fix(1L), var_))
+      } else if eq(pt, q_d_minf) {
+        sbstpt(
+          expr,
+          mul2_star(Fix(-1L), div_star(Fix(1L), q_x)),
+          var_,
+          mul2_star(Fix(-1L), div_star(Fix(1L), var_)),
+        )
+      } else {
+        sbstpt(
+          expr,
+          add2_star(q_x, pt),
+          var_,
+          simplifya(sub_star(var_, pt), Nil),
+        )
+      }
+    } catch {
       LispError::Condition(s, _, message) if s.name ==
         "powerseries-expansion-error" => {
         // If expansion fails, print a message in verbose mode but then
@@ -127,7 +137,12 @@ fn intdiff_vars_in_expr(expr : Value) -> Value raise {
 /// SEXP should be an expression in 'X and 'X will be replaced by a gensym
 /// for the calculation. When the expansion is done, substitute USEXP for
 /// the gensym.
-fn sbstpt(exp_ : Value, sexp : Value, var1 : Value, usexp : Value) -> Value raise {
+fn sbstpt(
+  exp_ : Value,
+  sexp : Value,
+  var1 : Value,
+  usexp : Value,
+) -> Value raise {
   with_special(q_usexp, usexp, () => {
     let v = gensym()
     with_special(q_var, v, () => {
@@ -336,13 +351,13 @@ fn sratexpnd(n : Value, d : Value) -> Value raise {
     // The SRBINEXPND call above dealt with expressions of the form
     // cc*(c*x^m+a)^n. Here, we deal with b/(cc*(c*x^m+a)^n).
     if free(n, var_).truthy() &&
-      {
+      ({
         let d0 = d
-        d = with_special(q_d_ratfac, t, () => ratdisrep(
-          d_rat(factor(d0), list1(var_)),
-        ))
+        d = with_special(q_d_ratfac, t, () => {
+          ratdisrep(d_rat(factor(d0), list1(var_)))
+        })
         m1(d, linpat).truthy()
-      } {
+      }) {
       // We had num/den and LINPAT matched den. We need to replace cc with
       // num/cc and n with -n.
       let ans = symval(q_ear_schatc_ans)
@@ -361,8 +376,10 @@ fn sratexpnd(n : Value, d : Value) -> Value raise {
     // Look for a power of var (a zero root) as a term.
     let zero_root = if eq(caar(d), q_mtimes) {
       find_if(
-        factor => eq(factor, var_) ||
-          (mexptp(factor).truthy() && eq(cadr(factor), var_)),
+        factor => {
+          eq(factor, var_) ||
+          (mexptp(factor).truthy() && eq(cadr(factor), var_))
+        },
         cdr(d),
       )
     } else {
@@ -438,10 +455,12 @@ fn psp2foldsum(exp_ : Value) -> Value raise {
       list1(q_p_sum),
       addn(
         mapcar(
-          e => if eq(caar(e), q_mtimes) {
-            mul2_star(cadr(e), cadr(caddr(e)))
-          } else {
-            cadr(e)
+          e => {
+            if eq(caar(e), q_mtimes) {
+              mul2_star(cadr(e), cadr(caddr(e)))
+            } else {
+              cadr(e)
+            }
           },
           sums,
         ),
@@ -549,9 +568,7 @@ fn expand_distinct_roots(num : Value, den : Value) -> Value raise {
                   ),
                 )
                 |> ignore
-                show_exp(
-                  maxima_substitute(r, var_, d_diff(list2(den, var_))),
-                )
+                show_exp(maxima_substitute(r, var_, d_diff(list2(den, var_))))
                 |> ignore
               }
               muln_star([
@@ -852,24 +869,26 @@ fn srintegexpd(n : Value, a : Value, m : Value, c : Value) -> Value raise {
 
 ///|
 fn sratp(a : Value, var_ : Value) -> Value raise {
-  with_special(q_var, var_, () => if atom(a) {
-    t
-  } else if eq(caar(a), q_mplus) || eq(caar(a), q_mtimes) {
-    sandmap(cdr(a))
-  } else if eq(caar(a), q_mexpt) {
-    if free(cadr(a), var_).truthy() {
-      free(caddr(a), var_)
-    } else if smono(a, var_).truthy() {
+  with_special(q_var, var_, () => {
+    if atom(a) {
       t
-    } else if free(caddr(a), var_).truthy() {
-      sratp(cadr(a), var_)
+    } else if eq(caar(a), q_mplus) || eq(caar(a), q_mtimes) {
+      sandmap(cdr(a))
+    } else if eq(caar(a), q_mexpt) {
+      if free(cadr(a), var_).truthy() {
+        free(caddr(a), var_)
+      } else if smono(a, var_).truthy() {
+        t
+      } else if free(caddr(a), var_).truthy() {
+        sratp(cadr(a), var_)
+      } else {
+        Nil
+      }
+    } else if free(mop(a), var_).truthy() {
+      lbool(every(s => free(s, var_).truthy(), margs(a)))
     } else {
       Nil
     }
-  } else if free(mop(a), var_).truthy() {
-    lbool(every(s => free(s, var_).truthy(), margs(a)))
-  } else {
-    Nil
   })
 }
 
@@ -1141,16 +1160,14 @@ let series__frpat : Value = try! lread(
 
 ///|
 /// `(mbinding (vars vals) body)`
-fn series__mbinding(vars : Value, vals : Value, body : () -> Value raise) -> Value raise {
+fn series__mbinding(
+  vars : Value,
+  vals : Value,
+  body : () -> Value raise,
+) -> Value raise {
   mbind(vars, vals, Nil) |> ignore
-  let r = body() catch {
-    e => {
-      munbind(vars) |> ignore
-      raise e
-    }
-  }
-  munbind(vars) |> ignore
-  r
+  defer munbind(vars) |> ignore
+  body()
 }
 
 ///|
@@ -1220,11 +1237,9 @@ fn sp2integ1(exp_ : Value) -> Value raise {
     sinint(exp_, var_)
   } else {
     let e0 = exp_
-    with_special(q_indl, list1(cddr(e0)), () => sp2integ12(
-      cadr(e0),
-      list1(caddr(e0)),
-      list1(cadddr(e0)),
-    ))
+    with_special(q_indl, list1(cddr(e0)), () => {
+      sp2integ12(cadr(e0), list1(caddr(e0)), list1(cadddr(e0)))
+    })
   }
 }
 
@@ -1323,10 +1338,9 @@ fn sp2integ2(exp_ : Value, v : Value, lo : Value, hi : Value) -> Value raise {
     exp_ = subst(v, var_, exp_)
   }
   if boundp(q_ear_sp2integ_recursion_guard) {
-    series__pee(
-      "Recursion when trying to expand the definite integral: ~M",
-      [out_of(symval(q_ear_sp2integ_recursion_guard))],
-    )
+    series__pee("Recursion when trying to expand the definite integral: ~M", [
+      out_of(symval(q_ear_sp2integ_recursion_guard)),
+    ])
     |> ignore
   }
   if !(free(lo, var_).truthy() && free(hi, var_).truthy()) {
@@ -1376,7 +1390,12 @@ fn sp3reconst(e : Value) -> Value raise {
 }
 
 ///|
-fn sp3substpn(vars : Value, vals : Value, exp_ : Value, n : Value) -> Value raise {
+fn sp3substpn(
+  vars : Value,
+  vals : Value,
+  exp_ : Value,
+  n : Value,
+) -> Value raise {
   sp3subst(vars, mapcar(q => add2_star(q, n), vals), exp_)
 }
 

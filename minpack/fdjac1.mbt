@@ -2,30 +2,48 @@
 // share/minpack/lisp/fdjac1.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let fdjac1_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine FDJAC1 (share/minpack/lisp/fdjac1.lisp).
-pub fn fdjac1(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> (Int, Int) raise, n : Int, x : FixedArray[Double], fvec : FixedArray[Double], fjac : FixedArray[Double], fjac_off : Int, ldfjac : Int, iflag : Int, ml : Int, mu : Int, epsfcn : Double, wa1 : FixedArray[Double], wa1_off : Int, wa2 : FixedArray[Double], wa2_off : Int) -> (Int, Int) raise {
+pub fn fdjac1(
+  fcn : (Int32, FixedArray[Double], Int32, FixedArray[Double], Int32, Int32) -> (
+    Int32,
+    Int32,
+  ) raise,
+  n : Int32,
+  x : FixedArray[Double],
+  fvec : FixedArray[Double],
+  fjac : FixedArray[Double],
+  fjac_off : Int32,
+  ldfjac : Int32,
+  iflag : Int32,
+  ml : Int32,
+  mu : Int32,
+  epsfcn : Double,
+  wa1 : FixedArray[Double],
+  wa1_off : Int32,
+  wa2 : FixedArray[Double],
+  wa2_off : Int32,
+) -> (Int32, Int32) raise {
   let mut n = n
   let mut iflag = iflag
   let mut eps : Double = 0.0
   let mut epsmch : Double = 0.0
   let mut h : Double = 0.0
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut msum : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut msum : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         epsmch = dpmpar(1)
         eps = f_sqrt(d_max(epsfcn, epsmch))
-        msum = (ml + mu) + 1
+        msum = ml + mu + 1
         if msum < n {
           pc2 = 2
           continue tb1~
@@ -34,7 +52,7 @@ pub fn fdjac1(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int)
         j = 1
         while cnt3 > 0 {
           temp = x[j - 1]
-          h = eps * (d_abs(temp))
+          h = eps * d_abs(temp)
           if h == fdjac1_zero {
             h = eps
           }
@@ -50,7 +68,10 @@ pub fn fdjac1(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int)
           let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt6 > 0 {
-            fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))] = (wa1[wa1_off + (i - 1)] - fvec[i - 1]) / h
+            fjac[fjac_off + (i - 1 + ldfjac * (j - 1))] = (
+                wa1[wa1_off + (i - 1)] - fvec[i - 1]
+              ) /
+              h
             i = i + 1
             cnt6 = cnt6 - 1
           }
@@ -73,7 +94,7 @@ pub fn fdjac1(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int)
           j = k
           while cnt8 > 0 {
             wa2[wa2_off + (j - 1)] = x[j - 1]
-            h = eps * (d_abs(wa2[wa2_off + (j - 1)]))
+            h = eps * d_abs(wa2[wa2_off + (j - 1)])
             if h == fdjac1_zero {
               h = eps
             }
@@ -93,16 +114,19 @@ pub fn fdjac1(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int)
           j = k
           while cnt12 > 0 {
             x[j - 1] = wa2[wa2_off + (j - 1)]
-            h = eps * (d_abs(wa2[wa2_off + (j - 1)]))
+            h = eps * d_abs(wa2[wa2_off + (j - 1)])
             if h == fdjac1_zero {
               h = eps
             }
             let mut cnt14 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt14 > 0 {
-              fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))] = fdjac1_zero
-              if (i >= (j - mu)) && (i <= (j + ml)) {
-                fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))] = (wa1[wa1_off + (i - 1)] - fvec[i - 1]) / h
+              fjac[fjac_off + (i - 1 + ldfjac * (j - 1))] = fdjac1_zero
+              if i >= j - mu && i <= j + ml {
+                fjac[fjac_off + (i - 1 + ldfjac * (j - 1))] = (
+                    wa1[wa1_off + (i - 1)] - fvec[i - 1]
+                  ) /
+                  h
               }
               i = i + 1
               cnt14 = cnt14 - 1
@@ -125,9 +149,7 @@ pub fn fdjac1(fcn : (Int, FixedArray[Double], Int, FixedArray[Double], Int, Int)
         pc2 = 5
         continue tb1~
       }
-      5 => {
-        return (n, iflag)
-      }
+      5 => return (n, iflag)
       _ => panic()
     }
   }

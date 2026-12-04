@@ -58,7 +58,9 @@ fn share_unit_functions__kill1(x : Value) -> Value raise {
     }
   } else if memq(
       x,
-      list([q_d_functions, q_d_macros, q_d_gradefs, q_d_dependencies, q_d_structures]),
+      list([
+        q_d_functions, q_d_macros, q_d_gradefs, q_d_dependencies, q_d_structures,
+      ]),
     ).truthy() {
     for y in cdr(symval(x)).iter() {
       kill1(caar(y)) |> ignore
@@ -310,7 +312,10 @@ fn share_unit_functions__nformat(form : Value) -> Value raise {
     form
   } else if eq(q_rat, caar(form)) {
     if minusp(cadr(form)) {
-      list2(list1(q_mminus), list([list1(q_rat), num_neg(cadr(form)), caddr(form)]))
+      list2(
+        list1(q_mminus),
+        list([list1(q_rat), num_neg(cadr(form)), caddr(form)]),
+      )
     } else {
       cons(list1(q_rat), cdr(form))
     }
@@ -330,7 +335,10 @@ fn share_unit_functions__nformat(form : Value) -> Value raise {
     nformat(d_outofpois(form))
   } else if eq(q_bigfloat, caar(form)) {
     if minusp(cadr(form)) {
-      list2(list1(q_mminus), list([car(form), num_neg(cadr(form)), caddr(form)]))
+      list2(
+        list1(q_mminus),
+        list([car(form), num_neg(cadr(form)), caddr(form)]),
+      )
     } else {
       cons(car(form), cdr(form))
     }
@@ -359,7 +367,9 @@ fn init_share_unit_functions() -> Unit raise {
     list([sym(":setting-predicate"), list_of_symbols]),
   )
   |> ignore
-  macsys__toplevel_macsyma_eval_cell.val = Some(share_unit_functions__toplevel_macsyma_eval)
+  macsys__toplevel_macsyma_eval_cell.val = Some(
+    share_unit_functions__toplevel_macsyma_eval,
+  )
   suprv1__kill1_cell.val = Some(share_unit_functions__kill1)
   // Define a couple variables specific to this code
   defmvar(q_d_allunitslist, val=list1(list1(q_mlist)), Nil) |> ignore
@@ -370,10 +380,11 @@ fn init_share_unit_functions() -> Unit raise {
   let builtin_letsimp = get(q_d_letsimp, q_mfexpr_star)
   putprop(
     q_d_letsimp,
-    lfunc("$letsimp", args => with_special(q_d_unitformatresults, Nil, () => funcall(
-      builtin_letsimp,
-      [arg(args, 0)],
-    ))),
+    lfunc("$letsimp", args => {
+      with_special(q_d_unitformatresults, Nil, () => {
+        funcall(builtin_letsimp, [arg(args, 0)])
+      })
+    }),
     q_mfexpr_star,
   )
   |> ignore

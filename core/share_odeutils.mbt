@@ -23,10 +23,12 @@ fn number_of_unks(p : Value, unks : Value) -> Value raise {
 /// gauss, extrabessel, spherodialwave, ...): `($put 'a v 'i)` and
 /// `(putprop 'a 'v 'i)` with quoted or self-evaluating arguments.
 fn share_odeutils__eval_put_forms(text : String) -> Unit raise {
-  let arg_value = (x : Value) => if consp(x) && eq(car(x), q_quote) {
-    cadr(x)
-  } else {
-    x
+  let arg_value = (x : Value) => {
+    if consp(x) && eq(car(x), q_quote) {
+      cadr(x)
+    } else {
+      x
+    }
   }
   for form in lread_all(text) {
     let args = cdr(form)

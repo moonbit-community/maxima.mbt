@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zlaqr2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zlaqr2_zero : Complex = cplx(0.0, 0.0)
 
@@ -17,30 +16,63 @@ let zlaqr2_rone : Double = 1.0
 
 ///|
 fn zlaqr2_cabs1(cdum : Complex) -> Double {
-  (d_abs(cdum.re)) + (d_abs(cdum.im))
+  d_abs(cdum.re) + d_abs(cdum.im)
 }
 
 ///|
 /// Translated from BLAS/LAPACK routine ZLAQR2 (share/lapack/{blas,lapack}/zlaqr2.lisp).
-pub fn zlaqr2(wantt : Bool, wantz : Bool, n : Int, ktop : Int, kbot : Int, nw : Int, h : FixedArray[Complex], h_off : Int, ldh : Int, iloz : Int, ihiz : Int, z : FixedArray[Complex], z_off : Int, ldz : Int, ns : Int, nd : Int, sh : FixedArray[Complex], sh_off : Int, v : FixedArray[Complex], v_off : Int, ldv : Int, nh : Int, t_ : FixedArray[Complex], t__off : Int, ldt : Int, nv : Int, wv : FixedArray[Complex], wv_off : Int, ldwv : Int, work : FixedArray[Complex], work_off : Int, lwork : Int) -> (Int, Int) {
+pub fn zlaqr2(
+  wantt : Bool,
+  wantz : Bool,
+  n : Int32,
+  ktop : Int32,
+  kbot : Int32,
+  nw : Int32,
+  h : FixedArray[Complex],
+  h_off : Int32,
+  ldh : Int32,
+  iloz : Int32,
+  ihiz : Int32,
+  z : FixedArray[Complex],
+  z_off : Int32,
+  ldz : Int32,
+  ns : Int32,
+  nd : Int32,
+  sh : FixedArray[Complex],
+  sh_off : Int32,
+  v : FixedArray[Complex],
+  v_off : Int32,
+  ldv : Int32,
+  nh : Int32,
+  t_ : FixedArray[Complex],
+  t__off : Int32,
+  ldt : Int32,
+  nv : Int32,
+  wv : FixedArray[Complex],
+  wv_off : Int32,
+  ldwv : Int32,
+  work : FixedArray[Complex],
+  work_off : Int32,
+  lwork : Int32,
+) -> (Int32, Int32) {
   let mut ns = ns
   let mut nd = nd
-  let mut i : Int = 0
-  let mut ifst : Int = 0
-  let mut ilst : Int = 0
-  let mut info : Int = 0
-  let mut infqr : Int = 0
-  let mut j : Int = 0
-  let mut jw : Int = 0
-  let mut kcol : Int = 0
-  let mut kln : Int = 0
-  let mut knt : Int = 0
-  let mut krow : Int = 0
-  let mut kwtop : Int = 0
-  let mut ltop : Int = 0
-  let mut lwk1 : Int = 0
-  let mut lwk2 : Int = 0
-  let mut lwkopt : Int = 0
+  let mut i : Int32 = 0
+  let mut ifst : Int32 = 0
+  let mut ilst : Int32 = 0
+  let mut info : Int32 = 0
+  let mut infqr : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jw : Int32 = 0
+  let mut kcol : Int32 = 0
+  let mut kln : Int32 = 0
+  let mut knt : Int32 = 0
+  let mut krow : Int32 = 0
+  let mut kwtop : Int32 = 0
+  let mut ltop : Int32 = 0
+  let mut lwk1 : Int32 = 0
+  let mut lwk2 : Int32 = 0
+  let mut lwkopt : Int32 = 0
   let mut foo : Double = 0.0
   let mut safmax : Double = 0.0
   let mut safmin : Double = 0.0
@@ -51,19 +83,51 @@ pub fn zlaqr2(wantt : Bool, wantz : Bool, n : Int, ktop : Int, kbot : Int, nw : 
   let mut s : Complex = cplx(0.0, 0.0)
   let mut tau : Complex = cplx(0.0, 0.0)
   let dconjg_ : Float = Float::from_double(0.0)
-  jw = i_min(nw, ((kbot - ktop) + 1))
+  jw = i_min(nw, kbot - ktop + 1)
   if jw <= 2 {
     lwkopt = 1
   } else {
-    let mv2 = zgehrd(jw, 1, (jw - 1), t_, t__off, ldt, work, work_off, work, work_off, (-1), info)
+    let mv2 = zgehrd(
+      jw,
+      1,
+      jw - 1,
+      t_,
+      t__off,
+      ldt,
+      work,
+      work_off,
+      work,
+      work_off,
+      -1,
+      info,
+    )
     info = mv2
     lwk1 = f_int(work[work_off + (1 - 1)].re)
-    let mv3 = zunmhr("R", "N", jw, jw, 1, (jw - 1), t_, t__off, ldt, work, work_off, v, v_off, ldv, work, work_off, (-1), info)
+    let mv3 = zunmhr(
+      "R",
+      "N",
+      jw,
+      jw,
+      1,
+      jw - 1,
+      t_,
+      t__off,
+      ldt,
+      work,
+      work_off,
+      v,
+      v_off,
+      ldv,
+      work,
+      work_off,
+      -1,
+      info,
+    )
     info = mv3
     lwk2 = f_int(work[work_off + (1 - 1)].re)
-    lwkopt = jw + (i_max(lwk1, lwk2))
+    lwkopt = jw + i_max(lwk1, lwk2)
   }
-  if lwork == (-1) {
+  if lwork == -1 {
     work[work_off + (1 - 1)] = cplx(lwkopt.to_double(), 0.0)
     return (ns, nd)
   }
@@ -82,47 +146,89 @@ pub fn zlaqr2(wantt : Bool, wantz : Bool, n : Int, ktop : Int, kbot : Int, nw : 
   safmin = mv4
   safmax = mv5
   ulp = dlamch("PRECISION")
-  smlnum = safmin * ((n.to_double()) / ulp)
-  jw = i_min(nw, ((kbot - ktop) + 1))
-  kwtop = (kbot - jw) + 1
+  smlnum = safmin * (n.to_double() / ulp)
+  jw = i_min(nw, kbot - ktop + 1)
+  kwtop = kbot - jw + 1
   if kwtop == ktop {
     s = zlaqr2_zero
   } else {
-    s = h[h_off + ((kwtop - 1) + ldh * ((kwtop - 1) - 1))]
+    s = h[h_off + (kwtop - 1 + ldh * (kwtop - 1 - 1))]
   }
   if kbot == kwtop {
-    sh[sh_off + (kwtop - 1)] = h[h_off + ((kwtop - 1) + ldh * (kwtop - 1))]
+    sh[sh_off + (kwtop - 1)] = h[h_off + (kwtop - 1 + ldh * (kwtop - 1))]
     ns = 1
     nd = 0
-    if (zlaqr2_cabs1(s)) <= (d_max(smlnum, (ulp * (zlaqr2_cabs1(h[h_off + ((kwtop - 1) + ldh * (kwtop - 1))]))))) {
+    if zlaqr2_cabs1(s) <=
+      d_max(
+        smlnum,
+        ulp * zlaqr2_cabs1(h[h_off + (kwtop - 1 + ldh * (kwtop - 1))]),
+      ) {
       ns = 0
       nd = 1
       if kwtop > ktop {
-        h[h_off + ((kwtop - 1) + ldh * ((kwtop - 1) - 1))] = zlaqr2_zero
+        h[h_off + (kwtop - 1 + ldh * (kwtop - 1 - 1))] = zlaqr2_zero
       }
     }
     work[work_off + (1 - 1)] = zlaqr2_one
     return (ns, nd)
   }
-  zlacpy("U", jw, jw, h, h_off + ((kwtop - 1) + ldh * (kwtop - 1)), ldh, t_, t__off, ldt)
-  zcopy((jw - 1), h, h_off + (((kwtop + 1) - 1) + ldh * (kwtop - 1)), (ldh + 1), t_, t__off + ((2 - 1) + ldt * (1 - 1)), (ldt + 1))
+  zlacpy(
+    "U",
+    jw,
+    jw,
+    h,
+    h_off + (kwtop - 1 + ldh * (kwtop - 1)),
+    ldh,
+    t_,
+    t__off,
+    ldt,
+  )
+  zcopy(
+    jw - 1,
+    h,
+    h_off + (kwtop + 1 - 1 + ldh * (kwtop - 1)),
+    ldh + 1,
+    t_,
+    t__off + (2 - 1 + ldt * (1 - 1)),
+    ldt + 1,
+  )
   zlaset("A", jw, jw, zlaqr2_zero, zlaqr2_one, v, v_off, ldv)
-  let mv6 = zlahqr(true, true, jw, 1, jw, t_, t__off, ldt, sh, sh_off + (kwtop - 1), 1, jw, v, v_off, ldv, infqr)
+  let mv6 = zlahqr(
+    true,
+    true,
+    jw,
+    1,
+    jw,
+    t_,
+    t__off,
+    ldt,
+    sh,
+    sh_off + (kwtop - 1),
+    1,
+    jw,
+    v,
+    v_off,
+    ldv,
+    infqr,
+  )
   infqr = mv6
   ns = jw
   ilst = infqr + 1
   let mut cnt7 = i_max(0, (jw - (infqr + 1) + 1) / 1)
   knt = infqr + 1
   while cnt7 > 0 {
-    foo = zlaqr2_cabs1(t_[t__off + ((ns - 1) + ldt * (ns - 1))])
+    foo = zlaqr2_cabs1(t_[t__off + (ns - 1 + ldt * (ns - 1))])
     if foo == zlaqr2_rzero {
       foo = zlaqr2_cabs1(s)
     }
-    if ((zlaqr2_cabs1(s)) * (zlaqr2_cabs1(v[v_off + ((1 - 1) + ldv * (ns - 1))]))) <= (d_max(smlnum, (ulp * foo))) {
+    if zlaqr2_cabs1(s) * zlaqr2_cabs1(v[v_off + (1 - 1 + ldv * (ns - 1))]) <=
+      d_max(smlnum, ulp * foo) {
       ns = ns - 1
     } else {
       ifst = ns
-      let mv8 = ztrexc("V", jw, t_, t__off, ldt, v, v_off, ldv, ifst, ilst, info)
+      let mv8 = ztrexc(
+        "V", jw, t_, t__off, ldt, v, v_off, ldv, ifst, ilst, info,
+      )
       info = mv8
       ilst = ilst + 1
     }
@@ -140,7 +246,8 @@ pub fn zlaqr2(wantt : Bool, wantz : Bool, n : Int, ktop : Int, kbot : Int, nw : 
       let mut cnt10 = i_max(0, (ns - (i + 1) + 1) / 1)
       j = i + 1
       while cnt10 > 0 {
-        if (zlaqr2_cabs1(t_[t__off + ((j - 1) + ldt * (j - 1))])) > (zlaqr2_cabs1(t_[t__off + ((ifst - 1) + ldt * (ifst - 1))])) {
+        if zlaqr2_cabs1(t_[t__off + (j - 1 + ldt * (j - 1))]) >
+          zlaqr2_cabs1(t_[t__off + (ifst - 1 + ldt * (ifst - 1))]) {
           ifst = j
         }
         j = j + 1
@@ -148,7 +255,9 @@ pub fn zlaqr2(wantt : Bool, wantz : Bool, n : Int, ktop : Int, kbot : Int, nw : 
       }
       ilst = i
       if ifst != ilst {
-        let mv11 = ztrexc("V", jw, t_, t__off, ldt, v, v_off, ldv, ifst, ilst, info)
+        let mv11 = ztrexc(
+          "V", jw, t_, t__off, ldt, v, v_off, ldv, ifst, ilst, info,
+        )
         info = mv11
       }
       i = i + 1
@@ -158,12 +267,12 @@ pub fn zlaqr2(wantt : Bool, wantz : Bool, n : Int, ktop : Int, kbot : Int, nw : 
   let mut cnt12 = i_max(0, (jw - (infqr + 1) + 1) / 1)
   i = infqr + 1
   while cnt12 > 0 {
-    sh[sh_off + (((kwtop + i) - 1) - 1)] = t_[t__off + ((i - 1) + ldt * (i - 1))]
+    sh[sh_off + (kwtop + i - 1 - 1)] = t_[t__off + (i - 1 + ldt * (i - 1))]
     i = i + 1
     cnt12 = cnt12 - 1
   }
-  if (ns < jw) || (c_eq(s, zlaqr2_zero)) {
-    if (ns > 1) && (!c_eq(s, zlaqr2_zero)) {
+  if ns < jw || c_eq(s, zlaqr2_zero) {
+    if ns > 1 && !c_eq(s, zlaqr2_zero) {
       zcopy(ns, v, v_off, ldv, work, work_off, 1)
       let mut cnt13 = i_max(0, (ns - 1 + 1) / 1)
       i = 1
@@ -177,20 +286,121 @@ pub fn zlaqr2(wantt : Bool, wantz : Bool, n : Int, ktop : Int, kbot : Int, nw : 
       beta = mv14
       tau = mv15
       work[work_off + (1 - 1)] = zlaqr2_one
-      zlaset("L", (jw - 2), (jw - 2), zlaqr2_zero, zlaqr2_zero, t_, t__off + ((3 - 1) + ldt * (1 - 1)), ldt)
-      let _ = zlarf("L", ns, jw, work, work_off, 1, c_conj(tau), t_, t__off, ldt, work, work_off + ((jw + 1) - 1))
-      let _ = zlarf("R", ns, ns, work, work_off, 1, tau, t_, t__off, ldt, work, work_off + ((jw + 1) - 1))
-      let _ = zlarf("R", jw, ns, work, work_off, 1, tau, v, v_off, ldv, work, work_off + ((jw + 1) - 1))
-      let mv16 = zgehrd(jw, 1, ns, t_, t__off, ldt, work, work_off, work, work_off + ((jw + 1) - 1), (lwork - jw), info)
+      zlaset(
+        "L",
+        jw - 2,
+        jw - 2,
+        zlaqr2_zero,
+        zlaqr2_zero,
+        t_,
+        t__off + (3 - 1 + ldt * (1 - 1)),
+        ldt,
+      )
+      let _ = zlarf(
+        "L",
+        ns,
+        jw,
+        work,
+        work_off,
+        1,
+        c_conj(tau),
+        t_,
+        t__off,
+        ldt,
+        work,
+        work_off + (jw + 1 - 1),
+      )
+      let _ = zlarf(
+        "R",
+        ns,
+        ns,
+        work,
+        work_off,
+        1,
+        tau,
+        t_,
+        t__off,
+        ldt,
+        work,
+        work_off + (jw + 1 - 1),
+      )
+      let _ = zlarf(
+        "R",
+        jw,
+        ns,
+        work,
+        work_off,
+        1,
+        tau,
+        v,
+        v_off,
+        ldv,
+        work,
+        work_off + (jw + 1 - 1),
+      )
+      let mv16 = zgehrd(
+        jw,
+        1,
+        ns,
+        t_,
+        t__off,
+        ldt,
+        work,
+        work_off,
+        work,
+        work_off + (jw + 1 - 1),
+        lwork - jw,
+        info,
+      )
       info = mv16
     }
     if kwtop > 1 {
-      h[h_off + ((kwtop - 1) + ldh * ((kwtop - 1) - 1))] = c_mul(s, c_conj(v[v_off + ((1 - 1) + ldv * (1 - 1))]))
+      h[h_off + (kwtop - 1 + ldh * (kwtop - 1 - 1))] = c_mul(
+        s,
+        c_conj(v[v_off + (1 - 1 + ldv * (1 - 1))]),
+      )
     }
-    zlacpy("U", jw, jw, t_, t__off, ldt, h, h_off + ((kwtop - 1) + ldh * (kwtop - 1)), ldh)
-    zcopy((jw - 1), t_, t__off + ((2 - 1) + ldt * (1 - 1)), (ldt + 1), h, h_off + (((kwtop + 1) - 1) + ldh * (kwtop - 1)), (ldh + 1))
-    if (ns > 1) && (!c_eq(s, zlaqr2_zero)) {
-      let mv17 = zunmhr("R", "N", jw, ns, 1, ns, t_, t__off, ldt, work, work_off, v, v_off, ldv, work, work_off + ((jw + 1) - 1), (lwork - jw), info)
+    zlacpy(
+      "U",
+      jw,
+      jw,
+      t_,
+      t__off,
+      ldt,
+      h,
+      h_off + (kwtop - 1 + ldh * (kwtop - 1)),
+      ldh,
+    )
+    zcopy(
+      jw - 1,
+      t_,
+      t__off + (2 - 1 + ldt * (1 - 1)),
+      ldt + 1,
+      h,
+      h_off + (kwtop + 1 - 1 + ldh * (kwtop - 1)),
+      ldh + 1,
+    )
+    if ns > 1 && !c_eq(s, zlaqr2_zero) {
+      let mv17 = zunmhr(
+        "R",
+        "N",
+        jw,
+        ns,
+        1,
+        ns,
+        t_,
+        t__off,
+        ldt,
+        work,
+        work_off,
+        v,
+        v_off,
+        ldv,
+        work,
+        work_off + (jw + 1 - 1),
+        lwork - jw,
+        info,
+      )
       info = mv17
     }
     if wantt {
@@ -199,12 +409,39 @@ pub fn zlaqr2(wantt : Bool, wantz : Bool, n : Int, ktop : Int, kbot : Int, nw : 
       ltop = ktop
     }
     let step19 = nv
-    let mut cnt18 = i_max(0, ((kwtop + (-1)) - ltop + step19) / step19)
+    let mut cnt18 = i_max(0, (kwtop + -1 - ltop + step19) / step19)
     krow = ltop
     while cnt18 > 0 {
-      kln = i_min(nv, (kwtop - krow))
-      zgemm("N", "N", kln, jw, jw, zlaqr2_one, h, h_off + ((krow - 1) + ldh * (kwtop - 1)), ldh, v, v_off, ldv, zlaqr2_zero, wv, wv_off, ldwv)
-      zlacpy("A", kln, jw, wv, wv_off, ldwv, h, h_off + ((krow - 1) + ldh * (kwtop - 1)), ldh)
+      kln = i_min(nv, kwtop - krow)
+      zgemm(
+        "N",
+        "N",
+        kln,
+        jw,
+        jw,
+        zlaqr2_one,
+        h,
+        h_off + (krow - 1 + ldh * (kwtop - 1)),
+        ldh,
+        v,
+        v_off,
+        ldv,
+        zlaqr2_zero,
+        wv,
+        wv_off,
+        ldwv,
+      )
+      zlacpy(
+        "A",
+        kln,
+        jw,
+        wv,
+        wv_off,
+        ldwv,
+        h,
+        h_off + (krow - 1 + ldh * (kwtop - 1)),
+        ldh,
+      )
       krow = krow + nv
       cnt18 = cnt18 - 1
     }
@@ -213,9 +450,36 @@ pub fn zlaqr2(wantt : Bool, wantz : Bool, n : Int, ktop : Int, kbot : Int, nw : 
       let mut cnt20 = i_max(0, (n - (kbot + 1) + step21) / step21)
       kcol = kbot + 1
       while cnt20 > 0 {
-        kln = i_min(nh, ((n - kcol) + 1))
-        zgemm("C", "N", jw, kln, jw, zlaqr2_one, v, v_off, ldv, h, h_off + ((kwtop - 1) + ldh * (kcol - 1)), ldh, zlaqr2_zero, t_, t__off, ldt)
-        zlacpy("A", jw, kln, t_, t__off, ldt, h, h_off + ((kwtop - 1) + ldh * (kcol - 1)), ldh)
+        kln = i_min(nh, n - kcol + 1)
+        zgemm(
+          "C",
+          "N",
+          jw,
+          kln,
+          jw,
+          zlaqr2_one,
+          v,
+          v_off,
+          ldv,
+          h,
+          h_off + (kwtop - 1 + ldh * (kcol - 1)),
+          ldh,
+          zlaqr2_zero,
+          t_,
+          t__off,
+          ldt,
+        )
+        zlacpy(
+          "A",
+          jw,
+          kln,
+          t_,
+          t__off,
+          ldt,
+          h,
+          h_off + (kwtop - 1 + ldh * (kcol - 1)),
+          ldh,
+        )
         kcol = kcol + nh
         cnt20 = cnt20 - 1
       }
@@ -225,9 +489,36 @@ pub fn zlaqr2(wantt : Bool, wantz : Bool, n : Int, ktop : Int, kbot : Int, nw : 
       let mut cnt22 = i_max(0, (ihiz - iloz + step23) / step23)
       krow = iloz
       while cnt22 > 0 {
-        kln = i_min(nv, ((ihiz - krow) + 1))
-        zgemm("N", "N", kln, jw, jw, zlaqr2_one, z, z_off + ((krow - 1) + ldz * (kwtop - 1)), ldz, v, v_off, ldv, zlaqr2_zero, wv, wv_off, ldwv)
-        zlacpy("A", kln, jw, wv, wv_off, ldwv, z, z_off + ((krow - 1) + ldz * (kwtop - 1)), ldz)
+        kln = i_min(nv, ihiz - krow + 1)
+        zgemm(
+          "N",
+          "N",
+          kln,
+          jw,
+          jw,
+          zlaqr2_one,
+          z,
+          z_off + (krow - 1 + ldz * (kwtop - 1)),
+          ldz,
+          v,
+          v_off,
+          ldv,
+          zlaqr2_zero,
+          wv,
+          wv_off,
+          ldwv,
+        )
+        zlacpy(
+          "A",
+          kln,
+          jw,
+          wv,
+          wv_off,
+          ldwv,
+          z,
+          z_off + (krow - 1 + ldz * (kwtop - 1)),
+          ldz,
+        )
         krow = krow + nv
         cnt22 = cnt22 - 1
       }

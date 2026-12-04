@@ -2,10 +2,40 @@
 // src/numerical/slatec/dqawoe.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAWOE (numerical/slatec/dqawoe.lisp).
-pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Double, integr : Int, epsabs : Double, epsrel : Double, limit : Int, icall : Int, maxp1 : Int, result : Double, abserr : Double, neval : Int, ier : Int, last_ : Int, alist : FixedArray[Double], alist_off : Int, blist : FixedArray[Double], blist_off : Int, rlist : FixedArray[Double], rlist_off : Int, elist : FixedArray[Double], elist_off : Int, iord : FixedArray[Int], iord_off : Int, nnlog : FixedArray[Int], nnlog_off : Int, momcom : Int, chebmo : FixedArray[Double], chebmo_off : Int) -> (Int, Double, Double, Int, Int, Int, Int) raise {
+pub fn dqawoe(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  omega : Double,
+  integr : Int32,
+  epsabs : Double,
+  epsrel : Double,
+  limit : Int32,
+  icall : Int32,
+  maxp1 : Int32,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  last_ : Int32,
+  alist : FixedArray[Double],
+  alist_off : Int32,
+  blist : FixedArray[Double],
+  blist_off : Int32,
+  rlist : FixedArray[Double],
+  rlist_off : Int32,
+  elist : FixedArray[Double],
+  elist_off : Int32,
+  iord : FixedArray[Int32],
+  iord_off : Int32,
+  nnlog : FixedArray[Int32],
+  nnlog_off : Int32,
+  momcom : Int32,
+  chebmo : FixedArray[Double],
+  chebmo_off : Int32,
+) -> (Int32, Double, Double, Int32, Int32, Int32, Int32) raise {
   let mut integr = integr
   let mut result = result
   let mut abserr = abserr
@@ -18,21 +48,21 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
   let mut extrap : Bool = false
   let mut noext : Bool = false
   let mut extall : Bool = false
-  let mut id : Int = 0
-  let mut ierro : Int = 0
-  let mut iroff1 : Int = 0
-  let mut iroff2 : Int = 0
-  let mut iroff3 : Int = 0
-  let mut jupbnd : Int = 0
-  let mut k : Int = 0
-  let mut ksgn : Int = 0
-  let mut ktmin : Int = 0
-  let mut maxerr : Int = 0
-  let mut nev : Int = 0
-  let mut nres : Int = 0
-  let mut nrmax : Int = 0
-  let mut nrmom : Int = 0
-  let mut numrl2 : Int = 0
+  let mut id : Int32 = 0
+  let mut ierro : Int32 = 0
+  let mut iroff1 : Int32 = 0
+  let mut iroff2 : Int32 = 0
+  let mut iroff3 : Int32 = 0
+  let mut jupbnd : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ksgn : Int32 = 0
+  let mut ktmin : Int32 = 0
+  let mut maxerr : Int32 = 0
+  let mut nev : Int32 = 0
+  let mut nres : Int32 = 0
+  let mut nrmax : Int32 = 0
+  let mut nrmom : Int32 = 0
+  let mut numrl2 : Int32 = 0
   let mut abseps : Double = 0.0
   let mut area : Double = 0.0
   let mut area1 : Double = 0.0
@@ -80,7 +110,10 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         elist[elist_off + (1 - 1)] = 0.0
         iord[iord_off + (1 - 1)] = 0
         nnlog[nnlog_off + (1 - 1)] = 0
-        if ((integr != 1) && (integr != 2)) || ((epsabs <= 0.0) && (epsrel < (d_max((50.0 * epmach), 5.0e-29)))) || (icall < 1) || (maxp1 < 1) {
+        if (integr != 1 && integr != 2) ||
+          (epsabs <= 0.0 && epsrel < d_max(50.0 * epmach, 5.0e-29)) ||
+          icall < 1 ||
+          maxp1 < 1 {
           ier = 6
         }
         if ier == 6 {
@@ -98,7 +131,10 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         continue tb1~
       }
       1 => {
-        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10) = dqc25f(f, a, b, domega, integr, nrmom, maxp1, 0, result, abserr, neval, defabs, resabs, momcom, chebmo, chebmo_off)
+        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10) = dqc25f(
+          f, a, b, domega, integr, nrmom, maxp1, 0, result, abserr, neval, defabs,
+          resabs, momcom, chebmo, chebmo_off,
+        )
         domega = mv3
         integr = mv4
         result = mv5
@@ -108,17 +144,17 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         resabs = mv9
         momcom = mv10
         dres = d_abs(result)
-        errbnd = d_max(epsabs, (epsrel * dres))
+        errbnd = d_max(epsabs, epsrel * dres)
         rlist[rlist_off + (1 - 1)] = result
         elist[elist_off + (1 - 1)] = abserr
         iord[iord_off + (1 - 1)] = 1
-        if (abserr <= ((100.0 * epmach) * defabs)) && (abserr > errbnd) {
+        if abserr <= 100.0 * epmach * defabs && abserr > errbnd {
           ier = 2
         }
         if limit == 1 {
           ier = 1
         }
-        if (ier != 0) || (abserr <= errbnd) {
+        if ier != 0 || abserr <= errbnd {
           pc2 = 8
           continue tb1~
         }
@@ -137,11 +173,11 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         iroff2 = 0
         iroff3 = 0
         ktmin = 0
-        small = (d_abs((b - a))) * 0.75
+        small = d_abs(b - a) * 0.75
         nres = 0
         numrl2 = 0
         extall = false
-        if ((0.5 * (d_abs((b - a)))) * domega) > 2.0 {
+        if 0.5 * d_abs(b - a) * domega > 2.0 {
           pc2 = 2
           continue tb1~
         }
@@ -152,11 +188,11 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         continue tb1~
       }
       2 => {
-        if ((0.25 * (d_abs((b - a)))) * domega) <= 2.0 {
+        if 0.25 * d_abs(b - a) * domega <= 2.0 {
           extall = true
         }
         ksgn = -1
-        if dres >= ((1.0 - (50.0 * epmach)) * defabs) {
+        if dres >= (1.0 - 50.0 * epmach) * defabs {
           ksgn = 1
         }
         let mut cnt11 = i_max(0, (limit - 2 + 1) / 1)
@@ -168,11 +204,18 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
               0 => {
                 nrmom = nnlog[nnlog_off + (maxerr - 1)] + 1
                 a1 = alist[alist_off + (maxerr - 1)]
-                b1 = 0.5 * (alist[alist_off + (maxerr - 1)] + blist[blist_off + (maxerr - 1)])
+                b1 = 0.5 *
+                  (
+                    alist[alist_off + (maxerr - 1)] +
+                    blist[blist_off + (maxerr - 1)]
+                  )
                 a2 = b1
                 b2 = blist[blist_off + (maxerr - 1)]
                 erlast = errmax
-                let (mv14, mv15, mv16, mv17, mv18, mv19, mv20, mv21) = dqc25f(f, a1, b1, domega, integr, nrmom, maxp1, 0, area1, error1, nev, resabs, defab1, momcom, chebmo, chebmo_off)
+                let (mv14, mv15, mv16, mv17, mv18, mv19, mv20, mv21) = dqc25f(
+                  f, a1, b1, domega, integr, nrmom, maxp1, 0, area1, error1, nev,
+                  resabs, defab1, momcom, chebmo, chebmo_off,
+                )
                 domega = mv14
                 integr = mv15
                 area1 = mv16
@@ -182,7 +225,10 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                 defab1 = mv20
                 momcom = mv21
                 neval = neval + nev
-                let (mv22, mv23, mv24, mv25, mv26, mv27, mv28, mv29) = dqc25f(f, a2, b2, domega, integr, nrmom, maxp1, 1, area2, error2, nev, resabs, defab2, momcom, chebmo, chebmo_off)
+                let (mv22, mv23, mv24, mv25, mv26, mv27, mv28, mv29) = dqc25f(
+                  f, a2, b2, domega, integr, nrmom, maxp1, 1, area2, error2, nev,
+                  resabs, defab2, momcom, chebmo, chebmo_off,
+                )
                 domega = mv22
                 integr = mv23
                 area2 = mv24
@@ -194,13 +240,15 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                 neval = neval + nev
                 area12 = area1 + area2
                 erro12 = error1 + error2
-                errsum = (errsum + erro12) - errmax
-                area = (area + area12) - rlist[rlist_off + (maxerr - 1)]
-                if (defab1 == error1) || (defab2 == error2) {
+                errsum = errsum + erro12 - errmax
+                area = area + area12 - rlist[rlist_off + (maxerr - 1)]
+                if defab1 == error1 || defab2 == error2 {
                   pc13 = 2
                   continue tb12~
                 }
-                if ((d_abs((rlist[rlist_off + (maxerr - 1)] - area12))) > ((1.0e-05) * (d_abs(area12)))) || (erro12 < (0.99 * errmax)) {
+                if d_abs(rlist[rlist_off + (maxerr - 1)] - area12) >
+                  1.0e-05 * d_abs(area12) ||
+                  erro12 < 0.99 * errmax {
                   pc13 = 1
                   continue tb12~
                 }
@@ -214,7 +262,7 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                 continue tb12~
               }
               1 => {
-                if (last_ > 10) && (erro12 > errmax) {
+                if last_ > 10 && erro12 > errmax {
                   iroff3 = iroff3 + 1
                 }
                 pc13 = 2
@@ -225,8 +273,8 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                 rlist[rlist_off + (last_ - 1)] = area2
                 nnlog[nnlog_off + (maxerr - 1)] = nrmom
                 nnlog[nnlog_off + (last_ - 1)] = nrmom
-                errbnd = d_max(epsabs, (epsrel * (d_abs(area))))
-                if ((iroff1 + iroff2) >= 10) || (iroff3 >= 20) {
+                errbnd = d_max(epsabs, epsrel * d_abs(area))
+                if iroff1 + iroff2 >= 10 || iroff3 >= 20 {
                   ier = 2
                 }
                 if iroff2 >= 5 {
@@ -235,7 +283,8 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                 if last_ == limit {
                   ier = 1
                 }
-                if (d_max(d_abs(a1), d_abs(b2))) <= ((1.0 + (100.0 * epmach)) * ((d_abs(a2)) + (1000.0 * uflow))) {
+                if d_max(d_abs(a1), d_abs(b2)) <=
+                  (1.0 + 100.0 * epmach) * (d_abs(a2) + 1000.0 * uflow) {
                   ier = 4
                 }
                 if error2 > error1 {
@@ -262,7 +311,10 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                 continue tb12~
               }
               4 => {
-                let (mv30, mv31, mv32) = dqpsrt(limit, last_, maxerr, errmax, elist, elist_off, iord, iord_off, nrmax)
+                let (mv30, mv31, mv32) = dqpsrt(
+                  limit, last_, maxerr, errmax, elist, elist_off, iord, iord_off,
+                  nrmax,
+                )
                 maxerr = mv30
                 errmax = mv31
                 nrmax = mv32
@@ -274,7 +326,7 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                   pc2 = 3
                   continue tb1~
                 }
-                if (last_ == 2) && extall {
+                if last_ == 2 && extall {
                   pc13 = 11
                   continue tb12~
                 }
@@ -286,7 +338,7 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                   continue tb12~
                 }
                 erlarg = erlarg - erlast
-                if (d_abs((b1 - a1))) > small {
+                if d_abs(b1 - a1) > small {
                   erlarg = erlarg + erro12
                 }
                 if extrap {
@@ -297,7 +349,10 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                 continue tb12~
               }
               5 => {
-                width = d_abs((blist[blist_off + (maxerr - 1)] - alist[alist_off + (maxerr - 1)]))
+                width = d_abs(
+                  blist[blist_off + (maxerr - 1)] -
+                  alist[alist_off + (maxerr - 1)],
+                )
                 if width > small {
                   break tb12~
                 }
@@ -306,7 +361,7 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                   continue tb12~
                 }
                 small = small * 0.5
-                if ((0.25 * width) * domega) > 2.0 {
+                if 0.25 * width * domega > 2.0 {
                   break tb12~
                 }
                 extall = true
@@ -320,13 +375,13 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                 continue tb12~
               }
               7 => {
-                if (ierro == 3) || (erlarg <= ertest) {
+                if ierro == 3 || erlarg <= ertest {
                   pc13 = 8
                   continue tb12~
                 }
                 jupbnd = last_
-                if last_ > ((limit / 2) + 2) {
-                  jupbnd = (limit + 3) - last_
+                if last_ > limit / 2 + 2 {
+                  jupbnd = limit + 3 - last_
                 }
                 id = nrmax
                 let mut cnt33 = i_max(0, (jupbnd - id + 1) / 1)
@@ -334,7 +389,11 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                 while cnt33 > 0 {
                   maxerr = iord[iord_off + (nrmax - 1)]
                   errmax = elist[elist_off + (maxerr - 1)]
-                  if (d_abs((blist[blist_off + (maxerr - 1)] - alist[alist_off + (maxerr - 1)]))) > small {
+                  if d_abs(
+                      blist[blist_off + (maxerr - 1)] -
+                      alist[alist_off + (maxerr - 1)],
+                    ) >
+                    small {
                     break tb12~
                   }
                   nrmax = nrmax + 1
@@ -351,13 +410,15 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                   pc13 = 10
                   continue tb12~
                 }
-                let (mv34, mv35, mv36, mv37) = dqelg(numrl2, rlist2, reseps, abseps, res3la, nres)
+                let (mv34, mv35, mv36, mv37) = dqelg(
+                  numrl2, rlist2, reseps, abseps, res3la, nres,
+                )
                 numrl2 = mv34
                 reseps = mv35
                 abseps = mv36
                 nres = mv37
                 ktmin = ktmin + 1
-                if (ktmin > 5) && (abserr < (0.001 * errsum)) {
+                if ktmin > 5 && abserr < 0.001 * errsum {
                   ier = 5
                 }
                 if abseps >= abserr {
@@ -368,7 +429,7 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
                 abserr = abseps
                 result = reseps
                 correc = erlarg
-                ertest = d_max(epsabs, (epsrel * (d_abs(reseps))))
+                ertest = d_max(epsabs, epsrel * d_abs(reseps))
                 if abserr <= ertest {
                   pc2 = 3
                   continue tb1~
@@ -418,11 +479,11 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         continue tb1~
       }
       3 => {
-        if (abserr == oflow) || (nres == 0) {
+        if abserr == oflow || nres == 0 {
           pc2 = 6
           continue tb1~
         }
-        if (ier + ierro) == 0 {
+        if ier + ierro == 0 {
           pc2 = 5
           continue tb1~
         }
@@ -432,7 +493,7 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         if ier == 0 {
           ier = 3
         }
-        if (result != 0.0) && (area != 0.0) {
+        if result != 0.0 && area != 0.0 {
           pc2 = 4
           continue tb1~
         }
@@ -448,7 +509,7 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         continue tb1~
       }
       4 => {
-        if (abserr / (d_abs(result))) > (errsum / (d_abs(area))) {
+        if abserr / d_abs(result) > errsum / d_abs(area) {
           pc2 = 6
           continue tb1~
         }
@@ -456,11 +517,13 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         continue tb1~
       }
       5 => {
-        if (ksgn == (-1)) && ((d_max(d_abs(result), d_abs(area))) <= (defabs * 0.01)) {
+        if ksgn == -1 && d_max(d_abs(result), d_abs(area)) <= defabs * 0.01 {
           pc2 = 7
           continue tb1~
         }
-        if (0.01 > (result / area)) || ((result / area) > 100.0) || (errsum >= (d_abs(area))) {
+        if 0.01 > result / area ||
+          result / area > 100.0 ||
+          errsum >= d_abs(area) {
           ier = 6
         }
         pc2 = 7
@@ -487,18 +550,14 @@ pub fn dqawoe(f : (Double) -> Double raise, a : Double, b : Double, omega : Doub
         continue tb1~
       }
       8 => {
-        if (integr == 2) && (omega < 0.0) {
+        if integr == 2 && omega < 0.0 {
           result = -result
         }
         pc2 = 9
         continue tb1~
       }
-      9 => {
-        return (integr, result, abserr, neval, ier, last_, momcom)
-      }
-      10 => {
-        return (integr, result, abserr, neval, ier, last_, momcom)
-      }
+      9 => return (integr, result, abserr, neval, ier, last_, momcom)
+      10 => return (integr, result, abserr, neval, ier, last_, momcom)
       _ => panic()
     }
   }

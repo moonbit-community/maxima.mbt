@@ -2,21 +2,57 @@
 // share/odepack/src/dprjs.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DPRJS (share/odepack/src/dprjs.lisp).
-pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Double], yh_off : Int, nyh : Int, ewt : FixedArray[Double], ewt_off : Int, ftem : FixedArray[Double], ftem_off : Int, savf : FixedArray[Double], savf_off : Int, wk : FixedArray[Double], wk_off : Int, iwk : FixedArray[Int], iwk_off : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Int], Int, FixedArray[Int], Int, FixedArray[Double], Int) -> Unit raise) -> Unit raise {
-  let mut ng : Int = 0
-  let mut kmin : Int = 0
-  let mut kmax : Int = 0
-  let mut k : Int = 0
-  let mut jmin : Int = 0
-  let mut jmax : Int = 0
-  let mut jok : Int = 0
-  let mut jj : Int = 0
-  let mut j : Int = 0
-  let mut imul : Int = 0
-  let mut i : Int = 0
+pub fn dprjs(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  yh : FixedArray[Double],
+  yh_off : Int32,
+  nyh : Int32,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+  ftem : FixedArray[Double],
+  ftem_off : Int32,
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  wk : FixedArray[Double],
+  wk_off : Int32,
+  iwk : FixedArray[Int32],
+  iwk_off : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+) -> Unit raise {
+  let mut ng : Int32 = 0
+  let mut kmin : Int32 = 0
+  let mut kmax : Int32 = 0
+  let mut k : Int32 = 0
+  let mut jmin : Int32 = 0
+  let mut jmax : Int32 = 0
+  let mut jok : Int32 = 0
+  let mut jj : Int32 = 0
+  let mut j : Int32 = 0
+  let mut imul : Int32 = 0
+  let mut i : Int32 = 0
   let mut srur : Double = 0.0
   let mut rcont : Double = 0.0
   let mut rcon : Double = 0.0
@@ -38,10 +74,12 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
           continue tb1~
         }
         jok = 1
-        if (dls001_part_1[33] == 0) || (dls001_part_1[33] >= (dlss01_part_1[27] + dlss01_part_1[26])) {
+        if dls001_part_1[33] == 0 ||
+          dls001_part_1[33] >= dlss01_part_1[27] + dlss01_part_1[26] {
           jok = 0
         }
-        if (dls001_part_1[12] == 1) && ((d_abs((dls001_part_0[215] - 1.0))) < dlss01_part_0[2]) {
+        if dls001_part_1[12] == 1 &&
+          d_abs(dls001_part_0[215] - 1.0) < dlss01_part_0[2] {
           jok = 0
         }
         if dls001_part_1[12] == 2 {
@@ -79,7 +117,7 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         let mut cnt3 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         j = 1
         while cnt3 > 0 {
-          kmax = (iwk[iwk_off + ((dlss01_part_1[8] + j) - 1)]) - 1
+          kmax = iwk[iwk_off + (dlss01_part_1[8] + j - 1)] - 1
           let mut cnt4 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
           i = 1
           while cnt4 > 0 {
@@ -87,14 +125,29 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
             i = i + 1
             cnt4 = cnt4 - 1
           }
-          jac(neq, dls001_part_0[216], y, 0, j, iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), ftem, ftem_off)
+          jac(
+            neq,
+            dls001_part_0[216],
+            y,
+            0,
+            j,
+            iwk,
+            iwk_off + (dlss01_part_1[8] - 1),
+            iwk,
+            iwk_off + (dlss01_part_1[9] - 1),
+            ftem,
+            ftem_off,
+          )
           let mut cnt5 = i_max(0, (kmax - kmin + 1) / 1)
           k = kmin
           while cnt5 > 0 {
-            i = iwk[iwk_off + ((dlss01_part_1[6] + k) - 1)]
-            wk[wk_off + ((dlss01_part_1[4] + k) - 1)] = ftem[ftem_off + (i - 1)] * con
+            i = iwk[iwk_off + (dlss01_part_1[6] + k - 1)]
+            wk[wk_off + (dlss01_part_1[4] + k - 1)] = ftem[ftem_off + (i - 1)] *
+              con
             if i == j {
-              wk[wk_off + ((dlss01_part_1[4] + k) - 1)] = (wk[wk_off + ((dlss01_part_1[4] + k) - 1)]) + 1.0
+              wk[wk_off + (dlss01_part_1[4] + k - 1)] = wk[wk_off +
+                (dlss01_part_1[4] + k - 1)] +
+                1.0
             }
             k = k + 1
             cnt5 = cnt5 - 1
@@ -108,7 +161,11 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
       }
       3 => {
         fac = dvnorm(dls001_part_1[31], savf, savf_off, ewt, ewt_off)
-        r0 = (((1000.0 * (d_abs(dls001_part_0[211]))) * dls001_part_0[217]) * (dls001_part_1[31].to_double())) * fac
+        r0 = 1000.0 *
+          d_abs(dls001_part_0[211]) *
+          dls001_part_0[217] *
+          dls001_part_1[31].to_double() *
+          fac
         if r0 == 0.0 {
           r0 = 1.0
         }
@@ -117,12 +174,12 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         let mut cnt6 = i_max(0, (dlss01_part_1[28] - 1 + 1) / 1)
         ng = 1
         while cnt6 > 0 {
-          jmax = (iwk[iwk_off + ((dlss01_part_1[11] + ng) - 1)]) - 1
+          jmax = iwk[iwk_off + (dlss01_part_1[11] + ng - 1)] - 1
           let mut cnt7 = i_max(0, (jmax - jmin + 1) / 1)
           j = jmin
           while cnt7 > 0 {
-            jj = iwk[iwk_off + ((dlss01_part_1[7] + j) - 1)]
-            r = d_max((srur * (d_abs(y[jj - 1]))), (r0 / ewt[ewt_off + (jj - 1)]))
+            jj = iwk[iwk_off + (dlss01_part_1[7] + j - 1)]
+            r = d_max(srur * d_abs(y[jj - 1]), r0 / ewt[ewt_off + (jj - 1)])
             y[jj - 1] = y[jj - 1] + r
             j = j + 1
             cnt7 = cnt7 - 1
@@ -131,19 +188,24 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
           let mut cnt8 = i_max(0, (jmax - jmin + 1) / 1)
           j = jmin
           while cnt8 > 0 {
-            jj = iwk[iwk_off + ((dlss01_part_1[7] + j) - 1)]
-            y[jj - 1] = yh[yh_off + ((jj - 1) + nyh * (1 - 1))]
-            r = d_max((srur * (d_abs(y[jj - 1]))), (r0 / ewt[ewt_off + (jj - 1)]))
-            fac = (-hl0) / r
-            kmin = iwk[iwk_off + ((dlss01_part_1[5] + jj) - 1)]
-            kmax = (iwk[iwk_off + (((dlss01_part_1[5] + jj) + 1) - 1)]) - 1
+            jj = iwk[iwk_off + (dlss01_part_1[7] + j - 1)]
+            y[jj - 1] = yh[yh_off + (jj - 1 + nyh * (1 - 1))]
+            r = d_max(srur * d_abs(y[jj - 1]), r0 / ewt[ewt_off + (jj - 1)])
+            fac = -hl0 / r
+            kmin = iwk[iwk_off + (dlss01_part_1[5] + jj - 1)]
+            kmax = iwk[iwk_off + (dlss01_part_1[5] + jj + 1 - 1)] - 1
             let mut cnt9 = i_max(0, (kmax - kmin + 1) / 1)
             k = kmin
             while cnt9 > 0 {
-              i = iwk[iwk_off + ((dlss01_part_1[6] + k) - 1)]
-              wk[wk_off + ((dlss01_part_1[4] + k) - 1)] = (ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]) * fac
+              i = iwk[iwk_off + (dlss01_part_1[6] + k - 1)]
+              wk[wk_off + (dlss01_part_1[4] + k - 1)] = (
+                  ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]
+                ) *
+                fac
               if i == jj {
-                wk[wk_off + ((dlss01_part_1[4] + k) - 1)] = (wk[wk_off + ((dlss01_part_1[4] + k) - 1)]) + 1.0
+                wk[wk_off + (dlss01_part_1[4] + k - 1)] = wk[wk_off +
+                  (dlss01_part_1[4] + k - 1)] +
+                  1.0
               }
               k = k + 1
               cnt9 = cnt9 - 1
@@ -162,8 +224,8 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
       4 => {
         dls001_part_1[15] = 0
         rcon = con / dlss01_part_0[0]
-        rcont = (d_abs(con)) / dlss01_part_0[1]
-        if (rcont > dlss01_part_0[4]) && (dlss01_part_1[0] == 1) {
+        rcont = d_abs(con) / dlss01_part_0[1]
+        if rcont > dlss01_part_0[4] && dlss01_part_1[0] == 1 {
           pc2 = 1
           continue tb1~
         }
@@ -171,7 +233,7 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         let mut cnt10 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         j = 1
         while cnt10 > 0 {
-          kmax = (iwk[iwk_off + ((dlss01_part_1[8] + j) - 1)]) - 1
+          kmax = iwk[iwk_off + (dlss01_part_1[8] + j - 1)] - 1
           let mut cnt11 = i_max(0, (kmax - kmin + 1) / 1)
           k = kmin
           while cnt11 > 0 {
@@ -179,19 +241,22 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
             tb12~: while true {
               match pc13 {
                 0 => {
-                  i = iwk[iwk_off + ((dlss01_part_1[6] + k) - 1)]
-                  pij = wk[wk_off + ((dlss01_part_1[4] + k) - 1)]
+                  i = iwk[iwk_off + (dlss01_part_1[6] + k - 1)]
+                  pij = wk[wk_off + (dlss01_part_1[4] + k - 1)]
                   if i != j {
                     pc13 = 1
                     continue tb12~
                   }
                   pij = pij - 1.0
-                  if (d_abs(pij)) >= dlss01_part_0[3] {
+                  if d_abs(pij) >= dlss01_part_0[3] {
                     pc13 = 1
                     continue tb12~
                   }
                   dlss01_part_1[0] = 1
-                  dlss01_part_0[1] = d_min(d_abs(dlss01_part_0[0]), dlss01_part_0[1])
+                  dlss01_part_0[1] = d_min(
+                    d_abs(dlss01_part_0[0]),
+                    dlss01_part_0[1],
+                  )
                   pc13 = 1
                   continue tb12~
                 }
@@ -200,7 +265,7 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
                   if i == j {
                     pij = pij + 1.0
                   }
-                  wk[wk_off + ((dlss01_part_1[4] + k) - 1)] = pij
+                  wk[wk_off + (dlss01_part_1[4] + k - 1)] = pij
                   break tb12~
                 }
                 _ => panic()
@@ -227,7 +292,33 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
           i = i + 1
           cnt14 = cnt14 - 1
         }
-        let (mv15, mv16) = cdrv(dls001_part_1[31], iwk, iwk_off + (dlss01_part_1[12] - 1), iwk, iwk_off + (dlss01_part_1[13] - 1), iwk, iwk_off + (dlss01_part_1[14] - 1), iwk, iwk_off + (dlss01_part_1[8] - 1), iwk, iwk_off + (dlss01_part_1[9] - 1), wk, wk_off + (dlss01_part_1[17] - 1), ftem, ftem_off, ftem, ftem_off, dlss01_part_1[31], iwk, iwk_off + (dlss01_part_1[15] - 1), wk, wk_off + (dlss01_part_1[16] - 1), dlss01_part_1[1], 2, dlss01_part_1[3])
+        let (mv15, mv16) = cdrv(
+          dls001_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[12] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[13] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[14] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[8] - 1),
+          iwk,
+          iwk_off + (dlss01_part_1[9] - 1),
+          wk,
+          wk_off + (dlss01_part_1[17] - 1),
+          ftem,
+          ftem_off,
+          ftem,
+          ftem_off,
+          dlss01_part_1[31],
+          iwk,
+          iwk_off + (dlss01_part_1[15] - 1),
+          wk,
+          wk_off + (dlss01_part_1[16] - 1),
+          dlss01_part_1[1],
+          2,
+          dlss01_part_1[3],
+        )
         dlss01_part_1[1] = mv15
         dlss01_part_1[3] = mv16
         if dlss01_part_1[3] == 0 {
@@ -252,7 +343,12 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         let mut cnt17 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt17 > 0 {
-          y[i - 1] = y[i - 1] + (r * ((dls001_part_0[211] * savf[savf_off + (i - 1)]) - yh[yh_off + ((i - 1) + nyh * (2 - 1))]))
+          y[i - 1] = y[i - 1] +
+            r *
+            (
+              dls001_part_0[211] * savf[savf_off + (i - 1)] -
+              yh[yh_off + (i - 1 + nyh * (2 - 1))]
+            )
           i = i + 1
           cnt17 = cnt17 - 1
         }
@@ -262,17 +358,20 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         i = 1
         while cnt18 > 0 {
           tb19~: while true {
-            r0 = (dls001_part_0[211] * savf[savf_off + (i - 1)]) - yh[yh_off + ((i - 1) + nyh * (2 - 1))]
-            di = (0.1 * r0) - (dls001_part_0[211] * (wk[wk_off + ((i + 2) - 1)] - savf[savf_off + (i - 1)]))
-            wk[wk_off + ((i + 2) - 1)] = 1.0
-            if (d_abs(r0)) < (dls001_part_0[217] / ewt[ewt_off + (i - 1)]) {
+            r0 = dls001_part_0[211] * savf[savf_off + (i - 1)] -
+              yh[yh_off + (i - 1 + nyh * (2 - 1))]
+            di = 0.1 * r0 -
+              dls001_part_0[211] *
+              (wk[wk_off + (i + 2 - 1)] - savf[savf_off + (i - 1)])
+            wk[wk_off + (i + 2 - 1)] = 1.0
+            if d_abs(r0) < dls001_part_0[217] / ewt[ewt_off + (i - 1)] {
               break tb19~
             }
-            if (d_abs(di)) == 0.0 {
+            if d_abs(di) == 0.0 {
               pc2 = 7
               continue tb1~
             }
-            wk[wk_off + ((i + 2) - 1)] = (0.1 * r0) / di
+            wk[wk_off + (i + 2 - 1)] = 0.1 * r0 / di
             break tb19~
           }
           i = i + 1
@@ -284,9 +383,7 @@ pub fn dprjs(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         dls001_part_1[13] = 2
         return
       }
-      8 => {
-        return
-      }
+      8 => return
       _ => panic()
     }
   }

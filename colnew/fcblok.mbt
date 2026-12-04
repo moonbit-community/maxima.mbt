@@ -2,18 +2,27 @@
 // share/colnew/lisp/fcblok.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine FCBLOK (share/colnew/lisp/fcblok.lisp).
-pub fn fcblok(bloks : FixedArray[Double], bloks_off : Int, integs : FixedArray[Int], integs_off : Int, nbloks : Int, ipivot : FixedArray[Int], ipivot_off : Int, scrtch : FixedArray[Double], info : Int) -> Int {
+pub fn fcblok(
+  bloks : FixedArray[Double],
+  bloks_off : Int32,
+  integs : FixedArray[Int32],
+  integs_off : Int32,
+  nbloks : Int32,
+  ipivot : FixedArray[Int32],
+  ipivot_off : Int32,
+  scrtch : FixedArray[Double],
+  info : Int32,
+) -> Int32 {
   let mut info = info
-  let mut i : Int = 0
-  let mut indexn : Int = 0
-  let mut ncol : Int = 0
-  let mut nrow : Int = 0
-  let mut last_ : Int = 0
-  let mut index_ : Int = 0
-  let mut indexx : Int = 0
+  let mut i : Int32 = 0
+  let mut indexn : Int32 = 0
+  let mut ncol : Int32 = 0
+  let mut nrow : Int32 = 0
+  let mut last_ : Int32 = 0
+  let mut index_ : Int32 = 0
+  let mut indexx : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -27,10 +36,20 @@ pub fn fcblok(bloks : FixedArray[Double], bloks_off : Int, integs : FixedArray[I
       }
       1 => {
         index_ = indexn
-        nrow = integs[integs_off + ((1 - 1) + 3 * (i - 1))]
-        ncol = integs[integs_off + ((2 - 1) + 3 * (i - 1))]
-        last_ = integs[integs_off + ((3 - 1) + 3 * (i - 1))]
-        let mv3 = factrb(bloks, bloks_off + (index_ - 1), ipivot, ipivot_off + (indexx - 1), scrtch, nrow, ncol, last_, info)
+        nrow = integs[integs_off + (1 - 1 + 3 * (i - 1))]
+        ncol = integs[integs_off + (2 - 1 + 3 * (i - 1))]
+        last_ = integs[integs_off + (3 - 1 + 3 * (i - 1))]
+        let mv3 = factrb(
+          bloks,
+          bloks_off + (index_ - 1),
+          ipivot,
+          ipivot_off + (indexx - 1),
+          scrtch,
+          nrow,
+          ncol,
+          last_,
+          info,
+        )
         info = mv3
         if info != 0 {
           pc2 = 2
@@ -40,19 +59,27 @@ pub fn fcblok(bloks : FixedArray[Double], bloks_off : Int, integs : FixedArray[I
           return info
         }
         i = i + 1
-        indexn = (nrow * ncol) + index_
+        indexn = nrow * ncol + index_
         indexx = indexx + last_
-        shiftb(bloks, bloks_off + (index_ - 1), nrow, ncol, last_, bloks, bloks_off + (indexn - 1), integs[integs_off + ((1 - 1) + 3 * (i - 1))], integs[integs_off + ((2 - 1) + 3 * (i - 1))])
+        shiftb(
+          bloks,
+          bloks_off + (index_ - 1),
+          nrow,
+          ncol,
+          last_,
+          bloks,
+          bloks_off + (indexn - 1),
+          integs[integs_off + (1 - 1 + 3 * (i - 1))],
+          integs[integs_off + (2 - 1 + 3 * (i - 1))],
+        )
         pc2 = 1
         continue tb1~
       }
       2 => {
-        info = (info + indexx) - 1
+        info = info + indexx - 1
         return info
       }
-      3 => {
-        return info
-      }
+      3 => return info
       _ => panic()
     }
   }

@@ -5,20 +5,10 @@
 /// Top-level forms of gener.lisp.
 fn init_share_gener() -> Unit raise {
   set(q_d_funcs, list1(list1(q_mlist))) |> ignore
-  add2lnc(
-    list2(list1(q_d_average), q_d_tensor),
-    symval(q_d_funcs),
-  )
+  add2lnc(list2(list1(q_d_average), q_d_tensor), symval(q_d_funcs)) |> ignore
+  add2lnc(list3(list1(q_d_conmetderiv), q_d_exp, q_d_name), symval(q_d_funcs))
   |> ignore
-  add2lnc(
-    list3(list1(q_d_conmetderiv), q_d_exp, q_d_name),
-    symval(q_d_funcs),
-  )
-  |> ignore
-  add2lnc(
-    list3(list1(q_d_flush1deriv), q_d_exp, q_d_name),
-    symval(q_d_funcs),
-  )
+  add2lnc(list3(list1(q_d_flush1deriv), q_d_exp, q_d_name), symval(q_d_funcs))
   |> ignore
   add2lnc(
     list3(list1(q_d_igeodesic_coords), q_d_exp, q_d_name),
@@ -63,9 +53,10 @@ fn d_ic_convert(ee : Value) -> Value raise {
     }
   }
   if !symbolp(lhs) && cdddr(lhs).truthy() {
-    merr("Cannot assign to indexed objects with derivative ~\n\t\t\t    indices:~%~M", [
-      ishow(lhs),
-    ])
+    merr(
+      "Cannot assign to indexed objects with derivative ~\n\t\t\t    indices:~%~M",
+      [ishow(lhs)],
+    )
     |> ignore
   }
   // Set FREE to just the free indices
@@ -106,7 +97,11 @@ fn d_ic_convert(ee : Value) -> Value raise {
   if !symbolp(lhs) {
     let mut flag = false
     while !flag {
-      let tst = list3(caar(lhs), int(length(cdadr(lhs))), int(length(cdaddr(lhs))))
+      let tst = list3(
+        caar(lhs),
+        int(length(cdadr(lhs))),
+        int(length(cdaddr(lhs))),
+      )
       if member_equal(tst, symval(q_indlist)).truthy() ||
         memq(car(tst), mapcar(x => car(x), symval(q_indlist))) is Nil {
         flag = true
@@ -130,10 +125,7 @@ fn d_ic_convert(ee : Value) -> Value raise {
   }
   let mut equ = cons(
     list1(q_msetq),
-    list2(
-      changeform(lhs),
-      t_convert(summer1(rhs)),
-    ),
+    list2(changeform(lhs), t_convert(summer1(rhs))),
   )
   for f in free.iter() {
     equ = append_n([
@@ -282,13 +274,14 @@ fn changeform(e : Value) -> Value raise {
       // If no covariant and contravariant indices then make into an atom
       caar(e)
     } else {
-      cons(
-        list2(equiv_table(caar(e)), q_array),
-        append(covi(e), conti(e)),
-      )
+      cons(list2(equiv_table(caar(e)), q_array), append(covi(e), conti(e)))
     }
     for d in cdddr(e).iter() {
-      new_ = list3(list1(q_d_diff), new_, list2(list2(q_d_ct_coords, q_array), d))
+      new_ = list3(
+        list1(q_d_diff),
+        new_,
+        list2(list2(q_d_ct_coords, q_array), d),
+      )
     }
     new_
   } else {
@@ -364,7 +357,9 @@ fn makebox(e : Value, name : Value) -> Value raise {
           nconc(
             list3(
               list1(
-                implode(append(list2(sym("["), sym("]")), cdr(explodec(caaar(ll2))))),
+                implode(
+                  append(list2(sym("["), sym("]")), cdr(explodec(caaar(ll2)))),
+                ),
               ),
               cadar(ll2),
               caddar(ll2),
@@ -414,11 +409,7 @@ fn average1(e : Value) -> Value raise {
     list3(
       list1(q_mtimes),
       list3(list2(q_rat, q_simp), Fix(1L), Fix(2L)),
-      list3(
-        list1(q_mplus),
-        cons(car(e), cons(arev(cadr(e)), cddr(e))),
-        e,
-      ),
+      list3(list1(q_mplus), cons(car(e), cons(arev(cadr(e)), cddr(e))), e),
     )
   } else if length(cdaddr(e)) == 2 {
     // (sic: the Lisp header is (rat smp))
@@ -475,10 +466,7 @@ fn conmetderiv(e : Value, g : Value, indexl : Value) -> Value raise {
       e
     }
   } else {
-    mysubst0(
-      cons(car(e), mapcar(q => conmetderiv(q, g, indexl), cdr(e))),
-      e,
-    )
+    mysubst0(cons(car(e), mapcar(q => conmetderiv(q, g, indexl), cdr(e))), e)
   }
 }
 
@@ -541,10 +529,7 @@ fn flush1deriv(e : Value, g : Value) -> Value raise {
       e
     }
   } else {
-    subst0(
-      cons(list1(caar(e)), mapcar(q => flush1deriv(q, g), cdr(e))),
-      e,
-    )
+    subst0(cons(list1(caar(e)), mapcar(q => flush1deriv(q, g), cdr(e))), e)
   }
 }
 

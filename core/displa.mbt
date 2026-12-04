@@ -14,17 +14,17 @@
 // variables, exactly as in the Lisp code.
 
 ///|
-fn displa__i(s : Value) -> Int raise {
+fn displa__i(s : Value) -> Int32 raise {
   to_int(symval(s))
 }
 
 ///|
-fn displa__set(s : Value, n : Int) -> Unit {
+fn displa__set(s : Value, n : Int32) -> Unit {
   set(s, int(n)) |> ignore
 }
 
 ///|
-fn displa__max(a : Int, b : Int) -> Int {
+fn displa__max(a : Int32, b : Int32) -> Int32 {
   if a > b {
     a
   } else {
@@ -33,7 +33,7 @@ fn displa__max(a : Int, b : Int) -> Int {
 }
 
 ///|
-fn displa__linel() -> Int raise {
+fn displa__linel() -> Int32 raise {
   to_int(symval(q_d_linel))
 }
 
@@ -79,7 +79,7 @@ fn displa__unicode() -> Bool {
 }
 
 ///|
-fn displa__checkfit(w : Int) -> Bool raise {
+fn displa__checkfit(w : Int32) -> Bool raise {
   let brk = symval(q_break)
   if brk is Nil {
     true
@@ -150,10 +150,7 @@ fn displa(form : Value) -> Value raise {
         output(
           form,
           if !symval(q_d_leftjust).truthy() && displa__i(q_lines) == 2 {
-            int(
-              displa__linel() -
-              (displa__i(q_width) - displa__i(q_bkptout)),
-            )
+            int(displa__linel() - (displa__i(q_width) - displa__i(q_bkptout)))
           } else {
             Fix(0L)
           },
@@ -173,19 +170,19 @@ fn displa(form : Value) -> Value raise {
 ///|
 fn displa__clear_linearray() -> Unit {
   match symval(q_linearray) {
-    Vec(a) => for i = 0; i < a.data.length(); i = i + 1 {
-      a.data[i] = Nil
-    }
+    Vec(a) =>
+      for i = 0; i < a.data.length(); i = i + 1 {
+        a.data[i] = Nil
+      }
     _ => ()
   }
 }
 
 ///|
 fn d_with_default_2d_display(expr : Value) -> Value raise {
-  with_specials(
-    [(q_ear_alt_display2d, Nil), (q_d_display2d, t)],
-    () => meval(cons(list1(q_mprog), cdr(expr))),
-  )
+  with_specials([(q_ear_alt_display2d, Nil), (q_d_display2d, t)], () => {
+    meval(cons(list1(q_mprog), cdr(expr)))
+  })
 }
 
 ///|
@@ -244,7 +241,10 @@ fn dimension_atom(form : Value, result : Value) -> Value raise {
     funcall(get(form, symval(q_atom_context)), [form, result])
   } else if stringp(form) {
     dimension_string(makestring(form), result)
-  } else if memq(marray_type(form), list([q_array, q_hash_table, q_d_functional])).truthy() {
+  } else if memq(
+      marray_type(form),
+      list([q_array, q_hash_table, q_d_functional]),
+    ).truthy() {
     dimension_array_object(form, result)
   } else {
     dimension_string(makestring(form), result)
@@ -272,8 +272,7 @@ fn dimension_string(dummy : Value, result : Value) -> Value raise {
   displa__set(q_width, 0)
   let mut result = result
   let mut l = dummy
-  let mut w = displa__linel() -
-    (displa__i(q_break) - displa__i(q_bkptout))
+  let mut w = displa__linel() - (displa__i(q_break) - displa__i(q_bkptout))
   while true {
     if l is Nil {
       displa__set(q_width, width)
@@ -347,25 +346,34 @@ fn dimension_array(x : Value, result : Value) -> Value raise {
     w_base = 1
   }
   let bas = if !atom(dummy) && memq(q_array, car(dummy)).truthy() {
-    with_specials([(q_break, Nil), (q_right, Fix(0L))], () => dimension_paren(
-      dummy, Nil,
-    ))
+    with_specials([(q_break, Nil), (q_right, Fix(0L))], () => {
+      dimension_paren(dummy, Nil)
+    })
   } else {
-    with_special(q_atom_context, q_dimension_array, () => dimension(
-      dummy,
-      Nil,
-      symval(q_lop),
-      q_mfunction,
-      Nil,
-      Fix(0L),
-    ))
+    with_special(q_atom_context, q_dimension_array, () => {
+      dimension(dummy, Nil, symval(q_lop), q_mfunction, Nil, Fix(0L))
+    })
   }
   w_base = w_base + displa__i(q_width)
   let h_base = displa__i(q_height)
   let d_base = displa__i(q_depth)
   let (
-    w00, w01, w10, w11, h00, h01, h10, h11, d00, d01, d10, d11, pre_sub_out, pre_sup_out,
-    post_sub_out, post_sup_out
+    w00,
+    w01,
+    w10,
+    w11,
+    h00,
+    h01,
+    h10,
+    h11,
+    d00,
+    d01,
+    d10,
+    d11,
+    pre_sub_out,
+    pre_sup_out,
+    post_sub_out,
+    post_sup_out,
   ) = dimension_indices(dummy, cdr(x))
   let w00 = to_int(w00)
   let w01 = to_int(w01)
@@ -454,8 +462,7 @@ fn dimension_indices(
       Str(char_list_to_string(mstring(x)))
     }
   }
-  if length(display_indices) > 0 &&
-    length(display_indices) != length(indices) {
+  if length(display_indices) > 0 && length(display_indices) != length(indices) {
     // Ignore DISPLAY-INDICES if it's nonempty and not the same size as
     // INDICES.
     display_indices = Nil
@@ -555,14 +562,9 @@ fn dimension_function(x : Value, result : Value) -> Value raise {
   } else {
     caar(x)
   }
-  result = with_special(q_atom_context, q_dimension_function, () => dimension(
-    fun,
-    result,
-    symval(q_lop),
-    q_mparen,
-    Fix(0L),
-    Fix(1L),
-  ))
+  result = with_special(q_atom_context, q_dimension_function, () => {
+    dimension(fun, result, symval(q_lop), q_mparen, Fix(0L), Fix(1L))
+  })
   w = w + displa__i(q_width)
   let h = displa__i(q_height)
   let d = displa__i(q_depth)
@@ -577,14 +579,7 @@ fn dimension_function(x : Value, result : Value) -> Value raise {
       [
         (q_lop, q_mparen),
         (q_rop, q_mparen),
-        (
-          q_break,
-          if brk.truthy() {
-            int(1 + w + to_int(brk))
-          } else {
-            Nil
-          },
-        ),
+        (q_break, if brk.truthy() { int(1 + w + to_int(brk)) } else { Nil }),
       ],
       () => cons(Char(')'), dimension_list(x1, cons(Char('('), r0))),
     )
@@ -615,7 +610,7 @@ fn dimension_prefix(form : Value, result : Value) -> Value raise {
 fn dimension_list(
   form : Value,
   result : Value,
-  separator? : Value = Nil,
+  separator~ : Value = Nil,
 ) -> Value raise {
   let mut result = dimension(
     cadr(form),
@@ -644,7 +639,14 @@ fn dimension_list(
       }
     }
     checkbreak(result, int(w)) |> ignore
-    result = dimension(item, result, q_mcomma, q_mcomma, int(w), symval(q_right))
+    result = dimension(
+      item,
+      result,
+      q_mcomma,
+      q_mcomma,
+      int(w),
+      symval(q_right),
+    )
     w = w + displa__i(q_width)
     h = displa__max(h, displa__i(q_height))
     d = displa__max(d, displa__i(q_depth))
@@ -859,55 +861,32 @@ fn dimension_match(form : Value, result : Value) -> Value raise {
     [
       (q_lop, q_mparen),
       (q_rop, q_mparen),
-      (
-        q_break,
-        if brk.truthy() {
-          int(symlength + to_int(brk))
-        } else {
-          Nil
-        },
-      ),
+      (q_break, if brk.truthy() { int(symlength + to_int(brk)) } else { Nil }),
       (q_right, int(symlength + displa__i(q_right))),
     ],
     () => dimension_list(form, revappend(car(dissym), result)),
   )
-  displa__set(
-    q_width,
-    length(cdr(dissym)) + symlength + displa__i(q_width),
-  )
+  displa__set(q_width, length(cdr(dissym)) + symlength + displa__i(q_width))
   revappend(cdr(dissym), result)
 }
 
 ///|
 fn dimension_superscript(form : Value, result : Value) -> Value raise {
   let mut result = result
-  let exp = with_special(q_size, Fix(1L), () => dimension(
-    caddr(form),
-    Nil,
-    q_mparen,
-    q_mparen,
-    Nil,
-    Fix(0L),
-  ))
+  let exp = with_special(q_size, Fix(1L), () => {
+    dimension(caddr(form), Nil, q_mparen, q_mparen, Nil, Fix(0L))
+  })
   let w = displa__i(q_width)
   let h = displa__i(q_height)
   let d = displa__i(q_depth)
   if !atom(cadr(form)) && memq(q_array, cdr(caadr(form))).truthy() {
     if safe_mget(caaadr(form), q_display_indices).truthy() {
       return dimension_superscript(
-        list([
-          first(form),
-          list([list1(q_mprogn), second(form)]),
-          third(form),
-        ]),
+        list([first(form), list([list1(q_mprogn), second(form)]), third(form)]),
         result,
       )
     }
-    let sub = if eq(q_mqapply, caaadr(form)) {
-      cdadr(form)
-    } else {
-      cadr(form)
-    }
+    let sub = if eq(q_mqapply, caaadr(form)) { cdadr(form) } else { cadr(form) }
     let sub = with_specials(
       [(q_lop, q_mparen), (q_break, Nil), (q_size, Fix(1L))],
       () => dimension_list(sub, Nil),
@@ -926,10 +905,7 @@ fn dimension_superscript(form : Value, result : Value) -> Value raise {
     if !displa__checkfit(displa__i(q_width) + displa__max(w, w2)) {
       result = dimension_function(cons(list1(q_d_expt), cdr(form)), result)
     } else {
-      result = cons(
-        cons(Fix(0L), cons(int(displa__i(q_height) + d), exp)),
-        bas,
-      )
+      result = cons(cons(Fix(0L), cons(int(displa__i(q_height) + d), exp)), bas)
       result = cons(
         cons(int(-w), cons(int(-(displa__i(q_depth) + h2)), sub)),
         result,
@@ -966,10 +942,7 @@ fn dimension_superscript(form : Value, result : Value) -> Value raise {
     result = cons(list_star([Fix(0L), int(1 + d), exp]), bas)
     displa__set(q_height, displa__max(1 + h + d, displa__i(q_height)))
   } else {
-    result = cons(
-      list_star([Fix(0L), int(displa__i(q_height) + d), exp]),
-      bas,
-    )
+    result = cons(list_star([Fix(0L), int(displa__i(q_height) + d), exp]), bas)
     displa__set(q_height, h + d + displa__i(q_height))
   }
   update_heights(symval(q_height), symval(q_depth)) |> ignore
@@ -996,7 +969,11 @@ fn dsumprod(
   let mut w = displa__i(q_width)
   let mut h = displa__i(q_height)
   let mut d = displa__i(q_depth)
-  let (str, to) : (String, Value) = if lsum { (" in ", Str("")) } else { (" = ", nth(4, form)) }
+  let (str, to) : (String, Value) = if lsum {
+    (" in ", Str(""))
+  } else {
+    (" = ", nth(4, form))
+  }
   dummy2 = displa__push(str, dummy2)
   // format the lower limit
   dummy2 = dimension(cadddr(form), dummy2, q_mequal, q_mparen, Nil, Fix(0L))
@@ -1047,14 +1024,16 @@ fn dsumprod(
 
 ///|
 fn dim_mdefine(form : Value, result : Value) -> Value raise {
-  with_specials([(q_d_noundisp, t), (q_d_stringdisp, t)], () => dimension_infix(
-    if cdddr(form).truthy() {
-      list([car(form), cadr(form), cons(list1(q_mprogn), cddr(form))])
-    } else {
-      form
-    },
-    result,
-  ))
+  with_specials([(q_d_noundisp, t), (q_d_stringdisp, t)], () => {
+    dimension_infix(
+      if cdddr(form).truthy() {
+        list([car(form), cadr(form), cons(list1(q_mprogn), cddr(form))])
+      } else {
+        form
+      },
+      result,
+    )
+  })
 }
 
 ///|
@@ -1104,7 +1083,14 @@ fn dim_mquotient(form : Value, result : Value) -> Value raise {
   if !displa__checkfit(w) {
     return dimension_nary(form, result)
   }
-  let den = dimension(caddr(form), Nil, q_mparen, q_mparen, Nil, symval(q_right))
+  let den = dimension(
+    caddr(form),
+    Nil,
+    q_mparen,
+    q_mparen,
+    Nil,
+    symval(q_right),
+  )
   if !displa__checkfit(displa__i(q_width)) {
     return dimension_nary(form, result)
   }
@@ -1441,7 +1427,7 @@ fn dmderivlong(form : Value, result : Value) -> Value raise {
 ///|
 /// An alist whose key represents the unicode character we're looking for
 /// and whose value is the Unicode code for the corresponding character.
-let displa__unicode_alist : Array[(String, Int)] = [
+let displa__unicode_alist : Array[(String, Int32)] = [
   ("box-drawings-light-vertical", 0x2502),
   ("box-drawings-light-horizontal", 0x2500),
   ("box-drawings-light-down-and-right", 0x250c),
@@ -1473,7 +1459,9 @@ fn get_unicode_char(char_keyword : Value) -> Value raise {
       return Char(code_char(e.1))
     }
   }
-  raise LispError::SimpleError("Unknown char keyword: " + prin1_to_string(char_keyword))
+  raise LispError::SimpleError(
+    "Unknown char keyword: " + prin1_to_string(char_keyword),
+  )
 }
 
 ///|
@@ -1540,15 +1528,21 @@ fn displa__dim_sum(
   pos_sign : Char,
 ) -> Value raise {
   // If only 0 or 1 arguments, then print "+"() or +A
-  if cddr(form) is Nil &&
-    !memq(cadar(form), list([q_trunc, q_exact])).truthy() {
+  if cddr(form) is Nil && !memq(cadar(form), list([q_trunc, q_exact])).truthy() {
     if cdr(form) is Nil {
       return dimension_function(form, result)
     } else {
       return dimension_prefix(cons(list1(unary), cdr(form)), result)
     }
   }
-  let mut result = dimension(cadr(form), result, symval(q_lop), op, Fix(0L), Fix(0L))
+  let mut result = dimension(
+    cadr(form),
+    result,
+    symval(q_lop),
+    op,
+    Fix(0L),
+    Fix(0L),
+  )
   checkbreak(result, symval(q_width)) |> ignore
   let mut l = cddr(form)
   let mut w = displa__i(q_width)
@@ -1686,7 +1680,14 @@ fn dim_mcond(form : Value, result : Value) -> Value raise {
   let mut d = displa__i(q_depth)
   checkbreak(result, int(w)) |> ignore
   result = displa__push(" then ", result)
-  result = dimension(caddr(form), result, q_mcond, q_mparen, int(6 + w), Fix(0L))
+  result = dimension(
+    caddr(form),
+    result,
+    q_mcond,
+    q_mparen,
+    int(6 + w),
+    Fix(0L),
+  )
   w = 6 + w + displa__i(q_width)
   h = displa__max(h, displa__i(q_height))
   d = displa__max(d, displa__i(q_depth))
@@ -1753,7 +1754,7 @@ fn dim_mdo(form : Value, result : Value) -> Value raise {
   let mut h = 0
   let mut d = 0
   let mut brkflag = false
-  let upd = (k : Int) => {
+  let upd = (k : Int32) => {
     w = k + w + displa__i(q_width)
     h = displa__max(h, displa__i(q_height))
     d = displa__max(d, displa__i(q_depth))
@@ -1811,7 +1812,14 @@ fn dim_mdo(form : Value, result : Value) -> Value raise {
       result = displa__push("while ", result)
       result = cons(
         Char(' '),
-        dimension(cadr(cadddr(form)), result, q_mdo, q_mparen, int(7 + w), Fix(0L)),
+        dimension(
+          cadr(cadddr(form)),
+          result,
+          q_mdo,
+          q_mparen,
+          int(7 + w),
+          Fix(0L),
+        ),
       )
       upd(7)
     } else {
@@ -1848,7 +1856,7 @@ fn dim_mdoin(form : Value, result : Value) -> Value raise {
   let mut w = 4 + displa__i(q_width)
   let mut h = displa__i(q_height)
   let mut d = displa__i(q_depth)
-  let upd = (k : Int) => {
+  let upd = (k : Int32) => {
     w = k + w + displa__i(q_width)
     h = displa__max(h, displa__i(q_height))
     d = displa__max(d, displa__i(q_depth))
@@ -1980,7 +1988,8 @@ fn dim__dolmatrix(form : Value, result : Value) -> Value raise {
           ),
         )
         |> ignore
-        rplaca(cs, int(displa__max(displa__i(q_width), to_int(car(cs))))) |> ignore
+        rplaca(cs, int(displa__max(displa__i(q_width), to_int(car(cs)))))
+        |> ignore
       }
       c = cdr(c)
       nc = cdr(nc)
@@ -2013,7 +2022,12 @@ fn dim__dolmatrix(form : Value, result : Value) -> Value raise {
 }
 
 ///|
-fn matout(dmstr : Value, cstr : Value, rstr : Value, result : Value) -> Value raise {
+fn matout(
+  dmstr : Value,
+  cstr : Value,
+  rstr : Value,
+  result : Value,
+) -> Value raise {
   let brackets = symval(q_d_display_matrix_brackets).truthy()
   let pad_h = symval(q_d_display_matrix_padding_horizontal).truthy()
   let unicode = display2d_unicode_enabled().truthy()
@@ -2051,14 +2065,7 @@ fn matout(dmstr : Value, cstr : Value, rstr : Value, result : Value) -> Value ra
     result = cons(
       list([
         int(
-          (if pad_h {
-            2
-          } else if cdr(c).truthy() {
-            0
-          } else {
-            1
-          }) +
-          (cc - w),
+          (if pad_h { 2 } else if cdr(c).truthy() { 0 } else { 1 }) + (cc - w),
         ),
         Fix(0L),
       ]),
@@ -2100,10 +2107,9 @@ fn dim_determinant(form : Value, result : Value) -> Value raise {
   if symval(q_d_display_determinant_bars).truthy() &&
     length(a) == 1 &&
     d_matrixp(first(a)).truthy() {
-    with_special(q_d_display_matrix_brackets, Nil, () => dim_mabs(
-      list([list1(q_mabs), first(a)]),
-      result,
-    ))
+    with_special(q_d_display_matrix_brackets, Nil, () => {
+      dim_mabs(list([list1(q_mabs), first(a)]), result)
+    })
   } else {
     dimension_function(form, result)
   }
@@ -2197,12 +2203,14 @@ fn dim_mlabox_unicode(form : Value, result : Value) -> Value raise {
 ///|
 /// The label characters of a labelled box, as many as fit in WIDTH, in
 /// reverse order, and how many were taken.
-fn displa__label_chars(label : Value, width : Int) -> (Value, Int) raise {
+fn displa__label_chars(label : Value, width : Int32) -> (Value, Int32) raise {
   let mut l = mapcar(
-    s => match s {
-      Sym(_) => displa__first_char(Str(symbol_name(s)))
-      Char(_) => s
-      _ => Nil
+    s => {
+      match s {
+        Sym(_) => displa__first_char(Str(symbol_name(s)))
+        Char(_) => s
+        _ => Nil
+      }
     },
     makstring(label),
   )
@@ -2327,7 +2335,14 @@ fn dim_mlabox_ascii(form : Value, result : Value) -> Value raise {
 ///|
 fn dim_mtext(form : Value, result : Value) -> Value raise {
   if cddr(form) is Nil {
-    dimension(cadr(form), result, symval(q_lop), symval(q_rop), Fix(0L), Fix(0L))
+    dimension(
+      cadr(form),
+      result,
+      symval(q_lop),
+      symval(q_rop),
+      Fix(0L),
+      Fix(0L),
+    )
   } else {
     dimension_nary(form, result)
   }
@@ -2371,7 +2386,8 @@ fn dim_mlabel(form : Value, result : Value) -> Value raise {
     d = displa__i(q_depth)
   }
   let r0 = result
-  with_special(q_level, symval(q_d_linel), () => checkbreak(r0, int(w))) |> ignore
+  with_special(q_level, symval(q_d_linel), () => checkbreak(r0, int(w)))
+  |> ignore
   let dummy = list([Fix(0L), Fix(0L)])
   result = dimension(
     caddr(form),

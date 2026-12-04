@@ -35,9 +35,7 @@ fn residu__andmapcar(f : (Value) -> Value raise, l : Value) -> Value raise {
 ///
 /// Finally, the fourth part is NIL, unless *semirat* is T.
 fn polelist(d : Value, region : Value, region1 : Value) -> Value raise {
-  residu__polelist(symval(q_var), d, region, region1, fn(e) {
-    solvecase(e)
-  })
+  residu__polelist(symval(q_var), d, region, region1, e => solvecase(e))
 }
 
 ///|
@@ -88,10 +86,7 @@ fn residu__polelist(
       // Push (pole (x - pole)^d) onto the list CF.
       cf = cons(
         pole,
-        cons(
-          power_star(add2_star(var1, mul2_star(Fix(-1L), pole)), d),
-          cf,
-        ),
+        cons(power_star(add2_star(var1, mul2_star(Fix(-1L), pole)), d), cf),
       )
     }
     // Don't change the order of clauses here.  We want to call REGION
@@ -136,7 +131,7 @@ fn polelist_var(
   region : Value,
   region1 : Value,
 ) -> Value raise {
-  residu__polelist(var1, d, region, region1, fn(e) { solvecase_var(e, var1) })
+  residu__polelist(var1, d, region, region1, e => solvecase_var(e, var1))
 }
 
 ///|
@@ -149,7 +144,7 @@ fn solvecase_var(e : Value, var1 : Value) -> Value raise {
   if !among(var1, e).truthy() {
     Nil
   } else {
-    with_specials([(q_n_starfailures, Nil), (q_n_starroots, Nil)], fn() {
+    with_specials([(q_n_starfailures, Nil), (q_n_starroots, Nil)], () => {
       solve(e, var1, Fix(1L)) |> ignore
       if symval(q_n_starfailures).truthy() {
         q_failure
@@ -211,10 +206,7 @@ fn res(n : Value, d : Value, region : Value, region1 : Value) -> Value raise {
     // Compute the sum of the residues of n/d for the roots not in
     // REGION nor REGION1.
     addn(
-      mapcar(
-        pole => d_residue(div_star(n, d), symval(q_var), pole),
-        caddr(pl),
-      ),
+      mapcar(pole => d_residue(div_star(n, d), symval(q_var), pole), caddr(pl)),
       Nil,
     )
   } else {
@@ -251,7 +243,7 @@ fn res_var(
     // the plog simplifier from simplifying plog until the pole has been
     // substituted in when computing the residue.
     addn(
-      with_special(q_var, var1, fn() {
+      with_special(q_var, var1, () => {
         residue_var(
           var1,
           n,
@@ -274,10 +266,7 @@ fn res_var(
     Fix(0L)
   }
   let c = if caddr(pl).truthy() {
-    addn(
-      mapcar(pole => d_residue(div_star(n, d), var1, pole), caddr(pl)),
-      Nil,
-    )
+    addn(mapcar(pole => d_residue(div_star(n, d), var1, pole), caddr(pl)), Nil)
   } else {
     Nil
   }
@@ -319,10 +308,7 @@ fn residue_var(
       pl,
     )
   } else {
-    mapcar(
-      j => resm1_var(var1, div_star(symval(q_zn), factors), car(j)),
-      pl,
-    )
+    mapcar(j => resm1_var(var1, div_star(symval(q_zn), factors), car(j)), pl)
   }
 }
 
@@ -468,8 +454,14 @@ fn resprog_var(var1 : Value, p1b : Value, p2b : Value) -> Value raise {
       ptimes(f2, psimp(car(p1b), cdddr(p1b))),
       ptimes(f1, ptimes(zeropolb, psimp(car(p2b), cdddr(p2b)))),
     )
-    coef1r = pdifference(ptimes(f2, coef1r), ptimes(ptimes(f1, coef2r), zeropolb))
-    coef1s = pdifference(ptimes(f2, coef1s), ptimes(ptimes(f1, coef2s), zeropolb))
+    coef1r = pdifference(
+      ptimes(f2, coef1r),
+      ptimes(ptimes(f1, coef2r), zeropolb),
+    )
+    coef1s = pdifference(
+      ptimes(f2, coef1s),
+      ptimes(ptimes(f1, coef2s), zeropolb),
+    )
   }
   Nil
 }
@@ -551,7 +543,7 @@ fn d_residue(e : Value, var_ : Value, p : Value) -> Value raise {
     d_nounify(q_d_residue) |> ignore
     list([list1(q_p_residue), e, symval(q_var), p])
   } else {
-    with_specials([(q_sn_star, Nil), (q_sd_star, Nil)], fn() {
+    with_specials([(q_sn_star, Nil), (q_sd_star, Nil)], () => {
       if mtimesp(e).truthy() &&
         residu__andmapcar(x => snumden(x), cdr(e)).truthy() {
         set(q_nn_star, muln(symval(q_sn_star), Nil)) |> ignore
@@ -572,8 +564,8 @@ fn resm1(e : Value, pole : Value) -> Value raise {
 ///|
 fn resm1_var(var1 : Value, e : Value, pole : Value) -> Value raise {
   // Call taylor with silent-taylor-flag t and catch an error.
-  let e = catch_tag(q_taylor_catch, fn() {
-    with_special(q_silent_taylor_flag, t, fn() {
+  let e = catch_tag(q_taylor_catch, () => {
+    with_special(q_silent_taylor_flag, t, () => {
       // Things like residue(s/(s^2-a^2),s,a) fails if use -1.
       d_taylor(e, list3(var1, pole, Fix(1L)))
     })

@@ -2,32 +2,42 @@
 // share/lapack/{blas,lapack}/ztrmv.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let ztrmv_zero : Complex = cplx(0.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZTRMV (share/lapack/{blas,lapack}/ztrmv.lisp).
-pub fn ztrmv(uplo : String, trans : String, diag : String, n : Int, a : FixedArray[Complex], a_off : Int, lda : Int, x : FixedArray[Complex], x_off : Int, incx : Int) -> Unit {
+pub fn ztrmv(
+  uplo : String,
+  trans : String,
+  diag : String,
+  n : Int32,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  x : FixedArray[Complex],
+  x_off : Int32,
+  incx : Int32,
+) -> Unit {
   let mut noconj : Bool = false
   let mut nounit : Bool = false
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut ix : Int = 0
-  let mut j : Int = 0
-  let mut jx : Int = 0
-  let mut kx : Int = 0
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jx : Int32 = 0
+  let mut kx : Int32 = 0
   let mut temp : Complex = cplx(0.0, 0.0)
   info = 0
-  if !(lsame(uplo, "U")) && !(lsame(uplo, "L")) {
+  if !lsame(uplo, "U") && !lsame(uplo, "L") {
     info = 1
-  } else if !(lsame(trans, "N")) && !(lsame(trans, "T")) && !(lsame(trans, "C")) {
+  } else if !lsame(trans, "N") && !lsame(trans, "T") && !lsame(trans, "C") {
     info = 2
-  } else if !(lsame(diag, "U")) && !(lsame(diag, "N")) {
+  } else if !lsame(diag, "U") && !lsame(diag, "N") {
     info = 3
   } else if n < 0 {
     info = 4
-  } else if lda < (i_max(1, n)) {
+  } else if lda < i_max(1, n) {
     info = 6
   } else if incx == 0 {
     info = 8
@@ -42,7 +52,7 @@ pub fn ztrmv(uplo : String, trans : String, diag : String, n : Int, a : FixedArr
   noconj = lsame(trans, "T")
   nounit = lsame(diag, "N")
   if incx <= 0 {
-    kx = 1 - ((n - 1) * incx)
+    kx = 1 - (n - 1) * incx
   } else if incx != 1 {
     kx = 1
   }
@@ -54,15 +64,21 @@ pub fn ztrmv(uplo : String, trans : String, diag : String, n : Int, a : FixedArr
         while cnt2 > 0 {
           if !c_eq(x[x_off + (j - 1)], ztrmv_zero) {
             temp = x[x_off + (j - 1)]
-            let mut cnt3 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
+            let mut cnt3 = i_max(0, (j + -1 - 1 + 1) / 1)
             i = 1
             while cnt3 > 0 {
-              x[x_off + (i - 1)] = c_add(x[x_off + (i - 1)], c_mul(temp, a[a_off + ((i - 1) + lda * (j - 1))]))
+              x[x_off + (i - 1)] = c_add(
+                x[x_off + (i - 1)],
+                c_mul(temp, a[a_off + (i - 1 + lda * (j - 1))]),
+              )
               i = i + 1
               cnt3 = cnt3 - 1
             }
             if nounit {
-              x[x_off + (j - 1)] = c_mul(x[x_off + (j - 1)], a[a_off + ((j - 1) + lda * (j - 1))])
+              x[x_off + (j - 1)] = c_mul(
+                x[x_off + (j - 1)],
+                a[a_off + (j - 1 + lda * (j - 1))],
+              )
             }
           }
           j = j + 1
@@ -76,16 +92,22 @@ pub fn ztrmv(uplo : String, trans : String, diag : String, n : Int, a : FixedArr
           if !c_eq(x[x_off + (jx - 1)], ztrmv_zero) {
             temp = x[x_off + (jx - 1)]
             ix = kx
-            let mut cnt5 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
+            let mut cnt5 = i_max(0, (j + -1 - 1 + 1) / 1)
             i = 1
             while cnt5 > 0 {
-              x[x_off + (ix - 1)] = c_add(x[x_off + (ix - 1)], c_mul(temp, a[a_off + ((i - 1) + lda * (j - 1))]))
+              x[x_off + (ix - 1)] = c_add(
+                x[x_off + (ix - 1)],
+                c_mul(temp, a[a_off + (i - 1 + lda * (j - 1))]),
+              )
               ix = ix + incx
               i = i + 1
               cnt5 = cnt5 - 1
             }
             if nounit {
-              x[x_off + (jx - 1)] = c_mul(x[x_off + (jx - 1)], a[a_off + ((j - 1) + lda * (j - 1))])
+              x[x_off + (jx - 1)] = c_mul(
+                x[x_off + (jx - 1)],
+                a[a_off + (j - 1 + lda * (j - 1))],
+              )
             }
           }
           jx = jx + incx
@@ -93,197 +115,239 @@ pub fn ztrmv(uplo : String, trans : String, diag : String, n : Int, a : FixedArr
           cnt4 = cnt4 - 1
         }
       }
+    } else if incx == 1 {
+      let mut cnt6 = i_max(0, (1 - n + -1) / -1)
+      j = n
+      while cnt6 > 0 {
+        if !c_eq(x[x_off + (j - 1)], ztrmv_zero) {
+          temp = x[x_off + (j - 1)]
+          let mut cnt7 = i_max(0, (j + 1 - n + -1) / -1)
+          i = n
+          while cnt7 > 0 {
+            x[x_off + (i - 1)] = c_add(
+              x[x_off + (i - 1)],
+              c_mul(temp, a[a_off + (i - 1 + lda * (j - 1))]),
+            )
+            i = i + -1
+            cnt7 = cnt7 - 1
+          }
+          if nounit {
+            x[x_off + (j - 1)] = c_mul(
+              x[x_off + (j - 1)],
+              a[a_off + (j - 1 + lda * (j - 1))],
+            )
+          }
+        }
+        j = j + -1
+        cnt6 = cnt6 - 1
+      }
     } else {
-      if incx == 1 {
-        let mut cnt6 = i_max(0, (1 - n + -1) / -1)
-        j = n
-        while cnt6 > 0 {
-          if !c_eq(x[x_off + (j - 1)], ztrmv_zero) {
-            temp = x[x_off + (j - 1)]
-            let mut cnt7 = i_max(0, ((j + 1) - n + -1) / -1)
-            i = n
-            while cnt7 > 0 {
-              x[x_off + (i - 1)] = c_add(x[x_off + (i - 1)], c_mul(temp, a[a_off + ((i - 1) + lda * (j - 1))]))
-              i = i + (-1)
-              cnt7 = cnt7 - 1
-            }
-            if nounit {
-              x[x_off + (j - 1)] = c_mul(x[x_off + (j - 1)], a[a_off + ((j - 1) + lda * (j - 1))])
-            }
+      kx = kx + (n - 1) * incx
+      jx = kx
+      let mut cnt8 = i_max(0, (1 - n + -1) / -1)
+      j = n
+      while cnt8 > 0 {
+        if !c_eq(x[x_off + (jx - 1)], ztrmv_zero) {
+          temp = x[x_off + (jx - 1)]
+          ix = kx
+          let mut cnt9 = i_max(0, (j + 1 - n + -1) / -1)
+          i = n
+          while cnt9 > 0 {
+            x[x_off + (ix - 1)] = c_add(
+              x[x_off + (ix - 1)],
+              c_mul(temp, a[a_off + (i - 1 + lda * (j - 1))]),
+            )
+            ix = ix - incx
+            i = i + -1
+            cnt9 = cnt9 - 1
           }
-          j = j + (-1)
-          cnt6 = cnt6 - 1
-        }
-      } else {
-        kx = kx + ((n - 1) * incx)
-        jx = kx
-        let mut cnt8 = i_max(0, (1 - n + -1) / -1)
-        j = n
-        while cnt8 > 0 {
-          if !c_eq(x[x_off + (jx - 1)], ztrmv_zero) {
-            temp = x[x_off + (jx - 1)]
-            ix = kx
-            let mut cnt9 = i_max(0, ((j + 1) - n + -1) / -1)
-            i = n
-            while cnt9 > 0 {
-              x[x_off + (ix - 1)] = c_add(x[x_off + (ix - 1)], c_mul(temp, a[a_off + ((i - 1) + lda * (j - 1))]))
-              ix = ix - incx
-              i = i + (-1)
-              cnt9 = cnt9 - 1
-            }
-            if nounit {
-              x[x_off + (jx - 1)] = c_mul(x[x_off + (jx - 1)], a[a_off + ((j - 1) + lda * (j - 1))])
-            }
+          if nounit {
+            x[x_off + (jx - 1)] = c_mul(
+              x[x_off + (jx - 1)],
+              a[a_off + (j - 1 + lda * (j - 1))],
+            )
           }
-          jx = jx - incx
-          j = j + (-1)
-          cnt8 = cnt8 - 1
         }
+        jx = jx - incx
+        j = j + -1
+        cnt8 = cnt8 - 1
       }
     }
-  } else {
-    if lsame(uplo, "U") {
-      if incx == 1 {
-        let mut cnt10 = i_max(0, (1 - n + -1) / -1)
-        j = n
-        while cnt10 > 0 {
-          temp = x[x_off + (j - 1)]
-          if noconj {
-            if nounit {
-              temp = c_mul(temp, a[a_off + ((j - 1) + lda * (j - 1))])
-            }
-            let mut cnt11 = i_max(0, (1 - (j + (-1)) + -1) / -1)
-            i = j + (-1)
-            while cnt11 > 0 {
-              temp = c_add(temp, c_mul(a[a_off + ((i - 1) + lda * (j - 1))], x[x_off + (i - 1)]))
-              i = i + (-1)
-              cnt11 = cnt11 - 1
-            }
-          } else {
-            if nounit {
-              temp = c_mul(temp, c_conj(a[a_off + ((j - 1) + lda * (j - 1))]))
-            }
-            let mut cnt12 = i_max(0, (1 - (j + (-1)) + -1) / -1)
-            i = j + (-1)
-            while cnt12 > 0 {
-              temp = c_add(temp, c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), x[x_off + (i - 1)]))
-              i = i + (-1)
-              cnt12 = cnt12 - 1
-            }
+  } else if lsame(uplo, "U") {
+    if incx == 1 {
+      let mut cnt10 = i_max(0, (1 - n + -1) / -1)
+      j = n
+      while cnt10 > 0 {
+        temp = x[x_off + (j - 1)]
+        if noconj {
+          if nounit {
+            temp = c_mul(temp, a[a_off + (j - 1 + lda * (j - 1))])
           }
-          x[x_off + (j - 1)] = temp
-          j = j + (-1)
-          cnt10 = cnt10 - 1
-        }
-      } else {
-        jx = kx + ((n - 1) * incx)
-        let mut cnt13 = i_max(0, (1 - n + -1) / -1)
-        j = n
-        while cnt13 > 0 {
-          temp = x[x_off + (jx - 1)]
-          ix = jx
-          if noconj {
-            if nounit {
-              temp = c_mul(temp, a[a_off + ((j - 1) + lda * (j - 1))])
-            }
-            let mut cnt14 = i_max(0, (1 - (j + (-1)) + -1) / -1)
-            i = j + (-1)
-            while cnt14 > 0 {
-              ix = ix - incx
-              temp = c_add(temp, c_mul(a[a_off + ((i - 1) + lda * (j - 1))], x[x_off + (ix - 1)]))
-              i = i + (-1)
-              cnt14 = cnt14 - 1
-            }
-          } else {
-            if nounit {
-              temp = c_mul(temp, c_conj(a[a_off + ((j - 1) + lda * (j - 1))]))
-            }
-            let mut cnt15 = i_max(0, (1 - (j + (-1)) + -1) / -1)
-            i = j + (-1)
-            while cnt15 > 0 {
-              ix = ix - incx
-              temp = c_add(temp, c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), x[x_off + (ix - 1)]))
-              i = i + (-1)
-              cnt15 = cnt15 - 1
-            }
+          let mut cnt11 = i_max(0, (1 - (j + -1) + -1) / -1)
+          i = j + -1
+          while cnt11 > 0 {
+            temp = c_add(
+              temp,
+              c_mul(a[a_off + (i - 1 + lda * (j - 1))], x[x_off + (i - 1)]),
+            )
+            i = i + -1
+            cnt11 = cnt11 - 1
           }
-          x[x_off + (jx - 1)] = temp
-          jx = jx - incx
-          j = j + (-1)
-          cnt13 = cnt13 - 1
+        } else {
+          if nounit {
+            temp = c_mul(temp, c_conj(a[a_off + (j - 1 + lda * (j - 1))]))
+          }
+          let mut cnt12 = i_max(0, (1 - (j + -1) + -1) / -1)
+          i = j + -1
+          while cnt12 > 0 {
+            temp = c_add(
+              temp,
+              c_mul(
+                c_conj(a[a_off + (i - 1 + lda * (j - 1))]),
+                x[x_off + (i - 1)],
+              ),
+            )
+            i = i + -1
+            cnt12 = cnt12 - 1
+          }
         }
+        x[x_off + (j - 1)] = temp
+        j = j + -1
+        cnt10 = cnt10 - 1
       }
     } else {
-      if incx == 1 {
-        let mut cnt16 = i_max(0, (n - 1 + 1) / 1)
-        j = 1
-        while cnt16 > 0 {
-          temp = x[x_off + (j - 1)]
-          if noconj {
-            if nounit {
-              temp = c_mul(temp, a[a_off + ((j - 1) + lda * (j - 1))])
-            }
-            let mut cnt17 = i_max(0, (n - (j + 1) + 1) / 1)
-            i = j + 1
-            while cnt17 > 0 {
-              temp = c_add(temp, c_mul(a[a_off + ((i - 1) + lda * (j - 1))], x[x_off + (i - 1)]))
-              i = i + 1
-              cnt17 = cnt17 - 1
-            }
-          } else {
-            if nounit {
-              temp = c_mul(temp, c_conj(a[a_off + ((j - 1) + lda * (j - 1))]))
-            }
-            let mut cnt18 = i_max(0, (n - (j + 1) + 1) / 1)
-            i = j + 1
-            while cnt18 > 0 {
-              temp = c_add(temp, c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), x[x_off + (i - 1)]))
-              i = i + 1
-              cnt18 = cnt18 - 1
-            }
+      jx = kx + (n - 1) * incx
+      let mut cnt13 = i_max(0, (1 - n + -1) / -1)
+      j = n
+      while cnt13 > 0 {
+        temp = x[x_off + (jx - 1)]
+        ix = jx
+        if noconj {
+          if nounit {
+            temp = c_mul(temp, a[a_off + (j - 1 + lda * (j - 1))])
           }
-          x[x_off + (j - 1)] = temp
-          j = j + 1
-          cnt16 = cnt16 - 1
+          let mut cnt14 = i_max(0, (1 - (j + -1) + -1) / -1)
+          i = j + -1
+          while cnt14 > 0 {
+            ix = ix - incx
+            temp = c_add(
+              temp,
+              c_mul(a[a_off + (i - 1 + lda * (j - 1))], x[x_off + (ix - 1)]),
+            )
+            i = i + -1
+            cnt14 = cnt14 - 1
+          }
+        } else {
+          if nounit {
+            temp = c_mul(temp, c_conj(a[a_off + (j - 1 + lda * (j - 1))]))
+          }
+          let mut cnt15 = i_max(0, (1 - (j + -1) + -1) / -1)
+          i = j + -1
+          while cnt15 > 0 {
+            ix = ix - incx
+            temp = c_add(
+              temp,
+              c_mul(
+                c_conj(a[a_off + (i - 1 + lda * (j - 1))]),
+                x[x_off + (ix - 1)],
+              ),
+            )
+            i = i + -1
+            cnt15 = cnt15 - 1
+          }
+        }
+        x[x_off + (jx - 1)] = temp
+        jx = jx - incx
+        j = j + -1
+        cnt13 = cnt13 - 1
+      }
+    }
+  } else if incx == 1 {
+    let mut cnt16 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt16 > 0 {
+      temp = x[x_off + (j - 1)]
+      if noconj {
+        if nounit {
+          temp = c_mul(temp, a[a_off + (j - 1 + lda * (j - 1))])
+        }
+        let mut cnt17 = i_max(0, (n - (j + 1) + 1) / 1)
+        i = j + 1
+        while cnt17 > 0 {
+          temp = c_add(
+            temp,
+            c_mul(a[a_off + (i - 1 + lda * (j - 1))], x[x_off + (i - 1)]),
+          )
+          i = i + 1
+          cnt17 = cnt17 - 1
         }
       } else {
-        jx = kx
-        let mut cnt19 = i_max(0, (n - 1 + 1) / 1)
-        j = 1
-        while cnt19 > 0 {
-          temp = x[x_off + (jx - 1)]
-          ix = jx
-          if noconj {
-            if nounit {
-              temp = c_mul(temp, a[a_off + ((j - 1) + lda * (j - 1))])
-            }
-            let mut cnt20 = i_max(0, (n - (j + 1) + 1) / 1)
-            i = j + 1
-            while cnt20 > 0 {
-              ix = ix + incx
-              temp = c_add(temp, c_mul(a[a_off + ((i - 1) + lda * (j - 1))], x[x_off + (ix - 1)]))
-              i = i + 1
-              cnt20 = cnt20 - 1
-            }
-          } else {
-            if nounit {
-              temp = c_mul(temp, c_conj(a[a_off + ((j - 1) + lda * (j - 1))]))
-            }
-            let mut cnt21 = i_max(0, (n - (j + 1) + 1) / 1)
-            i = j + 1
-            while cnt21 > 0 {
-              ix = ix + incx
-              temp = c_add(temp, c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), x[x_off + (ix - 1)]))
-              i = i + 1
-              cnt21 = cnt21 - 1
-            }
-          }
-          x[x_off + (jx - 1)] = temp
-          jx = jx + incx
-          j = j + 1
-          cnt19 = cnt19 - 1
+        if nounit {
+          temp = c_mul(temp, c_conj(a[a_off + (j - 1 + lda * (j - 1))]))
+        }
+        let mut cnt18 = i_max(0, (n - (j + 1) + 1) / 1)
+        i = j + 1
+        while cnt18 > 0 {
+          temp = c_add(
+            temp,
+            c_mul(
+              c_conj(a[a_off + (i - 1 + lda * (j - 1))]),
+              x[x_off + (i - 1)],
+            ),
+          )
+          i = i + 1
+          cnt18 = cnt18 - 1
         }
       }
+      x[x_off + (j - 1)] = temp
+      j = j + 1
+      cnt16 = cnt16 - 1
+    }
+  } else {
+    jx = kx
+    let mut cnt19 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt19 > 0 {
+      temp = x[x_off + (jx - 1)]
+      ix = jx
+      if noconj {
+        if nounit {
+          temp = c_mul(temp, a[a_off + (j - 1 + lda * (j - 1))])
+        }
+        let mut cnt20 = i_max(0, (n - (j + 1) + 1) / 1)
+        i = j + 1
+        while cnt20 > 0 {
+          ix = ix + incx
+          temp = c_add(
+            temp,
+            c_mul(a[a_off + (i - 1 + lda * (j - 1))], x[x_off + (ix - 1)]),
+          )
+          i = i + 1
+          cnt20 = cnt20 - 1
+        }
+      } else {
+        if nounit {
+          temp = c_mul(temp, c_conj(a[a_off + (j - 1 + lda * (j - 1))]))
+        }
+        let mut cnt21 = i_max(0, (n - (j + 1) + 1) / 1)
+        i = j + 1
+        while cnt21 > 0 {
+          ix = ix + incx
+          temp = c_add(
+            temp,
+            c_mul(
+              c_conj(a[a_off + (i - 1 + lda * (j - 1))]),
+              x[x_off + (ix - 1)],
+            ),
+          )
+          i = i + 1
+          cnt21 = cnt21 - 1
+        }
+      }
+      x[x_off + (jx - 1)] = temp
+      jx = jx + incx
+      j = j + 1
+      cnt19 = cnt19 - 1
     }
   }
 }

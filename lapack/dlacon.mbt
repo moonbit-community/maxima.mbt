@@ -2,9 +2,8 @@
 // share/lapack/{blas,lapack}/dlacon.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let dlacon_itmax : Int = 5
+let dlacon_itmax : Int32 = 5
 
 ///|
 let dlacon_zero : Double = 0.0
@@ -16,32 +15,41 @@ let dlacon_one : Double = 1.0
 let dlacon_two : Double = 2.0
 
 ///|
-let dlacon_jump : Ref[Int] = { val: 0 }
+let dlacon_jump : Ref[Int32] = { val: 0, }
 
 ///|
-let dlacon_jlast : Ref[Int] = { val: 0 }
+let dlacon_jlast : Ref[Int32] = { val: 0, }
 
 ///|
-let dlacon_j : Ref[Int] = { val: 0 }
+let dlacon_j : Ref[Int32] = { val: 0, }
 
 ///|
-let dlacon_iter : Ref[Int] = { val: 0 }
+let dlacon_iter : Ref[Int32] = { val: 0, }
 
 ///|
-let dlacon_i : Ref[Int] = { val: 0 }
+let dlacon_i : Ref[Int32] = { val: 0, }
 
 ///|
-let dlacon_temp : Ref[Double] = { val: 0.0 }
+let dlacon_temp : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlacon_estold : Ref[Double] = { val: 0.0 }
+let dlacon_estold : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlacon_altsgn : Ref[Double] = { val: 0.0 }
+let dlacon_altsgn : Ref[Double] = { val: 0.0, }
 
 ///|
 /// Translated from BLAS/LAPACK routine DLACON (share/lapack/{blas,lapack}/dlacon.lisp).
-pub fn dlacon(n : Int, v : FixedArray[Double], v_off : Int, x : FixedArray[Double], x_off : Int, isgn : FixedArray[Int], est : Double, kase : Int) -> (Double, Int) {
+pub fn dlacon(
+  n : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  isgn : FixedArray[Int32],
+  est : Double,
+  kase : Int32,
+) -> (Double, Int32) {
   let mut est = est
   let mut kase = kase
   let mut pc2 = 0
@@ -52,7 +60,7 @@ pub fn dlacon(n : Int, v : FixedArray[Double], v_off : Int, x : FixedArray[Doubl
           let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
           dlacon_i.val = 1
           while cnt3 > 0 {
-            x[x_off + (dlacon_i.val - 1)] = dlacon_one / (n.to_double())
+            x[x_off + (dlacon_i.val - 1)] = dlacon_one / n.to_double()
             dlacon_i.val = dlacon_i.val + 1
             cnt3 = cnt3 - 1
           }
@@ -97,7 +105,10 @@ pub fn dlacon(n : Int, v : FixedArray[Double], v_off : Int, x : FixedArray[Doubl
         let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
         dlacon_i.val = 1
         while cnt4 > 0 {
-          x[x_off + (dlacon_i.val - 1)] = d_sign(dlacon_one, x[x_off + (dlacon_i.val - 1)])
+          x[x_off + (dlacon_i.val - 1)] = d_sign(
+            dlacon_one,
+            x[x_off + (dlacon_i.val - 1)],
+          )
           isgn[dlacon_i.val - 1] = f_nint(x[x_off + (dlacon_i.val - 1)])
           dlacon_i.val = dlacon_i.val + 1
           cnt4 = cnt4 - 1
@@ -132,7 +143,8 @@ pub fn dlacon(n : Int, v : FixedArray[Double], v_off : Int, x : FixedArray[Doubl
         let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
         dlacon_i.val = 1
         while cnt6 > 0 {
-          if (f_nint(d_sign(dlacon_one, x[x_off + (dlacon_i.val - 1)]))) != isgn[dlacon_i.val - 1] {
+          if f_nint(d_sign(dlacon_one, x[x_off + (dlacon_i.val - 1)])) !=
+            isgn[dlacon_i.val - 1] {
             pc2 = 5
             continue tb1~
           }
@@ -150,7 +162,10 @@ pub fn dlacon(n : Int, v : FixedArray[Double], v_off : Int, x : FixedArray[Doubl
         let mut cnt7 = i_max(0, (n - 1 + 1) / 1)
         dlacon_i.val = 1
         while cnt7 > 0 {
-          x[x_off + (dlacon_i.val - 1)] = d_sign(dlacon_one, x[x_off + (dlacon_i.val - 1)])
+          x[x_off + (dlacon_i.val - 1)] = d_sign(
+            dlacon_one,
+            x[x_off + (dlacon_i.val - 1)],
+          )
           isgn[dlacon_i.val - 1] = f_nint(x[x_off + (dlacon_i.val - 1)])
           dlacon_i.val = dlacon_i.val + 1
           cnt7 = cnt7 - 1
@@ -162,7 +177,9 @@ pub fn dlacon(n : Int, v : FixedArray[Double], v_off : Int, x : FixedArray[Doubl
       6 => {
         dlacon_jlast.val = dlacon_j.val
         dlacon_j.val = idamax(n, x, x_off, 1)
-        if (x[x_off + (dlacon_jlast.val - 1)] != (d_abs(x[x_off + (dlacon_j.val - 1)]))) && (dlacon_iter.val < dlacon_itmax) {
+        if x[x_off + (dlacon_jlast.val - 1)] !=
+          d_abs(x[x_off + (dlacon_j.val - 1)]) &&
+          dlacon_iter.val < dlacon_itmax {
           dlacon_iter.val = dlacon_iter.val + 1
           pc2 = 3
           continue tb1~
@@ -175,7 +192,8 @@ pub fn dlacon(n : Int, v : FixedArray[Double], v_off : Int, x : FixedArray[Doubl
         let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
         dlacon_i.val = 1
         while cnt8 > 0 {
-          x[x_off + (dlacon_i.val - 1)] = dlacon_altsgn.val * (dlacon_one + (((dlacon_i.val - 1).to_double()) / ((n - 1).to_double())))
+          x[x_off + (dlacon_i.val - 1)] = dlacon_altsgn.val *
+            (dlacon_one + (dlacon_i.val - 1).to_double() / (n - 1).to_double())
           dlacon_altsgn.val = -dlacon_altsgn.val
           dlacon_i.val = dlacon_i.val + 1
           cnt8 = cnt8 - 1
@@ -185,7 +203,8 @@ pub fn dlacon(n : Int, v : FixedArray[Double], v_off : Int, x : FixedArray[Doubl
         return (est, kase)
       }
       8 => {
-        dlacon_temp.val = dlacon_two * ((dasum(n, x, x_off, 1)) / ((3 * n).to_double()))
+        dlacon_temp.val = dlacon_two *
+          (dasum(n, x, x_off, 1) / (3 * n).to_double())
         if dlacon_temp.val > est {
           dcopy(n, x, x_off, 1, v, v_off, 1)
           est = dlacon_temp.val
@@ -197,9 +216,7 @@ pub fn dlacon(n : Int, v : FixedArray[Double], v_off : Int, x : FixedArray[Doubl
         kase = 0
         return (est, kase)
       }
-      10 => {
-        return (est, kase)
-      }
+      10 => return (est, kase)
       _ => panic()
     }
   }

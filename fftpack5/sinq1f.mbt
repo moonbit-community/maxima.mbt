@@ -2,27 +2,42 @@
 // share/fftpack5/lisp/sinq1f.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine SINQ1F (share/fftpack5/lisp/sinq1f.lisp).
-pub fn sinq1f(n : Int, inc : Int, x : FixedArray[Double], lenx : Int, wsave : FixedArray[Double], lensav : Int, work : FixedArray[Double], lenwrk : Int, ier : Int) -> Int {
+pub fn sinq1f(
+  n : Int32,
+  inc : Int32,
+  x : FixedArray[Double],
+  lenx : Int32,
+  wsave : FixedArray[Double],
+  lensav : Int32,
+  work : FixedArray[Double],
+  lenwrk : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut ier1 : Int = 0
+  let mut ier1 : Int32 = 0
   let mut xhold : Double = 0.0
-  let mut kc : Int = 0
-  let mut k : Int = 0
-  let mut ns2 : Int = 0
+  let mut kc : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ns2 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         ier = 0
-        if lenx < ((inc * (n + (-1))) + 1) {
+        if lenx < inc * (n + -1) + 1 {
           ier = 1
           xerfft("SINQ1F", 6)
           pc2 = 1
           continue tb1~
-        } else if lensav < (((2 * n) + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4) {
+        } else if lensav <
+          2 * n +
+          f_int(
+            Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4 {
           ier = 2
           xerfft("SINQ1F", 8)
           pc2 = 1
@@ -41,9 +56,9 @@ pub fn sinq1f(n : Int, inc : Int, x : FixedArray[Double], lenx : Int, wsave : Fi
         k = 1
         while cnt3 > 0 {
           kc = n - k
-          xhold = x[(1 - 1) + inc * (k - 1)]
-          x[(1 - 1) + inc * (k - 1)] = x[(1 - 1) + inc * ((kc + 1) - 1)]
-          x[(1 - 1) + inc * ((kc + 1) - 1)] = xhold
+          xhold = x[1 - 1 + inc * (k - 1)]
+          x[1 - 1 + inc * (k - 1)] = x[1 - 1 + inc * (kc + 1 - 1)]
+          x[1 - 1 + inc * (kc + 1 - 1)] = xhold
           k = k + 1
           cnt3 = cnt3 - 1
         }
@@ -51,26 +66,22 @@ pub fn sinq1f(n : Int, inc : Int, x : FixedArray[Double], lenx : Int, wsave : Fi
         ier1 = mv4
         if ier1 != 0 {
           ier = 20
-          xerfft("SINQ1F", (-5))
+          xerfft("SINQ1F", -5)
           pc2 = 1
           continue tb1~
         }
         let mut cnt5 = i_max(0, (n - 2 + 2) / 2)
         k = 2
         while cnt5 > 0 {
-          x[(1 - 1) + inc * (k - 1)] = -x[(1 - 1) + inc * (k - 1)]
+          x[1 - 1 + inc * (k - 1)] = -x[1 - 1 + inc * (k - 1)]
           k = k + 2
           cnt5 = cnt5 - 1
         }
         pc2 = 1
         continue tb1~
       }
-      1 => {
-        return ier
-      }
-      2 => {
-        return ier
-      }
+      1 => return ier
+      2 => return ier
       _ => panic()
     }
   }

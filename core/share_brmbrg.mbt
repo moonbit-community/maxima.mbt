@@ -64,7 +64,10 @@ fn d_bromberg(l1 : Value) -> Value raise {
         )
         |> ignore
       }
-      let f = coerce_bfloat_fun(car(l1), list([list([list1(q_mlist), cadr(l1)])]))
+      let f = coerce_bfloat_fun(
+        car(l1),
+        list([list([list1(q_mlist), cadr(l1)])]),
+      )
       l1 = cdr(l1)
       f
     } else {
@@ -90,7 +93,10 @@ fn d_bromberg(l1 : Value) -> Value raise {
       rr[l] = zero
       let mut i = 1
       while !(i > m) {
-        rr[l] = fpplus(bqeval3(fun, fpplus(fptimes_star(z, intofp(int(i))), a)), rr[l])
+        rr[l] = fpplus(
+          bqeval3(fun, fpplus(fptimes_star(z, intofp(int(i))), a)),
+          rr[l],
+        )
         i = i + 2
       }
       rr[l] = fpscale(fptimes_star(z, rr[l]), int(1))
@@ -98,30 +104,26 @@ fn d_bromberg(l1 : Value) -> Value raise {
       let mut k = l
       while k != 0 {
         y = fpplus(fpscale(y, int(2)), three)
-        tt[k - 1] = fpplus(
-          fpquotient(fpdifference(tt[k], tt[k - 1]), y),
-          tt[k],
-        )
-        rr[k - 1] = fpplus(
-          fpquotient(fpdifference(rr[k], rr[k - 1]), y),
-          rr[k],
-        )
+        tt[k - 1] = fpplus(fpquotient(fpdifference(tt[k], tt[k - 1]), y), tt[k])
+        rr[k - 1] = fpplus(fpquotient(fpdifference(rr[k], rr[k - 1]), y), rr[k])
         k = k - 1
       }
       y = fpscale(fpplus(tt[0], rr[0]), int(-1))
       let cerr = fpabs(fpdifference(tt[0], rr[0]))
-      if (!fplessp(limabs, cerr).truthy() ||
-        !fplessp(
-          lim,
-          fpquotient(
-            cerr,
-            if equal(y, list([int(0), int(0)])) {
-              one
-            } else {
-              fpabs(y)
-            },
-          ),
-        ).truthy()) &&
+      if (
+          !fplessp(limabs, cerr).truthy() ||
+          !fplessp(
+            lim,
+            fpquotient(
+              cerr,
+              if equal(y, list([int(0), int(0)])) {
+                one
+              } else {
+                fpabs(y)
+              },
+            ),
+          ).truthy()
+        ) &&
         num_gt(int(l), symval(q_d_brombergmin)) {
         return bcons(y)
       }

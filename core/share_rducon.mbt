@@ -10,9 +10,7 @@ fn rducon__snoc(l : Value, x : Value) -> Value raise {
 ///|
 /// macro MINUS-CONSTANTP
 fn minus_constantp(x : Value) -> Value raise {
-  lbool(
-    eq(caar(x), q_mtimes) && length(x) == 3 && equal(cadr(x), Fix(-1L)),
-  )
+  lbool(eq(caar(x), q_mtimes) && length(x) == 3 && equal(cadr(x), Fix(-1L)))
 }
 
 ///|
@@ -232,7 +230,7 @@ fn rducon__reduce_power(x : Value, newconst : Value) -> Value raise {
 }
 
 ///|
-fn reduce_constants(x : Value, newconst? : Value = Nil) -> Value raise {
+fn reduce_constants(x : Value, newconst~ : Value = Nil) -> Value raise {
   if d_mapatom(x).truthy() ||
     (
       eq(caar(x), q_mtimes) &&
@@ -402,7 +400,7 @@ fn reduce_constants(x : Value, newconst? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn d_reduce_consts(x : Value, newconstant? : Value = Nil) -> Value raise {
+fn d_reduce_consts(x : Value, newconstant~ : Value = Nil) -> Value raise {
   if atom(x) {
     x
   } else {

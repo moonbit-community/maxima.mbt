@@ -246,7 +246,7 @@ fn ef_cinv(c : Value) -> Value raise {
   } else if numth__eqi(numth__gf_char(), 2) {
     f2_inv(c)
   } else {
-    numth__ef(Nil, fn() { gf_x2n(gf_inv(gf_n2x(c), numth__gf_red())) })
+    numth__ef(Nil, () => gf_x2n(gf_inv(gf_n2x(c), numth__gf_red())))
   }
 }
 
@@ -259,7 +259,7 @@ fn ef_cpow(c : Value, n : Value) -> Value raise {
   } else if numth__eqi(numth__gf_char(), 2) {
     f2_pow(c, n)
   } else {
-    numth__ef(Nil, fn() { gf_x2n(gf_pow(gf_n2x(c), n, numth__gf_red())) })
+    numth__ef(Nil, () => gf_x2n(gf_pow(gf_n2x(c), n, numth__gf_red())))
   }
 }
 
@@ -271,11 +271,11 @@ fn ef_cmod(c : Value) -> Value raise {
     } else if numth__eqi(numth__gf_char(), 2) {
       f2_red(c)
     } else {
-      numth__ef(Nil, fn() { gf_x2n(gf_nred(gf_n2x(c), numth__gf_red())) })
+      numth__ef(Nil, () => gf_x2n(gf_nred(gf_n2x(c), numth__gf_red())))
     }
   } else {
     let c = ef_cmod(num_abs(c))
-    numth__ef(t, fn() { gf_ctimes(one_minus(numth__gf_char()), c) })
+    numth__ef(t, () => gf_ctimes(one_minus(numth__gf_char()), c))
   }
 }
 
@@ -288,9 +288,7 @@ fn ef_ctimes(a : Value, b : Value) -> Value raise {
   } else if numth__eqi(numth__gf_char(), 2) {
     f2_times(a, b)
   } else {
-    numth__ef(Nil, fn() {
-      gf_x2n(gf_times(gf_n2x(a), gf_n2x(b), numth__gf_red()))
-    })
+    numth__ef(Nil, () => gf_x2n(gf_times(gf_n2x(a), gf_n2x(b), numth__gf_red())))
   }
 }
 
@@ -303,7 +301,7 @@ fn ef_cplus_b(a : Value, b : Value) -> Value raise {
   } else if symval(q_ear_gf_logs_q).truthy() {
     ef_cplus_by_table(a, b)
   } else {
-    numth__ef(Nil, fn() { gf_x2n(gf_nplus(gf_n2x(a), gf_n2x(b))) })
+    numth__ef(Nil, () => gf_x2n(gf_nplus(gf_n2x(a), gf_n2x(b))))
   }
 }
 
@@ -318,7 +316,7 @@ fn ef_cminus_b(a : Value) -> Value raise {
   } else if symval(q_ear_gf_logs_q).truthy() {
     ef_cminus_by_table(a)
   } else {
-    numth__ef(Nil, fn() { gf_x2n(gf_nminus(gf_n2x(a))) })
+    numth__ef(Nil, () => gf_x2n(gf_nminus(gf_n2x(a))))
   }
 }
 
@@ -419,10 +417,7 @@ fn ef_cpow_by_table(c : Value, n : Value) -> Value raise {
   } else {
     numth__svref(
       symval(q_d_gf_powers),
-      num_mod(
-        num_mul(n, numth__svref(symval(q_d_gf_logs), c)),
-        numth__gf_ord(),
-      ),
+      num_mod(num_mul(n, numth__svref(symval(q_d_gf_logs), c)), numth__gf_ord()),
     )
   }
 }
@@ -555,9 +550,9 @@ fn f2_divide(a : Value, b : Value) -> (Value, Value) raise {
 /// deprecated
 fn d_gf_set(
   p : Value,
-  a1? : Value = Nil,
-  a2? : Value = Nil,
-  a3? : Value = Nil,
+  a1~ : Value = Nil,
+  a2~ : Value = Nil,
+  a3~ : Value = Nil,
 ) -> Value raise {
   format(
     t,
@@ -580,13 +575,13 @@ fn d_gf_set(
 /// opt: *gf-exp*, *gf-red*, *gf-fs-ord*
 fn d_gf_set_data(
   p : Value,
-  a1? : Value = Nil,
-  a2? : Value = Nil,
-  a3? : Value = Nil,
+  a1~ : Value = Nil,
+  a2~ : Value = Nil,
+  a3~ : Value = Nil,
 ) -> Value raise {
   ignore(a2)
   ignore(a3) // remove a2 a3 in next versions
-  numth__ef(Nil, fn() {
+  numth__ef(Nil, () => {
     if !(integerp(p) && primep(p).truthy()) {
       numth__err(
         "`gf_set_data': Field characteristic must be a prime number.",
@@ -644,7 +639,7 @@ fn d_gf_set_data(
       },
     )
     |> ignore
-    numth__nofaclim(fn() {
+    numth__nofaclim(() => {
       let fs = get_factor_list(numth__gf_ord())
       set(q_ear_gf_fs_ord, numth__sort_car(fs)) // .. [pi, ei] ..
     })
@@ -684,20 +679,20 @@ fn d_gf_set_data(
 
 ///|
 fn gf_set_rat_header() -> Value raise {
-  numth__with_modulus(Nil, fn() {
+  numth__with_modulus(Nil, () => {
     set(q_ear_gf_rat_header, car(d_rat(q_d_x, Nil)))
   })
 }
 
 ///|
 fn gf_p2x_red(p : Value, fun : Value) -> Value raise {
-  numth__with_modulus(Nil, fn() {
+  numth__with_modulus(Nil, () => {
     let mut x = car(prep1(p))
     let ok = listp(x) &&
-      {
+      ({
         x = cdr(x)
         every(c => numberp(c), x)
-      }
+      })
     if !ok {
       numth__err("`~m': Not suitable as reduction polynomial: ~m", [fun, p])
       |> ignore
@@ -719,7 +714,7 @@ fn gf_p2x_red(p : Value, fun : Value) -> Value raise {
 fn d_ef_set_data(red : Value) -> Value raise {
   ef_gf_field_q(Str("ef_set_data")) |> ignore
   d_ef_unset() |> ignore
-  numth__ef(t, fn() {
+  numth__ef(t, () => {
     set(q_ear_ef_red, gf_p2x_red(red, Str("ef_set_data"))) |> ignore
     set(q_ear_ef_exp, car(numth__ef_red())) |> ignore
     set(q_ear_ef_card, expt(numth__gf_card(), symval(q_ear_ef_exp))) |> ignore
@@ -737,7 +732,7 @@ fn d_ef_set_data(red : Value) -> Value raise {
       },
     )
     |> ignore
-    numth__nofaclim(fn() {
+    numth__nofaclim(() => {
       let fs = get_factor_list(symval(q_ear_ef_ord))
       set(q_ear_ef_fs_ord, numth__sort_car(fs))
     })
@@ -750,10 +745,7 @@ fn d_ef_set_data(red : Value) -> Value raise {
     set(
       q_ear_ef_prim,
       if numth__eqi(symval(q_ear_ef_exp), 1) {
-        list2(
-          Fix(0L),
-          numth__ef(Nil, fn() { gf_x2n(symval(q_ear_gf_prim)) }),
-        )
+        list2(Fix(0L), numth__ef(Nil, () => gf_x2n(symval(q_ear_gf_prim))))
       } else if symval(q_ear_ef_irred_q).truthy() {
         ef_prim()
       } else {
@@ -768,7 +760,11 @@ fn d_ef_set_data(red : Value) -> Value raise {
 ///|
 /// (defstruct (gf-data (:print-function gf-data-short-print))
 ///   char exp red prim card ord fs-ord fsx fsx-base-p x^p-powers )
-fn gf_data_short_print(struct_ : Value, stream : Value, i : Value) -> Value raise {
+fn gf_data_short_print(
+  struct_ : Value,
+  stream : Value,
+  i : Value,
+) -> Value raise {
   ignore(struct_)
   ignore(i)
   format(stream, "Structure [GF-DATA]", []) // wxMaxima returns this
@@ -796,7 +792,11 @@ fn d_gf_get_data() -> Value raise {
 ///|
 /// (defstruct (ef-data (:print-function ef-data-short-print))
 ///   exp red prim card ord fs-ord fsx fsx-base-q x^q-powers )
-fn ef_data_short_print(struct_ : Value, stream : Value, i : Value) -> Value raise {
+fn ef_data_short_print(
+  struct_ : Value,
+  stream : Value,
+  i : Value,
+) -> Value raise {
   ignore(struct_)
   ignore(i)
   format(stream, "Structure [EF-DATA]", [])
@@ -819,11 +819,11 @@ fn d_ef_get_data() -> Value raise {
 }
 
 ///|
-fn d_gf_info(t_q? : Value = t) -> Value raise {
+fn d_gf_info(t_q~ : Value = t) -> Value raise {
   gf_data_q(Str("gf_info")) |> ignore
   let prim = symval(q_ear_gf_prim)
   let no_prim = prim is Nil || equal(prim, q_d_unknown)
-  numth__ef(Nil, fn() {
+  numth__ef(Nil, () => {
     let a1 = numth__gf_char()
     let a2 = mfuncall(q_d_string, list1(gf_x2p(numth__gf_red())))
     let a3 = mfuncall(
@@ -875,7 +875,7 @@ fn totient_by_fs_n(fs_n : Value) -> Value raise {
 /// enables testing gf_set_data in rtest
 fn d_gf_infolist() -> Value raise {
   gf_data_q(Str("gf_infolist")) |> ignore
-  numth__ef(Nil, fn() {
+  numth__ef(Nil, () => {
     let prim = symval(q_ear_gf_prim)
     list([
       numth__mlist(),
@@ -893,11 +893,11 @@ fn d_gf_infolist() -> Value raise {
 }
 
 ///|
-fn d_ef_info(t_q? : Value = t) -> Value raise {
+fn d_ef_info(t_q~ : Value = t) -> Value raise {
   ef_data_q(Str("ef_info")) |> ignore
   let prim = symval(q_ear_ef_prim)
   let no_prim = prim is Nil || equal(prim, q_d_unknown)
-  numth__ef(t, fn() {
+  numth__ef(t, () => {
     let a1 = mfuncall(q_d_string, list1(gf_x2p(numth__ef_red())))
     let a2 = mfuncall(
       q_d_string,
@@ -935,7 +935,7 @@ fn d_ef_info(t_q? : Value = t) -> Value raise {
 /// enables testing ef_set_data in rtest
 fn d_ef_infolist() -> Value raise {
   ef_data_q(Str("ef_infolist")) |> ignore
-  numth__ef(t, fn() {
+  numth__ef(t, () => {
     let prim = symval(q_ear_ef_prim)
     list([
       numth__mlist(),
@@ -1003,19 +1003,16 @@ fn d_ef_unset() -> Value raise {
 /// Minimal set
 /// Just set characteristic and reduction poly to allow basic arithmetics on
 /// the fly.
-fn d_gf_minimal_set(p : Value, red? : Value = Nil) -> Value raise {
+fn d_gf_minimal_set(p : Value, red~ : Value = Nil) -> Value raise {
   if !(integerp(p) && primep(p).truthy()) {
-    numth__err(
-      "First argument to `gf_minimal_set' must be a prime number.",
-      [],
-    )
+    numth__err("First argument to `gf_minimal_set' must be a prime number.", [])
     |> ignore
   }
   d_gf_unset() |> ignore
   set(q_ear_gf_char, p) |> ignore
   set(q_ear_gf_char_q, t) |> ignore
   gf_set_rat_header() |> ignore
-  numth__ef(Nil, fn() {
+  numth__ef(Nil, () => {
     if red.truthy() {
       set(q_ear_gf_red, gf_p2x_red(red, Str("gf_minimal_set"))) |> ignore
       set(q_ear_gf_red_q, t) |> ignore
@@ -1036,7 +1033,7 @@ fn d_gf_minimal_set(p : Value, red? : Value = Nil) -> Value raise {
 fn d_ef_minimal_set(red : Value) -> Value raise {
   ef_gf_field_q(Str("ef_minimal_set")) |> ignore
   d_ef_unset() |> ignore
-  numth__ef(t, fn() {
+  numth__ef(t, () => {
     if red.truthy() {
       set(q_ear_ef_red, gf_p2x_red(red, Str("ef_minimal_set"))) |> ignore
       set(q_ear_ef_exp, car(numth__ef_red())) |> ignore
@@ -1068,7 +1065,7 @@ fn d_gf_exponent() -> Value raise {
 fn d_gf_reduction() -> Value raise {
   gf_red_q(Str("gf_reduction")) |> ignore
   if numth__gf_red().truthy() {
-    numth__ef(Nil, fn() { gf_x2p(numth__gf_red()) })
+    numth__ef(Nil, () => gf_x2p(numth__gf_red()))
   } else {
     Nil
   }
@@ -1090,7 +1087,7 @@ fn d_ef_exponent() -> Value raise {
 fn d_ef_reduction() -> Value raise {
   ef_red_q(Str("ef_reduction")) |> ignore
   if numth__ef_red().truthy() {
-    numth__ef(t, fn() { gf_x2p(numth__ef_red()) })
+    numth__ef(t, () => gf_x2p(numth__ef_red()))
   } else {
     Nil
   }
@@ -1180,7 +1177,7 @@ fn d_gf_make_arrays() -> Value raise {
 /// also zech-logs and antilogs
 fn d_gf_make_logs() -> Value raise {
   gf_field_q(Str("gf_make_logs")) |> ignore
-  numth__ef(Nil, fn() { gf_make_logs() })
+  numth__ef(Nil, () => gf_make_logs())
 }
 
 ///|
@@ -1202,7 +1199,7 @@ fn gf_make_logs() -> Value raise {
   set(q_ear_gf_powers, xpowers) |> ignore
   aset1(powers, 0, Fix(1L)) |> ignore
   aset1(xpowers, 0, list2(Fix(0L), Fix(1L))) |> ignore
-  for i in 1..=ord {
+  for i in 1..<=ord {
     x = gf_times(x, primx, red)
     aset1(powers, i, gf_x2n(x)) |> ignore
     aset1(xpowers, i, x) |> ignore
@@ -1221,12 +1218,8 @@ fn gf_make_logs() -> Value raise {
   let zech = make_array([ord + 1], initial=Nil)
   set(q_d_gf_zech_logs, zech) |> ignore
   let one = list2(Fix(0L), Fix(1L))
-  for i in 0..=ord {
-    aset1(
-      zech,
-      i,
-      numth__svref(logs, gf_x2n(gf_plus(aref1(xpowers, i), one))),
-    )
+  for i in 0..<=ord {
+    aset1(zech, i, numth__svref(logs, gf_x2n(gf_plus(aref1(xpowers, i), one))))
     |> ignore
   }
   //
@@ -1256,7 +1249,7 @@ fn gf_clear_tables() -> Value raise {
 
 ///|
 fn gf_p2x(p : Value) -> Value raise {
-  let p = car(numth__with_modulus(Nil, fn() { prep1(p) }))
+  let p = car(numth__with_modulus(Nil, () => prep1(p)))
   if integerp(p) {
     if numth__eqi(p, 0) {
       Nil
@@ -1281,7 +1274,7 @@ fn gf_p2x(p : Value) -> Value raise {
 ///|
 /// version of gf-p2x that doesn't apply mod reduction
 fn gf_p2x_raw(p : Value) -> Value raise {
-  let p = car(numth__with_modulus(Nil, fn() { prep1(p) }))
+  let p = car(numth__with_modulus(Nil, () => prep1(p)))
   if integerp(p) {
     if numth__eqi(p, 0) {
       Nil
@@ -1325,7 +1318,7 @@ fn gf_x2cre(x : Value) -> Value raise {
 }
 
 ///|
-fn gf_disrep(x : Value, var_? : Value = q_d_x) -> Value raise {
+fn gf_disrep(x : Value, var_~ : Value = q_d_x) -> Value raise {
   if integerp(x) {
     return x
   }
@@ -1349,11 +1342,7 @@ fn gf_disrep(x : Value, var_? : Value = q_d_x) -> Value raise {
       cons(list3(list2(q_mexpt, q_simp), v, e), p)
     } else {
       cons(
-        list3(
-          list2(q_mtimes, q_simp),
-          c,
-          list3(list2(q_mexpt, q_simp), v, e),
-        ),
+        list3(list2(q_mtimes, q_simp), c, list3(list2(q_mexpt, q_simp), v, e)),
         p,
       )
     }
@@ -1371,18 +1360,15 @@ fn gf_disrep(x : Value, var_? : Value = q_d_x) -> Value raise {
 /// an arbitrary polynomial is evaluated in a given field
 fn d_gf_eval(a : Value) -> Value raise {
   gf_char_q(Str("gf_eval")) |> ignore
-  numth__ef(Nil, fn() { gf_eval(a, numth__gf_red(), Str("gf_eval")) })
+  numth__ef(Nil, () => gf_eval(a, numth__gf_red(), Str("gf_eval")))
 }
 
 ///|
 fn d_ef_eval(a : Value) -> Value raise {
   ef_gf_field_q(Str("ef_eval")) |> ignore
-  numth__ef(t, fn() {
+  numth__ef(t, () => {
     if !equal(a, d_expand(a)) {
-      numth__err(
-        "`ef_eval': The argument must be an expanded polynomial.",
-        [],
-      )
+      numth__err("`ef_eval': The argument must be an expanded polynomial.", [])
       |> ignore
     }
     gf_eval(a, numth__ef_red(), Str("ef_eval"))
@@ -1391,7 +1377,7 @@ fn d_ef_eval(a : Value) -> Value raise {
 
 ///|
 fn gf_eval(a : Value, red : Value, fun : Value) -> Value raise {
-  let a = numth__with_modulus(Nil, fn() { car(prep1(a)) })
+  let a = numth__with_modulus(Nil, () => car(prep1(a)))
   if integerp(a) {
     gf_cmod(a)
   } else {
@@ -1436,9 +1422,9 @@ fn gf_np2smod(x : Value) -> Value raise {
     n_starf_np2smod(
       x,
       numth__gf_card(),
-      lfunc("gf-np2smod-ef", args => neg(
-        gf_ctimes(one_minus(numth__gf_char()), args[0]),
-      )),
+      lfunc("gf-np2smod-ef", args => {
+        neg(gf_ctimes(one_minus(numth__gf_char()), args[0]))
+      }),
     )
   } else {
     n_starf_np2smod(
@@ -1493,13 +1479,13 @@ fn gf_cp2smod(c : Value) -> Value raise {
 ///|
 fn d_gf_neg(a : Value) -> Value raise {
   gf_char_q(Str("gf_neg")) |> ignore
-  numth__ef(Nil, fn() { gf_x2p(gf_nminus(gf_p2x(a))) })
+  numth__ef(Nil, () => gf_x2p(gf_nminus(gf_p2x(a))))
 }
 
 ///|
 fn d_gf_add(args : Value) -> Value raise {
   gf_char_q(Str("gf_add")) |> ignore
-  numth__ef(Nil, fn() {
+  numth__ef(Nil, () => {
     let args = mapcar(x => gf_p2x(x), args)
     gf_x2p(reduce((x, y) => gf_plus(x, y), args))
   })
@@ -1508,7 +1494,7 @@ fn d_gf_add(args : Value) -> Value raise {
 ///|
 fn d_gf_sub(args : Value) -> Value raise {
   gf_char_q(Str("gf_sub")) |> ignore
-  numth__ef(Nil, fn() {
+  numth__ef(Nil, () => {
     let args = mapcar(x => gf_p2x(x), args)
     gf_x2p(
       gf_plus(car(args), gf_minus(reduce((x, y) => gf_plus(x, y), cdr(args)))),
@@ -1529,7 +1515,7 @@ fn numth__exps_not_fixnum(args : Value) -> Bool raise {
 ///|
 fn d_gf_mult(args : Value) -> Value raise {
   gf_char_q(Str("gf_mult")) |> ignore
-  numth__ef(Nil, fn() {
+  numth__ef(Nil, () => {
     let args = mapcar(x => gf_p2x(x), args)
     if numth__gf_red() is Nil &&
       !some(x => x is Nil, args) &&
@@ -1544,13 +1530,13 @@ fn d_gf_mult(args : Value) -> Value raise {
 ///|
 fn d_gf_reduce(a : Value, b : Value) -> Value raise {
   gf_char_q(Str("gf_reduce")) |> ignore
-  numth__ef(Nil, fn() { gf_x2p(gf_nrem(gf_p2x(a), gf_p2x(b))) })
+  numth__ef(Nil, () => gf_x2p(gf_nrem(gf_p2x(a), gf_p2x(b))))
 }
 
 ///|
 fn d_gf_inv(a : Value) -> Value raise {
   gf_red_q(Str("gf_inv")) |> ignore
-  numth__ef(Nil, fn() {
+  numth__ef(Nil, () => {
     let a = gf_inv(gf_p2x(a), numth__gf_red())
     if a.truthy() {
       gf_x2p(a)
@@ -1566,7 +1552,7 @@ fn d_gf_div(args : Value) -> Value raise {
   if cadr(args) is Nil {
     numth__err("`gf_div' needs at least two arguments.", []) |> ignore
   }
-  numth__ef(Nil, fn() {
+  numth__ef(Nil, () => {
     let a2 = mapcar(x => gf_p2x(x), args)
     let a2 = cons(car(a2), mapcar(x => gf_inv(x, numth__gf_red()), cdr(a2)))
     if some(x => x is Nil, cdr(a2)) {
@@ -1596,7 +1582,7 @@ fn d_gf_div(args : Value) -> Value raise {
 ///|
 fn d_gf_exp(a : Value, n : Value) -> Value raise {
   gf_char_q(Str("gf_exp")) |> ignore
-  numth__ef(Nil, fn() {
+  numth__ef(Nil, () => {
     if n is Nil {
       numth__err("`gf_exp' needs two arguments.", [])
     } else if !integerp(n) {
@@ -1618,9 +1604,7 @@ fn d_gf_exp(a : Value, n : Value) -> Value raise {
       gf_x2p(gf_pow_dol(gf_p2x(a), n, numth__gf_red()))
     } else {
       let a = gf_p2x(a)
-      if numth__gf_red() is Nil &&
-        a.truthy() &&
-        !fixnump(num_mul(n, car(a))) {
+      if numth__gf_red() is Nil && a.truthy() && !fixnump(num_mul(n, car(a))) {
         numth__err("`gf_exp': Resulting exponent won't be a fixnum.", [])
         |> ignore
       }
@@ -1634,13 +1618,13 @@ fn d_gf_exp(a : Value, n : Value) -> Value raise {
 ///|
 fn d_ef_neg(a : Value) -> Value raise {
   ef_gf_field_q(Str("ef_neg")) |> ignore
-  numth__ef(t, fn() { gf_x2p(gf_nminus(gf_p2x(a))) })
+  numth__ef(t, () => gf_x2p(gf_nminus(gf_p2x(a))))
 }
 
 ///|
 fn d_ef_add(args : Value) -> Value raise {
   ef_gf_field_q(Str("ef_add")) |> ignore
-  numth__ef(t, fn() {
+  numth__ef(t, () => {
     let args = mapcar(x => gf_p2x(x), args)
     gf_x2p(reduce((x, y) => gf_plus(x, y), args))
   })
@@ -1649,7 +1633,7 @@ fn d_ef_add(args : Value) -> Value raise {
 ///|
 fn d_ef_sub(args : Value) -> Value raise {
   ef_gf_field_q(Str("ef_sub")) |> ignore
-  numth__ef(t, fn() {
+  numth__ef(t, () => {
     let args = mapcar(x => gf_p2x(x), args)
     gf_x2p(
       gf_plus(car(args), gf_minus(reduce((x, y) => gf_plus(x, y), cdr(args)))),
@@ -1660,7 +1644,7 @@ fn d_ef_sub(args : Value) -> Value raise {
 ///|
 fn d_ef_mult(args : Value) -> Value raise {
   ef_gf_field_q(Str("ef_mult")) |> ignore
-  numth__ef(t, fn() {
+  numth__ef(t, () => {
     let red = numth__ef_red()
     let args = mapcar(x => gf_p2x(x), args)
     if red is Nil && !some(x => x is Nil, args) && numth__exps_not_fixnum(args) {
@@ -1674,13 +1658,13 @@ fn d_ef_mult(args : Value) -> Value raise {
 ///|
 fn d_ef_reduce(a : Value, b : Value) -> Value raise {
   ef_gf_field_q(Str("ef_reduce")) |> ignore
-  numth__ef(t, fn() { gf_x2p(gf_nrem(gf_p2x(a), gf_p2x(b))) })
+  numth__ef(t, () => gf_x2p(gf_nrem(gf_p2x(a), gf_p2x(b))))
 }
 
 ///|
 fn d_ef_inv(a : Value) -> Value raise {
   ef_red_q(Str("ef_inv")) |> ignore
-  numth__ef(t, fn() {
+  numth__ef(t, () => {
     let a = gf_inv(gf_p2x(a), numth__ef_red())
     if a.truthy() {
       gf_x2p(a)
@@ -1696,7 +1680,7 @@ fn d_ef_div(args : Value) -> Value raise {
   if cadr(args) is Nil {
     numth__err("`ef_div' needs at least two arguments.", []) |> ignore
   }
-  numth__ef(t, fn() {
+  numth__ef(t, () => {
     let red = numth__ef_red()
     let args = mapcar(x => gf_p2x(x), args)
     let args = cons(car(args), mapcar(x => gf_inv(x, red), cdr(args)))
@@ -1713,7 +1697,7 @@ fn d_ef_div(args : Value) -> Value raise {
 ///|
 fn d_ef_exp(a : Value, n : Value) -> Value raise {
   ef_gf_field_q(Str("ef_exp")) |> ignore
-  numth__ef(t, fn() {
+  numth__ef(t, () => {
     if minusp(n) {
       if numth__ef_red() is Nil {
         numth__err("`ef_exp': Unknown reduction polynomial.", []) |> ignore
@@ -1729,9 +1713,7 @@ fn d_ef_exp(a : Value, n : Value) -> Value raise {
       gf_x2p(gf_pow_dol(gf_p2x(a), n, numth__ef_red()))
     } else {
       let a = gf_p2x(a)
-      if numth__ef_red() is Nil &&
-        a.truthy() &&
-        !fixnump(num_mul(n, car(a))) {
+      if numth__ef_red() is Nil && a.truthy() && !fixnump(num_mul(n, car(a))) {
         numth__err("`ef_exp': Resulting exponent won't be a fixnum.", [])
         |> ignore
       }
@@ -2444,14 +2426,14 @@ fn gf_divide(x : Value, y : Value) -> (Value, Value) raise {
 /// poly 2 number:
 fn d_ef_p2n(p : Value) -> Value raise {
   gf_data_q(Str("ef_p2n")) |> ignore
-  numth__ef(t, fn() { gf_x2n(gf_p2x(p)) })
+  numth__ef(t, () => gf_x2n(gf_p2x(p)))
 }
 
 ///|
-fn d_gf_p2n(p : Value, gf_char? : Value = Nil) -> Value raise {
-  numth__ef(Nil, fn() {
+fn d_gf_p2n(p : Value, gf_char~ : Value = Nil) -> Value raise {
+  numth__ef(Nil, () => {
     if gf_char.truthy() {
-      numth__with_char(gf_char, fn() { gf_x2n(gf_p2x(p)) })
+      numth__with_char(gf_char, () => gf_x2n(gf_p2x(p)))
     } else if symval(q_ear_gf_char_q).truthy() {
       gf_x2n(gf_p2x(p))
     } else {
@@ -2491,12 +2473,12 @@ fn gf_n2p_errchk(fun : Value, n : Value) -> Value raise {
 }
 
 ///|
-fn d_gf_n2p(n : Value, gf_char? : Value = Nil) -> Value raise {
+fn d_gf_n2p(n : Value, gf_char~ : Value = Nil) -> Value raise {
   gf_n2p_errchk(Str("gf_n2p"), n) |> ignore
-  numth__ef(Nil, fn() {
+  numth__ef(Nil, () => {
     if gf_char.truthy() {
       gf_set_rat_header() |> ignore
-      numth__with_char(gf_char, fn() { gf_x2p(gf_n2x(n)) })
+      numth__with_char(gf_char, () => gf_x2p(gf_n2x(n)))
     } else if symval(q_ear_gf_char_q).truthy() {
       gf_x2p(gf_n2x(n))
     } else {
@@ -2509,7 +2491,7 @@ fn d_gf_n2p(n : Value, gf_char? : Value = Nil) -> Value raise {
 fn d_ef_n2p(n : Value) -> Value raise {
   gf_data_q(Str("ef_n2p")) |> ignore
   gf_n2p_errchk(Str("ef_n2p"), n) |> ignore
-  numth__ef(t, fn() { gf_x2p(gf_n2x(n)) })
+  numth__ef(t, () => gf_x2p(gf_n2x(n)))
 }
 
 ///|
@@ -2531,14 +2513,14 @@ fn gf_n2x(n : Value) -> Value raise {
 
 ///|
 /// poly 2 list:
-fn d_ef_p2l(p : Value, len? : Value = Fix(0L)) -> Value raise {
-  numth__ef(t, fn() { cons(numth__mlist(), gf_x2l(gf_p2x_raw(p), len)) }) // more flexibility ...
+fn d_ef_p2l(p : Value, len~ : Value = Fix(0L)) -> Value raise {
+  numth__ef(t, () => cons(numth__mlist(), gf_x2l(gf_p2x_raw(p), len))) // more flexibility ...
 }
 
 ///|
 /// len = 0 : no padding
-fn d_gf_p2l(p : Value, len? : Value = Fix(0L)) -> Value raise {
-  numth__ef(Nil, fn() { cons(numth__mlist(), gf_x2l(gf_p2x_raw(p), len)) }) // ... by omitting mod reduction
+fn d_gf_p2l(p : Value, len~ : Value = Fix(0L)) -> Value raise {
+  numth__ef(Nil, () => cons(numth__mlist(), gf_x2l(gf_p2x_raw(p), len))) // ... by omitting mod reduction
 }
 
 ///|
@@ -2567,13 +2549,13 @@ fn gf_x2l(x : Value, len : Value) -> Value raise {
 /// list 2 poly:
 fn d_ef_l2p(l : Value) -> Value raise {
   gf_l2p_errchk(l, Str("ef_l2p")) |> ignore
-  numth__ef(t, fn() { gf_x2p(gf_l2x(cdr(l))) })
+  numth__ef(t, () => gf_x2p(gf_l2x(cdr(l))))
 }
 
 ///|
 fn d_gf_l2p(l : Value) -> Value raise {
   gf_l2p_errchk(l, Str("gf_l2p")) |> ignore
-  numth__ef(Nil, fn() { gf_x2p(gf_l2x(cdr(l))) })
+  numth__ef(Nil, () => gf_x2p(gf_l2x(cdr(l))))
 }
 
 ///|
@@ -2606,14 +2588,14 @@ fn gf_l2x(l : Value) -> Value raise {
 fn d_gf_l2n(l : Value) -> Value raise {
   gf_char_q(Str("gf_l2n")) |> ignore
   gf_l2p_errchk(l, Str("gf_l2n")) |> ignore
-  numth__ef(Nil, fn() { gf_l2n(cdr(l)) })
+  numth__ef(Nil, () => gf_l2n(cdr(l)))
 }
 
 ///|
 fn d_ef_l2n(l : Value) -> Value raise {
   gf_data_q(Str("ef_l2n")) |> ignore
   gf_l2p_errchk(l, Str("ef_l2n")) |> ignore
-  numth__ef(t, fn() { gf_l2n(cdr(l)) })
+  numth__ef(t, () => gf_l2n(cdr(l)))
 }
 
 ///|
@@ -2637,12 +2619,12 @@ fn gf_l2n(l : Value) -> Value raise {
 ///|
 /// number 2 list:
 /// in case of len = 0 the list isn't padded or truncated
-fn d_gf_n2l(n : Value, len? : Value = Fix(0L)) -> Value raise {
+fn d_gf_n2l(n : Value, len~ : Value = Fix(0L)) -> Value raise {
   gf_char_q(Str("gf_n2l")) |> ignore
   gf_n2p_errchk(Str("gf_n2l"), n) |> ignore
   cons(
     numth__mlist(),
-    numth__ef(Nil, fn() {
+    numth__ef(Nil, () => {
       if numth__eqi(len, 0) {
         gf_n2l(n)
       } else {
@@ -2654,12 +2636,12 @@ fn d_gf_n2l(n : Value, len? : Value = Fix(0L)) -> Value raise {
 
 ///|
 /// in case of len = 0 the list isn't padded or truncated
-fn d_ef_n2l(n : Value, len? : Value = Fix(0L)) -> Value raise {
+fn d_ef_n2l(n : Value, len~ : Value = Fix(0L)) -> Value raise {
   gf_data_q(Str("ef_n2l")) |> ignore
   gf_n2p_errchk(Str("ef_n2l"), n) |> ignore
   cons(
     numth__mlist(),
-    numth__ef(t, fn() {
+    numth__ef(t, () => {
       if numth__eqi(len, 0) {
         gf_n2l(n)
       } else {

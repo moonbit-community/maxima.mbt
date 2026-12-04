@@ -72,7 +72,11 @@ fn transl__assign_fn(assign : Value) -> Value raise {
 /// TR-LAMBDA: take a simple macsyma lambda expression and return a simple
 /// lisp lambda expression. The optional TR-BODY hook can be used for
 /// translating other special forms that do lambda binding.
-fn tr_lambda(form : Value, tr_body? : Value, tr_body_argl : Value) -> Value raise {
+fn tr_lambda(
+  form : Value,
+  tr_body? : Value,
+  tr_body_argl : Value,
+) -> Value raise {
   let arglist = mparams(cadr(form))
   let mut easy_assigns : Value = Nil
   let b = bind(q_ear_local, Nil)
@@ -102,7 +106,7 @@ fn tr_lambda(form : Value, tr_body? : Value, tr_body_argl : Value) -> Value rais
   // -> BINDING of variables with ASSIGN properties may be difficult to do
   // correctly and efficiently if arbitrary code is to be run.
   let easy = symval(q_tr_lambda_punt_assigns).truthy() ||
-    {
+    ({
       let mut ok = true
       for var_ in arglist.iter() {
         let assign = get(var_, q_assign)
@@ -119,13 +123,16 @@ fn tr_lambda(form : Value, tr_body? : Value, tr_body_argl : Value) -> Value rais
         }
       }
       ok
-    }
+    })
   if easy {
     // Case with EASY or no ASSIGN's
     let args = tunbinds(arglist)
     cons(
       mode,
-      cons(q_lambda, cons(args, cons(local_declares, append(easy_assigns, body)))),
+      cons(
+        q_lambda,
+        cons(args, cons(local_declares, append(easy_assigns, body))),
+      ),
     )
   } else {
     // Case with arbitrary ASSIGN's.
@@ -284,14 +291,8 @@ fn transl__tr_mprog(form : Value) -> Value raise {
     arglist,
   )
   let arglist = mapcar(
-    u => {
-      // X or ((MSETQ) X Y)
-      if atom(u) {
-        u
-      } else {
-        cadr(u)
-      }
-    },
+    // X or ((MSETQ) X Y)
+    u => if atom(u) { u } else { cadr(u) },
     arglist,
   )
   let dup = find_duplicate(arglist, test_=q_eq)
@@ -316,7 +317,11 @@ fn transl__tr_mprog(form : Value) -> Value raise {
 
 ///|
 /// TR-MPROG-BODY
-fn tr_mprog_body(body : Value, val_list : Value, arglist : Value) -> Value raise {
+fn tr_mprog_body(
+  body : Value,
+  val_list : Value,
+  arglist : Value,
+) -> Value raise {
   let bs = bind_all([
     (q_inside_mprog, t),
     (q_return_mode, Nil),
@@ -543,7 +548,9 @@ fn transl__tr_mcond(form : Value) -> Value raise {
   let mut form : Value = Nil
   let mut l = nl
   while l is Cons(_) {
-    let clause_body = if !atom(car(l)) && cdr(l).truthy() && eq(caar(l), q_progn) {
+    let clause_body = if !atom(car(l)) &&
+      cdr(l).truthy() &&
+      eq(caar(l), q_progn) {
       cdar(l)
     } else if equal(car(l), cadr(l)) && atom(car(l)) {
       Nil
@@ -763,7 +770,10 @@ fn transl__tr_msetq(form : Value) -> Value raise {
     tr_arraysetq(var_, val)
   } else {
     if safe_get(caar(var_), q_mset_extension_operator) is Nil {
-      tr_format(Str("warning: no assignment operator known for ~:M~%"), list1(var_))
+      tr_format(
+        Str("warning: no assignment operator known for ~:M~%"),
+        list1(var_),
+      )
       |> ignore
       tr_format(Str("note: just keep going and hope for the best.~%"), Nil)
       |> ignore
@@ -800,7 +810,14 @@ fn translate__dolmax__dolmin(form : Value) -> Value raise {
   if memq(mode, list2(q_d_fixnum, q_d_float)).truthy() {
     cons(
       mode,
-      cons(if eq(q_min, op) { q_min } else { q_max }, mapcar(x => cdr(x), arglist)),
+      cons(
+        if eq(q_min, op) {
+          q_min
+        } else {
+          q_max
+        },
+        mapcar(x => cdr(x), arglist),
+      ),
     )
   } else {
     list3(
@@ -1140,18 +1157,22 @@ fn init_transl() -> Unit raise {
   defvar_init(q_tr_unique, gensym())
   // DEFMVAR options and initial values (for `reset`)
   let tr_settings = list([q_d_all, q_d_compile, q_d_compfile, q_d_translate])
-  for v in [
-    q_ear_declared_translated_functions, q_tstack, q_ear_local, q_tr_progret, q_inside_mprog,
-    q_ear_go_forms, q_ear_returns, q_return_mode, q_need_prog_q, q_assigns, q_translate_time_evalables,
-    q_ear_transl_backtrace, q_ear_transl_debug, q_tr_abort, q_tr_unique, q_ear_warned_un_declared_vars,
-    q_ear_warned_fexprs, q_ear_warned_mode_vars, q_d_tr_function_call_default, q_d_tr_array_as_ref,
-    q_d_tr_numer, q_ear__dolany_modes, q_ear_tr_warn_break, q_d_tr_optimize_max_loop, q_d_tr_bound_function_applyp,
-  ] {
+  for
+    v in [
+      q_ear_declared_translated_functions, q_tstack, q_ear_local, q_tr_progret, q_inside_mprog,
+      q_ear_go_forms, q_ear_returns, q_return_mode, q_need_prog_q, q_assigns, q_translate_time_evalables,
+      q_ear_transl_backtrace, q_ear_transl_debug, q_tr_abort, q_tr_unique, q_ear_warned_un_declared_vars,
+      q_ear_warned_fexprs, q_ear_warned_mode_vars, q_d_tr_function_call_default,
+      q_d_tr_array_as_ref, q_d_tr_numer, q_ear__dolany_modes, q_ear_tr_warn_break,
+      q_d_tr_optimize_max_loop, q_d_tr_bound_function_applyp,
+    ] {
     defmvar(v, val=symval(v), Nil) |> ignore
   }
-  for v in [
-    q_d_tr_warn_undeclared, q_d_tr_warn_meval, q_d_tr_warn_fexpr, q_d_tr_warn_mode, q_d_tr_warn_undefined_variable,
-  ] {
+  for
+    v in [
+      q_d_tr_warn_undeclared, q_d_tr_warn_meval, q_d_tr_warn_fexpr, q_d_tr_warn_mode,
+      q_d_tr_warn_undefined_variable,
+    ] {
     defmvar(v, val=symval(v), list([kw("setting-list"), tr_settings])) |> ignore
   }
   transl__deftr(q_d_eval_when, transl__tr_eval_when)

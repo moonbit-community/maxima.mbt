@@ -58,8 +58,7 @@ fn sheafb__fsh(x : Value) -> Unit raise {
 /// `(iassert form)` (amacros.lisp).
 fn sheafb__iassert(ok : Bool, form : String) -> Unit raise {
   if !ok {
-    fsignal(list([Str("The expression ~A was not true"), Str(form)]))
-    |> ignore
+    fsignal(list([Str("The expression ~A was not true"), Str(form)])) |> ignore
   }
 }
 
@@ -73,7 +72,7 @@ fn sheafb__check_arg(ok : Bool, msg : String) -> Unit raise {
 
 ///|
 /// `(setf (nth n l) v)`
-fn sheafb__setf_nth(n : Int, l : Value, v : Value) -> Value raise {
+fn sheafb__setf_nth(n : Int32, l : Value, v : Value) -> Value raise {
   let cell = nthcdr(n, l)
   if cell is Nil {
     raise LispError::SimpleError(
@@ -211,11 +210,7 @@ fn high_dimensional_component(pls : Value) -> (Value, Value) raise {
 ///|
 /// `(vformat ...)`: the expansion `(cond (*verbose* (format t ...)) (t nil))`.
 fn vformat(l : Value) -> Value raise {
-  list3(
-    q_cond,
-    list2(q_ear_verbose, cons(q_format, cons(t, l))),
-    list2(t, Nil),
-  )
+  list3(q_cond, list2(q_ear_verbose, cons(q_format, cons(t, l))), list2(t, Nil))
 }
 
 ///|
@@ -244,8 +239,8 @@ fn sheafb__vdes(x : Value) -> Unit raise {
 fn blowup_pls_using_high_dimensional_components(
   pls : Value,
   n : Value,
-  one_open? : Value = t,
-  already_blown_up? : Value = Nil,
+  one_open~ : Value = t,
+  already_blown_up~ : Value = Nil,
 ) -> Value raise {
   let mut current_pls = pls
   let mut i = n
@@ -283,7 +278,10 @@ fn blowup_pls_using_high_dimensional_components(
         current_pls,
         nth(to_int(car(op)), pls_opens(red_pls)),
         sheafa__ldata_eqns(
-          nth(to_int(second(op)), nth(to_int(car(op)), sheafa__pls_data(red_pls))),
+          nth(
+            to_int(second(op)),
+            nth(to_int(car(op)), sheafa__pls_data(red_pls)),
+          ),
         ),
         simplify_homogeneous=lbool(one_open is Nil),
       )
@@ -369,10 +367,10 @@ fn eliminate_empty_and_larger_opens(pls : Value) -> Value raise {
 fn blowup_pls_using_choices(
   pls : Value,
   n : Value,
-  query_user? : Value = t,
-  one_open? : Value = t,
-  already_blown_up? : Value = Nil,
-  number_to_reduce? : Value = Fix(3L),
+  query_user~ : Value = t,
+  one_open~ : Value = t,
+  already_blown_up~ : Value = Nil,
+  number_to_reduce~ : Value = Fix(3L),
 ) -> Value raise {
   let mut current_pls = pls
   let mut choice : Value = Nil
@@ -429,11 +427,9 @@ fn blowup_pls_using_choices(
       blew_up = sheafb__collect(
         blew_up,
         list3(
-          format(
-            Nil,
-            "~%The ~A blowup was by equations on the ~A open :",
-            [i, current_op_number],
-          ),
+          format(Nil, "~%The ~A blowup was by equations on the ~A open :", [
+            i, current_op_number,
+          ]),
           second(choice),
           third(choice),
         ),
@@ -487,12 +483,12 @@ fn blowup_pls_using_choices(
 
 ///|
 fn restart_blowup(
-  part? : Value = Nil,
-  use_blewup? : Value = Nil,
-  one_open? : Value = Nil,
-  query_user? : Value = Nil,
-  after? : Value = Fix(0L),
-  number_to_reduce? : Value = Fix(3L),
+  part~ : Value = Nil,
+  use_blewup~ : Value = Nil,
+  one_open~ : Value = Nil,
+  query_user~ : Value = Nil,
+  after~ : Value = Fix(0L),
+  number_to_reduce~ : Value = Fix(3L),
 ) -> Value raise {
   if part.truthy() {
     let pls = second(part)
@@ -551,8 +547,8 @@ fn gen_pcomplexity(lis : Value) -> Value raise {
 /// Returns an ordered list of choices..
 fn provide_some_choices_to_blowup(
   new_pls : Value,
-  query_user? : Value = t,
-  number_to_reduce? : Value = Fix(3L),
+  query_user~ : Value = t,
+  number_to_reduce~ : Value = Fix(3L),
 ) -> Value raise {
   let mut choices : Value = Nil
   let mut check_the_worst = t
@@ -623,16 +619,20 @@ fn provide_some_choices_to_blowup(
         let lis_ld = car(lds)
         let op = car(ops)
         if !zerop(v) {
-          format(
-            t,
-            "~%On open ~A there are ~A equations of complexity ~A .",
-            [int(i), v, w],
-          )
+          format(t, "~%On open ~A there are ~A equations of complexity ~A .", [
+            int(i),
+            v,
+            w,
+          ])
           |> ignore
         }
         if equal(v, the_min) {
           choices = cons(
-            list3(format(Nil, "Least homogeneous equations", []), op, car(lis_ld)),
+            list3(
+              format(Nil, "Least homogeneous equations", []),
+              op,
+              car(lis_ld),
+            ),
             choices,
           )
         }
@@ -682,7 +682,10 @@ fn provide_some_choices_to_blowup(
           let red_pls = simplify_svar_ldata(open_sub_scheme(new_pls, iiv))
           sheafa__set_zopen_history(
             op,
-            cons(car(make_component_history(red_pls)), sheafa__zopen_history(op)),
+            cons(
+              car(make_component_history(red_pls)),
+              sheafa__zopen_history(op),
+            ),
           )
           |> ignore
           if sheafa__pls_data(red_pls) is Nil {
@@ -824,7 +827,9 @@ fn sort_the_reduced_history(some_red_pls : Value) -> Value raise {
       }
     }
   }
-  sort_list(list(red_choices), (u, v) => order_ldata(third(u), third(v)).truthy())
+  sort_list(list(red_choices), (u, v) => {
+    order_ldata(third(u), third(v)).truthy()
+  })
 }
 
 ///|
@@ -873,11 +878,11 @@ fn proper_transform(
 fn blowup_sheaf(
   pls : Value,
   firstk : Value,
-  opens_not_to_blowup? : Value = Nil,
-  opens_to_blowup? : Value = Nil,
-  simplify_homogeneous? : Value = Nil,
-  add_exceptional_divisor_ldata? : Value = Nil,
-  keep_history? : Value = t,
+  opens_not_to_blowup~ : Value = Nil,
+  opens_to_blowup~ : Value = Nil,
+  simplify_homogeneous~ : Value = Nil,
+  add_exceptional_divisor_ldata~ : Value = Nil,
+  keep_history~ : Value = t,
 ) -> Value raise {
   let pls = copy_list_structure(pls)
   let svar = sheafa__pls_s_var(pls)
@@ -899,7 +904,7 @@ fn blowup_sheaf(
       list_member(iiv, opens_to_blowup).truthy() {
       format(t, "~%Blowing up open number ~A ", [iiv]) |> ignore
       let k = to_int(firstk)
-      for i in 1..=k {
+      for i in 1..<=k {
         let iv = int(i)
         let tem = iblowup(op, iv, firstk)
         let pts : Array[Value] = []
@@ -917,7 +922,8 @@ fn blowup_sheaf(
         if simplify_homogeneous.truthy() {
           let acc : Array[Value] = []
           for v in pt.iter() {
-            for x in ldata_simplify_homogeneous(
+            for
+              x in ldata_simplify_homogeneous(
                 v,
                 may_invert=sheafa__zopen_inequality(tem),
               ).iter() {
@@ -959,7 +965,7 @@ fn linear_poly_solve(poly : Value, var_ : Value) -> Value raise {
 }
 
 ///|
-fn unused_variables(n : Value, strin? : Value = Nil) -> Value raise {
+fn unused_variables(n : Value, strin~ : Value = Nil) -> Value raise {
   // The CL name of the new variable is "$<strin>NEW<i>" with STRIN in CL
   // case; the port name is its case inversion.
   let cl_strin = if strin.truthy() {
@@ -974,7 +980,7 @@ fn unused_variables(n : Value, strin? : Value = Nil) -> Value raise {
   }
   let res : Array[Value] = []
   let k = to_int(n)
-  for i in 1..=k {
+  for i in 1..<=k {
     let cl_name = "$" + cl_strin + i.to_string()
     res.push(add_newvar(Sym(intern(invert_case(cl_name)))).0)
   }
@@ -987,7 +993,7 @@ fn apply_rmap(
   rmap : Value,
   fns : Value,
   coords_for_fn? : Value,
-  subs? : Value = Nil,
+  subs~ : Value = Nil,
 ) -> Value raise {
   let coords_for_fn = match coords_for_fn {
     Some(c) => c
@@ -1051,10 +1057,7 @@ fn make_normal_zopen(eqns : Value, dim : Value, gg : Value) -> Value raise {
     }
   }
   let dif_eqns = list(dif)
-  let mut variables = linear_ldatap(
-    sheafa__make_ldata(eqns~),
-    open_g=gg,
-  )
+  let mut variables = linear_ldatap(sheafa__make_ldata(eqns~), open_g=gg)
   if variables is Nil {
     let vs : Array[Value] = []
     for v in dif_eqns.iter() {
@@ -1109,9 +1112,7 @@ fn make_normal_zopen(eqns : Value, dim : Value, gg : Value) -> Value raise {
       if fl is Nil {
         break
       }
-      fs.push(
-        nth(to_int(find_position_in_list(v, symval(q_ear_xxx))), solu),
-      )
+      fs.push(nth(to_int(find_position_in_list(v, symval(q_ear_xxx))), solu))
       fl = cdr(fl)
     }
   }
@@ -1166,7 +1167,7 @@ fn check_zopen_inv(zopen : Value) -> Value raise {
 fn solve_simple_system(
   eqns : Value,
   variables : Value,
-  invertible? : Value = Fix(1L),
+  invertible~ : Value = Fix(1L),
 ) -> Value raise {
   let mut used_up : Value = Nil
   let mut all = copy_list(eqns)
@@ -1199,8 +1200,8 @@ fn solve_simple_system(
 fn normalize_zopen(
   zopen : Value,
   eqns : Value,
-  inequality? : Value = Nil,
-  data? : Value = Nil,
+  inequality~ : Value = Nil,
+  data~ : Value = Nil,
 ) -> (Value, Value) raise {
   let inequality = if inequality is Nil {
     sheafa__zopen_inequality(zopen)
@@ -1237,7 +1238,7 @@ fn normalize_zopen_in_pls(
   pls : Value,
   zopen_number : Value,
   eqns : Value,
-  copy_? : Value = Nil,
+  copy_~ : Value = Nil,
 ) -> Value raise {
   let pls = if copy_.truthy() {
     copy_tree(pls)
@@ -1304,7 +1305,8 @@ fn best_open_cover(list_fns : Value, open_g : Value) -> Value raise {
         let tem = best_open_cover1(list1(v), open_g)
         let acc : Array[Value] = []
         for gg in tem.iter() {
-          for x in best_open_cover(
+          for
+            x in best_open_cover(
               remove_equal(v, copy_list(prep_fns)),
               sftimes(open_g, gg),
             ).iter() {
@@ -1333,7 +1335,10 @@ fn best_open_cover(list_fns : Value, open_g : Value) -> Value raise {
 }
 
 ///|
-fn eliminate_multiples(list_fns : Value, square_free? : Value = t) -> Value raise {
+fn eliminate_multiples(
+  list_fns : Value,
+  square_free~ : Value = t,
+) -> Value raise {
   let fs : Array[Value] = []
   for v in list_fns.iter() {
     let tem = non_constant_factors(v)
@@ -1380,20 +1385,22 @@ fn best_open_cover1(list_fns : Value, open_g : Value) -> Value raise {
       lises = cdr(lises)
       lpc.push(
         mapcar(
-          varl => mapcar(
-            v => {
-              let tem = non_constant_factors(
-                pcoeff(f, list3(v, Fix(1L), Fix(1L))),
-              )
-              let mut w = tem
-              while w is Cons(_) {
-                setf_car(cdr(w), Fix(1L)) |> ignore
-                w = cddr(w)
-              }
-              tem
-            },
-            varl,
-          ),
+          varl => {
+            mapcar(
+              v => {
+                let tem = non_constant_factors(
+                  pcoeff(f, list3(v, Fix(1L), Fix(1L))),
+                )
+                let mut w = tem
+                while w is Cons(_) {
+                  setf_car(cdr(w), Fix(1L)) |> ignore
+                  w = cddr(w)
+                }
+                tem
+              },
+              varl,
+            )
+          },
           lis,
         ),
       )
@@ -1465,7 +1472,11 @@ fn all_perms(list_lists : Value) -> Value raise {
 ///|
 /// Will return m+1 opens covering the zopen.  It is gm-prepared wrt the
 /// inequality g of zopen.
-fn open_refinement(zopen : Value, gmprep_poly : Value, m : Value) -> Value raise {
+fn open_refinement(
+  zopen : Value,
+  gmprep_poly : Value,
+  m : Value,
+) -> Value raise {
   let gg = sheafa__zopen_inequality(zopen)
   let vari = gm_prepared(gmprep_poly, m~, inequal=gg)
   sheafb__check_arg(eq(car(zopen), q_zopen), "a zopen")
@@ -1493,7 +1504,7 @@ fn ldata_refinement(
   ldata : Value,
   gmprep_poly : Value,
   m : Value,
-  inequality? : Value = Fix(1L),
+  inequality~ : Value = Fix(1L),
 ) -> (Value, Value) raise {
   let vari = gm_prepared(gmprep_poly, m~, inequal=inequality)
   sheafb__check_arg(affine_polynomialp(gmprep_poly).truthy(), "poly")
@@ -1524,12 +1535,12 @@ fn ldata_refinement(
 /// pre-ldata-sheaves.
 fn simplify_svar_ldata(
   pls : Value,
-  keep_opens_with_empty_ldata? : Value = Nil,
-  check_containment? : Value = t,
-  set_ldata_inequalities_to_one? : Value = t,
-  refine_opens? : Value = t,
-  keep_history? : Value = t,
-  opens_not_to_simplify? : Value = Nil,
+  keep_opens_with_empty_ldata~ : Value = Nil,
+  check_containment~ : Value = t,
+  set_ldata_inequalities_to_one~ : Value = t,
+  refine_opens~ : Value = t,
+  keep_history~ : Value = t,
+  opens_not_to_simplify~ : Value = Nil,
 ) -> Value raise {
   let b = bind(q_ear_refine_opens, refine_opens)
   defer unbind(b)
@@ -1597,10 +1608,7 @@ fn simplify_svar_ldata(
             v = cons(
               Nil,
               append(
-                mapcar(
-                  open_ => cons(open_, copy_tree(append(t2, rest))),
-                  refs,
-                ),
+                mapcar(open_ => cons(open_, copy_tree(append(t2, rest))), refs),
                 cdr(v),
               ),
             )
@@ -1688,7 +1696,7 @@ fn set_inequalities_to_one(form : Value) -> Value raise {
 fn check_component_containment(
   orig_ldata_list : Value,
   list_ldat : Value,
-  open_g? : Value = Fix(1L),
+  open_g~ : Value = Fix(1L),
 ) -> Value raise {
   let mut bad_components : Value = Nil
   let use_ldata_inverse = true
@@ -1807,17 +1815,15 @@ fn rerat(form : Value) -> Value raise {
   if form is Nil {
     Nil
   } else if symbolp(form) &&
-    !(
-      eq(form, q_ldata) ||
-      eq(form, q_s_var) ||
-      eq(form, q_zopens) ||
-      eq(form, q_rmap) ||
-      eq(form, q_zopen) ||
-      eq(form, q_pre_ldata_sheaves) ||
-      eq(form, q_quote) ||
-      eq(form, q_inequality) ||
-      eq(form, q_eqns)
-    ) {
+    !(eq(form, q_ldata) ||
+    eq(form, q_s_var) ||
+    eq(form, q_zopens) ||
+    eq(form, q_rmap) ||
+    eq(form, q_zopen) ||
+    eq(form, q_pre_ldata_sheaves) ||
+    eq(form, q_quote) ||
+    eq(form, q_inequality) ||
+    eq(form, q_eqns)) {
     // (add-newvar (intern (string-append "$" (string form)))):
     // STRING-APPEND is undefined.
     sheafb__undefined("STRING-APPEND")
@@ -1833,11 +1839,11 @@ fn rerat(form : Value) -> Value raise {
 
 ///|
 fn affine_svar(
-  dim? : Value = Nil,
-  eqns? : Value = Nil,
-  inequality? : Value = Fix(1L),
-  ld_inequality? : Value = Fix(1L),
-  list_ldata? : Value = Nil,
+  dim~ : Value = Nil,
+  eqns~ : Value = Nil,
+  inequality~ : Value = Fix(1L),
+  ld_inequality~ : Value = Fix(1L),
+  list_ldata~ : Value = Nil,
 ) -> Value raise {
   let list_ldata = if list_ldata is Nil {
     list1(sheafa__make_ldata(eqns~, inequality=ld_inequality))
@@ -1877,11 +1883,7 @@ fn affine_ldata(n : Value, eqns : Value, inequality : Value) -> Value raise {
 /// `(for-editor (desn ...))`) and the form `(setq expr (rerat '<value>))`
 /// at expansion time; its expansion is NIL.
 fn desn_editor(expr : Value) -> Value raise {
-  let me = list3(
-    q_setq,
-    expr,
-    list2(q_rerat, list2(q_quote, symval(expr))),
-  )
+  let me = list3(q_setq, expr, list2(q_rerat, list2(q_quote, symval(expr))))
   // (for-editor ...): (let ((linel 75) $display2d) ...); LINEL is lexical.
   with_special(q_d_display2d, Nil, () => {
     with_special(q_ear_give_coordinates, Nil, () => des(symval(expr)))
@@ -1946,7 +1948,7 @@ fn translate_component(
   from_open : Value,
   to_open : Value,
   ldata : Value,
-  pls? : Value = Nil,
+  pls~ : Value = Nil,
 ) -> Value raise {
   let mut from_open = from_open
   let mut to_open = to_open
@@ -1961,7 +1963,10 @@ fn translate_component(
     ldata
   } else {
     let mapl = find_ring_map(from_open, to_open)
-    sheafa__show("(LENGTH (LDATA-EQNS LDATA))", int(length(sheafa__ldata_eqns(ldata))))
+    sheafa__show(
+      "(LENGTH (LDATA-EQNS LDATA))",
+      int(length(sheafa__ldata_eqns(ldata))),
+    )
     apply_rmap(mapl, ldata)
   }
 }
@@ -1998,7 +2003,7 @@ fn translate_component_and_reduce(
   from_open : Value,
   to_open : Value,
   ldata : Value,
-  use_inverse_inequal? : Value = t,
+  use_inverse_inequal~ : Value = t,
 ) -> (Value, Value) raise {
   let b = bind(q_ear_refine_opens, Nil)
   defer unbind(b)

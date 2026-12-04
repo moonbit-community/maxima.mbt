@@ -45,7 +45,7 @@ fn share_wbd__project_2d(
     let ni = len / 2 - 1
     let resi = make_array([2 * (len / 2)], elt="flonum", initial=Flo(0.0))
     let mut count = -1
-    for k in 0..=ni {
+    for k in 0..<=ni {
       let (x, y) = proj(
         to_double(aref1(polyseg, 2 * k)),
         to_double(aref1(polyseg, 2 * k + 1)),
@@ -92,7 +92,7 @@ fn share_wbd__project_3d(
     let ni = len / 2 - 1
     let resi = make_array([3 * (len / 2)], elt="flonum", initial=Flo(0.0))
     let mut count = -1
-    for k in 0..=ni {
+    for k in 0..<=ni {
       let (x, y, z) = proj(
         to_double(aref1(polyseg, 2 * k)),
         to_double(aref1(polyseg, 2 * k + 1)),
@@ -156,10 +156,9 @@ fn mercator_projection_2d(lis : Value) -> Value raise {
 fn miller_projection_2d(lis : Value) -> Value raise {
   let c = 0.0174532925199433 // = %pi / 180
   let c1 = 0.7853981633974483 // = %pi / 4
-  share_wbd__project_2d(lis, (lon, lat) => (
-    lon,
-    1.25 * share_wbd__log(share_wbd__c_tan(c1 + 0.4 * c * lat)),
-  ))
+  share_wbd__project_2d(lis, (lon, lat) => {
+    (lon, 1.25 * share_wbd__log(share_wbd__c_tan(c1 + 0.4 * c * lat)))
+  })
 }
 
 ///|
@@ -205,10 +204,9 @@ fn share_wbd__check_args(
     }
   }
   if bad {
-    merr(
-      what + " (geomap): non integer argument or out of range (0-~M)",
-      [nsegments],
-    )
+    merr(what + " (geomap): non integer argument or out of range (0-~M)", [
+      nsegments,
+    ])
     |> ignore
   }
   lis
@@ -216,7 +214,7 @@ fn share_wbd__check_args(
 
 ///|
 /// (make-list (length lis) :initial-element x)
-fn share_wbd__make_list(n : Int, x : Value) -> Value {
+fn share_wbd__make_list(n : Int32, x : Value) -> Value {
   let mut l : Value = Nil
   for _ in 0..<n {
     l = cons(x, l)
@@ -243,7 +241,7 @@ fn share_wbd__command() -> Value raise {
 ///     line_width
 ///     color
 ///     line_type
-fn geomap(lis : Value, proj? : Value = Nil) -> Value raise {
+fn geomap(lis : Value, proj~ : Value = Nil) -> Value raise {
   let lis = share_wbd__check_args(lis, proj, "draw2d")
   let n = length(lis)
   let command = share_wbd__make_list(n, share_wbd__command())
@@ -371,7 +369,7 @@ fn conic_projection_3d(
 ///     line_width
 ///     color
 ///     line_type
-fn geomap3d(lis : Value, proj? : Value = Nil) -> Value raise {
+fn geomap3d(lis : Value, proj~ : Value = Nil) -> Value raise {
   let lis = share_wbd__check_args(lis, proj, "draw3d")
   let n = length(lis)
   let command = share_wbd__make_list(n, share_wbd__command())

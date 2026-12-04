@@ -23,7 +23,7 @@ fn init_cl__maxima_tree_p(dir : String) -> Bool {
 fn init_cl__dirname(path : String) -> String {
   match path.rev_find("/") {
     Some(0) => "/"
-    Some(i) => path.substring(end=i)
+    Some(i) => path[:i].to_owned()
     None => "."
   }
 }
@@ -126,7 +126,7 @@ fn init_cl__getenv(name : String) -> Value raise {
 /// collapsing multiple consecutive slashes into a single slash.
 fn init_cl__combine_path(parts : Array[String]) -> String {
   let raw = parts.join("/")
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut prev_slash = false
   for c in raw {
     if c == '/' {
@@ -159,16 +159,21 @@ fn shadow_string_assignment(var_ : Value, value : Value) -> Value raise {
 
 ///|
 fn print_directories() -> Value raise {
-  for var_ in [
-    q_ear_maxima_prefix, q_ear_maxima_topdir, q_ear_maxima_imagesdir, q_ear_maxima_sharedir,
-    q_ear_maxima_srcdir, q_ear_maxima_demodir, q_ear_maxima_testsdir, q_ear_maxima_docdir,
-    q_ear_maxima_infodir, q_ear_maxima_htmldir, q_ear_maxima_layout_autotools, q_ear_maxima_userdir,
-    q_ear_maxima_tempdir, q_ear_maxima_lang_subdir, q_ear_maxima_objdir,
-  ] {
+  for
+    var_ in [
+      q_ear_maxima_prefix, q_ear_maxima_topdir, q_ear_maxima_imagesdir, q_ear_maxima_sharedir,
+      q_ear_maxima_srcdir, q_ear_maxima_demodir, q_ear_maxima_testsdir, q_ear_maxima_docdir,
+      q_ear_maxima_infodir, q_ear_maxima_htmldir, q_ear_maxima_layout_autotools,
+      q_ear_maxima_userdir, q_ear_maxima_tempdir, q_ear_maxima_lang_subdir, q_ear_maxima_objdir,
+    ] {
     // Neatly print out the name of the variable (sans *) and the
     // corresponding value.
     let name = string_trim("*", string_downcase(symbol_name(var_))) + ":"
-    let pad = if string_length(name) < 25 { 25 - string_length(name) } else { 1 }
+    let pad = if string_length(name) < 25 {
+      25 - string_length(name)
+    } else {
+      1
+    }
     write_string(name + " ".repeat(pad))
     princ(symbol_value(var_)) |> ignore
     terpri()
@@ -182,11 +187,7 @@ fn maxima_parse_dirstring(str : Value) -> Value raise {
   let sep = if string_search("\\", s) >= 0 { "\\" } else { "/" }
   let s = string_right_trim(sep, s) + sep
   // The device and directory components of the pathname (POSIX: no device).
-  let comps = s
-    .split("/")
-    .map(v => v.to_string())
-    .filter(v => v != "")
-    .collect()
+  let comps = s.split("/").map(v => v.to_owned()).filter(v => v != "").collect()
   Str("/" + init_cl__combine_path(comps))
 }
 
@@ -228,7 +229,10 @@ fn set_pathnames_with_autoconf(
     init_cl__combine([datadir, package_version, Str("share")]),
   )
   |> ignore
-  set(q_ear_maxima_srcdir, init_cl__combine([datadir, package_version, Str("src")]))
+  set(
+    q_ear_maxima_srcdir,
+    init_cl__combine([datadir, package_version, Str("src")]),
+  )
   |> ignore
   set(
     q_ear_maxima_demodir,
@@ -240,7 +244,10 @@ fn set_pathnames_with_autoconf(
     init_cl__combine([datadir, package_version, Str("tests")]),
   )
   |> ignore
-  set(q_ear_maxima_docdir, init_cl__combine([datadir, package_version, Str("doc")]))
+  set(
+    q_ear_maxima_docdir,
+    init_cl__combine([datadir, package_version, Str("doc")]),
+  )
   |> ignore
   set(q_ear_maxima_infodir, infodir) |> ignore
   set(
@@ -698,20 +705,22 @@ fn process_maxima_args(
     argument : String?,
     action : ((Array[Value]) -> Value raise)?,
     help : String,
-  ) => opts.push(
-    cmdline__make_cl_option(
-      names=list(names.map(n => Str(n))),
-      argument=match argument {
-        Some(a) => Str(a)
-        None => Nil
-      },
-      action=match action {
-        Some(f) => lfunc("cl-option-action", f)
-        None => Nil
-      },
-      help_string=Str(help),
-    ),
-  )
+  ) => {
+    opts.push(
+      cmdline__make_cl_option(
+        names=list(names.map(n => Str(n))),
+        argument=match argument {
+          Some(a) => Str(a)
+          None => Nil
+        },
+        action=match action {
+          Some(f) => lfunc("cl-option-action", f)
+          None => Nil
+        },
+        help_string=Str(help),
+      ),
+    )
+  }
   let str_arg = (args : Array[Value]) => lstring(args[0])
   opt(
     ["-b", "--batch"],
@@ -832,12 +841,7 @@ fn process_maxima_args(
       [Str(substring(initmac, 0, end=string_length(initmac) - 4))],
     ),
   )
-  opt(
-    ["-l", "--lisp"],
-    Some("<lisp>"),
-    None,
-    "Use lisp implementation <lisp>.",
-  )
+  opt(["-l", "--lisp"], Some("<lisp>"), None, "Use lisp implementation <lisp>.")
   opt(
     ["--list-avail"],
     None,
@@ -1034,7 +1038,7 @@ fn run() -> (Value, Value) raise {
     // (loop (with-simple-restart (macsyma-quit "Maxima top-level")
     //         (macsyma-top-level input-stream batch-flag)))
     // MACSYMA-TOP-LEVEL ends by quitting; a normal return ends the loop.
-    macsyma_top_level(input_stream=input_stream, batch_flag~)
+    macsyma_top_level(input_stream~, batch_flag~)
   })
   |> ignore
   (Nil, Nil)
@@ -1044,8 +1048,14 @@ fn run() -> (Value, Value) raise {
 /// If the user specified an init file, use it. If not, use the default init
 /// file in the userdir directory, but only if it exists.
 fn load_user_init_file() -> Value raise {
-  let maybe_load_init_file = (loader : (Value) -> Value raise, default_init : Value) => {
-    let init_file = init_cl__combine([symval(q_ear_maxima_userdir), default_init])
+  let maybe_load_init_file = (
+    loader : (Value) -> Value raise,
+    default_init : Value,
+  ) => {
+    let init_file = init_cl__combine([
+      symval(q_ear_maxima_userdir),
+      default_init,
+    ])
     if symval(q_ear_maxima_load_init_files).truthy() &&
       file_exists_p(init_file).truthy() {
       format(t, "Loading ~A~%", [init_file]) |> ignore
@@ -1067,10 +1077,9 @@ fn initialize_runtime_globals() -> Value raise {
   disable_some_lisp_warnings() |> ignore
   set(
     q_ear_debugger_hook,
-    lfunc("maxima-lisp-debugger", args => maxima_lisp_debugger(
-      arg(args, 0),
-      arg(args, 1),
-    )),
+    lfunc("maxima-lisp-debugger", args => {
+      maxima_lisp_debugger(arg(args, 0), arg(args, 1))
+    }),
   )
   |> ignore
   // Set *print-length* and *print-level* to some reasonable values so that
@@ -1152,11 +1161,7 @@ fn d_to_lisp() -> Value raise {
   format(t, "~&Type (to-maxima) to restart, ($quit) to quit Maxima.~%", [])
   |> ignore
   catch_tag(q_to_maxima, () => {
-    defer {
-      format(t, "Returning to Maxima~%", []) |> ignore catch {
-        _ => ()
-      }
-    }
+    defer ((format(t, "Returning to Maxima~%", []) |> ignore) catch { _ => () })
     maxima_read_eval_print_loop()
   })
 }
@@ -1199,11 +1204,7 @@ fn maxima_read_eval_print_loop() -> Value raise {
       }
       let results = interactive_eval(input) catch {
         e if suprv1__control_transfer(e) => raise e
-        e =>
-          maxima_lisp_debugger_repl(
-            Str(suprv1__error_text(e)),
-            Nil,
-          )
+        e => maxima_lisp_debugger_repl(Str(suprv1__error_text(e)), Nil)
       }
       // (format t "~{~&~S~}" results), with ~& at the stream's column
       for r in results.iter() {
@@ -1322,13 +1323,13 @@ fn maxima_objdir_base() -> Value raise {
   if stringp(initial) && objdir == init_cl__str(initial) {
     // *MAXIMA-OBJDIR* has its default value: strip the last 3
     // subdirectories
-    let comps = path.split("/").map(v => v.to_string()).collect()
+    let comps = path.split("/").map(v => v.to_owned()).collect()
     // comps ends with "" (trailing slash); drop the 3 directories before it
-    let dirs = comps[0:comps.length() - 1].to_array()
+    let dirs = comps[0:comps.length() - 1].to_owned()
     let keep = if dirs.length() > 3 {
-      dirs[0:dirs.length() - 3].to_array()
+      dirs[0:dirs.length() - 3].to_owned()
     } else {
-      dirs[0:1].to_array()
+      dirs[0:1].to_owned()
     }
     Str(keep.join("/") + "/")
   } else {
@@ -1382,24 +1383,25 @@ fn init_init_cl() -> Unit raise {
   defvar_init(init_cl__q_load_pathname, Nil)
   // (defmvar $maxima_userdir ...) etc. assign SHADOW-STRING-ASSIGNMENT.
   with_special(q_context, q_d_global, () => {
-    for x in [
-      q_d__pctpi,
-      q_d__pcti,
-      q_d__pcte,
-      q_d__pctphi,
-      q_p_i,
-      q_d__pctgamma,
-      q_d__pctcatalan, // numeric constants
-      q_d_inf,
-      q_d_minf,
-      q_d_und,
-      q_d_ind,
-      q_d_infinity, // pseudo-constants
-      q_d_zeroa,
-      q_d_zerob, // infinitesimals
-      t,
-      Value::Nil, // logical constants (Maxima names: true, false)
-    ] {
+    for
+      x in [
+        q_d__pctpi,
+        q_d__pcti,
+        q_d__pcte,
+        q_d__pctphi,
+        q_p_i,
+        q_d__pctgamma,
+        q_d__pctcatalan, // numeric constants
+        q_d_inf,
+        q_d_minf,
+        q_d_und,
+        q_d_ind,
+        q_d_infinity, // pseudo-constants
+        q_d_zeroa,
+        q_d_zerob, // infinitesimals
+        t,
+        Value::Nil, // logical constants (Maxima names: true, false)
+      ] {
       kind(x, q_d_constant) |> ignore
       setf_get(x, q_sysconst, t) |> ignore
     }

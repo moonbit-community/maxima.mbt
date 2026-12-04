@@ -2,10 +2,16 @@
 // src/numerical/slatec/zdiv.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine ZDIV (numerical/slatec/zdiv.lisp).
-pub fn zdiv(ar : Double, ai : Double, br : Double, bi : Double, cr : Double, ci : Double) -> (Double, Double) {
+pub fn zdiv(
+  ar : Double,
+  ai : Double,
+  br : Double,
+  bi : Double,
+  cr : Double,
+  ci : Double,
+) -> (Double, Double) {
   let mut cr = cr
   let mut ci = ci
   let mut bm : Double = 0.0
@@ -13,11 +19,11 @@ pub fn zdiv(ar : Double, ai : Double, br : Double, bi : Double, cr : Double, ci 
   let mut cb : Double = 0.0
   let mut cc : Double = 0.0
   let mut cd : Double = 0.0
-  bm = 1.0 / (zabs(br, bi))
+  bm = 1.0 / zabs(br, bi)
   cc = br * bm
   cd = bi * bm
-  ca = ((ar * cc) + (ai * cd)) * bm
-  cb = ((ai * cc) - (ar * cd)) * bm
+  ca = (ar * cc + ai * cd) * bm
+  cb = (ai * cc - ar * cd) * bm
   cr = ca
   ci = cb
   (cr, ci)

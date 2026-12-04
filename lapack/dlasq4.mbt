@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlasq4.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasq4_cnst1 : Double = 0.563
 
@@ -34,11 +33,26 @@ let dlasq4_two : Double = 2.0
 let dlasq4_hundrd : Double = 100.0
 
 ///|
-let dlasq4_g : Ref[Double] = { val: 0.0 }
+let dlasq4_g : Ref[Double] = { val: 0.0, }
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASQ4 (share/lapack/{blas,lapack}/dlasq4.lisp).
-pub fn dlasq4(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int, n0in : Int, dmin : Double, dmin1_ : Double, dmin2 : Double, dn : Double, dn1 : Double, dn2 : Double, tau : Double, ttype : Int) -> (Double, Int) {
+pub fn dlasq4(
+  i0 : Int32,
+  n0 : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  pp : Int32,
+  n0in : Int32,
+  dmin : Double,
+  dmin1_ : Double,
+  dmin2 : Double,
+  dn : Double,
+  dn1 : Double,
+  dn2 : Double,
+  tau : Double,
+  ttype : Int32,
+) -> (Double, Int32) {
   let mut tau = tau
   let mut ttype = ttype
   let mut a2 : Double = 0.0
@@ -48,39 +62,39 @@ pub fn dlasq4(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
   let mut gap1 : Double = 0.0
   let mut gap2 : Double = 0.0
   let mut s : Double = 0.0
-  let mut i4 : Int = 0
-  let mut nn : Int = 0
-  let mut np : Int = 0
+  let mut i4 : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut np : Int32 = 0
   if dmin <= dlasq4_zero {
     tau = -dmin
     ttype = -1
     return (tau, ttype)
   }
-  nn = (4 * n0) + pp
+  nn = 4 * n0 + pp
   if n0in == n0 {
-    if (dmin == dn) || (dmin == dn1) {
-      b1 = (f_sqrt(z[z_off + ((nn - 3) - 1)])) * (f_sqrt(z[z_off + ((nn - 5) - 1)]))
-      b2 = (f_sqrt(z[z_off + ((nn - 7) - 1)])) * (f_sqrt(z[z_off + ((nn - 9) - 1)]))
-      a2 = z[z_off + ((nn - 7) - 1)] + z[z_off + ((nn - 5) - 1)]
-      if (dmin == dn) && (dmin1_ == dn1) {
-        gap2 = (dmin2 - a2) - (dmin2 * dlasq4_qurtr)
-        if (gap2 > dlasq4_zero) && (gap2 > b2) {
-          gap1 = (a2 - dn) - ((b2 / gap2) * b2)
+    if dmin == dn || dmin == dn1 {
+      b1 = f_sqrt(z[z_off + (nn - 3 - 1)]) * f_sqrt(z[z_off + (nn - 5 - 1)])
+      b2 = f_sqrt(z[z_off + (nn - 7 - 1)]) * f_sqrt(z[z_off + (nn - 9 - 1)])
+      a2 = z[z_off + (nn - 7 - 1)] + z[z_off + (nn - 5 - 1)]
+      if dmin == dn && dmin1_ == dn1 {
+        gap2 = dmin2 - a2 - dmin2 * dlasq4_qurtr
+        if gap2 > dlasq4_zero && gap2 > b2 {
+          gap1 = a2 - dn - b2 / gap2 * b2
         } else {
-          gap1 = (a2 - dn) - (b1 + b2)
+          gap1 = a2 - dn - (b1 + b2)
         }
-        if (gap1 > dlasq4_zero) && (gap1 > b1) {
-          s = d_max((dn - ((b1 / gap1) * b1)), (dlasq4_half * dmin))
+        if gap1 > dlasq4_zero && gap1 > b1 {
+          s = d_max(dn - b1 / gap1 * b1, dlasq4_half * dmin)
           ttype = -2
         } else {
           s = dlasq4_zero
           if dn > b1 {
             s = dn - b1
           }
-          if a2 > (b1 + b2) {
-            s = d_min(s, (a2 - (b1 + b2)))
+          if a2 > b1 + b2 {
+            s = d_min(s, a2 - (b1 + b2))
           }
-          s = d_max(s, (dlasq4_third_ * dmin))
+          s = d_max(s, dlasq4_third_ * dmin)
           ttype = -3
         }
       } else {
@@ -93,27 +107,27 @@ pub fn dlasq4(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
               if dmin == dn {
                 gam = dn
                 a2 = dlasq4_zero
-                if z[z_off + ((nn - 5) - 1)] > z[z_off + ((nn - 7) - 1)] {
+                if z[z_off + (nn - 5 - 1)] > z[z_off + (nn - 7 - 1)] {
                   return (tau, ttype)
                 }
-                b2 = z[z_off + ((nn - 5) - 1)] / z[z_off + ((nn - 7) - 1)]
+                b2 = z[z_off + (nn - 5 - 1)] / z[z_off + (nn - 7 - 1)]
                 np = nn - 9
               } else {
-                np = nn - (2 * pp)
-                b2 = z[z_off + ((np - 2) - 1)]
+                np = nn - 2 * pp
+                b2 = z[z_off + (np - 2 - 1)]
                 gam = dn1
-                if z[z_off + ((np - 4) - 1)] > z[z_off + ((np - 2) - 1)] {
+                if z[z_off + (np - 4 - 1)] > z[z_off + (np - 2 - 1)] {
                   return (tau, ttype)
                 }
-                a2 = z[z_off + ((np - 4) - 1)] / z[z_off + ((np - 2) - 1)]
-                if z[z_off + ((nn - 9) - 1)] > z[z_off + ((nn - 11) - 1)] {
+                a2 = z[z_off + (np - 4 - 1)] / z[z_off + (np - 2 - 1)]
+                if z[z_off + (nn - 9 - 1)] > z[z_off + (nn - 11 - 1)] {
                   return (tau, ttype)
                 }
-                b2 = z[z_off + ((nn - 9) - 1)] / z[z_off + ((nn - 11) - 1)]
+                b2 = z[z_off + (nn - 9 - 1)] / z[z_off + (nn - 11 - 1)]
                 np = nn - 13
               }
               a2 = a2 + b2
-              let mut cnt4 = i_max(0, ((((4 * i0) + (-1)) + pp) - np + -4) / -4)
+              let mut cnt4 = i_max(0, (4 * i0 + -1 + pp - np + -4) / -4)
               i4 = np
               while cnt4 > 0 {
                 if b2 == dlasq4_zero {
@@ -121,16 +135,16 @@ pub fn dlasq4(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
                   continue tb2~
                 }
                 b1 = b2
-                if z[z_off + (i4 - 1)] > z[z_off + ((i4 - 2) - 1)] {
+                if z[z_off + (i4 - 1)] > z[z_off + (i4 - 2 - 1)] {
                   return (tau, ttype)
                 }
-                b2 = b2 * (z[z_off + (i4 - 1)] / z[z_off + ((i4 - 2) - 1)])
+                b2 = b2 * (z[z_off + (i4 - 1)] / z[z_off + (i4 - 2 - 1)])
                 a2 = a2 + b2
-                if ((dlasq4_hundrd * (d_max(b2, b1))) < a2) || (dlasq4_cnst1 < a2) {
+                if dlasq4_hundrd * d_max(b2, b1) < a2 || dlasq4_cnst1 < a2 {
                   pc3 = 1
                   continue tb2~
                 }
-                i4 = i4 + (-4)
+                i4 = i4 + -4
                 cnt4 = cnt4 - 1
               }
               pc3 = 1
@@ -139,7 +153,7 @@ pub fn dlasq4(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
             1 => {
               a2 = dlasq4_cnst3 * a2
               if a2 < dlasq4_cnst1 {
-                s = (gam * (dlasq4_one - (f_sqrt(a2)))) / (dlasq4_one + a2)
+                s = gam * (dlasq4_one - f_sqrt(a2)) / (dlasq4_one + a2)
               }
               break tb2~
             }
@@ -150,39 +164,41 @@ pub fn dlasq4(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
     } else if dmin == dn2 {
       ttype = -5
       s = dlasq4_qurtr * dmin
-      np = nn - (2 * pp)
-      b1 = z[z_off + ((np - 2) - 1)]
-      b2 = z[z_off + ((np - 6) - 1)]
+      np = nn - 2 * pp
+      b1 = z[z_off + (np - 2 - 1)]
+      b2 = z[z_off + (np - 6 - 1)]
       gam = dn2
-      if (z[z_off + ((np - 8) - 1)] > b2) || (z[z_off + ((np - 4) - 1)] > b1) {
+      if z[z_off + (np - 8 - 1)] > b2 || z[z_off + (np - 4 - 1)] > b1 {
         return (tau, ttype)
       }
-      a2 = (z[z_off + ((np - 8) - 1)] / b2) * (dlasq4_one + (z[z_off + ((np - 4) - 1)] / b1))
-      if (n0 + (-i0)) > 2 {
+      a2 = z[z_off + (np - 8 - 1)] /
+        b2 *
+        (dlasq4_one + z[z_off + (np - 4 - 1)] / b1)
+      if n0 + -i0 > 2 {
         let mut pc6 = 0
         tb5~: while true {
           match pc6 {
             0 => {
-              b2 = z[z_off + ((nn - 13) - 1)] / z[z_off + ((nn - 15) - 1)]
+              b2 = z[z_off + (nn - 13 - 1)] / z[z_off + (nn - 15 - 1)]
               a2 = a2 + b2
-              let mut cnt7 = i_max(0, ((((4 * i0) + (-1)) + pp) - (nn + (-17)) + -4) / -4)
-              i4 = nn + (-17)
+              let mut cnt7 = i_max(0, (4 * i0 + -1 + pp - (nn + -17) + -4) / -4)
+              i4 = nn + -17
               while cnt7 > 0 {
                 if b2 == dlasq4_zero {
                   pc6 = 1
                   continue tb5~
                 }
                 b1 = b2
-                if z[z_off + (i4 - 1)] > z[z_off + ((i4 - 2) - 1)] {
+                if z[z_off + (i4 - 1)] > z[z_off + (i4 - 2 - 1)] {
                   return (tau, ttype)
                 }
-                b2 = b2 * (z[z_off + (i4 - 1)] / z[z_off + ((i4 - 2) - 1)])
+                b2 = b2 * (z[z_off + (i4 - 1)] / z[z_off + (i4 - 2 - 1)])
                 a2 = a2 + b2
-                if ((dlasq4_hundrd * (d_max(b2, b1))) < a2) || (dlasq4_cnst1 < a2) {
+                if dlasq4_hundrd * d_max(b2, b1) < a2 || dlasq4_cnst1 < a2 {
                   pc6 = 1
                   continue tb5~
                 }
-                i4 = i4 + (-4)
+                i4 = i4 + -4
                 cnt7 = cnt7 - 1
               }
               pc6 = 1
@@ -197,12 +213,13 @@ pub fn dlasq4(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
         }
       }
       if a2 < dlasq4_cnst1 {
-        s = (gam * (dlasq4_one - (f_sqrt(a2)))) / (dlasq4_one + a2)
+        s = gam * (dlasq4_one - f_sqrt(a2)) / (dlasq4_one + a2)
       }
     } else {
-      if ttype == (-6) {
-        dlasq4_g.val = dlasq4_g.val + (dlasq4_third_ * (dlasq4_one - dlasq4_g.val))
-      } else if ttype == (-18) {
+      if ttype == -6 {
+        dlasq4_g.val = dlasq4_g.val +
+          dlasq4_third_ * (dlasq4_one - dlasq4_g.val)
+      } else if ttype == -18 {
         dlasq4_g.val = dlasq4_qurtr * dlasq4_third_
       } else {
         dlasq4_g.val = dlasq4_qurtr
@@ -210,50 +227,56 @@ pub fn dlasq4(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
       s = dlasq4_g.val * dmin
       ttype = -6
     }
-  } else if n0in == (n0 + 1) {
-    if (dmin1_ == dn1) && (dmin2 == dn2) {
+  } else if n0in == n0 + 1 {
+    if dmin1_ == dn1 && dmin2 == dn2 {
       let mut pc9 = 0
       tb8~: while true {
         match pc9 {
           0 => {
             ttype = -7
             s = dlasq4_third_ * dmin1_
-            if z[z_off + ((nn - 5) - 1)] > z[z_off + ((nn - 7) - 1)] {
+            if z[z_off + (nn - 5 - 1)] > z[z_off + (nn - 7 - 1)] {
               return (tau, ttype)
             }
-            b1 = z[z_off + ((nn - 5) - 1)] / z[z_off + ((nn - 7) - 1)]
+            b1 = z[z_off + (nn - 5 - 1)] / z[z_off + (nn - 7 - 1)]
             b2 = b1
             if b2 == dlasq4_zero {
               pc9 = 1
               continue tb8~
             }
-            let mut cnt10 = i_max(0, ((((4 * i0) + (-1)) + pp) - (((4 * n0) + (-9)) + pp) + -4) / -4)
-            i4 = ((4 * n0) + (-9)) + pp
+            let mut cnt10 = i_max(
+              0,
+              (4 * i0 + -1 + pp - (4 * n0 + -9 + pp) + -4) / -4,
+            )
+            i4 = 4 * n0 + -9 + pp
             while cnt10 > 0 {
               a2 = b1
-              if z[z_off + (i4 - 1)] > z[z_off + ((i4 - 2) - 1)] {
+              if z[z_off + (i4 - 1)] > z[z_off + (i4 - 2 - 1)] {
                 return (tau, ttype)
               }
-              b1 = b1 * (z[z_off + (i4 - 1)] / z[z_off + ((i4 - 2) - 1)])
+              b1 = b1 * (z[z_off + (i4 - 1)] / z[z_off + (i4 - 2 - 1)])
               b2 = b2 + b1
-              if (dlasq4_hundrd * (d_max(b1, a2))) < b2 {
+              if dlasq4_hundrd * d_max(b1, a2) < b2 {
                 pc9 = 1
                 continue tb8~
               }
-              i4 = i4 + (-4)
+              i4 = i4 + -4
               cnt10 = cnt10 - 1
             }
             pc9 = 1
             continue tb8~
           }
           1 => {
-            b2 = f_sqrt((dlasq4_cnst3 * b2))
-            a2 = dmin1_ / (dlasq4_one + (b2 * b2))
-            gap2 = (dlasq4_half * dmin2) - a2
-            if (gap2 > dlasq4_zero) && (gap2 > (b2 * a2)) {
-              s = d_max(s, (a2 * (dlasq4_one + ((((-dlasq4_cnst2) * a2) * (b2 / gap2)) * b2))))
+            b2 = f_sqrt(dlasq4_cnst3 * b2)
+            a2 = dmin1_ / (dlasq4_one + b2 * b2)
+            gap2 = dlasq4_half * dmin2 - a2
+            if gap2 > dlasq4_zero && gap2 > b2 * a2 {
+              s = d_max(
+                s,
+                a2 * (dlasq4_one + -dlasq4_cnst2 * a2 * (b2 / gap2) * b2),
+              )
             } else {
-              s = d_max(s, (a2 * (dlasq4_one - (dlasq4_cnst2 * b2))))
+              s = d_max(s, a2 * (dlasq4_one - dlasq4_cnst2 * b2))
               ttype = -8
             }
             break tb8~
@@ -268,49 +291,59 @@ pub fn dlasq4(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
       }
       ttype = -9
     }
-  } else if n0in == (n0 + 2) {
-    if (dmin2 == dn2) && ((dlasq4_two * z[z_off + ((nn + (-5)) - 1)]) < z[z_off + ((nn + (-7)) - 1)]) {
+  } else if n0in == n0 + 2 {
+    if dmin2 == dn2 &&
+      dlasq4_two * z[z_off + (nn + -5 - 1)] < z[z_off + (nn + -7 - 1)] {
       let mut pc12 = 0
       tb11~: while true {
         match pc12 {
           0 => {
             ttype = -10
             s = dlasq4_third_ * dmin2
-            if z[z_off + ((nn - 5) - 1)] > z[z_off + ((nn - 7) - 1)] {
+            if z[z_off + (nn - 5 - 1)] > z[z_off + (nn - 7 - 1)] {
               return (tau, ttype)
             }
-            b1 = z[z_off + ((nn - 5) - 1)] / z[z_off + ((nn - 7) - 1)]
+            b1 = z[z_off + (nn - 5 - 1)] / z[z_off + (nn - 7 - 1)]
             b2 = b1
             if b2 == dlasq4_zero {
               pc12 = 1
               continue tb11~
             }
-            let mut cnt13 = i_max(0, ((((4 * i0) + (-1)) + pp) - (((4 * n0) + (-9)) + pp) + -4) / -4)
-            i4 = ((4 * n0) + (-9)) + pp
+            let mut cnt13 = i_max(
+              0,
+              (4 * i0 + -1 + pp - (4 * n0 + -9 + pp) + -4) / -4,
+            )
+            i4 = 4 * n0 + -9 + pp
             while cnt13 > 0 {
-              if z[z_off + (i4 - 1)] > z[z_off + ((i4 - 2) - 1)] {
+              if z[z_off + (i4 - 1)] > z[z_off + (i4 - 2 - 1)] {
                 return (tau, ttype)
               }
-              b1 = b1 * (z[z_off + (i4 - 1)] / z[z_off + ((i4 - 2) - 1)])
+              b1 = b1 * (z[z_off + (i4 - 1)] / z[z_off + (i4 - 2 - 1)])
               b2 = b2 + b1
-              if (dlasq4_hundrd * b1) < b2 {
+              if dlasq4_hundrd * b1 < b2 {
                 pc12 = 1
                 continue tb11~
               }
-              i4 = i4 + (-4)
+              i4 = i4 + -4
               cnt13 = cnt13 - 1
             }
             pc12 = 1
             continue tb11~
           }
           1 => {
-            b2 = f_sqrt((dlasq4_cnst3 * b2))
-            a2 = dmin2 / (dlasq4_one + (b2 * b2))
-            gap2 = ((z[z_off + ((nn - 7) - 1)] + z[z_off + ((nn - 9) - 1)]) - ((f_sqrt(z[z_off + ((nn - 11) - 1)])) * (f_sqrt(z[z_off + ((nn - 9) - 1)])))) - a2
-            if (gap2 > dlasq4_zero) && (gap2 > (b2 * a2)) {
-              s = d_max(s, (a2 * (dlasq4_one + ((((-dlasq4_cnst2) * a2) * (b2 / gap2)) * b2))))
+            b2 = f_sqrt(dlasq4_cnst3 * b2)
+            a2 = dmin2 / (dlasq4_one + b2 * b2)
+            gap2 = z[z_off + (nn - 7 - 1)] +
+              z[z_off + (nn - 9 - 1)] -
+              f_sqrt(z[z_off + (nn - 11 - 1)]) * f_sqrt(z[z_off + (nn - 9 - 1)]) -
+              a2
+            if gap2 > dlasq4_zero && gap2 > b2 * a2 {
+              s = d_max(
+                s,
+                a2 * (dlasq4_one + -dlasq4_cnst2 * a2 * (b2 / gap2) * b2),
+              )
             } else {
-              s = d_max(s, (a2 * (dlasq4_one - (dlasq4_cnst2 * b2))))
+              s = d_max(s, a2 * (dlasq4_one - dlasq4_cnst2 * b2))
             }
             break tb11~
           }
@@ -321,7 +354,7 @@ pub fn dlasq4(i0 : Int, n0 : Int, z : FixedArray[Double], z_off : Int, pp : Int,
       s = dlasq4_qurtr * dmin2
       ttype = -11
     }
-  } else if n0in > (n0 + 2) {
+  } else if n0in > n0 + 2 {
     s = dlasq4_zero
     ttype = -12
   }

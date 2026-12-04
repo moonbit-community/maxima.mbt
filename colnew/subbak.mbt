@@ -2,18 +2,25 @@
 // share/colnew/lisp/subbak.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine SUBBAK (share/colnew/lisp/subbak.lisp).
-pub fn subbak(w : FixedArray[Double], w_off : Int, nrow : Int, ncol : Int, last_ : Int, x : FixedArray[Double], x_off : Int) -> Unit {
+pub fn subbak(
+  w : FixedArray[Double],
+  w_off : Int32,
+  nrow : Int32,
+  ncol : Int32,
+  last_ : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+) -> Unit {
   let mut t_ : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut km1 : Int = 0
-  let mut lm1 : Int = 0
-  let mut lp1 : Int = 0
-  let mut kb : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut km1 : Int32 = 0
+  let mut lm1 : Int32 = 0
+  let mut lp1 : Int32 = 0
+  let mut kb : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -34,7 +41,8 @@ pub fn subbak(w : FixedArray[Double], w_off : Int, nrow : Int, ncol : Int, last_
             let mut cnt5 = i_max(0, (last_ - 1 + 1) / 1)
             i = 1
             while cnt5 > 0 {
-              x[x_off + (i - 1)] = x[x_off + (i - 1)] + (w[w_off + ((i - 1) + nrow * (j - 1))] * t_)
+              x[x_off + (i - 1)] = x[x_off + (i - 1)] +
+                w[w_off + (i - 1 + nrow * (j - 1))] * t_
               i = i + 1
               cnt5 = cnt5 - 1
             }
@@ -58,7 +66,8 @@ pub fn subbak(w : FixedArray[Double], w_off : Int, nrow : Int, ncol : Int, last_
           tb7~: while true {
             km1 = last_ - kb
             k = km1 + 1
-            x[x_off + (k - 1)] = x[x_off + (k - 1)] / w[w_off + ((k - 1) + nrow * (k - 1))]
+            x[x_off + (k - 1)] = x[x_off + (k - 1)] /
+              w[w_off + (k - 1 + nrow * (k - 1))]
             t_ = -x[x_off + (k - 1)]
             if t_ == 0.0 {
               break tb7~
@@ -66,7 +75,8 @@ pub fn subbak(w : FixedArray[Double], w_off : Int, nrow : Int, ncol : Int, last_
             let mut cnt8 = i_max(0, (km1 - 1 + 1) / 1)
             i = 1
             while cnt8 > 0 {
-              x[x_off + (i - 1)] = x[x_off + (i - 1)] + (w[w_off + ((i - 1) + nrow * (k - 1))] * t_)
+              x[x_off + (i - 1)] = x[x_off + (i - 1)] +
+                w[w_off + (i - 1 + nrow * (k - 1))] * t_
               i = i + 1
               cnt8 = cnt8 - 1
             }
@@ -79,12 +89,11 @@ pub fn subbak(w : FixedArray[Double], w_off : Int, nrow : Int, ncol : Int, last_
         continue tb1~
       }
       2 => {
-        x[x_off + (1 - 1)] = x[x_off + (1 - 1)] / w[w_off + ((1 - 1) + nrow * (1 - 1))]
+        x[x_off + (1 - 1)] = x[x_off + (1 - 1)] /
+          w[w_off + (1 - 1 + nrow * (1 - 1))]
         return
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

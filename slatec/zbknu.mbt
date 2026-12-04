@@ -2,9 +2,8 @@
 // src/numerical/slatec/zbknu.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let zbknu_kmax : Int = 30
+let zbknu_kmax : Int32 = 30
 
 ///|
 let zbknu_czeror : Double = 0.0
@@ -43,29 +42,44 @@ let zbknu_fpi : Double = 1.8976999933151775
 let zbknu_tth : Double = 0.6666666666666666
 
 ///|
-let zbknu_cc : FixedArray[Double] = [0.5772156649015329, -0.04200263503409524, -0.04219773455554433, 0.0072189432466631, -0.00021524167411495098, -2.013485478078824e-05, 1.133027231981696e-06, 6.116095104481416e-09]
+let zbknu_cc : FixedArray[Double] = [
+  0.5772156649015329, -0.04200263503409524, -0.04219773455554433, 0.0072189432466631,
+  -0.00021524167411495098, -2.013485478078824e-05, 1.133027231981696e-06, 6.116095104481416e-09,
+]
 
 ///|
 /// Translated from SLATEC routine ZBKNU (numerical/slatec/zbknu.lisp).
-pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, tol : Double, elim : Double, alim : Double) -> Int {
+pub fn zbknu(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> Int32 {
   let mut nz = nz
   let cssr : FixedArray[Double] = FixedArray::make(3, 0.0)
   let csrr : FixedArray[Double] = FixedArray::make(3, 0.0)
   let bry : FixedArray[Double] = FixedArray::make(3, 0.0)
   let cyr : FixedArray[Double] = FixedArray::make(2, 0.0)
   let cyi : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let mut i : Int = 0
-  let mut iflag : Int = 0
-  let mut inu : Int = 0
-  let mut k : Int = 0
-  let mut kflag : Int = 0
-  let mut kk : Int = 0
-  let mut koded : Int = 0
-  let mut idum : Int = 0
-  let mut j : Int = 0
-  let mut ic : Int = 0
-  let mut inub : Int = 0
-  let mut nw : Int = 0
+  let mut i : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut inu : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kflag : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut koded : Int32 = 0
+  let mut idum : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ic : Int32 = 0
+  let mut inub : Int32 = 0
+  let mut nw : Int32 = 0
   let mut aa : Double = 0.0
   let mut ak : Double = 0.0
   let mut ascle : Double = 0.0
@@ -150,7 +164,7 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         csrr[1 - 1] = crscr
         csrr[2 - 1] = 1.0
         csrr[3 - 1] = csclr
-        bry[1 - 1] = (1000.0 * (d1mach(1))) / tol
+        bry[1 - 1] = 1000.0 * d1mach(1) / tol
         bry[2 - 1] = 1.0 / bry[1 - 1]
         bry[3 - 1] = d1mach(2)
         nz = 0
@@ -158,17 +172,17 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         koded = kode
         rcaz = 1.0 / caz
         str = zr * rcaz
-        sti = (-zi) * rcaz
+        sti = -zi * rcaz
         rzr = (str + str) * rcaz
         rzi = (sti + sti) * rcaz
-        inu = f_int((fnu + 0.5))
-        dnu = fnu - (inu.to_double())
-        if (d_abs(dnu)) == 0.5 {
+        inu = f_int(fnu + 0.5)
+        dnu = fnu - inu.to_double()
+        if d_abs(dnu) == 0.5 {
           pc2 = 10
           continue tb1~
         }
         dnu2 = 0.0
-        if (d_abs(dnu)) > tol {
+        if d_abs(dnu) > tol {
           dnu2 = dnu * dnu
         }
         if caz > zbknu_r1 {
@@ -192,7 +206,7 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           continue tb1~
         }
         fc = dnu * zbknu_dpi
-        fc = fc / (f_sin(fc))
+        fc = fc / f_sin(fc)
         smur = cshr / dnu
         smui = cshi / dnu
         pc2 = 1
@@ -200,9 +214,15 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
       }
       1 => {
         a2 = 1.0 + dnu
-        t2 = f_exp(-({ let (mv10, mv11) = dgamln(a2, idum); idum = mv11; mv10 }))
+        t2 = f_exp(
+          -({
+            let (mv10, mv11) = dgamln(a2, idum)
+            idum = mv11
+            mv10
+          }),
+        )
         t1 = 1.0 / (t2 * fc)
-        if (d_abs(dnu)) > 0.1 {
+        if d_abs(dnu) > 0.1 {
           pc2 = 3
           continue tb1~
         }
@@ -214,7 +234,7 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           ak = ak * dnu2
           tm = zbknu_cc[k - 1] * ak
           s = s + tm
-          if (d_abs(tm)) < tol {
+          if d_abs(tm) < tol {
             pc2 = 2
             continue tb1~
           }
@@ -236,13 +256,13 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
       }
       4 => {
         g2 = (t1 + t2) * 0.5
-        fr = fc * ((cchr * g1) + (smur * g2))
-        fi = fc * ((cchi * g1) + (smui * g2))
+        fr = fc * (cchr * g1 + smur * g2)
+        fi = fc * (cchi * g1 + smui * g2)
         let (mv13, mv14) = zexp(fmur, fmui, str, sti)
         str = mv13
         sti = mv14
-        pr = (0.5 * str) / t2
-        pi_ = (0.5 * sti) / t2
+        pr = 0.5 * str / t2
+        pi_ = 0.5 * sti / t2
         let (mv15, mv16) = zdiv(0.5, 0.0, str, sti, ptr, pti)
         ptr = mv15
         pti = mv16
@@ -257,7 +277,7 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         ckr = zbknu_coner
         cki = zbknu_conei
         bk = 1.0 - dnu2
-        if (inu > 0) || (n > 1) {
+        if inu > 0 || n > 1 {
           pc2 = 7
           continue tb1~
         }
@@ -270,27 +290,27 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         czi = mv18
         czr = 0.25 * czr
         czi = 0.25 * czi
-        t1 = (0.25 * caz) * caz
+        t1 = 0.25 * caz * caz
         pc2 = 5
         continue tb1~
       }
       5 => {
-        fr = (((fr * ak) + pr) + qr) / bk
-        fi = (((fi * ak) + pi_) + qi) / bk
+        fr = (fr * ak + pr + qr) / bk
+        fi = (fi * ak + pi_ + qi) / bk
         str = 1.0 / (ak - dnu)
         pr = pr * str
         pi_ = pi_ * str
         str = 1.0 / (ak + dnu)
         qr = qr * str
         qi = qi * str
-        str = (ckr * czr) - (cki * czi)
+        str = ckr * czr - cki * czi
         rak = 1.0 / ak
-        cki = ((ckr * czi) + (cki * czr)) * rak
+        cki = (ckr * czi + cki * czr) * rak
         ckr = str * rak
-        s1r = ((ckr * fr) - (cki * fi)) + s1r
-        s1i = ((ckr * fi) + (cki * fr)) + s1i
-        a1 = (a1 * t1) * rak
-        bk = ((bk + ak) + ak) + 1.0
+        s1r = ckr * fr - cki * fi + s1r
+        s1i = ckr * fi + cki * fr + s1i
+        a1 = a1 * t1 * rak
+        bk = bk + ak + ak + 1.0
         ak = ak + 1.0
         if a1 > tol {
           pc2 = 5
@@ -323,31 +343,31 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         czi = mv24
         czr = 0.25 * czr
         czi = 0.25 * czi
-        t1 = (0.25 * caz) * caz
+        t1 = 0.25 * caz * caz
         pc2 = 8
         continue tb1~
       }
       8 => {
-        fr = (((fr * ak) + pr) + qr) / bk
-        fi = (((fi * ak) + pi_) + qi) / bk
+        fr = (fr * ak + pr + qr) / bk
+        fi = (fi * ak + pi_ + qi) / bk
         str = 1.0 / (ak - dnu)
         pr = pr * str
         pi_ = pi_ * str
         str = 1.0 / (ak + dnu)
         qr = qr * str
         qi = qi * str
-        str = (ckr * czr) - (cki * czi)
+        str = ckr * czr - cki * czi
         rak = 1.0 / ak
-        cki = ((ckr * czi) + (cki * czr)) * rak
+        cki = (ckr * czi + cki * czr) * rak
         ckr = str * rak
-        s1r = ((ckr * fr) - (cki * fi)) + s1r
-        s1i = ((ckr * fi) + (cki * fr)) + s1i
-        str = pr - (fr * ak)
-        sti = pi_ - (fi * ak)
-        s2r = ((ckr * str) - (cki * sti)) + s2r
-        s2i = ((ckr * sti) + (cki * str)) + s2i
-        a1 = (a1 * t1) * rak
-        bk = ((bk + ak) + ak) + 1.0
+        s1r = ckr * fr - cki * fi + s1r
+        s1i = ckr * fi + cki * fr + s1i
+        str = pr - fr * ak
+        sti = pi_ - fi * ak
+        s2r = ckr * str - cki * sti + s2r
+        s2i = ckr * sti + cki * str + s2i
+        a1 = a1 * t1 * rak
+        bk = bk + ak + ak + 1.0
         ak = ak + 1.0
         if a1 > tol {
           pc2 = 8
@@ -359,7 +379,7 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
       9 => {
         kflag = 2
         a1 = fnu + 1.0
-        ak = a1 * (d_abs(smur))
+        ak = a1 * d_abs(smur)
         if ak > alim {
           kflag = 3
         }
@@ -391,7 +411,9 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         let (mv33, mv34) = zsqrt_(zr, zi, str, sti)
         str = mv33
         sti = mv34
-        let (mv35, mv36) = zdiv(zbknu_rthpi, zbknu_czeroi, str, sti, coefr, coefi)
+        let (mv35, mv36) = zdiv(
+          zbknu_rthpi, zbknu_czeroi, str, sti, coefr, coefi,
+        )
         coefr = mv35
         coefi = mv36
         kflag = 2
@@ -403,9 +425,9 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           pc2 = 28
           continue tb1~
         }
-        str = (f_exp(-zr)) * cssr[kflag - 1]
-        sti = (-str) * (f_sin(zi))
-        str = str * (f_cos(zi))
+        str = f_exp(-zr) * cssr[kflag - 1]
+        sti = -str * f_sin(zi)
+        str = str * f_cos(zi)
         let (mv37, mv38) = zmlt(coefr, coefi, str, sti, coefr, coefi)
         coefr = mv37
         coefi = mv38
@@ -413,26 +435,26 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         continue tb1~
       }
       11 => {
-        if (d_abs(dnu)) == 0.5 {
+        if d_abs(dnu) == 0.5 {
           pc2 = 29
           continue tb1~
         }
-        ak = f_cos((zbknu_dpi * dnu))
+        ak = f_cos(zbknu_dpi * dnu)
         ak = d_abs(ak)
         if ak == zbknu_czeror {
           pc2 = 29
           continue tb1~
         }
-        fhs = d_abs((0.25 - dnu2))
+        fhs = d_abs(0.25 - dnu2)
         if fhs == zbknu_czeror {
           pc2 = 29
           continue tb1~
         }
-        t1 = ((i1mach(14)) - 1).to_double()
-        t1 = (t1 * (d1mach(5))) * 3.321928094
+        t1 = (i1mach(14) - 1).to_double()
+        t1 = t1 * d1mach(5) * 3.321928094
         t1 = d_max(t1, 12.0)
         t1 = d_min(t1, 60.0)
-        t2 = (zbknu_tth * t1) - 6.0
+        t2 = zbknu_tth * t1 - 6.0
         if zr != 0.0 {
           pc2 = 12
           continue tb1~
@@ -442,7 +464,7 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         continue tb1~
       }
       12 => {
-        t1 = f_atan((zi / zr))
+        t1 = f_atan(zi / zr)
         t1 = d_abs(t1)
         pc2 = 13
         continue tb1~
@@ -452,14 +474,14 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           pc2 = 15
           continue tb1~
         }
-        etest = ak / ((zbknu_dpi * caz) * tol)
+        etest = ak / (zbknu_dpi * caz * tol)
         fk = zbknu_coner
         if etest < zbknu_coner {
           pc2 = 16
           continue tb1~
         }
         fks = zbknu_ctwor
-        ckr = (caz + caz) + zbknu_ctwor
+        ckr = caz + caz + zbknu_ctwor
         p1r = zbknu_czeror
         p2r = zbknu_coner
         let mut cnt39 = i_max(0, (zbknu_kmax - 1 + 1) / 1)
@@ -468,13 +490,13 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           ak = fhs / fks
           cbr = ckr / (fk + zbknu_coner)
           ptr = p2r
-          p2r = (cbr * p2r) - (p1r * ak)
+          p2r = cbr * p2r - p1r * ak
           p1r = ptr
           ckr = ckr + zbknu_ctwor
-          fks = ((fks + fk) + fk) + zbknu_ctwor
-          fhs = (fhs + fk) + fk
+          fks = fks + fk + fk + zbknu_ctwor
+          fhs = fhs + fk + fk
           fk = fk + zbknu_coner
-          str = (d_abs(p2r)) * fk
+          str = d_abs(p2r) * fk
           if etest < str {
             pc2 = 14
             continue tb1~
@@ -486,18 +508,18 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         continue tb1~
       }
       14 => {
-        fk = fk + ((zbknu_spi * t1) * (f_sqrt((t2 / caz))))
-        fhs = d_abs((0.25 - dnu2))
+        fk = fk + zbknu_spi * t1 * f_sqrt(t2 / caz)
+        fhs = d_abs(0.25 - dnu2)
         pc2 = 16
         continue tb1~
       }
       15 => {
         a2 = f_sqrt(caz)
-        ak = (zbknu_fpi * ak) / (tol * (f_sqrt(a2)))
-        aa = (3.0 * t1) / (1.0 + caz)
-        bb = (14.7 * t1) / (28.0 + caz)
-        ak = ((f_log(ak)) + ((caz * (f_cos(aa))) / (1.0 + (0.008 * caz)))) / (f_cos(bb))
-        fk = (((0.12125 * ak) * ak) / caz) + 1.5
+        ak = zbknu_fpi * ak / (tol * f_sqrt(a2))
+        aa = 3.0 * t1 / (1.0 + caz)
+        bb = 14.7 * t1 / (28.0 + caz)
+        ak = (f_log(ak) + caz * f_cos(aa) / (1.0 + 0.008 * caz)) / f_cos(bb)
+        fk = 0.12125 * ak * ak / caz + 1.5
         pc2 = 16
         continue tb1~
       }
@@ -521,13 +543,13 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           cbi = zi * rak
           ptr = p2r
           pti = p2i
-          p2r = (((ptr * cbr) - (pti * cbi)) - p1r) * ak
-          p2i = (((pti * cbr) + (ptr * cbi)) - p1i) * ak
+          p2r = (ptr * cbr - pti * cbi - p1r) * ak
+          p2i = (pti * cbr + ptr * cbi - p1i) * ak
           p1r = ptr
           p1i = pti
           csr = csr + p2r
           csi = csi + p2i
-          fks = (a1 - fk) + zbknu_coner
+          fks = a1 - fk + zbknu_coner
           fk = fk - zbknu_coner
           i = i + 1
           cnt40 = cnt40 - 1
@@ -537,14 +559,14 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         s1r = p2r * ptr
         s1i = p2i * ptr
         csr = csr * ptr
-        csi = (-csi) * ptr
+        csi = -csi * ptr
         let (mv41, mv42) = zmlt(coefr, coefi, s1r, s1i, str, sti)
         str = mv41
         sti = mv42
         let (mv43, mv44) = zmlt(str, sti, csr, csi, s1r, s1i)
         s1r = mv43
         s1i = mv44
-        if (inu > 0) || (n > 1) {
+        if inu > 0 || n > 1 {
           pc2 = 17
           continue tb1~
         }
@@ -563,11 +585,11 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         p1r = p1r * ptr
         p1i = p1i * ptr
         p2r = p2r * ptr
-        p2i = (-p2i) * ptr
+        p2i = -p2i * ptr
         let (mv45, mv46) = zmlt(p1r, p1i, p2r, p2i, ptr, pti)
         ptr = mv45
         pti = mv46
-        str = (dnu + 0.5) - ptr
+        str = dnu + 0.5 - ptr
         sti = -pti
         let (mv47, mv48) = zdiv(str, sti, zr, zi, str, sti)
         str = mv47
@@ -627,8 +649,8 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           tb52~: while true {
             str = s2r
             sti = s2i
-            s2r = ((ckr * str) - (cki * sti)) + s1r
-            s2i = ((ckr * sti) + (cki * str)) + s1i
+            s2r = ckr * str - cki * sti + s1r
+            s2i = ckr * sti + cki * str + s1i
             s1r = str
             s1i = sti
             ckr = ckr + rzr
@@ -699,8 +721,8 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           tb54~: while true {
             p2r = s2r
             p2i = s2i
-            s2r = ((ckr * p2r) - (cki * p2i)) + s1r
-            s2i = ((cki * p2r) + (ckr * p2i)) + s1i
+            s2r = ckr * p2r - cki * p2i + s1r
+            s2i = cki * p2r + ckr * p2i + s1i
             s1r = p2r
             s1i = p2i
             ckr = ckr + rzr
@@ -755,8 +777,8 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
               0 => {
                 str = s2r
                 sti = s2i
-                s2r = ((str * ckr) - (sti * cki)) + s1r
-                s2i = ((sti * ckr) + (str * cki)) + s1i
+                s2r = str * ckr - sti * cki + s1r
+                s2i = sti * ckr + str * cki + s1i
                 s1r = str
                 s1i = sti
                 ckr = ckr + rzr
@@ -764,7 +786,7 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
                 as_ = zabs(s2r, s2i)
                 alas = f_log(as_)
                 p2r = alas - zdr
-                if p2r < (-elim) {
+                if p2r < -elim {
                   pc57 = 1
                   continue tb56~
                 }
@@ -774,9 +796,9 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
                 idum = mv60
                 p2r = str - zdr
                 p2i = sti - zdi
-                p2m = (f_exp(p2r)) / tol
-                p1r = p2m * (f_cos(p2i))
-                p1i = p2m * (f_sin(p2i))
+                p2m = f_exp(p2r) / tol
+                p1r = p2m * f_cos(p2i)
+                p1i = p2m * f_sin(p2i)
                 let mv61 = zuchk(p1r, p1i, nw, ascle, tol)
                 nw = mv61
                 if nw != 0 {
@@ -786,7 +808,7 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
                 j = 3 - j
                 cyr[j - 1] = p1r
                 cyi[j - 1] = p1i
-                if ic == (i - 1) {
+                if ic == i - 1 {
                   pc2 = 25
                   continue tb1~
                 }
@@ -854,7 +876,9 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
       }
       27 => {
         ascle = bry[1 - 1]
-        let mv62 = zkscl(zdr, zdi, fnu, n, yr, yi, nz, rzr, rzi, ascle, tol, elim)
+        let mv62 = zkscl(
+          zdr, zdi, fnu, n, yr, yi, nz, rzr, rzi, ascle, tol, elim,
+        )
         nz = mv62
         inu = n - nz
         if inu <= 0 {
@@ -876,7 +900,7 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         if inu == 2 {
           return nz
         }
-        t2 = fnu + ((kk - 1).to_double())
+        t2 = fnu + (kk - 1).to_double()
         ckr = t2 * rzr
         cki = t2 * rzi
         kflag = 1
@@ -902,9 +926,7 @@ pub fn zbknu(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         nz = -2
         return nz
       }
-      31 => {
-        return nz
-      }
+      31 => return nz
       _ => panic()
     }
   }

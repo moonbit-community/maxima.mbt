@@ -17,7 +17,7 @@ fn le__quote(x : Value) -> Value {
 ///|
 fn le__progn(body : Value) -> Value {
   match body {
-    Cons({ car: x, cdr: Nil }) => x
+    Cons({ car: x, cdr: Nil, }) => x
     _ => cons(sym("progn"), body)
   }
 }
@@ -30,83 +30,83 @@ fn le__gensym(prefix : String) -> Value {
 ///|
 fn le__make_builtin_macro_table() -> Map[String, LeExpander] {
   {
-  "lambda": le__m_lambda,
-  "when": le__m_when,
-  "unless": le__m_unless,
-  "cond": le__m_cond,
-  "and": le__m_and,
-  "or": le__m_or,
-  "case": le__m_case,
-  "ecase": le__m_ecase,
-  "ccase": le__m_ecase,
-  "typecase": le__m_typecase,
-  "etypecase": le__m_etypecase,
-  "ctypecase": le__m_etypecase,
-  "do": le__m_do,
-  "do*": le__m_do_star,
-  "dolist": le__m_dolist,
-  "dotimes": le__m_dotimes,
-  "prog": le__m_prog,
-  "prog*": le__m_prog_star,
-  "prog1": le__m_prog1,
-  "prog2": le__m_prog2,
-  "return": le__m_return,
-  "psetq": le__m_psetq,
-  "psetf": le__m_psetq,
-  "setf": le__m_setf,
-  "incf": le__m_incf,
-  "decf": le__m_decf,
-  "push": le__m_push,
-  "pushnew": le__m_pushnew,
-  "pop": le__m_pop,
-  "remf": le__m_remf,
-  "shiftf": le__m_shiftf,
-  "rotatef": le__m_rotatef,
-  "multiple-value-list": le__m_mv_list,
-  "multiple-value-setq": le__m_mv_setq,
-  "nth-value": le__m_nth_value,
-  "defvar": le__m_defvar,
-  "defparameter": le__m_defparameter,
-  "defconstant": le__m_defconstant,
-  "defsetf": le__m_defsetf,
-  "deftype": le__m_ignore_quoted_name,
-  "declaim": le__m_declaim,
-  "in-package": le__m_in_package,
-  "defpackage": le__m_ignore_quoted_name,
-  "check-type": le__m_check_type,
-  "assert": le__m_assert,
-  "with-output-to-string": le__m_with_output_to_string,
-  "with-input-from-string": le__m_with_input_from_string,
-  "with-open-file": le__m_with_open_file,
-  "with-open-stream": le__m_with_open_stream,
-  "with-standard-io-syntax": le__m_progn_body,
-  "with-compilation-unit": le__m_with_compilation_unit,
-  "handler-case": le__m_handler_case,
-  "handler-bind": le__m_handler_bind,
-  "ignore-errors": le__m_ignore_errors,
-  "restart-case": le__m_restart_case,
-  "with-simple-restart": le__m_with_simple_restart,
-  "time": le__m_time,
-  "loop": le__m_loop,
-  "loop-finish": le__m_loop_finish,
-  "defstruct": le__m_defstruct,
-  "define-condition": le__m_define_condition,
-  "do-symbols": le__m_do_symbols,
-  "do-all-symbols": le__m_do_symbols,
-  "do-external-symbols": le__m_do_symbols,
-  "define-modify-macro": le__m_define_modify_macro,
-  "defgeneric": le__m_defgeneric,
-  "defmethod": le__m_defmethod,
-  "defclass": le__m_ignore_quoted_name,
-  "print-unreadable-object": le__m_print_unreadable_object,
-  "with-slots": le__m_unsupported,
-  "define-compiler-macro": le__m_ignore_quoted_name,
-  "define-symbol-macro": le__m_define_symbol_macro,
-  "step": le__m_progn_body,
-  "trace": le__m_ignore,
-  "si::modify-place": le__m_modify_place,
-  "defmfun": le__m_defmfun,
-  "untrace": le__m_ignore,
+    "lambda": le__m_lambda,
+    "when": le__m_when,
+    "unless": le__m_unless,
+    "cond": le__m_cond,
+    "and": le__m_and,
+    "or": le__m_or,
+    "case": le__m_case,
+    "ecase": le__m_ecase,
+    "ccase": le__m_ecase,
+    "typecase": le__m_typecase,
+    "etypecase": le__m_etypecase,
+    "ctypecase": le__m_etypecase,
+    "do": le__m_do,
+    "do*": le__m_do_star,
+    "dolist": le__m_dolist,
+    "dotimes": le__m_dotimes,
+    "prog": le__m_prog,
+    "prog*": le__m_prog_star,
+    "prog1": le__m_prog1,
+    "prog2": le__m_prog2,
+    "return": le__m_return,
+    "psetq": le__m_psetq,
+    "psetf": le__m_psetq,
+    "setf": le__m_setf,
+    "incf": le__m_incf,
+    "decf": le__m_decf,
+    "push": le__m_push,
+    "pushnew": le__m_pushnew,
+    "pop": le__m_pop,
+    "remf": le__m_remf,
+    "shiftf": le__m_shiftf,
+    "rotatef": le__m_rotatef,
+    "multiple-value-list": le__m_mv_list,
+    "multiple-value-setq": le__m_mv_setq,
+    "nth-value": le__m_nth_value,
+    "defvar": le__m_defvar,
+    "defparameter": le__m_defparameter,
+    "defconstant": le__m_defconstant,
+    "defsetf": le__m_defsetf,
+    "deftype": le__m_ignore_quoted_name,
+    "declaim": le__m_declaim,
+    "in-package": le__m_in_package,
+    "defpackage": le__m_ignore_quoted_name,
+    "check-type": le__m_check_type,
+    "assert": le__m_assert,
+    "with-output-to-string": le__m_with_output_to_string,
+    "with-input-from-string": le__m_with_input_from_string,
+    "with-open-file": le__m_with_open_file,
+    "with-open-stream": le__m_with_open_stream,
+    "with-standard-io-syntax": le__m_progn_body,
+    "with-compilation-unit": le__m_with_compilation_unit,
+    "handler-case": le__m_handler_case,
+    "handler-bind": le__m_handler_bind,
+    "ignore-errors": le__m_ignore_errors,
+    "restart-case": le__m_restart_case,
+    "with-simple-restart": le__m_with_simple_restart,
+    "time": le__m_time,
+    "loop": le__m_loop,
+    "loop-finish": le__m_loop_finish,
+    "defstruct": le__m_defstruct,
+    "define-condition": le__m_define_condition,
+    "do-symbols": le__m_do_symbols,
+    "do-all-symbols": le__m_do_symbols,
+    "do-external-symbols": le__m_do_symbols,
+    "define-modify-macro": le__m_define_modify_macro,
+    "defgeneric": le__m_defgeneric,
+    "defmethod": le__m_defmethod,
+    "defclass": le__m_ignore_quoted_name,
+    "print-unreadable-object": le__m_print_unreadable_object,
+    "with-slots": le__m_unsupported,
+    "define-compiler-macro": le__m_ignore_quoted_name,
+    "define-symbol-macro": le__m_define_symbol_macro,
+    "step": le__m_progn_body,
+    "trace": le__m_ignore,
+    "si::modify-place": le__m_modify_place,
+    "defmfun": le__m_defmfun,
+    "untrace": le__m_ignore,
   }
 }
 
@@ -154,11 +154,7 @@ fn le__m_cond(form : Value, _env : LeEnv) -> Value raise {
         r = tst
       } else {
         let g = le__gensym("cond")
-        r = list3(
-          sym("let"),
-          list1(list2(g, tst)),
-          list4(sym("if"), g, g, r),
-        )
+        r = list3(sym("let"), list1(list2(g, tst)), list4(sym("if"), g, g, r))
       }
     } else if eq(tst, t) && r is Nil {
       r = le__progn(body)
@@ -191,25 +187,17 @@ fn le__m_or(form : Value, _env : LeEnv) -> Value raise {
   let mut r = args[args.length() - 1]
   for k = args.length() - 2; k >= 0; k = k - 1 {
     let g = le__gensym("or")
-    r = list3(
-      sym("let"),
-      list1(list2(g, args[k])),
-      list4(sym("if"), g, g, r),
-    )
+    r = list3(sym("let"), list1(list2(g, args[k])), list4(sym("if"), g, g, r))
   }
   r
 }
 
 ///|
-fn le__case_expand(form : Value, error_kind : Int) -> Value {
+fn le__case_expand(form : Value, error_kind : Int32) -> Value {
   let g = le__gensym("key")
   let clauses = list_to_array(cddr(form))
   let mut r : Value = if error_kind == 1 {
-    list3(
-      sym("error"),
-      Str("~S fell through ECASE expression."),
-      g,
-    )
+    list3(sym("error"), Str("~S fell through ECASE expression."), g)
   } else {
     Nil
   }
@@ -285,7 +273,7 @@ fn le__do_expand(form : Value, star : Bool) -> Value {
   let steps = Collector::new()
   for s in specs.iter() {
     match s {
-      Cons({ car: v, cdr: rest }) => {
+      Cons({ car: v, cdr: rest, }) => {
         bindings.add(list2(v, car(rest)))
         if cdr(rest) is Cons(_) {
           steps.add(v)
@@ -340,7 +328,13 @@ fn le__progn_or_nil(body : Value) -> Value {
 fn le__split_decls(body : Value) -> (Value, Value) {
   let d = Collector::new()
   let mut b = body
-  while b is Cons({ car: Cons({ car: Sym({ name: "declare", .. }), .. }) as x, cdr: rest }) {
+  while b
+        is Cons(
+          {
+            car: Cons({ car: Sym({ name: "declare", .. }), .. }) as x,
+            cdr: rest,
+          },
+        ) {
     d.add(x)
     b = rest
   }
@@ -481,7 +475,7 @@ fn le__m_psetq(form : Value, _env : LeEnv) -> Value raise {
   let binds = Collector::new()
   let sets = Collector::new()
   let mut l = cdr(form)
-  while l is Cons({ car: place, cdr: Cons({ car: val, cdr: rest }) }) {
+  while l is Cons({ car: place, cdr: Cons({ car: val, cdr: rest, }), }) {
     let g = le__gensym("new")
     binds.add(list2(g, val))
     sets.add(list3(sym("setf"), place, g))
@@ -585,7 +579,8 @@ fn le__m_ignore(_form : Value, _env : LeEnv) -> Value raise {
 ///|
 fn le__m_unsupported(form : Value, _env : LeEnv) -> Value raise {
   le__error(
-    prin1_to_string(car(form)) + " is not supported by this port's Lisp evaluator",
+    prin1_to_string(car(form)) +
+    " is not supported by this port's Lisp evaluator",
   )
 }
 
@@ -707,16 +702,7 @@ fn le__m_with_input_from_string(form : Value, _env : LeEnv) -> Value raise {
   let src = if start is Nil && end_ is Nil {
     s
   } else {
-    list4(
-      sym("subseq"),
-      s,
-      if start is Nil {
-        Fix(0L)
-      } else {
-        start
-      },
-      end_,
-    )
+    list4(sym("subseq"), s, if start is Nil { Fix(0L) } else { start }, end_)
   }
   list_star([
     sym("let"),
@@ -889,10 +875,12 @@ fn le__m_define_modify_macro(form : Value, _env : LeEnv) -> Value raise {
   let args = Collector::new()
   for a in ll.iter() {
     if !le__is_amp(a) {
-      args.add(match a {
-        Cons({ car: v, .. }) => v
-        _ => a
-      })
+      args.add(
+        match a {
+          Cons({ car: v, .. }) => v
+          _ => a
+        },
+      )
     }
   }
   // (defmacro name (place . ll) (list 'si::modify place 'fn args...))
@@ -934,7 +922,7 @@ fn le__m_defmethod(form : Value, _env : LeEnv) -> Value raise {
       req = false
     }
     match p {
-      Cons({ car: v, cdr: Cons({ car: spec, .. }) }) if req => {
+      Cons({ car: v, cdr: Cons({ car: spec, .. }), }) if req => {
         ll.add(v)
         specs.add(spec)
       }
@@ -1000,7 +988,7 @@ fn le__m_define_condition(form : Value, _env : LeEnv) -> Value raise {
     match sl {
       Cons({ cdr: opts, .. }) => {
         let mut o = opts
-        while o is Cons({ car: k, cdr: Cons({ car: v, cdr: r }) }) {
+        while o is Cons({ car: k, cdr: Cons({ car: v, cdr: r, }), }) {
           if k is Sym({ name: ":reader" | ":accessor", .. }) {
             readers.add(v)
           }

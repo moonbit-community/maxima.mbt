@@ -2,7 +2,6 @@
 // share/minpack/lisp/lmder1.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let lmder1_factor : Double = 100.0
 
@@ -11,7 +10,31 @@ let lmder1_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine LMDER1 (share/minpack/lisp/lmder1.lisp).
-pub fn lmder1(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int, Int) -> (Int, Int, Int, Int) raise, m : Int, n : Int, x : FixedArray[Double], fvec : FixedArray[Double], fjac : FixedArray[Double], ldfjac : Int, tol : Double, info : Int, ipvt : FixedArray[Int], wa : FixedArray[Double], lwa : Int) -> (Int, Int, Int, Int) raise {
+pub fn lmder1(
+  fcn : (
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+  ) -> (Int32, Int32, Int32, Int32) raise,
+  m : Int32,
+  n : Int32,
+  x : FixedArray[Double],
+  fvec : FixedArray[Double],
+  fjac : FixedArray[Double],
+  ldfjac : Int32,
+  tol : Double,
+  info : Int32,
+  ipvt : FixedArray[Int32],
+  wa : FixedArray[Double],
+  lwa : Int32,
+) -> (Int32, Int32, Int32, Int32) raise {
   let mut m = m
   let mut n = n
   let mut ldfjac = ldfjac
@@ -19,17 +42,17 @@ pub fn lmder1(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int,
   let mut ftol : Double = 0.0
   let mut gtol : Double = 0.0
   let mut xtol : Double = 0.0
-  let mut maxfev : Int = 0
-  let mut mode : Int = 0
-  let mut nfev : Int = 0
-  let mut njev : Int = 0
-  let mut nprint : Int = 0
+  let mut maxfev : Int32 = 0
+  let mut mode : Int32 = 0
+  let mut nfev : Int32 = 0
+  let mut njev : Int32 = 0
+  let mut nprint : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         info = 0
-        if (n <= 0) || (m < n) || (ldfjac < m) || (tol < lmder1_zero) || (lwa < ((5 * n) + m)) {
+        if n <= 0 || m < n || ldfjac < m || tol < lmder1_zero || lwa < 5 * n + m {
           pc2 = 1
           continue tb1~
         }
@@ -39,7 +62,38 @@ pub fn lmder1(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int,
         gtol = lmder1_zero
         mode = 1
         nprint = 0
-        let (mv3, mv4, mv5, mv6, mv7, mv8) = lmder(fcn, m, n, x, fvec, fjac, ldfjac, ftol, xtol, gtol, maxfev, wa, 1 - 1, mode, lmder1_factor, nprint, info, nfev, njev, ipvt, wa, (n + 1) - 1, wa, ((2 * n) + 1) - 1, wa, ((3 * n) + 1) - 1, wa, ((4 * n) + 1) - 1, wa, ((5 * n) + 1) - 1)
+        let (mv3, mv4, mv5, mv6, mv7, mv8) = lmder(
+          fcn,
+          m,
+          n,
+          x,
+          fvec,
+          fjac,
+          ldfjac,
+          ftol,
+          xtol,
+          gtol,
+          maxfev,
+          wa,
+          1 - 1,
+          mode,
+          lmder1_factor,
+          nprint,
+          info,
+          nfev,
+          njev,
+          ipvt,
+          wa,
+          n + 1 - 1,
+          wa,
+          2 * n + 1 - 1,
+          wa,
+          3 * n + 1 - 1,
+          wa,
+          4 * n + 1 - 1,
+          wa,
+          5 * n + 1 - 1,
+        )
         m = mv3
         n = mv4
         ldfjac = mv5
@@ -57,9 +111,7 @@ pub fn lmder1(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int,
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return (m, n, ldfjac, info)
-      }
+      2 => return (m, n, ldfjac, info)
       _ => panic()
     }
   }

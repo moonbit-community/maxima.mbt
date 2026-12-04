@@ -59,7 +59,7 @@ fn translate_reduced_component_and_reduce(
   from_open : Value,
   to_open : Value,
   ldata : Value,
-  homogeneous_ldata_on_to_open? : Value = Nil,
+  homogeneous_ldata_on_to_open~ : Value = Nil,
 ) -> (Value, Value) raise {
   let mut answer : Value = Nil
   let (answ, hh) = translate_component_and_reduce(
@@ -102,13 +102,11 @@ fn translate_reduced_component_and_reduce(
         simp_contract
       }
     }
-    if length(sheafa__ldata_eqns(answer)) !=
-      length(sheafa__ldata_eqns(ldata)) {
+    if length(sheafa__ldata_eqns(answer)) != length(sheafa__ldata_eqns(ldata)) {
       if symval(q_ear_query_user) is Nil {
         throw_tag(q_new_choice, Nil) |> ignore
       } else if homogeneous_ldata_on_to_open.truthy() {
-        intersect_ldata(homogeneous_ldata_on_to_open, answ, open_g=hh)
-        |> ignore
+        intersect_ldata(homogeneous_ldata_on_to_open, answ, open_g=hh) |> ignore
         fsignal(
           list1(
             Str(
@@ -153,7 +151,7 @@ fn ldata_subset(ld : Value, ldd : Value) -> Value raise {
 fn pls_ldata(
   pls : Value,
   open_ : Value,
-  ldata_number? : Value = Nil,
+  ldata_number~ : Value = Nil,
 ) -> Value raise {
   let mut open = open_
   if numberp(open) {
@@ -208,7 +206,7 @@ fn intersection_equal1(l : Value) -> Value raise {
 }
 
 ///|
-fn intersectp(a : Value, b : Value, test_? : Value = Nil) -> Value raise {
+fn intersectp(a : Value, b : Value, test_~ : Value = Nil) -> Value raise {
   for v in a.iter() {
     for w in b.iter() {
       if funcall(test_, [v, w]).truthy() {
@@ -307,8 +305,7 @@ fn final_check_contained_in(
     ),
   )
   |> ignore
-  format(t, "~%Bad component ~A", [car(symval(q_ear_bad_components))])
-  |> ignore
+  format(t, "~%Bad component ~A", [car(symval(q_ear_bad_components))]) |> ignore
   sheafb2__break(t)
   Nil
 }
@@ -317,10 +314,10 @@ fn final_check_contained_in(
 fn match_components(
   pls : Value,
   nth_open : Value,
-  check_equal? : Value = Nil,
-  break_on_bad? : Value = Nil,
-  ignore_empty_opens? : Value = Nil,
-  ldata_number? : Value = Nil,
+  check_equal~ : Value = Nil,
+  break_on_bad~ : Value = Nil,
+  ignore_empty_opens~ : Value = Nil,
+  ldata_number~ : Value = Nil,
 ) -> Value raise {
   let opens = pls_opens(pls)
   let open = nth(to_int(nth_open), opens)
@@ -363,10 +360,10 @@ fn match_components(
           let (cont, unit) = grobner_subset(a1, a2, may_invert=hh)
           if cont.truthy() && check_equal.truthy() && unit is Nil {
             let rev_cont = grobner_subset(
-              sheafa__ldata_eqns(ldd),
-              sheafa__ldata_eqns(image),
-              may_invert=hh,
-            ).0
+                sheafa__ldata_eqns(ldd),
+                sheafa__ldata_eqns(image),
+                may_invert=hh,
+              ).0
             if rev_cont is Nil {
               if break_on_bad.truthy() {
                 sheafb2__break(q_not_equal)
@@ -374,9 +371,7 @@ fn match_components(
             }
           }
           if unit.truthy() {
-            format(t, "~%The intersection with the ~D open is empty.", [
-              int(i),
-            ])
+            format(t, "~%The intersection with the ~D open is empty.", [int(i)])
             |> ignore
           }
           if unit.truthy() {
@@ -427,7 +422,7 @@ fn list_opens1(components : Value) -> Value raise {
 ///|
 fn short_list_open_numbers(
   components_to_cover : Value,
-  opens_used? : Value = Nil,
+  opens_used~ : Value = Nil,
 ) -> Value raise {
   if components_to_cover is Nil {
     opens_used
@@ -499,9 +494,7 @@ fn fast_match_components(pls : Value) -> (Value, Value) raise {
       let mut lld_num = 0
       for lld in lis_dat.iter() {
         if memq(lld, accounted_for) is Nil {
-          let (a, b) = translate_reduced_component_and_reduce(
-            op, to_open, lld,
-          )
+          let (a, b) = translate_reduced_component_and_reduce(op, to_open, lld)
           transl = a
           hh = b
         }
@@ -593,7 +586,7 @@ fn list_opens_with_component(
 ///|
 fn match_all_components(
   pls : Value,
-  ignore_empty_opens? : Value = t,
+  ignore_empty_opens~ : Value = t,
 ) -> Value raise {
   let b = bind(q_ear_bad_components, Nil)
   defer unbind(b)
@@ -616,10 +609,7 @@ fn match_all_components(
       }
     }),
   )
-  equiv = mapcar(
-    v => sort_list(v, (u, w) => num_lt(car(u), car(w))),
-    equiv,
-  )
+  equiv = mapcar(v => sort_list(v, (u, w) => num_lt(car(u), car(w))), equiv)
   list3(q_components, equiv, symval(q_ear_bad_components))
 }
 
@@ -640,9 +630,7 @@ fn verify_simplification(pl1 : Value, pl2simp : Value) -> Value raise {
       let lis_dat2 = car(datas2)
       // should really look at inequal	       when (equal  open  op2)
       if equal(sheafa__zopen_coord(open), sheafa__zopen_coord(op2)) {
-        format(t, " whose coordinates are equal to those on open ~D", [
-          int(j),
-        ])
+        format(t, " whose coordinates are equal to those on open ~D", [int(j)])
         |> ignore
         if lis_dat2.truthy() {
           check_component_containment(lis_dat, lis_dat2) |> ignore
@@ -701,7 +689,12 @@ fn minimize(
 /// be minimize, maximize, general-summing, or general-product; the quantity
 /// will usually involve the variable v.  The result of the minimize is where
 /// the minimum is.  Returns the expansion.
-fn for_(v : Value, in_or_on : Value, a_list : Value, body : Value) -> Value raise {
+fn for_(
+  v : Value,
+  in_or_on : Value,
+  a_list : Value,
+  body : Value,
+) -> Value raise {
   sheafb2__iassert(memq(in_or_on, list2(q_in, q_on)).truthy())
   let mut body = body
   let mut when_clause : Value = Nil
@@ -732,10 +725,7 @@ fn for_(v : Value, in_or_on : Value, a_list : Value, body : Value) -> Value rais
       q_with,
       q_n_dotwhere_dot,
     ])
-    let tail = list([
-      q_do,
-      list3(q_setq, q_n_dottem_dot, quantity),
-    ])
+    let tail = list([q_do, list3(q_setq, q_n_dottem_dot, quantity)])
     let and_part = if when_clause.truthy() { list1(q_and) } else { Nil }
     let rest = list([
       q_when,
@@ -910,7 +900,7 @@ fn highest_variables(variables : Value, occurs : Value) -> Value raise {
 }
 
 ///|
-fn all_linear_variables(f : Value, g? : Value = Nil) -> Value raise {
+fn all_linear_variables(f : Value, g~ : Value = Nil) -> Value raise {
   let varl = degree_one_variables(f)
   let col = Collector::new()
   for v in varl.iter() {
@@ -949,56 +939,59 @@ fn poly_relations_from_simplifications(simps? : Value) -> Value raise {
 ///|
 fn simplify_ldata(
   ldata : Value,
-  open_g? : Value = Fix(1L),
-  refine_opens? : Value = Nil,
-  error_check_containments? : Value = Nil,
+  open_g~ : Value = Fix(1L),
+  refine_opens~ : Value = Nil,
+  error_check_containments~ : Value = Nil,
 ) -> Value raise {
-  with_specials([(q_ear_refine_opens, refine_opens), (q_ear_stop_simplify, Nil)], fn() raise {
-    let mut changed = false
-    let mut result : Value = Nil
-    let answ0 = ldata_simplifications(
-      ldata,
-      open_g~,
-      error_check_containments~,
-    )
-    let col = Collector::new()
-    for ld in answ0.iter() {
-      if linear_ldatap(ld, open_g~).truthy() {
-        col.add(ld)
-      } else {
-        let mut done = false
-        for fn_ in sheafa__ldata_eqns(ld).iter() {
-          if length(non_constant_factors(fn_)) > 2 {
-            changed = true
-            result = make_dichotomy(ld, open_g~)
-            done = true
-            break
+  with_specials(
+    [(q_ear_refine_opens, refine_opens), (q_ear_stop_simplify, Nil)],
+    fn() raise {
+      let mut changed = false
+      let mut result : Value = Nil
+      let answ0 = ldata_simplifications(
+        ldata,
+        open_g~,
+        error_check_containments~,
+      )
+      let col = Collector::new()
+      for ld in answ0.iter() {
+        if linear_ldatap(ld, open_g~).truthy() {
+          col.add(ld)
+        } else {
+          let mut done = false
+          for fn_ in sheafa__ldata_eqns(ld).iter() {
+            if length(non_constant_factors(fn_)) > 2 {
+              changed = true
+              result = make_dichotomy(ld, open_g~)
+              done = true
+              break
+            }
+          }
+          if !done {
+            result = list1(ld)
           }
         }
-        if !done {
-          result = list1(ld)
-        }
+        // APPENDING RESULT is unconditional: a linear ldata also gets the
+        // previous RESULT appended.
+        col.append_list(copy_list(result))
       }
-      // APPENDING RESULT is unconditional: a linear ldata also gets the
-      // previous RESULT appended.
-      col.append_list(copy_list(result))
-    }
-    let mut answ = col.result()
-    if changed {
-      answ = delete_redundant_ldata(answ, gg=open_g)
-    }
-    answ
-  })
+      let mut answ = col.result()
+      if changed {
+        answ = delete_redundant_ldata(answ, gg=open_g)
+      }
+      answ
+    },
+  )
 }
 
 ///|
 /// This is hoky. It should try much harder!!
 fn try_factor_irreducible_ldata(
   ldata : Value,
-  open_g? : Value = Fix(1L),
+  open_g~ : Value = Fix(1L),
 ) -> Value raise {
-  let ldata_r : Ref[Value] = { val: ldata }
-  let eqns_r : Ref[Value] = { val: sheafa__ldata_eqns(ldata) }
+  let ldata_r : Ref[Value] = { val: ldata, }
+  let eqns_r : Ref[Value] = { val: sheafa__ldata_eqns(ldata), }
   if !boundp(q_ear_already_tried) {
     set(q_ear_already_tried, Nil) |> ignore
   }
@@ -1011,8 +1004,7 @@ fn try_factor_irreducible_ldata(
     list1(ldata)
   } else {
     let answer = catch_tag(q_took_too_long, fn() raise {
-      set(q_ear_already_tried, cons(tem, symval(q_ear_already_tried)))
-      |> ignore
+      set(q_ear_already_tried, cons(tem, symval(q_ear_already_tried))) |> ignore
       let varl = linear_ldatap(ldata_r.val, open_g~)
       if varl.truthy() {
         eqns_r.val = reduce_linear_ldata(ldata_r.val, varl, open_g~)
@@ -1172,22 +1164,22 @@ fn show_matrix(mat : Value) -> Value raise {
 }
 
 ///|
-fn jacobian_matrix(list_eqns : Value, variables? : Value = Nil) -> Value raise {
+fn jacobian_matrix(list_eqns : Value, variables~ : Value = Nil) -> Value raise {
   let variables = if variables is Nil {
     ml_sort(list_variables(list_eqns))
   } else {
     variables
   }
-  let mat = mapcar(
-    f => mapcar(v => pderivative(f, v), variables),
-    list_eqns,
-  )
+  let mat = mapcar(f => mapcar(v => pderivative(f, v), variables), list_eqns)
   sheafa__make_matrix(rows=mat)
 }
 
 ///|
 /// From version 7.
-fn find_repeats(highest_variables : Value, eqns : Value) -> (Value, Value) raise {
+fn find_repeats(
+  highest_variables : Value,
+  eqns : Value,
+) -> (Value, Value) raise {
   let mut repeat_eqns : Value = Nil
   let mut first_repeat : Value = Nil
   let mut v = highest_variables
@@ -1200,8 +1192,7 @@ fn find_repeats(highest_variables : Value, eqns : Value) -> (Value, Value) raise
       while el is Cons(_) && vl is Cons(_) {
         let eqn = car(el)
         let va = car(vl)
-        if eq(va, v) &&
-          member_equal(eqn, symval(q_ear_used_divisors)) is Nil {
+        if eq(va, v) && member_equal(eqn, symval(q_ear_used_divisors)) is Nil {
           col.add(v)
         }
         el = cdr(el)
@@ -1229,7 +1220,7 @@ fn find_repeats(highest_variables : Value, eqns : Value) -> (Value, Value) raise
 /// to be highest in two succeeding eqns, and does a division to try to
 /// correct this.  If the leading variable is not invertible it does a
 /// dichotomy.
-fn divide_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise {
+fn divide_dichotomy(ldata : Value, open_g~ : Value = Fix(1L)) -> Value raise {
   let eqns = sheafa__ldata_eqns(ldata)
   // ordering should take into account open-g
   let ldata = copy_list_structure(ldata)
@@ -1250,9 +1241,7 @@ fn divide_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise {
   sheafa__show("VARS", vars)
   sheafa__show("HIGHEST-VARS", highest_vars)
   let (eqns_rep0, repeat) = find_repeats(vars, eqns)
-  defer {
-    set(q_ear_used_divisors, Nil) |> ignore
-  }
+  defer set(q_ear_used_divisors, Nil) |> ignore
   let mut answer : Value = Nil
   if repeat.truthy() {
     let mut eqns_rep = eqns_rep0
@@ -1264,9 +1253,9 @@ fn divide_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise {
       eqns_rep = sort_key(
         subseq(eqns_rep, 0, end=2),
         q_op_lt,
-        lfunc("divide-dichotomy-key", a => pcomplexity(
-          leading_coefficient(a[0], a[1]),
-        )),
+        lfunc("divide-dichotomy-key", a => {
+          pcomplexity(leading_coefficient(a[0], a[1]))
+        }),
         list1(repeat),
       )
     }
@@ -1370,7 +1359,9 @@ fn sort_expensive_key(a_list : Value, pred : Value, key : Value) -> Value raise 
       setf_car(l, cons(funcall(key, [car(l)]), car(l))) |> ignore
       l = cdr(l)
     }
-    clist = sort_list(clist, (u, v) => funcall(symval(q_pred), [car(u), car(v)]).truthy())
+    clist = sort_list(clist, (u, v) => {
+      funcall(symval(q_pred), [car(u), car(v)]).truthy()
+    })
     l = clist
     while l is Cons(_) {
       setf_car(l, cdr(car(l))) |> ignore
@@ -1383,8 +1374,8 @@ fn sort_expensive_key(a_list : Value, pred : Value, key : Value) -> Value raise 
 ///|
 fn linear_dichotomy(
   ldata : Value,
-  open_g? : Value = Fix(1L),
-  in_linear_dich? : Value = Nil,
+  open_g~ : Value = Fix(1L),
+  in_linear_dich~ : Value = Nil,
 ) -> Value raise {
   sheafa__mshow("LDATA", ldata)
   if in_linear_dich.truthy() {
@@ -1426,12 +1417,14 @@ fn linear_dichotomy(
           recursive_p=t,
         )
         ans1 = mapcar(
-          v => sheafa__make_ldata(
-            eqns=contract_ideal_localization(
-              sheafa__ldata_eqns(v),
-              sheafa__ldata_inequality(v),
-            ),
-          ),
+          v => {
+            sheafa__make_ldata(
+              eqns=contract_ideal_localization(
+                sheafa__ldata_eqns(v),
+                sheafa__ldata_inequality(v),
+              ),
+            )
+          },
           ans1,
         )
         let mut answer = append(ans1, ans2)
@@ -1447,7 +1440,10 @@ fn linear_dichotomy(
 }
 
 ///|
-fn simplify_affine_ldata(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise {
+fn simplify_affine_ldata(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise {
   let vari = ml_sort(list_variables(sheafa__ldata_eqns(ldata)))
   let op = with_special(q_ear_xxx, vari, fn() raise {
     make_normal_zopen(Nil, int(length(vari)), open_g)
@@ -1462,21 +1458,20 @@ fn simplify_affine_ldata(ldata : Value, open_g? : Value = Fix(1L)) -> Value rais
 ///|
 fn simplify_affine_ldata_write(
   ldata : Value,
-  open_g? : Value = Fix(1L),
-  pathname? : Value = Str("haskell:>wfs>answer.lisp"),
+  open_g~ : Value = Fix(1L),
+  pathname~ : Value = Str("haskell:>wfs>answer.lisp"),
 ) -> Value raise {
   let answ = simplify_affine_ldata(ldata, open_g~)
   set(q_ear_answer, answ) |> ignore
-  let text = with_output_to_string(st => with_specials(
-    [(standard_output, st), (q_ear_print_radix, Nil)],
-    fn() raise {
+  let text = with_output_to_string(st => {
+    with_specials([(standard_output, st), (q_ear_print_radix, Nil)], fn() raise {
       // (for-editor (des answ))
       with_specials([(q_linel, int(75)), (q_d_display2d, Nil)], fn() raise {
         des(answ) |> ignore
       })
       format(st, "~%(setq (answ (rerat '~A)))", [answ]) |> ignore
-    },
-  ))
+    })
+  })
   write_file(lstring(pathname), text)
   Nil
 }

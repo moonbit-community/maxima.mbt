@@ -18,7 +18,10 @@ fn mfunction_call_warn(f : Value, type_ : Value) -> Value raise {
   if w.truthy() {
     return w
   }
-  set(q_ear_tr_runtime_warned, cons(cons(f, type_), symval(q_ear_tr_runtime_warned)))
+  set(
+    q_ear_tr_runtime_warned,
+    cons(cons(f, type_), symval(q_ear_tr_runtime_warned)),
+  )
   |> ignore
   if symval(q_d_tr_warn_bad_function_calls).truthy() {
     let tabl : Value = if eq(type_, q_d_undefined) {
@@ -60,7 +63,9 @@ fn mfunction_call_warn(f : Value, type_ : Value) -> Value raise {
       princ(Str("Warning: ")) |> ignore
       mgrind(f, Nil) |> ignore
       princ(
-        Str(" has a function or macro call which has not been translated properly."),
+        Str(
+          " has a function or macro call which has not been translated properly.",
+        ),
       )
       |> ignore
       if cdr(tabl).truthy() {

@@ -2,20 +2,29 @@
 // share/lapack/{blas,lapack}/zlacpy.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine ZLACPY (share/lapack/{blas,lapack}/zlacpy.lisp).
-pub fn zlacpy(uplo : String, m : Int, n : Int, a : FixedArray[Complex], a_off : Int, lda : Int, b : FixedArray[Complex], b_off : Int, ldb_ : Int) -> Unit {
-  let mut i : Int = 0
-  let mut j : Int = 0
+pub fn zlacpy(
+  uplo : String,
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  b : FixedArray[Complex],
+  b_off : Int32,
+  ldb_ : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
   if lsame(uplo, "U") {
     let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
     j = 1
     while cnt2 > 0 {
-      let mut cnt3 = i_max(0, ((i_min(j, m)) - 1 + 1) / 1)
+      let mut cnt3 = i_max(0, (i_min(j, m) - 1 + 1) / 1)
       i = 1
       while cnt3 > 0 {
-        b[b_off + ((i - 1) + ldb_ * (j - 1))] = a[a_off + ((i - 1) + lda * (j - 1))]
+        b[b_off + (i - 1 + ldb_ * (j - 1))] = a[a_off + (i - 1 + lda * (j - 1))]
         i = i + 1
         cnt3 = cnt3 - 1
       }
@@ -29,7 +38,7 @@ pub fn zlacpy(uplo : String, m : Int, n : Int, a : FixedArray[Complex], a_off : 
       let mut cnt5 = i_max(0, (m - j + 1) / 1)
       i = j
       while cnt5 > 0 {
-        b[b_off + ((i - 1) + ldb_ * (j - 1))] = a[a_off + ((i - 1) + lda * (j - 1))]
+        b[b_off + (i - 1 + ldb_ * (j - 1))] = a[a_off + (i - 1 + lda * (j - 1))]
         i = i + 1
         cnt5 = cnt5 - 1
       }
@@ -43,7 +52,7 @@ pub fn zlacpy(uplo : String, m : Int, n : Int, a : FixedArray[Complex], a_off : 
       let mut cnt7 = i_max(0, (m - 1 + 1) / 1)
       i = 1
       while cnt7 > 0 {
-        b[b_off + ((i - 1) + ldb_ * (j - 1))] = a[a_off + ((i - 1) + lda * (j - 1))]
+        b[b_off + (i - 1 + ldb_ * (j - 1))] = a[a_off + (i - 1 + lda * (j - 1))]
         i = i + 1
         cnt7 = cnt7 - 1
       }

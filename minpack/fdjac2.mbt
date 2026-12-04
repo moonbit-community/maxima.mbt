@@ -2,13 +2,33 @@
 // share/minpack/lisp/fdjac2.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let fdjac2_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine FDJAC2 (share/minpack/lisp/fdjac2.lisp).
-pub fn fdjac2(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> (Int, Int, Int) raise, m : Int, n : Int, x : FixedArray[Double], fvec : FixedArray[Double], fjac : FixedArray[Double], fjac_off : Int, ldfjac : Int, iflag : Int, epsfcn : Double, wa : FixedArray[Double], wa_off : Int) -> (Int, Int, Int) raise {
+pub fn fdjac2(
+  fcn : (
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> (Int32, Int32, Int32) raise,
+  m : Int32,
+  n : Int32,
+  x : FixedArray[Double],
+  fvec : FixedArray[Double],
+  fjac : FixedArray[Double],
+  fjac_off : Int32,
+  ldfjac : Int32,
+  iflag : Int32,
+  epsfcn : Double,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+) -> (Int32, Int32, Int32) raise {
   let mut m = m
   let mut n = n
   let mut iflag = iflag
@@ -16,8 +36,8 @@ pub fn fdjac2(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int,
   let mut epsmch : Double = 0.0
   let mut h : Double = 0.0
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -28,7 +48,7 @@ pub fn fdjac2(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int,
         j = 1
         while cnt3 > 0 {
           temp = x[j - 1]
-          h = eps * (d_abs(temp))
+          h = eps * d_abs(temp)
           if h == fdjac2_zero {
             h = eps
           }
@@ -45,7 +65,10 @@ pub fn fdjac2(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int,
           let mut cnt7 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt7 > 0 {
-            fjac[fjac_off + ((i - 1) + ldfjac * (j - 1))] = (wa[wa_off + (i - 1)] - fvec[i - 1]) / h
+            fjac[fjac_off + (i - 1 + ldfjac * (j - 1))] = (
+                wa[wa_off + (i - 1)] - fvec[i - 1]
+              ) /
+              h
             i = i + 1
             cnt7 = cnt7 - 1
           }
@@ -60,9 +83,7 @@ pub fn fdjac2(fcn : (Int, Int, FixedArray[Double], Int, FixedArray[Double], Int,
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return (m, n, iflag)
-      }
+      2 => return (m, n, iflag)
       _ => panic()
     }
   }

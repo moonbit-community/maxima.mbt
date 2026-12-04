@@ -105,7 +105,7 @@ let cpoly__b : CpolyBState = {
 
 ///|
 /// Checked `(aref a i)`.
-fn cpoly__bg(a : Array[Value], i : Int) -> Value raise {
+fn cpoly__bg(a : Array[Value], i : Int32) -> Value raise {
   if i < 0 || i >= a.length() {
     raise LispError::SimpleError(
       "Invalid index \{i} for (SIMPLE-VECTOR \{a.length()}), should be a non-negative integer below \{a.length()}.",
@@ -116,7 +116,7 @@ fn cpoly__bg(a : Array[Value], i : Int) -> Value raise {
 
 ///|
 /// Checked `(setf (aref a i) v)`.
-fn cpoly__bs(a : Array[Value], i : Int, v : Value) -> Unit raise {
+fn cpoly__bs(a : Array[Value], i : Int32, v : Value) -> Unit raise {
   if i < 0 || i >= a.length() {
     raise LispError::SimpleError(
       "Invalid index \{i} for (SIMPLE-VECTOR \{a.length()}), should be a non-negative integer below \{a.length()}.",
@@ -127,7 +127,7 @@ fn cpoly__bs(a : Array[Value], i : Int, v : Value) -> Unit raise {
 
 ///|
 /// `(intofp x)` for a fixnum.
-fn cpoly__fp(x : Int) -> Value raise {
+fn cpoly__fp(x : Int32) -> Value raise {
   intofp(int(x))
 }
 
@@ -155,7 +155,7 @@ fn cpoly__half() -> Value {
 
 ///|
 /// `(ceiling fpprec 56)`
-fn cpoly__prec_factor() -> Int raise {
+fn cpoly__prec_factor() -> Int32 raise {
   to_int(num_ceiling(symval(q_fpprec), b=Fix(56L)).0)
 }
 
@@ -226,7 +226,7 @@ fn bf__calct_sl() -> Value raise {
   cpoly__bs(st.qhr, 0, hvr)
   let mut hvi = cpoly__bg(st.hi, 0)
   cpoly__bs(st.qhi, 0, hvi)
-  for i in 1..=ist.n {
+  for i in 1..<=ist.n {
     let tt = fpdifference(
       fpplus(cpoly__bg(st.hr, i), fptimes_star(hvr, st.sr)),
       fptimes_star(hvi, st.si),
@@ -265,14 +265,14 @@ fn bf__nexth_sl() -> Value raise {
   let st = cpoly__b
   let ist = cpoly__i
   if ist.bool_ {
-    for j in 1..=ist.n {
+    for j in 1..<=ist.n {
       cpoly__bs(st.hr, j, cpoly__bg(st.qhr, j - 1))
       cpoly__bs(st.hi, j, cpoly__bg(st.qhi, j - 1))
     }
     cpoly__bs(st.hr, 0, cpoly__fp(0))
     cpoly__bs(st.hi, 0, cpoly__fp(0))
   } else {
-    for j in 1..=ist.n {
+    for j in 1..<=ist.n {
       let t1 = cpoly__bg(st.qhr, j - 1)
       let t2 = cpoly__bg(st.qhi, j - 1)
       cpoly__bs(
@@ -306,7 +306,7 @@ fn bf__polyev_sl() -> Value raise {
   cpoly__bs(st.qpr, 0, st.pvr)
   st.pvi = cpoly__bg(st.pi, 0)
   cpoly__bs(st.qpi, 0, st.pvi)
-  for i in 1..=ist.nn {
+  for i in 1..<=ist.nn {
     let tt = fpdifference(
       fpplus(cpoly__bg(st.pr, i), fptimes_star(st.pvr, st.sr)),
       fptimes_star(st.pvi, st.si),
@@ -333,7 +333,7 @@ fn bf__errev_sl(ms : Value, mp : Value) -> Value raise {
     ),
     fpplus(st.are, st.mre),
   )
-  for j in 0..=ist.nn {
+  for j in 0..<=ist.nn {
     e = fpplus(
       bf__cmod_sl(cpoly__bg(st.qpr, j), cpoly__bg(st.qpi, j)),
       fptimes_star(e, ms),
@@ -368,7 +368,7 @@ fn bf__cauchy_sl() -> Value raise {
   while true {
     xm = fptimes_star(cpoly__fpd(0.1), x)
     let mut f = cpoly__bg(st.shr, 0)
-    for i in 1..=nn {
+    for i in 1..<=nn {
       f = fpplus(cpoly__bg(st.shr, i), fptimes_star(f, xm))
     }
     if cpoly__gtp(cpoly__fp(0), f) {
@@ -380,7 +380,7 @@ fn bf__cauchy_sl() -> Value raise {
   while !cpoly__gtp(cpoly__fpd(5.0e-3), fpabs(fpquotient(dx, x))) {
     let mut f = cpoly__bg(st.shr, 0)
     let mut df = f
-    for i in 1..=n {
+    for i in 1..<=n {
       f = fpplus(fptimes_star(f, x), cpoly__bg(st.shr, i))
       df = fpplus(fptimes_star(df, x), f)
     }
@@ -409,7 +409,7 @@ fn bf__scale_sl() -> Value raise {
   let nn = ist.nn
   let mut j = 0
   let mut x = cpoly__fp(0)
-  for i in 0..=nn {
+  for i in 0..<=nn {
     if equal(cpoly__bg(st.shr, i), cpoly__fp(0)) {
       j = j + 1
     } else {
@@ -452,7 +452,7 @@ fn bf__noshft_sl(l1 : Value) -> Value raise {
   let l1 = to_int(l1)
   let mut xni = cpoly__fp(ist.nn)
   let t1 = fpquotient(fpone(), cpoly__fp(ist.nn))
-  for i in 0..=ist.n {
+  for i in 0..<=ist.n {
     cpoly__bs(
       st.hr,
       i,
@@ -465,7 +465,7 @@ fn bf__noshft_sl(l1 : Value) -> Value raise {
     )
     xni = fpdifference(xni, cpoly__fp(1))
   }
-  for jj in 1..=l1 {
+  for jj in 1..<=l1 {
     ignore(jj)
     let n = ist.n
     if cpoly__gtp(
@@ -536,7 +536,7 @@ fn bf__vrshft_sl(l3 : Value) -> Value raise {
   let mut bool1 = false
   let mut omp : Value = Nil
   let mut relstp : Value = Nil
-  for i in 1..=l3 {
+  for i in 1..<=l3 {
     bf__polyev_sl() |> ignore
     let mp = bf__cmod_sl(st.pvr, st.pvi)
     let ms = bf__cmod_sl(st.sr, st.si)
@@ -574,7 +574,7 @@ fn bf__vrshft_sl(l3 : Value) -> Value raise {
       )
       st.sr = sr1
       bf__polyev_sl() |> ignore
-      for j in 1..=5 {
+      for j in 1..<=5 {
         ignore(j)
         bf__calct_sl() |> ignore
         bf__nexth_sl() |> ignore
@@ -585,10 +585,7 @@ fn bf__vrshft_sl(l3 : Value) -> Value raise {
     bf__nexth_sl() |> ignore
     bf__calct_sl() |> ignore
     if !ist.bool_ {
-      relstp = fpquotient(
-        bf__cmod_sl(st.tr, st.ti),
-        bf__cmod_sl(st.sr, st.si),
-      )
+      relstp = fpquotient(bf__cmod_sl(st.tr, st.ti), bf__cmod_sl(st.sr, st.si))
       st.sr = fpplus(st.sr, st.tr)
       st.si = fpplus(st.si, st.ti)
     }
@@ -613,7 +610,7 @@ fn bf__fxshft_sl(l2 : Value) -> Value raise {
   bf__polyev_sl() |> ignore
   ist.conv = false
   bf__calct_sl() |> ignore
-  for j in 1..=l2 {
+  for j in 1..<=l2 {
     otr = st.tr
     oti = st.ti
     bf__nexth_sl() |> ignore
@@ -626,7 +623,7 @@ fn bf__fxshft_sl(l2 : Value) -> Value raise {
           bf__cmod_sl(fpdifference(st.tr, otr), fpdifference(st.ti, oti)),
         ) {
         if pasd {
-          for i in 0..=ist.n {
+          for i in 0..<=ist.n {
             cpoly__bs(st.shr, i, cpoly__bg(st.hr, i))
             cpoly__bs(st.shi, i, cpoly__bg(st.hi, i))
           }
@@ -637,7 +634,7 @@ fn bf__fxshft_sl(l2 : Value) -> Value raise {
             break
           }
           test_ = false
-          for i in 0..=ist.n {
+          for i in 0..<=ist.n {
             cpoly__bs(st.hr, i, cpoly__bg(st.shr, i))
             cpoly__bs(st.hi, i, cpoly__bg(st.shi, i))
           }
@@ -695,7 +692,10 @@ fn bf__cpoly_sl(degree : Value) -> Value raise {
   ist.polysc = 0
   ist.polysc1 = 0
   ist.conv = false
-  st.mre = fptimes_star(cpoly__fp(2), fptimes_star(fpsqrt(cpoly__fp(2)), st.are))
+  st.mre = fptimes_star(
+    cpoly__fp(2),
+    fptimes_star(fpsqrt(cpoly__fp(2)), st.are),
+  )
   yy = fpminus(xx)
   let mut i = degree
   while equal(cpoly__fp(0), cpoly__bg(st.pr, i)) &&
@@ -705,7 +705,7 @@ fn bf__cpoly_sl(degree : Value) -> Value raise {
   ist.nn = i
   ist.n = i - 1
   degree = ist.nn
-  for i in 0..=ist.nn {
+  for i in 0..<=ist.nn {
     cpoly__bs(st.shr, i, bf__cmod_sl(cpoly__bg(st.pr, i), cpoly__bg(st.pi, i)))
   }
   if ist.nn > 0 {
@@ -725,7 +725,7 @@ fn bf__cpoly_sl(degree : Value) -> Value raise {
       ist.nn = 0
       break
     }
-    for i in 0..=ist.nn {
+    for i in 0..<=ist.nn {
       cpoly__bs(
         st.shr,
         i,
@@ -734,9 +734,9 @@ fn bf__cpoly_sl(degree : Value) -> Value raise {
     }
     bnd = bf__cauchy_sl()
     // (catch 'newroot ...)
-    newroot~: for cnt1 in 1..=2 {
+    newroot~: for cnt1 in 1..<=2 {
       bf__noshft_sl(Fix(5L)) |> ignore
-      for cnt2 in 1..=9 {
+      for cnt2 in 1..<=9 {
         let xx1 = fpdifference(fptimes_star(cosr, xx), fptimes_star(sinr, yy))
         yy = fpplus(fptimes_star(sinr, xx), fptimes_star(cosr, yy))
         xx = xx1
@@ -748,7 +748,7 @@ fn bf__cpoly_sl(degree : Value) -> Value raise {
           cpoly__bs(st.pi, ist.nn, st.zi)
           ist.nn = ist.n
           ist.n = ist.n - 1
-          for i in 0..=ist.nn {
+          for i in 0..<=ist.nn {
             cpoly__bs(st.pr, i, cpoly__bg(st.qpr, i))
             cpoly__bs(st.pi, i, cpoly__bg(st.qpi, i))
           }
@@ -760,12 +760,12 @@ fn bf__cpoly_sl(degree : Value) -> Value raise {
       break
     }
   }
-  for i in (ist.nn + 1)..=degree {
+  for i in (ist.nn + 1)..<=degree {
     cpoly__bs(st.pr, i, bf__scale_float(cpoly__bg(st.pr, i), int(ist.polysc1)))
     cpoly__bs(st.pi, i, bf__scale_float(cpoly__bg(st.pi, i), int(ist.polysc1)))
   }
   let mut j = ist.polysc - ist.polysc1 * degree
-  for i in 0..=ist.nn {
+  for i in 0..<=ist.nn {
     cpoly__bs(st.pr, i, bf__scale_float(cpoly__bg(st.pr, i), int(j)))
     cpoly__bs(st.pi, i, bf__scale_float(cpoly__bg(st.pi, i), int(j)))
     j = j + ist.polysc1
@@ -890,30 +890,32 @@ fn cpoly__bfallroots(expr : Value) -> Value raise {
   ist.nn = degree + 1
   st.pr = Array::make(ist.nn, cpoly__fp(0))
   st.pi = Array::make(ist.nn, cpoly__fp(0))
-  let ok = catch_tag(q_notpoly, () => cpoly__errset(() => {
-    let mut ex = cdr(expr)
-    let pct_i = cadr(res)
-    while !(ex is Nil) {
-      let l = degree - to_int(car(ex))
-      let mut r = cadr(ex)
-      if numberp(r) {
-        cpoly__bs(st.pr, l, cpoly__bfl(r))
-      } else {
-        if !eq(car(r), pct_i) {
-          throw_tag(q_notpoly, Nil) |> ignore
-        }
-        r = cddr(r)
-        cpoly__bs(st.pi, l, cpoly__bfl(car(r)))
-        r = caddr(r)
-        if r.truthy() {
+  let ok = catch_tag(q_notpoly, () => {
+    cpoly__errset(() => {
+      let mut ex = cdr(expr)
+      let pct_i = cadr(res)
+      while !(ex is Nil) {
+        let l = degree - to_int(car(ex))
+        let mut r = cadr(ex)
+        if numberp(r) {
           cpoly__bs(st.pr, l, cpoly__bfl(r))
+        } else {
+          if !eq(car(r), pct_i) {
+            throw_tag(q_notpoly, Nil) |> ignore
+          }
+          r = cddr(r)
+          cpoly__bs(st.pi, l, cpoly__bfl(car(r)))
+          r = caddr(r)
+          if r.truthy() {
+            cpoly__bs(st.pr, l, cpoly__bfl(r))
+          }
+          complex = true
         }
-        complex = true
+        ex = cddr(ex)
       }
-      ex = cddr(ex)
-    }
-    Nil
-  }))
+      Nil
+    })
+  })
   if !ok.truthy() {
     // This should catch expressions like sin(x)-x
     bf__cpoly_err(expr1) |> ignore
@@ -955,7 +957,7 @@ fn cpoly__bfallroots(expr : Value) -> Value raise {
     )
     |> ignore
     expr = bcons(cpoly__fp(0))
-    for i in 0..=ist.nn {
+    for i in 0..<=ist.nn {
       expr = simplify(
         list3(
           list1(q_mplus),
@@ -1083,7 +1085,7 @@ fn bf__rpoly_sl(degree : Value) -> Value raise {
   ist.nn = i
   ist.n = i - 1
   degree = ist.nn
-  for i in 0..=ist.nn {
+  for i in 0..<=ist.nn {
     cpoly__bs(st.shr, i, fpabs(cpoly__bg(st.pr, i)))
   }
   if ist.nn > 0 {
@@ -1092,7 +1094,11 @@ fn bf__rpoly_sl(degree : Value) -> Value raise {
   while true {
     if ist.nn < 3 {
       if ist.nn == 2 {
-        bf__quad_sl(cpoly__bg(st.pr, 0), cpoly__bg(st.pr, 1), cpoly__bg(st.pr, 2))
+        bf__quad_sl(
+          cpoly__bg(st.pr, 0),
+          cpoly__bg(st.pr, 1),
+          cpoly__bg(st.pr, 2),
+        )
         |> ignore
         if polyfactor() && !cpoly__zp(st.szi) {
           cpoly__bs(
@@ -1122,11 +1128,11 @@ fn bf__rpoly_sl(degree : Value) -> Value raise {
       ist.nn = 0
       break
     }
-    for i in 0..=ist.nn {
+    for i in 0..<=ist.nn {
       cpoly__bs(st.shr, i, fpabs(cpoly__bg(st.pr, i)))
     }
     bnd = bf__cauchy_sl()
-    for i in 1..=ist.n {
+    for i in 1..<=ist.n {
       cpoly__bs(
         st.hr,
         i,
@@ -1140,7 +1146,7 @@ fn bf__rpoly_sl(degree : Value) -> Value raise {
     aa = cpoly__bg(st.pr, ist.nn)
     bb = cpoly__bg(st.pr, ist.n)
     zerok = cpoly__zp(cpoly__bg(st.hr, ist.n))
-    for jj in 1..=5 {
+    for jj in 1..<=5 {
       ignore(jj)
       cc = cpoly__bg(st.hr, ist.n)
       if zerok {
@@ -1172,11 +1178,11 @@ fn bf__rpoly_sl(degree : Value) -> Value raise {
         )
       }
     }
-    for i in 0..=ist.n {
+    for i in 0..<=ist.n {
       cpoly__bs(st.shi, i, cpoly__bg(st.hr, i))
     }
     let mut found = false
-    for cnt in 1..=20 {
+    for cnt in 1..<=20 {
       let xx1 = fpdifference(fptimes_star(cosr, xx), fptimes_star(sinr, yy))
       yy = fpplus(fptimes_star(sinr, xx), fptimes_star(cosr, yy))
       xx = xx1
@@ -1198,13 +1204,13 @@ fn bf__rpoly_sl(degree : Value) -> Value raise {
         }
         ist.nn = ist.nn - ist.nz
         ist.n = ist.nn - 1
-        for i in 0..=ist.nn {
+        for i in 0..<=ist.nn {
           cpoly__bs(st.pr, i, cpoly__bg(st.qpr, i))
         }
         found = true
         break
       }
-      for i in 0..=ist.n {
+      for i in 0..<=ist.n {
         cpoly__bs(st.hr, i, cpoly__bg(st.shi, i))
       }
     }
@@ -1240,7 +1246,7 @@ fn bf__rpoly_sl(degree : Value) -> Value raise {
       i -= 1
     }
   } else {
-    for i in (ist.nn + 1)..=degree {
+    for i in (ist.nn + 1)..<=degree {
       cpoly__bs(
         st.pr,
         i,
@@ -1254,7 +1260,7 @@ fn bf__rpoly_sl(degree : Value) -> Value raise {
     }
   }
   let mut j = ist.polysc - ist.polysc1 * degree
-  for i in 0..=ist.nn {
+  for i in 0..<=ist.nn {
     cpoly__bs(st.pr, i, bf__scale_float(cpoly__bg(st.pr, i), int(j)))
     j = j + ist.polysc1
   }
@@ -1290,14 +1296,16 @@ fn bf__fxshfr_sl(l2 : Value) -> Value raise {
   st.ui = Nil
   st.vi = Nil
   st.s = Nil
-  for j in 1..=l2 {
+  for j in 1..<=l2 {
     bf__nextk_sl() |> ignore
     bf__calcsc_sl() |> ignore
     bf__newest_sl() |> ignore
     let vv = st.vi
     let mut ss = cpoly__fp(0)
     if !cpoly__zp(cpoly__bg(st.hr, ist.n)) {
-      ss = fpminus(fpquotient(cpoly__bg(st.pr, ist.nn), cpoly__bg(st.hr, ist.n)))
+      ss = fpminus(
+        fpquotient(cpoly__bg(st.pr, ist.nn), cpoly__bg(st.hr, ist.n)),
+      )
     }
     let mut tv = cpoly__fp(1)
     let mut ts = cpoly__fp(1)
@@ -1321,7 +1329,7 @@ fn bf__fxshfr_sl(l2 : Value) -> Value raise {
       if spass || vpass {
         let svu = st.u
         let svv = st.v
-        for i in 0..=ist.n {
+        for i in 0..<=ist.n {
           cpoly__bs(st.shr, i, cpoly__bg(st.hr, i))
         }
         st.s = ss
@@ -1343,7 +1351,7 @@ fn bf__fxshfr_sl(l2 : Value) -> Value raise {
             if stry || !spass {
               l50 = true
             } else {
-              for i in 0..=ist.n {
+              for i in 0..<=ist.n {
                 cpoly__bs(st.hr, i, cpoly__bg(st.shr, i))
               }
             }
@@ -1366,7 +1374,7 @@ fn bf__fxshfr_sl(l2 : Value) -> Value raise {
           if l50 {
             st.u = svu
             st.v = svv
-            for i in 0..=ist.n {
+            for i in 0..<=ist.n {
               cpoly__bs(st.hr, i, cpoly__bg(st.shr, i))
             }
             if !vpass || vtry {
@@ -1427,12 +1435,10 @@ fn bf__quadit_sl() -> Value raise {
     if j > 20 * cpoly__prec_factor() {
       return Nil
     }
-    if !(
-        j < 2 ||
-        cpoly__gtp(relstp, cpoly__fpd(1.0e-2)) ||
-        !cpoly__gtp(mp, omp) ||
-        tried
-      ) {
+    if !(j < 2 ||
+      cpoly__gtp(relstp, cpoly__fpd(1.0e-2)) ||
+      !cpoly__gtp(mp, omp) ||
+      tried) {
       if !cpoly__gtp(relstp, st.are) {
         relstp = st.are
       }
@@ -1440,7 +1446,7 @@ fn bf__quadit_sl() -> Value raise {
       st.u = fpdifference(st.u, fptimes_star(st.u, relstp))
       st.v = fpplus(st.v, fptimes_star(st.v, relstp))
       bf__quadsd_sl() |> ignore
-      for i in 1..=5 {
+      for i in 1..<=5 {
         ignore(i)
         bf__calcsc_sl() |> ignore
         bf__nextk_sl() |> ignore
@@ -1474,7 +1480,7 @@ fn bf__realit_sl() -> Value raise {
   while true {
     let mut pv = cpoly__bg(st.pr, 0)
     cpoly__bs(st.qpr, 0, pv)
-    for i in 1..=ist.nn {
+    for i in 1..<=ist.nn {
       pv = fpplus(fptimes_star(pv, st.s), cpoly__bg(st.pr, i))
       cpoly__bs(st.qpr, i, pv)
     }
@@ -1484,7 +1490,7 @@ fn bf__realit_sl() -> Value raise {
       fpquotient(st.mre, fpplus(st.are, st.mre)),
       fpabs(cpoly__bg(st.qpr, 0)),
     )
-    for i in 1..=ist.nn {
+    for i in 1..<=ist.nn {
       ee = fpplus(fptimes_star(ee, ms), fpabs(cpoly__bg(st.qpr, i)))
     }
     if !cpoly__gtp(
@@ -1507,20 +1513,18 @@ fn bf__realit_sl() -> Value raise {
     if j > 10 * cpoly__prec_factor() {
       return Fix(0L)
     }
-    if !(
-        j < 2 ||
-        cpoly__gtp(
-          fpabs(t1),
-          fptimes_star(cpoly__fpd(1.0e-3), fpabs(fpdifference(st.s, t1))),
-        ) ||
-        !cpoly__gtp(mp, omp)
-      ) {
+    if !(j < 2 ||
+      cpoly__gtp(
+        fpabs(t1),
+        fptimes_star(cpoly__fpd(1.0e-3), fpabs(fpdifference(st.s, t1))),
+      ) ||
+      !cpoly__gtp(mp, omp)) {
       return Fix(1L)
     }
     omp = mp
     let mut kv = cpoly__bg(st.hr, 0)
     cpoly__bs(st.qhr, 0, kv)
-    for i in 1..=ist.n {
+    for i in 1..<=ist.n {
       kv = fpplus(fptimes_star(kv, st.s), cpoly__bg(st.hr, i))
       cpoly__bs(st.qhr, i, kv)
     }
@@ -1533,7 +1537,7 @@ fn bf__realit_sl() -> Value raise {
       ) {
       t1 = fpminus(fpquotient(pv, kv))
       cpoly__bs(st.hr, 0, cpoly__bg(st.qpr, 0))
-      for i in 1..=ist.n {
+      for i in 1..<=ist.n {
         cpoly__bs(
           st.hr,
           i,
@@ -1545,12 +1549,12 @@ fn bf__realit_sl() -> Value raise {
       }
     } else {
       cpoly__bs(st.hr, 0, cpoly__fp(0))
-      for i in 1..=ist.n {
+      for i in 1..<=ist.n {
         cpoly__bs(st.hr, i, cpoly__bg(st.qhr, i - 1))
       }
     }
     kv = cpoly__bg(st.hr, 0)
-    for i in 1..=ist.n {
+    for i in 1..<=ist.n {
       kv = fpplus(fptimes_star(kv, st.s), cpoly__bg(st.hr, i))
     }
     t1 = cpoly__fp(0)
@@ -1576,7 +1580,7 @@ fn bf__calcsc_sl() -> Value raise {
   cpoly__bs(st.qhr, 0, st.d)
   st.c = fpdifference(cpoly__bg(st.hr, 1), fptimes_star(st.u, st.d))
   cpoly__bs(st.qhr, 1, st.c)
-  for i in 2..=ist.n {
+  for i in 2..<=ist.n {
     let c0 = fpdifference(
       fpdifference(cpoly__bg(st.hr, i), fptimes_star(st.u, st.c)),
       fptimes_star(st.v, st.d),
@@ -1585,22 +1589,20 @@ fn bf__calcsc_sl() -> Value raise {
     st.d = st.c
     st.c = c0
   }
-  if !(
-      cpoly__gtp(
-        fpabs(st.c),
-        fptimes_star(
-          fpabs(cpoly__bg(st.hr, ist.n)),
-          fptimes_star(cpoly__fp(100), st.are),
-        ),
-      ) ||
-      cpoly__gtp(
-        fpabs(st.d),
-        fptimes_star(
-          fpabs(cpoly__bg(st.hr, ist.n - 1)),
-          fptimes_star(cpoly__fp(100), st.are),
-        ),
-      )
-    ) {
+  if !(cpoly__gtp(
+      fpabs(st.c),
+      fptimes_star(
+        fpabs(cpoly__bg(st.hr, ist.n)),
+        fptimes_star(cpoly__fp(100), st.are),
+      ),
+    ) ||
+    cpoly__gtp(
+      fpabs(st.d),
+      fptimes_star(
+        fpabs(cpoly__bg(st.hr, ist.n - 1)),
+        fptimes_star(cpoly__fp(100), st.are),
+      ),
+    )) {
     ist.my_type = 3
   } else if cpoly__gtp(fpabs(st.d), fpabs(st.c)) {
     ist.my_type = 2
@@ -1640,7 +1642,7 @@ fn bf__nextk_sl() -> Value raise {
   if ist.my_type == 3 {
     cpoly__bs(st.hr, 0, cpoly__fp(0))
     cpoly__bs(st.hr, 1, cpoly__fp(0))
-    for i in 2..=ist.n {
+    for i in 2..<=ist.n {
       cpoly__bs(st.hr, i, cpoly__bg(st.qhr, i - 2))
     }
   } else if cpoly__gtp(
@@ -1661,7 +1663,7 @@ fn bf__nextk_sl() -> Value raise {
         fptimes_star(st.a7, cpoly__bg(st.qpr, 0)),
       ),
     )
-    for i in 2..=ist.n {
+    for i in 2..<=ist.n {
       cpoly__bs(
         st.hr,
         i,
@@ -1677,7 +1679,7 @@ fn bf__nextk_sl() -> Value raise {
   } else {
     cpoly__bs(st.hr, 0, cpoly__fp(0))
     cpoly__bs(st.hr, 1, fpminus(fptimes_star(st.a7, cpoly__bg(st.qpr, 0))))
-    for i in 2..=ist.n {
+    for i in 2..<=ist.n {
       cpoly__bs(
         st.hr,
         i,
@@ -1765,7 +1767,7 @@ fn bf__quadsd_sl() -> Value raise {
   cpoly__bs(st.qpr, 0, st.b)
   st.a = fpdifference(cpoly__bg(st.pr, 1), fptimes_star(st.u, st.b))
   cpoly__bs(st.qpr, 1, st.a)
-  for i in 2..=ist.nn {
+  for i in 2..<=ist.nn {
     let c0 = fpdifference(
       fpdifference(cpoly__bg(st.pr, i), fptimes_star(st.u, st.a)),
       fptimes_star(st.v, st.b),

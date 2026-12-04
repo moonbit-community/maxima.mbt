@@ -43,10 +43,16 @@ fn bessel_i_integral_2(v : Value, z : Value) -> Value raise {
     mk(q_mtimes, [
       mk(q_p_hypergeometric, [
         mk(q_mlist, [
-          mk(q_mplus, [bessel__urat(1, 2), mk(q_mtimes, [bessel__urat(1, 2), v])]),
+          mk(q_mplus, [
+            bessel__urat(1, 2),
+            mk(q_mtimes, [bessel__urat(1, 2), v]),
+          ]),
         ]),
         mk(q_mlist, [
-          mk(q_mplus, [bessel__urat(3, 2), mk(q_mtimes, [bessel__urat(1, 2), v])]),
+          mk(q_mplus, [
+            bessel__urat(3, 2),
+            mk(q_mtimes, [bessel__urat(1, 2), v]),
+          ]),
           mk(q_mplus, [Fix(1L), v]),
         ]),
         mk(q_mtimes, [bessel__urat(1, 4), mk(q_mexpt, [z, Fix(2L)])]),
@@ -110,10 +116,7 @@ fn simp__pctbessel_i(
   bessel__check_arity(form, q_p_bessel_i, [bessel__q_d_order, bessel__q_d_arg])
   let order = simpcheck(nth(1, form), p__pctsimpflag)
   let arg = simpcheck(nth(2, form), p__pctsimpflag)
-  let give_up = () => eqtest(
-    cons(list1(q_p_bessel_i), list2(order, arg)),
-    form,
-  )
+  let give_up = () => eqtest(cons(list1(q_p_bessel_i), list2(order, arg)), form)
   if zerop1(arg).truthy() {
     // We handle the different case for zero arg carefully.
     let sgn = d_sign(d_realpart(order))
@@ -159,9 +162,7 @@ fn simp__pctbessel_i(
     if zerop(im) &&
       zerop1(sub(re, take(list1(q_d_floor), [re]))).truthy() &&
       mminusp(re).truthy() {
-      d_rectform(
-        d_bfloat(bessel_i_hypergeometric(mul2(Fix(-1L), order), arg)),
-      )
+      d_rectform(d_bfloat(bessel_i_hypergeometric(mul2(Fix(-1L), order), arg)))
     } else {
       d_rectform(d_bfloat(bessel_i_hypergeometric(order, arg)))
     }
@@ -193,8 +194,7 @@ fn simp__pctbessel_i(
       ]),
       take(list1(q_p_bessel_i), [num_sub(order, Fix(2L)), arg]),
     )
-  } else if symval(q_d__pctiargs).truthy() &&
-    multiplep(arg, q_d__pcti).truthy() {
+  } else if symval(q_d__pctiargs).truthy() && multiplep(arg, q_d__pcti).truthy() {
     // bessel_i(v, %i*x) = (%i*x)^v/(x^v) * bessel_j(v, x)
     // (From http://functions.wolfram.com/03.02.27.0002.01)
     let x = coeff(arg, q_d__pcti, Fix(1L))
@@ -342,10 +342,7 @@ fn bessel_i(order : Value, arg : Value) -> Value raise {
       num_add(
         i,
         num_mul(
-          num_mul(
-            num_div(Flo(2.0), dpi),
-            lsin(num_mul(dpi, num_neg(order))),
-          ),
+          num_mul(num_div(Flo(2.0), dpi), lsin(num_mul(dpi, num_neg(order)))),
           bessel_k(num_neg(order), arg),
         ),
       )
@@ -505,10 +502,7 @@ fn simp__pctbessel_k(
   bessel__check_arity(form, q_p_bessel_k, [bessel__q_d_order, bessel__q_d_arg])
   let order = simpcheck(nth(1, form), p__pctsimpflag)
   let arg = simpcheck(nth(2, form), p__pctsimpflag)
-  let give_up = () => eqtest(
-    cons(list1(q_p_bessel_k), list2(order, arg)),
-    form,
-  )
+  let give_up = () => eqtest(cons(list1(q_p_bessel_k), list2(order, arg)), form)
   if zerop1(arg).truthy() {
     // Domain error for a zero argument.
     simp_domain_error(
@@ -1059,7 +1053,13 @@ fn bessel__simp_hankel(
   bessel__check_arity(form, noun, [bessel__q_d_order, bessel__q_d_arg])
   let order = simpcheck(nth(1, form), p__pctsimpflag)
   let arg = simpcheck(nth(2, form), p__pctsimpflag)
-  let combine = (a : Value, b : Value) => if plus { add2(a, b) } else { sub(a, b) }
+  let combine = (a : Value, b : Value) => {
+    if plus {
+      add2(a, b)
+    } else {
+      sub(a, b)
+    }
+  }
   if zerop1(arg).truthy() {
     simp_domain_error(
       list([Str(name + ": " + name + "(~:M,~:M) is undefined."), order, arg]),
@@ -1073,10 +1073,12 @@ fn bessel__simp_hankel(
       //   hankel_1(v,z) = bessel_j(v,z) + %i*bessel_y(v,z)
       //   hankel_2(v,z) = bessel_j(v,z) - %i*bessel_y(v,z)
       // and evaluate using the hypergeometric function
-      bessel__complex_order_eval(order, arg, (order, arg) => combine(
-        bessel_j_hypergeometric(order, arg),
-        mul2(q_d__pcti, bessel_y_hypergeometric(order, arg)),
-      ))
+      bessel__complex_order_eval(order, arg, (order, arg) => {
+        combine(
+          bessel_j_hypergeometric(order, arg),
+          mul2(q_d__pcti, bessel_y_hypergeometric(order, arg)),
+        )
+      })
     }
   } else if symval(q_d_besselexpand).truthy() &&
     max_numeric_ratio_p(order, Fix(2L)).truthy() {

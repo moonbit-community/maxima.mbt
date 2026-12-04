@@ -2,22 +2,33 @@
 // share/{hompack/lisp,lapack/blas}/rho.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine RHO (share/{hompack/lisp,lapack/blas}/rho.lisp).
-pub fn rho(a : FixedArray[Double], a_off : Int, lambda_ : Double, x : FixedArray[Double], x_off : Int, v : FixedArray[Double], v_off : Int, par : FixedArray[Double], par_off : Int, ipar : FixedArray[Int], ipar_off : Int) -> Double {
+pub fn rho(
+  a : FixedArray[Double],
+  a_off : Int32,
+  lambda_ : Double,
+  x : FixedArray[Double],
+  x_off : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  par : FixedArray[Double],
+  par_off : Int32,
+  ipar : FixedArray[Int32],
+  ipar_off : Int32,
+) -> Double {
   let mut lambda_ = lambda_
-  let mut j : Int = 0
-  let mut n : Int = 0
-  if lambda_ < ((Float::from_double(0.0)).to_double()) {
-    lambda_ = (Float::from_double(0.0)).to_double()
+  let mut j : Int32 = 0
+  let mut n : Int32 = 0
+  if lambda_ < Float::from_double(0.0).to_double() {
+    lambda_ = Float::from_double(0.0).to_double()
   }
   hfunp(a, a_off, lambda_, x, x_off, par, par_off, ipar, ipar_off)
   n = ipar[ipar_off + (1 - 1)]
-  let mut cnt2 = i_max(0, ((2 * n) - 1 + 1) / 1)
+  let mut cnt2 = i_max(0, (2 * n - 1 + 1) / 1)
   j = 1
   while cnt2 > 0 {
-    v[v_off + (j - 1)] = par[par_off + ((ipar[ipar_off + (6 - 1)] + (j - 1)) - 1)]
+    v[v_off + (j - 1)] = par[par_off + (ipar[ipar_off + (6 - 1)] + (j - 1) - 1)]
     j = j + 1
     cnt2 = cnt2 - 1
   }

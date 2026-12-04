@@ -2,7 +2,6 @@
 // src/numerical/slatec/zsqrt.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zsqrt_drt : Double = 0.7071067811865476
 
@@ -11,7 +10,12 @@ let zsqrt_dpi : Double = 3.141592653589793
 
 ///|
 /// Translated from SLATEC routine ZSQRT$ (numerical/slatec/zsqrt.lisp).
-pub fn zsqrt_(ar : Double, ai : Double, br : Double, bi : Double) -> (Double, Double) {
+pub fn zsqrt_(
+  ar : Double,
+  ai : Double,
+  br : Double,
+  bi : Double,
+) -> (Double, Double) {
   let mut br = br
   let mut bi = bi
   let mut zm : Double = 0.0
@@ -30,7 +34,7 @@ pub fn zsqrt_(ar : Double, ai : Double, br : Double, bi : Double) -> (Double, Do
           pc2 = 2
           continue tb1~
         }
-        dtheta = f_atan((ai / ar))
+        dtheta = f_atan(ai / ar)
         if dtheta <= 0.0 {
           pc2 = 4
           continue tb1~
@@ -77,8 +81,8 @@ pub fn zsqrt_(ar : Double, ai : Double, br : Double, bi : Double) -> (Double, Do
       }
       5 => {
         dtheta = dtheta * 0.5
-        br = zm * (f_cos(dtheta))
-        bi = zm * (f_sin(dtheta))
+        br = zm * f_cos(dtheta)
+        bi = zm * f_sin(dtheta)
         return (br, bi)
       }
       6 => {
@@ -88,12 +92,10 @@ pub fn zsqrt_(ar : Double, ai : Double, br : Double, bi : Double) -> (Double, Do
       }
       7 => {
         br = zm * zsqrt_drt
-        bi = (-zm) * zsqrt_drt
+        bi = -zm * zsqrt_drt
         return (br, bi)
       }
-      8 => {
-        return (br, bi)
-      }
+      8 => return (br, bi)
       _ => panic()
     }
   }

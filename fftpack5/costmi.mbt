@@ -2,27 +2,37 @@
 // share/fftpack5/lisp/costmi.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine COSTMI (share/fftpack5/lisp/costmi.lisp).
-pub fn costmi(n : Int, wsave : FixedArray[Double], lensav : Int, ier : Int) -> Int {
+pub fn costmi(
+  n : Int32,
+  wsave : FixedArray[Double],
+  lensav : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut ier1 : Int = 0
-  let mut lnsv : Int = 0
-  let mut kc : Int = 0
-  let mut k : Int = 0
+  let mut ier1 : Int32 = 0
+  let mut lnsv : Int32 = 0
+  let mut kc : Int32 = 0
+  let mut k : Int32 = 0
   let mut fk : Double = 0.0
   let mut dt : Double = 0.0
   let mut pi_ : Double = 0.0
-  let mut ns2 : Int = 0
-  let mut np1 : Int = 0
-  let mut nm1 : Int = 0
+  let mut ns2 : Int32 = 0
+  let mut np1 : Int32 = 0
+  let mut nm1 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         ier = 0
-        if lensav < (((2 * n) + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4) {
+        if lensav <
+          2 * n +
+          f_int(
+            Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4 {
           ier = 2
           xerfft("COSTMI", 3)
           pc2 = 1
@@ -34,35 +44,36 @@ pub fn costmi(n : Int, wsave : FixedArray[Double], lensav : Int, ier : Int) -> I
         nm1 = n - 1
         np1 = n + 1
         ns2 = n / 2
-        pi_ = 4.0 * (f_atan(1.0))
-        dt = pi_ / ((Float::from_int(nm1)).to_double())
+        pi_ = 4.0 * f_atan(1.0)
+        dt = pi_ / Float::from_int(nm1).to_double()
         fk = 0.0
         let mut cnt3 = i_max(0, (ns2 - 2 + 1) / 1)
         k = 2
         while cnt3 > 0 {
           kc = np1 - k
           fk = fk + 1.0
-          wsave[k - 1] = 2.0 * (f_sin((fk * dt)))
-          wsave[kc - 1] = 2.0 * (f_cos((fk * dt)))
+          wsave[k - 1] = 2.0 * f_sin(fk * dt)
+          wsave[kc - 1] = 2.0 * f_cos(fk * dt)
           k = k + 1
           cnt3 = cnt3 - 1
         }
-        lnsv = (nm1 + (f_int((((Float::from_double(f_log((Float::from_int(nm1)).to_double()))).to_double()) / (f_log(2.0)))))) + 4
-        let mv4 = rfftmi(nm1, wsave, (n + 1) - 1, lnsv, ier1)
+        lnsv = nm1 +
+          f_int(
+            Float::from_double(f_log(Float::from_int(nm1).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4
+        let mv4 = rfftmi(nm1, wsave, n + 1 - 1, lnsv, ier1)
         ier1 = mv4
         if ier1 != 0 {
           ier = 20
-          xerfft("COSTMI", (-5))
+          xerfft("COSTMI", -5)
         }
         pc2 = 1
         continue tb1~
       }
-      1 => {
-        return ier
-      }
-      2 => {
-        return ier
-      }
+      1 => return ier
+      2 => return ier
       _ => panic()
     }
   }

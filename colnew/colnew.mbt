@@ -2,49 +2,67 @@
 // share/colnew/lisp/colnew.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine MULTI-ENTRY-COLNEW (share/colnew/lisp/colnew.lisp).
-pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft : Double, aright : Double, zeta : FixedArray[Double], ipar : FixedArray[Int], ltol : FixedArray[Int], tol : FixedArray[Double], fixpnt : FixedArray[Double], ispace : FixedArray[Int], fspace : FixedArray[Double], iflag : Int, fsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, gsub : (Int, FixedArray[Double], Int, Double) -> Double raise, dgsub : (Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, guess : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise) -> Int raise {
+pub fn multi_entry_colnew(
+  name : String,
+  ncomp : Int32,
+  m : FixedArray[Int32],
+  aleft : Double,
+  aright : Double,
+  zeta : FixedArray[Double],
+  ipar : FixedArray[Int32],
+  ltol : FixedArray[Int32],
+  tol : FixedArray[Double],
+  fixpnt : FixedArray[Double],
+  ispace : FixedArray[Int32],
+  fspace : FixedArray[Double],
+  iflag : Int32,
+  fsub : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  dfsub : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  gsub : (Int32, FixedArray[Double], Int32, Double) -> Double raise,
+  dgsub : (Int32, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  guess : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+) -> Int32 raise {
   let mut iflag = iflag
-  let mut ic : Int = 0
-  let mut k2 : Int = 0
-  let mut idmz : Int = 0
-  let mut np1 : Int = 0
-  let mut linteg : Int = 0
-  let mut lpvtw : Int = 0
-  let mut lpvtg : Int = 0
-  let mut ldscl : Int = 0
-  let mut lscl : Int = 0
-  let mut laccum : Int = 0
-  let mut lslope : Int = 0
-  let mut lvalst : Int = 0
-  let mut lrhs : Int = 0
-  let mut ldqdmz : Int = 0
-  let mut ldqz : Int = 0
-  let mut ldeldz : Int = 0
-  let mut ldelz : Int = 0
-  let mut ldmz : Int = 0
-  let mut lz : Int = 0
-  let mut lv : Int = 0
-  let mut lw : Int = 0
-  let mut lxiold : Int = 0
-  let mut lg : Int = 0
-  let mut lxi : Int = 0
-  let mut nmaxi : Int = 0
-  let mut nmaxf : Int = 0
-  let mut nsizef : Int = 0
-  let mut nfixf : Int = 0
-  let mut nsizei : Int = 0
-  let mut nfixi : Int = 0
-  let mut ib : Int = 0
-  let mut nrec : Int = 0
-  let mut ip : Int = 0
-  let mut nfxpnt : Int = 0
-  let mut ndimi : Int = 0
-  let mut ndimf : Int = 0
-  let mut iread : Int = 0
-  let mut i : Int = 0
+  let mut ic : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut idmz : Int32 = 0
+  let mut np1 : Int32 = 0
+  let mut linteg : Int32 = 0
+  let mut lpvtw : Int32 = 0
+  let mut lpvtg : Int32 = 0
+  let mut ldscl : Int32 = 0
+  let mut lscl : Int32 = 0
+  let mut laccum : Int32 = 0
+  let mut lslope : Int32 = 0
+  let mut lvalst : Int32 = 0
+  let mut lrhs : Int32 = 0
+  let mut ldqdmz : Int32 = 0
+  let mut ldqz : Int32 = 0
+  let mut ldeldz : Int32 = 0
+  let mut ldelz : Int32 = 0
+  let mut ldmz : Int32 = 0
+  let mut lz : Int32 = 0
+  let mut lv : Int32 = 0
+  let mut lw : Int32 = 0
+  let mut lxiold : Int32 = 0
+  let mut lg : Int32 = 0
+  let mut lxi : Int32 = 0
+  let mut nmaxi : Int32 = 0
+  let mut nmaxf : Int32 = 0
+  let mut nsizef : Int32 = 0
+  let mut nfixf : Int32 = 0
+  let mut nsizei : Int32 = 0
+  let mut nfixi : Int32 = 0
+  let mut ib : Int32 = 0
+  let mut nrec : Int32 = 0
+  let mut ip : Int32 = 0
+  let mut nfxpnt : Int32 = 0
+  let mut ndimi : Int32 = 0
+  let mut ndimf : Int32 = 0
+  let mut iread : Int32 = 0
+  let mut i : Int32 = 0
   let mut precp1 : Double = 0.0
   let dummy : FixedArray[Double] = FixedArray::make(1, 0.0)
   let mut pc2 = 0
@@ -61,7 +79,18 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
       1 => {
         if ipar[7 - 1] <= 0 {
           let fa3 : Array[FArg] = []
-          fformat(6, [Lit("~%"), Lit("~%"), Lit(" VERSION *COLNEW* OF COLSYS .    "), Lit("~%"), Lit("~%"), Lit("~%")], fa3)
+          fformat(
+            6,
+            [
+              Lit("~%"),
+              Lit("~%"),
+              Lit(" VERSION *COLNEW* OF COLSYS .    "),
+              Lit("~%"),
+              Lit("~%"),
+              Lit("~%"),
+            ],
+            fa3,
+          )
         }
         colout_part_1[0] = 6
         colout_part_0[0] = 1.0
@@ -77,13 +106,13 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
         }
         colout_part_0[0] = colout_part_0[0] * 100.0
         iflag = -3
-        if (ncomp < 1) || (ncomp > 20) {
+        if ncomp < 1 || ncomp > 20 {
           return iflag
         }
         let mut cnt4 = i_max(0, (ncomp - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          if (m[i - 1] < 1) || (m[i - 1] > 4) {
+          if m[i - 1] < 1 || m[i - 1] > 4 {
             return iflag
           }
           i = i + 1
@@ -97,10 +126,10 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
         }
         iread = ipar[8 - 1]
         colnln_part_0[4] = ipar[9 - 1]
-        if (colnln_part_0[0] == 0) && (colnln_part_0[4] == 1) {
+        if colnln_part_0[0] == 0 && colnln_part_0[4] == 1 {
           colnln_part_0[4] = 0
         }
-        if (colnln_part_0[4] >= 2) && (iread == 0) {
+        if colnln_part_0[4] >= 2 && iread == 0 {
           iread = 1
         }
         colnln_part_0[3] = ipar[10 - 1]
@@ -121,7 +150,7 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
           cnt5 = cnt5 - 1
         }
         if colord_part_0[0] == 0 {
-          colord_part_0[0] = i_max((colord_part_0[4] + 1), (5 - colord_part_0[4]))
+          colord_part_0[0] = i_max(colord_part_0[4] + 1, 5 - colord_part_0[4])
         }
         let mut cnt6 = i_max(0, (colord_part_0[2] - 1 + 1) / 1)
         i = 1
@@ -142,7 +171,7 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
         colsid_part_0[41] = aright
         colord_part_0[1] = ncomp
         colord_part_0[3] = colord_part_0[0] * ncomp
-        if colout_part_1[1] > (-1) {
+        if colout_part_1[1] > -1 {
           pc2 = 5
           continue tb1~
         }
@@ -157,7 +186,22 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
           fa8.push(AI(m[di9 - 1]))
           di9 = di9 + 1
         }
-        fformat(colout_part_1[0], [Lit("~%"), Lit("~%"), Lit("~%"), Lit(" THE NUMBER OF (LINEAR) DIFF EQNS IS "), Rep(1, [Dir("~3D")]), Lit("~%"), Lit("~1@T"), Lit("THEIR ORDERS ARE"), Rep(20, [Dir("~3D")]), Lit("~%")], fa8)
+        fformat(
+          colout_part_1[0],
+          [
+            Lit("~%"),
+            Lit("~%"),
+            Lit("~%"),
+            Lit(" THE NUMBER OF (LINEAR) DIFF EQNS IS "),
+            Rep(1, [Dir("~3D")]),
+            Lit("~%"),
+            Lit("~1@T"),
+            Lit("THEIR ORDERS ARE"),
+            Rep(20, [Dir("~3D")]),
+            Lit("~%"),
+          ],
+          fa8,
+        )
         pc2 = 4
         continue tb1~
       }
@@ -169,7 +213,22 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
           fa10.push(AI(m[di11 - 1]))
           di11 = di11 + 1
         }
-        fformat(colout_part_1[0], [Lit("~%"), Lit("~%"), Lit("~%"), Lit(" THE NUMBER OF (NONLINEAR) DIFF EQNS IS "), Rep(1, [Dir("~3D")]), Lit("~%"), Lit("~1@T"), Lit("THEIR ORDERS ARE"), Rep(20, [Dir("~3D")]), Lit("~%")], fa10)
+        fformat(
+          colout_part_1[0],
+          [
+            Lit("~%"),
+            Lit("~%"),
+            Lit("~%"),
+            Lit(" THE NUMBER OF (NONLINEAR) DIFF EQNS IS "),
+            Rep(1, [Dir("~3D")]),
+            Lit("~%"),
+            Lit("~1@T"),
+            Lit("THEIR ORDERS ARE"),
+            Rep(20, [Dir("~3D")]),
+            Lit("~%"),
+          ],
+          fa10,
+        )
         pc2 = 4
         continue tb1~
       }
@@ -180,7 +239,16 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
           fa12.push(AD(zeta[di13 - 1]))
           di13 = di13 + 1
         }
-        fformat(colout_part_1[0], [Lit(" SIDE CONDITION POINTS ZETA"), Rep(8, [Dir("~10,6,0,'*,F")]), Rep(4, [Lit("~%"), Lit("~27@T"), Rep(8, [Dir("~10,6,0,'*,F")])]), Lit("~%")], fa12)
+        fformat(
+          colout_part_1[0],
+          [
+            Lit(" SIDE CONDITION POINTS ZETA"),
+            Rep(8, [Dir("~10,6,0,'*,F")]),
+            Rep(4, [Lit("~%"), Lit("~27@T"), Rep(8, [Dir("~10,6,0,'*,F")])]),
+            Lit("~%"),
+          ],
+          fa12,
+        )
         if nfxpnt > 0 {
           let fa14 : Array[FArg] = []
           fa14.push(AI(nfxpnt))
@@ -189,62 +257,107 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
             fa14.push(AD(fixpnt[di15 - 1]))
             di15 = di15 + 1
           }
-          fformat(colout_part_1[0], [Lit(" THERE ARE"), Rep(1, [Dir("~5D")]), Lit(" FIXED POINTS IN THE MESH -"), Rep(10, [Rep(6, [Dir("~10,6,0,'*,F")]), Lit("~%")]), Lit("~%")], fa14)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit(" THERE ARE"),
+              Rep(1, [Dir("~5D")]),
+              Lit(" FIXED POINTS IN THE MESH -"),
+              Rep(10, [Rep(6, [Dir("~10,6,0,'*,F")]), Lit("~%")]),
+              Lit("~%"),
+            ],
+            fa14,
+          )
         }
         let fa16 : Array[FArg] = []
         fa16.push(AI(colord_part_0[0]))
-        fformat(colout_part_1[0], [Lit(" NUMBER OF COLLOC PTS PER INTERVAL IS"), Rep(1, [Dir("~3D")]), Lit("~%")], fa16)
+        fformat(
+          colout_part_1[0],
+          [
+            Lit(" NUMBER OF COLLOC PTS PER INTERVAL IS"),
+            Rep(1, [Dir("~3D")]),
+            Lit("~%"),
+          ],
+          fa16,
+        )
         let fa17 : Array[FArg] = []
         let mut di18 = 1
         while di18 <= colest_part_1[80] {
           fa17.push(AI(ltol[di18 - 1]))
           di18 = di18 + 1
         }
-        fformat(colout_part_1[0], [Lit(" COMPONENTS OF Z REQUIRING TOLERANCES -"), Rep(8, [Lit("~7@T"), Rep(1, [Dir("~2D")]), Lit("~1@T")]), Rep(4, [Lit("~%"), Lit("~38@T"), Rep(8, [Dir("~10D")])]), Lit("~%")], fa17)
+        fformat(
+          colout_part_1[0],
+          [
+            Lit(" COMPONENTS OF Z REQUIRING TOLERANCES -"),
+            Rep(8, [Lit("~7@T"), Rep(1, [Dir("~2D")]), Lit("~1@T")]),
+            Rep(4, [Lit("~%"), Lit("~38@T"), Rep(8, [Dir("~10D")])]),
+            Lit("~%"),
+          ],
+          fa17,
+        )
         let fa19 : Array[FArg] = []
         let mut di20 = 1
         while di20 <= colest_part_1[80] {
           fa19.push(AD(tol[di20 - 1]))
           di20 = di20 + 1
         }
-        fformat(colout_part_1[0], [Lit(" CORRESPONDING ERROR TOLERANCES -"), Lit("~6@T"), Rep(8, [Dir("~10,2,2,0,'*,,'DE")]), Rep(4, [Lit("~%"), Lit("~39@T"), Rep(8, [Dir("~10,2,2,0,'*,,'DE")])]), Lit("~%")], fa19)
+        fformat(
+          colout_part_1[0],
+          [
+            Lit(" CORRESPONDING ERROR TOLERANCES -"),
+            Lit("~6@T"),
+            Rep(8, [Dir("~10,2,2,0,'*,,'DE")]),
+            Rep(4, [Lit("~%"), Lit("~39@T"), Rep(8, [Dir("~10,2,2,0,'*,,'DE")])]),
+            Lit("~%"),
+          ],
+          fa19,
+        )
         if colnln_part_0[4] >= 2 {
           let fa21 : Array[FArg] = []
-          fformat(colout_part_1[0], [Lit(" INITIAL MESH(ES) AND Z,DMZ PROVIDED BY USER"), Lit("~%")], fa21)
+          fformat(
+            colout_part_1[0],
+            [Lit(" INITIAL MESH(ES) AND Z,DMZ PROVIDED BY USER"), Lit("~%")],
+            fa21,
+          )
         }
         if iread == 2 {
           let fa22 : Array[FArg] = []
-          fformat(colout_part_1[0], [Lit(" NO ADAPTIVE MESH SELECTION"), Lit("~%")], fa22)
+          fformat(
+            colout_part_1[0],
+            [Lit(" NO ADAPTIVE MESH SELECTION"), Lit("~%")],
+            fa22,
+          )
         }
         pc2 = 5
         continue tb1~
       }
       5 => {
-        if (colord_part_0[0] < 0) || (colord_part_0[0] > 7) {
+        if colord_part_0[0] < 0 || colord_part_0[0] > 7 {
           return iflag
         }
         if colapr_part_0[0] < 0 {
           return iflag
         }
-        if (iread < 0) || (iread > 2) {
+        if iread < 0 || iread > 2 {
           return iflag
         }
-        if (colnln_part_0[4] < 0) || (colnln_part_0[4] > 4) {
+        if colnln_part_0[4] < 0 || colnln_part_0[4] > 4 {
           return iflag
         }
-        if (colnln_part_0[3] < 0) || (colnln_part_0[3] > 2) {
+        if colnln_part_0[3] < 0 || colnln_part_0[3] > 2 {
           return iflag
         }
-        if (colest_part_1[80] < 0) || (colest_part_1[80] > colord_part_0[2]) {
+        if colest_part_1[80] < 0 || colest_part_1[80] > colord_part_0[2] {
           return iflag
         }
         if nfxpnt < 0 {
           return iflag
         }
-        if (colout_part_1[1] < (-1)) || (colout_part_1[1] > 1) {
+        if colout_part_1[1] < -1 || colout_part_1[1] > 1 {
           return iflag
         }
-        if (colord_part_0[2] < 0) || (colord_part_0[2] > 40) {
+        if colord_part_0[2] < 0 || colord_part_0[2] > 40 {
           return iflag
         }
         ip = 1
@@ -255,7 +368,8 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
           tb24~: while true {
             match pc25 {
               0 => {
-                if ((d_abs((zeta[i - 1] - aleft))) < colout_part_0[0]) || ((d_abs((zeta[i - 1] - aright))) < colout_part_0[0]) {
+                if d_abs(zeta[i - 1] - aleft) < colout_part_0[0] ||
+                  d_abs(zeta[i - 1] - aright) < colout_part_0[0] {
                   break tb24~
                 }
                 pc25 = 1
@@ -265,7 +379,7 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
                 if ip > nfxpnt {
                   return iflag
                 }
-                if (zeta[i - 1] - colout_part_0[0]) < fixpnt[ip - 1] {
+                if zeta[i - 1] - colout_part_0[0] < fixpnt[ip - 1] {
                   pc25 = 2
                   continue tb24~
                 }
@@ -274,7 +388,7 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
                 continue tb24~
               }
               2 => {
-                if (zeta[i - 1] + colout_part_0[0]) < fixpnt[ip - 1] {
+                if zeta[i - 1] + colout_part_0[0] < fixpnt[ip - 1] {
                   return iflag
                 }
                 break tb24~
@@ -294,7 +408,7 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
         let mut cnt26 = i_max(0, (colord_part_0[2] - 1 + 1) / 1)
         i = 1
         while cnt26 > 0 {
-          ib = (colord_part_0[2] + 1) - i
+          ib = colord_part_0[2] + 1 - i
           if zeta[ib - 1] >= aright {
             nrec = i
           }
@@ -302,48 +416,73 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
           cnt26 = cnt26 - 1
         }
         nfixi = colord_part_0[2]
-        nsizei = (3 + colord_part_0[3]) + colord_part_0[2]
-        nfixf = ((nrec * (2 * colord_part_0[2])) + (5 * colord_part_0[2])) + 3
-        nsizef = ((4 + (3 * colord_part_0[2])) + ((colord_part_0[3] + 5) * (colord_part_0[3] + colord_part_0[2]))) + ((((2 * colord_part_0[2]) - nrec) * 2) * colord_part_0[2])
+        nsizei = 3 + colord_part_0[3] + colord_part_0[2]
+        nfixf = nrec * (2 * colord_part_0[2]) + 5 * colord_part_0[2] + 3
+        nsizef = 4 +
+          3 * colord_part_0[2] +
+          (colord_part_0[3] + 5) * (colord_part_0[3] + colord_part_0[2]) +
+          (2 * colord_part_0[2] - nrec) * 2 * colord_part_0[2]
         nmaxf = (ndimf - nfixf) / nsizef
         nmaxi = (ndimi - nfixi) / nsizei
         if colout_part_1[1] < 1 {
           let fa27 : Array[FArg] = []
           fa27.push(AI(nmaxf))
           fa27.push(AI(nmaxi))
-          fformat(colout_part_1[0], [Lit(" THE MAXIMUM NUMBER OF SUBINTERVALS IS MIN ("), Rep(1, [Dir("~4D")]), Lit(" (ALLOWED FROM FSPACE),"), Rep(1, [Dir("~4D")]), Lit(" (ALLOWED FROM ISPACE) )"), Lit("~%")], fa27)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit(" THE MAXIMUM NUMBER OF SUBINTERVALS IS MIN ("),
+              Rep(1, [Dir("~4D")]),
+              Lit(" (ALLOWED FROM FSPACE),"),
+              Rep(1, [Dir("~4D")]),
+              Lit(" (ALLOWED FROM ISPACE) )"),
+              Lit("~%"),
+            ],
+            fa27,
+          )
         }
         colapr_part_0[2] = i_min(nmaxf, nmaxi)
         if colapr_part_0[2] < colapr_part_0[0] {
           return iflag
         }
-        if colapr_part_0[2] < (nfxpnt + 1) {
+        if colapr_part_0[2] < nfxpnt + 1 {
           return iflag
         }
-        if (colapr_part_0[2] < ((2 * nfxpnt) + 2)) && (colout_part_1[1] < 1) {
+        if colapr_part_0[2] < 2 * nfxpnt + 2 && colout_part_1[1] < 1 {
           let fa28 : Array[FArg] = []
-          fformat(colout_part_1[0], [Lit("~%"), Lit(" INSUFFICIENT SPACE TO DOUBLE MESH FOR ERROR ESTIMATE"), Lit("~%")], fa28)
+          fformat(
+            colout_part_1[0],
+            [
+              Lit("~%"),
+              Lit(" INSUFFICIENT SPACE TO DOUBLE MESH FOR ERROR ESTIMATE"),
+              Lit("~%"),
+            ],
+            fa28,
+          )
         }
         lxi = 1
-        lg = (lxi + colapr_part_0[2]) + 1
-        lxiold = lg + ((2 * colord_part_0[2]) * ((colapr_part_0[2] * ((2 * colord_part_0[2]) - nrec)) + nrec))
-        lw = (lxiold + colapr_part_0[2]) + 1
-        lv = lw + ((i_pow(colord_part_0[3], 2)) * colapr_part_0[2])
-        lz = lv + ((colord_part_0[2] * colord_part_0[3]) * colapr_part_0[2])
-        ldmz = lz + (colord_part_0[2] * (colapr_part_0[2] + 1))
-        ldelz = ldmz + (colord_part_0[3] * colapr_part_0[2])
-        ldeldz = ldelz + (colord_part_0[2] * (colapr_part_0[2] + 1))
-        ldqz = ldeldz + (colord_part_0[3] * colapr_part_0[2])
-        ldqdmz = ldqz + (colord_part_0[2] * (colapr_part_0[2] + 1))
-        lrhs = ldqdmz + (colord_part_0[3] * colapr_part_0[2])
-        lvalst = (lrhs + (colord_part_0[3] * colapr_part_0[2])) + colord_part_0[2]
-        lslope = lvalst + ((4 * colord_part_0[2]) * colapr_part_0[2])
+        lg = lxi + colapr_part_0[2] + 1
+        lxiold = lg +
+          2 *
+          colord_part_0[2] *
+          (colapr_part_0[2] * (2 * colord_part_0[2] - nrec) + nrec)
+        lw = lxiold + colapr_part_0[2] + 1
+        lv = lw + i_pow(colord_part_0[3], 2) * colapr_part_0[2]
+        lz = lv + colord_part_0[2] * colord_part_0[3] * colapr_part_0[2]
+        ldmz = lz + colord_part_0[2] * (colapr_part_0[2] + 1)
+        ldelz = ldmz + colord_part_0[3] * colapr_part_0[2]
+        ldeldz = ldelz + colord_part_0[2] * (colapr_part_0[2] + 1)
+        ldqz = ldeldz + colord_part_0[3] * colapr_part_0[2]
+        ldqdmz = ldqz + colord_part_0[2] * (colapr_part_0[2] + 1)
+        lrhs = ldqdmz + colord_part_0[3] * colapr_part_0[2]
+        lvalst = lrhs + colord_part_0[3] * colapr_part_0[2] + colord_part_0[2]
+        lslope = lvalst + 4 * colord_part_0[2] * colapr_part_0[2]
         laccum = lslope + colapr_part_0[2]
-        lscl = (laccum + colapr_part_0[2]) + 1
-        ldscl = lscl + (colord_part_0[2] * (colapr_part_0[2] + 1))
+        lscl = laccum + colapr_part_0[2] + 1
+        ldscl = lscl + colord_part_0[2] * (colapr_part_0[2] + 1)
         lpvtg = 1
-        lpvtw = lpvtg + (colord_part_0[2] * (colapr_part_0[2] + 1))
-        linteg = lpvtw + (colord_part_0[3] * colapr_part_0[2])
+        lpvtw = lpvtg + colord_part_0[2] * (colapr_part_0[2] + 1)
+        linteg = lpvtw + colord_part_0[3] * colapr_part_0[2]
         if colnln_part_0[4] < 2 {
           pc2 = 7
           continue tb1~
@@ -356,12 +495,12 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
         colapr_part_0[4] = colord_part_0[3] * colapr_part_0[1]
         np1 = colapr_part_0[0] + 1
         if colnln_part_0[4] == 4 {
-          np1 = (np1 + colapr_part_0[1]) + 1
+          np1 = np1 + colapr_part_0[1] + 1
         }
         let mut cnt29 = i_max(0, (colapr_part_0[3] - 1 + 1) / 1)
         i = 1
         while cnt29 > 0 {
-          fspace[((lz + i) - 1) - 1] = fspace[(np1 + i) - 1]
+          fspace[lz + i - 1 - 1] = fspace[np1 + i - 1]
           i = i + 1
           cnt29 = cnt29 - 1
         }
@@ -369,7 +508,7 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
         let mut cnt30 = i_max(0, (colapr_part_0[4] - 1 + 1) / 1)
         i = 1
         while cnt30 > 0 {
-          fspace[((ldmz + i) - 1) - 1] = fspace[(idmz + i) - 1]
+          fspace[ldmz + i - 1 - 1] = fspace[idmz + i - 1]
           i = i + 1
           cnt30 = cnt30 - 1
         }
@@ -381,7 +520,7 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
         let mut cnt31 = i_max(0, (np1 - 1 + 1) / 1)
         i = 1
         while cnt31 > 0 {
-          fspace[((lxiold + i) - 1) - 1] = fspace[((lxi + i) - 1) - 1]
+          fspace[lxiold + i - 1 - 1] = fspace[lxi + i - 1 - 1]
           i = i + 1
           cnt31 = cnt31 - 1
         }
@@ -392,7 +531,7 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
         let mut cnt32 = i_max(0, (np1 - 1 + 1) / 1)
         i = 1
         while cnt32 > 0 {
-          fspace[((lxiold + i) - 1) - 1] = fspace[((colapr_part_0[0] + 1) + i) - 1]
+          fspace[lxiold + i - 1 - 1] = fspace[colapr_part_0[0] + 1 + i - 1]
           i = i + 1
           cnt32 = cnt32 - 1
         }
@@ -401,7 +540,25 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
       }
       7 => {
         consts(colord_part_0[0], colloc_part_0, colloc_part_0, 7)
-        let _ = newmsh((3 + iread), fspace, lxi - 1, fspace, lxiold - 1, dummy, 0, dummy, 0, dummy, 0, dummy, 0, dummy, 0, nfxpnt, fixpnt)
+        let _ = newmsh(
+          3 + iread,
+          fspace,
+          lxi - 1,
+          fspace,
+          lxiold - 1,
+          dummy,
+          0,
+          dummy,
+          0,
+          dummy,
+          0,
+          dummy,
+          0,
+          dummy,
+          0,
+          nfxpnt,
+          fixpnt,
+        )
         if colnln_part_0[4] >= 2 {
           pc2 = 8
           continue tb1~
@@ -410,26 +567,26 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
         let mut cnt33 = i_max(0, (np1 - 1 + 1) / 1)
         i = 1
         while cnt33 > 0 {
-          fspace[((i + lxiold) - 1) - 1] = fspace[((i + lxi) - 1) - 1]
+          fspace[i + lxiold - 1 - 1] = fspace[i + lxi - 1 - 1]
           i = i + 1
           cnt33 = cnt33 - 1
         }
         colapr_part_0[1] = colapr_part_0[0]
-        if (colnln_part_0[0] == 0) || (colnln_part_0[4] == 1) {
+        if colnln_part_0[0] == 0 || colnln_part_0[4] == 1 {
           pc2 = 8
           continue tb1~
         }
         let mut cnt34 = i_max(0, (colapr_part_0[3] - 1 + 1) / 1)
         i = 1
         while cnt34 > 0 {
-          fspace[((lz - 1) + i) - 1] = 0.0
+          fspace[lz - 1 + i - 1] = 0.0
           i = i + 1
           cnt34 = cnt34 - 1
         }
         let mut cnt35 = i_max(0, (colapr_part_0[4] - 1 + 1) / 1)
         i = 1
         while cnt35 > 0 {
-          fspace[((ldmz - 1) + i) - 1] = 0.0
+          fspace[ldmz - 1 + i - 1] = 0.0
           i = i + 1
           cnt35 = cnt35 - 1
         }
@@ -440,35 +597,87 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
         if colnln_part_0[4] >= 2 {
           colnln_part_0[4] = 0
         }
-        let mv36 = contrl(fspace, lxi - 1, fspace, lxiold - 1, fspace, lz - 1, fspace, ldmz - 1, fspace, lrhs - 1, fspace, ldelz - 1, fspace, ldeldz - 1, fspace, ldqz - 1, fspace, ldqdmz - 1, fspace, lg - 1, fspace, lw - 1, fspace, lv - 1, fspace, lvalst - 1, fspace, lslope - 1, fspace, lscl - 1, fspace, ldscl - 1, fspace, laccum - 1, ispace, lpvtg - 1, ispace, linteg - 1, ispace, lpvtw - 1, nfxpnt, fixpnt, iflag, fsub, dfsub, gsub, dgsub, guess)
+        let mv36 = contrl(
+          fspace,
+          lxi - 1,
+          fspace,
+          lxiold - 1,
+          fspace,
+          lz - 1,
+          fspace,
+          ldmz - 1,
+          fspace,
+          lrhs - 1,
+          fspace,
+          ldelz - 1,
+          fspace,
+          ldeldz - 1,
+          fspace,
+          ldqz - 1,
+          fspace,
+          ldqdmz - 1,
+          fspace,
+          lg - 1,
+          fspace,
+          lw - 1,
+          fspace,
+          lv - 1,
+          fspace,
+          lvalst - 1,
+          fspace,
+          lslope - 1,
+          fspace,
+          lscl - 1,
+          fspace,
+          ldscl - 1,
+          fspace,
+          laccum - 1,
+          ispace,
+          lpvtg - 1,
+          ispace,
+          linteg - 1,
+          ispace,
+          lpvtw - 1,
+          nfxpnt,
+          fixpnt,
+          iflag,
+          fsub,
+          dfsub,
+          gsub,
+          dgsub,
+          guess,
+        )
         iflag = mv36
         ispace[1 - 1] = colapr_part_0[0]
         ispace[2 - 1] = colord_part_0[0]
         ispace[3 - 1] = ncomp
         ispace[4 - 1] = colord_part_0[2]
         ispace[5 - 1] = colord_part_0[4]
-        ispace[6 - 1] = ((colapr_part_0[3] + colapr_part_0[4]) + colapr_part_0[0]) + 2
+        ispace[6 - 1] = colapr_part_0[3] +
+          colapr_part_0[4] +
+          colapr_part_0[0] +
+          2
         k2 = colord_part_0[0] * colord_part_0[0]
-        ispace[7 - 1] = (ispace[6 - 1] + k2) - 1
+        ispace[7 - 1] = ispace[6 - 1] + k2 - 1
         let mut cnt37 = i_max(0, (ncomp - 1 + 1) / 1)
         i = 1
         while cnt37 > 0 {
-          ispace[(7 + i) - 1] = m[i - 1]
+          ispace[7 + i - 1] = m[i - 1]
           i = i + 1
           cnt37 = cnt37 - 1
         }
         let mut cnt38 = i_max(0, (colapr_part_0[3] - 1 + 1) / 1)
         i = 1
         while cnt38 > 0 {
-          fspace[((colapr_part_0[0] + 1) + i) - 1] = fspace[((lz - 1) + i) - 1]
+          fspace[colapr_part_0[0] + 1 + i - 1] = fspace[lz - 1 + i - 1]
           i = i + 1
           cnt38 = cnt38 - 1
         }
-        idmz = (colapr_part_0[0] + 1) + colapr_part_0[3]
+        idmz = colapr_part_0[0] + 1 + colapr_part_0[3]
         let mut cnt39 = i_max(0, (colapr_part_0[4] - 1 + 1) / 1)
         i = 1
         while cnt39 > 0 {
-          fspace[(idmz + i) - 1] = fspace[((ldmz - 1) + i) - 1]
+          fspace[idmz + i - 1] = fspace[ldmz - 1 + i - 1]
           i = i + 1
           cnt39 = cnt39 - 1
         }
@@ -476,15 +685,13 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
         let mut cnt40 = i_max(0, (k2 - 1 + 1) / 1)
         i = 1
         while cnt40 > 0 {
-          fspace[(ic + i) - 1] = colloc_part_0[7 + (i - 1)]
+          fspace[ic + i - 1] = colloc_part_0[7 + (i - 1)]
           i = i + 1
           cnt40 = cnt40 - 1
         }
         return iflag
       }
-      9 => {
-        return iflag
-      }
+      9 => return iflag
       _ => panic()
     }
   }
@@ -493,12 +700,54 @@ pub fn multi_entry_colnew(name : String, ncomp : Int, m : FixedArray[Int], aleft
 
 ///|
 /// Translated from COLNEW routine COLNEW (ENTRY of MULTI-ENTRY-COLNEW, share/colnew/lisp/colnew.lisp).
-pub fn colnew(ncomp : Int, m : FixedArray[Int], aleft : Double, aright : Double, zeta : FixedArray[Double], ipar : FixedArray[Int], ltol : FixedArray[Int], tol : FixedArray[Double], fixpnt : FixedArray[Double], ispace : FixedArray[Int], fspace : FixedArray[Double], iflag : Int, fsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, gsub : (Int, FixedArray[Double], Int, Double) -> Double raise, dgsub : (Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, guess : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise) -> Int raise {
-  multi_entry_colnew("colnew", ncomp, m, aleft, aright, zeta, ipar, ltol, tol, fixpnt, ispace, fspace, iflag, fsub, dfsub, gsub, dgsub, guess)
+pub fn colnew(
+  ncomp : Int32,
+  m : FixedArray[Int32],
+  aleft : Double,
+  aright : Double,
+  zeta : FixedArray[Double],
+  ipar : FixedArray[Int32],
+  ltol : FixedArray[Int32],
+  tol : FixedArray[Double],
+  fixpnt : FixedArray[Double],
+  ispace : FixedArray[Int32],
+  fspace : FixedArray[Double],
+  iflag : Int32,
+  fsub : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  dfsub : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  gsub : (Int32, FixedArray[Double], Int32, Double) -> Double raise,
+  dgsub : (Int32, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  guess : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+) -> Int32 raise {
+  multi_entry_colnew(
+    "colnew", ncomp, m, aleft, aright, zeta, ipar, ltol, tol, fixpnt, ispace, fspace,
+    iflag, fsub, dfsub, gsub, dgsub, guess,
+  )
 }
 
 ///|
 /// Translated from COLNEW routine COLSYS (ENTRY of MULTI-ENTRY-COLNEW, share/colnew/lisp/colnew.lisp).
-pub fn colsys(ncomp : Int, m : FixedArray[Int], aleft : Double, aright : Double, zeta : FixedArray[Double], ipar : FixedArray[Int], ltol : FixedArray[Int], tol : FixedArray[Double], fixpnt : FixedArray[Double], ispace : FixedArray[Int], fspace : FixedArray[Double], iflag : Int, fsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, gsub : (Int, FixedArray[Double], Int, Double) -> Double raise, dgsub : (Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, guess : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise) -> Int raise {
-  multi_entry_colnew("colsys", ncomp, m, aleft, aright, zeta, ipar, ltol, tol, fixpnt, ispace, fspace, iflag, fsub, dfsub, gsub, dgsub, guess)
+pub fn colsys(
+  ncomp : Int32,
+  m : FixedArray[Int32],
+  aleft : Double,
+  aright : Double,
+  zeta : FixedArray[Double],
+  ipar : FixedArray[Int32],
+  ltol : FixedArray[Int32],
+  tol : FixedArray[Double],
+  fixpnt : FixedArray[Double],
+  ispace : FixedArray[Int32],
+  fspace : FixedArray[Double],
+  iflag : Int32,
+  fsub : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  dfsub : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  gsub : (Int32, FixedArray[Double], Int32, Double) -> Double raise,
+  dgsub : (Int32, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  guess : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+) -> Int32 raise {
+  multi_entry_colnew(
+    "colsys", ncomp, m, aleft, aright, zeta, ipar, ltol, tol, fixpnt, ispace, fspace,
+    iflag, fsub, dfsub, gsub, dgsub, guess,
+  )
 }

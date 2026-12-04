@@ -244,7 +244,8 @@ fn cgcdlist(l : Value) -> Value raise {
     Nil
   } else if cdr(l) is Nil {
     num_abs(car(l))
-  } else if list_member(Fix(1L), l).truthy() || list_member(Fix(-1L), l).truthy() {
+  } else if list_member(Fix(1L), l).truthy() ||
+    list_member(Fix(-1L), l).truthy() {
     Fix(1L)
   } else if cddr(l) is Nil {
     num_gcd(car(l), cadr(l))
@@ -410,14 +411,7 @@ fn linout(u : Value) -> Value raise {
       return list2(Fix(1L), cons(u, linfac))
     } else if zerop(pcsubsty(cmod(m), x, u)) {
       linfac = cons(
-        append(
-          y,
-          if zerop(m) {
-            Nil
-          } else {
-            list2(Fix(0L), cmod(num_neg(m)))
-          },
-        ),
+        append(y, if zerop(m) { Nil } else { list2(Fix(0L), cmod(num_neg(m))) }),
         linfac,
       )
       u = car(pmodquo(u, car(linfac)))
@@ -539,10 +533,7 @@ fn z1(poly : Value, fact1 : Value, fact2 : Value) -> Value raise {
   |> ignore
   let steps = symval(q_dlp)
   let hsteps = ash(steps, -1)
-  set(
-    q_res,
-    pdifference(ptimes(pmod(fact1), pmod(fact2)), pmod(poly)),
-  )
+  set(q_res, pdifference(ptimes(pmod(fact1), pmod(fact2)), pmod(poly)))
   |> ignore
   let mut step : Value = Fix(0L)
   set(q_df1, fact1) |> ignore
@@ -767,10 +758,7 @@ fn obtainab(u : Value) -> Value raise {
   list2(
     cdr(ql),
     pmod(
-      pplus(
-        ptimes(car(ql), symval(q_fact1)),
-        ptimes(symval(q_n_starsharpb), c),
-      ),
+      pplus(ptimes(car(ql), symval(q_fact1)), ptimes(symval(q_n_starsharpb), c)),
     ),
   )
 }
@@ -870,8 +858,7 @@ fn cpberl(u : Value) -> Value raise {
   } else {
     append(
       d,
-      if symval(q_ear_alpha).truthy() ||
-        num_gt(symval(q_modulus), Fix(70L)) {
+      if symval(q_ear_alpha).truthy() || num_gt(symval(q_modulus), Fix(70L)) {
         cpbgzass(ql, pmod(u), int(length(ql)))
       } else {
         cpbg(ql, pmod(u), int(length(ql)))
@@ -907,8 +894,7 @@ fn ppprog(f : Value, g : Value) -> Value raise {
   let mut b2 : Value = Fix(1L)
   let mut r1 = f1
   let mut r2 = cdr(ql)
-  while !(numberp(r2) ||
-    (symval(q_ear_alpha).truthy() && alg(r2).truthy())) {
+  while !(numberp(r2) || (symval(q_ear_alpha).truthy() && alg(r2).truthy())) {
     ql = pmodquo(r1, r2)
     let ap = pdifference(a1, ptimes(car(ql), a2))
     let bp = pdifference(b1, ptimes(car(ql), b2))
@@ -948,7 +934,11 @@ fn zff(v : Value, f : Value, g : Value) -> Value raise {
 
 ///|
 fn zfact(u : Value, fl : Value, limk : Value, many_star : Value) -> Value raise {
-  let bs = bind_all([(q_limk, limk), (q_many_star, many_star), (q_fcs_star, Nil)])
+  let bs = bind_all([
+    (q_limk, limk),
+    (q_many_star, many_star),
+    (q_fcs_star, Nil),
+  ])
   defer unbind_all(bs)
   if many_star.truthy() {
     set_modulus(symval(q_plim)) |> ignore

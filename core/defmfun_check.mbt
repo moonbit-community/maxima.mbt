@@ -290,7 +290,7 @@ fn defmfun_keywords(
         list_member(d_verbify(opt), valid_keywords).truthy() {
         let v = d_verbify(opt)
         let name = symbol_name(v)
-        list2(kw(name.substring(start=1)), val)
+        list2(kw(name[1:].to_owned()), val)
       } else {
         merr("~M: Unrecognized keyword: ~M", [fname, opt])
       }

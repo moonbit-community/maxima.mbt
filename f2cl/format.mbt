@@ -10,7 +10,7 @@
 pub(all) enum FmtItem {
   Lit(String)
   Dir(String)
-  Rep(Int, Array[FmtItem])
+  Rep(Int32, Array[FmtItem])
   Forever(Array[FmtItem])
 }
 
@@ -18,7 +18,7 @@ pub(all) enum FmtItem {
 /// A datum of a formatted WRITE (after f2cl's flattening of implied DO
 /// lists).
 pub(all) enum FArg {
-  AI(Int)
+  AI(Int32)
   AD(Double)
   AS(String)
   AB(Bool)
@@ -30,7 +30,7 @@ pub(all) enum FArg {
 
 ///|
 /// Where formatted output goes (every Fortran unit is standard output).
-pub let output_hook : Ref[(String) -> Unit] = { val: default_output }
+pub let output_hook : Ref[(String) -> Unit] = { val: default_output, }
 
 ///|
 let pending_output : StringBuilder = StringBuilder()
@@ -51,15 +51,19 @@ fn default_output(s : String) -> Unit {
 ///|
 priv struct ArgCursor {
   args : Array[FArg]
-  mut pos : Int
+  mut pos : Int32
 }
 
 ///|
 /// FFORMAT: write `args` to unit `unit` under the format list `items`.
-pub fn fformat(unit : Int, items : Array[FmtItem], args : Array[FArg]) -> Unit {
+pub fn fformat(
+  unit : Int32,
+  items : Array[FmtItem],
+  args : Array[FArg],
+) -> Unit {
   ignore(unit)
   let sb = StringBuilder()
-  let cur = { args, pos: 0 }
+  let cur = { args, pos: 0, }
   execute_format(true, sb, items, cur)
   (output_hook.val)(sb.to_string())
 }
@@ -133,11 +137,11 @@ priv struct Directive {
   params : Array[String?]
   at : Bool
   ch : Char
-  len : Int
+  len : Int32
 }
 
 ///|
-fn parse_directive(cs : Array[Char], start : Int) -> Directive {
+fn parse_directive(cs : Array[Char], start : Int32) -> Directive {
   // cs[start] == '~'
   let params : Array[String?] = []
   let mut i = start + 1
@@ -173,13 +177,22 @@ fn parse_directive(cs : Array[Char], start : Int) -> Directive {
     if have || params.length() > 0 {
       params.push(if have { Some(cur.to_string()) } else { None })
     }
-    return { params, at, ch: if c >= 'a' && c <= 'z' { Int::unsafe_to_char(c.to_int() - 32) } else { c }, len: i + 1 - start }
+    return {
+      params,
+      at,
+      ch: if c >= 'a' && c <= 'z' {
+        Int32::unsafe_to_char(c.to_int() - 32)
+      } else {
+        c
+      },
+      len: i + 1 - start,
+    }
   }
   abort("f2cl format: bad directive")
 }
 
 ///|
-fn parse_int(s : String) -> Int {
+fn parse_int(s : String) -> Int32 {
   let mut v = 0
   let mut neg = false
   for c in s {
@@ -197,7 +210,7 @@ fn parse_int(s : String) -> Int {
 }
 
 ///|
-fn param_int(d : Directive, k : Int, default : Int) -> Int {
+fn param_int(d : Directive, k : Int32, default : Int32) -> Int32 {
   if k < d.params.length() {
     match d.params[k] {
       Some(s) => parse_int(s)
@@ -209,7 +222,7 @@ fn param_int(d : Directive, k : Int, default : Int) -> Int {
 }
 
 ///|
-fn param_int_opt(d : Directive, k : Int) -> Int? {
+fn param_int_opt(d : Directive, k : Int32) -> Int32? {
   if k < d.params.length() {
     match d.params[k] {
       Some(s) => Some(parse_int(s))
@@ -221,7 +234,7 @@ fn param_int_opt(d : Directive, k : Int) -> Int? {
 }
 
 ///|
-fn param_char(d : Directive, k : Int) -> Char? {
+fn param_char(d : Directive, k : Int32) -> Char? {
   if k < d.params.length() {
     match d.params[k] {
       Some(s) => Some(s.to_array()[0])
@@ -246,7 +259,10 @@ fn format_text(sb : StringBuilder, s : String) -> Unit {
     let d = parse_directive(cs, i)
     i = i + d.len
     match d.ch {
-      '%' => for _k in 0..<param_int(d, 0, 1) { sb.write_char('\n') }
+      '%' =>
+        for _k in 0..<param_int(d, 0, 1) {
+          sb.write_char('\n')
+        }
       '&' => sb.write_char('\n')
       '~' => sb.write_char('~')
       'T' =>
@@ -346,10 +362,10 @@ fn farg_princ(a : FArg) -> String {
 fn format_exp(
   sb : StringBuilder,
   number : Double,
-  w : Int?,
-  d : Int?,
-  e : Int?,
-  k0 : Int,
+  w : Int32?,
+  d : Int32?,
+  e : Int32?,
+  k0 : Int32,
   ovf : Char?,
   pad : Char,
   marker : Char?,
@@ -468,10 +484,10 @@ fn format_exp(
 /// form ~E uses): (string, length, leading point, trailing point).
 fn flonum_to_string(
   x : Double,
-  fdigits : Int?,
-  scale : Int,
-  fmin : Int?,
-) -> (String, Int, Bool, Bool) {
+  fdigits : Int32?,
+  scale : Int32,
+  fmin : Int32?,
+) -> (String, Int32, Bool, Bool) {
   let (e0, digits) = match fdigits {
     Some(fd) => {
       let fm = match fmin {
@@ -509,7 +525,7 @@ fn flonum_to_string(
     }
   } else {
     sb.write_char('.')
-    for _i in 0..<(-e) {
+    for _i in 0..<-e {
       sb.write_char('0')
     }
     let end = match fdigits {
@@ -543,7 +559,7 @@ fn flonum_to_string(
 /// SBCL's SB-IMPL::FLONUM-TO-DIGITS (Burger & Dybvig's free-format
 /// algorithm, with SBCL's absolute-position cutoff): (k, digits) with
 /// x ~ 0.digits * 10^k.
-fn flonum_to_digits(v : Double, position : Int?) -> (Int, String) {
+fn flonum_to_digits(v : Double, position : Int32?) -> (Int32, String) {
   let bits = v.reinterpret_as_int64()
   let bexp = ((bits >> 52) & 0x7FFL).to_int()
   let mant = bits & 0xFFFFFFFFFFFFFL
@@ -599,7 +615,11 @@ fn flonum_to_digits(v : Double, position : Int?) -> (Int, String) {
       r = r * scl
       mp = mp * scl
       mm = mm * scl
-      let xs = if pos < 0 { s } else { s * ten.pow(@bigint.BigInt::from_int(pos)) }
+      let xs = if pos < 0 {
+        s
+      } else {
+        s * ten.pow(@bigint.BigInt::from_int(pos))
+      }
       s = s * scl
       // x = s_orig * 10^pos / 2, in the scaled units: s_orig * 10^pos / 2 * scl
       let x = xs
@@ -657,10 +677,10 @@ fn flonum_to_digits(v : Double, position : Int?) -> (Int, String) {
       } else {
         d + 1
       }
-      sb.write_char(Int::unsafe_to_char('0'.to_int() + dd))
+      sb.write_char(Int32::unsafe_to_char('0'.to_int() + dd))
       break
     }
-    sb.write_char(Int::unsafe_to_char('0'.to_int() + d))
+    sb.write_char(Int32::unsafe_to_char('0'.to_int() + d))
   }
   (k, sb.to_string())
 }
@@ -699,9 +719,9 @@ fn format_fixed_directive(sb : StringBuilder, d : Directive, a : FArg) -> Unit {
 fn format_fixed(
   sb : StringBuilder,
   number : Double,
-  w : Int?,
-  d : Int?,
-  k : Int,
+  w : Int32?,
+  d : Int32?,
+  k : Int32,
   ovf : Char?,
   pad : Char,
   atsign : Bool,

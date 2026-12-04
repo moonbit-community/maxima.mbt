@@ -4,7 +4,7 @@
 
 ///|
 /// The Maxima rational ((rat simp) n d).
-fn ellipt__mq(n : Int, d : Int) -> Value {
+fn ellipt__mq(n : Int32, d : Int32) -> Value {
   mk_simp(q_rat, [int(n), int(d)])
 }
 
@@ -36,7 +36,11 @@ fn ellipt__check_nargs(
 
 ///|
 /// The local GIVE-UP of DEF-SIMPLIFIER.
-fn ellipt__give_up(op : Value, args : Array[Value], form : Value) -> Value raise {
+fn ellipt__give_up(
+  op : Value,
+  args : Array[Value],
+  form : Value,
+) -> Value raise {
   eqtest(cons(list1(op), list(args)), form)
 }
 
@@ -138,13 +142,13 @@ fn kc_arg2(exp_ : Value, m : Value) -> Value raise {
 
 ///|
 /// `(mod lin n)` for an integer LIN, as a MoonBit Int.
-fn ellipt__mod(lin : Value, n : Int) -> Int raise {
+fn ellipt__mod(lin : Value, n : Int32) -> Int32 raise {
   to_int(num_mod(lin, int(n)))
 }
 
 ///|
 /// The ECASE error for an impossible remainder.
-fn ellipt__ecase_error(v : Int) -> Value raise {
+fn ellipt__ecase_error(v : Int32) -> Value raise {
   raise LispError::SimpleError("ECASE: fell through with value \{v}")
 }
 
@@ -227,10 +231,7 @@ fn simp__pctjacobi_sn(
       // See below for inverse_jacobi_sd
       div(
         inv_arg,
-        power(
-          add2(int(1), mul2(m, mul2(inv_arg, inv_arg))),
-          ellipt__mq(1, 2),
-        ),
+        power(add2(int(1), mul2(m, mul2(inv_arg, inv_arg))), ellipt__mq(1, 2)),
       )
     } else if eq(op, q_p_inverse_jacobi_ds) {
       // inverse_jacobi_ds(u) = inverse_jacobi_sd(1/u)
@@ -242,10 +243,7 @@ fn simp__pctjacobi_sn(
       // See below
       div(
         power(sub(int(1), mul2(inv_arg, inv_arg)), ellipt__mq(1, 2)),
-        power(
-          sub(int(1), mul2(m, mul2(inv_arg, inv_arg))),
-          ellipt__mq(1, 2),
-        ),
+        power(sub(int(1), mul2(m, mul2(inv_arg, inv_arg))), ellipt__mq(1, 2)),
       )
     } else {
       // %inverse_jacobi_dc
@@ -307,8 +305,7 @@ fn simp__pctjacobi_sn(
           }
         v => ellipt__ecase_error(v)
       }
-    } else if alike1(lin, ellipt__mq(1, 2)).truthy() &&
-      zerop1(const_).truthy() {
+    } else if alike1(lin, ellipt__mq(1, 2)).truthy() && zerop1(const_).truthy() {
       // A&S 16.5.2
       //
       // sn(1/2*K) = 1/sqrt(1+sqrt(1-m))
@@ -319,8 +316,7 @@ fn simp__pctjacobi_sn(
           ellipt__mq(1, 2),
         ),
       )
-    } else if alike1(lin, ellipt__mq(3, 2)).truthy() &&
-      zerop1(const_).truthy() {
+    } else if alike1(lin, ellipt__mq(3, 2)).truthy() && zerop1(const_).truthy() {
       // A&S 16.5.2
       //
       // sn(1/2*K + K) = cd(1/2*K,m)
@@ -437,8 +433,7 @@ fn simp__pctjacobi_cn(
           }
         v => ellipt__ecase_error(v)
       }
-    } else if alike1(lin, ellipt__mq(1, 2)).truthy() &&
-      zerop1(const_).truthy() {
+    } else if alike1(lin, ellipt__mq(1, 2)).truthy() && zerop1(const_).truthy() {
       // A&S 16.5.2
       // cn(1/2*K) = (1-m)^(1/4)/sqrt(1+sqrt(1-m))
       return mul2(
@@ -541,8 +536,7 @@ fn simp__pctjacobi_dn(
           }
         v => ellipt__ecase_error(v)
       }
-    } else if alike1(lin, ellipt__mq(1, 2)).truthy() &&
-      zerop1(const_).truthy() {
+    } else if alike1(lin, ellipt__mq(1, 2)).truthy() && zerop1(const_).truthy() {
       // A&S 16.5.2
       // dn(1/2*K) = (1-m)^(1/4)
       return power(sub(int(1), m), div(int(1), int(4)))
@@ -682,9 +676,7 @@ fn simp__pctinverse_jacobi_cn(
   if args.truthy() {
     let u = first(args)
     let m = second(args)
-    return maxima_to(
-      elliptic_f(lacos(bf_to(d_float(u))), bf_to(d_float(m))),
-    )
+    return maxima_to(elliptic_f(lacos(bf_to(d_float(u))), bf_to(d_float(m))))
   }
   if bigfloat_numerical_eval_p(list2(u, m)).truthy() {
     return maxima_to(bf_bf_elliptic_f(bf_acos(bf_to(u)), bf_to(m)))
@@ -725,9 +717,7 @@ fn simp__pctinverse_jacobi_dn(
   let u = simpcheck(nth(1, form), p__pctsimpflag)
   let m = simpcheck(nth(2, form), p__pctsimpflag)
   if float_numerical_eval_p(list2(u, m)).truthy() {
-    return maxima_to(
-      bf_bf_inverse_jacobi_dn(bf_to(float(u)), bf_to(float(m))),
-    )
+    return maxima_to(bf_bf_inverse_jacobi_dn(bf_to(float(u)), bf_to(float(m))))
   }
   let args = complex_float_numerical_eval_p(list2(u, m))
   if args.truthy() {
@@ -752,7 +742,9 @@ fn simp__pctinverse_jacobi_dn(
   } else if onep1(u).truthy() {
     // jacobi_dn(0,m) = 1
     int(0)
-  } else if zerop1(d_ratsimp(sub(u, power(sub(int(1), m), ellipt__mq(1, 2))), Nil)).truthy() {
+  } else if zerop1(
+      d_ratsimp(sub(u, power(sub(int(1), m), ellipt__mq(1, 2))), Nil),
+    ).truthy() {
     // jacobi_dn(K(m),m) = sqrt(1-m) so
     // inverse_jacobi_dn(sqrt(1-m),m) = K(m)
     ftake(q_p_elliptic_kc, [m])

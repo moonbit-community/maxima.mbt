@@ -200,7 +200,9 @@ fn share_boolsimp__tr_mcond(form : Value) -> Value raise {
   let mut form : Value = Nil
   let mut l = nl
   while l is Cons(_) {
-    let clause_body = if !atom(car(l)) && cdr(l).truthy() && eq(caar(l), q_progn) {
+    let clause_body = if !atom(car(l)) &&
+      cdr(l).truthy() &&
+      eq(caar(l), q_progn) {
       cdar(l)
     } else if equal(car(l), cadr(l)) && atom(car(l)) {
       Nil
@@ -213,7 +215,10 @@ fn share_boolsimp__tr_mcond(form : Value) -> Value raise {
   let block = list_star([
     q_block,
     q_translated_mcond,
-    append(form, list1(list3(q_cons, list2(q_quote, list1(q_mcond)), q_unevaluated_mcond))),
+    append(
+      form,
+      list1(list3(q_cons, list2(q_quote, list1(q_mcond)), q_unevaluated_mcond)),
+    ),
   ])
   if among(g, form).truthy() {
     cons(q_d_any, list3(q_let, list2(g, q_unevaluated_mcond), block))

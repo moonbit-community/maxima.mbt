@@ -2,14 +2,18 @@
 // share/lapack/{blas,lapack}/dasum.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DASUM (share/lapack/{blas,lapack}/dasum.lisp).
-pub fn dasum(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Double {
-  let mut i : Int = 0
-  let mut m : Int = 0
-  let mut mp1 : Int = 0
-  let mut nincx : Int = 0
+pub fn dasum(
+  n : Int32,
+  dx : FixedArray[Double],
+  dx_off : Int32,
+  incx : Int32,
+) -> Double {
+  let mut i : Int32 = 0
+  let mut m : Int32 = 0
+  let mut mp1 : Int32 = 0
+  let mut nincx : Int32 = 0
   let mut dtemp : Double = 0.0
   let mut dasum_v : Double = 0.0
   let mut pc2 = 0
@@ -18,7 +22,7 @@ pub fn dasum(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Doub
       0 => {
         dasum_v = 0.0
         dtemp = 0.0
-        if (n <= 0) || (incx <= 0) {
+        if n <= 0 || incx <= 0 {
           return dasum_v
         }
         if incx == 1 {
@@ -30,7 +34,7 @@ pub fn dasum(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Doub
         let mut cnt3 = i_max(0, (nincx - 1 + step4) / step4)
         i = 1
         while cnt3 > 0 {
-          dtemp = dtemp + (d_abs(dx[dx_off + (i - 1)]))
+          dtemp = dtemp + d_abs(dx[dx_off + (i - 1)])
           i = i + incx
           cnt3 = cnt3 - 1
         }
@@ -46,7 +50,7 @@ pub fn dasum(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Doub
         let mut cnt5 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          dtemp = dtemp + (d_abs(dx[dx_off + (i - 1)]))
+          dtemp = dtemp + d_abs(dx[dx_off + (i - 1)])
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -62,7 +66,13 @@ pub fn dasum(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Doub
         let mut cnt6 = i_max(0, (n - mp1 + 6) / 6)
         i = mp1
         while cnt6 > 0 {
-          dtemp = (((((dtemp + (d_abs(dx[dx_off + (i - 1)]))) + (d_abs(dx[dx_off + ((i + 1) - 1)]))) + (d_abs(dx[dx_off + ((i + 2) - 1)]))) + (d_abs(dx[dx_off + ((i + 3) - 1)]))) + (d_abs(dx[dx_off + ((i + 4) - 1)]))) + (d_abs(dx[dx_off + ((i + 5) - 1)]))
+          dtemp = dtemp +
+            d_abs(dx[dx_off + (i - 1)]) +
+            d_abs(dx[dx_off + (i + 1 - 1)]) +
+            d_abs(dx[dx_off + (i + 2 - 1)]) +
+            d_abs(dx[dx_off + (i + 3 - 1)]) +
+            d_abs(dx[dx_off + (i + 4 - 1)]) +
+            d_abs(dx[dx_off + (i + 5 - 1)])
           i = i + 6
           cnt6 = cnt6 - 1
         }
@@ -73,9 +83,7 @@ pub fn dasum(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Doub
         dasum_v = dtemp
         return dasum_v
       }
-      4 => {
-        return dasum_v
-      }
+      4 => return dasum_v
       _ => panic()
     }
   }

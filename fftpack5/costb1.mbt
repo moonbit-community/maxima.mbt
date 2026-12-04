@@ -2,31 +2,37 @@
 // share/fftpack5/lisp/costb1.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine COSTB1 (share/fftpack5/lisp/costb1.lisp).
-pub fn costb1(n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Double], work : Double, ier : Int) -> Int {
+pub fn costb1(
+  n : Int32,
+  inc : Int32,
+  x : FixedArray[Double],
+  wsave : FixedArray[Double],
+  work : Double,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
   let mut dsum : Double = 0.0
   let mut xi : Double = 0.0
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   let mut fnm1s4 : Double = 0.0
   let mut fnm1s2 : Double = 0.0
-  let mut ier1 : Int = 0
-  let mut lnwk : Int = 0
-  let mut lnsv : Int = 0
-  let mut lenx : Int = 0
-  let mut modn : Int = 0
+  let mut ier1 : Int32 = 0
+  let mut lnwk : Int32 = 0
+  let mut lnsv : Int32 = 0
+  let mut lenx : Int32 = 0
+  let mut modn : Int32 = 0
   let mut t2 : Double = 0.0
   let mut t1 : Double = 0.0
-  let mut kc : Int = 0
-  let mut k : Int = 0
+  let mut kc : Int32 = 0
+  let mut k : Int32 = 0
   let mut x2 : Double = 0.0
   let mut x1p3 : Double = 0.0
   let mut x1h : Double = 0.0
-  let mut ns2 : Int = 0
-  let mut np1 : Int = 0
-  let mut nm1 : Int = 0
+  let mut ns2 : Int32 = 0
+  let mut np1 : Int32 = 0
+  let mut nm1 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -50,9 +56,10 @@ pub fn costb1(n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Dou
         continue tb1~
       }
       1 => {
-        x1h = x[(1 - 1) + inc * (1 - 1)] + x[(1 - 1) + inc * (2 - 1)]
-        x[(1 - 1) + inc * (2 - 1)] = x[(1 - 1) + inc * (1 - 1)] - x[(1 - 1) + inc * (2 - 1)]
-        x[(1 - 1) + inc * (1 - 1)] = x1h
+        x1h = x[1 - 1 + inc * (1 - 1)] + x[1 - 1 + inc * (2 - 1)]
+        x[1 - 1 + inc * (2 - 1)] = x[1 - 1 + inc * (1 - 1)] -
+          x[1 - 1 + inc * (2 - 1)]
+        x[1 - 1 + inc * (1 - 1)] = x1h
         return ier
       }
       2 => {
@@ -60,28 +67,32 @@ pub fn costb1(n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Dou
           pc2 = 3
           continue tb1~
         }
-        x1p3 = x[(1 - 1) + inc * (1 - 1)] + x[(1 - 1) + inc * (3 - 1)]
-        x2 = x[(1 - 1) + inc * (2 - 1)]
-        x[(1 - 1) + inc * (2 - 1)] = x[(1 - 1) + inc * (1 - 1)] - x[(1 - 1) + inc * (3 - 1)]
-        x[(1 - 1) + inc * (1 - 1)] = x1p3 + x2
-        x[(1 - 1) + inc * (3 - 1)] = x1p3 - x2
+        x1p3 = x[1 - 1 + inc * (1 - 1)] + x[1 - 1 + inc * (3 - 1)]
+        x2 = x[1 - 1 + inc * (2 - 1)]
+        x[1 - 1 + inc * (2 - 1)] = x[1 - 1 + inc * (1 - 1)] -
+          x[1 - 1 + inc * (3 - 1)]
+        x[1 - 1 + inc * (1 - 1)] = x1p3 + x2
+        x[1 - 1 + inc * (3 - 1)] = x1p3 - x2
         return ier
       }
       3 => {
-        x[(1 - 1) + inc * (1 - 1)] = x[(1 - 1) + inc * (1 - 1)] + x[(1 - 1) + inc * (1 - 1)]
-        x[(1 - 1) + inc * (n - 1)] = x[(1 - 1) + inc * (n - 1)] + x[(1 - 1) + inc * (n - 1)]
-        dsum = x[(1 - 1) + inc * (1 - 1)] - x[(1 - 1) + inc * (n - 1)]
-        x[(1 - 1) + inc * (1 - 1)] = x[(1 - 1) + inc * (1 - 1)] + x[(1 - 1) + inc * (n - 1)]
+        x[1 - 1 + inc * (1 - 1)] = x[1 - 1 + inc * (1 - 1)] +
+          x[1 - 1 + inc * (1 - 1)]
+        x[1 - 1 + inc * (n - 1)] = x[1 - 1 + inc * (n - 1)] +
+          x[1 - 1 + inc * (n - 1)]
+        dsum = x[1 - 1 + inc * (1 - 1)] - x[1 - 1 + inc * (n - 1)]
+        x[1 - 1 + inc * (1 - 1)] = x[1 - 1 + inc * (1 - 1)] +
+          x[1 - 1 + inc * (n - 1)]
         let mut cnt4 = i_max(0, (ns2 - 2 + 1) / 1)
         k = 2
         while cnt4 > 0 {
           kc = np1 - k
-          t1 = x[(1 - 1) + inc * (k - 1)] + x[(1 - 1) + inc * (kc - 1)]
-          t2 = x[(1 - 1) + inc * (k - 1)] - x[(1 - 1) + inc * (kc - 1)]
-          dsum = dsum + (wsave[kc - 1] * t2)
+          t1 = x[1 - 1 + inc * (k - 1)] + x[1 - 1 + inc * (kc - 1)]
+          t2 = x[1 - 1 + inc * (k - 1)] - x[1 - 1 + inc * (kc - 1)]
+          dsum = dsum + wsave[kc - 1] * t2
           t2 = wsave[k - 1] * t2
-          x[(1 - 1) + inc * (k - 1)] = t1 - t2
-          x[(1 - 1) + inc * (kc - 1)] = t1 + t2
+          x[1 - 1 + inc * (k - 1)] = t1 - t2
+          x[1 - 1 + inc * (kc - 1)] = t1 + t2
           k = k + 1
           cnt4 = cnt4 - 1
         }
@@ -90,40 +101,58 @@ pub fn costb1(n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Dou
           pc2 = 4
           continue tb1~
         }
-        x[(1 - 1) + inc * ((ns2 + 1) - 1)] = x[(1 - 1) + inc * ((ns2 + 1) - 1)] + x[(1 - 1) + inc * ((ns2 + 1) - 1)]
+        x[1 - 1 + inc * (ns2 + 1 - 1)] = x[1 - 1 + inc * (ns2 + 1 - 1)] +
+          x[1 - 1 + inc * (ns2 + 1 - 1)]
         pc2 = 4
         continue tb1~
       }
       4 => {
-        lenx = (inc * (nm1 - 1)) + 1
-        lnsv = (nm1 + (f_int((((Float::from_double(f_log((Float::from_int(nm1)).to_double()))).to_double()) / (f_log(2.0)))))) + 4
+        lenx = inc * (nm1 - 1) + 1
+        lnsv = nm1 +
+          f_int(
+            Float::from_double(f_log(Float::from_int(nm1).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4
         lnwk = nm1
-        let mv5 = rfft1f(nm1, inc, x, lenx, wsave, (n + 1) - 1, lnsv, FixedArray::make(1, work), lnwk, ier1)
+        let mv5 = rfft1f(
+          nm1,
+          inc,
+          x,
+          lenx,
+          wsave,
+          n + 1 - 1,
+          lnsv,
+          FixedArray::make(1, work),
+          lnwk,
+          ier1,
+        )
         ier1 = mv5
         if ier1 != 0 {
           ier = 20
-          xerfft("COSTB1", (-5))
+          xerfft("COSTB1", -5)
           return ier
         }
-        fnm1s2 = ((Float::from_int(nm1)).to_double()) / 2.0
+        fnm1s2 = Float::from_int(nm1).to_double() / 2.0
         dsum = 0.5 * dsum
-        x[(1 - 1) + inc * (1 - 1)] = fnm1s2 * x[(1 - 1) + inc * (1 - 1)]
-        if (i_mod(nm1, 2)) != 0 {
+        x[1 - 1 + inc * (1 - 1)] = fnm1s2 * x[1 - 1 + inc * (1 - 1)]
+        if i_mod(nm1, 2) != 0 {
           pc2 = 5
           continue tb1~
         }
-        x[(1 - 1) + inc * (nm1 - 1)] = x[(1 - 1) + inc * (nm1 - 1)] + x[(1 - 1) + inc * (nm1 - 1)]
+        x[1 - 1 + inc * (nm1 - 1)] = x[1 - 1 + inc * (nm1 - 1)] +
+          x[1 - 1 + inc * (nm1 - 1)]
         pc2 = 5
         continue tb1~
       }
       5 => {
-        fnm1s4 = ((Float::from_int(nm1)).to_double()) / 4.0
+        fnm1s4 = Float::from_int(nm1).to_double() / 4.0
         let mut cnt6 = i_max(0, (n - 3 + 2) / 2)
         i = 3
         while cnt6 > 0 {
-          xi = fnm1s4 * x[(1 - 1) + inc * (i - 1)]
-          x[(1 - 1) + inc * (i - 1)] = fnm1s4 * x[(1 - 1) + inc * ((i - 1) - 1)]
-          x[(1 - 1) + inc * ((i - 1) - 1)] = dsum
+          xi = fnm1s4 * x[1 - 1 + inc * (i - 1)]
+          x[1 - 1 + inc * (i - 1)] = fnm1s4 * x[1 - 1 + inc * (i - 1 - 1)]
+          x[1 - 1 + inc * (i - 1 - 1)] = dsum
           dsum = dsum + xi
           i = i + 2
           cnt6 = cnt6 - 1
@@ -131,16 +160,12 @@ pub fn costb1(n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Dou
         if modn != 0 {
           return ier
         }
-        x[(1 - 1) + inc * (n - 1)] = dsum
+        x[1 - 1 + inc * (n - 1)] = dsum
         pc2 = 6
         continue tb1~
       }
-      6 => {
-        return ier
-      }
-      7 => {
-        return ier
-      }
+      6 => return ier
+      7 => return ier
       _ => panic()
     }
   }

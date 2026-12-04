@@ -12,10 +12,9 @@ fn d_realroots(exp_ : Value, eps? : Value) -> Value raise {
     exp1 = d_ratdisrep(exp1)
   }
   if !mnump(eps).truthy() || mnegp(eps).truthy() || equal(eps, Fix(0L)) {
-    merr(
-      "realroots: second argument must be a positive number; found: ~M",
-      [eps],
-    )
+    merr("realroots: second argument must be a positive number; found: ~M", [
+      eps,
+    ])
     |> ignore
   }
   with_special(q_d_keepfloat, Nil, () => sturmseq(exp_, exp1, eps))
@@ -54,18 +53,25 @@ fn makrat(pt : Value) -> Value raise {
 ///|
 fn sturmseq(exp_ : Value, exp1 : Value, eps : Value) -> Value raise {
   with_specials(
-    [(q_varlist, Nil), (q_d_factorflag, Nil), (q_d_ratprint, Nil), (q_d_ratfac, Nil)],
-    () => if symval(q_d_programmode).truthy() {
-      cons(
-        list1(q_mlist),
-        multout(findroots(psqfr(pabs(unipoly(exp_, exp1))), makrat(eps))),
-      )
-    } else {
-      let equations = solve2(
-        findroots(psqfr(pabs(unipoly(exp_, exp1))), makrat(eps)),
-        Nil,
-      ).1
-      cons(list1(q_mlist), equations)
+    [
+      (q_varlist, Nil),
+      (q_d_factorflag, Nil),
+      (q_d_ratprint, Nil),
+      (q_d_ratfac, Nil),
+    ],
+    () => {
+      if symval(q_d_programmode).truthy() {
+        cons(
+          list1(q_mlist),
+          multout(findroots(psqfr(pabs(unipoly(exp_, exp1))), makrat(eps))),
+        )
+      } else {
+        let equations = solve2(
+            findroots(psqfr(pabs(unipoly(exp_, exp1))), makrat(eps)),
+            Nil,
+          ).1
+        cons(list1(q_mlist), equations)
+      }
     },
   )
 }
@@ -95,9 +101,7 @@ fn root_bound(p : Value) -> Value raise {
     }
     logb = num_max(
       logb,
-      one_plus(
-        ceil(int(integer_length(coef) - loglcf - 1), num_sub(n, car(p))),
-      ),
+      one_plus(ceil(int(integer_length(coef) - loglcf - 1), num_sub(n, car(p)))),
     )
   }
   Nil
@@ -266,14 +270,12 @@ fn makpoint(pt : Value) -> Value raise {
 ///|
 fn d_nroots(
   exp_ : Value,
-  l? : Value = q_d_minf,
-  r? : Value = q_d_inf,
+  l~ : Value = q_d_minf,
+  r~ : Value = q_d_inf,
 ) -> Value raise {
-  with_specials([(q_varlist, Nil), (q_d_keepfloat, Nil), (q_d_ratfac, Nil)], () => nroots(
-    unipoly(exp_, meqhk(exp_)),
-    makpoint(l),
-    makpoint(r),
-  ))
+  with_specials([(q_varlist, Nil), (q_d_keepfloat, Nil), (q_d_ratfac, Nil)], () => {
+    nroots(unipoly(exp_, meqhk(exp_)), makpoint(l), makpoint(r))
+  })
 }
 
 ///|

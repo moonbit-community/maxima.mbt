@@ -2,36 +2,72 @@
 // share/colnew/lisp/lsyslv.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine LSYSLV (share/colnew/lisp/lsyslv.lisp).
-pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedArray[Double], xiold_off : Int, z : FixedArray[Double], z_off : Int, dmz : FixedArray[Double], dmz_off : Int, delz : FixedArray[Double], delz_off : Int, deldmz : FixedArray[Double], deldmz_off : Int, g : FixedArray[Double], g_off : Int, w : FixedArray[Double], w_off : Int, v : FixedArray[Double], v_off : Int, rhs : FixedArray[Double], rhs_off : Int, dmzo : FixedArray[Double], dmzo_off : Int, integs : FixedArray[Int], integs_off : Int, ipvtg : FixedArray[Int], ipvtg_off : Int, ipvtw : FixedArray[Int], ipvtw_off : Int, rnorm : Double, mode : Int, fsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, dfsub : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, gsub : (Int, FixedArray[Double], Int, Double) -> Double raise, dgsub : (Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, guess : (Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise) -> (Int, Double) raise {
+pub fn lsyslv(
+  msing : Int32,
+  xi : FixedArray[Double],
+  xi_off : Int32,
+  xiold : FixedArray[Double],
+  xiold_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  dmz : FixedArray[Double],
+  dmz_off : Int32,
+  delz : FixedArray[Double],
+  delz_off : Int32,
+  deldmz : FixedArray[Double],
+  deldmz_off : Int32,
+  g : FixedArray[Double],
+  g_off : Int32,
+  w : FixedArray[Double],
+  w_off : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  rhs : FixedArray[Double],
+  rhs_off : Int32,
+  dmzo : FixedArray[Double],
+  dmzo_off : Int32,
+  integs : FixedArray[Int32],
+  integs_off : Int32,
+  ipvtg : FixedArray[Int32],
+  ipvtg_off : Int32,
+  ipvtw : FixedArray[Int32],
+  ipvtw_off : Int32,
+  rnorm : Double,
+  mode : Int32,
+  fsub : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  dfsub : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  gsub : (Int32, FixedArray[Double], Int32, Double) -> Double raise,
+  dgsub : (Int32, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+  guess : (Double, FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+) -> (Int32, Double) raise {
   let mut msing = msing
   let mut rnorm = rnorm
-  let mut izet : Int = 0
-  let mut iz : Int = 0
+  let mut izet : Int32 = 0
+  let mut iz : Int32 = 0
   let mut value : Double = 0.0
-  let mut jj : Int = 0
+  let mut jj : Int32 = 0
   let mut xcol : Double = 0.0
   let mut hrho : Double = 0.0
-  let mut j : Int = 0
+  let mut j : Int32 = 0
   let mut gval : Double = 0.0
   let mut h : Double = 0.0
   let mut xii : Double = 0.0
-  let mut l : Int = 0
-  let mut lw : Int = 0
-  let mut nrow : Int = 0
-  let mut ncol : Int = 0
-  let mut iold : Int = 0
-  let mut lside : Int = 0
-  let mut iv : Int = 0
-  let mut iw : Int = 0
-  let mut ig : Int = 0
-  let mut irhs : Int = 0
-  let mut idmzo : Int = 0
-  let mut idmz : Int = 0
-  let mut i : Int = 0
-  let mut m1 : Int = 0
+  let mut l : Int32 = 0
+  let mut lw : Int32 = 0
+  let mut nrow : Int32 = 0
+  let mut ncol : Int32 = 0
+  let mut iold : Int32 = 0
+  let mut lside : Int32 = 0
+  let mut iv : Int32 = 0
+  let mut iw : Int32 = 0
+  let mut ig : Int32 = 0
+  let mut irhs : Int32 = 0
+  let mut idmzo : Int32 = 0
+  let mut idmz : Int32 = 0
+  let mut i : Int32 = 0
+  let mut m1 : Int32 = 0
   let dummy : FixedArray[Double] = FixedArray::make(1, 0.0)
   let at : FixedArray[Double] = FixedArray::make(28, 0.0)
   let df : FixedArray[Double] = FixedArray::make(800, 0.0)
@@ -104,18 +140,18 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
           tb5~: while true {
             match pc6 {
               0 => {
-                integs[integs_off + ((2 - 1) + 3 * (i - 1))] = ncol
+                integs[integs_off + (2 - 1 + 3 * (i - 1))] = ncol
                 if i < colapr_part_0[0] {
                   pc6 = 1
                   continue tb5~
                 }
-                integs[integs_off + ((3 - 1) + 3 * (colapr_part_0[0] - 1))] = ncol
+                integs[integs_off + (3 - 1 + 3 * (colapr_part_0[0] - 1))] = ncol
                 lside = colord_part_0[2]
                 pc6 = 3
                 continue tb5~
               }
               1 => {
-                integs[integs_off + ((3 - 1) + 3 * (i - 1))] = colord_part_0[2]
+                integs[integs_off + (3 - 1 + 3 * (i - 1))] = colord_part_0[2]
                 pc6 = 2
                 continue tb5~
               }
@@ -124,7 +160,8 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                   pc6 = 3
                   continue tb5~
                 }
-                if colsid_part_0[(lside + 1) - 1] >= (xi[xi_off + (i - 1)] + colout_part_0[0]) {
+                if colsid_part_0[lside + 1 - 1] >=
+                  xi[xi_off + (i - 1)] + colout_part_0[0] {
                   pc6 = 3
                   continue tb5~
                 }
@@ -134,7 +171,7 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
               }
               3 => {
                 nrow = colord_part_0[2] + lside
-                integs[integs_off + ((1 - 1) + 3 * (i - 1))] = nrow
+                integs[integs_off + (1 - 1 + 3 * (i - 1))] = nrow
                 break tb5~
               }
               _ => panic()
@@ -151,7 +188,7 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
           pc2 = 4
           continue tb1~
         }
-        lw = (colord_part_0[3] * colord_part_0[3]) * colapr_part_0[0]
+        lw = colord_part_0[3] * colord_part_0[3] * colapr_part_0[0]
         let mut cnt7 = i_max(0, (lw - 1 + 1) / 1)
         l = 1
         while cnt7 > 0 {
@@ -171,8 +208,8 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
             match pc10 {
               0 => {
                 xii = xi[xi_off + (i - 1)]
-                h = xi[xi_off + ((i + 1) - 1)] - xi[xi_off + (i - 1)]
-                nrow = integs[integs_off + ((1 - 1) + 3 * (i - 1))]
+                h = xi[xi_off + (i + 1 - 1)] - xi[xi_off + (i - 1)]
+                nrow = integs[integs_off + (1 - 1 + 3 * (i - 1))]
                 pc10 = 1
                 continue tb9~
               }
@@ -181,7 +218,7 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                   pc10 = 7
                   continue tb9~
                 }
-                if (colsid_part_0[colsid_part_1[0] - 1]) > (xii + colout_part_0[0]) {
+                if colsid_part_0[colsid_part_1[0] - 1] > xii + colout_part_0[0] {
                   pc10 = 7
                   continue tb9~
                 }
@@ -202,14 +239,66 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                   pc10 = 3
                   continue tb9~
                 }
-                let (mv11, mv12) = approx(iold, xii, zval, 0, at, 0, colloc_part_0, 7, xiold, xiold_off, colapr_part_0[1], z, z_off, dmz, dmz_off, colord_part_0[0], colord_part_0[1], colord_part_0[4], colord_part_0, 5, colord_part_0[2], 2, dummy, 0, 0)
+                let (mv11, mv12) = approx(
+                  iold,
+                  xii,
+                  zval,
+                  0,
+                  at,
+                  0,
+                  colloc_part_0,
+                  7,
+                  xiold,
+                  xiold_off,
+                  colapr_part_0[1],
+                  z,
+                  z_off,
+                  dmz,
+                  dmz_off,
+                  colord_part_0[0],
+                  colord_part_0[1],
+                  colord_part_0[4],
+                  colord_part_0,
+                  5,
+                  colord_part_0[2],
+                  2,
+                  dummy,
+                  0,
+                  0,
+                )
                 iold = mv11
                 xii = mv12
                 pc10 = 4
                 continue tb9~
               }
               3 => {
-                let (mv13, mv14) = approx(i, xii, zval, 0, at, 0, dummy, 0, xi, xi_off, colapr_part_0[0], z, z_off, dmz, dmz_off, colord_part_0[0], colord_part_0[1], colord_part_0[4], colord_part_0, 5, colord_part_0[2], 1, dummy, 0, 0)
+                let (mv13, mv14) = approx(
+                  i,
+                  xii,
+                  zval,
+                  0,
+                  at,
+                  0,
+                  dummy,
+                  0,
+                  xi,
+                  xi_off,
+                  colapr_part_0[0],
+                  z,
+                  z_off,
+                  dmz,
+                  dmz_off,
+                  colord_part_0[0],
+                  colord_part_0[1],
+                  colord_part_0[4],
+                  colord_part_0,
+                  5,
+                  colord_part_0[2],
+                  1,
+                  dummy,
+                  0,
+                  0,
+                )
                 i = mv13
                 xii = mv14
                 if mode == 3 {
@@ -222,8 +311,8 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
               4 => {
                 let mv15 = gsub(colsid_part_1[0], zval, 0, gval)
                 gval = mv15
-                rhs[rhs_off + ((colapr_part_0[4] + colsid_part_1[0]) - 1)] = -gval
-                rnorm = rnorm + (gval * gval)
+                rhs[rhs_off + (colapr_part_0[4] + colsid_part_1[0] - 1)] = -gval
+                rnorm = rnorm + gval * gval
                 if mode == 2 {
                   pc10 = 6
                   continue tb9~
@@ -232,7 +321,16 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                 continue tb9~
               }
               5 => {
-                gderiv(g, g_off + (ig - 1), nrow, colsid_part_1[0], zval, dgz, 1, dgsub)
+                gderiv(
+                  g,
+                  g_off + (ig - 1),
+                  nrow,
+                  colsid_part_1[0],
+                  zval,
+                  dgz,
+                  1,
+                  dgsub,
+                )
                 pc10 = 6
                 continue tb9~
               }
@@ -268,7 +366,33 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                           pc18 = 3
                           continue tb17~
                         }
-                        let (mv19, mv20) = approx(iold, xcol, zval, 0, at, 0, colloc_part_0, 7, xiold, xiold_off, colapr_part_0[1], z, z_off, dmz, dmz_off, colord_part_0[0], colord_part_0[1], colord_part_0[4], colord_part_0, 5, colord_part_0[2], 2, dmzo, dmzo_off + (irhs - 1), 1)
+                        let (mv19, mv20) = approx(
+                          iold,
+                          xcol,
+                          zval,
+                          0,
+                          at,
+                          0,
+                          colloc_part_0,
+                          7,
+                          xiold,
+                          xiold_off,
+                          colapr_part_0[1],
+                          z,
+                          z_off,
+                          dmz,
+                          dmz_off,
+                          colord_part_0[0],
+                          colord_part_0[1],
+                          colord_part_0[4],
+                          colord_part_0,
+                          5,
+                          colord_part_0[2],
+                          2,
+                          dmzo,
+                          dmzo_off + (irhs - 1),
+                          1,
+                        )
                         iold = mv19
                         xcol = mv20
                         pc18 = 2
@@ -281,7 +405,7 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                         while cnt21 > 0 {
                           value = dmzo[dmzo_off + (irhs - 1)] - f[jj - 1]
                           rhs[rhs_off + (irhs - 1)] = -value
-                          rnorm = rnorm + (value * value)
+                          rnorm = rnorm + value * value
                           irhs = irhs + 1
                           jj = jj + 1
                           cnt21 = cnt21 - 1
@@ -290,7 +414,33 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                         continue tb17~
                       }
                       3 => {
-                        let (mv22, mv23) = approx(i, xcol, zval, 0, colbas_part_0, 28 + ((1 - 1) + 28 * (j - 1)), colloc_part_0, 7, xi, xi_off, colapr_part_0[0], z, z_off, dmz, dmz_off, colord_part_0[0], colord_part_0[1], colord_part_0[4], colord_part_0, 5, colord_part_0[2], 4, dummy, 0, 0)
+                        let (mv22, mv23) = approx(
+                          i,
+                          xcol,
+                          zval,
+                          0,
+                          colbas_part_0,
+                          28 + (1 - 1 + 28 * (j - 1)),
+                          colloc_part_0,
+                          7,
+                          xi,
+                          xi_off,
+                          colapr_part_0[0],
+                          z,
+                          z_off,
+                          dmz,
+                          dmz_off,
+                          colord_part_0[0],
+                          colord_part_0[1],
+                          colord_part_0[4],
+                          colord_part_0,
+                          5,
+                          colord_part_0[2],
+                          4,
+                          dummy,
+                          0,
+                          0,
+                        )
                         i = mv22
                         xcol = mv23
                         if mode == 3 {
@@ -303,7 +453,7 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                         while cnt24 > 0 {
                           value = dmz[dmz_off + (irhs - 1)] - f[jj - 1]
                           rhs[rhs_off + (irhs - 1)] = -value
-                          rnorm = rnorm + (value * value)
+                          rnorm = rnorm + value * value
                           irhs = irhs + 1
                           jj = jj + 1
                           cnt24 = cnt24 - 1
@@ -317,7 +467,27 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                         continue tb17~
                       }
                       5 => {
-                        let (mv25, mv26) = vwblok(xcol, hrho, j, w, w_off + (iw - 1), v, v_off + (iv - 1), ipvtw, ipvtw_off + (idmz - 1), colord_part_0[3], zval, df, colbas_part_0, 28 + ((1 - 1) + 28 * (j - 1)), dmzo, dmzo_off + (idmzo - 1), colord_part_0[1], dfsub, msing)
+                        let (mv25, mv26) = vwblok(
+                          xcol,
+                          hrho,
+                          j,
+                          w,
+                          w_off + (iw - 1),
+                          v,
+                          v_off + (iv - 1),
+                          ipvtw,
+                          ipvtw_off + (idmz - 1),
+                          colord_part_0[3],
+                          zval,
+                          df,
+                          colbas_part_0,
+                          28 + (1 - 1 + 28 * (j - 1)),
+                          dmzo,
+                          dmzo_off + (idmzo - 1),
+                          colord_part_0[1],
+                          dfsub,
+                          msing,
+                        )
                         xcol = mv25
                         msing = mv26
                         if msing != 0 {
@@ -332,7 +502,25 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                   cnt16 = cnt16 - 1
                 }
                 if mode != 2 {
-                  gblock(h, g, g_off + (ig - 1), nrow, colsid_part_1[0], w, w_off + (iw - 1), v, v_off + (iv - 1), colord_part_0[3], dummy, 0, deldmz, deldmz_off + (idmz - 1), ipvtw, ipvtw_off + (idmz - 1), 1)
+                  gblock(
+                    h,
+                    g,
+                    g_off + (ig - 1),
+                    nrow,
+                    colsid_part_1[0],
+                    w,
+                    w_off + (iw - 1),
+                    v,
+                    v_off + (iv - 1),
+                    colord_part_0[3],
+                    dummy,
+                    0,
+                    deldmz,
+                    deldmz_off + (idmz - 1),
+                    ipvtw,
+                    ipvtw_off + (idmz - 1),
+                    1,
+                  )
                 }
                 if i < colapr_part_0[0] {
                   pc10 = 14
@@ -363,13 +551,65 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                   pc10 = 10
                   continue tb9~
                 }
-                let (_, mv27) = approx((colapr_part_0[1] + 1), colsid_part_0[41], zval, 0, at, 0, colloc_part_0, 7, xiold, xiold_off, colapr_part_0[1], z, z_off, dmz, dmz_off, colord_part_0[0], colord_part_0[1], colord_part_0[4], colord_part_0, 5, colord_part_0[2], 1, dummy, 0, 0)
+                let (_, mv27) = approx(
+                  colapr_part_0[1] + 1,
+                  colsid_part_0[41],
+                  zval,
+                  0,
+                  at,
+                  0,
+                  colloc_part_0,
+                  7,
+                  xiold,
+                  xiold_off,
+                  colapr_part_0[1],
+                  z,
+                  z_off,
+                  dmz,
+                  dmz_off,
+                  colord_part_0[0],
+                  colord_part_0[1],
+                  colord_part_0[4],
+                  colord_part_0,
+                  5,
+                  colord_part_0[2],
+                  1,
+                  dummy,
+                  0,
+                  0,
+                )
                 colsid_part_0[41] = mv27
                 pc10 = 11
                 continue tb9~
               }
               10 => {
-                let (_, mv28) = approx((colapr_part_0[0] + 1), colsid_part_0[41], zval, 0, at, 0, colloc_part_0, 7, xi, xi_off, colapr_part_0[0], z, z_off, dmz, dmz_off, colord_part_0[0], colord_part_0[1], colord_part_0[4], colord_part_0, 5, colord_part_0[2], 1, dummy, 0, 0)
+                let (_, mv28) = approx(
+                  colapr_part_0[0] + 1,
+                  colsid_part_0[41],
+                  zval,
+                  0,
+                  at,
+                  0,
+                  colloc_part_0,
+                  7,
+                  xi,
+                  xi_off,
+                  colapr_part_0[0],
+                  z,
+                  z_off,
+                  dmz,
+                  dmz_off,
+                  colord_part_0[0],
+                  colord_part_0[1],
+                  colord_part_0[4],
+                  colord_part_0,
+                  5,
+                  colord_part_0[2],
+                  1,
+                  dummy,
+                  0,
+                  0,
+                )
                 colsid_part_0[41] = mv28
                 if mode == 3 {
                   pc10 = 12
@@ -381,8 +621,8 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
               11 => {
                 let mv29 = gsub(colsid_part_1[0], zval, 0, gval)
                 gval = mv29
-                rhs[rhs_off + ((colapr_part_0[4] + colsid_part_1[0]) - 1)] = -gval
-                rnorm = rnorm + (gval * gval)
+                rhs[rhs_off + (colapr_part_0[4] + colsid_part_1[0] - 1)] = -gval
+                rnorm = rnorm + gval * gval
                 if mode == 2 {
                   pc10 = 13
                   continue tb9~
@@ -391,7 +631,16 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                 continue tb9~
               }
               12 => {
-                gderiv(g, g_off + (ig - 1), nrow, (colsid_part_1[0] + colord_part_0[2]), zval, dgz, 2, dgsub)
+                gderiv(
+                  g,
+                  g_off + (ig - 1),
+                  nrow,
+                  colsid_part_1[0] + colord_part_0[2],
+                  zval,
+                  dgz,
+                  2,
+                  dgsub,
+                )
                 pc10 = 13
                 continue tb9~
               }
@@ -401,9 +650,9 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                 continue tb9~
               }
               14 => {
-                ig = ig + (nrow * ncol)
-                iv = iv + (colord_part_0[3] * colord_part_0[2])
-                iw = iw + (colord_part_0[3] * colord_part_0[3])
+                ig = ig + nrow * ncol
+                iv = iv + colord_part_0[3] * colord_part_0[2]
+                iw = iw + colord_part_0[3] * colord_part_0[3]
                 idmz = idmz + colord_part_0[3]
                 if mode == 1 {
                   idmzo = idmzo + colord_part_0[3]
@@ -416,11 +665,13 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
           i = i + 1
           cnt8 = cnt8 - 1
         }
-        if (mode == 0) || (mode == 3) {
+        if mode == 0 || mode == 3 {
           pc2 = 5
           continue tb1~
         }
-        rnorm = f_sqrt((rnorm / ((colapr_part_0[3] + colapr_part_0[4]).to_double())))
+        rnorm = f_sqrt(
+          rnorm / (colapr_part_0[3] + colapr_part_0[4]).to_double(),
+        )
         if mode != 2 {
           pc2 = 5
           continue tb1~
@@ -428,7 +679,17 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
         return (msing, rnorm)
       }
       5 => {
-        let mv30 = fcblok(g, g_off, integs, integs_off, colapr_part_0[0], ipvtg, ipvtg_off, df, msing)
+        let mv30 = fcblok(
+          g,
+          g_off,
+          integs,
+          integs_off,
+          colapr_part_0[0],
+          ipvtg,
+          ipvtg_off,
+          df,
+          msing,
+        )
         msing = mv30
         msing = -msing
         if msing != 0 {
@@ -456,8 +717,8 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
           tb33~: while true {
             match pc34 {
               0 => {
-                nrow = integs[integs_off + ((1 - 1) + 3 * (i - 1))]
-                colsid_part_1[0] = (nrow + 1) - colord_part_0[2]
+                nrow = integs[integs_off + (1 - 1 + 3 * (i - 1))]
+                colsid_part_1[0] = nrow + 1 - colord_part_0[2]
                 if i == colapr_part_0[0] {
                   colsid_part_1[0] = colsid_part_1[1]
                 }
@@ -469,17 +730,36 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                   pc34 = 2
                   continue tb33~
                 }
-                delz[delz_off + (((iz - 1) + izet) - 1)] = rhs[rhs_off + ((colapr_part_0[4] + izet) - 1)]
+                delz[delz_off + (iz - 1 + izet - 1)] = rhs[rhs_off +
+                  (colapr_part_0[4] + izet - 1)]
                 izet = izet + 1
                 pc34 = 1
                 continue tb33~
               }
               2 => {
-                h = xi[xi_off + ((i + 1) - 1)] - xi[xi_off + (i - 1)]
-                gblock(h, g, g_off + (1 - 1), nrow, colsid_part_1[0], w, w_off + (iw - 1), v, v_off + (1 - 1), colord_part_0[3], delz, delz_off + (iz - 1), deldmz, deldmz_off + (idmz - 1), ipvtw, ipvtw_off + (idmz - 1), 2)
+                h = xi[xi_off + (i + 1 - 1)] - xi[xi_off + (i - 1)]
+                gblock(
+                  h,
+                  g,
+                  g_off + (1 - 1),
+                  nrow,
+                  colsid_part_1[0],
+                  w,
+                  w_off + (iw - 1),
+                  v,
+                  v_off + (1 - 1),
+                  colord_part_0[3],
+                  delz,
+                  delz_off + (iz - 1),
+                  deldmz,
+                  deldmz_off + (idmz - 1),
+                  ipvtw,
+                  ipvtw_off + (idmz - 1),
+                  2,
+                )
                 iz = iz + colord_part_0[2]
                 idmz = idmz + colord_part_0[3]
-                iw = iw + (colord_part_0[3] * colord_part_0[3])
+                iw = iw + colord_part_0[3] * colord_part_0[3]
                 if i < colapr_part_0[0] {
                   break tb33~
                 }
@@ -490,7 +770,8 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                 if izet > colord_part_0[2] {
                   break tb33~
                 }
-                delz[delz_off + (((iz - 1) + izet) - 1)] = rhs[rhs_off + ((colapr_part_0[4] + izet) - 1)]
+                delz[delz_off + (iz - 1 + izet - 1)] = rhs[rhs_off +
+                  (colapr_part_0[4] + izet - 1)]
                 izet = izet + 1
                 pc34 = 3
                 continue tb33~
@@ -501,8 +782,28 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
           i = i + 1
           cnt32 = cnt32 - 1
         }
-        sbblok(g, g_off, integs, integs_off, colapr_part_0[0], ipvtg, ipvtg_off, delz, delz_off)
-        dmzsol(colord_part_0[3], colord_part_0[2], colapr_part_0[0], v, v_off, delz, delz_off, deldmz, deldmz_off)
+        sbblok(
+          g,
+          g_off,
+          integs,
+          integs_off,
+          colapr_part_0[0],
+          ipvtg,
+          ipvtg_off,
+          delz,
+          delz_off,
+        )
+        dmzsol(
+          colord_part_0[3],
+          colord_part_0[2],
+          colapr_part_0[0],
+          v,
+          v_off,
+          delz,
+          delz_off,
+          deldmz,
+          deldmz_off,
+        )
         if mode != 1 {
           return (msing, rnorm)
         }
@@ -524,8 +825,8 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
           tb37~: while true {
             match pc38 {
               0 => {
-                nrow = integs[integs_off + ((1 - 1) + 3 * (i - 1))]
-                colsid_part_1[0] = (nrow + 1) - colord_part_0[2]
+                nrow = integs[integs_off + (1 - 1 + 3 * (i - 1))]
+                colsid_part_1[0] = nrow + 1 - colord_part_0[2]
                 if i == colapr_part_0[0] {
                   colsid_part_1[0] = colsid_part_1[1]
                 }
@@ -537,17 +838,35 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                   pc38 = 2
                   continue tb37~
                 }
-                z[z_off + (((iz - 1) + izet) - 1)] = dgz[izet - 1]
+                z[z_off + (iz - 1 + izet - 1)] = dgz[izet - 1]
                 izet = izet + 1
                 pc38 = 1
                 continue tb37~
               }
               2 => {
-                h = xi[xi_off + ((i + 1) - 1)] - xi[xi_off + (i - 1)]
-                gblock(h, g, g_off + (1 - 1), nrow, colsid_part_1[0], w, w_off + (iw - 1), df, 0, colord_part_0[3], z, z_off + (iz - 1), dmz, dmz_off + (idmz - 1), ipvtw, ipvtw_off + (idmz - 1), 2)
+                h = xi[xi_off + (i + 1 - 1)] - xi[xi_off + (i - 1)]
+                gblock(
+                  h,
+                  g,
+                  g_off + (1 - 1),
+                  nrow,
+                  colsid_part_1[0],
+                  w,
+                  w_off + (iw - 1),
+                  df,
+                  0,
+                  colord_part_0[3],
+                  z,
+                  z_off + (iz - 1),
+                  dmz,
+                  dmz_off + (idmz - 1),
+                  ipvtw,
+                  ipvtw_off + (idmz - 1),
+                  2,
+                )
                 iz = iz + colord_part_0[2]
                 idmz = idmz + colord_part_0[3]
-                iw = iw + (colord_part_0[3] * colord_part_0[3])
+                iw = iw + colord_part_0[3] * colord_part_0[3]
                 if i < colapr_part_0[0] {
                   break tb37~
                 }
@@ -558,7 +877,7 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
                 if izet > colord_part_0[2] {
                   break tb37~
                 }
-                z[z_off + (((iz - 1) + izet) - 1)] = dgz[izet - 1]
+                z[z_off + (iz - 1 + izet - 1)] = dgz[izet - 1]
                 izet = izet + 1
                 pc38 = 3
                 continue tb37~
@@ -569,13 +888,31 @@ pub fn lsyslv(msing : Int, xi : FixedArray[Double], xi_off : Int, xiold : FixedA
           i = i + 1
           cnt36 = cnt36 - 1
         }
-        sbblok(g, g_off, integs, integs_off, colapr_part_0[0], ipvtg, ipvtg_off, z, z_off)
-        dmzsol(colord_part_0[3], colord_part_0[2], colapr_part_0[0], v, v_off, z, z_off, dmz, dmz_off)
+        sbblok(
+          g,
+          g_off,
+          integs,
+          integs_off,
+          colapr_part_0[0],
+          ipvtg,
+          ipvtg_off,
+          z,
+          z_off,
+        )
+        dmzsol(
+          colord_part_0[3],
+          colord_part_0[2],
+          colapr_part_0[0],
+          v,
+          v_off,
+          z,
+          z_off,
+          dmz,
+          dmz_off,
+        )
         return (msing, rnorm)
       }
-      7 => {
-        return (msing, rnorm)
-      }
+      7 => return (msing, rnorm)
       _ => panic()
     }
   }

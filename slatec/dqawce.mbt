@@ -2,23 +2,44 @@
 // src/numerical/slatec/dqawce.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAWCE (numerical/slatec/dqawce.lisp).
-pub fn dqawce(f : (Double) -> Double raise, a : Double, b : Double, c : Double, epsabs : Double, epsrel : Double, limit : Int, result : Double, abserr : Double, neval : Int, ier : Int, alist : FixedArray[Double], alist_off : Int, blist : FixedArray[Double], blist_off : Int, rlist : FixedArray[Double], rlist_off : Int, elist : FixedArray[Double], elist_off : Int, iord : FixedArray[Int], last_ : Int) -> (Double, Double, Double, Int, Int, Int) raise {
+pub fn dqawce(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  c : Double,
+  epsabs : Double,
+  epsrel : Double,
+  limit : Int32,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  alist : FixedArray[Double],
+  alist_off : Int32,
+  blist : FixedArray[Double],
+  blist_off : Int32,
+  rlist : FixedArray[Double],
+  rlist_off : Int32,
+  elist : FixedArray[Double],
+  elist_off : Int32,
+  iord : FixedArray[Int32],
+  last_ : Int32,
+) -> (Double, Double, Double, Int32, Int32, Int32) raise {
   let mut c = c
   let mut result = result
   let mut abserr = abserr
   let mut neval = neval
   let mut ier = ier
   let mut last_ = last_
-  let mut iroff1 : Int = 0
-  let mut iroff2 : Int = 0
-  let mut k : Int = 0
-  let mut krule : Int = 0
-  let mut maxerr : Int = 0
-  let mut nev : Int = 0
-  let mut nrmax : Int = 0
+  let mut iroff1 : Int32 = 0
+  let mut iroff2 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut krule : Int32 = 0
+  let mut maxerr : Int32 = 0
+  let mut nev : Int32 = 0
+  let mut nrmax : Int32 = 0
   let mut aa : Double = 0.0
   let mut area : Double = 0.0
   let mut area1 : Double = 0.0
@@ -53,7 +74,9 @@ pub fn dqawce(f : (Double) -> Double raise, a : Double, b : Double, c : Double, 
         iord[1 - 1] = 0
         result = 0.0
         abserr = 0.0
-        if (c == a) || (c == b) || ((epsabs <= 0.0) && (epsrel < (d_max((50.0 * epmach), 5.0e-29)))) {
+        if c == a ||
+          c == b ||
+          (epsabs <= 0.0 && epsrel < d_max(50.0 * epmach, 5.0e-29)) {
           pc2 = 4
           continue tb1~
         }
@@ -71,7 +94,9 @@ pub fn dqawce(f : (Double) -> Double raise, a : Double, b : Double, c : Double, 
       1 => {
         ier = 0
         krule = 1
-        let (mv3, mv4, mv5, mv6, mv7) = dqc25c(f, aa, bb, c, result, abserr, krule, neval)
+        let (mv3, mv4, mv5, mv6, mv7) = dqc25c(
+          f, aa, bb, c, result, abserr, krule, neval,
+        )
         c = mv3
         result = mv4
         abserr = mv5
@@ -83,11 +108,11 @@ pub fn dqawce(f : (Double) -> Double raise, a : Double, b : Double, c : Double, 
         iord[1 - 1] = 1
         alist[alist_off + (1 - 1)] = a
         blist[blist_off + (1 - 1)] = b
-        errbnd = d_max(epsabs, (epsrel * (d_abs(result))))
+        errbnd = d_max(epsabs, epsrel * d_abs(result))
         if limit == 1 {
           ier = 1
         }
-        if (abserr < (d_min((0.01 * (d_abs(result))), errbnd))) || (ier == 1) {
+        if abserr < d_min(0.01 * d_abs(result), errbnd) || ier == 1 {
           pc2 = 3
           continue tb1~
         }
@@ -109,24 +134,32 @@ pub fn dqawce(f : (Double) -> Double raise, a : Double, b : Double, c : Double, 
             match pc10 {
               0 => {
                 a1 = alist[alist_off + (maxerr - 1)]
-                b1 = 0.5 * (alist[alist_off + (maxerr - 1)] + blist[blist_off + (maxerr - 1)])
+                b1 = 0.5 *
+                  (
+                    alist[alist_off + (maxerr - 1)] +
+                    blist[blist_off + (maxerr - 1)]
+                  )
                 b2 = blist[blist_off + (maxerr - 1)]
-                if (c <= b1) && (c > a1) {
+                if c <= b1 && c > a1 {
                   b1 = 0.5 * (c + b2)
                 }
-                if (c > b1) && (c < b2) {
+                if c > b1 && c < b2 {
                   b1 = 0.5 * (a1 + c)
                 }
                 a2 = b1
                 krule = 2
-                let (mv11, mv12, mv13, mv14, mv15) = dqc25c(f, a1, b1, c, area1, error1, krule, nev)
+                let (mv11, mv12, mv13, mv14, mv15) = dqc25c(
+                  f, a1, b1, c, area1, error1, krule, nev,
+                )
                 c = mv11
                 area1 = mv12
                 error1 = mv13
                 krule = mv14
                 nev = mv15
                 neval = neval + nev
-                let (mv16, mv17, mv18, mv19, mv20) = dqc25c(f, a2, b2, c, area2, error2, krule, nev)
+                let (mv16, mv17, mv18, mv19, mv20) = dqc25c(
+                  f, a2, b2, c, area2, error2, krule, nev,
+                )
                 c = mv16
                 area2 = mv17
                 error2 = mv18
@@ -135,28 +168,32 @@ pub fn dqawce(f : (Double) -> Double raise, a : Double, b : Double, c : Double, 
                 neval = neval + nev
                 area12 = area1 + area2
                 erro12 = error1 + error2
-                errsum = (errsum + erro12) - errmax
-                area = (area + area12) - rlist[rlist_off + (maxerr - 1)]
-                if ((d_abs((rlist[rlist_off + (maxerr - 1)] - area12))) < ((1.0e-05) * (d_abs(area12)))) && (erro12 >= (0.99 * errmax)) && (krule == 0) {
+                errsum = errsum + erro12 - errmax
+                area = area + area12 - rlist[rlist_off + (maxerr - 1)]
+                if d_abs(rlist[rlist_off + (maxerr - 1)] - area12) <
+                  1.0e-05 * d_abs(area12) &&
+                  erro12 >= 0.99 * errmax &&
+                  krule == 0 {
                   iroff1 = iroff1 + 1
                 }
-                if (last_ > 10) && (erro12 > errmax) && (krule == 0) {
+                if last_ > 10 && erro12 > errmax && krule == 0 {
                   iroff2 = iroff2 + 1
                 }
                 rlist[rlist_off + (maxerr - 1)] = area1
                 rlist[rlist_off + (last_ - 1)] = area2
-                errbnd = d_max(epsabs, (epsrel * (d_abs(area))))
+                errbnd = d_max(epsabs, epsrel * d_abs(area))
                 if errsum <= errbnd {
                   pc10 = 1
                   continue tb9~
                 }
-                if (iroff1 >= 6) && (iroff2 > 20) {
+                if iroff1 >= 6 && iroff2 > 20 {
                   ier = 2
                 }
                 if last_ == limit {
                   ier = 1
                 }
-                if (d_max(d_abs(a1), d_abs(b2))) <= ((1.0 + (100.0 * epmach)) * ((d_abs(a2)) + (1000.0 * uflow))) {
+                if d_max(d_abs(a1), d_abs(b2)) <=
+                  (1.0 + 100.0 * epmach) * (d_abs(a2) + 1000.0 * uflow) {
                   ier = 3
                 }
                 pc10 = 1
@@ -187,11 +224,13 @@ pub fn dqawce(f : (Double) -> Double raise, a : Double, b : Double, c : Double, 
                 continue tb9~
               }
               3 => {
-                let (mv21, mv22, mv23) = dqpsrt(limit, last_, maxerr, errmax, elist, elist_off, iord, 0, nrmax)
+                let (mv21, mv22, mv23) = dqpsrt(
+                  limit, last_, maxerr, errmax, elist, elist_off, iord, 0, nrmax,
+                )
                 maxerr = mv21
                 errmax = mv22
                 nrmax = mv23
-                if (ier != 0) || (errsum <= errbnd) {
+                if ier != 0 || errsum <= errbnd {
                   pc2 = 2
                   continue tb1~
                 }
@@ -226,12 +265,8 @@ pub fn dqawce(f : (Double) -> Double raise, a : Double, b : Double, c : Double, 
         pc2 = 4
         continue tb1~
       }
-      4 => {
-        return (c, result, abserr, neval, ier, last_)
-      }
-      5 => {
-        return (c, result, abserr, neval, ier, last_)
-      }
+      4 => return (c, result, abserr, neval, ier, last_)
+      5 => return (c, result, abserr, neval, ier, last_)
       _ => panic()
     }
   }

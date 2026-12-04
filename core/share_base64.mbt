@@ -57,7 +57,7 @@ fn d_base64(s : Value) -> Value raise {
 }
 
 ///|
-fn d_base64_decode(s : Value, rtype? : Value = q_d_string) -> Value raise {
+fn d_base64_decode(s : Value, rtype~ : Value = q_d_string) -> Value raise {
   let err_str = "`base64_decode': Argument must be a base64 encoded string."
   if !stringp(s) {
     merr(err_str, []) |> ignore
@@ -82,13 +82,15 @@ fn d_base64_decode(s : Value, rtype? : Value = q_d_string) -> Value raise {
     )
   }
   let res : Array[Value] = Array::make(size, int(0))
-  let w : Array[Int] = Array::make(4, 0)
+  let w : Array[Int32] = Array::make(4, 0)
   let num64 = symval(q_ear_num64)
   let mut bi = 0
   let pop_num = fn() raise {
     // (svref *num64* (pop bytes))
     if bi >= len {
-      raise LispError::SimpleError("The value NIL is not of type (MOD 4611686018427387901)")
+      raise LispError::SimpleError(
+        "The value NIL is not of type (MOD 4611686018427387901)",
+      )
     }
     let code = cs[bi].to_int()
     bi += 1

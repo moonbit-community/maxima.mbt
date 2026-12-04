@@ -2,27 +2,52 @@
 // share/colnew/lisp/approx.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine APPROX (share/colnew/lisp/approx.lisp).
-pub fn approx(i : Int, x : Double, zval : FixedArray[Double], zval_off : Int, a : FixedArray[Double], a_off : Int, coef : FixedArray[Double], coef_off : Int, xi : FixedArray[Double], xi_off : Int, n : Int, z : FixedArray[Double], z_off : Int, dmz : FixedArray[Double], dmz_off : Int, k : Int, ncomp : Int, mmax : Int, m : FixedArray[Int], m_off : Int, mstar : Int, mode : Int, dmval : FixedArray[Double], dmval_off : Int, modm : Int) -> (Int, Double) {
+pub fn approx(
+  i : Int32,
+  x : Double,
+  zval : FixedArray[Double],
+  zval_off : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  coef : FixedArray[Double],
+  coef_off : Int32,
+  xi : FixedArray[Double],
+  xi_off : Int32,
+  n : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  dmz : FixedArray[Double],
+  dmz_off : Int32,
+  k : Int32,
+  ncomp : Int32,
+  mmax : Int32,
+  m : FixedArray[Int32],
+  m_off : Int32,
+  mstar : Int32,
+  mode : Int32,
+  dmval : FixedArray[Double],
+  dmval_off : Int32,
+  modm : Int32,
+) -> (Int32, Double) {
   let mut i = i
   let mut x = x
   let mut fact : Double = 0.0
-  let mut lb : Int = 0
-  let mut ll : Int = 0
+  let mut lb : Int32 = 0
+  let mut ll : Int32 = 0
   let mut zsum : Double = 0.0
-  let mut ind : Int = 0
-  let mut mj : Int = 0
-  let mut jcomp : Int = 0
-  let mut idmz : Int = 0
-  let mut ir : Int = 0
+  let mut ind : Int32 = 0
+  let mut mj : Int32 = 0
+  let mut jcomp : Int32 = 0
+  let mut idmz : Int32 = 0
+  let mut ir : Int32 = 0
   let mut s : Double = 0.0
-  let mut iright : Int = 0
-  let mut l : Int = 0
-  let mut ileft : Int = 0
-  let mut j : Int = 0
-  let mut iz : Int = 0
+  let mut iright : Int32 = 0
+  let mut l : Int32 = 0
+  let mut ileft : Int32 = 0
+  let mut j : Int32 = 0
+  let mut iz : Int32 = 0
   let dm : FixedArray[Double] = FixedArray::make(7, 0.0)
   let bm : FixedArray[Double] = FixedArray::make(4, 0.0)
   let mut pc2 = 0
@@ -65,7 +90,8 @@ pub fn approx(i : Int, x : Double, zval : FixedArray[Double], zval_off : Int, a 
         return (i, x)
       }
       2 => {
-        if (x >= (xi[xi_off + (1 - 1)] - colout_part_0[0])) && (x <= (xi[xi_off + ((n + 1) - 1)] + colout_part_0[0])) {
+        if x >= xi[xi_off + (1 - 1)] - colout_part_0[0] &&
+          x <= xi[xi_off + (n + 1 - 1)] + colout_part_0[0] {
           pc2 = 3
           continue tb1~
         }
@@ -73,20 +99,34 @@ pub fn approx(i : Int, x : Double, zval : FixedArray[Double], zval_off : Int, a 
           let fa4 : Array[FArg] = []
           fa4.push(AD(x))
           fa4.push(AD(xi[xi_off + (1 - 1)]))
-          fa4.push(AD(xi[xi_off + ((n + 1) - 1)]))
-          fformat(colout_part_1[0], [Lit(" ****** DOMAIN ERROR IN APPROX ******"), Lit("~%"), Lit(" X ="), Rep(1, [Dir("~20,10,2,0,'*,,'DE")]), Lit("   ALEFT ="), Rep(1, [Dir("~20,10,2,0,'*,,'DE")]), Lit("   ARIGHT ="), Rep(1, [Dir("~20,10,2,0,'*,,'DE")]), Lit("~%")], fa4)
+          fa4.push(AD(xi[xi_off + (n + 1 - 1)]))
+          fformat(
+            colout_part_1[0],
+            [
+              Lit(" ****** DOMAIN ERROR IN APPROX ******"),
+              Lit("~%"),
+              Lit(" X ="),
+              Rep(1, [Dir("~20,10,2,0,'*,,'DE")]),
+              Lit("   ALEFT ="),
+              Rep(1, [Dir("~20,10,2,0,'*,,'DE")]),
+              Lit("   ARIGHT ="),
+              Rep(1, [Dir("~20,10,2,0,'*,,'DE")]),
+              Lit("~%"),
+            ],
+            fa4,
+          )
         }
         if x < xi[xi_off + (1 - 1)] {
           x = xi[xi_off + (1 - 1)]
         }
-        if x > xi[xi_off + ((n + 1) - 1)] {
-          x = xi[xi_off + ((n + 1) - 1)]
+        if x > xi[xi_off + (n + 1 - 1)] {
+          x = xi[xi_off + (n + 1 - 1)]
         }
         pc2 = 3
         continue tb1~
       }
       3 => {
-        if (i > n) || (i < 1) {
+        if i > n || i < 1 {
           i = (n + 1) / 2
         }
         ileft = i
@@ -98,7 +138,7 @@ pub fn approx(i : Int, x : Double, zval : FixedArray[Double], zval_off : Int, a 
         l = ileft
         while cnt5 > 0 {
           i = l
-          if x < xi[xi_off + ((l + 1) - 1)] {
+          if x < xi[xi_off + (l + 1 - 1)] {
             pc2 = 5
             continue tb1~
           }
@@ -113,7 +153,7 @@ pub fn approx(i : Int, x : Double, zval : FixedArray[Double], zval_off : Int, a 
         let mut cnt6 = i_max(0, (iright - 1 + 1) / 1)
         l = 1
         while cnt6 > 0 {
-          i = (iright + 1) - l
+          i = iright + 1 - l
           if x >= xi[xi_off + (i - 1)] {
             pc2 = 5
             continue tb1~
@@ -125,7 +165,8 @@ pub fn approx(i : Int, x : Double, zval : FixedArray[Double], zval_off : Int, a 
         continue tb1~
       }
       5 => {
-        s = (x - xi[xi_off + (i - 1)]) / (xi[xi_off + ((i + 1) - 1)] - xi[xi_off + (i - 1)])
+        s = (x - xi[xi_off + (i - 1)]) /
+          (xi[xi_off + (i + 1 - 1)] - xi[xi_off + (i - 1)])
         rkbas(s, coef, coef_off, k, mmax, a, a_off, dm, modm)
         pc2 = 6
         continue tb1~
@@ -135,13 +176,13 @@ pub fn approx(i : Int, x : Double, zval : FixedArray[Double], zval_off : Int, a 
         let mut cnt7 = i_max(0, (mmax - 2 + 1) / 1)
         l = 2
         while cnt7 > 0 {
-          bm[l - 1] = bm[1 - 1] / (l.to_double())
+          bm[l - 1] = bm[1 - 1] / l.to_double()
           l = l + 1
           cnt7 = cnt7 - 1
         }
         ir = 1
-        iz = ((i - 1) * mstar) + 1
-        idmz = ((i - 1) * k) * ncomp
+        iz = (i - 1) * mstar + 1
+        idmz = (i - 1) * k * ncomp
         let mut cnt8 = i_max(0, (ncomp - 1 + 1) / 1)
         jcomp = 1
         while cnt8 > 0 {
@@ -156,7 +197,8 @@ pub fn approx(i : Int, x : Double, zval : FixedArray[Double], zval_off : Int, a 
             let mut cnt10 = i_max(0, (k - 1 + 1) / 1)
             j = 1
             while cnt10 > 0 {
-              zsum = zsum + (a[a_off + ((j - 1) + 7 * (l - 1))] * dmz[dmz_off + (ind - 1)])
+              zsum = zsum +
+                a[a_off + (j - 1 + 7 * (l - 1))] * dmz[dmz_off + (ind - 1)]
               ind = ind + ncomp
               j = j + 1
               cnt10 = cnt10 - 1
@@ -164,12 +206,12 @@ pub fn approx(i : Int, x : Double, zval : FixedArray[Double], zval_off : Int, a 
             let mut cnt11 = i_max(0, (l - 1 + 1) / 1)
             ll = 1
             while cnt11 > 0 {
-              lb = (l + 1) - ll
-              zsum = (zsum * bm[lb - 1]) + z[z_off + ((iz - ll) - 1)]
+              lb = l + 1 - ll
+              zsum = zsum * bm[lb - 1] + z[z_off + (iz - ll - 1)]
               ll = ll + 1
               cnt11 = cnt11 - 1
             }
-            zval[zval_off + ((ir - l) - 1)] = zsum
+            zval[zval_off + (ir - l - 1)] = zsum
             l = l + 1
             cnt9 = cnt9 - 1
           }
@@ -194,7 +236,8 @@ pub fn approx(i : Int, x : Double, zval : FixedArray[Double], zval_off : Int, a 
           let mut cnt14 = i_max(0, (ncomp - 1 + 1) / 1)
           jcomp = 1
           while cnt14 > 0 {
-            dmval[dmval_off + (jcomp - 1)] = dmval[dmval_off + (jcomp - 1)] + (fact * dmz[dmz_off + (idmz - 1)])
+            dmval[dmval_off + (jcomp - 1)] = dmval[dmval_off + (jcomp - 1)] +
+              fact * dmz[dmz_off + (idmz - 1)]
             idmz = idmz + 1
             jcomp = jcomp + 1
             cnt14 = cnt14 - 1
@@ -204,9 +247,7 @@ pub fn approx(i : Int, x : Double, zval : FixedArray[Double], zval_off : Int, a 
         }
         return (i, x)
       }
-      7 => {
-        return (i, x)
-      }
+      7 => return (i, x)
       _ => panic()
     }
   }

@@ -2,21 +2,35 @@
 // src/numerical/slatec/zbuni.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine ZBUNI (numerical/slatec/zbuni.lisp).
-pub fn zbuni(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : FixedArray[Double], yi : FixedArray[Double], nz : Int, nui : Int, nlast : Int, fnul : Double, tol : Double, elim : Double, alim : Double) -> (Int, Int) {
+pub fn zbuni(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  yr : FixedArray[Double],
+  yi : FixedArray[Double],
+  nz : Int32,
+  nui : Int32,
+  nlast : Int32,
+  fnul : Double,
+  tol : Double,
+  elim : Double,
+  alim : Double,
+) -> (Int32, Int32) {
   let mut nz = nz
   let mut nlast = nlast
   let cyr : FixedArray[Double] = FixedArray::make(2, 0.0)
   let cyi : FixedArray[Double] = FixedArray::make(2, 0.0)
   let bry : FixedArray[Double] = FixedArray::make(3, 0.0)
-  let mut i : Int = 0
-  let mut iflag : Int = 0
-  let mut iform : Int = 0
-  let mut k : Int = 0
-  let mut nl : Int = 0
-  let mut nw : Int = 0
+  let mut i : Int32 = 0
+  let mut iflag : Int32 = 0
+  let mut iform : Int32 = 0
+  let mut k : Int32 = 0
+  let mut nl : Int32 = 0
+  let mut nw : Int32 = 0
   let mut ax : Double = 0.0
   let mut ay : Double = 0.0
   let mut csclr : Double = 0.0
@@ -42,7 +56,7 @@ pub fn zbuni(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
     match pc2 {
       0 => {
         nz = 0
-        ax = (d_abs(zr)) * 1.7321
+        ax = d_abs(zr) * 1.7321
         ay = d_abs(zi)
         iform = 1
         if ay > ax {
@@ -53,20 +67,24 @@ pub fn zbuni(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           continue tb1~
         }
         fnui = nui.to_double()
-        dfnu = fnu + ((n - 1).to_double())
+        dfnu = fnu + (n - 1).to_double()
         gnu = dfnu + fnui
         if iform == 2 {
           pc2 = 1
           continue tb1~
         }
-        let (mv3, mv4) = zuni1(zr, zi, gnu, kode, 2, cyr, cyi, nw, nlast, fnul, tol, elim, alim)
+        let (mv3, mv4) = zuni1(
+          zr, zi, gnu, kode, 2, cyr, cyi, nw, nlast, fnul, tol, elim, alim,
+        )
         nw = mv3
         nlast = mv4
         pc2 = 2
         continue tb1~
       }
       1 => {
-        let (mv5, mv6) = zuni2(zr, zi, gnu, kode, 2, cyr, cyi, nw, nlast, fnul, tol, elim, alim)
+        let (mv5, mv6) = zuni2(
+          zr, zi, gnu, kode, 2, cyr, cyi, nw, nlast, fnul, tol, elim, alim,
+        )
         nw = mv5
         nlast = mv6
         pc2 = 2
@@ -82,7 +100,7 @@ pub fn zbuni(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           continue tb1~
         }
         str = zabs(cyr[1 - 1], cyi[1 - 1])
-        bry[1 - 1] = (1000.0 * (d1mach(1))) / tol
+        bry[1 - 1] = 1000.0 * d1mach(1) / tol
         bry[2 - 1] = 1.0 / bry[1 - 1]
         bry[3 - 1] = bry[2 - 1]
         iflag = 2
@@ -115,9 +133,9 @@ pub fn zbuni(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         s1i = cyi[2 - 1] * csclr
         s2r = cyr[1 - 1] * csclr
         s2i = cyi[1 - 1] * csclr
-        raz = 1.0 / (zabs(zr, zi))
+        raz = 1.0 / zabs(zr, zi)
         str = zr * raz
-        sti = (-zi) * raz
+        sti = -zi * raz
         rzr = (str + str) * raz
         rzi = (sti + sti) * raz
         let mut cnt7 = i_max(0, (nui - 1 + 1) / 1)
@@ -126,8 +144,8 @@ pub fn zbuni(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           tb8~: while true {
             str = s2r
             sti = s2i
-            s2r = ((dfnu + fnui) * ((rzr * str) - (rzi * sti))) + s1r
-            s2i = ((dfnu + fnui) * ((rzr * sti) + (rzi * str))) + s1i
+            s2r = (dfnu + fnui) * (rzr * str - rzi * sti) + s1r
+            s2i = (dfnu + fnui) * (rzr * sti + rzi * str) + s1i
             s1r = str
             s1i = sti
             fnui = fnui - 1.0
@@ -173,8 +191,8 @@ pub fn zbuni(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           tb10~: while true {
             str = s2r
             sti = s2i
-            s2r = ((fnu + fnui) * ((rzr * str) - (rzi * sti))) + s1r
-            s2i = ((fnu + fnui) * ((rzr * sti) + (rzi * str))) + s1i
+            s2r = (fnu + fnui) * (rzr * str - rzi * sti) + s1r
+            s2i = (fnu + fnui) * (rzr * sti + rzi * str) + s1i
             s1r = str
             s1i = sti
             str = s2r * cscrr
@@ -213,7 +231,7 @@ pub fn zbuni(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
       }
       5 => {
         nz = -1
-        if nw == (-2) {
+        if nw == -2 {
           nz = -2
         }
         return (nz, nlast)
@@ -223,14 +241,18 @@ pub fn zbuni(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
           pc2 = 7
           continue tb1~
         }
-        let (mv11, mv12) = zuni1(zr, zi, fnu, kode, n, yr, yi, nw, nlast, fnul, tol, elim, alim)
+        let (mv11, mv12) = zuni1(
+          zr, zi, fnu, kode, n, yr, yi, nw, nlast, fnul, tol, elim, alim,
+        )
         nw = mv11
         nlast = mv12
         pc2 = 8
         continue tb1~
       }
       7 => {
-        let (mv13, mv14) = zuni2(zr, zi, fnu, kode, n, yr, yi, nw, nlast, fnul, tol, elim, alim)
+        let (mv13, mv14) = zuni2(
+          zr, zi, fnu, kode, n, yr, yi, nw, nlast, fnul, tol, elim, alim,
+        )
         nw = mv13
         nlast = mv14
         pc2 = 8
@@ -248,9 +270,7 @@ pub fn zbuni(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, yr : F
         nlast = n
         return (nz, nlast)
       }
-      10 => {
-        return (nz, nlast)
-      }
+      10 => return (nz, nlast)
       _ => panic()
     }
   }

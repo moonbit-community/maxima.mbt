@@ -685,7 +685,7 @@ fn intern_invert_case(string_ : Value) -> Value raise {
 
 ///|
 fn implode(list_ : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for v in list_.iter() {
     match v {
       Char(c) => sb.write_char(c)
@@ -731,7 +731,7 @@ fn ascii(n : Value) -> Value raise {
 
 ///|
 fn maknam(lis : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for v in lis.iter() {
     match v {
       Nil | Sym(_) => sb.write_char(char_at(symbol_name(v), 0))
@@ -792,7 +792,7 @@ fn tyi_raw(stream? : Value, eof_option~ : Value = Nil) -> Value raise {
 }
 
 ///|
-let commac__previous_tyi : Ref[Value] = Ref::new(Char('a'))
+let commac__previous_tyi : Ref[Value] = Ref::Ref(Char('a'))
 
 ///|
 /// The sequences of characters
@@ -907,8 +907,8 @@ fn commac__decode_universal_time(
   tz : Value,
 ) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise {
   let tz : Value = if tz is Nil { Fix(0L) } else { tz }
-  let local = floor1(num_sub(ut, num_mul(tz, Fix(3600L))))
-  let (days, secs) = num_floor(local, b=Fix(86400L))
+  let local_time = floor1(num_sub(ut, num_mul(tz, Fix(3600L))))
+  let (days, secs) = num_floor(local_time, b=Fix(86400L))
   let days = to_int64(days)
   let secs = to_int64(secs)
   let (y, m, d) = commac__civil_from_days(days - commac__days_1900_1970)
@@ -1457,7 +1457,7 @@ fn init_commac() -> Unit raise {
   // variables.
   defun(q_break, args => {
     let msg = if args.length() > 0 && stringp(args[0]) {
-      format_to_string(lstring(args[0]), args[1:].to_array())
+      format_to_string(lstring(args[0]), args[1:].to_owned())
     } else {
       "break"
     }

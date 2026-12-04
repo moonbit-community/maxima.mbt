@@ -83,8 +83,7 @@ fn in_domain_of_asech(z : Value) -> Value raise {
   let x = car(z)
   let y = cdr(z)
   lbool(
-    eq(t, mnqp(y, int(0))) ||
-    (eq(t, mgrp(x, int(0))) && eq(t, mgrp(int(1), x))),
+    eq(t, mnqp(y, int(0))) || (eq(t, mgrp(x, int(0))) && eq(t, mgrp(int(1), x))),
   )
 }
 
@@ -95,7 +94,10 @@ fn conjugate_log(x : Value) -> Value raise {
   if off_negative_real_axisp(x).truthy() {
     take(list1(q_p_log), [conjugate__conj(x)])
   } else if on_negative_real_axisp(x).truthy() {
-    add2(take(list1(q_p_log), [neg(x)]), muln_([int(-1), q_d__pcti, q_d__pctpi]))
+    add2(
+      take(list1(q_p_log), [neg(x)]),
+      muln_([int(-1), q_d__pcti, q_d__pctpi]),
+    )
   } else {
     conjugate__nounform(take(list1(q_p_log), [x]))
   }
@@ -108,7 +110,10 @@ fn conjugate_plog(x : Value) -> Value raise {
   if off_negative_real_axisp(x).truthy() {
     take(list1(q_p_plog), [conjugate__conj(x)])
   } else if on_negative_real_axisp(x).truthy() {
-    add2(take(list1(q_p_plog), [neg(x)]), muln_([int(-1), q_d__pcti, q_d__pctpi]))
+    add2(
+      take(list1(q_p_plog), [neg(x)]),
+      muln_([int(-1), q_d__pcti, q_d__pctpi]),
+    )
   } else {
     conjugate__nounform(take(list1(q_p_plog), [x]))
   }
@@ -373,7 +378,10 @@ fn conjugate_li(z : Value) -> Value raise {
     (eq(t, mnqp(cdr(zz), int(0))) || eq(t, mgrp(int(1), car(zz)))) {
     subftake(q_d_li, list1(n), list1(ftake(q_d_conjugate, [second(z)])))
   } else {
-    list2(list2(q_d_conjugate, q_simp), subftake(q_d_li, list1(n), list1(second(z))))
+    list2(
+      list2(q_d_conjugate, q_simp),
+      subftake(q_d_li, list1(n), list1(second(z))),
+    )
   }
 }
 
@@ -454,15 +462,17 @@ fn manifestly_pure_imaginary_p(e : Value) -> Value raise {
 ///|
 /// Don't use (kindp e '$complex)!
 fn manifestly_complex_p(e : Value) -> Value raise {
-  with_special(q_d_inflag, t, () => lbool(
-    (symbolp(e) && decl_complexp(e).truthy() && !d_nonscalarp(e).truthy()) ||
-    eq(e, q_d_infinity) ||
-    (
-      d_subvarp(e).truthy() &&
-      manifestly_complex_p(d_op(e)).truthy() &&
-      !d_nonscalarp(e).truthy()
-    ),
-  ))
+  with_special(q_d_inflag, t, () => {
+    lbool(
+      (symbolp(e) && decl_complexp(e).truthy() && !d_nonscalarp(e).truthy()) ||
+      eq(e, q_d_infinity) ||
+      (
+        d_subvarp(e).truthy() &&
+        manifestly_complex_p(d_op(e)).truthy() &&
+        !d_nonscalarp(e).truthy()
+      ),
+    )
+  })
 }
 
 ///|
@@ -548,49 +558,52 @@ fn init_conjugate() -> Unit raise {
     set(q_d_props, remove(q_d_conjugate, symval(q_d_props)))
   })
   |> ignore
-  for name in [
-    "mplus", "mtimes", "%signum", "%cosh", "%sinh", "%tanh", "%sech", "%csch",
-    "%coth", "%cos", "%sin", "%tan", "%sec", "%csc", "%cot", "%atan2", "%jacobi_cn",
-    "%jacobi_sn", "%jacobi_dn", "%gamma", "$pochhammer", "$max", "$min",
-  ] {
+  for
+    name in [
+      "mplus", "mtimes", "%signum", "%cosh", "%sinh", "%tanh", "%sech", "%csch",
+      "%coth", "%cos", "%sin", "%tan", "%sec", "%csc", "%cot", "%atan2", "%jacobi_cn",
+      "%jacobi_sn", "%jacobi_dn", "%gamma", "$pochhammer", "$max", "$min",
+    ] {
     setf_get(sym(name), q_commutes_with_conjugate, t) |> ignore
   }
-  for pair in [
-    ("%log", "conjugate-log"),
-    ("%plog", "conjugate-plog"),
-    ("mexpt", "conjugate-mexpt"),
-    ("%asin", "conjugate-asin"),
-    ("%acos", "conjugate-acos"),
-    ("%atan", "conjugate-atan"),
-    ("%atanh", "conjugate-atanh"),
-    ("%asec", "conjugate-asec"),
-    ("%acsc", "conjugate-acsc"),
-    ("%acot", "conjugate-acot"),
-    ("%asinh", "conjugate-asinh"),
-    ("%acosh", "conjugate-acosh"),
-    ("%asech", "conjugate-asech"),
-    ("%acsch", "conjugate-acsch"),
-    ("%acoth", "conjugate-acoth"),
-    ("%bessel_j", "conjugate-bessel-j"),
-    ("%bessel_y", "conjugate-bessel-y"),
-    ("%bessel_i", "conjugate-bessel-i"),
-    ("%bessel_k", "conjugate-bessel-k"),
-    ("%hankel_1", "conjugate-hankel-1"),
-    ("%hankel_2", "conjugate-hankel-2"),
-    ("%log_gamma", "conjugate-log-gamma"),
-    ("$li", "conjugate-li"),
-    ("$psi", "conjugate-psi"),
-    ("%sum", "conjugate-sum"),
-    ("%product", "conjugate-product"),
-  ] {
+  for
+    pair in [
+      ("%log", "conjugate-log"),
+      ("%plog", "conjugate-plog"),
+      ("mexpt", "conjugate-mexpt"),
+      ("%asin", "conjugate-asin"),
+      ("%acos", "conjugate-acos"),
+      ("%atan", "conjugate-atan"),
+      ("%atanh", "conjugate-atanh"),
+      ("%asec", "conjugate-asec"),
+      ("%acsc", "conjugate-acsc"),
+      ("%acot", "conjugate-acot"),
+      ("%asinh", "conjugate-asinh"),
+      ("%acosh", "conjugate-acosh"),
+      ("%asech", "conjugate-asech"),
+      ("%acsch", "conjugate-acsch"),
+      ("%acoth", "conjugate-acoth"),
+      ("%bessel_j", "conjugate-bessel-j"),
+      ("%bessel_y", "conjugate-bessel-y"),
+      ("%bessel_i", "conjugate-bessel-i"),
+      ("%bessel_k", "conjugate-bessel-k"),
+      ("%hankel_1", "conjugate-hankel-1"),
+      ("%hankel_2", "conjugate-hankel-2"),
+      ("%log_gamma", "conjugate-log-gamma"),
+      ("$li", "conjugate-li"),
+      ("$psi", "conjugate-psi"),
+      ("%sum", "conjugate-sum"),
+      ("%product", "conjugate-product"),
+    ] {
     setf_get(sym(pair.0), q_conjugate_function, sym(pair.1)) |> ignore
   }
   setf_get(q_p_derivative, q_conjugate_function, q_conjugate_derivative)
   |> ignore
-  for name in [
-    "%imagpart", "mabs", "%realpart", "%carg", "$ceiling", "$floor", "$mod", "$unit_step",
-    "$charfun",
-  ] {
+  for
+    name in [
+      "%imagpart", "mabs", "%realpart", "%carg", "$ceiling", "$floor", "$mod", "$unit_step",
+      "$charfun",
+    ] {
     setf_get(sym(name), q_real_valued, t) |> ignore
   }
 }

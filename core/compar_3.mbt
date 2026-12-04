@@ -109,7 +109,8 @@ fn sign_sin(e : Value) -> Value raise {
     } else if eq(sg, q_d_neg) && !eq(t, mgrp(x, mpi)) {
       compar__set4(q_d_nz, Nil, list1(e), Nil)
     } else if eq(sg, q_d_pn) {
-      if !(eq(t, mgrp(q_d__pctpi, x)) && eq(t, mgrp(x, mul2(Fix(-1L), q_d__pctpi)))) {
+      if !(eq(t, mgrp(q_d__pctpi, x)) &&
+        eq(t, mgrp(x, mul2(Fix(-1L), q_d__pctpi)))) {
         set(q_sign, q_d_pnz) |> ignore
       }
       set(q_odds, list1(e)) |> ignore
@@ -150,10 +151,8 @@ fn sign_cos(e : Value) -> Value raise {
       !eq(t, mgrp(div(mul2(Fix(3L), q_d__pctpi), Fix(2L)), x)) {
       compar__set4(q_d_nz, Nil, list1(e), Nil)
     } else if eq(sg, q_d_pn) {
-      if !(
-          eq(t, mgrp(x, div(q_d__pctpi, Fix(-2L)))) &&
-          eq(t, mgrp(div(mul2(Fix(3L), q_d__pctpi), Fix(2L)), x))
-        ) {
+      if !(eq(t, mgrp(x, div(q_d__pctpi, Fix(-2L)))) &&
+        eq(t, mgrp(div(mul2(Fix(3L), q_d__pctpi), Fix(2L)), x))) {
         set(q_sign, q_d_pnz) |> ignore
       }
       set(q_odds, list1(e)) |> ignore
@@ -414,12 +413,14 @@ fn sign_posfun(xx : Value) -> Value raise {
   let rp0 = get(caar(xx), q_real_valued)
   let realp_ = if rp0.truthy() { rp0 } else { kindp(caar(xx), q_d_real) }
   let sgns = mapcar(
-    a => if realp_.truthy() {
-      with_special(q_sign_imag_errp, Nil, () => catch_tag(q_sign_imag_err, () => sign_star(
-        a,
-      )))
-    } else {
-      sign_star(a)
+    a => {
+      if realp_.truthy() {
+        with_special(q_sign_imag_errp, Nil, () => {
+          catch_tag(q_sign_imag_err, () => sign_star(a))
+        })
+      } else {
+        sign_star(a)
+      }
     },
     margs(xx),
   )
@@ -612,7 +613,7 @@ fn maxima_integerp(x : Value) -> Value raise {
     }
   }
   let x_op = if consp(x) && consp(car(x)) { caar(x) } else { Nil }
-  with_special(q_d_prederror, Nil, fn() {
+  with_special(q_d_prederror, Nil, () => {
     if x_op is Nil {
       Nil
     } else if !symbolp(x_op) {
@@ -634,10 +635,7 @@ fn maxima_integerp(x : Value) -> Value raise {
     } else if eq(x_op, q_mexpt) {
       lbool(
         every(y => maxima_integerp(y).truthy(), margs(x)) &&
-        (
-          eql(cadr(x), Fix(-1L)) ||
-          mevalp(mlsp(caddr(x), Fix(0L))) is Nil
-        ),
+        (eql(cadr(x), Fix(-1L)) || mevalp(mlsp(caddr(x), Fix(0L))) is Nil),
       )
     } else if eq(x_op, q_mfactorial) {
       // ! in Maxima allows real arguments
@@ -667,7 +665,7 @@ fn maxima_integerp(x : Value) -> Value raise {
 /// known to be integer/noninteger/even/odd. MODE 'INTEGER: T iff X is provably
 /// equal to an integer; 'NONINTEGER: to a noninteger; 'EVOD: $EVEN/$ODD.
 /// Negative facts give NIL.
-fn check_integer_facts(x : Value, mode? : Value = q_integer) -> Value raise {
+fn check_integer_facts(x : Value, mode~ : Value = q_integer) -> Value raise {
   for fact in cdr(facts1(x)).iter() {
     if !atom(fact) && eq(caar(fact), q_d_equal) {
       let e = if eq(cadr(fact), x) {
@@ -915,7 +913,7 @@ fn compar__resolve_object(z : Value) -> Value raise {
 /// six states of the walk ("X = N", "X > N", ...). MGQP and MLQP record that
 /// the target was reached along a ">=" and a "<=" path.
 fn dcomp(x : Value, y : Value) -> Value raise {
-  with_specials([(q_mgqp, Nil), (q_mlqp, Nil)], fn() {
+  with_specials([(q_mgqp, Nil), (q_mlqp, Nil)], () => {
     let mut x = x
     let mut y = y
     if mnump(x).truthy() {
@@ -1349,7 +1347,14 @@ fn sign_label_bits(s : Value) -> Value raise {
 /// The conjunction of two sign labels, or NIL when they contradict.
 fn sign_label_meet(a : Value, b : Value) -> Value raise {
   let table : Array[Value] = [
-    Nil, q_d_pos, q_d_zero, q_d_pz, q_d_neg, q_d_pn, q_d_nz, q_d_pnz,
+    Nil,
+    q_d_pos,
+    q_d_zero,
+    q_d_pz,
+    q_d_neg,
+    q_d_pn,
+    q_d_nz,
+    q_d_pnz,
   ]
   table[to_int(logand(sign_label_bits(a), sign_label_bits(b)))]
 }
@@ -1467,7 +1472,7 @@ fn daddnq(flag : Value, x : Value) -> Value raise {
 
 ///|
 fn tdpos(x : Value) -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     daddgr(t, x) |> ignore
     push_special(cons(x, q_d_pos), q_ear_local_signs)
   })
@@ -1475,7 +1480,7 @@ fn tdpos(x : Value) -> Value raise {
 
 ///|
 fn tdneg(x : Value) -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     daddgr(t, neg(x)) |> ignore
     push_special(cons(x, q_d_neg), q_ear_local_signs)
   })
@@ -1483,7 +1488,7 @@ fn tdneg(x : Value) -> Value raise {
 
 ///|
 fn tdzero(x : Value) -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     daddeq(t, x) |> ignore
     push_special(cons(x, q_d_zero), q_ear_local_signs)
   })
@@ -1491,7 +1496,7 @@ fn tdzero(x : Value) -> Value raise {
 
 ///|
 fn tdpn(x : Value) -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     daddnq(t, x) |> ignore
     push_special(cons(x, q_d_pn), q_ear_local_signs)
   })
@@ -1499,7 +1504,7 @@ fn tdpn(x : Value) -> Value raise {
 
 ///|
 fn tdpz(x : Value) -> Value raise {
-  with_special(q_context, q_d_initial, fn() {
+  with_special(q_context, q_d_initial, () => {
     daddgq(t, x) |> ignore
     push_special(cons(x, q_d_pz), q_ear_local_signs)
   })
@@ -1654,7 +1659,9 @@ fn declarekind(var_ : Value, prop : Value) -> Value raise {
   if truep(list3(q_kind, var_, prop)).truthy() {
     t
   } else if declaration_inconsistent_p(var_, prop).truthy() {
-    merr("declare: inconsistent declaration ~:M", [mk(q_d_declare, [var_, prop])])
+    merr("declare: inconsistent declaration ~:M", [
+      mk(q_d_declare, [var_, prop]),
+    ])
   } else {
     mkind(var_, prop) |> ignore
     t
@@ -1667,10 +1674,9 @@ fn declarekind(var_ : Value, prop : Value) -> Value raise {
 /// A list of all the atoms in X that aren't either numbers or constants whose
 /// numerical value we know.
 fn unknown_atoms(x : Value) -> Value raise {
-  with_special(q_d_listconstvars, t, () => remove_if(
-    s => mget(s, q_d_numer).truthy(),
-    cdr(d_listofvars(x)),
-  ))
+  with_special(q_d_listconstvars, t, () => {
+    remove_if(s => mget(s, q_d_numer).truthy(), cdr(d_listofvars(x)))
+  })
 }
 
 ///|
@@ -1686,11 +1692,9 @@ fn rewrite_mexpt_retaining_sign(x : Value) -> Value raise {
   let exponent = caddr(x)
   if eq(evod(exponent), q_d_odd) ||
     (
-      !(
-        symval(q_ear_compsplt_for_sign).truthy() &&
-        eq(symval(q_d_domain), q_d_complex)
-      ) &&
-      {
+      !(symval(q_ear_compsplt_for_sign).truthy() &&
+      eq(symval(q_d_domain), q_d_complex)) &&
+      ({
         let (num, denom) = with_specials(
           [
             (q_d_exptdispflag, t),
@@ -1703,7 +1707,7 @@ fn rewrite_mexpt_retaining_sign(x : Value) -> Value raise {
         !eql(denom, Fix(1L)) &&
         eq(evod(denom), q_d_odd) &&
         eq(evod(num), q_d_odd)
-      }
+      })
     ) {
     base
   } else if negp(exponent).truthy() {
@@ -1760,7 +1764,7 @@ fn compsplt(x : Value) -> (Value, Value) raise {
 
 ///|
 fn compsplt_single(x : Value) -> (Value, Value) raise {
-  with_special(q_success, Nil, fn() {
+  with_special(q_success, Nil, () => {
     let mut exp = list2(x, Fix(0L))
     while !(symval(q_success).truthy() || symbols(cadr(exp)).truthy()) {
       if atom(car(exp)) {
@@ -1849,7 +1853,7 @@ fn splitsum(exp_ : Value) -> Value raise {
 ///|
 fn splitprod(exp_ : Value) -> Value raise {
   // The DO binds SIGN, MINUS, EVENS and ODDS (specials) to NIL.
-  compar__with_signs(fn() {
+  compar__with_signs(() => {
     let mut flipsign = false
     let mut lhs1 = car(exp_)
     let mut rhs1 = cadr(exp_)
@@ -1881,24 +1885,23 @@ fn splitprod(exp_ : Value) -> Value raise {
 
 ///|
 fn symbols(x : Value) -> Value raise {
-  with_special(q_d_listconstvars, symval(q_p_initiallearnflag), () => cdr(
-    d_listofvars(x),
-  ))
+  with_special(q_d_listconstvars, symval(q_p_initiallearnflag), () => {
+    cdr(d_listofvars(x))
+  })
 }
 
 ///|
 /// %initiallearnflag is only necessary so that %PI, %E, etc. can be LEARNed.
 fn initialize_numeric_constant(c : Value) -> Value raise {
-  with_specials([(q_context, q_d_global), (q_p_initiallearnflag, t)], () => learn(
-    mk(q_mequal, [c, mget(c, q_d_numer)]),
-    t,
-  ))
+  with_specials([(q_context, q_d_global), (q_p_initiallearnflag, t)], () => {
+    learn(mk(q_mequal, [c, mget(c, q_d_numer)]), t)
+  })
 }
 
 ///|
 /// Adds database assumptions for $zeroa and $zerob to the global context.
 fn initialize_zeroab(c : Value) -> Value raise {
-  with_specials([(q_context, q_d_global), (q_p_initiallearnflag, t)], fn() {
+  with_specials([(q_context, q_d_global), (q_p_initiallearnflag, t)], () => {
     if eq(c, q_d_zeroa) {
       learn(mk(q_mgreaterp, [q_d_zeroa, Fix(0L)]), t)
     } else if eq(c, q_d_zerob) {
@@ -1964,7 +1967,7 @@ fn init_compar() -> Unit raise {
     (q_p_erf, compar__sign_fn("sign-erf", x => sign(cadr(x)))),
     (
       q_d_li,
-      compar__sign_fn("sign-li", fn(x) {
+      compar__sign_fn("sign-li", x => {
         let z = first(margs(x))
         let n = cadadr(x)
         if mnump(n).truthy() &&
@@ -1983,7 +1986,8 @@ fn init_compar() -> Unit raise {
   // The REAL-RANGE property of a function that is real for every real
   // argument (carg: for every argument): the bounds (LO HI) of its values,
   // each NIL for no bound, else (BOUND INCLUSIVE-P).
-  for s in lread(
+  for
+    s in lread(
       "((%sin ((-1 t) (1 t))) (%cos ((-1 t) (1 t))) (%signum ((-1 t) (1 t))) (%cosh ((1 t) ())) (%sech ((0 ()) (1 t))) (%erf ((-1 ()) (1 ()))) (%erfc ((0 ()) (2 ()))) (%tanh ((-1 ()) (1 ()))) (%atan ((((mtimes simp) ((rat simp) -1 2) $%pi) ()) (((mtimes simp) ((rat simp) 1 2) $%pi) ()))) (%atan2 ((((mtimes simp) -1 $%pi) ()) ($%pi t))) (%carg ((((mtimes simp) -1 $%pi) ()) ($%pi t))))",
     ).iter() {
     putprop(first(s), second(s), q_real_range) |> ignore
@@ -1998,13 +2002,14 @@ fn init_compar() -> Unit raise {
   for s in [q_mplus, q_mtimes, q_mabs, q_d_max, q_d_min, q_p_signum] {
     putprop(s, t, q_maps_integers_to_integers) |> ignore
   }
-  for s in [
-    q_d_floor, q_p_floor, q_d_ceiling, q_p_ceiling, q_d_charfun, q_p_unit_step,
-    q_d_unit_step,
-  ] {
+  for
+    s in [
+      q_d_floor, q_p_floor, q_d_ceiling, q_p_ceiling, q_d_charfun, q_p_unit_step,
+      q_d_unit_step,
+    ] {
     putprop(s, t, q_integer_valued) |> ignore
   }
-  with_special(q_context, q_d_global, fn() {
+  with_special(q_context, q_d_global, () => {
     mapc(
       p => true_star(p) |> ignore,
       lread(

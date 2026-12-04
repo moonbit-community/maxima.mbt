@@ -74,7 +74,7 @@ fn merror__message_text(sstring : Value, l : Value) -> String {
 }
 
 ///|
-fn merror__condition(sstring : Value, l : Value, text? : Bool = true) -> Error {
+fn merror__condition(sstring : Value, l : Value, text~ : Bool = true) -> Error {
   let msg = if text {
     merror__message_text(sstring, l)
   } else {
@@ -229,10 +229,7 @@ fn d_errormsg() -> Value raise {
   })
   if r is None {
     mtell(
-      list2(
-        Str("~%** error while printing error message **~%~A~%"),
-        cadr(err),
-      ),
+      list2(Str("~%** error while printing error message **~%~A~%"), cadr(err)),
     )
     |> ignore
   }

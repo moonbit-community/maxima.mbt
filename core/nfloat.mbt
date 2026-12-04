@@ -73,10 +73,7 @@ fn bf_running_error_quotient(l : Value) -> Value raise {
   list2(
     s,
     bf_add(
-      bf_mul(
-        bf_abs(s),
-        bf_add(Fix(1L), bf_abs(bf_div(second(b), first(b)))),
-      ),
+      bf_mul(bf_abs(s), bf_add(Fix(1L), bf_abs(bf_div(second(b), first(b))))),
       bf_abs(bf_div(second(a), first(b))),
     ),
   )
@@ -318,13 +315,7 @@ fn bf_running_error_eval(e : Value, subs : Value, bits : Value) -> Value raise {
     return list2(bf_to(Fix(0L), imag=e), bf_abs(e))
   }
   if complex_number_p(e, ntypep=nfloat__ratnum_or_number_fn).truthy() {
-    let e = bf_to(
-      if num_gt(bits, Fix(53L)) {
-        d_bfloat(e)
-      } else {
-        d_float(e)
-      },
-    )
+    let e = bf_to(if num_gt(bits, Fix(53L)) { d_bfloat(e) } else { d_float(e) })
     return list2(e, bf_abs(e))
   }
 
@@ -383,9 +374,11 @@ fn bf_running_error_eval(e : Value, subs : Value, bits : Value) -> Value raise {
   // For now, this code rejects functions of two or more variables.
   if get(caar(e), q_grad).truthy() &&
     cdr(margs(e)) is Nil &&
-    (gethash(caar(e), symval(q_ear_big_float_op)).truthy() ||
-    trigp(caar(e)).truthy() ||
-    arcp(caar(e)).truthy()) {
+    (
+      gethash(caar(e), symval(q_ear_big_float_op)).truthy() ||
+      trigp(caar(e)).truthy() ||
+      arcp(caar(e)).truthy()
+    ) {
     let x = bf_running_error_eval(cadr(e), subs, bits)
     let f = take(list1(caar(e)), [maxima_to(first(x))])
     let mut df = get(caar(e), q_grad)
@@ -511,10 +504,10 @@ fn nfloat(
     let mut eps = expt(Fix(10L), num_neg(digits))
     eps = num_div(eps, num_sub(Fix(1L), eps))
     while (
-        first(z) is Nil ||
-        bf_not_done(second(z), first(z), eps, machine_epsilon).truthy()
-      ) &&
-      num_lt(digits, max_digits) {
+            first(z) is Nil ||
+            bf_not_done(second(z), first(z), eps, machine_epsilon).truthy()
+          ) &&
+          num_lt(digits, max_digits) {
       nfloat__bind_fpprec(digits, () => {
         z = bf_running_error_eval(e, subs, symval(q_fpprec))
         machine_epsilon = if !second(z).truthy() {
@@ -574,12 +567,16 @@ fn simp_nfloat(x : Value, yy : Value, z : Value) -> Value raise {
   } else {
     symval(q_d_max_fpprec)
   }
-  let nounform = () => list([list2(q_d_nfloat, q_simp), e, subs, digits, max_digits])
+  let nounform = () => {
+    list([list2(q_d_nfloat, q_simp), e, subs, digits, max_digits])
+  }
   if d_listp(subs).truthy() &&
     every(
-      s => mequalp(s).truthy() &&
+      s => {
+        mequalp(s).truthy() &&
         symbolp(d_lhs(s)) &&
-        complex_number_p(d_rhs(s), ntypep=q_mnump).truthy(),
+        complex_number_p(d_rhs(s), ntypep=q_mnump).truthy()
+      },
       cdr(subs),
     ) {
     if mbagp(e).truthy() || mrelationp(e).truthy() || d_setp(e).truthy() {

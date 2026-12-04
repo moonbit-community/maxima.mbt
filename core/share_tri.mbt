@@ -42,7 +42,7 @@ fn simplifie_dist(polynome : Value, d_monome : Value) -> Value raise {
       return Nil
     }
     let mon2 = cadr(polynome)
-    if not(equal(cddr(mon2), cddr(monome))) {
+    if !equal(cddr(mon2), cddr(monome)) {
       polynome = cdr(polynome)
       monome = mon2
     } else {

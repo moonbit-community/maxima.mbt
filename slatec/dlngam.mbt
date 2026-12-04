@@ -2,12 +2,11 @@
 // src/numerical/slatec/dlngam.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dlngam_xmax : Ref[Double] = { val: 0.0, }
 
 ///|
-let dlngam_xmax : Ref[Double] = { val: 0.0 }
-
-///|
-let dlngam_dxrel : Ref[Double] = { val: 0.0 }
+let dlngam_dxrel : Ref[Double] = { val: 0.0, }
 
 ///|
 let dlngam_sq2pil : Double = 0.9189385332046728
@@ -19,7 +18,7 @@ let dlngam_sqpi2l : Double = 0.22579135264472744
 let dlngam_pi_ : Double = 3.141592653589793
 
 ///|
-let dlngam_first_ : Ref[Bool] = { val: true }
+let dlngam_first_ : Ref[Bool] = { val: true, }
 
 ///|
 /// Translated from SLATEC routine DLNGAM (numerical/slatec/dlngam.lisp).
@@ -33,8 +32,8 @@ pub fn dlngam(x : Double) -> Double {
     match pc2 {
       0 => {
         if dlngam_first_.val {
-          temp = 1.0 / (f_log(d1mach(2)))
-          dlngam_xmax.val = temp * (d1mach(2))
+          temp = 1.0 / f_log(d1mach(2))
+          dlngam_xmax.val = temp * d1mach(2)
           dlngam_dxrel.val = f_sqrt(d1mach(4))
         }
         dlngam_first_.val = false
@@ -51,24 +50,29 @@ pub fn dlngam(x : Double) -> Double {
           xermsg("SLATEC", "DLNGAM", "ABS(X) SO BIG DLNGAM OVERFLOWS", 2, 2)
         }
         if x > 0.0 {
-          dlngam_v = ((dlngam_sq2pil + ((x - 0.5) * (f_log(x)))) - x) + (d9lgmc(y))
+          dlngam_v = dlngam_sq2pil + (x - 0.5) * f_log(x) - x + d9lgmc(y)
         }
         if x > 0.0 {
           return dlngam_v
         }
-        sinpiy = d_abs(f_sin((dlngam_pi_ * y)))
+        sinpiy = d_abs(f_sin(dlngam_pi_ * y))
         if sinpiy == 0.0 {
           xermsg("SLATEC", "DLNGAM", "X IS A NEGATIVE INTEGER", 3, 2)
         }
-        if (d_abs(((x - (f_aint((x - 0.5)))) / x))) < dlngam_dxrel.val {
-          xermsg("SLATEC", "DLNGAM", "ANSWER LT HALF PRECISION BECAUSE X TOO NEAR NEGATIVE INTEGER", 1, 1)
+        if d_abs((x - f_aint(x - 0.5)) / x) < dlngam_dxrel.val {
+          xermsg(
+            "SLATEC", "DLNGAM", "ANSWER LT HALF PRECISION BECAUSE X TOO NEAR NEGATIVE INTEGER",
+            1, 1,
+          )
         }
-        dlngam_v = (((dlngam_sqpi2l + ((x - 0.5) * (f_log(y)))) - x) - (f_log(sinpiy))) - (d9lgmc(y))
+        dlngam_v = dlngam_sqpi2l +
+          (x - 0.5) * f_log(y) -
+          x -
+          f_log(sinpiy) -
+          d9lgmc(y)
         return dlngam_v
       }
-      2 => {
-        return dlngam_v
-      }
+      2 => return dlngam_v
       _ => panic()
     }
   }

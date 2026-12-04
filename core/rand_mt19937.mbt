@@ -13,26 +13,26 @@
 // wrapping) which reproduces the Lisp `(ldb (byte 32 0) ...)` exactly.
 
 ///|
-let mt__n : Int = 624
+let mt__n : Int32 = 624
 
 ///|
-let mt__m : Int = 397
+let mt__m : Int32 = 397
 
 ///|
-let mt__upper_mask : UInt = 0x80000000U
+let mt__upper_mask : UInt32 = 0x80000000U
 
 ///|
-let mt__lower_mask : UInt = 0x7fffffffU
+let mt__lower_mask : UInt32 = 0x7fffffffU
 
 ///|
-let mt__b : UInt = 0x9D2C5680U
+let mt__b : UInt32 = 0x9D2C5680U
 
 ///|
-let mt__c : UInt = 0xEFC60000U
+let mt__c : UInt32 = 0xEFC60000U
 
 ///|
 /// Low 32 bits of a Lisp integer, as `UInt`.
-fn mt__u32(v : Value) -> UInt raise {
+fn mt__u32(v : Value) -> UInt32 raise {
   match v {
     Fix(n) => n.to_int().reinterpret_as_uint()
     _ => to_int64(logand(v, Fix(0xffffffffL))).to_int().reinterpret_as_uint()
@@ -40,7 +40,7 @@ fn mt__u32(v : Value) -> UInt raise {
 }
 
 ///|
-fn mt__val(u : UInt) -> Value {
+fn mt__val(u : UInt32) -> Value {
   Fix(u.to_uint64().reinterpret_as_int64())
 }
 
@@ -87,8 +87,8 @@ fn mt_generate_seed() -> Value raise {
 ///   mt[0] = s & 0xffffffff
 ///   mt[k] = 1812433253 * (mt[k-1] ^ (mt[k-1] >> 30)) + k   (mod 2^32)
 fn mt_int_init_random_state(
-  seed? : Value = Fix(5489L),
-  state? : Value = Nil,
+  seed~ : Value = Fix(5489L),
+  state~ : Value = Nil,
 ) -> Value raise {
   let state = if state.truthy() { state } else { mt__new_state_array() }
   let d = mt__data(state)
@@ -107,7 +107,7 @@ fn mt_int_init_random_state(
 
 ///|
 /// Initialize from an array (init_by_array of the reference implementation).
-fn mt_vec_init_random_state(key : Value, state? : Value = Nil) -> Value raise {
+fn mt_vec_init_random_state(key : Value, state~ : Value = Nil) -> Value raise {
   let key_len = mt__length_of_vector(key)
   let state = mt_init_random_state(seed=Fix(19650218L), state~)
   let d = mt__data(state)
@@ -153,7 +153,7 @@ fn mt_vec_init_random_state(key : Value, state? : Value = Nil) -> Value raise {
 
 ///|
 /// `(length key)` for a Lisp vector.
-fn mt__length_of_vector(v : Value) -> Int raise {
+fn mt__length_of_vector(v : Value) -> Int32 raise {
   match v {
     Vec(a) =>
       match a.fill {
@@ -168,14 +168,11 @@ fn mt__length_of_vector(v : Value) -> Int raise {
 /// Generate a random state vector from the given SEED.  The seed can be
 /// either an integer or a vector of (unsigned-byte 32).
 fn mt_init_random_state(
-  seed? : Value = Fix(5489L),
-  state? : Value = Nil,
+  seed~ : Value = Fix(5489L),
+  state~ : Value = Nil,
 ) -> Value raise {
   if integerp(seed) {
-    mt_int_init_random_state(
-      seed=logand(seed, Fix(0xffffffffL)),
-      state~,
-    )
+    mt_int_init_random_state(seed=logand(seed, Fix(0xffffffffL)), state~)
   } else if vectorp(seed) || arrayp(seed) {
     mt_vec_init_random_state(seed, state~)
   } else {
@@ -193,7 +190,7 @@ fn mt_init_random_state(
 /// the default random state.  If STATE is a random state, then return a copy
 /// of STATE.  If STATE is T then return a random state generated from the
 /// universal time.
-fn mt_make_random_state(state? : Value = Nil) -> Value raise {
+fn mt_make_random_state(state~ : Value = Nil) -> Value raise {
   fn copy_random_state(st : Value) -> Value raise {
     let old = mt__data(mt__random_state_state(st))
     let new_state = mt__new_state_array()
@@ -224,11 +221,11 @@ fn mt_make_random_state(state? : Value = Nil) -> Value raise {
 /// Regenerate the 624 state words.
 fn mt_random_mt19937_update(state : Value) -> Value raise {
   let d = mt__data(state)
-  let s : Array[UInt] = Array::make(627, 0U)
+  let s : Array[UInt32] = Array::make(627, 0U)
   for i in 0..<627 {
     s[i] = mt__u32(d[i])
   }
-  let mut y : UInt = 0
+  let mut y : UInt32 = 0
   let mut kk = 3
   while kk < 3 + (mt__n - mt__m) {
     y = (s[kk] & mt__upper_mask) | (s[kk + 1] & mt__lower_mask)
@@ -238,7 +235,9 @@ fn mt_random_mt19937_update(state : Value) -> Value raise {
   kk = mt__n - mt__m + 3
   while kk < mt__n - 1 + 3 {
     y = (s[kk] & mt__upper_mask) | (s[kk + 1] & mt__lower_mask)
-    s[kk] = s[kk + (mt__m - mt__n)] ^ (y >> 1) ^ s[(y & 1U).reinterpret_as_int()]
+    s[kk] = s[kk + (mt__m - mt__n)] ^
+      (y >> 1) ^
+      s[(y & 1U).reinterpret_as_int()]
     kk += 1
   }
   y = (s[3 + (mt__n - 1)] & mt__upper_mask) | (s[3] & mt__lower_mask)
@@ -375,5 +374,8 @@ fn d_random(x : Value) -> Value raise {
 ///|
 fn init_rand_mt19937() -> Unit raise {
   // (defvar *random-state* (make-random-object))
-  defvar_init(q_ear_random_state, mt__make_random_object(mt_init_random_state()))
+  defvar_init(
+    q_ear_random_state,
+    mt__make_random_object(mt_init_random_state()),
+  )
 }

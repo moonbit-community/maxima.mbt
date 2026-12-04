@@ -2,7 +2,6 @@
 // share/minpack/lisp/lmpar.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let lmpar_p1 : Double = 0.1
 
@@ -14,7 +13,27 @@ let lmpar_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine LMPAR (share/minpack/lisp/lmpar.lisp).
-pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : FixedArray[Int], diag : FixedArray[Double], diag_off : Int, qtb : FixedArray[Double], qtb_off : Int, delta : Double, par : Double, x : FixedArray[Double], x_off : Int, sdiag : FixedArray[Double], sdiag_off : Int, wa1 : FixedArray[Double], wa1_off : Int, wa2 : FixedArray[Double], wa2_off : Int) -> Double {
+pub fn lmpar(
+  n : Int32,
+  r : FixedArray[Double],
+  r_off : Int32,
+  ldr : Int32,
+  ipvt : FixedArray[Int32],
+  diag : FixedArray[Double],
+  diag_off : Int32,
+  qtb : FixedArray[Double],
+  qtb_off : Int32,
+  delta : Double,
+  par : Double,
+  x : FixedArray[Double],
+  x_off : Int32,
+  sdiag : FixedArray[Double],
+  sdiag_off : Int32,
+  wa1 : FixedArray[Double],
+  wa1_off : Int32,
+  wa2 : FixedArray[Double],
+  wa2_off : Int32,
+) -> Double {
   let mut par = par
   let mut dxnorm : Double = 0.0
   let mut dwarf : Double = 0.0
@@ -25,14 +44,14 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
   let mut paru : Double = 0.0
   let mut sum : Double = 0.0
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut iter : Int = 0
-  let mut j : Int = 0
-  let mut jm1 : Int = 0
-  let mut jp1 : Int = 0
-  let mut k : Int = 0
-  let mut l : Int = 0
-  let mut nsing : Int = 0
+  let mut i : Int32 = 0
+  let mut iter : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jm1 : Int32 = 0
+  let mut jp1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut l : Int32 = 0
+  let mut nsing : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -43,7 +62,7 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
         j = 1
         while cnt3 > 0 {
           wa1[wa1_off + (j - 1)] = qtb[qtb_off + (j - 1)]
-          if (r[r_off + ((j - 1) + ldr * (j - 1))] == lmpar_zero) && (nsing == n) {
+          if r[r_off + (j - 1 + ldr * (j - 1))] == lmpar_zero && nsing == n {
             nsing = j - 1
           }
           if nsing < n {
@@ -60,8 +79,9 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
         k = 1
         while cnt4 > 0 {
           tb5~: while true {
-            j = (nsing - k) + 1
-            wa1[wa1_off + (j - 1)] = wa1[wa1_off + (j - 1)] / r[r_off + ((j - 1) + ldr * (j - 1))]
+            j = nsing - k + 1
+            wa1[wa1_off + (j - 1)] = wa1[wa1_off + (j - 1)] /
+              r[r_off + (j - 1 + ldr * (j - 1))]
             temp = wa1[wa1_off + (j - 1)]
             jm1 = j - 1
             if jm1 < 1 {
@@ -70,7 +90,8 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
             let mut cnt6 = i_max(0, (jm1 - 1 + 1) / 1)
             i = 1
             while cnt6 > 0 {
-              wa1[wa1_off + (i - 1)] = wa1[wa1_off + (i - 1)] - (r[r_off + ((i - 1) + ldr * (j - 1))] * temp)
+              wa1[wa1_off + (i - 1)] = wa1[wa1_off + (i - 1)] -
+                r[r_off + (i - 1 + ldr * (j - 1))] * temp
               i = i + 1
               cnt6 = cnt6 - 1
             }
@@ -101,7 +122,7 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
         }
         dxnorm = enorm(n, wa2, wa2_off)
         fp = dxnorm - delta
-        if fp <= (lmpar_p1 * delta) {
+        if fp <= lmpar_p1 * delta {
           pc2 = 4
           continue tb1~
         }
@@ -114,7 +135,8 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
         j = 1
         while cnt9 > 0 {
           l = ipvt[j - 1]
-          wa1[wa1_off + (j - 1)] = diag[diag_off + (l - 1)] * (wa2[wa2_off + (l - 1)] / dxnorm)
+          wa1[wa1_off + (j - 1)] = diag[diag_off + (l - 1)] *
+            (wa2[wa2_off + (l - 1)] / dxnorm)
           j = j + 1
           cnt9 = cnt9 - 1
         }
@@ -134,7 +156,8 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
                 let mut cnt13 = i_max(0, (jm1 - 1 + 1) / 1)
                 i = 1
                 while cnt13 > 0 {
-                  sum = sum + (r[r_off + ((i - 1) + ldr * (j - 1))] * wa1[wa1_off + (i - 1)])
+                  sum = sum +
+                    r[r_off + (i - 1 + ldr * (j - 1))] * wa1[wa1_off + (i - 1)]
                   i = i + 1
                   cnt13 = cnt13 - 1
                 }
@@ -142,7 +165,8 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
                 continue tb11~
               }
               1 => {
-                wa1[wa1_off + (j - 1)] = (wa1[wa1_off + (j - 1)] - sum) / r[r_off + ((j - 1) + ldr * (j - 1))]
+                wa1[wa1_off + (j - 1)] = (wa1[wa1_off + (j - 1)] - sum) /
+                  r[r_off + (j - 1 + ldr * (j - 1))]
                 break tb11~
               }
               _ => panic()
@@ -152,7 +176,7 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
           cnt10 = cnt10 - 1
         }
         temp = enorm(n, wa1, wa1_off)
-        parl = ((fp / delta) / temp) / temp
+        parl = fp / delta / temp / temp
         pc2 = 2
         continue tb1~
       }
@@ -164,7 +188,8 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
           let mut cnt15 = i_max(0, (j - 1 + 1) / 1)
           i = 1
           while cnt15 > 0 {
-            sum = sum + (r[r_off + ((i - 1) + ldr * (j - 1))] * qtb[qtb_off + (i - 1)])
+            sum = sum +
+              r[r_off + (i - 1 + ldr * (j - 1))] * qtb[qtb_off + (i - 1)]
             i = i + 1
             cnt15 = cnt15 - 1
           }
@@ -176,7 +201,7 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
         gnorm = enorm(n, wa1, wa1_off)
         paru = gnorm / delta
         if paru == lmpar_zero {
-          paru = dwarf / (d_min(delta, lmpar_p1))
+          paru = dwarf / d_min(delta, lmpar_p1)
         }
         par = d_max(par, parl)
         par = d_min(par, paru)
@@ -189,7 +214,7 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
       3 => {
         iter = iter + 1
         if par == lmpar_zero {
-          par = d_max(dwarf, (lmpar_p001 * paru))
+          par = d_max(dwarf, lmpar_p001 * paru)
         }
         temp = f_sqrt(par)
         let mut cnt16 = i_max(0, (n - 1 + 1) / 1)
@@ -199,7 +224,10 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
           j = j + 1
           cnt16 = cnt16 - 1
         }
-        qrsolv(n, r, r_off, ldr, ipvt, wa1, wa1_off, qtb, qtb_off, x, x_off, sdiag, sdiag_off, wa2, wa2_off)
+        qrsolv(
+          n, r, r_off, ldr, ipvt, wa1, wa1_off, qtb, qtb_off, x, x_off, sdiag, sdiag_off,
+          wa2, wa2_off,
+        )
         let mut cnt17 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt17 > 0 {
@@ -210,7 +238,9 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
         dxnorm = enorm(n, wa2, wa2_off)
         temp = fp
         fp = dxnorm - delta
-        if ((d_abs(fp)) <= (lmpar_p1 * delta)) || ((parl == lmpar_zero) && (fp <= temp) && (temp < lmpar_zero)) || (iter == 10) {
+        if d_abs(fp) <= lmpar_p1 * delta ||
+          (parl == lmpar_zero && fp <= temp && temp < lmpar_zero) ||
+          iter == 10 {
           pc2 = 4
           continue tb1~
         }
@@ -218,7 +248,8 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
         j = 1
         while cnt18 > 0 {
           l = ipvt[j - 1]
-          wa1[wa1_off + (j - 1)] = diag[diag_off + (l - 1)] * (wa2[wa2_off + (l - 1)] / dxnorm)
+          wa1[wa1_off + (j - 1)] = diag[diag_off + (l - 1)] *
+            (wa2[wa2_off + (l - 1)] / dxnorm)
           j = j + 1
           cnt18 = cnt18 - 1
         }
@@ -226,7 +257,8 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
         j = 1
         while cnt19 > 0 {
           tb20~: while true {
-            wa1[wa1_off + (j - 1)] = wa1[wa1_off + (j - 1)] / sdiag[sdiag_off + (j - 1)]
+            wa1[wa1_off + (j - 1)] = wa1[wa1_off + (j - 1)] /
+              sdiag[sdiag_off + (j - 1)]
             temp = wa1[wa1_off + (j - 1)]
             jp1 = j + 1
             if n < jp1 {
@@ -235,7 +267,8 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
             let mut cnt21 = i_max(0, (n - jp1 + 1) / 1)
             i = jp1
             while cnt21 > 0 {
-              wa1[wa1_off + (i - 1)] = wa1[wa1_off + (i - 1)] - (r[r_off + ((i - 1) + ldr * (j - 1))] * temp)
+              wa1[wa1_off + (i - 1)] = wa1[wa1_off + (i - 1)] -
+                r[r_off + (i - 1 + ldr * (j - 1))] * temp
               i = i + 1
               cnt21 = cnt21 - 1
             }
@@ -245,14 +278,14 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
           cnt19 = cnt19 - 1
         }
         temp = enorm(n, wa1, wa1_off)
-        parc = ((fp / delta) / temp) / temp
+        parc = fp / delta / temp / temp
         if fp > lmpar_zero {
           parl = d_max(parl, par)
         }
         if fp < lmpar_zero {
           paru = d_min(paru, par)
         }
-        par = d_max(parl, (par + parc))
+        par = d_max(parl, par + parc)
         pc2 = 3
         continue tb1~
       }
@@ -264,9 +297,7 @@ pub fn lmpar(n : Int, r : FixedArray[Double], r_off : Int, ldr : Int, ipvt : Fix
         pc2 = 5
         continue tb1~
       }
-      5 => {
-        return par
-      }
+      5 => return par
       _ => panic()
     }
   }

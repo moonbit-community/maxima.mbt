@@ -2,21 +2,37 @@
 // src/numerical/slatec/dqagp.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAGP (numerical/slatec/dqagp.lisp).
-pub fn dqagp(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int, points : FixedArray[Double], epsabs : Double, epsrel : Double, result : Double, abserr : Double, neval : Int, ier : Int, leniw : Int, lenw : Int, last_ : Int, iwork : FixedArray[Int], work : FixedArray[Double]) -> (Double, Double, Int, Int, Int) raise {
+pub fn dqagp(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  npts2 : Int32,
+  points : FixedArray[Double],
+  epsabs : Double,
+  epsrel : Double,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  leniw : Int32,
+  lenw : Int32,
+  last_ : Int32,
+  iwork : FixedArray[Int32],
+  work : FixedArray[Double],
+) -> (Double, Double, Int32, Int32, Int32) raise {
   let mut result = result
   let mut abserr = abserr
   let mut neval = neval
   let mut ier = ier
   let mut last_ = last_
-  let mut limit : Int = 0
-  let mut lvl : Int = 0
-  let mut l1 : Int = 0
-  let mut l2 : Int = 0
-  let mut l3 : Int = 0
-  let mut l4 : Int = 0
+  let mut limit : Int32 = 0
+  let mut lvl : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut l3 : Int32 = 0
+  let mut l4 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -26,7 +42,7 @@ pub fn dqagp(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int, 
         last_ = 0
         result = 0.0
         abserr = 0.0
-        if (leniw < ((3 * npts2) - 2)) || (lenw < ((leniw * 2) - npts2)) || (npts2 < 2) {
+        if leniw < 3 * npts2 - 2 || lenw < leniw * 2 - npts2 || npts2 < 2 {
           pc2 = 1
           continue tb1~
         }
@@ -35,7 +51,37 @@ pub fn dqagp(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int, 
         l2 = limit + l1
         l3 = limit + l2
         l4 = limit + l3
-        let (mv3, mv4, mv5, mv6, mv7) = dqagpe(f, a, b, npts2, points, epsabs, epsrel, limit, result, abserr, neval, ier, work, 1 - 1, work, l1 - 1, work, l2 - 1, work, l3 - 1, work, l4 - 1, iwork, 1 - 1, iwork, l1 - 1, iwork, l2 - 1, last_)
+        let (mv3, mv4, mv5, mv6, mv7) = dqagpe(
+          f,
+          a,
+          b,
+          npts2,
+          points,
+          epsabs,
+          epsrel,
+          limit,
+          result,
+          abserr,
+          neval,
+          ier,
+          work,
+          1 - 1,
+          work,
+          l1 - 1,
+          work,
+          l2 - 1,
+          work,
+          l3 - 1,
+          work,
+          l4 - 1,
+          iwork,
+          1 - 1,
+          iwork,
+          l1 - 1,
+          iwork,
+          l2 - 1,
+          last_,
+        )
         result = mv3
         abserr = mv4
         neval = mv5
@@ -54,9 +100,7 @@ pub fn dqagp(f : (Double) -> Double raise, a : Double, b : Double, npts2 : Int, 
         }
         return (result, abserr, neval, ier, last_)
       }
-      2 => {
-        return (result, abserr, neval, ier, last_)
-      }
+      2 => return (result, abserr, neval, ier, last_)
       _ => panic()
     }
   }

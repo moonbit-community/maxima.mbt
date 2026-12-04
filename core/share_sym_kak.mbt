@@ -7,13 +7,12 @@
 ///|
 /// SOMME K A K DES RACINES D'UN POLYNOME P
 fn d_somrac_init(listei : Value, k : Value) -> Value raise {
-  with_specials([(q_listei, listei), (q_k, k)], () => if equal(
-      q_d_puissances,
-      symval(q_d_somrac),
-    ) {
-    d_p_rac(symval(q_listei), symval(q_k))
-  } else {
-    d_e_rac(symval(q_listei), symval(q_k))
+  with_specials([(q_listei, listei), (q_k, k)], () => {
+    if equal(q_d_puissances, symval(q_d_somrac)) {
+      d_p_rac(symval(q_listei), symval(q_k))
+    } else {
+      d_e_rac(symval(q_listei), symval(q_k))
+    }
   })
 }
 
@@ -41,10 +40,9 @@ fn d_p_rac(listei : Value, k : Value) -> Value raise {
       )
       with_special(q_listpi, listpi1, () => {
         let listpi2 = cons(binnk, d_som_pipj(n, binnk, Nil))
-        with_special(q_listpi, listpi2, () => pui2polynome(
-          q_d_y,
-          symval(q_listpi),
-        ))
+        with_special(q_listpi, listpi2, () => {
+          pui2polynome(q_d_y, symval(q_listpi))
+        })
       })
     }
   })
@@ -143,10 +141,9 @@ fn d_e_rac(listei : Value, k : Value) -> Value raise {
     } else if meval(list1(list1(q_d_bidon))).truthy() {
       // permet de charger le fichier elem ou pas.
       let binnk = binomial(n, symval(q_k))
-      with_special(q_listei, cons(n, cdr(symval(q_listei))), () => pui2polynome(
-        q_d_y,
-        cons(binnk, d_rac2(binnk, Nil, n)),
-      ))
+      with_special(q_listei, cons(n, cdr(symval(q_listei))), () => {
+        pui2polynome(q_d_y, cons(binnk, d_rac2(binnk, Nil, n)))
+      })
     } else {
       Nil
     }
@@ -199,10 +196,12 @@ fn d_piej(
     let v = var_
     let c = coe
     let p = pi_
-    pi_ = with_special(q_coe, c, () => share_sym__add(
-      p,
-      share_sym__mult(c, d_piej_lgfix(pui, v, cons(Nil, Nil), n)),
-    ))
+    pi_ = with_special(q_coe, c, () => {
+      share_sym__add(
+        p,
+        share_sym__mult(c, d_piej_lgfix(pui, v, cons(Nil, Nil), n)),
+      )
+    })
     coe = div(
       num_mul(coe, num_sub(n, one_minus(var_))),
       num_sub(symval(q_k), one_minus(var_)),
@@ -301,10 +300,9 @@ fn d_prodkak(listei : Value, k : Value) -> Value raise {
           ),
         ),
       )
-      with_special(q_listpi, listpi, () => pui2polynome(
-        q_d_y,
-        cons(binnk, d_listpui(binnk, Nil, symval(q_k))),
-      ))
+      with_special(q_listpi, listpi, () => {
+        pui2polynome(q_d_y, cons(binnk, d_listpui(binnk, Nil, symval(q_k))))
+      })
     }
   })
 }

@@ -246,17 +246,12 @@ fn sparsemat__sign_of_row_permutation(m : Value) -> Value raise {
 }
 
 ///|
-fn sparsemat__set_sign_of_row_permutation(
-  m : Value,
-  v : Value,
-) -> Value raise {
+fn sparsemat__set_sign_of_row_permutation(m : Value, v : Value) -> Value raise {
   struct_set(m, 25, v)
 }
 
 ///|
-fn sparsemat__current_column_above_pivot_row_number(
-  m : Value,
-) -> Value raise {
+fn sparsemat__current_column_above_pivot_row_number(m : Value) -> Value raise {
   struct_ref(m, 26)
 }
 
@@ -304,10 +299,7 @@ fn sparsemat__constants_column_number(m : Value) -> Value raise {
 }
 
 ///|
-fn sparsemat__set_constants_column_number(
-  m : Value,
-  v : Value,
-) -> Value raise {
+fn sparsemat__set_constants_column_number(m : Value, v : Value) -> Value raise {
   struct_set(m, 30, v)
 }
 
@@ -342,7 +334,7 @@ fn sparsemat__row(sp_mat : Value, i : Value) -> Value raise {
 
 ///|
 /// The number of rows: `(fill-pointer (sp-rows sp-mat))`.
-fn sparsemat__nrows(sp_mat : Value) -> Int raise {
+fn sparsemat__nrows(sp_mat : Value) -> Int32 raise {
   fill_pointer(sparsemat__rows(sp_mat))
 }
 
@@ -363,7 +355,7 @@ fn sparsemat__vector_push(v : Value, arr : Value) -> Value raise {
 
 ///|
 /// `(rotatef (aref a m) (aref a n))`
-fn sparsemat__swap(a : Value, m : Int, n : Int) -> Unit raise {
+fn sparsemat__swap(a : Value, m : Int32, n : Int32) -> Unit raise {
   let x = aref1(a, m)
   aset1(a, m, aref1(a, n)) |> ignore
   aset1(a, n, x) |> ignore
@@ -457,7 +449,7 @@ fn sparsemat__fmat(ctl : String, args : Array[Value]) -> Unit raise {
 
 ///|
 /// `(make-array n :fill-pointer 0 :adjustable t)`
-fn sparsemat__make_row(n : Int) -> Value {
+fn sparsemat__make_row(n : Int32) -> Value {
   make_array([n], initial=Fix(0L), fill=0)
 }
 
@@ -480,8 +472,8 @@ fn row_length(arow : Value) -> Value raise {
 fn array_push_extend_replace(
   aarray : Value,
   data : Value,
-  amount_to_grow? : Value = Nil,
-  replace? : Value = Nil,
+  amount_to_grow~ : Value = Nil,
+  replace~ : Value = Nil,
 ) -> Value raise {
   ignore(replace)
   let r = sparsemat__vector_push(data, aarray)
@@ -644,7 +636,8 @@ fn null_to_zero(x : Value) -> Value raise {
 /// DSEND: `(progn (send object . body) (send object :show-matrix))`; SEND
 /// (flavors) is not defined in Maxima.
 fn dsend(object_ : Value, body : Value) -> Value raise {
-  sparsemat__call_undefined(q_send, list_to_array(cons(object_, body))) |> ignore
+  sparsemat__call_undefined(q_send, list_to_array(cons(object_, body)))
+  |> ignore
   sparsemat__call_undefined(q_send, [object_, sparsemat__q_show_matrix])
 }
 
@@ -805,7 +798,7 @@ fn sp_reset_list_of_all_columns_occurring(sp_mat : Value) -> Value raise {
 fn sp_set_rows(
   sp_mat : Value,
   the_rows : Value,
-  list_of_columns? : Value = Nil,
+  list_of_columns~ : Value = Nil,
 ) -> Value raise {
   let rows = match as_array(the_rows).fill {
     Some(_) => the_rows
@@ -814,7 +807,7 @@ fn sp_set_rows(
       //   :displaced-to the-rows :fill-pointer t)
       let a = as_array(the_rows)
       let d = array_dimension(the_rows, 0)
-      Vec({ data: a.data, dims: [d], fill: Some(d), elt: a.elt })
+      Vec({ data: a.data, dims: [d], fill: Some(d), elt: a.elt, })
     }
   }
   sparsemat__set_rows(sp_mat, rows) |> ignore
@@ -904,7 +897,10 @@ fn fix_even(n : Value) -> Value raise {
 
 ///|
 /// ARRAY-GROW is a Lisp Machine function that Maxima does not define.
-fn sp_grow_current_row(sp_mat : Value, ratio? : Value = Flo(1.3)) -> Value raise {
+fn sp_grow_current_row(
+  sp_mat : Value,
+  ratio~ : Value = Flo(1.3),
+) -> Value raise {
   let new_length = num_max(
     fix_even(
       num_mul(
@@ -932,7 +928,7 @@ fn sp_grow_current_row(sp_mat : Value, ratio? : Value = Flo(1.3)) -> Value raise
 fn sp_grow_row(
   sp_mat : Value,
   row_number : Value,
-  ratio? : Value = Flo(1.3),
+  ratio~ : Value = Flo(1.3),
 ) -> Value raise {
   let new_length = num_max(
     fix_even(num_mul(ratio, row_length(sparsemat__row(sp_mat, row_number)))),
@@ -954,7 +950,7 @@ fn sp_grow_row(
 fn set_entry(value : Value, arow : Value, index : Value) -> Value raise {
   let aarow = arow
   let active_length = fill_pointer(arow)
-  let mut first_empty_slot : Int? = None
+  let mut first_empty_slot : Int32? = None
   let limit = fill_pointer(aarow)
   for ii = 0; ii < limit; ii = ii + 2 {
     let j = aref1(aarow, ii)
@@ -1016,7 +1012,12 @@ fn sp_set_current_row_entry(
 }
 
 ///|
-fn sp_set_entry(sp_mat : Value, value : Value, i : Value, j : Value) -> Value raise {
+fn sp_set_entry(
+  sp_mat : Value,
+  value : Value,
+  i : Value,
+  j : Value,
+) -> Value raise {
   set_entry(value, sparsemat__row(sp_mat, i), j)
 }
 
@@ -1098,7 +1099,11 @@ fn get_rows_from_array(matrix : Value) -> Value raise {
 }
 
 ///|
-fn random_matrix(m : Value, n : Value, random_size? : Value = Fix(5L)) -> Value raise {
+fn random_matrix(
+  m : Value,
+  n : Value,
+  random_size~ : Value = Fix(5L),
+) -> Value raise {
   let m = to_int(m)
   let n = to_int(n)
   let mat = make_array([m, n], initial=Fix(0L))
@@ -1348,7 +1353,7 @@ fn sparsemat__pivot_pred(pred : Value) -> (Value) -> Bool raise {
 }
 
 ///|
-fn sp_list_pivots(sp_mat : Value, pred? : Value = Nil) -> Value raise {
+fn sp_list_pivots(sp_mat : Value, pred~ : Value = Nil) -> Value raise {
   let pred = sparsemat__pivot_pred(pred)
   let c = Collector::new()
   for i in 0..<sparsemat__nrows(sp_mat) {
@@ -1364,7 +1369,7 @@ fn sp_list_pivots(sp_mat : Value, pred? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn sp_show_pivots(sp_mat : Value, pred? : Value = Nil) -> Value raise {
+fn sp_show_pivots(sp_mat : Value, pred~ : Value = Nil) -> Value raise {
   let pred = sparsemat__pivot_pred(pred)
   for i in 0..<sparsemat__nrows(sp_mat) {
     let col = aref1(sparsemat__column_used_in_row(sp_mat), i)
@@ -1387,9 +1392,9 @@ fn sp_show_matrix(sp_mat : Value) -> Value raise {
   if !sparsemat__list_of_all_columns_occurring(sp_mat).truthy() {
     sparsemat__set_list_of_all_columns_occurring(
       sp_mat,
-      sort_list(sparsemat__list_of_all_columns_occurring(sp_mat), (a, b) => num_lt(
-        a, b,
-      )),
+      sort_list(sparsemat__list_of_all_columns_occurring(sp_mat), (a, b) => {
+        num_lt(a, b)
+      }),
     )
     |> ignore
   }
@@ -1421,7 +1426,7 @@ fn sp_show_matrix(sp_mat : Value) -> Value raise {
 }
 
 ///|
-fn sp_reduce(sp_mat : Value, type_of_entry? : Value = Nil) -> Value raise {
+fn sp_reduce(sp_mat : Value, type_of_entry~ : Value = Nil) -> Value raise {
   let original_number_of_rows = sparsemat__nrows(sp_mat)
   if type_of_entry.truthy() {
     sp_set_type_of_entries(sp_mat, type_of_entry) |> ignore
@@ -1465,7 +1470,10 @@ fn sp_reduce(sp_mat : Value, type_of_entry? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn sp_kill_extra_rows(sp_mat : Value, original_number_of_rows : Value) -> Value raise {
+fn sp_kill_extra_rows(
+  sp_mat : Value,
+  original_number_of_rows : Value,
+) -> Value raise {
   let rows = sparsemat__rows(sp_mat)
   let mut up_bound : Value = Nil
   for i in to_int(original_number_of_rows)..<sparsemat__nrows(sp_mat) {
@@ -1483,7 +1491,11 @@ fn sp_kill_extra_rows(sp_mat : Value, original_number_of_rows : Value) -> Value 
 }
 
 ///|
-fn sp_multiply_row(sp_mat : Value, row_number : Value, factor : Value) -> Value raise {
+fn sp_multiply_row(
+  sp_mat : Value,
+  row_number : Value,
+  factor : Value,
+) -> Value raise {
   let this_row = sparsemat__row(sp_mat, row_number)
   if equal(Fix(0L), sparsemat__times(sp_mat, [Fix(1L), factor])) {
     let n = fill_pointer(this_row)
@@ -1525,7 +1537,7 @@ fn sp_clear_pivots(sp_mat : Value) -> Value raise {
 fn sp_get_rows_from_array(
   sp_mat : Value,
   aarray : Value,
-  type_? : Value = q_kw_integer,
+  type_~ : Value = q_kw_integer,
 ) -> Value raise {
   sp_set_rows(sp_mat, get_rows_from_array(aarray)) |> ignore
   sp_set_type_of_entries(sp_mat, type_) |> ignore
@@ -1546,13 +1558,14 @@ fn genmatrix(m : Value, n : Value, fun : Value) -> Value raise {
 }
 
 ///|
-fn macsyma_array_to_row(aarray : Value, grow_ratio? : Value = Fix(1L)) -> Value raise {
+fn macsyma_array_to_row(
+  aarray : Value,
+  grow_ratio~ : Value = Fix(1L),
+) -> Value raise {
   let aarray = symbol_array(mget(aarray, q_hashar))
   let actual_size = aref1(aarray, 1)
   let ans = sparsemat__make_row(
-    to_int(
-      num_round(num_mul(num_mul(actual_size, Fix(2L)), grow_ratio)).0,
-    ),
+    to_int(num_round(num_mul(num_mul(actual_size, Fix(2L)), grow_ratio)).0),
   )
   let dim = to_int(car(array_dimensions(aarray)))
   for i in 3..<dim {
@@ -1612,7 +1625,9 @@ let sparsemat__q_sort_grouped_array : Value = sym("sort-grouped-array")
 let sparsemat__q_kw_solutions : Value = sym(":solutions")
 
 ///|
-let sparsemat__q_kw_columns_used_to_pivot : Value = sym(":columns-used-to-pivot")
+let sparsemat__q_kw_columns_used_to_pivot : Value = sym(
+  ":columns-used-to-pivot",
+)
 
 ///|
 let sparsemat__q_general_gcd : Value = sym("general-gcd")

@@ -9,7 +9,7 @@
 ///|
 /// A fresh (simple-array (complex double-float) (n)); SBCL fills it with
 /// #C(0d0 0d0).
-fn share_fft_core__make_cvector(n : Int) -> Value {
+fn share_fft_core__make_cvector(n : Int32) -> Value {
   make_array([n], initial=Cplx(Flo(0.0), Flo(0.0)))
 }
 
@@ -22,14 +22,9 @@ fn share_fft_core__gentemp() -> Value raise {
 
 ///|
 /// `(meval `(($array) ,sym $float ,(1- n)))` with a fresh symbol.
-fn share_fft_core__make_maxima_array(n : Int) -> Value raise {
+fn share_fft_core__make_maxima_array(n : Int32) -> Value raise {
   meval(
-    list([
-      list1(q_d_array),
-      share_fft_core__gentemp(),
-      q_d_float,
-      int(n - 1),
-    ]),
+    list([list1(q_d_array), share_fft_core__gentemp(), q_d_float, int(n - 1)]),
   )
 }
 
@@ -226,7 +221,7 @@ fn maxima_fft_complex_cl_vector__gtvector(array : Value) -> Value raise {
 /// string to use for error messages.
 fn maxima_fft_find_complex_fft_converters(
   object_ : Value,
-  maxima_function_name? : Value = Str("fft"),
+  maxima_function_name~ : Value = Str("fft"),
 ) -> (Value, Value) raise {
   if d_listp(object_).truthy() {
     (
@@ -295,7 +290,7 @@ fn share_fft_core__fft_loop(
           w
         }
       }
-      for j in jfirst..=jlast {
+      for j in jfirst..<=jlast {
         let temp = mul(w, aref1(a, j + distance))
         aset1(b, index, add(aref1(a, j), temp)) |> ignore
         aset1(b, index + half_n, sub(aref1(a, j), temp)) |> ignore
@@ -321,7 +316,7 @@ fn share_fft_core__fft_loop(
 /// double-float's whose length MUST be a power of 2.  If INVERSE-FFT-P is
 /// non-NIL, the inverse FFT is computed.  The scaling by 1/N is included
 /// in the inverse FFT.  The contents of the input X may be destroyed.
-fn maxima_fft_fft_r2_nn(x : Value, inverse_fft_p? : Value = Nil) -> Value raise {
+fn maxima_fft_fft_r2_nn(x : Value, inverse_fft_p~ : Value = Nil) -> Value raise {
   let n = length(x)
   let sincos = maxima_fft_sincos_table(maxima_fft_log_base2(int(n)))
   let a = share_fft_core__fft_loop(
@@ -434,7 +429,10 @@ fn maxima_fft_find_rfft_converters(
     )
   } else {
     (
-      merror(Str("real_fft: input is not a list or an array: ~M."), list1(object_)),
+      merror(
+        Str("real_fft: input is not a list or an array: ~M."),
+        list1(object_),
+      ),
       Nil,
       Nil,
     )
@@ -548,7 +546,7 @@ fn maxima_fft_bfft_vector__gtmaxima_symbol_array(arr : Value) -> Value raise {
 ///|
 fn maxima_fft_find_bf_fft_converter(
   input : Value,
-  name? : Value = Str("bf_fft"),
+  name~ : Value = Str("bf_fft"),
 ) -> (Value, Value) raise {
   if d_listp(input).truthy() {
     (
@@ -631,7 +629,10 @@ fn maxima_fft_find_bf_rfft_converters(object_ : Value) -> (Value, Value) raise {
     )
   } else {
     (
-      merror(Str("bf_rfft: input is not a list or an array: ~M."), list1(object_)),
+      merror(
+        Str("bf_rfft: input is not a list or an array: ~M."),
+        list1(object_),
+      ),
       Nil,
     )
   }
@@ -713,7 +714,7 @@ fn bf_sincos_table(m : Value) -> Value raise {
 /// Fast Fourier Transform using a simple radix-2 implementation with
 /// inputs and outputs in natural order.  The input and output are assumed
 /// to be bigfloats objects.
-fn bf_fft_r2_nn(x : Value, inverse_fft_p? : Value = Nil) -> Value raise {
+fn bf_fft_r2_nn(x : Value, inverse_fft_p~ : Value = Nil) -> Value raise {
   let n = length(x)
   let sincos = bf_sincos_table(maxima_fft_log_base2(int(n)))
   let a = share_fft_core__fft_loop(

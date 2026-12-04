@@ -18,8 +18,7 @@ fn defined_functionp(ex : Value) -> Value raise {
   if ex is Nil {
     Nil
   } else if symbolp(ex) {
-    if fboundp(ex) ||
-      safe_mgetl(ex, list2(q_mexpr, q_mmacro)).truthy() {
+    if fboundp(ex) || safe_mgetl(ex, list2(q_mexpr, q_mmacro)).truthy() {
       t
     } else {
       Nil
@@ -100,15 +99,13 @@ fn d_simpfunmake(fun : Value, args : Value) -> Value raise {
 ///|
 fn simpfunmake(fun : Value, args : Value) -> Value raise {
   // Code copied from (updated) $funmake
-  if !(
-      (
-        symbolp(fun) &&
-        !list_member(fun, list([t, Nil, q_d__pcte, q_d__pcti, q_d__pctpi])).truthy()
-      ) ||
-      d_subvarp(fun).truthy() ||
-      (stringp(fun) && getopr0(fun).truthy()) ||
-      (!atom(fun) && eq(caar(fun), q_lambda))
-    ) {
+  if !((
+      symbolp(fun) &&
+      !list_member(fun, list([t, Nil, q_d__pcte, q_d__pcti, q_d__pctpi])).truthy()
+    ) ||
+    d_subvarp(fun).truthy() ||
+    (stringp(fun) && getopr0(fun).truthy()) ||
+    (!atom(fun) && eq(caar(fun), q_lambda))) {
     merror(Str("Bad first argument to `simpfuncall/make': ~M"), list1(fun))
     |> ignore
   }
@@ -137,10 +134,12 @@ fn user_simplifying(
   // args are (re)simplified *outside* the simplification fnc
   let args = mapcar(i => simpcheck(i, simpflag), cdr(l))
   // args have already been resimplified if necessary
-  with_special(q_dosimp, Nil, () => if defined_functionp(simplifier).truthy() {
-    mapply(simplifier, args, op)
-  } else {
-    simpcons(op, args)
+  with_special(q_dosimp, Nil, () => {
+    if defined_functionp(simplifier).truthy() {
+      mapply(simplifier, args, op)
+    } else {
+      simpcons(op, args)
+    }
   })
 }
 

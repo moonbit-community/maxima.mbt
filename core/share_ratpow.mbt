@@ -106,11 +106,14 @@ fn ratp_pow(e : Value, v : Value, func : Value) -> Value raise {
         lis = cddr(lis)
         pow = num_sub(pow, int(1))
       }
-      cons(list2(q_mlist, q_simp), if eq(func, q_dense_coeffs_low) {
-        res
-      } else {
-        nreverse(res)
-      })
+      cons(
+        list2(q_mlist, q_simp),
+        if eq(func, q_dense_coeffs_low) {
+          res
+        } else {
+          nreverse(res)
+        },
+      )
     } else {
       Nil
     }

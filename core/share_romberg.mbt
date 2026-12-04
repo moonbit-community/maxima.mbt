@@ -71,11 +71,11 @@ fn romberg_subr(
     // this is the WIN condition test.
     let mut cerr = (tt[0] - rr[0]).abs()
     let win = !num_lt(symval(q_d_rombergabs), Flo(cerr)) ||
-      {
+      ({
         // cerr = "calculated error"
         cerr = cerr / (if y == 0.0 { 1.0 } else { y.abs() })
         !num_lt(symval(q_d_rombergtol), Flo(cerr))
-      }
+      })
     if win && num_gt(Fix(l.to_int64()), symval(q_d_rombergmin)) {
       set(q_d_rombergit_used, Fix(l.to_int64())) |> ignore
       return (Flo(y), Nil, Nil)
@@ -91,11 +91,13 @@ fn d_romberg(args : Value) -> Value raise {
   if length(args) == 3 {
     let (result, left, right) = with_specials(
       [(q_d_numer, t), (q_d__pctenumer, t), (q_ear_plot_realpart, Nil)],
-      () => romberg_subr(
-        coerce_float_fun(first(args), Nil),
-        second(args),
-        third(args),
-      ),
+      () => {
+        romberg_subr(
+          coerce_float_fun(first(args), Nil),
+          second(args),
+          third(args),
+        )
+      },
     )
     if numberp(result) {
       result
@@ -112,11 +114,16 @@ fn d_romberg(args : Value) -> Value raise {
     }
     let (result, left, right) = with_specials(
       [(q_d_numer, t), (q_d__pctenumer, t), (q_ear_plot_realpart, Nil)],
-      () => romberg_subr(
-        coerce_float_fun(first(args), list1(list2(list1(q_mlist), second(args)))),
-        third(args),
-        fourth(args),
-      ),
+      () => {
+        romberg_subr(
+          coerce_float_fun(
+            first(args),
+            list1(list2(list1(q_mlist), second(args))),
+          ),
+          third(args),
+          fourth(args),
+        )
+      },
     )
     if numberp(result) {
       result

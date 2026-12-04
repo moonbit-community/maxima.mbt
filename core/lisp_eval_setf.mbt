@@ -14,16 +14,16 @@ priv struct LePlace {
 
 ///|
 /// Accessors defined by DEFSTRUCT: name -> slot index.
-let le__struct_accessors : Map[String, Int] = Map::new()
+let le__struct_accessors : Map[String, Int32] = Map([])
 
 ///|
 /// DEFSETF short form: access function name -> update function.
-let le__defsetf_short : Map[String, Value] = Map::new()
+let le__defsetf_short : Map[String, Value] = Map([])
 
 ///|
 /// DEFSETF long form: access function name -> expander function of
 /// (argument variables, store variable).
-let le__defsetf_long : Map[String, Value] = Map::new()
+let le__defsetf_long : Map[String, Value] = Map([])
 
 ///|
 fn le__call_form(head : Value, args : Array[Value]) -> Value {
@@ -52,13 +52,13 @@ fn le__store_fn_place(
 /// Is `name` of the form c[ad]{2,}r? Returns the letters.
 fn le__cxr_letters(name : String) -> String? {
   if name.length() >= 4 && name.has_prefix("c") && name.has_suffix("r") {
-    let mid = name.substring(start=1, end=name.length() - 1)
+    let mid = name[1:name.length() - 1]
     for c in mid {
       if c != 'a' && c != 'd' {
         return None
       }
     }
-    Some(mid)
+    Some(mid.to_owned())
   } else {
     None
   }
@@ -78,13 +78,19 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
             simple: true,
           }
       }
-    Cons({ car: Sym(h) as head, cdr: rest }) => {
+    Cons({ car: Sym(h) as head, cdr: rest, }) => {
       let args = list_to_array(rest)
       match h.name {
         "car" | "first" => return le__store_fn_place(head, args, "si::setcar")
         "cdr" | "rest" => return le__store_fn_place(head, args, "si::setcdr")
         "nth" => return le__store_fn_place(head, args, "si::setnth")
-        "aref" | "svref" | "char" | "schar" | "bit" | "sbit" | "row-major-aref" =>
+        "aref"
+        | "svref"
+        | "char"
+        | "schar"
+        | "bit"
+        | "sbit"
+        | "row-major-aref" =>
           return le__store_fn_place(head, args, "si::setaref")
         "elt" => return le__store_fn_place(head, args, "si::setelt")
         "gethash" => return le__store_fn_place(head, args, "si::puthash")
@@ -93,32 +99,55 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
         "symbol-function" | "fdefinition" =>
           return le__store_fn_place(head, args, "si::setsymfn")
         "symbol-plist" => return le__store_fn_place(head, args, "si::setplist")
-        "fill-pointer" => return le__store_fn_place(head, args, "si::setfillptr")
+        "fill-pointer" =>
+          return le__store_fn_place(head, args, "si::setfillptr")
         "mget" => return le__store_fn_place(head, args, "si::setmget")
-        "macro-function" => return le__store_fn_place(head, args, "si::setmacfn")
+        "macro-function" =>
+          return le__store_fn_place(head, args, "si::setmacfn")
         "the" => return le__place(cadr(rest), env)
         "apply" =>
           // (setf (apply #'aref array indices) value)
           match car(rest) {
-            Cons({ car: Sym({ name: "function", .. }), cdr: Cons({ car: Sym({ name: "aref", .. }), .. }) }) =>
+            Cons(
+              {
+                car: Sym({ name: "function", .. }),
+                cdr: Cons({ car: Sym({ name: "aref", .. }), .. }),
+              },
+            ) =>
               return {
-                args: args[1:].to_array(),
-                access: a => list_star(
-                  [sym("apply"), list2(sym("function"), sym("aref"))] + a,
-                ),
+                args: args[1:].to_owned(),
+                access: a => {
+                  list_star(
+                    [sym("apply"), list2(sym("function"), sym("aref"))] + a,
+                  )
+                },
                 store: (a, v) => {
-                  let lead = a[0:a.length() - 1].to_array()
+                  let lead = a[0:a.length() - 1].to_owned()
                   list_star(
                     [sym("apply"), list2(sym("function"), sym("si::setaref"))] +
                     lead +
-                    [list3(sym("append"), a[a.length() - 1], list2(sym("list"), v))],
+                    [
+                      list3(
+                        sym("append"),
+                        a[a.length() - 1],
+                        list2(sym("list"), v),
+                      ),
+                    ],
                   )
                 },
                 simple: true,
               }
             _ => ()
           }
-        "second" | "third" | "fourth" | "fifth" | "sixth" | "seventh" | "eighth" | "ninth" | "tenth" => {
+        "second"
+        | "third"
+        | "fourth"
+        | "fifth"
+        | "sixth"
+        | "seventh"
+        | "eighth"
+        | "ninth"
+        | "tenth" => {
           let k = match h.name {
             "second" => 1
             "third" => 2
@@ -131,7 +160,10 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
             _ => 9
           }
           return le__place(
-            list2(sym("car"), list3(sym("nthcdr"), Fix(k.to_int64()), car(rest))),
+            list2(
+              sym("car"),
+              list3(sym("nthcdr"), Fix(k.to_int64()), car(rest)),
+            ),
             env,
           )
         }
@@ -145,19 +177,21 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
           }
           return {
             args: all,
-            access: a => list4(
-              sym("getf"),
-              (inner.access)(a[0:ni].to_array()),
-              a[ni],
-              if a.length() > ni + 1 {
-                a[ni + 1]
-              } else {
-                Nil
-              },
-            ),
+            access: a => {
+              list4(
+                sym("getf"),
+                (inner.access)(a[0:ni].to_owned()),
+                a[ni],
+                if a.length() > ni + 1 {
+                  a[ni + 1]
+                } else {
+                  Nil
+                },
+              )
+            },
             store: (a, v) => {
               let g = le__gensym("new")
-              let ia = a[0:ni].to_array()
+              let ia = a[0:ni].to_owned()
               list4(
                 sym("let"),
                 list1(list2(g, v)),
@@ -176,8 +210,8 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
       match le__cxr_letters(h.name) {
         Some(letters) => {
           // (cadr x) = (car (cdr x))
-          let first = letters.substring(end=1)
-          let inner = "c" + letters.substring(start=1) + "r"
+          let first = letters[:1].to_owned()
+          let inner = "c" + letters[1:].to_owned() + "r"
           return le__place(
             list2(
               sym(if first == "a" { "car" } else { "cdr" }),
@@ -193,12 +227,9 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
           return {
             args,
             access: a => le__call_form(head, a),
-            store: (a, v) => list4(
-              sym("si::setslot"),
-              a[0],
-              Fix(idx.to_int64()),
-              v,
-            ),
+            store: (a, v) => {
+              list4(sym("si::setslot"), a[0], Fix(idx.to_int64()), v)
+            },
             simple: true,
           }
         None => ()
@@ -220,9 +251,7 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
                 binds.add(list2(g, a[i]))
               }
               binds.add(list2(gv, v))
-              let body = funcall(expander, [list(gs), gv]) catch {
-                _ => Nil
-              }
+              let body = funcall(expander, [list(gs), gv]) catch { _ => Nil }
               list3(sym("let*"), binds.result(), body)
             },
             simple: true,
@@ -271,7 +300,11 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
 
 ///|
 /// Store function taking (args... value) given as a symbol (DEFSETF).
-fn le__store_fn_place_v(head : Value, args : Array[Value], upd : Value) -> LePlace {
+fn le__store_fn_place_v(
+  head : Value,
+  args : Array[Value],
+  upd : Value,
+) -> LePlace {
   {
     args,
     access: a => le__call_form(head, a),
@@ -347,7 +380,7 @@ fn le__m_setf(form : Value, env : LeEnv) -> Value raise {
   let r = Collector::new()
   let mut l = cdr(form)
   let mut n = 0
-  while l is Cons({ car: place, cdr: Cons({ car: v, cdr: rest }) }) {
+  while l is Cons({ car: place, cdr: Cons({ car: v, cdr: rest, }), }) {
     r.add(le__setf1(place, v, env))
     n += 1
     l = rest
@@ -397,23 +430,18 @@ fn le__m_decf(form : Value, env : LeEnv) -> Value raise {
 ///|
 fn le__m_push(form : Value, env : LeEnv) -> Value raise {
   let g = le__gensym("item")
-  le__rmw(caddr(form), env, [list2(g, cadr(form))], a => list3(
-    sym("cons"),
-    g,
-    a,
-  ))
+  le__rmw(caddr(form), env, [list2(g, cadr(form))], a => {
+    list3(sym("cons"), g, a)
+  })
 }
 
 ///|
 fn le__m_pushnew(form : Value, env : LeEnv) -> Value raise {
   let g = le__gensym("item")
   let keys = cdddr(form)
-  le__rmw(caddr(form), env, [list2(g, cadr(form))], a => list_star([
-    sym("adjoin"),
-    g,
-    a,
-    keys,
-  ]))
+  le__rmw(caddr(form), env, [list2(g, cadr(form))], a => {
+    list_star([sym("adjoin"), g, a, keys])
+  })
 }
 
 ///|
@@ -469,7 +497,7 @@ fn le__m_remf(form : Value, env : LeEnv) -> Value raise {
 fn le__m_shiftf(form : Value, env : LeEnv) -> Value raise {
   let items = list_to_array(cdr(form))
   let newval = items[items.length() - 1]
-  let places = items[0:items.length() - 1].to_array()
+  let places = items[0:items.length() - 1].to_owned()
   let binds = []
   let ps : Array[(LePlace, Array[Value])] = []
   let olds = []
@@ -535,7 +563,7 @@ fn le__m_defsetf(form : Value, _env : LeEnv) -> Value raise {
   match cddr(form) {
     Cons({ car: Sym(_) as upd, .. }) =>
       list3(sym("si::defsetf-short"), le__quote(name), le__quote(upd))
-    Cons({ car: ll, cdr: Cons({ car: stores, cdr: body }) }) =>
+    Cons({ car: ll, cdr: Cons({ car: stores, cdr: body, }), }) =>
       // (defsetf name ll (store) body): expander (lambda (args store) ...)
       list3(
         sym("si::defsetf-long"),

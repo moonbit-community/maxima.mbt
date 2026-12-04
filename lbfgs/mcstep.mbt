@@ -2,10 +2,23 @@
 // share/lbfgs/mcstep.lisp (f2cl translation of L-BFGS (Nocedal's LBFGS.F and MCSRCH.F)).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from L-BFGS routine MCSTEP (share/lbfgs/mcstep.lisp).
-pub fn mcstep(stx : Double, fx : Double, dx : Double, sty : Double, fy : Double, dy : Double, stp : Double, fp : Double, dp : Double, brackt : Bool, stpmin : Double, stpmax : Double, info : Int) -> (Double, Double, Double, Double, Double, Double, Double, Bool, Int) {
+pub fn mcstep(
+  stx : Double,
+  fx : Double,
+  dx : Double,
+  sty : Double,
+  fy : Double,
+  dy : Double,
+  stp : Double,
+  fp : Double,
+  dp : Double,
+  brackt : Bool,
+  stpmin : Double,
+  stpmax : Double,
+  info : Int32,
+) -> (Double, Double, Double, Double, Double, Double, Double, Bool, Int32) {
   let mut stx = stx
   let mut fx = fx
   let mut dx = dx
@@ -27,97 +40,97 @@ pub fn mcstep(stx : Double, fx : Double, dx : Double, sty : Double, fy : Double,
   let mut theta : Double = 0.0
   let mut bound : Bool = false
   info = 0
-  if (brackt && ((stp <= (d_min(stx, sty))) || (stp >= (d_max(stx, sty))))) || ((dx * (stp - stx)) >= 0.0) || (stpmax < stpmin) {
+  if (brackt && (stp <= d_min(stx, sty) || stp >= d_max(stx, sty))) ||
+    dx * (stp - stx) >= 0.0 ||
+    stpmax < stpmin {
     return (stx, fx, dx, sty, fy, dy, stp, brackt, info)
   }
-  sgnd = dp * (dx / (d_abs(dx)))
+  sgnd = dp * (dx / d_abs(dx))
   if fp > fx {
     info = 1
     bound = true
-    theta = (((3.0 * (fx - fp)) / (stp - stx)) + dx) + dp
+    theta = 3.0 * (fx - fp) / (stp - stx) + dx + dp
     s = d_max(d_max(d_abs(theta), d_abs(dx)), d_abs(dp))
-    gamma = s * (f_sqrt(((d_sq(theta / s)) - ((dx / s) * (dp / s)))))
+    gamma = s * f_sqrt(d_sq(theta / s) - dx / s * (dp / s))
     if stp < stx {
       gamma = -gamma
     }
-    p = (gamma - dx) + theta
-    q = ((gamma - dx) + gamma) + dp
+    p = gamma - dx + theta
+    q = gamma - dx + gamma + dp
     r = p / q
-    stpc = stx + (r * (stp - stx))
-    stpq = stx + (((dx / (((fx - fp) / (stp - stx)) + dx)) / 2.0) * (stp - stx))
-    if (d_abs((stpc + (-stx)))) < (d_abs((stpq + (-stx)))) {
+    stpc = stx + r * (stp - stx)
+    stpq = stx + dx / ((fx - fp) / (stp - stx) + dx) / 2.0 * (stp - stx)
+    if d_abs(stpc + -stx) < d_abs(stpq + -stx) {
       stpf = stpc
     } else {
-      stpf = stpc + ((stpq - stpc) / 2.0)
+      stpf = stpc + (stpq - stpc) / 2.0
     }
     brackt = true
   } else if sgnd < 0.0 {
     info = 2
     bound = false
-    theta = (((3.0 * (fx - fp)) / (stp - stx)) + dx) + dp
+    theta = 3.0 * (fx - fp) / (stp - stx) + dx + dp
     s = d_max(d_max(d_abs(theta), d_abs(dx)), d_abs(dp))
-    gamma = s * (f_sqrt(((d_sq(theta / s)) - ((dx / s) * (dp / s)))))
+    gamma = s * f_sqrt(d_sq(theta / s) - dx / s * (dp / s))
     if stp > stx {
       gamma = -gamma
     }
-    p = (gamma - dp) + theta
-    q = ((gamma - dp) + gamma) + dx
+    p = gamma - dp + theta
+    q = gamma - dp + gamma + dx
     r = p / q
-    stpc = stp + (r * (stx - stp))
-    stpq = stp + ((dp / (dp - dx)) * (stx - stp))
-    if (d_abs((stpc + (-stp)))) > (d_abs((stpq + (-stp)))) {
+    stpc = stp + r * (stx - stp)
+    stpq = stp + dp / (dp - dx) * (stx - stp)
+    if d_abs(stpc + -stp) > d_abs(stpq + -stp) {
       stpf = stpc
     } else {
       stpf = stpq
     }
     brackt = true
-  } else if (d_abs(dp)) < (d_abs(dx)) {
+  } else if d_abs(dp) < d_abs(dx) {
     info = 3
     bound = true
-    theta = (((3.0 * (fx - fp)) / (stp - stx)) + dx) + dp
+    theta = 3.0 * (fx - fp) / (stp - stx) + dx + dp
     s = d_max(d_max(d_abs(theta), d_abs(dx)), d_abs(dp))
-    gamma = s * (f_sqrt(d_max(0.0, ((d_sq(theta / s)) - ((dx / s) * (dp / s))))))
+    gamma = s * f_sqrt(d_max(0.0, d_sq(theta / s) - dx / s * (dp / s)))
     if stp > stx {
       gamma = -gamma
     }
-    p = (gamma - dp) + theta
-    q = (gamma + (dx - dp)) + gamma
+    p = gamma - dp + theta
+    q = gamma + (dx - dp) + gamma
     r = p / q
-    if (r < 0.0) && (gamma != 0.0) {
-      stpc = stp + (r * (stx - stp))
+    if r < 0.0 && gamma != 0.0 {
+      stpc = stp + r * (stx - stp)
     } else if stp > stx {
       stpc = stpmax
     } else {
       stpc = stpmin
     }
-    stpq = stp + ((dp / (dp - dx)) * (stx - stp))
+    stpq = stp + dp / (dp - dx) * (stx - stp)
     if brackt {
-      if (d_abs((stp + (-stpc)))) < (d_abs((stp + (-stpq)))) {
+      if d_abs(stp + -stpc) < d_abs(stp + -stpq) {
         stpf = stpc
       } else {
         stpf = stpq
       }
+    } else if d_abs(stp + -stpc) > d_abs(stp + -stpq) {
+      stpf = stpc
     } else {
-      if (d_abs((stp + (-stpc)))) > (d_abs((stp + (-stpq)))) {
-        stpf = stpc
-      } else {
-        stpf = stpq
-      }
+      stpf = stpq
     }
   } else {
     info = 4
     bound = false
     if brackt {
-      theta = (((3.0 * (fp - fy)) / (sty - stp)) + dy) + dp
+      theta = 3.0 * (fp - fy) / (sty - stp) + dy + dp
       s = d_max(d_max(d_abs(theta), d_abs(dy)), d_abs(dp))
-      gamma = s * (f_sqrt(((d_sq(theta / s)) - ((dy / s) * (dp / s)))))
+      gamma = s * f_sqrt(d_sq(theta / s) - dy / s * (dp / s))
       if stp > sty {
         gamma = -gamma
       }
-      p = (gamma - dp) + theta
-      q = ((gamma - dp) + gamma) + dy
+      p = gamma - dp + theta
+      q = gamma - dp + gamma + dy
       r = p / q
-      stpc = stp + (r * (sty - stp))
+      stpc = stp + r * (sty - stp)
       stpf = stpc
     } else if stp > stx {
       stpf = stpmax
@@ -144,9 +157,9 @@ pub fn mcstep(stx : Double, fx : Double, dx : Double, sty : Double, fy : Double,
   stp = stpf
   if brackt && bound {
     if sty > stx {
-      stp = d_min((stx + (0.66 * (sty - stx))), stp)
+      stp = d_min(stx + 0.66 * (sty - stx), stp)
     } else {
-      stp = d_max((stx + (0.66 * (sty - stx))), stp)
+      stp = d_max(stx + 0.66 * (sty - stx), stp)
     }
   }
   (stx, fx, dx, sty, fy, dy, stp, brackt, info)

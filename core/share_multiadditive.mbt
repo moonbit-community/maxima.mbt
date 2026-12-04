@@ -19,7 +19,13 @@ fn multiadditive(e : Value) -> Value raise {
     let op = mop(e)
     let mut args = margs(e)
     args = mapcar(
-      s => if op_equalp(s, list1(q_mplus)).truthy() { margs(s) } else { list1(s) },
+      s => {
+        if op_equalp(s, list1(q_mplus)).truthy() {
+          margs(s)
+        } else {
+          list1(s)
+        }
+      },
       args,
     )
     args = cartesian_product(args)

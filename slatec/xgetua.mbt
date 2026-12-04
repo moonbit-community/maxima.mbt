@@ -2,13 +2,12 @@
 // src/numerical/slatec/xgetua.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine XGETUA (numerical/slatec/xgetua.lisp).
-pub fn xgetua(iunita : FixedArray[Int], n : Int) -> Int {
+pub fn xgetua(iunita : FixedArray[Int32], n : Int32) -> Int32 {
   let mut n = n
-  let mut index_ : Int = 0
-  let mut i : Int = 0
+  let mut index_ : Int32 = 0
+  let mut i : Int32 = 0
   n = j4save(5, 0, false)
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
   i = 1

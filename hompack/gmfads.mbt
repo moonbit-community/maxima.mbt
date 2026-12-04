@@ -2,10 +2,15 @@
 // share/{hompack/lisp,lapack/blas}/gmfads.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine GMFADS (share/{hompack/lisp,lapack/blas}/gmfads.lisp).
-pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : FixedArray[Int]) -> Unit {
+pub fn gmfads(
+  nn : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  nwk : Int32,
+  maxa : FixedArray[Int32],
+) -> Unit {
   let mut bet : Double = 0.0
   let mut del : Double = 0.0
   let mut dj : Double = 0.0
@@ -19,37 +24,37 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
   let mut xt2 : Double = 0.0
   let mut zet : Double = 0.0
   let mut zet1 : Double = 0.0
-  let mut i : Int = 0
-  let mut i0 : Int = 0
-  let mut i1 : Int = 0
-  let mut i2 : Int = 0
-  let mut i3 : Int = 0
-  let mut i4 : Int = 0
-  let mut j : Int = 0
-  let mut j1 : Int = 0
-  let mut k : Int = 0
-  let mut k1 : Int = 0
-  let mut k2 : Int = 0
-  let mut kh : Int = 0
-  let mut kl : Int = 0
-  let mut kn : Int = 0
-  let mut ku : Int = 0
-  let mut kz : Int = 0
-  let mut l : Int = 0
-  let mut l1 : Int = 0
-  let mut l2 : Int = 0
-  let mut l3 : Int = 0
-  let mut m : Int = 0
-  let mut m1 : Int = 0
-  let mut n1 : Int = 0
-  let mut nnn : Int = 0
-  g = (Float::from_double(0.0)).to_double()
-  gam = (Float::from_double(0.0)).to_double()
+  let mut i : Int32 = 0
+  let mut i0 : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut i3 : Int32 = 0
+  let mut i4 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut j1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut kh : Int32 = 0
+  let mut kl : Int32 = 0
+  let mut kn : Int32 = 0
+  let mut ku : Int32 = 0
+  let mut kz : Int32 = 0
+  let mut l : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut l3 : Int32 = 0
+  let mut m : Int32 = 0
+  let mut m1 : Int32 = 0
+  let mut n1 : Int32 = 0
+  let mut nnn : Int32 = 0
+  g = Float::from_double(0.0).to_double()
+  gam = Float::from_double(0.0).to_double()
   let mut cnt2 = i_max(0, (nn - 1 + 1) / 1)
   i = 1
   while cnt2 > 0 {
     k = maxa[i - 1]
-    g = g + (a[a_off + (k - 1)] * a[a_off + (k - 1)])
+    g = g + a[a_off + (k - 1)] * a[a_off + (k - 1)]
     gam1 = d_abs(a[a_off + (k - 1)])
     if gam1 > gam {
       gam = gam1
@@ -57,13 +62,13 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
     i = i + 1
     cnt2 = cnt2 - 1
   }
-  zet = (Float::from_double(0.0)).to_double()
+  zet = Float::from_double(0.0).to_double()
   let mut cnt3 = i_max(0, (nn - 1 + 1) / 1)
   i = 1
   while cnt3 > 0 {
     tb4~: while true {
       k = maxa[i - 1]
-      k1 = maxa[(i + 1) - 1] - 1
+      k1 = maxa[i + 1 - 1] - 1
       k2 = k1 - k
       if k2 == 0 {
         break tb4~
@@ -72,7 +77,10 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
       let mut cnt5 = i_max(0, (k1 - l + 1) / 1)
       j = l
       while cnt5 > 0 {
-        g = g + ((((Float::from_double(2.0)).to_double()) * a[a_off + (j - 1)]) * a[a_off + (j - 1)])
+        g = g +
+          Float::from_double(2.0).to_double() *
+          a[a_off + (j - 1)] *
+          a[a_off + (j - 1)]
         zet1 = d_abs(a[a_off + (j - 1)])
         if zet1 > zet {
           zet = zet1
@@ -85,7 +93,7 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
     i = i + 1
     cnt3 = cnt3 - 1
   }
-  zet = zet / (nn.to_double())
+  zet = zet / nn.to_double()
   del = d1mach(4)
   bet = del
   if zet > bet {
@@ -95,7 +103,7 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
     bet = gam
   }
   g = f_sqrt(g)
-  if g > ((Float::from_double(1.0)).to_double()) {
+  if g > Float::from_double(1.0).to_double() {
     del = del * g
   }
   let mut cnt6 = i_max(0, (nn - 1 + 1) / 1)
@@ -108,7 +116,7 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
           n1 = i - 1
           kn = maxa[i - 1]
           kl = kn + 1
-          ku = maxa[(i + 1) - 1] - 1
+          ku = maxa[i + 1 - 1] - 1
           kh = ku - kl
           phi = a[a_off + (kn - 1)]
           if kh < 0 {
@@ -122,7 +130,8 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
           while cnt9 > 0 {
             k2 = k2 - 1
             kz = maxa[k2 - 1]
-            phi = phi + (((-a[a_off + (j - 1)]) * a[a_off + (j - 1)]) * a[a_off + (kz - 1)])
+            phi = phi +
+              -a[a_off + (j - 1)] * a[a_off + (j - 1)] * a[a_off + (kz - 1)]
             j = j + 1
             cnt9 = cnt9 - 1
           }
@@ -132,7 +141,7 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
         1 => {
           phi = d_abs(phi)
           l = i + 1
-          the_ = (Float::from_double(0.0)).to_double()
+          the_ = Float::from_double(0.0).to_double()
           nnn = nn + 1
           if l == nnn {
             pc8 = 2
@@ -146,8 +155,8 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
               match pc12 {
                 0 => {
                   l1 = maxa[j - 1]
-                  l2 = maxa[(j + 1) - 1]
-                  l3 = (l2 - l1) - 1
+                  l2 = maxa[j + 1 - 1]
+                  l3 = l2 - l1 - 1
                   m = j - i
                   if l3 < m {
                     break tb11~
@@ -164,7 +173,7 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
                       i0 = maxa[j1 - 1]
                       i1 = maxa[l - 1]
                       i2 = i - j1
-                      i3 = (i1 - kn) - 1
+                      i3 = i1 - kn - 1
                       i4 = j - j1
                       if i3 < i2 {
                         break tb14~
@@ -172,9 +181,10 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
                       if l3 < i4 {
                         break tb14~
                       }
-                      xt1 = a[a_off + ((kn + i2) - 1)]
-                      xt2 = a[a_off + ((l1 + i4) - 1)]
-                      a[a_off + (m1 - 1)] = a[a_off + (m1 - 1)] + (((-xt1) * xt2) * a[a_off + (i0 - 1)])
+                      xt1 = a[a_off + (kn + i2 - 1)]
+                      xt2 = a[a_off + (l1 + i4 - 1)]
+                      a[a_off + (m1 - 1)] = a[a_off + (m1 - 1)] +
+                        -xt1 * xt2 * a[a_off + (i0 - 1)]
                       break tb14~
                     }
                     j1 = j1 + 1
@@ -200,7 +210,7 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
           continue tb7~
         }
         2 => {
-          the_ = (the_ * the_) / bet
+          the_ = the_ * the_ / bet
           dj = del
           if phi > dj {
             dj = phi
@@ -217,8 +227,8 @@ pub fn gmfads(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
           while cnt15 > 0 {
             tb16~: while true {
               l1 = maxa[j - 1]
-              l2 = maxa[(j + 1) - 1]
-              l3 = (l2 - l1) - 1
+              l2 = maxa[j + 1 - 1]
+              l3 = l2 - l1 - 1
               m = j - i
               if l3 < m {
                 break tb16~

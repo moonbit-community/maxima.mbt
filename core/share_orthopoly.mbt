@@ -27,12 +27,15 @@ fn share_orthopoly__oddp(n : Value) -> Bool raise {
 ///|
 /// Build a form from a Lisp-syntax template, replacing the placeholder
 /// symbols in `binds` (like backquote with commas).
-fn share_orthopoly__tmpl(s : String, binds : Array[(String, Value)]) -> Value raise {
+fn share_orthopoly__tmpl(
+  s : String,
+  binds : Array[(String, Value)],
+) -> Value raise {
   let t = lread(s)
   let syms = binds.map(b => (sym(b.0), b.1))
   fn go_(x : Value) -> Value {
     match x {
-      Cons({ car, cdr }) => cons(go_(car), go_(cdr))
+      Cons({ car, cdr, }) => cons(go_(car), go_(cdr))
       Sym(_) => {
         for b in syms {
           if eq(x, b.0) {
@@ -69,8 +72,7 @@ fn maxima_to_lisp_complex_float(a : Value) -> Value raise {
 ///|
 fn xcomplexp(a : Value) -> Value raise {
   lbool(
-    floatp(a) ||
-    (complexp(a) && (floatp(realpart(a)) || floatp(imagpart(a)))),
+    floatp(a) || (complexp(a) && (floatp(realpart(a)) || floatp(imagpart(a)))),
   )
 }
 
@@ -140,7 +142,7 @@ fn d_intervalp(a : Value) -> Value raise {
 }
 
 ///|
-fn interval_mult(x : Value, a : Value, dx? : Value = Nil) -> Value raise {
+fn interval_mult(x : Value, a : Value, dx~ : Value = Nil) -> Value raise {
   let dx : Value = if dx is Nil { Fix(0L) } else { dx }
   if d_intervalp(a).truthy() && !d_intervalp(x).truthy() {
     let mut p = nth(1, a)
@@ -260,7 +262,12 @@ fn use_float(a : Value) -> Value raise {
 }
 
 ///|
-fn d_hypergeo11(a : Value, b : Value, x : Value, n : Value) -> (Value, Value) raise {
+fn d_hypergeo11(
+  a : Value,
+  b : Value,
+  x : Value,
+  n : Value,
+) -> (Value, Value) raise {
   if like(x, Fix(0L)).truthy() {
     (Fix(1L), Nil)
   } else if integerp(n) && num_gt(n, Fix(-1L)) {
@@ -463,7 +470,12 @@ fn dimension_pochhammer(form : Value, result : Value) -> Value raise {
 }
 
 ///|
-fn pochhammer_quotient(a : Value, b : Value, x : Value, n : Value) -> Value raise {
+fn pochhammer_quotient(
+  a : Value,
+  b : Value,
+  x : Value,
+  n : Value,
+) -> Value raise {
   if mminusp(n).truthy() {
     pochhammer_quotient(b, a, x, neg(n))
   } else if integerp(n) && use_float(list([a, b, x])).truthy() {
@@ -493,15 +505,16 @@ fn use_hypergeo(n : Value, x : Value) -> Value raise {
 
 ///|
 fn d_jacobi_p(n : Value, a : Value, b : Value, x : Value) -> Value raise {
-  if integerp(a) &&
-    integerp(n) &&
-    num_le(num_neg(n), a) &&
-    num_lt(a, Fix(0L)) {
+  if integerp(a) && integerp(n) && num_le(num_neg(n), a) && num_lt(a, Fix(0L)) {
     // For (- n) <= a < 0, avoid problems with (a + k) in denominator of
     // unsimplified expression.
     let a_gensym = gensym(prefix="a")
     d_ratsimp(
-      d_substitute(a, a_gensym, expr=d_ratsimp(jacobi_p_1(n, a_gensym, b, x), Nil)),
+      d_substitute(
+        a,
+        a_gensym,
+        expr=d_ratsimp(jacobi_p_1(n, a_gensym, b, x), Nil),
+      ),
       Nil,
     )
   } else {
@@ -521,10 +534,7 @@ fn jacobi_p_1(n : Value, a : Value, b : Value, x : Value) -> Value raise {
       n,
     )
     let e = if e.truthy() {
-      num_add(
-        e,
-        share_orthopoly__sbcl_mul4(n, num_abs(f)),
-      )
+      num_add(e, share_orthopoly__sbcl_mul4(n, num_abs(f)))
     } else {
       Nil
     }
@@ -577,7 +587,11 @@ fn d_ultraspherical(n : Value, a : Value, x : Value) -> Value raise {
     num_le(c, Fix(0L)) {
     let a_gensym = gensym(prefix="a")
     d_ratsimp(
-      d_substitute(a, a_gensym, expr=d_ratsimp(ultraspherical_1(n, a_gensym, x), Nil)),
+      d_substitute(
+        a,
+        a_gensym,
+        expr=d_ratsimp(ultraspherical_1(n, a_gensym, x), Nil),
+      ),
       Nil,
     )
   } else {
@@ -597,10 +611,7 @@ fn ultraspherical_1(n : Value, a : Value, x : Value) -> Value raise {
       n,
     )
     let e = if e.truthy() {
-      num_add(
-        e,
-        share_orthopoly__sbcl_mul4(n, num_abs(f)),
-      )
+      num_add(e, share_orthopoly__sbcl_mul4(n, num_abs(f)))
     } else {
       Nil
     }
@@ -657,7 +668,12 @@ fn d_chebyshev_t(n : Value, x : Value) -> Value raise {
 }
 
 ///|
-fn share_orthopoly__tex1(name : String, x : Value, l : Value, r : Value) -> Value raise {
+fn share_orthopoly__tex1(
+  name : String,
+  x : Value,
+  l : Value,
+  r : Value,
+) -> Value raise {
   tex_sub_and_super_scripted_function(
     Str(name),
     list1(Fix(0L)),
@@ -672,7 +688,11 @@ fn share_orthopoly__tex1(name : String, x : Value, l : Value, r : Value) -> Valu
 }
 
 ///|
-fn share_orthopoly__dim1(name : String, form : Value, result : Value) -> Value raise {
+fn share_orthopoly__dim1(
+  name : String,
+  form : Value,
+  result : Value,
+) -> Value raise {
   dimension_function(
     dimension_sub_and_super_scripted_function(
       sym(invert_case(name)),
@@ -769,7 +789,7 @@ fn dimension_legendre_q(form : Value, result : Value) -> Value raise {
 }
 
 ///|
-fn share_orthopoly__sgn(odd : Bool, a : Int) -> Value {
+fn share_orthopoly__sgn(odd : Bool, a : Int32) -> Value {
   if odd {
     int(a)
   } else {
@@ -865,10 +885,7 @@ fn assoc_legendre_q_nn(n : Value, x : Value) -> Value raise {
 /// Use degree recursion to find the assoc_legendre_q function.
 /// See A&S 8.5.3. For negative order, see A&S 8.2.6.
 fn d_assoc_legendre_q(n : Value, m : Value, x : Value) -> Value raise {
-  if integerp(n) &&
-    num_gt(n, Fix(-1L)) &&
-    integerp(m) &&
-    num_le(num_abs(m), n) {
+  if integerp(n) && num_gt(n, Fix(-1L)) && integerp(m) && num_le(num_abs(m), n) {
     if num_lt(m, Fix(0L)) {
       mul2(
         div(factorial(num_add(n, m)), factorial(num_sub(n, m))),
@@ -978,11 +995,7 @@ fn d_assoc_legendre_p(n : Value, m : Value, x : Value) -> Value raise {
         d = mul2(d, power(sub(Fix(1L), mul2(x, x)), div(m, Fix(2L))))
       }
       dx = 4
-      f = d_ultraspherical(
-        num_sub(n, m),
-        add2(m, rat(Fix(1L), Fix(2L))),
-        x,
-      )
+      f = d_ultraspherical(num_sub(n, m), add2(m, rat(Fix(1L), Fix(2L))), x)
     }
   } else {
     d = Fix(1L)
@@ -1040,7 +1053,11 @@ fn d_hermite(n : Value, x : Value) -> Value raise {
       f = f1
       e = e1
       d = muln_([
-        if oddp(n) { Fix(-1L) } else { Fix(1L) },
+        if oddp(n) {
+          Fix(-1L)
+        } else {
+          Fix(1L)
+        },
         factorial(num_mul(Fix(2L), n)),
         div(Fix(1L), factorial(n)),
       ])
@@ -1055,7 +1072,11 @@ fn d_hermite(n : Value, x : Value) -> Value raise {
       f = f1
       e = e1
       d = muln_([
-        if oddp(n) { Fix(-1L) } else { Fix(1L) },
+        if oddp(n) {
+          Fix(-1L)
+        } else {
+          Fix(1L)
+        },
         factorial(num_add(Fix(1L), num_mul(Fix(2L), n))),
         Fix(2L),
         x,
@@ -1081,13 +1102,14 @@ fn dimension_hermite(form : Value, result : Value) -> Value raise {
 ///|
 /// See A & S 22.5.54, page 780.
 fn d_gen_laguerre(n : Value, a : Value, x : Value) -> Value raise {
-  if integerp(a) &&
-    integerp(n) &&
-    num_le(num_neg(n), a) &&
-    num_lt(a, Fix(0L)) {
+  if integerp(a) && integerp(n) && num_le(num_neg(n), a) && num_lt(a, Fix(0L)) {
     let a_gensym = gensym(prefix="a")
     d_ratsimp(
-      d_substitute(a, a_gensym, expr=d_ratsimp(gen_laguerre_1(n, a_gensym, x), Nil)),
+      d_substitute(
+        a,
+        a_gensym,
+        expr=d_ratsimp(gen_laguerre_1(n, a_gensym, x), Nil),
+      ),
       Nil,
     )
   } else {
@@ -1101,10 +1123,7 @@ fn gen_laguerre_1(n : Value, a : Value, x : Value) -> Value raise {
     let d = pochhammer_quotient(add2(a, Fix(1L)), Fix(1L), x, n)
     let (f, e) = d_hypergeo11(mul2(Fix(-1L), n), add2(Fix(1L), a), x, n)
     let e = if e.truthy() {
-      num_add(
-        e,
-        share_orthopoly__sbcl_mul4(num_abs(f), n),
-      )
+      num_add(e, share_orthopoly__sbcl_mul4(num_abs(f), n))
     } else {
       Nil
     }
@@ -1270,11 +1289,7 @@ fn p__fun(n : Value, x : Value) -> Value raise {
       num_sub(n, m2),
       num_sub(n, num_add(m2, Fix(1L))),
     ])
-    let den = num_prod([
-      Fix(4L),
-      num_add(m2, Fix(1L)),
-      num_add(m2, Fix(2L)),
-    ])
+    let den = num_prod([Fix(4L), num_add(m2, Fix(1L)), num_add(m2, Fix(2L))])
     w = div(mul2(w, div(num, den)), x2)
     s = add2(s, w)
     m = num_add(m, Fix(1L))
@@ -1298,11 +1313,7 @@ fn q__fun(n : Value, x : Value) -> Value raise {
       num_sub(n, num_add(m2, Fix(1L))),
       num_sub(n, num_add(m2, Fix(2L))),
     ])
-    let den = num_prod([
-      Fix(4L),
-      num_add(m2, Fix(3L)),
-      num_add(m2, Fix(2L)),
-    ])
+    let den = num_prod([Fix(4L), num_add(m2, Fix(3L)), num_add(m2, Fix(2L))])
     w = div(mul2(w, div(num, den)), x2)
     s = add2(s, w)
     m = num_add(m, Fix(1L))
@@ -1356,7 +1367,11 @@ fn d_spherical_bessel_j(n : Value, x : Value) -> Value raise {
     )
   } else if integerp(n) {
     mul2(
-      if oddp(n) { Fix(-1L) } else { Fix(1L) },
+      if oddp(n) {
+        Fix(-1L)
+      } else {
+        Fix(1L)
+      },
       d_spherical_bessel_y(num_neg(num_add(n, Fix(1L))), x),
     )
   } else {
@@ -1371,7 +1386,10 @@ fn tex_spherical_bessel_j(x : Value, l : Value, r : Value) -> Value raise {
 
 ///|
 fn dimension_spherical_bessel_j(form : Value, result : Value) -> Value raise {
-  let form1 = list2(list3(sym(invert_case("$j")), q_simp, q_array), nth(1, form))
+  let form1 = list2(
+    list3(sym(invert_case("$j")), q_simp, q_array),
+    nth(1, form),
+  )
   dimension_function(list2(list2(form1, q_simp), nth(2, form)), result)
 }
 
@@ -1383,7 +1401,11 @@ fn d_spherical_bessel_y(n : Value, x : Value) -> Value raise {
   } else if integerp(n) && num_gt(n, Fix(-1L)) {
     let xt = add2(x, div(mul2(n, q_d__pctpi), Fix(2L)))
     mul2(
-      if oddp(n) { Fix(1L) } else { Fix(-1L) },
+      if oddp(n) {
+        Fix(1L)
+      } else {
+        Fix(-1L)
+      },
       div(
         sub(
           mul2(p__fun(n, x), simplify(mk(q_p_cos, [xt]))),
@@ -1394,7 +1416,11 @@ fn d_spherical_bessel_y(n : Value, x : Value) -> Value raise {
     )
   } else if integerp(n) {
     mul2(
-      if oddp(n) { Fix(1L) } else { Fix(-1L) },
+      if oddp(n) {
+        Fix(1L)
+      } else {
+        Fix(-1L)
+      },
       d_spherical_bessel_j(num_neg(num_add(n, Fix(1L))), x),
     )
   } else {
@@ -1409,7 +1435,10 @@ fn tex_spherical_bessel_y(x : Value, l : Value, r : Value) -> Value raise {
 
 ///|
 fn dimension_spherical_bessel_y(form : Value, result : Value) -> Value raise {
-  let form1 = list2(list3(sym(invert_case("$y")), q_simp, q_array), nth(1, form))
+  let form1 = list2(
+    list3(sym(invert_case("$y")), q_simp, q_array),
+    nth(1, form),
+  )
   dimension_function(list2(list2(form1, q_simp), nth(2, form)), result)
 }
 
@@ -1440,13 +1469,22 @@ fn assoc_leg_cos(n : Value, m : Value, x : Value) -> Value raise {
 }
 
 ///|
-fn d_spherical_harmonic(n : Value, m : Value, th : Value, p : Value) -> Value raise {
+fn d_spherical_harmonic(
+  n : Value,
+  m : Value,
+  th : Value,
+  p : Value,
+) -> Value raise {
   if integerp(n) && integerp(m) && num_gt(n, Fix(-1L)) {
     if num_gt(num_abs(m), n) {
       Fix(0L)
     } else if num_lt(m, Fix(0L)) {
       interval_mult(
-        if oddp(m) { Fix(-1L) } else { Fix(1L) },
+        if oddp(m) {
+          Fix(-1L)
+        } else {
+          Fix(1L)
+        },
         d_spherical_harmonic(n, num_neg(m), th, mul2(Fix(-1L), p)),
       )
     } else {
@@ -1569,7 +1607,12 @@ fn hypergeo11_float(n : Value, b : Value, x : Value) -> (Value, Value) raise {
 }
 
 ///|
-fn hypergeo21_float(n : Value, b : Value, c : Value, x : Value) -> (Value, Value) raise {
+fn hypergeo21_float(
+  n : Value,
+  b : Value,
+  c : Value,
+  x : Value,
+) -> (Value, Value) raise {
   let size = to_int(num_sub(Fix(1L), n))
   let as_ : Array[Value] = Array::make(size, Flo(0.0))
   let bs : Array[Value] = Array::make(size, Flo(0.0))
@@ -1582,10 +1625,7 @@ fn hypergeo21_float(n : Value, b : Value, c : Value, x : Value) -> (Value, Value
     fs[i] = f0
     let dk = num_add(c, int(i))
     let ak = num_div(
-      num_add(
-        num_add(int(2 * i), c),
-        num_neg(num_mul(x, num_add(b, int(i)))),
-      ),
+      num_add(num_add(int(2 * i), c), num_neg(num_mul(x, num_add(b, int(i))))),
       dk,
     )
     let bk = num_div(num_mul(int(i), num_sub(x, Fix(1L))), dk)
@@ -1795,10 +1835,9 @@ fn d_orthopoly_weight(fn_ : Value, arg : Value) -> Value raise {
   } else if eq(fn_, q_d_laguerre) {
     check_arg_length(fn_, Fix(2L), share_orthopoly__nargs(arg)) |> ignore
     simplify(
-      share_orthopoly__tmpl(
-        "((mlist) ((mexpt) $%e ((mtimes) -1 px)) 0 $inf)",
-        [("px", nth(2, arg))],
-      ),
+      share_orthopoly__tmpl("((mlist) ((mexpt) $%e ((mtimes) -1 px)) 0 $inf)", [
+        ("px", nth(2, arg)),
+      ]),
     )
   } else if eq(fn_, q_d_gen_laguerre) {
     check_arg_length(fn_, Fix(3L), share_orthopoly__nargs(arg)) |> ignore
@@ -1839,7 +1878,9 @@ fn init_share_orthopoly() -> Unit raise {
       let b = args[1]
       if !(atom(b) && integerp(b)) {
         mtell(
-          list1(Str("The value of `pochhammer_max_index' must be an integer.~%")),
+          list1(
+            Str("The value of `pochhammer_max_index' must be an integer.~%"),
+          ),
         )
         |> ignore
         q_munbindp
@@ -1850,52 +1891,44 @@ fn init_share_orthopoly() -> Unit raise {
   )
   |> ignore
   share_orthopoly__grad(
-    q_d_pochhammer,
-    "((x n) ((mtimes) (($pochhammer) x n) ((mplus) ((mtimes) -1 ((mqapply) (($psi array) 0) x)) ((mqapply) (($psi array) 0) ((mplus) n x)))) ((mtimes) (($pochhammer) x n) ((mqapply) (($psi array) 0) ((mplus) n x))))",
+    q_d_pochhammer, "((x n) ((mtimes) (($pochhammer) x n) ((mplus) ((mtimes) -1 ((mqapply) (($psi array) 0) x)) ((mqapply) (($psi array) 0) ((mplus) n x)))) ((mtimes) (($pochhammer) x n) ((mqapply) (($psi array) 0) ((mplus) n x))))",
   )
   putprop(q_d_pochhammer, q_tex_pochhammer, q_tex) |> ignore
   setf_get(q_d_pochhammer, q_dimension, q_dimension_pochhammer) |> ignore
   share_orthopoly__grad(
-    q_d_jacobi_p,
-    "((n a b x) ((unk) first jacobi_p) ((unk) second jacobi_p) ((unk) third jacobi_p) ((mtimes) ((mexpt) ((mplus) a b ((mtimes) 2 n)) -1) ((mplus) ((mtimes) 2 (($unit_step) n) ((mplus) a n) ((mplus) b n) (($jacobi_p) ((mplus) -1 n) a b x)) ((mtimes) n (($jacobi_p) n a b x) ((mplus) a ((mtimes) -1 b) ((mtimes) ((mplus) ((mtimes) -1 a) ((mtimes) -1 b) ((mtimes) -2 n)) x)))) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1)))",
+    q_d_jacobi_p, "((n a b x) ((unk) first jacobi_p) ((unk) second jacobi_p) ((unk) third jacobi_p) ((mtimes) ((mexpt) ((mplus) a b ((mtimes) 2 n)) -1) ((mplus) ((mtimes) 2 (($unit_step) n) ((mplus) a n) ((mplus) b n) (($jacobi_p) ((mplus) -1 n) a b x)) ((mtimes) n (($jacobi_p) n a b x) ((mplus) a ((mtimes) -1 b) ((mtimes) ((mplus) ((mtimes) -1 a) ((mtimes) -1 b) ((mtimes) -2 n)) x)))) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1)))",
   )
   putprop(q_d_jacobi_p, q_tex_jacobi_poly, q_tex) |> ignore
   setf_get(q_d_jacobi_p, q_dimension, q_dimension_jacobi_p) |> ignore
   share_orthopoly__grad(
-    q_d_ultraspherical,
-    "((n a x) ((unk) first ultraspherical) ((unk) second ultrapsherical) ((mtimes) ((mplus) ((mtimes) (($unit_step) n) ((mplus) -1 ((mtimes) 2 a) n) (($ultraspherical) ((mplus) -1 n) a x)) ((mtimes) -1 n (($ultraspherical) n a x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1)))",
+    q_d_ultraspherical, "((n a x) ((unk) first ultraspherical) ((unk) second ultrapsherical) ((mtimes) ((mplus) ((mtimes) (($unit_step) n) ((mplus) -1 ((mtimes) 2 a) n) (($ultraspherical) ((mplus) -1 n) a x)) ((mtimes) -1 n (($ultraspherical) n a x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1)))",
   )
   putprop(q_d_ultraspherical, q_tex_ultraspherical, q_tex) |> ignore
   setf_get(q_d_ultraspherical, q_dimension, q_dimension_ultraspherical)
   |> ignore
   share_orthopoly__grad(
-    q_d_chebyshev_t,
-    "((n x) ((unk) first chebyshev_t) ((mtimes) ((mplus) ((mtimes) n (($chebyshev_t) ((mplus) -1 n) x)) ((mtimes) -1 n (($chebyshev_t) n x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1)))",
+    q_d_chebyshev_t, "((n x) ((unk) first chebyshev_t) ((mtimes) ((mplus) ((mtimes) n (($chebyshev_t) ((mplus) -1 n) x)) ((mtimes) -1 n (($chebyshev_t) n x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1)))",
   )
   putprop(q_d_chebyshev_t, q_tex_chebyshev_t, q_tex) |> ignore
   setf_get(q_d_chebyshev_t, q_dimension, q_dimension_chebyshev_t) |> ignore
   share_orthopoly__grad(
-    q_d_chebyshev_u,
-    "((n x) ((unk) first chebyshev_u) ((mtimes) ((mplus) ((mtimes) (($unit_step) n) ((mplus) 1 n) (($chebyshev_u) ((mplus) -1 n) x)) ((mtimes) -1 n (($chebyshev_u) n x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1)))",
+    q_d_chebyshev_u, "((n x) ((unk) first chebyshev_u) ((mtimes) ((mplus) ((mtimes) (($unit_step) n) ((mplus) 1 n) (($chebyshev_u) ((mplus) -1 n) x)) ((mtimes) -1 n (($chebyshev_u) n x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1)))",
   )
   putprop(q_d_chebyshev_u, q_tex_chebyshev_u, q_tex) |> ignore
   setf_get(q_d_chebyshev_u, q_dimension, q_dimension_chebyshev_u) |> ignore
   share_orthopoly__grad(
-    q_d_legendre_p,
-    "((n x) ((unk) first legendre_p) ((mtimes) ((mplus) ((mtimes) n (($legendre_p) ((mplus) -1 n) x)) ((mtimes) -1 n (($legendre_p) n x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1)))",
+    q_d_legendre_p, "((n x) ((unk) first legendre_p) ((mtimes) ((mplus) ((mtimes) n (($legendre_p) ((mplus) -1 n) x)) ((mtimes) -1 n (($legendre_p) n x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1)))",
   )
   putprop(q_d_legendre_p, q_tex_legendre_p, q_tex) |> ignore
   setf_get(q_d_legendre_p, q_dimension, q_dimension_legendre_p) |> ignore
   share_orthopoly__grad(
-    q_d_legendre_q,
-    "((n x) ((unk) first legendre_p) ((mplus) ((mtimes) -1 ((%kron_delta) 0 n) ((mexpt) ((mplus) -1 ((mexpt) x 2)) -1)) ((mtimes) ((mplus) ((mtimes) n (($legendre_q) ((mplus) -1 n) x)) ((mtimes) -1 n (($legendre_q) n x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1))))",
+    q_d_legendre_q, "((n x) ((unk) first legendre_p) ((mplus) ((mtimes) -1 ((%kron_delta) 0 n) ((mexpt) ((mplus) -1 ((mexpt) x 2)) -1)) ((mtimes) ((mplus) ((mtimes) n (($legendre_q) ((mplus) -1 n) x)) ((mtimes) -1 n (($legendre_q) n x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1))))",
   )
   putprop(q_d_legendre_q, q_tex_legendre_q, q_tex) |> ignore
   setf_get(q_d_legendre_q, q_dimension, q_dimension_legendre_q) |> ignore
   // See G & R, 8.733, page 1005 first equation.
   share_orthopoly__grad(
-    q_d_assoc_legendre_q,
-    "((n m x) ((unk) first assoc_legendre_q) ((unk) second assoc_legendre_q) ((mplus) ((mtimes) ((mplus) ((mtimes) -1 ((mplus) 1 ((mtimes) -1 m) n) (($assoc_legendre_q) ((mplus) 1 n) m x)) ((mtimes) ((mplus) 1 n) (($assoc_legendre_q) n m x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1))))",
+    q_d_assoc_legendre_q, "((n m x) ((unk) first assoc_legendre_q) ((unk) second assoc_legendre_q) ((mplus) ((mtimes) ((mplus) ((mtimes) -1 ((mplus) 1 ((mtimes) -1 m) n) (($assoc_legendre_q) ((mplus) 1 n) m x)) ((mtimes) ((mplus) 1 n) (($assoc_legendre_q) n m x) x)) ((mexpt) ((mplus) 1 ((mtimes) -1 ((mexpt) x 2))) -1))))",
   )
   putprop(q_d_assoc_legendre_q, q_tex_assoc_legendre_q, q_tex) |> ignore
   setf_get(q_d_assoc_legendre_q, q_dimension, q_dimension_assoc_legendre_q)
@@ -1903,54 +1936,46 @@ fn init_share_orthopoly() -> Unit raise {
   // For the derivative of the associated legendre p function, see
   // A & S 8.5.4 page 334.
   share_orthopoly__grad(
-    q_d_assoc_legendre_p,
-    "((n m x) ((unk) first assoc_legendre_p) ((unk) second assoc_legendre_p) ((mtimes simp) ((mplus simp) ((mtimes simp) -1 ((mplus simp) m n) (($unit_step) n) (($assoc_legendre_p simp) ((mplus simp) -1 n) m x)) ((mtimes simp) n (($assoc_legendre_p simp) n m x) x)) ((mexpt simp) ((mplus simp) -1 ((mexpt simp) x 2)) -1)))",
+    q_d_assoc_legendre_p, "((n m x) ((unk) first assoc_legendre_p) ((unk) second assoc_legendre_p) ((mtimes simp) ((mplus simp) ((mtimes simp) -1 ((mplus simp) m n) (($unit_step) n) (($assoc_legendre_p simp) ((mplus simp) -1 n) m x)) ((mtimes simp) n (($assoc_legendre_p simp) n m x) x)) ((mexpt simp) ((mplus simp) -1 ((mexpt simp) x 2)) -1)))",
   )
   putprop(q_d_assoc_legendre_p, q_tex_assoc_legendre_p, q_tex) |> ignore
   setf_get(q_d_assoc_legendre_p, q_dimension, q_dimension_assoc_legendre_p)
   |> ignore
   share_orthopoly__grad(
-    q_d_hermite,
-    "((n x) ((unk) first hermite) ((mtimes) 2 n (($hermite) ((mplus) -1 n) x)))",
+    q_d_hermite, "((n x) ((unk) first hermite) ((mtimes) 2 n (($hermite) ((mplus) -1 n) x)))",
   )
   putprop(q_d_hermite, q_tex_hermite, q_tex) |> ignore
   setf_get(q_d_hermite, q_dimension, q_dimension_hermite) |> ignore
   share_orthopoly__grad(
-    q_d_gen_laguerre,
-    "((n a x) ((unk) first gen_laguerre) ((unk) second gen_laguerre) ((mtimes) ((mplus) ((mtimes) -1 ((mplus) a n) (($unit_step) n) (($gen_laguerre) ((mplus) -1 n) a x)) ((mtimes) n (($gen_laguerre) n a x))) ((mexpt) x -1)))",
+    q_d_gen_laguerre, "((n a x) ((unk) first gen_laguerre) ((unk) second gen_laguerre) ((mtimes) ((mplus) ((mtimes) -1 ((mplus) a n) (($unit_step) n) (($gen_laguerre) ((mplus) -1 n) a x)) ((mtimes) n (($gen_laguerre) n a x))) ((mexpt) x -1)))",
   )
   putprop(q_d_gen_laguerre, q_tex_gen_laguerre, q_tex) |> ignore
   setf_get(q_d_gen_laguerre, q_dimension, q_dimension_gen_laguerre) |> ignore
   share_orthopoly__grad(
-    q_d_laguerre,
-    "((n x) ((unk) first laguerre) ((mtimes) ((mplus) ((mtimes) -1 n (($laguerre) ((mplus) -1 n) x)) ((mtimes) n (($laguerre) n x))) ((mexpt) x -1)))",
+    q_d_laguerre, "((n x) ((unk) first laguerre) ((mtimes) ((mplus) ((mtimes) -1 n (($laguerre) ((mplus) -1 n) x)) ((mtimes) n (($laguerre) n x))) ((mexpt) x -1)))",
   )
   putprop(q_d_laguerre, q_tex_laguerre, q_tex) |> ignore
   setf_get(q_d_laguerre, q_dimension, q_dimension_laguerre) |> ignore
   share_orthopoly__grad(
-    q_d_spherical_hankel1,
-    "((n x) ((unk) first spherical_hankel1) ((mplus simp) (($spherical_hankel1) ((mplus) -1 n) x) ((mtimes simp) -1 ((mplus) 1 n) (($spherical_hankel1) n x) ((mexpt) x -1))))",
+    q_d_spherical_hankel1, "((n x) ((unk) first spherical_hankel1) ((mplus simp) (($spherical_hankel1) ((mplus) -1 n) x) ((mtimes simp) -1 ((mplus) 1 n) (($spherical_hankel1) n x) ((mexpt) x -1))))",
   )
   putprop(q_d_spherical_hankel1, q_tex_spherical_hankel_1, q_tex) |> ignore
   setf_get(q_d_spherical_hankel1, q_dimension, q_dimension_spherical_hankel_1)
   |> ignore
   share_orthopoly__grad(
-    q_d_spherical_hankel2,
-    "((n x) ((unk) first spherical_hankel2) ((mplus simp) (($spherical_hankel2) ((mplus) -1 n) x) ((mtimes simp) -1 ((mplus) 1 n) (($spherical_hankel2) n x) ((mexpt) x -1))))",
+    q_d_spherical_hankel2, "((n x) ((unk) first spherical_hankel2) ((mplus simp) (($spherical_hankel2) ((mplus) -1 n) x) ((mtimes simp) -1 ((mplus) 1 n) (($spherical_hankel2) n x) ((mexpt) x -1))))",
   )
   putprop(q_d_spherical_hankel2, q_tex_spherical_hankel_2, q_tex) |> ignore
   setf_get(q_d_spherical_hankel2, q_dimension, q_dimension_spherical_hankel_2)
   |> ignore
   share_orthopoly__grad(
-    q_d_spherical_bessel_j,
-    "((n x) ((unk) first spherical_bessel_j) ((mtimes) ((mexpt) ((mplus) 1 ((mtimes) 2 n)) -1) ((mplus) ((mtimes) n (($spherical_bessel_j) ((mplus) -1 n) x)) ((mtimes) -1 ((mplus) 1 n) (($spherical_bessel_j) ((mplus) 1 n) x)))))",
+    q_d_spherical_bessel_j, "((n x) ((unk) first spherical_bessel_j) ((mtimes) ((mexpt) ((mplus) 1 ((mtimes) 2 n)) -1) ((mplus) ((mtimes) n (($spherical_bessel_j) ((mplus) -1 n) x)) ((mtimes) -1 ((mplus) 1 n) (($spherical_bessel_j) ((mplus) 1 n) x)))))",
   )
   putprop(q_d_spherical_bessel_j, q_tex_spherical_bessel_j, q_tex) |> ignore
   setf_get(q_d_spherical_bessel_j, q_dimension, q_dimension_spherical_bessel_j)
   |> ignore
   share_orthopoly__grad(
-    q_d_spherical_bessel_y,
-    "((n x) ((unk) first spherical_bessel_y) ((mtimes) ((mexpt) ((mplus) 1 ((mtimes) 2 n)) -1) ((mplus) ((mtimes) n (($spherical_bessel_y) ((mplus) -1 n) x)) ((mtimes) -1 ((mplus) 1 n) (($spherical_bessel_y) ((mplus) 1 n) x)))))",
+    q_d_spherical_bessel_y, "((n x) ((unk) first spherical_bessel_y) ((mtimes) ((mexpt) ((mplus) 1 ((mtimes) 2 n)) -1) ((mplus) ((mtimes) n (($spherical_bessel_y) ((mplus) -1 n) x)) ((mtimes) -1 ((mplus) 1 n) (($spherical_bessel_y) ((mplus) 1 n) x)))))",
   )
   putprop(q_d_spherical_bessel_y, q_tex_spherical_bessel_y, q_tex) |> ignore
   setf_get(q_d_spherical_bessel_y, q_dimension, q_dimension_spherical_bessel_y)
@@ -1959,7 +1984,6 @@ fn init_share_orthopoly() -> Unit raise {
   setf_get(q_d_spherical_harmonic, q_dimension, q_dimension_spherical_harmonic)
   |> ignore
   share_orthopoly__grad(
-    q_d_spherical_harmonic,
-    "((n m theta phi) ((unk) first spherical_harmonic) ((unk) second spherical_harmonic) ((mplus) ((mtimes) ((rat) -1 2) ((mexpt) ((mtimes) ((mplus) ((mtimes) -1 m) n) ((mplus) 1 m n)) ((rat) 1 2)) (($spherical_harmonic) n ((mplus) 1 m) theta phi) ((mexpt) $%e ((mtimes) -1 $%i phi))) ((mtimes) ((rat) 1 2) ((mexpt) ((mtimes) ((mplus) 1 ((mtimes) -1 m) n) ((mplus) m n)) ((rat) 1 2)) (($spherical_harmonic) n ((mplus) -1 m) theta phi) ((mexpt) $%e ((mtimes) $%i phi)))) ((mtimes) $%i m (($spherical_harmonic) n m theta phi)))",
+    q_d_spherical_harmonic, "((n m theta phi) ((unk) first spherical_harmonic) ((unk) second spherical_harmonic) ((mplus) ((mtimes) ((rat) -1 2) ((mexpt) ((mtimes) ((mplus) ((mtimes) -1 m) n) ((mplus) 1 m n)) ((rat) 1 2)) (($spherical_harmonic) n ((mplus) 1 m) theta phi) ((mexpt) $%e ((mtimes) -1 $%i phi))) ((mtimes) ((rat) 1 2) ((mexpt) ((mtimes) ((mplus) 1 ((mtimes) -1 m) n) ((mplus) m n)) ((rat) 1 2)) (($spherical_harmonic) n ((mplus) -1 m) theta phi) ((mexpt) $%e ((mtimes) $%i phi)))) ((mtimes) $%i m (($spherical_harmonic) n m theta phi)))",
   )
 }

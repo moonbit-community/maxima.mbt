@@ -2,23 +2,26 @@
 // share/odepack/src/dsrcms.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dsrcms_lenrls : Int32 = 218
 
 ///|
-let dsrcms_lenrls : Int = 218
+let dsrcms_lenils : Int32 = 37
 
 ///|
-let dsrcms_lenils : Int = 37
+let dsrcms_lenrss : Int32 = 6
 
 ///|
-let dsrcms_lenrss : Int = 6
-
-///|
-let dsrcms_leniss : Int = 34
+let dsrcms_leniss : Int32 = 34
 
 ///|
 /// Translated from ODEPACK routine DSRCMS (share/odepack/src/dsrcms.lisp).
-pub fn dsrcms(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> Unit {
-  let mut i : Int = 0
+pub fn dsrcms(
+  rsav : FixedArray[Double],
+  isav : FixedArray[Int32],
+  job : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -37,7 +40,7 @@ pub fn dsrcms(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt4 = i_max(0, (dsrcms_lenrss - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          rsav[(dsrcms_lenrls + i) - 1] = dlss01_part_0[i - 1]
+          rsav[dsrcms_lenrls + i - 1] = dlss01_part_0[i - 1]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -51,7 +54,7 @@ pub fn dsrcms(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt6 = i_max(0, (dsrcms_leniss - 1 + 1) / 1)
         i = 1
         while cnt6 > 0 {
-          isav[(dsrcms_lenils + i) - 1] = dlss01_part_1[i - 1]
+          isav[dsrcms_lenils + i - 1] = dlss01_part_1[i - 1]
           i = i + 1
           cnt6 = cnt6 - 1
         }
@@ -68,7 +71,7 @@ pub fn dsrcms(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt8 = i_max(0, (dsrcms_lenrss - 1 + 1) / 1)
         i = 1
         while cnt8 > 0 {
-          dlss01_part_0[i - 1] = rsav[(dsrcms_lenrls + i) - 1]
+          dlss01_part_0[i - 1] = rsav[dsrcms_lenrls + i - 1]
           i = i + 1
           cnt8 = cnt8 - 1
         }
@@ -82,15 +85,13 @@ pub fn dsrcms(rsav : FixedArray[Double], isav : FixedArray[Int], job : Int) -> U
         let mut cnt10 = i_max(0, (dsrcms_leniss - 1 + 1) / 1)
         i = 1
         while cnt10 > 0 {
-          dlss01_part_1[i - 1] = isav[(dsrcms_lenils + i) - 1]
+          dlss01_part_1[i - 1] = isav[dsrcms_lenils + i - 1]
           i = i + 1
           cnt10 = cnt10 - 1
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

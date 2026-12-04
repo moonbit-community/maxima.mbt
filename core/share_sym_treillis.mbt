@@ -16,7 +16,12 @@ fn treillis(n : Value) -> Value raise {
 
 ///|
 /// p(i+1)^m=max(0,2pi-p(i+1)); p(i+1)^M = pi-1
-fn treillis2(pui : Value, ote : Value, ltreillis : Value, poule : Value) -> Value raise {
+fn treillis2(
+  pui : Value,
+  ote : Value,
+  ltreillis : Value,
+  poule : Value,
+) -> Value raise {
   if eql(int(0), pui) {
     rplacd(ltreillis, list1(reverse(poule)))
   } else {
@@ -81,7 +86,14 @@ fn lgtreillis2(
     )
     |> ignore
     if num_lt(ote, maxote_) {
-      lgtreillis2(poids, rlongueur, one_plus(ote), maxote_, partition, last(lpart))
+      lgtreillis2(
+        poids,
+        rlongueur,
+        one_plus(ote),
+        maxote_,
+        partition,
+        last(lpart),
+      )
     } else {
       Nil
     }
@@ -132,7 +144,14 @@ fn ltreillis2(
     )
     |> ignore
     if num_lt(ote, maxote_) {
-      ltreillis2(poids, rlongueur, one_plus(ote), maxote_, partition, last(lpart))
+      ltreillis2(
+        poids,
+        rlongueur,
+        one_plus(ote),
+        maxote_,
+        partition,
+        last(lpart),
+      )
     } else {
       Nil
     }

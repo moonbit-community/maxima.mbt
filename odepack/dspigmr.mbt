@@ -2,10 +2,73 @@
 // share/odepack/src/dspigmr.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DSPIGMR (share/odepack/src/dspigmr.lisp).
-pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : FixedArray[Double], savf_off : Int, b : FixedArray[Double], b_off : Int, wght : FixedArray[Double], wght_off : Int, n : Int, maxl : Int, maxlp1 : Int, kmp : Int, delta : Double, hl0 : Double, jpre : Int, mnewt : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, psol : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Int], Int, FixedArray[Double], Int, Int, Int) -> Int raise, npsl : Int, x : FixedArray[Double], x_off : Int, v : FixedArray[Double], v_off : Int, hes : FixedArray[Double], hes_off : Int, q : FixedArray[Double], q_off : Int, lgmr : Int, wp : FixedArray[Double], wp_off : Int, iwp : FixedArray[Int], iwp_off : Int, wk : FixedArray[Double], wk_off : Int, dl : FixedArray[Double], dl_off : Int, iflag : Int) -> (Double, Int, Int, Int, Double, Double, Int, Int, Int) raise {
+pub fn dspigmr(
+  neq : FixedArray[Int32],
+  tn : Double,
+  y : FixedArray[Double],
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  wght : FixedArray[Double],
+  wght_off : Int32,
+  n : Int32,
+  maxl : Int32,
+  maxlp1 : Int32,
+  kmp : Int32,
+  delta : Double,
+  hl0 : Double,
+  jpre : Int32,
+  mnewt : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  psol : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  npsl : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  hes : FixedArray[Double],
+  hes_off : Int32,
+  q : FixedArray[Double],
+  q_off : Int32,
+  lgmr : Int32,
+  wp : FixedArray[Double],
+  wp_off : Int32,
+  iwp : FixedArray[Int32],
+  iwp_off : Int32,
+  wk : FixedArray[Double],
+  wk_off : Int32,
+  dl : FixedArray[Double],
+  dl_off : Int32,
+  iflag : Int32,
+) -> (Double, Int32, Int32, Int32, Double, Double, Int32, Int32, Int32) raise {
   let mut tn = tn
   let mut n = n
   let mut maxlp1 = maxlp1
@@ -24,15 +87,15 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
   let mut s : Double = 0.0
   let mut snormw : Double = 0.0
   let mut tem : Double = 0.0
-  let mut i : Int = 0
-  let mut ier : Int = 0
-  let mut info : Int = 0
-  let mut ip1 : Int = 0
-  let mut i2 : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut ll : Int = 0
-  let mut llp1 : Int = 0
+  let mut i : Int32 = 0
+  let mut ier : Int32 = 0
+  let mut info : Int32 = 0
+  let mut ip1 : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ll : Int32 = 0
+  let mut llp1 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -43,7 +106,8 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          v[v_off + ((i - 1) + n * (1 - 1))] = b[b_off + (i - 1)] * wght[wght_off + (i - 1)]
+          v[v_off + (i - 1 + n * (1 - 1))] = b[b_off + (i - 1)] *
+            wght[wght_off + (i - 1)]
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -72,11 +136,14 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
       }
       2 => {
         ier = 0
-        if (jpre == 0) || (jpre == 2) {
+        if jpre == 0 || jpre == 2 {
           pc2 = 3
           continue tb1~
         }
-        let mv5 = psol(neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off, b, b_off, 1, ier)
+        let mv5 = psol(
+          neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off,
+          b, b_off, 1, ier,
+        )
         ier = mv5
         npsl = 1
         if ier != 0 {
@@ -86,7 +153,8 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
         let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt6 > 0 {
-          v[v_off + ((i - 1) + n * (1 - 1))] = b[b_off + (i - 1)] * wght[wght_off + (i - 1)]
+          v[v_off + (i - 1 + n * (1 - 1))] = b[b_off + (i - 1)] *
+            wght[wght_off + (i - 1)]
           i = i + 1
           cnt6 = cnt6 - 1
         }
@@ -97,14 +165,14 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
       }
       3 => {
         tem = 1.0 / bnrm
-        dscal(n, tem, v, v_off + ((1 - 1) + n * (1 - 1)), 1)
+        dscal(n, tem, v, v_off + (1 - 1 + n * (1 - 1)), 1)
         let mut cnt7 = i_max(0, (maxl - 1 + 1) / 1)
         j = 1
         while cnt7 > 0 {
           let mut cnt8 = i_max(0, (maxlp1 - 1 + 1) / 1)
           i = 1
           while cnt8 > 0 {
-            hes[hes_off + ((i - 1) + maxlp1 * (j - 1))] = 0.0
+            hes[hes_off + (i - 1 + maxlp1 * (j - 1))] = 0.0
             i = i + 1
             cnt8 = cnt8 - 1
           }
@@ -116,7 +184,32 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
         ll = 1
         while cnt9 > 0 {
           lgmr = ll
-          let (mv10, mv11, mv12) = datv(neq, y, savf, savf_off, v, v_off + ((1 - 1) + n * (ll - 1)), wght, wght_off, x, x_off, f, psol, v, v_off + ((1 - 1) + n * ((ll + 1) - 1)), wk, wk_off, wp, wp_off, iwp, iwp_off, hl0, jpre, ier, npsl)
+          let (mv10, mv11, mv12) = datv(
+            neq,
+            y,
+            savf,
+            savf_off,
+            v,
+            v_off + (1 - 1 + n * (ll - 1)),
+            wght,
+            wght_off,
+            x,
+            x_off,
+            f,
+            psol,
+            v,
+            v_off + (1 - 1 + n * (ll + 1 - 1)),
+            wk,
+            wk_off,
+            wp,
+            wp_off,
+            iwp,
+            iwp_off,
+            hl0,
+            jpre,
+            ier,
+            npsl,
+          )
           hl0 = mv10
           ier = mv11
           npsl = mv12
@@ -124,31 +217,44 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
             pc2 = 8
             continue tb1~
           }
-          let mv13 = dorthog(v, v_off + ((1 - 1) + n * ((ll + 1) - 1)), v, v_off, hes, hes_off, n, ll, maxlp1, kmp, snormw)
+          let mv13 = dorthog(
+            v,
+            v_off + (1 - 1 + n * (ll + 1 - 1)),
+            v,
+            v_off,
+            hes,
+            hes_off,
+            n,
+            ll,
+            maxlp1,
+            kmp,
+            snormw,
+          )
           snormw = mv13
-          hes[hes_off + (((ll + 1) - 1) + maxlp1 * (ll - 1))] = snormw
+          hes[hes_off + (ll + 1 - 1 + maxlp1 * (ll - 1))] = snormw
           let mv14 = dheqr(hes, hes_off, maxlp1, ll, q, q_off, info, ll)
           info = mv14
           if info == ll {
             pc2 = 5
             continue tb1~
           }
-          prod = prod * q[q_off + ((2 * ll) - 1)]
-          rho = d_abs((prod * bnrm))
-          if (ll > kmp) && (kmp < maxl) {
-            if ll == (kmp + 1) {
-              dcopy(n, v, v_off + ((1 - 1) + n * (1 - 1)), 1, dl, dl_off, 1)
+          prod = prod * q[q_off + (2 * ll - 1)]
+          rho = d_abs(prod * bnrm)
+          if ll > kmp && kmp < maxl {
+            if ll == kmp + 1 {
+              dcopy(n, v, v_off + (1 - 1 + n * (1 - 1)), 1, dl, dl_off, 1)
               let mut cnt15 = i_max(0, (kmp - 1 + 1) / 1)
               i = 1
               while cnt15 > 0 {
                 ip1 = i + 1
                 i2 = i * 2
                 s = q[q_off + (i2 - 1)]
-                c = q[q_off + ((i2 - 1) - 1)]
+                c = q[q_off + (i2 - 1 - 1)]
                 let mut cnt16 = i_max(0, (n - 1 + 1) / 1)
                 k = 1
                 while cnt16 > 0 {
-                  dl[dl_off + (k - 1)] = (s * dl[dl_off + (k - 1)]) + (c * v[v_off + ((k - 1) + n * (ip1 - 1))])
+                  dl[dl_off + (k - 1)] = s * dl[dl_off + (k - 1)] +
+                    c * v[v_off + (k - 1 + n * (ip1 - 1))]
                   k = k + 1
                   cnt16 = cnt16 - 1
                 }
@@ -156,13 +262,14 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
                 cnt15 = cnt15 - 1
               }
             }
-            s = q[q_off + ((2 * ll) - 1)]
-            c = q[q_off + (((2 * ll) - 1) - 1)] / snormw
+            s = q[q_off + (2 * ll - 1)]
+            c = q[q_off + (2 * ll - 1 - 1)] / snormw
             llp1 = ll + 1
             let mut cnt17 = i_max(0, (n - 1 + 1) / 1)
             k = 1
             while cnt17 > 0 {
-              dl[dl_off + (k - 1)] = (s * dl[dl_off + (k - 1)]) + (c * v[v_off + ((k - 1) + n * (llp1 - 1))])
+              dl[dl_off + (k - 1)] = s * dl[dl_off + (k - 1)] +
+                c * v[v_off + (k - 1 + n * (llp1 - 1))]
               k = k + 1
               cnt17 = cnt17 - 1
             }
@@ -178,7 +285,7 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
             continue tb1~
           }
           tem = 1.0 / snormw
-          dscal(n, tem, v, v_off + ((1 - 1) + n * ((ll + 1) - 1)), 1)
+          dscal(n, tem, v, v_off + (1 - 1 + n * (ll + 1 - 1)), 1)
           ll = ll + 1
           cnt9 = cnt9 - 1
         }
@@ -190,7 +297,7 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
           pc2 = 6
           continue tb1~
         }
-        if (rho <= bnrm) && (mnewt == 0) {
+        if rho <= bnrm && mnewt == 0 {
           pc2 = 6
           continue tb1~
         }
@@ -228,7 +335,16 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
         let mut cnt20 = i_max(0, (ll - 1 + 1) / 1)
         i = 1
         while cnt20 > 0 {
-          daxpy(n, b[b_off + (i - 1)], v, v_off + ((1 - 1) + n * (i - 1)), 1, x, x_off, 1)
+          daxpy(
+            n,
+            b[b_off + (i - 1)],
+            v,
+            v_off + (1 - 1 + n * (i - 1)),
+            1,
+            x,
+            x_off,
+            1,
+          )
           i = i + 1
           cnt20 = cnt20 - 1
         }
@@ -242,7 +358,10 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
         if jpre <= 1 {
           return (tn, n, maxlp1, kmp, delta, hl0, npsl, lgmr, iflag)
         }
-        let mv22 = psol(neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off, x, x_off, 2, ier)
+        let mv22 = psol(
+          neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off,
+          x, x_off, 2, ier,
+        )
         ier = mv22
         npsl = npsl + 1
         if ier != 0 {
@@ -260,9 +379,7 @@ pub fn dspigmr(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf 
         }
         return (tn, n, maxlp1, kmp, delta, hl0, npsl, lgmr, iflag)
       }
-      9 => {
-        return (tn, n, maxlp1, kmp, delta, hl0, npsl, lgmr, iflag)
-      }
+      9 => return (tn, n, maxlp1, kmp, delta, hl0, npsl, lgmr, iflag)
       _ => panic()
     }
   }

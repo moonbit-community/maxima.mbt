@@ -6,8 +6,8 @@ fn d_adjoint(mat : Value) -> Value raise {
   let adj = simplify(d_ident(n))
   if !like(n, int(1)).truthy() {
     let nn = to_int(n)
-    for i in 1..=nn {
-      for j in 1..=nn {
+    for i in 1..<=nn {
+      for j in 1..<=nn {
         // (maset val adj i j): adj is a matrix, so this is MASET1.
         maset1(
           mul_star(
@@ -29,10 +29,9 @@ fn d_adjoint(mat : Value) -> Value raise {
 ///|
 fn d_invert_by_adjoint(mat : Value) -> Value raise {
   let adj = simplify(d_adjoint(mat))
-  let det = with_special(q_d_scalarmatrixp, t, () => ncmul2(
-    simplify(d_row(mat, int(1))),
-    simplify(d_col(adj, int(1))),
-  ))
+  let det = with_special(q_d_scalarmatrixp, t, () => {
+    ncmul2(simplify(d_row(mat, int(1))), simplify(d_col(adj, int(1))))
+  })
   let mat1 = if symval(q_d_scalarmatrixp).truthy() &&
     num_eq(d_length(mat), int(1)) {
     maref1(adj, list([int(1), int(1)]))
@@ -110,7 +109,11 @@ fn invert_via__dolinvert_by_lu(m : Value, field_name? : Value) -> Value raise {
 }
 
 ///|
-fn multiply_matrix_elements(a : Value, multiply : Value, m : Value) -> Value raise {
+fn multiply_matrix_elements(
+  a : Value,
+  multiply : Value,
+  m : Value,
+) -> Value raise {
   cons(
     car(m),
     mapcar(

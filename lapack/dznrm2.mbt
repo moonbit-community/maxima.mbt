@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dznrm2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dznrm2_one : Double = 1.0
 
@@ -11,44 +10,49 @@ let dznrm2_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DZNRM2 (share/lapack/{blas,lapack}/dznrm2.lisp).
-pub fn dznrm2(n : Int, x : FixedArray[Complex], x_off : Int, incx : Int) -> Double {
+pub fn dznrm2(
+  n : Int32,
+  x : FixedArray[Complex],
+  x_off : Int32,
+  incx : Int32,
+) -> Double {
   let mut norm : Double = 0.0
   let mut scale : Double = 0.0
   let mut ssq : Double = 0.0
   let mut temp : Double = 0.0
-  let mut ix : Int = 0
+  let mut ix : Int32 = 0
   let mut dznrm2_v : Double = 0.0
-  if (n < 1) || (incx < 1) {
+  if n < 1 || incx < 1 {
     norm = dznrm2_zero
   } else {
     scale = dznrm2_zero
     ssq = dznrm2_one
     let step3 = incx
-    let mut cnt2 = i_max(0, ((1 + ((n + (-1)) * incx)) - 1 + step3) / step3)
+    let mut cnt2 = i_max(0, (1 + (n + -1) * incx - 1 + step3) / step3)
     ix = 1
     while cnt2 > 0 {
-      if (x[x_off + (ix - 1)].re) != dznrm2_zero {
+      if x[x_off + (ix - 1)].re != dznrm2_zero {
         temp = d_abs(x[x_off + (ix - 1)].re)
         if scale < temp {
-          ssq = dznrm2_one + (ssq * (d_sq(scale / temp)))
+          ssq = dznrm2_one + ssq * d_sq(scale / temp)
           scale = temp
         } else {
-          ssq = ssq + (d_sq(temp / scale))
+          ssq = ssq + d_sq(temp / scale)
         }
       }
-      if (x[x_off + (ix - 1)].im) != dznrm2_zero {
+      if x[x_off + (ix - 1)].im != dznrm2_zero {
         temp = d_abs(x[x_off + (ix - 1)].im)
         if scale < temp {
-          ssq = dznrm2_one + (ssq * (d_sq(scale / temp)))
+          ssq = dznrm2_one + ssq * d_sq(scale / temp)
           scale = temp
         } else {
-          ssq = ssq + (d_sq(temp / scale))
+          ssq = ssq + d_sq(temp / scale)
         }
       }
       ix = ix + incx
       cnt2 = cnt2 - 1
     }
-    norm = scale * (f_sqrt(ssq))
+    norm = scale * f_sqrt(ssq)
   }
   dznrm2_v = norm
   dznrm2_v

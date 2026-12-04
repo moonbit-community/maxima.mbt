@@ -2,20 +2,33 @@
 // share/odepack/src/droots.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let droots_zero : Double = 0.0
 
 ///|
 /// Translated from ODEPACK routine DROOTS (share/odepack/src/droots.lisp).
-pub fn droots(ng : Int, hmin : Double, jflag : Int, x0 : Double, x1 : Double, g0 : FixedArray[Double], g0_off : Int, g1 : FixedArray[Double], g1_off : Int, gx : FixedArray[Double], gx_off : Int, x : Double, jroot : FixedArray[Int]) -> (Int, Double, Double, Double) {
+pub fn droots(
+  ng : Int32,
+  hmin : Double,
+  jflag : Int32,
+  x0 : Double,
+  x1 : Double,
+  g0 : FixedArray[Double],
+  g0_off : Int32,
+  g1 : FixedArray[Double],
+  g1_off : Int32,
+  gx : FixedArray[Double],
+  gx_off : Int32,
+  x : Double,
+  jroot : FixedArray[Int32],
+) -> (Int32, Double, Double, Double) {
   let mut jflag = jflag
   let mut x0 = x0
   let mut x1 = x1
   let mut x = x
-  let mut nxlast : Int = 0
-  let mut imxold : Int = 0
-  let mut i : Int = 0
+  let mut nxlast : Int32 = 0
+  let mut imxold : Int32 = 0
+  let mut i : Int32 = 0
   let mut tmax : Double = 0.0
   let mut t2 : Double = 0.0
   let mut xroot : Bool = false
@@ -39,7 +52,7 @@ pub fn droots(ng : Int, hmin : Double, jflag : Int, x0 : Double, x1 : Double, g0
           tb4~: while true {
             match pc5 {
               0 => {
-                if (d_abs(g1[g1_off + (i - 1)])) > droots_zero {
+                if d_abs(g1[g1_off + (i - 1)]) > droots_zero {
                   pc5 = 1
                   continue tb4~
                 }
@@ -47,10 +60,14 @@ pub fn droots(ng : Int, hmin : Double, jflag : Int, x0 : Double, x1 : Double, g0
                 break tb4~
               }
               1 => {
-                if (d_sign(1.0, g0[g0_off + (i - 1)])) == (d_sign(1.0, g1[g1_off + (i - 1)])) {
+                if d_sign(1.0, g0[g0_off + (i - 1)]) ==
+                  d_sign(1.0, g1[g1_off + (i - 1)]) {
                   break tb4~
                 }
-                t2 = d_abs((g1[g1_off + (i - 1)] / (g1[g1_off + (i - 1)] - g0[g0_off + (i - 1)])))
+                t2 = d_abs(
+                  g1[g1_off + (i - 1)] /
+                  (g1[g1_off + (i - 1)] - g0[g0_off + (i - 1)]),
+                )
                 if t2 <= tmax {
                   break tb4~
                 }
@@ -116,9 +133,15 @@ pub fn droots(ng : Int, hmin : Double, jflag : Int, x0 : Double, x1 : Double, g0
         continue tb1~
       }
       6 => {
-        dlsr01_part_0[1] = x1 + (((-(x1 - x0)) * (g1[g1_off + (dlsr01_part_1[3] - 1)])) / ((g1[g1_off + (dlsr01_part_1[3] - 1)]) - (dlsr01_part_0[0] * (g0[g0_off + (dlsr01_part_1[3] - 1)]))))
-        if ((d_abs((dlsr01_part_0[1] - x0))) < hmin) && ((d_abs((x1 - x0))) > (10.0 * hmin)) {
-          dlsr01_part_0[1] = x0 + (0.1 * (x1 - x0))
+        dlsr01_part_0[1] = x1 +
+          -(x1 - x0) *
+          g1[g1_off + (dlsr01_part_1[3] - 1)] /
+          (
+            g1[g1_off + (dlsr01_part_1[3] - 1)] -
+            dlsr01_part_0[0] * g0[g0_off + (dlsr01_part_1[3] - 1)]
+          )
+        if d_abs(dlsr01_part_0[1] - x0) < hmin && d_abs(x1 - x0) > 10.0 * hmin {
+          dlsr01_part_0[1] = x0 + 0.1 * (x1 - x0)
         }
         jflag = 1
         x = dlsr01_part_0[1]
@@ -136,7 +159,7 @@ pub fn droots(ng : Int, hmin : Double, jflag : Int, x0 : Double, x1 : Double, g0
           tb7~: while true {
             match pc8 {
               0 => {
-                if (d_abs(gx[gx_off + (i - 1)])) > droots_zero {
+                if d_abs(gx[gx_off + (i - 1)]) > droots_zero {
                   pc8 = 1
                   continue tb7~
                 }
@@ -144,10 +167,14 @@ pub fn droots(ng : Int, hmin : Double, jflag : Int, x0 : Double, x1 : Double, g0
                 break tb7~
               }
               1 => {
-                if (d_sign(1.0, g0[g0_off + (i - 1)])) == (d_sign(1.0, gx[gx_off + (i - 1)])) {
+                if d_sign(1.0, g0[g0_off + (i - 1)]) ==
+                  d_sign(1.0, gx[gx_off + (i - 1)]) {
                   break tb7~
                 }
-                t2 = d_abs((gx[gx_off + (i - 1)] / (gx[gx_off + (i - 1)] - g0[g0_off + (i - 1)])))
+                t2 = d_abs(
+                  gx[gx_off + (i - 1)] /
+                  (gx[gx_off + (i - 1)] - g0[g0_off + (i - 1)]),
+                )
                 if t2 <= tmax {
                   break tb7~
                 }
@@ -208,7 +235,7 @@ pub fn droots(ng : Int, hmin : Double, jflag : Int, x0 : Double, x1 : Double, g0
         continue tb1~
       }
       12 => {
-        if (d_abs((x1 - x0))) <= hmin {
+        if d_abs(x1 - x0) <= hmin {
           xroot = true
         }
         pc2 = 3
@@ -226,7 +253,7 @@ pub fn droots(ng : Int, hmin : Double, jflag : Int, x0 : Double, x1 : Double, g0
             match pc11 {
               0 => {
                 jroot[i - 1] = 0
-                if (d_abs(g1[g1_off + (i - 1)])) > droots_zero {
+                if d_abs(g1[g1_off + (i - 1)]) > droots_zero {
                   pc11 = 1
                   continue tb10~
                 }
@@ -234,7 +261,8 @@ pub fn droots(ng : Int, hmin : Double, jflag : Int, x0 : Double, x1 : Double, g0
                 break tb10~
               }
               1 => {
-                if (d_sign(1.0, g0[g0_off + (i - 1)])) != (d_sign(1.0, g1[g1_off + (i - 1)])) {
+                if d_sign(1.0, g0[g0_off + (i - 1)]) !=
+                  d_sign(1.0, g1[g1_off + (i - 1)]) {
                   jroot[i - 1] = 1
                 }
                 break tb10~
@@ -258,7 +286,7 @@ pub fn droots(ng : Int, hmin : Double, jflag : Int, x0 : Double, x1 : Double, g0
         i = 1
         while cnt12 > 0 {
           jroot[i - 1] = 0
-          if (d_abs(g1[g1_off + (i - 1)])) <= droots_zero {
+          if d_abs(g1[g1_off + (i - 1)]) <= droots_zero {
             jroot[i - 1] = 1
           }
           i = i + 1
@@ -273,9 +301,7 @@ pub fn droots(ng : Int, hmin : Double, jflag : Int, x0 : Double, x1 : Double, g0
         jflag = 4
         return (jflag, x0, x1, x)
       }
-      16 => {
-        return (jflag, x0, x1, x)
-      }
+      16 => return (jflag, x0, x1, x)
       _ => panic()
     }
   }

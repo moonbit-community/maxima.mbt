@@ -34,8 +34,8 @@ fn d_extract_linear_equations(
 ///|
 fn extract_linear_equations(
   list_eqns : Value,
-  tem? : Value = Nil,
-  all_ind_mons? : Value = Nil,
+  tem~ : Value = Nil,
+  all_ind_mons~ : Value = Nil,
 ) -> Value raise {
   ignore(tem)
   let mut ind_mons = all_ind_mons
@@ -106,7 +106,7 @@ fn initial_segment_is_replaced(a_list : Value) -> Value raise {
   if atom(a_list) {
     member_even(a_list, cdr(symval(q_d_dot_simplifications)))
   } else {
-    for i in 1..=length(a_list) {
+    for i in 1..<=length(a_list) {
       if member_even(
           subseq(a_list, 0, end=i),
           cdr(symval(q_d_dot_simplifications)),
@@ -407,11 +407,7 @@ fn show_genvar(a_list? : Value) -> Value raise {
     None => symval(q_genvar)
   }
   for v in a_list.iter() {
-    format(t, "~%~A disreps ~A value ~A", [
-      v,
-      get(v, q_disrep),
-      symbol_value(v),
-    ])
+    format(t, "~%~A disreps ~A value ~A", [v, get(v, q_disrep), symbol_value(v)])
     |> ignore
   }
   Nil
@@ -432,8 +428,10 @@ fn find_worst_nc_monomial(expr : Value) -> (Value, Value, Value) raise {
     while v is Cons(_) && gv is Cons(_) {
       if d_scalarp(car(v)) is Nil &&
         appears_in(cdr(expr), car(gv)).truthy() &&
-        (the_worst is Nil ||
-        funcall(symval(q_d_order_function), [the_worst, car(v)]).truthy()) {
+        (
+          the_worst is Nil ||
+          funcall(symval(q_d_order_function), [the_worst, car(v)]).truthy()
+        ) {
         the_worst = car(v)
       }
       v = cdr(v)
@@ -533,7 +531,11 @@ fn d_sump(x : Value) -> Value raise {
 }
 
 ///|
-fn d_nc_coeff(expr : Value, monom : Value, deg? : Value = Fix(1L)) -> Value raise {
+fn d_nc_coeff(
+  expr : Value,
+  monom : Value,
+  deg~ : Value = Fix(1L),
+) -> Value raise {
   let answer : Value = if atom(expr) {
     if eq(monom, expr) {
       Fix(1L)
@@ -632,12 +634,9 @@ fn ncsimp(expr : Value) -> Value raise {
 fn d_independent_linsolve(
   eqns : Value,
   independent_monomials : Value,
-  unknowns? : Value = Nil,
+  unknowns~ : Value = Nil,
 ) -> Value raise {
-  let equations = d_extract_linear_equations(
-    eqns,
-    independent_monomials=independent_monomials,
-  )
+  let equations = d_extract_linear_equations(eqns, independent_monomials~)
   if symval(q_d_fast_solve).truthy() {
     d_fast_linsolve(equations, variables=unknowns)
   } else {
@@ -654,12 +653,9 @@ fn d_independent_linsolve(
 fn d_extr_eqns(
   eqns : Value,
   independent_monomials : Value,
-  unknowns? : Value = Nil,
+  unknowns~ : Value = Nil,
 ) -> Value raise {
-  let equations = d_extract_linear_equations(
-    eqns,
-    independent_monomials=independent_monomials,
-  )
+  let equations = d_extract_linear_equations(eqns, independent_monomials~)
   let unknowns = if unknowns is Nil {
     d_list_of_variables(equations)
   } else {
@@ -689,7 +685,7 @@ fn d_find_relations_in_free_ring(a_list : Value) -> Value raise {
   let answers = d_fast_linsolve(eqns)
   let temm = Collector::new()
   let n = to_int(d_length(cdr(a_list)))
-  for i in 1..=n {
+  for i in 1..<=n {
     temm.add(d_concat(list2(q_d_term, int(i))))
   }
   let repr = d_sublis(
@@ -746,7 +742,10 @@ fn create_list2(form : Value, l : Value) -> Value raise {
 }
 
 ///|
-fn d_general_sum(terms : Value, coefficients? : Value = Nil) -> (Value, Value) raise {
+fn d_general_sum(
+  terms : Value,
+  coefficients~ : Value = Nil,
+) -> (Value, Value) raise {
   let mut coefficients = coefficients
   if coefficients is Nil {
     coefficients = create_list2(
@@ -858,14 +857,18 @@ fn polya__commutative_monomials(
   if get(q_commutative_monomials, q_kw_memory_table).truthy() {
     polya__remember(q_commutative_monomials, key, body)
   } else {
-    putprop(q_commutative_monomials, make_hash_table(kind=Equal), q_kw_memory_table)
+    putprop(
+      q_commutative_monomials,
+      make_hash_table(kind=Equal),
+      q_kw_memory_table,
+    )
     |> ignore
     polya__commutative_monomials(a_list, n, type_of_weight, reset)
   }
 }
 
 ///|
-fn degree(a_list : Value, type_of_weight? : Value = q_kw_weight) -> Value raise {
+fn degree(a_list : Value, type_of_weight~ : Value = q_kw_weight) -> Value raise {
   if atom(a_list) {
     let tem = get(a_list, type_of_weight)
     if tem.truthy() {
@@ -877,14 +880,7 @@ fn degree(a_list : Value, type_of_weight? : Value = q_kw_weight) -> Value raise 
     let mut answer : Value = Fix(0L)
     for v in a_list.iter() {
       let tem = get(v, type_of_weight)
-      answer = num_add(
-        answer,
-        if tem.truthy() {
-          tem
-        } else {
-          Fix(1L)
-        },
-      )
+      answer = num_add(answer, if tem.truthy() { tem } else { Fix(1L) })
     }
     answer
   }
@@ -977,7 +973,7 @@ fn d_constant_term(expr : Value, variables : Value) -> Value raise {
 
 ///|
 /// `(adjust-array a (max (length a) 1) :fill-pointer fp)`
-fn polya__adjust_to_fill(a : Value, size : Int, fp : Int) -> Value raise {
+fn polya__adjust_to_fill(a : Value, size : Int32, fp : Int32) -> Value raise {
   let a = adjust_array(a, [if size > 1 { size } else { 1 }])
   set_fill_pointer(a, fp)
   a
@@ -1120,9 +1116,7 @@ fn fast_linsolve(poly_eqns : Value, variables : Value) -> Value raise {
   let pv = symval(q_d_poly_vector)
   pv_get_rows_from_macsyma_equations_and_variables(pv, poly_eqns, variables)
   |> ignore
-  format(t, "~%Assuming entries of type ~A", [
-    polya__pv(pv, "type-of-entries"),
-  ])
+  format(t, "~%Assuming entries of type ~A", [polya__pv(pv, "type-of-entries")])
   |> ignore
   polya__report_missing_variables(variables)
   pv_solve_suitable_to_sublis(pv)
@@ -1130,7 +1124,7 @@ fn fast_linsolve(poly_eqns : Value, variables : Value) -> Value raise {
 
 ///|
 /// Solves list of EQUATIONS in a list of VARIABLES.
-fn d_fast_linsolve(eqn : Value, variables? : Value = Nil) -> Value raise {
+fn d_fast_linsolve(eqn : Value, variables~ : Value = Nil) -> Value raise {
   if !struct_typep(symval(q_d_poly_vector), "polynomial-vectors") {
     set(q_d_poly_vector, amacros__make_polynomial_vectors()) |> ignore
   }
@@ -1150,9 +1144,7 @@ fn d_fast_linsolve(eqn : Value, variables? : Value = Nil) -> Value raise {
   if symval(q_modulus).truthy() {
     polya__set_pv(pv, "type-of-entries", symval(q_modulus)) |> ignore
   }
-  format(t, "~%Assuming entries of type ~A", [
-    polya__pv(pv, "type-of-entries"),
-  ])
+  format(t, "~%Assuming entries of type ~A", [polya__pv(pv, "type-of-entries")])
   |> ignore
   polya__report_missing_variables(variables)
   pv_solve_suitable_to_sublis(pv)
@@ -1206,7 +1198,11 @@ fn replace_dot_simplifications(expr : Value) -> Value raise {
 
 ///|
 /// Replaces the pattern in ADP (a dot product) by replacement.
-fn test_pattern(adp : Value, pattern : Value, replacement : Value) -> Value raise {
+fn test_pattern(
+  adp : Value,
+  pattern : Value,
+  replacement : Value,
+) -> Value raise {
   if atom(adp) {
     adp
   } else if equal(caar(adp), q_mnctimes) {
@@ -1262,7 +1258,9 @@ fn tail_alphalessp(x : Value, y : Value) -> Value raise {
 }
 
 ///|
-fn unreplaced_monomials_in_dot_simplifications(macsyma_list? : Value) -> Value raise {
+fn unreplaced_monomials_in_dot_simplifications(
+  macsyma_list? : Value,
+) -> Value raise {
   let macsyma_list = match macsyma_list {
     Some(v) => v
     None => symval(q_d_dot_simplifications)
@@ -1335,32 +1333,28 @@ fn d_generate_array_of_relations(
   degree : Value,
   relations : Value,
 ) -> Value raise {
-  with_specials(
-    [(q_d_expop, Fix(100L)), (q_d_dot_simplifications, Nil)],
-    () => {
-      let answer = make_array([64], fill=0)
-      for gen in cdr(relations).iter() {
-        let additional_degree = num_sub(degree, d_nc_degree(gen))
-        let mut j : Value = Fix(0L)
-        while num_le(j, additional_degree) {
-          for left_multiple in cdr(d_mono(variables, j)).iter() {
-            let left_times_gen = ncmul(list2(left_multiple, gen))
-            for right_multiple in cdr(
-                d_mono(variables, sub(additional_degree, j)),
-              ).iter() {
-              vector_push_extend(
-                ncmul(list2(left_times_gen, right_multiple)),
-                answer,
-              )
-              |> ignore
-            }
+  with_specials([(q_d_expop, Fix(100L)), (q_d_dot_simplifications, Nil)], () => {
+    let answer = make_array([64], fill=0)
+    for gen in cdr(relations).iter() {
+      let additional_degree = num_sub(degree, d_nc_degree(gen))
+      let mut j : Value = Fix(0L)
+      while num_le(j, additional_degree) {
+        for left_multiple in cdr(d_mono(variables, j)).iter() {
+          let left_times_gen = ncmul(list2(left_multiple, gen))
+          for
+            right_multiple in cdr(d_mono(variables, sub(additional_degree, j))).iter() {
+            vector_push_extend(
+              ncmul(list2(left_times_gen, right_multiple)),
+              answer,
+            )
+            |> ignore
           }
-          j = num_add(j, Fix(1L))
         }
+        j = num_add(j, Fix(1L))
       }
-      answer
-    },
-  )
+    }
+    answer
+  })
 }
 
 ///|
@@ -1402,7 +1396,7 @@ fn join_arrays(l : Value) -> Value raise {
 }
 
 ///|
-fn d_com(x : Value, y : Value, zet? : Value = Fix(1L)) -> Value raise {
+fn d_com(x : Value, y : Value, zet~ : Value = Fix(1L)) -> Value raise {
   let term1 = ncmul_star(list2(x, y))
   let mut term2 = ncmul_star(list2(y, x))
   term2 = mul_star(list2(zet, term2))
@@ -1426,16 +1420,14 @@ fn set_up_graded_relations(
   let poly_vectors = aref1(gr, d)
   if !equal(polya__pv(poly_vectors, "relations"), new_relations) ||
     !equal(polya__pv(poly_vectors, "variables"), the_variables) {
-    let mut finished = false
-    try {
+    {
+      errdefer polya__set_pv(poly_vectors, "relations", Nil) |> ignore
       format(t, "~%Calculating relations in degree ~A of", [deg]) |> ignore
       displa(new_relations) |> ignore
       polya__set_pv(poly_vectors, "relations", new_relations) |> ignore
       polya__set_pv(poly_vectors, "variables", the_variables) |> ignore
       let nc_polynomials = d_generate_array_of_relations(
-        the_variables,
-        deg,
-        new_relations,
+        the_variables, deg, new_relations,
       )
       pv_get_rows_from_array_of_polynomials(
         poly_vectors,
@@ -1444,14 +1436,6 @@ fn set_up_graded_relations(
       )
       |> ignore
       pv_set_up_sparse_matrix_from_rows(poly_vectors) |> ignore
-      finished = true
-    } catch {
-      e => {
-        if !finished {
-          polya__set_pv(poly_vectors, "relations", Nil) |> ignore
-        }
-        raise e
-      }
     }
     pv_reduce(poly_vectors)
   } else {
@@ -1515,10 +1499,10 @@ fn d_find_central_elements(
   for u in cdr(variables).iter() {
     let com = d_com(gen_sum, u)
     let a_row = convert_polynomial_to_vector(
-      com,
-      polya__pv(poly_vectors, "table"),
-      parts_of_monomial=q_sc_and_nc_parts,
-    ).0
+        com,
+        polya__pv(poly_vectors, "table"),
+        parts_of_monomial=q_sc_and_nc_parts,
+      ).0
     sp_set_type_of_entries(
       polya__pv(poly_vectors, "the-sparse-matrix"),
       q_kw_any_macsyma,
@@ -1579,10 +1563,10 @@ fn d_express_in_terms_of_basis(
   set_up_graded_relations(variables, deg, relations) |> ignore
   let poly_vectors = aref1(symval(q_d_graded_relations), to_int(deg))
   let a_row = convert_polynomial_to_vector(
-    form,
-    polya__pv(poly_vectors, "table"),
-    parts_of_monomial=q_sc_and_nc_parts,
-  ).0
+      form,
+      polya__pv(poly_vectors, "table"),
+      parts_of_monomial=q_sc_and_nc_parts,
+    ).0
   sp_set_type_of_entries(
     polya__pv(poly_vectors, "the-sparse-matrix"),
     q_kw_any_macsyma,
@@ -1624,7 +1608,11 @@ fn d_test(d_generators : Value) -> Value raise {
 }
 
 ///|
-fn d_find_rank_of_relations(var_ : Value, deg : Value, relat? : Value) -> Value raise {
+fn d_find_rank_of_relations(
+  var_ : Value,
+  deg : Value,
+  relat? : Value,
+) -> Value raise {
   let relat = match relat {
     Some(v) => v
     None => symval(q_d_relations)
@@ -1634,7 +1622,11 @@ fn d_find_rank_of_relations(var_ : Value, deg : Value, relat? : Value) -> Value 
 
 ///|
 /// `(loop for v in l minimize/maximize (f v))` (0 when L is empty).
-fn polya__min_max(l : Value, f : (Value) -> Value raise, max : Bool) -> Value raise {
+fn polya__min_max(
+  l : Value,
+  f : (Value) -> Value raise,
+  max : Bool,
+) -> Value raise {
   let mut m : Value = Nil
   for v in l.iter() {
     let x = f(v)
@@ -1650,7 +1642,7 @@ fn polya__min_max(l : Value, f : (Value) -> Value raise, max : Bool) -> Value ra
 }
 
 ///|
-fn d_nc_degree(f : Value, type_of_weight? : Value = q_kw_weight) -> Value raise {
+fn d_nc_degree(f : Value, type_of_weight~ : Value = q_kw_weight) -> Value raise {
   if f is Nil {
     Fix(0L)
   } else if atom(f) {
@@ -1717,7 +1709,7 @@ fn free_ncmul(l : Value) -> Value raise {
 }
 
 ///|
-fn d_mono(variables : Value, n : Value, reset? : Value = Nil) -> Value raise {
+fn d_mono(variables : Value, n : Value, reset~ : Value = Nil) -> Value raise {
   if reset.truthy() {
     clear_memory_function(q_d_mono_aux) |> ignore
   }
@@ -1767,7 +1759,8 @@ fn polya__mono_aux(variables : Value, n : Value, repls : Value) -> Value raise {
       for v in cdr(variables).iter() {
         let deg = d_nc_degree(v)
         let mut answ : Value = Nil
-        for mon in cdr(polya__mono_aux(variables, num_sub(n, deg), repls)).iter() {
+        for
+          mon in cdr(polya__mono_aux(variables, num_sub(n, deg), repls)).iter() {
           if numberp(mon) {
             if d_must_replacep(v) is Nil {
               answ = cons(v, answ)
@@ -1865,10 +1858,10 @@ fn d_find_relation(
   polya__ensure_aaaa(terms)
   let gen_sum = d_general_sum(monoms, coefficients=symval(q_d_aaaa)).0
   let a_row = convert_polynomial_to_vector(
-    gen_sum,
-    polya__pv(poly_vectors, "table"),
-    parts_of_monomial=q_sc_and_nc_parts,
-  ).0
+      gen_sum,
+      polya__pv(poly_vectors, "table"),
+      parts_of_monomial=q_sc_and_nc_parts,
+    ).0
   sp_set_type_of_entries(
     polya__pv(poly_vectors, "the-sparse-matrix"),
     q_kw_any_macsyma,
@@ -1889,7 +1882,10 @@ fn d_find_relation(
 }
 
 ///|
-fn d_determinant_of_equations(eqn : Value, variables? : Value = Nil) -> Value raise {
+fn d_determinant_of_equations(
+  eqn : Value,
+  variables~ : Value = Nil,
+) -> Value raise {
   if !struct_typep(symval(q_d_poly_vector), "polynomial-vectors") {
     set(q_d_poly_vector, amacros__make_polynomial_vectors()) |> ignore
   }
@@ -1956,7 +1952,10 @@ fn d_special_find_central_elements(
 }
 
 ///|
-fn d_solve_nc_coefficients(d_list_eqns : Value, variable_strings : Value) -> Value raise {
+fn d_solve_nc_coefficients(
+  d_list_eqns : Value,
+  variable_strings : Value,
+) -> Value raise {
   d_fast_linsolve(
     d_extract_linear_equations(
       d_list_eqns,
@@ -2203,16 +2202,18 @@ fn init_share_polya() -> Unit raise {
   )
   defun(
     q_commutative_monomials,
-    args => polya__commutative_monomials(
-      arg(args, 0),
-      arg(args, 1),
-      if args.length() > 2 {
-        args[2]
-      } else {
-        q_kw_weight
-      },
-      arg(args, 3),
-    ),
+    args => {
+      polya__commutative_monomials(
+        arg(args, 0),
+        arg(args, 1),
+        if args.length() > 2 {
+          args[2]
+        } else {
+          q_kw_weight
+        },
+        arg(args, 3),
+      )
+    },
     name="commutative-monomials",
   )
   defun(
@@ -2220,16 +2221,12 @@ fn init_share_polya() -> Unit raise {
     args => polya__mono_aux(arg(args, 0), arg(args, 1), arg(args, 2)),
     name="$mono-aux",
   )
-  defun(
-    q_d_food,
-    args => polya__food(arg(args, 0), arg(args, 1)),
-    name="$food",
-  )
+  defun(q_d_food, args => polya__food(arg(args, 0), arg(args, 1)), name="$food")
   // $declare_order_weights and $declare_weights are Lisp macros: their
   // arguments are not evaluated.
-  register_mspec(q_d_declare_order_weights, form => d_declare_order_weights(
-    cdr(form),
-  ))
+  register_mspec(q_d_declare_order_weights, form => {
+    d_declare_order_weights(cdr(form))
+  })
   register_mspec(q_d_declare_weights, form => d_declare_weights(cdr(form)))
   // DEFREMEMBER clears the memory and :dont-remember when it is loaded.
   for f in [q_commutative_monomials, q_d_mono_aux, q_d_food] {

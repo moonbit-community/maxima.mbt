@@ -2,13 +2,17 @@
 // src/numerical/slatec/dbesy.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let dbesy_nulim : FixedArray[Int] = [70, 100]
+let dbesy_nulim : FixedArray[Int32] = [70, 100]
 
 ///|
 /// Translated from SLATEC routine DBESY (numerical/slatec/dbesy.lisp).
-pub fn dbesy(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit {
+pub fn dbesy(
+  x : Double,
+  fnu : Double,
+  n : Int32,
+  y : FixedArray[Double],
+) -> Unit {
   let w : FixedArray[Double] = FixedArray::make(2, 0.0)
   let wk : FixedArray[Double] = FixedArray::make(7, 0.0)
   let mut azn : Double = 0.0
@@ -26,20 +30,20 @@ pub fn dbesy(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit 
   let mut w2n : Double = 0.0
   let mut xlim : Double = 0.0
   let mut xxn : Double = 0.0
-  let mut i : Int = 0
-  let mut iflw : Int = 0
-  let mut j : Int = 0
-  let mut nb : Int = 0
-  let mut nd : Int = 0
-  let mut nn : Int = 0
-  let mut nud : Int = 0
+  let mut i : Int32 = 0
+  let mut iflw : Int32 = 0
+  let mut j : Int32 = 0
+  let mut nb : Int32 = 0
+  let mut nd : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut nud : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        nn = -(i1mach(15))
-        elim = 2.303 * (((nn.to_double()) * (d1mach(5))) - 3.0)
-        xlim = (d1mach(1)) * 1000.0
+        nn = -i1mach(15)
+        elim = 2.303 * (nn.to_double() * d1mach(5) - 3.0)
+        xlim = d1mach(1) * 1000.0
         if fnu < 0.0 {
           pc2 = 12
           continue tb1~
@@ -58,21 +62,21 @@ pub fn dbesy(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit 
         }
         nd = n
         nud = f_int(fnu)
-        dnu = fnu - (nud.to_double())
+        dnu = fnu - nud.to_double()
         nn = i_min(2, nd)
-        fn_ = (fnu + (n.to_double())) - 1.0
+        fn_ = fnu + n.to_double() - 1.0
         if fn_ < 2.0 {
           pc2 = 8
           continue tb1~
         }
         xxn = x / fn_
-        w2n = 1.0 - (xxn * xxn)
+        w2n = 1.0 - xxn * xxn
         if w2n <= 0.0 {
           pc2 = 1
           continue tb1~
         }
         ran = f_sqrt(w2n)
-        azn = (f_log(((1.0 + ran) / xxn))) - ran
+        azn = f_log((1.0 + ran) / xxn) - ran
         cn = fn_ * azn
         if cn > elim {
           pc2 = 15
@@ -97,7 +101,7 @@ pub fn dbesy(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit 
           return
         }
         trx = 2.0 / x
-        tm = ((fnu + fnu) + 2.0) / x
+        tm = (fnu + fnu + 2.0) / x
         pc2 = 7
         continue tb1~
       }
@@ -107,7 +111,7 @@ pub fn dbesy(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit 
           continue tb1~
         }
         s1 = dbesy0(x)
-        if (nud == 0) && (nd == 1) {
+        if nud == 0 && nd == 1 {
           pc2 = 6
           continue tb1~
         }
@@ -117,7 +121,7 @@ pub fn dbesy(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit 
       }
       3 => {
         nb = 2
-        if (nud == 0) && (nd == 1) {
+        if nud == 0 && nd == 1 {
           nb = 1
         }
         dbsynu(x, dnu, nb, w)
@@ -132,7 +136,7 @@ pub fn dbesy(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit 
       }
       4 => {
         trx = 2.0 / x
-        tm = ((dnu + dnu) + 2.0) / x
+        tm = (dnu + dnu + 2.0) / x
         if nd == 1 {
           nud = nud - 1
         }
@@ -153,7 +157,7 @@ pub fn dbesy(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit 
         i = 1
         while cnt4 > 0 {
           s = s2
-          s2 = (tm * s2) - s1
+          s2 = tm * s2 - s1
           s1 = s
           tm = tm + trx
           i = i + 1
@@ -181,7 +185,7 @@ pub fn dbesy(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit 
         let mut cnt5 = i_max(0, (nd - 3 + 1) / 1)
         i = 3
         while cnt5 > 0 {
-          y[i - 1] = (tm * y[(i - 1) - 1]) - y[(i - 2) - 1]
+          y[i - 1] = tm * y[i - 1 - 1] - y[i - 2 - 1]
           tm = tm + trx
           i = i + 1
           cnt5 = cnt5 - 1
@@ -193,7 +197,7 @@ pub fn dbesy(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit 
           pc2 = 9
           continue tb1~
         }
-        if ((-fn_) * ((f_log(x)) - 0.693)) > elim {
+        if -fn_ * (f_log(x) - 0.693) > elim {
           pc2 = 15
           continue tb1~
         }
@@ -246,12 +250,12 @@ pub fn dbesy(x : Double, fnu : Double, n : Int, y : FixedArray[Double]) -> Unit 
         return
       }
       15 => {
-        xermsg("SLATEC", "DBESY", "OVERFLOW, FNU OR N TOO LARGE OR X TOO SMALL", 6, 1)
+        xermsg(
+          "SLATEC", "DBESY", "OVERFLOW, FNU OR N TOO LARGE OR X TOO SMALL", 6, 1,
+        )
         return
       }
-      16 => {
-        return
-      }
+      16 => return
       _ => panic()
     }
   }

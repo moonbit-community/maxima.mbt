@@ -37,7 +37,7 @@ fn get_r(n : Value) -> Value raise {
 ///|
 /// `(format nil "~{~c~}" (mapcar #'code-char codes))`
 fn share_graphs__codes_string(prefix : String, codes : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   sb.write_string(prefix)
   for c in codes.iter() {
     sb.write_char(code_char(to_int(c)))
@@ -47,7 +47,7 @@ fn share_graphs__codes_string(prefix : String, codes : Value) -> Value raise {
 
 ///|
 /// `(subseq s start end)` on a string (`end` = -1: to the end).
-fn share_graphs__subseq(s : String, start : Int, end : Int) -> String raise {
+fn share_graphs__subseq(s : String, start : Int32, end : Int32) -> String raise {
   let chars = string_chars(s)
   let end = if end < 0 { chars.length() } else { end }
   if start < 0 || start > end || end > chars.length() {
@@ -55,7 +55,7 @@ fn share_graphs__subseq(s : String, start : Int, end : Int) -> String raise {
       "The bounding indices \{start} and \{end} are bad for a sequence of length \{chars.length()}.",
     )
   }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for i in start..<end {
     sb.write_char(chars[i])
   }
@@ -80,7 +80,7 @@ fn share_graphs__export(
   fl : Value,
   encode : (Value) -> Value raise,
 ) -> Unit raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for g in cdr(graphs).iter() {
     sb.write_string(princ_to_string(encode(g)))
     sb.write_char('\n')
@@ -94,7 +94,10 @@ fn share_graphs__export(
 ///|
 /// The lines of the file `fl`, read with `read-line`, decoded and collected
 /// in reverse order.
-fn share_graphs__import(fl : Value, decode : (Value) -> Value raise) -> Value raise {
+fn share_graphs__import(
+  fl : Value,
+  decode : (Value) -> Value raise,
+) -> Value raise {
   let name = match fl {
     Str(s) => s
     _ => ""

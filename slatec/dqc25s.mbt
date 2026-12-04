@@ -2,13 +2,33 @@
 // src/numerical/slatec/dqc25s.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let dqc25s_x : FixedArray[Double] = [0.9914448613738104, 0.9659258262890683, 0.9238795325112868, 0.8660254037844386, 0.7933533402912352, 0.7071067811865475, 0.6087614290087205, 0.5, 0.3826834323650898, 0.2588190451025208, 0.1305261922200516]
+let dqc25s_x : FixedArray[Double] = [
+  0.9914448613738104, 0.9659258262890683, 0.9238795325112868, 0.8660254037844386,
+  0.7933533402912352, 0.7071067811865475, 0.6087614290087205, 0.5, 0.3826834323650898,
+  0.2588190451025208, 0.1305261922200516,
+]
 
 ///|
 /// Translated from SLATEC routine DQC25S (numerical/slatec/dqc25s.lisp).
-pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double, br : Double, alfa : Double, beta : Double, ri : FixedArray[Double], rj : FixedArray[Double], rg : FixedArray[Double], rh : FixedArray[Double], result : Double, abserr : Double, resasc : Double, integr : Int, nev : Int) -> (Double, Double, Double, Double, Double, Double, Double, Int, Int) raise {
+pub fn dqc25s(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  bl : Double,
+  br : Double,
+  alfa : Double,
+  beta : Double,
+  ri : FixedArray[Double],
+  rj : FixedArray[Double],
+  rg : FixedArray[Double],
+  rh : FixedArray[Double],
+  result : Double,
+  abserr : Double,
+  resasc : Double,
+  integr : Int32,
+  nev : Int32,
+) -> (Double, Double, Double, Double, Double, Double, Double, Int32, Int32) raise {
   let mut a = a
   let mut b = b
   let mut alfa = alfa
@@ -21,8 +41,8 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
   let cheb12 : FixedArray[Double] = FixedArray::make(13, 0.0)
   let cheb24 : FixedArray[Double] = FixedArray::make(25, 0.0)
   let fval : FixedArray[Double] = FixedArray::make(25, 0.0)
-  let mut i : Int = 0
-  let mut isym : Int = 0
+  let mut i : Int32 = 0
+  let mut isym : Int32 = 0
   let mut centr : Double = 0.0
   let mut dc : Double = 0.0
   let mut factor : Double = 0.0
@@ -37,15 +57,17 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
     match pc2 {
       0 => {
         nev = 25
-        if (bl == a) && ((alfa != 0.0) || (integr == 2) || (integr == 4)) {
+        if bl == a && (alfa != 0.0 || integr == 2 || integr == 4) {
           pc2 = 1
           continue tb1~
         }
-        if (br == b) && ((beta != 0.0) || (integr == 3) || (integr == 4)) {
+        if br == b && (beta != 0.0 || integr == 3 || integr == 4) {
           pc2 = 4
           continue tb1~
         }
-        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = dqk15w(f, dqwgts, a, b, alfa, beta, integr, bl, br, result, abserr, resabs, resasc)
+        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = dqk15w(
+          f, dqwgts, a, b, alfa, beta, integr, bl, br, result, abserr, resabs, resasc,
+        )
         a = mv3
         b = mv4
         alfa = mv5
@@ -63,20 +85,20 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
         hlgth = 0.5 * (br - bl)
         centr = 0.5 * (br + bl)
         fix = b - centr
-        fval[1 - 1] = (0.5 * (f((hlgth + centr)))) * (f_pow((fix - hlgth), beta))
-        fval[13 - 1] = (f(centr)) * (f_pow(fix, beta))
-        fval[25 - 1] = (0.5 * (f((centr - hlgth)))) * (f_pow((fix + hlgth), beta))
+        fval[1 - 1] = 0.5 * f(hlgth + centr) * f_pow(fix - hlgth, beta)
+        fval[13 - 1] = f(centr) * f_pow(fix, beta)
+        fval[25 - 1] = 0.5 * f(centr - hlgth) * f_pow(fix + hlgth, beta)
         let mut cnt12 = i_max(0, (12 - 2 + 1) / 1)
         i = 2
         while cnt12 > 0 {
-          u = hlgth * dqc25s_x[(i - 1) - 1]
+          u = hlgth * dqc25s_x[i - 1 - 1]
           isym = 26 - i
-          fval[i - 1] = (f((u + centr))) * (f_pow((fix - u), beta))
-          fval[isym - 1] = (f((centr - u))) * (f_pow((fix + u), beta))
+          fval[i - 1] = f(u + centr) * f_pow(fix - u, beta)
+          fval[isym - 1] = f(centr - u) * f_pow(fix + u, beta)
           i = i + 1
           cnt12 = cnt12 - 1
         }
-        factor = f_pow(hlgth, (alfa + 1.0))
+        factor = f_pow(hlgth, alfa + 1.0)
         result = 0.0
         abserr = 0.0
         res12 = 0.0
@@ -89,15 +111,15 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
         let mut cnt13 = i_max(0, (13 - 1 + 1) / 1)
         i = 1
         while cnt13 > 0 {
-          res12 = res12 + (cheb12[i - 1] * ri[i - 1])
-          res24 = res24 + (cheb24[i - 1] * ri[i - 1])
+          res12 = res12 + cheb12[i - 1] * ri[i - 1]
+          res24 = res24 + cheb24[i - 1] * ri[i - 1]
           i = i + 1
           cnt13 = cnt13 - 1
         }
         let mut cnt14 = i_max(0, (25 - 14 + 1) / 1)
         i = 14
         while cnt14 > 0 {
-          res24 = res24 + (cheb24[i - 1] * ri[i - 1])
+          res24 = res24 + cheb24[i - 1] * ri[i - 1]
           i = i + 1
           cnt14 = cnt14 - 1
         }
@@ -105,23 +127,23 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
           pc2 = 3
           continue tb1~
         }
-        dc = f_log((br - bl))
+        dc = f_log(br - bl)
         result = res24 * dc
-        abserr = d_abs(((res24 - res12) * dc))
+        abserr = d_abs((res24 - res12) * dc)
         res12 = 0.0
         res24 = 0.0
         let mut cnt15 = i_max(0, (13 - 1 + 1) / 1)
         i = 1
         while cnt15 > 0 {
-          res12 = res12 + (cheb12[i - 1] * rg[i - 1])
-          res24 = res24 + (cheb24[i - 1] * rg[i - 1])
+          res12 = res12 + cheb12[i - 1] * rg[i - 1]
+          res24 = res24 + cheb24[i - 1] * rg[i - 1]
           i = i + 1
           cnt15 = cnt15 - 1
         }
         let mut cnt16 = i_max(0, (25 - 14 + 1) / 1)
         i = 14
         while cnt16 > 0 {
-          res24 = res24 + (cheb24[i - 1] * rg[i - 1])
+          res24 = res24 + cheb24[i - 1] * rg[i - 1]
           i = i + 1
           cnt16 = cnt16 - 1
         }
@@ -129,16 +151,16 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
         continue tb1~
       }
       2 => {
-        fval[1 - 1] = fval[1 - 1] * (f_log((fix - hlgth)))
-        fval[13 - 1] = fval[13 - 1] * (f_log(fix))
-        fval[25 - 1] = fval[25 - 1] * (f_log((fix + hlgth)))
+        fval[1 - 1] = fval[1 - 1] * f_log(fix - hlgth)
+        fval[13 - 1] = fval[13 - 1] * f_log(fix)
+        fval[25 - 1] = fval[25 - 1] * f_log(fix + hlgth)
         let mut cnt17 = i_max(0, (12 - 2 + 1) / 1)
         i = 2
         while cnt17 > 0 {
-          u = hlgth * dqc25s_x[(i - 1) - 1]
+          u = hlgth * dqc25s_x[i - 1 - 1]
           isym = 26 - i
-          fval[i - 1] = fval[i - 1] * (f_log((fix - u)))
-          fval[isym - 1] = fval[isym - 1] * (f_log((fix + u)))
+          fval[i - 1] = fval[i - 1] * f_log(fix - u)
+          fval[isym - 1] = fval[isym - 1] * f_log(fix + u)
           i = i + 1
           cnt17 = cnt17 - 1
         }
@@ -146,15 +168,15 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
         let mut cnt18 = i_max(0, (13 - 1 + 1) / 1)
         i = 1
         while cnt18 > 0 {
-          res12 = res12 + (cheb12[i - 1] * ri[i - 1])
-          res24 = res24 + (cheb24[i - 1] * ri[i - 1])
+          res12 = res12 + cheb12[i - 1] * ri[i - 1]
+          res24 = res24 + cheb24[i - 1] * ri[i - 1]
           i = i + 1
           cnt18 = cnt18 - 1
         }
         let mut cnt19 = i_max(0, (25 - 14 + 1) / 1)
         i = 14
         while cnt19 > 0 {
-          res24 = res24 + (cheb24[i - 1] * ri[i - 1])
+          res24 = res24 + cheb24[i - 1] * ri[i - 1]
           i = i + 1
           cnt19 = cnt19 - 1
         }
@@ -162,23 +184,23 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
           pc2 = 3
           continue tb1~
         }
-        dc = f_log((br - bl))
+        dc = f_log(br - bl)
         result = res24 * dc
-        abserr = d_abs(((res24 - res12) * dc))
+        abserr = d_abs((res24 - res12) * dc)
         res12 = 0.0
         res24 = 0.0
         let mut cnt20 = i_max(0, (13 - 1 + 1) / 1)
         i = 1
         while cnt20 > 0 {
-          res12 = res12 + (cheb12[i - 1] * rg[i - 1])
-          res24 = res24 + (cheb24[i - 1] * rg[i - 1])
+          res12 = res12 + cheb12[i - 1] * rg[i - 1]
+          res24 = res24 + cheb24[i - 1] * rg[i - 1]
           i = i + 1
           cnt20 = cnt20 - 1
         }
         let mut cnt21 = i_max(0, (25 - 14 + 1) / 1)
         i = 14
         while cnt21 > 0 {
-          res24 = res24 + (cheb24[i - 1] * rg[i - 1])
+          res24 = res24 + cheb24[i - 1] * rg[i - 1]
           i = i + 1
           cnt21 = cnt21 - 1
         }
@@ -187,7 +209,7 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
       }
       3 => {
         result = (result + res24) * factor
-        abserr = (abserr + (d_abs((res24 - res12)))) * factor
+        abserr = (abserr + d_abs(res24 - res12)) * factor
         pc2 = 7
         continue tb1~
       }
@@ -195,25 +217,25 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
         hlgth = 0.5 * (br - bl)
         centr = 0.5 * (br + bl)
         fix = centr - a
-        fval[1 - 1] = (0.5 * (f((hlgth + centr)))) * (f_pow((fix + hlgth), alfa))
-        fval[13 - 1] = (f(centr)) * (f_pow(fix, alfa))
-        fval[25 - 1] = (0.5 * (f((centr - hlgth)))) * (f_pow((fix - hlgth), alfa))
+        fval[1 - 1] = 0.5 * f(hlgth + centr) * f_pow(fix + hlgth, alfa)
+        fval[13 - 1] = f(centr) * f_pow(fix, alfa)
+        fval[25 - 1] = 0.5 * f(centr - hlgth) * f_pow(fix - hlgth, alfa)
         let mut cnt22 = i_max(0, (12 - 2 + 1) / 1)
         i = 2
         while cnt22 > 0 {
-          u = hlgth * dqc25s_x[(i - 1) - 1]
+          u = hlgth * dqc25s_x[i - 1 - 1]
           isym = 26 - i
-          fval[i - 1] = (f((u + centr))) * (f_pow((fix + u), alfa))
-          fval[isym - 1] = (f((centr - u))) * (f_pow((fix - u), alfa))
+          fval[i - 1] = f(u + centr) * f_pow(fix + u, alfa)
+          fval[isym - 1] = f(centr - u) * f_pow(fix - u, alfa)
           i = i + 1
           cnt22 = cnt22 - 1
         }
-        factor = f_pow(hlgth, (beta + 1.0))
+        factor = f_pow(hlgth, beta + 1.0)
         result = 0.0
         abserr = 0.0
         res12 = 0.0
         res24 = 0.0
-        if (integr == 2) || (integr == 4) {
+        if integr == 2 || integr == 4 {
           pc2 = 5
           continue tb1~
         }
@@ -221,15 +243,15 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
         let mut cnt23 = i_max(0, (13 - 1 + 1) / 1)
         i = 1
         while cnt23 > 0 {
-          res12 = res12 + (cheb12[i - 1] * rj[i - 1])
-          res24 = res24 + (cheb24[i - 1] * rj[i - 1])
+          res12 = res12 + cheb12[i - 1] * rj[i - 1]
+          res24 = res24 + cheb24[i - 1] * rj[i - 1]
           i = i + 1
           cnt23 = cnt23 - 1
         }
         let mut cnt24 = i_max(0, (25 - 14 + 1) / 1)
         i = 14
         while cnt24 > 0 {
-          res24 = res24 + (cheb24[i - 1] * rj[i - 1])
+          res24 = res24 + cheb24[i - 1] * rj[i - 1]
           i = i + 1
           cnt24 = cnt24 - 1
         }
@@ -237,23 +259,23 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
           pc2 = 6
           continue tb1~
         }
-        dc = f_log((br - bl))
+        dc = f_log(br - bl)
         result = res24 * dc
-        abserr = d_abs(((res24 - res12) * dc))
+        abserr = d_abs((res24 - res12) * dc)
         res12 = 0.0
         res24 = 0.0
         let mut cnt25 = i_max(0, (13 - 1 + 1) / 1)
         i = 1
         while cnt25 > 0 {
-          res12 = res12 + (cheb12[i - 1] * rh[i - 1])
-          res24 = res24 + (cheb24[i - 1] * rh[i - 1])
+          res12 = res12 + cheb12[i - 1] * rh[i - 1]
+          res24 = res24 + cheb24[i - 1] * rh[i - 1]
           i = i + 1
           cnt25 = cnt25 - 1
         }
         let mut cnt26 = i_max(0, (25 - 14 + 1) / 1)
         i = 14
         while cnt26 > 0 {
-          res24 = res24 + (cheb24[i - 1] * rh[i - 1])
+          res24 = res24 + cheb24[i - 1] * rh[i - 1]
           i = i + 1
           cnt26 = cnt26 - 1
         }
@@ -261,16 +283,16 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
         continue tb1~
       }
       5 => {
-        fval[1 - 1] = fval[1 - 1] * (f_log((fix + hlgth)))
-        fval[13 - 1] = fval[13 - 1] * (f_log(fix))
-        fval[25 - 1] = fval[25 - 1] * (f_log((fix - hlgth)))
+        fval[1 - 1] = fval[1 - 1] * f_log(fix + hlgth)
+        fval[13 - 1] = fval[13 - 1] * f_log(fix)
+        fval[25 - 1] = fval[25 - 1] * f_log(fix - hlgth)
         let mut cnt27 = i_max(0, (12 - 2 + 1) / 1)
         i = 2
         while cnt27 > 0 {
-          u = hlgth * dqc25s_x[(i - 1) - 1]
+          u = hlgth * dqc25s_x[i - 1 - 1]
           isym = 26 - i
-          fval[i - 1] = fval[i - 1] * (f_log((u + fix)))
-          fval[isym - 1] = fval[isym - 1] * (f_log((fix - u)))
+          fval[i - 1] = fval[i - 1] * f_log(u + fix)
+          fval[isym - 1] = fval[isym - 1] * f_log(fix - u)
           i = i + 1
           cnt27 = cnt27 - 1
         }
@@ -278,15 +300,15 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
         let mut cnt28 = i_max(0, (13 - 1 + 1) / 1)
         i = 1
         while cnt28 > 0 {
-          res12 = res12 + (cheb12[i - 1] * rj[i - 1])
-          res24 = res24 + (cheb24[i - 1] * rj[i - 1])
+          res12 = res12 + cheb12[i - 1] * rj[i - 1]
+          res24 = res24 + cheb24[i - 1] * rj[i - 1]
           i = i + 1
           cnt28 = cnt28 - 1
         }
         let mut cnt29 = i_max(0, (25 - 14 + 1) / 1)
         i = 14
         while cnt29 > 0 {
-          res24 = res24 + (cheb24[i - 1] * rj[i - 1])
+          res24 = res24 + cheb24[i - 1] * rj[i - 1]
           i = i + 1
           cnt29 = cnt29 - 1
         }
@@ -294,23 +316,23 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
           pc2 = 6
           continue tb1~
         }
-        dc = f_log((br - bl))
+        dc = f_log(br - bl)
         result = res24 * dc
-        abserr = d_abs(((res24 - res12) * dc))
+        abserr = d_abs((res24 - res12) * dc)
         res12 = 0.0
         res24 = 0.0
         let mut cnt30 = i_max(0, (13 - 1 + 1) / 1)
         i = 1
         while cnt30 > 0 {
-          res12 = res12 + (cheb12[i - 1] * rh[i - 1])
-          res24 = res24 + (cheb24[i - 1] * rh[i - 1])
+          res12 = res12 + cheb12[i - 1] * rh[i - 1]
+          res24 = res24 + cheb24[i - 1] * rh[i - 1]
           i = i + 1
           cnt30 = cnt30 - 1
         }
         let mut cnt31 = i_max(0, (25 - 14 + 1) / 1)
         i = 14
         while cnt31 > 0 {
-          res24 = res24 + (cheb24[i - 1] * rh[i - 1])
+          res24 = res24 + cheb24[i - 1] * rh[i - 1]
           i = i + 1
           cnt31 = cnt31 - 1
         }
@@ -319,16 +341,12 @@ pub fn dqc25s(f : (Double) -> Double raise, a : Double, b : Double, bl : Double,
       }
       6 => {
         result = (result + res24) * factor
-        abserr = (abserr + (d_abs((res24 - res12)))) * factor
+        abserr = (abserr + d_abs(res24 - res12)) * factor
         pc2 = 7
         continue tb1~
       }
-      7 => {
-        return (a, b, alfa, beta, result, abserr, resasc, integr, nev)
-      }
-      8 => {
-        return (a, b, alfa, beta, result, abserr, resasc, integr, nev)
-      }
+      7 => return (a, b, alfa, beta, result, abserr, resasc, integr, nev)
+      8 => return (a, b, alfa, beta, result, abserr, resasc, integr, nev)
       _ => panic()
     }
   }

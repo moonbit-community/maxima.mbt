@@ -2,17 +2,26 @@
 // share/fftpack5/lisp/c1f4kf.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine C1F4KF (share/fftpack5/lisp/c1f4kf.lisp).
-pub fn c1f4kf(ido : Int, l1 : Int, na : Int, cc : FixedArray[Double], in1 : Int, ch : FixedArray[Double], in2 : Int, wa : FixedArray[Double], wa_off : Int) -> Unit {
+pub fn c1f4kf(
+  ido : Int32,
+  l1 : Int32,
+  na : Int32,
+  cc : FixedArray[Double],
+  in1 : Int32,
+  ch : FixedArray[Double],
+  in2 : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+) -> Unit {
   let mut ci4 : Double = 0.0
   let mut ci2 : Double = 0.0
   let mut cr4 : Double = 0.0
   let mut cr2 : Double = 0.0
   let mut ci3 : Double = 0.0
   let mut cr3 : Double = 0.0
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   let mut tr3 : Double = 0.0
   let mut ti4 : Double = 0.0
   let mut tr2 : Double = 0.0
@@ -21,7 +30,7 @@ pub fn c1f4kf(ido : Int, l1 : Int, na : Int, cc : FixedArray[Double], in1 : Int,
   let mut tr4 : Double = 0.0
   let mut ti2 : Double = 0.0
   let mut ti1 : Double = 0.0
-  let mut k : Int = 0
+  let mut k : Int32 = 0
   let mut sn : Double = 0.0
   let mut pc2 = 0
   tb1~: while true {
@@ -31,7 +40,7 @@ pub fn c1f4kf(ido : Int, l1 : Int, na : Int, cc : FixedArray[Double], in1 : Int,
           pc2 = 2
           continue tb1~
         }
-        sn = 1.0 / ((Float::from_int((4 * l1))).to_double())
+        sn = 1.0 / Float::from_int(4 * l1).to_double()
         if na == 1 {
           pc2 = 1
           continue tb1~
@@ -39,22 +48,38 @@ pub fn c1f4kf(ido : Int, l1 : Int, na : Int, cc : FixedArray[Double], in1 : Int,
         let mut cnt3 = i_max(0, (l1 - 1 + 1) / 1)
         k = 1
         while cnt3 > 0 {
-          ti1 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] - cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          ti2 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] + cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          tr4 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))] - cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))]
-          ti3 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))] + cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))]
-          tr1 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] - cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          tr2 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] + cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          ti4 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))] - cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))]
-          tr3 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))] + cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))]
-          cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] = sn * (tr2 + tr3)
-          cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))] = sn * (tr2 - tr3)
-          cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] = sn * (ti2 + ti3)
-          cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))] = sn * (ti2 - ti3)
-          cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))] = sn * (tr1 + tr4)
-          cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))] = sn * (tr1 - tr4)
-          cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))] = sn * (ti1 + ti4)
-          cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))] = sn * (ti1 - ti4)
+          ti1 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] -
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          ti2 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] +
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          tr4 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))] -
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))]
+          ti3 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))] +
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))]
+          tr1 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] -
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          tr2 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] +
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          ti4 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))] -
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))]
+          tr3 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))] +
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))]
+          cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] = sn *
+            (tr2 + tr3)
+          cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))] = sn *
+            (tr2 - tr3)
+          cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] = sn *
+            (ti2 + ti3)
+          cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))] = sn *
+            (ti2 - ti3)
+          cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))] = sn *
+            (tr1 + tr4)
+          cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))] = sn *
+            (tr1 - tr4)
+          cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))] = sn *
+            (ti1 + ti4)
+          cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))] = sn *
+            (ti1 - ti4)
           k = k + 1
           cnt3 = cnt3 - 1
         }
@@ -64,22 +89,38 @@ pub fn c1f4kf(ido : Int, l1 : Int, na : Int, cc : FixedArray[Double], in1 : Int,
         let mut cnt4 = i_max(0, (l1 - 1 + 1) / 1)
         k = 1
         while cnt4 > 0 {
-          ti1 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] - cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          ti2 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] + cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          tr4 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))] - cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))]
-          ti3 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))] + cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))]
-          tr1 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] - cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          tr2 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] + cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          ti4 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))] - cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))]
-          tr3 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))] + cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))]
-          ch[(1 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 4 * (1 - 1)))] = sn * (tr2 + tr3)
-          ch[(1 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 4 * (1 - 1)))] = sn * (tr2 - tr3)
-          ch[(2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 4 * (1 - 1)))] = sn * (ti2 + ti3)
-          ch[(2 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 4 * (1 - 1)))] = sn * (ti2 - ti3)
-          ch[(1 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 4 * (1 - 1)))] = sn * (tr1 + tr4)
-          ch[(1 - 1) + in2 * ((k - 1) + l1 * ((4 - 1) + 4 * (1 - 1)))] = sn * (tr1 - tr4)
-          ch[(2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 4 * (1 - 1)))] = sn * (ti1 + ti4)
-          ch[(2 - 1) + in2 * ((k - 1) + l1 * ((4 - 1) + 4 * (1 - 1)))] = sn * (ti1 - ti4)
+          ti1 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] -
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          ti2 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] +
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          tr4 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))] -
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))]
+          ti3 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))] +
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))]
+          tr1 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] -
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          tr2 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] +
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          ti4 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))] -
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))]
+          tr3 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))] +
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))]
+          ch[1 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 4 * (1 - 1)))] = sn *
+            (tr2 + tr3)
+          ch[1 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 4 * (1 - 1)))] = sn *
+            (tr2 - tr3)
+          ch[2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 4 * (1 - 1)))] = sn *
+            (ti2 + ti3)
+          ch[2 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 4 * (1 - 1)))] = sn *
+            (ti2 - ti3)
+          ch[1 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 4 * (1 - 1)))] = sn *
+            (tr1 + tr4)
+          ch[1 - 1 + in2 * (k - 1 + l1 * (4 - 1 + 4 * (1 - 1)))] = sn *
+            (tr1 - tr4)
+          ch[2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 4 * (1 - 1)))] = sn *
+            (ti1 + ti4)
+          ch[2 - 1 + in2 * (k - 1 + l1 * (4 - 1 + 4 * (1 - 1)))] = sn *
+            (ti1 - ti4)
           k = k + 1
           cnt4 = cnt4 - 1
         }
@@ -89,22 +130,30 @@ pub fn c1f4kf(ido : Int, l1 : Int, na : Int, cc : FixedArray[Double], in1 : Int,
         let mut cnt5 = i_max(0, (l1 - 1 + 1) / 1)
         k = 1
         while cnt5 > 0 {
-          ti1 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] - cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          ti2 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] + cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          tr4 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))] - cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))]
-          ti3 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))] + cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))]
-          tr1 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] - cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          tr2 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1)))] + cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1)))]
-          ti4 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))] - cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))]
-          tr3 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1)))] + cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (4 - 1)))]
-          ch[(1 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 4 * (1 - 1)))] = tr2 + tr3
-          ch[(1 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 4 * (1 - 1)))] = tr2 - tr3
-          ch[(2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 4 * (1 - 1)))] = ti2 + ti3
-          ch[(2 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 4 * (1 - 1)))] = ti2 - ti3
-          ch[(1 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 4 * (1 - 1)))] = tr1 + tr4
-          ch[(1 - 1) + in2 * ((k - 1) + l1 * ((4 - 1) + 4 * (1 - 1)))] = tr1 - tr4
-          ch[(2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 4 * (1 - 1)))] = ti1 + ti4
-          ch[(2 - 1) + in2 * ((k - 1) + l1 * ((4 - 1) + 4 * (1 - 1)))] = ti1 - ti4
+          ti1 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] -
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          ti2 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] +
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          tr4 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))] -
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))]
+          ti3 = cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))] +
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))]
+          tr1 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] -
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          tr2 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1)))] +
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1)))]
+          ti4 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))] -
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))]
+          tr3 = cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1)))] +
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (4 - 1)))]
+          ch[1 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 4 * (1 - 1)))] = tr2 + tr3
+          ch[1 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 4 * (1 - 1)))] = tr2 - tr3
+          ch[2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 4 * (1 - 1)))] = ti2 + ti3
+          ch[2 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 4 * (1 - 1)))] = ti2 - ti3
+          ch[1 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 4 * (1 - 1)))] = tr1 + tr4
+          ch[1 - 1 + in2 * (k - 1 + l1 * (4 - 1 + 4 * (1 - 1)))] = tr1 - tr4
+          ch[2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 4 * (1 - 1)))] = ti1 + ti4
+          ch[2 - 1 + in2 * (k - 1 + l1 * (4 - 1 + 4 * (1 - 1)))] = ti1 - ti4
           k = k + 1
           cnt5 = cnt5 - 1
         }
@@ -114,28 +163,54 @@ pub fn c1f4kf(ido : Int, l1 : Int, na : Int, cc : FixedArray[Double], in1 : Int,
           let mut cnt7 = i_max(0, (l1 - 1 + 1) / 1)
           k = 1
           while cnt7 > 0 {
-            ti1 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1)))] - cc[(2 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (3 - 1)))]
-            ti2 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1)))] + cc[(2 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (3 - 1)))]
-            ti3 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1)))] + cc[(2 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (4 - 1)))]
-            tr4 = cc[(2 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1)))] - cc[(2 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (4 - 1)))]
-            tr1 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1)))] - cc[(1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (3 - 1)))]
-            tr2 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1)))] + cc[(1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (3 - 1)))]
-            ti4 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (4 - 1)))] - cc[(1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1)))]
-            tr3 = cc[(1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1)))] + cc[(1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (4 - 1)))]
-            ch[(1 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 4 * (i - 1)))] = tr2 + tr3
+            ti1 = cc[2 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1)))] -
+              cc[2 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (3 - 1)))]
+            ti2 = cc[2 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1)))] +
+              cc[2 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (3 - 1)))]
+            ti3 = cc[2 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1)))] +
+              cc[2 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (4 - 1)))]
+            tr4 = cc[2 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1)))] -
+              cc[2 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (4 - 1)))]
+            tr1 = cc[1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1)))] -
+              cc[1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (3 - 1)))]
+            tr2 = cc[1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1)))] +
+              cc[1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (3 - 1)))]
+            ti4 = cc[1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (4 - 1)))] -
+              cc[1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1)))]
+            tr3 = cc[1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1)))] +
+              cc[1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (4 - 1)))]
+            ch[1 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 4 * (i - 1)))] = tr2 + tr3
             cr3 = tr2 - tr3
-            ch[(2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 4 * (i - 1)))] = ti2 + ti3
+            ch[2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 4 * (i - 1)))] = ti2 + ti3
             ci3 = ti2 - ti3
             cr2 = tr1 + tr4
             cr4 = tr1 - tr4
             ci2 = ti1 + ti4
             ci4 = ti1 - ti4
-            ch[(1 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 4 * (i - 1)))] = (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 3 * (1 - 1)))] * cr2) + (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 3 * (2 - 1)))] * ci2)
-            ch[(2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 4 * (i - 1)))] = (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 3 * (1 - 1)))] * ci2) - (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 3 * (2 - 1)))] * cr2)
-            ch[(1 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 4 * (i - 1)))] = (wa[wa_off + ((i - 1) + ido * ((2 - 1) + 3 * (1 - 1)))] * cr3) + (wa[wa_off + ((i - 1) + ido * ((2 - 1) + 3 * (2 - 1)))] * ci3)
-            ch[(2 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 4 * (i - 1)))] = (wa[wa_off + ((i - 1) + ido * ((2 - 1) + 3 * (1 - 1)))] * ci3) - (wa[wa_off + ((i - 1) + ido * ((2 - 1) + 3 * (2 - 1)))] * cr3)
-            ch[(1 - 1) + in2 * ((k - 1) + l1 * ((4 - 1) + 4 * (i - 1)))] = (wa[wa_off + ((i - 1) + ido * ((3 - 1) + 3 * (1 - 1)))] * cr4) + (wa[wa_off + ((i - 1) + ido * ((3 - 1) + 3 * (2 - 1)))] * ci4)
-            ch[(2 - 1) + in2 * ((k - 1) + l1 * ((4 - 1) + 4 * (i - 1)))] = (wa[wa_off + ((i - 1) + ido * ((3 - 1) + 3 * (1 - 1)))] * ci4) - (wa[wa_off + ((i - 1) + ido * ((3 - 1) + 3 * (2 - 1)))] * cr4)
+            ch[1 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 4 * (i - 1)))] = wa[wa_off +
+              (i - 1 + ido * (1 - 1 + 3 * (1 - 1)))] *
+              cr2 +
+              wa[wa_off + (i - 1 + ido * (1 - 1 + 3 * (2 - 1)))] * ci2
+            ch[2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 4 * (i - 1)))] = wa[wa_off +
+              (i - 1 + ido * (1 - 1 + 3 * (1 - 1)))] *
+              ci2 -
+              wa[wa_off + (i - 1 + ido * (1 - 1 + 3 * (2 - 1)))] * cr2
+            ch[1 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 4 * (i - 1)))] = wa[wa_off +
+              (i - 1 + ido * (2 - 1 + 3 * (1 - 1)))] *
+              cr3 +
+              wa[wa_off + (i - 1 + ido * (2 - 1 + 3 * (2 - 1)))] * ci3
+            ch[2 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 4 * (i - 1)))] = wa[wa_off +
+              (i - 1 + ido * (2 - 1 + 3 * (1 - 1)))] *
+              ci3 -
+              wa[wa_off + (i - 1 + ido * (2 - 1 + 3 * (2 - 1)))] * cr3
+            ch[1 - 1 + in2 * (k - 1 + l1 * (4 - 1 + 4 * (i - 1)))] = wa[wa_off +
+              (i - 1 + ido * (3 - 1 + 3 * (1 - 1)))] *
+              cr4 +
+              wa[wa_off + (i - 1 + ido * (3 - 1 + 3 * (2 - 1)))] * ci4
+            ch[2 - 1 + in2 * (k - 1 + l1 * (4 - 1 + 4 * (i - 1)))] = wa[wa_off +
+              (i - 1 + ido * (3 - 1 + 3 * (1 - 1)))] *
+              ci4 -
+              wa[wa_off + (i - 1 + ido * (3 - 1 + 3 * (2 - 1)))] * cr4
             k = k + 1
             cnt7 = cnt7 - 1
           }
@@ -144,9 +219,7 @@ pub fn c1f4kf(ido : Int, l1 : Int, na : Int, cc : FixedArray[Double], in1 : Int,
         }
         return
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

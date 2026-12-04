@@ -8,7 +8,7 @@
 ///|
 /// (coerce (list of characters) 'string)
 fn share_f90__chars_to_string(l : Value) -> String raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in l.iter() {
     match c {
       Char(ch) => sb.write_char(ch)
@@ -41,18 +41,16 @@ fn f90_print(x : Value) -> Value raise {
         (q_ear_fortran_print, t),
         (fortra__q_read_default_float_format, sym("single-float")),
       ],
-      () => {
-        s = share_f90__chars_to_string(mstring(x))
-      },
+      () => s = share_f90__chars_to_string(mstring(x)),
     )
     // Make sure this gets done before exiting this frame.
     putprop(q_mexpt, q_msz_mexpt, q_grind) |> ignore
     remprop(q_mminus, q_lbp) |> ignore
     let x = s.to_array()
     let max = to_int(symval(q_ear_f90_output_line_length_max))
-    let sub = (a : Array[Char], s : Int, e : Int) => String::from_array(
-      a[s:e].to_array(),
-    )
+    let sub = (a : Array[Char], s : Int32, e : Int32) => {
+      String::from_array(a[s:e].to_owned())
+    }
     if x.length() >= max {
       // Split this line and print it with trailing ampersand. Previous
       // scheme to break the lines nicely had some bugs; it's simpler to
@@ -63,13 +61,13 @@ fn f90_print(x : Value) -> Value raise {
       princ(Str("&")) |> ignore
       terpri() |> ignore
       princ(Str("&")) |> ignore
-      line = line[break_point:].to_array()
+      line = line[break_point:].to_owned()
       while line.length() > break_point {
         princ(Str(sub(line, 0, break_point))) |> ignore
         princ(Str("&")) |> ignore
         terpri() |> ignore
         princ(Str("&")) |> ignore
-        line = line[break_point:].to_array()
+        line = line[break_point:].to_owned()
       }
       if line.length() > 0 {
         princ(Str(String::from_array(line))) |> ignore
@@ -148,15 +146,11 @@ fn init_share_f90() -> Unit raise {
     symval(q_ear_f90_output_line_length_max),
   )
   putprop(
-    q_d_f90_output_line_length_max,
-    q_ear_f90_output_line_length_max,
-    q_alias,
+    q_d_f90_output_line_length_max, q_ear_f90_output_line_length_max, q_alias,
   )
   |> ignore
   putprop(
-    q_ear_f90_output_line_length_max,
-    q_d_f90_output_line_length_max,
-    q_reversealias,
+    q_ear_f90_output_line_length_max, q_d_f90_output_line_length_max, q_reversealias,
   )
   |> ignore
 }

@@ -2,54 +2,53 @@
 // share/lbfgs/lbfgs.lisp (f2cl translation of L-BFGS (Nocedal's LBFGS.F and MCSRCH.F)).
 // Do not edit by hand; regenerate instead.
 
+///|
+let lbfgs_finish : Ref[Bool] = { val: false, }
 
 ///|
-let lbfgs_finish : Ref[Bool] = { val: false }
+let lbfgs_iter : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_iter : Ref[Int] = { val: 0 }
+let lbfgs_nfun : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_nfun : Ref[Int] = { val: 0 }
+let lbfgs_point : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_point : Ref[Int] = { val: 0 }
+let lbfgs_ispt : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_ispt : Ref[Int] = { val: 0 }
+let lbfgs_iypt : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_iypt : Ref[Int] = { val: 0 }
+let lbfgs_maxfev : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_maxfev : Ref[Int] = { val: 0 }
+let lbfgs_info : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_info : Ref[Int] = { val: 0 }
+let lbfgs_bound : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_bound : Ref[Int] = { val: 0 }
+let lbfgs_npt : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_npt : Ref[Int] = { val: 0 }
+let lbfgs_cp : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_cp : Ref[Int] = { val: 0 }
+let lbfgs_i : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_i : Ref[Int] = { val: 0 }
+let lbfgs_nfev : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_nfev : Ref[Int] = { val: 0 }
+let lbfgs_inmc : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_inmc : Ref[Int] = { val: 0 }
+let lbfgs_iycn : Ref[Int32] = { val: 0, }
 
 ///|
-let lbfgs_iycn : Ref[Int] = { val: 0 }
-
-///|
-let lbfgs_iscn : Ref[Int] = { val: 0 }
+let lbfgs_iscn : Ref[Int32] = { val: 0, }
 
 ///|
 let lbfgs_one : Double = 1.0
@@ -58,38 +57,52 @@ let lbfgs_one : Double = 1.0
 let lbfgs_zero : Double = 0.0
 
 ///|
-let lbfgs_gnorm : Ref[Double] = { val: 0.0 }
+let lbfgs_gnorm : Ref[Double] = { val: 0.0, }
 
 ///|
-let lbfgs_stp1 : Ref[Double] = { val: 0.0 }
+let lbfgs_stp1 : Ref[Double] = { val: 0.0, }
 
 ///|
-let lbfgs_ftol : Ref[Double] = { val: 0.0 }
+let lbfgs_ftol : Ref[Double] = { val: 0.0, }
 
 ///|
-let lbfgs_stp : Ref[Double] = { val: 0.0 }
+let lbfgs_stp : Ref[Double] = { val: 0.0, }
 
 ///|
-let lbfgs_ys : Ref[Double] = { val: 0.0 }
+let lbfgs_ys : Ref[Double] = { val: 0.0, }
 
 ///|
-let lbfgs_yy : Ref[Double] = { val: 0.0 }
+let lbfgs_yy : Ref[Double] = { val: 0.0, }
 
 ///|
-let lbfgs_sq : Ref[Double] = { val: 0.0 }
+let lbfgs_sq : Ref[Double] = { val: 0.0, }
 
 ///|
-let lbfgs_yr : Ref[Double] = { val: 0.0 }
+let lbfgs_yr : Ref[Double] = { val: 0.0, }
 
 ///|
-let lbfgs_beta : Ref[Double] = { val: 0.0 }
+let lbfgs_beta : Ref[Double] = { val: 0.0, }
 
 ///|
-let lbfgs_xnorm : Ref[Double] = { val: 0.0 }
+let lbfgs_xnorm : Ref[Double] = { val: 0.0, }
 
 ///|
 /// Translated from L-BFGS routine LBFGS (share/lbfgs/lbfgs.lisp).
-pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArray[Double], diagco : Bool, diag : FixedArray[Double], iprint : FixedArray[Int], eps : Double, xtol : Double, w : FixedArray[Double], iflag : Int, scache : FixedArray[Double]) -> (Int, Int) {
+pub fn lbfgs(
+  n : Int32,
+  m : Int32,
+  x : FixedArray[Double],
+  f : Double,
+  g : FixedArray[Double],
+  diagco : Bool,
+  diag : FixedArray[Double],
+  iprint : FixedArray[Int32],
+  eps : Double,
+  xtol : Double,
+  w : FixedArray[Double],
+  iflag : Int32,
+  scache : FixedArray[Double],
+) -> (Int32, Int32) {
   let mut n = n
   let mut iflag = iflag
   let mut pc2 = 0
@@ -116,14 +129,24 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
       }
       1 => {
         lbfgs_iter.val = 0
-        if (n <= 0) || (m <= 0) {
+        if n <= 0 || m <= 0 {
           pc2 = 8
           continue tb1~
         }
         if lb3_gtol.val <= 0.0001 {
           if lb3_lp.val > 0 {
             let fa3 : Array[FArg] = []
-            fformat(lb3_lp.val, [Lit("~%"), Lit("  GTOL IS LESS THAN OR EQUAL TO 1.D-04"), Lit("~%"), Lit(" IT HAS BEEN RESET TO 9.D-01"), Lit("~%")], fa3)
+            fformat(
+              lb3_lp.val,
+              [
+                Lit("~%"),
+                Lit("  GTOL IS LESS THAN OR EQUAL TO 1.D-04"),
+                Lit("~%"),
+                Lit(" IT HAS BEEN RESET TO 9.D-01"),
+                Lit("~%"),
+              ],
+              fa3,
+            )
           }
           lb3_gtol.val = 0.9
         }
@@ -150,12 +173,13 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
             cnt5 = cnt5 - 1
           }
         }
-        lbfgs_ispt.val = n + (2 * m)
-        lbfgs_iypt.val = lbfgs_ispt.val + (n * m)
+        lbfgs_ispt.val = n + 2 * m
+        lbfgs_iypt.val = lbfgs_ispt.val + n * m
         let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
         lbfgs_i.val = 1
         while cnt6 > 0 {
-          w[(lbfgs_ispt.val + lbfgs_i.val) - 1] = (-g[lbfgs_i.val - 1]) * diag[lbfgs_i.val - 1]
+          w[lbfgs_ispt.val + lbfgs_i.val - 1] = -g[lbfgs_i.val - 1] *
+            diag[lbfgs_i.val - 1]
           lbfgs_i.val = lbfgs_i.val + 1
           cnt6 = cnt6 - 1
         }
@@ -164,7 +188,19 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         lbfgs_ftol.val = 0.0001
         lbfgs_maxfev.val = 20
         if iprint[1 - 1] >= 0 {
-          lb1(iprint, lbfgs_iter.val, lbfgs_nfun.val, lbfgs_gnorm.val, n, m, x, f, g, lbfgs_stp.val, lbfgs_finish.val)
+          lb1(
+            iprint,
+            lbfgs_iter.val,
+            lbfgs_nfun.val,
+            lbfgs_gnorm.val,
+            n,
+            m,
+            x,
+            f,
+            g,
+            lbfgs_stp.val,
+            lbfgs_finish.val,
+          )
         }
         pc2 = 2
         continue tb1~
@@ -180,9 +216,25 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         if lbfgs_iter.val > m {
           lbfgs_bound.val = m
         }
-        lbfgs_ys.val = ddot(n, w, ((lbfgs_iypt.val + lbfgs_npt.val) + 1) - 1, 1, w, ((lbfgs_ispt.val + lbfgs_npt.val) + 1) - 1, 1)
+        lbfgs_ys.val = ddot(
+          n,
+          w,
+          lbfgs_iypt.val + lbfgs_npt.val + 1 - 1,
+          1,
+          w,
+          lbfgs_ispt.val + lbfgs_npt.val + 1 - 1,
+          1,
+        )
         if !diagco {
-          lbfgs_yy.val = ddot(n, w, ((lbfgs_iypt.val + lbfgs_npt.val) + 1) - 1, 1, w, ((lbfgs_iypt.val + lbfgs_npt.val) + 1) - 1, 1)
+          lbfgs_yy.val = ddot(
+            n,
+            w,
+            lbfgs_iypt.val + lbfgs_npt.val + 1 - 1,
+            1,
+            w,
+            lbfgs_iypt.val + lbfgs_npt.val + 1 - 1,
+            1,
+          )
           let mut cnt7 = i_max(0, (n - 1 + 1) / 1)
           lbfgs_i.val = 1
           while cnt7 > 0 {
@@ -214,7 +266,7 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         if lbfgs_point.val == 0 {
           lbfgs_cp.val = m
         }
-        w[(n + lbfgs_cp.val) - 1] = lbfgs_one / lbfgs_ys.val
+        w[n + lbfgs_cp.val - 1] = lbfgs_one / lbfgs_ys.val
         let mut cnt9 = i_max(0, (n - 1 + 1) / 1)
         lbfgs_i.val = 1
         while cnt9 > 0 {
@@ -227,14 +279,22 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         lbfgs_i.val = 1
         while cnt10 > 0 {
           lbfgs_cp.val = lbfgs_cp.val - 1
-          if lbfgs_cp.val == (-1) {
+          if lbfgs_cp.val == -1 {
             lbfgs_cp.val = m - 1
           }
-          lbfgs_sq.val = ddot(n, w, ((lbfgs_ispt.val + (lbfgs_cp.val * n)) + 1) - 1, 1, w, 0, 1)
-          lbfgs_inmc.val = ((n + m) + lbfgs_cp.val) + 1
-          lbfgs_iycn.val = lbfgs_iypt.val + (lbfgs_cp.val * n)
-          w[lbfgs_inmc.val - 1] = w[((n + lbfgs_cp.val) + 1) - 1] * lbfgs_sq.val
-          daxpy(n, -w[lbfgs_inmc.val - 1], w, (lbfgs_iycn.val + 1) - 1, 1, w, 1)
+          lbfgs_sq.val = ddot(
+            n,
+            w,
+            lbfgs_ispt.val + lbfgs_cp.val * n + 1 - 1,
+            1,
+            w,
+            0,
+            1,
+          )
+          lbfgs_inmc.val = n + m + lbfgs_cp.val + 1
+          lbfgs_iycn.val = lbfgs_iypt.val + lbfgs_cp.val * n
+          w[lbfgs_inmc.val - 1] = w[n + lbfgs_cp.val + 1 - 1] * lbfgs_sq.val
+          daxpy(n, -w[lbfgs_inmc.val - 1], w, lbfgs_iycn.val + 1 - 1, 1, w, 1)
           lbfgs_i.val = lbfgs_i.val + 1
           cnt10 = cnt10 - 1
         }
@@ -248,12 +308,20 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         let mut cnt12 = i_max(0, (lbfgs_bound.val - 1 + 1) / 1)
         lbfgs_i.val = 1
         while cnt12 > 0 {
-          lbfgs_yr.val = ddot(n, w, ((lbfgs_iypt.val + (lbfgs_cp.val * n)) + 1) - 1, 1, w, 0, 1)
-          lbfgs_beta.val = w[((n + lbfgs_cp.val) + 1) - 1] * lbfgs_yr.val
-          lbfgs_inmc.val = ((n + m) + lbfgs_cp.val) + 1
+          lbfgs_yr.val = ddot(
+            n,
+            w,
+            lbfgs_iypt.val + lbfgs_cp.val * n + 1 - 1,
+            1,
+            w,
+            0,
+            1,
+          )
+          lbfgs_beta.val = w[n + lbfgs_cp.val + 1 - 1] * lbfgs_yr.val
+          lbfgs_inmc.val = n + m + lbfgs_cp.val + 1
           lbfgs_beta.val = w[lbfgs_inmc.val - 1] - lbfgs_beta.val
-          lbfgs_iscn.val = lbfgs_ispt.val + (lbfgs_cp.val * n)
-          daxpy(n, lbfgs_beta.val, w, (lbfgs_iscn.val + 1) - 1, 1, w, 1)
+          lbfgs_iscn.val = lbfgs_ispt.val + lbfgs_cp.val * n
+          daxpy(n, lbfgs_beta.val, w, lbfgs_iscn.val + 1 - 1, 1, w, 1)
           lbfgs_cp.val = lbfgs_cp.val + 1
           if lbfgs_cp.val == m {
             lbfgs_cp.val = 0
@@ -264,7 +332,8 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         let mut cnt13 = i_max(0, (n - 1 + 1) / 1)
         lbfgs_i.val = 1
         while cnt13 > 0 {
-          w[((lbfgs_ispt.val + (lbfgs_point.val * n)) + lbfgs_i.val) - 1] = w[lbfgs_i.val - 1]
+          w[lbfgs_ispt.val + lbfgs_point.val * n + lbfgs_i.val - 1] = w[lbfgs_i.val -
+            1]
           lbfgs_i.val = lbfgs_i.val + 1
           cnt13 = cnt13 - 1
         }
@@ -288,11 +357,25 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         continue tb1~
       }
       5 => {
-        let (mv15, mv16, mv17) = mcsrch(n, x, f, g, w, ((lbfgs_ispt.val + (lbfgs_point.val * n)) + 1) - 1, lbfgs_stp.val, lbfgs_ftol.val, xtol, lbfgs_maxfev.val, lbfgs_info.val, lbfgs_nfev.val, diag)
+        let (mv15, mv16, mv17) = mcsrch(
+          n,
+          x,
+          f,
+          g,
+          w,
+          lbfgs_ispt.val + lbfgs_point.val * n + 1 - 1,
+          lbfgs_stp.val,
+          lbfgs_ftol.val,
+          xtol,
+          lbfgs_maxfev.val,
+          lbfgs_info.val,
+          lbfgs_nfev.val,
+          diag,
+        )
         lbfgs_stp.val = mv15
         lbfgs_info.val = mv16
         lbfgs_nfev.val = mv17
-        if lbfgs_info.val == (-1) {
+        if lbfgs_info.val == -1 {
           iflag = 1
           return (n, iflag)
         }
@@ -305,8 +388,11 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         let mut cnt18 = i_max(0, (n - 1 + 1) / 1)
         lbfgs_i.val = 1
         while cnt18 > 0 {
-          w[((lbfgs_ispt.val + lbfgs_npt.val) + lbfgs_i.val) - 1] = lbfgs_stp.val * w[((lbfgs_ispt.val + lbfgs_npt.val) + lbfgs_i.val) - 1]
-          w[((lbfgs_iypt.val + lbfgs_npt.val) + lbfgs_i.val) - 1] = g[lbfgs_i.val - 1] - w[lbfgs_i.val - 1]
+          w[lbfgs_ispt.val + lbfgs_npt.val + lbfgs_i.val - 1] = lbfgs_stp.val *
+            w[lbfgs_ispt.val + lbfgs_npt.val + lbfgs_i.val - 1]
+          w[lbfgs_iypt.val + lbfgs_npt.val + lbfgs_i.val - 1] = g[lbfgs_i.val -
+            1] -
+            w[lbfgs_i.val - 1]
           lbfgs_i.val = lbfgs_i.val + 1
           cnt18 = cnt18 - 1
         }
@@ -317,11 +403,23 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         lbfgs_gnorm.val = f_sqrt(ddot(n, g, 0, 1, g, 0, 1))
         lbfgs_xnorm.val = f_sqrt(ddot(n, x, 0, 1, x, 0, 1))
         lbfgs_xnorm.val = d_max(1.0, lbfgs_xnorm.val)
-        if (lbfgs_gnorm.val / lbfgs_xnorm.val) <= eps {
+        if lbfgs_gnorm.val / lbfgs_xnorm.val <= eps {
           lbfgs_finish.val = true
         }
         if iprint[1 - 1] >= 0 {
-          lb1(iprint, lbfgs_iter.val, lbfgs_nfun.val, lbfgs_gnorm.val, n, m, x, f, g, lbfgs_stp.val, lbfgs_finish.val)
+          lb1(
+            iprint,
+            lbfgs_iter.val,
+            lbfgs_nfun.val,
+            lbfgs_gnorm.val,
+            n,
+            m,
+            x,
+            f,
+            g,
+            lbfgs_stp.val,
+            lbfgs_finish.val,
+          )
         }
         let mut cnt19 = i_max(0, (n - 1 + 1) / 1)
         lbfgs_i.val = 1
@@ -342,7 +440,26 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         if lb3_lp.val > 0 {
           let fa20 : Array[FArg] = []
           fa20.push(AI(lbfgs_info.val))
-          fformat(lb3_lp.val, [Lit("~%"), Lit(" IFLAG= -1 "), Lit("~%"), Lit(" LINE SEARCH FAILED. SEE"), Lit(" DOCUMENTATION OF ROUTINE MCSRCH"), Lit("~%"), Lit(" ERROR RETURN"), Lit(" OF LINE SEARCH: INFO= "), Rep(1, [Dir("~2D")]), Lit("~%"), Lit(" POSSIBLE CAUSES: FUNCTION OR GRADIENT ARE INCORRECT"), Lit("~%"), Lit(" OR INCORRECT TOLERANCES"), Lit("~%")], fa20)
+          fformat(
+            lb3_lp.val,
+            [
+              Lit("~%"),
+              Lit(" IFLAG= -1 "),
+              Lit("~%"),
+              Lit(" LINE SEARCH FAILED. SEE"),
+              Lit(" DOCUMENTATION OF ROUTINE MCSRCH"),
+              Lit("~%"),
+              Lit(" ERROR RETURN"),
+              Lit(" OF LINE SEARCH: INFO= "),
+              Rep(1, [Dir("~2D")]),
+              Lit("~%"),
+              Lit(" POSSIBLE CAUSES: FUNCTION OR GRADIENT ARE INCORRECT"),
+              Lit("~%"),
+              Lit(" OR INCORRECT TOLERANCES"),
+              Lit("~%"),
+            ],
+            fa20,
+          )
         }
         return (n, iflag)
       }
@@ -351,7 +468,21 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         if lb3_lp.val > 0 {
           let fa21 : Array[FArg] = []
           fa21.push(AI(lbfgs_i.val))
-          fformat(lb3_lp.val, [Lit("~%"), Lit(" IFLAG= -2"), Lit("~%"), Lit(" THE"), Rep(1, [Dir("~5D")]), Lit("-TH DIAGONAL ELEMENT OF THE"), Lit("~%"), Lit(" INVERSE HESSIAN APPROXIMATION IS NOT POSITIVE"), Lit("~%")], fa21)
+          fformat(
+            lb3_lp.val,
+            [
+              Lit("~%"),
+              Lit(" IFLAG= -2"),
+              Lit("~%"),
+              Lit(" THE"),
+              Rep(1, [Dir("~5D")]),
+              Lit("-TH DIAGONAL ELEMENT OF THE"),
+              Lit("~%"),
+              Lit(" INVERSE HESSIAN APPROXIMATION IS NOT POSITIVE"),
+              Lit("~%"),
+            ],
+            fa21,
+          )
         }
         return (n, iflag)
       }
@@ -359,13 +490,22 @@ pub fn lbfgs(n : Int, m : Int, x : FixedArray[Double], f : Double, g : FixedArra
         iflag = -3
         if lb3_lp.val > 0 {
           let fa22 : Array[FArg] = []
-          fformat(lb3_lp.val, [Lit("~%"), Lit(" IFLAG= -3"), Lit("~%"), Lit(" IMPROPER INPUT PARAMETERS (N OR M"), Lit(" ARE NOT POSITIVE)"), Lit("~%")], fa22)
+          fformat(
+            lb3_lp.val,
+            [
+              Lit("~%"),
+              Lit(" IFLAG= -3"),
+              Lit("~%"),
+              Lit(" IMPROPER INPUT PARAMETERS (N OR M"),
+              Lit(" ARE NOT POSITIVE)"),
+              Lit("~%"),
+            ],
+            fa22,
+          )
         }
         return (n, iflag)
       }
-      9 => {
-        return (n, iflag)
-      }
+      9 => return (n, iflag)
       _ => panic()
     }
   }

@@ -41,7 +41,9 @@ let q_n_sp_dot_co__cr__dot_sp : Value = sym(" .OR. ")
 let q_n_sp_dot_ct__cr__cu__ce__dot_sp : Value = sym(" .TRUE. ")
 
 ///|
-let q_n_sp_cs__ct__cr__co__cn__cg__ce__cr__sp_ct__ch__ca__cn__sp : Value = sym(" STRONGER THAN ")
+let q_n_sp_cs__ct__cr__co__cn__cg__ce__cr__sp_ct__ch__ca__cn__sp : Value = sym(
+  " STRONGER THAN ",
+)
 
 ///|
 let q_op_bang : Value = sym("!")
@@ -737,7 +739,9 @@ let q_d_activecontexts : Value = sym("$activecontexts")
 let q_d_adapt_depth : Value = sym("$adapt_depth")
 
 ///|
-let q_d_add_exceptional_divisor_ldata : Value = sym("$add-exceptional-divisor-ldata")
+let q_d_add_exceptional_divisor_ldata : Value = sym(
+  "$add-exceptional-divisor-ldata",
+)
 
 ///|
 let q_d_add_to_open_history : Value = sym("$add-to-open-history")
@@ -752,13 +756,17 @@ let q_d_add_edge : Value = sym("$add_edge")
 let q_d_add_edges : Value = sym("$add_edges")
 
 ///|
-let q_d_add_relation_to_dot_simplifications : Value = sym("$add_relation_to_dot_simplifications")
+let q_d_add_relation_to_dot_simplifications : Value = sym(
+  "$add_relation_to_dot_simplifications",
+)
 
 ///|
 let q_d_add_sym : Value = sym("$add_sym")
 
 ///|
-let q_d_add_to_poly_simplifications : Value = sym("$add_to_poly_simplifications")
+let q_d_add_to_poly_simplifications : Value = sym(
+  "$add_to_poly_simplifications",
+)
 
 ///|
 let q_d_add_to_simps : Value = sym("$add_to_simps")
@@ -1325,10 +1333,14 @@ let q_d_beta_expand : Value = sym("$beta_expand")
 let q_d_beta_incomplete : Value = sym("$beta_incomplete")
 
 ///|
-let q_d_beta_incomplete_generalized : Value = sym("$beta_incomplete_generalized")
+let q_d_beta_incomplete_generalized : Value = sym(
+  "$beta_incomplete_generalized",
+)
 
 ///|
-let q_d_beta_incomplete_regularized : Value = sym("$beta_incomplete_regularized")
+let q_d_beta_incomplete_regularized : Value = sym(
+  "$beta_incomplete_regularized",
+)
 
 ///|
 let q_d_bezout : Value = sym("$bezout")
@@ -1619,7 +1631,9 @@ let q_d_calculvar : Value = sym("$calculvar")
 let q_d_calls : Value = sym("$calls")
 
 ///|
-let q_d_cancel_factors_and_denominators : Value = sym("$cancel_factors_and_denominators")
+let q_d_cancel_factors_and_denominators : Value = sym(
+  "$cancel_factors_and_denominators",
+)
 
 ///|
 let q_d_cancel_pivot : Value = sym("$cancel_pivot")
@@ -1745,7 +1759,9 @@ let q_d_center_right : Value = sym("$center_right")
 let q_d_central_elements : Value = sym("$central_elements")
 
 ///|
-let q_d_central_elements_in_degrees : Value = sym("$central_elements_in_degrees")
+let q_d_central_elements_in_degrees : Value = sym(
+  "$central_elements_in_degrees",
+)
 
 ///|
 let q_d_central_rels : Value = sym("$central_rels")
@@ -1871,7 +1887,9 @@ let q_d_charsets_polynomialp : Value = sym("$charsets_polynomialp")
 let q_d_charsets_powerset : Value = sym("$charsets_powerset")
 
 ///|
-let q_d_charsets_set_elements_can_be_sets : Value = sym("$charsets_set_elements_can_be_sets")
+let q_d_charsets_set_elements_can_be_sets : Value = sym(
+  "$charsets_set_elements_can_be_sets",
+)
 
 ///|
 let q_d_charsets_setdifference : Value = sym("$charsets_setdifference")
@@ -1964,7 +1982,9 @@ let q_d_check_skew3_conditions : Value = sym("$check_skew3_conditions")
 let q_d_check_skew_relations : Value = sym("$check_skew_relations")
 
 ///|
-let q_d_check_transpose_condition_2_1 : Value = sym("$check_transpose_condition_2_1")
+let q_d_check_transpose_condition_2_1 : Value = sym(
+  "$check_transpose_condition_2_1",
+)
 
 ///|
 let q_d_checkedalgsys : Value = sym("$checkedalgsys")
@@ -2030,7 +2050,9 @@ let q_d_clessp : Value = sym("$clessp")
 let q_d_clesspignore : Value = sym("$clesspignore")
 
 ///|
-let q_d_clifford_dot_simplifications : Value = sym("$clifford_dot_simplifications")
+let q_d_clifford_dot_simplifications : Value = sym(
+  "$clifford_dot_simplifications",
+)
 
 ///|
 let q_d_clinelen : Value = sym("$clinelen")
@@ -2162,7 +2184,9 @@ let q_d_commutative_dot_monomials : Value = sym("$commutative_dot_monomials")
 let q_d_commutators : Value = sym("$commutators")
 
 ///|
-let q_d_commute_partial_derivatives : Value = sym("$commute_partial_derivatives")
+let q_d_commute_partial_derivatives : Value = sym(
+  "$commute_partial_derivatives",
+)
 
 ///|
 let q_d_comp : Value = sym("$comp")
@@ -2711,7 +2735,9 @@ let q_d_delete : Value = sym("$delete")
 let q_d_delete_matrix_row : Value = sym("$delete_matrix_row")
 
 ///|
-let q_d_delete_noninteractive_stuff_from_infolists : Value = sym("$delete_noninteractive_stuff_from_infolists")
+let q_d_delete_noninteractive_stuff_from_infolists : Value = sym(
+  "$delete_noninteractive_stuff_from_infolists",
+)
 
 ///|
 let q_d_delta : Value = sym("$delta")
@@ -2876,7 +2902,9 @@ let q_d_dim3_relations : Value = sym("$dim3_relations")
 let q_d_dimensions : Value = sym("$dimensions")
 
 ///|
-let q_d_dimensions_for_replacements : Value = sym("$dimensions_for_replacements")
+let q_d_dimensions_for_replacements : Value = sym(
+  "$dimensions_for_replacements",
+)
 
 ///|
 let q_d_direct : Value = sym("$direct")
@@ -2960,10 +2988,14 @@ let q_d_display_known_bugs : Value = sym("$display_known_bugs")
 let q_d_display_matrix_brackets : Value = sym("$display_matrix_brackets")
 
 ///|
-let q_d_display_matrix_padding_horizontal : Value = sym("$display_matrix_padding_horizontal")
+let q_d_display_matrix_padding_horizontal : Value = sym(
+  "$display_matrix_padding_horizontal",
+)
 
 ///|
-let q_d_display_matrix_padding_vertical : Value = sym("$display_matrix_padding_vertical")
+let q_d_display_matrix_padding_vertical : Value = sym(
+  "$display_matrix_padding_vertical",
+)
 
 ///|
 let q_d_disprule : Value = sym("$disprule")
@@ -3047,7 +3079,9 @@ let q_d_dncmul : Value = sym("$dncmul")
 let q_d_do : Value = sym("$do")
 
 ///|
-let q_d_do_not_change_free_monomials : Value = sym("$do_not_change_free_monomials")
+let q_d_do_not_change_free_monomials : Value = sym(
+  "$do_not_change_free_monomials",
+)
 
 ///|
 let q_d_doallmxops : Value = sym("$doallmxops")
@@ -4139,7 +4173,9 @@ let q_d_extdim : Value = sym("$extdim")
 let q_d_extr_eqns : Value = sym("$extr_eqns")
 
 ///|
-let q_d_extra_definite_integration_methods : Value = sym("$extra_definite_integration_methods")
+let q_d_extra_definite_integration_methods : Value = sym(
+  "$extra_definite_integration_methods",
+)
 
 ///|
 let q_d_extra_integration_methods : Value = sym("$extra_integration_methods")
@@ -4157,7 +4193,9 @@ let q_d_extract_equations : Value = sym("$extract_equations")
 let q_d_extract_linear_equations : Value = sym("$extract_linear_equations")
 
 ///|
-let q_d_extract_linear_from_commutative : Value = sym("$extract_linear_from_commutative")
+let q_d_extract_linear_from_commutative : Value = sym(
+  "$extract_linear_from_commutative",
+)
 
 ///|
 let q_d_extract_nc_and_sc_parts : Value = sym("$extract_nc_and_sc_parts")
@@ -4232,7 +4270,9 @@ let q_d_factor : Value = sym("$factor")
 let q_d_factor_max_degree : Value = sym("$factor_max_degree")
 
 ///|
-let q_d_factor_max_degree_print_warning : Value = sym("$factor_max_degree_print_warning")
+let q_d_factor_max_degree_print_warning : Value = sym(
+  "$factor_max_degree_print_warning",
+)
 
 ///|
 let q_d_factorfacsum : Value = sym("$factorfacsum")
@@ -4274,7 +4314,9 @@ let q_d_fast_bfloat_threshold : Value = sym("$fast_bfloat_threshold")
 let q_d_fast_central_elements : Value = sym("$fast_central_elements")
 
 ///|
-let q_d_fast_central_elements_given_commutator : Value = sym("$fast_central_elements_given_commutator")
+let q_d_fast_central_elements_given_commutator : Value = sym(
+  "$fast_central_elements_given_commutator",
+)
 
 ///|
 let q_d_fast_determinant : Value = sym("$fast_determinant")
@@ -4286,7 +4328,9 @@ let q_d_fast_dotsimp : Value = sym("$fast_dotsimp")
 let q_d_fast_linsolve : Value = sym("$fast_linsolve")
 
 ///|
-let q_d_fast_linsolve_inconsistent_equations : Value = sym("$fast_linsolve_inconsistent_equations")
+let q_d_fast_linsolve_inconsistent_equations : Value = sym(
+  "$fast_linsolve_inconsistent_equations",
+)
 
 ///|
 let q_d_fast_normal_elements : Value = sym("$fast_normal_elements")
@@ -4451,7 +4495,9 @@ let q_d_find_central_elements : Value = sym("$find_central_elements")
 let q_d_find_central_thru_deg : Value = sym("$find_central_thru_deg")
 
 ///|
-let q_d_find_coefficients_for_linear_combination : Value = sym("$find_coefficients_for_linear_combination")
+let q_d_find_coefficients_for_linear_combination : Value = sym(
+  "$find_coefficients_for_linear_combination",
+)
 
 ///|
 let q_d_find_cycle : Value = sym("$find_cycle")
@@ -4460,7 +4506,9 @@ let q_d_find_cycle : Value = sym("$find_cycle")
 let q_d_find_eigenvectors : Value = sym("$find_eigenvectors")
 
 ///|
-let q_d_find_highest_weight_vectors : Value = sym("$find_highest_weight_vectors")
+let q_d_find_highest_weight_vectors : Value = sym(
+  "$find_highest_weight_vectors",
+)
 
 ///|
 let q_d_find_kernel : Value = sym("$find_kernel")
@@ -4472,7 +4520,9 @@ let q_d_find_matrix_of_operator : Value = sym("$find_matrix_of_operator")
 let q_d_find_rank : Value = sym("$find_rank")
 
 ///|
-let q_d_find_rank_of_list_of_polynomials : Value = sym("$find_rank_of_list_of_polynomials")
+let q_d_find_rank_of_list_of_polynomials : Value = sym(
+  "$find_rank_of_list_of_polynomials",
+)
 
 ///|
 let q_d_find_rank_of_relations : Value = sym("$find_rank_of_relations")
@@ -4484,7 +4534,9 @@ let q_d_find_relation : Value = sym("$find_relation")
 let q_d_find_relations_among : Value = sym("$find_relations_among")
 
 ///|
-let q_d_find_relations_in_free_ring : Value = sym("$find_relations_in_free_ring")
+let q_d_find_relations_in_free_ring : Value = sym(
+  "$find_relations_in_free_ring",
+)
 
 ///|
 let q_d_find_right_lap : Value = sym("$find_right_lap")
@@ -4568,7 +4620,9 @@ let q_d_float2bf : Value = sym("$float2bf")
 let q_d_float_approx_equal : Value = sym("$float_approx_equal")
 
 ///|
-let q_d_float_approx_equal_tolerance : Value = sym("$float_approx_equal_tolerance")
+let q_d_float_approx_equal_tolerance : Value = sym(
+  "$float_approx_equal_tolerance",
+)
 
 ///|
 let q_d_float_bits : Value = sym("$float_bits")
@@ -4805,13 +4859,17 @@ let q_d_gamma_expand : Value = sym("$gamma_expand")
 let q_d_gamma_incomplete : Value = sym("$gamma_incomplete")
 
 ///|
-let q_d_gamma_incomplete_generalized : Value = sym("$gamma_incomplete_generalized")
+let q_d_gamma_incomplete_generalized : Value = sym(
+  "$gamma_incomplete_generalized",
+)
 
 ///|
 let q_d_gamma_incomplete_lower : Value = sym("$gamma_incomplete_lower")
 
 ///|
-let q_d_gamma_incomplete_regularized : Value = sym("$gamma_incomplete_regularized")
+let q_d_gamma_incomplete_regularized : Value = sym(
+  "$gamma_incomplete_regularized",
+)
 
 ///|
 let q_d_gamma_inner_contraction : Value = sym("$gamma_inner_contraction")
@@ -4910,7 +4968,9 @@ let q_d_generalized_lambert_w : Value = sym("$generalized_lambert_w")
 let q_d_generalring : Value = sym("$generalring")
 
 ///|
-let q_d_generate_array_of_relations : Value = sym("$generate_array_of_relations")
+let q_d_generate_array_of_relations : Value = sym(
+  "$generate_array_of_relations",
+)
 
 ///|
 let q_d_generate_matrix : Value = sym("$generate_matrix")
@@ -5057,7 +5117,9 @@ let q_d_get_relation_matrix : Value = sym("$get_relation_matrix")
 let q_d_get_tex_environment : Value = sym("$get_tex_environment")
 
 ///|
-let q_d_get_tex_environment_default : Value = sym("$get_tex_environment_default")
+let q_d_get_tex_environment_default : Value = sym(
+  "$get_tex_environment_default",
+)
 
 ///|
 let q_d_get_unique_vertex_by_label : Value = sym("$get_unique_vertex_by_label")
@@ -5342,7 +5404,9 @@ let q_d_gnuplot_curve_styles : Value = sym("$gnuplot_curve_styles")
 let q_d_gnuplot_curve_titles : Value = sym("$gnuplot_curve_titles")
 
 ///|
-let q_d_gnuplot_default_term_command : Value = sym("$gnuplot_default_term_command")
+let q_d_gnuplot_default_term_command : Value = sym(
+  "$gnuplot_default_term_command",
+)
 
 ///|
 let q_d_gnuplot_dumb_term_command : Value = sym("$gnuplot_dumb_term_command")
@@ -5645,7 +5709,9 @@ let q_d_homog_hack : Value = sym("$homog_hack")
 let q_d_homogeneous : Value = sym("$homogeneous")
 
 ///|
-let q_d_homogeneous_ldata_on_to_open : Value = sym("$homogeneous-ldata-on-to-open")
+let q_d_homogeneous_ldata_on_to_open : Value = sym(
+  "$homogeneous-ldata-on-to-open",
+)
 
 ///|
 let q_d_hompack_fixpdf : Value = sym("$hompack_fixpdf")
@@ -5687,7 +5753,9 @@ let q_d_hypergeometric : Value = sym("$hypergeometric")
 let q_d_hypergeometric_regularized : Value = sym("$hypergeometric_regularized")
 
 ///|
-let q_d_hypergeometric_representation : Value = sym("$hypergeometric_representation")
+let q_d_hypergeometric_representation : Value = sym(
+  "$hypergeometric_representation",
+)
 
 ///|
 let q_d_hypergeometric_simp : Value = sym("$hypergeometric_simp")
@@ -6026,7 +6094,9 @@ let q_d_integrate_use_rootsof : Value = sym("$integrate_use_rootsof")
 let q_d_integration_constant : Value = sym("$integration_constant")
 
 ///|
-let q_d_integration_constant_counter : Value = sym("$integration_constant_counter")
+let q_d_integration_constant_counter : Value = sym(
+  "$integration_constant_counter",
+)
 
 ///|
 let q_d_integration_depth : Value = sym("$integration_depth")
@@ -6056,7 +6126,9 @@ let q_d_intersect : Value = sym("$intersect")
 let q_d_intersect_principals : Value = sym("$intersect_principals")
 
 ///|
-let q_d_intersect_principals_variety : Value = sym("$intersect_principals_variety")
+let q_d_intersect_principals_variety : Value = sym(
+  "$intersect_principals_variety",
+)
 
 ///|
 let q_d_intersection : Value = sym("$intersection")
@@ -6149,7 +6221,9 @@ let q_d_invert : Value = sym("$invert")
 let q_d_invert_by_adjoint : Value = sym("$invert_by_adjoint")
 
 ///|
-let q_d_invert_by_adjoint_size_limit : Value = sym("$invert_by_adjoint_size_limit")
+let q_d_invert_by_adjoint_size_limit : Value = sym(
+  "$invert_by_adjoint_size_limit",
+)
 
 ///|
 let q_d_invert_by_gausselim : Value = sym("$invert_by_gausselim")
@@ -6389,7 +6463,9 @@ let q_d_kdelta : Value = sym("$kdelta")
 let q_d_keep_history : Value = sym("$keep-history")
 
 ///|
-let q_d_keep_opens_with_empty_ldata : Value = sym("$keep-opens-with-empty-ldata")
+let q_d_keep_opens_with_empty_ldata : Value = sym(
+  "$keep-opens-with-empty-ldata",
+)
 
 ///|
 let q_d_keepfloat : Value = sym("$keepfloat")
@@ -6575,7 +6651,9 @@ let q_d_ldisp : Value = sym("$ldisp")
 let q_d_ldisplay : Value = sym("$ldisplay")
 
 ///|
-let q_d_leading_monomial_is_lowest_degree : Value = sym("$leading_monomial_is_lowest_degree")
+let q_d_leading_monomial_is_lowest_degree : Value = sym(
+  "$leading_monomial_is_lowest_degree",
+)
 
 ///|
 let q_d_learndata : Value = sym("$learndata")
@@ -6584,13 +6662,17 @@ let q_d_learndata : Value = sym("$learndata")
 let q_d_least_negative_float : Value = sym("$least_negative_float")
 
 ///|
-let q_d_least_negative_normalized_float : Value = sym("$least_negative_normalized_float")
+let q_d_least_negative_normalized_float : Value = sym(
+  "$least_negative_normalized_float",
+)
 
 ///|
 let q_d_least_positive_float : Value = sym("$least_positive_float")
 
 ///|
-let q_d_least_positive_normalized_float : Value = sym("$least_positive_normalized_float")
+let q_d_least_positive_normalized_float : Value = sym(
+  "$least_positive_normalized_float",
+)
 
 ///|
 let q_d_left : Value = sym("$left")
@@ -7064,7 +7146,9 @@ let q_d_logy_secondary : Value = sym("$logy_secondary")
 let q_d_logz : Value = sym("$logz")
 
 ///|
-let q_d_longitude_latitude_projection : Value = sym("$longitude_latitude_projection")
+let q_d_longitude_latitude_projection : Value = sym(
+  "$longitude_latitude_projection",
+)
 
 ///|
 let q_d_longueur : Value = sym("$longueur")
@@ -7292,10 +7376,14 @@ let q_d_matching_parts : Value = sym("$matching_parts")
 let q_d_mathml : Value = sym("$mathml")
 
 ///|
-let q_d_mathml_non_numeric_subscripts : Value = sym("$mathml_non_numeric_subscripts")
+let q_d_mathml_non_numeric_subscripts : Value = sym(
+  "$mathml_non_numeric_subscripts",
+)
 
 ///|
-let q_d_mathml_underscore_is_subscript : Value = sym("$mathml_underscore_is_subscript")
+let q_d_mathml_underscore_is_subscript : Value = sym(
+  "$mathml_underscore_is_subscript",
+)
 
 ///|
 let q_d_matrix : Value = sym("$matrix")
@@ -7391,7 +7479,9 @@ let q_d_maxima_fexpr : Value = sym("$maxima_fexpr")
 let q_d_maxima_frontend : Value = sym("$maxima_frontend")
 
 ///|
-let q_d_maxima_frontend_bugreportinfo : Value = sym("$maxima_frontend_bugreportinfo")
+let q_d_maxima_frontend_bugreportinfo : Value = sym(
+  "$maxima_frontend_bugreportinfo",
+)
 
 ///|
 let q_d_maxima_frontend_version : Value = sym("$maxima_frontend_version")
@@ -7676,7 +7766,9 @@ let q_d_monomial_dimensions : Value = sym("$monomial_dimensions")
 let q_d_monotonic : Value = sym("$monotonic")
 
 ///|
-let q_d_moore_penrose_pseudoinverse : Value = sym("$moore_penrose_pseudoinverse")
+let q_d_moore_penrose_pseudoinverse : Value = sym(
+  "$moore_penrose_pseudoinverse",
+)
 
 ///|
 let q_d_most_negative_float : Value = sym("$most_negative_float")
@@ -8534,7 +8626,9 @@ let q_d_orthopoly : Value = sym("$orthopoly")
 let q_d_orthopoly_recur : Value = sym("$orthopoly_recur")
 
 ///|
-let q_d_orthopoly_returns_intervals : Value = sym("$orthopoly_returns_intervals")
+let q_d_orthopoly_returns_intervals : Value = sym(
+  "$orthopoly_returns_intervals",
+)
 
 ///|
 let q_d_orthopoly_weight : Value = sym("$orthopoly_weight")
@@ -9191,10 +9285,14 @@ let q_d_poly_normalize : Value = sym("$poly_normalize")
 let q_d_poly_normalize_list : Value = sym("$poly_normalize_list")
 
 ///|
-let q_d_poly_polysaturation_extension : Value = sym("$poly_polysaturation_extension")
+let q_d_poly_polysaturation_extension : Value = sym(
+  "$poly_polysaturation_extension",
+)
 
 ///|
-let q_d_poly_primary_elimination_order : Value = sym("$poly_primary_elimination_order")
+let q_d_poly_primary_elimination_order : Value = sym(
+  "$poly_primary_elimination_order",
+)
 
 ///|
 let q_d_poly_primitive_part : Value = sym("$poly_primitive_part")
@@ -9221,7 +9319,9 @@ let q_d_poly_s_polynomial : Value = sym("$poly_s_polynomial")
 let q_d_poly_saturation_extension : Value = sym("$poly_saturation_extension")
 
 ///|
-let q_d_poly_secondary_elimination_order : Value = sym("$poly_secondary_elimination_order")
+let q_d_poly_secondary_elimination_order : Value = sym(
+  "$poly_secondary_elimination_order",
+)
 
 ///|
 let q_d_poly_subtract : Value = sym("$poly_subtract")
@@ -9254,7 +9354,9 @@ let q_d_polynome : Value = sym("$polynome")
 let q_d_polynome2ele : Value = sym("$polynome2ele")
 
 ///|
-let q_d_polynomial_monomial_alphalessp : Value = sym("$polynomial_monomial_alphalessp")
+let q_d_polynomial_monomial_alphalessp : Value = sym(
+  "$polynomial_monomial_alphalessp",
+)
 
 ///|
 let q_d_polynomialp : Value = sym("$polynomialp")
@@ -9308,7 +9410,9 @@ let q_d_power : Value = sym("$power")
 let q_d_power_mod : Value = sym("$power_mod")
 
 ///|
-let q_d_power_series_monomial_alphalessp : Value = sym("$power_series_monomial_alphalessp")
+let q_d_power_series_monomial_alphalessp : Value = sym(
+  "$power_series_monomial_alphalessp",
+)
 
 ///|
 let q_d_powerdisp : Value = sym("$powerdisp")
@@ -9500,7 +9604,9 @@ let q_d_psym : Value = sym("$psym")
 let q_d_ptriangularize : Value = sym("$ptriangularize")
 
 ///|
-let q_d_ptriangularize_with_proviso : Value = sym("$ptriangularize_with_proviso")
+let q_d_ptriangularize_with_proviso : Value = sym(
+  "$ptriangularize_with_proviso",
+)
 
 ///|
 let q_d_pui : Value = sym("$pui")
@@ -9701,7 +9807,9 @@ let q_d_rassociative : Value = sym("$rassociative")
 let q_d_rat : Value = sym("$rat")
 
 ///|
-let q_d_rat_the_dot_simplifications : Value = sym("$rat_the_dot_simplifications")
+let q_d_rat_the_dot_simplifications : Value = sym(
+  "$rat_the_dot_simplifications",
+)
 
 ///|
 let q_d_ratadd : Value = sym("$ratadd")
@@ -9854,7 +9962,9 @@ let q_d_ratwtlvl : Value = sym("$ratwtlvl")
 let q_d_re_use_sparse_matrix : Value = sym("$re-use-sparse-matrix")
 
 ///|
-let q_d_re_rat_the_dot_simplifications : Value = sym("$re_rat_the_dot_simplifications")
+let q_d_re_rat_the_dot_simplifications : Value = sym(
+  "$re_rat_the_dot_simplifications",
+)
 
 ///|
 let q_d_reachable_vertices : Value = sym("$reachable_vertices")
@@ -10154,7 +10264,9 @@ let q_d_require_nonempty_matrix : Value = sym("$require_nonempty_matrix")
 let q_d_require_posinteger : Value = sym("$require_posinteger")
 
 ///|
-let q_d_require_real_symmetric_matrix : Value = sym("$require_real_symmetric_matrix")
+let q_d_require_real_symmetric_matrix : Value = sym(
+  "$require_real_symmetric_matrix",
+)
 
 ///|
 let q_d_require_ring : Value = sym("$require_ring")
@@ -10184,7 +10296,9 @@ let q_d_reset : Value = sym("$reset")
 let q_d_reset_basis : Value = sym("$reset-basis")
 
 ///|
-let q_d_reset_list_of_columns_occurring : Value = sym("$reset-list-of-columns-occurring")
+let q_d_reset_list_of_columns_occurring : Value = sym(
+  "$reset-list-of-columns-occurring",
+)
 
 ///|
 let q_d_reset_plot_options : Value = sym("$reset_plot_options")
@@ -10562,7 +10676,9 @@ let q_d_series_coeffs : Value = sym("$series_coeffs")
 let q_d_set : Value = sym("$set")
 
 ///|
-let q_d_set_ldata_inequalities_to_one : Value = sym("$set-ldata-inequalities-to-one")
+let q_d_set_ldata_inequalities_to_one : Value = sym(
+  "$set-ldata-inequalities-to-one",
+)
 
 ///|
 let q_d_set_alpha_char : Value = sym("$set_alpha_char")
@@ -10604,7 +10720,9 @@ let q_d_set_sound_defaults : Value = sym("$set_sound_defaults")
 let q_d_set_tex_environment : Value = sym("$set_tex_environment")
 
 ///|
-let q_d_set_tex_environment_default : Value = sym("$set_tex_environment_default")
+let q_d_set_tex_environment_default : Value = sym(
+  "$set_tex_environment_default",
+)
 
 ///|
 let q_d_set_up : Value = sym("$set_up")
@@ -10613,10 +10731,14 @@ let q_d_set_up : Value = sym("$set_up")
 let q_d_set_up_dot_simplifications : Value = sym("$set_up_dot_simplifications")
 
 ///|
-let q_d_set_up_module_simplifications : Value = sym("$set_up_module_simplifications")
+let q_d_set_up_module_simplifications : Value = sym(
+  "$set_up_module_simplifications",
+)
 
 ///|
-let q_d_set_up_poly_simplifications : Value = sym("$set_up_poly_simplifications")
+let q_d_set_up_poly_simplifications : Value = sym(
+  "$set_up_poly_simplifications",
+)
 
 ///|
 let q_d_set_vertex_label : Value = sym("$set_vertex_label")
@@ -10790,7 +10912,9 @@ let q_d_simplify : Value = sym("$simplify")
 let q_d_simplify_homogeneous : Value = sym("$simplify-homogeneous")
 
 ///|
-let q_d_simplify_dot_simplifications : Value = sym("$simplify_dot_simplifications")
+let q_d_simplify_dot_simplifications : Value = sym(
+  "$simplify_dot_simplifications",
+)
 
 ///|
 let q_d_simplify_relative : Value = sym("$simplify_relative")
@@ -10997,7 +11121,9 @@ let q_d_sparse6_import : Value = sym("$sparse6_import")
 let q_d_sparse_matrix : Value = sym("$sparse_matrix")
 
 ///|
-let q_d_special_find_central_elements : Value = sym("$special_find_central_elements")
+let q_d_special_find_central_elements : Value = sym(
+  "$special_find_central_elements",
+)
 
 ///|
 let q_d_specint : Value = sym("$specint")
@@ -11477,7 +11603,9 @@ let q_d_taylor_order_coefficients : Value = sym("$taylor_order_coefficients")
 let q_d_taylor_simplifier : Value = sym("$taylor_simplifier")
 
 ///|
-let q_d_taylor_truncate_polynomials : Value = sym("$taylor_truncate_polynomials")
+let q_d_taylor_truncate_polynomials : Value = sym(
+  "$taylor_truncate_polynomials",
+)
 
 ///|
 let q_d_taylordef : Value = sym("$taylordef")
@@ -11552,7 +11680,9 @@ let q_d_tensor3 : Value = sym("$tensor3")
 let q_d_tensor4 : Value = sym("$tensor4")
 
 ///|
-let q_d_tensor_product_representation : Value = sym("$tensor_product_representation")
+let q_d_tensor_product_representation : Value = sym(
+  "$tensor_product_representation",
+)
 
 ///|
 let q_d_tentex : Value = sym("$tentex")
@@ -11609,10 +11739,14 @@ let q_d_tex_displa : Value = sym("$tex_displa")
 let q_d_tex_prime_limit : Value = sym("$tex_prime_limit")
 
 ///|
-let q_d_tex_uses_named_subscripts_for_derivatives : Value = sym("$tex_uses_named_subscripts_for_derivatives")
+let q_d_tex_uses_named_subscripts_for_derivatives : Value = sym(
+  "$tex_uses_named_subscripts_for_derivatives",
+)
 
 ///|
-let q_d_tex_uses_prime_for_derivatives : Value = sym("$tex_uses_prime_for_derivatives")
+let q_d_tex_uses_prime_for_derivatives : Value = sym(
+  "$tex_uses_prime_for_derivatives",
+)
 
 ///|
 let q_d_texend : Value = sym("$texend")
@@ -11648,7 +11782,9 @@ let q_d_third : Value = sym("$third")
 let q_d_throw : Value = sym("$throw")
 
 ///|
-let q_d_throw_out_components_in_exceptional_divisor : Value = sym("$throw-out-components-in-exceptional-divisor")
+let q_d_throw_out_components_in_exceptional_divisor : Value = sym(
+  "$throw-out-components-in-exceptional-divisor",
+)
 
 ///|
 let q_d_thru : Value = sym("$thru")
@@ -11816,7 +11952,9 @@ let q_d_tr_exponent : Value = sym("$tr_exponent")
 let q_d_tr_file_tty_messagesp : Value = sym("$tr_file_tty_messagesp")
 
 ///|
-let q_d_tr_float_can_branch_complex : Value = sym("$tr_float_can_branch_complex")
+let q_d_tr_float_can_branch_complex : Value = sym(
+  "$tr_float_can_branch_complex",
+)
 
 ///|
 let q_d_tr_function_call_default : Value = sym("$tr_function_call_default")
@@ -11831,7 +11969,9 @@ let q_d_tr_optimize_max_loop : Value = sym("$tr_optimize_max_loop")
 let q_d_tr_state_vars : Value = sym("$tr_state_vars")
 
 ///|
-let q_d_tr_true_name_of_file_being_translated : Value = sym("$tr_true_name_of_file_being_translated")
+let q_d_tr_true_name_of_file_being_translated : Value = sym(
+  "$tr_true_name_of_file_being_translated",
+)
 
 ///|
 let q_d_tr_warn_bad_function_calls : Value = sym("$tr_warn_bad_function_calls")
@@ -12011,7 +12151,9 @@ let q_d_type : Value = sym("$type")
 let q_d_type_of_entries : Value = sym("$type-of-entries")
 
 ///|
-let q_d_type_of_entries_for_poly_vector : Value = sym("$type_of_entries_for_poly_vector")
+let q_d_type_of_entries_for_poly_vector : Value = sym(
+  "$type_of_entries_for_poly_vector",
+)
 
 ///|
 let q_d_u : Value = sym("$u")
@@ -12068,7 +12210,9 @@ let q_d_uniform : Value = sym("$uniform")
 let q_d_union : Value = sym("$union")
 
 ///|
-let q_d_unipotent_invariant_vectors : Value = sym("$unipotent_invariant_vectors")
+let q_d_unipotent_invariant_vectors : Value = sym(
+  "$unipotent_invariant_vectors",
+)
 
 ///|
 let q_d_unique : Value = sym("$unique")
@@ -12173,7 +12317,9 @@ let q_d_use_little : Value = sym("$use-little")
 let q_d_use_simplification : Value = sym("$use-simplification")
 
 ///|
-let q_d_use_extended_real_arithmetic : Value = sym("$use_extended_real_arithmetic")
+let q_d_use_extended_real_arithmetic : Value = sym(
+  "$use_extended_real_arithmetic",
+)
 
 ///|
 let q_d_use_fast_arrays : Value = sym("$use_fast_arrays")
@@ -12980,10 +13126,14 @@ let q_p_beta : Value = sym("%beta")
 let q_p_beta_incomplete : Value = sym("%beta_incomplete")
 
 ///|
-let q_p_beta_incomplete_generalized : Value = sym("%beta_incomplete_generalized")
+let q_p_beta_incomplete_generalized : Value = sym(
+  "%beta_incomplete_generalized",
+)
 
 ///|
-let q_p_beta_incomplete_regularized : Value = sym("%beta_incomplete_regularized")
+let q_p_beta_incomplete_regularized : Value = sym(
+  "%beta_incomplete_regularized",
+)
 
 ///|
 let q_p_bigfloat : Value = sym("%bigfloat")
@@ -13058,7 +13208,9 @@ let q_p_charfun : Value = sym("%charfun")
 let q_p_coerce_float_fun : Value = sym("%coerce-float-fun")
 
 ///|
-let q_p_coerce_float_fun_check_args : Value = sym("%coerce-float-fun-check-args")
+let q_p_coerce_float_fun_check_args : Value = sym(
+  "%coerce-float-fun-check-args",
+)
 
 ///|
 let q_p_cos : Value = sym("%cos")
@@ -13283,13 +13435,17 @@ let q_p_gamma_h_incomplete : Value = sym("%gamma-incomplete")
 let q_p_gamma_incomplete : Value = sym("%gamma_incomplete")
 
 ///|
-let q_p_gamma_incomplete_generalized : Value = sym("%gamma_incomplete_generalized")
+let q_p_gamma_incomplete_generalized : Value = sym(
+  "%gamma_incomplete_generalized",
+)
 
 ///|
 let q_p_gamma_incomplete_lower : Value = sym("%gamma_incomplete_lower")
 
 ///|
-let q_p_gamma_incomplete_regularized : Value = sym("%gamma_incomplete_regularized")
+let q_p_gamma_incomplete_regularized : Value = sym(
+  "%gamma_incomplete_regularized",
+)
 
 ///|
 let q_p_gcd : Value = sym("%gcd")
@@ -14048,13 +14204,17 @@ let q_n_starargc : Value = sym("*argc")
 let q_n_stararray : Value = sym("*array")
 
 ///|
-let q_ear_ascii_space_chars_for_maxima : Value = sym("*ascii-space-chars-for-maxima*")
+let q_ear_ascii_space_chars_for_maxima : Value = sym(
+  "*ascii-space-chars-for-maxima*",
+)
 
 ///|
 let q_ear_assignment_method_name : Value = sym("*assignment-method-name*")
 
 ///|
-let q_ear_atan2_extended_real_hashtable : Value = sym("*atan2-extended-real-hashtable*")
+let q_ear_atan2_extended_real_hashtable : Value = sym(
+  "*atan2-extended-real-hashtable*",
+)
 
 ///|
 let q_ear_atp : Value = sym("*atp*")
@@ -14141,7 +14301,9 @@ let q_ear_biglambda : Value = sym("*biglambda*")
 let q_ear_bigprimes : Value = sym("*bigprimes*")
 
 ///|
-let q_ear_bindtest_deprecation_messages : Value = sym("*bindtest-deprecation-messages*")
+let q_ear_bindtest_deprecation_messages : Value = sym(
+  "*bindtest-deprecation-messages*",
+)
 
 ///|
 let q_ear_binom : Value = sym("*binom*")
@@ -14204,7 +14366,9 @@ let q_ear_builtin_symbol_values : Value = sym("*builtin-symbol-values*")
 let q_ear_builtin_symbols : Value = sym("*builtin-symbols*")
 
 ///|
-let q_ear_builtin_symbols_with_values : Value = sym("*builtin-symbols-with-values*")
+let q_ear_builtin_symbols_with_values : Value = sym(
+  "*builtin-symbols-with-values*",
+)
 
 ///|
 let q_n_starc : Value = sym("*c")
@@ -14348,16 +14512,24 @@ let q_ear_d : Value = sym("*d*")
 let q_ear_d_box_char_unicode_horz : Value = sym("*d-box-char-unicode-horz*")
 
 ///|
-let q_ear_d_box_char_unicode_lower_left : Value = sym("*d-box-char-unicode-lower-left*")
+let q_ear_d_box_char_unicode_lower_left : Value = sym(
+  "*d-box-char-unicode-lower-left*",
+)
 
 ///|
-let q_ear_d_box_char_unicode_lower_right : Value = sym("*d-box-char-unicode-lower-right*")
+let q_ear_d_box_char_unicode_lower_right : Value = sym(
+  "*d-box-char-unicode-lower-right*",
+)
 
 ///|
-let q_ear_d_box_char_unicode_upper_left : Value = sym("*d-box-char-unicode-upper-left*")
+let q_ear_d_box_char_unicode_upper_left : Value = sym(
+  "*d-box-char-unicode-upper-left*",
+)
 
 ///|
-let q_ear_d_box_char_unicode_upper_right : Value = sym("*d-box-char-unicode-upper-right*")
+let q_ear_d_box_char_unicode_upper_right : Value = sym(
+  "*d-box-char-unicode-upper-right*",
+)
 
 ///|
 let q_ear_d_box_char_unicode_vert : Value = sym("*d-box-char-unicode-vert*")
@@ -14399,7 +14571,9 @@ let q_ear_debug_eng_format : Value = sym("*debug-eng-format*")
 let q_ear_debug_expint_bfloatmaxit : Value = sym("*debug-expint-bfloatmaxit*")
 
 ///|
-let q_ear_debug_expint_fracbfloatmaxit : Value = sym("*debug-expint-fracbfloatmaxit*")
+let q_ear_debug_expint_fracbfloatmaxit : Value = sym(
+  "*debug-expint-fracbfloatmaxit*",
+)
 
 ///|
 let q_ear_debug_expint_fracmaxit : Value = sym("*debug-expint-fracmaxit*")
@@ -14450,7 +14624,9 @@ let q_ear_decbfloat_header_prec : Value = sym("*decbfloat-header-prec*")
 let q_n_stardecfp : Value = sym("*decfp")
 
 ///|
-let q_ear_declared_translated_functions : Value = sym("*declared-translated-functions*")
+let q_ear_declared_translated_functions : Value = sym(
+  "*declared-translated-functions*",
+)
 
 ///|
 let q_ear_decs : Value = sym("*decs*")
@@ -14534,7 +14710,9 @@ let q_ear_displa : Value = sym("*displa*")
 let q_ear_display_labels_p : Value = sym("*display-labels-p*")
 
 ///|
-let q_ear_dont_try_factor_irreducible_ldata : Value = sym("*dont-try-factor-irreducible-ldata*")
+let q_ear_dont_try_factor_irreducible_ldata : Value = sym(
+  "*dont-try-factor-irreducible-ldata*",
+)
 
 ///|
 let q_ear_draw_enhanced3d_fun : Value = sym("*draw-enhanced3d-fun*")
@@ -14690,7 +14868,9 @@ let q_ear_embedding : Value = sym("*embedding*")
 let q_ear_endofloopstack : Value = sym("*endofloopstack*")
 
 ///|
-let q_ear_enhanced3d_or_isolines_code : Value = sym("*enhanced3d-or-isolines-code*")
+let q_ear_enhanced3d_or_isolines_code : Value = sym(
+  "*enhanced3d-or-isolines-code*",
+)
 
 ///|
 let q_ear_eof : Value = sym("*eof*")
@@ -14729,7 +14909,9 @@ let q_ear_expint_maxit : Value = sym("*expint-maxit*")
 let q_ear_expintflag : Value = sym("*expintflag*")
 
 ///|
-let q_ear_exploden_strip_float_zeros : Value = sym("*exploden-strip-float-zeros*")
+let q_ear_exploden_strip_float_zeros : Value = sym(
+  "*exploden-strip-float-zeros*",
+)
 
 ///|
 let q_n_starexpr : Value = sym("*expr")
@@ -14798,7 +14980,9 @@ let q_n_starf_prim_p_2 : Value = sym("*f-prim-p-2")
 let q_ear_f2_red : Value = sym("*f2-red*")
 
 ///|
-let q_ear_f90_output_line_length_max : Value = sym("*f90-output-line-length-max*")
+let q_ear_f90_output_line_length_max : Value = sym(
+  "*f90-output-line-length-max*",
+)
 
 ///|
 let q_ear_facial_walks : Value = sym("*facial-walks*")
@@ -15200,7 +15384,9 @@ let q_ear_input_color : Value = sym("*input-color*")
 let q_ear_ins_method_name : Value = sym("*ins-method-name*")
 
 ///|
-let q_ear_inside_simplify_svar_ldata : Value = sym("*inside-simplify-svar-ldata*")
+let q_ear_inside_simplify_svar_ldata : Value = sym(
+  "*inside-simplify-svar-ldata*",
+)
 
 ///|
 let q_ear_instk : Value = sym("*instk*")
@@ -15236,7 +15422,9 @@ let q_n_staripolmon : Value = sym("*ipolmon")
 let q_ear_ir_forms_to_append : Value = sym("*ir-forms-to-append*")
 
 ///|
-let q_ear_ir_python_direct_templates : Value = sym("*ir-python-direct-templates*")
+let q_ear_ir_python_direct_templates : Value = sym(
+  "*ir-python-direct-templates*",
+)
 
 ///|
 let q_n_starirreds : Value = sym("*irreds")
@@ -15347,7 +15535,9 @@ let q_ear_lineinfo_array_internal : Value = sym("*lineinfo-array-internal*")
 let q_ear_linelabel : Value = sym("*linelabel*")
 
 ///|
-let q_ear_lisp_quiet_suppressed_prompt : Value = sym("*lisp-quiet-suppressed-prompt*")
+let q_ear_lisp_quiet_suppressed_prompt : Value = sym(
+  "*lisp-quiet-suppressed-prompt*",
+)
 
 ///|
 let q_ear_lisparithexpops : Value = sym("*lisparithexpops*")
@@ -15470,7 +15660,9 @@ let q_ear_maxima_arrays : Value = sym("*maxima-arrays*")
 let q_ear_maxima_build_info : Value = sym("*maxima-build-info*")
 
 ///|
-let q_ear_maxima_commandline_options : Value = sym("*maxima-commandline-options*")
+let q_ear_maxima_commandline_options : Value = sym(
+  "*maxima-commandline-options*",
+)
 
 ///|
 let q_ear_maxima_demodir : Value = sym("*maxima-demodir*")
@@ -15485,7 +15677,9 @@ let q_ear_maxima_docdir : Value = sym("*maxima-docdir*")
 let q_ear_maxima_epilog : Value = sym("*maxima-epilog*")
 
 ///|
-let q_ear_maxima_function_dictionary_name : Value = sym("*maxima-function-dictionary-name*")
+let q_ear_maxima_function_dictionary_name : Value = sym(
+  "*maxima-function-dictionary-name*",
+)
 
 ///|
 let q_ear_maxima_htmldir : Value = sym("*maxima-htmldir*")
@@ -15560,13 +15754,17 @@ let q_ear_maxima_topdir : Value = sym("*maxima-topdir*")
 let q_ear_maxima_userdir : Value = sym("*maxima-userdir*")
 
 ///|
-let q_ear_maxima_variables_dictionary_name : Value = sym("*maxima-variables-dictionary-name*")
+let q_ear_maxima_variables_dictionary_name : Value = sym(
+  "*maxima-variables-dictionary-name*",
+)
 
 ///|
 let q_ear_maximum_clique : Value = sym("*maximum-clique*")
 
 ///|
-let q_ear_maximum_size_for_m_prepared : Value = sym("*maximum-size-for-m-prepared*")
+let q_ear_maximum_size_for_m_prepared : Value = sym(
+  "*maximum-size-for-m-prepared*",
+)
 
 ///|
 let q_ear_mdebug : Value = sym("*mdebug*")
@@ -15674,7 +15872,9 @@ let q_ear_negflag : Value = sym("*negflag*")
 let q_ear_newton_epsilon_factor : Value = sym("*newton-epsilon-factor*")
 
 ///|
-let q_ear_newton_epsilon_factor_float : Value = sym("*newton-epsilon-factor-float*")
+let q_ear_newton_epsilon_factor_float : Value = sym(
+  "*newton-epsilon-factor-float*",
+)
 
 ///|
 let q_ear_newton_maxcount : Value = sym("*newton-maxcount*")
@@ -15935,7 +16135,9 @@ let q_ear_print_radix : Value = sym("*print-radix*")
 let q_ear_print_readably : Value = sym("*print-readably*")
 
 ///|
-let q_ear_priority_queue_allocation_size : Value = sym("*priority-queue-allocation-size*")
+let q_ear_priority_queue_allocation_size : Value = sym(
+  "*priority-queue-allocation-size*",
+)
 
 ///|
 let q_ear_prompt_color : Value = sym("*prompt-color*")
@@ -15974,7 +16176,9 @@ let q_ear_pvi : Value = sym("*pvi*")
 let q_ear_pvr : Value = sym("*pvr*")
 
 ///|
-let q_ear_python_hierarchial_dict_name : Value = sym("*python-hierarchial-dict-name*")
+let q_ear_python_hierarchial_dict_name : Value = sym(
+  "*python-hierarchial-dict-name*",
+)
 
 ///|
 let q_ear_qhi_sl : Value = sym("*qhi-sl*")
@@ -16406,7 +16610,9 @@ let q_ear_scon_st : Value = sym("*scon-st*")
 let q_ear_scon_vrt : Value = sym("*scon-vrt*")
 
 ///|
-let q_ear_secondary_elimination_order : Value = sym("*secondary-elimination-order*")
+let q_ear_secondary_elimination_order : Value = sym(
+  "*secondary-elimination-order*",
+)
 
 ///|
 let q_ear_semirat : Value = sym("*semirat*")
@@ -16550,7 +16756,9 @@ let q_ear_symbols_directly_convert : Value = sym("*symbols-directly-convert*")
 let q_ear_symboltable : Value = sym("*symboltable*")
 
 ///|
-let q_ear_symplectic_method_coefficients : Value = sym("*symplectic-method-coefficients*")
+let q_ear_symplectic_method_coefficients : Value = sym(
+  "*symplectic-method-coefficients*",
+)
 
 ///|
 let q_ear_symplectic_method_digits : Value = sym("*symplectic-method-digits*")
@@ -16586,7 +16794,9 @@ let q_ear_templates : Value = sym("*templates*")
 let q_ear_terminal_io : Value = sym("*terminal-io*")
 
 ///|
-let q_ear_test_directory_cached_result : Value = sym("*test-directory-cached-result*")
+let q_ear_test_directory_cached_result : Value = sym(
+  "*test-directory-cached-result*",
+)
 
 ///|
 let q_ear_testing : Value = sym("*testing*")
@@ -16640,7 +16850,9 @@ let q_ear_to_invert : Value = sym("*to-invert*")
 let q_ear_todo : Value = sym("*todo*")
 
 ///|
-let q_ear_too_long_for_grobner_basis : Value = sym("*too-long-for-grobner-basis*")
+let q_ear_too_long_for_grobner_basis : Value = sym(
+  "*too-long-for-grobner-basis*",
+)
 
 ///|
 let q_ear_top_eof : Value = sym("*top-eof*")
@@ -16709,10 +16921,14 @@ let q_ear_u : Value = sym("*u*")
 let q_ear_ui : Value = sym("*ui*")
 
 ///|
-let q_ear_unicode_space_char_codes_for_maxima : Value = sym("*unicode-space-char-codes-for-maxima*")
+let q_ear_unicode_space_char_codes_for_maxima : Value = sym(
+  "*unicode-space-char-codes-for-maxima*",
+)
 
 ///|
-let q_ear_unicode_space_chars_for_maxima : Value = sym("*unicode-space-chars-for-maxima*")
+let q_ear_unicode_space_chars_for_maxima : Value = sym(
+  "*unicode-space-chars-for-maxima*",
+)
 
 ///|
 let q_n_starunion_mode : Value = sym("*union-mode")
@@ -16724,7 +16940,9 @@ let q_ear_unitscale_already_defined : Value = sym("*unitscale-already-defined*")
 let q_ear_universal_limit_variable : Value = sym("*universal-limit-variable*")
 
 ///|
-let q_ear_untranslated_functions_called : Value = sym("*untranslated-functions-called*")
+let q_ear_untranslated_functions_called : Value = sym(
+  "*untranslated-functions-called*",
+)
 
 ///|
 let q_ear_use_accurate_complex_div : Value = sym("*use-accurate-complex-div*")
@@ -16742,7 +16960,9 @@ let q_ear_used_divisors : Value = sym("*used-divisors*")
 let q_ear_user_gr_default_options : Value = sym("*user-gr-default-options*")
 
 ///|
-let q_ear_user_sound_default_options : Value = sym("*user-sound-default-options*")
+let q_ear_user_sound_default_options : Value = sym(
+  "*user-sound-default-options*",
+)
 
 ///|
 let q_n_starv : Value = sym("*v")
@@ -16784,7 +17004,9 @@ let q_ear_verbose_level : Value = sym("*verbose-level*")
 let q_ear_verify_html_index : Value = sym("*verify-html-index*")
 
 ///|
-let q_ear_verify_html_index_on_output_format : Value = sym("*verify-html-index-on-output-format*")
+let q_ear_verify_html_index_on_output_format : Value = sym(
+  "*verify-html-index-on-output-format*",
+)
 
 ///|
 let q_ear_vertex_position : Value = sym("*vertex-position*")
@@ -16826,7 +17048,9 @@ let q_ear_vtk_cellarray_counter : Value = sym("*vtk-cellarray-counter*")
 let q_ear_vtk_chart_counter : Value = sym("*vtk-chart-counter*")
 
 ///|
-let q_ear_vtk_cubeaxesactor2d_counter : Value = sym("*vtk-cubeaxesactor2d-counter*")
+let q_ear_vtk_cubeaxesactor2d_counter : Value = sym(
+  "*vtk-cubeaxesactor2d-counter*",
+)
 
 ///|
 let q_ear_vtk_data_file_counter : Value = sym("*vtk-data-file-counter*")
@@ -16868,7 +17092,9 @@ let q_ear_vtk_points_counter : Value = sym("*vtk-points-counter*")
 let q_ear_vtk_polydata_counter : Value = sym("*vtk-polydata-counter*")
 
 ///|
-let q_ear_vtk_polydatamapper_counter : Value = sym("*vtk-polydatamapper-counter*")
+let q_ear_vtk_polydatamapper_counter : Value = sym(
+  "*vtk-polydatamapper-counter*",
+)
 
 ///|
 let q_ear_vtk_renderer_counter : Value = sym("*vtk-renderer-counter*")
@@ -16913,10 +17139,14 @@ let q_ear_w2 : Value = sym("*w2*")
 let q_ear_w5 : Value = sym("*w5*")
 
 ///|
-let q_ear_want_open_compiled_mformat : Value = sym("*want-open-compiled-mformat*")
+let q_ear_want_open_compiled_mformat : Value = sym(
+  "*want-open-compiled-mformat*",
+)
 
 ///|
-let q_ear_warn_deprecated_defmvar_options : Value = sym("*warn-deprecated-defmvar-options*")
+let q_ear_warn_deprecated_defmvar_options : Value = sym(
+  "*warn-deprecated-defmvar-options*",
+)
 
 ///|
 let q_ear_warned_fexprs : Value = sym("*warned-fexprs*")
@@ -17009,7 +17239,9 @@ let q_n_plusdef_mformat_var : Value = sym("+def-mformat-var")
 let q_n_plusflonum_epsilon_plus : Value = sym("+flonum-epsilon+")
 
 ///|
-let q_n_plusflonum_exponent_marker_plus : Value = sym("+flonum-exponent-marker+")
+let q_n_plusflonum_exponent_marker_plus : Value = sym(
+  "+flonum-exponent-marker+",
+)
 
 ///|
 let q_n_plushasher_mod_plus : Value = sym("+hasher-mod+")
@@ -17033,16 +17265,22 @@ let q_n_pluslabs : Value = sym("+labs")
 let q_n_plusleast_negative_flonum_plus : Value = sym("+least-negative-flonum+")
 
 ///|
-let q_n_plusleast_negative_normalized_flonum_plus : Value = sym("+least-negative-normalized-flonum+")
+let q_n_plusleast_negative_normalized_flonum_plus : Value = sym(
+  "+least-negative-normalized-flonum+",
+)
 
 ///|
 let q_n_plusleast_positive_flonum_plus : Value = sym("+least-positive-flonum+")
 
 ///|
-let q_n_plusleast_positive_normalized_flonum_plus : Value = sym("+least-positive-normalized-flonum+")
+let q_n_plusleast_positive_normalized_flonum_plus : Value = sym(
+  "+least-positive-normalized-flonum+",
+)
 
 ///|
-let q_n_plusmachine_fixnum_precision_plus : Value = sym("+machine-fixnum-precision+")
+let q_n_plusmachine_fixnum_precision_plus : Value = sym(
+  "+machine-fixnum-precision+",
+)
 
 ///|
 let q_n_plusmformat_loop : Value = sym("+mformat-loop")
@@ -17051,7 +17289,9 @@ let q_n_plusmformat_loop : Value = sym("+mformat-loop")
 let q_n_plusmost_negative_flonum_plus : Value = sym("+most-negative-flonum+")
 
 ///|
-let q_n_plusmost_negative_normalized_float_exponent_plus : Value = sym("+most-negative-normalized-float-exponent+")
+let q_n_plusmost_negative_normalized_float_exponent_plus : Value = sym(
+  "+most-negative-normalized-float-exponent+",
+)
 
 ///|
 let q_n_plusmost_positive_flonum_plus : Value = sym("+most-positive-flonum+")
@@ -17063,7 +17303,9 @@ let q_n_plusmset : Value = sym("+mset")
 let q_n_pluss : Value = sym("+s")
 
 ///|
-let q_n_plusselect_by_keyword_alist_plus : Value = sym("+select-by-keyword-alist+")
+let q_n_plusselect_by_keyword_alist_plus : Value = sym(
+  "+select-by-keyword-alist+",
+)
 
 ///|
 let q_n_plussl : Value = sym("+sl")
@@ -17072,7 +17314,9 @@ let q_n_plussl : Value = sym("+sl")
 let q_n_plussm : Value = sym("+sm")
 
 ///|
-let q_n_pluswxmx_local_file_header_plus : Value = sym("+wxmx-local-file-header+")
+let q_n_pluswxmx_local_file_header_plus : Value = sym(
+  "+wxmx-local-file-header+",
+)
 
 ///|
 let q_n_pluswxmx_reference_length_plus : Value = sym("+wxmx-reference-length+")
@@ -17639,16 +17883,24 @@ let q_n_ci_s_sp_sp : Value = sym("Is  ")
 let q_n_cl_ : Value = sym("L")
 
 ///|
-let q_n_cm__ca__cn__cq__cu__ce__sp_cd__ce__cs__sp_ce__cl__ce__cm__ce__cn__ct__cs__sp_cd__ce__sp_cl__quo_co__cr__cb__ci__ct__ce_ : Value = sym("MANQUE DES ELEMENTS DE L'ORBITE")
+let q_n_cm__ca__cn__cq__cu__ce__sp_cd__ce__cs__sp_ce__cl__ce__cm__ce__cn__ct__cs__sp_cd__ce__sp_cl__quo_co__cr__cb__ci__ct__ce_ : Value = sym(
+  "MANQUE DES ELEMENTS DE L'ORBITE",
+)
 
 ///|
-let q_n_cm__ca__cn__cq__cu__ce__sp_cd__ce__cs__sp_cm__co__cn__co__cm__ce__cs_ : Value = sym("MANQUE DES MONOMES")
+let q_n_cm__ca__cn__cq__cu__ce__sp_cd__ce__cs__sp_cm__co__cn__co__cm__ce__cs_ : Value = sym(
+  "MANQUE DES MONOMES",
+)
 
 ///|
-let q_n_cn__co__cn__sp_ci__cm__cp__cl__ca__cn__ct__ce_ : Value = sym("NON IMPLANTE")
+let q_n_cn__co__cn__sp_ci__cm__cp__cl__ca__cn__ct__ce_ : Value = sym(
+  "NON IMPLANTE",
+)
 
 ///|
-let q_n_cp__co__cl__cy__cn__co__cm__ce__sp_cn__co__cn__sp_cs__cy__cm__ce__ct__cr__ci__cq__cu__ce__sp_cp__ca__cr__sp_cs__ce__cs__sp_cc__co__ce__cf__cf__ci__cc__ci__ce__cn__ct__cs_ : Value = sym("POLYNOME NON SYMETRIQUE PAR SES COEFFICIENTS")
+let q_n_cp__co__cl__cy__cn__co__cm__ce__sp_cn__co__cn__sp_cs__cy__cm__ce__ct__cr__ci__cq__cu__ce__sp_cp__ca__cr__sp_cs__ce__cs__sp_cc__co__ce__cf__cf__ci__cc__ci__ce__cn__ct__cs_ : Value = sym(
+  "POLYNOME NON SYMETRIQUE PAR SES COEFFICIENTS",
+)
 
 ///|
 let q_n_cr_ : Value = sym("R")
@@ -17657,7 +17909,9 @@ let q_n_cr_ : Value = sym("R")
 let q_n_cs__cy__cm__ct__cr__cy_ : Value = sym("SYMTRY")
 
 ///|
-let q_n_ct__ch__ce__sp_cf__ci__cr__cs__ct__sp_ca__cr__cg__sp_ct__co__sp_ca__sp_ct__cr__ca__cn__cs__cl__ca__ct__ce__cd__sp_bq_ca__cp__cp__cl__cy__quo : Value = sym("THE FIRST ARG TO A TRANSLATED `APPLY'")
+let q_n_ct__ch__ce__sp_cf__ci__cr__cs__ct__sp_ca__cr__cg__sp_ct__co__sp_ca__sp_ct__cr__ca__cn__cs__cl__ca__ct__ce__cd__sp_bq_ca__cp__cp__cl__cy__quo : Value = sym(
+  "THE FIRST ARG TO A TRANSLATED `APPLY'",
+)
 
 ///|
 let q_n_ct__cr__ci__cg__cr__ca__ct_ : Value = sym("TRIGRAT")
@@ -18098,7 +18352,9 @@ let q_afp_smallest_var : Value = sym("afp-smallest-var")
 let q_afp_square : Value = sym("afp-square")
 
 ///|
-let q_afp_square_free_factorization : Value = sym("afp-square-free-factorization")
+let q_afp_square_free_factorization : Value = sym(
+  "afp-square-free-factorization",
+)
 
 ///|
 let q_afp_square_free_with_modulus : Value = sym("afp-square-free-with-modulus")
@@ -18107,13 +18363,17 @@ let q_afp_square_free_with_modulus : Value = sym("afp-square-free-with-modulus")
 let q_afp_subresultant_gcd : Value = sym("afp-subresultant-gcd")
 
 ///|
-let q_afp_terms_constant_main_differ : Value = sym("afp-terms-constant-main-differ")
+let q_afp_terms_constant_main_differ : Value = sym(
+  "afp-terms-constant-main-differ",
+)
 
 ///|
 let q_afp_terms_differ : Value = sym("afp-terms-differ")
 
 ///|
-let q_afp_terms_main_constant_differ : Value = sym("afp-terms-main-constant-differ")
+let q_afp_terms_main_constant_differ : Value = sym(
+  "afp-terms-main-constant-differ",
+)
 
 ///|
 let q_afp_terms_minus : Value = sym("afp-terms-minus")
@@ -18161,7 +18421,9 @@ let q_airy_ai_hypergeometric : Value = sym("airy-ai-hypergeometric")
 let q_airy_ai_real : Value = sym("airy-ai-real")
 
 ///|
-let q_airy_bfloat_with_guard_digits : Value = sym("airy-bfloat-with-guard-digits")
+let q_airy_bfloat_with_guard_digits : Value = sym(
+  "airy-bfloat-with-guard-digits",
+)
 
 ///|
 let q_airy_bi : Value = sym("airy-bi")
@@ -18401,16 +18663,24 @@ let q_amatrix_assign1_all_column : Value = sym("amatrix-assign1-all-column")
 let q_amatrix_assign1_all_list : Value = sym("amatrix-assign1-all-list")
 
 ///|
-let q_amatrix_assign1_amatrix_amatrix : Value = sym("amatrix-assign1-amatrix-amatrix")
+let q_amatrix_assign1_amatrix_amatrix : Value = sym(
+  "amatrix-assign1-amatrix-amatrix",
+)
 
 ///|
-let q_amatrix_assign1_amatrix_column : Value = sym("amatrix-assign1-amatrix-column")
+let q_amatrix_assign1_amatrix_column : Value = sym(
+  "amatrix-assign1-amatrix-column",
+)
 
 ///|
-let q_amatrix_assign1_boolean_boolean : Value = sym("amatrix-assign1-boolean-boolean")
+let q_amatrix_assign1_boolean_boolean : Value = sym(
+  "amatrix-assign1-boolean-boolean",
+)
 
 ///|
-let q_amatrix_assign1_boolean_column : Value = sym("amatrix-assign1-boolean-column")
+let q_amatrix_assign1_boolean_column : Value = sym(
+  "amatrix-assign1-boolean-column",
+)
 
 ///|
 let q_amatrix_assign1_integer_list : Value = sym("amatrix-assign1-integer-list")
@@ -18488,7 +18758,9 @@ let q_any : Value = sym("any")
 let q_any_gm_prepared : Value = sym("any-gm-prepared")
 
 ///|
-let q_any_invertible_leading_coefficient : Value = sym("any-invertible-leading-coefficient")
+let q_any_invertible_leading_coefficient : Value = sym(
+  "any-invertible-leading-coefficient",
+)
 
 ///|
 let q_any_irreducible : Value = sym("any-irreducible")
@@ -18515,13 +18787,17 @@ let q_apdval : Value = sym("apdval")
 let q_apparently_a_directory_p : Value = sym("apparently-a-directory-p")
 
 ///|
-let q_apparently_complex_to_judge_by__dolcsign_p : Value = sym("apparently-complex-to-judge-by-$csign-p")
+let q_apparently_complex_to_judge_by__dolcsign_p : Value = sym(
+  "apparently-complex-to-judge-by-$csign-p",
+)
 
 ///|
 let q_apparently_integer : Value = sym("apparently-integer")
 
 ///|
-let q_apparently_real_to_judge_by__dolcsign_p : Value = sym("apparently-real-to-judge-by-$csign-p")
+let q_apparently_real_to_judge_by__dolcsign_p : Value = sym(
+  "apparently-real-to-judge-by-$csign-p",
+)
 
 ///|
 let q_apparier : Value = sym("apparier")
@@ -18575,7 +18851,9 @@ let q_apply_reflection_simp : Value = sym("apply-reflection-simp")
 let q_apply_rmap : Value = sym("apply-rmap")
 
 ///|
-let q_apply_rmap_to_square_free_factors : Value = sym("apply-rmap-to-square-free-factors")
+let q_apply_rmap_to_square_free_factors : Value = sym(
+  "apply-rmap-to-square-free-factors",
+)
 
 ///|
 let q_apply1 : Value = sym("apply1")
@@ -19037,10 +19315,14 @@ let q_atrigh : Value = sym("atrigh")
 let q_atscan : Value = sym("atscan")
 
 ///|
-let q_attempt_translate_random_macro_op : Value = sym("attempt-translate-random-macro-op")
+let q_attempt_translate_random_macro_op : Value = sym(
+  "attempt-translate-random-macro-op",
+)
 
 ///|
-let q_attempt_translate_random_special_op : Value = sym("attempt-translate-random-special-op")
+let q_attempt_translate_random_special_op : Value = sym(
+  "attempt-translate-random-special-op",
+)
 
 ///|
 let q_attractive_force : Value = sym("attractive-force")
@@ -19262,16 +19544,24 @@ let q_bellman_ford : Value = sym("bellman-ford")
 let q_below : Value = sym("below")
 
 ///|
-let q_berlekamp_get_factors_big_prime : Value = sym("berlekamp-get-factors-big-prime")
+let q_berlekamp_get_factors_big_prime : Value = sym(
+  "berlekamp-get-factors-big-prime",
+)
 
 ///|
-let q_berlekamp_get_factors_little_prime : Value = sym("berlekamp-get-factors-little-prime")
+let q_berlekamp_get_factors_little_prime : Value = sym(
+  "berlekamp-get-factors-little-prime",
+)
 
 ///|
-let q_berlekamp_polynomial_solutions : Value = sym("berlekamp-polynomial-solutions")
+let q_berlekamp_polynomial_solutions : Value = sym(
+  "berlekamp-polynomial-solutions",
+)
 
 ///|
-let q_berlekamp_set_up_and_reduce_matrix : Value = sym("berlekamp-set-up-and-reduce-matrix")
+let q_berlekamp_set_up_and_reduce_matrix : Value = sym(
+  "berlekamp-set-up-and-reduce-matrix",
+)
 
 ///|
 let q_bern : Value = sym("bern")
@@ -19382,7 +19672,9 @@ let q_beta_expand_integer : Value = sym("beta-expand-integer")
 let q_beta_incomplete : Value = sym("beta-incomplete")
 
 ///|
-let q_beta_incomplete_expand_negative_integer : Value = sym("beta-incomplete-expand-negative-integer")
+let q_beta_incomplete_expand_negative_integer : Value = sym(
+  "beta-incomplete-expand-negative-integer",
+)
 
 ///|
 let q_betweenp : Value = sym("betweenp")
@@ -19472,7 +19764,9 @@ let q_bf__vrshft_sl : Value = sym("bf-vrshft-sl")
 let q_bfft_vector__gtlisp_array : Value = sym("bfft-vector->lisp-array")
 
 ///|
-let q_bfft_vector__gtmaxima_symbol_array : Value = sym("bfft-vector->maxima-symbol-array")
+let q_bfft_vector__gtmaxima_symbol_array : Value = sym(
+  "bfft-vector->maxima-symbol-array",
+)
 
 ///|
 let q_bfft_vector__gtmlist : Value = sym("bfft-vector->mlist")
@@ -19634,7 +19928,9 @@ let q_bf_1_ : Value = sym("bigfloat::1-")
 let q_bf_1f0_numeric : Value = sym("bigfloat::1f0-numeric")
 
 ///|
-let q_bf_1f1_downward_recursion : Value = sym("bigfloat::1f1-downward-recursion")
+let q_bf_1f1_downward_recursion : Value = sym(
+  "bigfloat::1f1-downward-recursion",
+)
 
 ///|
 let q_bf_2f1_numeric : Value = sym("bigfloat::2f1-numeric")
@@ -19670,7 +19966,9 @@ let q_bf_bf_elliptic_k : Value = sym("bigfloat::bf-elliptic-k")
 let q_bf_bf_elliptic_pi : Value = sym("bigfloat::bf-elliptic-pi")
 
 ///|
-let q_bf_bf_elliptic_pi_complete : Value = sym("bigfloat::bf-elliptic-pi-complete")
+let q_bf_bf_elliptic_pi_complete : Value = sym(
+  "bigfloat::bf-elliptic-pi-complete",
+)
 
 ///|
 let q_bf_bf_erf : Value = sym("bigfloat::bf-erf")
@@ -19730,7 +20028,9 @@ let q_bf_bf_rj1 : Value = sym("bigfloat::bf-rj1")
 let q_bf_bferrtol : Value = sym("bigfloat::bferrtol")
 
 ///|
-let q_bf_bfloat_init_lambert_w_k : Value = sym("bigfloat::bfloat-init-lambert-w-k")
+let q_bf_bfloat_init_lambert_w_k : Value = sym(
+  "bigfloat::bfloat-init-lambert-w-k",
+)
 
 ///|
 let q_bf_bigfloat : Value = sym("bigfloat::bigfloat")
@@ -19769,10 +20069,14 @@ let q_bf_descending_transform : Value = sym("bigfloat::descending-transform")
 let q_bf_dn : Value = sym("bigfloat::dn")
 
 ///|
-let q_bf_elliptic_sn_cn_dn_descending : Value = sym("bigfloat::elliptic-sn-cn-dn-descending")
+let q_bf_elliptic_sn_cn_dn_descending : Value = sym(
+  "bigfloat::elliptic-sn-cn-dn-descending",
+)
 
 ///|
-let q_bf_elliptic_sn_descending : Value = sym("bigfloat::elliptic-sn-descending")
+let q_bf_elliptic_sn_descending : Value = sym(
+  "bigfloat::elliptic-sn-descending",
+)
 
 ///|
 let q_bf_expt_extra_bits : Value = sym("bigfloat::expt-extra-bits")
@@ -19799,13 +20103,19 @@ let q_bf_fp2single : Value = sym("bigfloat::fp2single")
 let q_bf_gamma : Value = sym("bigfloat::gamma")
 
 ///|
-let q_bf_hypergeometric_by_series : Value = sym("bigfloat::hypergeometric-by-series")
+let q_bf_hypergeometric_by_series : Value = sym(
+  "bigfloat::hypergeometric-by-series",
+)
 
 ///|
-let q_bf_hypergeometric_float_eval : Value = sym("bigfloat::hypergeometric-float-eval")
+let q_bf_hypergeometric_float_eval : Value = sym(
+  "bigfloat::hypergeometric-float-eval",
+)
 
 ///|
-let q_bf_hypergeometric_poly_case : Value = sym("bigfloat::hypergeometric-poly-case")
+let q_bf_hypergeometric_poly_case : Value = sym(
+  "bigfloat::hypergeometric-poly-case",
+)
 
 ///|
 let q_bf_in_unit_circle_p : Value = sym("bigfloat::in-unit-circle-p")
@@ -19832,7 +20142,9 @@ let q_bf_lentz : Value = sym("bigfloat::lentz")
 let q_bf_li_s_simp : Value = sym("bigfloat::li-s-simp")
 
 ///|
-let q_bf_li_using_powers_of_log : Value = sym("bigfloat::li-using-powers-of-log")
+let q_bf_li_using_powers_of_log : Value = sym(
+  "bigfloat::li-using-powers-of-log",
+)
 
 ///|
 let q_bf_li2numer : Value = sym("bigfloat::li2numer")
@@ -19862,7 +20174,9 @@ let q_bf_not_done : Value = sym("bigfloat::not-done")
 let q_bf_pochhammer : Value = sym("bigfloat::pochhammer")
 
 ///|
-let q_bf_polylog_inversion_formula : Value = sym("bigfloat::polylog-inversion-formula")
+let q_bf_polylog_inversion_formula : Value = sym(
+  "bigfloat::polylog-inversion-formula",
+)
 
 ///|
 let q_bf_polylog_log_series : Value = sym("bigfloat::polylog-log-series")
@@ -19880,7 +20194,9 @@ let q_bf_running_error_abs : Value = sym("bigfloat::running-error-abs")
 let q_bf_running_error_atan2 : Value = sym("bigfloat::running-error-atan2")
 
 ///|
-let q_bf_running_error_conjugate : Value = sym("bigfloat::running-error-conjugate")
+let q_bf_running_error_conjugate : Value = sym(
+  "bigfloat::running-error-conjugate",
+)
 
 ///|
 let q_bf_running_error_eval : Value = sym("bigfloat::running-error-eval")
@@ -19889,16 +20205,22 @@ let q_bf_running_error_eval : Value = sym("bigfloat::running-error-eval")
 let q_bf_running_error_expt : Value = sym("bigfloat::running-error-expt")
 
 ///|
-let q_bf_running_error_factorial : Value = sym("bigfloat::running-error-factorial")
+let q_bf_running_error_factorial : Value = sym(
+  "bigfloat::running-error-factorial",
+)
 
 ///|
 let q_bf_running_error_gamma : Value = sym("bigfloat::running-error-gamma")
 
 ///|
-let q_bf_running_error_hypergeometric : Value = sym("bigfloat::running-error-hypergeometric")
+let q_bf_running_error_hypergeometric : Value = sym(
+  "bigfloat::running-error-hypergeometric",
+)
 
 ///|
-let q_bf_running_error_imagpart : Value = sym("bigfloat::running-error-imagpart")
+let q_bf_running_error_imagpart : Value = sym(
+  "bigfloat::running-error-imagpart",
+)
 
 ///|
 let q_bf_running_error_log : Value = sym("bigfloat::running-error-log")
@@ -19916,10 +20238,14 @@ let q_bf_running_error_prod : Value = sym("bigfloat::running-error-prod")
 let q_bf_running_error_product : Value = sym("bigfloat::running-error-product")
 
 ///|
-let q_bf_running_error_quotient : Value = sym("bigfloat::running-error-quotient")
+let q_bf_running_error_quotient : Value = sym(
+  "bigfloat::running-error-quotient",
+)
 
 ///|
-let q_bf_running_error_realpart : Value = sym("bigfloat::running-error-realpart")
+let q_bf_running_error_realpart : Value = sym(
+  "bigfloat::running-error-realpart",
+)
 
 ///|
 let q_bf_running_error_sqrt : Value = sym("bigfloat::running-error-sqrt")
@@ -20045,13 +20371,17 @@ let q_blowup_pls : Value = sym("blowup-pls")
 let q_blowup_pls_and_reduced_pls : Value = sym("blowup-pls-and-reduced-pls")
 
 ///|
-let q_blowup_pls_by_component_of_reduced : Value = sym("blowup-pls-by-component-of-reduced")
+let q_blowup_pls_by_component_of_reduced : Value = sym(
+  "blowup-pls-by-component-of-reduced",
+)
 
 ///|
 let q_blowup_pls_using_choices : Value = sym("blowup-pls-using-choices")
 
 ///|
-let q_blowup_pls_using_high_dimensional_components : Value = sym("blowup-pls-using-high-dimensional-components")
+let q_blowup_pls_using_high_dimensional_components : Value = sym(
+  "blowup-pls-using-high-dimensional-components",
+)
 
 ///|
 let q_blowup_sheaf : Value = sym("blowup-sheaf")
@@ -20276,7 +20606,9 @@ let q_build_equiv : Value = sym("build-equiv")
 let q_build_surface_grid : Value = sym("build-surface-grid")
 
 ///|
-let q_build_surface_triangular_grid : Value = sym("build-surface-triangular-grid")
+let q_build_surface_triangular_grid : Value = sym(
+  "build-surface-triangular-grid",
+)
 
 ///|
 let q_but_first_mlist : Value = sym("but-first-mlist")
@@ -20933,7 +21265,9 @@ let q_check_centrals : Value = sym("check-centrals")
 let q_check_component_containment : Value = sym("check-component-containment")
 
 ///|
-let q_check_components_contain_original : Value = sym("check-components-contain-original")
+let q_check_components_contain_original : Value = sym(
+  "check-components-contain-original",
+)
 
 ///|
 let q_check_containment : Value = sym("check-containment")
@@ -21506,10 +21840,14 @@ let q_coerce_float : Value = sym("coerce-float")
 let q_coerce_float_fun : Value = sym("coerce-float-fun")
 
 ///|
-let q_coerce_lisp_function_or_lisp_lambda : Value = sym("coerce-lisp-function-or-lisp-lambda")
+let q_coerce_lisp_function_or_lisp_lambda : Value = sym(
+  "coerce-lisp-function-or-lisp-lambda",
+)
 
 ///|
-let q_coerce_maxima_function_or_maxima_lambda : Value = sym("coerce-maxima-function-or-maxima-lambda")
+let q_coerce_maxima_function_or_maxima_lambda : Value = sym(
+  "coerce-maxima-function-or-maxima-lambda",
+)
 
 ///|
 let q_coerce_maxima_list : Value = sym("coerce-maxima-list")
@@ -21545,7 +21883,9 @@ let q_collapse : Value = sym("collapse")
 let q_collect : Value = sym("collect")
 
 ///|
-let q_collect_and_verify_coefficients : Value = sym("collect-and-verify-coefficients")
+let q_collect_and_verify_coefficients : Value = sym(
+  "collect-and-verify-coefficients",
+)
 
 ///|
 let q_collect_atoms : Value = sym("collect-atoms")
@@ -21563,10 +21903,14 @@ let q_collect_directories : Value = sym("collect-directories")
 let q_collect_list_expander : Value = sym("collect-list-expander")
 
 ///|
-let q_collect_monomial_coefficients : Value = sym("collect-monomial-coefficients")
+let q_collect_monomial_coefficients : Value = sym(
+  "collect-monomial-coefficients",
+)
 
 ///|
-let q_collect_monomial_coefficients_and_monomials : Value = sym("collect-monomial-coefficients-and-monomials")
+let q_collect_monomial_coefficients_and_monomials : Value = sym(
+  "collect-monomial-coefficients-and-monomials",
+)
 
 ///|
 let q_collect_normal_expander : Value = sym("collect-normal-expander")
@@ -21653,10 +21997,14 @@ let q_comexp : Value = sym("comexp")
 let q_comma_star : Value = sym("comma*")
 
 ///|
-let q_cmdline_cl_option_description : Value = sym("command-line::cl-option-description")
+let q_cmdline_cl_option_description : Value = sym(
+  "command-line::cl-option-description",
+)
 
 ///|
-let q_cmdline_get_application_args : Value = sym("command-line::get-application-args")
+let q_cmdline_get_application_args : Value = sym(
+  "command-line::get-application-args",
+)
 
 ///|
 let q_cmdline_list_cl_options : Value = sym("command-line::list-cl-options")
@@ -21788,7 +22136,9 @@ let q_complex_atanh : Value = sym("complex-atanh")
 let q_complex_bfloat_erf : Value = sym("complex-bfloat-erf")
 
 ///|
-let q_complex_bfloat_gamma_incomplete : Value = sym("complex-bfloat-gamma-incomplete")
+let q_complex_bfloat_gamma_incomplete : Value = sym(
+  "complex-bfloat-gamma-incomplete",
+)
 
 ///|
 let q_complex_bfloat_log_gamma : Value = sym("complex-bfloat-log-gamma")
@@ -21797,7 +22147,9 @@ let q_complex_bfloat_log_gamma : Value = sym("complex-bfloat-log-gamma")
 let q_complex_bigfloat : Value = sym("complex-bigfloat")
 
 ///|
-let q_complex_bigfloat_numerical_eval_p : Value = sym("complex-bigfloat-numerical-eval-p")
+let q_complex_bigfloat_numerical_eval_p : Value = sym(
+  "complex-bigfloat-numerical-eval-p",
+)
 
 ///|
 let q_complex_cl_vector__gtmlist : Value = sym("complex-cl-vector->mlist")
@@ -21809,7 +22161,9 @@ let q_complex_cl_vector__gtvector : Value = sym("complex-cl-vector->vector")
 let q_complex_erf : Value = sym("complex-erf")
 
 ///|
-let q_complex_exp__pcti_staru_sl2_hat2_hatk : Value = sym("complex-exp-%i*u/2^2^k")
+let q_complex_exp__pcti_staru_sl2_hat2_hatk : Value = sym(
+  "complex-exp-%i*u/2^2^k",
+)
 
 ///|
 let q_complex_exp__pcti_staru_sl2_hat2k : Value = sym("complex-exp-%i*u/2^2k")
@@ -21818,7 +22172,9 @@ let q_complex_exp__pcti_staru_sl2_hat2k : Value = sym("complex-exp-%i*u/2^2k")
 let q_complex_exp__pcti_staru_sl2_hatz : Value = sym("complex-exp-%i*u/2^z")
 
 ///|
-let q_complex_float_numerical_eval_p : Value = sym("complex-float-numerical-eval-p")
+let q_complex_float_numerical_eval_p : Value = sym(
+  "complex-float-numerical-eval-p",
+)
 
 ///|
 let q_complex_fpsquare : Value = sym("complex-fpsquare")
@@ -22046,7 +22402,9 @@ let q_conjugate_bessel_k : Value = sym("conjugate-bessel-k")
 let q_conjugate_bessel_y : Value = sym("conjugate-bessel-y")
 
 ///|
-let q_conjugate_beta_incomplete_generalized : Value = sym("conjugate-beta-incomplete-generalized")
+let q_conjugate_beta_incomplete_generalized : Value = sym(
+  "conjugate-beta-incomplete-generalized",
+)
 
 ///|
 let q_conjugate_derivative : Value = sym("conjugate-derivative")
@@ -22073,10 +22431,14 @@ let q_conjugate_function : Value = sym("conjugate-function")
 let q_conjugate_gamma_incomplete : Value = sym("conjugate-gamma-incomplete")
 
 ///|
-let q_conjugate_gamma_incomplete_generalized : Value = sym("conjugate-gamma-incomplete-generalized")
+let q_conjugate_gamma_incomplete_generalized : Value = sym(
+  "conjugate-gamma-incomplete-generalized",
+)
 
 ///|
-let q_conjugate_gamma_incomplete_regularized : Value = sym("conjugate-gamma-incomplete-regularized")
+let q_conjugate_gamma_incomplete_regularized : Value = sym(
+  "conjugate-gamma-incomplete-regularized",
+)
 
 ///|
 let q_conjugate_hankel_1 : Value = sym("conjugate-hankel-1")
@@ -22193,7 +22555,9 @@ let q_constant_psublis1 : Value = sym("constant-psublis1")
 let q_constant_term : Value = sym("constant-term")
 
 ///|
-let q_constant_term_in_main_variable : Value = sym("constant-term-in-main-variable")
+let q_constant_term_in_main_variable : Value = sym(
+  "constant-term-in-main-variable",
+)
 
 ///|
 let q_constante : Value = sym("constante")
@@ -22223,10 +22587,14 @@ let q_constmx : Value = sym("constmx")
 let q_constp : Value = sym("constp")
 
 ///|
-let q_construct_float_32_from_integer : Value = sym("construct-float-32-from-integer")
+let q_construct_float_32_from_integer : Value = sym(
+  "construct-float-32-from-integer",
+)
 
 ///|
-let q_construct_float_64_from_integer : Value = sym("construct-float-64-from-integer")
+let q_construct_float_64_from_integer : Value = sym(
+  "construct-float-64-from-integer",
+)
 
 ///|
 let q_construct_pre_ldata_sheaves : Value = sym("construct-pre-ldata-sheaves")
@@ -22343,7 +22711,9 @@ let q_convert_all_vars : Value = sym("convert-all-vars")
 let q_convert_coef : Value = sym("convert-coef")
 
 ///|
-let q_convert_deg_sequence_to_monomial : Value = sym("convert-deg-sequence-to-monomial")
+let q_convert_deg_sequence_to_monomial : Value = sym(
+  "convert-deg-sequence-to-monomial",
+)
 
 ///|
 let q_convert_from_max_min_to_abs : Value = sym("convert-from-max-min-to-abs")
@@ -22355,10 +22725,14 @@ let q_convert_kdeg : Value = sym("convert-kdeg")
 let q_convert_list : Value = sym("convert-list")
 
 ///|
-let q_convert_monomial_to_deg_sequence : Value = sym("convert-monomial-to-deg-sequence")
+let q_convert_monomial_to_deg_sequence : Value = sym(
+  "convert-monomial-to-deg-sequence",
+)
 
 ///|
-let q_convert_poly_simplifications_to_macsyma_form : Value = sym("convert-poly-simplifications-to-macsyma-form")
+let q_convert_poly_simplifications_to_macsyma_form : Value = sym(
+  "convert-poly-simplifications-to-macsyma-form",
+)
 
 ///|
 let q_convert_polynomial_row : Value = sym("convert-polynomial-row")
@@ -22847,7 +23221,9 @@ let q_d__integralsign : Value = sym("d-integralsign")
 let q_d__integralsign_string_ascii : Value = sym("d-integralsign-string-ascii")
 
 ///|
-let q_d__integralsign_string_unicode : Value = sym("d-integralsign-string-unicode")
+let q_d__integralsign_string_unicode : Value = sym(
+  "d-integralsign-string-unicode",
+)
 
 ///|
 let q_d__matrix : Value = sym("d-matrix")
@@ -22859,16 +23235,24 @@ let q_d__matrix_ascii : Value = sym("d-matrix-ascii")
 let q_d__matrix_char_unicode_horz : Value = sym("d-matrix-char-unicode-horz")
 
 ///|
-let q_d__matrix_char_unicode_lower_left : Value = sym("d-matrix-char-unicode-lower-left")
+let q_d__matrix_char_unicode_lower_left : Value = sym(
+  "d-matrix-char-unicode-lower-left",
+)
 
 ///|
-let q_d__matrix_char_unicode_lower_right : Value = sym("d-matrix-char-unicode-lower-right")
+let q_d__matrix_char_unicode_lower_right : Value = sym(
+  "d-matrix-char-unicode-lower-right",
+)
 
 ///|
-let q_d__matrix_char_unicode_upper_left : Value = sym("d-matrix-char-unicode-upper-left")
+let q_d__matrix_char_unicode_upper_left : Value = sym(
+  "d-matrix-char-unicode-upper-left",
+)
 
 ///|
-let q_d__matrix_char_unicode_upper_right : Value = sym("d-matrix-char-unicode-upper-right")
+let q_d__matrix_char_unicode_upper_right : Value = sym(
+  "d-matrix-char-unicode-upper-right",
+)
 
 ///|
 let q_d__matrix_char_unicode_vert : Value = sym("d-matrix-char-unicode-vert")
@@ -24071,7 +24455,9 @@ let q_dimension_spherical_harmonic : Value = sym("dimension-spherical-harmonic")
 let q_dimension_string : Value = sym("dimension-string")
 
 ///|
-let q_dimension_sub_and_super_scripted_function : Value = sym("dimension-sub-and-super-scripted-function")
+let q_dimension_sub_and_super_scripted_function : Value = sym(
+  "dimension-sub-and-super-scripted-function",
+)
 
 ///|
 let q_dimension_superscript : Value = sym("dimension-superscript")
@@ -25268,13 +25654,17 @@ let q_elevation_grid : Value = sym("elevation_grid")
 let q_eliminate_common_factors : Value = sym("eliminate-common-factors")
 
 ///|
-let q_eliminate_empty_and_larger_opens : Value = sym("eliminate-empty-and-larger-opens")
+let q_eliminate_empty_and_larger_opens : Value = sym(
+  "eliminate-empty-and-larger-opens",
+)
 
 ///|
 let q_eliminate_factors : Value = sym("eliminate-factors")
 
 ///|
-let q_eliminate_highest_power_dividing_homogeneously : Value = sym("eliminate-highest-power-dividing-homogeneously")
+let q_eliminate_highest_power_dividing_homogeneously : Value = sym(
+  "eliminate-highest-power-dividing-homogeneously",
+)
 
 ///|
 let q_eliminate_larger : Value = sym("eliminate-larger")
@@ -25406,7 +25796,9 @@ let q_ensure_matrix_column : Value = sym("ensure-matrix-column")
 let q_ensure_pathname_as_directory : Value = sym("ensure-pathname-as-directory")
 
 ///|
-let q_ensure_readably_printable_string : Value = sym("ensure-readably-printable-string")
+let q_ensure_readably_printable_string : Value = sym(
+  "ensure-readably-printable-string",
+)
 
 ///|
 let q_ensure_sign : Value = sym("ensure-sign")
@@ -25889,16 +26281,24 @@ let q_expintegral_shi : Value = sym("expintegral-shi")
 let q_expintegral_si : Value = sym("expintegral-si")
 
 ///|
-let q_expintegral_chi_to_hypergeometric : Value = sym("expintegral_chi-to-hypergeometric")
+let q_expintegral_chi_to_hypergeometric : Value = sym(
+  "expintegral_chi-to-hypergeometric",
+)
 
 ///|
-let q_expintegral_ci_to_hypergeometric : Value = sym("expintegral_ci-to-hypergeometric")
+let q_expintegral_ci_to_hypergeometric : Value = sym(
+  "expintegral_ci-to-hypergeometric",
+)
 
 ///|
-let q_expintegral_shi_to_hypergeometric : Value = sym("expintegral_shi-to-hypergeometric")
+let q_expintegral_shi_to_hypergeometric : Value = sym(
+  "expintegral_shi-to-hypergeometric",
+)
 
 ///|
-let q_expintegral_si_to_hypergeometric : Value = sym("expintegral_si-to-hypergeometric")
+let q_expintegral_si_to_hypergeometric : Value = sym(
+  "expintegral_si-to-hypergeometric",
+)
 
 ///|
 let q_explicit : Value = sym("explicit")
@@ -25928,7 +26328,9 @@ let q_exploden_format_float : Value = sym("exploden-format-float")
 let q_exploden_format_float_pretty : Value = sym("exploden-format-float-pretty")
 
 ///|
-let q_exploden_format_float_readably_except_special_values : Value = sym("exploden-format-float-readably-except-special-values")
+let q_exploden_format_float_readably_except_special_values : Value = sym(
+  "exploden-format-float-readably-except-special-values",
+)
 
 ///|
 let q_explog_funs : Value = sym("explog-funs")
@@ -26111,10 +26513,14 @@ let q_extract_linear_equations : Value = sym("extract-linear-equations")
 let q_extract_r_g_b_bits : Value = sym("extract-r-g-b-bits")
 
 ///|
-let q_extract_smashed_float_32_from_integer : Value = sym("extract-smashed-float-32-from-integer")
+let q_extract_smashed_float_32_from_integer : Value = sym(
+  "extract-smashed-float-32-from-integer",
+)
 
 ///|
-let q_extract_smashed_float_64_from_integer : Value = sym("extract-smashed-float-64-from-integer")
+let q_extract_smashed_float_64_from_integer : Value = sym(
+  "extract-smashed-float-64-from-integer",
+)
 
 ///|
 let q_extract_trailing_digits : Value = sym("extract-trailing-digits")
@@ -26129,7 +26535,9 @@ let q_extract_nc_and_sc_parts : Value = sym("extract_nc_and_sc_parts")
 let q_extractvars : Value = sym("extractvars")
 
 ///|
-let q_extrema_over_finite_floats_list : Value = sym("extrema-over-finite-floats-list")
+let q_extrema_over_finite_floats_list : Value = sym(
+  "extrema-over-finite-floats-list",
+)
 
 ///|
 let q_extreme_float_values : Value = sym("extreme-float-values")
@@ -26504,7 +26912,9 @@ let q_fail_on_f35p147test : Value = sym("fail-on-f35p147test")
 let q_fail1 : Value = sym("fail1")
 
 ///|
-let q_failed_on_f19cond_multiply_the_other_cases_with_d : Value = sym("failed-on-f19cond-multiply-the-other-cases-with-d")
+let q_failed_on_f19cond_multiply_the_other_cases_with_d : Value = sym(
+  "failed-on-f19cond-multiply-the-other-cases-with-d",
+)
 
 ///|
 let q_failg : Value = sym("failg")
@@ -26666,37 +27076,55 @@ let q_ffloor : Value = sym("ffloor")
 let q_fft_converted : Value = sym("fft-converted")
 
 ///|
-let q_fftpack5_array__gtcomplex_cl_vector : Value = sym("fftpack5::array->complex-cl-vector")
+let q_fftpack5_array__gtcomplex_cl_vector : Value = sym(
+  "fftpack5::array->complex-cl-vector",
+)
 
 ///|
-let q_fftpack5_array__gtrfft_vector : Value = sym("fftpack5::array->rfft-vector")
+let q_fftpack5_array__gtrfft_vector : Value = sym(
+  "fftpack5::array->rfft-vector",
+)
 
 ///|
 let q_fftpack5_cfft : Value = sym("fftpack5::cfft")
 
 ///|
-let q_fftpack5_complex_cl_vector__gtmlist : Value = sym("fftpack5::complex-cl-vector->mlist")
+let q_fftpack5_complex_cl_vector__gtmlist : Value = sym(
+  "fftpack5::complex-cl-vector->mlist",
+)
 
 ///|
-let q_fftpack5_complex_cl_vector__gtvector : Value = sym("fftpack5::complex-cl-vector->vector")
+let q_fftpack5_complex_cl_vector__gtvector : Value = sym(
+  "fftpack5::complex-cl-vector->vector",
+)
 
 ///|
-let q_fftpack5_convert_inverse_rfft : Value = sym("fftpack5::convert-inverse-rfft")
+let q_fftpack5_convert_inverse_rfft : Value = sym(
+  "fftpack5::convert-inverse-rfft",
+)
 
 ///|
 let q_fftpack5_convert_rfft : Value = sym("fftpack5::convert-rfft")
 
 ///|
-let q_fftpack5_find_complex_fft_converters : Value = sym("fftpack5::find-complex-fft-converters")
+let q_fftpack5_find_complex_fft_converters : Value = sym(
+  "fftpack5::find-complex-fft-converters",
+)
 
 ///|
-let q_fftpack5_find_irfft_converters : Value = sym("fftpack5::find-irfft-converters")
+let q_fftpack5_find_irfft_converters : Value = sym(
+  "fftpack5::find-irfft-converters",
+)
 
 ///|
-let q_fftpack5_find_rfft_converters : Value = sym("fftpack5::find-rfft-converters")
+let q_fftpack5_find_rfft_converters : Value = sym(
+  "fftpack5::find-rfft-converters",
+)
 
 ///|
-let q_fftpack5_get_double_wsave_entry : Value = sym("fftpack5::get-double-wsave-entry")
+let q_fftpack5_get_double_wsave_entry : Value = sym(
+  "fftpack5::get-double-wsave-entry",
+)
 
 ///|
 let q_fftpack5_get_wsave_entry : Value = sym("fftpack5::get-wsave-entry")
@@ -26708,10 +27136,14 @@ let q_fftpack5_inverse_cfft : Value = sym("fftpack5::inverse-cfft")
 let q_fftpack5_inverse_rfft : Value = sym("fftpack5::inverse-rfft")
 
 ///|
-let q_fftpack5_mlist__gtcomplex_cl_vector : Value = sym("fftpack5::mlist->complex-cl-vector")
+let q_fftpack5_mlist__gtcomplex_cl_vector : Value = sym(
+  "fftpack5::mlist->complex-cl-vector",
+)
 
 ///|
-let q_fftpack5_mlist__gtrfft_vector : Value = sym("fftpack5::mlist->rfft-vector")
+let q_fftpack5_mlist__gtrfft_vector : Value = sym(
+  "fftpack5::mlist->rfft-vector",
+)
 
 ///|
 let q_fftpack5_rfft : Value = sym("fftpack5::rfft")
@@ -26816,7 +27248,9 @@ let q_find_extra_conditions : Value = sym("find-extra-conditions")
 let q_find_facial_walks : Value = sym("find-facial-walks")
 
 ///|
-let q_find_factor_list_given_irreducible_factors : Value = sym("find-factor-list-given-irreducible-factors")
+let q_find_factor_list_given_irreducible_factors : Value = sym(
+  "find-factor-list-given-irreducible-factors",
+)
 
 ///|
 let q_find_first_trigarg : Value = sym("find-first-trigarg")
@@ -26837,7 +27271,9 @@ let q_find_in_ordered_list : Value = sym("find-in-ordered-list")
 let q_find_least_main_monomial : Value = sym("find-least-main-monomial")
 
 ///|
-let q_find_lisp_readtable_for_macsyma : Value = sym("find-lisp-readtable-for-macsyma")
+let q_find_lisp_readtable_for_macsyma : Value = sym(
+  "find-lisp-readtable-for-macsyma",
+)
 
 ///|
 let q_find_main_monomial : Value = sym("find-main-monomial")
@@ -26870,7 +27306,9 @@ let q_find_ring_map : Value = sym("find-ring-map")
 let q_find_root_subr : Value = sym("find-root-subr")
 
 ///|
-let q_find_small_prime_so_square_free : Value = sym("find-small-prime-so-square-free")
+let q_find_small_prime_so_square_free : Value = sym(
+  "find-small-prime-so-square-free",
+)
 
 ///|
 let q_find_stream : Value = sym("find-stream")
@@ -27278,7 +27716,9 @@ let q_fop : Value = sym("fop")
 let q_for : Value = sym("for")
 
 ///|
-let q_for_eval_then_mquote_simp_argl : Value = sym("for-eval-then-mquote-simp-argl")
+let q_for_eval_then_mquote_simp_argl : Value = sym(
+  "for-eval-then-mquote-simp-argl",
+)
 
 ///|
 let q_for_list : Value = sym("for-list")
@@ -28121,7 +28561,9 @@ let q_fourier_elim : Value = sym("fourier-elim")
 let q_fourier_elim_one_variable : Value = sym("fourier-elim-one-variable")
 
 ///|
-let q_fourier_elim_cartesian_product : Value = sym("fourier_elim-cartesian-product")
+let q_fourier_elim_cartesian_product : Value = sym(
+  "fourier_elim-cartesian-product",
+)
 
 ///|
 let q_fourth : Value = sym("fourth")
@@ -28484,7 +28926,9 @@ let q_free_lisp_vars : Value = sym("free-lisp-vars")
 let q_free_lisp_vars_m_tlambda : Value = sym("free-lisp-vars-m-tlambda")
 
 ///|
-let q_free_lisp_vars_m_tlambda_ampenv : Value = sym("free-lisp-vars-m-tlambda&env")
+let q_free_lisp_vars_m_tlambda_ampenv : Value = sym(
+  "free-lisp-vars-m-tlambda&env",
+)
 
 ///|
 let q_free_lisp_vars_of_argl : Value = sym("free-lisp-vars-of-argl")
@@ -28751,7 +29195,9 @@ let q_gamma_incomplete_asymptotic : Value = sym("gamma-incomplete-asymptotic")
 let q_gamma_incomplete_lower : Value = sym("gamma-incomplete-lower")
 
 ///|
-let q_gamma_incomplete_lower_expand : Value = sym("gamma-incomplete-lower-expand")
+let q_gamma_incomplete_lower_expand : Value = sym(
+  "gamma-incomplete-lower-expand",
+)
 
 ///|
 let q_gamma_incomplete_lower_tf : Value = sym("gamma-incomplete-lower-tf")
@@ -28775,10 +29221,14 @@ let q_gamma1 : Value = sym("gamma1")
 let q_gamma_incomplete : Value = sym("gamma_incomplete")
 
 ///|
-let q_gamma_incomplete_to_gamma_incomplete_lower : Value = sym("gamma_incomplete-to-gamma-incomplete-lower")
+let q_gamma_incomplete_to_gamma_incomplete_lower : Value = sym(
+  "gamma_incomplete-to-gamma-incomplete-lower",
+)
 
 ///|
-let q_gamma_incomplete_generalized_regularized : Value = sym("gamma_incomplete_generalized_regularized")
+let q_gamma_incomplete_generalized_regularized : Value = sym(
+  "gamma_incomplete_generalized_regularized",
+)
 
 ///|
 let q_gammac : Value = sym("gammac")
@@ -28997,7 +29447,9 @@ let q_generate_atan2 : Value = sym("generate-atan2")
 let q_generate_new_variable_gensym : Value = sym("generate-new-variable-gensym")
 
 ///|
-let q_generate_t_for_one_degree_factors : Value = sym("generate-t-for-one-degree-factors")
+let q_generate_t_for_one_degree_factors : Value = sym(
+  "generate-t-for-one-degree-factors",
+)
 
 ///|
 let q_generate_tilde_m_placeholder : Value = sym("generate-tilde-m-placeholder")
@@ -29138,7 +29590,9 @@ let q_get_bang : Value = sym("get!")
 let q_get_actor_name : Value = sym("get-actor-name")
 
 ///|
-let q_get_h_all_h_vertices_h_by_h_label : Value = sym("get-all-vertices-by-label")
+let q_get_h_all_h_vertices_h_by_h_label : Value = sym(
+  "get-all-vertices-by-label",
+)
 
 ///|
 let q_get_alt : Value = sym("get-alt")
@@ -29204,7 +29658,9 @@ let q_get_de_cnd : Value = sym("get-de-cnd")
 let q_get_dirs : Value = sym("get-dirs")
 
 ///|
-let q_get_draw_wave_from_user_defaults : Value = sym("get-draw-wave-from-user-defaults")
+let q_get_draw_wave_from_user_defaults : Value = sym(
+  "get-draw-wave-from-user-defaults",
+)
 
 ///|
 let q_get_h_edge_h_weight : Value = sym("get-edge-weight")
@@ -29336,7 +29792,9 @@ let q_get_op_and_arg : Value = sym("get-op-and-arg")
 let q_get_option : Value = sym("get-option")
 
 ///|
-let q_get_others_from_user_defaults : Value = sym("get-others-from-user-defaults")
+let q_get_others_from_user_defaults : Value = sym(
+  "get-others-from-user-defaults",
+)
 
 ///|
 let q_get_outline_name : Value = sym("get-outline-name")
@@ -29429,7 +29887,9 @@ let q_get_triangle_name : Value = sym("get-triangle-name")
 let q_get_unicode_char : Value = sym("get-unicode-char")
 
 ///|
-let q_get_h_unique_h_vertex_h_by_h_label : Value = sym("get-unique-vertex-by-label")
+let q_get_h_unique_h_vertex_h_by_h_label : Value = sym(
+  "get-unique-vertex-by-label",
+)
 
 ///|
 let q_get_varlist : Value = sym("get-varlist")
@@ -29561,7 +30021,9 @@ let q_getopt_is_short_option : Value = sym("getopt::is-short-option")
 let q_getopt_match_option : Value = sym("getopt::match-option")
 
 ///|
-let q_getopt_match_unique_abbreviation : Value = sym("getopt::match-unique-abbreviation")
+let q_getopt_match_unique_abbreviation : Value = sym(
+  "getopt::match-unique-abbreviation",
+)
 
 ///|
 let q_getoptimvar : Value = sym("getoptimvar")
@@ -30905,7 +31367,9 @@ let q_imag_value : Value = sym("imag-value")
 let q_image : Value = sym("image")
 
 ///|
-let q_image_not_in_projective_space : Value = sym("image_not_in_projective_space")
+let q_image_not_in_projective_space : Value = sym(
+  "image_not_in_projective_space",
+)
 
 ///|
 let q_imagpart : Value = sym("imagpart")
@@ -30935,7 +31399,9 @@ let q_implicit_real : Value = sym("implicit-real")
 let q_implicit3d : Value = sym("implicit3d")
 
 ///|
-let q_implicit_plot_fix_up_non_equations : Value = sym("implicit_plot-fix-up-non-equations")
+let q_implicit_plot_fix_up_non_equations : Value = sym(
+  "implicit_plot-fix-up-non-equations",
+)
 
 ///|
 let q_implicitp : Value = sym("implicitp")
@@ -31016,7 +31482,9 @@ let q_incrlimk : Value = sym("incrlimk")
 let q_ind : Value = sym("ind")
 
 ///|
-let q_ind_should_be_an_integer_in_polys : Value = sym("ind-should-be-an-integer-in-polys")
+let q_ind_should_be_an_integer_in_polys : Value = sym(
+  "ind-should-be-an-integer-in-polys",
+)
 
 ///|
 let q_ind1 : Value = sym("ind1")
@@ -31046,7 +31514,9 @@ let q_index : Value = sym("index")
 let q_index_star : Value = sym("index*")
 
 ///|
-let q_index_should_be_an_integer_in_polys : Value = sym("index-should-be-an-integer-in-polys")
+let q_index_should_be_an_integer_in_polys : Value = sym(
+  "index-should-be-an-integer-in-polys",
+)
 
 ///|
 let q_indexed : Value = sym("indexed")
@@ -31214,7 +31684,9 @@ let q_insert_break_point : Value = sym("insert-break-point")
 let q_insert_it : Value = sym("insert-it")
 
 ///|
-let q_insert_necessary_function_declares : Value = sym("insert-necessary-function-declares")
+let q_insert_necessary_function_declares : Value = sym(
+  "insert-necessary-function-declares",
+)
 
 ///|
 let q_insert_zero_before_exponent : Value = sym("insert-zero-before-exponent")
@@ -31460,7 +31932,9 @@ let q_intersection_equal : Value = sym("intersection-equal")
 let q_intersection_equal1 : Value = sym("intersection-equal1")
 
 ///|
-let q_intersection_inequality_in_op1 : Value = sym("intersection-inequality-in-op1")
+let q_intersection_inequality_in_op1 : Value = sym(
+  "intersection-inequality-in-op1",
+)
 
 ///|
 let q_intersectp : Value = sym("intersectp")
@@ -31595,7 +32069,9 @@ let q_intl_read_lelong : Value = sym("intl::read-lelong")
 let q_intl_read_nested_comment : Value = sym("intl::read-nested-comment")
 
 ///|
-let q_intl_read_translatable_string : Value = sym("intl::read-translatable-string")
+let q_intl_read_translatable_string : Value = sym(
+  "intl::read-translatable-string",
+)
 
 ///|
 let q_intl_search_domain : Value = sym("intl::search-domain")
@@ -31664,7 +32140,9 @@ let q_inv_mod : Value = sym("inv-mod")
 let q_invc : Value = sym("invc")
 
 ///|
-let q_invert_by_lu_with_determinant : Value = sym("invert-by-lu-with-determinant")
+let q_invert_by_lu_with_determinant : Value = sym(
+  "invert-by-lu-with-determinant",
+)
 
 ///|
 let q_invert_terms : Value = sym("invert-terms")
@@ -31679,7 +32157,9 @@ let q_invert1 : Value = sym("invert1")
 let q_invertbigfloat : Value = sym("invertbigfloat")
 
 ///|
-let q_invertible_leading_coefficient : Value = sym("invertible-leading-coefficient")
+let q_invertible_leading_coefficient : Value = sym(
+  "invertible-leading-coefficient",
+)
 
 ///|
 let q_invertible_matrixp : Value = sym("invertible-matrixp")
@@ -31745,7 +32225,9 @@ let q_is_adjacent : Value = sym("is-adjacent")
 let q_is_covered_by_implicant : Value = sym("is-covered-by-implicant")
 
 ///|
-let q_is_covered_by_set_of_implicants : Value = sym("is-covered-by-set-of-implicants")
+let q_is_covered_by_set_of_implicants : Value = sym(
+  "is-covered-by-set-of-implicants",
+)
 
 ///|
 let q_is_h_edge_h_in_h_graph : Value = sym("is-edge-in-graph")
@@ -32015,13 +32497,19 @@ let q_kernsubst : Value = sym("kernsubst")
 let q_key : Value = sym("key")
 
 ///|
-let q_key_value_pairs_for_hashed_array : Value = sym("key-value-pairs-for-hashed-array")
+let q_key_value_pairs_for_hashed_array : Value = sym(
+  "key-value-pairs-for-hashed-array",
+)
 
 ///|
-let q_key_value_pairs_for_undeclared_array : Value = sym("key-value-pairs-for-undeclared-array")
+let q_key_value_pairs_for_undeclared_array : Value = sym(
+  "key-value-pairs-for-undeclared-array",
+)
 
 ///|
-let q_key_value_pairs_given_key_lists : Value = sym("key-value-pairs-given-key-lists")
+let q_key_value_pairs_given_key_lists : Value = sym(
+  "key-value-pairs-given-key-lists",
+)
 
 ///|
 let q_key_var_pow : Value = sym("key-var-pow")
@@ -32384,7 +32872,9 @@ let q_learnablep : Value = sym("learnablep")
 let q_least : Value = sym("least")
 
 ///|
-let q_least_positive_normalized_double_float : Value = sym("least-positive-normalized-double-float")
+let q_least_positive_normalized_double_float : Value = sym(
+  "least-positive-normalized-double-float",
+)
 
 ///|
 let q_least_term_q : Value = sym("least_term?")
@@ -32420,7 +32910,9 @@ let q_lefttype : Value = sym("lefttype")
 let q_legen : Value = sym("legen")
 
 ///|
-let q_legendre_funct_to_be_discovered : Value = sym("legendre-funct-to-be-discovered")
+let q_legendre_funct_to_be_discovered : Value = sym(
+  "legendre-funct-to-be-discovered",
+)
 
 ///|
 let q_legendre_p : Value = sym("legendre_p")
@@ -32690,7 +33182,9 @@ let q_limit_ind_to_power : Value = sym("limit-ind-to-power")
 let q_limit_list : Value = sym("limit-list")
 
 ///|
-let q_limit_method_reciprocal_limit_point : Value = sym("limit-method-reciprocal-limit-point")
+let q_limit_method_reciprocal_limit_point : Value = sym(
+  "limit-method-reciprocal-limit-point",
+)
 
 ///|
 let q_limit_method_think : Value = sym("limit-method-think")
@@ -32912,7 +33406,9 @@ let q_lisp_macro_warnp : Value = sym("lisp-macro-warnp")
 let q_lisp_no_simp : Value = sym("lisp-no-simp")
 
 ///|
-let q_lisp_or_declared_maxima_array_p : Value = sym("lisp-or-declared-maxima-array-p")
+let q_lisp_or_declared_maxima_array_p : Value = sym(
+  "lisp-or-declared-maxima-array-p",
+)
 
 ///|
 let q_lisp_quiet : Value = sym("lisp-quiet")
@@ -33014,7 +33510,9 @@ let q_list_meqp : Value = sym("list-meqp")
 let q_list_negp : Value = sym("list-negp")
 
 ///|
-let q_list_of_macsyma_arrays_to_rows : Value = sym("list-of-macsyma-arrays-to-rows")
+let q_list_of_macsyma_arrays_to_rows : Value = sym(
+  "list-of-macsyma-arrays-to-rows",
+)
 
 ///|
 let q_list_of_mlists : Value = sym("list-of-mlists")
@@ -33029,10 +33527,14 @@ let q_list_opens_with_component : Value = sym("list-opens-with-component")
 let q_list_opens1 : Value = sym("list-opens1")
 
 ///|
-let q_list_ordered_pairs_with_repeat_count : Value = sym("list-ordered-pairs-with-repeat-count")
+let q_list_ordered_pairs_with_repeat_count : Value = sym(
+  "list-ordered-pairs-with-repeat-count",
+)
 
 ///|
-let q_list_ordered_pairs_with_repeat_count1 : Value = sym("list-ordered-pairs-with-repeat-count1")
+let q_list_ordered_pairs_with_repeat_count1 : Value = sym(
+  "list-ordered-pairs-with-repeat-count1",
+)
 
 ///|
 let q_list_previous_tellrats : Value = sym("list-previous-tellrats")
@@ -33173,7 +33675,9 @@ let q_load_and_tell : Value = sym("load-and-tell")
 let q_load_function : Value = sym("load-function")
 
 ///|
-let q_load_macsyma_macros_at_runtime : Value = sym("load-macsyma-macros-at-runtime")
+let q_load_macsyma_macros_at_runtime : Value = sym(
+  "load-macsyma-macros-at-runtime",
+)
 
 ///|
 let q_load_relative_templates : Value = sym("load-relative-templates")
@@ -33344,7 +33848,9 @@ let q_longde2 : Value = sym("longde2")
 let q_longest_time : Value = sym("longest_time")
 
 ///|
-let q_longitude_latitude_projection_2d : Value = sym("longitude_latitude_projection_2d")
+let q_longitude_latitude_projection_2d : Value = sym(
+  "longitude_latitude_projection_2d",
+)
 
 ///|
 let q_longueur : Value = sym("longueur")
@@ -34262,7 +34768,9 @@ let q_make_defint_assumptions : Value = sym("make-defint-assumptions")
 let q_make_dichotomy : Value = sym("make-dichotomy")
 
 ///|
-let q_make_directory_cached_filterp : Value = sym("make-directory-cached-filterp")
+let q_make_directory_cached_filterp : Value = sym(
+  "make-directory-cached-filterp",
+)
 
 ///|
 let q_make_elliptic_e : Value = sym("make-elliptic-e")
@@ -34775,7 +35283,9 @@ let q_mathml_bigfloat : Value = sym("mathml-bigfloat")
 let q_mathml_choose : Value = sym("mathml-choose")
 
 ///|
-let q_mathml_constant_to_maxima_constant : Value = sym("mathml-constant-to-maxima-constant")
+let q_mathml_constant_to_maxima_constant : Value = sym(
+  "mathml-constant-to-maxima-constant",
+)
 
 ///|
 let q_mathml_cubrt : Value = sym("mathml-cubrt")
@@ -34853,7 +35363,9 @@ let q_mathml_postfix : Value = sym("mathml-postfix")
 let q_mathml_prefix : Value = sym("mathml-prefix")
 
 ///|
-let q_mathml_presentation_buildinfo : Value = sym("mathml-presentation-buildinfo")
+let q_mathml_presentation_buildinfo : Value = sym(
+  "mathml-presentation-buildinfo",
+)
 
 ///|
 let q_mathml_presentation_ezunits : Value = sym("mathml-presentation-ezunits")
@@ -35045,28 +35557,44 @@ let q_maxima_error : Value = sym("maxima-error")
 let q_maxima_expression : Value = sym("maxima-expression")
 
 ///|
-let q_maxima_fft_array__gtcomplex_cl_vector : Value = sym("maxima-fft::array->complex-cl-vector")
+let q_maxima_fft_array__gtcomplex_cl_vector : Value = sym(
+  "maxima-fft::array->complex-cl-vector",
+)
 
 ///|
-let q_maxima_fft_array__gtrfft_vector : Value = sym("maxima-fft::array->rfft-vector")
+let q_maxima_fft_array__gtrfft_vector : Value = sym(
+  "maxima-fft::array->rfft-vector",
+)
 
 ///|
-let q_maxima_fft_bfft_vector__gtlisp_array : Value = sym("maxima-fft::bfft-vector->lisp-array")
+let q_maxima_fft_bfft_vector__gtlisp_array : Value = sym(
+  "maxima-fft::bfft-vector->lisp-array",
+)
 
 ///|
-let q_maxima_fft_bfft_vector__gtmaxima_symbol_array : Value = sym("maxima-fft::bfft-vector->maxima-symbol-array")
+let q_maxima_fft_bfft_vector__gtmaxima_symbol_array : Value = sym(
+  "maxima-fft::bfft-vector->maxima-symbol-array",
+)
 
 ///|
-let q_maxima_fft_bfft_vector__gtmlist : Value = sym("maxima-fft::bfft-vector->mlist")
+let q_maxima_fft_bfft_vector__gtmlist : Value = sym(
+  "maxima-fft::bfft-vector->mlist",
+)
 
 ///|
-let q_maxima_fft_bfft_vector__gtseq : Value = sym("maxima-fft::bfft-vector->seq")
+let q_maxima_fft_bfft_vector__gtseq : Value = sym(
+  "maxima-fft::bfft-vector->seq",
+)
 
 ///|
-let q_maxima_fft_complex_cl_vector__gtmlist : Value = sym("maxima-fft::complex-cl-vector->mlist")
+let q_maxima_fft_complex_cl_vector__gtmlist : Value = sym(
+  "maxima-fft::complex-cl-vector->mlist",
+)
 
 ///|
-let q_maxima_fft_complex_cl_vector__gtvector : Value = sym("maxima-fft::complex-cl-vector->vector")
+let q_maxima_fft_complex_cl_vector__gtvector : Value = sym(
+  "maxima-fft::complex-cl-vector->vector",
+)
 
 ///|
 let q_maxima_fft_complex_to_polar : Value = sym("maxima-fft::complex-to-polar")
@@ -35078,28 +35606,44 @@ let q_maxima_fft_fft_arg_check : Value = sym("maxima-fft::fft-arg-check")
 let q_maxima_fft_fft_r2_nn : Value = sym("maxima-fft::fft-r2-nn")
 
 ///|
-let q_maxima_fft_find_bf_fft_converter : Value = sym("maxima-fft::find-bf-fft-converter")
+let q_maxima_fft_find_bf_fft_converter : Value = sym(
+  "maxima-fft::find-bf-fft-converter",
+)
 
 ///|
-let q_maxima_fft_find_bf_irfft_converters : Value = sym("maxima-fft::find-bf-irfft-converters")
+let q_maxima_fft_find_bf_irfft_converters : Value = sym(
+  "maxima-fft::find-bf-irfft-converters",
+)
 
 ///|
-let q_maxima_fft_find_bf_rfft_converters : Value = sym("maxima-fft::find-bf-rfft-converters")
+let q_maxima_fft_find_bf_rfft_converters : Value = sym(
+  "maxima-fft::find-bf-rfft-converters",
+)
 
 ///|
-let q_maxima_fft_find_complex_fft_converters : Value = sym("maxima-fft::find-complex-fft-converters")
+let q_maxima_fft_find_complex_fft_converters : Value = sym(
+  "maxima-fft::find-complex-fft-converters",
+)
 
 ///|
-let q_maxima_fft_find_irfft_converters : Value = sym("maxima-fft::find-irfft-converters")
+let q_maxima_fft_find_irfft_converters : Value = sym(
+  "maxima-fft::find-irfft-converters",
+)
 
 ///|
-let q_maxima_fft_find_rfft_converters : Value = sym("maxima-fft::find-rfft-converters")
+let q_maxima_fft_find_rfft_converters : Value = sym(
+  "maxima-fft::find-rfft-converters",
+)
 
 ///|
-let q_maxima_fft_lisp_array__gtbf_rfft_vector : Value = sym("maxima-fft::lisp-array->bf-rfft-vector")
+let q_maxima_fft_lisp_array__gtbf_rfft_vector : Value = sym(
+  "maxima-fft::lisp-array->bf-rfft-vector",
+)
 
 ///|
-let q_maxima_fft_lisp_array__gtbfft_vector : Value = sym("maxima-fft::lisp-array->bfft-vector")
+let q_maxima_fft_lisp_array__gtbfft_vector : Value = sym(
+  "maxima-fft::lisp-array->bfft-vector",
+)
 
 ///|
 let q_maxima_fft_log_base2 : Value = sym("maxima-fft::log-base2")
@@ -35111,22 +35655,32 @@ let q_maxima_fft_make_empty_copy : Value = sym("maxima-fft::make-empty-copy")
 let q_maxima_fft_mgetarray : Value = sym("maxima-fft::mgetarray")
 
 ///|
-let q_maxima_fft_mlist__gtbf_rfft_vector : Value = sym("maxima-fft::mlist->bf-rfft-vector")
+let q_maxima_fft_mlist__gtbf_rfft_vector : Value = sym(
+  "maxima-fft::mlist->bf-rfft-vector",
+)
 
 ///|
-let q_maxima_fft_mlist__gtbfft_vector : Value = sym("maxima-fft::mlist->bfft-vector")
+let q_maxima_fft_mlist__gtbfft_vector : Value = sym(
+  "maxima-fft::mlist->bfft-vector",
+)
 
 ///|
-let q_maxima_fft_mlist__gtcomplex_cl_vector : Value = sym("maxima-fft::mlist->complex-cl-vector")
+let q_maxima_fft_mlist__gtcomplex_cl_vector : Value = sym(
+  "maxima-fft::mlist->complex-cl-vector",
+)
 
 ///|
-let q_maxima_fft_mlist__gtrfft_vector : Value = sym("maxima-fft::mlist->rfft-vector")
+let q_maxima_fft_mlist__gtrfft_vector : Value = sym(
+  "maxima-fft::mlist->rfft-vector",
+)
 
 ///|
 let q_maxima_fft_polar_to_complex : Value = sym("maxima-fft::polar-to-complex")
 
 ///|
-let q_maxima_fft_seq__gtbfft_vector : Value = sym("maxima-fft::seq->bfft-vector")
+let q_maxima_fft_seq__gtbfft_vector : Value = sym(
+  "maxima-fft::seq->bfft-vector",
+)
 
 ///|
 let q_maxima_fft_sincos_table : Value = sym("maxima-fft::sincos-table")
@@ -35150,7 +35704,9 @@ let q_maxima_lisp_debugger : Value = sym("maxima-lisp-debugger")
 let q_maxima_lisp_debugger_repl : Value = sym("maxima-lisp-debugger-repl")
 
 ///|
-let q_maxima_load_pathname_directory : Value = sym("maxima-load-pathname-directory")
+let q_maxima_load_pathname_directory : Value = sym(
+  "maxima-load-pathname-directory",
+)
 
 ///|
 let q_maxima_matrix_dims : Value = sym("maxima-matrix-dims")
@@ -35201,7 +35757,9 @@ let q_maxima_to_ir : Value = sym("maxima-to-ir")
 let q_maxima_to_lisp_complex_float : Value = sym("maxima-to-lisp-complex-float")
 
 ///|
-let q_maxima_undeclared_array_alike1 : Value = sym("maxima-undeclared-array-alike1")
+let q_maxima_undeclared_array_alike1 : Value = sym(
+  "maxima-undeclared-array-alike1",
+)
 
 ///|
 let q_maxima_undeclared_array_meqp : Value = sym("maxima-undeclared-array-meqp")
@@ -36413,7 +36971,9 @@ let q_monom_gcd : Value = sym("monom-gcd")
 let q_monom_lcm : Value = sym("monom-lcm")
 
 ///|
-let q_monom_lcm_divides_monom_lcm_p : Value = sym("monom-lcm-divides-monom-lcm-p")
+let q_monom_lcm_divides_monom_lcm_p : Value = sym(
+  "monom-lcm-divides-monom-lcm-p",
+)
 
 ///|
 let q_monom_lcm_equal_monom_lcm_p : Value = sym("monom-lcm-equal-monom-lcm-p")
@@ -36455,7 +37015,9 @@ let q_monomial_finish_replace : Value = sym("monomial-finish-replace")
 let q_monomialp : Value = sym("monomialp")
 
 ///|
-let q_monomials_and_rank_function_agree : Value = sym("monomials-and-rank-function-agree")
+let q_monomials_and_rank_function_agree : Value = sym(
+  "monomials-and-rank-function-agree",
+)
 
 ///|
 let q_monoms : Value = sym("monoms")
@@ -37199,7 +37761,9 @@ let q_multiplies_in_nth_power : Value = sym("multiplies-in-nth-power")
 let q_multiply : Value = sym("multiply")
 
 ///|
-let q_multiply_factors_with_multiplicity : Value = sym("multiply-factors-with-multiplicity")
+let q_multiply_factors_with_multiplicity : Value = sym(
+  "multiply-factors-with-multiplicity",
+)
 
 ///|
 let q_multiply_matrix_elements : Value = sym("multiply-matrix-elements")
@@ -37607,10 +38171,14 @@ let q_negativeverythickmathspace : Value = sym("negativeverythickmathspace")
 let q_negativeverythinmathspace : Value = sym("negativeverythinmathspace")
 
 ///|
-let q_negativeveryverythickmathspace : Value = sym("negativeveryverythickmathspace")
+let q_negativeveryverythickmathspace : Value = sym(
+  "negativeveryverythickmathspace",
+)
 
 ///|
-let q_negativeveryverythinmathspace : Value = sym("negativeveryverythinmathspace")
+let q_negativeveryverythinmathspace : Value = sym(
+  "negativeveryverythinmathspace",
+)
 
 ///|
 let q_negfl : Value = sym("negfl")
@@ -37643,13 +38211,17 @@ let q_negxpty : Value = sym("negxpty")
 let q_neighbors : Value = sym("neighbors")
 
 ///|
-let q_neldermead_burmen_et_al_convergence_test : Value = sym("neldermead::burmen-et-al-convergence-test")
+let q_neldermead_burmen_et_al_convergence_test : Value = sym(
+  "neldermead::burmen-et-al-convergence-test",
+)
 
 ///|
 let q_neldermead_deep_shrink : Value = sym("neldermead::deep-shrink")
 
 ///|
-let q_neldermead_default_initial_simplex : Value = sym("neldermead::default-initial-simplex")
+let q_neldermead_default_initial_simplex : Value = sym(
+  "neldermead::default-initial-simplex",
+)
 
 ///|
 let q_neldermead_grnm_optimize : Value = sym("neldermead::grnm-optimize")
@@ -37670,7 +38242,9 @@ let q_neldermead_make_vector : Value = sym("neldermead::make-vector")
 let q_neldermead_nm_iteration : Value = sym("neldermead::nm-iteration")
 
 ///|
-let q_neldermead_nm_iteration_burmen_et_al : Value = sym("neldermead::nm-iteration-burmen-et-al")
+let q_neldermead_nm_iteration_burmen_et_al : Value = sym(
+  "neldermead::nm-iteration-burmen-et-al",
+)
 
 ///|
 let q_neldermead_nm_optimize : Value = sym("neldermead::nm-optimize")
@@ -37697,7 +38271,9 @@ let q_neldermead_rosenbrock : Value = sym("neldermead::rosenbrock")
 let q_neldermead_simplex_qr_thing : Value = sym("neldermead::simplex-qr-thing")
 
 ///|
-let q_neldermead_standard_quadratic : Value = sym("neldermead::standard-quadratic")
+let q_neldermead_standard_quadratic : Value = sym(
+  "neldermead::standard-quadratic",
+)
 
 ///|
 let q_neldermead_v_starc : Value = sym("neldermead::v*c")
@@ -37733,7 +38309,9 @@ let q_new_coef_bound : Value = sym("new-coef-bound")
 let q_new_concat : Value = sym("new-concat")
 
 ///|
-let q_new_convert_relation_to_dot_simp : Value = sym("new-convert-relation-to-dot-simp")
+let q_new_convert_relation_to_dot_simp : Value = sym(
+  "new-convert-relation-to-dot-simp",
+)
 
 ///|
 let q_new_disrep : Value = sym("new-disrep")
@@ -38129,7 +38707,9 @@ let q_non_negative_split : Value = sym("non-negative-split")
 let q_non_real_sign : Value = sym("non-real-sign")
 
 ///|
-let q_non_singular_complete_intersection_p : Value = sym("non-singular-complete-intersection-p")
+let q_non_singular_complete_intersection_p : Value = sym(
+  "non-singular-complete-intersection-p",
+)
 
 ///|
 let q_non_trivial_open_sub_scheme : Value = sym("non-trivial-open-sub-scheme")
@@ -38534,7 +39114,9 @@ let q_numeric_beta_incomplete : Value = sym("numeric-beta-incomplete")
 let q_numeric_list_to_rgb : Value = sym("numeric-list-to-rgb")
 
 ///|
-let q_numerical_coefficient_and_monomial : Value = sym("numerical-coefficient-and-monomial")
+let q_numerical_coefficient_and_monomial : Value = sym(
+  "numerical-coefficient-and-monomial",
+)
 
 ///|
 let q_numerical_eval_p : Value = sym("numerical-eval-p")
@@ -39161,16 +39743,22 @@ let q_other_ca_later : Value = sym("other-ca-later")
 let q_other_case_args_to_follow : Value = sym("other-case-args-to-follow")
 
 ///|
-let q_other_defint_to_follow_defexec : Value = sym("other-defint-to-follow-defexec")
+let q_other_defint_to_follow_defexec : Value = sym(
+  "other-defint-to-follow-defexec",
+)
 
 ///|
-let q_other_defint_to_follow_negtest : Value = sym("other-defint-to-follow-negtest")
+let q_other_defint_to_follow_negtest : Value = sym(
+  "other-defint-to-follow-negtest",
+)
 
 ///|
 let q_other_j_cases_next : Value = sym("other-j-cases-next")
 
 ///|
-let q_other_lt_exponential_to_follow : Value = sym("other-lt-exponential-to-follow")
+let q_other_lt_exponential_to_follow : Value = sym(
+  "other-lt-exponential-to-follow",
+)
 
 ///|
 let q_other_trans_to_follow : Value = sym("other-trans-to-follow")
@@ -39536,7 +40124,9 @@ let q_parse_postfix : Value = sym("parse-postfix")
 let q_parse_prefix : Value = sym("parse-prefix")
 
 ///|
-let q_parse_stream_standard_input_p : Value = sym("parse-stream-standard-input-p")
+let q_parse_stream_standard_input_p : Value = sym(
+  "parse-stream-standard-input-p",
+)
 
 ///|
 let q_parse_string : Value = sym("parse-string")
@@ -39626,7 +40216,9 @@ let q_partial_logarc : Value = sym("partial-logarc")
 let q_partial_matrix_prod : Value = sym("partial-matrix-prod")
 
 ///|
-let q_partial_matrix_prod_complex_float : Value = sym("partial-matrix-prod-complex-float")
+let q_partial_matrix_prod_complex_float : Value = sym(
+  "partial-matrix-prod-complex-float",
+)
 
 ///|
 let q_partial_matrix_prod_float : Value = sym("partial-matrix-prod-float")
@@ -39644,7 +40236,9 @@ let q_partipol2 : Value = sym("partipol2")
 let q_partition : Value = sym("partition")
 
 ///|
-let q_partition_arithmetic_template : Value = sym("partition-arithmetic-template")
+let q_partition_arithmetic_template : Value = sym(
+  "partition-arithmetic-template",
+)
 
 ///|
 let q_partition_by : Value = sym("partition-by")
@@ -39701,7 +40295,9 @@ let q_pathname_type : Value = sym("pathname-type")
 let q_pathname_versionless_match_p : Value = sym("pathname-versionless-match-p")
 
 ///|
-let q_pathname_without_file_components : Value = sym("pathname-without-file-components")
+let q_pathname_without_file_components : Value = sym(
+  "pathname-without-file-components",
+)
 
 ///|
 let q_patimes : Value = sym("patimes")
@@ -40121,7 +40717,9 @@ let q_plot_file_path : Value = sym("plot-file-path")
 let q_plot_options_parser : Value = sym("plot-options-parser")
 
 ///|
-let q_plot_set_gnuplot_script_file_name : Value = sym("plot-set-gnuplot-script-file-name")
+let q_plot_set_gnuplot_script_file_name : Value = sym(
+  "plot-set-gnuplot-script-file-name",
+)
 
 ///|
 let q_plot_temp_file : Value = sym("plot-temp-file")
@@ -40685,7 +41283,9 @@ let q_poly_primitive_part : Value = sym("poly-primitive-part")
 let q_poly_pseudo_divide : Value = sym("poly-pseudo-divide")
 
 ///|
-let q_poly_relations_from_simplifications : Value = sym("poly-relations-from-simplifications")
+let q_poly_relations_from_simplifications : Value = sym(
+  "poly-relations-from-simplifications",
+)
 
 ///|
 let q_poly_scalar_p : Value = sym("poly-scalar-p")
@@ -41063,7 +41663,9 @@ let q_prefixp : Value = sym("prefixp")
 let q_pregexp : Value = sym("pregexp")
 
 ///|
-let q_pregexp_extract_groups_integers : Value = sym("pregexp-extract-groups-integers")
+let q_pregexp_extract_groups_integers : Value = sym(
+  "pregexp-extract-groups-integers",
+)
 
 ///|
 let q_pregexp_match_positions_aux : Value = sym("pregexp-match-positions-aux")
@@ -41087,25 +41689,35 @@ let q_pregexp_read_subpattern : Value = sym("pregexp-read-subpattern")
 let q_rx_pregexp : Value = sym("pregexp::pregexp")
 
 ///|
-let q_rx_pregexp_at_word_boundary_p : Value = sym("pregexp::pregexp-at-word-boundary-p")
+let q_rx_pregexp_at_word_boundary_p : Value = sym(
+  "pregexp::pregexp-at-word-boundary-p",
+)
 
 ///|
 let q_rx_pregexp_char_word_q : Value = sym("pregexp::pregexp-char-word?")
 
 ///|
-let q_rx_pregexp_check_if_in_char_class_p : Value = sym("pregexp::pregexp-check-if-in-char-class-p")
+let q_rx_pregexp_check_if_in_char_class_p : Value = sym(
+  "pregexp::pregexp-check-if-in-char-class-p",
+)
 
 ///|
-let q_rx_pregexp_make_backref_list : Value = sym("pregexp::pregexp-make-backref-list")
+let q_rx_pregexp_make_backref_list : Value = sym(
+  "pregexp::pregexp-make-backref-list",
+)
 
 ///|
 let q_rx_pregexp_match : Value = sym("pregexp::pregexp-match")
 
 ///|
-let q_rx_pregexp_match_positions : Value = sym("pregexp::pregexp-match-positions")
+let q_rx_pregexp_match_positions : Value = sym(
+  "pregexp::pregexp-match-positions",
+)
 
 ///|
-let q_rx_pregexp_match_positions_aux : Value = sym("pregexp::pregexp-match-positions-aux")
+let q_rx_pregexp_match_positions_aux : Value = sym(
+  "pregexp::pregexp-match-positions-aux",
+)
 
 ///|
 let q_rx_pregexp_quote : Value = sym("pregexp::pregexp-quote")
@@ -41117,13 +41729,19 @@ let q_rx_pregexp_read_branch : Value = sym("pregexp::pregexp-read-branch")
 let q_rx_pregexp_read_char_list : Value = sym("pregexp::pregexp-read-char-list")
 
 ///|
-let q_rx_pregexp_read_cluster_type : Value = sym("pregexp::pregexp-read-cluster-type")
+let q_rx_pregexp_read_cluster_type : Value = sym(
+  "pregexp::pregexp-read-cluster-type",
+)
 
 ///|
-let q_rx_pregexp_read_escaped_char : Value = sym("pregexp::pregexp-read-escaped-char")
+let q_rx_pregexp_read_escaped_char : Value = sym(
+  "pregexp::pregexp-read-escaped-char",
+)
 
 ///|
-let q_rx_pregexp_read_escaped_number : Value = sym("pregexp::pregexp-read-escaped-number")
+let q_rx_pregexp_read_escaped_number : Value = sym(
+  "pregexp::pregexp-read-escaped-number",
+)
 
 ///|
 let q_rx_pregexp_read_nums : Value = sym("pregexp::pregexp-read-nums")
@@ -41135,10 +41753,14 @@ let q_rx_pregexp_read_pattern : Value = sym("pregexp::pregexp-read-pattern")
 let q_rx_pregexp_read_piece : Value = sym("pregexp::pregexp-read-piece")
 
 ///|
-let q_rx_pregexp_read_posix_char_class : Value = sym("pregexp::pregexp-read-posix-char-class")
+let q_rx_pregexp_read_posix_char_class : Value = sym(
+  "pregexp::pregexp-read-posix-char-class",
+)
 
 ///|
-let q_rx_pregexp_read_subpattern : Value = sym("pregexp::pregexp-read-subpattern")
+let q_rx_pregexp_read_subpattern : Value = sym(
+  "pregexp::pregexp-read-subpattern",
+)
 
 ///|
 let q_rx_pregexp_replace : Value = sym("pregexp::pregexp-replace")
@@ -41159,10 +41781,14 @@ let q_rx_pregexp_string_match : Value = sym("pregexp::pregexp-string-match")
 let q_rx_pregexp_whitespacep : Value = sym("pregexp::pregexp-whitespacep")
 
 ///|
-let q_rx_pregexp_wrap_quantifier_if_any : Value = sym("pregexp::pregexp-wrap-quantifier-if-any")
+let q_rx_pregexp_wrap_quantifier_if_any : Value = sym(
+  "pregexp::pregexp-wrap-quantifier-if-any",
+)
 
 ///|
-let q_pregexp_colpregexp_match_positions : Value = sym("pregexp:pregexp-match-positions")
+let q_pregexp_colpregexp_match_positions : Value = sym(
+  "pregexp:pregexp-match-positions",
+)
 
 ///|
 let q_pregexp_colpregexp_quote : Value = sym("pregexp:pregexp-quote")
@@ -41459,13 +42085,19 @@ let q_prodnd : Value = sym("prodnd")
 let q_prodnumden : Value = sym("prodnumden")
 
 ///|
-let q_product_of_bessel_with_different_args : Value = sym("product-of-bessel-with-different-args")
+let q_product_of_bessel_with_different_args : Value = sym(
+  "product-of-bessel-with-different-args",
+)
 
 ///|
-let q_product_of_i_y_of_nofract_index : Value = sym("product-of-i-y-of-nofract-index")
+let q_product_of_i_y_of_nofract_index : Value = sym(
+  "product-of-i-y-of-nofract-index",
+)
 
 ///|
-let q_product_of_y_with_nofract_indices : Value = sym("product-of-y-with-nofract-indices")
+let q_product_of_y_with_nofract_indices : Value = sym(
+  "product-of-y-with-nofract-indices",
+)
 
 ///|
 let q_product_with_inner_scalarp : Value = sym("product-with-inner-scalarp")
@@ -41495,7 +42127,9 @@ let q_prop : Value = sym("prop")
 let q_prop1 : Value = sym("prop1")
 
 ///|
-let q_prop4_and_other_cases_to_follow : Value = sym("prop4-and-other-cases-to-follow")
+let q_prop4_and_other_cases_to_follow : Value = sym(
+  "prop4-and-other-cases-to-follow",
+)
 
 ///|
 let q_proper_transform : Value = sym("proper-transform")
@@ -41519,7 +42153,9 @@ let q_protected_oper_apply : Value = sym("protected-oper-apply")
 let q_provably_nonzero_p : Value = sym("provably-nonzero-p")
 
 ///|
-let q_provide_some_choices_to_blowup : Value = sym("provide-some-choices-to-blowup")
+let q_provide_some_choices_to_blowup : Value = sym(
+  "provide-some-choices-to-blowup",
+)
 
 ///|
 let q_prsmatch : Value = sym("prsmatch")
@@ -41888,7 +42524,9 @@ let q_ptminus : Value = sym("ptminus")
 let q_ptorat : Value = sym("ptorat")
 
 ///|
-let q_ptpt_subtract_powered_product : Value = sym("ptpt-subtract-powered-product")
+let q_ptpt_subtract_powered_product : Value = sym(
+  "ptpt-subtract-powered-product",
+)
 
 ///|
 let q_ptptdiffer : Value = sym("ptptdiffer")
@@ -41951,7 +42589,9 @@ let q_puireduc_init : Value = sym("puireduc_init")
 let q_puissances_linear_resolvante : Value = sym("puissances_linear_resolvante")
 
 ///|
-let q_puissances_symetrique_resolvante : Value = sym("puissances_symetrique_resolvante")
+let q_puissances_symetrique_resolvante : Value = sym(
+  "puissances_symetrique_resolvante",
+)
 
 ///|
 let q_punivarp : Value = sym("punivarp")
@@ -42044,16 +42684,24 @@ let q_pv_clean_up : Value = sym("pv-clean-up")
 let q_pv_get_basis : Value = sym("pv-get-basis")
 
 ///|
-let q_pv_get_rows_from_array_of_polynomials : Value = sym("pv-get-rows-from-array-of-polynomials")
+let q_pv_get_rows_from_array_of_polynomials : Value = sym(
+  "pv-get-rows-from-array-of-polynomials",
+)
 
 ///|
-let q_pv_get_rows_from_list_of_polynomials : Value = sym("pv-get-rows-from-list-of-polynomials")
+let q_pv_get_rows_from_list_of_polynomials : Value = sym(
+  "pv-get-rows-from-list-of-polynomials",
+)
 
 ///|
-let q_pv_get_rows_from_macsyma_equations : Value = sym("pv-get-rows-from-macsyma-equations")
+let q_pv_get_rows_from_macsyma_equations : Value = sym(
+  "pv-get-rows-from-macsyma-equations",
+)
 
 ///|
-let q_pv_get_rows_from_macsyma_equations_and_variables : Value = sym("pv-get-rows-from-macsyma-equations-and-variables")
+let q_pv_get_rows_from_macsyma_equations_and_variables : Value = sym(
+  "pv-get-rows-from-macsyma-equations-and-variables",
+)
 
 ///|
 let q_pv_reduce : Value = sym("pv-reduce")
@@ -42062,7 +42710,9 @@ let q_pv_reduce : Value = sym("pv-reduce")
 let q_pv_set_up_hash_tables : Value = sym("pv-set-up-hash-tables")
 
 ///|
-let q_pv_set_up_sparse_matrix_from_rows : Value = sym("pv-set-up-sparse-matrix-from-rows")
+let q_pv_set_up_sparse_matrix_from_rows : Value = sym(
+  "pv-set-up-sparse-matrix-from-rows",
+)
 
 ///|
 let q_pv_solution_plist : Value = sym("pv-solution-plist")
@@ -42377,7 +43027,9 @@ let q_rank_1_1_1_9 : Value = sym("rank-1-1-1-9")
 let q_rank_dimension_three : Value = sym("rank-dimension-three")
 
 ///|
-let q_rank_dimension_three_modulo_cubic : Value = sym("rank-dimension-three-modulo-cubic")
+let q_rank_dimension_three_modulo_cubic : Value = sym(
+  "rank-dimension-three-modulo-cubic",
+)
 
 ///|
 let q_rank_generic_reduce_jacobian : Value = sym("rank-generic-reduce-jacobian")
@@ -42614,7 +43266,9 @@ let q_rational_function : Value = sym("rational-function")
 let q_rational_functionp : Value = sym("rational-functionp")
 
 ///|
-let q_rational_hypergeometric_numerical_eval : Value = sym("rational-hypergeometric-numerical-eval")
+let q_rational_hypergeometric_numerical_eval : Value = sym(
+  "rational-hypergeometric-numerical-eval",
+)
 
 ///|
 let q_rational_inverse : Value = sym("rational-inverse")
@@ -42884,7 +43538,9 @@ let q_read : Value = sym("read")
 let q_read_and_return_new_array : Value = sym("read-and-return-new-array")
 
 ///|
-let q_read_and_return_new_array_from_stream : Value = sym("read-and-return-new-array-from-stream")
+let q_read_and_return_new_array_from_stream : Value = sym(
+  "read-and-return-new-array-from-stream",
+)
 
 ///|
 let q_read_belong : Value = sym("read-belong")
@@ -42914,25 +43570,35 @@ let q_read_comment : Value = sym("read-comment")
 let q_read_float_64 : Value = sym("read-float-64")
 
 ///|
-let q_read_hashed_array_from_stream : Value = sym("read-hashed-array-from-stream")
+let q_read_hashed_array_from_stream : Value = sym(
+  "read-hashed-array-from-stream",
+)
 
 ///|
 let q_read_into_existing_array : Value = sym("read-into-existing-array")
 
 ///|
-let q_read_into_existing_array_size_known : Value = sym("read-into-existing-array-size-known")
+let q_read_into_existing_array_size_known : Value = sym(
+  "read-into-existing-array-size-known",
+)
 
 ///|
-let q_read_into_existing_array_size_known_from_stream : Value = sym("read-into-existing-array-size-known-from-stream")
+let q_read_into_existing_array_size_known_from_stream : Value = sym(
+  "read-into-existing-array-size-known-from-stream",
+)
 
 ///|
-let q_read_into_existing_array_size_unknown_from_stream : Value = sym("read-into-existing-array-size-unknown-from-stream")
+let q_read_into_existing_array_size_unknown_from_stream : Value = sym(
+  "read-into-existing-array-size-unknown-from-stream",
+)
 
 ///|
 let q_read_into_existing_list : Value = sym("read-into-existing-list")
 
 ///|
-let q_read_into_existing_list_from_stream : Value = sym("read-into-existing-list-from-stream")
+let q_read_into_existing_list_from_stream : Value = sym(
+  "read-into-existing-list-from-stream",
+)
 
 ///|
 let q_read_lelong : Value = sym("read-lelong")
@@ -43319,7 +43985,9 @@ let q_remove_h_nth : Value = sym("remove-nth")
 let q_remove_singularities : Value = sym("remove-singularities")
 
 ///|
-let q_remove_transl_array_fun_props : Value = sym("remove-transl-array-fun-props")
+let q_remove_transl_array_fun_props : Value = sym(
+  "remove-transl-array-fun-props",
+)
 
 ///|
 let q_remove_transl_fun_props : Value = sym("remove-transl-fun-props")
@@ -43415,7 +44083,9 @@ let q_replac : Value = sym("replac")
 let q_replace : Value = sym("replace")
 
 ///|
-let q_replace_coset_in_multiply_table : Value = sym("replace-coset-in-multiply-table")
+let q_replace_coset_in_multiply_table : Value = sym(
+  "replace-coset-in-multiply-table",
+)
 
 ///|
 let q_replace_dot_simplifications : Value = sym("replace-dot-simplifications")
@@ -43487,7 +44157,9 @@ let q_require_graph_or_digraph : Value = sym("require-graph-or-digraph")
 let q_require_lambda : Value = sym("require-lambda")
 
 ///|
-let q_require_linear_homogeneous_de : Value = sym("require-linear-homogeneous-de")
+let q_require_linear_homogeneous_de : Value = sym(
+  "require-linear-homogeneous-de",
+)
 
 ///|
 let q_require_list : Value = sym("require-list")
@@ -44738,7 +45410,9 @@ let q_sel : Value = sym("sel")
 let q_select : Value = sym("select")
 
 ///|
-let q_select_maximum_reduced_prime_implicants : Value = sym("select-maximum-reduced-prime-implicants")
+let q_select_maximum_reduced_prime_implicants : Value = sym(
+  "select-maximum-reduced-prime-implicants",
+)
 
 ///|
 let q_selector : Value = sym("selector")
@@ -44747,7 +45421,9 @@ let q_selector : Value = sym("selector")
 let q_self : Value = sym("self")
 
 ///|
-let q_self_evaluating_lisp_object_p : Value = sym("self-evaluating-lisp-object-p")
+let q_self_evaluating_lisp_object_p : Value = sym(
+  "self-evaluating-lisp-object-p",
+)
 
 ///|
 let q_sels : Value = sym("sels")
@@ -44888,7 +45564,9 @@ let q_set_pathnames : Value = sym("set-pathnames")
 let q_set_pathnames_with_autoconf : Value = sym("set-pathnames-with-autoconf")
 
 ///|
-let q_set_pathnames_without_autoconf : Value = sym("set-pathnames-without-autoconf")
+let q_set_pathnames_without_autoconf : Value = sym(
+  "set-pathnames-without-autoconf",
+)
 
 ///|
 let q_set_pprint_dispatch : Value = sym("set-pprint-dispatch")
@@ -45161,7 +45839,9 @@ let q_sign_acot : Value = sym("sign-acot")
 let q_sign_any : Value = sym("sign-any")
 
 ///|
-let q_sign_asec_slacsc_slasech_slacsch_slacoth : Value = sym("sign-asec/acsc/asech/acsch/acoth")
+let q_sign_asec_slacsc_slasech_slacsch_slacoth : Value = sym(
+  "sign-asec/acsc/asech/acsch/acoth",
+)
 
 ///|
 let q_sign_asin_slacos_slatanh : Value = sym("sign-asin/acos/atanh")
@@ -45404,10 +46084,14 @@ let q_simp__pctbeta : Value = sym("simp-%beta")
 let q_simp__pctbeta_incomplete : Value = sym("simp-%beta_incomplete")
 
 ///|
-let q_simp__pctbeta_incomplete_generalized : Value = sym("simp-%beta_incomplete_generalized")
+let q_simp__pctbeta_incomplete_generalized : Value = sym(
+  "simp-%beta_incomplete_generalized",
+)
 
 ///|
-let q_simp__pctbeta_incomplete_regularized : Value = sym("simp-%beta_incomplete_regularized")
+let q_simp__pctbeta_incomplete_regularized : Value = sym(
+  "simp-%beta_incomplete_regularized",
+)
 
 ///|
 let q_simp__pctbinomial : Value = sym("simp-%binomial")
@@ -45521,16 +46205,24 @@ let q_simp__pctgamma : Value = sym("simp-%gamma")
 let q_simp__pctgamma_incomplete : Value = sym("simp-%gamma_incomplete")
 
 ///|
-let q_simp__pctgamma_incomplete_generalized : Value = sym("simp-%gamma_incomplete_generalized")
+let q_simp__pctgamma_incomplete_generalized : Value = sym(
+  "simp-%gamma_incomplete_generalized",
+)
 
 ///|
-let q_simp__pctgamma_incomplete_lower : Value = sym("simp-%gamma_incomplete_lower")
+let q_simp__pctgamma_incomplete_lower : Value = sym(
+  "simp-%gamma_incomplete_lower",
+)
 
 ///|
-let q_simp__pctgamma_incomplete_regularized : Value = sym("simp-%gamma_incomplete_regularized")
+let q_simp__pctgamma_incomplete_regularized : Value = sym(
+  "simp-%gamma_incomplete_regularized",
+)
 
 ///|
-let q_simp__pctgeneralized_lambert_w : Value = sym("simp-%generalized_lambert_w")
+let q_simp__pctgeneralized_lambert_w : Value = sym(
+  "simp-%generalized_lambert_w",
+)
 
 ///|
 let q_simp__pctgenfact : Value = sym("simp-%genfact")
@@ -46034,13 +46726,17 @@ let q_simplify_ldata : Value = sym("simplify-ldata")
 let q_simplify_log_of_exp : Value = sym("simplify-log-of-exp")
 
 ///|
-let q_simplify_mand_slmor_operands_tr : Value = sym("simplify-mand/mor-operands_tr")
+let q_simplify_mand_slmor_operands_tr : Value = sym(
+  "simplify-mand/mor-operands_tr",
+)
 
 ///|
 let q_simplify_module_simps : Value = sym("simplify-module-simps")
 
 ///|
-let q_simplify_poly_simplifications : Value = sym("simplify-poly-simplifications")
+let q_simplify_poly_simplifications : Value = sym(
+  "simplify-poly-simplifications",
+)
 
 ///|
 let q_simplify_rational_quotient : Value = sym("simplify-rational-quotient")
@@ -46880,10 +47576,14 @@ let q_slow_oscillation_p : Value = sym("slow-oscillation-p")
 let q_smallest_power_bigger : Value = sym("smallest-power-bigger")
 
 ///|
-let q_smash_decoded_float_32_into_integer : Value = sym("smash-decoded-float-32-into-integer")
+let q_smash_decoded_float_32_into_integer : Value = sym(
+  "smash-decoded-float-32-into-integer",
+)
 
 ///|
-let q_smash_decoded_float_64_into_integer : Value = sym("smash-decoded-float-64-into-integer")
+let q_smash_decoded_float_64_into_integer : Value = sym(
+  "smash-decoded-float-64-into-integer",
+)
 
 ///|
 let q_smash_float_into_integer : Value = sym("smash-float-into-integer")
@@ -47147,7 +47847,9 @@ let q_sp_clear_pivots : Value = sym("sp-clear-pivots")
 let q_sp_constants_column : Value = sym("sp-constants-column")
 
 ///|
-let q_sp_current_column_above_pivot_row_number : Value = sym("sp-current-column-above-pivot-row-number")
+let q_sp_current_column_above_pivot_row_number : Value = sym(
+  "sp-current-column-above-pivot-row-number",
+)
 
 ///|
 let q_sp_current_row_number : Value = sym("sp-current-row-number")
@@ -47174,7 +47876,9 @@ let q_sp_first_element_of_row : Value = sym("sp-first-element-of-row")
 let q_sp_float : Value = sym("sp-float")
 
 ///|
-let q_sp_force_pivot_row_to_contain_gcd : Value = sym("sp-force-pivot-row-to-contain-gcd")
+let q_sp_force_pivot_row_to_contain_gcd : Value = sym(
+  "sp-force-pivot-row-to-contain-gcd",
+)
 
 ///|
 let q_sp_gcd_column : Value = sym("sp-gcd-column")
@@ -47228,7 +47932,9 @@ let q_sp_number_of_pivots : Value = sym("sp-number-of-pivots")
 let q_sp_product_of_pivots : Value = sym("sp-product-of-pivots")
 
 ///|
-let q_sp_put_back_row_with_no_pivot : Value = sym("sp-put-back-row-with-no-pivot")
+let q_sp_put_back_row_with_no_pivot : Value = sym(
+  "sp-put-back-row-with-no-pivot",
+)
 
 ///|
 let q_sp_quotient_space_basis : Value = sym("sp-quotient-space-basis")
@@ -47246,13 +47952,19 @@ let q_sp_reduce : Value = sym("sp-reduce")
 let q_sp_reduce_elements_for_type : Value = sym("sp-reduce-elements-for-type")
 
 ///|
-let q_sp_reduce_row_with_respect_to_rows : Value = sym("sp-reduce-row-with-respect-to-rows")
+let q_sp_reduce_row_with_respect_to_rows : Value = sym(
+  "sp-reduce-row-with-respect-to-rows",
+)
 
 ///|
-let q_sp_remove_zero_entries_from_row : Value = sym("sp-remove-zero-entries-from-row")
+let q_sp_remove_zero_entries_from_row : Value = sym(
+  "sp-remove-zero-entries-from-row",
+)
 
 ///|
-let q_sp_reset_list_of_all_columns_occurring : Value = sym("sp-reset-list-of-all-columns-occurring")
+let q_sp_reset_list_of_all_columns_occurring : Value = sym(
+  "sp-reset-list-of-all-columns-occurring",
+)
 
 ///|
 let q_sp_row_dot : Value = sym("sp-row-dot")
@@ -47273,7 +47985,9 @@ let q_sp_rows_with_no_pivot : Value = sym("sp-rows-with-no-pivot")
 let q_sp_set_constants_column : Value = sym("sp-set-constants-column")
 
 ///|
-let q_sp_set_current_column_above_pivot_row_number : Value = sym("sp-set-current-column-above-pivot-row-number")
+let q_sp_set_current_column_above_pivot_row_number : Value = sym(
+  "sp-set-current-column-above-pivot-row-number",
+)
 
 ///|
 let q_sp_set_current_row : Value = sym("sp-set-current-row")
@@ -47333,19 +48047,25 @@ let q_sp_sort_row : Value = sym("sp-sort-row")
 let q_sp_sub_star : Value = sym("sp-sub*")
 
 ///|
-let q_sp_swap_pivot_row_with_later_one : Value = sym("sp-swap-pivot-row-with-later-one")
+let q_sp_swap_pivot_row_with_later_one : Value = sym(
+  "sp-swap-pivot-row-with-later-one",
+)
 
 ///|
 let q_sp_type_of_entries : Value = sym("sp-type-of-entries")
 
 ///|
-let q_sp_verify_columns_above_pivots_are_zero : Value = sym("sp-verify-columns-above-pivots-are-zero")
+let q_sp_verify_columns_above_pivots_are_zero : Value = sym(
+  "sp-verify-columns-above-pivots-are-zero",
+)
 
 ///|
 let q_sp_verify_solutions : Value = sym("sp-verify-solutions")
 
 ///|
-let q_sp_verify_solutions_for_original_array : Value = sym("sp-verify-solutions-for-original-array")
+let q_sp_verify_solutions_for_original_array : Value = sym(
+  "sp-verify-solutions-for-original-array",
+)
 
 ///|
 let q_sp1 : Value = sym("sp1")
@@ -47624,10 +48344,14 @@ let q_spherical_projection_3d : Value = sym("spherical_projection_3d")
 let q_spherodialwave_de_solver : Value = sym("spherodialwave-de-solver")
 
 ///|
-let q_spherodialwave_xi_degree_bound : Value = sym("spherodialwave-xi-degree-bound")
+let q_spherodialwave_xi_degree_bound : Value = sym(
+  "spherodialwave-xi-degree-bound",
+)
 
 ///|
-let q_spherodialwave_xi_denom_filter : Value = sym("spherodialwave-xi-denom-filter")
+let q_spherodialwave_xi_denom_filter : Value = sym(
+  "spherodialwave-xi-denom-filter",
+)
 
 ///|
 let q_spinexactp : Value = sym("spinexactp")
@@ -48317,7 +49041,9 @@ let q_substint1 : Value = sym("substint1")
 let q_substitute_intermediate : Value = sym("substitute-intermediate")
 
 ///|
-let q_substitute_real_symbols_for_genvar : Value = sym("substitute-real-symbols-for-genvar")
+let q_substitute_real_symbols_for_genvar : Value = sym(
+  "substitute-real-symbols-for-genvar",
+)
 
 ///|
 let q_substitutel : Value = sym("substitutel")
@@ -48956,7 +49682,9 @@ let q_test_directory_cached : Value = sym("test-directory-cached")
 let q_test_directory_cached_dir : Value = sym("test-directory-cached-dir")
 
 ///|
-let q_test_directory_cached_dir_base : Value = sym("test-directory-cached-dir-base")
+let q_test_directory_cached_dir_base : Value = sym(
+  "test-directory-cached-dir-base",
+)
 
 ///|
 let q_test_integer_factor : Value = sym("test-integer-factor")
@@ -49247,7 +49975,9 @@ let q_tex_string : Value = sym("tex-string")
 let q_tex_stripdollar : Value = sym("tex-stripdollar")
 
 ///|
-let q_tex_sub_and_super_scripted_function : Value = sym("tex-sub-and-super-scripted-function")
+let q_tex_sub_and_super_scripted_function : Value = sym(
+  "tex-sub-and-super-scripted-function",
+)
 
 ///|
 let q_tex_sum : Value = sym("tex-sum")
@@ -49778,7 +50508,9 @@ let q_tr_lisp_function_call : Value = sym("tr-lisp-function-call")
 let q_tr_local_exp : Value = sym("tr-local-exp")
 
 ///|
-let q_tr_macsyma_user_function_call : Value = sym("tr-macsyma-user-function-call")
+let q_tr_macsyma_user_function_call : Value = sym(
+  "tr-macsyma-user-function-call",
+)
 
 ///|
 let q_tr_maref : Value = sym("tr-maref")
@@ -49931,7 +50663,9 @@ let q_translate : Value = sym("translate")
 let q_translate__dolmax__dolmin : Value = sym("translate-$max-$min")
 
 ///|
-let q_translate_and_eval_macsyma_expression : Value = sym("translate-and-eval-macsyma-expression")
+let q_translate_and_eval_macsyma_expression : Value = sym(
+  "translate-and-eval-macsyma-expression",
+)
 
 ///|
 let q_translate_args_slunion_mode : Value = sym("translate-args/union-mode")
@@ -49943,7 +50677,9 @@ let q_translate_atom : Value = sym("translate-atom")
 let q_translate_component : Value = sym("translate-component")
 
 ///|
-let q_translate_component_and_reduce : Value = sym("translate-component-and-reduce")
+let q_translate_component_and_reduce : Value = sym(
+  "translate-component-and-reduce",
+)
 
 ///|
 let q_translate_file : Value = sym("translate-file")
@@ -49961,7 +50697,9 @@ let q_translate_macexpr_toplevel : Value = sym("translate-macexpr-toplevel")
 let q_translate_predicate : Value = sym("translate-predicate")
 
 ///|
-let q_translate_reduced_component_and_reduce : Value = sym("translate-reduced-component-and-reduce")
+let q_translate_reduced_component_and_reduce : Value = sym(
+  "translate-reduced-component-and-reduce",
+)
 
 ///|
 let q_translate_time_evalables : Value = sym("translate-time-evalables")
@@ -50651,7 +51389,9 @@ let q_unquote : Value = sym("unquote")
 let q_unrat : Value = sym("unrat")
 
 ///|
-let q_unreplaced_monomials_in_dot_simplifications : Value = sym("unreplaced-monomials-in-dot-simplifications")
+let q_unreplaced_monomials_in_dot_simplifications : Value = sym(
+  "unreplaced-monomials-in-dot-simplifications",
+)
 
 ///|
 let q_unsafe_recursion : Value = sym("unsafe-recursion")
@@ -50810,7 +51550,9 @@ let q_use_cp : Value = sym("use-cp")
 let q_use_float : Value = sym("use-float")
 
 ///|
-let q_use_float_hypergeometric_numerical_eval : Value = sym("use-float-hypergeometric-numerical-eval")
+let q_use_float_hypergeometric_numerical_eval : Value = sym(
+  "use-float-hypergeometric-numerical-eval",
+)
 
 ///|
 let q_use_hypergeo : Value = sym("use-hypergeo")
@@ -50822,7 +51564,9 @@ let q_use_maxima_logic_operators : Value = sym("use-maxima-logic-operators")
 let q_use_radcan_p : Value = sym("use-radcan-p")
 
 ///|
-let q_use_rational_hypergeometric_numerical_eval : Value = sym("use-rational-hypergeometric-numerical-eval")
+let q_use_rational_hypergeometric_numerical_eval : Value = sym(
+  "use-rational-hypergeometric-numerical-eval",
+)
 
 ///|
 let q_used_area : Value = sym("used-area")
@@ -51302,7 +52046,9 @@ let q_vtkcontourfilter_code : Value = sym("vtkcontourfilter-code")
 let q_vtkcubeaxesactor2d_code : Value = sym("vtkcubeaxesactor2d-code")
 
 ///|
-let q_vtkextractpolydatageometry_code : Value = sym("vtkextractpolydatageometry-code")
+let q_vtkextractpolydatageometry_code : Value = sym(
+  "vtkextractpolydatageometry-code",
+)
 
 ///|
 let q_vtkfloatarray_code : Value = sym("vtkfloatarray-code")
@@ -51320,7 +52066,9 @@ let q_vtkpoints_code : Value = sym("vtkpoints-code")
 let q_vtkpolydatamapper_code : Value = sym("vtkpolydatamapper-code")
 
 ///|
-let q_vtkpolydatamapper_isoline_code : Value = sym("vtkpolydatamapper-isoline-code")
+let q_vtkpolydatamapper_isoline_code : Value = sym(
+  "vtkpolydatamapper-isoline-code",
+)
 
 ///|
 let q_vtkrenderer2d_code : Value = sym("vtkrenderer2d-code")
@@ -51341,7 +52089,9 @@ let q_vtktransform_code : Value = sym("vtktransform-code")
 let q_vtktransformfilter_code : Value = sym("vtktransformfilter-code")
 
 ///|
-let q_vtktransformpolydatafilter_code : Value = sym("vtktransformpolydatafilter-code")
+let q_vtktransformpolydatafilter_code : Value = sym(
+  "vtktransformpolydatafilter-code",
+)
 
 ///|
 let q_vtktubefilter_code : Value = sym("vtktubefilter-code")
@@ -52114,2405 +52864,396 @@ let q_op_rc : Value = sym("}")
 ///|
 /// $- and %-symbols mentioned by the core (non-share) files.
 let gen_core_symbol_names : Array[String] = [
-  "$",
-  "$!",
-  "$!!",
-  "$#",
-  "$$",
-  "$$gnuplot_4_0",
-  "$%",
-  "$%%",
-  "$%c",
-  "$%catalan",
-  "$%e",
-  "$%e_to_numlog",
-  "$%edispflag",
-  "$%emode",
-  "$%enumer",
-  "$%f",
-  "$%gamma",
-  "$%i",
-  "$%iargs",
-  "$%l",
-  "$%m",
-  "$%o",
-  "$%p",
-  "$%phi",
-  "$%pi",
-  "$%piargs",
-  "$%q",
-  "$%r",
-  "$%rnum",
-  "$%rnum_list",
-  "$%s",
-  "$%t",
-  "$%th",
-  "$%u",
-  "$%w",
-  "$&&",
-  "$'",
-  "$''",
-  "$(",
-  "$)",
-  "$*",
-  "$**",
-  "$**error**",
-  "$+",
-  "$,",
-  "$-",
-  "$-read-aux",
-  "$.",
-  "$/",
-  "$/#&",
-  "$:",
-  "$::",
-  "$::=",
-  "$:=",
-  "$;",
-  "$<",
-  "$<=",
-  "$=",
-  "$>",
-  "$>=",
-  "$@",
-  "$@-function",
-  "$@1",
-  "$@2",
-  "$@3",
-  "$@4",
-  "$Alpha",
-  "$Beta",
-  "$Chi",
-  "$Delta",
-  "$Epsilon",
-  "$Eta",
-  "$Expt",
-  "$Gamma",
-  "$Iota",
-  "$Kappa",
-  "$Lambda",
-  "$List",
-  "$Mu",
-  "$N",
-  "$Negterm",
-  "$Nu",
-  "$Omega",
-  "$Omicron",
-  "$P",
-  "$Phi",
-  "$Pi",
-  "$Product",
-  "$Psi",
-  "$Quotient",
-  "$Rho",
-  "$SPLITS IN Q",
-  "$Sigma",
-  "$Sum",
-  "$Tau",
-  "$Theta",
-  "$Upsilon",
-  "$Xi",
-  "$Y",
-  "$Z",
-  "$Zeta",
-  "$[",
-  "$]",
-  "$^",
-  "$^^",
-  "$_",
-  "$__",
-  "$a",
-  "$abramowitz_id",
-  "$abs",
-  "$absboxchar",
-  "$abserr",
-  "$absolute_real_time",
-  "$accumulate",
-  "$acos",
-  "$acosh",
-  "$acot",
-  "$acoth",
-  "$acsc",
-  "$acsch",
-  "$activate",
-  "$activate_window",
-  "$activecontext",
-  "$activecontexts",
-  "$adapt_depth",
-  "$add_zeroes",
-  "$addcol",
-  "$additive",
-  "$addmatrices",
-  "$addrow",
-  "$adjoin",
-  "$adjoint",
-  "$adjust_external_format",
-  "$algdelta",
-  "$algebraic",
-  "$algepsilon",
-  "$algexact",
-  "$algfac",
-  "$algnorm",
-  "$algsys",
-  "$algtrace",
-  "$alias",
-  "$aliases",
-  "$all",
-  "$allbut",
-  "$allroots",
-  "$aload_mac",
-  "$alpha",
-  "$alphabet",
-  "$alphabetic",
-  "$alphacharp",
-  "$alphanumericp",
-  "$alt_format_prompt",
-  "$analytic",
-  "$and",
-  "$announce_rules_firing",
-  "$antisymmetric",
-  "$any",
-  "$any_check",
-  "$append",
-  "$appendfile",
-  "$apply",
-  "$apply1",
-  "$apply2",
-  "$apply_cycles",
-  "$applyb1",
-  "$applyb2",
-  "$apropos",
-  "$args",
-  "$arite",
-  "$array",
-  "$array_dimension_n",
-  "$arrayapply",
-  "$arrayfun",
-  "$arrayinfo",
-  "$arraymake",
-  "$arrays",
-  "$arraysetapply",
-  "$ascii",
-  "$asec",
-  "$asech",
-  "$asin",
-  "$asinh",
-  "$ask_hide_prompt",
-  "$askequal",
-  "$askexp",
-  "$askinteger",
-  "$asksign",
-  "$assign",
-  "$assoc",
-  "$assoc_legendre_p",
-  "$assoc_legendre_q",
-  "$assume",
-  "$assume_external_byte_order",
-  "$assume_pos",
-  "$assume_pos_pred",
-  "$assumescalar",
-  "$asterisk",
-  "$asymp",
-  "$at",
-  "$at_difference",
-  "$atan",
-  "$atanh",
-  "$atom",
-  "$atomgrad",
-  "$atvalue",
-  "$augcoefmatrix",
-  "$auto",
-  "$auto_mexpr",
-  "$autoload",
-  "$axes",
-  "$azimuth",
-  "$b",
-  "$background_color",
-  "$backsubst",
-  "$backtrace",
-  "$base64",
-  "$base64_decode",
-  "$bashindices",
-  "$batch",
-  "$batch_answers_from_file",
-  "$batchload",
-  "$bc2",
-  "$bdiscr",
-  "$beach",
-  "$belln",
-  "$berlefact",
-  "$bern",
-  "$bernpoly",
-  "$bessel_i",
-  "$bessel_reduce",
-  "$besselexpand",
-  "$beta",
-  "$beta_args_sum_to_integer",
-  "$beta_expand",
-  "$bezout",
-  "$bf_find_root",
-  "$bfallroots",
-  "$bffac",
-  "$bfloat",
-  "$bfloat_approx_equal",
-  "$bfloatp",
-  "$bfpsi",
-  "$bfpsi0",
-  "$bftorat",
-  "$bftrunc",
-  "$bfzeta",
-  "$big",
-  "$bigfloat_bits",
-  "$bigfloat_eps",
-  "$bignum",
-  "$bindtest",
-  "$bit_and",
-  "$bit_length",
-  "$bit_lsh",
-  "$bit_not",
-  "$bit_onep",
-  "$bit_or",
-  "$bit_rsh",
-  "$bit_xor",
-  "$black",
-  "$black_and_white",
-  "$block",
-  "$blockmatrixp",
-  "$blue",
-  "$bool",
-  "$boolean",
-  "$both",
-  "$bothcoef",
-  "$bothcoeff",
-  "$bottomup",
-  "$box",
-  "$boxchar",
-  "$break",
-  "$breakup",
-  "$browser",
-  "$bug_report",
-  "$build_info",
-  "$buildq",
-  "$bullet",
-  "$c",
-  "$cabs",
-  "$calls",
-  "$card_orbit",
-  "$card_stab",
-  "$cardinality",
-  "$cartesian_product",
-  "$cartesian_product_list",
-  "$catch",
-  "$cauchy_matrix",
-  "$cauchysum",
-  "$cbffac",
-  "$ceiling",
-  "$cequal",
-  "$cequalignore",
-  "$cf",
-  "$cfdisrep",
-  "$cfexpand",
-  "$cflength",
-  "$cgreaterp",
-  "$cgreaterpignore",
-  "$changevar",
-  "$chaosgame",
-  "$charat",
-  "$charfun",
-  "$charlist",
-  "$charp",
-  "$charpoly",
-  "$chebyshev_t",
-  "$chebyshev_u",
-  "$chi",
-  "$chinese",
-  "$cholesky",
-  "$cint",
-  "$circle",
-  "$circulant",
-  "$cl_eval",
-  "$clause",
-  "$clear_rules",
-  "$clessp",
-  "$clesspignore",
-  "$close",
-  "$closefile",
-  "$coeff",
-  "$coefmatrix",
-  "$col",
-  "$collapse",
-  "$collectterms",
-  "$color",
-  "$color_bar",
-  "$color_bar_tics",
-  "$color_bat_tics",
-  "$column_reduce",
-  "$columnop",
-  "$columnspace",
-  "$columnswap",
-  "$combine",
-  "$combineflag",
-  "$common_lisp",
-  "$commutative",
-  "$comp2ele",
-  "$comp2pui",
-  "$compare",
-  "$compfile",
-  "$compgrind",
-  "$compile",
-  "$compile_file",
-  "$complete",
-  "$completearray",
-  "$complex",
-  "$concat",
-  "$concat_polygons",
-  "$conjugate",
-  "$cons",
-  "$const_expr",
-  "$constant",
-  "$constantp",
-  "$constituent",
-  "$cont2part",
-  "$content",
-  "$context",
-  "$contexts",
-  "$contour",
-  "$contour_plot",
-  "$contract",
-  "$control",
-  "$copy",
-  "$copy_pts",
-  "$copylist",
-  "$copymatrix",
-  "$cos",
-  "$cosh",
-  "$cot",
-  "$coth",
-  "$crc24sum",
-  "$cre",
-  "$create_list",
-  "$crering",
-  "$csc",
-  "$csch",
-  "$csign",
-  "$ctranspose",
-  "$cubrt",
-  "$cunlisp",
-  "$current_error",
-  "$current_let_rule_package",
-  "$cyan",
-  "$cyclep",
-  "$cylindrical",
-  "$d",
-  "$deactivate",
-  "$debugmode",
-  "$declare",
-  "$declare_index_properties",
-  "$declare_linear_operator",
-  "$declare_translated",
-  "$declared",
-  "$decode_float",
-  "$decode_time",
-  "$decreasing",
-  "$default",
-  "$default_format_prompt",
-  "$default_let_rule_package",
-  "$define",
-  "$define_opproperty",
-  "$define_variable",
-  "$defint",
-  "$defmatch",
-  "$defrule",
-  "$defstruct",
-  "$deftaylor",
-  "$del",
-  "$delete",
-  "$delta",
-  "$demo",
-  "$demoivre",
-  "$denom",
-  "$depend",
-  "$dependencies",
-  "$dependency",
-  "$depends",
-  "$derivabbrev",
-  "$derivative",
-  "$derivdegree",
-  "$derivlist",
-  "$derivsubst",
-  "$describe",
-  "$desimp",
-  "$desolve",
-  "$determinant",
-  "$determinant_by_lu",
-  "$detout",
-  "$diag_matrix",
-  "$diagmatrix",
-  "$diamond",
-  "$diff",
-  "$digitcharp",
-  "$direct",
-  "$directory",
-  "$discrete",
-  "$disjoin",
-  "$disjointp",
-  "$disolate",
-  "$disp",
-  "$dispflag",
-  "$dispform",
-  "$dispfun",
-  "$displace",
-  "$display",
-  "$display2d",
-  "$display2d_unicode",
-  "$display_box_double_lines",
-  "$display_determinant_bars",
-  "$display_format_internal",
-  "$display_index_separator",
-  "$display_matrix_brackets",
-  "$display_matrix_padding_horizontal",
-  "$display_matrix_padding_vertical",
-  "$disprule",
-  "$dispterms",
-  "$distrib",
-  "$distribute_over",
-  "$divide",
-  "$divisors",
-  "$divsum",
-  "$do",
-  "$doallmxops",
-  "$domain",
-  "$domxexpt",
-  "$domxmxops",
-  "$domxnctimes",
-  "$domxplus",
-  "$domxtimes",
-  "$done",
-  "$dontfactor",
-  "$dontknow",
-  "$doscmxops",
-  "$doscmxplus",
-  "$dot0nscsimp",
-  "$dot0simp",
-  "$dot1simp",
-  "$dotassoc",
-  "$dotconstrules",
-  "$dotdistrib",
-  "$dotexptsimp",
-  "$dotident",
-  "$dotproduct",
-  "$dots",
-  "$dotscrules",
-  "$double_factorial",
-  "$dpart",
-  "$draw",
-  "$draw2d",
-  "$draw3d",
-  "$draw_file",
-  "$dumb",
-  "$echelon",
-  "$ecm_limit",
-  "$ecm_limit_delta",
-  "$ecm_max_limit",
-  "$ecm_number_of_curves",
-  "$ed",
-  "$ef_add",
-  "$ef_add_table",
-  "$ef_at",
-  "$ef_cardinality",
-  "$ef_coeff_add",
-  "$ef_coeff_exp",
-  "$ef_coeff_inv",
-  "$ef_coeff_mult",
-  "$ef_compose",
-  "$ef_degree",
-  "$ef_determinant",
-  "$ef_div",
-  "$ef_eval",
-  "$ef_exp",
-  "$ef_exponent",
-  "$ef_factor",
-  "$ef_gcd",
-  "$ef_gcdex",
-  "$ef_get_data",
-  "$ef_index",
-  "$ef_info",
-  "$ef_infolist",
-  "$ef_inv",
-  "$ef_invert_by_lu",
-  "$ef_irreducible",
-  "$ef_irreducible_p",
-  "$ef_jacobi",
-  "$ef_l2n",
-  "$ef_l2p",
-  "$ef_log",
-  "$ef_matadd",
-  "$ef_matmult",
-  "$ef_matneg",
-  "$ef_minimal_poly",
-  "$ef_minimal_set",
-  "$ef_mult",
-  "$ef_mult_table",
-  "$ef_n2l",
-  "$ef_n2p",
-  "$ef_neg",
-  "$ef_norm",
-  "$ef_normal",
-  "$ef_normal_basis",
-  "$ef_normal_basis_rep",
-  "$ef_normal_p",
-  "$ef_nth_root",
-  "$ef_order",
-  "$ef_p2l",
-  "$ef_p2n",
-  "$ef_power_table",
-  "$ef_primitive",
-  "$ef_primitive_p",
-  "$ef_primitive_poly",
-  "$ef_primitive_poly_p",
-  "$ef_random",
-  "$ef_random_normal",
-  "$ef_reduce",
-  "$ef_reduction",
-  "$ef_set_again",
-  "$ef_set_data",
-  "$ef_sub",
-  "$ef_trace",
-  "$ef_unit_p",
-  "$ef_unset",
-  "$eigens_by_jacobi",
-  "$eigenvalues",
-  "$eigenvectors",
-  "$eivals",
-  "$eivects",
-  "$elapsed_real_time",
-  "$elapsed_run_time",
-  "$ele2comp",
-  "$ele2polynome",
-  "$ele2pui",
-  "$elem",
-  "$elementof",
-  "$elementp",
-  "$elevation",
-  "$eliminate",
-  "$elliptic_eu",
-  "$else",
-  "$elseif",
-  "$ematrix",
-  "$emaxima",
-  "$emptyp",
-  "$encode_time",
-  "$end",
-  "$endcons",
-  "$enter",
-  "$entermatrix",
-  "$entier",
-  "$epsabs",
-  "$epsilon",
-  "$epsrel",
-  "$equal",
-  "$equiv_classes",
-  "$erf",
-  "$erf_%iargs",
-  "$erf_representation",
-  "$erfc",
-  "$erfflag",
-  "$erfi",
-  "$errcatch",
-  "$errexp",
-  "$errexp1",
-  "$errexp2",
-  "$errexp3",
-  "$error",
-  "$error_size",
-  "$error_syms",
-  "$errorcatch",
-  "$errormsg",
-  "$eta",
-  "$euler",
-  "$eulerpoly",
-  "$ev",
-  "$eval",
-  "$eval_string",
-  "$eval_string_lisp",
-  "$eval_when",
-  "$evaluated_when",
-  "$even",
-  "$evenfun",
-  "$evenp",
-  "$every",
-  "$evflag",
-  "$evfun",
-  "$evolution",
-  "$evolution2d",
-  "$exact",
-  "$example",
-  "$exit",
-  "$exp",
-  "$exp-form",
-  "$expand",
-  "$expand_hypergeometric",
-  "$expand_polynomials",
-  "$expandwrt",
-  "$expandwrt_denom",
-  "$expandwrt_factored",
-  "$expandwrt_nonrat",
-  "$expint",
-  "$expintegral_hyp",
-  "$expintegral_trig",
-  "$expintexpand",
-  "$expintrep",
-  "$explose",
-  "$expon",
-  "$exponentialize",
-  "$expop",
-  "$expr",
-  "$expt",
-  "$exptdispflag",
-  "$exptisolate",
-  "$exptsubst",
-  "$extremal_subset",
-  "$ez",
-  "$ezgcd",
-  "$facexpand",
-  "$facout",
-  "$facsum",
-  "$facsum_combine",
-  "$factcomb",
-  "$factlim",
-  "$factor",
-  "$factor_max_degree",
-  "$factor_max_degree_print_warning",
-  "$factorfacsum",
-  "$factorflag",
-  "$factorial",
-  "$factorial_expand",
-  "$factorout",
-  "$factors_only",
-  "$factorsum",
-  "$facts",
-  "$false",
-  "$fast_bfloat_conversion",
-  "$fast_bfloat_threshold",
-  "$fasttimes",
-  "$feature",
-  "$featurep",
-  "$features",
-  "$fib",
-  "$fibtophi",
-  "$file_output_append",
-  "$file_search",
-  "$file_search1",
-  "$file_search_cache",
-  "$file_search_demo",
-  "$file_search_ignore_dirs",
-  "$file_search_lisp",
-  "$file_search_maxima",
-  "$file_search_tests",
-  "$file_search_usage",
-  "$file_type",
-  "$file_type_lisp",
-  "$file_type_maxima",
-  "$file_type_wxmx",
-  "$filename_merge",
-  "$fillarray",
-  "$find_root",
-  "$find_root_abs",
-  "$find_root_error",
-  "$find_root_rel",
-  "$find_runs",
-  "$finite",
-  "$first",
-  "$firstn",
-  "$fix",
-  "$fixed_num_args_function",
-  "$fixnum",
-  "$fixp",
-  "$flatten",
-  "$flength",
-  "$float",
-  "$float2bf",
-  "$float_approx_equal",
-  "$float_approx_equal_tolerance",
-  "$float_bits",
-  "$float_eps",
-  "$float_infinity_p",
-  "$float_nan_p",
-  "$float_precision",
-  "$float_sign",
-  "$floatnum",
-  "$floatnump",
-  "$floatp",
-  "$flonum",
-  "$floor",
-  "$flush_output",
-  "$fool",
-  "$for",
-  "$forget",
-  "$fortindent",
-  "$fortmx",
-  "$fortran",
-  "$fortspaces",
-  "$fourth",
-  "$fposition",
-  "$fpprec",
-  "$fpprintprec",
-  "$freeof",
-  "$freshline",
-  "$from",
-  "$frontend",
-  "$full_listify",
-  "$fullmap",
-  "$fullmapl",
-  "$fullratsimp",
-  "$fullratsubst",
-  "$fullsetify",
-  "$funcsolve",
-  "$function",
-  "$functional",
-  "$functions",
-  "$fundef",
-  "$funmake",
-  "$gamma",
-  "$gamma_expand",
-  "$gamma_incomplete",
-  "$gamma_incomplete_lower",
-  "$gammalim",
-  "$garbage_collect",
-  "$gauss",
-  "$gausselim",
-  "$gcd",
-  "$gcdex",
-  "$gcfactor",
-  "$gctime",
-  "$gen_laguerre",
-  "$general",
-  "$generalring",
-  "$genfact",
-  "$genindex",
-  "$genmatrix",
-  "$gensumnum",
-  "$gensym",
-  "$geomview",
-  "$geomview_command",
-  "$get",
-  "$get_index_properties",
-  "$get_lu_factors",
-  "$get_output_stream_string",
-  "$get_pixel",
-  "$get_plot_option",
-  "$get_range",
-  "$get_tex_environment",
-  "$get_tex_environment_default",
-  "$gf_add",
-  "$gf_add_table",
-  "$gf_at",
-  "$gf_balanced",
-  "$gf_cantor_zassenhaus",
-  "$gf_cardinality",
-  "$gf_characteristic",
-  "$gf_coeff_limit",
-  "$gf_compose",
-  "$gf_degree",
-  "$gf_determinant",
-  "$gf_div",
-  "$gf_eval",
-  "$gf_exp",
-  "$gf_exponent",
-  "$gf_factor",
-  "$gf_gcd",
-  "$gf_gcdex",
-  "$gf_get_data",
-  "$gf_index",
-  "$gf_info",
-  "$gf_infolist",
-  "$gf_inv",
-  "$gf_invert_by_lu",
-  "$gf_irreducible",
-  "$gf_irreducible_p",
-  "$gf_jacobi",
-  "$gf_l2n",
-  "$gf_l2p",
-  "$gf_log",
-  "$gf_logs",
-  "$gf_make_arrays",
-  "$gf_make_logs",
-  "$gf_matadd",
-  "$gf_matinv",
-  "$gf_matmult",
-  "$gf_matneg",
-  "$gf_minimal_poly",
-  "$gf_minimal_set",
-  "$gf_mult",
-  "$gf_mult_table",
-  "$gf_n2l",
-  "$gf_n2p",
-  "$gf_neg",
-  "$gf_norm",
-  "$gf_normal",
-  "$gf_normal_basis",
-  "$gf_normal_basis_rep",
-  "$gf_normal_p",
-  "$gf_nth_root",
-  "$gf_order",
-  "$gf_p2l",
-  "$gf_p2n",
-  "$gf_power_table",
-  "$gf_powers",
-  "$gf_primitive",
-  "$gf_primitive_p",
-  "$gf_primitive_poly",
-  "$gf_primitive_poly_p",
-  "$gf_random",
-  "$gf_random_normal",
-  "$gf_rat",
-  "$gf_reduce",
-  "$gf_reduction",
-  "$gf_set",
-  "$gf_set_again",
-  "$gf_set_data",
-  "$gf_sub",
-  "$gf_symmetric",
-  "$gf_trace",
-  "$gf_unit_p",
-  "$gf_unset",
-  "$gf_zech_logs",
-  "$gfactor",
-  "$gfactorsum",
-  "$global",
-  "$globalsolve",
-  "$gnuplot",
-  "$gnuplot_4_0",
-  "$gnuplot_close",
-  "$gnuplot_command",
-  "$gnuplot_curve_styles",
-  "$gnuplot_curve_titles",
-  "$gnuplot_default_term_command",
-  "$gnuplot_dumb_term_command",
-  "$gnuplot_file_args",
-  "$gnuplot_out_file",
-  "$gnuplot_pdf_term_command",
-  "$gnuplot_pipes",
-  "$gnuplot_pm3d",
-  "$gnuplot_png_term_command",
-  "$gnuplot_postamble",
-  "$gnuplot_preamble",
-  "$gnuplot_ps_term_command",
-  "$gnuplot_replot",
-  "$gnuplot_reset",
-  "$gnuplot_restart",
-  "$gnuplot_script_file",
-  "$gnuplot_send",
-  "$gnuplot_start",
-  "$gnuplot_strings",
-  "$gnuplot_svg_background",
-  "$gnuplot_svg_term_command",
-  "$gnuplot_term",
-  "$gnuplot_view_args",
-  "$go",
-  "$good_pivot",
-  "$grad",
-  "$gradef",
-  "$gradefs",
-  "$gradient",
-  "$gray",
-  "$green",
-  "$grey",
-  "$grid",
-  "$grid2d",
-  "$grind",
-  "$grindswitch",
-  "$gruntz",
-  "$guess_exact_value",
-  "$halfangles",
-  "$hankel",
-  "$has_key",
-  "$hash_table",
-  "$hashed",
-  "$help",
-  "$herald_package",
-  "$hermite",
-  "$hessian",
-  "$hgfpoly",
-  "$hgfred",
-  "$hilbert_matrix",
-  "$hipow",
-  "$hipow_gzero",
-  "$homog_hack",
-  "$horner",
-  "$host",
-  "$hstep",
-  "$hsv",
-  "$html",
-  "$hue",
-  "$hypergeometric_regularized",
-  "$hypergeometric_representation",
-  "$hypergeometric_simp",
-  "$hypergeometric_u",
-  "$i",
-  "$ibase",
-  "$ic1",
-  "$ic2",
-  "$ident",
-  "$identfor",
-  "$identity",
-  "$if",
-  "$ifactor_verbose",
-  "$ifactors",
-  "$ifs",
-  "$ilt",
-  "$im",
-  "$imaginary",
-  "$imagpart",
-  "$imaxima",
-  "$impulses",
-  "$in",
-  "$in_exactly_one",
-  "$in_netmath",
-  "$inchar",
-  "$inconsistent",
-  "$increasing",
-  "$ind",
-  "$inexact",
-  "$inf",
-  "$inferred_encoding",
-  "$infeval",
-  "$infinity",
-  "$infix",
-  "$inflag",
-  "$info",
-  "$infolists",
-  "$initial",
-  "$inlabels",
-  "$inpart",
-  "$input",
-  "$inrt",
-  "$intanalysis",
-  "$integer",
-  "$integer_decode_float",
-  "$integer_partitions",
-  "$integerp",
-  "$integervalued",
-  "$integral",
-  "$integrate",
-  "$integrate_use_rootsof",
-  "$integration_constant",
-  "$integration_constant_counter",
-  "$interpolate",
-  "$intersect",
-  "$intersection",
-  "$intervalp",
-  "$intfaclim",
-  "$intopois",
-  "$intosum",
-  "$inv_mod",
-  "$inverse",
-  "$invert",
-  "$invert_by_adjoint",
-  "$invert_by_adjoint_size_limit",
-  "$invert_by_gausselim",
-  "$invert_by_lu",
-  "$invert_method",
-  "$inverx",
-  "$iota",
-  "$irrational",
-  "$is",
-  "$is-boole-eval",
-  "$is-boole-verify",
-  "$is_power_of_two",
-  "$isolate",
-  "$isolate_wrt_times",
-  "$isqrt",
-  "$iterations",
-  "$j",
-  "$jacobi",
-  "$jacobi_p",
-  "$jacobian",
-  "$join",
-  "$julia",
-  "$k",
-  "$kappa",
-  "$kbateman",
-  "$keepfloat",
-  "$kelliptic",
-  "$kill",
-  "$killcontext",
-  "$kind",
-  "$known_index_properties",
-  "$kostka",
-  "$kron_delta",
-  "$kronecker_product",
-  "$krylov_matrix",
-  "$l",
-  "$label",
-  "$labels",
-  "$laguerre",
-  "$lambda",
-  "$laplace",
-  "$largest_float",
-  "$largest_negative_float",
-  "$lassociative",
-  "$last",
-  "$lastn",
-  "$lcharp",
-  "$lcm",
-  "$ldefint",
-  "$ldisp",
-  "$ldisplay",
-  "$learndata",
-  "$least_negative_float",
-  "$least_negative_normalized_float",
-  "$least_positive_float",
-  "$least_positive_normalized_float",
-  "$leftjust",
-  "$legend",
-  "$legendre_p",
-  "$legendre_q",
-  "$length",
-  "$let",
-  "$let_rule_packages",
-  "$letrat",
-  "$letrules",
-  "$letsimp",
-  "$letvarsimp",
-  "$levels",
-  "$lfreeof",
-  "$lgtreillis",
-  "$lhospitallim",
-  "$lhs",
-  "$li",
-  "$liflag",
-  "$lighting",
-  "$limit",
-  "$limitdomain",
-  "$limlst",
-  "$limsubst",
-  "$linalg_rank",
-  "$linear",
-  "$linear2",
-  "$linechar",
-  "$linel",
-  "$linelabels",
-  "$linenum",
-  "$lines",
-  "$linespoints",
-  "$linsimp",
-  "$linsolve",
-  "$linsolve_by_lu",
-  "$linsolve_params",
-  "$linsolvewarn",
-  "$lisp",
-  "$lisp_macro",
-  "$lisp_name",
-  "$lisp_print",
-  "$lisp_version",
-  "$lispdisp",
-  "$list",
-  "$list_matrix_entries",
-  "$listarith",
-  "$listarray",
-  "$listconstvars",
-  "$listdummyvars",
-  "$listify",
-  "$listofvars",
-  "$listp",
-  "$lmax",
-  "$lmin",
-  "$lmxchar",
-  "$load",
-  "$load_package",
-  "$load_pathname",
-  "$loadarrays",
-  "$loadfile",
-  "$loadprint",
-  "$local",
-  "$locate_matrix_entry",
-  "$log",
-  "$log_gamma",
-  "$logabs",
-  "$logarc",
-  "$logconcoeffp",
-  "$logcontract",
-  "$logexpand",
-  "$lognegint",
-  "$logsimp",
-  "$logx",
-  "$logy",
-  "$loop",
-  "$lopow",
-  "$lowercasep",
-  "$lozenge",
-  "$lpart",
-  "$lratsubst",
-  "$lreduce",
-  "$lsum",
-  "$ltreillis",
-  "$lu",
-  "$lu_backsub",
-  "$lu_factor",
-  "$lucas",
-  "$m",
-  "$m1pbranch",
-  "$macro",
-  "$macroexpand",
-  "$macroexpand1",
-  "$macroexpansion",
-  "$macros",
-  "$magenta",
-  "$mainvar",
-  "$make_array",
-  "$make_elliptic_e",
-  "$make_elliptic_f",
-  "$make_level_picture",
-  "$make_random_state",
-  "$make_rgb_picture",
-  "$make_string_input_stream",
-  "$make_string_output_stream",
-  "$make_transform",
-  "$makefact",
-  "$makegamma",
-  "$makelist",
-  "$makeset",
-  "$mandelbrot",
-  "$manual_demo",
-  "$map",
-  "$mapatom",
-  "$maperror",
-  "$maplist",
-  "$mapprint",
-  "$mapset",
-  "$mat_cond",
-  "$mat_fullunblocker",
-  "$mat_norm",
-  "$mat_trace",
-  "$mat_unblocker",
-  "$matchdeclare",
-  "$matchfix",
-  "$matrix",
-  "$matrix_element_add",
-  "$matrix_element_mult",
-  "$matrix_element_transpose",
-  "$matrix_sign",
-  "$matrix_size",
-  "$matrixexp",
-  "$matrixfun",
-  "$matrixmap",
-  "$matrixp",
-  "$max",
-  "$max_fpprec",
-  "$max_message",
-  "$maxapplydepth",
-  "$maxapplyheight",
-  "$maxfpprintprec",
-  "$maxima",
-  "$maxima_fexpr",
-  "$maxima_frontend",
-  "$maxima_frontend_bugreportinfo",
-  "$maxima_frontend_version",
-  "$maxima_objdir",
-  "$maxima_special_form",
-  "$maxima_tempdir",
-  "$maxima_userdir",
-  "$maxmin",
-  "$maxmin_effort",
-  "$maxnegex",
-  "$maxp1",
-  "$maxposex",
-  "$maxpsifracdenom",
-  "$maxpsifracnum",
-  "$maxpsinegint",
-  "$maxpsiposint",
-  "$maxtaydiff",
-  "$maxtayorder",
-  "$maybe",
-  "$maybe-boole-eval",
-  "$maybe-boole-verify",
-  "$md5sum",
-  "$mdebug_print_length",
-  "$meaningless",
-  "$member",
-  "$mesh_lines_color",
-  "$mgf1_sha1",
-  "$min",
-  "$minf",
-  "$minfactorial",
-  "$minor",
-  "$minus",
-  "$mkey",
-  "$mod",
-  "$mode",
-  "$mode_check_errorp",
-  "$mode_check_warnp",
-  "$mode_checkp",
-  "$mode_declare",
-  "$mode_identity",
-  "$modedeclare",
-  "$modulus",
-  "$moebius",
-  "$mon2schur",
-  "$monochromatic",
-  "$moore_penrose_pseudoinverse",
-  "$most_negative_float",
-  "$most_positive_float",
-  "$mu",
-  "$multi",
-  "$multi_elem",
-  "$multi_orbit",
-  "$multi_pui",
-  "$multinomial",
-  "$multinomial_coeff",
-  "$multiple_value_return",
-  "$multiple_values",
-  "$multiplicative",
-  "$multiplicities",
-  "$multiplot_mode",
-  "$multsym",
-  "$multthru",
-  "$mx0simp",
-  "$myoptions",
-  "$n",
-  "$nabla",
-  "$nalgfac",
-  "$nary",
-  "$neg",
-  "$negative",
-  "$negative_picture",
-  "$negdistrib",
-  "$negsumdispflag",
-  "$new",
-  "$newcontext",
-  "$newdet",
-  "$newline",
-  "$next",
-  "$next_prime",
-  "$nextlayerfactor",
-  "$nfloat",
-  "$niceindices",
-  "$niceindicespref",
-  "$no",
-  "$no_default",
-  "$noaxes",
-  "$nobox",
-  "$nocolor_bar",
-  "$nocolor_bat_tics",
-  "$noeval",
-  "$nofeature",
-  "$nofix",
-  "$nognuplot_strings",
-  "$nognuplot_svg_background",
-  "$nogrid2d",
-  "$nointegrate",
-  "$nolabels",
-  "$nolegend",
-  "$nolighting",
-  "$nologx",
-  "$nology",
-  "$nomesh_lines",
-  "$non0",
-  "$nonarray",
-  "$none",
-  "$noninteger",
-  "$nonnegintegerp",
-  "$nonscalar",
-  "$nonscalarp",
-  "$nonscalars",
-  "$nonumfactor",
-  "$nonz",
-  "$nonzero",
-  "$nopalette",
-  "$noplot_realpart",
-  "$noprincipal",
-  "$noprint",
-  "$norepeat",
-  "$norun_viewer",
-  "$nosame_xy",
-  "$nosame_xyz",
-  "$nostring",
-  "$not",
-  "$not_done",
-  "$not_evaluated_when",
-  "$not_set_yet",
-  "$notcomparable",
-  "$notequal",
-  "$notransform_xy",
-  "$noun",
-  "$noundisp",
-  "$nounify",
-  "$nouns",
-  "$noxlabel",
-  "$noxtics",
-  "$noylabel",
-  "$noytics",
-  "$nozlabel",
-  "$noztics",
-  "$nroots",
-  "$nset",
-  "$nterms",
-  "$nthroot",
-  "$nticks",
-  "$nu",
-  "$nullity",
-  "$nullspace",
-  "$num",
-  "$num_denom",
-  "$num_distinct_partitions",
-  "$num_partitions",
-  "$number",
-  "$number_to_octets",
-  "$numberp",
-  "$numer",
-  "$numer_pbranch",
-  "$numerval",
-  "$numfactor",
-  "$nummod",
-  "$nusum",
-  "$nz",
-  "$nzeta",
-  "$nzetai",
-  "$nzetar",
-  "$obase",
-  "$object",
-  "$octets_to_number",
-  "$octets_to_oid",
-  "$octets_to_string",
-  "$odd",
-  "$oddfun",
-  "$oddp",
-  "$ode2",
-  "$off",
-  "$oid_to_octets",
-  "$old_stderr",
-  "$old_stdout",
-  "$omega",
-  "$omicron",
-  "$on",
-  "$only",
-  "$op",
-  "$opena",
-  "$opena_binary",
-  "$openr",
-  "$openr_binary",
-  "$openw",
-  "$openw_binary",
-  "$operator",
-  "$operatorp",
-  "$opproperties",
-  "$opsubst",
-  "$optimize",
-  "$optimprefix",
-  "$optimwarn",
-  "$options",
-  "$optionset",
-  "$or",
-  "$orbit",
-  "$orbits",
-  "$ordergreat",
-  "$ordergreatp",
-  "$ordering",
-  "$orderless",
-  "$orderlessp",
-  "$ordermagnitudep",
-  "$orthogonal_complement",
-  "$orthopoly_recur",
-  "$orthopoly_weight",
-  "$outative",
-  "$outchar",
-  "$outermap",
-  "$outlabels",
-  "$outofpois",
-  "$output_format_for_help",
-  "$p",
-  "$packagefile",
-  "$pade",
-  "$palette",
-  "$par",
-  "$parabolic_cylinder_d",
-  "$parametric",
-  "$parse_string",
-  "$parse_timedate",
-  "$part",
-  "$part2cont",
-  "$partfrac",
-  "$partition",
-  "$partition_set",
-  "$partpol",
-  "$partswitch",
-  "$pathname_directory",
-  "$pathname_name",
-  "$pathname_type",
-  "$pderivop",
-  "$pdf_file",
-  "$perm_cycles",
-  "$perm_decomp",
-  "$perm_inverse",
-  "$perm_length",
-  "$perm_lex_next",
-  "$perm_lex_rank",
-  "$perm_lex_unrank",
-  "$perm_next",
-  "$perm_parity",
-  "$perm_rank",
-  "$perm_undecomp",
-  "$perm_unrank",
-  "$permanent",
-  "$permp",
-  "$perms",
-  "$perms_lex",
-  "$permult",
-  "$permut",
-  "$permutations",
-  "$permute",
-  "$pfactoralg",
-  "$pfeformat",
-  "$pfet",
-  "$phi",
-  "$pi",
-  "$pickapart",
-  "$picture_equalp",
-  "$picturep",
-  "$piece",
-  "$playback",
-  "$plot2d",
-  "$plot3d",
-  "$plot_format",
-  "$plot_options",
-  "$plot_realpart",
-  "$plotdf",
-  "$plotepsilon",
-  "$ploteq",
-  "$plus",
-  "$pn",
-  "$png_file",
-  "$pnz",
-  "$pochhammer",
-  "$point_type",
-  "$pointbound",
-  "$points",
-  "$pois1",
-  "$poisctimes",
-  "$poisdiff",
-  "$poisexpt",
-  "$poisint",
-  "$poislim",
-  "$poismap",
-  "$poisplus",
-  "$poissimp",
-  "$poissquare",
-  "$poissubst",
-  "$poistimes",
-  "$poistrim",
-  "$poisz",
-  "$polar_to_xy",
-  "$polarform",
-  "$pollard_pm1_limit",
-  "$pollard_pm1_limit_step",
-  "$pollard_pm1_tests",
-  "$pollard_rho_limit",
-  "$pollard_rho_limit_step",
-  "$pollard_rho_tests",
-  "$poly_discriminant",
-  "$polydecomp",
-  "$polyfactor",
-  "$polygon",
-  "$polymod",
-  "$polynome2ele",
-  "$polynomialp",
-  "$polysign",
-  "$polytocompanion",
-  "$pop",
-  "$pos",
-  "$posfun",
-  "$positive",
-  "$postfix",
-  "$postsubscript",
-  "$postsuperscript",
-  "$power_mod",
-  "$powerdisp",
-  "$powerseries",
-  "$powerset",
-  "$pred",
-  "$prederror",
-  "$predset",
-  "$prefer_d",
-  "$prefer_gamma_incomplete",
-  "$prefer_whittaker",
-  "$prefix",
-  "$presubscript",
-  "$presuperscript",
-  "$prev_prime",
-  "$primelmt",
-  "$primep",
-  "$primep_number_of_tests",
-  "$primes",
-  "$print",
-  "$printf",
-  "$printfile",
-  "$printpois",
-  "$printprops",
-  "$printvarlist",
-  "$prod",
-  "$prodrac",
-  "$product",
-  "$programmode",
-  "$prompt",
-  "$properties",
-  "$props",
-  "$propvars",
-  "$ps",
-  "$ps_file",
-  "$psexpand",
-  "$psi",
-  "$pslq_integer_relation",
-  "$pstream",
-  "$psubst",
-  "$psubstitute",
-  "$ptriangularize",
-  "$ptriangularize_with_proviso",
-  "$pui",
-  "$pui2comp",
-  "$pui2ele",
-  "$pui2polynome",
-  "$pui_direct",
-  "$puireduc",
-  "$punt_nil",
-  "$push",
-  "$put",
-  "$pwilt",
-  "$pz",
-  "$q",
-  "$qput",
-  "$quad_control",
-  "$quad_qag",
-  "$quad_qagi",
-  "$quad_qagp",
-  "$quad_qags",
-  "$quad_qawc",
-  "$quad_qawf",
-  "$quad_qawo",
-  "$quad_qaws",
-  "$quit",
-  "$qunit",
-  "$quotient",
-  "$r",
-  "$radcan",
-  "$radexpand",
-  "$radsubstflag",
-  "$rainbow",
-  "$random",
-  "$random_normal",
-  "$random_perm",
-  "$random_permutation",
-  "$rank",
-  "$ranks",
-  "$rassociative",
-  "$rat",
-  "$ratalgdenom",
-  "$ratcoef",
-  "$ratcoeff",
-  "$ratdenom",
-  "$ratdenomdivide",
-  "$ratdiff",
-  "$ratdisrep",
-  "$ratepsilon",
-  "$ratexpand",
-  "$ratfac",
-  "$rational",
-  "$rationalize",
-  "$ratmx",
-  "$ratnum",
-  "$ratnumer",
-  "$ratnump",
-  "$ratp",
-  "$ratprint",
-  "$ratsimp",
-  "$ratsimpexpons",
-  "$ratsubst",
-  "$ratvars",
-  "$ratvarswitch",
-  "$ratweight",
-  "$ratweights",
-  "$ratwtlvl",
-  "$read",
-  "$read_array",
-  "$read_binary_array",
-  "$read_binary_list",
-  "$read_binary_matrix",
-  "$read_hashed_array",
-  "$read_lisp_array",
-  "$read_list",
-  "$read_matrix",
-  "$read_maxima_array",
-  "$read_nested_list",
-  "$read_xpm",
-  "$readbyte",
-  "$readchar",
-  "$readline",
-  "$readonly",
-  "$real",
-  "$real_imag_part",
-  "$realonly",
-  "$realpart",
-  "$realroots",
-  "$rearray",
-  "$recognized_encoding_p",
-  "$rectform",
-  "$red",
-  "$redundant",
-  "$refcheck",
-  "$regex_compile",
-  "$regex_match",
-  "$regex_match_pos",
-  "$regex_split",
-  "$regex_subst",
-  "$regex_subst_first",
-  "$relerr",
-  "$rem",
-  "$remainder",
-  "$remarray",
-  "$rembox",
-  "$remfunction",
-  "$remlet",
-  "$remove",
-  "$remove_index_properties",
-  "$remove_plot_option",
-  "$remrule",
-  "$remvalue",
-  "$report_synerr_info",
-  "$report_synerr_line",
-  "$request_rational_matrix",
-  "$require_integer",
-  "$require_list",
-  "$require_matrix",
-  "$require_nonempty_matrix",
-  "$require_posinteger",
-  "$require_real_symmetric_matrix",
-  "$require_ring",
-  "$require_selfadjoint_matrix",
-  "$require_square_matrix",
-  "$require_symbol",
-  "$require_symmetric_matrix",
-  "$require_unblockedmatrix",
-  "$rescan",
-  "$reset",
-  "$reset_plot_options",
-  "$reset_verbosely",
-  "$residue",
-  "$resimplify",
-  "$resolvante",
-  "$resolvante_alternee1",
-  "$resolvante_bipartite",
-  "$resolvante_diedrale",
-  "$resolvante_klein",
-  "$resolvante_klein3",
-  "$resolvante_produit_sym",
-  "$resolvante_unitaire",
-  "$resolvante_vierer",
-  "$rest",
-  "$resultant",
-  "$return",
-  "$reveal",
-  "$reverse",
-  "$rgb2level",
-  "$rho",
-  "$rhs",
-  "$risch",
-  "$rk",
-  "$rmxchar",
-  "$romberg",
-  "$room",
-  "$rootsconmode",
-  "$rootscontract",
-  "$rootsepsilon",
-  "$rootsof",
-  "$rotation1",
-  "$round",
-  "$row",
-  "$rowop",
-  "$rowswap",
-  "$rreduce",
-  "$rule",
-  "$rules",
-  "$ruletype",
-  "$run_testsuite",
-  "$run_viewer",
-  "$runtime",
-  "$same_xy",
-  "$same_xyz",
-  "$sample",
-  "$saturation",
-  "$save",
-  "$save_primes",
-  "$savedef",
-  "$savefactors",
-  "$scalar",
-  "$scalarmatrix",
-  "$scalarmatrixp",
-  "$scalarp",
-  "$scale_float",
-  "$scaled_bessel_i",
-  "$scaled_bessel_i0",
-  "$scaled_bessel_i1",
-  "$scanmap",
-  "$scene",
-  "$schur2comp",
-  "$sconcat",
-  "$scopy",
-  "$scsimp",
-  "$sdowncase",
-  "$sec",
-  "$sech",
-  "$second",
-  "$sequal",
-  "$sequalignore",
-  "$set",
-  "$set_draw_defaults",
-  "$set_partitions",
-  "$set_plot_option",
-  "$set_random_state",
-  "$set_tex_environment",
-  "$set_tex_environment_default",
-  "$setcheck",
-  "$setcheckbreak",
-  "$setdiff",
-  "$setdifference",
-  "$setelmx",
-  "$setequalp",
-  "$setify",
-  "$setp",
-  "$setup_autoload",
-  "$setval",
-  "$sexplode",
-  "$sgreaterp",
-  "$sgreaterpignore",
-  "$sha1sum",
-  "$sha256sum",
-  "$share_testsuite_files",
-  "$show_hash_array",
-  "$show_openplot",
-  "$showratvars",
-  "$showtime",
-  "$sigma",
-  "$sign",
-  "$signbfloat",
-  "$signum",
-  "$similaritytransform",
-  "$simp",
-  "$simplode",
-  "$simpproduct",
-  "$simpsum",
-  "$simtran",
-  "$sin",
-  "$sinh",
-  "$sinsert",
-  "$sinvertcase",
-  "$slength",
-  "$slessp",
-  "$slesspignore",
-  "$slommel",
-  "$slow",
-  "$smake",
-  "$smismatch",
-  "$solid",
-  "$solve",
-  "$solve_congruences",
-  "$solvedecomposes",
-  "$solveexplicit",
-  "$solvefactors",
-  "$solvenullwarn",
-  "$solveradcan",
-  "$solvetrigwarn",
-  "$some",
-  "$somrac",
-  "$sort",
-  "$sparse",
-  "$specint",
-  "$spectral_rep",
-  "$spherical",
-  "$spherical_bessel_j",
-  "$spherical_bessel_y",
-  "$spherical_hankel1",
-  "$spherical_hankel2",
-  "$spherical_harmonic",
-  "$spherical_to_xyz",
-  "$splice",
-  "$split",
-  "$splitfield",
-  "$spmod",
-  "$sposition",
-  "$sprint",
-  "$sqfr",
-  "$sqrt",
-  "$sqrtdenest",
-  "$sqrtdispflag",
-  "$square",
-  "$sremove",
-  "$sremovefirst",
-  "$sreverse",
-  "$ssearch",
-  "$ssort",
-  "$sstatus",
-  "$ssubst",
-  "$ssubstfirst",
-  "$staircase",
-  "$stardisp",
-  "$status",
-  "$stderr",
-  "$stdin",
-  "$stdout",
-  "$step",
-  "$stirling1",
-  "$stirling2",
-  "$strdisp",
-  "$strim",
-  "$striml",
-  "$strimr",
-  "$string",
-  "$string_to_octets",
-  "$string_to_regex",
-  "$stringdisp",
-  "$stringout",
-  "$stringp",
-  "$structures",
-  "$style",
-  "$sublis",
-  "$sublis_apply_lambda",
-  "$sublist",
-  "$sublist_indices",
-  "$submatrix",
-  "$subnumsimp",
-  "$subres",
-  "$subset",
-  "$subsetp",
-  "$subst",
-  "$substinpart",
-  "$substitute",
-  "$substpart",
-  "$substring",
-  "$subvar",
-  "$subvarp",
-  "$sum",
-  "$sumcontract",
-  "$sumexpand",
-  "$sumsplitfact",
-  "$supcase",
-  "$supcontext",
-  "$super",
-  "$svg_file",
-  "$sylvester_matrix",
-  "$symbolp",
-  "$symdiff",
-  "$symmdifference",
-  "$symmetric",
-  "$system",
-  "$t",
-  "$tab",
-  "$take_channel",
-  "$tan",
-  "$tanh",
-  "$tau",
-  "$taylor",
-  "$taylor_logexpand",
-  "$taylor_order_coefficients",
-  "$taylor_simplifier",
-  "$taylor_truncate_polynomials",
-  "$taylordef",
-  "$taylordepth",
-  "$taylorinfo",
-  "$taylorp",
-  "$taytorat",
-  "$tcl_output",
-  "$tcontract",
-  "$tellrat",
-  "$tellrats",
-  "$tellsimp",
-  "$tellsimpafter",
-  "$terminated",
-  "$testsuite_files",
-  "$tex",
-  "$tex1",
-  "$texend",
-  "$texinit",
-  "$texput",
-  "$text",
-  "$then",
-  "$theta",
-  "$third",
-  "$throw",
-  "$thru",
-  "$time",
-  "$time/call",
-  "$timedate",
-  "$timer",
-  "$timer_devalue",
-  "$timer_info",
-  "$timer_reset",
-  "$times",
-  "$timestamp",
-  "$title",
-  "$tldefint",
-  "$tlimit",
-  "$tlimswitch",
-  "$tminverse",
-  "$tmlin",
-  "$tmlinsolve",
-  "$tmnewdet",
-  "$to_cl",
-  "$to_lisp",
-  "$todd_coxeter",
-  "$todd_coxeter_state",
-  "$toeplitz",
-  "$tokens",
-  "$tomato",
-  "$topdown",
-  "$total",
-  "$totaldisrep",
-  "$totaltime",
-  "$totient",
-  "$tpartpol",
-  "$tr_array_as_ref",
-  "$tr_bind_mode_hook",
-  "$tr_bound_function_applyp",
-  "$tr_exponent",
-  "$tr_file_tty_messagesp",
-  "$tr_float_can_branch_complex",
-  "$tr_function_call_default",
-  "$tr_numer",
-  "$tr_optimize_max_loop",
-  "$tr_state_vars",
-  "$tr_true_name_of_file_being_translated",
-  "$tr_warn_bad_function_calls",
-  "$tr_warn_fexpr",
-  "$tr_warn_meval",
-  "$tr_warn_mode",
-  "$tr_warn_undeclared",
-  "$tr_warn_undefined_variable",
-  "$tr_warnings_get",
-  "$trace",
-  "$trace2f1",
-  "$trace_break_arg",
-  "$trace_it",
-  "$trace_max_indent",
-  "$trace_options",
-  "$trace_safety",
-  "$transform_xy",
-  "$transfun",
-  "$translate",
-  "$translate_fast_arrays",
-  "$translate_file",
-  "$transload",
-  "$transpose",
-  "$transrun",
-  "$tree_reduce",
-  "$treillis",
-  "$treinat",
-  "$triangle",
-  "$triangularize",
-  "$trigexpand",
-  "$trigexpandplus",
-  "$trigexpandtimes",
-  "$triginverses",
-  "$trigrat",
-  "$trigreduce",
-  "$trigsign",
-  "$trigsimp",
-  "$true",
-  "$trunc",
-  "$truncate",
-  "$ttyoff",
-  "$type",
-  "$u",
-  "$ubuntu",
-  "$uk",
-  "$ultraspherical",
-  "$und",
-  "$undefined",
-  "$underflow",
-  "$unicode",
-  "$unicode_to_utf8",
-  "$union",
-  "$unique",
-  "$unit_in_last_place",
-  "$unit_step",
-  "$unknown",
-  "$unknown?",
-  "$unlabeled",
-  "$unlabelled",
-  "$unless",
-  "$unorder",
-  "$unsum",
-  "$untellrat",
-  "$untimer",
-  "$untrace",
-  "$untrace_it",
-  "$uppercasep",
-  "$upsilon",
-  "$url_base",
-  "$use_fast_arrays",
-  "$useminmax",
-  "$utf8_to_unicode",
-  "$v",
-  "$value",
-  "$value_check",
-  "$values",
-  "$vandermonde_matrix",
-  "$var",
-  "$variable_num_args_function",
-  "$vect_cross",
-  "$verbify",
-  "$verbose",
-  "$verify_html_index",
-  "$version",
-  "$w",
-  "$warning",
-  "$wedge",
-  "$while",
-  "$whittaker_m",
-  "$whittaker_w",
-  "$window",
-  "$wise",
-  "$with_default_2d_display",
-  "$with_stdout",
-  "$write_binary_data",
-  "$write_data",
-  "$writebyte",
-  "$writefile",
-  "$x",
-  "$xaxis",
-  "$xbounds",
-  "$xi",
-  "$xlabel",
-  "$xmaxima",
-  "$xmaxima_plot_command",
-  "$xreduce",
-  "$xthru",
-  "$xtics",
-  "$xvar",
-  "$xy_scale",
-  "$y",
-  "$yaxis",
-  "$ybounds",
-  "$yes",
-  "$ylabel",
-  "$ytics",
-  "$yvar",
-  "$yx_ratio",
-  "$z",
-  "$z1",
-  "$z2",
-  "$zero",
-  "$zero_fun",
-  "$zeroa",
-  "$zerob",
-  "$zerobern",
-  "$zeroequiv",
-  "$zerofor",
-  "$zeroim",
-  "$zeromatrix",
-  "$zeromatrixp",
-  "$zeta",
-  "$zeta%pi",
-  "$zlabel",
-  "$zmin",
-  "$zn_add_table",
-  "$zn_carmichael_lambda",
-  "$zn_characteristic_factors",
-  "$zn_determinant",
-  "$zn_factor_generators",
-  "$zn_invert_by_lu",
-  "$zn_log",
-  "$zn_mult_table",
-  "$zn_nth_root",
-  "$zn_order",
-  "$zn_power_table",
-  "$zn_primroot",
-  "$zn_primroot_limit",
-  "$zn_primroot_p",
-  "$zn_primroot_pretest",
-  "$zn_primroot_verbose",
-  "$znz",
-  "$ztics",
-  "${",
-  "$}",
-  "$~",
-  "%",
-  "%$/#&",
-  "%$etest",
-  "%%",
-  "%%pretty-fname",
-  "%%simpflag",
-  "%%taylor-index%%",
-  "%@",
-  "%a*",
-  "%acos",
-  "%acosh",
-  "%acot",
-  "%acoth",
-  "%acsc",
-  "%acsch",
-  "%airy_ai",
-  "%airy_bi",
-  "%airy_dai",
-  "%airy_dbi",
-  "%asec",
-  "%asech",
-  "%asin",
-  "%asinh",
-  "%at",
-  "%at_difference",
-  "%atan",
-  "%atan2",
-  "%atanh",
-  "%bern",
-  "%bessel_i",
-  "%bessel_j",
-  "%bessel_k",
-  "%bessel_y",
-  "%beta",
-  "%beta_incomplete",
-  "%beta_incomplete_generalized",
-  "%beta_incomplete_regularized",
-  "%bigfloat",
-  "%binomial",
-  "%build_info",
-  "%buildq",
-  "%cabs",
-  "%carg",
-  "%carlson_rc",
-  "%carlson_rd",
-  "%ceiling",
-  "%cff-a",
-  "%cff-actuals",
-  "%cff-nargs",
-  "%cff-numer",
-  "%cff-result",
-  "%cff-saved",
-  "%cff-subscripted",
-  "%cff-symbols",
-  "%cff-v",
-  "%cff-vals",
-  "%cff-vars",
-  "%charfun",
-  "%coerce-float-fun",
-  "%coerce-float-fun-check-args",
-  "%cos",
-  "%cosh",
-  "%cot",
-  "%coth",
-  "%csc",
-  "%csch",
-  "%del",
-  "%deriv",
-  "%derivative",
-  "%determinant",
-  "%diff",
-  "%dim",
-  "%double_factorial",
-  "%e",
-  "%e-arg",
-  "%e-arg-diff",
-  "%e-arg-diff-lim",
-  "%e-arg-exp-lim",
-  "%e-case-lin",
-  "%e-case-quad",
-  "%e-integer-coeff",
-  "%e-right-placep",
-  "%e-val",
-  "%e^-generalized_lambert_w",
-  "%e^-lambert_w",
-  "%e^-x/x",
-  "%e^-z*z^",
-  "%e^inverse_erf",
-  "%e^inverse_erfc",
-  "%e^x/x$",
-  "%einvolve",
-  "%einvolve-var",
-  "%einvolve01",
-  "%einvolve01-var",
-  "%elliptic_e",
-  "%elliptic_ec",
-  "%elliptic_eu",
-  "%elliptic_f",
-  "%elliptic_kc",
-  "%elliptic_pi",
-  "%equal",
-  "%erf",
-  "%erf_generalized",
-  "%erfc",
-  "%erfi",
-  "%especial",
-  "%etolog",
-  "%euler",
-  "%exp",
-  "%expintegral_chi",
-  "%expintegral_ci",
-  "%expintegral_e",
-  "%expintegral_e1",
-  "%expintegral_ei",
-  "%expintegral_li",
-  "%expintegral_shi",
-  "%expintegral_si",
-  "%false%",
-  "%find-root",
-  "%floor",
-  "%fresnel_c",
-  "%fresnel_s",
-  "%gamma",
-  "%gamma-incomplete",
-  "%gamma_incomplete",
-  "%gamma_incomplete_generalized",
-  "%gamma_incomplete_lower",
-  "%gamma_incomplete_regularized",
-  "%gcd",
-  "%gen_laguerre",
-  "%generalized_lambert_w",
-  "%genfact",
-  "%hankel_1",
-  "%hankel_2",
-  "%hermite",
-  "%hstep",
-  "%hypergeometric",
-  "%i",
-  "%i-out-of-denom",
-  "%i-outside-abs-p",
-  "%ilt",
-  "%imagpart",
-  "%inf",
-  "%initiallearnflag",
-  "%integrate",
-  "%inverse_erf",
-  "%inverse_erfc",
-  "%inverse_jacobi_cd",
-  "%inverse_jacobi_cn",
-  "%inverse_jacobi_cs",
-  "%inverse_jacobi_dc",
-  "%inverse_jacobi_dn",
-  "%inverse_jacobi_ds",
-  "%inverse_jacobi_nc",
-  "%inverse_jacobi_nd",
-  "%inverse_jacobi_ns",
-  "%inverse_jacobi_sc",
-  "%inverse_jacobi_sd",
-  "%inverse_jacobi_sn",
-  "%inverx",
-  "%is",
-  "%itopot",
-  "%jacobi_am",
-  "%jacobi_cd",
-  "%jacobi_cn",
-  "%jacobi_cs",
-  "%jacobi_dc",
-  "%jacobi_dn",
-  "%jacobi_ds",
-  "%jacobi_nc",
-  "%jacobi_nd",
-  "%jacobi_ns",
-  "%jacobi_sc",
-  "%jacobi_sd",
-  "%jacobi_sn",
-  "%k",
-  "%kron_delta",
-  "%laguerre",
-  "%lambert_w",
-  "%laplace",
-  "%li",
-  "%limit",
-  "%ln",
-  "%log",
-  "%log_gamma",
-  "%lsum",
-  "%m",
-  "%mabs",
-  "%make-polygon",
-  "%mand",
-  "%mangle",
-  "%marrow",
-  "%matrix",
-  "%max",
-  "%maybe",
-  "%mbox",
-  "%mcomma",
-  "%mcond",
-  "%mdefine",
-  "%mdefmacro",
-  "%mdo",
-  "%mdoin",
-  "%mequal",
-  "%mexpt",
-  "%mfactorial",
-  "%mgeqp",
-  "%mgreaterp",
-  "%min",
-  "%mlabel",
-  "%mlabox",
-  "%mleqp",
-  "%mlessp",
-  "%mlist",
-  "%mminus",
-  "%mncexpt",
-  "%mnctimes",
-  "%mnot",
-  "%mnotequal",
-  "%mor",
-  "%mplus",
-  "%mprogn",
-  "%mquote",
-  "%mquotient",
-  "%mset",
-  "%msetq",
-  "%mtext",
-  "%mtimes",
-  "%n",
-  "%newdet",
-  "%notequal",
-  "%p%i",
-  "%permanent",
-  "%pi",
-  "%pi*csc",
-  "%pi*log",
-  "%pi*n",
-  "%pi*z",
-  "%pi*z^2",
-  "%pi//2",
-  "%pi//4",
-  "%pi2",
-  "%piargs",
-  "%piargs-csc/sec",
-  "%piargs-offset",
-  "%piargs-sin/cos",
-  "%piargs-tan/cot",
-  "%plog",
-  "%powerseries",
-  "%product",
-  "%r",
-  "%random-double-float",
-  "%random-integer",
-  "%random-single-float",
-  "%rat",
-  "%realpart",
-  "%residue",
-  "%risch",
-  "%round",
-  "%sec",
-  "%sech",
-  "%setup_autoload",
-  "%signum",
-  "%sin",
-  "%sinc",
-  "%sinh",
-  "%specint",
-  "%sqrt",
-  "%struve_h",
-  "%struve_l",
-  "%sum",
-  "%tan",
-  "%tanh",
-  "%to",
-  "%to$",
-  "%transpose",
-  "%true%",
-  "%truncate",
-  "%unit_step",
-  "%var",
-  "%zeta",
+  "$", "$!", "$!!", "$#", "$$", "$$gnuplot_4_0", "$%", "$%%", "$%c", "$%catalan",
+  "$%e", "$%e_to_numlog", "$%edispflag", "$%emode", "$%enumer", "$%f", "$%gamma",
+  "$%i", "$%iargs", "$%l", "$%m", "$%o", "$%p", "$%phi", "$%pi", "$%piargs", "$%q",
+  "$%r", "$%rnum", "$%rnum_list", "$%s", "$%t", "$%th", "$%u", "$%w", "$&&", "$'",
+  "$''", "$(", "$)", "$*", "$**", "$**error**", "$+", "$,", "$-", "$-read-aux", "$.",
+  "$/", "$/#&", "$:", "$::", "$::=", "$:=", "$;", "$<", "$<=", "$=", "$>", "$>=",
+  "$@", "$@-function", "$@1", "$@2", "$@3", "$@4", "$Alpha", "$Beta", "$Chi", "$Delta",
+  "$Epsilon", "$Eta", "$Expt", "$Gamma", "$Iota", "$Kappa", "$Lambda", "$List", "$Mu",
+  "$N", "$Negterm", "$Nu", "$Omega", "$Omicron", "$P", "$Phi", "$Pi", "$Product",
+  "$Psi", "$Quotient", "$Rho", "$SPLITS IN Q", "$Sigma", "$Sum", "$Tau", "$Theta",
+  "$Upsilon", "$Xi", "$Y", "$Z", "$Zeta", "$[", "$]", "$^", "$^^", "$_", "$__", "$a",
+  "$abramowitz_id", "$abs", "$absboxchar", "$abserr", "$absolute_real_time", "$accumulate",
+  "$acos", "$acosh", "$acot", "$acoth", "$acsc", "$acsch", "$activate", "$activate_window",
+  "$activecontext", "$activecontexts", "$adapt_depth", "$add_zeroes", "$addcol",
+  "$additive", "$addmatrices", "$addrow", "$adjoin", "$adjoint", "$adjust_external_format",
+  "$algdelta", "$algebraic", "$algepsilon", "$algexact", "$algfac", "$algnorm", "$algsys",
+  "$algtrace", "$alias", "$aliases", "$all", "$allbut", "$allroots", "$aload_mac",
+  "$alpha", "$alphabet", "$alphabetic", "$alphacharp", "$alphanumericp", "$alt_format_prompt",
+  "$analytic", "$and", "$announce_rules_firing", "$antisymmetric", "$any", "$any_check",
+  "$append", "$appendfile", "$apply", "$apply1", "$apply2", "$apply_cycles", "$applyb1",
+  "$applyb2", "$apropos", "$args", "$arite", "$array", "$array_dimension_n", "$arrayapply",
+  "$arrayfun", "$arrayinfo", "$arraymake", "$arrays", "$arraysetapply", "$ascii",
+  "$asec", "$asech", "$asin", "$asinh", "$ask_hide_prompt", "$askequal", "$askexp",
+  "$askinteger", "$asksign", "$assign", "$assoc", "$assoc_legendre_p", "$assoc_legendre_q",
+  "$assume", "$assume_external_byte_order", "$assume_pos", "$assume_pos_pred", "$assumescalar",
+  "$asterisk", "$asymp", "$at", "$at_difference", "$atan", "$atanh", "$atom", "$atomgrad",
+  "$atvalue", "$augcoefmatrix", "$auto", "$auto_mexpr", "$autoload", "$axes", "$azimuth",
+  "$b", "$background_color", "$backsubst", "$backtrace", "$base64", "$base64_decode",
+  "$bashindices", "$batch", "$batch_answers_from_file", "$batchload", "$bc2", "$bdiscr",
+  "$beach", "$belln", "$berlefact", "$bern", "$bernpoly", "$bessel_i", "$bessel_reduce",
+  "$besselexpand", "$beta", "$beta_args_sum_to_integer", "$beta_expand", "$bezout",
+  "$bf_find_root", "$bfallroots", "$bffac", "$bfloat", "$bfloat_approx_equal", "$bfloatp",
+  "$bfpsi", "$bfpsi0", "$bftorat", "$bftrunc", "$bfzeta", "$big", "$bigfloat_bits",
+  "$bigfloat_eps", "$bignum", "$bindtest", "$bit_and", "$bit_length", "$bit_lsh",
+  "$bit_not", "$bit_onep", "$bit_or", "$bit_rsh", "$bit_xor", "$black", "$black_and_white",
+  "$block", "$blockmatrixp", "$blue", "$bool", "$boolean", "$both", "$bothcoef",
+  "$bothcoeff", "$bottomup", "$box", "$boxchar", "$break", "$breakup", "$browser",
+  "$bug_report", "$build_info", "$buildq", "$bullet", "$c", "$cabs", "$calls", "$card_orbit",
+  "$card_stab", "$cardinality", "$cartesian_product", "$cartesian_product_list",
+  "$catch", "$cauchy_matrix", "$cauchysum", "$cbffac", "$ceiling", "$cequal", "$cequalignore",
+  "$cf", "$cfdisrep", "$cfexpand", "$cflength", "$cgreaterp", "$cgreaterpignore",
+  "$changevar", "$chaosgame", "$charat", "$charfun", "$charlist", "$charp", "$charpoly",
+  "$chebyshev_t", "$chebyshev_u", "$chi", "$chinese", "$cholesky", "$cint", "$circle",
+  "$circulant", "$cl_eval", "$clause", "$clear_rules", "$clessp", "$clesspignore",
+  "$close", "$closefile", "$coeff", "$coefmatrix", "$col", "$collapse", "$collectterms",
+  "$color", "$color_bar", "$color_bar_tics", "$color_bat_tics", "$column_reduce",
+  "$columnop", "$columnspace", "$columnswap", "$combine", "$combineflag", "$common_lisp",
+  "$commutative", "$comp2ele", "$comp2pui", "$compare", "$compfile", "$compgrind",
+  "$compile", "$compile_file", "$complete", "$completearray", "$complex", "$concat",
+  "$concat_polygons", "$conjugate", "$cons", "$const_expr", "$constant", "$constantp",
+  "$constituent", "$cont2part", "$content", "$context", "$contexts", "$contour",
+  "$contour_plot", "$contract", "$control", "$copy", "$copy_pts", "$copylist", "$copymatrix",
+  "$cos", "$cosh", "$cot", "$coth", "$crc24sum", "$cre", "$create_list", "$crering",
+  "$csc", "$csch", "$csign", "$ctranspose", "$cubrt", "$cunlisp", "$current_error",
+  "$current_let_rule_package", "$cyan", "$cyclep", "$cylindrical", "$d", "$deactivate",
+  "$debugmode", "$declare", "$declare_index_properties", "$declare_linear_operator",
+  "$declare_translated", "$declared", "$decode_float", "$decode_time", "$decreasing",
+  "$default", "$default_format_prompt", "$default_let_rule_package", "$define", "$define_opproperty",
+  "$define_variable", "$defint", "$defmatch", "$defrule", "$defstruct", "$deftaylor",
+  "$del", "$delete", "$delta", "$demo", "$demoivre", "$denom", "$depend", "$dependencies",
+  "$dependency", "$depends", "$derivabbrev", "$derivative", "$derivdegree", "$derivlist",
+  "$derivsubst", "$describe", "$desimp", "$desolve", "$determinant", "$determinant_by_lu",
+  "$detout", "$diag_matrix", "$diagmatrix", "$diamond", "$diff", "$digitcharp", "$direct",
+  "$directory", "$discrete", "$disjoin", "$disjointp", "$disolate", "$disp", "$dispflag",
+  "$dispform", "$dispfun", "$displace", "$display", "$display2d", "$display2d_unicode",
+  "$display_box_double_lines", "$display_determinant_bars", "$display_format_internal",
+  "$display_index_separator", "$display_matrix_brackets", "$display_matrix_padding_horizontal",
+  "$display_matrix_padding_vertical", "$disprule", "$dispterms", "$distrib", "$distribute_over",
+  "$divide", "$divisors", "$divsum", "$do", "$doallmxops", "$domain", "$domxexpt",
+  "$domxmxops", "$domxnctimes", "$domxplus", "$domxtimes", "$done", "$dontfactor",
+  "$dontknow", "$doscmxops", "$doscmxplus", "$dot0nscsimp", "$dot0simp", "$dot1simp",
+  "$dotassoc", "$dotconstrules", "$dotdistrib", "$dotexptsimp", "$dotident", "$dotproduct",
+  "$dots", "$dotscrules", "$double_factorial", "$dpart", "$draw", "$draw2d", "$draw3d",
+  "$draw_file", "$dumb", "$echelon", "$ecm_limit", "$ecm_limit_delta", "$ecm_max_limit",
+  "$ecm_number_of_curves", "$ed", "$ef_add", "$ef_add_table", "$ef_at", "$ef_cardinality",
+  "$ef_coeff_add", "$ef_coeff_exp", "$ef_coeff_inv", "$ef_coeff_mult", "$ef_compose",
+  "$ef_degree", "$ef_determinant", "$ef_div", "$ef_eval", "$ef_exp", "$ef_exponent",
+  "$ef_factor", "$ef_gcd", "$ef_gcdex", "$ef_get_data", "$ef_index", "$ef_info",
+  "$ef_infolist", "$ef_inv", "$ef_invert_by_lu", "$ef_irreducible", "$ef_irreducible_p",
+  "$ef_jacobi", "$ef_l2n", "$ef_l2p", "$ef_log", "$ef_matadd", "$ef_matmult", "$ef_matneg",
+  "$ef_minimal_poly", "$ef_minimal_set", "$ef_mult", "$ef_mult_table", "$ef_n2l",
+  "$ef_n2p", "$ef_neg", "$ef_norm", "$ef_normal", "$ef_normal_basis", "$ef_normal_basis_rep",
+  "$ef_normal_p", "$ef_nth_root", "$ef_order", "$ef_p2l", "$ef_p2n", "$ef_power_table",
+  "$ef_primitive", "$ef_primitive_p", "$ef_primitive_poly", "$ef_primitive_poly_p",
+  "$ef_random", "$ef_random_normal", "$ef_reduce", "$ef_reduction", "$ef_set_again",
+  "$ef_set_data", "$ef_sub", "$ef_trace", "$ef_unit_p", "$ef_unset", "$eigens_by_jacobi",
+  "$eigenvalues", "$eigenvectors", "$eivals", "$eivects", "$elapsed_real_time", "$elapsed_run_time",
+  "$ele2comp", "$ele2polynome", "$ele2pui", "$elem", "$elementof", "$elementp", "$elevation",
+  "$eliminate", "$elliptic_eu", "$else", "$elseif", "$ematrix", "$emaxima", "$emptyp",
+  "$encode_time", "$end", "$endcons", "$enter", "$entermatrix", "$entier", "$epsabs",
+  "$epsilon", "$epsrel", "$equal", "$equiv_classes", "$erf", "$erf_%iargs", "$erf_representation",
+  "$erfc", "$erfflag", "$erfi", "$errcatch", "$errexp", "$errexp1", "$errexp2", "$errexp3",
+  "$error", "$error_size", "$error_syms", "$errorcatch", "$errormsg", "$eta", "$euler",
+  "$eulerpoly", "$ev", "$eval", "$eval_string", "$eval_string_lisp", "$eval_when",
+  "$evaluated_when", "$even", "$evenfun", "$evenp", "$every", "$evflag", "$evfun",
+  "$evolution", "$evolution2d", "$exact", "$example", "$exit", "$exp", "$exp-form",
+  "$expand", "$expand_hypergeometric", "$expand_polynomials", "$expandwrt", "$expandwrt_denom",
+  "$expandwrt_factored", "$expandwrt_nonrat", "$expint", "$expintegral_hyp", "$expintegral_trig",
+  "$expintexpand", "$expintrep", "$explose", "$expon", "$exponentialize", "$expop",
+  "$expr", "$expt", "$exptdispflag", "$exptisolate", "$exptsubst", "$extremal_subset",
+  "$ez", "$ezgcd", "$facexpand", "$facout", "$facsum", "$facsum_combine", "$factcomb",
+  "$factlim", "$factor", "$factor_max_degree", "$factor_max_degree_print_warning",
+  "$factorfacsum", "$factorflag", "$factorial", "$factorial_expand", "$factorout",
+  "$factors_only", "$factorsum", "$facts", "$false", "$fast_bfloat_conversion", "$fast_bfloat_threshold",
+  "$fasttimes", "$feature", "$featurep", "$features", "$fib", "$fibtophi", "$file_output_append",
+  "$file_search", "$file_search1", "$file_search_cache", "$file_search_demo", "$file_search_ignore_dirs",
+  "$file_search_lisp", "$file_search_maxima", "$file_search_tests", "$file_search_usage",
+  "$file_type", "$file_type_lisp", "$file_type_maxima", "$file_type_wxmx", "$filename_merge",
+  "$fillarray", "$find_root", "$find_root_abs", "$find_root_error", "$find_root_rel",
+  "$find_runs", "$finite", "$first", "$firstn", "$fix", "$fixed_num_args_function",
+  "$fixnum", "$fixp", "$flatten", "$flength", "$float", "$float2bf", "$float_approx_equal",
+  "$float_approx_equal_tolerance", "$float_bits", "$float_eps", "$float_infinity_p",
+  "$float_nan_p", "$float_precision", "$float_sign", "$floatnum", "$floatnump", "$floatp",
+  "$flonum", "$floor", "$flush_output", "$fool", "$for", "$forget", "$fortindent",
+  "$fortmx", "$fortran", "$fortspaces", "$fourth", "$fposition", "$fpprec", "$fpprintprec",
+  "$freeof", "$freshline", "$from", "$frontend", "$full_listify", "$fullmap", "$fullmapl",
+  "$fullratsimp", "$fullratsubst", "$fullsetify", "$funcsolve", "$function", "$functional",
+  "$functions", "$fundef", "$funmake", "$gamma", "$gamma_expand", "$gamma_incomplete",
+  "$gamma_incomplete_lower", "$gammalim", "$garbage_collect", "$gauss", "$gausselim",
+  "$gcd", "$gcdex", "$gcfactor", "$gctime", "$gen_laguerre", "$general", "$generalring",
+  "$genfact", "$genindex", "$genmatrix", "$gensumnum", "$gensym", "$geomview", "$geomview_command",
+  "$get", "$get_index_properties", "$get_lu_factors", "$get_output_stream_string",
+  "$get_pixel", "$get_plot_option", "$get_range", "$get_tex_environment", "$get_tex_environment_default",
+  "$gf_add", "$gf_add_table", "$gf_at", "$gf_balanced", "$gf_cantor_zassenhaus",
+  "$gf_cardinality", "$gf_characteristic", "$gf_coeff_limit", "$gf_compose", "$gf_degree",
+  "$gf_determinant", "$gf_div", "$gf_eval", "$gf_exp", "$gf_exponent", "$gf_factor",
+  "$gf_gcd", "$gf_gcdex", "$gf_get_data", "$gf_index", "$gf_info", "$gf_infolist",
+  "$gf_inv", "$gf_invert_by_lu", "$gf_irreducible", "$gf_irreducible_p", "$gf_jacobi",
+  "$gf_l2n", "$gf_l2p", "$gf_log", "$gf_logs", "$gf_make_arrays", "$gf_make_logs",
+  "$gf_matadd", "$gf_matinv", "$gf_matmult", "$gf_matneg", "$gf_minimal_poly", "$gf_minimal_set",
+  "$gf_mult", "$gf_mult_table", "$gf_n2l", "$gf_n2p", "$gf_neg", "$gf_norm", "$gf_normal",
+  "$gf_normal_basis", "$gf_normal_basis_rep", "$gf_normal_p", "$gf_nth_root", "$gf_order",
+  "$gf_p2l", "$gf_p2n", "$gf_power_table", "$gf_powers", "$gf_primitive", "$gf_primitive_p",
+  "$gf_primitive_poly", "$gf_primitive_poly_p", "$gf_random", "$gf_random_normal",
+  "$gf_rat", "$gf_reduce", "$gf_reduction", "$gf_set", "$gf_set_again", "$gf_set_data",
+  "$gf_sub", "$gf_symmetric", "$gf_trace", "$gf_unit_p", "$gf_unset", "$gf_zech_logs",
+  "$gfactor", "$gfactorsum", "$global", "$globalsolve", "$gnuplot", "$gnuplot_4_0",
+  "$gnuplot_close", "$gnuplot_command", "$gnuplot_curve_styles", "$gnuplot_curve_titles",
+  "$gnuplot_default_term_command", "$gnuplot_dumb_term_command", "$gnuplot_file_args",
+  "$gnuplot_out_file", "$gnuplot_pdf_term_command", "$gnuplot_pipes", "$gnuplot_pm3d",
+  "$gnuplot_png_term_command", "$gnuplot_postamble", "$gnuplot_preamble", "$gnuplot_ps_term_command",
+  "$gnuplot_replot", "$gnuplot_reset", "$gnuplot_restart", "$gnuplot_script_file",
+  "$gnuplot_send", "$gnuplot_start", "$gnuplot_strings", "$gnuplot_svg_background",
+  "$gnuplot_svg_term_command", "$gnuplot_term", "$gnuplot_view_args", "$go", "$good_pivot",
+  "$grad", "$gradef", "$gradefs", "$gradient", "$gray", "$green", "$grey", "$grid",
+  "$grid2d", "$grind", "$grindswitch", "$gruntz", "$guess_exact_value", "$halfangles",
+  "$hankel", "$has_key", "$hash_table", "$hashed", "$help", "$herald_package", "$hermite",
+  "$hessian", "$hgfpoly", "$hgfred", "$hilbert_matrix", "$hipow", "$hipow_gzero",
+  "$homog_hack", "$horner", "$host", "$hstep", "$hsv", "$html", "$hue", "$hypergeometric_regularized",
+  "$hypergeometric_representation", "$hypergeometric_simp", "$hypergeometric_u",
+  "$i", "$ibase", "$ic1", "$ic2", "$ident", "$identfor", "$identity", "$if", "$ifactor_verbose",
+  "$ifactors", "$ifs", "$ilt", "$im", "$imaginary", "$imagpart", "$imaxima", "$impulses",
+  "$in", "$in_exactly_one", "$in_netmath", "$inchar", "$inconsistent", "$increasing",
+  "$ind", "$inexact", "$inf", "$inferred_encoding", "$infeval", "$infinity", "$infix",
+  "$inflag", "$info", "$infolists", "$initial", "$inlabels", "$inpart", "$input",
+  "$inrt", "$intanalysis", "$integer", "$integer_decode_float", "$integer_partitions",
+  "$integerp", "$integervalued", "$integral", "$integrate", "$integrate_use_rootsof",
+  "$integration_constant", "$integration_constant_counter", "$interpolate", "$intersect",
+  "$intersection", "$intervalp", "$intfaclim", "$intopois", "$intosum", "$inv_mod",
+  "$inverse", "$invert", "$invert_by_adjoint", "$invert_by_adjoint_size_limit", "$invert_by_gausselim",
+  "$invert_by_lu", "$invert_method", "$inverx", "$iota", "$irrational", "$is", "$is-boole-eval",
+  "$is-boole-verify", "$is_power_of_two", "$isolate", "$isolate_wrt_times", "$isqrt",
+  "$iterations", "$j", "$jacobi", "$jacobi_p", "$jacobian", "$join", "$julia", "$k",
+  "$kappa", "$kbateman", "$keepfloat", "$kelliptic", "$kill", "$killcontext", "$kind",
+  "$known_index_properties", "$kostka", "$kron_delta", "$kronecker_product", "$krylov_matrix",
+  "$l", "$label", "$labels", "$laguerre", "$lambda", "$laplace", "$largest_float",
+  "$largest_negative_float", "$lassociative", "$last", "$lastn", "$lcharp", "$lcm",
+  "$ldefint", "$ldisp", "$ldisplay", "$learndata", "$least_negative_float", "$least_negative_normalized_float",
+  "$least_positive_float", "$least_positive_normalized_float", "$leftjust", "$legend",
+  "$legendre_p", "$legendre_q", "$length", "$let", "$let_rule_packages", "$letrat",
+  "$letrules", "$letsimp", "$letvarsimp", "$levels", "$lfreeof", "$lgtreillis", "$lhospitallim",
+  "$lhs", "$li", "$liflag", "$lighting", "$limit", "$limitdomain", "$limlst", "$limsubst",
+  "$linalg_rank", "$linear", "$linear2", "$linechar", "$linel", "$linelabels", "$linenum",
+  "$lines", "$linespoints", "$linsimp", "$linsolve", "$linsolve_by_lu", "$linsolve_params",
+  "$linsolvewarn", "$lisp", "$lisp_macro", "$lisp_name", "$lisp_print", "$lisp_version",
+  "$lispdisp", "$list", "$list_matrix_entries", "$listarith", "$listarray", "$listconstvars",
+  "$listdummyvars", "$listify", "$listofvars", "$listp", "$lmax", "$lmin", "$lmxchar",
+  "$load", "$load_package", "$load_pathname", "$loadarrays", "$loadfile", "$loadprint",
+  "$local", "$locate_matrix_entry", "$log", "$log_gamma", "$logabs", "$logarc", "$logconcoeffp",
+  "$logcontract", "$logexpand", "$lognegint", "$logsimp", "$logx", "$logy", "$loop",
+  "$lopow", "$lowercasep", "$lozenge", "$lpart", "$lratsubst", "$lreduce", "$lsum",
+  "$ltreillis", "$lu", "$lu_backsub", "$lu_factor", "$lucas", "$m", "$m1pbranch",
+  "$macro", "$macroexpand", "$macroexpand1", "$macroexpansion", "$macros", "$magenta",
+  "$mainvar", "$make_array", "$make_elliptic_e", "$make_elliptic_f", "$make_level_picture",
+  "$make_random_state", "$make_rgb_picture", "$make_string_input_stream", "$make_string_output_stream",
+  "$make_transform", "$makefact", "$makegamma", "$makelist", "$makeset", "$mandelbrot",
+  "$manual_demo", "$map", "$mapatom", "$maperror", "$maplist", "$mapprint", "$mapset",
+  "$mat_cond", "$mat_fullunblocker", "$mat_norm", "$mat_trace", "$mat_unblocker",
+  "$matchdeclare", "$matchfix", "$matrix", "$matrix_element_add", "$matrix_element_mult",
+  "$matrix_element_transpose", "$matrix_sign", "$matrix_size", "$matrixexp", "$matrixfun",
+  "$matrixmap", "$matrixp", "$max", "$max_fpprec", "$max_message", "$maxapplydepth",
+  "$maxapplyheight", "$maxfpprintprec", "$maxima", "$maxima_fexpr", "$maxima_frontend",
+  "$maxima_frontend_bugreportinfo", "$maxima_frontend_version", "$maxima_objdir",
+  "$maxima_special_form", "$maxima_tempdir", "$maxima_userdir", "$maxmin", "$maxmin_effort",
+  "$maxnegex", "$maxp1", "$maxposex", "$maxpsifracdenom", "$maxpsifracnum", "$maxpsinegint",
+  "$maxpsiposint", "$maxtaydiff", "$maxtayorder", "$maybe", "$maybe-boole-eval",
+  "$maybe-boole-verify", "$md5sum", "$mdebug_print_length", "$meaningless", "$member",
+  "$mesh_lines_color", "$mgf1_sha1", "$min", "$minf", "$minfactorial", "$minor",
+  "$minus", "$mkey", "$mod", "$mode", "$mode_check_errorp", "$mode_check_warnp",
+  "$mode_checkp", "$mode_declare", "$mode_identity", "$modedeclare", "$modulus",
+  "$moebius", "$mon2schur", "$monochromatic", "$moore_penrose_pseudoinverse", "$most_negative_float",
+  "$most_positive_float", "$mu", "$multi", "$multi_elem", "$multi_orbit", "$multi_pui",
+  "$multinomial", "$multinomial_coeff", "$multiple_value_return", "$multiple_values",
+  "$multiplicative", "$multiplicities", "$multiplot_mode", "$multsym", "$multthru",
+  "$mx0simp", "$myoptions", "$n", "$nabla", "$nalgfac", "$nary", "$neg", "$negative",
+  "$negative_picture", "$negdistrib", "$negsumdispflag", "$new", "$newcontext", "$newdet",
+  "$newline", "$next", "$next_prime", "$nextlayerfactor", "$nfloat", "$niceindices",
+  "$niceindicespref", "$no", "$no_default", "$noaxes", "$nobox", "$nocolor_bar",
+  "$nocolor_bat_tics", "$noeval", "$nofeature", "$nofix", "$nognuplot_strings", "$nognuplot_svg_background",
+  "$nogrid2d", "$nointegrate", "$nolabels", "$nolegend", "$nolighting", "$nologx",
+  "$nology", "$nomesh_lines", "$non0", "$nonarray", "$none", "$noninteger", "$nonnegintegerp",
+  "$nonscalar", "$nonscalarp", "$nonscalars", "$nonumfactor", "$nonz", "$nonzero",
+  "$nopalette", "$noplot_realpart", "$noprincipal", "$noprint", "$norepeat", "$norun_viewer",
+  "$nosame_xy", "$nosame_xyz", "$nostring", "$not", "$not_done", "$not_evaluated_when",
+  "$not_set_yet", "$notcomparable", "$notequal", "$notransform_xy", "$noun", "$noundisp",
+  "$nounify", "$nouns", "$noxlabel", "$noxtics", "$noylabel", "$noytics", "$nozlabel",
+  "$noztics", "$nroots", "$nset", "$nterms", "$nthroot", "$nticks", "$nu", "$nullity",
+  "$nullspace", "$num", "$num_denom", "$num_distinct_partitions", "$num_partitions",
+  "$number", "$number_to_octets", "$numberp", "$numer", "$numer_pbranch", "$numerval",
+  "$numfactor", "$nummod", "$nusum", "$nz", "$nzeta", "$nzetai", "$nzetar", "$obase",
+  "$object", "$octets_to_number", "$octets_to_oid", "$octets_to_string", "$odd",
+  "$oddfun", "$oddp", "$ode2", "$off", "$oid_to_octets", "$old_stderr", "$old_stdout",
+  "$omega", "$omicron", "$on", "$only", "$op", "$opena", "$opena_binary", "$openr",
+  "$openr_binary", "$openw", "$openw_binary", "$operator", "$operatorp", "$opproperties",
+  "$opsubst", "$optimize", "$optimprefix", "$optimwarn", "$options", "$optionset",
+  "$or", "$orbit", "$orbits", "$ordergreat", "$ordergreatp", "$ordering", "$orderless",
+  "$orderlessp", "$ordermagnitudep", "$orthogonal_complement", "$orthopoly_recur",
+  "$orthopoly_weight", "$outative", "$outchar", "$outermap", "$outlabels", "$outofpois",
+  "$output_format_for_help", "$p", "$packagefile", "$pade", "$palette", "$par", "$parabolic_cylinder_d",
+  "$parametric", "$parse_string", "$parse_timedate", "$part", "$part2cont", "$partfrac",
+  "$partition", "$partition_set", "$partpol", "$partswitch", "$pathname_directory",
+  "$pathname_name", "$pathname_type", "$pderivop", "$pdf_file", "$perm_cycles", "$perm_decomp",
+  "$perm_inverse", "$perm_length", "$perm_lex_next", "$perm_lex_rank", "$perm_lex_unrank",
+  "$perm_next", "$perm_parity", "$perm_rank", "$perm_undecomp", "$perm_unrank", "$permanent",
+  "$permp", "$perms", "$perms_lex", "$permult", "$permut", "$permutations", "$permute",
+  "$pfactoralg", "$pfeformat", "$pfet", "$phi", "$pi", "$pickapart", "$picture_equalp",
+  "$picturep", "$piece", "$playback", "$plot2d", "$plot3d", "$plot_format", "$plot_options",
+  "$plot_realpart", "$plotdf", "$plotepsilon", "$ploteq", "$plus", "$pn", "$png_file",
+  "$pnz", "$pochhammer", "$point_type", "$pointbound", "$points", "$pois1", "$poisctimes",
+  "$poisdiff", "$poisexpt", "$poisint", "$poislim", "$poismap", "$poisplus", "$poissimp",
+  "$poissquare", "$poissubst", "$poistimes", "$poistrim", "$poisz", "$polar_to_xy",
+  "$polarform", "$pollard_pm1_limit", "$pollard_pm1_limit_step", "$pollard_pm1_tests",
+  "$pollard_rho_limit", "$pollard_rho_limit_step", "$pollard_rho_tests", "$poly_discriminant",
+  "$polydecomp", "$polyfactor", "$polygon", "$polymod", "$polynome2ele", "$polynomialp",
+  "$polysign", "$polytocompanion", "$pop", "$pos", "$posfun", "$positive", "$postfix",
+  "$postsubscript", "$postsuperscript", "$power_mod", "$powerdisp", "$powerseries",
+  "$powerset", "$pred", "$prederror", "$predset", "$prefer_d", "$prefer_gamma_incomplete",
+  "$prefer_whittaker", "$prefix", "$presubscript", "$presuperscript", "$prev_prime",
+  "$primelmt", "$primep", "$primep_number_of_tests", "$primes", "$print", "$printf",
+  "$printfile", "$printpois", "$printprops", "$printvarlist", "$prod", "$prodrac",
+  "$product", "$programmode", "$prompt", "$properties", "$props", "$propvars", "$ps",
+  "$ps_file", "$psexpand", "$psi", "$pslq_integer_relation", "$pstream", "$psubst",
+  "$psubstitute", "$ptriangularize", "$ptriangularize_with_proviso", "$pui", "$pui2comp",
+  "$pui2ele", "$pui2polynome", "$pui_direct", "$puireduc", "$punt_nil", "$push",
+  "$put", "$pwilt", "$pz", "$q", "$qput", "$quad_control", "$quad_qag", "$quad_qagi",
+  "$quad_qagp", "$quad_qags", "$quad_qawc", "$quad_qawf", "$quad_qawo", "$quad_qaws",
+  "$quit", "$qunit", "$quotient", "$r", "$radcan", "$radexpand", "$radsubstflag",
+  "$rainbow", "$random", "$random_normal", "$random_perm", "$random_permutation",
+  "$rank", "$ranks", "$rassociative", "$rat", "$ratalgdenom", "$ratcoef", "$ratcoeff",
+  "$ratdenom", "$ratdenomdivide", "$ratdiff", "$ratdisrep", "$ratepsilon", "$ratexpand",
+  "$ratfac", "$rational", "$rationalize", "$ratmx", "$ratnum", "$ratnumer", "$ratnump",
+  "$ratp", "$ratprint", "$ratsimp", "$ratsimpexpons", "$ratsubst", "$ratvars", "$ratvarswitch",
+  "$ratweight", "$ratweights", "$ratwtlvl", "$read", "$read_array", "$read_binary_array",
+  "$read_binary_list", "$read_binary_matrix", "$read_hashed_array", "$read_lisp_array",
+  "$read_list", "$read_matrix", "$read_maxima_array", "$read_nested_list", "$read_xpm",
+  "$readbyte", "$readchar", "$readline", "$readonly", "$real", "$real_imag_part",
+  "$realonly", "$realpart", "$realroots", "$rearray", "$recognized_encoding_p", "$rectform",
+  "$red", "$redundant", "$refcheck", "$regex_compile", "$regex_match", "$regex_match_pos",
+  "$regex_split", "$regex_subst", "$regex_subst_first", "$relerr", "$rem", "$remainder",
+  "$remarray", "$rembox", "$remfunction", "$remlet", "$remove", "$remove_index_properties",
+  "$remove_plot_option", "$remrule", "$remvalue", "$report_synerr_info", "$report_synerr_line",
+  "$request_rational_matrix", "$require_integer", "$require_list", "$require_matrix",
+  "$require_nonempty_matrix", "$require_posinteger", "$require_real_symmetric_matrix",
+  "$require_ring", "$require_selfadjoint_matrix", "$require_square_matrix", "$require_symbol",
+  "$require_symmetric_matrix", "$require_unblockedmatrix", "$rescan", "$reset", "$reset_plot_options",
+  "$reset_verbosely", "$residue", "$resimplify", "$resolvante", "$resolvante_alternee1",
+  "$resolvante_bipartite", "$resolvante_diedrale", "$resolvante_klein", "$resolvante_klein3",
+  "$resolvante_produit_sym", "$resolvante_unitaire", "$resolvante_vierer", "$rest",
+  "$resultant", "$return", "$reveal", "$reverse", "$rgb2level", "$rho", "$rhs", "$risch",
+  "$rk", "$rmxchar", "$romberg", "$room", "$rootsconmode", "$rootscontract", "$rootsepsilon",
+  "$rootsof", "$rotation1", "$round", "$row", "$rowop", "$rowswap", "$rreduce", "$rule",
+  "$rules", "$ruletype", "$run_testsuite", "$run_viewer", "$runtime", "$same_xy",
+  "$same_xyz", "$sample", "$saturation", "$save", "$save_primes", "$savedef", "$savefactors",
+  "$scalar", "$scalarmatrix", "$scalarmatrixp", "$scalarp", "$scale_float", "$scaled_bessel_i",
+  "$scaled_bessel_i0", "$scaled_bessel_i1", "$scanmap", "$scene", "$schur2comp",
+  "$sconcat", "$scopy", "$scsimp", "$sdowncase", "$sec", "$sech", "$second", "$sequal",
+  "$sequalignore", "$set", "$set_draw_defaults", "$set_partitions", "$set_plot_option",
+  "$set_random_state", "$set_tex_environment", "$set_tex_environment_default", "$setcheck",
+  "$setcheckbreak", "$setdiff", "$setdifference", "$setelmx", "$setequalp", "$setify",
+  "$setp", "$setup_autoload", "$setval", "$sexplode", "$sgreaterp", "$sgreaterpignore",
+  "$sha1sum", "$sha256sum", "$share_testsuite_files", "$show_hash_array", "$show_openplot",
+  "$showratvars", "$showtime", "$sigma", "$sign", "$signbfloat", "$signum", "$similaritytransform",
+  "$simp", "$simplode", "$simpproduct", "$simpsum", "$simtran", "$sin", "$sinh",
+  "$sinsert", "$sinvertcase", "$slength", "$slessp", "$slesspignore", "$slommel",
+  "$slow", "$smake", "$smismatch", "$solid", "$solve", "$solve_congruences", "$solvedecomposes",
+  "$solveexplicit", "$solvefactors", "$solvenullwarn", "$solveradcan", "$solvetrigwarn",
+  "$some", "$somrac", "$sort", "$sparse", "$specint", "$spectral_rep", "$spherical",
+  "$spherical_bessel_j", "$spherical_bessel_y", "$spherical_hankel1", "$spherical_hankel2",
+  "$spherical_harmonic", "$spherical_to_xyz", "$splice", "$split", "$splitfield",
+  "$spmod", "$sposition", "$sprint", "$sqfr", "$sqrt", "$sqrtdenest", "$sqrtdispflag",
+  "$square", "$sremove", "$sremovefirst", "$sreverse", "$ssearch", "$ssort", "$sstatus",
+  "$ssubst", "$ssubstfirst", "$staircase", "$stardisp", "$status", "$stderr", "$stdin",
+  "$stdout", "$step", "$stirling1", "$stirling2", "$strdisp", "$strim", "$striml",
+  "$strimr", "$string", "$string_to_octets", "$string_to_regex", "$stringdisp", "$stringout",
+  "$stringp", "$structures", "$style", "$sublis", "$sublis_apply_lambda", "$sublist",
+  "$sublist_indices", "$submatrix", "$subnumsimp", "$subres", "$subset", "$subsetp",
+  "$subst", "$substinpart", "$substitute", "$substpart", "$substring", "$subvar",
+  "$subvarp", "$sum", "$sumcontract", "$sumexpand", "$sumsplitfact", "$supcase",
+  "$supcontext", "$super", "$svg_file", "$sylvester_matrix", "$symbolp", "$symdiff",
+  "$symmdifference", "$symmetric", "$system", "$t", "$tab", "$take_channel", "$tan",
+  "$tanh", "$tau", "$taylor", "$taylor_logexpand", "$taylor_order_coefficients",
+  "$taylor_simplifier", "$taylor_truncate_polynomials", "$taylordef", "$taylordepth",
+  "$taylorinfo", "$taylorp", "$taytorat", "$tcl_output", "$tcontract", "$tellrat",
+  "$tellrats", "$tellsimp", "$tellsimpafter", "$terminated", "$testsuite_files",
+  "$tex", "$tex1", "$texend", "$texinit", "$texput", "$text", "$then", "$theta",
+  "$third", "$throw", "$thru", "$time", "$time/call", "$timedate", "$timer", "$timer_devalue",
+  "$timer_info", "$timer_reset", "$times", "$timestamp", "$title", "$tldefint", "$tlimit",
+  "$tlimswitch", "$tminverse", "$tmlin", "$tmlinsolve", "$tmnewdet", "$to_cl", "$to_lisp",
+  "$todd_coxeter", "$todd_coxeter_state", "$toeplitz", "$tokens", "$tomato", "$topdown",
+  "$total", "$totaldisrep", "$totaltime", "$totient", "$tpartpol", "$tr_array_as_ref",
+  "$tr_bind_mode_hook", "$tr_bound_function_applyp", "$tr_exponent", "$tr_file_tty_messagesp",
+  "$tr_float_can_branch_complex", "$tr_function_call_default", "$tr_numer", "$tr_optimize_max_loop",
+  "$tr_state_vars", "$tr_true_name_of_file_being_translated", "$tr_warn_bad_function_calls",
+  "$tr_warn_fexpr", "$tr_warn_meval", "$tr_warn_mode", "$tr_warn_undeclared", "$tr_warn_undefined_variable",
+  "$tr_warnings_get", "$trace", "$trace2f1", "$trace_break_arg", "$trace_it", "$trace_max_indent",
+  "$trace_options", "$trace_safety", "$transform_xy", "$transfun", "$translate",
+  "$translate_fast_arrays", "$translate_file", "$transload", "$transpose", "$transrun",
+  "$tree_reduce", "$treillis", "$treinat", "$triangle", "$triangularize", "$trigexpand",
+  "$trigexpandplus", "$trigexpandtimes", "$triginverses", "$trigrat", "$trigreduce",
+  "$trigsign", "$trigsimp", "$true", "$trunc", "$truncate", "$ttyoff", "$type", "$u",
+  "$ubuntu", "$uk", "$ultraspherical", "$und", "$undefined", "$underflow", "$unicode",
+  "$unicode_to_utf8", "$union", "$unique", "$unit_in_last_place", "$unit_step", "$unknown",
+  "$unknown?", "$unlabeled", "$unlabelled", "$unless", "$unorder", "$unsum", "$untellrat",
+  "$untimer", "$untrace", "$untrace_it", "$uppercasep", "$upsilon", "$url_base",
+  "$use_fast_arrays", "$useminmax", "$utf8_to_unicode", "$v", "$value", "$value_check",
+  "$values", "$vandermonde_matrix", "$var", "$variable_num_args_function", "$vect_cross",
+  "$verbify", "$verbose", "$verify_html_index", "$version", "$w", "$warning", "$wedge",
+  "$while", "$whittaker_m", "$whittaker_w", "$window", "$wise", "$with_default_2d_display",
+  "$with_stdout", "$write_binary_data", "$write_data", "$writebyte", "$writefile",
+  "$x", "$xaxis", "$xbounds", "$xi", "$xlabel", "$xmaxima", "$xmaxima_plot_command",
+  "$xreduce", "$xthru", "$xtics", "$xvar", "$xy_scale", "$y", "$yaxis", "$ybounds",
+  "$yes", "$ylabel", "$ytics", "$yvar", "$yx_ratio", "$z", "$z1", "$z2", "$zero",
+  "$zero_fun", "$zeroa", "$zerob", "$zerobern", "$zeroequiv", "$zerofor", "$zeroim",
+  "$zeromatrix", "$zeromatrixp", "$zeta", "$zeta%pi", "$zlabel", "$zmin", "$zn_add_table",
+  "$zn_carmichael_lambda", "$zn_characteristic_factors", "$zn_determinant", "$zn_factor_generators",
+  "$zn_invert_by_lu", "$zn_log", "$zn_mult_table", "$zn_nth_root", "$zn_order", "$zn_power_table",
+  "$zn_primroot", "$zn_primroot_limit", "$zn_primroot_p", "$zn_primroot_pretest",
+  "$zn_primroot_verbose", "$znz", "$ztics", "${", "$}", "$~", "%", "%$/#&", "%$etest",
+  "%%", "%%pretty-fname", "%%simpflag", "%%taylor-index%%", "%@", "%a*", "%acos",
+  "%acosh", "%acot", "%acoth", "%acsc", "%acsch", "%airy_ai", "%airy_bi", "%airy_dai",
+  "%airy_dbi", "%asec", "%asech", "%asin", "%asinh", "%at", "%at_difference", "%atan",
+  "%atan2", "%atanh", "%bern", "%bessel_i", "%bessel_j", "%bessel_k", "%bessel_y",
+  "%beta", "%beta_incomplete", "%beta_incomplete_generalized", "%beta_incomplete_regularized",
+  "%bigfloat", "%binomial", "%build_info", "%buildq", "%cabs", "%carg", "%carlson_rc",
+  "%carlson_rd", "%ceiling", "%cff-a", "%cff-actuals", "%cff-nargs", "%cff-numer",
+  "%cff-result", "%cff-saved", "%cff-subscripted", "%cff-symbols", "%cff-v", "%cff-vals",
+  "%cff-vars", "%charfun", "%coerce-float-fun", "%coerce-float-fun-check-args", "%cos",
+  "%cosh", "%cot", "%coth", "%csc", "%csch", "%del", "%deriv", "%derivative", "%determinant",
+  "%diff", "%dim", "%double_factorial", "%e", "%e-arg", "%e-arg-diff", "%e-arg-diff-lim",
+  "%e-arg-exp-lim", "%e-case-lin", "%e-case-quad", "%e-integer-coeff", "%e-right-placep",
+  "%e-val", "%e^-generalized_lambert_w", "%e^-lambert_w", "%e^-x/x", "%e^-z*z^",
+  "%e^inverse_erf", "%e^inverse_erfc", "%e^x/x$", "%einvolve", "%einvolve-var", "%einvolve01",
+  "%einvolve01-var", "%elliptic_e", "%elliptic_ec", "%elliptic_eu", "%elliptic_f",
+  "%elliptic_kc", "%elliptic_pi", "%equal", "%erf", "%erf_generalized", "%erfc",
+  "%erfi", "%especial", "%etolog", "%euler", "%exp", "%expintegral_chi", "%expintegral_ci",
+  "%expintegral_e", "%expintegral_e1", "%expintegral_ei", "%expintegral_li", "%expintegral_shi",
+  "%expintegral_si", "%false%", "%find-root", "%floor", "%fresnel_c", "%fresnel_s",
+  "%gamma", "%gamma-incomplete", "%gamma_incomplete", "%gamma_incomplete_generalized",
+  "%gamma_incomplete_lower", "%gamma_incomplete_regularized", "%gcd", "%gen_laguerre",
+  "%generalized_lambert_w", "%genfact", "%hankel_1", "%hankel_2", "%hermite", "%hstep",
+  "%hypergeometric", "%i", "%i-out-of-denom", "%i-outside-abs-p", "%ilt", "%imagpart",
+  "%inf", "%initiallearnflag", "%integrate", "%inverse_erf", "%inverse_erfc", "%inverse_jacobi_cd",
+  "%inverse_jacobi_cn", "%inverse_jacobi_cs", "%inverse_jacobi_dc", "%inverse_jacobi_dn",
+  "%inverse_jacobi_ds", "%inverse_jacobi_nc", "%inverse_jacobi_nd", "%inverse_jacobi_ns",
+  "%inverse_jacobi_sc", "%inverse_jacobi_sd", "%inverse_jacobi_sn", "%inverx", "%is",
+  "%itopot", "%jacobi_am", "%jacobi_cd", "%jacobi_cn", "%jacobi_cs", "%jacobi_dc",
+  "%jacobi_dn", "%jacobi_ds", "%jacobi_nc", "%jacobi_nd", "%jacobi_ns", "%jacobi_sc",
+  "%jacobi_sd", "%jacobi_sn", "%k", "%kron_delta", "%laguerre", "%lambert_w", "%laplace",
+  "%li", "%limit", "%ln", "%log", "%log_gamma", "%lsum", "%m", "%mabs", "%make-polygon",
+  "%mand", "%mangle", "%marrow", "%matrix", "%max", "%maybe", "%mbox", "%mcomma",
+  "%mcond", "%mdefine", "%mdefmacro", "%mdo", "%mdoin", "%mequal", "%mexpt", "%mfactorial",
+  "%mgeqp", "%mgreaterp", "%min", "%mlabel", "%mlabox", "%mleqp", "%mlessp", "%mlist",
+  "%mminus", "%mncexpt", "%mnctimes", "%mnot", "%mnotequal", "%mor", "%mplus", "%mprogn",
+  "%mquote", "%mquotient", "%mset", "%msetq", "%mtext", "%mtimes", "%n", "%newdet",
+  "%notequal", "%p%i", "%permanent", "%pi", "%pi*csc", "%pi*log", "%pi*n", "%pi*z",
+  "%pi*z^2", "%pi//2", "%pi//4", "%pi2", "%piargs", "%piargs-csc/sec", "%piargs-offset",
+  "%piargs-sin/cos", "%piargs-tan/cot", "%plog", "%powerseries", "%product", "%r",
+  "%random-double-float", "%random-integer", "%random-single-float", "%rat", "%realpart",
+  "%residue", "%risch", "%round", "%sec", "%sech", "%setup_autoload", "%signum",
+  "%sin", "%sinc", "%sinh", "%specint", "%sqrt", "%struve_h", "%struve_l", "%sum",
+  "%tan", "%tanh", "%to", "%to$", "%transpose", "%true%", "%truncate", "%unit_step",
+  "%var", "%zeta",
 ]
-

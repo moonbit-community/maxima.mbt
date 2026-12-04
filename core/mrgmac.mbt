@@ -62,21 +62,17 @@ fn define_mode(name : Value, desc : Value) -> Value raise {
 /// The lambda list and declaration of the generated expanders:
 /// (lambda (x &optional env) (declare (ignore env)) . body)
 fn mrgmac__expander(body : Value) -> Value {
-  list_star(
-    [
-      q_lambda,
-      list3(q_x, mrgmac__q_amp_optional, q_env),
-      list2(q_declare, list2(q_ignore, q_env)),
-      body,
-    ],
-  )
+  list_star([
+    q_lambda,
+    list3(q_x, mrgmac__q_amp_optional, q_env),
+    list2(q_declare, list2(q_ignore, q_env)),
+    body,
+  ])
 }
 
 ///|
 fn defc(desc : Value) -> Value raise {
-  with_special(q_bas, q_x, fn() raise {
-    mrgmac__expander(list1(defc1(desc)))
-  })
+  with_special(q_bas, q_x, fn() raise { mrgmac__expander(list1(defc1(desc))) })
 }
 
 ///|
@@ -129,8 +125,7 @@ fn mrgmac__note_selector(sel_ : Value, mode_ : Value) -> Unit raise {
   let name = symval(q_name)
   putprop(sel_, cons(cons(name, mode_), zl_get(sel_, q_modes)), q_modes)
   |> ignore
-  putprop(name, cons(cons(sel_, mode_), zl_get(name, q_sels)), q_sels)
-  |> ignore
+  putprop(name, cons(cons(sel_, mode_), zl_get(name, q_sels)), q_sels) |> ignore
   if symval(q_selector).truthy() {
     define_macro(sel_, q_selector) |> ignore
   }
@@ -143,10 +138,7 @@ fn defs1(desc : Value, bas : Value, result : Value) -> Value raise {
   } else if eq(q_selector, car(desc)) {
     mrgmac__note_selector(second(desc), third(desc))
     cons(
-      list2(
-        list3(q_eq, mrgmac__quote(second(desc)), list2(q_third, q_x)),
-        bas,
-      ),
+      list2(list3(q_eq, mrgmac__quote(second(desc)), list2(q_third, q_x)), bas),
       result,
     )
   } else if eq(q_atom, car(desc)) {
@@ -155,15 +147,13 @@ fn defs1(desc : Value, bas : Value, result : Value) -> Value raise {
     }
     cons(
       list2(
-        list(
-          [
-            q_member,
-            list2(q_third, q_x),
-            mrgmac__quote(mapcar(x => second(x), cdr(desc))),
-            kw("test"),
-            list2(q_function, q_eq),
-          ],
-        ),
+        list([
+          q_member,
+          list2(q_third, q_x),
+          mrgmac__quote(mapcar(x => second(x), cdr(desc))),
+          kw("test"),
+          list2(q_function, q_eq),
+        ]),
         list4(
           q_list,
           mrgmac__quote(q_zl_get),
@@ -199,7 +189,12 @@ fn defa(desc : Value) -> Value raise {
 }
 
 ///|
-fn defa1(desc : Value, bas : Value, cdr_ : Value, result : Value) -> Value raise {
+fn defa1(
+  desc : Value,
+  bas : Value,
+  cdr_ : Value,
+  result : Value,
+) -> Value raise {
   if atom(desc) {
     result
   } else if eq(q_selector, car(desc)) {
@@ -215,25 +210,20 @@ fn defa1(desc : Value, bas : Value, cdr_ : Value, result : Value) -> Value raise
       )
     }
     cons(
-      list2(
-        list3(q_eq, mrgmac__quote(second(desc)), list2(q_third, q_x)),
-        bas,
-      ),
+      list2(list3(q_eq, mrgmac__quote(second(desc)), list2(q_third, q_x)), bas),
       result,
     )
   } else if eq(q_atom, car(desc)) {
     list1(
       list2(
         t,
-        list(
-          [
-            q_list,
-            mrgmac__quote(q_cput),
-            list2(q_second, q_x),
-            list2(q_fourth, q_x),
-            list3(q_list, mrgmac__quote(q_quote), list2(q_third, q_x)),
-          ],
-        ),
+        list([
+          q_list,
+          mrgmac__quote(q_cput),
+          list2(q_second, q_x),
+          list2(q_fourth, q_x),
+          list3(q_list, mrgmac__quote(q_quote), list2(q_third, q_x)),
+        ]),
       ),
     )
   } else if eq(q_cons, car(desc)) {
@@ -436,10 +426,5 @@ fn sto(x : Value) -> Value raise {
 
 ///|
 fn init_mrgmac() -> Unit raise {
-  putprop(
-    q_mode,
-    list3(mrgmac__q_c_mode, q_s_mode, q_a_mode),
-    q_mode,
-  )
-  |> ignore
+  putprop(q_mode, list3(mrgmac__q_c_mode, q_s_mode, q_a_mode), q_mode) |> ignore
 }

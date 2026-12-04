@@ -2,23 +2,34 @@
 // share/fftpack5/lisp/mradb2.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine MRADB2 (share/fftpack5/lisp/mradb2.lisp).
-pub fn mradb2(m : Int, ido : Int, l1 : Int, cc : FixedArray[Double], im1 : Int, in1 : Int, ch : FixedArray[Double], im2 : Int, in2 : Int, wa1 : FixedArray[Double], wa1_off : Int) -> Unit {
-  let mut ic : Int = 0
-  let mut i : Int = 0
-  let mut idp2 : Int = 0
-  let mut m1 : Int = 0
-  let mut m2 : Int = 0
-  let mut k : Int = 0
-  let mut m2s : Int = 0
-  let mut m1d : Int = 0
+pub fn mradb2(
+  m : Int32,
+  ido : Int32,
+  l1 : Int32,
+  cc : FixedArray[Double],
+  im1 : Int32,
+  in1 : Int32,
+  ch : FixedArray[Double],
+  im2 : Int32,
+  in2 : Int32,
+  wa1 : FixedArray[Double],
+  wa1_off : Int32,
+) -> Unit {
+  let mut ic : Int32 = 0
+  let mut i : Int32 = 0
+  let mut idp2 : Int32 = 0
+  let mut m1 : Int32 = 0
+  let mut m2 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut m2s : Int32 = 0
+  let mut m1d : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        m1d = ((m - 1) * im1) + 1
+        m1d = (m - 1) * im1 + 1
         m2s = 1 - im2
         let mut cnt3 = i_max(0, (l1 - 1 + 1) / 1)
         k = 1
@@ -29,8 +40,14 @@ pub fn mradb2(m : Int, ido : Int, l1 : Int, cc : FixedArray[Double], im1 : Int, 
           m1 = 1
           while cnt4 > 0 {
             m2 = m2 + im2
-            ch[(m2 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (1 - 1)))] = cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((1 - 1) + 2 * (k - 1)))] + cc[(m1 - 1) + in1 * ((ido - 1) + ido * ((2 - 1) + 2 * (k - 1)))]
-            ch[(m2 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (2 - 1)))] = cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((1 - 1) + 2 * (k - 1)))] - cc[(m1 - 1) + in1 * ((ido - 1) + ido * ((2 - 1) + 2 * (k - 1)))]
+            ch[m2 - 1 + in2 * (1 - 1 + ido * (k - 1 + l1 * (1 - 1)))] = cc[m1 -
+              1 +
+              in1 * (1 - 1 + ido * (1 - 1 + 2 * (k - 1)))] +
+              cc[m1 - 1 + in1 * (ido - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+            ch[m2 - 1 + in2 * (1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] = cc[m1 -
+              1 +
+              in1 * (1 - 1 + ido * (1 - 1 + 2 * (k - 1)))] -
+              cc[m1 - 1 + in1 * (ido - 1 + ido * (2 - 1 + 2 * (k - 1)))]
             m1 = m1 + im1
             cnt4 = cnt4 - 1
           }
@@ -66,10 +83,36 @@ pub fn mradb2(m : Int, ido : Int, l1 : Int, cc : FixedArray[Double], im1 : Int, 
             m1 = 1
             while cnt9 > 0 {
               m2 = m2 + im2
-              ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (1 - 1)))] = cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((1 - 1) + 2 * (k - 1)))] + cc[(m1 - 1) + in1 * (((ic - 1) - 1) + ido * ((2 - 1) + 2 * (k - 1)))]
-              ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (1 - 1)))] = cc[(m1 - 1) + in1 * ((i - 1) + ido * ((1 - 1) + 2 * (k - 1)))] - cc[(m1 - 1) + in1 * ((ic - 1) + ido * ((2 - 1) + 2 * (k - 1)))]
-              ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (2 - 1)))] = (wa1[wa1_off + ((i - 2) - 1)] * (cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((1 - 1) + 2 * (k - 1)))] - cc[(m1 - 1) + in1 * (((ic - 1) - 1) + ido * ((2 - 1) + 2 * (k - 1)))])) - (wa1[wa1_off + ((i - 1) - 1)] * (cc[(m1 - 1) + in1 * ((i - 1) + ido * ((1 - 1) + 2 * (k - 1)))] + cc[(m1 - 1) + in1 * ((ic - 1) + ido * ((2 - 1) + 2 * (k - 1)))]))
-              ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (2 - 1)))] = (wa1[wa1_off + ((i - 2) - 1)] * (cc[(m1 - 1) + in1 * ((i - 1) + ido * ((1 - 1) + 2 * (k - 1)))] + cc[(m1 - 1) + in1 * ((ic - 1) + ido * ((2 - 1) + 2 * (k - 1)))])) + (wa1[wa1_off + ((i - 1) - 1)] * (cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((1 - 1) + 2 * (k - 1)))] - cc[(m1 - 1) + in1 * (((ic - 1) - 1) + ido * ((2 - 1) + 2 * (k - 1)))]))
+              ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (1 - 1)))] = cc[m1 -
+                1 +
+                in1 * (i - 1 - 1 + ido * (1 - 1 + 2 * (k - 1)))] +
+                cc[m1 - 1 + in1 * (ic - 1 - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+              ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (1 - 1)))] = cc[m1 -
+                1 +
+                in1 * (i - 1 + ido * (1 - 1 + 2 * (k - 1)))] -
+                cc[m1 - 1 + in1 * (ic - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+              ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (2 - 1)))] = wa1[wa1_off +
+                (i - 2 - 1)] *
+                (
+                  cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (1 - 1 + 2 * (k - 1)))] -
+                  cc[m1 - 1 + in1 * (ic - 1 - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+                ) -
+                wa1[wa1_off + (i - 1 - 1)] *
+                (
+                  cc[m1 - 1 + in1 * (i - 1 + ido * (1 - 1 + 2 * (k - 1)))] +
+                  cc[m1 - 1 + in1 * (ic - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+                )
+              ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (2 - 1)))] = wa1[wa1_off +
+                (i - 2 - 1)] *
+                (
+                  cc[m1 - 1 + in1 * (i - 1 + ido * (1 - 1 + 2 * (k - 1)))] +
+                  cc[m1 - 1 + in1 * (ic - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+                ) +
+                wa1[wa1_off + (i - 1 - 1)] *
+                (
+                  cc[m1 - 1 + in1 * (i - 1 - 1 + ido * (1 - 1 + 2 * (k - 1)))] -
+                  cc[m1 - 1 + in1 * (ic - 1 - 1 + ido * (2 - 1 + 2 * (k - 1)))]
+                )
               m1 = m1 + im1
               cnt9 = cnt9 - 1
             }
@@ -79,7 +122,7 @@ pub fn mradb2(m : Int, ido : Int, l1 : Int, cc : FixedArray[Double], im1 : Int, 
           k = k + 1
           cnt7 = cnt7 - 1
         }
-        if (i_mod(ido, 2)) == 1 {
+        if i_mod(ido, 2) == 1 {
           return
         }
         pc2 = 2
@@ -95,8 +138,14 @@ pub fn mradb2(m : Int, ido : Int, l1 : Int, cc : FixedArray[Double], im1 : Int, 
           m1 = 1
           while cnt12 > 0 {
             m2 = m2 + im2
-            ch[(m2 - 1) + in2 * ((ido - 1) + ido * ((k - 1) + l1 * (1 - 1)))] = cc[(m1 - 1) + in1 * ((ido - 1) + ido * ((1 - 1) + 2 * (k - 1)))] + cc[(m1 - 1) + in1 * ((ido - 1) + ido * ((1 - 1) + 2 * (k - 1)))]
-            ch[(m2 - 1) + in2 * ((ido - 1) + ido * ((k - 1) + l1 * (2 - 1)))] = -(cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((2 - 1) + 2 * (k - 1)))] + cc[(m1 - 1) + in1 * ((1 - 1) + ido * ((2 - 1) + 2 * (k - 1)))])
+            ch[m2 - 1 + in2 * (ido - 1 + ido * (k - 1 + l1 * (1 - 1)))] = cc[m1 -
+              1 +
+              in1 * (ido - 1 + ido * (1 - 1 + 2 * (k - 1)))] +
+              cc[m1 - 1 + in1 * (ido - 1 + ido * (1 - 1 + 2 * (k - 1)))]
+            ch[m2 - 1 + in2 * (ido - 1 + ido * (k - 1 + l1 * (2 - 1)))] = -(cc[m1 -
+              1 +
+              in1 * (1 - 1 + ido * (2 - 1 + 2 * (k - 1)))] +
+              cc[m1 - 1 + in1 * (1 - 1 + ido * (2 - 1 + 2 * (k - 1)))])
             m1 = m1 + im1
             cnt12 = cnt12 - 1
           }
@@ -106,12 +155,8 @@ pub fn mradb2(m : Int, ido : Int, l1 : Int, cc : FixedArray[Double], im1 : Int, 
         pc2 = 3
         continue tb1~
       }
-      3 => {
-        return
-      }
-      4 => {
-        return
-      }
+      3 => return
+      4 => return
       _ => panic()
     }
   }

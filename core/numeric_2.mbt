@@ -297,7 +297,7 @@ fn bf_log2(a : Value, b : Value) -> Value raise {
 
 ///|
 /// bigfloat::log (a &optional b)
-fn bf_log(a : Value, b? : Value = Nil) -> Value raise {
+fn bf_log(a : Value, b~ : Value = Nil) -> Value raise {
   if b.truthy() {
     bf_log2(a, b)
   } else {
@@ -341,7 +341,7 @@ fn bf_atan2(a : Value, b : Value) -> Value raise {
 
 ///|
 /// bigfloat::atan (a &optional b)
-fn bf_atan(a : Value, b? : Value = Nil) -> Value raise {
+fn bf_atan(a : Value, b~ : Value = Nil) -> Value raise {
   if b.truthy() {
     bf_atan2(a, b)
   } else {
@@ -478,7 +478,7 @@ fn bf_complex2(a : Value, b : Value) -> Value raise {
 
 ///|
 /// bigfloat::complex (a &optional b)
-fn bf_complex(a : Value, b? : Value = Nil) -> Value raise {
+fn bf_complex(a : Value, b~ : Value = Nil) -> Value raise {
   if b.truthy() {
     bf_complex2(a, b)
   } else {
@@ -580,7 +580,11 @@ fn numeric__bf_rounding(
   unary : (Value) -> Value raise,
   eql_test : Bool,
 ) -> (Value, Value) raise {
-  let one = if eql_test { eql(divisor, Fix(1L)) } else { bf_eq(Fix(1L), divisor) }
+  let one = if eql_test {
+    eql(divisor, Fix(1L))
+  } else {
+    bf_eq(Fix(1L), divisor)
+  }
   if one {
     let int = unary(a)
     (int, bf_sub(a, int))
@@ -592,7 +596,7 @@ fn numeric__bf_rounding(
 
 ///|
 /// bigfloat::floor (a &optional (divisor 1))
-fn bf_floor(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
+fn bf_floor(a : Value, divisor~ : Value = Fix(1L)) -> (Value, Value) raise {
   if numeric__clnump(a) {
     num_floor(a, b=divisor)
   } else if numeric__bfp(a) {
@@ -605,7 +609,7 @@ fn bf_floor(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
 
 ///|
 /// bigfloat::ffloor (a &optional (divisor 1))
-fn bf_ffloor(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
+fn bf_ffloor(a : Value, divisor~ : Value = Fix(1L)) -> (Value, Value) raise {
   if numeric__clnump(a) {
     let (q, r) = num_floor(a, b=divisor)
     (numeric__fquot(q), r)
@@ -619,7 +623,7 @@ fn bf_ffloor(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
 
 ///|
 /// bigfloat::truncate (a &optional (divisor 1))
-fn bf_truncate(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
+fn bf_truncate(a : Value, divisor~ : Value = Fix(1L)) -> (Value, Value) raise {
   if numeric__clnump(a) {
     num_truncate(a, b=divisor)
   } else if numeric__bfp(a) {
@@ -632,7 +636,7 @@ fn bf_truncate(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
 
 ///|
 /// bigfloat::ftruncate (a &optional (divisor 1))
-fn bf_ftruncate(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
+fn bf_ftruncate(a : Value, divisor~ : Value = Fix(1L)) -> (Value, Value) raise {
   if numeric__clnump(a) {
     let (q, r) = num_truncate(a, b=divisor)
     (numeric__fquot(q), r)
@@ -646,7 +650,7 @@ fn bf_ftruncate(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
 
 ///|
 /// bigfloat::ceiling (a &optional (divisor 1))
-fn bf_ceiling(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
+fn bf_ceiling(a : Value, divisor~ : Value = Fix(1L)) -> (Value, Value) raise {
   if numeric__clnump(a) {
     num_ceiling(a, b=divisor)
   } else if numeric__bfp(a) {
@@ -659,7 +663,7 @@ fn bf_ceiling(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
 
 ///|
 /// bigfloat::fceiling (a &optional (divisor 1))
-fn bf_fceiling(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
+fn bf_fceiling(a : Value, divisor~ : Value = Fix(1L)) -> (Value, Value) raise {
   if numeric__clnump(a) {
     let (q, r) = num_ceiling(a, b=divisor)
     (numeric__fquot(q), r)
@@ -674,7 +678,7 @@ fn bf_fceiling(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
 ///|
 /// bigfloat::round (a &optional (divisor 1)); the BIGFLOAT method is
 /// stolen from CMUCL.
-fn bf_round(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
+fn bf_round(a : Value, divisor~ : Value = Fix(1L)) -> (Value, Value) raise {
   if numeric__clnump(a) {
     return num_round(a, b=divisor)
   }
@@ -709,7 +713,10 @@ fn bf_round(a : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
 
 ///|
 /// bigfloat::fround: same as ROUND, but returns the first value as a float.
-fn bf_fround(number : Value, divisor? : Value = Fix(1L)) -> (Value, Value) raise {
+fn bf_fround(
+  number : Value,
+  divisor~ : Value = Fix(1L),
+) -> (Value, Value) raise {
   if numeric__clnump(number) {
     let (q, r) = num_round(number, b=divisor)
     return (numeric__fquot(q), r)
@@ -765,9 +772,9 @@ fn numeric__expt_small(a : Value, b : Value) -> Value? raise {
 ///|
 /// exp(b*log(a)) with extra precision.
 fn numeric__expt_by_log(a : Value, b : Value) -> Value raise {
-  bf_with_extra_precision(bf_expt_extra_bits(a, b), [a, b], vs => bf_exp(
-    bf_mul(vs[1], bf_log(vs[0])),
-  ))
+  bf_with_extra_precision(bf_expt_extra_bits(a, b), [a, b], vs => {
+    bf_exp(bf_mul(vs[1], bf_log(vs[0])))
+  })
 }
 
 ///|
@@ -795,14 +802,16 @@ fn bf_expt(a : Value, b : Value) -> Value raise {
     }
     if bf_minusp(a) {
       // a^b = exp(b*log(|a|) + %i*%pi*b) = (-1)^b*exp(b*log(|a|))
-      return bf_with_extra_precision(bf_expt_extra_bits(a, b), [a, b], vs => bf_mul(
-        bf_exp(bf_mul(vs[1], bf_log(bf_abs(vs[0])))),
-        if oddp(vs[1]) {
-          Fix(-1L)
-        } else {
-          Fix(1L)
-        },
-      ))
+      return bf_with_extra_precision(bf_expt_extra_bits(a, b), [a, b], vs => {
+        bf_mul(
+          bf_exp(bf_mul(vs[1], bf_log(bf_abs(vs[0])))),
+          if oddp(vs[1]) {
+            Fix(-1L)
+          } else {
+            Fix(1L)
+          },
+        )
+      })
     }
     return numeric__expt_by_log(a, b)
   }
@@ -836,14 +845,14 @@ fn bf_expt(a : Value, b : Value) -> Value raise {
     if bf_realp(b) {
       let tb = bf_truncate(b).0
       if bf_eq(tb, b) {
-        return bf_with_extra_precision(bf_expt_extra_bits(a, b), [a, b], vs => bf_intofp(
-          bf_expt(vs[0], bf_truncate(vs[1]).0),
-        ))
+        return bf_with_extra_precision(bf_expt_extra_bits(a, b), [a, b], vs => {
+          bf_intofp(bf_expt(vs[0], bf_truncate(vs[1]).0))
+        })
       }
     }
-    return bf_with_extra_precision(bf_expt_extra_bits(a, b), [a, b], vs => bf_exp(
-      bf_mul(vs[1], bf_log(bf_bigfloat(vs[0]))),
-    ))
+    return bf_with_extra_precision(bf_expt_extra_bits(a, b), [a, b], vs => {
+      bf_exp(bf_mul(vs[1], bf_log(bf_bigfloat(vs[0]))))
+    })
   }
   if numeric__numericp(a) && numeric__clnump(b) {
     if zerop(b) {
@@ -857,9 +866,9 @@ fn bf_expt(a : Value, b : Value) -> Value raise {
       Some(v) => return v
       None => ()
     }
-    return bf_with_extra_precision(bf_expt_extra_bits(a, b), [a, b], vs => bf_exp(
-      bf_mul(bf_bigfloat(vs[1]), bf_log(vs[0])),
-    ))
+    return bf_with_extra_precision(bf_expt_extra_bits(a, b), [a, b], vs => {
+      bf_exp(bf_mul(bf_bigfloat(vs[1]), bf_log(vs[0])))
+    })
   }
   numeric__no_method("expt", [a, b])
 }
@@ -872,7 +881,7 @@ fn bf_expt(a : Value, b : Value) -> Value raise {
 /// rationals are converted to CL rationals.  Maxima bigfloats are converted
 /// to BIGFLOATs.  Maxima complex numbers are converted to CL complex
 /// numbers or to COMPLEX-BIGFLOATs.
-fn bf_to(maxima_num : Value, imag? : Value = Nil) -> Value raise {
+fn bf_to(maxima_num : Value, imag~ : Value = Nil) -> Value raise {
   let result = match errset(() => bf_p_to(maxima_num, imag~)) {
     Some(v) => v
     None => Nil
@@ -896,7 +905,7 @@ fn bf_to(maxima_num : Value, imag? : Value = Nil) -> Value raise {
 ///|
 /// Like TO, but if the maxima number can't be converted to a CL number or
 /// BIGFLOAT, just return the maxima number.
-fn bf_maybe_to(maxima_num : Value, imag? : Value = Nil) -> Value raise {
+fn bf_maybe_to(maxima_num : Value, imag~ : Value = Nil) -> Value raise {
   let result = match errset(() => bf_p_to(maxima_num, imag~)) {
     Some(v) => v
     None => Nil
@@ -919,7 +928,7 @@ fn numeric__to_part_p(x : Value) -> Bool raise {
 
 ///|
 /// %TO: the conversion done by TO, without the error handling.
-fn bf_p_to(maxima_num : Value, imag? : Value = Nil) -> Value raise {
+fn bf_p_to(maxima_num : Value, imag~ : Value = Nil) -> Value raise {
   if imag.truthy() {
     let re = bf_to(maxima_num)
     return bf_complex(re, b=bf_to(imag))
@@ -941,9 +950,9 @@ fn bf_p_to(maxima_num : Value, imag? : Value = Nil) -> Value raise {
     }
     if complex_number_p(
         maxima_num,
-        ntypep=lfunc("%to-lambda", args => lbool(
-          numeric__to_part_p(arg(args, 0)),
-        )),
+        ntypep=lfunc("%to-lambda", args => {
+          lbool(numeric__to_part_p(arg(args, 0)))
+        }),
       ).truthy() {
       // We have some kind of complex number whose parts are a real, a
       // bfloat, or a Maxima rational.
@@ -1231,12 +1240,7 @@ fn numeric__type_kind(type_ : Value) -> String raise {
         "complex" => "complex"
         s => s
       }
-    Cons(_) =>
-      if eq(car(type_), sym("complex")) {
-        "complex"
-      } else {
-        "?"
-      }
+    Cons(_) => if eq(car(type_), sym("complex")) { "complex" } else { "?" }
     _ => "?"
   }
 }
@@ -1331,7 +1335,8 @@ fn bf_coerce(obj : Value, type_ : Value) -> Value raise {
   if kind == "complex" && numeric__clnump(obj) {
     match type_ {
       Cons(_) if cdr(type_) is Cons(_) &&
-        numeric__type_kind(cadr(type_)) == "float" => return lfloat(make_complex(realpart(obj), imagpart(obj)))
+        numeric__type_kind(cadr(type_)) == "float" =>
+        return lfloat(make_complex(realpart(obj), imagpart(obj)))
       _ => return obj
     }
   }
@@ -1408,8 +1413,7 @@ fn bf_lentz_mv(bf : Value, af : Value) -> (Value, Value, Value) raise {
             bf_expt(Fix(10L), num_neg(num_mul(Fix(50L), symval(q_d_fpprec))))
           } else {
             raise LispError::SimpleError(
-              prin1_to_string(v) +
-              " fell through ETYPECASE expression.",
+              prin1_to_string(v) + " fell through ETYPECASE expression.",
             )
           }
       }
@@ -1506,13 +1510,13 @@ fn bf_format_e(
   number : Value,
   colonp : Value,
   atp : Value,
-  w? : Value = Nil,
-  d? : Value = Nil,
-  e? : Value = Nil,
-  k? : Value = Nil,
-  overflowchar? : Value = Nil,
-  padchar? : Value = Nil,
-  exponentchar? : Value = Nil,
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  e~ : Value = Nil,
+  k~ : Value = Nil,
+  overflowchar~ : Value = Nil,
+  padchar~ : Value = Nil,
+  exponentchar~ : Value = Nil,
 ) -> Value raise {
   if numeric__bfp(number) {
     bfloat_format_e(
@@ -1562,11 +1566,11 @@ fn bf_format_f(
   number : Value,
   colonp : Value,
   atp : Value,
-  w? : Value = Nil,
-  d? : Value = Nil,
-  k? : Value = Nil,
-  overflowchar? : Value = Nil,
-  padchar? : Value = Nil,
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  k~ : Value = Nil,
+  overflowchar~ : Value = Nil,
+  padchar~ : Value = Nil,
 ) -> Value raise {
   if numeric__bfp(number) {
     bfloat_format_f(
@@ -1618,13 +1622,13 @@ fn bf_format_g(
   number : Value,
   colonp : Value,
   atp : Value,
-  w? : Value = Nil,
-  d? : Value = Nil,
-  e? : Value = Nil,
-  k? : Value = Nil,
-  overflowchar? : Value = Nil,
-  padchar? : Value = Nil,
-  marker? : Value = Nil,
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  e~ : Value = Nil,
+  k~ : Value = Nil,
+  overflowchar~ : Value = Nil,
+  padchar~ : Value = Nil,
+  marker~ : Value = Nil,
 ) -> Value raise {
   if numeric__bfp(number) {
     bfloat_format_g(
@@ -1671,13 +1675,16 @@ fn bf_format_g(
 
 ///|
 /// Install `f` as the function of the bigfloat-package symbol `name`.
-fn numeric__defgeneric(name : String, f : (Array[Value]) -> Value raise) -> Unit {
+fn numeric__defgeneric(
+  name : String,
+  f : (Array[Value]) -> Value raise,
+) -> Unit {
   defun(sym("bigfloat::" + name), f, name="bigfloat::" + name)
 }
 
 ///|
 /// Optional argument `i` of a Lisp call, or None.
-fn numeric__opt(args : Array[Value], i : Int) -> Value? {
+fn numeric__opt(args : Array[Value], i : Int32) -> Value? {
   if i < args.length() {
     Some(args[i])
   } else {
@@ -1809,14 +1816,13 @@ fn init_numeric() -> Unit raise {
       f(arg(args, 0), d).0
     })
   }
-  numeric__defgeneric("integer-decode-float", args => bf_integer_decode_float(
-    arg(args, 0),
-  ).0)
+  numeric__defgeneric("integer-decode-float", args => {
+    bf_integer_decode_float(arg(args, 0)).0
+  })
   numeric__defgeneric("decode-float", args => bf_decode_float(arg(args, 0)).0)
-  numeric__defgeneric("random", args => bf_random(
-    arg(args, 0),
-    state?=numeric__opt(args, 1),
-  ))
+  numeric__defgeneric("random", args => {
+    bf_random(arg(args, 0), state?=numeric__opt(args, 1))
+  })
   // (defmethod print-object ((x bigfloat) stream) ...)
   @lisp.struct_print_functions["bigfloat"] = lfunc("print-object", args => {
     let r = cdr(bf_real_value(args[0]))
@@ -1828,9 +1834,7 @@ fn init_numeric() -> Unit raise {
     format(args[1], "~A~{~D~}", [Str(sign), output_list])
   })
   // (defmethod print-object ((x complex-bigfloat) stream) ...)
-  @lisp.struct_print_functions["complex-bigfloat"] = lfunc("print-object", args => format(
-    args[1],
-    "~A~A*%i",
-    [bf_realpart(args[0]), bf_imagpart(args[0])],
-  ))
+  @lisp.struct_print_functions["complex-bigfloat"] = lfunc("print-object", args => {
+    format(args[1], "~A~A*%i", [bf_realpart(args[0]), bf_imagpart(args[0])])
+  })
 }

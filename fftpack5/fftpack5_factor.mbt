@@ -2,19 +2,23 @@
 // share/fftpack5/lisp/fftpack5_factor.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let fftpack5_factor_ntryh : FixedArray[Int] = [4, 2, 3, 5]
+let fftpack5_factor_ntryh : FixedArray[Int32] = [4, 2, 3, 5]
 
 ///|
 /// Translated from FFTPACK5 routine FACTOR (share/fftpack5/lisp/fftpack5_factor.lisp).
-pub fn factor(n : Int, nf : Int, fac : FixedArray[Double], fac_off : Int) -> Int {
+pub fn factor(
+  n : Int32,
+  nf : Int32,
+  fac : FixedArray[Double],
+  fac_off : Int32,
+) -> Int32 {
   let mut nf = nf
-  let mut nr : Int = 0
-  let mut nq : Int = 0
-  let mut ntry : Int = 0
-  let mut j : Int = 0
-  let mut nl : Int = 0
+  let mut nr : Int32 = 0
+  let mut nq : Int32 = 0
+  let mut ntry : Int32 = 0
+  let mut j : Int32 = 0
+  let mut nl : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -53,7 +57,7 @@ pub fn factor(n : Int, nf : Int, fac : FixedArray[Double], fac_off : Int) -> Int
       }
       4 => {
         nq = nl / ntry
-        nr = nl - (ntry * nq)
+        nr = nl - ntry * nq
         let aif4 = nr
         if aif4 < 0 {
           pc2 = 1
@@ -78,9 +82,7 @@ pub fn factor(n : Int, nf : Int, fac : FixedArray[Double], fac_off : Int) -> Int
         }
         return nf
       }
-      6 => {
-        return nf
-      }
+      6 => return nf
       _ => panic()
     }
   }

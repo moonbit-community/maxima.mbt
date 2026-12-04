@@ -2,12 +2,11 @@
 // share/odepack/src/xsetf.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine XSETF (share/odepack/src/xsetf.lisp).
-pub fn xsetf(mflag : Int) -> Unit {
-  let mut junk : Int = 0
-  if (mflag == 0) || (mflag == 1) {
+pub fn xsetf(mflag : Int32) -> Unit {
+  let mut junk : Int32 = 0
+  if mflag == 0 || mflag == 1 {
     junk = ixsav(2, mflag, true)
   }
 }

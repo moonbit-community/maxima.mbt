@@ -40,7 +40,7 @@ fn d_polartorect(rary : Value, iary : Value) -> Value raise {
 
 ///|
 /// `(= size (ash 1 (log-base2 size)))`
-fn share_fft_interface__power_of_2_p(size : Int) -> Bool raise {
+fn share_fft_interface__power_of_2_p(size : Int32) -> Bool raise {
   let order = to_int(maxima_fft_log_base2(int(size)))
   num_eq(int(size), ash(Fix(1L), order))
 }
@@ -52,7 +52,10 @@ fn d_fft(input : Value) -> Value raise {
   let mut z = z0
   let size = length(z)
   if !share_fft_interface__power_of_2_p(size) {
-    merror(Str("fft: size of input must be a power of 2, not ~M"), list1(int(size)))
+    merror(
+      Str("fft: size of input must be a power of 2, not ~M"),
+      list1(int(size)),
+    )
     |> ignore
   }
   if length(z) > 1 {
@@ -190,7 +193,10 @@ fn d_bf_fft(input : Value) -> Value raise {
   let (z, from_lisp) = maxima_fft_find_bf_fft_converter(input)
   let n = length(z)
   if !share_fft_interface__power_of_2_p(n) {
-    merror(Str("bf_fft: size of input must be a power of 2, not ~M"), list1(int(n)))
+    merror(
+      Str("bf_fft: size of input must be a power of 2, not ~M"),
+      list1(int(n)),
+    )
     |> ignore
   }
   if n > 1 {
@@ -238,11 +244,7 @@ fn d_bf_real_fft(input : Value) -> Value raise {
   z = bf_fft_r2_nn(z)
   // Reconstruct the FFT of the original from the parts
   let zz = aref1(z, 0)
-  aset1(
-    result,
-    0,
-    bf_mul(Flo(0.5), bf_add(bf_realpart(zz), bf_imagpart(zz))),
-  )
+  aset1(result, 0, bf_mul(Flo(0.5), bf_add(bf_realpart(zz), bf_imagpart(zz))))
   |> ignore
   let sincos = bf_sincos_table(maxima_fft_log_base2(int(n)))
   let n_2 = length(z)

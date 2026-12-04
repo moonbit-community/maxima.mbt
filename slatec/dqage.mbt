@@ -2,21 +2,42 @@
 // src/numerical/slatec/dqage.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAGE (numerical/slatec/dqage.lisp).
-pub fn dqage(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Double, epsrel : Double, key : Int, limit : Int, result : Double, abserr : Double, neval : Int, ier : Int, alist : FixedArray[Double], alist_off : Int, blist : FixedArray[Double], blist_off : Int, rlist : FixedArray[Double], rlist_off : Int, elist : FixedArray[Double], elist_off : Int, iord : FixedArray[Int], last_ : Int) -> (Double, Double, Int, Int, Int) raise {
+pub fn dqage(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  epsabs : Double,
+  epsrel : Double,
+  key : Int32,
+  limit : Int32,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  alist : FixedArray[Double],
+  alist_off : Int32,
+  blist : FixedArray[Double],
+  blist_off : Int32,
+  rlist : FixedArray[Double],
+  rlist_off : Int32,
+  elist : FixedArray[Double],
+  elist_off : Int32,
+  iord : FixedArray[Int32],
+  last_ : Int32,
+) -> (Double, Double, Int32, Int32, Int32) raise {
   let mut result = result
   let mut abserr = abserr
   let mut neval = neval
   let mut ier = ier
   let mut last_ = last_
-  let mut iroff1 : Int = 0
-  let mut iroff2 : Int = 0
-  let mut k : Int = 0
-  let mut keyf : Int = 0
-  let mut maxerr : Int = 0
-  let mut nrmax : Int = 0
+  let mut iroff1 : Int32 = 0
+  let mut iroff2 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut keyf : Int32 = 0
+  let mut maxerr : Int32 = 0
+  let mut nrmax : Int32 = 0
   let mut area : Double = 0.0
   let mut area1 : Double = 0.0
   let mut area12 : Double = 0.0
@@ -53,7 +74,7 @@ pub fn dqage(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Doub
         rlist[rlist_off + (1 - 1)] = 0.0
         elist[elist_off + (1 - 1)] = 0.0
         iord[1 - 1] = 0
-        if (epsabs <= 0.0) && (epsrel < (d_max((50.0 * epmach), 5.0e-29))) {
+        if epsabs <= 0.0 && epsrel < d_max(50.0 * epmach, 5.0e-29) {
           ier = 6
         }
         if ier == 6 {
@@ -69,42 +90,54 @@ pub fn dqage(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Doub
         }
         neval = 0
         if keyf == 1 {
-          let (mv3, mv4, mv5, mv6) = dqk15(f, a, b, result, abserr, defabs, resabs)
+          let (mv3, mv4, mv5, mv6) = dqk15(
+            f, a, b, result, abserr, defabs, resabs,
+          )
           result = mv3
           abserr = mv4
           defabs = mv5
           resabs = mv6
         }
         if keyf == 2 {
-          let (mv7, mv8, mv9, mv10) = dqk21(f, a, b, result, abserr, defabs, resabs)
+          let (mv7, mv8, mv9, mv10) = dqk21(
+            f, a, b, result, abserr, defabs, resabs,
+          )
           result = mv7
           abserr = mv8
           defabs = mv9
           resabs = mv10
         }
         if keyf == 3 {
-          let (mv11, mv12, mv13, mv14) = dqk31(f, a, b, result, abserr, defabs, resabs)
+          let (mv11, mv12, mv13, mv14) = dqk31(
+            f, a, b, result, abserr, defabs, resabs,
+          )
           result = mv11
           abserr = mv12
           defabs = mv13
           resabs = mv14
         }
         if keyf == 4 {
-          let (mv15, mv16, mv17, mv18) = dqk41(f, a, b, result, abserr, defabs, resabs)
+          let (mv15, mv16, mv17, mv18) = dqk41(
+            f, a, b, result, abserr, defabs, resabs,
+          )
           result = mv15
           abserr = mv16
           defabs = mv17
           resabs = mv18
         }
         if keyf == 5 {
-          let (mv19, mv20, mv21, mv22) = dqk51(f, a, b, result, abserr, defabs, resabs)
+          let (mv19, mv20, mv21, mv22) = dqk51(
+            f, a, b, result, abserr, defabs, resabs,
+          )
           result = mv19
           abserr = mv20
           defabs = mv21
           resabs = mv22
         }
         if keyf == 6 {
-          let (mv23, mv24, mv25, mv26) = dqk61(f, a, b, result, abserr, defabs, resabs)
+          let (mv23, mv24, mv25, mv26) = dqk61(
+            f, a, b, result, abserr, defabs, resabs,
+          )
           result = mv23
           abserr = mv24
           defabs = mv25
@@ -114,14 +147,14 @@ pub fn dqage(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Doub
         rlist[rlist_off + (1 - 1)] = result
         elist[elist_off + (1 - 1)] = abserr
         iord[1 - 1] = 1
-        errbnd = d_max(epsabs, (epsrel * (d_abs(result))))
-        if (abserr <= ((50.0 * epmach) * defabs)) && (abserr > errbnd) {
+        errbnd = d_max(epsabs, epsrel * d_abs(result))
+        if abserr <= 50.0 * epmach * defabs && abserr > errbnd {
           ier = 2
         }
         if limit == 1 {
           ier = 1
         }
-        if (ier != 0) || ((abserr <= errbnd) && (abserr != resabs)) || (abserr == 0.0) {
+        if ier != 0 || (abserr <= errbnd && abserr != resabs) || abserr == 0.0 {
           pc2 = 2
           continue tb1~
         }
@@ -140,88 +173,116 @@ pub fn dqage(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Doub
             match pc29 {
               0 => {
                 a1 = alist[alist_off + (maxerr - 1)]
-                b1 = 0.5 * (alist[alist_off + (maxerr - 1)] + blist[blist_off + (maxerr - 1)])
+                b1 = 0.5 *
+                  (
+                    alist[alist_off + (maxerr - 1)] +
+                    blist[blist_off + (maxerr - 1)]
+                  )
                 a2 = b1
                 b2 = blist[blist_off + (maxerr - 1)]
                 if keyf == 1 {
-                  let (mv30, mv31, mv32, mv33) = dqk15(f, a1, b1, area1, error1, resabs, defab1)
+                  let (mv30, mv31, mv32, mv33) = dqk15(
+                    f, a1, b1, area1, error1, resabs, defab1,
+                  )
                   area1 = mv30
                   error1 = mv31
                   resabs = mv32
                   defab1 = mv33
                 }
                 if keyf == 2 {
-                  let (mv34, mv35, mv36, mv37) = dqk21(f, a1, b1, area1, error1, resabs, defab1)
+                  let (mv34, mv35, mv36, mv37) = dqk21(
+                    f, a1, b1, area1, error1, resabs, defab1,
+                  )
                   area1 = mv34
                   error1 = mv35
                   resabs = mv36
                   defab1 = mv37
                 }
                 if keyf == 3 {
-                  let (mv38, mv39, mv40, mv41) = dqk31(f, a1, b1, area1, error1, resabs, defab1)
+                  let (mv38, mv39, mv40, mv41) = dqk31(
+                    f, a1, b1, area1, error1, resabs, defab1,
+                  )
                   area1 = mv38
                   error1 = mv39
                   resabs = mv40
                   defab1 = mv41
                 }
                 if keyf == 4 {
-                  let (mv42, mv43, mv44, mv45) = dqk41(f, a1, b1, area1, error1, resabs, defab1)
+                  let (mv42, mv43, mv44, mv45) = dqk41(
+                    f, a1, b1, area1, error1, resabs, defab1,
+                  )
                   area1 = mv42
                   error1 = mv43
                   resabs = mv44
                   defab1 = mv45
                 }
                 if keyf == 5 {
-                  let (mv46, mv47, mv48, mv49) = dqk51(f, a1, b1, area1, error1, resabs, defab1)
+                  let (mv46, mv47, mv48, mv49) = dqk51(
+                    f, a1, b1, area1, error1, resabs, defab1,
+                  )
                   area1 = mv46
                   error1 = mv47
                   resabs = mv48
                   defab1 = mv49
                 }
                 if keyf == 6 {
-                  let (mv50, mv51, mv52, mv53) = dqk61(f, a1, b1, area1, error1, resabs, defab1)
+                  let (mv50, mv51, mv52, mv53) = dqk61(
+                    f, a1, b1, area1, error1, resabs, defab1,
+                  )
                   area1 = mv50
                   error1 = mv51
                   resabs = mv52
                   defab1 = mv53
                 }
                 if keyf == 1 {
-                  let (mv54, mv55, mv56, mv57) = dqk15(f, a2, b2, area2, error2, resabs, defab2)
+                  let (mv54, mv55, mv56, mv57) = dqk15(
+                    f, a2, b2, area2, error2, resabs, defab2,
+                  )
                   area2 = mv54
                   error2 = mv55
                   resabs = mv56
                   defab2 = mv57
                 }
                 if keyf == 2 {
-                  let (mv58, mv59, mv60, mv61) = dqk21(f, a2, b2, area2, error2, resabs, defab2)
+                  let (mv58, mv59, mv60, mv61) = dqk21(
+                    f, a2, b2, area2, error2, resabs, defab2,
+                  )
                   area2 = mv58
                   error2 = mv59
                   resabs = mv60
                   defab2 = mv61
                 }
                 if keyf == 3 {
-                  let (mv62, mv63, mv64, mv65) = dqk31(f, a2, b2, area2, error2, resabs, defab2)
+                  let (mv62, mv63, mv64, mv65) = dqk31(
+                    f, a2, b2, area2, error2, resabs, defab2,
+                  )
                   area2 = mv62
                   error2 = mv63
                   resabs = mv64
                   defab2 = mv65
                 }
                 if keyf == 4 {
-                  let (mv66, mv67, mv68, mv69) = dqk41(f, a2, b2, area2, error2, resabs, defab2)
+                  let (mv66, mv67, mv68, mv69) = dqk41(
+                    f, a2, b2, area2, error2, resabs, defab2,
+                  )
                   area2 = mv66
                   error2 = mv67
                   resabs = mv68
                   defab2 = mv69
                 }
                 if keyf == 5 {
-                  let (mv70, mv71, mv72, mv73) = dqk51(f, a2, b2, area2, error2, resabs, defab2)
+                  let (mv70, mv71, mv72, mv73) = dqk51(
+                    f, a2, b2, area2, error2, resabs, defab2,
+                  )
                   area2 = mv70
                   error2 = mv71
                   resabs = mv72
                   defab2 = mv73
                 }
                 if keyf == 6 {
-                  let (mv74, mv75, mv76, mv77) = dqk61(f, a2, b2, area2, error2, resabs, defab2)
+                  let (mv74, mv75, mv76, mv77) = dqk61(
+                    f, a2, b2, area2, error2, resabs, defab2,
+                  )
                   area2 = mv74
                   error2 = mv75
                   resabs = mv76
@@ -230,16 +291,18 @@ pub fn dqage(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Doub
                 neval = neval + 1
                 area12 = area1 + area2
                 erro12 = error1 + error2
-                errsum = (errsum + erro12) - errmax
-                area = (area + area12) - rlist[rlist_off + (maxerr - 1)]
-                if (defab1 == error1) || (defab2 == error2) {
+                errsum = errsum + erro12 - errmax
+                area = area + area12 - rlist[rlist_off + (maxerr - 1)]
+                if defab1 == error1 || defab2 == error2 {
                   pc29 = 1
                   continue tb28~
                 }
-                if ((d_abs((rlist[rlist_off + (maxerr - 1)] - area12))) <= ((1.0e-05) * (d_abs(area12)))) && (erro12 >= (0.99 * errmax)) {
+                if d_abs(rlist[rlist_off + (maxerr - 1)] - area12) <=
+                  1.0e-05 * d_abs(area12) &&
+                  erro12 >= 0.99 * errmax {
                   iroff1 = iroff1 + 1
                 }
-                if (last_ > 10) && (erro12 > errmax) {
+                if last_ > 10 && erro12 > errmax {
                   iroff2 = iroff2 + 1
                 }
                 pc29 = 1
@@ -248,18 +311,19 @@ pub fn dqage(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Doub
               1 => {
                 rlist[rlist_off + (maxerr - 1)] = area1
                 rlist[rlist_off + (last_ - 1)] = area2
-                errbnd = d_max(epsabs, (epsrel * (d_abs(area))))
+                errbnd = d_max(epsabs, epsrel * d_abs(area))
                 if errsum <= errbnd {
                   pc29 = 2
                   continue tb28~
                 }
-                if (iroff1 >= 6) || (iroff2 >= 20) {
+                if iroff1 >= 6 || iroff2 >= 20 {
                   ier = 2
                 }
                 if last_ == limit {
                   ier = 1
                 }
-                if (d_max(d_abs(a1), d_abs(b2))) <= ((1.0 + (100.0 * epmach)) * ((d_abs(a2)) + (1000.0 * uflow))) {
+                if d_max(d_abs(a1), d_abs(b2)) <=
+                  (1.0 + 100.0 * epmach) * (d_abs(a2) + 1000.0 * uflow) {
                   ier = 3
                 }
                 pc29 = 2
@@ -290,11 +354,13 @@ pub fn dqage(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Doub
                 continue tb28~
               }
               4 => {
-                let (mv78, mv79, mv80) = dqpsrt(limit, last_, maxerr, errmax, elist, elist_off, iord, 0, nrmax)
+                let (mv78, mv79, mv80) = dqpsrt(
+                  limit, last_, maxerr, errmax, elist, elist_off, iord, 0, nrmax,
+                )
                 maxerr = mv78
                 errmax = mv79
                 nrmax = mv80
-                if (ier != 0) || (errsum <= errbnd) {
+                if ier != 0 || errsum <= errbnd {
                   pc2 = 1
                   continue tb1~
                 }
@@ -324,20 +390,16 @@ pub fn dqage(f : (Double) -> Double raise, a : Double, b : Double, epsabs : Doub
       }
       2 => {
         if keyf != 1 {
-          neval = ((10 * keyf) + 1) * ((2 * neval) + 1)
+          neval = (10 * keyf + 1) * (2 * neval + 1)
         }
         if keyf == 1 {
-          neval = (30 * neval) + 15
+          neval = 30 * neval + 15
         }
         pc2 = 3
         continue tb1~
       }
-      3 => {
-        return (result, abserr, neval, ier, last_)
-      }
-      4 => {
-        return (result, abserr, neval, ier, last_)
-      }
+      3 => return (result, abserr, neval, ier, last_)
+      4 => return (result, abserr, neval, ier, last_)
       _ => panic()
     }
   }

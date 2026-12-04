@@ -2,7 +2,6 @@
 // share/minpack/lisp/r1updt.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let r1updt_one : Double = 1.0
 
@@ -17,7 +16,20 @@ let r1updt_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine R1UPDT (share/minpack/lisp/r1updt.lisp).
-pub fn r1updt(m : Int, n : Int, s : FixedArray[Double], s_off : Int, ls : Int, u : FixedArray[Double], u_off : Int, v : FixedArray[Double], v_off : Int, w : FixedArray[Double], w_off : Int, sing : Bool) -> Bool {
+pub fn r1updt(
+  m : Int32,
+  n : Int32,
+  s : FixedArray[Double],
+  s_off : Int32,
+  ls : Int32,
+  u : FixedArray[Double],
+  u_off : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  w : FixedArray[Double],
+  w_off : Int32,
+  sing : Bool,
+) -> Bool {
   let mut sing = sing
   let mut cos : Double = 0.0
   let mut cotan : Double = 0.0
@@ -26,18 +38,18 @@ pub fn r1updt(m : Int, n : Int, s : FixedArray[Double], s_off : Int, ls : Int, u
   let mut tan : Double = 0.0
   let mut tau : Double = 0.0
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut jj : Int = 0
-  let mut l : Int = 0
-  let mut nmj : Int = 0
-  let mut nm1 : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jj : Int32 = 0
+  let mut l : Int32 = 0
+  let mut nmj : Int32 = 0
+  let mut nm1 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         giant = dpmpar(3)
-        jj = ((n * (((2 * m) - n) + 1)) / 2) - (m - n)
+        jj = n * (2 * m - n + 1) / 2 - (m - n)
         l = jj
         let mut cnt3 = i_max(0, (m - n + 1) / 1)
         i = n
@@ -60,20 +72,21 @@ pub fn r1updt(m : Int, n : Int, s : FixedArray[Double], s_off : Int, ls : Int, u
             match pc6 {
               0 => {
                 j = n - nmj
-                jj = jj - ((m - j) + 1)
+                jj = jj - (m - j + 1)
                 w[w_off + (j - 1)] = r1updt_zero
                 if v[v_off + (j - 1)] == r1updt_zero {
                   break tb5~
                 }
-                if (d_abs(v[v_off + (n - 1)])) >= (d_abs(v[v_off + (j - 1)])) {
+                if d_abs(v[v_off + (n - 1)]) >= d_abs(v[v_off + (j - 1)]) {
                   pc6 = 1
                   continue tb5~
                 }
                 cotan = v[v_off + (n - 1)] / v[v_off + (j - 1)]
-                sin = r1updt_p5 / (f_sqrt((r1updt_p25 + (r1updt_p25 * (cotan * cotan)))))
+                sin = r1updt_p5 /
+                  f_sqrt(r1updt_p25 + r1updt_p25 * (cotan * cotan))
                 cos = sin * cotan
                 tau = r1updt_one
-                if ((d_abs(cos)) * giant) > r1updt_one {
+                if d_abs(cos) * giant > r1updt_one {
                   tau = r1updt_one / cos
                 }
                 pc6 = 2
@@ -81,21 +94,23 @@ pub fn r1updt(m : Int, n : Int, s : FixedArray[Double], s_off : Int, ls : Int, u
               }
               1 => {
                 tan = v[v_off + (j - 1)] / v[v_off + (n - 1)]
-                cos = r1updt_p5 / (f_sqrt((r1updt_p25 + (r1updt_p25 * (tan * tan)))))
+                cos = r1updt_p5 / f_sqrt(r1updt_p25 + r1updt_p25 * (tan * tan))
                 sin = cos * tan
                 tau = sin
                 pc6 = 2
                 continue tb5~
               }
               2 => {
-                v[v_off + (n - 1)] = (sin * v[v_off + (j - 1)]) + (cos * v[v_off + (n - 1)])
+                v[v_off + (n - 1)] = sin * v[v_off + (j - 1)] +
+                  cos * v[v_off + (n - 1)]
                 v[v_off + (j - 1)] = tau
                 l = jj
                 let mut cnt7 = i_max(0, (m - j + 1) / 1)
                 i = j
                 while cnt7 > 0 {
-                  temp = (cos * s[s_off + (l - 1)]) - (sin * w[w_off + (i - 1)])
-                  w[w_off + (i - 1)] = (sin * s[s_off + (l - 1)]) + (cos * w[w_off + (i - 1)])
+                  temp = cos * s[s_off + (l - 1)] - sin * w[w_off + (i - 1)]
+                  w[w_off + (i - 1)] = sin * s[s_off + (l - 1)] +
+                    cos * w[w_off + (i - 1)]
                   s[s_off + (l - 1)] = temp
                   l = l + 1
                   i = i + 1
@@ -116,7 +131,8 @@ pub fn r1updt(m : Int, n : Int, s : FixedArray[Double], s_off : Int, ls : Int, u
         let mut cnt8 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt8 > 0 {
-          w[w_off + (i - 1)] = w[w_off + (i - 1)] + (v[v_off + (n - 1)] * u[u_off + (i - 1)])
+          w[w_off + (i - 1)] = w[w_off + (i - 1)] +
+            v[v_off + (n - 1)] * u[u_off + (i - 1)]
           i = i + 1
           cnt8 = cnt8 - 1
         }
@@ -136,15 +152,16 @@ pub fn r1updt(m : Int, n : Int, s : FixedArray[Double], s_off : Int, ls : Int, u
                   pc11 = 3
                   continue tb10~
                 }
-                if (d_abs(s[s_off + (jj - 1)])) >= (d_abs(w[w_off + (j - 1)])) {
+                if d_abs(s[s_off + (jj - 1)]) >= d_abs(w[w_off + (j - 1)]) {
                   pc11 = 1
                   continue tb10~
                 }
                 cotan = s[s_off + (jj - 1)] / w[w_off + (j - 1)]
-                sin = r1updt_p5 / (f_sqrt((r1updt_p25 + (r1updt_p25 * (cotan * cotan)))))
+                sin = r1updt_p5 /
+                  f_sqrt(r1updt_p25 + r1updt_p25 * (cotan * cotan))
                 cos = sin * cotan
                 tau = r1updt_one
-                if ((d_abs(cos)) * giant) > r1updt_one {
+                if d_abs(cos) * giant > r1updt_one {
                   tau = r1updt_one / cos
                 }
                 pc11 = 2
@@ -152,7 +169,7 @@ pub fn r1updt(m : Int, n : Int, s : FixedArray[Double], s_off : Int, ls : Int, u
               }
               1 => {
                 tan = w[w_off + (j - 1)] / s[s_off + (jj - 1)]
-                cos = r1updt_p5 / (f_sqrt((r1updt_p25 + (r1updt_p25 * (tan * tan)))))
+                cos = r1updt_p5 / f_sqrt(r1updt_p25 + r1updt_p25 * (tan * tan))
                 sin = cos * tan
                 tau = sin
                 pc11 = 2
@@ -163,8 +180,9 @@ pub fn r1updt(m : Int, n : Int, s : FixedArray[Double], s_off : Int, ls : Int, u
                 let mut cnt12 = i_max(0, (m - j + 1) / 1)
                 i = j
                 while cnt12 > 0 {
-                  temp = (cos * s[s_off + (l - 1)]) + (sin * w[w_off + (i - 1)])
-                  w[w_off + (i - 1)] = ((-sin) * s[s_off + (l - 1)]) + (cos * w[w_off + (i - 1)])
+                  temp = cos * s[s_off + (l - 1)] + sin * w[w_off + (i - 1)]
+                  w[w_off + (i - 1)] = -sin * s[s_off + (l - 1)] +
+                    cos * w[w_off + (i - 1)]
                   s[s_off + (l - 1)] = temp
                   l = l + 1
                   i = i + 1
@@ -178,7 +196,7 @@ pub fn r1updt(m : Int, n : Int, s : FixedArray[Double], s_off : Int, ls : Int, u
                 if s[s_off + (jj - 1)] == r1updt_zero {
                   sing = true
                 }
-                jj = jj + ((m - j) + 1)
+                jj = jj + (m - j + 1)
                 break tb10~
               }
               _ => panic()
@@ -207,9 +225,7 @@ pub fn r1updt(m : Int, n : Int, s : FixedArray[Double], s_off : Int, ls : Int, u
         pc2 = 3
         continue tb1~
       }
-      3 => {
-        return sing
-      }
+      3 => return sing
       _ => panic()
     }
   }

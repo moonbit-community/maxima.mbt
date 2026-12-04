@@ -88,7 +88,10 @@ fn symbol_to_ir(form : Value) -> Value raise {
 }
 
 ///|
-fn symbol_to_dictionary_ir(form : Value, dict_name? : Value = Nil) -> Value raise {
+fn symbol_to_dictionary_ir(
+  form : Value,
+  dict_name~ : Value = Nil,
+) -> Value raise {
   list3(
     q_element_array,
     list2(
@@ -121,14 +124,16 @@ fn plot_to_ir(form : Value) -> Value raise {
     ),
     maxima_to_ir(cadr(form)),
     mapcar(
-      elm => if consp(elm) && consp(car(elm)) && eq(q_mlist, caar(elm)) {
-        list_star([
-          q_struct_list,
-          list2(q_string, symbol_name_to_string(cadr(elm))),
-          mapcar(x => maxima_to_ir(x), cddr(elm)),
-        ])
-      } else {
-        maxima_to_ir(elm)
+      elm => {
+        if consp(elm) && consp(car(elm)) && eq(q_mlist, caar(elm)) {
+          list_star([
+            q_struct_list,
+            list2(q_string, symbol_name_to_string(cadr(elm))),
+            mapcar(x => maxima_to_ir(x), cddr(elm)),
+          ])
+        } else {
+          maxima_to_ir(elm)
+        }
       },
       cddr(form),
     ),
@@ -222,10 +227,14 @@ fn for_loop_to_ir(form : Value) -> Value raise {
       Nil
     } else {
       // If variable assigned by "for var:value"
-      list1(list3(q_assign, maxima_to_ir(cadr(form)), maxima_to_ir(caddr(form))))
+      list1(
+        list3(q_assign, maxima_to_ir(cadr(form)), maxima_to_ir(caddr(form))),
+      )
     }
     let unless = clast(butlast(form))
-    let cond_ir = if consp(unless) && consp(car(unless)) && eq(q_mnot, caar(unless)) {
+    let cond_ir = if consp(unless) &&
+      consp(car(unless)) &&
+      eq(q_mnot, caar(unless)) {
       maxima_to_ir(cadr(unless))
     } else {
       list3(q_funcall, share_pytranslate__sym_ir("not"), maxima_to_ir(unless))
@@ -282,7 +291,13 @@ fn for_loop_to_ir(form : Value) -> Value raise {
     list4(
       q_for_list,
       var_ir,
-      list_star([q_funcall, share_pytranslate__sym_ir("range"), from_ir, to_ir, step]),
+      list_star([
+        q_funcall,
+        share_pytranslate__sym_ir("range"),
+        from_ir,
+        to_ir,
+        step,
+      ]),
       cons(q_body_indented, share_pytranslate__loop_body(form)),
     )
   }
@@ -292,7 +307,12 @@ fn for_loop_to_ir(form : Value) -> Value raise {
 fn for_list_to_ir(form : Value) -> Value raise {
   let v = maxima_to_ir(cadr(form))
   let l = maxima_to_ir(caddr(form))
-  list4(q_for_list, v, l, cons(q_body_indented, share_pytranslate__loop_body(form)))
+  list4(
+    q_for_list,
+    v,
+    l,
+    cons(q_body_indented, share_pytranslate__loop_body(form)),
+  )
 }
 
 ///|
@@ -314,58 +334,52 @@ fn func_call_arg_to_ir(form : Value) -> Value raise {
 ///|
 fn lambda_to_ir(form : Value) -> Value raise {
   let vars = append(
-    mapcar(
-      x => if consp(x) {
-        cadr(x)
-      } else {
-        x
-      },
-      cdadr(form),
-    ),
+    mapcar(x => if consp(x) { cadr(x) } else { x }, cdadr(form)),
     symval(q_ear_symbols_directly_convert),
   )
-  with_special(q_ear_symbols_directly_convert, vars, () => if length(cddr(form)) ==
-    1 {
-    let func_args = mapcar(x => func_arg_to_ir(x), cdadr(form))
-    list3(
-      q_lambda,
-      append(
-        func_args,
-        // initialize dictionary holding variable bindings
-        list1(share_pytranslate__push_stack_ir()),
-      ),
-      maxima_to_ir(clast(form)),
-    )
-  } else {
-    let func_name = gensym(prefix="$lambda")
-    let func_args = mapcar(x => func_arg_to_ir(x), cdadr(form))
-    set(
-      q_ear_ir_forms_to_append,
-      cons(
-        func_def_to_ir(
-          list3(
-            list2(q_mdefine, q_simp),
-            cons(list1(func_name), cdadr(form)),
-            cons(list1(q_mprogn), cddr(form)),
-          ),
+  with_special(q_ear_symbols_directly_convert, vars, () => {
+    if length(cddr(form)) == 1 {
+      let func_args = mapcar(x => func_arg_to_ir(x), cdadr(form))
+      list3(
+        q_lambda,
+        append(
+          func_args,
+          // initialize dictionary holding variable bindings
+          list1(share_pytranslate__push_stack_ir()),
         ),
-        symval(q_ear_ir_forms_to_append),
-      ),
-    )
-    |> ignore
-    list3(
-      q_lambda,
-      append(
-        func_args,
-        // initialize dictionary holding variable bindings
-        list1(share_pytranslate__push_stack_ir()),
-      ),
-      append_n([
-        list2(q_funcall, symbol_to_ir(func_name)),
-        mapcar(x => func_call_arg_to_ir(x), cdadr(form)),
-        list1(share_pytranslate__new_stack_ir()),
-      ]),
-    )
+        maxima_to_ir(clast(form)),
+      )
+    } else {
+      let func_name = gensym(prefix="$lambda")
+      let func_args = mapcar(x => func_arg_to_ir(x), cdadr(form))
+      set(
+        q_ear_ir_forms_to_append,
+        cons(
+          func_def_to_ir(
+            list3(
+              list2(q_mdefine, q_simp),
+              cons(list1(func_name), cdadr(form)),
+              cons(list1(q_mprogn), cddr(form)),
+            ),
+          ),
+          symval(q_ear_ir_forms_to_append),
+        ),
+      )
+      |> ignore
+      list3(
+        q_lambda,
+        append(
+          func_args,
+          // initialize dictionary holding variable bindings
+          list1(share_pytranslate__push_stack_ir()),
+        ),
+        append_n([
+          list2(q_funcall, symbol_to_ir(func_name)),
+          mapcar(x => func_call_arg_to_ir(x), cdadr(form)),
+          list1(share_pytranslate__new_stack_ir()),
+        ]),
+      )
+    }
   })
 }
 
@@ -388,7 +402,7 @@ fn conditional_to_ir(form : Value) -> Value raise {
 }
 
 ///|
-fn if_to_ir(form : Value, case_if? : Value = Nil) -> Value raise {
+fn if_to_ir(form : Value, case_if~ : Value = Nil) -> Value raise {
   let head = if case_if.truthy() { list1(q_body) } else { Nil }
   let cond_ir = list2(
     if case_if.truthy() {
@@ -415,7 +429,7 @@ fn if_to_ir(form : Value, case_if? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn mcond_to_ir(form : Value, is_expr? : Value = Nil) -> Value raise {
+fn mcond_to_ir(form : Value, is_expr~ : Value = Nil) -> Value raise {
   if is_expr.truthy() {
     conditional_to_ir(form)
   } else {
@@ -444,13 +458,18 @@ fn mprog_arg_list(form : Value) -> Value raise {
 ///|
 fn mprog_assign_to_dict(form : Value) -> Value raise {
   mapcar(
-    x => if consp(x) {
-      list2(list2(q_string, symbol_name_to_string(cadr(x))), maxima_to_ir(caddr(x)))
-    } else {
-      list2(
-        list2(q_string, symbol_name_to_string(x)),
-        share_pytranslate__sym_ir("None"),
-      )
+    x => {
+      if consp(x) {
+        list2(
+          list2(q_string, symbol_name_to_string(cadr(x))),
+          maxima_to_ir(caddr(x)),
+        )
+      } else {
+        list2(
+          list2(q_string, symbol_name_to_string(x)),
+          share_pytranslate__sym_ir("None"),
+        )
+      }
     },
     cdr(form),
   )
@@ -488,17 +507,19 @@ fn share_pytranslate__block_stmts(
   cond_fn : (Value) -> Value raise,
 ) -> Value raise {
   mapcar(
-    elm => if share_pytranslate__headp(elm, q_mcond) {
-      cond_fn(elm)
-    } else {
-      maxima_to_ir(elm)
+    elm => {
+      if share_pytranslate__headp(elm, q_mcond) {
+        cond_fn(elm)
+      } else {
+        maxima_to_ir(elm)
+      }
     },
     but_first_mlist(butlast(cdr(form))),
   )
 }
 
 ///|
-fn mprog_to_ir(form : Value, context? : Value = Nil) -> Value raise {
+fn mprog_to_ir(form : Value, context~ : Value = Nil) -> Value raise {
   if cdr(form) is Nil {
     return Nil
   }
@@ -509,7 +530,9 @@ fn mprog_to_ir(form : Value, context? : Value = Nil) -> Value raise {
       list2(q_symbol, symval(q_ear_ins_method_name)),
       cons(q_dictionary, mprog_assign_to_dict(first_list_mprog(form))),
     )
-    let stmts = share_pytranslate__block_stmts(form, elm => if_to_ir(elm, case_if=t))
+    let stmts = share_pytranslate__block_stmts(form, elm => {
+      if_to_ir(elm, case_if=t)
+    })
     append_n([
       list1(ins),
       stmts,
@@ -610,7 +633,10 @@ fn array_def_to_ir(form : Value) -> Value raise {
   if consp(cadr(form)) {
     cons(
       q_body,
-      mapcar(symb => auxillary_array_to_ir(maxima_to_ir(symb), cddr(form)), cdadr(form)),
+      mapcar(
+        symb => auxillary_array_to_ir(maxima_to_ir(symb), cddr(form)),
+        cdadr(form),
+      ),
     )
   } else if !numberp(caddr(form)) {
     auxillary_array_to_ir(maxima_to_ir(cadr(form)), cdddr(form))
@@ -645,10 +671,7 @@ fn func_arg_to_ir(form : Value) -> Value raise {
   match form {
     Cons(_) =>
       if eq(caar(form), q_mlist) {
-        list2(
-          q_symbol,
-          Str("*" + lstring(symbol_name_to_string(cadr(form)))),
-        )
+        list2(q_symbol, Str("*" + lstring(symbol_name_to_string(cadr(form)))))
       } else {
         Nil
       }
@@ -690,13 +713,20 @@ fn func_def_to_ir(form : Value) -> Value raise {
     cons(
       q_dictionary,
       mapcar(
-        x => match x {
-          Cons(_) =>
-            list2(
-              list2(q_string, symbol_name_to_string(cadr(x))),
-              list3(q_funcall, share_pytranslate__sym_ir("list"), symbol_to_ir(cadr(x))),
-            )
-          _ => list2(list2(q_string, symbol_name_to_string(x)), symbol_to_ir(x))
+        x => {
+          match x {
+            Cons(_) =>
+              list2(
+                list2(q_string, symbol_name_to_string(cadr(x))),
+                list3(
+                  q_funcall,
+                  share_pytranslate__sym_ir("list"),
+                  symbol_to_ir(cadr(x)),
+                ),
+              )
+            _ =>
+              list2(list2(q_string, symbol_name_to_string(x)), symbol_to_ir(x))
+          }
         },
         cdadr(form),
       ),
@@ -815,7 +845,7 @@ fn cons_to_ir(form : Value) -> Value raise {
 
 ///|
 /// Generates IR for Maxima expression
-fn maxima_to_ir(form : Value, is_stmt? : Value = Nil) -> Value raise {
+fn maxima_to_ir(form : Value, is_stmt~ : Value = Nil) -> Value raise {
   let ir = if atom(form) {
     atom_to_ir(form)
   } else if consp(form) && consp(car(form)) {
@@ -833,7 +863,7 @@ fn maxima_to_ir(form : Value, is_stmt? : Value = Nil) -> Value raise {
 ///|
 /// Driver function for the translator, calls the function maxima-to-ir and
 /// then ir-to-python
-fn d_pytranslate(form : Value, print_ir? : Value = Nil) -> Value raise {
+fn d_pytranslate(form : Value, print_ir~ : Value = Nil) -> Value raise {
   set(q_ear_ir_forms_to_append, Nil) |> ignore
   let form = nformat(form)
   if print_ir.truthy() {
@@ -847,8 +877,8 @@ fn d_pytranslate(form : Value, print_ir? : Value = Nil) -> Value raise {
 /// Generates Python source for given IR form
 fn ir_to_python(
   form : Value,
-  indentation_level? : Value = Fix(0L),
-  is_stmt? : Value = Nil,
+  indentation_level~ : Value = Fix(0L),
+  is_stmt~ : Value = Nil,
 ) -> Value raise {
   let indent = if is_stmt.truthy() {
     // To determine if the form needs to be indented
@@ -877,22 +907,27 @@ fn ir_to_python(
 fn dictionary_to_python(form : Value, indentation_level : Value) -> Value raise {
   format(Nil, "{~{~a~^, ~}}", [
     mapcar(
-      elm => ir_to_python(
-        list4(
-          q_op_no_bracket,
-          Char(':'),
-          ir_to_python(car(elm)),
-          ir_to_python(cadr(elm)),
-        ),
-        indentation_level~,
-      ),
+      elm => {
+        ir_to_python(
+          list4(
+            q_op_no_bracket,
+            Char(':'),
+            ir_to_python(car(elm)),
+            ir_to_python(cadr(elm)),
+          ),
+          indentation_level~,
+        )
+      },
       cdr(form),
     ),
   ])
 }
 
 ///|
-fn obj_funcall_to_python(form : Value, indentation_level : Value) -> Value raise {
+fn obj_funcall_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise {
   format(Nil, "~a.~a(~{~a~^, ~})", [
     ir_to_python(cadr(form)),
     ir_to_python(caddr(form)),
@@ -926,7 +961,10 @@ fn lambda_to_python(form : Value, indentation_level : Value) -> Value raise {
 }
 
 ///|
-fn conditional_to_python(form : Value, indentation_level : Value) -> Value raise {
+fn conditional_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise {
   format(Nil, "(~a if ~a else ~a)", [
     ir_to_python(caddr(form), indentation_level~),
     ir_to_python(cadr(form), indentation_level~),
@@ -952,7 +990,10 @@ fn cond_elif_to_python(form : Value, indentation_level : Value) -> Value raise {
 }
 
 ///|
-fn element_array_to_python(form : Value, indentation_level : Value) -> Value raise {
+fn element_array_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise {
   format(Nil, "~a[~a]", [
     ir_to_python(cadr(form), indentation_level~),
     ir_to_python(clast(form), indentation_level~),
@@ -969,7 +1010,10 @@ fn func_def_to_python(form : Value, indentation_level : Value) -> Value raise {
 }
 
 ///|
-fn struct_list_to_python(form : Value, indentation_level : Value) -> Value raise {
+fn struct_list_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise {
   format(Nil, "[~{~a~^, ~}]", [
     mapcar(elm => ir_to_python(elm, indentation_level~), cdr(form)),
   ])
@@ -977,7 +1021,10 @@ fn struct_list_to_python(form : Value, indentation_level : Value) -> Value raise
 
 ///|
 fn unary_op_to_python(form : Value, indentation_level : Value) -> Value raise {
-  format(Nil, "(~a~a)", [cadr(form), ir_to_python(caddr(form), indentation_level~)])
+  format(Nil, "(~a~a)", [
+    cadr(form),
+    ir_to_python(caddr(form), indentation_level~),
+  ])
 }
 
 ///|
@@ -1024,7 +1071,10 @@ fn op_no_bracket_template(op : Value) -> Value raise {
 }
 
 ///|
-fn op_no_bracket_to_python(form : Value, indentation_level : Value) -> Value raise {
+fn op_no_bracket_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise {
   format(Nil, lstring(op_no_bracket_template(ir_to_python(cadr(form)))), [
     mapcar(elm => ir_to_python(elm, indentation_level~), cddr(form)),
   ])
@@ -1052,10 +1102,19 @@ fn body_to_python(form : Value, indentation_level : Value) -> Value raise {
 }
 
 ///|
-fn body_indented_to_python(form : Value, indentation_level : Value) -> Value raise {
+fn body_indented_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise {
   format(Nil, "~{~&~a~}", [
     mapcar(
-      elm => ir_to_python(elm, indentation_level=one_plus(indentation_level), is_stmt=t),
+      elm => {
+        ir_to_python(
+          elm,
+          indentation_level=one_plus(indentation_level),
+          is_stmt=t,
+        )
+      },
       cdr(form),
     ),
   ])

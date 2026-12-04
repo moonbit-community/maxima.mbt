@@ -2,38 +2,54 @@
 // share/lapack/{blas,lapack}/dgebrd.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dgebrd_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DGEBRD (share/lapack/{blas,lapack}/dgebrd.lisp).
-pub fn dgebrd(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, d : FixedArray[Double], e : FixedArray[Double], e_off : Int, tauq : FixedArray[Double], tauq_off : Int, taup : FixedArray[Double], taup_off : Int, work : FixedArray[Double], work_off : Int, lwork : Int, info : Int) -> Int {
+pub fn dgebrd(
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  d : FixedArray[Double],
+  e : FixedArray[Double],
+  e_off : Int32,
+  tauq : FixedArray[Double],
+  tauq_off : Int32,
+  taup : FixedArray[Double],
+  taup_off : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  lwork : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut ws : Double = 0.0
-  let mut i : Int = 0
-  let mut iinfo : Int = 0
-  let mut j : Int = 0
-  let mut ldwrkx : Int = 0
-  let mut ldwrky : Int = 0
-  let mut lwkopt : Int = 0
-  let mut minmn : Int = 0
-  let mut nb : Int = 0
-  let mut nbmin : Int = 0
-  let mut nx : Int = 0
+  let mut i : Int32 = 0
+  let mut iinfo : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ldwrkx : Int32 = 0
+  let mut ldwrky : Int32 = 0
+  let mut lwkopt : Int32 = 0
+  let mut minmn : Int32 = 0
+  let mut nb : Int32 = 0
+  let mut nbmin : Int32 = 0
+  let mut nx : Int32 = 0
   let mut lquery : Bool = false
   info = 0
-  nb = i_max(1, ilaenv(1, "DGEBRD", " ", m, n, (-1), (-1)))
+  nb = i_max(1, ilaenv(1, "DGEBRD", " ", m, n, -1, -1))
   lwkopt = (m + n) * nb
   work[work_off + (1 - 1)] = lwkopt.to_double()
-  lquery = lwork == (-1)
+  lquery = lwork == -1
   if m < 0 {
     info = -1
   } else if n < 0 {
     info = -2
-  } else if lda < (i_max(1, m)) {
+  } else if lda < i_max(1, m) {
     info = -4
-  } else if (lwork < (i_max(i_max(1, m), n))) && !lquery {
+  } else if lwork < i_max(i_max(1, m), n) && !lquery {
     info = -10
   }
   if info < 0 {
@@ -47,16 +63,16 @@ pub fn dgebrd(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, 
     work[work_off + (1 - 1)] = 1.0
     return info
   }
-  ws = (i_max(m, n)).to_double()
+  ws = i_max(m, n).to_double()
   ldwrkx = m
   ldwrky = n
-  if (nb > 1) && (nb < minmn) {
-    nx = i_max(nb, ilaenv(3, "DGEBRD", " ", m, n, (-1), (-1)))
+  if nb > 1 && nb < minmn {
+    nx = i_max(nb, ilaenv(3, "DGEBRD", " ", m, n, -1, -1))
     if nx < minmn {
       ws = ((m + n) * nb).to_double()
-      if (lwork.to_double()) < ws {
-        nbmin = ilaenv(2, "DGEBRD", " ", m, n, (-1), (-1))
-        if lwork >= ((m + n) * nbmin) {
+      if lwork.to_double() < ws {
+        nbmin = ilaenv(2, "DGEBRD", " ", m, n, -1, -1)
+        if lwork >= (m + n) * nbmin {
           nb = lwork / (m + n)
         } else {
           nb = 1
@@ -68,27 +84,82 @@ pub fn dgebrd(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, 
     nx = minmn
   }
   let step3 = nb
-  let mut cnt2 = i_max(0, ((minmn + (-nx)) - 1 + step3) / step3)
+  let mut cnt2 = i_max(0, (minmn + -nx - 1 + step3) / step3)
   i = 1
   while cnt2 > 0 {
-    dlabrd(((m - i) + 1), ((n - i) + 1), nb, a, a_off + ((i - 1) + lda * (i - 1)), lda, d, i - 1, e, e_off + (i - 1), tauq, tauq_off + (i - 1), taup, taup_off + (i - 1), work, work_off, ldwrkx, work, work_off + (((ldwrkx * nb) + 1) - 1), ldwrky)
-    dgemm("No transpose", "Transpose", (((m - i) - nb) + 1), (((n - i) - nb) + 1), nb, -dgebrd_one, a, a_off + (((i + nb) - 1) + lda * (i - 1)), lda, work, work_off + ((((ldwrkx * nb) + nb) + 1) - 1), ldwrky, dgebrd_one, a, a_off + (((i + nb) - 1) + lda * ((i + nb) - 1)), lda)
-    dgemm("No transpose", "No transpose", (((m - i) - nb) + 1), (((n - i) - nb) + 1), nb, -dgebrd_one, work, work_off + ((nb + 1) - 1), ldwrkx, a, a_off + ((i - 1) + lda * ((i + nb) - 1)), lda, dgebrd_one, a, a_off + (((i + nb) - 1) + lda * ((i + nb) - 1)), lda)
+    dlabrd(
+      m - i + 1,
+      n - i + 1,
+      nb,
+      a,
+      a_off + (i - 1 + lda * (i - 1)),
+      lda,
+      d,
+      i - 1,
+      e,
+      e_off + (i - 1),
+      tauq,
+      tauq_off + (i - 1),
+      taup,
+      taup_off + (i - 1),
+      work,
+      work_off,
+      ldwrkx,
+      work,
+      work_off + (ldwrkx * nb + 1 - 1),
+      ldwrky,
+    )
+    dgemm(
+      "No transpose",
+      "Transpose",
+      m - i - nb + 1,
+      n - i - nb + 1,
+      nb,
+      -dgebrd_one,
+      a,
+      a_off + (i + nb - 1 + lda * (i - 1)),
+      lda,
+      work,
+      work_off + (ldwrkx * nb + nb + 1 - 1),
+      ldwrky,
+      dgebrd_one,
+      a,
+      a_off + (i + nb - 1 + lda * (i + nb - 1)),
+      lda,
+    )
+    dgemm(
+      "No transpose",
+      "No transpose",
+      m - i - nb + 1,
+      n - i - nb + 1,
+      nb,
+      -dgebrd_one,
+      work,
+      work_off + (nb + 1 - 1),
+      ldwrkx,
+      a,
+      a_off + (i - 1 + lda * (i + nb - 1)),
+      lda,
+      dgebrd_one,
+      a,
+      a_off + (i + nb - 1 + lda * (i + nb - 1)),
+      lda,
+    )
     if m >= n {
-      let mut cnt4 = i_max(0, (((i + nb) + (-1)) - i + 1) / 1)
+      let mut cnt4 = i_max(0, (i + nb + -1 - i + 1) / 1)
       j = i
       while cnt4 > 0 {
-        a[a_off + ((j - 1) + lda * (j - 1))] = d[j - 1]
-        a[a_off + ((j - 1) + lda * ((j + 1) - 1))] = e[e_off + (j - 1)]
+        a[a_off + (j - 1 + lda * (j - 1))] = d[j - 1]
+        a[a_off + (j - 1 + lda * (j + 1 - 1))] = e[e_off + (j - 1)]
         j = j + 1
         cnt4 = cnt4 - 1
       }
     } else {
-      let mut cnt5 = i_max(0, (((i + nb) + (-1)) - i + 1) / 1)
+      let mut cnt5 = i_max(0, (i + nb + -1 - i + 1) / 1)
       j = i
       while cnt5 > 0 {
-        a[a_off + ((j - 1) + lda * (j - 1))] = d[j - 1]
-        a[a_off + (((j + 1) - 1) + lda * (j - 1))] = e[e_off + (j - 1)]
+        a[a_off + (j - 1 + lda * (j - 1))] = d[j - 1]
+        a[a_off + (j + 1 - 1 + lda * (j - 1))] = e[e_off + (j - 1)]
         j = j + 1
         cnt5 = cnt5 - 1
       }
@@ -96,7 +167,24 @@ pub fn dgebrd(m : Int, n : Int, a : FixedArray[Double], a_off : Int, lda : Int, 
     i = i + nb
     cnt2 = cnt2 - 1
   }
-  let mv6 = dgebd2(((m - i) + 1), ((n - i) + 1), a, a_off + ((i - 1) + lda * (i - 1)), lda, d, i - 1, e, e_off + (i - 1), tauq, tauq_off + (i - 1), taup, taup_off + (i - 1), work, work_off, iinfo)
+  let mv6 = dgebd2(
+    m - i + 1,
+    n - i + 1,
+    a,
+    a_off + (i - 1 + lda * (i - 1)),
+    lda,
+    d,
+    i - 1,
+    e,
+    e_off + (i - 1),
+    tauq,
+    tauq_off + (i - 1),
+    taup,
+    taup_off + (i - 1),
+    work,
+    work_off,
+    iinfo,
+  )
   iinfo = mv6
   work[work_off + (1 - 1)] = ws
   info

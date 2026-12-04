@@ -2,13 +2,19 @@
 // src/numerical/slatec/dbesk.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let dbesk_nulim : FixedArray[Int] = [35, 70]
+let dbesk_nulim : FixedArray[Int32] = [35, 70]
 
 ///|
 /// Translated from SLATEC routine DBESK (numerical/slatec/dbesk.lisp).
-pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Double], nz : Int) -> Int {
+pub fn dbesk(
+  x : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  y : FixedArray[Double],
+  nz : Int32,
+) -> Int32 {
   let mut nz = nz
   let w : FixedArray[Double] = FixedArray::make(2, 0.0)
   let mut cn : Double = 0.0
@@ -29,22 +35,22 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
   let mut trx : Double = 0.0
   let mut xlim : Double = 0.0
   let mut zn : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut mz : Int = 0
-  let mut nb : Int = 0
-  let mut nd : Int = 0
-  let mut nn : Int = 0
-  let mut nud : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut mz : Int32 = 0
+  let mut nb : Int32 = 0
+  let mut nd : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut nud : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        nn = -(i1mach(15))
-        elim = 2.303 * (((nn.to_double()) * (d1mach(5))) - 3.0)
-        xlim = (d1mach(1)) * 1000.0
-        if (kode < 1) || (kode > 2) {
+        nn = -i1mach(15)
+        elim = 2.303 * (nn.to_double() * d1mach(5) - 3.0)
+        xlim = d1mach(1) * 1000.0
+        if kode < 1 || kode > 2 {
           pc2 = 24
           continue tb1~
         }
@@ -68,10 +74,10 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
         nd = n
         nz = 0
         nud = f_int(fnu)
-        dnu = fnu - (nud.to_double())
+        dnu = fnu - nud.to_double()
         gnu = fnu
         nn = i_min(2, nd)
-        fn_ = (fnu + (n.to_double())) - 1.0
+        fn_ = fnu + n.to_double() - 1.0
         fnn = fn_
         if fn_ < 2.0 {
           pc2 = 13
@@ -82,10 +88,10 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
           pc2 = 28
           continue tb1~
         }
-        rtz = f_sqrt((1.0 + (zn * zn)))
-        gln = f_log(((1.0 + rtz) / zn))
-        t_ = (rtz * (1.0 - etx)) + (etx / (zn + rtz))
-        cn = (-fn_) * (t_ - gln)
+        rtz = f_sqrt(1.0 + zn * zn)
+        gln = f_log((1.0 + rtz) / zn)
+        t_ = rtz * (1.0 - etx) + etx / (zn + rtz)
+        cn = -fn_ * (t_ - gln)
         if cn > elim {
           pc2 = 28
           continue tb1~
@@ -104,15 +110,15 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
       1 => {
         fn_ = gnu
         zn = x / fn_
-        rtz = f_sqrt((1.0 + (zn * zn)))
-        gln = f_log(((1.0 + rtz) / zn))
-        t_ = (rtz * (1.0 - etx)) + (etx / (zn + rtz))
-        cn = (-fn_) * (t_ - gln)
+        rtz = f_sqrt(1.0 + zn * zn)
+        gln = f_log((1.0 + rtz) / zn)
+        t_ = rtz * (1.0 - etx) + etx / (zn + rtz)
+        cn = -fn_ * (t_ - gln)
         pc2 = 2
         continue tb1~
       }
       2 => {
-        if cn < (-elim) {
+        if cn < -elim {
           pc2 = 21
           continue tb1~
         }
@@ -125,7 +131,7 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
           continue tb1~
         }
         trx = 2.0 / x
-        tm = ((gnu + gnu) + 2.0) / x
+        tm = (gnu + gnu + 2.0) / x
         pc2 = 12
         continue tb1~
       }
@@ -160,7 +166,7 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
         continue tb1~
       }
       6 => {
-        if (nud == 0) && (nd == 1) {
+        if nud == 0 && nd == 1 {
           pc2 = 11
           continue tb1~
         }
@@ -179,7 +185,7 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
       }
       8 => {
         nb = 2
-        if (nud == 0) && (nd == 1) {
+        if nud == 0 && nd == 1 {
           nb = 1
         }
         let mv5 = dbsknu(x, dnu, kode, nb, w, nz)
@@ -195,7 +201,7 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
       }
       9 => {
         trx = 2.0 / x
-        tm = ((dnu + dnu) + 2.0) / x
+        tm = (dnu + dnu + 2.0) / x
         if nd == 1 {
           nud = nud - 1
         }
@@ -216,7 +222,7 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
         i = 1
         while cnt6 > 0 {
           s = s2
-          s2 = (tm * s2) + s1
+          s2 = tm * s2 + s1
           s1 = s
           tm = tm + trx
           i = i + 1
@@ -246,7 +252,7 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
         let mut cnt7 = i_max(0, (nd - 3 + 1) / 1)
         i = 3
         while cnt7 > 0 {
-          y[i - 1] = (tm * y[(i - 1) - 1]) + y[(i - 2) - 1]
+          y[i - 1] = tm * y[i - 1 - 1] + y[i - 2 - 1]
           tm = tm + trx
           i = i + 1
           cnt7 = cnt7 - 1
@@ -271,7 +277,7 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
           pc2 = 15
           continue tb1~
         }
-        if ((-fn_) * ((f_log(x)) - 0.693)) > elim {
+        if -fn_ * (f_log(x) - 0.693) > elim {
           pc2 = 28
           continue tb1~
         }
@@ -363,8 +369,8 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
         let mut cnt9 = i_max(0, (nd - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
-          j = (n - i) + 1
-          k = (nd - i) + 1
+          j = n - i + 1
+          k = nd - i + 1
           y[j - 1] = y[k - 1]
           i = i + 1
           cnt9 = cnt9 - 1
@@ -399,12 +405,12 @@ pub fn dbesk(x : Double, fnu : Double, kode : Int, n : Int, y : FixedArray[Doubl
         return nz
       }
       28 => {
-        xermsg("SLATEC", "DBESK", "OVERFLOW, FNU OR N TOO LARGE OR X TOO SMALL", 6, 1)
+        xermsg(
+          "SLATEC", "DBESK", "OVERFLOW, FNU OR N TOO LARGE OR X TOO SMALL", 6, 1,
+        )
         return nz
       }
-      29 => {
-        return nz
-      }
+      29 => return nz
       _ => panic()
     }
   }

@@ -2,17 +2,59 @@
 // share/odepack/src/dusol.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DUSOL (share/odepack/src/dusol.lisp).
-pub fn dusol(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : FixedArray[Double], savf_off : Int, b : FixedArray[Double], b_off : Int, wght : FixedArray[Double], wght_off : Int, n : Int, delta : Double, hl0 : Double, mnewt : Int, psol : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Int], Int, FixedArray[Double], Int, Int, Int) -> Int raise, npsl : Int, x : FixedArray[Double], x_off : Int, wp : FixedArray[Double], wp_off : Int, iwp : FixedArray[Int], iwp_off : Int, wk : FixedArray[Double], wk_off : Int, iflag : Int) -> (Double, Double, Int, Int) raise {
+pub fn dusol(
+  neq : FixedArray[Int32],
+  tn : Double,
+  y : FixedArray[Double],
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  wght : FixedArray[Double],
+  wght_off : Int32,
+  n : Int32,
+  delta : Double,
+  hl0 : Double,
+  mnewt : Int32,
+  psol : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  npsl : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  wp : FixedArray[Double],
+  wp_off : Int32,
+  iwp : FixedArray[Int32],
+  iwp_off : Int32,
+  wk : FixedArray[Double],
+  wk_off : Int32,
+  iflag : Int32,
+) -> (Double, Double, Int32, Int32) raise {
   let mut tn = tn
   let mut hl0 = hl0
   let mut npsl = npsl
   let mut iflag = iflag
   let mut bnrm : Double = 0.0
-  let mut i : Int = 0
-  let mut ier : Int = 0
+  let mut i : Int32 = 0
+  let mut ier : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -43,7 +85,10 @@ pub fn dusol(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : 
       }
       2 => {
         ier = 0
-        let mv4 = psol(neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off, b, b_off, 0, ier)
+        let mv4 = psol(
+          neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off,
+          b, b_off, 0, ier,
+        )
         ier = mv4
         npsl = 1
         if ier != 0 {
@@ -62,9 +107,7 @@ pub fn dusol(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : 
         }
         return (tn, hl0, npsl, iflag)
       }
-      4 => {
-        return (tn, hl0, npsl, iflag)
-      }
+      4 => return (tn, hl0, npsl, iflag)
       _ => panic()
     }
   }

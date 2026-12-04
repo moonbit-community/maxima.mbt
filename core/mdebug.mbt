@@ -65,7 +65,7 @@ fn mdebug__keywords() -> Array[Value] {
 }
 
 ///|
-fn mdebug__vector_length(v : Value) -> Int raise {
+fn mdebug__vector_length(v : Value) -> Int32 raise {
   match v {
     Vec(a) =>
       match a.fill {
@@ -177,9 +177,11 @@ fn break_call(key : Value, args : Value, prop : Value) -> Value raise {
       funcall(fun, argv)
     }
   } else {
-    suprv1__fmt(symval(q_ear_debug_io), "~&~A is an undefined break command.~%", [
-      mdebug__cl(key),
-    ])
+    suprv1__fmt(
+      symval(q_ear_debug_io),
+      "~&~A is an undefined break command.~%",
+      [mdebug__cl(key)],
+    )
   }
 }
 
@@ -188,7 +190,7 @@ fn complete_prop(
   sym_ : Value,
   package_ : Value,
   prop : Value,
-  return_list? : Value = Nil,
+  return_list~ : Value = Nil,
 ) -> Value raise {
   ignore(package_)
   if symbolp(sym_) && get(sym_, prop).truthy() && mdebug__keywordp(sym_) {
@@ -208,15 +210,15 @@ fn complete_prop(
   if return_list.truthy() {
     all
   } else if count > 1 {
-    suprv1__fmt(dbg, "~&Break command '~(~s~)' is ambiguous.~%", [sym_]) |> ignore
-    format(dbg, "Perhaps you meant one of the following: ~(~{~s~^, ~}~).", [
-      all,
-    ])
+    suprv1__fmt(dbg, "~&Break command '~(~s~)' is ambiguous.~%", [sym_])
+    |> ignore
+    format(dbg, "Perhaps you meant one of the following: ~(~{~s~^, ~}~).", [all])
     |> ignore
     finish_output(stream=dbg)
     Nil
   } else if count == 0 {
-    suprv1__fmt(dbg, "~&Break command '~(~s~)' does not exist.", [sym_]) |> ignore
+    suprv1__fmt(dbg, "~&Break command '~(~s~)' does not exist.", [sym_])
+    |> ignore
     finish_output(stream=dbg)
     Nil
   } else {
@@ -261,7 +263,7 @@ fn init_break_points() -> Value raise {
 }
 
 ///|
-fn step_into(ignored? : Value = Nil) -> Value raise {
+fn step_into(ignored~ : Value = Nil) -> Value raise {
   ignore(ignored)
   if symval(q_ear_break_points) is Nil {
     init_break_points() |> ignore
@@ -271,7 +273,7 @@ fn step_into(ignored? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn step_next(n? : Value = Fix(1L)) -> Value raise {
+fn step_next(n~ : Value = Fix(1L)) -> Value raise {
   let fun = current_step_fun()
   set(q_ear_step_next, cons(n, fun)) |> ignore
   if symval(q_ear_break_points) is Nil {
@@ -294,7 +296,12 @@ fn mdebug__position(item : Value, v : Value) -> Value raise {
 }
 
 ///|
-fn maybe_break(form : Value, line_info : Value, fun : Value, env : Value) -> Value raise {
+fn maybe_break(
+  form : Value,
+  line_info : Value,
+  fun : Value,
+  env : Value,
+) -> Value raise {
   ignore(env)
   let pos = mdebug__position(form, line_info)
   if pos.truthy() {
@@ -313,7 +320,7 @@ fn maybe_break(form : Value, line_info : Value, fun : Value, env : Value) -> Val
 // invoked by an inner hook in eval. They may choose to stop things.
 
 ///|
-fn break_step_into(form : Value, env? : Value = Nil) -> Value raise {
+fn break_step_into(form : Value, env~ : Value = Nil) -> Value raise {
   let fun = current_step_fun()
   let line_info = set_full_lineinfo(fun)
   if line_info.truthy() {
@@ -324,7 +331,7 @@ fn break_step_into(form : Value, env? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn break_step_next(form : Value, env? : Value = Nil) -> Value raise {
+fn break_step_next(form : Value, env~ : Value = Nil) -> Value raise {
   let fun = current_step_fun()
   if eql(cdr(symval(q_ear_step_next)), fun) {
     let line_info = set_full_lineinfo(fun)
@@ -342,7 +349,7 @@ fn mdebug__copy_vector(v : Value) -> Value raise {
   for i in 0..<n {
     data.push(aref1(v, i))
   }
-  Vec({ data, dims: [n], fill: None, elt: "t" })
+  Vec({ data, dims: [n], fill: None, elt: "t", })
 }
 
 ///|
@@ -424,7 +431,11 @@ fn first_form_line(form : Value, line : Value) -> Value raise {
 ///|
 /// Split string into a list of strings, split by any of a list of
 /// characters in bag.
-fn split_string_(string_ : Value, bag : Value, start? : Value = Fix(0L)) -> Value raise {
+fn split_string_(
+  string_ : Value,
+  bag : Value,
+  start~ : Value = Fix(0L),
+) -> Value raise {
   let cs = string_chars(lstring(string_))
   let bagc = string_chars(lstring(bag))
   let all : Array[Char] = []
@@ -441,7 +452,10 @@ fn split_string_(string_ : Value, bag : Value, start? : Value = Fix(0L)) -> Valu
     i += 1
   }
   if all.length() > 0 {
-    cons(Str(chars_to_string(all)), split_string_(string_, bag, start=int(start)))
+    cons(
+      Str(chars_to_string(all)),
+      split_string_(string_, bag, start=int(start)),
+    )
   } else {
     Nil
   }
@@ -475,7 +489,7 @@ fn mdebug__read_char_no_hang(stream : Value) -> Value {
 ///|
 /// (read-from-string line): the datum (here a break command keyword) and
 /// the index after it.
-fn mdebug__read_from_string(line : String) -> (Value, Int) raise {
+fn mdebug__read_from_string(line : String) -> (Value, Int32) raise {
   let cs = string_chars(line)
   let n = cs.length()
   let mut i = 0
@@ -484,18 +498,16 @@ fn mdebug__read_from_string(line : String) -> (Value, Int) raise {
   }
   let start = i
   while i < n &&
-        !(
-          cs[i] == ' ' ||
-          cs[i] == '\t' ||
-          cs[i] == '\n' ||
-          cs[i] == '(' ||
-          cs[i] == ')' ||
-          cs[i] == '"' ||
-          cs[i] == ';'
-        ) {
+        !(cs[i] == ' ' ||
+        cs[i] == '\t' ||
+        cs[i] == '\n' ||
+        cs[i] == '(' ||
+        cs[i] == ')' ||
+        cs[i] == '"' ||
+        cs[i] == ';') {
     i += 1
   }
-  let datum = lread(chars_to_string(cs[start:i].to_array()))
+  let datum = lread(chars_to_string(cs[start:i].to_owned()))
   // the delimiting whitespace character is consumed
   if i < n && (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n') {
     i += 1
@@ -509,9 +521,9 @@ fn mdebug__read_from_string(line : String) -> (Value, Int) raise {
 /// last break command (if available) when only a newline is read.
 fn dbm_read(
   stream? : Value,
-  eof_error_p? : Value = t,
-  eof_value? : Value = Nil,
-  repeat_if_newline? : Value = Nil,
+  eof_error_p~ : Value = t,
+  eof_value~ : Value = Nil,
+  repeat_if_newline~ : Value = Nil,
 ) -> Value raise {
   let stream = match stream {
     Some(s) => s
@@ -700,66 +712,66 @@ fn break_dbm_loop(at : Value) -> Value raise {
       if at is Nil {
         break_frame(n=Fix(0L), print_frame_number=Nil) |> ignore
       }
-      catch_tag(q_step_continue, () => catch_tag(quit_tag, () => {
-        defer {
-          (try Some(restore_bindings()) catch { _ => None }) |> ignore
-        }
-        let dbg = symval(q_ear_debug_io)
-        while true {
-          format_prompt(
-            dbg,
-            Str("~&~a"),
-            list1(
-              format(Nil, "~@[(~a:~a) ~]", [
-                if stringp(at) {
-                  Nil
-                } else {
-                  Str("dbm")
-                },
-                int(length(symval(q_ear_quit_tags))),
-              ]),
-            ),
-          )
-          |> ignore
-          finish_output(stream=dbg)
-          let mut resume = false
-          let val = catch_tag(q_macsyma_quit, () => {
-            let res = dbm_read(
-              stream=mdebug__debug_input(),
-              eof_error_p=Nil,
-              eof_value=symval(q_ear_top_eof),
-              repeat_if_newline=t,
+      catch_tag(q_step_continue, () => {
+        catch_tag(quit_tag, () => {
+          defer (Some(restore_bindings()) catch { _ => None }) |> ignore
+          let dbg = symval(q_ear_debug_io)
+          while true {
+            format_prompt(
+              dbg,
+              Str("~&~a"),
+              list1(
+                format(Nil, "~@[(~a:~a) ~]", [
+                  if stringp(at) {
+                    Nil
+                  } else {
+                    Str("dbm")
+                  },
+                  int(length(symval(q_ear_quit_tags))),
+                ]),
+              ),
             )
-            if consp(res) && mdebug__keywordp(car(res)) {
-              let value = break_call(car(res), cdr(res), q_break_command)
-              if eq(value, q_kw_resume) {
-                resume = true
+            |> ignore
+            finish_output(stream=dbg)
+            let mut should_resume = false
+            let val = catch_tag(q_macsyma_quit, () => {
+              let res = dbm_read(
+                stream=mdebug__debug_input(),
+                eof_error_p=Nil,
+                eof_value=symval(q_ear_top_eof),
+                repeat_if_newline=t,
+              )
+              if consp(res) && mdebug__keywordp(car(res)) {
+                let value = break_call(car(res), cdr(res), q_break_command)
+                if eq(value, q_kw_resume) {
+                  should_resume = true
+                }
+              } else if physical_equal_value(res, symval(q_ear_top_eof)) {
+                funcall(get(kw("top"), q_break_command), []) |> ignore
+              } else {
+                set(q_d_op__, nth(2, res)) |> ignore
+                set(q_d_op_pct, meval_star(symval(q_d_op__))) |> ignore
+                set(q_d_op_, symval(q_d_op__)) |> ignore
+                displa(symval(q_d_op_pct)) |> ignore
               }
-            } else if physical_equal_value(res, symval(q_ear_top_eof)) {
-              funcall(get(kw("top"), q_break_command), []) |> ignore
-            } else {
-              set(q_d_op__, nth(2, res)) |> ignore
-              set(q_d_op_pct, meval_star(symval(q_d_op__))) |> ignore
-              set(q_d_op_, symval(q_d_op__)) |> ignore
-              displa(symval(q_d_op_pct)) |> ignore
+              Nil
+            })
+            if should_resume {
+              break
             }
-            Nil
-          })
-          if resume {
-            break
+            if eql(val, q_top) {
+              throw_macsyma_top() |> ignore
+            }
           }
-          if eql(val, q_top) {
-            throw_macsyma_top() |> ignore
-          }
-        }
-        Nil
-      }))
+          Nil
+        })
+      })
     },
   )
 }
 
 ///|
-fn break_quit(level? : Value = Fix(0L)) -> Value raise {
+fn break_quit(level~ : Value = Fix(0L)) -> Value raise {
   let current_level = length(symval(q_ear_break_level))
   let level = to_int(level)
   if level >= 0 && level < current_level {
@@ -797,7 +809,7 @@ fn def_break(keyword : Value, fun : Value, doc : Value) -> Value raise {
 }
 
 ///|
-fn break_help(key? : Value = Nil) -> Value raise {
+fn break_help(key~ : Value = Nil) -> Value raise {
   if key.truthy() {
     if keywordp(key) {
       let vs = complete_prop(key, q_kw_keyword, q_break_doc, return_list=t)
@@ -860,8 +872,8 @@ fn ear_break_points(form : Value) -> Value raise {
 /// position.
 fn break_function(
   fun : Value,
-  li? : Value = Fix(0L),
-  absolute? : Value = Nil,
+  li~ : Value = Fix(0L),
+  absolute~ : Value = Nil,
 ) -> Value raise {
   let mut fun = fun
   let mut li = li
@@ -903,14 +915,7 @@ fn break_function(
     if !fixnump(fun_line) {
       fun_line = car(info)
     }
-    let i = num_add(
-      if absolute.truthy() {
-        Fix(0L)
-      } else {
-        fun_line
-      },
-      li,
-    )
+    let i = num_add(if absolute.truthy() { Fix(0L) } else { fun_line }, li)
     let form = first_form_line(form, i)
     if form is Nil {
       if eql(li, Fix(0L)) {
@@ -993,7 +998,7 @@ fn short_name(name : Value) -> Value raise {
     }
   }
   if pos >= 0 {
-    Str(chars_to_string(cs[pos + 1:].to_array()))
+    Str(chars_to_string(cs[pos + 1:].to_owned()))
   } else {
     name
   }
@@ -1123,14 +1128,12 @@ fn lisp_eval(l_lisp_eval : Value) -> Value raise {
 
 ///|
 /// The macro DO-BREAK: set a breakpoint.
-fn do_break(name? : Value = Nil, l : Value) -> Value raise {
+fn do_break(name~ : Value = Nil, l : Value) -> Value raise {
   if name is Nil {
     let last = if boundp(q_ear_last_dbl_break) {
       symval(q_ear_last_dbl_break)
     } else {
-      raise LispError::SimpleError(
-        "The variable *LAST-DBL-BREAK* is unbound.",
-      )
+      raise LispError::SimpleError("The variable *LAST-DBL-BREAK* is unbound.")
     }
     if last.truthy() {
       let fun = nth(3, last)
@@ -1216,7 +1219,10 @@ fn remove_bindings(the_bindlist : Value) -> Value raise {
 }
 
 ///|
-fn break_frame(n? : Value = Fix(0L), print_frame_number? : Value = t) -> Value raise {
+fn break_frame(
+  n~ : Value = Fix(0L),
+  print_frame_number~ : Value = t,
+) -> Value raise {
   restore_bindings() |> ignore
   let (_fname, _vals, _params, _backtr, lineinfo, bdlist) = print_one_frame(
     n, print_frame_number,
@@ -1225,7 +1231,10 @@ fn break_frame(n? : Value = Fix(0L), print_frame_number? : Value = t) -> Value r
   if lineinfo.truthy() {
     let dbg = symval(q_ear_debug_io)
     fresh_line(stream=dbg) |> ignore
-    format(dbg, "\u{1A}\u{1A}~a:~a::~%", [cadr(lineinfo), num_add(Fix(0L), car(lineinfo))])
+    format(dbg, "\u{1A}\u{1A}~a:~a::~%", [
+      cadr(lineinfo),
+      num_add(Fix(0L), car(lineinfo)),
+    ])
     |> ignore
   }
   Nil

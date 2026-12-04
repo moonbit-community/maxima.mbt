@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zgemm.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zgemm_one : Complex = cplx(1.0, 0.0)
 
@@ -11,15 +10,32 @@ let zgemm_zero : Complex = cplx(0.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZGEMM (share/lapack/{blas,lapack}/zgemm.lisp).
-pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha : Complex, a : FixedArray[Complex], a_off : Int, lda : Int, b : FixedArray[Complex], b_off : Int, ldb_ : Int, beta : Complex, c : FixedArray[Complex], c_off : Int, ldc : Int) -> Unit {
+pub fn zgemm(
+  transa : String,
+  transb : String,
+  m : Int32,
+  n : Int32,
+  k : Int32,
+  alpha : Complex,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  b : FixedArray[Complex],
+  b_off : Int32,
+  ldb_ : Int32,
+  beta : Complex,
+  c : FixedArray[Complex],
+  c_off : Int32,
+  ldc : Int32,
+) -> Unit {
   let mut temp : Complex = cplx(0.0, 0.0)
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut j : Int = 0
-  let mut l : Int = 0
-  let mut ncola : Int = 0
-  let mut nrowa : Int = 0
-  let mut nrowb : Int = 0
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut j : Int32 = 0
+  let mut l : Int32 = 0
+  let mut ncola : Int32 = 0
+  let mut nrowa : Int32 = 0
+  let mut nrowb : Int32 = 0
   let mut conja : Bool = false
   let mut conjb : Bool = false
   let mut nota : Bool = false
@@ -41,9 +57,9 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
     nrowb = n
   }
   info = 0
-  if !nota && !conja && !(lsame(transa, "T")) {
+  if !nota && !conja && !lsame(transa, "T") {
     info = 1
-  } else if !notb && !conjb && !(lsame(transb, "T")) {
+  } else if !notb && !conjb && !lsame(transb, "T") {
     info = 2
   } else if m < 0 {
     info = 3
@@ -51,18 +67,20 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
     info = 4
   } else if k < 0 {
     info = 5
-  } else if lda < (i_max(1, nrowa)) {
+  } else if lda < i_max(1, nrowa) {
     info = 8
-  } else if ldb_ < (i_max(1, nrowb)) {
+  } else if ldb_ < i_max(1, nrowb) {
     info = 10
-  } else if ldc < (i_max(1, m)) {
+  } else if ldc < i_max(1, m) {
     info = 13
   }
   if info != 0 {
     xerbla("ZGEMM ", info)
     return
   }
-  if (m == 0) || (n == 0) || (((c_eq(alpha, zgemm_zero)) || (k == 0)) && (c_eq(beta, zgemm_one))) {
+  if m == 0 ||
+    n == 0 ||
+    ((c_eq(alpha, zgemm_zero) || k == 0) && c_eq(beta, zgemm_one)) {
     return
   }
   if c_eq(alpha, zgemm_zero) {
@@ -73,7 +91,7 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
         let mut cnt3 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          c[c_off + ((i - 1) + ldc * (j - 1))] = zgemm_zero
+          c[c_off + (i - 1 + ldc * (j - 1))] = zgemm_zero
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -87,7 +105,10 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
         let mut cnt5 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          c[c_off + ((i - 1) + ldc * (j - 1))] = c_mul(beta, c[c_off + ((i - 1) + ldc * (j - 1))])
+          c[c_off + (i - 1 + ldc * (j - 1))] = c_mul(
+            beta,
+            c[c_off + (i - 1 + ldc * (j - 1))],
+          )
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -106,7 +127,7 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt7 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt7 > 0 {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = zgemm_zero
+            c[c_off + (i - 1 + ldc * (j - 1))] = zgemm_zero
             i = i + 1
             cnt7 = cnt7 - 1
           }
@@ -114,7 +135,10 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt8 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt8 > 0 {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_mul(beta, c[c_off + ((i - 1) + ldc * (j - 1))])
+            c[c_off + (i - 1 + ldc * (j - 1))] = c_mul(
+              beta,
+              c[c_off + (i - 1 + ldc * (j - 1))],
+            )
             i = i + 1
             cnt8 = cnt8 - 1
           }
@@ -122,12 +146,15 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
         let mut cnt9 = i_max(0, (k - 1 + 1) / 1)
         l = 1
         while cnt9 > 0 {
-          if !c_eq(b[b_off + ((l - 1) + ldb_ * (j - 1))], zgemm_zero) {
-            temp = c_mul(alpha, b[b_off + ((l - 1) + ldb_ * (j - 1))])
+          if !c_eq(b[b_off + (l - 1 + ldb_ * (j - 1))], zgemm_zero) {
+            temp = c_mul(alpha, b[b_off + (l - 1 + ldb_ * (j - 1))])
             let mut cnt10 = i_max(0, (m - 1 + 1) / 1)
             i = 1
             while cnt10 > 0 {
-              c[c_off + ((i - 1) + ldc * (j - 1))] = c_add(c[c_off + ((i - 1) + ldc * (j - 1))], c_mul(temp, a[a_off + ((i - 1) + lda * (l - 1))]))
+              c[c_off + (i - 1 + ldc * (j - 1))] = c_add(
+                c[c_off + (i - 1 + ldc * (j - 1))],
+                c_mul(temp, a[a_off + (i - 1 + lda * (l - 1))]),
+              )
               i = i + 1
               cnt10 = cnt10 - 1
             }
@@ -149,14 +176,23 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt13 = i_max(0, (k - 1 + 1) / 1)
           l = 1
           while cnt13 > 0 {
-            temp = c_add(temp, c_mul(c_conj(a[a_off + ((l - 1) + lda * (i - 1))]), b[b_off + ((l - 1) + ldb_ * (j - 1))]))
+            temp = c_add(
+              temp,
+              c_mul(
+                c_conj(a[a_off + (l - 1 + lda * (i - 1))]),
+                b[b_off + (l - 1 + ldb_ * (j - 1))],
+              ),
+            )
             l = l + 1
             cnt13 = cnt13 - 1
           }
           if c_eq(beta, zgemm_zero) {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_mul(alpha, temp)
+            c[c_off + (i - 1 + ldc * (j - 1))] = c_mul(alpha, temp)
           } else {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_add(c_mul(alpha, temp), c_mul(beta, c[c_off + ((i - 1) + ldc * (j - 1))]))
+            c[c_off + (i - 1 + ldc * (j - 1))] = c_add(
+              c_mul(alpha, temp),
+              c_mul(beta, c[c_off + (i - 1 + ldc * (j - 1))]),
+            )
           }
           i = i + 1
           cnt12 = cnt12 - 1
@@ -175,14 +211,23 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt16 = i_max(0, (k - 1 + 1) / 1)
           l = 1
           while cnt16 > 0 {
-            temp = c_add(temp, c_mul(a[a_off + ((l - 1) + lda * (i - 1))], b[b_off + ((l - 1) + ldb_ * (j - 1))]))
+            temp = c_add(
+              temp,
+              c_mul(
+                a[a_off + (l - 1 + lda * (i - 1))],
+                b[b_off + (l - 1 + ldb_ * (j - 1))],
+              ),
+            )
             l = l + 1
             cnt16 = cnt16 - 1
           }
           if c_eq(beta, zgemm_zero) {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_mul(alpha, temp)
+            c[c_off + (i - 1 + ldc * (j - 1))] = c_mul(alpha, temp)
           } else {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_add(c_mul(alpha, temp), c_mul(beta, c[c_off + ((i - 1) + ldc * (j - 1))]))
+            c[c_off + (i - 1 + ldc * (j - 1))] = c_add(
+              c_mul(alpha, temp),
+              c_mul(beta, c[c_off + (i - 1 + ldc * (j - 1))]),
+            )
           }
           i = i + 1
           cnt15 = cnt15 - 1
@@ -200,7 +245,7 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt18 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt18 > 0 {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = zgemm_zero
+            c[c_off + (i - 1 + ldc * (j - 1))] = zgemm_zero
             i = i + 1
             cnt18 = cnt18 - 1
           }
@@ -208,7 +253,10 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt19 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt19 > 0 {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_mul(beta, c[c_off + ((i - 1) + ldc * (j - 1))])
+            c[c_off + (i - 1 + ldc * (j - 1))] = c_mul(
+              beta,
+              c[c_off + (i - 1 + ldc * (j - 1))],
+            )
             i = i + 1
             cnt19 = cnt19 - 1
           }
@@ -216,12 +264,15 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
         let mut cnt20 = i_max(0, (k - 1 + 1) / 1)
         l = 1
         while cnt20 > 0 {
-          if !c_eq(b[b_off + ((j - 1) + ldb_ * (l - 1))], zgemm_zero) {
-            temp = c_mul(alpha, c_conj(b[b_off + ((j - 1) + ldb_ * (l - 1))]))
+          if !c_eq(b[b_off + (j - 1 + ldb_ * (l - 1))], zgemm_zero) {
+            temp = c_mul(alpha, c_conj(b[b_off + (j - 1 + ldb_ * (l - 1))]))
             let mut cnt21 = i_max(0, (m - 1 + 1) / 1)
             i = 1
             while cnt21 > 0 {
-              c[c_off + ((i - 1) + ldc * (j - 1))] = c_add(c[c_off + ((i - 1) + ldc * (j - 1))], c_mul(temp, a[a_off + ((i - 1) + lda * (l - 1))]))
+              c[c_off + (i - 1 + ldc * (j - 1))] = c_add(
+                c[c_off + (i - 1 + ldc * (j - 1))],
+                c_mul(temp, a[a_off + (i - 1 + lda * (l - 1))]),
+              )
               i = i + 1
               cnt21 = cnt21 - 1
             }
@@ -240,7 +291,7 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt23 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt23 > 0 {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = zgemm_zero
+            c[c_off + (i - 1 + ldc * (j - 1))] = zgemm_zero
             i = i + 1
             cnt23 = cnt23 - 1
           }
@@ -248,7 +299,10 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt24 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt24 > 0 {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_mul(beta, c[c_off + ((i - 1) + ldc * (j - 1))])
+            c[c_off + (i - 1 + ldc * (j - 1))] = c_mul(
+              beta,
+              c[c_off + (i - 1 + ldc * (j - 1))],
+            )
             i = i + 1
             cnt24 = cnt24 - 1
           }
@@ -256,12 +310,15 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
         let mut cnt25 = i_max(0, (k - 1 + 1) / 1)
         l = 1
         while cnt25 > 0 {
-          if !c_eq(b[b_off + ((j - 1) + ldb_ * (l - 1))], zgemm_zero) {
-            temp = c_mul(alpha, b[b_off + ((j - 1) + ldb_ * (l - 1))])
+          if !c_eq(b[b_off + (j - 1 + ldb_ * (l - 1))], zgemm_zero) {
+            temp = c_mul(alpha, b[b_off + (j - 1 + ldb_ * (l - 1))])
             let mut cnt26 = i_max(0, (m - 1 + 1) / 1)
             i = 1
             while cnt26 > 0 {
-              c[c_off + ((i - 1) + ldc * (j - 1))] = c_add(c[c_off + ((i - 1) + ldc * (j - 1))], c_mul(temp, a[a_off + ((i - 1) + lda * (l - 1))]))
+              c[c_off + (i - 1 + ldc * (j - 1))] = c_add(
+                c[c_off + (i - 1 + ldc * (j - 1))],
+                c_mul(temp, a[a_off + (i - 1 + lda * (l - 1))]),
+              )
               i = i + 1
               cnt26 = cnt26 - 1
             }
@@ -285,14 +342,23 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt29 = i_max(0, (k - 1 + 1) / 1)
           l = 1
           while cnt29 > 0 {
-            temp = c_add(temp, c_mul(c_conj(a[a_off + ((l - 1) + lda * (i - 1))]), c_conj(b[b_off + ((j - 1) + ldb_ * (l - 1))])))
+            temp = c_add(
+              temp,
+              c_mul(
+                c_conj(a[a_off + (l - 1 + lda * (i - 1))]),
+                c_conj(b[b_off + (j - 1 + ldb_ * (l - 1))]),
+              ),
+            )
             l = l + 1
             cnt29 = cnt29 - 1
           }
           if c_eq(beta, zgemm_zero) {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_mul(alpha, temp)
+            c[c_off + (i - 1 + ldc * (j - 1))] = c_mul(alpha, temp)
           } else {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_add(c_mul(alpha, temp), c_mul(beta, c[c_off + ((i - 1) + ldc * (j - 1))]))
+            c[c_off + (i - 1 + ldc * (j - 1))] = c_add(
+              c_mul(alpha, temp),
+              c_mul(beta, c[c_off + (i - 1 + ldc * (j - 1))]),
+            )
           }
           i = i + 1
           cnt28 = cnt28 - 1
@@ -311,14 +377,23 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt32 = i_max(0, (k - 1 + 1) / 1)
           l = 1
           while cnt32 > 0 {
-            temp = c_add(temp, c_mul(c_conj(a[a_off + ((l - 1) + lda * (i - 1))]), b[b_off + ((j - 1) + ldb_ * (l - 1))]))
+            temp = c_add(
+              temp,
+              c_mul(
+                c_conj(a[a_off + (l - 1 + lda * (i - 1))]),
+                b[b_off + (j - 1 + ldb_ * (l - 1))],
+              ),
+            )
             l = l + 1
             cnt32 = cnt32 - 1
           }
           if c_eq(beta, zgemm_zero) {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_mul(alpha, temp)
+            c[c_off + (i - 1 + ldc * (j - 1))] = c_mul(alpha, temp)
           } else {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_add(c_mul(alpha, temp), c_mul(beta, c[c_off + ((i - 1) + ldc * (j - 1))]))
+            c[c_off + (i - 1 + ldc * (j - 1))] = c_add(
+              c_mul(alpha, temp),
+              c_mul(beta, c[c_off + (i - 1 + ldc * (j - 1))]),
+            )
           }
           i = i + 1
           cnt31 = cnt31 - 1
@@ -327,59 +402,75 @@ pub fn zgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
         cnt30 = cnt30 - 1
       }
     }
+  } else if conjb {
+    let mut cnt33 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt33 > 0 {
+      let mut cnt34 = i_max(0, (m - 1 + 1) / 1)
+      i = 1
+      while cnt34 > 0 {
+        temp = zgemm_zero
+        let mut cnt35 = i_max(0, (k - 1 + 1) / 1)
+        l = 1
+        while cnt35 > 0 {
+          temp = c_add(
+            temp,
+            c_mul(
+              a[a_off + (l - 1 + lda * (i - 1))],
+              c_conj(b[b_off + (j - 1 + ldb_ * (l - 1))]),
+            ),
+          )
+          l = l + 1
+          cnt35 = cnt35 - 1
+        }
+        if c_eq(beta, zgemm_zero) {
+          c[c_off + (i - 1 + ldc * (j - 1))] = c_mul(alpha, temp)
+        } else {
+          c[c_off + (i - 1 + ldc * (j - 1))] = c_add(
+            c_mul(alpha, temp),
+            c_mul(beta, c[c_off + (i - 1 + ldc * (j - 1))]),
+          )
+        }
+        i = i + 1
+        cnt34 = cnt34 - 1
+      }
+      j = j + 1
+      cnt33 = cnt33 - 1
+    }
   } else {
-    if conjb {
-      let mut cnt33 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt33 > 0 {
-        let mut cnt34 = i_max(0, (m - 1 + 1) / 1)
-        i = 1
-        while cnt34 > 0 {
-          temp = zgemm_zero
-          let mut cnt35 = i_max(0, (k - 1 + 1) / 1)
-          l = 1
-          while cnt35 > 0 {
-            temp = c_add(temp, c_mul(a[a_off + ((l - 1) + lda * (i - 1))], c_conj(b[b_off + ((j - 1) + ldb_ * (l - 1))])))
-            l = l + 1
-            cnt35 = cnt35 - 1
-          }
-          if c_eq(beta, zgemm_zero) {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_mul(alpha, temp)
-          } else {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_add(c_mul(alpha, temp), c_mul(beta, c[c_off + ((i - 1) + ldc * (j - 1))]))
-          }
-          i = i + 1
-          cnt34 = cnt34 - 1
+    let mut cnt36 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt36 > 0 {
+      let mut cnt37 = i_max(0, (m - 1 + 1) / 1)
+      i = 1
+      while cnt37 > 0 {
+        temp = zgemm_zero
+        let mut cnt38 = i_max(0, (k - 1 + 1) / 1)
+        l = 1
+        while cnt38 > 0 {
+          temp = c_add(
+            temp,
+            c_mul(
+              a[a_off + (l - 1 + lda * (i - 1))],
+              b[b_off + (j - 1 + ldb_ * (l - 1))],
+            ),
+          )
+          l = l + 1
+          cnt38 = cnt38 - 1
         }
-        j = j + 1
-        cnt33 = cnt33 - 1
-      }
-    } else {
-      let mut cnt36 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt36 > 0 {
-        let mut cnt37 = i_max(0, (m - 1 + 1) / 1)
-        i = 1
-        while cnt37 > 0 {
-          temp = zgemm_zero
-          let mut cnt38 = i_max(0, (k - 1 + 1) / 1)
-          l = 1
-          while cnt38 > 0 {
-            temp = c_add(temp, c_mul(a[a_off + ((l - 1) + lda * (i - 1))], b[b_off + ((j - 1) + ldb_ * (l - 1))]))
-            l = l + 1
-            cnt38 = cnt38 - 1
-          }
-          if c_eq(beta, zgemm_zero) {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_mul(alpha, temp)
-          } else {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = c_add(c_mul(alpha, temp), c_mul(beta, c[c_off + ((i - 1) + ldc * (j - 1))]))
-          }
-          i = i + 1
-          cnt37 = cnt37 - 1
+        if c_eq(beta, zgemm_zero) {
+          c[c_off + (i - 1 + ldc * (j - 1))] = c_mul(alpha, temp)
+        } else {
+          c[c_off + (i - 1 + ldc * (j - 1))] = c_add(
+            c_mul(alpha, temp),
+            c_mul(beta, c[c_off + (i - 1 + ldc * (j - 1))]),
+          )
         }
-        j = j + 1
-        cnt36 = cnt36 - 1
+        i = i + 1
+        cnt37 = cnt37 - 1
       }
+      j = j + 1
+      cnt36 = cnt36 - 1
     }
   }
 }

@@ -27,7 +27,7 @@ fn maximum_matching_bipartite(
   gr : Value,
   a : Value,
   b : Value,
-  cover? : Value = Nil,
+  cover~ : Value = Nil,
 ) -> Value raise {
   let matching = make_hash_table()
   let mut done = false
@@ -72,8 +72,7 @@ fn maximum_matching_bipartite(
         for u in new1.iter() {
           for v in neighbors(u, gr).iter() {
             if gethash(v, prev) is Nil &&
-              (gethash(v, matching) is Nil ||
-              !num_eq(gethash(v, matching), u)) {
+              (gethash(v, matching) is Nil || !num_eq(gethash(v, matching), u)) {
               sethash(v, prev, u) |> ignore
               new2 = cons(v, new2)
             }
@@ -118,8 +117,10 @@ fn maximum_matching_bipartite(
     // we want the matching
     let mut mmatching : Value = Nil
     maphash(
-      (u, v) => if num_lt(u, v) {
-        mmatching = cons(share_graphs__ml(list([u, v])), mmatching)
+      (u, v) => {
+        if num_lt(u, v) {
+          mmatching = cons(share_graphs__ml(list([u, v])), mmatching)
+        }
       },
       matching,
     )
@@ -131,7 +132,11 @@ fn maximum_matching_bipartite(
 }
 
 ///|
-fn get_cover_from_matching(gr : Value, a : Value, matching : Value) -> Value raise {
+fn get_cover_from_matching(
+  gr : Value,
+  a : Value,
+  matching : Value,
+) -> Value raise {
   let mut au : Value = Nil
   let mut cov : Value = Nil
   for x in cdr(a).iter() {
@@ -169,11 +174,13 @@ fn get_cover_from_matching(gr : Value, a : Value, matching : Value) -> Value rai
       }
     }
     maphash(
-      (u, v) => if list_member(v, a).truthy() {
-        if gethash(v, prev) is Nil {
-          cov = cons(v, cov)
-        } else {
-          cov = cons(u, cov)
+      (u, v) => {
+        if list_member(v, a).truthy() {
+          if gethash(v, prev) is Nil {
+            cov = cons(v, cov)
+          } else {
+            cov = cons(u, cov)
+          }
         }
       },
       matching,
@@ -319,13 +326,19 @@ fn maximum_matching_general(gr : Value) -> Value raise {
                   sethash(tmp_vrt, bridge, b) |> ignore
                   join_sets(lst, tmp_vrt, vertex_partition) |> ignore
                   if eql(gethash(tmp_vrt, state), q_a) {
-                    tmp_vrt = main_vertex(gethash(tmp_vrt, mm), vertex_partition)
+                    tmp_vrt = main_vertex(
+                      gethash(tmp_vrt, mm),
+                      vertex_partition,
+                    )
                     for u in neighbors(tmp_vrt, gr).iter() {
                       let u = main_vertex(u, vertex_partition)
                       active_edges = cons(list([tmp_vrt, u]), active_edges)
                     }
                   } else {
-                    tmp_vrt = main_vertex(gethash(tmp_vrt, prev), vertex_partition)
+                    tmp_vrt = main_vertex(
+                      gethash(tmp_vrt, prev),
+                      vertex_partition,
+                    )
                   }
                 }
               }
@@ -356,8 +369,10 @@ fn maximum_matching_general(gr : Value) -> Value raise {
     }
     let mut matching : Value = Nil
     maphash(
-      (u, v) => if num_lt(u, v) {
-        matching = cons(share_graphs__ml(list([u, v])), matching)
+      (u, v) => {
+        if num_lt(u, v) {
+          matching = cons(share_graphs__ml(list([u, v])), matching)
+        }
       },
       mm,
     )

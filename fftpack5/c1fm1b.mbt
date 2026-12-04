@@ -2,21 +2,29 @@
 // share/fftpack5/lisp/c1fm1b.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine C1FM1B (share/fftpack5/lisp/c1fm1b.lisp).
-pub fn c1fm1b(n : Int, inc : Int, c : FixedArray[Complex], ch : FixedArray[Double], wa : FixedArray[Double], fnf : Double, fac : FixedArray[Double], fac_off : Int) -> Unit {
-  let mut nbr : Int = 0
-  let mut lid : Int = 0
-  let mut ido : Int = 0
-  let mut l2 : Int = 0
-  let mut ip : Int = 0
-  let mut k1 : Int = 0
-  let mut iw : Int = 0
-  let mut l1 : Int = 0
-  let mut na : Int = 0
-  let mut nf : Int = 0
-  let mut inc2 : Int = 0
+pub fn c1fm1b(
+  n : Int32,
+  inc : Int32,
+  c : FixedArray[Complex],
+  ch : FixedArray[Double],
+  wa : FixedArray[Double],
+  fnf : Double,
+  fac : FixedArray[Double],
+  fac_off : Int32,
+) -> Unit {
+  let mut nbr : Int32 = 0
+  let mut lid : Int32 = 0
+  let mut ido : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut ip : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut iw : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut na : Int32 = 0
+  let mut nf : Int32 = 0
+  let mut inc2 : Int32 = 0
   inc2 = inc + inc
   nf = f_int(fnf)
   na = 0
@@ -33,7 +41,7 @@ pub fn c1fm1b(n : Int, inc : Int, c : FixedArray[Complex], ch : FixedArray[Doubl
           l2 = ip * l1
           ido = n / l2
           lid = l1 * ido
-          nbr = (1 + na) + (2 * (i_min((ip - 2), 4)))
+          nbr = 1 + na + 2 * i_min(ip - 2, 4)
           match nbr {
             1 => {
               pc4 = 1
@@ -81,7 +89,7 @@ pub fn c1fm1b(n : Int, inc : Int, c : FixedArray[Complex], ch : FixedArray[Doubl
           continue tb3~
         }
         1 => {
-          let copy5 : FixedArray[Double] = FixedArray::make(2 * (c.length()), 0.0)
+          let copy5 : FixedArray[Double] = FixedArray::make(2 * c.length(), 0.0)
           for k6 = 0; 2 * k6 < copy5.length() && k6 < c.length(); k6 = k6 + 1 {
             copy5[2 * k6] = c[k6].re
             copy5[2 * k6 + 1] = c[k6].im
@@ -94,117 +102,203 @@ pub fn c1fm1b(n : Int, inc : Int, c : FixedArray[Complex], ch : FixedArray[Doubl
           continue tb3~
         }
         2 => {
-          let copy8 : FixedArray[Double] = FixedArray::make(2 * (c.length()), 0.0)
+          let copy8 : FixedArray[Double] = FixedArray::make(2 * c.length(), 0.0)
           for k9 = 0; 2 * k9 < copy8.length() && k9 < c.length(); k9 = k9 + 1 {
             copy8[2 * k9] = c[k9].re
             copy8[2 * k9 + 1] = c[k9].im
           }
           c1f2kb(ido, l1, na, ch, 2, copy8, inc2, wa, iw - 1)
-          for k10 = 0; 2 * k10 < copy8.length() && k10 < c.length(); k10 = k10 + 1 {
+          for k10 = 0
+              2 * k10 < copy8.length() && k10 < c.length()
+              k10 = k10 + 1 {
             c[k10] = cplx(copy8[2 * k10], copy8[2 * k10 + 1])
           }
           pc4 = 11
           continue tb3~
         }
         3 => {
-          let copy11 : FixedArray[Double] = FixedArray::make(2 * (c.length()), 0.0)
-          for k12 = 0; 2 * k12 < copy11.length() && k12 < c.length(); k12 = k12 + 1 {
+          let copy11 : FixedArray[Double] = FixedArray::make(
+            2 * c.length(),
+            0.0,
+          )
+          for k12 = 0
+              2 * k12 < copy11.length() && k12 < c.length()
+              k12 = k12 + 1 {
             copy11[2 * k12] = c[k12].re
             copy11[2 * k12 + 1] = c[k12].im
           }
           c1f3kb(ido, l1, na, copy11, inc2, ch, 2, wa, iw - 1)
-          for k13 = 0; 2 * k13 < copy11.length() && k13 < c.length(); k13 = k13 + 1 {
+          for k13 = 0
+              2 * k13 < copy11.length() && k13 < c.length()
+              k13 = k13 + 1 {
             c[k13] = cplx(copy11[2 * k13], copy11[2 * k13 + 1])
           }
           pc4 = 11
           continue tb3~
         }
         4 => {
-          let copy14 : FixedArray[Double] = FixedArray::make(2 * (c.length()), 0.0)
-          for k15 = 0; 2 * k15 < copy14.length() && k15 < c.length(); k15 = k15 + 1 {
+          let copy14 : FixedArray[Double] = FixedArray::make(
+            2 * c.length(),
+            0.0,
+          )
+          for k15 = 0
+              2 * k15 < copy14.length() && k15 < c.length()
+              k15 = k15 + 1 {
             copy14[2 * k15] = c[k15].re
             copy14[2 * k15 + 1] = c[k15].im
           }
           c1f3kb(ido, l1, na, ch, 2, copy14, inc2, wa, iw - 1)
-          for k16 = 0; 2 * k16 < copy14.length() && k16 < c.length(); k16 = k16 + 1 {
+          for k16 = 0
+              2 * k16 < copy14.length() && k16 < c.length()
+              k16 = k16 + 1 {
             c[k16] = cplx(copy14[2 * k16], copy14[2 * k16 + 1])
           }
           pc4 = 11
           continue tb3~
         }
         5 => {
-          let copy17 : FixedArray[Double] = FixedArray::make(2 * (c.length()), 0.0)
-          for k18 = 0; 2 * k18 < copy17.length() && k18 < c.length(); k18 = k18 + 1 {
+          let copy17 : FixedArray[Double] = FixedArray::make(
+            2 * c.length(),
+            0.0,
+          )
+          for k18 = 0
+              2 * k18 < copy17.length() && k18 < c.length()
+              k18 = k18 + 1 {
             copy17[2 * k18] = c[k18].re
             copy17[2 * k18 + 1] = c[k18].im
           }
           c1f4kb(ido, l1, na, copy17, inc2, ch, 2, wa, iw - 1)
-          for k19 = 0; 2 * k19 < copy17.length() && k19 < c.length(); k19 = k19 + 1 {
+          for k19 = 0
+              2 * k19 < copy17.length() && k19 < c.length()
+              k19 = k19 + 1 {
             c[k19] = cplx(copy17[2 * k19], copy17[2 * k19 + 1])
           }
           pc4 = 11
           continue tb3~
         }
         6 => {
-          let copy20 : FixedArray[Double] = FixedArray::make(2 * (c.length()), 0.0)
-          for k21 = 0; 2 * k21 < copy20.length() && k21 < c.length(); k21 = k21 + 1 {
+          let copy20 : FixedArray[Double] = FixedArray::make(
+            2 * c.length(),
+            0.0,
+          )
+          for k21 = 0
+              2 * k21 < copy20.length() && k21 < c.length()
+              k21 = k21 + 1 {
             copy20[2 * k21] = c[k21].re
             copy20[2 * k21 + 1] = c[k21].im
           }
           c1f4kb(ido, l1, na, ch, 2, copy20, inc2, wa, iw - 1)
-          for k22 = 0; 2 * k22 < copy20.length() && k22 < c.length(); k22 = k22 + 1 {
+          for k22 = 0
+              2 * k22 < copy20.length() && k22 < c.length()
+              k22 = k22 + 1 {
             c[k22] = cplx(copy20[2 * k22], copy20[2 * k22 + 1])
           }
           pc4 = 11
           continue tb3~
         }
         7 => {
-          let copy23 : FixedArray[Double] = FixedArray::make(2 * (c.length()), 0.0)
-          for k24 = 0; 2 * k24 < copy23.length() && k24 < c.length(); k24 = k24 + 1 {
+          let copy23 : FixedArray[Double] = FixedArray::make(
+            2 * c.length(),
+            0.0,
+          )
+          for k24 = 0
+              2 * k24 < copy23.length() && k24 < c.length()
+              k24 = k24 + 1 {
             copy23[2 * k24] = c[k24].re
             copy23[2 * k24 + 1] = c[k24].im
           }
           c1f5kb(ido, l1, na, copy23, inc2, ch, 2, wa, iw - 1)
-          for k25 = 0; 2 * k25 < copy23.length() && k25 < c.length(); k25 = k25 + 1 {
+          for k25 = 0
+              2 * k25 < copy23.length() && k25 < c.length()
+              k25 = k25 + 1 {
             c[k25] = cplx(copy23[2 * k25], copy23[2 * k25 + 1])
           }
           pc4 = 11
           continue tb3~
         }
         8 => {
-          let copy26 : FixedArray[Double] = FixedArray::make(2 * (c.length()), 0.0)
-          for k27 = 0; 2 * k27 < copy26.length() && k27 < c.length(); k27 = k27 + 1 {
+          let copy26 : FixedArray[Double] = FixedArray::make(
+            2 * c.length(),
+            0.0,
+          )
+          for k27 = 0
+              2 * k27 < copy26.length() && k27 < c.length()
+              k27 = k27 + 1 {
             copy26[2 * k27] = c[k27].re
             copy26[2 * k27 + 1] = c[k27].im
           }
           c1f5kb(ido, l1, na, ch, 2, copy26, inc2, wa, iw - 1)
-          for k28 = 0; 2 * k28 < copy26.length() && k28 < c.length(); k28 = k28 + 1 {
+          for k28 = 0
+              2 * k28 < copy26.length() && k28 < c.length()
+              k28 = k28 + 1 {
             c[k28] = cplx(copy26[2 * k28], copy26[2 * k28 + 1])
           }
           pc4 = 11
           continue tb3~
         }
         9 => {
-          let copy29 : FixedArray[Double] = FixedArray::make(2 * (c.length()), 0.0)
-          for k30 = 0; 2 * k30 < copy29.length() && k30 < c.length(); k30 = k30 + 1 {
+          let copy29 : FixedArray[Double] = FixedArray::make(
+            2 * c.length(),
+            0.0,
+          )
+          for k30 = 0
+              2 * k30 < copy29.length() && k30 < c.length()
+              k30 = k30 + 1 {
             copy29[2 * k30] = c[k30].re
             copy29[2 * k30 + 1] = c[k30].im
           }
-          c1fgkb(ido, ip, l1, lid, na, copy29, copy29, inc2, ch, ch, 2, wa, iw - 1)
-          for k31 = 0; 2 * k31 < copy29.length() && k31 < c.length(); k31 = k31 + 1 {
+          c1fgkb(
+            ido,
+            ip,
+            l1,
+            lid,
+            na,
+            copy29,
+            copy29,
+            inc2,
+            ch,
+            ch,
+            2,
+            wa,
+            iw - 1,
+          )
+          for k31 = 0
+              2 * k31 < copy29.length() && k31 < c.length()
+              k31 = k31 + 1 {
             c[k31] = cplx(copy29[2 * k31], copy29[2 * k31 + 1])
           }
           pc4 = 11
           continue tb3~
         }
         10 => {
-          let copy32 : FixedArray[Double] = FixedArray::make(2 * (c.length()), 0.0)
-          for k33 = 0; 2 * k33 < copy32.length() && k33 < c.length(); k33 = k33 + 1 {
+          let copy32 : FixedArray[Double] = FixedArray::make(
+            2 * c.length(),
+            0.0,
+          )
+          for k33 = 0
+              2 * k33 < copy32.length() && k33 < c.length()
+              k33 = k33 + 1 {
             copy32[2 * k33] = c[k33].re
             copy32[2 * k33 + 1] = c[k33].im
           }
-          c1fgkb(ido, ip, l1, lid, na, ch, ch, 2, copy32, copy32, inc2, wa, iw - 1)
-          for k34 = 0; 2 * k34 < copy32.length() && k34 < c.length(); k34 = k34 + 1 {
+          c1fgkb(
+            ido,
+            ip,
+            l1,
+            lid,
+            na,
+            ch,
+            ch,
+            2,
+            copy32,
+            copy32,
+            inc2,
+            wa,
+            iw - 1,
+          )
+          for k34 = 0
+              2 * k34 < copy32.length() && k34 < c.length()
+              k34 = k34 + 1 {
             c[k34] = cplx(copy32[2 * k34], copy32[2 * k34 + 1])
           }
           pc4 = 11
@@ -212,7 +306,7 @@ pub fn c1fm1b(n : Int, inc : Int, c : FixedArray[Complex], ch : FixedArray[Doubl
         }
         11 => {
           l1 = l2
-          iw = iw + ((ip - 1) * (ido + ido))
+          iw = iw + (ip - 1) * (ido + ido)
           if ip <= 5 {
             na = 1 - na
           }

@@ -15,28 +15,28 @@
 
 ///|
 /// Slot indices of the sparse-matrix defstruct (sparsemat.lisp).
-const POLYA_SP_ROWS : Int = 0
+const POLYA_SP_ROWS : Int32 = 0
 
 ///|
-const POLYA_SP_COLUMNS_USED_TO_PIVOT : Int = 15
+const POLYA_SP_COLUMNS_USED_TO_PIVOT : Int32 = 15
 
 ///|
-const POLYA_SP_COLUMN_USED_IN_ROW : Int = 16
+const POLYA_SP_COLUMN_USED_IN_ROW : Int32 = 16
 
 ///|
-const POLYA_SP_LIST_OF_ALL_COLUMNS_OCCURRING : Int = 17
+const POLYA_SP_LIST_OF_ALL_COLUMNS_OCCURRING : Int32 = 17
 
 ///|
-const POLYA_SP_COLUMNS_WITH_NO_PIVOT : Int = 27
+const POLYA_SP_COLUMNS_WITH_NO_PIVOT : Int32 = 27
 
 ///|
-const POLYA_SP_SOLUTIONS : Int = 29
+const POLYA_SP_SOLUTIONS : Int32 = 29
 
 ///|
-const POLYA_SP_SPECIAL_SOLUTION : Int = 31
+const POLYA_SP_SPECIAL_SOLUTION : Int32 = 31
 
 ///|
-const POLYA_SP_CONSTANTS_COLUMN : Int = 32
+const POLYA_SP_CONSTANTS_COLUMN : Int32 = 32
 
 ///|
 /// `(make-sparse-matrix)` with the defstruct defaults (sparsemat.lisp).
@@ -138,7 +138,9 @@ fn numerical_coefficient_and_monomial(term : Value) -> (Value, Value) raise {
     } else if eq(op, q_mexpt) || eq(op, q_mnctimes) || eq(op, q_mncexpt) {
       monomial = term
     } else {
-      raise LispError::SimpleError(format_to_string("~A is not a term.", [term]))
+      raise LispError::SimpleError(
+        format_to_string("~A is not a term.", [term]),
+      )
     }
     if length(monomial) == 1 {
       monomial = car(monomial)
@@ -225,8 +227,8 @@ fn polya__parts_of_monomial(f : Value, u : Value) -> (Value, Value) raise {
 fn convert_polynomial_to_vector(
   polynomial : Value,
   hash_table : Value,
-  last_column_number? : Value = Nil,
-  parts_of_monomial? : Value = Nil,
+  last_column_number~ : Value = Nil,
+  parts_of_monomial~ : Value = Nil,
 ) -> (Value, Value) raise {
   let terms = list_terms(polynomial)
   let a_table = hash_table
@@ -318,9 +320,11 @@ fn get_key(table : Value, value : Value) -> Value raise {
   let mut found : Value = Nil
   let mut done = false
   maphash(
-    (ke, val) => if !done && equal(val, value) {
-      found = ke
-      done = true
+    (ke, val) => {
+      if !done && equal(val, value) {
+        found = ke
+        done = true
+      }
     },
     table,
   )
@@ -356,7 +360,7 @@ fn make_one_dimensional(an_array : Value) -> Value raise {
     let dims = list_to_array(array_dimensions(an_array)).map(d => to_int(d))
     let total = dims.fold(init=1, (a, b) => a * b)
     let v = make_array([total])
-    let idx : Array[Int] = Array::make(dims.length(), 0)
+    let idx : Array[Int32] = Array::make(dims.length(), 0)
     for k in 0..<total {
       aset1(v, k, aref(an_array, idx)) |> ignore
       let mut j = dims.length() - 1
@@ -518,10 +522,7 @@ fn pv_solve_suitable_to_sublis(self_ : Value) -> Value raise {
         let parameter = if symval(q_d_solution_parameter).truthy() {
           Value::Sym(
             intern(
-              format_to_string("~a~d", [
-                symval(q_d_solution_parameter),
-                int(ii),
-              ]),
+              format_to_string("~a~d", [symval(q_d_solution_parameter), int(ii)]),
             ),
           )
         } else {
@@ -555,7 +556,7 @@ fn pv_solve_suitable_to_sublis(self_ : Value) -> Value raise {
 fn pv_get_rows_from_list_of_polynomials(
   self_ : Value,
   mac_list : Value,
-  parts_of_monomial? : Value = Nil,
+  parts_of_monomial~ : Value = Nil,
 ) -> Value raise {
   let ar = make_array([length(cdr(mac_list))])
   fillarray(ar, cdr(mac_list)) |> ignore
@@ -585,8 +586,8 @@ fn d_find_rank_of_list_of_polynomials(a_list : Value) -> Value raise {
 fn pv_get_rows_from_array_of_polynomials(
   self_ : Value,
   an_array : Value,
-  parts_of_monomial? : Value = Nil,
-  last_column_number? : Value = Nil,
+  parts_of_monomial~ : Value = Nil,
+  last_column_number~ : Value = Nil,
 ) -> Value raise {
   let mut last_column_number = last_column_number
   let number_of_rows = length(an_array)
@@ -621,10 +622,10 @@ fn pv_get_rows_from_array_of_polynomials(
     for i in 0..<number_of_rows {
       let poly = aref1(an_array, i)
       let a_row = convert_polynomial_to_vector(
-        poly,
-        polya__pv(self_, "table"),
-        parts_of_monomial~,
-      ).0
+          poly,
+          polya__pv(self_, "table"),
+          parts_of_monomial~,
+        ).0
       aset1(polya__pv(self_, "rows"), i, a_row) |> ignore
       if polya__pv(self_, "verify-conversion").truthy() {
         check_conversion(poly, a_row, polya__pv(self_, "table")) |> ignore
@@ -645,8 +646,7 @@ fn pv_get_rows_from_array_of_polynomials(
         //   self) i) (pv-last-column-number self) parts-of-monomial))
         let (partial_row, lcn) = polya__multiple_value2("PARTIAL-ROW")
         last_column_number = lcn
-        polya__set_pv(self_, "last-column-number", last_column_number)
-        |> ignore
+        polya__set_pv(self_, "last-column-number", last_column_number) |> ignore
         if polya__pv(self_, "verify-conversion").truthy() {
           check_conversion(
             poly,
@@ -668,7 +668,11 @@ fn pv_get_rows_from_array_of_polynomials(
 let q_kw_polynomial_vectors : Value = kw("polynomial-vectors")
 
 ///|
-fn check_conversion(polynomial : Value, row : Value, table : Value) -> Value raise {
+fn check_conversion(
+  polynomial : Value,
+  row : Value,
+  table : Value,
+) -> Value raise {
   let poly = convert_polynomial_row(row, table)
   if equal(poly, polynomial) {
     format(t, "~%Checking polynomial ~A and table ~A. Conversion OK.", [
@@ -748,7 +752,7 @@ fn d_my_sum(
   quote_form : Value,
   quote_index : Value,
   start : Value,
-  end? : Value = Nil,
+  end~ : Value = Nil,
 ) -> Value raise {
   // The loop variable IND is lexical in the Lisp code, so MEVAL of the
   // form does not see it.
@@ -809,7 +813,9 @@ fn permutations(a_list : Value, size? : Value) -> Value raise {
 ///|
 /// Will return the proper sign of a permutation of the first n
 /// non-negative integers.
-fn sign_of_permutation(perm_of_first_n_non_negative_integers : Value) -> Value raise {
+fn sign_of_permutation(
+  perm_of_first_n_non_negative_integers : Value,
+) -> Value raise {
   nsign_of_permutation(copy_list(perm_of_first_n_non_negative_integers))
 }
 
@@ -972,9 +978,7 @@ fn d_replace_the_pattern(
   } else if equal(caar(adp), q_mnctimes) {
     let tem = ordered_sublist(cdr(pattern), cdr(adp))
     if tem.truthy() {
-      ncmul_star(
-        list3(ncmuln(car(tem), t), replacement, ncmuln(cadr(tem), t)),
-      )
+      ncmul_star(list3(ncmuln(car(tem), t), replacement, ncmuln(cadr(tem), t)))
     } else {
       adp
     }
@@ -1382,8 +1386,7 @@ fn remove_nth(n : Value, a_list : Value) -> Value raise {
 
 ///|
 fn d_simp_ncmuln(a_list : Value, flag : Value) -> Value raise {
-  if symval(q_d_free_dot).truthy() &&
-    symval(q_d_dot_simplifications).truthy() {
+  if symval(q_d_free_dot).truthy() && symval(q_d_dot_simplifications).truthy() {
     d_dotsimp(ncmuln(a_list, flag))
   } else {
     ncmuln(a_list, flag)
@@ -1568,17 +1571,14 @@ fn d_my_coeff(f : Value, x : Value) -> Value raise {
       Fix(0L)
     }
   } else if memq(caar(f), list3(q_mplus, q_mlist, q_mequal)).truthy() {
-    simplifya(
-      cons(list1(caar(f)), mapcar(y => d_my_coeff(y, x), cdr(f))),
-      Nil,
-    )
+    simplifya(cons(list1(caar(f)), mapcar(y => d_my_coeff(y, x), cdr(f))), Nil)
   } else {
     Nil
   }
 }
 
 ///|
-fn d_ncoeff(f : Value, x : Value, exponent? : Value = Fix(1L)) -> Value raise {
+fn d_ncoeff(f : Value, x : Value, exponent~ : Value = Fix(1L)) -> Value raise {
   if eql(x, Fix(1L)) {
     d_my_coeff(f, x)
   } else if equal(exponent, Fix(1L)) {
@@ -1593,9 +1593,7 @@ fn d_matrix_equationp(expr : Value) -> Value raise {
   let m = d_matrixp(expr)
   if m.truthy() {
     m
-  } else if !atom(expr) &&
-    eq(caar(expr), q_mequal) &&
-    !atom(second(expr)) {
+  } else if !atom(expr) && eq(caar(expr), q_mequal) && !atom(second(expr)) {
     d_matrixp(second(expr))
   } else {
     Nil

@@ -154,14 +154,16 @@ fn macsyma_trace(fun : Value) -> Value raise {
 }
 
 ///|
-fn macsyma_trace_sub(fun : Value, handler : Value, ilist : Value) -> Value raise {
+fn macsyma_trace_sub(
+  fun : Value,
+  handler : Value,
+  ilist : Value,
+) -> Value raise {
   let fun = getopr(fun)
   if !symbolp(fun) {
     mtell(
       list([
-        Str(
-          "trace: argument is apparently not a function or operator: ~M~%",
-        ),
+        Str("trace: argument is apparently not a function or operator: ~M~%"),
         fun,
       ]),
     )
@@ -230,9 +232,7 @@ fn macsyma_untrace_sub(
   let result : Value = if !symbolp(fun) {
     mtell(
       list([
-        Str(
-          "untrace: argument is apparently not a function or operator: ~M~%",
-        ),
+        Str("untrace: argument is apparently not a function or operator: ~M~%"),
         fun,
       ]),
     )
@@ -285,10 +285,7 @@ fn get_bang(x : Value, y : Value) -> Value raise {
   if v.truthy() {
     v
   } else {
-    maxima_error(
-      Str("GET!: property ~a of symbol ~a undefined."),
-      list2(y, x),
-    )
+    maxima_error(Str("GET!: property ~a of symbol ~a undefined."), list2(y, x))
   }
 }
 
@@ -310,7 +307,10 @@ fn trace_fshadow(fun : Value, type_ : Value, value : Value) -> Value raise {
         let nonrestargs = rest_args(args, 1)
         apply(value, append(nonrestargs, cdr(restarg)))
       })
-      cons(list1(q_funcall), cons(call_hook, cons(car(last(params)), butlast(params))))
+      cons(
+        list1(q_funcall),
+        cons(call_hook, cons(car(last(params)), butlast(params))),
+      )
     } else {
       cons(list1(q_funcall), cons(value, params))
     }
@@ -494,7 +494,10 @@ fn trace_handler(fun : Value, largs : Value) -> (Value, Value) raise {
             ret_vals = mtrace__trace_apply_mvl(fun, largs)
           }
           if eq(continuation, q_exit) {
-            set(q_predicate_arglist, list([level, q_d_exit, fun, car(ret_vals)]))
+            set(
+              q_predicate_arglist,
+              list([level, q_d_exit, fun, car(ret_vals)]),
+            )
             |> ignore
             let rv = trace_exit_break(fun, level, ret_vals)
             trace_exit_print(fun, level, car(rv)) |> ignore
@@ -533,9 +536,7 @@ fn trace_option_p(function : Value, keyword : Value) -> Value raise {
   } else {
     mtell(
       list([
-        Str(
-          "TRACE-OPTION-P: trace options for ~:@M not a list, so ignored.~%",
-        ),
+        Str("TRACE-OPTION-P: trace options for ~:@M not a list, so ignored.~%"),
         function,
       ]),
     )
@@ -548,15 +549,13 @@ fn trace_option_p(function : Value, keyword : Value) -> Value raise {
         return t
       }
     } else if eq(caar(option), keyword) {
-      return with_special(
-        q_return_to_trace_handle,
-        symval(q_d_trace_safety),
-        () => mapply(
+      return with_special(q_return_to_trace_handle, symval(q_d_trace_safety), () => {
+        mapply(
           cadr(option),
           symval(q_predicate_arglist),
           Str("A trace option predicate"),
-        ),
-      )
+        )
+      })
     }
   }
   Nil
@@ -703,11 +702,7 @@ fn ask_choicep(llist : Value, header_message : Value) -> Value raise {
   let mut dlist : Value = Nil
   let mut ilist = llist
   while ilist.truthy() {
-    dlist = list_star([
-      Char('\n'),
-      mk(q_marrow, [int(j), car(ilist)]),
-      dlist,
-    ])
+    dlist = list_star([Char('\n'), mk(q_marrow, [int(j), car(ilist)]), dlist])
     j += 1
     ilist = cdr(ilist)
   }
@@ -716,9 +711,7 @@ fn ask_choicep(llist : Value, header_message : Value) -> Value raise {
   pred__dolread(
     lfunc("ask-choicep-pred", args => {
       let v = arg(args, 0)
-      lbool(
-        integerp(v) && num_ge(v, Fix(0L)) && num_le(v, int(upper)),
-      )
+      lbool(integerp(v) && num_ge(v, Fix(0L)) && num_le(v, int(upper)))
     }),
     dlist,
     Str("please reply with an integer from the menu."),
@@ -750,13 +743,15 @@ fn trace_error_break(fun : Value, level : Value, largs : Value) -> Value raise {
   } else if eql(choice, Fix(2L)) {
     cons(
       q_retry,
-      with_special(q_d_trace_break_arg, cons(list1(q_mlist), largs), () => cdr(
-        pred__dolread(
-          q_d_listp,
-          list2(Str("Enter new argument list for"), mopstringnam(fun)),
-          Str("please enter a list."),
-        ),
-      )),
+      with_special(q_d_trace_break_arg, cons(list1(q_mlist), largs), () => {
+        cdr(
+          pred__dolread(
+            q_d_listp,
+            list2(Str("Enter new argument list for"), mopstringnam(fun)),
+            Str("please enter a list."),
+          ),
+        )
+      }),
     )
   } else if eql(choice, Fix(3L)) {
     cons(q_exit, list1(d_read(list1(Str("Enter value to return")))))
@@ -778,9 +773,7 @@ fn macsyma_fsymeval(fun : Value) -> Value raise {
     if try_ is Nil {
       mtell(
         list([
-          Str(
-            "trace: ~@:M has no functional properties after autoloading.~%",
-          ),
+          Str("trace: ~@:M has no functional properties after autoloading.~%"),
           fun,
         ]),
       )
@@ -795,8 +788,14 @@ fn macsyma_fsymeval(fun : Value) -> Value raise {
 ///|
 fn macsyma_fsymeval_sub(fun : Value) -> Value raise {
   let mprops = mgetl(fun, list2(q_mexpr, q_mmacro))
-  let lprops = getl(fun, list3(q_translated_mmacro, q_mfexpr_star, q_mfexpr_stars))
-  let fcell_props = getl_lm_fcn_prop(fun, list4(q_subr, q_lsubr, q_expr, q_macro))
+  let lprops = getl(
+    fun,
+    list3(q_translated_mmacro, q_mfexpr_star, q_mfexpr_stars),
+  )
+  let fcell_props = getl_lm_fcn_prop(
+    fun,
+    list4(q_subr, q_lsubr, q_expr, q_macro),
+  )
   let op_props = getl(fun, list1(q_operators))
   let order = if symval(q_d_transrun).truthy() {
     // the default
@@ -820,13 +819,15 @@ fn make_trace_hook(fun : Value, type_ : Value, handler : Value) -> Value raise {
   // The hook returns all the values of the handler (rules return two
   // values, see matcom.mbt): the multiple-valued version is registered in
   // matcom__mv_fns under the hook's unique name.
-  let call_mv = (trace_args : Array[Value]) => if eq(handler, q_trace_handler) {
-    trace_handler(fun, list(trace_args))
-  } else if eq(handler, q_timer_handler) {
-    let vals = mtrace__timer_handler_mvl(fun, list(trace_args))
-    (car(vals), cadr(vals))
-  } else {
-    (funcall(handler, [fun, list(trace_args)]), Nil)
+  let call_mv = (trace_args : Array[Value]) => {
+    if eq(handler, q_trace_handler) {
+      trace_handler(fun, list(trace_args))
+    } else if eq(handler, q_timer_handler) {
+      let vals = mtrace__timer_handler_mvl(fun, list(trace_args))
+      (car(vals), cadr(vals))
+    } else {
+      (funcall(handler, [fun, list(trace_args)]), Nil)
+    }
   }
   matcom__fn_counter.val += 1
   let id = "trace-hook-" + matcom__fn_counter.val.to_string()
@@ -897,9 +898,7 @@ fn mtrace__indent() -> Value raise {
 fn trace_mprint(l : Value) -> Value raise {
   mtell_open(
     Str("~M"),
-    list1(
-      cons(list1(q_mtext), cons(mk(q_spaceout, [mtrace__indent()]), l)),
-    ),
+    list1(cons(list1(q_mtext), cons(mk(q_spaceout, [mtrace__indent()]), l))),
   )
 }
 
@@ -937,7 +936,9 @@ let mtrace__internal_time_units_per_second : Int64 = 1000000L
 ///|
 /// `(get-internal-run-time)` in internal time units.
 fn mtrace__get_internal_run_time() -> Value {
-  int64((cpu_time() * mtrace__internal_time_units_per_second.to_double()).to_int64())
+  int64(
+    (cpu_time() * mtrace__internal_time_units_per_second.to_double()).to_int64(),
+  )
 }
 
 ///|
@@ -993,11 +994,7 @@ fn d_timer_info(form : Value) -> Value raise {
     list2(q_d_matrix, q_simp),
     cons(
       mk_simp(q_mlist, [
-        q_d_function,
-        q_d_time_slcall,
-        q_d_calls,
-        q_d_runtime,
-        q_d_gctime,
+        q_d_function, q_d_time_slcall, q_d_calls, q_d_runtime, q_d_gctime,
       ]),
       nconc(
         nreverse(v),
@@ -1095,16 +1092,15 @@ fn init_mtrace() -> Unit raise {
   putprop(q_d_trace_max_indent, q_d_fixnum, q_mode) |> ignore
   putprop(
     q_spaceout,
-    lfunc("spaceout-dimension", args => mtrace__spaceout_dimension(
-      arg(args, 0),
-      arg(args, 1),
-    )),
+    lfunc("spaceout-dimension", args => {
+      mtrace__spaceout_dimension(arg(args, 0), arg(args, 1))
+    }),
     q_dimension,
   )
   |> ignore
   // The mfexpr+trace lambda calls `((funcall) hook args...)` through the
   // evaluator; make sure the CL function FUNCALL is callable by name.
   if !fboundp(q_funcall) {
-    defun(q_funcall, args => funcall(arg(args, 0), args[1:].to_array()))
+    defun(q_funcall, args => funcall(arg(args, 0), args[1:].to_owned()))
   }
 }

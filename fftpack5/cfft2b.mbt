@@ -2,14 +2,23 @@
 // share/fftpack5/lisp/cfft2b.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine CFFT2B (share/fftpack5/lisp/cfft2b.lisp).
-pub fn cfft2b(ldim : Int, l : Int, m : Int, c : FixedArray[Complex], wsave : FixedArray[Double], lensav : Int, work : FixedArray[Double], lenwrk : Int, ier : Int) -> Int {
+pub fn cfft2b(
+  ldim : Int32,
+  l : Int32,
+  m : Int32,
+  c : FixedArray[Complex],
+  wsave : FixedArray[Double],
+  lensav : Int32,
+  work : FixedArray[Double],
+  lenwrk : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut ier1 : Int = 0
-  let log_ : Int = 0
-  let mut iw : Int = 0
+  let mut ier1 : Int32 = 0
+  let log_ : Int32 = 0
+  let mut iw : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -17,45 +26,93 @@ pub fn cfft2b(ldim : Int, l : Int, m : Int, c : FixedArray[Complex], wsave : Fix
         ier = 0
         if l > ldim {
           ier = 5
-          xerfft("CFFT2B", (-2))
+          xerfft("CFFT2B", -2)
           pc2 = 1
           continue tb1~
-        } else if lensav < (((((2 * l) + (f_int((((Float::from_double(f_log((Float::from_int(l)).to_double()))).to_double()) / (f_log(2.0)))))) + (2 * m)) + (f_int((((Float::from_double(f_log((Float::from_int(m)).to_double()))).to_double()) / (f_log(2.0)))))) + 8) {
+        } else if lensav <
+          2 * l +
+          f_int(
+            Float::from_double(f_log(Float::from_int(l).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          2 * m +
+          f_int(
+            Float::from_double(f_log(Float::from_int(m).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          8 {
           ier = 2
           xerfft("CFFT2B", 6)
           pc2 = 1
           continue tb1~
-        } else if lenwrk < ((2 * l) * m) {
+        } else if lenwrk < 2 * l * m {
           ier = 3
           xerfft("CFFT2B", 8)
           pc2 = 1
           continue tb1~
         }
-        iw = ((2 * l) + (f_int((((Float::from_double(f_log((Float::from_int(l)).to_double()))).to_double()) / (f_log(2.0)))))) + 3
-        let mv3 = cfftmb(l, 1, m, ldim, c, (((l - 1) + (ldim * (m - 1))) + 1), wsave, iw - 1, (((2 * m) + (f_int((((Float::from_double(f_log((Float::from_int(m)).to_double()))).to_double()) / (f_log(2.0)))))) + 4), work, ((2 * l) * m), ier1)
+        iw = 2 * l +
+          f_int(
+            Float::from_double(f_log(Float::from_int(l).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          3
+        let mv3 = cfftmb(
+          l,
+          1,
+          m,
+          ldim,
+          c,
+          l - 1 + ldim * (m - 1) + 1,
+          wsave,
+          iw - 1,
+          2 * m +
+          f_int(
+            Float::from_double(f_log(Float::from_int(m).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4,
+          work,
+          2 * l * m,
+          ier1,
+        )
         ier1 = mv3
         if ier1 != 0 {
           ier = 20
-          xerfft("CFFT2B", (-5))
+          xerfft("CFFT2B", -5)
           pc2 = 1
           continue tb1~
         }
         iw = 1
-        let mv4 = cfftmb(m, ldim, l, 1, c, (((m - 1) * ldim) + l), wsave, iw - 1, (((2 * l) + (f_int((((Float::from_double(f_log((Float::from_int(l)).to_double()))).to_double()) / (f_log(2.0)))))) + 4), work, ((2 * m) * l), ier1)
+        let mv4 = cfftmb(
+          m,
+          ldim,
+          l,
+          1,
+          c,
+          (m - 1) * ldim + l,
+          wsave,
+          iw - 1,
+          2 * l +
+          f_int(
+            Float::from_double(f_log(Float::from_int(l).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4,
+          work,
+          2 * m * l,
+          ier1,
+        )
         ier1 = mv4
         if ier1 != 0 {
           ier = 20
-          xerfft("CFFT2B", (-5))
+          xerfft("CFFT2B", -5)
         }
         pc2 = 1
         continue tb1~
       }
-      1 => {
-        return ier
-      }
-      2 => {
-        return ier
-      }
+      1 => return ier
+      2 => return ier
       _ => panic()
     }
   }

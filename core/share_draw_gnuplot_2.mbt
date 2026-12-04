@@ -125,7 +125,10 @@ fn share_draw__explicit3d(
   maxval2 : Value,
 ) -> Value raise {
   with_specials(
-    [(share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart)), (q_d_numer, t)],
+    [
+      (share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart)),
+      (q_d_numer, t),
+    ],
     () => {
       let xu_grid = get_option(q_d_xu_grid)
       let yv_grid = get_option(q_d_yv_grid)
@@ -204,7 +207,12 @@ fn share_draw__explicit3d(
         fmaxval2 = ext.ymax
       }
       update_ranges_3d(
-        fminval1, fmaxval1, fminval2, fmaxval2, ext.zmin, ext.zmax,
+        fminval1,
+        fmaxval1,
+        fminval2,
+        fmaxval2,
+        ext.zmin,
+        ext.zmax,
       )
       |> ignore
       share_draw__make_gr_object(
@@ -336,7 +344,9 @@ fn share_draw__mesh(row : Value) -> Value raise {
   // let's see if the user wants to use mesh in the old way, what we now
   // call elevation_grid
   if length(row) == 5 && d_matrixp(first(row)).truthy() {
-    print(Str("Warning: Seems like you want to draw an elevation_grid object..."))
+    print(
+      Str("Warning: Seems like you want to draw an elevation_grid object..."),
+    )
     |> ignore
     print(Str("         Please, see documentation for object elevation_grid."))
     |> ignore
@@ -418,7 +428,11 @@ fn share_draw__vertex_list3(
 //     triangle([x1,y1,z1], [x2,y2,z2], [x3,y3,z3])
 
 ///|
-fn share_draw__triangle3d(arg1 : Value, arg2 : Value, arg3 : Value) -> Value raise {
+fn share_draw__triangle3d(
+  arg1 : Value,
+  arg2 : Value,
+  arg3 : Value,
+) -> Value raise {
   if !share_draw__vertices_ok([arg1, arg2, arg3], 3) {
     merr("draw3d (triangle): vertices are not correct", []) |> ignore
   }
@@ -493,7 +507,10 @@ fn share_draw__parametric(
   parmax : Value,
 ) -> Value raise {
   with_specials(
-    [(q_d_numer, t), (share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart))],
+    [
+      (q_d_numer, t),
+      (share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart)),
+    ],
     () => {
       let nticks = get_option(q_d_nticks)
       let tmin = d_float(parmin)
@@ -665,7 +682,10 @@ fn share_draw__parametric3d(
   parmax : Value,
 ) -> Value raise {
   with_specials(
-    [(q_d_numer, t), (share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart))],
+    [
+      (q_d_numer, t),
+      (share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart)),
+    ],
     () => {
       let nticks = get_option(q_d_nticks)
       let tmin = d_float(parmin)
@@ -723,7 +743,9 @@ fn share_draw__parametric3d(
           result[count] = funcall(symval(q_ear_draw_enhanced3d_fun), [tt])
         } else if e3type == 3 {
           count = count + 1
-          result[count] = funcall(symval(q_ear_draw_enhanced3d_fun), [xx, yy, zz])
+          result[count] = funcall(symval(q_ear_draw_enhanced3d_fun), [
+            xx, yy, zz,
+          ])
         }
         tt = num_add(tt, eps)
       }
@@ -774,7 +796,10 @@ fn share_draw__parametric_surface(
   par2max : Value,
 ) -> Value raise {
   with_specials(
-    [(q_d_numer, t), (share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart))],
+    [
+      (q_d_numer, t),
+      (share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart)),
+    ],
     () => {
       let ugrid = get_option(q_d_xu_grid)
       let vgrid = get_option(q_d_yv_grid)
@@ -951,7 +976,7 @@ fn share_draw__tube(
     let radius = share_draw__coerce_float_fun(rad, mk(q_mlist, [par1]))
     let nvgrid = to_int(vgrid)
     // Macro CHECK-TUBE-EXTREME.
-    let check_tube_extreme = (ex : Int, cx : Value, cy : Value, cz : Value) => {
+    let check_tube_extreme = (ex : Int32, cx : Value, cy : Value, cz : Value) => {
       if equal(nth(ex, get_option(q_d_capping)), t) {
         let mut cxx = cx
         let mut cyy = cy
@@ -1009,12 +1034,12 @@ fn share_draw__tube(
       }
       let r = funcall(radius, [tt])
       // calculate the unitary normal vector
-      let mut module = lsqrt(
+      let mut magnitude = lsqrt(
         num_sum([num_mul(nx, nx), num_mul(ny, ny), num_mul(nz, nz)]),
       )
-      nx = num_div(nx, module)
-      ny = num_div(ny, module)
-      nz = num_div(nz, module)
+      nx = num_div(nx, magnitude)
+      ny = num_div(ny, magnitude)
+      nz = num_div(nz, magnitude)
       // calculate unitary vector perpendicular to n=(nx,ny,nz)
       // ux.nx+uy.ny+uz.nz=0 => ux=-t(ny+nz)/nx, uy=uz=t
       // let's take t=1
@@ -1027,12 +1052,12 @@ fn share_draw__tube(
       } else {
         (num_neg(num_div(num_add(ny, nz), nx)), Flo(1.0), Flo(1.0))
       }
-      module = lsqrt(
+      magnitude = lsqrt(
         num_sum([num_mul(ux0, ux0), num_mul(uy0, uy0), num_mul(uz0, uz0)]),
       )
-      let mut ux = num_div(ux0, module)
-      let mut uy = num_div(uy0, module)
-      let mut uz = num_div(uz0, module)
+      let mut ux = num_div(ux0, magnitude)
+      let mut uy = num_div(uy0, magnitude)
+      let mut uz = num_div(uz0, magnitude)
       if num_gt(tt, tmin) &&
         num_lt(
           num_sum([num_mul(uxold, ux), num_mul(uyold, uy), num_mul(uzold, uz)]),
@@ -1218,7 +1243,7 @@ fn share_draw__image(
         arr[count1] = xi
         count1 = count1 + 1
         arr[count1] = yi
-        for _q in 3..=n {
+        for _q in 3..<=n {
           count1 = count1 + 1
           count2 = count2 + 1
           arr[count1] = d_float(aref1(data, count2))
@@ -1332,7 +1357,7 @@ fn resolve_suggestions(largs : Value) -> Value raise {
 ///|
 /// Concatenation of the strings (nil counts as an empty sequence).
 fn share_draw__concat(parts : Array[Value]) -> Value {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for p in parts {
     match p {
       Str(s) => sb.write_string(s)
@@ -1402,23 +1427,16 @@ fn share_draw__tics(
 
 ///|
 fn make_scene_2d(args : Value) -> Value raise {
-  let objects = share_draw__scene_objects(
-    args,
-    q_ear_2d_graphic_objects,
-    "2D",
-  )
+  let objects = share_draw__scene_objects(args, q_ear_2d_graphic_objects, "2D")
   // save in plotcmd the gnuplot preamble
   let parts : Array[Value] = []
-  if !(
-      symval(q_ear_multiplot_is_active).truthy() ||
-      list_member(
-        get_option(q_d_terminal),
-        list([
-          q_d_eps, q_d_epslatex, q_d_epslatex_standalone, q_d_cairolatex_pdf,
-          q_d_cairolatex_pdf_standalone,
-        ]),
-      ).truthy()
-    ) {
+  if !(symval(q_ear_multiplot_is_active).truthy() ||
+    list_member(
+      get_option(q_d_terminal),
+      list([
+        q_d_eps, q_d_epslatex, q_d_epslatex_standalone, q_d_cairolatex_pdf, q_d_cairolatex_pdf_standalone,
+      ]),
+    ).truthy()) {
     parts.push(
       format(Nil, "set obj 1 fc rgb '~a' fs solid 1.0 noborder ~%", [
         get_option(q_d_background_color),
@@ -1504,7 +1522,9 @@ fn make_scene_2d(args : Value) -> Value raise {
   )
   parts.push(
     format(Nil, "~a~%", [
-      share_draw__set_unset(q_d_logx_secondary, "set logscale x2", "unset logscale x2"),
+      share_draw__set_unset(
+        q_d_logx_secondary, "set logscale x2", "unset logscale x2",
+      ),
     ]),
   )
   parts.push(
@@ -1514,7 +1534,9 @@ fn make_scene_2d(args : Value) -> Value raise {
   )
   parts.push(
     format(Nil, "~a~%", [
-      share_draw__set_unset(q_d_logy_secondary, "set logscale y2", "unset logscale y2"),
+      share_draw__set_unset(
+        q_d_logy_secondary, "set logscale y2", "unset logscale y2",
+      ),
     ]),
   )
   parts.push(
@@ -1590,7 +1612,9 @@ fn make_scene_2d(args : Value) -> Value raise {
       ])
     },
   )
-  parts.push(share_draw__tics(q_d_xtics, q_d_xtics_rotate, q_d_xtics_axis, "xtics"))
+  parts.push(
+    share_draw__tics(q_d_xtics, q_d_xtics_rotate, q_d_xtics_axis, "xtics"),
+  )
   parts.push(
     if get_option(q_d_ytics_secondary) is Nil {
       format(Nil, "unset y2tics~%set ytics nomirror~%", [])
@@ -1614,7 +1638,9 @@ fn make_scene_2d(args : Value) -> Value raise {
       ])
     },
   )
-  parts.push(share_draw__tics(q_d_ytics, q_d_ytics_rotate, q_d_ytics_axis, "ytics"))
+  parts.push(
+    share_draw__tics(q_d_ytics, q_d_ytics_rotate, q_d_ytics_axis, "ytics"),
+  )
   parts.push(
     if get_option(q_d_cbtics) is Nil {
       format(Nil, "unset cbtics~%", [])
@@ -1693,11 +1719,7 @@ fn share_draw__zeroaxis(opt : Value, axis : String) -> Value raise {
 /// This function builds a 3d scene by calling the graphic objects
 /// constructors.
 fn make_scene_3d(args : Value) -> Value raise {
-  let objects = share_draw__scene_objects(
-    args,
-    q_ear_3d_graphic_objects,
-    "3D",
-  )
+  let objects = share_draw__scene_objects(args, q_ear_3d_graphic_objects, "3D")
   // save in plotcmd the gnuplot preamble
   let parts : Array[Value] = []
   // background rectangle
@@ -1823,9 +1845,15 @@ fn make_scene_3d(args : Value) -> Value raise {
   parts.push(share_draw__zeroaxis(q_d_xaxis, "x"))
   parts.push(share_draw__zeroaxis(q_d_yaxis, "y"))
   parts.push(share_draw__zeroaxis(q_d_zaxis, "z"))
-  parts.push(share_draw__tics(q_d_xtics, q_d_xtics_rotate, q_d_xtics_axis, "xtics"))
-  parts.push(share_draw__tics(q_d_ytics, q_d_ytics_rotate, q_d_ytics_axis, "ytics"))
-  parts.push(share_draw__tics(q_d_ztics, q_d_ztics_rotate, q_d_ztics_axis, "ztics"))
+  parts.push(
+    share_draw__tics(q_d_xtics, q_d_xtics_rotate, q_d_xtics_axis, "xtics"),
+  )
+  parts.push(
+    share_draw__tics(q_d_ytics, q_d_ytics_rotate, q_d_ytics_axis, "ytics"),
+  )
+  parts.push(
+    share_draw__tics(q_d_ztics, q_d_ztics_rotate, q_d_ztics_axis, "ztics"),
+  )
   parts.push(
     if get_option(q_d_cbtics) is Nil {
       format(Nil, "unset cbtics~%", [])
@@ -1834,7 +1862,8 @@ fn make_scene_3d(args : Value) -> Value raise {
     },
   )
   parts.push(
-    if eql(get_option(q_d_contour), q_d_map) || eql(get_option(q_d_view), q_d_map) {
+    if eql(get_option(q_d_contour), q_d_map) ||
+      eql(get_option(q_d_view), q_d_map) {
       format(Nil, "set view map~%~a~%", [
         Str(
           if equal(get_option(q_d_proportional_axes), q_d_none) {
@@ -1923,7 +1952,7 @@ fn make_scene_3d(args : Value) -> Value raise {
 /// Macro WRITE-SUBARRAY: the elements of ARR (a vector), each followed by
 /// a space, then a newline.
 fn share_draw__write_subarray(arr : Array[Value], str : Value) -> Unit raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for z in arr {
     sb.write_string(format_to_string("~a ", [z]))
   }
@@ -1936,7 +1965,7 @@ fn share_draw__vec_data(v : Value) -> Array[Value] raise {
   match v {
     Vec(a) =>
       match a.fill {
-        Some(f) => a.data[0:f].to_array()
+        Some(f) => a.data[0:f].to_owned()
         None => a.data
       }
     _ => raise LispError::SimpleError("not a vector: " + princ_to_string(v))
@@ -1947,8 +1976,8 @@ fn share_draw__vec_data(v : Value) -> Array[Value] raise {
 /// (subseq vect start end) of a vector's elements.
 fn share_draw__subseq(
   v : Array[Value],
-  start : Int,
-  end : Int,
+  start : Int32,
+  end : Int32,
 ) -> Array[Value] raise {
   if end > v.length() {
     raise LispError::SimpleError(
@@ -1961,12 +1990,12 @@ fn share_draw__subseq(
       ".",
     )
   }
-  v[start:end].to_array()
+  v[start:end].to_owned()
 }
 
 ///|
 /// (round (first (get-option '$dimensions))) and friends.
-fn share_draw__dim(i : Int) -> Value raise {
+fn share_draw__dim(i : Int32) -> Value raise {
   nth(i, get_option(q_d_dimensions))
 }
 
@@ -1990,7 +2019,7 @@ fn draw_gnuplot(args : Value) -> Value raise {
         q_d_terminal, q_d_columns, q_d_dimensions, q_d_file_name, q_d_gnuplot_file_name,
         q_d_data_file_name, q_d_delay,
         // deprecated global options
-        q_d_file_bgcolor, q_d_pic_width, q_d_pic_height, q_d_eps_width, q_d_eps_height,
+         q_d_file_bgcolor, q_d_pic_width, q_d_pic_height, q_d_eps_width, q_d_eps_height,
         q_d_pdf_width, q_d_pdf_height,
       ]
       if global.iter().any(o => eql(lhs, o)) {
@@ -2023,8 +2052,9 @@ fn draw_gnuplot(args : Value) -> Value raise {
   write_file(lstring(gfn), "")
   write_file(lstring(dfn), "")
   let datapath = format(Nil, "'~a'", [dfn])
-  let f = (ctl : String, args : Array[Value]) => format(cmdstorage, ctl, args)
-    |> ignore
+  let f = (ctl : String, args : Array[Value]) => {
+    format(cmdstorage, ctl, args) |> ignore
+  }
   let rnd = (v : Value) => round1(v)
   let cm = (v : Value) => num_div(v, Flo(100.0))
   // when one multiplot window is active, change of terminal is not allowed
@@ -2053,12 +2083,22 @@ fn draw_gnuplot(args : Value) -> Value raise {
     } else if term_is([q_d_png]) {
       f(
         "set terminal png enhanced truecolor ~a size ~a, ~a~%set out '~a.png'",
-        [write_font_type(), rnd(share_draw__dim(0)), rnd(share_draw__dim(1)), fn_],
+        [
+          write_font_type(),
+          rnd(share_draw__dim(0)),
+          rnd(share_draw__dim(1)),
+          fn_,
+        ],
       )
     } else if term_is([q_d_pngcairo]) {
       f(
         "set terminal pngcairo dashed enhanced truecolor ~a size ~a, ~a~%set out '~a.png'",
-        [write_font_type(), rnd(share_draw__dim(0)), rnd(share_draw__dim(1)), fn_],
+        [
+          write_font_type(),
+          rnd(share_draw__dim(0)),
+          rnd(share_draw__dim(1)),
+          fn_,
+        ],
       )
     } else if term_is([q_d_eps, q_d_multipage_eps]) {
       f(
@@ -2258,7 +2298,10 @@ fn draw_gnuplot(args : Value) -> Value raise {
       // write size and origin if necessary
       if isanimatedgif || ismultipage {
         f("~%set size 1.0, 1.0~%", [])
-        f("set obj 1 rectangle behind from screen 0.0,0.0 to screen 1.0,1.0~%", [])
+        f(
+          "set obj 1 rectangle behind from screen 0.0,0.0 to screen 1.0,1.0~%",
+          [],
+        )
       } else {
         // it's not an animated gif
         let thisalloc = car(alloc)
@@ -2289,15 +2332,13 @@ fn draw_gnuplot(args : Value) -> Value raise {
         }
         f("~%set size ~a, ~a~%", [size1, size2])
         f("set origin ~a, ~a~%", [origin1, origin2])
-        if !(
-            symval(q_ear_multiplot_is_active).truthy() ||
-            list_member(
-              get_option(q_d_terminal),
-              list([
-                q_d_epslatex, q_d_epslatex_standalone, q_d_cairolatex_pdf, q_d_cairolatex_pdf_standalone,
-              ]),
-            ).truthy()
-          ) {
+        if !(symval(q_ear_multiplot_is_active).truthy() ||
+          list_member(
+            get_option(q_d_terminal),
+            list([
+              q_d_epslatex, q_d_epslatex_standalone, q_d_cairolatex_pdf, q_d_cairolatex_pdf_standalone,
+            ]),
+          ).truthy()) {
           f("set obj 1 rectangle behind from screen ~a,~a to screen ~a,~a~%", [
             origin1,
             origin2,
@@ -2391,7 +2432,10 @@ fn draw_gnuplot(args : Value) -> Value raise {
               format(datastorage, "~%", []) |> ignore
               l = 0
             }
-            share_draw__write_subarray(share_draw__subseq(vect, cont, cont + ncol), datastorage)
+            share_draw__write_subarray(
+              share_draw__subseq(vect, cont, cont + ncol),
+              datastorage,
+            )
             l = l + 1
             cont = cont + ncol
           }
@@ -2824,7 +2868,13 @@ fn share_draw__register_objects() -> Unit {
     share_draw__mesh(list(args))
   })
   defun(q_triangle3d, args => {
-    share_draw__check_args("triangle3d", ["arg1", "arg2", "arg3"], 0, None, args)
+    share_draw__check_args(
+      "triangle3d",
+      ["arg1", "arg2", "arg3"],
+      0,
+      None,
+      args,
+    )
     share_draw__triangle3d(a(args, 0), a(args, 1), a(args, 2))
   })
   defun(q_quadrilateral3d, args => {
@@ -2920,7 +2970,8 @@ fn share_draw__register_objects() -> Unit {
     share_draw__check_args(
       "parametric_surface",
       [
-        "xfun", "yfun", "zfun", "par1", "par1min", "par1max", "par2", "par2min", "par2max",
+        "xfun", "yfun", "zfun", "par1", "par1min", "par1max", "par2", "par2min",
+        "par2max",
       ],
       0,
       None,
@@ -2964,7 +3015,13 @@ fn share_draw__register_objects() -> Unit {
       None,
       args,
     )
-    share_draw__image(a(args, 0), a(args, 1), a(args, 2), a(args, 3), a(args, 4))
+    share_draw__image(
+      a(args, 0),
+      a(args, 1),
+      a(args, 2),
+      a(args, 3),
+      a(args, 4),
+    )
   })
 }
 
@@ -2982,40 +3039,41 @@ fn init_share_gnuplot() -> Unit raise {
   }
   let t2 = symval(q_ear_2d_graphic_objects)
   // table of basic 2d graphic objects
-  for kv in [
-    (q_d_points, q_points),
-    (q_d_errors, q_errors),
-    (q_d_polygon, q_polygon),
-    (q_d_ellipse, q_ellipse),
-    (q_d_triangle, q_triangle),
-    (q_d_rectangle, q_rectangle),
-    (q_d_quadrilateral, q_quadrilateral),
-    (q_d_region, q_region),
-    (q_d_explicit, q_explicit),
-    (q_d_implicit, q_implicit),
-    (q_d_parametric, q_parametric),
-    (q_d_vector, q_vect),
-    (q_d_label, q_label),
-    (q_d_bars, q_bars),
-    (q_d_polar, q_polar),
-    (q_d_image, q_image),
-    (q_p_points, q_points),
-    (q_p_errors, q_errors),
-    (q_p_polygon, q_polygon),
-    (q_p_ellipse, q_ellipse),
-    (q_p_triangle, q_triangle),
-    (q_p_rectangle, q_rectangle),
-    (q_p_quadrilateral, q_quadrilateral),
-    (q_p_region, q_region),
-    (q_p_explicit, q_explicit),
-    (q_p_implicit, q_implicit),
-    (q_p_parametric, q_parametric),
-    (q_p_vector, q_vect),
-    (q_p_label, q_label),
-    (q_p_bars, q_bars),
-    (q_p_polar, q_polar),
-    (q_p_image, q_image),
-  ] {
+  for
+    kv in [
+      (q_d_points, q_points),
+      (q_d_errors, q_errors),
+      (q_d_polygon, q_polygon),
+      (q_d_ellipse, q_ellipse),
+      (q_d_triangle, q_triangle),
+      (q_d_rectangle, q_rectangle),
+      (q_d_quadrilateral, q_quadrilateral),
+      (q_d_region, q_region),
+      (q_d_explicit, q_explicit),
+      (q_d_implicit, q_implicit),
+      (q_d_parametric, q_parametric),
+      (q_d_vector, q_vect),
+      (q_d_label, q_label),
+      (q_d_bars, q_bars),
+      (q_d_polar, q_polar),
+      (q_d_image, q_image),
+      (q_p_points, q_points),
+      (q_p_errors, q_errors),
+      (q_p_polygon, q_polygon),
+      (q_p_ellipse, q_ellipse),
+      (q_p_triangle, q_triangle),
+      (q_p_rectangle, q_rectangle),
+      (q_p_quadrilateral, q_quadrilateral),
+      (q_p_region, q_region),
+      (q_p_explicit, q_explicit),
+      (q_p_implicit, q_implicit),
+      (q_p_parametric, q_parametric),
+      (q_p_vector, q_vect),
+      (q_p_label, q_label),
+      (q_p_bars, q_bars),
+      (q_p_polar, q_polar),
+      (q_p_image, q_image),
+    ] {
     sethash(kv.0, t2, kv.1) |> ignore
   }
   if !boundp(q_ear_3d_graphic_objects) {
@@ -3023,36 +3081,37 @@ fn init_share_gnuplot() -> Unit raise {
   }
   let t3 = symval(q_ear_3d_graphic_objects)
   // table of basic 3d graphic objects
-  for kv in [
-    (q_d_points, q_points3d),
-    (q_d_elevation_grid, q_elevation_grid),
-    (q_d_mesh, q_mesh),
-    (q_d_triangle, q_triangle3d),
-    (q_d_quadrilateral, q_quadrilateral3d),
-    (q_d_explicit, q_explicit3d),
-    (q_d_implicit, q_implicit3d),
-    (q_d_parametric, q_parametric3d),
-    (q_d_vector, q_vect3d),
-    (q_d_label, q_label),
-    (q_d_parametric_surface, q_parametric_surface),
-    (q_d_tube, q_tube),
-    (q_d_spherical, q_spherical),
-    (q_d_cylindrical, q_cylindrical),
-    (q_p_points, q_points3d),
-    (q_p_elevation_grid, q_elevation_grid),
-    (q_p_mesh, q_mesh),
-    (q_p_triangle, q_triangle3d),
-    (q_p_quadrilateral, q_quadrilateral3d),
-    (q_p_explicit, q_explicit3d),
-    (q_p_implicit, q_implicit3d),
-    (q_p_parametric, q_parametric3d),
-    (q_p_vector, q_vect3d),
-    (q_p_label, q_label),
-    (q_p_parametric_surface, q_parametric_surface),
-    (q_p_tube, q_tube),
-    (q_p_spherical, q_spherical),
-    (q_p_cylindrical, q_cylindrical),
-  ] {
+  for
+    kv in [
+      (q_d_points, q_points3d),
+      (q_d_elevation_grid, q_elevation_grid),
+      (q_d_mesh, q_mesh),
+      (q_d_triangle, q_triangle3d),
+      (q_d_quadrilateral, q_quadrilateral3d),
+      (q_d_explicit, q_explicit3d),
+      (q_d_implicit, q_implicit3d),
+      (q_d_parametric, q_parametric3d),
+      (q_d_vector, q_vect3d),
+      (q_d_label, q_label),
+      (q_d_parametric_surface, q_parametric_surface),
+      (q_d_tube, q_tube),
+      (q_d_spherical, q_spherical),
+      (q_d_cylindrical, q_cylindrical),
+      (q_p_points, q_points3d),
+      (q_p_elevation_grid, q_elevation_grid),
+      (q_p_mesh, q_mesh),
+      (q_p_triangle, q_triangle3d),
+      (q_p_quadrilateral, q_quadrilateral3d),
+      (q_p_explicit, q_explicit3d),
+      (q_p_implicit, q_implicit3d),
+      (q_p_parametric, q_parametric3d),
+      (q_p_vector, q_vect3d),
+      (q_p_label, q_label),
+      (q_p_parametric_surface, q_parametric_surface),
+      (q_p_tube, q_tube),
+      (q_p_spherical, q_spherical),
+      (q_p_cylindrical, q_cylindrical),
+    ] {
     sethash(kv.0, t3, kv.1) |> ignore
   }
 }

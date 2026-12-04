@@ -36,7 +36,12 @@ fn d_ratfreeof(x : Value, p : Value) -> Value raise {
   let x = require_list_of_symbols(x, Str("$ratfreeof"), Fix(2L))
   let p_vars = cdr(d_showratvars(p))
   if every(z => d_symbolp(z).truthy() || d_subvarp(z).truthy(), p_vars) {
-    lbool(every(z => member_if_test(z, p_vars, (a, b) => like(a, b).truthy()) is Nil, x))
+    lbool(
+      every(
+        z => member_if_test(z, p_vars, (a, b) => like(a, b).truthy()) is Nil,
+        x,
+      ),
+    )
   } else {
     let p = d_totaldisrep(p)
     lbool(every(z => d_freeof(list2(d_totaldisrep(z), p)).truthy(), x))
@@ -62,7 +67,7 @@ fn d_ordinal_string(i : Value) -> Value raise {
     "first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth",
     "ninth", "tenth",
   ]
-  for k in 1..=10 {
+  for k in 1..<=10 {
     if eql(i, int(k)) {
       return Str(names[k - 1])
     }
@@ -73,7 +78,11 @@ fn d_ordinal_string(i : Value) -> Value raise {
 ///|
 /// If variablep(v) evaluates to false, signal an error saying that the i-th
 /// argument of the function f requires a symbol; otherwise, return true.
-fn charsets_powers__require_symbol(v : Value, f : Value, i : Value) -> Value raise {
+fn charsets_powers__require_symbol(
+  v : Value,
+  f : Value,
+  i : Value,
+) -> Value raise {
   if d_variablep(v) is Nil {
     merr("The ~A argument of ~:M must be a symbol, instead found ~:M", [
       d_ordinal_string(i),
@@ -228,7 +237,7 @@ fn allcoeffs(e : Value, x : Value) -> Value raise {
 /// Return the coefficient of the term of the polynomial e that contains the
 /// highest power of x. When x = [x1,x2,...,xn], return
 /// lcoeff(lcoeff( ... (lcoeff(e,x1),x2),...,xn)...)
-fn d_lcoeff(e : Value, v? : Value = Nil) -> Value raise {
+fn d_lcoeff(e : Value, v~ : Value = Nil) -> Value raise {
   require_nonlist(e, Str("$lcoeff"), Fix(1L)) |> ignore
   let v = if v is Nil { non_constant_ratvars(e) } else { v }
   let p = require_poly(myrat(e, Nil), v, Str("$lcoeff"), Fix(1L))
@@ -247,7 +256,7 @@ fn lcoeff(e : Value, x : Value) -> Value raise {
 ///|
 /// Return the coefficient of the term of the polynomial e that contains the
 /// least power of x.
-fn d_tcoeff(e : Value, v? : Value = Nil) -> Value raise {
+fn d_tcoeff(e : Value, v~ : Value = Nil) -> Value raise {
   require_nonlist(e, Str("$tcoeff"), Fix(1L)) |> ignore
   let v = if v is Nil { non_constant_ratvars(e) } else { v }
   let p = require_poly(myrat(e, Nil), v, Str("$tcoeff"), Fix(1L))
@@ -270,7 +279,10 @@ fn tcoeff(e : Value, x : Value) -> Value raise {
 /// degree(p,[]) returns 0.
 fn charsets_powers__d_degree(p : Value, x : Value) -> Value raise {
   let p = require_poly(myrat(p, Nil), x, Str("$degree"), Fix(1L))
-  charsets_powers__degree(p, require_list_of_symbols(x, Str("$degree"), Fix(2L)))
+  charsets_powers__degree(
+    p,
+    require_list_of_symbols(x, Str("$degree"), Fix(2L)),
+  )
 }
 
 ///|
@@ -285,7 +297,7 @@ fn charsets_powers__degree(p : Value, x : Value) -> Value raise {
 
 ///|
 /// Return the total degree of the polynomial.
-fn d_total_degree(p : Value, v? : Value = Nil) -> Value raise {
+fn d_total_degree(p : Value, v~ : Value = Nil) -> Value raise {
   let v = if v is Nil { non_constant_ratvars(p) } else { v }
   let v = require_list_of_symbols(v, Str("$total_degree"), Fix(2L))
   total_degree(cadr(myrat(p, v)))
@@ -322,7 +334,7 @@ fn d_spoly(f : Value, g : Value, v : Value) -> Value raise {
 }
 
 ///|
-fn d_lterm(p : Value, v? : Value = Nil) -> Value raise {
+fn d_lterm(p : Value, v~ : Value = Nil) -> Value raise {
   let v = if v is Nil { non_constant_ratvars(p) } else { v }
   let q = require_poly(myrat(p, Nil), v, Str("$lterm"), Fix(1L))
   lterm(q, require_list_of_symbols(v, Str("$lterm"), Fix(2L)))
@@ -344,7 +356,12 @@ fn d_get_exponents(p : Value, x : Value) -> Value raise {
   let x = require_list_of_symbols(x, Str("$get_exponents"), Fix(2L))
   let mut acc : Value = Nil
   let mut p = myrat(p, Nil)
-  require_poly(p, cons(list2(q_mlist, q_simp), x), Str("$get_exponents"), Fix(1L))
+  require_poly(
+    p,
+    cons(list2(q_mlist, q_simp), x),
+    Str("$get_exponents"),
+    Fix(1L),
+  )
   |> ignore
   for xi in x.iter() {
     acc = cons(d_hipower(p, xi), acc)
@@ -357,19 +374,25 @@ fn d_get_exponents(p : Value, x : Value) -> Value raise {
 /// Return true iff and only if e is a polynomial in the variables var.
 fn d_charsets_polynomialp(
   e : Value,
-  vars? : Value = Nil,
-  cp? : Value = Nil,
-  ep? : Value = Nil,
+  vars~ : Value = Nil,
+  cp~ : Value = Nil,
+  ep~ : Value = Nil,
 ) -> Value raise {
   ignore(cp)
   ignore(ep)
   let vars = if vars is Nil { non_constant_ratvars(e) } else { vars }
-  let vars = require_list_of_symbols(vars, Str("$charsets_polynomialp"), Fix(2L))
+  let vars = require_list_of_symbols(
+    vars,
+    Str("$charsets_polynomialp"),
+    Fix(2L),
+  )
   let vars = cons(list2(q_mlist, q_simp), vars)
   if every(
-      x => d_variablep(x).truthy() ||
+      x => {
+        d_variablep(x).truthy() ||
         d_ratfreeof(vars, x).truthy() ||
-        d_constantp(x).truthy(),
+        d_constantp(x).truthy()
+      },
       cdr(d_showratvars(e)),
     ) &&
     d_taylorp(e) is Nil {
@@ -383,5 +406,7 @@ fn d_charsets_polynomialp(
 /// Top-level forms of charsets_powers.lisp.
 fn init_share_charsets_powers() -> Unit raise {
   d_put(q_d_powers, Fix(1L), q_d_version) |> ignore
-  defun(q_d_degree, args => charsets_powers__d_degree(arg(args, 0), arg(args, 1)))
+  defun(q_d_degree, args => {
+    charsets_powers__d_degree(arg(args, 0), arg(args, 1))
+  })
 }

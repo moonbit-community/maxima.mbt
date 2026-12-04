@@ -4,12 +4,10 @@ import {
   "moonbitlang/core/env",
 }
 
+pkgtype(kind: "executable")
+
 options(
-  "is-main": true,
   link: {
-    "native": {
-      "cc-flags": "-ffp-contract=off",
-      "cc-link-flags": "-lpthread",
-    },
+    "native": { "cc-flags": "-ffp-contract=off", "cc-link-flags": "-lpthread" },
   },
 )

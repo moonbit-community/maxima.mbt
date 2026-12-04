@@ -65,10 +65,7 @@ fn logarc(f : Value, x : Value) -> Value raise {
     take(log_, [
       add2(
         x,
-        mul2(
-          root(add2(x, Fix(-1L)), Fix(2L)),
-          root(add2(x, Fix(1L)), Fix(2L)),
-        ),
+        mul2(root(add2(x, Fix(-1L)), Fix(2L)), root(add2(x, Fix(1L)), Fix(2L))),
       ),
     ])
   } else if eq(f, q_p_atanh) {

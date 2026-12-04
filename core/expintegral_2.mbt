@@ -378,10 +378,7 @@ fn bfloat_expintegral_ei(z : Value) -> Value raise {
     sub(
       cmul(
         div(one, Fix(2L)),
-        sub(
-          take(list1(q_p_log), [z]),
-          take(list1(q_p_log), [cdiv(one, z)]),
-        ),
+        sub(take(list1(q_p_log), [z]), take(list1(q_p_log), [cdiv(one, z)])),
       ),
       take(list1(q_p_log), [mz]),
     ),
@@ -653,10 +650,7 @@ fn simp__pctexpintegral_si(
       mul2(
         div(q_d__pcti, Fix(2L)),
         addn_([
-          expintegral__f(
-            q_p_expintegral_e1,
-            muln_([Fix(-1L), q_d__pcti, arg]),
-          ),
+          expintegral__f(q_p_expintegral_e1, muln_([Fix(-1L), q_d__pcti, arg])),
           expintegral__neg1(expintegral__f(q_p_expintegral_e1, iarg)),
           expintegral__log(muln_([Fix(-1L), q_d__pcti, arg])),
           expintegral__neg1(expintegral__log(iarg)),
@@ -680,9 +674,7 @@ fn simp__pctexpintegral_si(
           expintegral__neg1(
             expintegral__log(expintegral__neg1(div(q_d__pcti, arg))),
           ),
-          expintegral__neg1(
-            expintegral__log(muln_([Fix(-1L), q_d__pcti, arg])),
-          ),
+          expintegral__neg1(expintegral__log(muln_([Fix(-1L), q_d__pcti, arg]))),
           expintegral__log(iarg),
         ]),
       )
@@ -704,11 +696,7 @@ fn simp__pctexpintegral_si(
         ]),
       )
     } else if eq(rep, q_d_expintegral_hyp) {
-      muln_([
-        Fix(-1L),
-        q_d__pcti,
-        expintegral__f(q_p_expintegral_shi, iarg),
-      ])
+      muln_([Fix(-1L), q_d__pcti, expintegral__f(q_p_expintegral_shi, iarg)])
     } else {
       Nil
     }
@@ -1397,10 +1385,7 @@ fn expintegral_chi(z : Value) -> Value raise {
     Flo(-0.5),
     num_add(
       num_add(
-        num_add(
-          expintegral_e(Fix(1L), z),
-          expintegral_e(Fix(1L), num_neg(z)),
-        ),
+        num_add(expintegral_e(Fix(1L), z), expintegral_e(Fix(1L), num_neg(z))),
         llog(num_neg(z)),
       ),
       num_neg(llog(z)),
@@ -1458,12 +1443,8 @@ fn init_expintegral() -> Unit raise {
   defvar_init(
     q_ear_expintflag,
     list([
-      q_p_expintegral_e1,
-      q_p_expintegral_ei,
-      q_p_expintegral_li,
-      q_d_expintegral_trig,
-      q_d_expintegral_hyp,
-      q_p_gamma_incomplete,
+      q_p_expintegral_e1, q_p_expintegral_ei, q_p_expintegral_li, q_d_expintegral_trig,
+      q_d_expintegral_hyp, q_p_gamma_incomplete,
     ]),
   )
   // (defmvar $expintexpand nil ... :setting-list (t nil %erf))
@@ -1501,12 +1482,7 @@ fn init_expintegral() -> Unit raise {
       let ok = val is Nil || list_member(val, symval(q_ear_expintflag)).truthy()
       let reason = format_to_string(
         "~%  must be false or one of~{~<~%    ~1,80:; ~A~>~^,~}",
-        [
-          mapcar(
-            v => stripdollar(d_verbify(v)),
-            symval(q_ear_expintflag),
-          ),
-        ],
+        [mapcar(v => stripdollar(d_verbify(v)), symval(q_ear_expintflag))],
       )
       if !ok {
         mseterr(var_, val, reason=Str(reason))
@@ -1519,52 +1495,32 @@ fn init_expintegral() -> Unit raise {
   |> ignore
 
   // Part 1: Exponential Integral E
-  putprop(q_p_expintegral_e, expintegral__bags(), q_distribute_over)
+  putprop(q_p_expintegral_e, expintegral__bags(), q_distribute_over) |> ignore
+  putprop(q_p_expintegral_e, q_conjugate_expintegral_e, q_conjugate_function)
   |> ignore
-  putprop(
-    q_p_expintegral_e,
-    q_conjugate_expintegral_e,
-    q_conjugate_function,
-  )
-  |> ignore
-  expintegral__defgrad(
-    q_p_expintegral_e,
-    [q_d_n, q_d_z],
-    [
-      // The derivative wrt the parameter n is expressed in terms of the
-      // Regularized Hypergeometric function 2F2 (see functions.wolfram.com)
-      maxima_lit(
-        "gamma(1-n)*z^(n-1)*(log(z)-psi[0](1-n))-hypergeometric_regularized([1-n,1-n],[2-n,2-n],-z)*gamma(1-n)^2",
-      ),
-      // The derivative wrt the argument of the function
-      maxima_lit("-expintegral_e(n-1,z)"),
-    ],
-  )
+  expintegral__defgrad(q_p_expintegral_e, [q_d_n, q_d_z], [
+    // The derivative wrt the parameter n is expressed in terms of the
+    // Regularized Hypergeometric function 2F2 (see functions.wolfram.com)
+    maxima_lit(
+      "gamma(1-n)*z^(n-1)*(log(z)-psi[0](1-n))-hypergeometric_regularized([1-n,1-n],[2-n,2-n],-z)*gamma(1-n)^2",
+    ),
+    // The derivative wrt the argument of the function
+    maxima_lit("-expintegral_e(n-1,z)"),
+  ])
   putprop(
     q_p_expintegral_e,
     lread("((n z) nil ((mtimes) -1 ((%expintegral_e) ((mplus) 1 n) z)))"),
     q_integral,
   )
   |> ignore
-  putprop(
-    q_p_expintegral_e,
-    q_simplim_pctexpintegral_e,
-    q_simplim_pctfunction,
-  )
+  putprop(q_p_expintegral_e, q_simplim_pctexpintegral_e, q_simplim_pctfunction)
   |> ignore
 
   // Part 2: Exponential Integral E1
-  putprop(q_p_expintegral_e1, expintegral__bags(), q_distribute_over)
+  putprop(q_p_expintegral_e1, expintegral__bags(), q_distribute_over) |> ignore
+  putprop(q_p_expintegral_e1, q_conjugate_expintegral_e1, q_conjugate_function)
   |> ignore
-  putprop(
-    q_p_expintegral_e1,
-    q_conjugate_expintegral_e1,
-    q_conjugate_function,
-  )
-  |> ignore
-  expintegral__defgrad(q_p_expintegral_e1, [q_d_x], [
-    maxima_lit(" -(%e^-x/x)"),
-  ])
+  expintegral__defgrad(q_p_expintegral_e1, [q_d_x], [maxima_lit(" -(%e^-x/x)")])
   putprop(
     q_p_expintegral_e1,
     lread("((z) ((mtimes) -1 ((%expintegral_e) 2 z)))"),
@@ -1572,15 +1528,12 @@ fn init_expintegral() -> Unit raise {
   )
   |> ignore
   putprop(
-    q_p_expintegral_e1,
-    q_simplim_pctexpintegral_e1,
-    q_simplim_pctfunction,
+    q_p_expintegral_e1, q_simplim_pctexpintegral_e1, q_simplim_pctfunction,
   )
   |> ignore
 
   // Part 3: Exponential Integral Ei
-  putprop(q_p_expintegral_ei, expintegral__bags(), q_distribute_over)
-  |> ignore
+  putprop(q_p_expintegral_ei, expintegral__bags(), q_distribute_over) |> ignore
   putprop(q_p_expintegral_ei, t, q_commutes_with_conjugate) |> ignore
   expintegral__defgrad(q_p_expintegral_ei, [q_d_x], [maxima_lit(" %e^x/x")])
   putprop(
@@ -1592,20 +1545,13 @@ fn init_expintegral() -> Unit raise {
   )
   |> ignore
   putprop(
-    q_p_expintegral_ei,
-    q_simplim_pctexpintegral_ei,
-    q_simplim_pctfunction,
+    q_p_expintegral_ei, q_simplim_pctexpintegral_ei, q_simplim_pctfunction,
   )
   |> ignore
 
   // Part 4: Logarithmic integral li
-  putprop(q_p_expintegral_li, expintegral__bags(), q_distribute_over)
-  |> ignore
-  putprop(
-    q_p_expintegral_li,
-    q_conjugate_expintegral_li,
-    q_conjugate_function,
-  )
+  putprop(q_p_expintegral_li, expintegral__bags(), q_distribute_over) |> ignore
+  putprop(q_p_expintegral_li, q_conjugate_expintegral_li, q_conjugate_function)
   |> ignore
   expintegral__defgrad(q_p_expintegral_li, [q_d_x], [maxima_lit(" 1/log(x)")])
   putprop(
@@ -1617,15 +1563,12 @@ fn init_expintegral() -> Unit raise {
   )
   |> ignore
   putprop(
-    q_p_expintegral_li,
-    q_simplim_pctexpintegral_li,
-    q_simplim_pctfunction,
+    q_p_expintegral_li, q_simplim_pctexpintegral_li, q_simplim_pctfunction,
   )
   |> ignore
 
   // Part 5: Exponential Integral Si
-  putprop(q_p_expintegral_si, expintegral__bags(), q_distribute_over)
-  |> ignore
+  putprop(q_p_expintegral_si, expintegral__bags(), q_distribute_over) |> ignore
   putprop(q_p_expintegral_si, t, q_commutes_with_conjugate) |> ignore
   putprop(q_p_expintegral_si, q_odd_function_reflect, q_reflection_rule)
   |> ignore
@@ -1637,22 +1580,17 @@ fn init_expintegral() -> Unit raise {
   )
   |> ignore
   putprop(
-    q_p_expintegral_si,
-    q_simplim_pctexpintegral_si,
-    q_simplim_pctfunction,
+    q_p_expintegral_si, q_simplim_pctexpintegral_si, q_simplim_pctfunction,
   )
   |> ignore
 
   // Part 6: Exponential Integral Shi
-  putprop(q_p_expintegral_shi, expintegral__bags(), q_distribute_over)
-  |> ignore
+  putprop(q_p_expintegral_shi, expintegral__bags(), q_distribute_over) |> ignore
   // (The Lisp source puts these two properties on %expintegral_si again.)
   putprop(q_p_expintegral_si, t, q_commutes_with_conjugate) |> ignore
   putprop(q_p_expintegral_si, q_odd_function_reflect, q_reflection_rule)
   |> ignore
-  expintegral__defgrad(q_p_expintegral_shi, [q_d_x], [
-    maxima_lit(" sinh(x)/x"),
-  ])
+  expintegral__defgrad(q_p_expintegral_shi, [q_d_x], [maxima_lit(" sinh(x)/x")])
   putprop(
     q_p_expintegral_shi,
     lread(
@@ -1662,20 +1600,13 @@ fn init_expintegral() -> Unit raise {
   )
   |> ignore
   putprop(
-    q_p_expintegral_shi,
-    q_simplim_pctexpintegral_shi,
-    q_simplim_pctfunction,
+    q_p_expintegral_shi, q_simplim_pctexpintegral_shi, q_simplim_pctfunction,
   )
   |> ignore
 
   // Part 7: Exponential Integral Ci
-  putprop(q_p_expintegral_ci, expintegral__bags(), q_distribute_over)
-  |> ignore
-  putprop(
-    q_p_expintegral_ci,
-    q_conjugate_expintegral_ci,
-    q_conjugate_function,
-  )
+  putprop(q_p_expintegral_ci, expintegral__bags(), q_distribute_over) |> ignore
+  putprop(q_p_expintegral_ci, q_conjugate_expintegral_ci, q_conjugate_function)
   |> ignore
   expintegral__defgrad(q_p_expintegral_ci, [q_d_x], [maxima_lit(" cos(x)/x")])
   putprop(
@@ -1687,24 +1618,17 @@ fn init_expintegral() -> Unit raise {
   )
   |> ignore
   putprop(
-    q_p_expintegral_ci,
-    q_simplim_pctexpintegral_ci,
-    q_simplim_pctfunction,
+    q_p_expintegral_ci, q_simplim_pctexpintegral_ci, q_simplim_pctfunction,
   )
   |> ignore
 
   // Part 8: Exponential Integral Chi
-  putprop(q_p_expintegral_chi, expintegral__bags(), q_distribute_over)
-  |> ignore
+  putprop(q_p_expintegral_chi, expintegral__bags(), q_distribute_over) |> ignore
   putprop(
-    q_p_expintegral_chi,
-    q_conjugate_expintegral_chi,
-    q_conjugate_function,
+    q_p_expintegral_chi, q_conjugate_expintegral_chi, q_conjugate_function,
   )
   |> ignore
-  expintegral__defgrad(q_p_expintegral_chi, [q_d_x], [
-    maxima_lit(" cosh(x)/x"),
-  ])
+  expintegral__defgrad(q_p_expintegral_chi, [q_d_x], [maxima_lit(" cosh(x)/x")])
   putprop(
     q_p_expintegral_chi,
     lread(
@@ -1714,9 +1638,7 @@ fn init_expintegral() -> Unit raise {
   )
   |> ignore
   putprop(
-    q_p_expintegral_chi,
-    q_simplim_pctexpintegral_chi,
-    q_simplim_pctfunction,
+    q_p_expintegral_chi, q_simplim_pctexpintegral_chi, q_simplim_pctfunction,
   )
   |> ignore
 }

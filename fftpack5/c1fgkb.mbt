@@ -2,24 +2,37 @@
 // share/fftpack5/lisp/c1fgkb.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine C1FGKB (share/fftpack5/lisp/c1fgkb.lisp).
-pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArray[Double], cc1 : FixedArray[Double], in1 : Int, ch : FixedArray[Double], ch1 : FixedArray[Double], in2 : Int, wa : FixedArray[Double], wa_off : Int) -> Unit {
-  let mut k : Int = 0
-  let mut i : Int = 0
+pub fn c1fgkb(
+  ido : Int32,
+  ip : Int32,
+  l1 : Int32,
+  lid : Int32,
+  na : Int32,
+  cc : FixedArray[Double],
+  cc1 : FixedArray[Double],
+  in1 : Int32,
+  ch : FixedArray[Double],
+  ch1 : FixedArray[Double],
+  in2 : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+) -> Unit {
+  let mut k : Int32 = 0
+  let mut i : Int32 = 0
   let mut chold2 : Double = 0.0
   let mut chold1 : Double = 0.0
   let mut wai : Double = 0.0
   let mut war : Double = 0.0
-  let mut idlj : Int = 0
-  let mut lc : Int = 0
-  let mut l : Int = 0
-  let mut jc : Int = 0
-  let mut j : Int = 0
-  let mut ki : Int = 0
-  let mut ipph : Int = 0
-  let mut ipp2 : Int = 0
+  let mut idlj : Int32 = 0
+  let mut lc : Int32 = 0
+  let mut l : Int32 = 0
+  let mut jc : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ki : Int32 = 0
+  let mut ipph : Int32 = 0
+  let mut ipp2 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -29,8 +42,12 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
         let mut cnt3 = i_max(0, (lid - 1 + 1) / 1)
         ki = 1
         while cnt3 > 0 {
-          ch1[(1 - 1) + in2 * ((ki - 1) + lid * (1 - 1))] = cc1[(1 - 1) + in1 * ((ki - 1) + lid * (1 - 1))]
-          ch1[(2 - 1) + in2 * ((ki - 1) + lid * (1 - 1))] = cc1[(2 - 1) + in1 * ((ki - 1) + lid * (1 - 1))]
+          ch1[1 - 1 + in2 * (ki - 1 + lid * (1 - 1))] = cc1[1 -
+            1 +
+            in1 * (ki - 1 + lid * (1 - 1))]
+          ch1[2 - 1 + in2 * (ki - 1 + lid * (1 - 1))] = cc1[2 -
+            1 +
+            in1 * (ki - 1 + lid * (1 - 1))]
           ki = ki + 1
           cnt3 = cnt3 - 1
         }
@@ -41,10 +58,22 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
           let mut cnt5 = i_max(0, (lid - 1 + 1) / 1)
           ki = 1
           while cnt5 > 0 {
-            ch1[(1 - 1) + in2 * ((ki - 1) + lid * (j - 1))] = cc1[(1 - 1) + in1 * ((ki - 1) + lid * (j - 1))] + cc1[(1 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
-            ch1[(1 - 1) + in2 * ((ki - 1) + lid * (jc - 1))] = cc1[(1 - 1) + in1 * ((ki - 1) + lid * (j - 1))] - cc1[(1 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
-            ch1[(2 - 1) + in2 * ((ki - 1) + lid * (j - 1))] = cc1[(2 - 1) + in1 * ((ki - 1) + lid * (j - 1))] + cc1[(2 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
-            ch1[(2 - 1) + in2 * ((ki - 1) + lid * (jc - 1))] = cc1[(2 - 1) + in1 * ((ki - 1) + lid * (j - 1))] - cc1[(2 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
+            ch1[1 - 1 + in2 * (ki - 1 + lid * (j - 1))] = cc1[1 -
+              1 +
+              in1 * (ki - 1 + lid * (j - 1))] +
+              cc1[1 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
+            ch1[1 - 1 + in2 * (ki - 1 + lid * (jc - 1))] = cc1[1 -
+              1 +
+              in1 * (ki - 1 + lid * (j - 1))] -
+              cc1[1 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
+            ch1[2 - 1 + in2 * (ki - 1 + lid * (j - 1))] = cc1[2 -
+              1 +
+              in1 * (ki - 1 + lid * (j - 1))] +
+              cc1[2 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
+            ch1[2 - 1 + in2 * (ki - 1 + lid * (jc - 1))] = cc1[2 -
+              1 +
+              in1 * (ki - 1 + lid * (j - 1))] -
+              cc1[2 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
             ki = ki + 1
             cnt5 = cnt5 - 1
           }
@@ -57,8 +86,14 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
           let mut cnt7 = i_max(0, (lid - 1 + 1) / 1)
           ki = 1
           while cnt7 > 0 {
-            cc1[(1 - 1) + in1 * ((ki - 1) + lid * (1 - 1))] = cc1[(1 - 1) + in1 * ((ki - 1) + lid * (1 - 1))] + ch1[(1 - 1) + in2 * ((ki - 1) + lid * (j - 1))]
-            cc1[(2 - 1) + in1 * ((ki - 1) + lid * (1 - 1))] = cc1[(2 - 1) + in1 * ((ki - 1) + lid * (1 - 1))] + ch1[(2 - 1) + in2 * ((ki - 1) + lid * (j - 1))]
+            cc1[1 - 1 + in1 * (ki - 1 + lid * (1 - 1))] = cc1[1 -
+              1 +
+              in1 * (ki - 1 + lid * (1 - 1))] +
+              ch1[1 - 1 + in2 * (ki - 1 + lid * (j - 1))]
+            cc1[2 - 1 + in1 * (ki - 1 + lid * (1 - 1))] = cc1[2 -
+              1 +
+              in1 * (ki - 1 + lid * (1 - 1))] +
+              ch1[2 - 1 + in2 * (ki - 1 + lid * (j - 1))]
             ki = ki + 1
             cnt7 = cnt7 - 1
           }
@@ -72,10 +107,22 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
           let mut cnt9 = i_max(0, (lid - 1 + 1) / 1)
           ki = 1
           while cnt9 > 0 {
-            cc1[(1 - 1) + in1 * ((ki - 1) + lid * (l - 1))] = ch1[(1 - 1) + in2 * ((ki - 1) + lid * (1 - 1))] + (wa[wa_off + ((1 - 1) + ido * (((l - 1) - 1) + (ip + (-1)) * (1 - 1)))] * ch1[(1 - 1) + in2 * ((ki - 1) + lid * (2 - 1))])
-            cc1[(1 - 1) + in1 * ((ki - 1) + lid * (lc - 1))] = wa[wa_off + ((1 - 1) + ido * (((l - 1) - 1) + (ip + (-1)) * (2 - 1)))] * ch1[(1 - 1) + in2 * ((ki - 1) + lid * (ip - 1))]
-            cc1[(2 - 1) + in1 * ((ki - 1) + lid * (l - 1))] = ch1[(2 - 1) + in2 * ((ki - 1) + lid * (1 - 1))] + (wa[wa_off + ((1 - 1) + ido * (((l - 1) - 1) + (ip + (-1)) * (1 - 1)))] * ch1[(2 - 1) + in2 * ((ki - 1) + lid * (2 - 1))])
-            cc1[(2 - 1) + in1 * ((ki - 1) + lid * (lc - 1))] = wa[wa_off + ((1 - 1) + ido * (((l - 1) - 1) + (ip + (-1)) * (2 - 1)))] * ch1[(2 - 1) + in2 * ((ki - 1) + lid * (ip - 1))]
+            cc1[1 - 1 + in1 * (ki - 1 + lid * (l - 1))] = ch1[1 -
+              1 +
+              in2 * (ki - 1 + lid * (1 - 1))] +
+              wa[wa_off + (1 - 1 + ido * (l - 1 - 1 + (ip + -1) * (1 - 1)))] *
+              ch1[1 - 1 + in2 * (ki - 1 + lid * (2 - 1))]
+            cc1[1 - 1 + in1 * (ki - 1 + lid * (lc - 1))] = wa[wa_off +
+              (1 - 1 + ido * (l - 1 - 1 + (ip + -1) * (2 - 1)))] *
+              ch1[1 - 1 + in2 * (ki - 1 + lid * (ip - 1))]
+            cc1[2 - 1 + in1 * (ki - 1 + lid * (l - 1))] = ch1[2 -
+              1 +
+              in2 * (ki - 1 + lid * (1 - 1))] +
+              wa[wa_off + (1 - 1 + ido * (l - 1 - 1 + (ip + -1) * (1 - 1)))] *
+              ch1[2 - 1 + in2 * (ki - 1 + lid * (2 - 1))]
+            cc1[2 - 1 + in1 * (ki - 1 + lid * (lc - 1))] = wa[wa_off +
+              (1 - 1 + ido * (l - 1 - 1 + (ip + -1) * (2 - 1)))] *
+              ch1[2 - 1 + in2 * (ki - 1 + lid * (ip - 1))]
             ki = ki + 1
             cnt9 = cnt9 - 1
           }
@@ -83,16 +130,28 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
           j = 3
           while cnt10 > 0 {
             jc = ipp2 - j
-            idlj = i_mod(((l - 1) * (j - 1)), ip)
-            war = wa[wa_off + ((1 - 1) + ido * ((idlj - 1) + (ip + (-1)) * (1 - 1)))]
-            wai = wa[wa_off + ((1 - 1) + ido * ((idlj - 1) + (ip + (-1)) * (2 - 1)))]
+            idlj = i_mod((l - 1) * (j - 1), ip)
+            war = wa[wa_off + (1 - 1 + ido * (idlj - 1 + (ip + -1) * (1 - 1)))]
+            wai = wa[wa_off + (1 - 1 + ido * (idlj - 1 + (ip + -1) * (2 - 1)))]
             let mut cnt11 = i_max(0, (lid - 1 + 1) / 1)
             ki = 1
             while cnt11 > 0 {
-              cc1[(1 - 1) + in1 * ((ki - 1) + lid * (l - 1))] = cc1[(1 - 1) + in1 * ((ki - 1) + lid * (l - 1))] + (war * ch1[(1 - 1) + in2 * ((ki - 1) + lid * (j - 1))])
-              cc1[(1 - 1) + in1 * ((ki - 1) + lid * (lc - 1))] = cc1[(1 - 1) + in1 * ((ki - 1) + lid * (lc - 1))] + (wai * ch1[(1 - 1) + in2 * ((ki - 1) + lid * (jc - 1))])
-              cc1[(2 - 1) + in1 * ((ki - 1) + lid * (l - 1))] = cc1[(2 - 1) + in1 * ((ki - 1) + lid * (l - 1))] + (war * ch1[(2 - 1) + in2 * ((ki - 1) + lid * (j - 1))])
-              cc1[(2 - 1) + in1 * ((ki - 1) + lid * (lc - 1))] = cc1[(2 - 1) + in1 * ((ki - 1) + lid * (lc - 1))] + (wai * ch1[(2 - 1) + in2 * ((ki - 1) + lid * (jc - 1))])
+              cc1[1 - 1 + in1 * (ki - 1 + lid * (l - 1))] = cc1[1 -
+                1 +
+                in1 * (ki - 1 + lid * (l - 1))] +
+                war * ch1[1 - 1 + in2 * (ki - 1 + lid * (j - 1))]
+              cc1[1 - 1 + in1 * (ki - 1 + lid * (lc - 1))] = cc1[1 -
+                1 +
+                in1 * (ki - 1 + lid * (lc - 1))] +
+                wai * ch1[1 - 1 + in2 * (ki - 1 + lid * (jc - 1))]
+              cc1[2 - 1 + in1 * (ki - 1 + lid * (l - 1))] = cc1[2 -
+                1 +
+                in1 * (ki - 1 + lid * (l - 1))] +
+                war * ch1[2 - 1 + in2 * (ki - 1 + lid * (j - 1))]
+              cc1[2 - 1 + in1 * (ki - 1 + lid * (lc - 1))] = cc1[2 -
+                1 +
+                in1 * (ki - 1 + lid * (lc - 1))] +
+                wai * ch1[2 - 1 + in2 * (ki - 1 + lid * (jc - 1))]
               ki = ki + 1
               cnt11 = cnt11 - 1
             }
@@ -102,7 +161,7 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
           l = l + 1
           cnt8 = cnt8 - 1
         }
-        if (ido > 1) || (na == 1) {
+        if ido > 1 || na == 1 {
           pc2 = 1
           continue tb1~
         }
@@ -113,12 +172,20 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
           let mut cnt13 = i_max(0, (lid - 1 + 1) / 1)
           ki = 1
           while cnt13 > 0 {
-            chold1 = cc1[(1 - 1) + in1 * ((ki - 1) + lid * (j - 1))] - cc1[(2 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
-            chold2 = cc1[(1 - 1) + in1 * ((ki - 1) + lid * (j - 1))] + cc1[(2 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
-            cc1[(1 - 1) + in1 * ((ki - 1) + lid * (j - 1))] = chold1
-            cc1[(2 - 1) + in1 * ((ki - 1) + lid * (jc - 1))] = cc1[(2 - 1) + in1 * ((ki - 1) + lid * (j - 1))] - cc1[(1 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
-            cc1[(2 - 1) + in1 * ((ki - 1) + lid * (j - 1))] = cc1[(2 - 1) + in1 * ((ki - 1) + lid * (j - 1))] + cc1[(1 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
-            cc1[(1 - 1) + in1 * ((ki - 1) + lid * (jc - 1))] = chold2
+            chold1 = cc1[1 - 1 + in1 * (ki - 1 + lid * (j - 1))] -
+              cc1[2 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
+            chold2 = cc1[1 - 1 + in1 * (ki - 1 + lid * (j - 1))] +
+              cc1[2 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
+            cc1[1 - 1 + in1 * (ki - 1 + lid * (j - 1))] = chold1
+            cc1[2 - 1 + in1 * (ki - 1 + lid * (jc - 1))] = cc1[2 -
+              1 +
+              in1 * (ki - 1 + lid * (j - 1))] -
+              cc1[1 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
+            cc1[2 - 1 + in1 * (ki - 1 + lid * (j - 1))] = cc1[2 -
+              1 +
+              in1 * (ki - 1 + lid * (j - 1))] +
+              cc1[1 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
+            cc1[1 - 1 + in1 * (ki - 1 + lid * (jc - 1))] = chold2
             ki = ki + 1
             cnt13 = cnt13 - 1
           }
@@ -131,8 +198,12 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
         let mut cnt14 = i_max(0, (lid - 1 + 1) / 1)
         ki = 1
         while cnt14 > 0 {
-          ch1[(1 - 1) + in2 * ((ki - 1) + lid * (1 - 1))] = cc1[(1 - 1) + in1 * ((ki - 1) + lid * (1 - 1))]
-          ch1[(2 - 1) + in2 * ((ki - 1) + lid * (1 - 1))] = cc1[(2 - 1) + in1 * ((ki - 1) + lid * (1 - 1))]
+          ch1[1 - 1 + in2 * (ki - 1 + lid * (1 - 1))] = cc1[1 -
+            1 +
+            in1 * (ki - 1 + lid * (1 - 1))]
+          ch1[2 - 1 + in2 * (ki - 1 + lid * (1 - 1))] = cc1[2 -
+            1 +
+            in1 * (ki - 1 + lid * (1 - 1))]
           ki = ki + 1
           cnt14 = cnt14 - 1
         }
@@ -143,10 +214,22 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
           let mut cnt16 = i_max(0, (lid - 1 + 1) / 1)
           ki = 1
           while cnt16 > 0 {
-            ch1[(1 - 1) + in2 * ((ki - 1) + lid * (j - 1))] = cc1[(1 - 1) + in1 * ((ki - 1) + lid * (j - 1))] - cc1[(2 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
-            ch1[(1 - 1) + in2 * ((ki - 1) + lid * (jc - 1))] = cc1[(1 - 1) + in1 * ((ki - 1) + lid * (j - 1))] + cc1[(2 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
-            ch1[(2 - 1) + in2 * ((ki - 1) + lid * (jc - 1))] = cc1[(2 - 1) + in1 * ((ki - 1) + lid * (j - 1))] - cc1[(1 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
-            ch1[(2 - 1) + in2 * ((ki - 1) + lid * (j - 1))] = cc1[(2 - 1) + in1 * ((ki - 1) + lid * (j - 1))] + cc1[(1 - 1) + in1 * ((ki - 1) + lid * (jc - 1))]
+            ch1[1 - 1 + in2 * (ki - 1 + lid * (j - 1))] = cc1[1 -
+              1 +
+              in1 * (ki - 1 + lid * (j - 1))] -
+              cc1[2 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
+            ch1[1 - 1 + in2 * (ki - 1 + lid * (jc - 1))] = cc1[1 -
+              1 +
+              in1 * (ki - 1 + lid * (j - 1))] +
+              cc1[2 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
+            ch1[2 - 1 + in2 * (ki - 1 + lid * (jc - 1))] = cc1[2 -
+              1 +
+              in1 * (ki - 1 + lid * (j - 1))] -
+              cc1[1 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
+            ch1[2 - 1 + in2 * (ki - 1 + lid * (j - 1))] = cc1[2 -
+              1 +
+              in1 * (ki - 1 + lid * (j - 1))] +
+              cc1[1 - 1 + in1 * (ki - 1 + lid * (jc - 1))]
             ki = ki + 1
             cnt16 = cnt16 - 1
           }
@@ -162,8 +245,12 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
           let mut cnt18 = i_max(0, (l1 - 1 + 1) / 1)
           k = 1
           while cnt18 > 0 {
-            cc[(1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ip * (i - 1)))] = ch[(1 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1)))]
-            cc[(2 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ip * (i - 1)))] = ch[(2 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1)))]
+            cc[1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ip * (i - 1)))] = ch[1 -
+              1 +
+              in2 * (k - 1 + l1 * (i - 1 + ido * (1 - 1)))]
+            cc[2 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ip * (i - 1)))] = ch[2 -
+              1 +
+              in2 * (k - 1 + l1 * (i - 1 + ido * (1 - 1)))]
             k = k + 1
             cnt18 = cnt18 - 1
           }
@@ -176,8 +263,12 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
           let mut cnt20 = i_max(0, (l1 - 1 + 1) / 1)
           k = 1
           while cnt20 > 0 {
-            cc[(1 - 1) + in1 * ((k - 1) + l1 * ((j - 1) + ip * (1 - 1)))] = ch[(1 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + ido * (j - 1)))]
-            cc[(2 - 1) + in1 * ((k - 1) + l1 * ((j - 1) + ip * (1 - 1)))] = ch[(2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + ido * (j - 1)))]
+            cc[1 - 1 + in1 * (k - 1 + l1 * (j - 1 + ip * (1 - 1)))] = ch[1 -
+              1 +
+              in2 * (k - 1 + l1 * (1 - 1 + ido * (j - 1)))]
+            cc[2 - 1 + in1 * (k - 1 + l1 * (j - 1 + ip * (1 - 1)))] = ch[2 -
+              1 +
+              in2 * (k - 1 + l1 * (1 - 1 + ido * (j - 1)))]
             k = k + 1
             cnt20 = cnt20 - 1
           }
@@ -193,8 +284,16 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
             let mut cnt23 = i_max(0, (l1 - 1 + 1) / 1)
             k = 1
             while cnt23 > 0 {
-              cc[(1 - 1) + in1 * ((k - 1) + l1 * ((j - 1) + ip * (i - 1)))] = (wa[wa_off + ((i - 1) + ido * (((j - 1) - 1) + (ip + (-1)) * (1 - 1)))] * ch[(1 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (j - 1)))]) - (wa[wa_off + ((i - 1) + ido * (((j - 1) - 1) + (ip + (-1)) * (2 - 1)))] * ch[(2 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (j - 1)))])
-              cc[(2 - 1) + in1 * ((k - 1) + l1 * ((j - 1) + ip * (i - 1)))] = (wa[wa_off + ((i - 1) + ido * (((j - 1) - 1) + (ip + (-1)) * (1 - 1)))] * ch[(2 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (j - 1)))]) + (wa[wa_off + ((i - 1) + ido * (((j - 1) - 1) + (ip + (-1)) * (2 - 1)))] * ch[(1 - 1) + in2 * ((k - 1) + l1 * ((i - 1) + ido * (j - 1)))])
+              cc[1 - 1 + in1 * (k - 1 + l1 * (j - 1 + ip * (i - 1)))] = wa[wa_off +
+                (i - 1 + ido * (j - 1 - 1 + (ip + -1) * (1 - 1)))] *
+                ch[1 - 1 + in2 * (k - 1 + l1 * (i - 1 + ido * (j - 1)))] -
+                wa[wa_off + (i - 1 + ido * (j - 1 - 1 + (ip + -1) * (2 - 1)))] *
+                ch[2 - 1 + in2 * (k - 1 + l1 * (i - 1 + ido * (j - 1)))]
+              cc[2 - 1 + in1 * (k - 1 + l1 * (j - 1 + ip * (i - 1)))] = wa[wa_off +
+                (i - 1 + ido * (j - 1 - 1 + (ip + -1) * (1 - 1)))] *
+                ch[2 - 1 + in2 * (k - 1 + l1 * (i - 1 + ido * (j - 1)))] +
+                wa[wa_off + (i - 1 + ido * (j - 1 - 1 + (ip + -1) * (2 - 1)))] *
+                ch[1 - 1 + in2 * (k - 1 + l1 * (i - 1 + ido * (j - 1)))]
               k = k + 1
               cnt23 = cnt23 - 1
             }
@@ -206,9 +305,7 @@ pub fn c1fgkb(ido : Int, ip : Int, l1 : Int, lid : Int, na : Int, cc : FixedArra
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

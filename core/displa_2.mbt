@@ -118,7 +118,8 @@ let displa__interactive : Ref[Bool] = Ref(false)
 
 ///|
 fn output(result : Value, w : Value) -> Value raise {
-  if !(displa__interactive.val && physical_equal_value(symval(standard_input), console_in)) {
+  if !(displa__interactive.val &&
+    physical_equal_value(symval(standard_input), console_in)) {
     fresh_line() |> ignore
   }
   if symval(q_d_ttyoff).truthy() {
@@ -246,7 +247,7 @@ fn draw_linear(dmstr : Value, oldrow : Value, oldcol : Value) -> Value raise {
 }
 
 ///|
-fn d__hbar(linear_q : Value, w : Value, char_? : Value = Nil) -> Value raise {
+fn d__hbar(linear_q : Value, w : Value, char_~ : Value = Nil) -> Value raise {
   ignore(linear_q)
   let ch = if char_ is Nil {
     if display2d_unicode_enabled().truthy() {
@@ -269,9 +270,9 @@ fn d__vbar(
   linear_q : Value,
   h : Value,
   d : Value,
-  char_body? : Value = Nil,
-  char_head? : Value = Nil,
-  char_foot? : Value = Nil,
+  char_body~ : Value = Nil,
+  char_head~ : Value = Nil,
+  char_foot~ : Value = Nil,
 ) -> Value raise {
   ignore(linear_q)
   let uni = display2d_unicode_enabled().truthy()
@@ -337,7 +338,12 @@ fn d__sumsign(linear_q : Value) -> Value raise {
 }
 
 ///|
-fn d__matrix(linear_q : Value, direction : Value, h : Value, d : Value) -> Value raise {
+fn d__matrix(
+  linear_q : Value,
+  direction : Value,
+  h : Value,
+  d : Value,
+) -> Value raise {
   if display2d_unicode_enabled().truthy() {
     d__matrix_unicode(linear_q, direction, h, d)
   } else {
@@ -490,7 +496,7 @@ fn displa__def(
   dimfn : Value,
   l_dissym? : String,
   r_dissym? : String,
-  bp? : Array[Int] = [],
+  bp~ : Array[Int32] = [],
 ) -> Unit {
   putprop(op, dimfn, q_dimension) |> ignore
   match (l_dissym, r_dissym) {
@@ -499,8 +505,8 @@ fn displa__def(
     (Some(l), None) => putprop(op, displa__chars(l), q_dissym) |> ignore
     _ => ()
   }
-  let mut lbp : Int? = None
-  let mut rbp : Int? = None
+  let mut lbp : Int32? = None
+  let mut rbp : Int32? = None
   for x in bp {
     if rbp is Some(_) {
       lbp = rbp
@@ -536,7 +542,10 @@ fn init_displa() -> Unit raise {
   let u = displa__uchar
   defvar_init(q_at_char_unicode, u("box-drawings-light-vertical"))
   defvar_init(q_mabs_char_unicode, u("box-drawings-light-vertical"))
-  defvar_init(q_ear_d_box_char_unicode_horz, u("box-drawings-double-horizontal"))
+  defvar_init(
+    q_ear_d_box_char_unicode_horz,
+    u("box-drawings-double-horizontal"),
+  )
   defvar_init(q_ear_d_box_char_unicode_vert, u("box-drawings-double-vertical"))
   defvar_init(
     q_ear_d_box_char_unicode_upper_left,

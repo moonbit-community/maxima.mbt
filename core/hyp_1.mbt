@@ -243,11 +243,9 @@ fn d_hgfred(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
     merr("hgfred: second argument must be a list; found: ~:M", [arg_l2])
     |> ignore
   }
-  with_special(q_ear_checkcoefsignlist, Nil, () => hgfsimp_exec(
-    cdr(arg_l1),
-    cdr(arg_l2),
-    arg,
-  ))
+  with_special(q_ear_checkcoefsignlist, Nil, () => {
+    hgfsimp_exec(cdr(arg_l1), cdr(arg_l2), arg)
+  })
 }
 
 ///|
@@ -407,10 +405,9 @@ fn n1f1polys(arg_l2 : Value, n : Value, arg : Value) -> Value raise {
   // For all of the polynomials here, I think it's ok to replace sqrt(z^2)
   // with z because when everything is expanded out they evaluate to
   // exactly the same thing. So $radexpand $all is ok here.
-  let fact2 = with_special(q_d_radexpand, q_d_all, () => mul2(
-    power(Fix(2L), hyp__rat(1, 2)),
-    power(arg, hyp__rat(1, 2)),
-  ))
+  let fact2 = with_special(q_d_radexpand, q_d_all, () => {
+    mul2(power(Fix(2L), hyp__rat(1, 2)), power(arg, hyp__rat(1, 2)))
+  })
   if alike1(c, hyp__rat(1, 2)).truthy() {
     // A&S 22.5.56
     // hermite(2*n,x) = (-1)^n*(2*n)!/n!*M(-n,1/2,x^2)
@@ -432,9 +429,7 @@ fn n1f1polys(arg_l2 : Value, n : Value, arg : Value) -> Value raise {
       inv(take(list1(q_mfactorial), [addn_([n, n, Fix(1L)])])),
       hermpol(addn_([n, n, Fix(1L)]), fact2),
       // Similarly, $radexpand here is ok to convert sqrt(z^2) to z.
-      with_special(q_d_radexpand, q_d_all, () => inv(
-        power(arg, hyp__rat(1, 2)),
-      )),
+      with_special(q_d_radexpand, q_d_all, () => inv(power(arg, hyp__rat(1, 2)))),
     ])
   } else if alike1(c, neg(add2(n, n))).truthy() {
     // 1F1(-n; -2*n; z)
@@ -462,12 +457,14 @@ fn n1f1polys(arg_l2 : Value, n : Value, arg : Value) -> Value raise {
     }
   } else {
     // If c is not a number leave the result in terms of gamma functions.
-    with_special(q_d_gamma_expand, t, () => muln_([
-      take(list1(q_mfactorial), [n]),
-      take(list1(q_p_gamma), [c]),
-      inv(take(list1(q_p_gamma), [add2(c, n)])),
-      lagpol(n, sub(c, Fix(1L)), arg),
-    ]))
+    with_special(q_d_gamma_expand, t, () => {
+      muln_([
+        take(list1(q_mfactorial), [n]),
+        take(list1(q_p_gamma), [c]),
+        inv(take(list1(q_p_gamma), [add2(c, n)])),
+        lagpol(n, sub(c, Fix(1L)), arg),
+      ])
+    })
   }
 }
 
@@ -595,7 +592,9 @@ fn n2f1polys(
       } else {
         mul2(
           take(list1(q_mfactorial), [mul2(Fix(-1L), n)]),
-          inv(take(list1(q_d_pochhammer), [mul2(Fix(2L), v), mul2(Fix(-1L), n)])),
+          inv(
+            take(list1(q_d_pochhammer), [mul2(Fix(2L), v), mul2(Fix(-1L), n)]),
+          ),
         )
       },
       gegenpol(mul2(Fix(-1L), n), v, sub(Fix(1L), mul2(Fix(2L), arg))),
@@ -719,7 +718,11 @@ fn incr1(l : Value) -> Value raise {
 ///|
 /// Figure out the orders of generalized hypergeometric function we have
 /// and call the right simplifier.
-fn dispatch_spec_simp(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
+fn dispatch_spec_simp(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  arg : Value,
+) -> Value raise {
   let len1 = length(arg_l1)
   let len2 = length(arg_l2)
   if len1 < 2 && len2 < 2 {
@@ -791,30 +794,32 @@ fn simp2_gtf_lt2(
 fn bestrig(b : Value, x : Value) -> Value raise {
   // I think it's ok to have $radexpand $all here so that sqrt(z^2) is
   // converted to z.
-  with_special(q_d_radexpand, q_d_all, () => if mminusp(x).truthy() {
-    // gamma(b)*(-x)^((1-b)/2)*bessel_j(b-1,2*sqrt(-x))
-    sratsimp(
-      muln_([
-        power(neg(x), div(sub(Fix(1L), b), Fix(2L))),
-        take(list1(q_p_gamma), [b]),
-        take(list1(q_p_bessel_j), [
-          sub(b, Fix(1L)),
-          mul2(Fix(2L), power(neg(x), hyp__rat(1, 2))),
+  with_special(q_d_radexpand, q_d_all, () => {
+    if mminusp(x).truthy() {
+      // gamma(b)*(-x)^((1-b)/2)*bessel_j(b-1,2*sqrt(-x))
+      sratsimp(
+        muln_([
+          power(neg(x), div(sub(Fix(1L), b), Fix(2L))),
+          take(list1(q_p_gamma), [b]),
+          take(list1(q_p_bessel_j), [
+            sub(b, Fix(1L)),
+            mul2(Fix(2L), power(neg(x), hyp__rat(1, 2))),
+          ]),
         ]),
-      ]),
-    )
-  } else {
-    // gamma(b)*(x)^((1-b)/2)*bessel_i(b-1,2*sqrt(x))
-    sratsimp(
-      muln_([
-        power(x, div(sub(Fix(1L), b), Fix(2L))),
-        take(list1(q_p_gamma), [b]),
-        take(list1(q_p_bessel_i), [
-          sub(b, Fix(1L)),
-          mul2(Fix(2L), power(x, hyp__rat(1, 2))),
+      )
+    } else {
+      // gamma(b)*(x)^((1-b)/2)*bessel_i(b-1,2*sqrt(x))
+      sratsimp(
+        muln_([
+          power(x, div(sub(Fix(1L), b), Fix(2L))),
+          take(list1(q_p_gamma), [b]),
+          take(list1(q_p_bessel_i), [
+            sub(b, Fix(1L)),
+            mul2(Fix(2L), power(x, hyp__rat(1, 2))),
+          ]),
         ]),
-      ]),
-    )
+      )
+    }
   })
 }
 
@@ -825,11 +830,7 @@ fn bestrig(b : Value, x : Value) -> Value raise {
 fn kummer(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
   mul2(
     mk(q_mexpt, [q_d__pcte, arg]),
-    confl(
-      list1(sub(car(arg_l2), car(arg_l1))),
-      arg_l2,
-      mul2(Fix(-1L), arg),
-    ),
+    confl(list1(sub(car(arg_l2), car(arg_l1))), arg_l2, mul2(Fix(-1L), arg)),
   )
 }
 
@@ -900,9 +901,7 @@ fn simp1f2(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
     //
     // Hence %f[1,2]([1/2],[3/2,3/2], y) = expintegral_si(2*sqrt(-y))/2/sqrt(-y)
     div(
-      ftake(q_p_expintegral_si, [
-        mul2(Fix(2L), power(neg(arg), hyp__half())),
-      ]),
+      ftake(q_p_expintegral_si, [mul2(Fix(2L), power(neg(arg), hyp__half()))]),
       mul2(Fix(2L), power(neg(arg), hyp__half())),
     )
   } else {
@@ -930,9 +929,7 @@ fn simp2f2(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
     //     (expintegral_ci(2*sqrt(-y)) - log(2*sqrt(-y)) - %gamma)/y
     div(
       sub(
-        ftake(q_p_expintegral_ci, [
-          mul2(Fix(2L), power(neg(arg), hyp__half())),
-        ]),
+        ftake(q_p_expintegral_ci, [mul2(Fix(2L), power(neg(arg), hyp__half()))]),
         add2(
           ftake(q_p_log, [mul2(Fix(2L), power(neg(arg), hyp__half()))]),
           q_d__pctgamma,
@@ -1053,8 +1050,7 @@ fn simp2f1(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise {
     if hyp__trace() {
       hyp__fmt(" Test for atanh:  c+1/2 is an integer~%", [])
     }
-    if hyp_integerp(add2(a, hyp__half())).truthy() &&
-      hyp_integerp(b).truthy() {
+    if hyp_integerp(add2(a, hyp__half())).truthy() && hyp_integerp(b).truthy() {
       if hyp__trace() {
         hyp__fmt("  atanh with integers a+1/2 and b ~%", [])
       }

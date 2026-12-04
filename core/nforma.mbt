@@ -11,8 +11,8 @@ fn nforma__type_of(form : Value) -> Value {
     // The numeric.lisp classes are BIGFLOAT::BIGFLOAT and
     // BIGFLOAT::COMPLEX-BIGFLOAT, not Maxima's BIGFLOAT (which has a
     // formatter for ((bigfloat) m e) forms).
-    Struct(s) if s.stype.name == "bigfloat" || s.stype.name == "complex-bigfloat" =>
-      sym("bigfloat::" + s.stype.name)
+    Struct(s) if s.stype.name == "bigfloat" ||
+      s.stype.name == "complex-bigfloat" => sym("bigfloat::" + s.stype.name)
     Struct(s) => Sym(s.stype)
     _ => Nil
   }
@@ -183,7 +183,11 @@ fn form_mexpt(form : Value) -> Value raise {
   }
   if symval(q_d_sqrtdispflag).truthy() &&
     alike1(symval(q_n_1_sl_sl2), caddr(form)).truthy() {
-    return list3(list1(q_mquotient), Fix(1L), list2(list1(q_p_sqrt), cadr(form)))
+    return list3(
+      list1(q_mquotient),
+      Fix(1L),
+      list2(list1(q_p_sqrt), cadr(form)),
+    )
   }
   if (symval(q_d__pctedispflag).truthy() && eq(q_d__pcte, cadr(form))) ||
     (symval(q_d_exptdispflag).truthy() && !eq(q_d__pcte, cadr(form))) {
@@ -216,10 +220,8 @@ fn form_mrat(form : Value) -> Value raise {
     (
       atom(form) ||
       // A constant, e.g. ((mplus) $a 1)
-      !(
-        equal(car(form), list2(q_mplus, q_exact)) ||
-        equal(car(form), list2(q_mplus, q_trunc))
-      )
+      !(equal(car(form), list2(q_mplus, q_exact)) ||
+      equal(car(form), list2(q_mplus, q_trunc)))
     ) {
     cons(
       if exact {
@@ -255,14 +257,7 @@ fn nformat_all(form : Value) -> Value raise {
     cons(
       delsimp(car(form)),
       if memq(caar(form), list2(q_mdo, q_mdoin)).truthy() {
-        mapcar(
-          u => if u.truthy() {
-            nformat_all(u)
-          } else {
-            Nil
-          },
-          cdr(form),
-        )
+        mapcar(u => if u.truthy() { nformat_all(u) } else { Nil }, cdr(form))
       } else {
         mapcar(u => nformat_all(u), cdr(form))
       },

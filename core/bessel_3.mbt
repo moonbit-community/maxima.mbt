@@ -84,10 +84,7 @@ fn simp__pctstruve_h(
   bessel__check_arity(form, q_p_struve_h, [bessel__q_d_order, bessel__q_d_arg])
   let order = simpcheck(nth(1, form), p__pctsimpflag)
   let arg = simpcheck(nth(2, form), p__pctsimpflag)
-  let give_up = () => eqtest(
-    cons(list1(q_p_struve_h), list2(order, arg)),
-    form,
-  )
+  let give_up = () => eqtest(cons(list1(q_p_struve_h), list2(order, arg)), form)
   let half = bessel__rat(1, 2)
   if zerop1(arg).truthy() {
     // Check for special values
@@ -95,32 +92,38 @@ fn simp__pctstruve_h(
   } else if complex_float_numerical_eval_p(list2(order, arg)).truthy() {
     // Check for numerical evaluation
     // A&S 12.1.21
-    with_specials([(q_d_numer, t), (q_d_float, t)], () => d_rectform(
-      d_float(
-        muln_([
-          d_rectform(power(arg, add2(order, Flo(1.0)))),
-          d_rectform(inv(power(Flo(2.0), order))),
-          inv(power(d_float(q_d__pctpi), Flo(0.5))),
-          inv(bessel__simp1(q_p_gamma, add2(order, Flo(1.5)))),
-          bessel__struve_hyp(order, div(mul2(arg, arg), Flo(-4.0))),
-        ]),
-      ),
-    ))
+    with_specials([(q_d_numer, t), (q_d_float, t)], () => {
+      d_rectform(
+        d_float(
+          muln_([
+            d_rectform(power(arg, add2(order, Flo(1.0)))),
+            d_rectform(inv(power(Flo(2.0), order))),
+            inv(power(d_float(q_d__pctpi), Flo(0.5))),
+            inv(bessel__simp1(q_p_gamma, add2(order, Flo(1.5)))),
+            bessel__struve_hyp(order, div(mul2(arg, arg), Flo(-4.0))),
+          ]),
+        ),
+      )
+    })
   } else if complex_bigfloat_numerical_eval_p(list2(order, arg)).truthy() {
     // A&S 12.1.21
     let arg = d_bfloat(arg)
     let order = d_bfloat(order)
-    with_special(q_d_ratprint, Nil, () => d_rectform(
-      d_bfloat(
-        muln_([
-          d_rectform(power(arg, add2(order, Fix(1L)))),
-          d_rectform(inv(power(Fix(2L), order))),
-          inv(power(d_bfloat(q_d__pctpi), d_bfloat(half))),
-          inv(bessel__simp1(q_p_gamma, add2(order, d_bfloat(bessel__rat(3, 2))))),
-          bessel__struve_hyp(order, div(mul2(arg, arg), d_bfloat(Fix(-4L)))),
-        ]),
-      ),
-    ))
+    with_special(q_d_ratprint, Nil, () => {
+      d_rectform(
+        d_bfloat(
+          muln_([
+            d_rectform(power(arg, add2(order, Fix(1L)))),
+            d_rectform(inv(power(Fix(2L), order))),
+            inv(power(d_bfloat(q_d__pctpi), d_bfloat(half))),
+            inv(
+              bessel__simp1(q_p_gamma, add2(order, d_bfloat(bessel__rat(3, 2)))),
+            ),
+            bessel__struve_hyp(order, div(mul2(arg, arg), d_bfloat(Fix(-4L)))),
+          ]),
+        ),
+      )
+    })
   } else if symval(q_d_besselexpand).truthy() &&
     ratnump(order).truthy() &&
     integerp(mul2(Fix(2L), order)) {
@@ -134,14 +137,16 @@ fn simp__pctstruve_h(
             inv(power(q_d__pctpi, half)),
             power(div(arg, Fix(2L)), add2(order, Fix(-1L))),
             bessel__sum(
-              index => muln_([
-                bessel__simp2(q_d_pochhammer, half, index),
-                bessel__simp2(q_d_pochhammer, sub(half, order), index),
-                power(
-                  muln_([Fix(-1L), arg, arg, inv(Fix(4L))]),
-                  mul2(Fix(-1L), index),
-                ),
-              ]),
+              index => {
+                muln_([
+                  bessel__simp2(q_d_pochhammer, half, index),
+                  bessel__simp2(q_d_pochhammer, sub(half, order), index),
+                  power(
+                    muln_([Fix(-1L), arg, arg, inv(Fix(4L))]),
+                    mul2(Fix(-1L), index),
+                  ),
+                ])
+              },
               () => sub(order, half),
             ),
           ]),
@@ -156,25 +161,33 @@ fn simp__pctstruve_h(
                   add2(muln_([half, q_d__pctpi, add2(order, half)]), arg),
                 ),
                 bessel__sum(
-                  index => muln_([
-                    power(Fix(-1L), index),
-                    bessel__simp1(
-                      q_mfactorial,
-                      addn_([mul2(Fix(2L), index), order, bessel__rat(-1, 2)]),
-                    ),
-                    inv(bessel__simp1(q_mfactorial, mul2(Fix(2L), index))),
-                    inv(
+                  index => {
+                    muln_([
+                      power(Fix(-1L), index),
                       bessel__simp1(
                         q_mfactorial,
-                        addn_([mul2(Fix(-2L), index), order, bessel__rat(-1, 2)]),
+                        addn_([mul2(Fix(2L), index), order, bessel__rat(-1, 2)]),
                       ),
-                    ),
-                    inv(power(mul2(Fix(2L), arg), mul2(Fix(2L), index))),
-                  ]),
-                  () => bessel__simp1(
-                    q_d_floor,
-                    div(sub(mul2(Fix(2L), order), Fix(1L)), Fix(4L)),
-                  ),
+                      inv(bessel__simp1(q_mfactorial, mul2(Fix(2L), index))),
+                      inv(
+                        bessel__simp1(
+                          q_mfactorial,
+                          addn_([
+                            mul2(Fix(-2L), index),
+                            order,
+                            bessel__rat(-1, 2),
+                          ]),
+                        ),
+                      ),
+                      inv(power(mul2(Fix(2L), arg), mul2(Fix(2L), index))),
+                    ])
+                  },
+                  () => {
+                    bessel__simp1(
+                      q_d_floor,
+                      div(sub(mul2(Fix(2L), order), Fix(1L)), Fix(4L)),
+                    )
+                  },
                 ),
               ),
               mul2(
@@ -183,33 +196,41 @@ fn simp__pctstruve_h(
                   add2(muln_([half, q_d__pctpi, add2(order, half)]), arg),
                 ),
                 bessel__sum(
-                  index => muln_([
-                    power(Fix(-1L), index),
+                  index => {
+                    muln_([
+                      power(Fix(-1L), index),
+                      bessel__simp1(
+                        q_mfactorial,
+                        addn_([mul2(Fix(2L), index), order, half]),
+                      ),
+                      power(
+                        mul2(Fix(2L), arg),
+                        mul2(Fix(-1L), add2(mul2(Fix(2L), index), Fix(1L))),
+                      ),
+                      inv(
+                        bessel__simp1(
+                          q_mfactorial,
+                          add2(mul2(Fix(2L), index), Fix(1L)),
+                        ),
+                      ),
+                      inv(
+                        bessel__simp1(
+                          q_mfactorial,
+                          addn_([
+                            mul2(Fix(-2L), index),
+                            order,
+                            bessel__rat(-3, 2),
+                          ]),
+                        ),
+                      ),
+                    ])
+                  },
+                  () => {
                     bessel__simp1(
-                      q_mfactorial,
-                      addn_([mul2(Fix(2L), index), order, half]),
-                    ),
-                    power(
-                      mul2(Fix(2L), arg),
-                      mul2(Fix(-1L), add2(mul2(Fix(2L), index), Fix(1L))),
-                    ),
-                    inv(
-                      bessel__simp1(
-                        q_mfactorial,
-                        add2(mul2(Fix(2L), index), Fix(1L)),
-                      ),
-                    ),
-                    inv(
-                      bessel__simp1(
-                        q_mfactorial,
-                        addn_([mul2(Fix(-2L), index), order, bessel__rat(-3, 2)]),
-                      ),
-                    ),
-                  ]),
-                  () => bessel__simp1(
-                    q_d_floor,
-                    div(sub(mul2(Fix(2L), order), Fix(3L)), Fix(4L)),
-                  ),
+                      q_d_floor,
+                      div(sub(mul2(Fix(2L), order), Fix(3L)), Fix(4L)),
+                    )
+                  },
                 ),
               ),
             ),
@@ -231,29 +252,37 @@ fn simp__pctstruve_h(
                   add2(muln_([half, q_d__pctpi, add2(order, half)]), arg),
                 ),
                 bessel__sum(
-                  index => muln_([
-                    power(Fix(-1L), index),
-                    bessel__simp1(
-                      q_mfactorial,
-                      addn_([mul2(Fix(2L), index), neg(order), bessel__rat(-1, 2)]),
-                    ),
-                    inv(bessel__simp1(q_mfactorial, mul2(Fix(2L), index))),
-                    inv(
+                  index => {
+                    muln_([
+                      power(Fix(-1L), index),
                       bessel__simp1(
                         q_mfactorial,
                         addn_([
-                          mul2(Fix(-2L), index),
+                          mul2(Fix(2L), index),
                           neg(order),
                           bessel__rat(-1, 2),
                         ]),
                       ),
-                    ),
-                    inv(power(mul2(Fix(2L), arg), mul2(Fix(2L), index))),
-                  ]),
-                  () => bessel__simp1(
-                    q_d_floor,
-                    div(add2(mul2(Fix(2L), order), Fix(1L)), Fix(-4L)),
-                  ),
+                      inv(bessel__simp1(q_mfactorial, mul2(Fix(2L), index))),
+                      inv(
+                        bessel__simp1(
+                          q_mfactorial,
+                          addn_([
+                            mul2(Fix(-2L), index),
+                            neg(order),
+                            bessel__rat(-1, 2),
+                          ]),
+                        ),
+                      ),
+                      inv(power(mul2(Fix(2L), arg), mul2(Fix(2L), index))),
+                    ])
+                  },
+                  () => {
+                    bessel__simp1(
+                      q_d_floor,
+                      div(add2(mul2(Fix(2L), order), Fix(1L)), Fix(-4L)),
+                    )
+                  },
                 ),
               ),
               mul2(
@@ -262,37 +291,41 @@ fn simp__pctstruve_h(
                   add2(muln_([half, q_d__pctpi, add2(order, half)]), arg),
                 ),
                 bessel__sum(
-                  index => muln_([
-                    power(Fix(-1L), index),
+                  index => {
+                    muln_([
+                      power(Fix(-1L), index),
+                      bessel__simp1(
+                        q_mfactorial,
+                        addn_([mul2(Fix(2L), index), neg(order), half]),
+                      ),
+                      power(
+                        mul2(Fix(2L), arg),
+                        mul2(Fix(-1L), add2(mul2(Fix(2L), index), Fix(1L))),
+                      ),
+                      inv(
+                        bessel__simp1(
+                          q_mfactorial,
+                          add2(mul2(Fix(2L), index), Fix(1L)),
+                        ),
+                      ),
+                      inv(
+                        bessel__simp1(
+                          q_mfactorial,
+                          addn_([
+                            mul2(Fix(-2L), index),
+                            neg(order),
+                            bessel__rat(-3, 2),
+                          ]),
+                        ),
+                      ),
+                    ])
+                  },
+                  () => {
                     bessel__simp1(
-                      q_mfactorial,
-                      addn_([mul2(Fix(2L), index), neg(order), half]),
-                    ),
-                    power(
-                      mul2(Fix(2L), arg),
-                      mul2(Fix(-1L), add2(mul2(Fix(2L), index), Fix(1L))),
-                    ),
-                    inv(
-                      bessel__simp1(
-                        q_mfactorial,
-                        add2(mul2(Fix(2L), index), Fix(1L)),
-                      ),
-                    ),
-                    inv(
-                      bessel__simp1(
-                        q_mfactorial,
-                        addn_([
-                          mul2(Fix(-2L), index),
-                          neg(order),
-                          bessel__rat(-3, 2),
-                        ]),
-                      ),
-                    ),
-                  ]),
-                  () => bessel__simp1(
-                    q_d_floor,
-                    div(add2(mul2(Fix(2L), order), Fix(3L)), Fix(-4L)),
-                  ),
+                      q_d_floor,
+                      div(add2(mul2(Fix(2L), order), Fix(3L)), Fix(-4L)),
+                    )
+                  },
                 ),
               ),
             ),
@@ -314,18 +347,20 @@ fn simp__pctstruve_h(
 /// `(let (($trigexpand t)) (simplify (list '(op) (sub (mul 1/2 %pi %i
 /// (add order 1/2)) arg))))`
 fn bessel__trig_hyp(op : Value, order : Value, arg : Value) -> Value raise {
-  with_special(q_d_trigexpand, t, () => bessel__simp1(
-    op,
-    sub(
-      muln_([
-        bessel__rat(1, 2),
-        q_d__pctpi,
-        q_d__pcti,
-        add2(order, bessel__rat(1, 2)),
-      ]),
-      arg,
-    ),
-  ))
+  with_special(q_d_trigexpand, t, () => {
+    bessel__simp1(
+      op,
+      sub(
+        muln_([
+          bessel__rat(1, 2),
+          q_d__pctpi,
+          q_d__pcti,
+          add2(order, bessel__rat(1, 2)),
+        ]),
+        arg,
+      ),
+    )
+  })
 }
 
 ///|
@@ -346,47 +381,60 @@ fn bessel__struve_l_term2(
       mul2(
         bessel__trig_hyp(q_p_sinh, order, arg),
         bessel__sum(
-          index => muln_([
-            bessel__simp1(
-              q_mfactorial,
-              addn_([mul2(Fix(2L), index), nu(), bessel__rat(-1, 2)]),
-            ),
-            inv(bessel__simp1(q_mfactorial, mul2(Fix(2L), index))),
-            inv(
+          index => {
+            muln_([
               bessel__simp1(
                 q_mfactorial,
-                addn_([nu(), mul2(Fix(-2L), index), bessel__rat(-1, 2)]),
+                addn_([mul2(Fix(2L), index), nu(), bessel__rat(-1, 2)]),
               ),
-            ),
-            inv(power(mul2(Fix(2L), arg), mul2(Fix(2L), index))),
-          ]),
-          () => bessel__simp1(
-            q_d_floor,
-            div(sub(mul2(Fix(2L), nu()), Fix(1L)), Fix(4L)),
-          ),
+              inv(bessel__simp1(q_mfactorial, mul2(Fix(2L), index))),
+              inv(
+                bessel__simp1(
+                  q_mfactorial,
+                  addn_([nu(), mul2(Fix(-2L), index), bessel__rat(-1, 2)]),
+                ),
+              ),
+              inv(power(mul2(Fix(2L), arg), mul2(Fix(2L), index))),
+            ])
+          },
+          () => {
+            bessel__simp1(
+              q_d_floor,
+              div(sub(mul2(Fix(2L), nu()), Fix(1L)), Fix(4L)),
+            )
+          },
         ),
       ),
       mul2(
         bessel__trig_hyp(q_p_cosh, order, arg),
         bessel__sum(
-          index => muln_([
-            bessel__simp1(
-              q_mfactorial,
-              addn_([mul2(Fix(2L), index), nu(), half]),
-            ),
-            power(mul2(Fix(2L), arg), neg(add2(mul2(Fix(2L), index), Fix(1L)))),
-            inv(bessel__simp1(q_mfactorial, add2(mul2(Fix(2L), index), Fix(1L)))),
-            inv(
+          index => {
+            muln_([
               bessel__simp1(
                 q_mfactorial,
-                addn_([nu(), mul2(Fix(-2L), index), bessel__rat(-3, 2)]),
+                addn_([mul2(Fix(2L), index), nu(), half]),
               ),
-            ),
-          ]),
-          () => bessel__simp1(
-            q_d_floor,
-            div(sub(mul2(Fix(2L), nu()), Fix(3L)), Fix(4L)),
-          ),
+              power(
+                mul2(Fix(2L), arg),
+                neg(add2(mul2(Fix(2L), index), Fix(1L))),
+              ),
+              inv(
+                bessel__simp1(q_mfactorial, add2(mul2(Fix(2L), index), Fix(1L))),
+              ),
+              inv(
+                bessel__simp1(
+                  q_mfactorial,
+                  addn_([nu(), mul2(Fix(-2L), index), bessel__rat(-3, 2)]),
+                ),
+              ),
+            ])
+          },
+          () => {
+            bessel__simp1(
+              q_d_floor,
+              div(sub(mul2(Fix(2L), nu()), Fix(3L)), Fix(4L)),
+            )
+          },
         ),
       ),
     ),
@@ -404,10 +452,7 @@ fn simp__pctstruve_l(
   bessel__check_arity(form, q_p_struve_l, [bessel__q_d_order, bessel__q_d_arg])
   let order = simpcheck(nth(1, form), p__pctsimpflag)
   let arg = simpcheck(nth(2, form), p__pctsimpflag)
-  let give_up = () => eqtest(
-    cons(list1(q_p_struve_l), list2(order, arg)),
-    form,
-  )
+  let give_up = () => eqtest(cons(list1(q_p_struve_l), list2(order, arg)), form)
   let half = bessel__rat(1, 2)
   if zerop1(arg).truthy() {
     // Check for special values
@@ -415,30 +460,34 @@ fn simp__pctstruve_l(
   } else if complex_float_numerical_eval_p(list2(order, arg)).truthy() {
     // Check for numerical evaluation
     // http://functions.wolfram.com/03.10.26.0002.01
-    with_specials([(q_d_numer, t), (q_d_float, t)], () => d_rectform(
-      d_float(
-        muln_([
-          d_rectform(power(arg, add2(order, Flo(1.0)))),
-          d_rectform(inv(power(Flo(2.0), order))),
-          inv(power(d_float(q_d__pctpi), Flo(0.5))),
-          inv(bessel__simp1(q_p_gamma, add2(order, Flo(1.5)))),
-          bessel__struve_hyp(order, div(mul2(arg, arg), Flo(4.0))),
-        ]),
-      ),
-    ))
+    with_specials([(q_d_numer, t), (q_d_float, t)], () => {
+      d_rectform(
+        d_float(
+          muln_([
+            d_rectform(power(arg, add2(order, Flo(1.0)))),
+            d_rectform(inv(power(Flo(2.0), order))),
+            inv(power(d_float(q_d__pctpi), Flo(0.5))),
+            inv(bessel__simp1(q_p_gamma, add2(order, Flo(1.5)))),
+            bessel__struve_hyp(order, div(mul2(arg, arg), Flo(4.0))),
+          ]),
+        ),
+      )
+    })
   } else if complex_bigfloat_numerical_eval_p(list2(order, arg)).truthy() {
     // http://functions.wolfram.com/03.10.26.0002.01
-    with_special(q_d_ratprint, Nil, () => d_rectform(
-      d_bfloat(
-        muln_([
-          d_rectform(power(arg, add2(order, Fix(1L)))),
-          d_rectform(inv(power(Fix(2L), order))),
-          inv(power(d_bfloat(q_d__pctpi), d_bfloat(half))),
-          inv(bessel__simp1(q_p_gamma, add2(order, bessel__rat(3, 2)))),
-          bessel__struve_hyp(order, div(mul2(arg, arg), Fix(4L))),
-        ]),
-      ),
-    ))
+    with_special(q_d_ratprint, Nil, () => {
+      d_rectform(
+        d_bfloat(
+          muln_([
+            d_rectform(power(arg, add2(order, Fix(1L)))),
+            d_rectform(inv(power(Fix(2L), order))),
+            inv(power(d_bfloat(q_d__pctpi), d_bfloat(half))),
+            inv(bessel__simp1(q_p_gamma, add2(order, bessel__rat(3, 2)))),
+            bessel__struve_hyp(order, div(mul2(arg, arg), Fix(4L))),
+          ]),
+        ),
+      )
+    })
   } else if symval(q_d_besselexpand).truthy() &&
     ratnump(order).truthy() &&
     integerp(mul2(Fix(2L), order)) {
@@ -454,11 +503,13 @@ fn simp__pctstruve_l(
             inv(power(q_d__pctpi, half)),
             inv(bessel__simp1(q_mfactorial, sub(order, half))),
             bessel__sum(
-              index => muln_([
-                bessel__simp2(q_d_pochhammer, half, index),
-                bessel__simp2(q_d_pochhammer, sub(half, order), index),
-                power(muln_([arg, arg, inv(Fix(4L))]), mul2(Fix(-1L), index)),
-              ]),
+              index => {
+                muln_([
+                  bessel__simp2(q_d_pochhammer, half, index),
+                  bessel__simp2(q_d_pochhammer, sub(half, order), index),
+                  power(muln_([arg, arg, inv(Fix(4L))]), mul2(Fix(-1L), index)),
+                ])
+              },
               () => sub(order, half),
             ),
           ]),
@@ -467,9 +518,7 @@ fn simp__pctstruve_l(
       )
     } else if eq(d_sign(order), q_d_neg) {
       // Expansion of Struve L for a negative half integral order.
-      sratsimp(
-        addn_([bessel__struve_l_term2(order, arg, () => neg(order))]),
-      )
+      sratsimp(addn_([bessel__struve_l_term2(order, arg, () => neg(order))]))
     } else {
       Nil
     }
@@ -533,8 +582,7 @@ fn init_bessel() -> Unit raise {
     q_integral,
   )
   |> ignore
-  putprop(q_p_bessel_j, q_simplim_pctbessel_j, q_simplim_pctfunction)
-  |> ignore
+  putprop(q_p_bessel_j, q_simplim_pctbessel_j, q_simplim_pctfunction) |> ignore
 
   // Bessel Y
   putprop(q_p_bessel_y, bessel__bags(), q_distribute_over) |> ignore
@@ -556,8 +604,7 @@ fn init_bessel() -> Unit raise {
     q_integral,
   )
   |> ignore
-  putprop(q_p_bessel_y, q_simplim_pctbessel_y, q_simplim_pctfunction)
-  |> ignore
+  putprop(q_p_bessel_y, q_simplim_pctbessel_y, q_simplim_pctfunction) |> ignore
 
   // Bessel I
   putprop(q_p_bessel_i, bessel__bags(), q_distribute_over) |> ignore
@@ -578,8 +625,7 @@ fn init_bessel() -> Unit raise {
     q_integral,
   )
   |> ignore
-  putprop(q_p_bessel_i, q_simplim_pctbessel_i, q_simplim_pctfunction)
-  |> ignore
+  putprop(q_p_bessel_i, q_simplim_pctbessel_i, q_simplim_pctfunction) |> ignore
 
   // Bessel K
   putprop(q_p_bessel_k, bessel__bags(), q_distribute_over) |> ignore
@@ -600,8 +646,7 @@ fn init_bessel() -> Unit raise {
     q_integral,
   )
   |> ignore
-  putprop(q_p_bessel_k, q_simplim_pctbessel_k, q_simplim_pctfunction)
-  |> ignore
+  putprop(q_p_bessel_k, q_simplim_pctbessel_k, q_simplim_pctfunction) |> ignore
 
   // Put the risplit-function for Bessel J, I, K and Y on the property list
   putprop(q_p_bessel_j, q_risplit_bessel_j_or_i, q_risplit_function) |> ignore

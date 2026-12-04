@@ -2,24 +2,29 @@
 // src/numerical/slatec/dbesi1.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let dbesi1_nti1 : Ref[Int32] = { val: 0, }
 
 ///|
-let dbesi1_nti1 : Ref[Int] = { val: 0 }
+let dbesi1_xmin : Ref[Double] = { val: 0.0, }
 
 ///|
-let dbesi1_xmin : Ref[Double] = { val: 0.0 }
+let dbesi1_xsml : Ref[Double] = { val: 0.0, }
 
 ///|
-let dbesi1_xsml : Ref[Double] = { val: 0.0 }
+let dbesi1_xmax : Ref[Double] = { val: 0.0, }
 
 ///|
-let dbesi1_xmax : Ref[Double] = { val: 0.0 }
+let dbesi1_bi1cs : FixedArray[Double] = [
+  -0.0019717132610998596, 0.4073488766754648, 0.03483899429995946, 0.0015453945563001237,
+  4.188852109837778e-05, 7.649026764836211e-07, 1.0042493924741179e-08, 9.93220779192381e-11,
+  7.663801791844764e-13, 4.741418923816739e-15, 2.404114404074518e-17, 1.0171505007093713e-19,
+  3.6450935657866947e-22, 1.1205749502562039e-24, 2.987544193446809e-27, 6.973231093919471e-30,
+  1.43679482206208e-32,
+]
 
 ///|
-let dbesi1_bi1cs : FixedArray[Double] = [-0.0019717132610998596, 0.4073488766754648, 0.03483899429995946, 0.0015453945563001237, 4.188852109837778e-05, 7.649026764836211e-07, 1.0042493924741179e-08, 9.93220779192381e-11, 7.663801791844764e-13, 4.741418923816739e-15, 2.404114404074518e-17, 1.0171505007093713e-19, 3.6450935657866947e-22, 1.1205749502562039e-24, 2.987544193446809e-27, 6.973231093919471e-30, 1.43679482206208e-32]
-
-///|
-let dbesi1_first_ : Ref[Bool] = { val: true }
+let dbesi1_first_ : Ref[Bool] = { val: true, }
 
 ///|
 /// Translated from SLATEC routine DBESI1 (numerical/slatec/dbesi1.lisp).
@@ -31,9 +36,13 @@ pub fn dbesi1(x : Double) -> Double {
     match pc2 {
       0 => {
         if dbesi1_first_.val {
-          dbesi1_nti1.val = initds(dbesi1_bi1cs, 17, ((Float::from_double(0.1)) * (Float::from_double(d1mach(3)))))
-          dbesi1_xmin.val = 2.0 * (d1mach(1))
-          dbesi1_xsml.val = f_sqrt((4.5 * (d1mach(3))))
+          dbesi1_nti1.val = initds(
+            dbesi1_bi1cs,
+            17,
+            Float::from_double(0.1) * Float::from_double(d1mach(3)),
+          )
+          dbesi1_xmin.val = 2.0 * d1mach(1)
+          dbesi1_xsml.val = f_sqrt(4.5 * d1mach(3))
           dbesi1_xmax.val = f_log(d1mach(2))
         }
         dbesi1_first_.val = false
@@ -53,7 +62,8 @@ pub fn dbesi1(x : Double) -> Double {
           dbesi1_v = 0.5 * x
         }
         if y > dbesi1_xsml.val {
-          dbesi1_v = x * (0.875 + (dcsevl((((y * y) / 4.5) - 1.0), dbesi1_bi1cs, dbesi1_nti1.val)))
+          dbesi1_v = x *
+            (0.875 + dcsevl(y * y / 4.5 - 1.0, dbesi1_bi1cs, dbesi1_nti1.val))
         }
         return dbesi1_v
       }
@@ -61,12 +71,10 @@ pub fn dbesi1(x : Double) -> Double {
         if y > dbesi1_xmax.val {
           xermsg("SLATEC", "DBESI1", "ABS(X) SO BIG I1 OVERFLOWS", 2, 2)
         }
-        dbesi1_v = (f_exp(y)) * (dbsi1e(x))
+        dbesi1_v = f_exp(y) * dbsi1e(x)
         return dbesi1_v
       }
-      2 => {
-        return dbesi1_v
-      }
+      2 => return dbesi1_v
       _ => panic()
     }
   }

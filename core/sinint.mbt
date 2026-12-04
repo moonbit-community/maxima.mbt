@@ -166,15 +166,9 @@ fn dprog(
   let mut sinint_logptdx : Value = Nil
   if pcoefp(cdr(ratarg)).truthy() ||
     pointergp(sinint_var, cadr(ratarg)).truthy() {
-    return (
-      disrep(polyint(ratarg, sinint_var), sinint_ratform),
-      sinint_logptdx,
-    )
+    return (disrep(polyint(ratarg, sinint_var), sinint_ratform), sinint_logptdx)
   }
-  let (rootfactor0, sinint_pardenom) = aprog(
-    ratdenominator(ratarg),
-    sinint_var,
-  )
+  let (rootfactor0, sinint_pardenom) = aprog(ratdenominator(ratarg), sinint_var)
   let (parnumer0, sinint_wholepart) = cprog(
     ratnumerator(ratarg),
     ratdenominator(ratarg),
@@ -242,10 +236,7 @@ fn dprog(
 ///|
 fn logmabs(x : Value) -> Value raise {
   let x = if symval(q_d_logabs).truthy() &&
-    memq(
-      d_csign(simplify(x)),
-      list([q_d_complex, q_d_imaginary]),
-    ).is_nil() {
+    memq(d_csign(simplify(x)), list([q_d_complex, q_d_imaginary])).is_nil() {
     ftake(q_mabs, [x])
   } else {
     x
@@ -329,14 +320,14 @@ fn eprog(
   let go_efac = sinint_switch1.truthy() ||
     (
       !atom(p2e) &&
-      {
+      ({
         xx = cadr(oldcontent(p2e))
         eq(car(xx), sinint_var)
-      } &&
-      {
+      }) &&
+      ({
         deg = pdegree(xx, sinint_var)
         member_equal(deg, list([Fix(5L), Fix(6L)])).truthy()
-      } &&
+      }) &&
       zerocoefl(xx, deg, sinint_var).truthy() &&
       (equal(deg, Fix(5L)) || !pminusp(car(last(xx))).truthy())
     )
@@ -549,8 +540,7 @@ fn eprog(
     zerocoefl(p2e, deg, sinint_var).truthy() {
     return enprog(p1e, p2e, allcc, deg, sinint_ratform, sinint_var)
   }
-  if symval(q_d_integrate_use_rootsof).truthy() &&
-    equal(car(psqfr(p2e)), p2e) {
+  if symval(q_d_integrate_use_rootsof).truthy() && equal(car(psqfr(p2e)), p2e) {
     return mk(q_mtimes, [
       disrep(allcc, sinint_ratform),
       integrate_use_rootsof(
@@ -564,10 +554,7 @@ fn eprog(
   mk(q_mtimes, [
     disrep(allcc, sinint_ratform),
     mk(q_p_integrate, [
-      mk(q_mquotient, [
-        disrep(p1e, sinint_ratform),
-        disrep(p2e, sinint_ratform),
-      ]),
+      mk(q_mquotient, [disrep(p1e, sinint_ratform), disrep(p2e, sinint_ratform)]),
       car(last(symval(q_varlist))),
     ]),
   ])
@@ -660,11 +647,7 @@ fn eprogratd(
   sinint_var : Value,
 ) -> Value raise {
   ratdifference(
-    ratti(
-      a2e,
-      polcoef(p1e, one_minus(pdegree(p1e, sinint_var)), sinint_var),
-      t,
-    ),
+    ratti(a2e, polcoef(p1e, one_minus(pdegree(p1e, sinint_var)), sinint_var), t),
     ratti(
       polcoef(p2e, one_minus(pdegree(p2e, sinint_var)), sinint_var),
       polcoef(p1e, pdegree(p1e, sinint_var), sinint_var),
@@ -675,7 +658,7 @@ fn eprogratd(
 
 ///|
 /// `((rat simp) n d)`
-fn sinint__rat(n : Int, d : Int) -> Value {
+fn sinint__rat(n : Int32, d : Int32) -> Value {
   mk_simp(q_rat, [int(n), int(d)])
 }
 
@@ -707,7 +690,9 @@ fn enprog(
     [(q_d_expop, Fix(0L)), (q_d_expon, Fix(0L)), (q_d_algebraic, Nil)],
     () => {
       let a = simplify(disrep(polcoef(denom, deg, sinint_var), sinint_ratform))
-      let b = simplify(disrep(polcoef(denom, Fix(0L), sinint_var), sinint_ratform))
+      let b = simplify(
+        disrep(polcoef(denom, Fix(0L), sinint_var), sinint_ratform),
+      )
       let disvar = simplify(get(sinint_var, q_disrep))
       let num = simplify(disrep(num, sinint_ratform))
       let cont = simplify(disrep(cont, sinint_ratform))
@@ -742,7 +727,11 @@ fn enprog(
           denom = mul2(add2(denom, term), sub(denom, term))
         }
       } else if num_eq(deg, Fix(5L)) {
-        term = mul3(power(a, sinint__rat(1, 5)), power(b, sinint__rat(1, 5)), disvar)
+        term = mul3(
+          power(a, sinint__rat(1, 5)),
+          power(b, sinint__rat(1, 5)),
+          disvar,
+        )
         denom = add2(
           mul3(Fix(2L), power(a, sinint__rat(2, 5)), power(disvar, Fix(2L))),
           sub(mul2(Fix(2L), power(b, sinint__rat(2, 5))), term),
@@ -807,10 +796,7 @@ fn zerocoefl(e : Value, n : Value, sinint_var : Value) -> Value raise {
 
 ///|
 fn ratsqrt(a : Value, sinint_ratform : Value) -> Value raise {
-  with_special(q_varlist, Nil, () => simpnrt(
-    disrep(a, sinint_ratform),
-    Fix(2L),
-  ))
+  with_special(q_varlist, Nil, () => simpnrt(disrep(a, sinint_ratform), Fix(2L)))
 }
 
 ///|

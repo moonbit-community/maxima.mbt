@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlaexc.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlaexc_zero : Double = 0.0
 
@@ -13,14 +12,28 @@ let dlaexc_one : Double = 1.0
 let dlaexc_ten : Double = 10.0
 
 ///|
-let dlaexc_ldd : Int = 4
+let dlaexc_ldd : Int32 = 4
 
 ///|
-let dlaexc_ldx : Int = 2
+let dlaexc_ldx : Int32 = 2
 
 ///|
 /// Translated from BLAS/LAPACK routine DLAEXC (share/lapack/{blas,lapack}/dlaexc.lisp).
-pub fn dlaexc(wantq : Bool, n : Int, t_ : FixedArray[Double], t__off : Int, ldt : Int, q : FixedArray[Double], ldq : Int, j1 : Int, n1 : Int, n2 : Int, work : FixedArray[Double], work_off : Int, info : Int) -> Int {
+pub fn dlaexc(
+  wantq : Bool,
+  n : Int32,
+  t_ : FixedArray[Double],
+  t__off : Int32,
+  ldt : Int32,
+  q : FixedArray[Double],
+  ldq : Int32,
+  j1 : Int32,
+  n1 : Int32,
+  n2 : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let d : FixedArray[Double] = FixedArray::make(16, 0.0)
   let u : FixedArray[Double] = FixedArray::make(3, 0.0)
@@ -46,41 +59,77 @@ pub fn dlaexc(wantq : Bool, n : Int, t_ : FixedArray[Double], t__off : Int, ldt 
   let mut wr1 : Double = 0.0
   let mut wr2 : Double = 0.0
   let mut xnorm : Double = 0.0
-  let mut ierr : Int = 0
-  let mut j2 : Int = 0
-  let mut j3 : Int = 0
-  let mut j4 : Int = 0
-  let mut k : Int = 0
-  let mut nd : Int = 0
+  let mut ierr : Int32 = 0
+  let mut j2 : Int32 = 0
+  let mut j3 : Int32 = 0
+  let mut j4 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut nd : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         info = 0
-        if (n == 0) || (n1 == 0) || (n2 == 0) {
+        if n == 0 || n1 == 0 || n2 == 0 {
           return info
         }
-        if (j1 + n1) > n {
+        if j1 + n1 > n {
           return info
         }
         j2 = j1 + 1
         j3 = j1 + 2
         j4 = j1 + 3
-        if (n1 == 1) && (n2 == 1) {
-          t11 = t_[t__off + ((j1 - 1) + ldt * (j1 - 1))]
-          t22 = t_[t__off + ((j2 - 1) + ldt * (j2 - 1))]
-          let (mv3, mv4, mv5) = dlartg(t_[t__off + ((j1 - 1) + ldt * (j2 - 1))], (t22 - t11), cs, sn, temp)
+        if n1 == 1 && n2 == 1 {
+          t11 = t_[t__off + (j1 - 1 + ldt * (j1 - 1))]
+          t22 = t_[t__off + (j2 - 1 + ldt * (j2 - 1))]
+          let (mv3, mv4, mv5) = dlartg(
+            t_[t__off + (j1 - 1 + ldt * (j2 - 1))],
+            t22 - t11,
+            cs,
+            sn,
+            temp,
+          )
           cs = mv3
           sn = mv4
           temp = mv5
           if j3 <= n {
-            drot(((n - j1) - 1), t_, t__off + ((j1 - 1) + ldt * (j3 - 1)), ldt, t_, t__off + ((j2 - 1) + ldt * (j3 - 1)), ldt, cs, sn)
+            drot(
+              n - j1 - 1,
+              t_,
+              t__off + (j1 - 1 + ldt * (j3 - 1)),
+              ldt,
+              t_,
+              t__off + (j2 - 1 + ldt * (j3 - 1)),
+              ldt,
+              cs,
+              sn,
+            )
           }
-          drot((j1 - 1), t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, t_, t__off + ((1 - 1) + ldt * (j2 - 1)), 1, cs, sn)
-          t_[t__off + ((j1 - 1) + ldt * (j1 - 1))] = t22
-          t_[t__off + ((j2 - 1) + ldt * (j2 - 1))] = t11
+          drot(
+            j1 - 1,
+            t_,
+            t__off + (1 - 1 + ldt * (j1 - 1)),
+            1,
+            t_,
+            t__off + (1 - 1 + ldt * (j2 - 1)),
+            1,
+            cs,
+            sn,
+          )
+          t_[t__off + (j1 - 1 + ldt * (j1 - 1))] = t22
+          t_[t__off + (j2 - 1 + ldt * (j2 - 1))] = t11
           if wantq {
-            drot(n, q, (1 - 1) + ldq * (j1 - 1), 1, q, (1 - 1) + ldq * (j2 - 1), 1, cs, sn)
+            drot(
+              n,
+              q,
+              1 - 1 + ldq * (j1 - 1),
+              1,
+              q,
+              1 - 1 + ldq * (j2 - 1),
+              1,
+              cs,
+              sn,
+            )
           }
         } else {
           let mut pc7 = 0
@@ -88,16 +137,45 @@ pub fn dlaexc(wantq : Bool, n : Int, t_ : FixedArray[Double], t__off : Int, ldt 
             match pc7 {
               0 => {
                 nd = n1 + n2
-                dlacpy("Full", nd, nd, t_, t__off + ((j1 - 1) + ldt * (j1 - 1)), ldt, d, 0, dlaexc_ldd)
+                dlacpy(
+                  "Full",
+                  nd,
+                  nd,
+                  t_,
+                  t__off + (j1 - 1 + ldt * (j1 - 1)),
+                  ldt,
+                  d,
+                  0,
+                  dlaexc_ldd,
+                )
                 dnorm = dlange("Max", nd, nd, d, 0, dlaexc_ldd, work, work_off)
                 eps = dlamch("P")
-                smlnum = (dlamch("S")) / eps
-                thresh = d_max(((dlaexc_ten * eps) * dnorm), smlnum)
-                let (mv8, mv9, mv10) = dlasy2(false, false, (-1), n1, n2, d, dlaexc_ldd, d, ((n1 + 1) - 1) + dlaexc_ldd * ((n1 + 1) - 1), dlaexc_ldd, d, (1 - 1) + dlaexc_ldd * ((n1 + 1) - 1), dlaexc_ldd, scale, x, dlaexc_ldx, xnorm, ierr)
+                smlnum = dlamch("S") / eps
+                thresh = d_max(dlaexc_ten * eps * dnorm, smlnum)
+                let (mv8, mv9, mv10) = dlasy2(
+                  false,
+                  false,
+                  -1,
+                  n1,
+                  n2,
+                  d,
+                  dlaexc_ldd,
+                  d,
+                  n1 + 1 - 1 + dlaexc_ldd * (n1 + 1 - 1),
+                  dlaexc_ldd,
+                  d,
+                  1 - 1 + dlaexc_ldd * (n1 + 1 - 1),
+                  dlaexc_ldd,
+                  scale,
+                  x,
+                  dlaexc_ldx,
+                  xnorm,
+                  ierr,
+                )
                 scale = mv8
                 xnorm = mv9
                 ierr = mv10
-                k = ((n1 + n1) + n2) - 3
+                k = n1 + n1 + n2 - 3
                 match k {
                   1 => {
                     pc7 = 1
@@ -118,67 +196,151 @@ pub fn dlaexc(wantq : Bool, n : Int, t_ : FixedArray[Double], t__off : Int, ldt 
               }
               1 => {
                 u[1 - 1] = scale
-                u[2 - 1] = x[(1 - 1) + dlaexc_ldx * (1 - 1)]
-                u[3 - 1] = x[(1 - 1) + dlaexc_ldx * (2 - 1)]
+                u[2 - 1] = x[1 - 1 + dlaexc_ldx * (1 - 1)]
+                u[3 - 1] = x[1 - 1 + dlaexc_ldx * (2 - 1)]
                 let (mv11, mv12) = dlarfg(3, u[3 - 1], u, 0, 1, tau)
                 u[3 - 1] = mv11
                 tau = mv12
                 u[3 - 1] = dlaexc_one
-                t11 = t_[t__off + ((j1 - 1) + ldt * (j1 - 1))]
+                t11 = t_[t__off + (j1 - 1 + ldt * (j1 - 1))]
                 dlarfx("L", 3, 3, u, tau, d, 0, dlaexc_ldd, work, work_off)
                 dlarfx("R", 3, 3, u, tau, d, 0, dlaexc_ldd, work, work_off)
-                if (d_max(d_max(d_abs(d[(3 - 1) + dlaexc_ldd * (1 - 1)]), d_abs(d[(3 - 1) + dlaexc_ldd * (2 - 1)])), d_abs((d[(3 - 1) + dlaexc_ldd * (3 - 1)] - t11)))) > thresh {
+                if d_max(
+                    d_max(
+                      d_abs(d[3 - 1 + dlaexc_ldd * (1 - 1)]),
+                      d_abs(d[3 - 1 + dlaexc_ldd * (2 - 1)]),
+                    ),
+                    d_abs(d[3 - 1 + dlaexc_ldd * (3 - 1)] - t11),
+                  ) >
+                  thresh {
                   pc2 = 1
                   continue tb1~
                 }
-                dlarfx("L", 3, ((n - j1) + 1), u, tau, t_, t__off + ((j1 - 1) + ldt * (j1 - 1)), ldt, work, work_off)
-                dlarfx("R", j2, 3, u, tau, t_, t__off + ((1 - 1) + ldt * (j1 - 1)), ldt, work, work_off)
-                t_[t__off + ((j3 - 1) + ldt * (j1 - 1))] = dlaexc_zero
-                t_[t__off + ((j3 - 1) + ldt * (j2 - 1))] = dlaexc_zero
-                t_[t__off + ((j3 - 1) + ldt * (j3 - 1))] = t11
+                dlarfx(
+                  "L",
+                  3,
+                  n - j1 + 1,
+                  u,
+                  tau,
+                  t_,
+                  t__off + (j1 - 1 + ldt * (j1 - 1)),
+                  ldt,
+                  work,
+                  work_off,
+                )
+                dlarfx(
+                  "R",
+                  j2,
+                  3,
+                  u,
+                  tau,
+                  t_,
+                  t__off + (1 - 1 + ldt * (j1 - 1)),
+                  ldt,
+                  work,
+                  work_off,
+                )
+                t_[t__off + (j3 - 1 + ldt * (j1 - 1))] = dlaexc_zero
+                t_[t__off + (j3 - 1 + ldt * (j2 - 1))] = dlaexc_zero
+                t_[t__off + (j3 - 1 + ldt * (j3 - 1))] = t11
                 if wantq {
-                  dlarfx("R", n, 3, u, tau, q, (1 - 1) + ldq * (j1 - 1), ldq, work, work_off)
+                  dlarfx(
+                    "R",
+                    n,
+                    3,
+                    u,
+                    tau,
+                    q,
+                    1 - 1 + ldq * (j1 - 1),
+                    ldq,
+                    work,
+                    work_off,
+                  )
                 }
                 pc7 = 4
                 continue tb6~
               }
               2 => {
-                u[1 - 1] = -x[(1 - 1) + dlaexc_ldx * (1 - 1)]
-                u[2 - 1] = -x[(2 - 1) + dlaexc_ldx * (1 - 1)]
+                u[1 - 1] = -x[1 - 1 + dlaexc_ldx * (1 - 1)]
+                u[2 - 1] = -x[2 - 1 + dlaexc_ldx * (1 - 1)]
                 u[3 - 1] = scale
                 let (mv13, mv14) = dlarfg(3, u[1 - 1], u, 2 - 1, 1, tau)
                 u[1 - 1] = mv13
                 tau = mv14
                 u[1 - 1] = dlaexc_one
-                t33 = t_[t__off + ((j3 - 1) + ldt * (j3 - 1))]
+                t33 = t_[t__off + (j3 - 1 + ldt * (j3 - 1))]
                 dlarfx("L", 3, 3, u, tau, d, 0, dlaexc_ldd, work, work_off)
                 dlarfx("R", 3, 3, u, tau, d, 0, dlaexc_ldd, work, work_off)
-                if (d_max(d_max(d_abs(d[(2 - 1) + dlaexc_ldd * (1 - 1)]), d_abs(d[(3 - 1) + dlaexc_ldd * (1 - 1)])), d_abs((d[(1 - 1) + dlaexc_ldd * (1 - 1)] - t33)))) > thresh {
+                if d_max(
+                    d_max(
+                      d_abs(d[2 - 1 + dlaexc_ldd * (1 - 1)]),
+                      d_abs(d[3 - 1 + dlaexc_ldd * (1 - 1)]),
+                    ),
+                    d_abs(d[1 - 1 + dlaexc_ldd * (1 - 1)] - t33),
+                  ) >
+                  thresh {
                   pc2 = 1
                   continue tb1~
                 }
-                dlarfx("R", j3, 3, u, tau, t_, t__off + ((1 - 1) + ldt * (j1 - 1)), ldt, work, work_off)
-                dlarfx("L", 3, (n - j1), u, tau, t_, t__off + ((j1 - 1) + ldt * (j2 - 1)), ldt, work, work_off)
-                t_[t__off + ((j1 - 1) + ldt * (j1 - 1))] = t33
-                t_[t__off + ((j2 - 1) + ldt * (j1 - 1))] = dlaexc_zero
-                t_[t__off + ((j3 - 1) + ldt * (j1 - 1))] = dlaexc_zero
+                dlarfx(
+                  "R",
+                  j3,
+                  3,
+                  u,
+                  tau,
+                  t_,
+                  t__off + (1 - 1 + ldt * (j1 - 1)),
+                  ldt,
+                  work,
+                  work_off,
+                )
+                dlarfx(
+                  "L",
+                  3,
+                  n - j1,
+                  u,
+                  tau,
+                  t_,
+                  t__off + (j1 - 1 + ldt * (j2 - 1)),
+                  ldt,
+                  work,
+                  work_off,
+                )
+                t_[t__off + (j1 - 1 + ldt * (j1 - 1))] = t33
+                t_[t__off + (j2 - 1 + ldt * (j1 - 1))] = dlaexc_zero
+                t_[t__off + (j3 - 1 + ldt * (j1 - 1))] = dlaexc_zero
                 if wantq {
-                  dlarfx("R", n, 3, u, tau, q, (1 - 1) + ldq * (j1 - 1), ldq, work, work_off)
+                  dlarfx(
+                    "R",
+                    n,
+                    3,
+                    u,
+                    tau,
+                    q,
+                    1 - 1 + ldq * (j1 - 1),
+                    ldq,
+                    work,
+                    work_off,
+                  )
                 }
                 pc7 = 4
                 continue tb6~
               }
               3 => {
-                u1[1 - 1] = -x[(1 - 1) + dlaexc_ldx * (1 - 1)]
-                u1[2 - 1] = -x[(2 - 1) + dlaexc_ldx * (1 - 1)]
+                u1[1 - 1] = -x[1 - 1 + dlaexc_ldx * (1 - 1)]
+                u1[2 - 1] = -x[2 - 1 + dlaexc_ldx * (1 - 1)]
                 u1[3 - 1] = scale
                 let (mv15, mv16) = dlarfg(3, u1[1 - 1], u1, 2 - 1, 1, tau1)
                 u1[1 - 1] = mv15
                 tau1 = mv16
                 u1[1 - 1] = dlaexc_one
-                temp = (-tau1) * (x[(1 - 1) + dlaexc_ldx * (2 - 1)] + (u1[2 - 1] * x[(2 - 1) + dlaexc_ldx * (2 - 1)]))
-                u2[1 - 1] = ((-temp) * u1[2 - 1]) - x[(2 - 1) + dlaexc_ldx * (2 - 1)]
-                u2[2 - 1] = (-temp) * u1[3 - 1]
+                temp = -tau1 *
+                  (
+                    x[1 - 1 + dlaexc_ldx * (2 - 1)] +
+                    u1[2 - 1] * x[2 - 1 + dlaexc_ldx * (2 - 1)]
+                  )
+                u2[1 - 1] = -temp * u1[2 - 1] - x[2 - 1 + dlaexc_ldx * (2 - 1)]
+                u2[2 - 1] = -temp * u1[3 - 1]
                 u2[3 - 1] = scale
                 let (mv17, mv18) = dlarfg(3, u2[1 - 1], u2, 2 - 1, 1, tau2)
                 u2[1 - 1] = mv17
@@ -186,66 +348,268 @@ pub fn dlaexc(wantq : Bool, n : Int, t_ : FixedArray[Double], t__off : Int, ldt 
                 u2[1 - 1] = dlaexc_one
                 dlarfx("L", 3, 4, u1, tau1, d, 0, dlaexc_ldd, work, work_off)
                 dlarfx("R", 4, 3, u1, tau1, d, 0, dlaexc_ldd, work, work_off)
-                dlarfx("L", 3, 4, u2, tau2, d, (2 - 1) + dlaexc_ldd * (1 - 1), dlaexc_ldd, work, work_off)
-                dlarfx("R", 4, 3, u2, tau2, d, (1 - 1) + dlaexc_ldd * (2 - 1), dlaexc_ldd, work, work_off)
-                if (d_max(d_max(d_max(d_abs(d[(3 - 1) + dlaexc_ldd * (1 - 1)]), d_abs(d[(3 - 1) + dlaexc_ldd * (2 - 1)])), d_abs(d[(4 - 1) + dlaexc_ldd * (1 - 1)])), d_abs(d[(4 - 1) + dlaexc_ldd * (2 - 1)]))) > thresh {
+                dlarfx(
+                  "L",
+                  3,
+                  4,
+                  u2,
+                  tau2,
+                  d,
+                  2 - 1 + dlaexc_ldd * (1 - 1),
+                  dlaexc_ldd,
+                  work,
+                  work_off,
+                )
+                dlarfx(
+                  "R",
+                  4,
+                  3,
+                  u2,
+                  tau2,
+                  d,
+                  1 - 1 + dlaexc_ldd * (2 - 1),
+                  dlaexc_ldd,
+                  work,
+                  work_off,
+                )
+                if d_max(
+                    d_max(
+                      d_max(
+                        d_abs(d[3 - 1 + dlaexc_ldd * (1 - 1)]),
+                        d_abs(d[3 - 1 + dlaexc_ldd * (2 - 1)]),
+                      ),
+                      d_abs(d[4 - 1 + dlaexc_ldd * (1 - 1)]),
+                    ),
+                    d_abs(d[4 - 1 + dlaexc_ldd * (2 - 1)]),
+                  ) >
+                  thresh {
                   pc2 = 1
                   continue tb1~
                 }
-                dlarfx("L", 3, ((n - j1) + 1), u1, tau1, t_, t__off + ((j1 - 1) + ldt * (j1 - 1)), ldt, work, work_off)
-                dlarfx("R", j4, 3, u1, tau1, t_, t__off + ((1 - 1) + ldt * (j1 - 1)), ldt, work, work_off)
-                dlarfx("L", 3, ((n - j1) + 1), u2, tau2, t_, t__off + ((j2 - 1) + ldt * (j1 - 1)), ldt, work, work_off)
-                dlarfx("R", j4, 3, u2, tau2, t_, t__off + ((1 - 1) + ldt * (j2 - 1)), ldt, work, work_off)
-                t_[t__off + ((j3 - 1) + ldt * (j1 - 1))] = dlaexc_zero
-                t_[t__off + ((j3 - 1) + ldt * (j2 - 1))] = dlaexc_zero
-                t_[t__off + ((j4 - 1) + ldt * (j1 - 1))] = dlaexc_zero
-                t_[t__off + ((j4 - 1) + ldt * (j2 - 1))] = dlaexc_zero
+                dlarfx(
+                  "L",
+                  3,
+                  n - j1 + 1,
+                  u1,
+                  tau1,
+                  t_,
+                  t__off + (j1 - 1 + ldt * (j1 - 1)),
+                  ldt,
+                  work,
+                  work_off,
+                )
+                dlarfx(
+                  "R",
+                  j4,
+                  3,
+                  u1,
+                  tau1,
+                  t_,
+                  t__off + (1 - 1 + ldt * (j1 - 1)),
+                  ldt,
+                  work,
+                  work_off,
+                )
+                dlarfx(
+                  "L",
+                  3,
+                  n - j1 + 1,
+                  u2,
+                  tau2,
+                  t_,
+                  t__off + (j2 - 1 + ldt * (j1 - 1)),
+                  ldt,
+                  work,
+                  work_off,
+                )
+                dlarfx(
+                  "R",
+                  j4,
+                  3,
+                  u2,
+                  tau2,
+                  t_,
+                  t__off + (1 - 1 + ldt * (j2 - 1)),
+                  ldt,
+                  work,
+                  work_off,
+                )
+                t_[t__off + (j3 - 1 + ldt * (j1 - 1))] = dlaexc_zero
+                t_[t__off + (j3 - 1 + ldt * (j2 - 1))] = dlaexc_zero
+                t_[t__off + (j4 - 1 + ldt * (j1 - 1))] = dlaexc_zero
+                t_[t__off + (j4 - 1 + ldt * (j2 - 1))] = dlaexc_zero
                 if wantq {
-                  dlarfx("R", n, 3, u1, tau1, q, (1 - 1) + ldq * (j1 - 1), ldq, work, work_off)
-                  dlarfx("R", n, 3, u2, tau2, q, (1 - 1) + ldq * (j2 - 1), ldq, work, work_off)
+                  dlarfx(
+                    "R",
+                    n,
+                    3,
+                    u1,
+                    tau1,
+                    q,
+                    1 - 1 + ldq * (j1 - 1),
+                    ldq,
+                    work,
+                    work_off,
+                  )
+                  dlarfx(
+                    "R",
+                    n,
+                    3,
+                    u2,
+                    tau2,
+                    q,
+                    1 - 1 + ldq * (j2 - 1),
+                    ldq,
+                    work,
+                    work_off,
+                  )
                 }
                 pc7 = 4
                 continue tb6~
               }
               4 => {
                 if n2 == 2 {
-                  let (mv19, mv20, mv21, mv22, mv23, mv24, mv25, mv26, mv27, mv28) = dlanv2(t_[t__off + ((j1 - 1) + ldt * (j1 - 1))], t_[t__off + ((j1 - 1) + ldt * (j2 - 1))], t_[t__off + ((j2 - 1) + ldt * (j1 - 1))], t_[t__off + ((j2 - 1) + ldt * (j2 - 1))], wr1, wi1, wr2, wi2, cs, sn)
-                  t_[t__off + ((j1 - 1) + ldt * (j1 - 1))] = mv19
-                  t_[t__off + ((j1 - 1) + ldt * (j2 - 1))] = mv20
-                  t_[t__off + ((j2 - 1) + ldt * (j1 - 1))] = mv21
-                  t_[t__off + ((j2 - 1) + ldt * (j2 - 1))] = mv22
+                  let (
+                    mv19,
+                    mv20,
+                    mv21,
+                    mv22,
+                    mv23,
+                    mv24,
+                    mv25,
+                    mv26,
+                    mv27,
+                    mv28,
+                  ) = dlanv2(
+                    t_[t__off + (j1 - 1 + ldt * (j1 - 1))],
+                    t_[t__off + (j1 - 1 + ldt * (j2 - 1))],
+                    t_[t__off + (j2 - 1 + ldt * (j1 - 1))],
+                    t_[t__off + (j2 - 1 + ldt * (j2 - 1))],
+                    wr1,
+                    wi1,
+                    wr2,
+                    wi2,
+                    cs,
+                    sn,
+                  )
+                  t_[t__off + (j1 - 1 + ldt * (j1 - 1))] = mv19
+                  t_[t__off + (j1 - 1 + ldt * (j2 - 1))] = mv20
+                  t_[t__off + (j2 - 1 + ldt * (j1 - 1))] = mv21
+                  t_[t__off + (j2 - 1 + ldt * (j2 - 1))] = mv22
                   wr1 = mv23
                   wi1 = mv24
                   wr2 = mv25
                   wi2 = mv26
                   cs = mv27
                   sn = mv28
-                  drot(((n - j1) - 1), t_, t__off + ((j1 - 1) + ldt * ((j1 + 2) - 1)), ldt, t_, t__off + ((j2 - 1) + ldt * ((j1 + 2) - 1)), ldt, cs, sn)
-                  drot((j1 - 1), t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, t_, t__off + ((1 - 1) + ldt * (j2 - 1)), 1, cs, sn)
+                  drot(
+                    n - j1 - 1,
+                    t_,
+                    t__off + (j1 - 1 + ldt * (j1 + 2 - 1)),
+                    ldt,
+                    t_,
+                    t__off + (j2 - 1 + ldt * (j1 + 2 - 1)),
+                    ldt,
+                    cs,
+                    sn,
+                  )
+                  drot(
+                    j1 - 1,
+                    t_,
+                    t__off + (1 - 1 + ldt * (j1 - 1)),
+                    1,
+                    t_,
+                    t__off + (1 - 1 + ldt * (j2 - 1)),
+                    1,
+                    cs,
+                    sn,
+                  )
                   if wantq {
-                    drot(n, q, (1 - 1) + ldq * (j1 - 1), 1, q, (1 - 1) + ldq * (j2 - 1), 1, cs, sn)
+                    drot(
+                      n,
+                      q,
+                      1 - 1 + ldq * (j1 - 1),
+                      1,
+                      q,
+                      1 - 1 + ldq * (j2 - 1),
+                      1,
+                      cs,
+                      sn,
+                    )
                   }
                 }
                 if n1 == 2 {
                   j3 = j1 + n2
                   j4 = j3 + 1
-                  let (mv29, mv30, mv31, mv32, mv33, mv34, mv35, mv36, mv37, mv38) = dlanv2(t_[t__off + ((j3 - 1) + ldt * (j3 - 1))], t_[t__off + ((j3 - 1) + ldt * (j4 - 1))], t_[t__off + ((j4 - 1) + ldt * (j3 - 1))], t_[t__off + ((j4 - 1) + ldt * (j4 - 1))], wr1, wi1, wr2, wi2, cs, sn)
-                  t_[t__off + ((j3 - 1) + ldt * (j3 - 1))] = mv29
-                  t_[t__off + ((j3 - 1) + ldt * (j4 - 1))] = mv30
-                  t_[t__off + ((j4 - 1) + ldt * (j3 - 1))] = mv31
-                  t_[t__off + ((j4 - 1) + ldt * (j4 - 1))] = mv32
+                  let (
+                    mv29,
+                    mv30,
+                    mv31,
+                    mv32,
+                    mv33,
+                    mv34,
+                    mv35,
+                    mv36,
+                    mv37,
+                    mv38,
+                  ) = dlanv2(
+                    t_[t__off + (j3 - 1 + ldt * (j3 - 1))],
+                    t_[t__off + (j3 - 1 + ldt * (j4 - 1))],
+                    t_[t__off + (j4 - 1 + ldt * (j3 - 1))],
+                    t_[t__off + (j4 - 1 + ldt * (j4 - 1))],
+                    wr1,
+                    wi1,
+                    wr2,
+                    wi2,
+                    cs,
+                    sn,
+                  )
+                  t_[t__off + (j3 - 1 + ldt * (j3 - 1))] = mv29
+                  t_[t__off + (j3 - 1 + ldt * (j4 - 1))] = mv30
+                  t_[t__off + (j4 - 1 + ldt * (j3 - 1))] = mv31
+                  t_[t__off + (j4 - 1 + ldt * (j4 - 1))] = mv32
                   wr1 = mv33
                   wi1 = mv34
                   wr2 = mv35
                   wi2 = mv36
                   cs = mv37
                   sn = mv38
-                  if (j3 + 2) <= n {
-                    drot(((n - j3) - 1), t_, t__off + ((j3 - 1) + ldt * ((j3 + 2) - 1)), ldt, t_, t__off + ((j4 - 1) + ldt * ((j3 + 2) - 1)), ldt, cs, sn)
+                  if j3 + 2 <= n {
+                    drot(
+                      n - j3 - 1,
+                      t_,
+                      t__off + (j3 - 1 + ldt * (j3 + 2 - 1)),
+                      ldt,
+                      t_,
+                      t__off + (j4 - 1 + ldt * (j3 + 2 - 1)),
+                      ldt,
+                      cs,
+                      sn,
+                    )
                   }
-                  drot((j3 - 1), t_, t__off + ((1 - 1) + ldt * (j3 - 1)), 1, t_, t__off + ((1 - 1) + ldt * (j4 - 1)), 1, cs, sn)
+                  drot(
+                    j3 - 1,
+                    t_,
+                    t__off + (1 - 1 + ldt * (j3 - 1)),
+                    1,
+                    t_,
+                    t__off + (1 - 1 + ldt * (j4 - 1)),
+                    1,
+                    cs,
+                    sn,
+                  )
                   if wantq {
-                    drot(n, q, (1 - 1) + ldq * (j3 - 1), 1, q, (1 - 1) + ldq * (j4 - 1), 1, cs, sn)
+                    drot(
+                      n,
+                      q,
+                      1 - 1 + ldq * (j3 - 1),
+                      1,
+                      q,
+                      1 - 1 + ldq * (j4 - 1),
+                      1,
+                      cs,
+                      sn,
+                    )
                   }
                 }
                 break tb6~
@@ -260,9 +624,7 @@ pub fn dlaexc(wantq : Bool, n : Int, t_ : FixedArray[Double], t__off : Int, ldt 
         info = 1
         return info
       }
-      2 => {
-        return info
-      }
+      2 => return info
       _ => panic()
     }
   }

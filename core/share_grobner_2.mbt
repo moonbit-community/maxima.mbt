@@ -163,14 +163,11 @@ fn find_grobner_function(algorithm : Value) -> Value raise {
 fn grobner(
   ring : Value,
   f : Value,
-  start? : Value = Fix(0L),
-  top_reduction_only? : Value = Nil,
+  start~ : Value = Fix(0L),
+  top_reduction_only~ : Value = Nil,
 ) -> Value raise {
   funcall(find_grobner_function(symval(q_d_poly_grobner_algorithm)), [
-    ring,
-    f,
-    start,
-    top_reduction_only,
+    ring, f, start, top_reduction_only,
   ])
 }
 
@@ -178,7 +175,7 @@ fn grobner(
 fn reduced_grobner(
   ring : Value,
   f : Value,
-  start? : Value = Fix(0L),
+  start~ : Value = Fix(0L),
   top_reduction_only? : Value,
 ) -> Value raise {
   let top_reduction_only = match top_reduction_only {
@@ -203,10 +200,9 @@ fn set_pair_heuristic(method_ : Value) -> Value raise {
     eq(m, q_d_minimal_lcm) {
     set(
       q_ear_pair_key_function,
-      lfunc("minimal-lcm-key", args => monom_lcm(
-        poly_lm(arg(args, 0)),
-        poly_lm(arg(args, 1)),
-      )),
+      lfunc("minimal-lcm-key", args => {
+        monom_lcm(poly_lm(arg(args, 0)), poly_lm(arg(args, 1)))
+      }),
     )
     |> ignore
     set(q_ear_pair_order, share_grobner__reverse_monomial_order_fn)
@@ -215,9 +211,11 @@ fn set_pair_heuristic(method_ : Value) -> Value raise {
     eq(m, q_d_minimal_total_degree) {
     set(
       q_ear_pair_key_function,
-      lfunc("minimal-total-degree-key", args => monom_total_degree(
-        monom_lcm(poly_lm(arg(args, 0)), poly_lm(arg(args, 1))),
-      )),
+      lfunc("minimal-total-degree-key", args => {
+        monom_total_degree(
+          monom_lcm(poly_lm(arg(args, 0)), poly_lm(arg(args, 1))),
+        )
+      }),
     )
     |> ignore
     set(q_ear_pair_order, share_grobner__lt_fn)
@@ -226,10 +224,9 @@ fn set_pair_heuristic(method_ : Value) -> Value raise {
     eq(m, q_d_minimal_length) {
     set(
       q_ear_pair_key_function,
-      lfunc("minimal-length-key", args => num_add(
-        poly_length(arg(args, 0)),
-        poly_length(arg(args, 1)),
-      )),
+      lfunc("minimal-length-key", args => {
+        num_add(poly_length(arg(args, 0)), poly_length(arg(args, 1)))
+      }),
     )
     |> ignore
     set(q_ear_pair_order, share_grobner__lt_fn)
@@ -292,17 +289,19 @@ fn elimination_ideal(
   flist : Value,
   k : Value,
   top_reduction_only? : Value,
-  start? : Value = Fix(0L),
+  start~ : Value = Fix(0L),
 ) -> Value raise {
   let top_reduction_only = match top_reduction_only {
     Some(v) => v
     None => symval(q_d_poly_top_reduction_only)
   }
   let order = share_grobner__elim_order_or(() => elimination_order(k))
-  with_special(q_ear_monomial_order, order, () => ring_intersection(
-    reduced_grobner(ring, flist, start~, top_reduction_only~),
-    k,
-  ))
+  with_special(q_ear_monomial_order, order, () => {
+    ring_intersection(
+      reduced_grobner(ring, flist, start~, top_reduction_only~),
+      k,
+    )
+  })
 }
 
 ///|
@@ -377,39 +376,43 @@ fn ideal_intersection(
     Some(v) => v
     None => symval(q_d_poly_top_reduction_only)
   }
-  let order = share_grobner__elim_order_or(() => share_grobner__elimination_order_1_fn)
-  with_special(q_ear_monomial_order, order, () => mapcar(
-    p => poly_contract(p),
-    ring_intersection(
-      reduced_grobner(
-        ring,
-        append(
-          mapcar(
-            p => poly_extend(
-              p,
-              m=make_monom(Fix(1L), initial_element=Fix(1L)),
+  let order = share_grobner__elim_order_or(() =>
+    share_grobner__elimination_order_1_fn)
+  with_special(q_ear_monomial_order, order, () => {
+    mapcar(
+      p => poly_contract(p),
+      ring_intersection(
+        reduced_grobner(
+          ring,
+          append(
+            mapcar(
+              p => {
+                poly_extend(p, m=make_monom(Fix(1L), initial_element=Fix(1L)))
+              },
+              f,
             ),
-            f,
-          ),
-          mapcar(
-            p => poly_append(
-              list([
-                poly_extend(
-                  poly_uminus(ring, p),
-                  m=make_monom(Fix(1L), initial_element=Fix(1L)),
-                ),
-                poly_extend(p),
-              ]),
+            mapcar(
+              p => {
+                poly_append(
+                  list([
+                    poly_extend(
+                      poly_uminus(ring, p),
+                      m=make_monom(Fix(1L), initial_element=Fix(1L)),
+                    ),
+                    poly_extend(p),
+                  ]),
+                )
+              },
+              g,
             ),
-            g,
           ),
+          start=Fix(0L),
+          top_reduction_only~,
         ),
-        start=Fix(0L),
-        top_reduction_only~,
+        Fix(1L),
       ),
-      Fix(1L),
-    ),
-  ))
+    )
+  })
 }
 
 ///|
@@ -438,7 +441,9 @@ fn poly_lcm(ring : Value, f : Value, g : Value) -> Value raise {
       share_grobner__rlcm(ring, f_cont, g_cont),
       poly_primitive_part(
         ring,
-        car(ideal_intersection(ring, list1(f), list1(g), top_reduction_only=Nil)),
+        car(
+          ideal_intersection(ring, list1(f), list1(g), top_reduction_only=Nil),
+        ),
       ).0,
     )
   }
@@ -480,19 +485,22 @@ fn ideal_saturation_1(
     Some(v) => v
     None => symval(q_d_poly_top_reduction_only)
   }
-  let order = share_grobner__elim_order_or(() => share_grobner__elimination_order_1_fn)
-  with_special(q_ear_monomial_order, order, () => mapcar(
-    q => poly_contract(q),
-    ring_intersection(
-      reduced_grobner(
-        ring,
-        saturation_extension_1(ring, f, p),
-        start~,
-        top_reduction_only~,
+  let order = share_grobner__elim_order_or(() =>
+    share_grobner__elimination_order_1_fn)
+  with_special(q_ear_monomial_order, order, () => {
+    mapcar(
+      q => poly_contract(q),
+      ring_intersection(
+        reduced_grobner(
+          ring,
+          saturation_extension_1(ring, f, p),
+          start~,
+          top_reduction_only~,
+        ),
+        Fix(1L),
       ),
-      Fix(1L),
-    ),
-  ))
+    )
+  })
 }
 
 ///|
@@ -537,18 +545,20 @@ fn ideal_saturation(
   }
   let k = int(length(g))
   let order = share_grobner__elim_order_or(() => elimination_order(k))
-  with_special(q_ear_monomial_order, order, () => mapcar(
-    q => poly_contract(q, k~),
-    ring_intersection(
-      reduced_grobner(
-        ring,
-        polysaturation_extension(ring, f, g),
-        start~,
-        top_reduction_only~,
+  with_special(q_ear_monomial_order, order, () => {
+    mapcar(
+      q => poly_contract(q, k~),
+      ring_intersection(
+        reduced_grobner(
+          ring,
+          polysaturation_extension(ring, f, g),
+          start~,
+          top_reduction_only~,
+        ),
+        k,
       ),
-      k,
-    ),
-  ))
+    )
+  })
 }
 
 ///|
@@ -606,7 +616,11 @@ fn share_grobner__map_var_powers(
 }
 
 ///|
-fn coerce_to_infix(poly_type : Value, object_ : Value, vars : Value) -> Value raise {
+fn coerce_to_infix(
+  poly_type : Value,
+  object_ : Value,
+  vars : Value,
+) -> Value raise {
   if eq(poly_type, share_grobner__q_kw_termlist) {
     cons(
       q_op_plus,
@@ -670,7 +684,7 @@ fn parse_poly(expr : Value, vars : Value) -> Value raise {
 }
 
 ///|
-fn share_grobner__position_alike(x : Value, l : Value) -> Int raise {
+fn share_grobner__position_alike(x : Value, l : Value) -> Int32 raise {
   let mut i = 0
   for y in l.iter() {
     if equal_test_p(x, y).truthy() {
@@ -799,7 +813,9 @@ fn find_order(order : Value) -> Value raise {
       eq(order, share_grobner__q_elimination_order_1u) {
       share_grobner__elimination_order_1_fn
     } else {
-      mtell(list([Str("~%Warning: Order ~M not found. Using default.~%"), order]))
+      mtell(
+        list([Str("~%Warning: Order ~M not found. Using default.~%"), order]),
+      )
     }
   } else {
     mtell(
@@ -950,10 +966,14 @@ fn share_grobner__with_parsed(
       )
     })
   })
-  coerce_to_maxima(value_type, result, match new_vars {
-    Some(nv) => append(vars, nv)
-    None => vars
-  })
+  coerce_to_maxima(
+    value_type,
+    result,
+    match new_vars {
+      Some(nv) => append(vars, nv)
+      None => vars
+    },
+  )
 }
 
 ///|
@@ -1021,9 +1041,9 @@ fn remzero(plist : Value) -> Value raise {
 ///|
 /// Equivalent to EXPAND(P) if P parses correctly to a polynomial.
 fn d_poly_expand(p : Value, vars : Value) -> Value raise {
-  share_grobner__with_parsed(vars, None, q_kw_polynomial, vars => parse_poly(
-    p, vars,
-  ))
+  share_grobner__with_parsed(vars, None, q_kw_polynomial, vars => {
+    parse_poly(p, vars)
+  })
 }
 
 ///|
@@ -1091,7 +1111,12 @@ fn d_poly_buchberger_criterion(g : Value, vars : Value) -> Value raise {
 fn d_poly_buchberger(fl : Value, vars : Value) -> Value raise {
   share_grobner__with_parsed(vars, None, share_grobner__q_kw_poly_list, vars => {
     let fl = parse_poly_list(fl, vars)
-    buchberger(share_grobner__ring(), remzero(fl), Fix(0L), top_reduction_only=Nil)
+    buchberger(
+      share_grobner__ring(),
+      remzero(fl),
+      Fix(0L),
+      top_reduction_only=Nil,
+    )
   })
 }
 
@@ -1150,7 +1175,11 @@ fn d_poly_depends_p(p : Value, var_ : Value, mvars : Value) -> Value raise {
 }
 
 ///|
-fn d_poly_elimination_ideal(flist : Value, k : Value, vars : Value) -> Value raise {
+fn d_poly_elimination_ideal(
+  flist : Value,
+  k : Value,
+  vars : Value,
+) -> Value raise {
   share_grobner__with_parsed(vars, None, share_grobner__q_kw_poly_list, vars => {
     let flist = parse_poly_list(flist, vars)
     elimination_ideal(
@@ -1293,7 +1322,13 @@ fn d_poly_ideal_saturation(f : Value, g : Value, vars : Value) -> Value raise {
   share_grobner__with_parsed(vars, None, share_grobner__q_kw_poly_list, vars => {
     let g = parse_poly_list(g, vars)
     let f = parse_poly_list(f, vars)
-    ideal_saturation(share_grobner__ring(), f, g, Fix(0L), top_reduction_only=Nil)
+    ideal_saturation(
+      share_grobner__ring(),
+      f,
+      g,
+      Fix(0L),
+      top_reduction_only=Nil,
+    )
   })
 }
 

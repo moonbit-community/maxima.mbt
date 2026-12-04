@@ -64,7 +64,8 @@ fn d_ctmathml(margs : Value) -> Value raise {
       if consp(mexpress) && consp(car(mexpress)) && eq(q_mlabel, caar(mexpress)) {
         mexpress = cadr(mexpress)
       }
-      tprinc(Str("<math  xmlns='http://www.w3.org/1998/Math/MathML'>")) |> ignore
+      tprinc(Str("<math  xmlns='http://www.w3.org/1998/Math/MathML'>"))
+      |> ignore
       ctmathml(nformat(mexpress)) |> ignore // call engine
       tprinc(Str("</math>")) |> ignore
       if filename.truthy() {

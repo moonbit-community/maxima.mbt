@@ -2,16 +2,22 @@
 // src/numerical/slatec/zmlt.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine ZMLT (numerical/slatec/zmlt.lisp).
-pub fn zmlt(ar : Double, ai : Double, br : Double, bi : Double, cr : Double, ci : Double) -> (Double, Double) {
+pub fn zmlt(
+  ar : Double,
+  ai : Double,
+  br : Double,
+  bi : Double,
+  cr : Double,
+  ci : Double,
+) -> (Double, Double) {
   let mut cr = cr
   let mut ci = ci
   let mut ca : Double = 0.0
   let mut cb : Double = 0.0
-  ca = (ar * br) - (ai * bi)
-  cb = (ar * bi) + (ai * br)
+  ca = ar * br - ai * bi
+  cb = ar * bi + ai * br
   cr = ca
   ci = cb
   (cr, ci)

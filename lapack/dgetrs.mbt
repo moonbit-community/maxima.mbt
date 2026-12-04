@@ -2,43 +2,64 @@
 // share/lapack/{blas,lapack}/dgetrs.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dgetrs_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DGETRS (share/lapack/{blas,lapack}/dgetrs.lisp).
-pub fn dgetrs(trans : String, n : Int, nrhs : Int, a : FixedArray[Double], lda : Int, ipiv : FixedArray[Int], b : FixedArray[Double], ldb_ : Int, info : Int) -> Int {
+pub fn dgetrs(
+  trans : String,
+  n : Int32,
+  nrhs : Int32,
+  a : FixedArray[Double],
+  lda : Int32,
+  ipiv : FixedArray[Int32],
+  b : FixedArray[Double],
+  ldb_ : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut notran : Bool = false
   info = 0
   notran = lsame(trans, "N")
-  if !notran && !(lsame(trans, "T")) && !(lsame(trans, "C")) {
+  if !notran && !lsame(trans, "T") && !lsame(trans, "C") {
     info = -1
   } else if n < 0 {
     info = -2
   } else if nrhs < 0 {
     info = -3
-  } else if lda < (i_max(1, n)) {
+  } else if lda < i_max(1, n) {
     info = -5
-  } else if ldb_ < (i_max(1, n)) {
+  } else if ldb_ < i_max(1, n) {
     info = -8
   }
   if info != 0 {
     xerbla("DGETRS", -info)
     return info
   }
-  if (n == 0) || (nrhs == 0) {
+  if n == 0 || nrhs == 0 {
     return info
   }
   if notran {
     dlaswp(nrhs, b, 0, ldb_, 1, n, ipiv, 1)
-    dtrsm("Left", "Lower", "No transpose", "Unit", n, nrhs, dgetrs_one, a, 0, lda, b, 0, ldb_)
-    dtrsm("Left", "Upper", "No transpose", "Non-unit", n, nrhs, dgetrs_one, a, 0, lda, b, 0, ldb_)
+    dtrsm(
+      "Left", "Lower", "No transpose", "Unit", n, nrhs, dgetrs_one, a, 0, lda, b,
+      0, ldb_,
+    )
+    dtrsm(
+      "Left", "Upper", "No transpose", "Non-unit", n, nrhs, dgetrs_one, a, 0, lda,
+      b, 0, ldb_,
+    )
   } else {
-    dtrsm("Left", "Upper", "Transpose", "Non-unit", n, nrhs, dgetrs_one, a, 0, lda, b, 0, ldb_)
-    dtrsm("Left", "Lower", "Transpose", "Unit", n, nrhs, dgetrs_one, a, 0, lda, b, 0, ldb_)
-    dlaswp(nrhs, b, 0, ldb_, 1, n, ipiv, (-1))
+    dtrsm(
+      "Left", "Upper", "Transpose", "Non-unit", n, nrhs, dgetrs_one, a, 0, lda, b,
+      0, ldb_,
+    )
+    dtrsm(
+      "Left", "Lower", "Transpose", "Unit", n, nrhs, dgetrs_one, a, 0, lda, b, 0,
+      ldb_,
+    )
+    dlaswp(nrhs, b, 0, ldb_, 1, n, ipiv, -1)
   }
   info
 }

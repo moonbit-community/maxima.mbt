@@ -2,16 +2,22 @@
 // src/numerical/slatec/dbesi.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dbesi_rttpi : Double = 0.398942280401433
 
 ///|
-let dbesi_inlim : Int = 80
+let dbesi_inlim : Int32 = 80
 
 ///|
 /// Translated from SLATEC routine DBESI (numerical/slatec/dbesi.lisp).
-pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Double], nz : Int) -> Int {
+pub fn dbesi(
+  x : Double,
+  alpha : Double,
+  kode : Int32,
+  n : Int32,
+  y : FixedArray[Double],
+  nz : Int32,
+) -> Int32 {
   let mut nz = nz
   let temp : FixedArray[Double] = FixedArray::make(3, 0.0)
   let mut ain : Double = 0.0
@@ -52,17 +58,17 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
   let mut xo2 : Double = 0.0
   let mut xo2l : Double = 0.0
   let mut z : Double = 0.0
-  let mut i : Int = 0
-  let mut ialp : Int = 0
-  let mut in_ : Int = 0
-  let mut is_ : Int = 0
-  let mut i1 : Int = 0
-  let mut k : Int = 0
-  let mut kk : Int = 0
-  let mut km : Int = 0
-  let mut kt : Int = 0
-  let mut nn : Int = 0
-  let mut ns : Int = 0
+  let mut i : Int32 = 0
+  let mut ialp : Int32 = 0
+  let mut in_ : Int32 = 0
+  let mut is_ : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut km : Int32 = 0
+  let mut kt : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut ns : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -71,11 +77,11 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         kt = 1
         ra = d1mach(3)
         tol = d_max(ra, 1.0e-15)
-        i1 = -(i1mach(15))
+        i1 = -i1mach(15)
         gln = d1mach(5)
-        elim = 2.303 * (((i1.to_double()) * gln) - 3.0)
-        i1 = (i1mach(14)) + 1
-        tolln = (2.303 * gln) * (i1.to_double())
+        elim = 2.303 * (i1.to_double() * gln - 3.0)
+        i1 = i1mach(14) + 1
+        tolln = 2.303 * gln * i1.to_double()
         tolln = d_min(tolln, 34.5388)
         let aif3 = n - 1
         if aif3 < 0 {
@@ -98,7 +104,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
       }
       2 => {
         nn = n
-        if (kode < 1) || (kode > 2) {
+        if kode < 1 || kode > 2 {
           pc2 = 45
           continue tb1~
         }
@@ -161,8 +167,8 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
           continue tb1~
         }
         ialp = f_int(alpha)
-        fni = ((ialp + n) - 1).to_double()
-        fnf = alpha - (ialp.to_double())
+        fni = (ialp + n - 1).to_double()
+        fnf = alpha - ialp.to_double()
         dfn = fni + fnf
         fnu = dfn
         in_ = 0
@@ -170,7 +176,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         sxo2 = xo2 * xo2
         etx = (kode - 1).to_double()
         sx = etx * x
-        if sxo2 <= (fnu + 1.0) {
+        if sxo2 <= fnu + 1.0 {
           pc2 = 8
           continue tb1~
         }
@@ -178,19 +184,19 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
           pc2 = 10
           continue tb1~
         }
-        fn_ = (0.55 * fnu) * fnu
+        fn_ = 0.55 * fnu * fnu
         fn_ = d_max(17.0, fn_)
         if x >= fn_ {
           pc2 = 35
           continue tb1~
         }
-        ans = d_max((36.0 - fnu), 0.0)
+        ans = d_max(36.0 - fnu, 0.0)
         ns = f_int(ans)
-        fni = fni + (ns.to_double())
+        fni = fni + ns.to_double()
         dfn = fni + fnf
         fn_ = dfn
         is_ = kt
-        km = (n - 1) + ns
+        km = n - 1 + ns
         if km > 0 {
           is_ = 3
         }
@@ -211,12 +217,12 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         continue tb1~
       }
       9 => {
-        fni = fni + (ns.to_double())
+        fni = fni + ns.to_double()
         dfn = fni + fnf
         fn_ = dfn
         fnp1 = fn_ + 1.0
         is_ = kt
-        if ((n - 1) + ns) > 0 {
+        if n - 1 + ns > 0 {
           is_ = 3
         }
         pc2 = 19
@@ -224,7 +230,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
       }
       10 => {
         xo2l = f_log(xo2)
-        ns = f_int((sxo2 - fnu))
+        ns = f_int(sxo2 - fnu)
         pc2 = 9
         continue tb1~
       }
@@ -238,9 +244,9 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
           continue tb1~
         }
         z = x / alpha
-        ra = f_sqrt((1.0 + (z * z)))
-        gln = f_log(((1.0 + ra) / z))
-        t_ = (ra * (1.0 - etx)) + (etx / (z + ra))
+        ra = f_sqrt(1.0 + z * z)
+        gln = f_log((1.0 + ra) / z)
+        t_ = ra * (1.0 - etx) + etx / (z + ra)
         arg = alpha * (t_ - gln)
         if arg > elim {
           pc2 = 49
@@ -255,15 +261,15 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
       }
       12 => {
         z = x / fn_
-        ra = f_sqrt((1.0 + (z * z)))
-        gln = f_log(((1.0 + ra) / z))
-        t_ = (ra * (1.0 - etx)) + (etx / (z + ra))
+        ra = f_sqrt(1.0 + z * z)
+        gln = f_log((1.0 + ra) / z)
+        t_ = ra * (1.0 - etx) + etx / (z + ra)
         arg = fn_ * (t_ - gln)
         pc2 = 13
         continue tb1~
       }
       13 => {
-        if arg < (-elim) {
+        if arg < -elim {
           pc2 = 23
           continue tb1~
         }
@@ -304,15 +310,15 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
           continue tb1~
         }
         z = x / fn_
-        ra = f_sqrt((1.0 + (z * z)))
-        gln = f_log(((1.0 + ra) / z))
-        t_ = (ra * (1.0 - etx)) + (etx / (z + ra))
+        ra = f_sqrt(1.0 + z * z)
+        gln = f_log((1.0 + ra) / z)
+        t_ = ra * (1.0 - etx) + etx / (z + ra)
         arg = fn_ * (t_ - gln)
         pc2 = 18
         continue tb1~
       }
       18 => {
-        i1 = i_abs((3 - is_))
+        i1 = i_abs(3 - is_)
         i1 = i_max(i1, 1)
         flgik = 1.0
         let (mv7, mv8) = dasyik(x, fn_, kode, flgik, ra, arg, i1, temp, is_ - 1)
@@ -338,8 +344,8 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
       }
       19 => {
         gln = dlngam(fnp1)
-        arg = ((fn_ * xo2l) - gln) - sx
-        if arg < (-elim) {
+        arg = fn_ * xo2l - gln - sx
+        if arg < -elim {
           pc2 = 25
           continue tb1~
         }
@@ -361,9 +367,9 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         k = 1
         while cnt9 > 0 {
           s2 = t2 + s1
-          t_ = (t_ * sxo2) / s2
+          t_ = t_ * sxo2 / s2
           s = s + t_
-          if (d_abs(t_)) < tol {
+          if d_abs(t_) < tol {
             pc2 = 21
             continue tb1~
           }
@@ -397,7 +403,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         continue tb1~
       }
       22 => {
-        earg = (earg * fn_) / xo2
+        earg = earg * fn_ / xo2
         fni = fni - 1.0
         dfn = fni + fnf
         fn_ = dfn
@@ -467,8 +473,8 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         continue tb1~
       }
       28 => {
-        arg = (arg - xo2l) + (f_log(fnp1))
-        if arg < (-elim) {
+        arg = arg - xo2l + f_log(fnp1)
+        if arg < -elim {
           pc2 = 25
           continue tb1~
         }
@@ -502,7 +508,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         i = 1
         while cnt12 > 0 {
           s = s2
-          s2 = (tm * s2) + s1
+          s2 = tm * s2 + s1
           s1 = s
           dtm = dtm - 1.0
           tm = (dtm + fnf) * trx
@@ -513,7 +519,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         if nn == 1 {
           return nz
         }
-        y[(nn - 1) - 1] = s2
+        y[nn - 1 - 1] = s2
         if nn == 2 {
           return nz
         }
@@ -522,7 +528,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
       }
       32 => {
         y[nn - 1] = s1
-        y[(nn - 1) - 1] = s2
+        y[nn - 1 - 1] = s2
         if nn == 2 {
           return nz
         }
@@ -535,7 +541,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         i = 3
         while cnt13 > 0 {
           k = k - 1
-          y[(k - 2) - 1] = (tm * y[(k - 1) - 1]) + y[k - 1]
+          y[k - 2 - 1] = tm * y[k - 1 - 1] + y[k - 1]
           dtm = dtm - 1.0
           tm = (dtm + fnf) * trx
           i = i + 1
@@ -548,7 +554,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         return nz
       }
       35 => {
-        earg = dbesi_rttpi / (f_sqrt(x))
+        earg = dbesi_rttpi / f_sqrt(x)
         if kode == 2 {
           pc2 = 36
           continue tb1~
@@ -557,7 +563,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
           pc2 = 49
           continue tb1~
         }
-        earg = earg * (f_exp(x))
+        earg = earg * f_exp(x)
         pc2 = 36
         continue tb1~
       }
@@ -572,11 +578,11 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
       37 => {
         dx = fni + fni
         tm = 0.0
-        if (fni == 0.0) && ((d_abs(fnf)) < tol) {
+        if fni == 0.0 && d_abs(fnf) < tol {
           pc2 = 38
           continue tb1~
         }
-        tm = (4.0 * fnf) * ((fni + fni) + fnf)
+        tm = 4.0 * fnf * (fni + fni + fnf)
         pc2 = 38
         continue tb1~
       }
@@ -584,10 +590,10 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         dtm = dx * dx
         s1 = etx
         trx = dtm - 1.0
-        dx = (-(trx + tm)) / etx
+        dx = -(trx + tm) / etx
         t_ = dx
         s = 1.0 + dx
-        atol = tol * (d_abs(s))
+        atol = tol * d_abs(s)
         s2 = 1.0
         ak = 8.0
         let mut cnt14 = i_max(0, (25 - 1 + 1) / 1)
@@ -597,9 +603,9 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
           s2 = s2 + ak
           dx = dtm - s2
           ap = dx + tm
-          t_ = ((-t_) * ap) / s1
+          t_ = -t_ * ap / s1
           s = s + t_
-          if (d_abs(t_)) <= atol {
+          if d_abs(t_) <= atol {
             pc2 = 39
             continue tb1~
           }
@@ -624,13 +630,13 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         continue tb1~
       }
       40 => {
-        akm = d_max((3.0 - fn_), 0.0)
+        akm = d_max(3.0 - fn_, 0.0)
         km = f_int(akm)
-        tfn = fn_ + (km.to_double())
-        ta = (((gln + tfn) - 0.9189385332) + ((-0.0833333333) / tfn)) / (tfn + 0.5)
+        tfn = fn_ + km.to_double()
+        ta = (gln + tfn - 0.9189385332 + -0.0833333333 / tfn) / (tfn + 0.5)
         ta = xo2l - ta
-        tb = (-(1.0 + (((-1.0) * 1.0) / tfn))) / tfn
-        ain = (tolln / ((f_sqrt(((ta * ta) - (tolln * tb)))) - ta)) + 1.5
+        tb = -(1.0 + -1.0 * 1.0 / tfn) / tfn
+        ain = tolln / (f_sqrt(ta * ta - tolln * tb) - ta) + 1.5
         in_ = f_int(ain)
         in_ = in_ + km
         pc2 = 42
@@ -638,7 +644,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
       }
       41 => {
         t_ = 1.0 / (fn_ * ra)
-        ain = (tolln / (gln + (f_sqrt(((gln * gln) + (t_ * tolln)))))) + 1.5
+        ain = tolln / (gln + f_sqrt(gln * gln + t_ * tolln)) + 1.5
         in_ = f_int(ain)
         if in_ > dbesi_inlim {
           pc2 = 15
@@ -649,7 +655,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
       }
       42 => {
         trx = 2.0 / x
-        dtm = fni + (in_.to_double())
+        dtm = fni + in_.to_double()
         tm = (dtm + fnf) * trx
         ta = 0.0
         tb = tol
@@ -662,7 +668,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         i = 1
         while cnt15 > 0 {
           s = tb
-          tb = (tm * tb) + ta
+          tb = tm * tb + ta
           ta = s
           dtm = dtm - 1.0
           tm = (dtm + fnf) * trx
@@ -673,7 +679,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
           pc2 = 44
           continue tb1~
         }
-        ta = (ta / tb) * temp[3 - 1]
+        ta = ta / tb * temp[3 - 1]
         tb = temp[3 - 1]
         kk = 2
         in_ = ns
@@ -690,7 +696,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         if nn == 1 {
           return nz
         }
-        tb = (tm * tb) + ta
+        tb = tm * tb + ta
         k = nn - 1
         y[k - 1] = tb
         if nn == 2 {
@@ -702,7 +708,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         let mut cnt16 = i_max(0, (km - 1 + 1) / 1)
         i = 1
         while cnt16 > 0 {
-          y[(k - 1) - 1] = (tm * y[k - 1]) + y[(k + 1) - 1]
+          y[k - 1 - 1] = tm * y[k - 1] + y[k + 1 - 1]
           dtm = dtm - 1.0
           tm = (dtm + fnf) * trx
           k = k - 1
@@ -731,9 +737,7 @@ pub fn dbesi(x : Double, alpha : Double, kode : Int, n : Int, y : FixedArray[Dou
         xermsg("SLATEC", "DBESI", "OVERFLOW, X TOO LARGE FOR KODE = 1.", 6, 1)
         return nz
       }
-      50 => {
-        return nz
-      }
+      50 => return nz
       _ => panic()
     }
   }

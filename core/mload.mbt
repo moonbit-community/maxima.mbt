@@ -29,7 +29,7 @@ fn mload__parse(s : String) -> Mload__Path {
   }
   let last = if n > 0 { parts[n - 1] } else { "" }
   if last == "" {
-    return { abs, dirs, name: None, type_: None }
+    return { abs, dirs, name: None, type_: None, }
   }
   // SBCL: the type is what follows the last dot, unless the dot starts the
   // name.
@@ -44,17 +44,17 @@ fn mload__parse(s : String) -> Mload__Path {
     {
       abs,
       dirs,
-      name: Some(last.substring(end=dot)),
-      type_: Some(last.substring(start=dot + 1)),
+      name: Some(last[:dot].to_owned()),
+      type_: Some(last[dot + 1:].to_owned()),
     }
   } else {
-    { abs, dirs, name: Some(last), type_: None }
+    { abs, dirs, name: Some(last), type_: None, }
   }
 }
 
 ///|
 fn mload__namestring(p : Mload__Path) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   if p.abs {
     sb.write_string("/")
   }
@@ -178,7 +178,7 @@ fn mload__cwd() -> String {
 ///|
 /// The absolute directory namestring for a parsed directory part.
 fn mload__dir_string(abs : Bool, dirs : Array[String]) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   if abs {
     sb.write_string("/")
   } else {
@@ -195,7 +195,13 @@ fn mload__dir_string(abs : Bool, dirs : Array[String]) -> String {
 ///|
 /// Remove "." and ".." components of an absolute namestring (TRUENAME).
 fn mload__normalize(s : String) -> String {
-  let p = mload__parse(if s.has_prefix("/") { s } else { mload__cwd() + "/" + s })
+  let p = mload__parse(
+    if s.has_prefix("/") {
+      s
+    } else {
+      mload__cwd() + "/" + s
+    },
+  )
   let dirs : Array[String] = []
   for d in p.dirs {
     if d == "." {
@@ -206,7 +212,7 @@ fn mload__normalize(s : String) -> String {
       dirs.push(d)
     }
   }
-  mload__namestring({ abs: true, dirs, name: p.name, type_: p.type_ })
+  mload__namestring({ abs: true, dirs, name: p.name, type_: p.type_, })
 }
 
 ///|
@@ -220,7 +226,7 @@ fn mload__expand_dirs(
   descend : (String) -> Bool raise,
 ) -> Array[String] raise {
   let out : Array[String] = []
-  fn go_(parent : String, i : Int) -> Unit raise {
+  fn go_(parent : String, i : Int32) -> Unit raise {
     if i >= dirs.length() {
       out.push(parent)
       return
@@ -265,7 +271,7 @@ fn mload__sorted_entries(dir : String) -> Array[String] {
 /// for a pattern without name and type, directories) matching it.
 fn mload__directory(
   pattern : String,
-  descend? : (String) -> Bool raise = _ => true,
+  descend~ : (String) -> Bool raise = _ => true,
 ) -> Array[String] raise {
   let p = mload__parse(pattern)
   let dirs = mload__expand_dirs(p.abs, p.dirs, descend)
@@ -274,10 +280,14 @@ fn mload__directory(
     match (p.name, p.type_) {
       (None, None) => out.push(d)
       _ =>
-        if !(
-            mload__opt_wild(p.name) || mload__opt_wild(p.type_)
-          ) {
-          let f = d + mload__namestring({ abs: false, dirs: [], name: p.name, type_: p.type_ })
+        if !(mload__opt_wild(p.name) || mload__opt_wild(p.type_)) {
+          let f = d +
+            mload__namestring({
+              abs: false,
+              dirs: [],
+              name: p.name,
+              type_: p.type_,
+            })
           if probe_file(f) {
             out.push(mload__normalize(f))
           }
@@ -309,7 +319,7 @@ fn mload__opt_wild(s : String?) -> Bool {
 ///|
 /// COMBINE-PATH (cl-info.lisp): join path components with "/".
 fn mload__combine_path(parts : Array[Value]) -> String raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for i = 0; i < parts.length(); i = i + 1 {
     let s = mload__str(parts[i])
     if i > 0 && !sb.to_string().has_suffix("/") {
@@ -325,7 +335,7 @@ fn mload__combine_path(parts : Array[Value]) -> String raise {
 /// (re-signalled when the special ERRSET is true).  Maxima errors and
 /// control transfers pass through.
 fn mload__errset(f : () -> Value raise) -> Value? raise {
-  f() catch {
+  try f() catch {
     e if suprv1__control_transfer(e) => raise e
     e if is_maxima_error(e) => raise e
     e => if symval(q_errset).truthy() { raise e } else { None }
@@ -342,9 +352,11 @@ fn load_and_tell(filename : Value) -> Value raise {
 
 ///|
 fn errset_namestring(x : Value) -> Value raise {
-  with_special(q_errset, Nil, () => match mload__errset(() => Str(mload__str(x))) {
-    Some(v) => list1(v)
-    None => Nil
+  with_special(q_errset, Nil, () => {
+    match mload__errset(() => Str(mload__str(x))) {
+      Some(v) => list1(v)
+      None => Nil
+    }
   })
 }
 
@@ -361,7 +373,7 @@ fn get_dirs(path : Value) -> Value raise {
 fn unix_like_basename(path : Value) -> Value raise {
   let mut s = mload__str(path)
   if s.has_suffix("/") {
-    s = s.substring(end=s.length() - 1)
+    s = s[:s.length() - 1].to_owned()
   }
   let mut pos = -1
   for i = s.length() - 1; i >= 0; i = i - 1 {
@@ -370,7 +382,7 @@ fn unix_like_basename(path : Value) -> Value raise {
       break
     }
   }
-  Str(s.substring(start=pos + 1))
+  Str(s[pos + 1:].to_owned())
 }
 
 ///|
@@ -378,11 +390,11 @@ fn unix_like_basename(path : Value) -> Value raise {
 fn unix_like_dirname(path : Value) -> Value raise {
   let mut s = mload__str(path)
   if s.has_suffix("/") {
-    s = s.substring(end=s.length() - 1)
+    s = s[:s.length() - 1].to_owned()
   }
   for i = s.length() - 1; i >= 0; i = i - 1 {
     if s[i] == '/' || s[i] == '\\' {
-      return Str(s.substring(end=i))
+      return Str(s[:i].to_owned())
     }
   }
   Str(".")
@@ -479,8 +491,8 @@ fn d_batchload(filename_or_stream : Value) -> Value raise {
 ///|
 fn batchload_stream(
   in_stream : Value,
-  autoloading_p? : Value = Nil,
-  truename? : Value = Nil,
+  autoloading_p~ : Value = Nil,
+  truename~ : Value = Nil,
 ) -> Value raise {
   with_specials(
     [(q_d_load_pathname, Nil), (q_noevalargs, Nil), (q_ear_read_base, Fix(10L))],
@@ -507,9 +519,9 @@ fn batchload_stream(
       cleanup() |> ignore
       newline(in_stream) |> ignore
       while true {
-        let expr = with_special(q_ear_prompt_on_read_hang, Nil, () => mread(
-          list([in_stream, Nil]),
-        ))
+        let expr = with_special(q_ear_prompt_on_read_hang, Nil, () => {
+          mread(list([in_stream, Nil]))
+        })
         if !(expr.truthy() && consp(expr)) {
           break
         }
@@ -569,9 +581,13 @@ fn d_load(filename : Value) -> Value raise {
 fn mload__string_member(typ : Value, l : Value) -> Bool {
   match typ {
     Str(s) =>
-      l.iter().any(x => match x {
-        Str(y) => y == s
-        _ => false
+      l
+      .iter()
+      .any(x => {
+        match x {
+          Str(y) => y == s
+          _ => false
+        }
       })
     _ => false
   }
@@ -592,7 +608,7 @@ fn d_file_type(fil : Value) -> Value raise {
 ///|
 fn d_pathname_directory(path : Value) -> Value raise {
   let p = mload__parse(mload__str(path))
-  Str(mload__namestring({ abs: p.abs, dirs: p.dirs, name: None, type_: None }))
+  Str(mload__namestring({ abs: p.abs, dirs: p.dirs, name: None, type_: None, }))
 }
 
 ///|
@@ -635,13 +651,15 @@ fn generic_autoload(file : Value) -> Value raise {
   let bin_ext = ""
   let lisp_p = match mload__parse(path).type_ {
     Some(typ) =>
-      typ.to_lower() == bin_ext || typ.to_lower() == "lisp" || typ.to_lower() == "lsp"
+      typ.to_lower() == bin_ext ||
+      typ.to_lower() == "lisp" ||
+      typ.to_lower() == "lsp"
     None => false
   }
   if lisp_p {
-    with_specials([(q_ear_read_base, Fix(10L)), (q_ear_print_base, Fix(10L))], () => suprv1__load_lisp_file(
-      path,
-    ))
+    with_specials([(q_ear_read_base, Fix(10L)), (q_ear_print_base, Fix(10L))], () => {
+      suprv1__load_lisp_file(path)
+    })
   } else {
     d_load(Str(path))
   }
@@ -651,9 +669,11 @@ fn generic_autoload(file : Value) -> Value raise {
 fn d_directory(path : Value) -> Value raise {
   cons(
     list1(q_mlist),
-    list(mload__directory(mload__str(d_filename_merge(list1(path)))).map(s => Str(
-      s,
-    ))),
+    list(
+      mload__directory(mload__str(d_filename_merge(list1(path)))).map(s => {
+        Str(s)
+      }),
+    ),
   )
 }
 
@@ -672,7 +692,10 @@ fn d_setup_autoload(filename : Value, functions : Value) -> Value raise {
 ///|
 /// giving a second argument makes it use demo mode, ie pause after
 /// evaluation of each command line
-fn d_batch(filename_or_stream : Value, demo? : Value = q_kw_batch) -> Value raise {
+fn d_batch(
+  filename_or_stream : Value,
+  demo~ : Value = q_kw_batch,
+) -> Value raise {
   // Try to get rid of testsuite failures on machines that are low on RAM.
   d_garbage_collect() |> ignore
   let possible = list([q_kw_demo, q_kw_batch, q_kw_test])
@@ -722,7 +745,11 @@ fn d_demo(filename : Value) -> Value raise {
 }
 
 ///|
-fn batch_stream(in_stream : Value, demo : Value, truename? : Value = Nil) -> Value raise {
+fn batch_stream(
+  in_stream : Value,
+  demo : Value,
+  truename~ : Value = Nil,
+) -> Value raise {
   with_specials([(q_d_load_pathname, Nil), (q_ear_read_base, Fix(10L))], () => {
     let stream_truename = if truename.truthy() {
       truename
@@ -752,10 +779,9 @@ fn batch_stream(in_stream : Value, demo : Value, truename? : Value = Nil) -> Val
       if !symval(q_ear_maxima_quiet).truthy() {
         suprv1__fmt(t, "~%read and interpret ~A~%", [rep]) |> ignore
       }
-      catch_tag(q_macsyma_quit, () => continue_(
-        input_stream=in_stream,
-        batch_or_demo_flag=demo,
-      ))
+      catch_tag(q_macsyma_quit, () => {
+        continue_(input_stream=in_stream, batch_or_demo_flag=demo)
+      })
       |> ignore
       set(q_d_linenum, num_add(symval(q_d_linenum), Fix(1L))) |> ignore
       rep
@@ -839,11 +865,7 @@ fn d_bfloat_approx_equal(a : Value, b : Value) -> Value raise {
       expt(Fix(2L), num_sub(car(last(b)), Fix(1L))),
     ),
   )
-  let m = if rationalp(m) {
-    div(numerator(m), denominator(m))
-  } else {
-    m
-  }
+  let m = if rationalp(m) { div(numerator(m), denominator(m)) } else { m }
   lbool(eq(t, mgqp(m, take(list1(q_mabs), [sub(a, b)]))))
 }
 
@@ -989,7 +1011,11 @@ fn print_test_batch_problem(
       },
       '*',
     )
-    suprv1__fmt(out, "~%~A~A~A~%", [Str(stars_left), Str(center), Str(stars_right)])
+    suprv1__fmt(out, "~%~A~A~A~%", [
+      Str(stars_left),
+      Str(center),
+      Str(stars_right),
+    ])
     |> ignore
     suprv1__fmt(out, "~%Input:~%", []) |> ignore
     displa(input)
@@ -1007,9 +1033,9 @@ fn test_batch(
   filename : Value,
   expected_errors : Value,
   out? : Value,
-  show_expected? : Value = Nil,
-  show_all? : Value = Nil,
-  showtime? : Value = Nil,
+  show_expected~ : Value = Nil,
+  show_all~ : Value = Nil,
+  showtime~ : Value = Nil,
 ) -> (Value, Value, Value, Value) raise {
   let out = match out {
     Some(o) => o
@@ -1047,7 +1073,8 @@ fn test_batch(
         }
         if error_log.truthy() {
           let shown : Value = match error_log_file {
-            Some(f) => Str("#<FD-STREAM for \"file " + mload__normalize(f) + "\">")
+            Some(f) =>
+              Str("#<FD-STREAM for \"file " + mload__normalize(f) + "\">")
             None => error_log
           }
           suprv1__fmt(t, "~%batch: write error log to ~a", [shown]) |> ignore
@@ -1097,28 +1124,19 @@ fn test_batch(
         let tmp_output = make_string_output_stream()
         let save_output = symval(standard_output)
         set(standard_output, tmp_output) |> ignore
-        let mut test_start_run_time : Value = Fix(0L)
-        let mut test_start_real_time : Value = Fix(0L)
-        let mut test_end_run_time : Value = Fix(0L)
-        let mut test_end_real_time : Value = Fix(0L)
-        let result = (fn() -> Value raise {
-          test_start_run_time = macsys__run_time()
-          test_start_real_time = macsys__real_time()
-          let r = with_special(q_d_errormsg, t, () => meval_star(
-            list([list1(q_d_errcatch), third(expr)]),
-          ))
+        let (result, start_run, start_real, end_run, end_real) = {
+          defer set(standard_output, save_output) |> ignore
+          let start_run = macsys__run_time()
+          let start_real = macsys__real_time()
+          let r = with_special(q_d_errormsg, t, () => {
+            meval_star(list([list1(q_d_errcatch), third(expr)]))
+          })
           let r = if d_emptyp(r).truthy() { q_error_catch } else { second(r) }
-          test_end_run_time = macsys__run_time()
-          test_end_real_time = macsys__real_time()
+          let end_run = macsys__run_time()
+          let end_real = macsys__real_time()
           set(q_d_op_pct, r) |> ignore
-          r
-        })() catch {
-          e => {
-            set(standard_output, save_output) |> ignore
-            raise e
-          }
+          (r, start_run, start_real, end_run, end_real)
         }
-        set(standard_output, save_output) |> ignore
         let next = mread(list([strm, q_eof]))
         if eq(next, q_eof) {
           merr("batch: missing expected result in test script.", []) |> ignore
@@ -1148,11 +1166,11 @@ fn test_batch(
           if eq(showtime, q_d_all) {
             suprv1__fmt(out, "~%Time:  ~,3F sec (~,3F elapsed)", [
               Flo(
-                to_double(num_sub(test_end_run_time, test_start_run_time)) /
+                to_double(num_sub(end_run, start_run)) /
                 macsys__units_per_second,
               ),
               Flo(
-                to_double(num_sub(test_end_real_time, test_start_real_time)) /
+                to_double(num_sub(end_real, start_real)) /
                 macsys__units_per_second,
               ),
             ])
@@ -1187,18 +1205,16 @@ fn test_batch(
           all_differences = cons(int(i), all_differences)
           displa(next_result) |> ignore
           if collect.truthy() && error_log.truthy() {
-            with_special(q_ear_print_base, Fix(10L), () => suprv1__fmt(
-              error_log,
-              "/* Problem ~A~A */~%",
-              [
+            with_special(q_ear_print_base, Fix(10L), () => {
+              suprv1__fmt(error_log, "/* Problem ~A~A */~%", [
                 int(i),
                 if problem_lineno.truthy() {
                   Str(format_to_string(" (line ~S)", [problem_lineno]))
                 } else {
                   Str("")
                 },
-              ],
-            ))
+              ])
+            })
             |> ignore
             mgrind(third(expr), error_log) |> ignore
             list_variable_bindings(third(expr), str=error_log) |> ignore
@@ -1241,23 +1257,25 @@ fn test_batch(
       } else {
         ""
       }
-      let report_unexpected = () => if unexpected_pass.truthy() {
-        let (plural, was_were) = if length(unexpected_pass) > 1 {
-          ("s", "were")
-        } else {
-          ("", "was")
+      let report_unexpected = () => {
+        if unexpected_pass.truthy() {
+          let (plural, was_were) = if length(unexpected_pass) > 1 {
+            ("s", "were")
+          } else {
+            ("", "was")
+          }
+          suprv1__fmt(
+            t,
+            "~%The following ~A problem~A passed but ~A expected to fail: ~A~%",
+            [
+              int(length(unexpected_pass)),
+              Str(plural),
+              Str(was_were),
+              reverse(unexpected_pass),
+            ],
+          )
+          |> ignore
         }
-        suprv1__fmt(
-          t,
-          "~%The following ~A problem~A passed but ~A expected to fail: ~A~%",
-          [
-            int(length(unexpected_pass)),
-            Str(plural),
-            Str(was_were),
-            reverse(unexpected_pass),
-          ],
-        )
-        |> ignore
       }
       if all_differences is Nil {
         suprv1__fmt(t, "~a/~a tests passed~a~%~A", [
@@ -1303,7 +1321,7 @@ fn test_batch(
 
 ///|
 /// to keep track of global values during the error:
-fn list_variable_bindings(expr : Value, str? : Value = Nil) -> Value raise {
+fn list_variable_bindings(expr : Value, str~ : Value = Nil) -> Value raise {
   let c = Collector::new()
   for v in cdr(d_listofvars(expr)).iter() {
     if member_equal(v, symval(q_d_values)).truthy() {
@@ -1357,7 +1375,7 @@ fn load_relative_templates(templates : Value) -> Value raise {
 fn mload__delete_duplicates(l : Value) -> Value {
   let c = Collector::new()
   let mut x = l
-  while x is Cons({ car: e, cdr: rest }) {
+  while x is Cons({ car: e, cdr: rest, }) {
     if !member_equal(e, rest).truthy() {
       c.add(e)
     }
@@ -1367,10 +1385,10 @@ fn mload__delete_duplicates(l : Value) -> Value {
 }
 
 ///|
-fn d_file_search(name : Value, paths? : Value = Nil) -> Value raise {
+fn d_file_search(name : Value, paths~ : Value = Nil) -> Value raise {
   let mut name = name
   if symbolp(name) && symbol_name(name).has_prefix("$") {
-    name = Str(princ_to_string(name).substring(start=1))
+    name = Str(princ_to_string(name)[1:].to_owned())
   }
   if symbolp(name) {
     name = Str(symbol_name(name))
@@ -1450,7 +1468,7 @@ fn parent_directory(path : Value) -> Value raise {
   if dir.dirs.length() > 0 && (dir.abs || dir.dirs.length() > 1) {
     let dirs = dir.dirs.copy()
     dirs.pop() |> ignore
-    Str(mload__namestring({ abs: dir.abs, dirs, name: None, type_: None }))
+    Str(mload__namestring({ abs: dir.abs, dirs, name: None, type_: None, }))
   } else {
     Nil
   }
@@ -1519,7 +1537,13 @@ fn create_empty_file(path : Value) -> Value raise {
 
 ///|
 fn test_directory_cached_dir_base() -> Value raise {
-  Str(mload__combine_path([symval(q_ear_maxima_userdir), Str("test-directory-cached"), Str("")]))
+  Str(
+    mload__combine_path([
+      symval(q_ear_maxima_userdir),
+      Str("test-directory-cached"),
+      Str(""),
+    ]),
+  )
 }
 
 ///|
@@ -1557,7 +1581,7 @@ fn check_directory_cached() -> Value raise {
 /// Returns a pathname for PATH with :NAME, :TYPE and :VERSION set to NIL.
 fn pathname_without_file_components(path : Value) -> Value raise {
   let p = mload__parse(mload__str(path))
-  Str(mload__namestring({ abs: p.abs, dirs: p.dirs, name: None, type_: None }))
+  Str(mload__namestring({ abs: p.abs, dirs: p.dirs, name: None, type_: None, }))
 }
 
 ///|
@@ -1581,11 +1605,11 @@ fn pathname_directory_prefix_p(p1 : Value, p2 : Value) -> Value raise {
 /// to be searched and files to be returned during file search.
 fn make_directory_cached_filterp() -> Value raise {
   let ignore_dirs = cdr(symval(q_d_file_search_ignore_dirs))
-  let opt = (f : () -> Value raise) => match mload__errset(() => ensure_pathname_as_directory(
-      f(),
-    )) {
-    Some(v) => v
-    None => Nil
+  let opt = (f : () -> Value raise) => {
+    match mload__errset(() => ensure_pathname_as_directory(f())) {
+      Some(v) => v
+      None => Nil
+    }
   }
   let test_dir_base = opt(() => test_directory_cached_dir_base())
   let obj_dir_base = opt(() => maxima_objdir_base())
@@ -1594,19 +1618,23 @@ fn make_directory_cached_filterp() -> Value raise {
     let path = arg(args, 0)
     let dir = pathname_without_file_components(path)
     let p = mload__parse(mload__str(dir))
-    let ignored = p.dirs.iter().any(part => mload__string_member(Str(part), ignore_dirs))
-    let pre = (a : Value, b : Value) => a.truthy() &&
-      b.truthy() &&
-      pathname_directory_prefix_p(a, b).truthy()
+    let ignored = p.dirs
+      .iter()
+      .any(part => mload__string_member(Str(part), ignore_dirs))
+    let pre = (a : Value, b : Value) => {
+      a.truthy() && b.truthy() && pathname_directory_prefix_p(a, b).truthy()
+    }
     if !ignored &&
       !pre(test_dir_base, dir) &&
       !(pre(obj_dir_base, dir) && !pre(dir, obj_dir) && !pre(obj_dir, dir)) {
       t
     } else {
       if symval(q_ear_debug_directory_cached).truthy() {
-        suprv1__fmt(symval(q_ear_debug_io), "directory-cached: ignore \"~A\"~%", [
-          path,
-        ])
+        suprv1__fmt(
+          symval(q_ear_debug_io),
+          "directory-cached: ignore \"~A\"~%",
+          [path],
+        )
         |> ignore
       }
       Nil
@@ -1617,13 +1645,15 @@ fn make_directory_cached_filterp() -> Value raise {
 ///|
 /// Behaves like DIRECTORY, but speeds up the search using a cache (which
 /// the port never enables, see the file header).
-fn directory_cached(path : Value, mtime_cache : Value, filterp? : Value) -> Value raise {
+fn directory_cached(
+  path : Value,
+  mtime_cache : Value,
+  filterp? : Value,
+) -> Value raise {
   ignore(mtime_cache)
   if eq(symval(q_d_file_search_cache), q_d_auto) &&
-    !(
-      eq(symval(q_ear_test_directory_cached_result), t) ||
-      symval(q_ear_test_directory_cached_result) is Nil
-    ) {
+    !(eq(symval(q_ear_test_directory_cached_result), t) ||
+    symval(q_ear_test_directory_cached_result) is Nil) {
     // Check whether the cache can be used.
     set(q_ear_test_directory_cached_result, check_directory_cached()) |> ignore
   }
@@ -1654,7 +1684,11 @@ fn new_file_search(name : Value, template : Value) -> Value raise {
   // the filename contains a type (e.g. ".mac").
   let merged_pathnames = mload__delete_duplicates(
     mapcar(
-      p => Str(mload__namestring(mload__merge(filename, mload__parse(mload__str(p))))),
+      p => {
+        Str(
+          mload__namestring(mload__merge(filename, mload__parse(mload__str(p)))),
+        )
+      },
       template,
     ),
   )
@@ -1671,7 +1705,7 @@ fn new_file_search(name : Value, template : Value) -> Value raise {
       let arr = list_to_array(pathnames).map(v => lstring(v))
       arr.sort()
       if arr.length() != 1 {
-        let sb = StringBuilder::new()
+        let sb = StringBuilder::StringBuilder()
         sb.write_string(
           "More than one file matches.  Selecting the first file from:",
         )
@@ -1709,7 +1743,7 @@ fn enable_some_lisp_warnings() -> Value raise {
 /// Like stripdollar, but less heavy.
 fn simple_remove_dollarsign(x : Value) -> Value raise {
   if symbolp(x) {
-    Str(princ_to_string(x).substring(start=1))
+    Str(slice_code_units(princ_to_string(x), 1))
   } else {
     x
   }
@@ -1824,13 +1858,13 @@ fn validate_given_tests(tests : Value, share_tests_p : Value) -> Value raise {
 ///|
 /// Run the testsuite.
 fn d_run_testsuite(
-  tests? : Value = Nil,
-  display_all? : Value = Nil,
-  display_known_bugs? : Value = Nil,
-  share_tests? : Value = Nil,
-  time? : Value = Nil,
-  debug_? : Value = Nil,
-  answers_from_file? : Value = t,
+  tests~ : Value = Nil,
+  display_all~ : Value = Nil,
+  display_known_bugs~ : Value = Nil,
+  share_tests~ : Value = Nil,
+  time~ : Value = Nil,
+  debug_~ : Value = Nil,
+  answers_from_file~ : Value = t,
 ) -> (Value, Value) raise {
   enable_some_lisp_warnings() |> ignore
   suprv1__fmt(t, "Testsuite run for ~a ~a:~%", [
@@ -1911,7 +1945,11 @@ fn d_run_testsuite(
       if debug_.truthy() {
         with_special(q_d_stringdisp, t, () => {
           mformat(
-            list([t, Str("$testsuite_files = ~M~%"), symval(q_d_testsuite_files)]),
+            list([
+              t,
+              Str("$testsuite_files = ~M~%"),
+              symval(q_d_testsuite_files),
+            ]),
           )
           |> ignore
           mformat(
@@ -1925,9 +1963,9 @@ fn d_run_testsuite(
         |> ignore
       }
       if debug_.truthy() {
-        with_special(q_d_stringdisp, t, () => mformat(
-          list([t, Str("tests-to-run = ~M~%"), tests_to_run]),
-        ))
+        with_special(q_d_stringdisp, t, () => {
+          mformat(list([t, Str("tests-to-run = ~M~%"), tests_to_run]))
+        })
         |> ignore
       }
       if tests_to_run is Nil {
@@ -1964,7 +2002,7 @@ fn d_run_testsuite(
         )
         suprv1__fmt(t, "Running tests in ~a: ", [
           if symbolp(test_file) {
-            Str(princ_to_string(test_file).substring(start=1))
+            Str(slice_code_units(princ_to_string(test_file), 1))
           } else {
             test_file
           },
@@ -1991,7 +2029,10 @@ fn d_run_testsuite(
               errs = cons(cons(filename, rest(diff)), errs)
             }
             if rest(upass).truthy() {
-              unexpected_pass = cons(cons(filename, rest(upass)), unexpected_pass)
+              unexpected_pass = cons(
+                cons(filename, rest(upass)),
+                unexpected_pass,
+              )
             }
           }
           t
@@ -2023,7 +2064,11 @@ fn d_run_testsuite(
       suprv1__fmt(
         {
           let to = symval(sym("*trace-output*"))
-          if to is Stream(_) { to } else { t }
+          if to is Stream(_) {
+            to
+          } else {
+            t
+          }
         },
         "Evaluation took:~%  ~,3F seconds of real time~%  ~,6F seconds of total run time~%",
         [Flo(real), Flo(run)],
@@ -2039,7 +2084,10 @@ fn d_run_testsuite(
 
 ///|
 fn init_mload() -> Unit raise {
-  defvar_init(q_d_file_type_lisp, list([list1(q_mlist), Str("l"), Str("lsp"), Str("lisp")]))
+  defvar_init(
+    q_d_file_type_lisp,
+    list([list1(q_mlist), Str("l"), Str("lsp"), Str("lisp")]),
+  )
   defvar_init(
     q_d_file_type_maxima,
     list([
@@ -2100,7 +2148,11 @@ fn init_mload() -> Unit raise {
     lfunc("file_search_cache-assign", args => {
       let val = arg(args, 1)
       if !(val is Nil || eq(val, t) || eq(val, q_d_auto)) {
-        mseterr(arg(args, 0), val, reason=Str("must be one of: false, true, auto"))
+        mseterr(
+          arg(args, 0),
+          val,
+          reason=Str("must be one of: false, true, auto"),
+        )
         |> ignore
       }
       Nil

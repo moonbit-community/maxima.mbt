@@ -21,7 +21,7 @@
 // MULTIPLE-VALUE-BIND on (MCALL rule expr).
 
 ///|
-let matcom__mv_fns : Map[String, (Array[Value]) -> (Value, Value) raise] = Map::new()
+let matcom__mv_fns : Map[String, (Array[Value]) -> (Value, Value) raise] = Map([])
 
 ///|
 let matcom__fn_counter : Ref[Int32] = { val: 0, }
@@ -71,7 +71,11 @@ fn matcom__mcall_mv(f : Value, args : Array[Value]) -> (Value, Value) raise {
 /// `(meta-fset name lambda-form)` when META-PROP-P (the translator asks for
 /// the definitions as Lisp code); otherwise the rule function is installed
 /// as a closure by `fset`.
-fn matcom__meta_fset(name : Value, lambda_form : () -> Value raise, fset : () -> Unit) -> Unit raise {
+fn matcom__meta_fset(
+  name : Value,
+  lambda_form : () -> Value raise,
+  fset : () -> Unit,
+) -> Unit raise {
   if symval(q_meta_prop_p).truthy() {
     meta_fset(name, lambda_form()) |> ignore
   } else {
@@ -81,7 +85,12 @@ fn matcom__meta_fset(name : Value, lambda_form : () -> Value raise, fset : () ->
 
 ///|
 /// `(catch 'match (prog TEM (declare (special . TEM)) ,@PRE ,@PROGRAM ,@POST))`
-fn matcom__catch_prog(tem : Value, pre : Array[Value], program : Value, post : Value) -> Value {
+fn matcom__catch_prog(
+  tem : Value,
+  pre : Array[Value],
+  program : Value,
+  post : Value,
+) -> Value {
   list3(
     q_catch,
     list2(q_quote, q_match),
@@ -859,18 +868,22 @@ fn proc__doldefmatch(l : Value) -> Value raise {
   let ret = if boundlist.truthy() { cons(q_retlist, boundlist) } else { t }
   matcom__meta_fset(
     name,
-    () => list4(
-      q_lambda,
-      cons(a, args),
-      list2(q_declare, cons(q_special, cons(a, boundlist))),
-      matcom__catch_prog(tem, pre, program, list1(list2(q_return, ret))),
-    ),
-    () => matcom__fset_mv(name, fn(actuals) raise {
-      matcom__check_args(actuals, params.length())
-      let pb = bind_all(params.mapi((i, p) => (p, actuals[i])))
-      defer unbind_all(pb)
-      matcom__run_match(tem, pre, program, ret)
-    }),
+    () => {
+      list4(
+        q_lambda,
+        cons(a, args),
+        list2(q_declare, cons(q_special, cons(a, boundlist))),
+        matcom__catch_prog(tem, pre, program, list1(list2(q_return, ret))),
+      )
+    },
+    () => {
+      matcom__fset_mv(name, fn(actuals) raise {
+        matcom__check_args(actuals, params.length())
+        let pb = bind_all(params.mapi((i, p) => (p, actuals[i])))
+        defer unbind_all(pb)
+        matcom__run_match(tem, pre, program, ret)
+      })
+    },
   )
   meta_add2lnc(name, q_d_rules) |> ignore
   meta_mputprop(
@@ -975,7 +988,19 @@ fn proc__doltellsimp(l : Value) -> Value raise {
   let rname = name
   let tellsimp_form = fn() -> Value raise {
     let otherwise = if oldstuff.truthy() {
-      list2(t, list4(oldstuff, q_x, q_a2, if eq(rname, q_mtimes) || eq(rname, q_mplus) { q_a3 } else { t }))
+      list2(
+        t,
+        list4(
+          oldstuff,
+          q_x,
+          q_a2,
+          if eq(rname, q_mtimes) || eq(rname, q_mplus) {
+            q_a3
+          } else {
+            t
+          },
+        ),
+      )
     } else {
       list2(t, list3(q_eqtest, q_x, q_x))
     }
@@ -989,7 +1014,13 @@ fn proc__doltellsimp(l : Value) -> Value raise {
             list3(
               q_and,
               list2(q_not, q_dosimp),
-              list([q_member, list2(q_quote, q_simp), list2(q_cdar, q_x), kw("test"), list2(q_function, q_eq)]),
+              list([
+                q_member,
+                list2(q_quote, q_simp),
+                list2(q_cdar, q_x),
+                kw("test"),
+                list2(q_function, q_eq),
+              ]),
             ),
             q_x,
           ),
@@ -1008,7 +1039,11 @@ fn proc__doltellsimp(l : Value) -> Value raise {
               q_meval,
               list2(
                 q_quote,
-                list3(list1(if eq(rname, q_mtimes) { q_mexpt } else { q_mtimes }), q_ans, q_a2),
+                list3(
+                  list1(if eq(rname, q_mtimes) { q_mexpt } else { q_mtimes }),
+                  q_ans,
+                  q_a2,
+                ),
               ),
             ),
           ),
@@ -1040,7 +1075,10 @@ fn proc__doltellsimp(l : Value) -> Value raise {
                   t,
                   list3(
                     q_mapcar,
-                    list2(q_function, list3(q_lambda, list1(q_h), list3(q_simplifya, q_h, q_a3))),
+                    list2(
+                      q_function,
+                      list3(q_lambda, list1(q_h), list3(q_simplifya, q_h, q_a3)),
+                    ),
                     list2(q_cdr, q_x),
                   ),
                 ),
@@ -1057,59 +1095,61 @@ fn proc__doltellsimp(l : Value) -> Value raise {
       ]),
     )
   }
-  matcom__meta_fset(pgname, tellsimp_form, () => matcom__fset_mv(pgname, fn(args) raise {
-    // (lambda (x a2 a3) (declare (special x a2 a3)) (prog (ans a rule-hit) ...))
-    matcom__check_args(args, 3)
-    let lb = bind_all([(q_x, args[0]), (q_a2, args[1]), (q_a3, args[2])])
-    defer unbind_all(lb)
-    let pb = bind_all([(q_ans, Nil), (a, Nil)])
-    defer unbind_all(pb)
-    let a3 = symval(q_a3)
-    let x0 = symval(q_x)
-    set(
-      q_x,
-      cons(
-        car(x0),
-        set(
-          a,
-          if a3.truthy() {
-            cdr(x0)
-          } else {
-            mapcar(h => simplifya(h, a3), cdr(x0))
-          },
+  matcom__meta_fset(pgname, tellsimp_form, () => {
+    matcom__fset_mv(pgname, fn(args) raise {
+      // (lambda (x a2 a3) (declare (special x a2 a3)) (prog (ans a rule-hit) ...))
+      matcom__check_args(args, 3)
+      let lb = bind_all([(q_x, args[0]), (q_a2, args[1]), (q_a3, args[2])])
+      defer unbind_all(lb)
+      let pb = bind_all([(q_ans, Nil), (a, Nil)])
+      defer unbind_all(pb)
+      let a3 = symval(q_a3)
+      let x0 = symval(q_x)
+      set(
+        q_x,
+        cons(
+          car(x0),
+          set(
+            a,
+            if a3.truthy() {
+              cdr(x0)
+            } else {
+              mapcar(h => simplifya(h, a3), cdr(x0))
+            },
+          ),
         ),
-      ),
-    )
-    |> ignore
-    let (ans, rule_hit) = matcom__run_match(tem, pre, program, ret)
-    set(q_ans, ans) |> ignore
-    let x = symval(q_x)
-    let a2 = symval(q_a2)
-    let res = if !eq(rname, q_mtimes) && !eq(rname, q_mplus) {
-      if rule_hit.truthy() {
+      )
+      |> ignore
+      let (ans, rule_hit) = matcom__run_match(tem, pre, program, ret)
+      set(q_ans, ans) |> ignore
+      let x = symval(q_x)
+      let a2 = symval(q_a2)
+      let res = if !eq(rname, q_mtimes) && !eq(rname, q_mplus) {
+        if rule_hit.truthy() {
+          ans
+        } else if symval(q_dosimp) is Nil && memq(q_simp, cdar(x)).truthy() {
+          x
+        } else if oldstuff.truthy() {
+          funcall(oldstuff, [x, a2, t])
+        } else {
+          eqtest(x, x)
+        }
+      } else if equal(Fix(1L), a2) && rule_hit.truthy() {
         ans
-      } else if symval(q_dosimp) is Nil && memq(q_simp, cdar(x)).truthy() {
-        x
+      } else if rule_hit.truthy() {
+        if eq(rname, q_mtimes) {
+          meval(list3(list1(q_mexpt), q_ans, q_a2))
+        } else {
+          meval(list3(list1(q_mtimes), q_ans, q_a2))
+        }
       } else if oldstuff.truthy() {
-        funcall(oldstuff, [x, a2, t])
+        funcall(oldstuff, [x, a2, symval(q_a3)])
       } else {
         eqtest(x, x)
       }
-    } else if equal(Fix(1L), a2) && rule_hit.truthy() {
-      ans
-    } else if rule_hit.truthy() {
-      if eq(rname, q_mtimes) {
-        meval(list3(list1(q_mexpt), q_ans, q_a2))
-      } else {
-        meval(list3(list1(q_mtimes), q_ans, q_a2))
-      }
-    } else if oldstuff.truthy() {
-      funcall(oldstuff, [x, a2, symval(q_a3)])
-    } else {
-      eqtest(x, x)
-    }
-    (res, Nil)
-  }))
+      (res, Nil)
+    })
+  })
   meta_mputprop(pgname, list3(list1(q_mequal), pt, rhs), q_d_rule) |> ignore
   if mget(name, q_oldrules) is Nil {
     meta_mputprop(name, list1(get(name, q_operators)), q_oldrules) |> ignore
@@ -1200,7 +1240,9 @@ fn proc__doltellsimpafter(l : Value) -> Value raise {
   let rhs_form = memqargs(rhs)
   let announce = symval(q_d_announce_rules_firing).truthy()
   let rname = name
-  lisp_eval_form(list2(q_proclaim, list2(q_quote, list2(q_special, my_afterflag))))
+  lisp_eval_form(
+    list2(q_proclaim, list2(q_quote, list2(q_special, my_afterflag))),
+  )
   |> ignore
   let after_form = fn() -> Value raise {
     let ret = if announce {
@@ -1228,7 +1270,10 @@ fn proc__doltellsimpafter(l : Value) -> Value raise {
             list3(
               q_or,
               list2(q_atom, q_x),
-              list2(q_not, list3(q_eq, list2(q_caar, q_x), list2(q_quote, rname))),
+              list2(
+                q_not,
+                list3(q_eq, list2(q_caar, q_x), list2(q_quote, rname)),
+              ),
             ),
             list2(q_return, q_x),
           ),
@@ -1240,10 +1285,17 @@ fn proc__doltellsimpafter(l : Value) -> Value raise {
       list3(
         q_multiple_value_setq,
         list2(q_ans, q_rule_hit),
-        matcom__catch_prog(tem, [matcom__array_check(pt, q_x)], program, list1(ret)),
+        matcom__catch_prog(
+          tem,
+          [matcom__array_check(pt, q_x)],
+          program,
+          list1(ret),
+        ),
       ),
     )
-    body.add(list2(q_return, list4(q_if, q_rule_hit, q_ans, list3(q_eqtest, q_x, q_x))))
+    body.add(
+      list2(q_return, list4(q_if, q_rule_hit, q_ans, list3(q_eqtest, q_x, q_x))),
+    )
     list4(
       q_lambda,
       list3(q_x, q_ans, q_a3),
@@ -1255,49 +1307,51 @@ fn proc__doltellsimpafter(l : Value) -> Value raise {
       list3(q_cond, list2(my_afterflag, q_x), list2(t, body.result())),
     )
   }
-  matcom__meta_fset(pgname, after_form, () => matcom__fset_mv(pgname, fn(args) raise {
-    // (lambda (x ans a3) ...); ANS is special.
-    matcom__check_args(args, 3)
-    let mut x = args[0]
-    let a3 = args[2]
-    let ab = bind(q_ans, args[1])
-    defer unbind(ab)
-    x = if oldstuff.truthy() {
-      funcall(oldstuff, [x, symval(q_ans), a3])
-    } else {
-      simpargs1(x, symval(q_ans), a3)
-    }
-    if symval(my_afterflag).truthy() {
-      return (x, Nil)
-    }
-    // (prog (a my*afterflag rule-hit) (declare (special a my*afterflag)) ...)
-    let pb = bind_all([(a, Nil), (my_afterflag, Nil)])
-    defer unbind_all(pb)
-    set(my_afterflag, t) |> ignore
-    if oldstuff.truthy() && (atom(x) || !eq(caar(x), rname)) {
-      return (x, Nil)
-    }
-    set(a, if plustimes { x } else { cdr(x) }) |> ignore
-    // X is lexical in the Lisp code; the array check sees its value.
-    let pre = [matcom__array_check(pt, list2(q_quote, x))]
-    let ret = if announce {
-      list3(
-        q_values,
-        list4(
-          q_announce_rule_firing,
-          list2(q_quote, pgname),
-          list2(q_quote, x),
-          rhs_form,
-        ),
-        t,
-      )
-    } else {
-      list3(q_values, rhs_form, t)
-    }
-    let (ans, rule_hit) = matcom__run_match(tem, pre, program, ret)
-    set(q_ans, ans) |> ignore
-    (if rule_hit.truthy() { ans } else { eqtest(x, x) }, Nil)
-  }))
+  matcom__meta_fset(pgname, after_form, () => {
+    matcom__fset_mv(pgname, fn(args) raise {
+      // (lambda (x ans a3) ...); ANS is special.
+      matcom__check_args(args, 3)
+      let mut x = args[0]
+      let a3 = args[2]
+      let ab = bind(q_ans, args[1])
+      defer unbind(ab)
+      x = if oldstuff.truthy() {
+        funcall(oldstuff, [x, symval(q_ans), a3])
+      } else {
+        simpargs1(x, symval(q_ans), a3)
+      }
+      if symval(my_afterflag).truthy() {
+        return (x, Nil)
+      }
+      // (prog (a my*afterflag rule-hit) (declare (special a my*afterflag)) ...)
+      let pb = bind_all([(a, Nil), (my_afterflag, Nil)])
+      defer unbind_all(pb)
+      set(my_afterflag, t) |> ignore
+      if oldstuff.truthy() && (atom(x) || !eq(caar(x), rname)) {
+        return (x, Nil)
+      }
+      set(a, if plustimes { x } else { cdr(x) }) |> ignore
+      // X is lexical in the Lisp code; the array check sees its value.
+      let pre = [matcom__array_check(pt, list2(q_quote, x))]
+      let ret = if announce {
+        list3(
+          q_values,
+          list4(
+            q_announce_rule_firing,
+            list2(q_quote, pgname),
+            list2(q_quote, x),
+            rhs_form,
+          ),
+          t,
+        )
+      } else {
+        list3(q_values, rhs_form, t)
+      }
+      let (ans, rule_hit) = matcom__run_match(tem, pre, program, ret)
+      set(q_ans, ans) |> ignore
+      (if rule_hit.truthy() { ans } else { eqtest(x, x) }, Nil)
+    })
+  })
   meta_mputprop(pgname, list3(list1(q_mequal), pt, rhs), q_d_rule) |> ignore
   if mget(name, q_oldrules) is Nil {
     meta_mputprop(name, list1(get(name, q_operators)), q_oldrules) |> ignore
@@ -1374,19 +1428,23 @@ fn proc__doldefrule(l : Value) -> Value raise {
   let ret = list3(q_values, memqargs(rhs), t)
   matcom__meta_fset(
     name,
-    () => list4(
-      q_lambda,
-      list1(a),
-      list2(q_declare, list2(q_special, a)),
-      matcom__catch_prog(tem, pre, program, list1(list2(q_return, ret))),
-    ),
-    () => matcom__fset_mv(name, fn(args) raise {
-      // (lambda (a) (declare (special a)) (catch 'match (prog ...)))
-      matcom__check_args(args, 1)
-      let b = bind(a, args[0])
-      defer unbind(b)
-      matcom__run_match(tem, pre, program, ret)
-    }),
+    () => {
+      list4(
+        q_lambda,
+        list1(a),
+        list2(q_declare, list2(q_special, a)),
+        matcom__catch_prog(tem, pre, program, list1(list2(q_return, ret))),
+      )
+    },
+    () => {
+      matcom__fset_mv(name, fn(args) raise {
+        // (lambda (a) (declare (special a)) (catch 'match (prog ...)))
+        matcom__check_args(args, 1)
+        let b = bind(a, args[0])
+        defer unbind(b)
+        matcom__run_match(tem, pre, program, ret)
+      })
+    },
   )
   meta_add2lnc(name, q_d_rules) |> ignore
   let l = list3(list1(q_mequal), lhs_star, rhs_star)

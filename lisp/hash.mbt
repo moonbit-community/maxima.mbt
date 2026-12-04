@@ -1,11 +1,11 @@
 ///|
 /// `(make-hash-table :test test)`
-pub fn make_hash_table(kind? : HashTest = Eql) -> Value {
-  Hash({ kind, buckets: Map([]), count: 0, order: [] })
+pub fn make_hash_table(kind~ : HashTest = Eql) -> Value {
+  Hash({ kind, buckets: Map([]), count: 0, order: [], })
 }
 
 ///|
-fn LHash::hash_of(self : LHash, k : Value) -> Int {
+fn LHash::hash_of(self : LHash, k : Value) -> Int32 {
   match self.kind {
     Eq | Eql =>
       match k {
@@ -25,7 +25,12 @@ fn LHash::hash_of(self : LHash, k : Value) -> Int {
       }
     Equal | Equalp =>
       match k {
-        Str(s) => if self.kind == Equalp { s.to_lower().hash() } else { s.hash() }
+        Str(s) =>
+          if self.kind == Equalp {
+            s.to_lower().hash()
+          } else {
+            s.hash()
+          }
         _ => hash_equal(k)
       }
   }
@@ -174,16 +179,13 @@ pub fn clrhash(table : Value) -> Value raise LispError {
 
 ///|
 /// `(hash-table-count table)`
-pub fn hash_table_count(table : Value) -> Int raise LispError {
+pub fn hash_table_count(table : Value) -> Int32 raise LispError {
   as_hash(table).count
 }
 
 ///|
 /// `(maphash f table)`
-pub fn maphash(
-  f : (Value, Value) -> Unit raise,
-  table : Value,
-) -> Unit raise {
+pub fn maphash(f : (Value, Value) -> Unit raise, table : Value) -> Unit raise {
   for e in as_hash(table).entries() {
     f(e.0, e.1)
   }

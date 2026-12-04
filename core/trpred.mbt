@@ -3,7 +3,7 @@
 
 ///|
 /// WRAP-PRED
-fn wrap_pred(form : Value, evalp? : Value = t) -> Value raise {
+fn wrap_pred(form : Value, evalp~ : Value = t) -> Value raise {
   let boole_fun = get(
     symval(q_wrap_a_pred),
     if evalp.truthy() {
@@ -18,9 +18,9 @@ fn wrap_pred(form : Value, evalp? : Value = t) -> Value raise {
 ///|
 /// TR-IS/MAYBE
 fn tr_is_slmaybe(wrap_type : Value, form : Value) -> Value raise {
-  let tr = with_special(q_wrap_a_pred, wrap_type, () => translate_predicate(
-    form,
-  ))
+  let tr = with_special(q_wrap_a_pred, wrap_type, () => {
+    translate_predicate(form)
+  })
   let mode = car(tr)
   let tr_form = cdr(tr)
   if eq(mode, q_d_boolean) {
@@ -79,10 +79,7 @@ fn translate_predicate(form : Value) -> Value raise {
     let r = translate_predicate(car(last(exprs)))
     let mode = car(r)
     let last_ = cdr(r)
-    cons(
-      mode,
-      cons(q_progn, append(tr_args(butlast(exprs)), list1(last_))),
-    )
+    cons(mode, cons(q_progn, append(tr_args(butlast(exprs)), list1(last_))))
   } else {
     trp_with_boolean_convert(form)
   }
@@ -129,7 +126,12 @@ fn trp_mnot(form : Value) -> Value raise {
 
 ///|
 /// MAND/MOR_TR: the expansion of the MAND_TR / MOR_TR macros.
-fn mand_slmor_tr(mop : Value, operands : Value, top : Value, bot : Value) -> Value raise {
+fn mand_slmor_tr(
+  mop : Value,
+  operands : Value,
+  top : Value,
+  bot : Value,
+) -> Value raise {
   let val = tr_gensym()
   let ext = tr_gensym()
   let mut acc = list4(
@@ -299,14 +301,16 @@ fn trp_mequal(form : Value) -> Value raise {
 ///|
 /// TRP-MNOTEQUAL
 fn trp_mnotequal(form : Value) -> Value raise {
-  translate_predicate(
-    list2(list1(q_mnot), cons(list1(q_mequal), cdr(form))),
-  )
+  translate_predicate(list2(list1(q_mnot), cons(list1(q_mequal), cdr(form))))
 }
 
 ///|
 /// TRP-$EQUALITY
-fn trp__dolequality(args : Value, lisp_op : Value, max_op : Value) -> Value raise {
+fn trp__dolequality(
+  args : Value,
+  lisp_op : Value,
+  max_op : Value,
+) -> Value raise {
   let arg1 = translate(car(args))
   let arg2 = translate(cadr(args))
   let mode = n_starunion_mode(car(arg1), car(arg2))
@@ -380,9 +384,10 @@ fn init_trpred() -> Unit raise {
   transl__deftr(q_d_is, form => tr_is_slmaybe(q_d_is, cadr(form)))
   transl__deftr(q_d_maybe, form => tr_is_slmaybe(q_d_maybe, cadr(form)))
   transl__deftr(q_mnotequal, trpred__tr_mnotequal)
-  for name in [
-    q_mequal, q_d_equal, q_d_notequal, q_mgreaterp, q_mgeqp, q_mlessp, q_mleqp,
-  ] {
+  for
+    name in [
+      q_mequal, q_d_equal, q_d_notequal, q_mgreaterp, q_mgeqp, q_mlessp, q_mleqp,
+    ] {
     transm__def_same_tr(name, q_mnotequal)
   }
   transl__deftr(q_d_assume, trpred__tr_assume)

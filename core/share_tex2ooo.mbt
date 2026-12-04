@@ -79,7 +79,9 @@ fn share_tex2ooo__tex1(mexplabel : Value, filename : Value) -> Value raise {
     if memq(mexplabel, symval(q_d_labels)).truthy() {
       // leave it if it is a label
       mexplabel = Str(
-        "(" + share_tex2ooo__string(print_invert_case(stripdollar(mexplabel))) + ")",
+        "(" +
+        share_tex2ooo__string(print_invert_case(stripdollar(mexplabel))) +
+        ")",
       )
       itsalabel = true
     } else {
@@ -94,11 +96,7 @@ fn share_tex2ooo__tex1(mexplabel : Value, filename : Value) -> Value raise {
       } else {
         let y = mget(x, q_mmacro)
         if y.truthy() {
-          mexp = list([
-            list1(q_mdefmacro),
-            cons(list1(x), cdadr(y)),
-            caddr(y),
-          ])
+          mexp = list([list1(q_mdefmacro), cons(list1(x), cdadr(y)), caddr(y)])
         } else {
           let y = mget(x, q_aexpr)
           if y.truthy() {
@@ -114,8 +112,10 @@ fn share_tex2ooo__tex1(mexplabel : Value, filename : Value) -> Value raise {
     // (string $inchar): the CL name of the symbol, upper case
     let cl_name = (v : Value) => invert_case(share_tex2ooo__string(v))
     let label_str = share_tex2ooo__string(mexplabel)
-    let prefix_match = (c : String) => c.length() <= label_str.length() &&
+    let prefix_match = (c : String) => {
+      c.length() <= label_str.length() &&
       substring(c, 1, end=c.length()) == substring(label_str, 1, end=c.length())
+    }
     if !atom(mexp) && memq(caar(mexp), list([q_mdefine, q_mdefmacro])).truthy() {
       if mexplabel.truthy() {
         mexplabel = share_tex2ooo__quote_pct(mexplabel)
@@ -313,10 +313,7 @@ fn share_tex2ooo__tex_array(x : Value, l : Value, r : Value) -> Value raise {
     let f = caar(x)
     l = tex(f, l, Nil, symval(q_lop), q_mfunction)
   }
-  let r = nconc(
-    tex_list(cdr(x), Nil, share_tex2ooo__strs(["}"]), Str(",")),
-    r,
-  )
+  let r = nconc(tex_list(cdr(x), Nil, share_tex2ooo__strs(["}"]), Str(",")), r)
   nconc(l, cons(Str("_{"), r))
 }
 
@@ -330,7 +327,7 @@ fn share_tex2ooo__tex_mexpt(x : Value, l : Value, r : Value) -> Value raise {
   // (sin x)^2 or (sin(x))^2. yet we must not display (a+b)^2 as
   // +^2(a,b)... or (sin(x))^(-1) as sin^(-1)x, which would be arcsine x
   let hack = eq(caar(x), q_mexpt) && // don't do this hack for mncexpt
-    {
+    ({
       let fx = cadr(x) // this is f(x)
       let f = if !atom(fx) && atom(caar(fx)) { caar(fx) } else { Nil } // this is f [or nil]
       let bascdr = if f.truthy() { cdr(fx) } else { Nil } // this is (x) [maybe (x,y..), or nil]
@@ -344,12 +341,7 @@ fn share_tex2ooo__tex_mexpt(x : Value, l : Value, r : Value) -> Value raise {
         memq(
           f,
           list([
-            q_p_sum,
-            q_p_product,
-            q_p_derivative,
-            q_p_integrate,
-            q_p_at,
-            q_p_lsum,
+            q_p_sum, q_p_product, q_p_derivative, q_p_integrate, q_p_at, q_p_lsum,
             q_p_limit,
           ]),
         )
@@ -370,7 +362,7 @@ fn share_tex2ooo__tex_mexpt(x : Value, l : Value, r : Value) -> Value raise {
       } else {
         false // won't doit. fall through
       }
-    }
+    })
   if !hack {
     l = if numberp(cadr(x)) && numneedsparen(cadr(x)).truthy() {
       tex(
@@ -498,11 +490,7 @@ fn share_tex2ooo__append_all(parts : Array[Value]) -> Value raise {
 
 ///|
 fn share_tex2ooo__tex_lsum(x : Value, l : Value, r : Value) -> Value raise {
-  let op : Value = if eq(caar(x), q_p_lsum) {
-    Str("sum from {")
-  } else {
-    Nil
-  }
+  let op : Value = if eq(caar(x), q_p_lsum) { Str("sum from {") } else { Nil }
   // gotta be one of those above
   let s1 = tex(cadr(x), Nil, Nil, q_mparen, symval(q_rop)) // summand
   // "index = lowerlimit"
@@ -600,13 +588,7 @@ fn share_tex2ooo__tex_limit(x : Value, l : Value, r : Value) -> Value raise {
   let subfun = subst(
     Str(" rightarrow "),
     sym("="),
-    tex(
-      mk_simp(q_mequal, [caddr(x), cadddr(x)]),
-      Nil,
-      Nil,
-      q_mparen,
-      q_mparen,
-    ),
+    tex(mk_simp(q_mequal, [caddr(x), cadddr(x)]), Nil, Nil, q_mparen, q_mparen),
   )
   share_tex2ooo__append_all([
     l,
@@ -812,25 +794,23 @@ fn share_tex2ooo__tex_spaceout(x : Value, l : Value, r : Value) -> Value raise {
 
 ///|
 fn init_share_tex2ooo() -> Unit raise {
-  let f3 = (f : (Value, Value, Value) -> Value raise) => (a : Array[Value]) => f(
-    arg(a, 0),
-    arg(a, 1),
-    arg(a, 2),
-  )
-  share_tex2ooo__redefine(sym("quote-%"), a => share_tex2ooo__quote_pct(
-    arg(a, 0),
-  ))
+  let f3 = (f : (Value, Value, Value) -> Value raise) => {
+    (a : Array[Value]) => f(arg(a, 0), arg(a, 1), arg(a, 2))
+  }
+  share_tex2ooo__redefine(sym("quote-%"), a => {
+    share_tex2ooo__quote_pct(arg(a, 0))
+  })
   share_tex2ooo__redefine(q_tex1, a => share_tex2ooo__tex1(arg(a, 0), arg(a, 1)))
-  share_tex2ooo__redefine(q_tex_string, a => share_tex2ooo__tex_string(
-    arg(a, 0),
-  ))
+  share_tex2ooo__redefine(q_tex_string, a => {
+    share_tex2ooo__tex_string(arg(a, 0))
+  })
   share_tex2ooo__redefine(q_tex_char, a => share_tex2ooo__tex_char(arg(a, 0)))
-  share_tex2ooo__redefine(q_tex_stripdollar, a => share_tex2ooo__tex_stripdollar(
-    arg(a, 0),
-  ))
-  share_tex2ooo__redefine(q_texnumformat, a => share_tex2ooo__texnumformat(
-    arg(a, 0),
-  ))
+  share_tex2ooo__redefine(q_tex_stripdollar, a => {
+    share_tex2ooo__tex_stripdollar(arg(a, 0))
+  })
+  share_tex2ooo__redefine(q_texnumformat, a => {
+    share_tex2ooo__texnumformat(arg(a, 0))
+  })
   share_tex2ooo__redefine(q_tex_paren, f3(share_tex2ooo__tex_paren))
   share_tex2ooo__redefine(q_tex_array, f3(share_tex2ooo__tex_array))
   let s = (x : String) => Value::Str(x)

@@ -2,17 +2,24 @@
 // share/{hompack/lisp,lapack/blas}/solvds.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine SOLVDS (share/{hompack/lisp,lapack/blas}/solvds.lisp).
-pub fn solvds(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : FixedArray[Int], v : FixedArray[Double], v_off : Int) -> Unit {
+pub fn solvds(
+  nn : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  nwk : Int32,
+  maxa : FixedArray[Int32],
+  v : FixedArray[Double],
+  v_off : Int32,
+) -> Unit {
   let mut c : Double = 0.0
-  let mut k : Int = 0
-  let mut kk : Int = 0
-  let mut kl : Int = 0
-  let mut ku : Int = 0
-  let mut l : Int = 0
-  let mut n : Int = 0
+  let mut k : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut kl : Int32 = 0
+  let mut ku : Int32 = 0
+  let mut l : Int32 = 0
+  let mut n : Int32 = 0
   let mut cnt2 = i_max(0, (nn - 1 + 1) / 1)
   n = 1
   while cnt2 > 0 {
@@ -21,7 +28,7 @@ pub fn solvds(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
       match pc4 {
         0 => {
           kl = maxa[n - 1] + 1
-          ku = maxa[(n + 1) - 1] - 1
+          ku = maxa[n + 1 - 1] - 1
           let aif5 = ku - kl
           if aif5 < 0 {
             break tb3~
@@ -37,12 +44,12 @@ pub fn solvds(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
         }
         1 => {
           k = n
-          c = (Float::from_double(0.0)).to_double()
+          c = Float::from_double(0.0).to_double()
           let mut cnt6 = i_max(0, (ku - kl + 1) / 1)
           kk = kl
           while cnt6 > 0 {
             k = k - 1
-            c = c + (a[a_off + (kk - 1)] * v[v_off + (k - 1)])
+            c = c + a[a_off + (kk - 1)] * v[v_off + (k - 1)]
             kk = kk + 1
             cnt6 = cnt6 - 1
           }
@@ -75,7 +82,7 @@ pub fn solvds(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
       match pc10 {
         0 => {
           kl = maxa[n - 1] + 1
-          ku = maxa[(n + 1) - 1] - 1
+          ku = maxa[n + 1 - 1] - 1
           let aif11 = ku - kl
           if aif11 < 0 {
             pc10 = 2
@@ -96,7 +103,8 @@ pub fn solvds(nn : Int, a : FixedArray[Double], a_off : Int, nwk : Int, maxa : F
           kk = kl
           while cnt12 > 0 {
             k = k - 1
-            v[v_off + (k - 1)] = v[v_off + (k - 1)] - (a[a_off + (kk - 1)] * v[v_off + (n - 1)])
+            v[v_off + (k - 1)] = v[v_off + (k - 1)] -
+              a[a_off + (kk - 1)] * v[v_off + (n - 1)]
             kk = kk + 1
             cnt12 = cnt12 - 1
           }

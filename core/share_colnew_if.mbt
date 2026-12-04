@@ -17,9 +17,9 @@ fn share_colnew__doubles(mlist : Value) -> FixedArray[Double] raise {
 
 ///|
 /// convert-to-array of a Maxima list into an integer4 array.
-fn share_colnew__ints(mlist : Value) -> FixedArray[Int] raise {
+fn share_colnew__ints(mlist : Value) -> FixedArray[Int32] raise {
   let l = cdr(mlist)
-  let a : FixedArray[Int] = FixedArray::make(length(l), 0)
+  let a : FixedArray[Int32] = FixedArray::make(length(l), 0)
   let mut i = 0
   for x in l.iter() {
     a[i] = to_int(x)
@@ -38,7 +38,7 @@ fn share_colnew__dlist(v : FixedArray[Double]) -> Value {
 }
 
 ///|
-fn share_colnew__ilist(v : FixedArray[Int]) -> Value {
+fn share_colnew__ilist(v : FixedArray[Int32]) -> Value {
   let c = Collector::new()
   for x in v {
     c.add(int(x))
@@ -48,12 +48,18 @@ fn share_colnew__ilist(v : FixedArray[Int]) -> Value {
 
 ///|
 /// (coerce (subseq z 0 nz) 'list) for the slice of Z at OFF.
-fn share_colnew__zlist(z : FixedArray[Double], off : Int, nz : Int) -> Value raise {
+fn share_colnew__zlist(
+  z : FixedArray[Double],
+  off : Int32,
+  nz : Int32,
+) -> Value raise {
   if off + nz > z.length() {
     raise LispError::SimpleError(
-      "The bounding indices 0 and " + nz.to_string() +
+      "The bounding indices 0 and " +
+      nz.to_string() +
       " are bad for a sequence of length " +
-      (z.length() - off).to_string() + ".",
+      (z.length() - off).to_string() +
+      ".",
     )
   }
   let c = Collector::new()
@@ -110,9 +116,9 @@ fn d_colnew_expert(
   let fsub = fn(
     x : Double,
     z : FixedArray[Double],
-    zo : Int,
+    zo : Int32,
     f_array : FixedArray[Double],
-    fo : Int,
+    fo : Int32,
   ) -> Unit raise {
     let res = apply(symval(q_f), cons(Flo(x), share_colnew__zlist(z, zo, nz)))
     if listp(res) {
@@ -126,9 +132,9 @@ fn d_colnew_expert(
   let dfsub = fn(
     x : Double,
     z : FixedArray[Double],
-    zo : Int,
+    zo : Int32,
     df_array : FixedArray[Double],
-    o : Int,
+    o : Int32,
   ) -> Unit raise {
     let res = apply(df, cons(Flo(x), share_colnew__zlist(z, zo, nz)))
     // res is a Maxima matrix.
@@ -147,7 +153,12 @@ fn d_colnew_expert(
       }
     }
   }
-  let gsub = fn(i : Int, z : FixedArray[Double], zo : Int, _dummy : Double) -> Double raise {
+  let gsub = fn(
+    i : Int32,
+    z : FixedArray[Double],
+    zo : Int32,
+    _dummy : Double,
+  ) -> Double raise {
     let res = apply(g, cons(int(i), share_colnew__zlist(z, zo, nz)))
     // the third value, stored into COLNEW's double-float GVAL unless NIL
     if res is Nil {
@@ -157,11 +168,11 @@ fn d_colnew_expert(
     }
   }
   let dgsub = fn(
-    i : Int,
+    i : Int32,
     z : FixedArray[Double],
-    zo : Int,
+    zo : Int32,
     dg_array : FixedArray[Double],
-    o : Int,
+    o : Int32,
   ) -> Unit raise {
     let res = apply(dg, cons(int(i), share_colnew__zlist(z, zo, nz)))
     let mut k = 0
@@ -173,9 +184,9 @@ fn d_colnew_expert(
   let guess = fn(
     x : Double,
     z : FixedArray[Double],
-    zo : Int,
+    zo : Int32,
     dmval : FixedArray[Double],
-    o : Int,
+    o : Int32,
   ) -> Unit raise {
     let res = d_float(mcall(init_guess, list1(Flo(x))))
     let new_z = nth(1, res)
@@ -223,7 +234,12 @@ fn d_colnew_expert(
 /// This is a slight extension of the actual APPSLN function.  The X must be
 /// a list.  The output is then a list of the z values for each x.  The z
 /// values themselves are lists.
-fn d_colnew_appsln(x : Value, zlen : Value, fspace : Value, ispace : Value) -> Value raise {
+fn d_colnew_appsln(
+  x : Value,
+  zlen : Value,
+  fspace : Value,
+  ispace : Value,
+) -> Value raise {
   let a_fspace = share_colnew__doubles(fspace)
   let a_ispace = share_colnew__ints(ispace)
   let z : FixedArray[Double] = FixedArray::make(to_int(zlen), 0.0)

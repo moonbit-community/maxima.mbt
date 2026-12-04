@@ -2,10 +2,14 @@
 // share/lapack/{blas,lapack}/drotg.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DROTG (share/lapack/{blas,lapack}/drotg.lisp).
-pub fn drotg(da : Double, db : Double, c : Double, s : Double) -> (Double, Double, Double, Double) {
+pub fn drotg(
+  da : Double,
+  db : Double,
+  c : Double,
+  s : Double,
+) -> (Double, Double, Double, Double) {
   let mut da = da
   let mut db = db
   let mut c = c
@@ -19,10 +23,10 @@ pub fn drotg(da : Double, db : Double, c : Double, s : Double) -> (Double, Doubl
     match pc2 {
       0 => {
         roe = db
-        if (d_abs(da)) > (d_abs(db)) {
+        if d_abs(da) > d_abs(db) {
           roe = da
         }
-        scale = (d_abs(da)) + (d_abs(db))
+        scale = d_abs(da) + d_abs(db)
         if scale != 0.0 {
           pc2 = 1
           continue tb1~
@@ -35,15 +39,15 @@ pub fn drotg(da : Double, db : Double, c : Double, s : Double) -> (Double, Doubl
         continue tb1~
       }
       1 => {
-        r = scale * (f_sqrt(((d_sq(da / scale)) + (d_sq(db / scale)))))
-        r = (d_sign(1.0, roe)) * r
+        r = scale * f_sqrt(d_sq(da / scale) + d_sq(db / scale))
+        r = d_sign(1.0, roe) * r
         c = da / r
         s = db / r
         z = 1.0
-        if (d_abs(da)) > (d_abs(db)) {
+        if d_abs(da) > d_abs(db) {
           z = s
         }
-        if ((d_abs(db)) >= (d_abs(da))) && (c != 0.0) {
+        if d_abs(db) >= d_abs(da) && c != 0.0 {
           z = 1.0 / c
         }
         pc2 = 2
@@ -54,9 +58,7 @@ pub fn drotg(da : Double, db : Double, c : Double, s : Double) -> (Double, Doubl
         db = z
         return (da, db, c, s)
       }
-      3 => {
-        return (da, db, c, s)
-      }
+      3 => return (da, db, c, s)
       _ => panic()
     }
   }

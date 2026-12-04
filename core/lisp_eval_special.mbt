@@ -6,37 +6,37 @@ type LeSpecialHandler = (Value, Value, LeEnv, Bool) -> LeCode raise
 ///|
 fn le__make_special_table() -> Map[String, LeSpecialHandler] {
   {
-  "quote": le__sf_quote,
-  "function": le__sf_function,
-  "setq": le__sf_setq,
-  "if": le__sf_if,
-  "progn": le__sf_progn,
-  "let": le__sf_let,
-  "let*": le__sf_let_star,
-  "flet": le__sf_flet,
-  "labels": le__sf_labels,
-  "macrolet": le__sf_macrolet,
-  "symbol-macrolet": le__sf_symbol_macrolet,
-  "block": le__sf_block,
-  "return-from": le__sf_return_from,
-  "tagbody": le__sf_tagbody,
-  "go": le__sf_go,
-  "catch": le__sf_catch,
-  "throw": le__sf_throw,
-  "unwind-protect": le__sf_unwind_protect,
-  "eval-when": le__sf_eval_when,
-  "locally": le__sf_locally,
-  "the": le__sf_the,
-  "multiple-value-call": le__sf_mv_call,
-  "multiple-value-prog1": le__sf_mv_prog1,
-  "multiple-value-bind": le__sf_mv_bind,
-  "progv": le__sf_progv,
-  "load-time-value": le__sf_load_time_value,
-  "declare": le__sf_declare,
-  "defun": le__sf_defun,
-  "defmacro": le__sf_defmacro,
-  "destructuring-bind": le__sf_destructuring_bind,
-  "si::quasiquote": le__sf_quasiquote,
+    "quote": le__sf_quote,
+    "function": le__sf_function,
+    "setq": le__sf_setq,
+    "if": le__sf_if,
+    "progn": le__sf_progn,
+    "let": le__sf_let,
+    "let*": le__sf_let_star,
+    "flet": le__sf_flet,
+    "labels": le__sf_labels,
+    "macrolet": le__sf_macrolet,
+    "symbol-macrolet": le__sf_symbol_macrolet,
+    "block": le__sf_block,
+    "return-from": le__sf_return_from,
+    "tagbody": le__sf_tagbody,
+    "go": le__sf_go,
+    "catch": le__sf_catch,
+    "throw": le__sf_throw,
+    "unwind-protect": le__sf_unwind_protect,
+    "eval-when": le__sf_eval_when,
+    "locally": le__sf_locally,
+    "the": le__sf_the,
+    "multiple-value-call": le__sf_mv_call,
+    "multiple-value-prog1": le__sf_mv_prog1,
+    "multiple-value-bind": le__sf_mv_bind,
+    "progv": le__sf_progv,
+    "load-time-value": le__sf_load_time_value,
+    "declare": le__sf_declare,
+    "defun": le__sf_defun,
+    "defmacro": le__sf_defmacro,
+    "destructuring-bind": le__sf_destructuring_bind,
+    "si::quasiquote": le__sf_quasiquote,
   }
 }
 
@@ -56,28 +56,42 @@ fn le__special_forms() -> Map[String, LeSpecialHandler] {
 }
 
 ///|
-fn le__sf_quote(args : Value, _form : Value, _env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_quote(
+  args : Value,
+  _form : Value,
+  _env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   le__single(le__const(car(args)), mv)
 }
 
 ///|
-fn le__sf_function(args : Value, form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_function(
+  args : Value,
+  form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let x = car(args)
   let c : LeCode = match x {
     Sym(s) =>
       match le__lookup_fun(env, s) {
         LexFun(d, i) => f => le__frame_at(f, d).vals[i]
         _ =>
-          _f => match s.func {
-            Some(lf) => Func(lf)
-            None => le__undefined_function(x)
+          _f => {
+            match s.func {
+              Some(lf) => Func(lf)
+              None => le__undefined_function(x)
+            }
           }
       }
     Cons({ car: Sym({ name: "lambda", .. }), .. }) => le__comp_function(x, env)
-    Cons({ car: Sym({ name: "setf", .. }), cdr: Cons({ car: Sym(s), .. }) }) =>
-      _f => match le__setf_functions.get(s.name) {
-        Some(fv) => fv
-        None => le__undefined_function(x)
+    Cons({ car: Sym({ name: "setf", .. }), cdr: Cons({ car: Sym(s), .. }), }) =>
+      _f => {
+        match le__setf_functions.get(s.name) {
+          Some(fv) => fv
+          None => le__undefined_function(x)
+        }
       }
     _ => {
       le__error("function: invalid function name " + prin1_to_string(form))
@@ -89,10 +103,15 @@ fn le__sf_function(args : Value, form : Value, env : LeEnv, mv : Bool) -> LeCode
 }
 
 ///|
-fn le__sf_setq(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_setq(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let codes : Array[LeCode] = []
   let mut l = args
-  while l is Cons({ car: v, cdr: Cons({ car: x, cdr: rest }) }) {
+  while l is Cons({ car: v, cdr: Cons({ car: x, cdr: rest, }), }) {
     match v {
       Sym(s) => codes.push(le__comp_setvar(s, env, le__comp(x, env, false)))
       _ => le__error("setq: not a variable: " + prin1_to_string(v)) |> ignore
@@ -108,16 +127,21 @@ fn le__sf_setq(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode ra
     n =>
       f => {
         for i in 0..<(n - 1) {
-          (codes[i])(f) |> ignore
+          codes[i](f) |> ignore
         }
-        (codes[n - 1])(f)
+        codes[n - 1](f)
       }
   }
   le__single(c, mv)
 }
 
 ///|
-fn le__sf_if(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_if(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let tc = le__comp(car(args), env, false)
   let a = le__comp(cadr(args), env, mv)
   let b = le__comp(caddr(args), env, mv)
@@ -125,14 +149,19 @@ fn le__sf_if(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode rais
 }
 
 ///|
-fn le__sf_progn(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_progn(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   le__comp_progn(args, env, mv)
 }
 
 ///|
 fn le__binding_parts(b : Value) -> (Value, Value) {
   match b {
-    Cons({ car: v, cdr: rest }) => (v, car(rest))
+    Cons({ car: v, cdr: rest, }) => (v, car(rest))
     _ => (b, Nil)
   }
 }
@@ -150,7 +179,12 @@ fn le__binding_sym(v : Value) -> Symbol raise {
 }
 
 ///|
-fn le__sf_let(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_let(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let bindings = car(args)
   let (specials, body) = le__parse_body(cdr(args), false)
   let syms : Array[Symbol] = []
@@ -158,10 +192,18 @@ fn le__sf_let(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode rai
   for b in bindings.iter() {
     let (v, init) = le__binding_parts(b)
     syms.push(le__binding_sym(v))
-    inits.push(if init is Nil { None } else { Some(le__comp(init, env, false)) })
+    inits.push(
+      if init is Nil {
+        None
+      } else {
+        Some(le__comp(init, env, false))
+      },
+    )
   }
-  let any_lex = syms.iter().any(s => !(le__sym_in(s, specials) || le__special_p(s)))
-  let finfo = { size: 0 }
+  let any_lex = syms
+    .iter()
+    .any(s => !(le__sym_in(s, specials) || le__special_p(s)))
+  let finfo = { size: 0, }
   let mut e = if any_lex { Frame(finfo, env) } else { env }
   let params : Array[LeParam] = []
   for s in syms {
@@ -193,11 +235,9 @@ fn le__sf_let(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode rai
     let fr = if any_lex { le__new_frame(finfo, f) } else { f }
     if any_dyn {
       let binds : Array[Binding] = []
-      defer {
-        for k = binds.length() - 1; k >= 0; k = k - 1 {
-          unbind(binds[k])
-        }
-      }
+      defer (for k = binds.length() - 1; k >= 0; k = k - 1 {
+        unbind(binds[k])
+      })
       for i in 0..<n {
         le__bind_param(params[i], vals[i], fr, binds)
       }
@@ -215,7 +255,12 @@ fn le__sf_let(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode rai
 }
 
 ///|
-fn le__sf_let_star(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_let_star(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let bindings = car(args)
   let (specials, body) = le__parse_body(cdr(args), false)
   let pairs : Array[(Symbol, Value)] = []
@@ -224,8 +269,10 @@ fn le__sf_let_star(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCod
     pairs.push((le__binding_sym(v), init))
   }
   let syms = pairs.map(p => p.0)
-  let any_lex = syms.iter().any(s => !(le__sym_in(s, specials) || le__special_p(s)))
-  let finfo = { size: 0 }
+  let any_lex = syms
+    .iter()
+    .any(s => !(le__sym_in(s, specials) || le__special_p(s)))
+  let finfo = { size: 0, }
   let mut e = if any_lex { Frame(finfo, env) } else { env }
   let steps : Array[(LeParam, LeCode?)] = []
   for p in pairs {
@@ -250,13 +297,11 @@ fn le__sf_let_star(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCod
   f => {
     let fr = if any_lex { le__new_frame(finfo, f) } else { f }
     let binds : Array[Binding] = []
-    defer {
-      if any_dyn {
-        for k = binds.length() - 1; k >= 0; k = k - 1 {
-          unbind(binds[k])
-        }
+    defer (if any_dyn {
+      for k = binds.length() - 1; k >= 0; k = k - 1 {
+        unbind(binds[k])
       }
-    }
+    })
     for st in steps {
       let v = match st.1 {
         Some(c) => c(fr)
@@ -281,20 +326,35 @@ fn le__fname_sym(v : Value) -> Symbol raise {
 }
 
 ///|
-fn le__sf_flet(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_flet(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   le__comp_flet(args, env, mv, false)
 }
 
 ///|
-fn le__sf_labels(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_labels(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   le__comp_flet(args, env, mv, true)
 }
 
 ///|
-fn le__comp_flet(args : Value, env : LeEnv, mv : Bool, rec : Bool) -> LeCode raise {
+fn le__comp_flet(
+  args : Value,
+  env : LeEnv,
+  mv : Bool,
+  rec : Bool,
+) -> LeCode raise {
   let defs = list_to_array(car(args))
   let (specials, body) = le__parse_body(cdr(args), false)
-  let finfo = { size: 0 }
+  let finfo = { size: 0, }
   let mut e = Frame(finfo, env)
   let slots = []
   for d in defs {
@@ -306,13 +366,17 @@ fn le__comp_flet(args : Value, env : LeEnv, mv : Bool, rec : Bool) -> LeCode rai
   }
   // flet functions see the outer environment, labels the new one
   let lenv = if rec { e } else { env }
-  let lams = defs.map(d => le__new_lambda(
-    symbol_name(car(d)) catch { _ => "flet" },
-    cadr(d),
-    cddr(d),
-    lenv,
-    Some(car(d)),
-  ))
+  let lams = defs.map(d => {
+    le__new_lambda(
+      symbol_name(car(d)) catch {
+        _ => "flet"
+      },
+      cadr(d),
+      cddr(d),
+      lenv,
+      Some(car(d)),
+    )
+  })
   let benv = le__add_free_specials(e, specials, [])
   let bc = le__comp_progn(body, benv, mv)
   f => {
@@ -325,7 +389,12 @@ fn le__comp_flet(args : Value, env : LeEnv, mv : Bool, rec : Bool) -> LeCode rai
 }
 
 ///|
-fn le__sf_macrolet(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_macrolet(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let mut e = env
   for d in car(args).iter() {
     let s = le__fname_sym(car(d))
@@ -352,9 +421,14 @@ fn le__sf_symbol_macrolet(
 }
 
 ///|
-fn le__comp_block(name : Value, body : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__comp_block(
+  name : Value,
+  body : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let slot = le__alloc_slot(env)
-  let info = { used: false, mv }
+  let info = { used: false, mv, }
   let bc = le__comp_progn(body, Block(name, slot, info, env), mv)
   if !info.used {
     return bc
@@ -370,12 +444,22 @@ fn le__comp_block(name : Value, body : Value, env : LeEnv, mv : Bool) -> LeCode 
 }
 
 ///|
-fn le__sf_block(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_block(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   le__comp_block(car(args), cdr(args), env, mv)
 }
 
 ///|
-fn le__sf_return_from(args : Value, _form : Value, env : LeEnv, _mv : Bool) -> LeCode raise {
+fn le__sf_return_from(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  _mv : Bool,
+) -> LeCode raise {
   let name = car(args)
   let mut e = env
   let mut depth = 0
@@ -398,8 +482,11 @@ fn le__sf_return_from(args : Value, _form : Value, env : LeEnv, _mv : Bool) -> L
         }
         e = p
       }
-      Var(_, _, p) | Special(_, p) | SymMacro(_, _, p) | Fun(_, _, p) | Mac(_, _, p) =>
-        e = p
+      Var(_, _, p)
+      | Special(_, p)
+      | SymMacro(_, _, p)
+      | Fun(_, _, p)
+      | Mac(_, _, p) => e = p
       Tags(_, _, _, _, p) => e = p
     }
   }
@@ -418,14 +505,14 @@ fn le__tag_p(x : Value) -> Bool {
 /// `(if test nil (go tag))`), which runs as a jump.
 priv enum LeStmt {
   SCode(LeCode)
-  SJump(Int)
-  SCondJump(LeCode, Bool, Int)
+  SJump(Int32)
+  SCondJump(LeCode, Bool, Int32)
 }
 
 ///|
-fn le__local_go(x : Value, tags : Array[Value], idxs : Array[Int]) -> Int? {
+fn le__local_go(x : Value, tags : Array[Value], idxs : Array[Int32]) -> Int32? {
   match x {
-    Cons({ car: Sym({ name: "go", .. }), cdr: Cons({ car: tag, cdr: Nil }) }) => {
+    Cons({ car: Sym({ name: "go", .. }), cdr: Cons({ car: tag, cdr: Nil, }), }) => {
       for i, tg in tags {
         if eql(tg, tag) {
           return Some(idxs[i])
@@ -438,9 +525,14 @@ fn le__local_go(x : Value, tags : Array[Value], idxs : Array[Int]) -> Int? {
 }
 
 ///|
-fn le__sf_tagbody(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_tagbody(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let tags : Array[Value] = []
-  let idxs : Array[Int] = []
+  let idxs : Array[Int32] = []
   let stmts : Array[Value] = []
   for x in args.iter() {
     if le__tag_p(x) {
@@ -463,7 +555,7 @@ fn le__sf_tagbody(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode
     )
   }
   let slot = le__alloc_slot(env)
-  let info = { used: false, mv: false }
+  let info = { used: false, mv: false, }
   let e = Tags(tags, idxs, slot, info, env)
   let code : Array[LeStmt] = []
   for x in stmts {
@@ -475,9 +567,14 @@ fn le__sf_tagbody(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode
       None => ()
     }
     match x {
-      Cons({ car: Sym({ name: "if", .. }), cdr: Cons({ car: tst, cdr: Cons({ car: th, cdr: el }) }) }) => {
+      Cons(
+        {
+          car: Sym({ name: "if", .. }),
+          cdr: Cons({ car: tst, cdr: Cons({ car: th, cdr: el, }), }),
+        },
+      ) => {
         match (le__local_go(th, tags, idxs), el) {
-          (Some(k), Nil) | (Some(k), Cons({ car: Nil, cdr: Nil })) => {
+          (Some(k), Nil) | (Some(k), Cons({ car: Nil, cdr: Nil, })) => {
             code.push(SCondJump(le__comp(tst, e, false), true, k))
             continue
           }
@@ -485,7 +582,7 @@ fn le__sf_tagbody(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode
         }
         if th is Nil {
           match el {
-            Cons({ car: g, cdr: Nil }) =>
+            Cons({ car: g, cdr: Nil, }) =>
               match le__local_go(g, tags, idxs) {
                 Some(k) => {
                   code.push(SCondJump(le__comp(tst, e, false), false, k))
@@ -504,7 +601,7 @@ fn le__sf_tagbody(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode
   let n = code.length()
   // run the statements from `pc`; returns the target of a non-local GO
   // caught here (or -1 when the end is reached)
-  let run : (LeFrame, Int) -> Unit raise = (f, start) => {
+  let run : (LeFrame, Int32) -> Unit raise = (f, start) => {
     let mut pc = start
     while pc < n {
       match code[pc] {
@@ -541,7 +638,7 @@ fn le__sf_tagbody(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode
           run(f, start)
           -1
         } catch {
-          LispError::Go(Cons({ car: tg, cdr: Fix(k) })) if physical_equal_value(
+          LispError::Go(Cons({ car: tg, cdr: Fix(k), })) if physical_equal_value(
               tg, tok,
             ) => k.to_int()
           err => raise err
@@ -558,7 +655,12 @@ fn le__sf_tagbody(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode
 }
 
 ///|
-fn le__sf_go(args : Value, _form : Value, env : LeEnv, _mv : Bool) -> LeCode raise {
+fn le__sf_go(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  _mv : Bool,
+) -> LeCode raise {
   let tag = car(args)
   let mut e = env
   let mut depth = 0
@@ -575,15 +677,18 @@ fn le__sf_go(args : Value, _form : Value, env : LeEnv, _mv : Bool) -> LeCode rai
             info.used = true
             let d = depth
             let target = Value::Fix(idxs[i].to_int64())
-            return f => raise LispError::Go(
-                cons(le__frame_at(f, d).vals[slot], target),
-              )
+            return f => {
+              raise LispError::Go(cons(le__frame_at(f, d).vals[slot], target))
+            }
           }
         }
         e = p
       }
-      Var(_, _, p) | Special(_, p) | SymMacro(_, _, p) | Fun(_, _, p) | Mac(_, _, p) =>
-        e = p
+      Var(_, _, p)
+      | Special(_, p)
+      | SymMacro(_, _, p)
+      | Fun(_, _, p)
+      | Mac(_, _, p) => e = p
       Block(_, _, _, p) => e = p
     }
   }
@@ -593,7 +698,12 @@ fn le__sf_go(args : Value, _form : Value, env : LeEnv, _mv : Bool) -> LeCode rai
 }
 
 ///|
-fn le__sf_catch(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_catch(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let tc = le__comp(car(args), env, false)
   let bc = le__comp_progn(cdr(args), env, mv)
   f => {
@@ -606,7 +716,12 @@ fn le__sf_catch(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode r
 }
 
 ///|
-fn le__sf_throw(args : Value, _form : Value, env : LeEnv, _mv : Bool) -> LeCode raise {
+fn le__sf_throw(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  _mv : Bool,
+) -> LeCode raise {
   let tc = le__comp(car(args), env, false)
   let vc = le__comp(cadr(args), env, true)
   f => {
@@ -626,23 +741,22 @@ fn le__sf_unwind_protect(
   let pc = le__comp(car(args), env, mv)
   let cc = le__comp_progn(cdr(args), env, false)
   f => {
-    let r = pc(f) catch {
-      e => {
-        let saved = le__mv.val
-        cc(f) |> ignore
-        le__mv.val = saved
-        raise e
-      }
+    defer {
+      let saved = le__mv.val
+      cc(f) |> ignore
+      le__mv.val = saved
     }
-    let saved = le__mv.val
-    cc(f) |> ignore
-    le__mv.val = saved
-    r
+    pc(f)
   }
 }
 
 ///|
-fn le__sf_eval_when(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_eval_when(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   if le__eval_when_executes(car(args), false) {
     le__comp_progn(cdr(args), env, mv)
   } else {
@@ -651,18 +765,33 @@ fn le__sf_eval_when(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCo
 }
 
 ///|
-fn le__sf_locally(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_locally(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let (specials, body) = le__parse_body(args, false)
   le__comp_progn(body, le__add_free_specials(env, specials, []), mv)
 }
 
 ///|
-fn le__sf_the(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_the(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   le__comp(cadr(args), env, mv)
 }
 
 ///|
-fn le__sf_mv_call(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_mv_call(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let fc = le__comp(car(args), env, false)
   let codes = list_to_array(cdr(args)).map(x => le__comp(x, env, true))
   ignore(mv)
@@ -682,7 +811,12 @@ fn le__sf_mv_call(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode
 }
 
 ///|
-fn le__sf_mv_prog1(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_mv_prog1(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let c1 = le__comp(car(args), env, mv)
   let rest = le__comp_progn(cdr(args), env, false)
   f => {
@@ -695,11 +829,16 @@ fn le__sf_mv_prog1(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCod
 }
 
 ///|
-fn le__sf_mv_bind(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_mv_bind(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let vars = list_to_array(car(args)).map(v => le__binding_sym(v))
   let vc = le__comp(cadr(args), env, true)
   let (specials, body) = le__parse_body(cddr(args), false)
-  let finfo = { size: 0 }
+  let finfo = { size: 0, }
   let mut e = Frame(finfo, env)
   let params : Array[LeParam] = []
   for s in vars {
@@ -719,20 +858,32 @@ fn le__sf_mv_bind(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode
     let vals = le__values_of(vc(f))
     let fr = le__new_frame(finfo, f)
     let binds : Array[Binding] = []
-    defer {
-      for k = binds.length() - 1; k >= 0; k = k - 1 {
-        unbind(binds[k])
-      }
-    }
+    defer (for k = binds.length() - 1; k >= 0; k = k - 1 {
+      unbind(binds[k])
+    })
     for i, p in params {
-      le__bind_param(p, if i < vals.length() { vals[i] } else { Nil }, fr, binds)
+      le__bind_param(
+        p,
+        if i < vals.length() {
+          vals[i]
+        } else {
+          Nil
+        },
+        fr,
+        binds,
+      )
     }
     bc(fr)
   }
 }
 
 ///|
-fn le__sf_progv(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_progv(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let sc = le__comp(car(args), env, false)
   let vc = le__comp(cadr(args), env, false)
   let bc = le__comp_progn(cddr(args), env, mv)
@@ -753,12 +904,14 @@ fn le__sf_load_time_value(
   let form = car(args)
   let cell : Ref[Value?] = Ref(None)
   le__single(
-    _f => match cell.val {
-      Some(v) => v
-      None => {
-        let v = le__eval_toplevel(form)
-        cell.val = Some(v)
-        v
+    _f => {
+      match cell.val {
+        Some(v) => v
+        None => {
+          let v = le__eval_toplevel(form)
+          cell.val = Some(v)
+          v
+        }
       }
     },
     mv,
@@ -766,16 +919,27 @@ fn le__sf_load_time_value(
 }
 
 ///|
-fn le__sf_declare(_args : Value, form : Value, _env : LeEnv, _mv : Bool) -> LeCode raise {
+fn le__sf_declare(
+  _args : Value,
+  form : Value,
+  _env : LeEnv,
+  _mv : Bool,
+) -> LeCode raise {
   // a declaration where a form is evaluated (as SBCL reports it)
   let msg = "There is no function named DECLARE.  References to DECLARE in some contexts (like starts of blocks) are unevaluated expressions, but here the expression is being evaluated, which invokes undefined behaviour: " +
     prin1_to_string(form)
-  _f => raise LispError::Condition(intern("undefined-function"), msg, sym("declare"))
+  _f => {
+    raise LispError::Condition(
+      intern("undefined-function"),
+      msg,
+      sym("declare"),
+    )
+  }
 }
 
 ///|
 /// Functions defined with DEFUN (SETF name), by name.
-let le__setf_functions : Map[String, Value] = Map::new()
+let le__setf_functions : Map[String, Value] = Map([])
 
 ///|
 /// Install a function in a symbol's function cell (as DEFUN does).
@@ -783,17 +947,26 @@ fn le__install_function(name : Value, fv : Value) -> Unit raise {
   match (name, fv) {
     (Sym(s), Func(lf)) => {
       s.func = Some(lf)
-      le__interpreted_defuns.add(s.id)
+      le__interpreted_defuns.insert(s.id)
       remprop(name, le__q_macro_function) |> ignore
     }
-    (Cons({ car: Sym({ name: "setf", .. }), cdr: Cons({ car: Sym(s), .. }) }), _) =>
-      le__setf_functions[s.name] = fv
-    _ => le__error("defun: invalid function name " + prin1_to_string(name)) |> ignore
+    (
+      Cons({ car: Sym({ name: "setf", .. }), cdr: Cons({ car: Sym(s), .. }), }),
+      _,
+    ) => le__setf_functions[s.name] = fv
+    _ =>
+      le__error("defun: invalid function name " + prin1_to_string(name))
+      |> ignore
   }
 }
 
 ///|
-fn le__sf_defun(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_defun(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let name = car(args)
   let mut ll = cadr(args)
   let body = cddr(args)
@@ -804,7 +977,12 @@ fn le__sf_defun(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode r
       return le__sf_defmacro(
         list_star([
           name,
-          list4(le__q_amp_whole, car(fll), le__q_amp_rest, gensym(prefix="ignore")),
+          list4(
+            le__q_amp_whole,
+            car(fll),
+            le__q_amp_rest,
+            gensym(prefix="ignore"),
+          ),
           cdr(body),
         ]),
         Nil,
@@ -823,7 +1001,7 @@ fn le__sf_defun(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode r
     _ => ()
   }
   let block_name = match name {
-    Cons({ car: _, cdr: Cons({ car: n, .. }) }) => n
+    Cons({ car: _, cdr: Cons({ car: n, .. }), }) => n
     _ => name
   }
   let pname = match name {
@@ -841,7 +1019,12 @@ fn le__sf_defun(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode r
 }
 
 ///|
-fn le__sf_defmacro(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_defmacro(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   let name = car(args)
   let ll = cadr(args)
   let body = cddr(args)
@@ -869,7 +1052,7 @@ fn le__sf_destructuring_bind(
   let ll = car(args)
   let vc = le__comp(cadr(args), env, false)
   let (specials, body) = le__parse_body(cddr(args), false)
-  let finfo = { size: 0 }
+  let finfo = { size: 0, }
   let st = {
     env: Frame(finfo, env),
     finfo,
@@ -887,18 +1070,21 @@ fn le__sf_destructuring_bind(
     let v = vc(f)
     let fr = le__new_frame(finfo, f)
     let binds : Array[Binding] = []
-    defer {
-      for k = binds.length() - 1; k >= 0; k = k - 1 {
-        unbind(binds[k])
-      }
-    }
+    defer (for k = binds.length() - 1; k >= 0; k = k - 1 {
+      unbind(binds[k])
+    })
     le__dbind_list(pat, v, fr, binds, "destructuring-bind")
     bc(fr)
   }
 }
 
 ///|
-fn le__sf_quasiquote(args : Value, _form : Value, env : LeEnv, mv : Bool) -> LeCode raise {
+fn le__sf_quasiquote(
+  args : Value,
+  _form : Value,
+  env : LeEnv,
+  mv : Bool,
+) -> LeCode raise {
   le__comp(le__qq_expand(car(args), 1).0, env, mv)
 }
 
@@ -917,7 +1103,7 @@ fn le__qq_quote(x : Value) -> Value {
 ///|
 fn le__qq_form_p(x : Value, head : Value) -> Bool {
   match x {
-    Cons({ car: h, cdr: Cons({ car: _, cdr: Nil }) }) => eq(h, head)
+    Cons({ car: h, cdr: Cons({ car: _, cdr: Nil, }), }) => eq(h, head)
     _ => false
   }
 }
@@ -925,7 +1111,7 @@ fn le__qq_form_p(x : Value, head : Value) -> Bool {
 ///|
 /// Expand a backquoted template at nesting `depth`; returns the form and
 /// whether it is constant (then the form is a quoted constant).
-fn le__qq_expand(x : Value, depth : Int) -> (Value, Bool) {
+fn le__qq_expand(x : Value, depth : Int32) -> (Value, Bool) {
   if le__qq_form_p(x, @lisp.qq_unquote) {
     if depth == 1 {
       return (cadr(x), false)
@@ -934,7 +1120,10 @@ fn le__qq_expand(x : Value, depth : Int) -> (Value, Bool) {
     if c {
       return (le__qq_quote(x), true)
     }
-    return (list3(sym("list"), list2(sym("quote"), @lisp.qq_unquote), inner), false)
+    return (
+      list3(sym("list"), list2(sym("quote"), @lisp.qq_unquote), inner),
+      false,
+    )
   }
   if le__qq_form_p(x, @lisp.qq_unquote_splicing) && depth > 1 {
     let (inner, c) = le__qq_expand(cadr(x), depth - 1)
@@ -951,7 +1140,10 @@ fn le__qq_expand(x : Value, depth : Int) -> (Value, Bool) {
     if c {
       return (le__qq_quote(x), true)
     }
-    return (list3(sym("list"), list2(sym("quote"), @lisp.qq_quasiquote), inner), false)
+    return (
+      list3(sym("list"), list2(sym("quote"), @lisp.qq_quasiquote), inner),
+      false,
+    )
   }
   match x {
     Cons(_) => {
@@ -965,8 +1157,9 @@ fn le__qq_expand(x : Value, depth : Int) -> (Value, Bool) {
       while true {
         match l {
           Nil => break
-          Cons({ car: e, cdr: rest }) => {
-            if le__qq_form_p(l, @lisp.qq_unquote) || le__qq_form_p(l, @lisp.qq_quasiquote) {
+          Cons({ car: e, cdr: rest, }) => {
+            if le__qq_form_p(l, @lisp.qq_unquote) ||
+              le__qq_form_p(l, @lisp.qq_quasiquote) {
               // dotted unquote: `(a . ,b)
               let (tf, tc) = le__qq_expand(l, depth)
               tail = tf
@@ -976,8 +1169,10 @@ fn le__qq_expand(x : Value, depth : Int) -> (Value, Bool) {
             // ,,@x and ,@,@x inside a nested backquote: one unquote per
             // element of x, spliced into this list
             let nested_splice = if depth == 2 &&
-              (le__qq_form_p(e, @lisp.qq_unquote) ||
-              le__qq_form_p(e, @lisp.qq_unquote_splicing)) &&
+              (
+                le__qq_form_p(e, @lisp.qq_unquote) ||
+                le__qq_form_p(e, @lisp.qq_unquote_splicing)
+              ) &&
               le__qq_form_p(cadr(e), @lisp.qq_unquote_splicing) {
               Some(car(e))
             } else {

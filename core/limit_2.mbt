@@ -49,8 +49,7 @@ fn limit2(n : Value, dn : Value, var_ : Value, val : Value) -> Value raise {
   }
   n1 = ridofab(n1)
   d1 = ridofab(d1)
-  if eq(d1, q_d_und) ||
-    (eq(n1, q_d_und) && !real_infinityp(d1).truthy()) {
+  if eq(d1, q_d_und) || (eq(n1, q_d_und) && !real_infinityp(d1).truthy()) {
     return q_d_und
   } else if eq(d1, q_d_ind) {
     // At this point we have n1/$ind. Look if n1 is one of the infinities or
@@ -81,10 +80,7 @@ fn limit2(n : Value, dn : Value, var_ : Value, val : Value) -> Value raise {
         return colexpt(n, dn, gcp)
       } else if eq(q_d_inf, limit__val()) &&
         (
-          involve(
-            dn,
-            list([q_mfactorial, q_p_gamma, q_p_expintegral_ei]),
-          ).truthy() ||
+          involve(dn, list([q_mfactorial, q_p_gamma, q_p_expintegral_ei])).truthy() ||
           involve(n, list([q_mfactorial, q_p_gamma, q_p_expintegral_ei])).truthy()
         ) {
         return limfact(n, dn)
@@ -165,11 +161,7 @@ fn limit2(n : Value, dn : Value, var_ : Value, val : Value) -> Value raise {
       )
     }
   }
-  if !(
-      eq(limit__val(), q_d_inf) &&
-      expp(n).truthy() &&
-      expp(dn).truthy()
-    ) {
+  if !(eq(limit__val(), q_d_inf) && expp(n).truthy() && expp(dn).truthy()) {
     n1 = try_lhospital_quit(n, dn, Nil)
     if n1.truthy() && !amongl(list([q_d_und, q_d_ind]), n1).truthy() {
       return n1
@@ -183,8 +175,16 @@ fn limit2(n : Value, dn : Value, var_ : Value, val : Value) -> Value raise {
 /// must be free of extended real numbers (see bug #4222).
 fn expfactorp(n : Value, dn : Value) -> Value raise {
   let mut llist = append(
-    if mtimesp(n).truthy() { cdr(n) } else { ncons(n) },
-    if mtimesp(dn).truthy() { cdr(dn) } else { ncons(dn) },
+    if mtimesp(n).truthy() {
+      cdr(n)
+    } else {
+      ncons(n)
+    },
+    if mtimesp(dn).truthy() {
+      cdr(dn)
+    } else {
+      ncons(dn)
+    },
   )
   let mut exp_q = t // IS EVERY ELEMENT SO FAR A POLY^POLY?
   while !(llist is Nil || exp_q is Nil) {
@@ -277,7 +277,14 @@ fn expfactor(n : Value, dn : Value, var_ : Value) -> Value raise {
 fn exppoly(exp_ : Value) -> Value raise {
   let mut highest_deg : Value = Fix(0L)
   let mut new_exp : Value = Fix(1L)
-  let b = bind(q_exp, if mtimesp(exp_).truthy() { cdr(exp_) } else { ncons(exp_) })
+  let b = bind(
+    q_exp,
+    if mtimesp(exp_).truthy() {
+      cdr(exp_)
+    } else {
+      ncons(exp_)
+    },
+  )
   defer unbind(b)
   while limit__exp().truthy() {
     let factor = car(limit__exp())
@@ -394,11 +401,10 @@ fn reflect0(exp_ : Value, var_ : Value, val : Value) -> Value raise {
   if atom(exp_) {
     exp_
   } else if eq(caar(exp_), q_mfactorial) &&
-    {
+    ({
       let argval = limit(cadr(exp_), var_, val, q_think)
-      eq(argval, q_d_minf) ||
-      (numberp(argval) && num_gt(Fix(0L), argval))
-    } {
+      eq(argval, q_d_minf) || (numberp(argval) && num_gt(Fix(0L), argval))
+    }) {
     reflect(cadr(exp_))
   } else {
     cons(
@@ -479,10 +485,15 @@ fn stirling0(e : Value) -> Value raise {
     }
   } else if eq(op, q_mqapply) &&
     eq(subfunname(e), q_d_li) &&
-    {
-      let arglim = limit(car(subfunargs(e)), limit__var(), limit__val(), q_think)
+    ({
+      let arglim = limit(
+        car(subfunargs(e)),
+        limit__var(),
+        limit__val(),
+        q_think,
+      )
       eq(arglim, q_d_inf) || eq(arglim, q_d_minf)
-    } &&
+    }) &&
     integerp(car(subfunsubs(e))) {
     // polylogarithm
     li_asymptotic_expansion(
@@ -659,7 +670,9 @@ fn simplim_pctmabs(e : Value, x : Value, pt : Value) -> Value raise {
 fn extended_real_p(e : Value) -> Value raise {
   list_member(
     e,
-    list([q_d_minf, q_d_zerob, q_d_zeroa, q_d_ind, q_d_und, q_d_inf, q_d_infinity]),
+    list([
+      q_d_minf, q_d_zerob, q_d_zeroa, q_d_ind, q_d_und, q_d_inf, q_d_infinity,
+    ]),
   )
 }
 
@@ -728,7 +741,9 @@ fn simplimsubst(v : Value, e : Value) -> Value raise {
     } else {
       Nil
     }
-  } else if consp(e) && consp(car(e)) && get(caar(e), q_simplim_pctfunction).truthy() {
+  } else if consp(e) &&
+    consp(car(e)) &&
+    get(caar(e), q_simplim_pctfunction).truthy() {
     // Don't use direct substitution on expressions whose main operator has a
     // simplim%function.
     Nil
@@ -898,7 +913,9 @@ fn limroot(args : Value) -> Value raise {
 /// Return T iff e is semantically free of extended-real numbers.
 fn freeof_extended_real(e : Value) -> Value raise {
   d_freeof(
-    list([q_d_minf, q_d_zerob, q_d_zeroa, q_d_ind, q_d_und, q_d_inf, q_d_infinity, e]),
+    list([
+      q_d_minf, q_d_zerob, q_d_zeroa, q_d_ind, q_d_und, q_d_inf, q_d_infinity, e,
+    ]),
   )
 }
 
@@ -993,11 +1010,7 @@ fn ratlim(e : Value) -> Value raise {
   if limit__memq(val, [q_d_inf, q_d_infinity]) {
     e = maxima_substitute(power(q_x, Fix(-1L)), var_, e)
   } else if eq(val, q_d_minf) {
-    e = maxima_substitute(
-      mul2_star(Fix(-1L), power(q_x, Fix(-1L))),
-      var_,
-      e,
-    )
+    e = maxima_substitute(mul2_star(Fix(-1L), power(q_x, Fix(-1L))), var_, e)
   } else if eq(val, q_d_zerob) {
     e = maxima_substitute(mul2_star(Fix(-1L), q_x), var_, e)
   } else if eq(val, q_d_zeroa) {
@@ -1174,7 +1187,10 @@ fn behavior(exp_ : Value, var_ : Value, val : Value) -> Value raise {
       },
     )
     |> ignore
-    set(q_exp, sratsimp(subin(power_star(limit__var(), Fix(-1L)), limit__exp())))
+    set(
+      q_exp,
+      sratsimp(subin(power_star(limit__var(), Fix(-1L)), limit__exp())),
+    )
     |> ignore
   }
   let exp_ = limit__exp()
@@ -1210,10 +1226,10 @@ fn behavior(exp_ : Value, var_ : Value, val : Value) -> Value raise {
   // Pull out constant factors with known signs from a product:
   // behavior(c * f(x)) = signum(c) * behavior(f(x))
   if mtimesp(exp_).truthy() &&
-    {
+    ({
       pair = partition(exp_, var_, Fix(1L))
       !equal(car(pair), Fix(1L))
-    } {
+    }) {
     set(q_sign, getsignl(car(pair))) |> ignore
     return if !fixnump(symval(q_sign)) {
       Fix(0L)
@@ -1225,10 +1241,10 @@ fn behavior(exp_ : Value, var_ : Value, val : Value) -> Value raise {
   // Pull out constant terms from a sum:
   // behavior(c + f(x)) = behavior(f(x))
   if mplusp(exp_).truthy() &&
-    {
+    ({
       pair = partition(exp_, var_, Fix(0L))
       !equal(car(pair), Fix(0L))
-    } {
+    }) {
     return behavior(cdr(pair), var_, val)
   }
   // Handle f(x)^c for the case f(0) = 0 and c > 0 (probably other cases
@@ -1237,10 +1253,10 @@ fn behavior(exp_ : Value, var_ : Value, val : Value) -> Value raise {
     free(caddr(exp_), var_).truthy() &&
     eq0(no_err_sub(Fix(0L), exp_)) &&
     equal(getsignl(caddr(exp_)), Fix(1L)) &&
-    {
+    ({
       ans = behavior_expt(cadr(exp_), caddr(exp_))
       !equal(Fix(0L), ans)
-    } {
+    }) {
     return ans
   }
   // Handle 1 / f(x): behavior(1 / f(x)) = -behavior(f(x))
@@ -1249,11 +1265,13 @@ fn behavior(exp_ : Value, var_ : Value, val : Value) -> Value raise {
       [(q_d_exptdispflag, t), (q_d_pfeformat, Nil), (q_d__pctedispflag, Nil)],
       () => num_denom_split(exp_),
     )
-    with_special(q_denom, denom, () => if equal(num, Fix(1L)) {
-      ans = num_neg(behavior(symval(q_denom), var_, val))
-      ans
-    } else {
-      Nil
+    with_special(q_denom, denom, () => {
+      if equal(num, Fix(1L)) {
+        ans = num_neg(behavior(symval(q_denom), var_, val))
+        ans
+      } else {
+        Nil
+      }
     })
   }
   if r.truthy() {
@@ -1263,10 +1281,10 @@ fn behavior(exp_ : Value, var_ : Value, val : Value) -> Value raise {
   if mexptp(exp_).truthy() &&
     free(cadr(exp_), var_).truthy() &&
     equal(Fix(1L), getsignl(sub_star(cadr(exp_), Fix(1L)))) &&
-    {
+    ({
       ans = behavior(caddr(exp_), var_, val)
       !equal(Fix(0L), ans)
-    } {
+    }) {
     return ans
   }
   // Handle c^f(x) for 0 < c < 1: behavior(c^f(x)) = -behavior(f(x))
@@ -1274,10 +1292,10 @@ fn behavior(exp_ : Value, var_ : Value, val : Value) -> Value raise {
     free(cadr(exp_), var_).truthy() &&
     equal(Fix(1L), getsignl(cadr(exp_))) &&
     equal(Fix(-1L), getsignl(sub_star(cadr(exp_), Fix(1L)))) &&
-    {
+    ({
       ans = behavior(caddr(exp_), var_, val)
       !equal(Fix(0L), ans)
-    } {
+    }) {
     return num_neg(ans)
   }
   // atan, erf, sinh and tanh are monotonically increasing, so their behavior
@@ -1303,10 +1321,10 @@ fn behavior(exp_ : Value, var_ : Value, val : Value) -> Value raise {
   }
   // If exp is a sum and all terms have the same behavior, return that.
   if mplusp(exp_).truthy() &&
-    {
+    ({
       ans = behavior_all_same(exp_, var_, val)
       !equal(Fix(0L), ans)
-    } {
+    }) {
     return ans
   }
   Fix(0L)
@@ -1431,10 +1449,9 @@ fn lhospital_catch(n : Value, d : Value, ind : Value) -> Value raise {
     set(q_lhcount, symval(q_d_lhospitallim)) |> ignore
     throw_tag(q_lhospital, Nil)
   } else if equal(symval(q_lhcount), symval(q_d_lhospitallim)) {
-    with_special(q_lhcount, add2_star(symval(q_lhcount), Fix(-1L)), () => catch_tag(
-      q_lhospital,
-      () => lhospital(n, d, ind),
-    ))
+    with_special(q_lhcount, add2_star(symval(q_lhcount), Fix(-1L)), () => {
+      catch_tag(q_lhospital, () => lhospital(n, d, ind))
+    })
   } else {
     set(q_lhcount, add2_star(symval(q_lhcount), Fix(-1L))) |> ignore
     let r = lhospital(n, d, ind)
@@ -1487,21 +1504,23 @@ fn lhospital(n : Value, d : Value, ind : Value) -> Value raise {
   n = n2
   d = d2
   let const_ = mul2_star(const0, div_star(nconst, dconst))
-  simpinf({
-    let ans = if ind.truthy() {
-      limit2(n, d, limit__var(), limit__val())
-    } else {
-      limit_numden(n, d, limit__val())
-    }
-    // When the limit function returns, it's possible that it will return NIL
-    // (gave up without finding a limit). It's also possible that it will
-    // return something containing UND. We treat that as a failure too.
-    if ans.truthy() && freeof(q_d_und, ans).truthy() {
-      sratsimp(mul2_star(const_, ans))
-    } else {
-      Nil
-    }
-  })
+  simpinf(
+    {
+      let ans = if ind.truthy() {
+        limit2(n, d, limit__var(), limit__val())
+      } else {
+        limit_numden(n, d, limit__val())
+      }
+      // When the limit function returns, it's possible that it will return NIL
+      // (gave up without finding a limit). It's also possible that it will
+      // return something containing UND. We treat that as a failure too.
+      if ans.truthy() && freeof(q_d_und, ans).truthy() {
+        sratsimp(mul2_star(const_, ans))
+      } else {
+        Nil
+      }
+    },
+  )
 }
 
 ///|
@@ -1671,7 +1690,9 @@ fn p_e_right_placep(p_e_arg : Value) -> Value raise {
     polyinx(power_star(denom, Fix(-1L)), limit__var(), Nil).truthy() {
     return Nil
   }
-  let diff_lim = ridofab(limit(p_e_arg_diff, limit__var(), limit__val(), q_think))
+  let diff_lim = ridofab(
+    limit(p_e_arg_diff, limit__var(), limit__val(), q_think),
+  )
   let exp_lim = ridofab(
     limit(power_star(q_d__pcte, p_e_arg), limit__var(), limit__val(), q_think),
   )
@@ -1762,16 +1783,18 @@ fn remove_singularities(
       if p_einvolve(car(nl)).truthy() || p_einvolve(car(dl)).truthy() {
         ()
       } else {
-        let lim = catch_tag(q_limit, () => simpinf(
-          simpab(
-            limit(
-              div_star(car(nl), car(dl)),
-              limit__var(),
-              limit__val(),
-              q_think,
+        let lim = catch_tag(q_limit, () => {
+          simpinf(
+            simpab(
+              limit(
+                div_star(car(nl), car(dl)),
+                limit__var(),
+                limit__val(),
+                q_think,
+              ),
             ),
-          ),
-        ))
+          )
+        })
         if eq(lim, t) ||
           lim is Nil ||
           equal(ridofab(lim), Fix(0L)) ||
@@ -1857,11 +1880,7 @@ fn lhsimp(term : Value, var_ : Value, val : Value) -> Value raise {
 /// the one argument limit function simplifies the result (but it misses the
 /// case limit(exp(ind)) = ind).
 fn bylog(expo : Value, bas : Value) -> Value raise {
-  let ans = try_lhospital_quit(
-    ftake(q_p_log, [bas]),
-    div(Fix(1L), expo),
-    Nil,
-  )
+  let ans = try_lhospital_quit(ftake(q_p_log, [bas]), div(Fix(1L), expo), Nil)
   if ans.truthy() {
     d_radcan(d_limit(list1(ftake(q_mexpt, [q_d__pcte, ans]))))
   } else {

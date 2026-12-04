@@ -2,27 +2,39 @@
 // share/fftpack5/lisp/cmf2kb.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine CMF2KB (share/fftpack5/lisp/cmf2kb.lisp).
-pub fn cmf2kb(lot : Int, ido : Int, l1 : Int, na : Int, cc : FixedArray[Double], im1 : Int, in1 : Int, ch : FixedArray[Double], im2 : Int, in2 : Int, wa : FixedArray[Double], wa_off : Int) -> Unit {
+pub fn cmf2kb(
+  lot : Int32,
+  ido : Int32,
+  l1 : Int32,
+  na : Int32,
+  cc : FixedArray[Double],
+  im1 : Int32,
+  in1 : Int32,
+  ch : FixedArray[Double],
+  im2 : Int32,
+  in2 : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+) -> Unit {
   let mut ti2 : Double = 0.0
   let mut tr2 : Double = 0.0
-  let mut i : Int = 0
-  let mut m2 : Int = 0
+  let mut i : Int32 = 0
+  let mut m2 : Int32 = 0
   let mut chold2 : Double = 0.0
   let mut chold1 : Double = 0.0
-  let mut m1 : Int = 0
-  let mut k : Int = 0
-  let mut m2s : Int = 0
-  let mut m1d : Int = 0
+  let mut m1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut m2s : Int32 = 0
+  let mut m1d : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        m1d = ((lot - 1) * im1) + 1
+        m1d = (lot - 1) * im1 + 1
         m2s = 1 - im2
-        if (ido > 1) || (na == 1) {
+        if ido > 1 || na == 1 {
           pc2 = 1
           continue tb1~
         }
@@ -33,12 +45,40 @@ pub fn cmf2kb(lot : Int, ido : Int, l1 : Int, na : Int, cc : FixedArray[Double],
           let mut cnt4 = i_max(0, (m1d - 1 + step5) / step5)
           m1 = 1
           while cnt4 > 0 {
-            chold1 = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))]
-            cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] - cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))]
-            cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] = chold1
-            chold2 = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))]
-            cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] - cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))]
-            cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] = chold2
+            chold1 = cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))]
+            cc[1 -
+            1 +
+            2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] = cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] -
+              cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))]
+            cc[1 -
+            1 +
+            2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] = chold1
+            chold2 = cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))]
+            cc[2 -
+            1 +
+            2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] = cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] -
+              cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))]
+            cc[2 -
+            1 +
+            2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] = chold2
             m1 = m1 + im1
             cnt4 = cnt4 - 1
           }
@@ -57,10 +97,30 @@ pub fn cmf2kb(lot : Int, ido : Int, l1 : Int, na : Int, cc : FixedArray[Double],
           m1 = 1
           while cnt7 > 0 {
             m2 = m2 + im2
-            ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 2 * (1 - 1))))] = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))]
-            ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 2 * (1 - 1))))] = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] - cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))]
-            ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 2 * (1 - 1))))] = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))]
-            ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 2 * (1 - 1))))] = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] - cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))]
+            ch[1 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 2 * (1 - 1))))] = cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))]
+            ch[1 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 2 * (1 - 1))))] = cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] -
+              cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))]
+            ch[2 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 2 * (1 - 1))))] = cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))]
+            ch[2 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 2 * (1 - 1))))] = cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] -
+              cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))]
             m1 = m1 + im1
             cnt7 = cnt7 - 1
           }
@@ -82,12 +142,46 @@ pub fn cmf2kb(lot : Int, ido : Int, l1 : Int, na : Int, cc : FixedArray[Double],
             m1 = 1
             while cnt11 > 0 {
               m2 = m2 + im2
-              ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 2 * (i - 1))))] = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1))))] + cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1))))]
-              tr2 = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1))))] - cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1))))]
-              ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 2 * (i - 1))))] = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1))))] + cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1))))]
-              ti2 = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1))))] - cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1))))]
-              ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 2 * (i - 1))))] = (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 1 * (1 - 1)))] * ti2) + (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 1 * (2 - 1)))] * tr2)
-              ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 2 * (i - 1))))] = (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 1 * (1 - 1)))] * tr2) - (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 1 * (2 - 1)))] * ti2)
+              ch[1 -
+              1 +
+              2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 2 * (i - 1))))] = cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1))))] +
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1))))]
+              tr2 = cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1))))] -
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1))))]
+              ch[2 -
+              1 +
+              2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 2 * (i - 1))))] = cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1))))] +
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1))))]
+              ti2 = cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1))))] -
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1))))]
+              ch[2 -
+              1 +
+              2 * (m2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 2 * (i - 1))))] = wa[wa_off +
+                (i - 1 + ido * (1 - 1 + 1 * (1 - 1)))] *
+                ti2 +
+                wa[wa_off + (i - 1 + ido * (1 - 1 + 1 * (2 - 1)))] * tr2
+              ch[1 -
+              1 +
+              2 * (m2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 2 * (i - 1))))] = wa[wa_off +
+                (i - 1 + ido * (1 - 1 + 1 * (1 - 1)))] *
+                tr2 -
+                wa[wa_off + (i - 1 + ido * (1 - 1 + 1 * (2 - 1)))] * ti2
               m1 = m1 + im1
               cnt11 = cnt11 - 1
             }
@@ -99,9 +193,7 @@ pub fn cmf2kb(lot : Int, ido : Int, l1 : Int, na : Int, cc : FixedArray[Double],
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

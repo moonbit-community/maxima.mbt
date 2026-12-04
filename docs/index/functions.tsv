@@ -1460,7 +1460,7 @@ $print	defmfun	suprv1.lisp:428	d_print(args : Value) -> Value
 $playback	defmspec	suprv1.lisp:438	d_playback(x : Value) -> Value
 listargp	defun	suprv1.lisp:487	listargp(x : Value) -> Value
 $alias	defmspec	suprv1.lisp:495	d_alias(form : Value) -> Value
-alias	defun	suprv1.lisp:503	alias(x : Value, y : Value) -> Value
+alias	defun	suprv1.lisp:503	alias_(x : Value, y : Value) -> Value
 remalias	defun	suprv1.lisp:514	remalias(x : Value, remp? : Value = Nil) -> Value
 fullstrip	defun	suprv1.lisp:525	fullstrip(x : Value) -> Value
 fullstrip1	defun	suprv1.lisp:528	fullstrip1(x : Value) -> Value
@@ -3027,7 +3027,7 @@ pred-reverse	defun	compar.lisp:533	pred_reverse(pred : Value) -> Value
 is-mand	defun	compar.lisp:536	is_mand(pred_eval : Value, pl : Value) -> Value
 is-mor	defun	compar.lisp:547	is_mor(pred_eval : Value, pl : Value) -> Value
 $assume	defmspec	compar.lisp:558	d_assume(x : Value) -> Value
-assume	defun	compar.lisp:576	assume(pat : Value) -> Value
+assume	defun	compar.lisp:576	assume_(pat : Value) -> Value
 assume-kind	defun	compar.lisp:591	assume_kind(pat : Value) -> Value
 learnablep	defun	compar.lisp:611	learnablep(pat : Value) -> Value
 learn	defun	compar.lisp:618	learn(pat : Value, flag : Value) -> Value
@@ -4256,7 +4256,7 @@ lt1hstruve	defun	hypgeo.lisp:3395	lt1hstruve(rest_ : Value, arg1 : Value, index1
 lt1lstruve	defun	hypgeo.lisp:3399	lt1lstruve(rest_ : Value, arg1 : Value, index1 : Value) -> Value
 lt1s	defun	hypgeo.lisp:3403	lt1s(rest_ : Value, arg1 : Value, index1 : Value, index2 : Value) -> Value
 lt-ltp	defun	hypgeo.lisp:3418	lt_ltp(flg : Value, rest_ : Value, arg : Value, index : Value) -> Value
-ref	defun	hypgeo.lisp:3451	ref(flg : Value, index : Value, arg : Value) -> Value
+ref	defun	hypgeo.lisp:3451	ref_(flg : Value, index : Value, arg : Value) -> Value
 ref-fpq	defun	hypgeo.lisp:3483	ref_fpq(p : Value, q : Value, arg : Value) -> Value
 mtf	defun	hypgeo.lisp:3495	mtf(i1 : Value, i2 : Value, arg : Value) -> Value
 pjactf	defun	hypgeo.lisp:3522	pjactf(n : Value, a : Value, b : Value, x : Value) -> Value

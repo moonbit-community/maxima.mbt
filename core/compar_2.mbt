@@ -114,7 +114,7 @@ fn provably_nonzero_p(e : Value) -> Value raise {
 }
 
 ///|
-fn meqp(a : Value, b : Value, csign? : Value = t) -> Value raise {
+fn meqp(a : Value, b : Value, csign~ : Value = t) -> Value raise {
   // Check for some particular types before falling into the general case.
   // With CSIGN = NIL, the final $CSIGN test is made only if SRATSIMP and
   // EQUAL-FACTS-SIMP rewrite A - B.
@@ -149,13 +149,14 @@ fn meqp(a : Value, b : Value, csign? : Value = t) -> Value raise {
   } else {
     // Bind the SIGN specials: DCOMPARE sets them, and MEQP is called from
     // inside sign computations that must keep their own.
-    compar__with_signs(fn() {
+    compar__with_signs(() => {
       let a = specrepcheck(a)
       let b = specrepcheck(b)
       let indefinites = symval(q_indefinites)
       let infinities = symval(q_ear_infinities)
-      let sysconstp = (x : Value) => symbolp(x) &&
-        (eq(t, x) || x is Nil || get(x, q_sysconst).truthy())
+      let sysconstp = (x : Value) => {
+        symbolp(x) && (eq(t, x) || x is Nil || get(x, q_sysconst).truthy())
+      }
       if like(a, b).truthy() {
         lbool(list_member(a, indefinites) is Nil)
       } else if list_member(a, indefinites).truthy() ||
@@ -217,7 +218,7 @@ fn meqp(a : Value, b : Value, csign? : Value = t) -> Value raise {
 }
 
 ///|
-fn compar__row_major_aref(a : Value, i : Int) -> Value raise {
+fn compar__row_major_aref(a : Value, i : Int32) -> Value raise {
   as_array(a).data[i]
 }
 
@@ -229,10 +230,9 @@ fn array_meqp(p : Value, q : Value) -> Value raise {
     return Nil
   }
   for i in 0..<array_total_size(p) {
-    let z = with_special(q_d_ratprint, Nil, () => meqp(
-      compar__row_major_aref(p, i),
-      compar__row_major_aref(q, i),
-    ))
+    let z = with_special(q_d_ratprint, Nil, () => {
+      meqp(compar__row_major_aref(p, i), compar__row_major_aref(q, i))
+    })
     if z is Nil {
       return Nil
     } else if eq(z, t) {
@@ -255,10 +255,7 @@ fn maxima_undeclared_array_meqp(p : Value, q : Value) -> Value raise {
       mfuncall(q_d_arrayinfo, list1(p)),
       mfuncall(q_d_arrayinfo, list1(q)),
     ).truthy() {
-    with_special(q_d_ratprint, Nil, () => meqp(
-      d_listarray(p),
-      d_listarray(q),
-    ))
+    with_special(q_d_ratprint, Nil, () => meqp(d_listarray(p), d_listarray(q)))
   } else {
     Nil
   }
@@ -378,10 +375,9 @@ fn mgrp(a : Value, b : Value) -> Value raise {
       (Str(sa), Str(sb)) => lbool(string_compare(sb, sa) < 0)
       _ =>
         if symval(q_d_prederror).truthy() {
-          merr(
-            "greater than: arguments are incomparable; found: ~:M, ~:M",
-            [a, b],
-          )
+          merr("greater than: arguments are incomparable; found: ~:M, ~:M", [
+            a, b,
+          ])
         } else {
           Nil
         }
@@ -433,7 +429,7 @@ fn mgqp(a : Value, b : Value) -> Value raise {
 }
 
 ///|
-fn mnqp(x : Value, y : Value, csign? : Value = t) -> Value raise {
+fn mnqp(x : Value, y : Value, csign~ : Value = t) -> Value raise {
   let b = meqp(x, y, csign~)
   if eq(b, q_d_unknown) {
     b
@@ -571,7 +567,7 @@ fn sign1(x : Value) -> Value raise {
   // signs asked for there are those of real values, under the domain outside.
   let rd = symval(q_ear_risplit_domain)
   let dom = if rd.truthy() { rd } else { symval(q_d_domain) }
-  with_special(q_d_domain, dom, fn() {
+  with_special(q_d_domain, dom, () => {
     let x = specrepcheck(x)
     let x = infsimp_star(x)
     let sgn = sign_complex_float(x)
@@ -606,15 +602,17 @@ fn sign1(x : Value) -> Value raise {
         exp = dum
       }
     } else if (eq(dum, q_numer) || eq(dum, q_symbol)) &&
-      {
+      ({
         dum = numer(x)
         dum is Nil ||
-        (numberp(dum) &&
-        {
-          exp = dum
-          num_lt(num_abs(dum), Flo(1.0e-6))
-        })
-      } {
+        (
+          numberp(dum) &&
+          ({
+            exp = dum
+            num_lt(num_abs(dum), Flo(1.0e-6))
+          })
+        )
+      }) {
       if symval(q_d_signbfloat).truthy() {
         dum = d_bfloat(x)
         if dum.truthy() && d_bfloatp(dum).truthy() {
@@ -628,7 +626,7 @@ fn sign1(x : Value) -> Value raise {
     let done = !atom(x) &&
       !mnump(x).truthy() &&
       equal(x, exp) &&
-      with_special(q_ear_compsplt_for_sign, t, fn() {
+      with_special(q_ear_compsplt_for_sign, t, () => {
         let (lhs, rhs) = compsplt(x)
         dcompare(lhs, rhs) |> ignore
         let sg = compar__sign()
@@ -662,7 +660,7 @@ fn sign1(x : Value) -> Value raise {
 ///|
 fn numer(x : Value) -> Value raise {
   // $numer currently has no effect on $float, but is proposed to.
-  with_specials([(q_d_numer, t), (q_d_ratprint, Nil)], fn() {
+  with_specials([(q_d_numer, t), (q_d_ratprint, Nil)], () => {
     // Catch a Lisp error, if a floating point overflow occurs.
     let result = with_special(q_errset, Nil, () => errset(() => d_float(x)))
     match result {
@@ -679,7 +677,9 @@ fn constp(x : Value) -> Value raise {
   } else if numberp(x) {
     q_numer
   } else if symbolp(x) {
-    if compar__in(x, [q_d__pctpi, q_d__pcte, q_d__pctphi, q_d__pctgamma, q_d__pctcatalan]) {
+    if compar__in(x, [
+        q_d__pctpi, q_d__pcte, q_d__pctphi, q_d__pctgamma, q_d__pctcatalan,
+      ]) {
       q_symbol
     } else {
       Nil
@@ -928,13 +928,11 @@ fn sign_any(x : Value) -> Value raise {
     dcompare(x, Fix(0L)) |> ignore
     if symval(q_d_assume_pos).truthy() &&
       compar__in(compar__sign(), [q_d_pnz, q_d_pz, q_d_pn]) &&
-      (
-        if symval(q_d_assume_pos_pred).truthy() {
-          with_special(q_ear_x, x, () => is_(compar__lit_assume_pos_pred))
-        } else {
-          mapatom(x)
-        }
-      ).truthy() {
+      (if symval(q_d_assume_pos_pred).truthy() {
+        with_special(q_ear_x, x, () => is_(compar__lit_assume_pos_pred))
+      } else {
+        mapatom(x)
+      }).truthy() {
       set(q_sign, q_d_pos) |> ignore
     }
     set(q_minus, Nil) |> ignore
@@ -1032,7 +1030,12 @@ fn compar__remove1(
 /// ALIKE1 members of O, the factors of unknown sign, combine to a square and
 /// belong in E, so do a member and its negative, with the sign flipped. With
 /// nothing left in O, the product is a square times a known sign.
-fn sign_mtimes_finish(s : Value, m : Value, o : Value, e : Value) -> Value raise {
+fn sign_mtimes_finish(
+  s : Value,
+  m : Value,
+  o : Value,
+  e : Value,
+) -> Value raise {
   let mut s = s
   let mut m = m
   let mut o = o
@@ -1187,7 +1190,7 @@ fn signdiff(x : Value) -> Value raise {
 /// If EXPR is a power of base Q (or EXPR = Q, exponent 1), returns the
 /// exponent. Otherwise returns NIL. Equality is checked via MEQP.
 fn expt_of_base(expr : Value, q : Value) -> Value raise {
-  with_specials([(q_d_ratprint, Nil), (q_ear_in_expt_of_base, t)], fn() {
+  with_specials([(q_d_ratprint, Nil), (q_ear_in_expt_of_base, t)], () => {
     if mexptp(expr).truthy() {
       if eq(t, meqp(cadr(expr), q)) {
         caddr(expr)
@@ -1224,7 +1227,7 @@ fn signdiff_special(xlhs : Value, xrhs : Value) -> Value raise {
     eq(sign_star(caddr(xlhs)), q_d_pos) &&
     (
       (
-        // Q^Rpos - S, S<=1, Q>1
+      // Q^Rpos - S, S<=1, Q>1
         compar__in(sign_star(sub(Fix(1L), xrhs)), [q_d_pos, q_d_zero, q_d_pz]) &&
         eq(sign_star(sub(cadr(xlhs), Fix(1L))), q_d_pos)
       ) ||
@@ -1241,20 +1244,18 @@ fn signdiff_special(xlhs : Value, xrhs : Value) -> Value raise {
           p => alike1(car(p), xlhs).truthy() && alike1(cdr(p), xrhs).truthy(),
           symval(q_ear_root_rewrites),
         ) &&
-        {
+        ({
           let xl = xlhs
           let xr = xrhs
           eq(
             with_special(
               q_ear_root_rewrites,
               cons(cons(xl, xr), symval(q_ear_root_rewrites)),
-              () => sign_star(
-                sub(cadr(xl), power(xr, div(Fix(1L), caddr(xl)))),
-              ),
+              () => sign_star(sub(cadr(xl), power(xr, div(Fix(1L), caddr(xl))))),
             ),
             q_d_pos,
           )
-        }
+        })
       )
     )
   let c3 = !c1 &&
@@ -1505,10 +1506,10 @@ fn signsum(x : Value) -> Value raise {
       }
     } else if (
         eq(sg, q_d_zero) &&
-        {
+        ({
           orig = sub(orig, l)
           orig.truthy()
-        }
+        })
       ) ||
       (eq(s, sg) && !eq(s, q_d_pn)) || // $PN + $PN = $PNZ
       (eq(s, q_d_pos) && eq(sg, q_d_pz)) ||
@@ -1540,7 +1541,7 @@ fn signsum(x : Value) -> Value raise {
 
 ///|
 fn signfactor(x : Value) -> Value raise {
-  with_special(q_factored, t, fn() {
+  with_special(q_factored, t, () => {
     let y0 = factor_linear_sum(x)
     let y = if y0.truthy() { y0 } else { factor_if_small(x) }
     if mplusp(y).truthy() || num_gt(conssize(y), Fix(50L)) {
@@ -1638,8 +1639,10 @@ fn sign_mexpt(x : Value) -> Value raise {
       }
     }
   }
-  let dbg = (msg : String) => if symval(q_ear_debug_compar).truthy() {
-    format(t, msg, [x]) |> ignore
+  let dbg = (msg : String) => {
+    if symval(q_ear_debug_compar).truthy() {
+      format(t, msg, [x]) |> ignore
+    }
   }
 
   // The variable sign is now equal to sign-base.
@@ -1918,18 +1921,16 @@ fn sign_log(x : Value) -> Value raise {
 
 ///|
 fn sign_mabs(x : Value) -> Value raise {
-  with_special(q_ear_complexsign, t, fn() {
+  with_special(q_ear_complexsign, t, () => {
     sign(cadr(x)) |> ignore
     let sg = compar__sign()
     if compar__in(sg, [q_d_pos, q_d_zero]) {
       ()
     } else if compar__in(sg, [q_d_neg, q_d_pn]) {
       set(q_sign, q_d_pos) |> ignore
-    } else if member_if_test(
-        cadr(x),
-        symval(q_ear_sign_mabs_args),
-        (u, w) => alike1(u, w).truthy(),
-      )
+    } else if member_if_test(cadr(x), symval(q_ear_sign_mabs_args), (u, w) => {
+        alike1(u, w).truthy()
+      })
       is Nil &&
       eq(
         t,
@@ -1938,7 +1939,9 @@ fn sign_mabs(x : Value) -> Value raise {
           cons(cadr(x), symval(q_ear_sign_mabs_args)),
           // abs(nonzero) > 0. If SIGN found nothing ($PNZ), let MNQP skip a
           // redundant second $CSIGN call.
-          () => mnqp(Fix(0L), cadr(x), csign=lbool(!eq(compar__sign(), q_d_pnz))),
+          () => {
+            mnqp(Fix(0L), cadr(x), csign=lbool(!eq(compar__sign(), q_d_pnz)))
+          },
         ),
       ) {
       set(q_sign, q_d_pos) |> ignore
@@ -1957,9 +1960,7 @@ fn sign_asin_slacos_slatanh(x : Value) -> Value raise {
     // merely complex off [-1, 1].
     set(q_sign, q_d_imaginary)
   } else if compar__cs() &&
-    (
-      !eq(t, mgqp(cadr(x), Fix(-1L))) || !eq(t, mgqp(Fix(1L), cadr(x)))
-    ) {
+    (!eq(t, mgqp(cadr(x), Fix(-1L))) || !eq(t, mgqp(Fix(1L), cadr(x)))) {
     set(q_sign, q_d_complex)
   } else if !compar__cs() &&
     (eq(t, mgrp(cadr(x), Fix(1L))) || eq(t, mlsp(cadr(x), Fix(-1L)))) {

@@ -2,8 +2,15 @@
 // src/numerical/slatec/xercnt.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine XERCNT (numerical/slatec/xercnt.lisp).
-pub fn xercnt(librar : String, subrou : String, messg : String, nerr : Int, level : Int, kontrl : Int) -> Unit {
+pub fn xercnt(
+  librar : String,
+  subrou : String,
+  messg : String,
+  nerr : Int32,
+  level : Int32,
+  kontrl : Int32,
+) -> Unit {
+
 }

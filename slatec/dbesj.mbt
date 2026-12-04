@@ -2,7 +2,6 @@
 // src/numerical/slatec/dbesj.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dbesj_rtwo : Double = 1.34839972492648
 
@@ -16,17 +15,25 @@ let dbesj_rttp : Double = 0.797884560802865
 let dbesj_pidt : Double = 1.5707963267949
 
 ///|
-let dbesj_pp : FixedArray[Double] = [8.72909153935547, 0.26569393226503, 0.124578576865586, 0.000770133747430388]
+let dbesj_pp : FixedArray[Double] = [
+  8.72909153935547, 0.26569393226503, 0.124578576865586, 0.000770133747430388,
+]
 
 ///|
-let dbesj_inlim : Int = 150
+let dbesj_inlim : Int32 = 150
 
 ///|
 let dbesj_fnulim : FixedArray[Double] = [100.0, 60.0]
 
 ///|
 /// Translated from SLATEC routine DBESJ (numerical/slatec/dbesj.lisp).
-pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : Int) -> Int {
+pub fn dbesj(
+  x : Double,
+  alpha : Double,
+  n : Int32,
+  y : FixedArray[Double],
+  nz : Int32,
+) -> Int32 {
   let mut nz = nz
   let temp : FixedArray[Double] = FixedArray::make(3, 0.0)
   let wk : FixedArray[Double] = FixedArray::make(7, 0.0)
@@ -76,20 +83,20 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
   let mut xo2l : Double = 0.0
   let mut slim : Double = 0.0
   let mut rtol : Double = 0.0
-  let mut i : Int = 0
-  let mut ialp : Int = 0
-  let mut idalp : Int = 0
-  let mut iflw : Int = 0
-  let mut in_ : Int = 0
-  let mut is_ : Int = 0
-  let mut i1 : Int = 0
-  let mut i2 : Int = 0
-  let mut k : Int = 0
-  let mut kk : Int = 0
-  let mut km : Int = 0
-  let mut kt : Int = 0
-  let mut nn : Int = 0
-  let mut ns : Int = 0
+  let mut i : Int32 = 0
+  let mut ialp : Int32 = 0
+  let mut idalp : Int32 = 0
+  let mut iflw : Int32 = 0
+  let mut in_ : Int32 = 0
+  let mut is_ : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut km : Int32 = 0
+  let mut kt : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut ns : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -99,13 +106,13 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         ns = 0
         ta = d1mach(3)
         tol = d_max(ta, 1.0e-15)
-        i1 = (i1mach(14)) + 1
+        i1 = i1mach(14) + 1
         i2 = i1mach(15)
         tb = d1mach(5)
-        elim1 = (-2.303) * (((i2.to_double()) * tb) + 3.0)
+        elim1 = -2.303 * (i2.to_double() * tb + 3.0)
         rtol = 1.0 / tol
-        slim = ((d1mach(1)) * rtol) * 1000.0
-        tolln = (2.303 * tb) * (i1.to_double())
+        slim = d1mach(1) * rtol * 1000.0
+        tolln = 2.303 * tb * i1.to_double()
         tolln = d_min(tolln, 34.5388)
         let aif3 = n - 1
         if aif3 < 0 {
@@ -187,13 +194,13 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
           continue tb1~
         }
         ialp = f_int(alpha)
-        fni = ((ialp + n) - 1).to_double()
-        fnf = alpha - (ialp.to_double())
+        fni = (ialp + n - 1).to_double()
+        fnf = alpha - ialp.to_double()
         dfn = fni + fnf
         fnu = dfn
         xo2 = x * 0.5
         sxo2 = xo2 * xo2
-        if sxo2 <= (fnu + 1.0) {
+        if sxo2 <= fnu + 1.0 {
           pc2 = 8
           continue tb1~
         }
@@ -207,7 +214,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
           continue tb1~
         }
         xo2l = f_log(xo2)
-        ns = (f_int((sxo2 - fnu))) + 1
+        ns = f_int(sxo2 - fnu) + 1
         pc2 = 9
         continue tb1~
       }
@@ -225,25 +232,25 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         continue tb1~
       }
       9 => {
-        fni = fni + (ns.to_double())
+        fni = fni + ns.to_double()
         dfn = fni + fnf
         fn_ = dfn
         fnp1 = fn_ + 1.0
         is_ = kt
-        if ((n - 1) + ns) > 0 {
+        if n - 1 + ns > 0 {
           is_ = 3
         }
         pc2 = 15
         continue tb1~
       }
       10 => {
-        ans = d_max((36.0 - fnu), 0.0)
+        ans = d_max(36.0 - fnu, 0.0)
         ns = f_int(ans)
-        fni = fni + (ns.to_double())
+        fni = fni + ns.to_double()
         dfn = fni + fnf
         fn_ = dfn
         is_ = kt
-        if ((n - 1) + ns) > 0 {
+        if n - 1 + ns > 0 {
           is_ = 3
         }
         pc2 = 12
@@ -263,10 +270,23 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         continue tb1~
       }
       12 => {
-        i1 = i_abs((3 - is_))
+        i1 = i_abs(3 - is_)
         i1 = i_max(i1, 1)
         flgjy = 1.0
-        let mv7 = dasyjy(fn(a0 : Double, a1 : Double, a2 : Double, a3 : Double, a4 : Double) { let (r3, r4) = djairy(a0, a1, a2, a3, a4); (a1, a2, r3, r4) }, x, fn_, flgjy, i1, temp, is_ - 1, wk, iflw)
+        let mv7 = dasyjy(
+          fn(a0 : Double, a1 : Double, a2 : Double, a3 : Double, a4 : Double) {
+            let (r3, r4) = djairy(a0, a1, a2, a3, a4)
+            (a1, a2, r3, r4)
+          },
+          x,
+          fn_,
+          flgjy,
+          i1,
+          temp,
+          is_ - 1,
+          wk,
+          iflw,
+        )
         iflw = mv7
         if iflw != 0 {
           pc2 = 19
@@ -310,8 +330,8 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
       }
       15 => {
         gln = dlngam(fnp1)
-        arg = (fn_ * xo2l) - gln
-        if arg < (-elim1) {
+        arg = fn_ * xo2l - gln
+        if arg < -elim1 {
           pc2 = 21
           continue tb1~
         }
@@ -333,9 +353,9 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         k = 1
         while cnt8 > 0 {
           s2 = t2 + s1
-          t_ = ((-t_) * sxo2) / s2
+          t_ = -t_ * sxo2 / s2
           s = s + t_
-          if (d_abs(t_)) < tol {
+          if d_abs(t_) < tol {
             pc2 = 17
             continue tb1~
           }
@@ -369,7 +389,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         continue tb1~
       }
       18 => {
-        earg = (earg * fn_) / xo2
+        earg = earg * fn_ / xo2
         fni = fni - 1.0
         dfn = fni + fnf
         fn_ = dfn
@@ -439,8 +459,8 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         continue tb1~
       }
       24 => {
-        arg = (arg - xo2l) + (f_log(fnp1))
-        if arg < (-elim1) {
+        arg = arg - xo2l + f_log(fnp1)
+        if arg < -elim1 {
           pc2 = 21
           continue tb1~
         }
@@ -462,7 +482,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
           continue tb1~
         }
         y[nn - 1] = temp[1 - 1]
-        y[(nn - 1) - 1] = temp[2 - 1]
+        y[nn - 1 - 1] = temp[2 - 1]
         if nn == 2 {
           return nz
         }
@@ -476,7 +496,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         ak = 1.0
         ta = temp[1 - 1]
         tb = temp[2 - 1]
-        if (d_abs(ta)) > slim {
+        if d_abs(ta) > slim {
           pc2 = 28
           continue tb1~
         }
@@ -502,7 +522,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         i = 3
         while cnt11 > 0 {
           s = tb
-          tb = (tm * tb) - ta
+          tb = tm * tb - ta
           ta = s
           y[k - 1] = tb * ak
           dtm = dtm - 1.0
@@ -518,12 +538,12 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         return nz
       }
       30 => {
-        in_ = f_int(((alpha - tau) + 2.0))
+        in_ = f_int(alpha - tau + 2.0)
         if in_ <= 0 {
           pc2 = 31
           continue tb1~
         }
-        idalp = (ialp - in_) - 1
+        idalp = ialp - in_ - 1
         kt = 1
         pc2 = 32
         continue tb1~
@@ -538,7 +558,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         is_ = kt
         fidal = idalp.to_double()
         dalpha = fidal + fnf
-        arg = (x - (dbesj_pidt * dalpha)) - dbesj_pdf
+        arg = x - dbesj_pidt * dalpha - dbesj_pdf
         sa = f_sin(arg)
         sb = f_cos(arg)
         coef = dbesj_rttp / rtx
@@ -550,11 +570,11 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         dtm = fidal + fidal
         dtm = dtm * dtm
         tm = 0.0
-        if (fidal == 0.0) && ((d_abs(fnf)) < tol) {
+        if fidal == 0.0 && d_abs(fnf) < tol {
           pc2 = 34
           continue tb1~
         }
-        tm = (4.0 * fnf) * ((fidal + fidal) + fnf)
+        tm = 4.0 * fnf * (fidal + fidal + fnf)
         pc2 = 34
         continue tb1~
       }
@@ -562,7 +582,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         trx = dtm - 1.0
         t2 = (trx + tm) / etx
         s2 = t2
-        relb = tol * (d_abs(t2))
+        relb = tol * d_abs(t2)
         t1 = etx
         s1 = 1.0
         fn_ = 1.0
@@ -574,16 +594,16 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
           fn_ = fn_ + ak
           trx = dtm - fn_
           ap = trx + tm
-          t2 = ((-t2) * ap) / t1
+          t2 = -t2 * ap / t1
           s1 = s1 + t2
           t1 = t1 + etx
           ak = ak + 8.0
           fn_ = fn_ + ak
           trx = dtm - fn_
           ap = trx + tm
-          t2 = (t2 * ap) / t1
+          t2 = t2 * ap / t1
           s2 = s2 + t2
-          if (d_abs(t2)) <= relb {
+          if d_abs(t2) <= relb {
             pc2 = 35
             continue tb1~
           }
@@ -595,7 +615,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         continue tb1~
       }
       35 => {
-        temp[is_ - 1] = coef * ((s1 * sb) - (s2 * sa))
+        temp[is_ - 1] = coef * (s1 * sb - s2 * sa)
         if is_ == 2 {
           pc2 = 36
           continue tb1~
@@ -626,7 +646,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         i = 1
         while cnt13 > 0 {
           s = s2
-          s2 = (tm * s2) - s1
+          s2 = tm * s2 - s1
           tm = tm + tx
           s1 = s
           i = i + 1
@@ -637,7 +657,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
           continue tb1~
         }
         s = s2
-        s2 = (tm * s2) - s1
+        s2 = tm * s2 - s1
         tm = tm + tx
         s1 = s
         pc2 = 37
@@ -652,7 +672,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         let mut cnt14 = i_max(0, (nn - 3 + 1) / 1)
         i = 3
         while cnt14 > 0 {
-          y[i - 1] = (tm * y[(i - 1) - 1]) - y[(i - 2) - 1]
+          y[i - 1] = tm * y[i - 1 - 1] - y[i - 2 - 1]
           tm = tm + tx
           i = i + 1
           cnt14 = cnt14 - 1
@@ -664,14 +684,14 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         return nz
       }
       39 => {
-        akm = d_max((3.0 - fn_), 0.0)
+        akm = d_max(3.0 - fn_, 0.0)
         km = f_int(akm)
-        tfn = fn_ + (km.to_double())
-        ta = (((gln + tfn) - 0.9189385332) + ((-0.0833333333) / tfn)) / (tfn + 0.5)
+        tfn = fn_ + km.to_double()
+        ta = (gln + tfn - 0.9189385332 + -0.0833333333 / tfn) / (tfn + 0.5)
         ta = xo2l - ta
-        tb = (-(1.0 + (((-1.0) * 1.5) / tfn))) / tfn
-        akm = (tolln / ((f_sqrt(((ta * ta) - (tolln * tb)))) - ta)) + 1.5
-        in_ = km + (f_int(akm))
+        tb = -(1.0 + -1.0 * 1.5 / tfn) / tfn
+        akm = tolln / (f_sqrt(ta * ta - tolln * tb) - ta) + 1.5
+        in_ = km + f_int(akm)
         pc2 = 44
         continue tb1~
       }
@@ -681,8 +701,8 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
           pc2 = 42
           continue tb1~
         }
-        rden = (((dbesj_pp[4 - 1] * wk[6 - 1]) + dbesj_pp[3 - 1]) * wk[6 - 1]) + 1.0
-        rzden = dbesj_pp[1 - 1] + (dbesj_pp[2 - 1] * wk[6 - 1])
+        rden = (dbesj_pp[4 - 1] * wk[6 - 1] + dbesj_pp[3 - 1]) * wk[6 - 1] + 1.0
+        rzden = dbesj_pp[1 - 1] + dbesj_pp[2 - 1] * wk[6 - 1]
         ta = rzden / rden
         if wk[1 - 1] < 0.1 {
           pc2 = 41
@@ -693,13 +713,18 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         continue tb1~
       }
       41 => {
-        tb = (1.259921049 + ((0.167989473 + (0.0887944358 * wk[1 - 1])) * wk[1 - 1])) / wk[7 - 1]
+        tb = (
+            1.259921049 + (0.167989473 + 0.0887944358 * wk[1 - 1]) * wk[1 - 1]
+          ) /
+          wk[7 - 1]
         pc2 = 43
         continue tb1~
       }
       42 => {
-        ta = (0.5 * tolln) / wk[4 - 1]
-        ta = (((((0.049382716 * ta) - 0.1111111111) * ta) + 0.6666666667) * ta) * wk[6 - 1]
+        ta = 0.5 * tolln / wk[4 - 1]
+        ta = ((0.049382716 * ta - 0.1111111111) * ta + 0.6666666667) *
+          ta *
+          wk[6 - 1]
         if wk[1 - 1] < 0.1 {
           pc2 = 41
           continue tb1~
@@ -709,7 +734,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         continue tb1~
       }
       43 => {
-        in_ = f_int(((ta / tb) + 1.5))
+        in_ = f_int(ta / tb + 1.5)
         if in_ > dbesj_inlim {
           pc2 = 13
           continue tb1~
@@ -718,7 +743,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         continue tb1~
       }
       44 => {
-        dtm = fni + (in_.to_double())
+        dtm = fni + in_.to_double()
         trx = 2.0 / x
         tm = (dtm + fnf) * trx
         ta = 0.0
@@ -733,7 +758,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         i = 1
         while cnt15 > 0 {
           s = tb
-          tb = (tm * tb) - ta
+          tb = tm * tb - ta
           ta = s
           dtm = dtm - 1.0
           tm = (dtm + fnf) * trx
@@ -748,7 +773,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         sa = ta / tb
         ta = s
         tb = s
-        if (d_abs(s)) > slim {
+        if d_abs(s) > slim {
           pc2 = 46
           continue tb1~
         }
@@ -777,7 +802,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         }
         k = nn - 1
         s = tb
-        tb = (tm * tb) - ta
+        tb = tm * tb - ta
         ta = s
         y[k - 1] = tb * ak
         if nn == 2 {
@@ -790,7 +815,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         i = 3
         while cnt16 > 0 {
           s = tb
-          tb = (tm * tb) - ta
+          tb = tm * tb - ta
           ta = s
           y[k - 1] = tb * ak
           dtm = dtm - 1.0
@@ -813,9 +838,7 @@ pub fn dbesj(x : Double, alpha : Double, n : Int, y : FixedArray[Double], nz : I
         xermsg("SLATEC", "DBESJ", "X LESS THAN ZERO.", 2, 1)
         return nz
       }
-      51 => {
-        return nz
-      }
+      51 => return nz
       _ => panic()
     }
   }

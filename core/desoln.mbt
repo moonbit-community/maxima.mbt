@@ -28,9 +28,9 @@ fn d_desolve(eqns : Value, vars : Value) -> Value raise {
     let mut teqns = simplify(
       map1(
         list2(
-          lfunc("desolve-laplace", args => simplify(
-            d_laplace(arg(args, 0), ov, lvar),
-          )),
+          lfunc("desolve-laplace", args => {
+            simplify(d_laplace(arg(args, 0), ov, lvar))
+          }),
           eqns,
         ),
       ),
@@ -38,9 +38,9 @@ fn d_desolve(eqns : Value, vars : Value) -> Value raise {
     let tvars = simplify(
       map1(
         list2(
-          lfunc("desolve-laplace-noun", args => simplify(
-            list4(list1(q_p_laplace), arg(args, 0), ov, lvar),
-          )),
+          lfunc("desolve-laplace-noun", args => {
+            simplify(list4(list1(q_p_laplace), arg(args, 0), ov, lvar))
+          }),
           vars,
         ),
       ),

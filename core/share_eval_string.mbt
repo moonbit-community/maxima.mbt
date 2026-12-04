@@ -31,9 +31,9 @@ fn parse_string(s : Value) -> Value raise {
     make_string_input_stream(lstring(ensure_terminator(s))),
   )
   |> ignore
-  with_special(q_ear_mread_prompt, Str(""), () => caddr(
-    mread(list1(symval(q_ear_parse_string_input_stream))),
-  ))
+  with_special(q_ear_mread_prompt, Str(""), () => {
+    caddr(mread(list1(symval(q_ear_parse_string_input_stream))))
+  })
 }
 
 ///|

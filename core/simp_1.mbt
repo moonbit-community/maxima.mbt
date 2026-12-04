@@ -18,7 +18,7 @@ fn while_(cond : Value, body : Value) -> Value raise {
 /// This function behaves like (MEMBER M L :TEST #'EQ).
 fn member_eq(m : Value, l : Value) -> Value raise {
   let mut l = l
-  while l is Cons({ car: a, cdr: d }) {
+  while l is Cons({ car: a, cdr: d, }) {
     if eq(m, a) {
       return l
     }
@@ -119,7 +119,7 @@ fn scalar_or_constant_p(x : Value, flag : Value) -> Value raise {
 }
 
 ///|
-fn consttermp(x : Value, constant? : Value = Nil) -> Value raise {
+fn consttermp(x : Value, constant~ : Value = Nil) -> Value raise {
   lbool(
     (constant.truthy() || d_constantp(x).truthy()) &&
     !eq(scalarclass(x, constant=t), q_d_nonscalar),
@@ -130,7 +130,7 @@ fn consttermp(x : Value, constant? : Value = Nil) -> Value raise {
 /// The optional argument CONSTANT, if T, says that ($CONSTANTP EXP) is known
 /// to be true. Then the arguments of EXP are constant too, so CONSTTERMP need
 /// not check them again.  Returns $SCALAR, $NONSCALAR, or NIL (unknown).
-fn scalarclass(exp_ : Value, constant? : Value = Nil) -> Value raise {
+fn scalarclass(exp_ : Value, constant~ : Value = Nil) -> Value raise {
   if mnump(exp_).truthy() {
     // Maxima numbers are scalar.
     return q_d_scalar
@@ -174,7 +174,7 @@ fn scalarclass(exp_ : Value, constant? : Value = Nil) -> Value raise {
   // <number> + <scalar> is SCALARP because that seems to be useful.
   if eq(caar(exp_), q_mplus) || eq(caar(exp_), q_mtimes) {
     let mut l = cdr(exp_)
-    while l is Cons({ car: a, cdr: d }) {
+    while l is Cons({ car: a, cdr: d, }) {
       if !consttermp(a, constant~).truthy() {
         return scalarclass_list(l, constant~)
       }
@@ -205,7 +205,7 @@ fn scalarclass(exp_ : Value, constant? : Value = Nil) -> Value raise {
 ///|
 /// SCALARCLASS-LIST takes a list of expressions as its argument.  If their
 /// scalarclasses all agree, then that scalarclass is returned.
-fn scalarclass_list(llist : Value, constant? : Value = Nil) -> Value raise {
+fn scalarclass_list(llist : Value, constant~ : Value = Nil) -> Value raise {
   if llist is Nil {
     Nil
   } else if cdr(llist) is Nil {
@@ -267,7 +267,7 @@ fn freel(l : Value, free_var : Value) -> Value raise {
   let mut l = l
   while !(l is Nil) {
     match l {
-      Cons({ car: a, cdr: d }) => {
+      Cons({ car: a, cdr: d, }) => {
         if !free(a, free_var).truthy() {
           return Nil
         }
@@ -298,28 +298,24 @@ fn integer_difference_p(x : Value, y : Value) -> Value raise {
   } else if ratnump(x).truthy() {
     lbool(
       ratnump(y).truthy() &&
-      integerp(
-        num_sub(num_div(cadr(x), caddr(x)), num_div(cadr(y), caddr(y))),
-      ),
+      integerp(num_sub(num_div(cadr(x), caddr(x)), num_div(cadr(y), caddr(y)))),
     )
   } else {
-    lbool(
-      !integerp(y) && !ratnump(y).truthy() && integerp(sub(x, y)),
-    )
+    lbool(!integerp(y) && !ratnump(y).truthy() && integerp(sub(x, y)))
   }
 }
 
 ///|
 fn simplifya(x : Value, y : Value) -> Value raise {
   let (head, args) = match x {
-    Cons({ car, cdr }) => (car, cdr)
+    Cons({ car, cdr, }) => (car, cdr)
     _ => return x
   }
   if !symval(q_d_simp).truthy() {
     return x
   }
   let (op, flags) = match head {
-    Cons({ car, cdr }) => (car, cdr)
+    Cons({ car, cdr, }) => (car, cdr)
     _ =>
       if !(args is Nil) && atom(args) {
         return merr("simplifya: malformed expression (atomic cdr).", [])
@@ -358,8 +354,7 @@ fn simplifya(x : Value, y : Value) -> Value raise {
       )
     }
   }
-  if symval(q_d_distribute_over).truthy() &&
-    get(op, q_distribute_over).truthy() {
+  if symval(q_d_distribute_over).truthy() && get(op, q_distribute_over).truthy() {
     // A function with the property 'distribute_over.
     let r = distribute_h_over(x, y)
     if r.truthy() {
@@ -367,9 +362,9 @@ fn simplifya(x : Value, y : Value) -> Value raise {
     }
   }
   if get(op, q_opers).truthy() {
-    return with_special(q_opers_list, symval(q_n_staropers_list), () => oper_apply(
-      x, y,
-    ))
+    return with_special(q_opers_list, symval(q_n_staropers_list), () => {
+      oper_apply(x, y)
+    })
   }
   if eq(op, q_mqapply) &&
     (
@@ -383,17 +378,15 @@ fn simplifya(x : Value, y : Value) -> Value raise {
       return simplifya(cons(cons(cadr(x), flags), cddr(x)), y)
     } else if !member_eq(q_array, flags).truthy() ||
       !symval(q_d_subnumsimp).truthy() {
-      return merr(
-        "simplifya: I don't know how to simplify this operator: ~M",
-        [x],
-      )
+      return merr("simplifya: I don't know how to simplify this operator: ~M", [
+        x,
+      ])
     } else {
       return cadr(x)
     }
   }
   let w = get(op, q_operators)
-  if w.truthy() &&
-    (!member_eq(q_array, flags).truthy() || rulechk(op).truthy()) {
+  if w.truthy() && (!member_eq(q_array, flags).truthy() || rulechk(op).truthy()) {
     funcall(w, [x, Fix(1L), y])
   } else {
     simpargs(x, y)
@@ -475,22 +468,23 @@ fn distribute_h_over(expr : Value, args_simped : Value) -> Value raise {
     // A function with more than one argument.
     let mut args = cdr(expr)
     let mut first_args : Value = Nil
-    while args is Cons({ car: a, cdr: rest_args }) {
-      if !atom(a) &&
-        memq(caar(a), get(caar(expr), q_distribute_over)).truthy() {
+    while args is Cons({ car: a, cdr: rest_args, }) {
+      if !atom(a) && memq(caar(a), get(caar(expr), q_distribute_over)).truthy() {
         // Distribute the function over the arguments and simplify again.
         let fa = first_args
         return simplifya(
           cons(
             list1(caar(a)),
             mapcar(
-              u => simplifya(
-                append(
-                  append(cons(list1(caar(expr)), reverse(fa)), list1(u)),
-                  rest_args,
-                ),
-                args_simped,
-              ),
+              u => {
+                simplifya(
+                  append(
+                    append(cons(list1(caar(expr)), reverse(fa)), list1(u)),
+                    rest_args,
+                  ),
+                  args_simped,
+                )
+              },
               cdr(a),
             ),
           ),
@@ -525,7 +519,7 @@ fn simp__remove_simp1(l : Value) -> Value {
   let c = Collector::new()
   let mut p = l
   let mut done = false
-  while p is Cons({ car: a, cdr: d }) {
+  while p is Cons({ car: a, cdr: d, }) {
     if !done && eq(a, q_simp) {
       done = true
     } else {
@@ -556,7 +550,8 @@ fn simpargs(x : Value, y : Value) -> Value raise {
     twoargcheck(x) |> ignore
   }
   if list_member(q_array, cdar(x)).truthy() && margs(x) is Nil {
-    merr("SIMPARGS: subscripted variable found with no subscripts.", []) |> ignore
+    merr("SIMPARGS: subscripted variable found with no subscripts.", [])
+    |> ignore
   }
   eqtest(
     if eq(op, q_mlist) || eq(op, q_mequal) {
@@ -849,12 +844,14 @@ fn simplus(x : Value, w : Value, z : Value) -> Value raise {
           let res1 = res
           return with_specials(
             [(q_varlist, symval(q_varlist)), (q_genvar, symval(q_genvar))],
-            () => ratf(
-              cons(
-                list1(q_mplus),
-                nconc(mapcar(a => simplify(a), cons(w1, cdr(x1))), cdr(res1)),
-              ),
-            ),
+            () => {
+              ratf(
+                cons(
+                  list1(q_mplus),
+                  nconc(mapcar(a => simplify(a), cons(w1, cdr(x1))), cdr(res1)),
+                ),
+              )
+            },
           )
         }
       } else if eq(caar(w), q_mequal) {
@@ -1117,10 +1114,11 @@ fn plusin(x : Value, fm : Value) -> Value raise {
           continue
         }
         in_cluster_p = cluster_base.truthy() &&
-          !(cdr(fm) is Nil) && {
+          !(cdr(fm) is Nil) &&
+          ({
             let f = last_factor(cadr(fm))
             mexptp(f).truthy() && equal(cadr(f), cluster_base)
-          }
+          })
         if in_cluster_p && cluster_start_fm is Nil {
           cluster_start_fm = fm
         }
@@ -1134,35 +1132,36 @@ fn plusin(x : Value, fm : Value) -> Value raise {
           continue
         } else if int_base_expt_p &&
           (
-            {
+            ({
               x2 = cadr(fm)
-              mexptp(x2).truthy() && {
+              mexptp(x2).truthy() &&
+              ({
                 v = Fix(1L)
                 true
-              }
-            } ||
+              })
+            }) ||
             (
               mtimesp(x2).truthy() &&
               cadddr(x2) is Nil &&
-              {
+              ({
                 v = cadr(x2)
                 mnump(v).truthy()
-              } &&
-              {
+              }) &&
+              ({
                 x2 = caddr(x2)
                 mexptp(x2).truthy()
-              }
+              })
             )
           ) &&
-          {
+          ({
             a = cadr(x2)
             equal(a, cadr(x1))
-          } &&
+          }) &&
           integer_difference_p(caddr(x2), caddr(x1)).truthy() &&
-          {
+          ({
             merged = merge_power_terms(v, caddr(x2), w, caddr(x1), a)
             merged.truthy()
-          } {
+          }) {
           // Implement the simplification of
           //   v*a^(c+n)+w*a^(c+m) -> (v*a^n+w*a^m)*a^c
           // where a and (n-m) are integers and v and w are numbers.
@@ -1196,11 +1195,14 @@ fn plusin(x : Value, fm : Value) -> Value raise {
           fm = cdr(fm)
           continue
         }
-        xnew = eqtest(testt(xnew), if check.truthy() {
-          check
-        } else {
-          list1(list1(q_foo))
-        })
+        xnew = eqtest(
+          testt(xnew),
+          if check.truthy() {
+            check
+          } else {
+            list1(list1(q_foo))
+          },
+        )
         if canonical_insert_fm.truthy() {
           fm = canonical_insert_fm
         }
@@ -1379,7 +1381,9 @@ fn mxplusc(sc : Value, mx : Value) -> Value raise {
       cons(
         list1(q_mplus),
         cons(
-          simplify(outermap1(list([q_mplus, cons(list1(q_mplus), car(sc)), mx]))),
+          simplify(
+            outermap1(list([q_mplus, cons(list1(q_mplus), car(sc)), mx])),
+          ),
           cadr(sc),
         ),
       )
@@ -1437,10 +1441,9 @@ fn addmx(x1 : Value, x2 : Value) -> Value raise {
       merr("addition: non-conformable list or matrix arguments.", []) |> ignore
     }
   }
-  with_specials(
-    [(q_d_doscmxops, t), (q_d_domxmxops, t), (q_d_listarith, t)],
-    () => simplify(fmapl1(q_mplus, list2(x1, x2))),
-  )
+  with_specials([(q_d_doscmxops, t), (q_d_domxmxops, t), (q_d_listarith, t)], () => {
+    simplify(fmapl1(q_mplus, list2(x1, x2)))
+  })
 }
 
 ///|

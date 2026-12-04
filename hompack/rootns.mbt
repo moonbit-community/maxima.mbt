@@ -2,52 +2,100 @@
 // share/{hompack/lisp,lapack/blas}/rootns.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
-let rootns_limit : Int = 20
+let rootns_limit : Int32 = 20
 
 ///|
 fn rootns_dd01(f0 : Double, f1 : Double, dels : Double) -> Double {
-  (f1 + (-f0)) / dels
+  (f1 + -f0) / dels
 }
 
 ///|
-fn rootns_dd001(f0 : Double, fp0 : Double, f1 : Double, dels : Double) -> Double {
-  ((rootns_dd01(f0, f1, dels)) - fp0) / dels
+fn rootns_dd001(
+  f0 : Double,
+  fp0 : Double,
+  f1 : Double,
+  dels : Double,
+) -> Double {
+  (rootns_dd01(f0, f1, dels) - fp0) / dels
 }
 
 ///|
-fn rootns_dd011(f0 : Double, f1 : Double, fp1 : Double, dels : Double) -> Double {
-  (fp1 - (rootns_dd01(f0, f1, dels))) / dels
+fn rootns_dd011(
+  f0 : Double,
+  f1 : Double,
+  fp1 : Double,
+  dels : Double,
+) -> Double {
+  (fp1 - rootns_dd01(f0, f1, dels)) / dels
 }
 
 ///|
-fn rootns_dd0011(f0 : Double, fp0 : Double, f1 : Double, fp1 : Double, dels : Double) -> Double {
-  ((rootns_dd011(f0, f1, fp1, dels)) - (rootns_dd001(f0, fp0, f1, dels))) / dels
+fn rootns_dd0011(
+  f0 : Double,
+  fp0 : Double,
+  f1 : Double,
+  fp1 : Double,
+  dels : Double,
+) -> Double {
+  (rootns_dd011(f0, f1, fp1, dels) - rootns_dd001(f0, fp0, f1, dels)) / dels
 }
 
 ///|
-fn rootns_qofs(f0 : Double, fp0 : Double, f1 : Double, fp1 : Double, dels : Double, s : Double) -> Double {
-  ((((((rootns_dd0011(f0, fp0, f1, fp1, dels)) * (s - dels)) + (rootns_dd001(f0, fp0, f1, dels))) * s) + fp0) * s) + f0
+fn rootns_qofs(
+  f0 : Double,
+  fp0 : Double,
+  f1 : Double,
+  fp1 : Double,
+  dels : Double,
+  s : Double,
+) -> Double {
+  (
+    (
+      rootns_dd0011(f0, fp0, f1, fp1, dels) * (s - dels) +
+      rootns_dd001(f0, fp0, f1, dels)
+    ) *
+    s +
+    fp0
+  ) *
+  s +
+  f0
 }
 
 ///|
 /// Translated from HOMPACK routine ROOTNS (share/{hompack/lisp,lapack/blas}/rootns.lisp).
-pub fn rootns(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double, y : FixedArray[Double], yp : FixedArray[Double], yold : FixedArray[Double], ypold : FixedArray[Double], a : FixedArray[Double], qr : FixedArray[Double], lenqr : Int, pivot : FixedArray[Int], work : FixedArray[Double], par : FixedArray[Double], ipar : FixedArray[Int]) -> (Int, Int) raise {
+pub fn rootns(
+  n : Int32,
+  nfe : Int32,
+  iflag : Int32,
+  relerr : Double,
+  abserr : Double,
+  y : FixedArray[Double],
+  yp : FixedArray[Double],
+  yold : FixedArray[Double],
+  ypold : FixedArray[Double],
+  a : FixedArray[Double],
+  qr : FixedArray[Double],
+  lenqr : Int32,
+  pivot : FixedArray[Int32],
+  work : FixedArray[Double],
+  par : FixedArray[Double],
+  ipar : FixedArray[Int32],
+) -> (Int32, Int32) raise {
   let mut nfe = nfe
   let mut iflag = iflag
-  let mut ipp : Int = 0
-  let mut irho : Int = 0
-  let mut itangw : Int = 0
-  let mut itz : Int = 0
-  let mut iw : Int = 0
-  let mut iwp : Int = 0
-  let mut iz0 : Int = 0
-  let mut iz1 : Int = 0
-  let mut judy : Int = 0
-  let mut jw : Int = 0
-  let mut lcode : Int = 0
-  let mut np1 : Int = 0
+  let mut ipp : Int32 = 0
+  let mut irho : Int32 = 0
+  let mut itangw : Int32 = 0
+  let mut itz : Int32 = 0
+  let mut iw : Int32 = 0
+  let mut iwp : Int32 = 0
+  let mut iz0 : Int32 = 0
+  let mut iz1 : Int32 = 0
+  let mut judy : Int32 = 0
+  let mut jw : Int32 = 0
+  let mut lcode : Int32 = 0
+  let mut np1 : Int32 = 0
   let mut aerr : Double = 0.0
   let mut dels : Double = 0.0
   let f0 : Double = 0.0
@@ -83,19 +131,21 @@ pub fn rootns(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double,
           let mut cnt5 = i_max(0, (np1 - 1 + 1) / 1)
           jw = 1
           while cnt5 > 0 {
-            work[((itz + jw) - 1) - 1] = y[jw - 1] - yold[jw - 1]
+            work[itz + jw - 1 - 1] = y[jw - 1] - yold[jw - 1]
             jw = jw + 1
             cnt5 = cnt5 - 1
           }
           dels = dnrm2(np1, work, itz - 1, 1)
-          sa = (Float::from_double(0.0)).to_double()
+          sa = Float::from_double(0.0).to_double()
           sb = dels
           lcode = 1
           pc4 = 1
           continue tb3~
         }
         1 => {
-          let (mv6, mv7, mv8, mv9) = root(sout, qsout, sa, sb, rerr, aerr, lcode)
+          let (mv6, mv7, mv8, mv9) = root(
+            sout, qsout, sa, sb, rerr, aerr, lcode,
+          )
           sout = mv6
           sa = mv7
           sb = mv8
@@ -104,7 +154,15 @@ pub fn rootns(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double,
             pc4 = 2
             continue tb3~
           }
-          qsout = (rootns_qofs(yold[np1 - 1], ypold[np1 - 1], y[np1 - 1], yp[np1 - 1], dels, sout)) - ((Float::from_double(1.0)).to_double())
+          qsout = rootns_qofs(
+              yold[np1 - 1],
+              ypold[np1 - 1],
+              y[np1 - 1],
+              yp[np1 - 1],
+              dels,
+              sout,
+            ) -
+            Float::from_double(1.0).to_double()
           pc4 = 1
           continue tb3~
         }
@@ -116,11 +174,42 @@ pub fn rootns(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double,
           let mut cnt10 = i_max(0, (np1 - 1 + 1) / 1)
           jw = 1
           while cnt10 > 0 {
-            work[((iw + jw) - 1) - 1] = rootns_qofs(yold[jw - 1], ypold[jw - 1], y[jw - 1], yp[jw - 1], dels, sa)
+            work[iw + jw - 1 - 1] = rootns_qofs(
+              yold[jw - 1],
+              ypold[jw - 1],
+              y[jw - 1],
+              yp[jw - 1],
+              dels,
+              sa,
+            )
             jw = jw + 1
             cnt10 = cnt10 - 1
           }
-          let (mv11, mv12, mv13) = tangns(sa, work, iw - 1, work, iwp - 1, work, itz - 1, ypold, a, qr, lenqr, pivot, work, ipp - 1, work, irho - 1, work, itangw - 1, nfe, n, iflag, par, ipar)
+          let (mv11, mv12, mv13) = tangns(
+            sa,
+            work,
+            iw - 1,
+            work,
+            iwp - 1,
+            work,
+            itz - 1,
+            ypold,
+            a,
+            qr,
+            lenqr,
+            pivot,
+            work,
+            ipp - 1,
+            work,
+            irho - 1,
+            work,
+            itangw - 1,
+            nfe,
+            n,
+            iflag,
+            par,
+            ipar,
+          )
           sa = mv11
           nfe = mv12
           iflag = mv13
@@ -128,7 +217,31 @@ pub fn rootns(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double,
             return (nfe, iflag)
           }
           daxpy(np1, 1.0, work, itz - 1, 1, work, iw - 1, 1)
-          let (mv14, mv15, mv16) = tangns(sa, work, iw - 1, work, iwp - 1, work, itz - 1, ypold, a, qr, lenqr, pivot, work, ipp - 1, work, irho - 1, work, itangw - 1, nfe, n, iflag, par, ipar)
+          let (mv14, mv15, mv16) = tangns(
+            sa,
+            work,
+            iw - 1,
+            work,
+            iwp - 1,
+            work,
+            itz - 1,
+            ypold,
+            a,
+            qr,
+            lenqr,
+            pivot,
+            work,
+            ipp - 1,
+            work,
+            irho - 1,
+            work,
+            itangw - 1,
+            nfe,
+            n,
+            iflag,
+            par,
+            ipar,
+          )
           sa = mv14
           nfe = mv15
           iflag = mv16
@@ -136,11 +249,16 @@ pub fn rootns(n : Int, nfe : Int, iflag : Int, relerr : Double, abserr : Double,
             return (nfe, iflag)
           }
           daxpy(np1, 1.0, work, itz - 1, 1, work, iw - 1, 1)
-          if ((d_abs((work[(iw + n) - 1] + ((-(Float::from_double(1.0))).to_double())))) <= (rerr + aerr)) && ((dnrm2(n, work, itz - 1, 1)) <= ((rerr * (dnrm2(n, work, iw - 1, 1))) + aerr)) {
+          if d_abs(work[iw + n - 1] + (-Float::from_double(1.0)).to_double()) <=
+            rerr + aerr &&
+            dnrm2(n, work, itz - 1, 1) <=
+            rerr * dnrm2(n, work, iw - 1, 1) + aerr {
             dcopy(np1, work, iw - 1, 1, y, 0, 1)
             return (nfe, iflag)
           }
-          if ((yold[np1 - 1] + ((-(Float::from_double(1.0))).to_double())) * (work[(iw + n) - 1] + ((-(Float::from_double(1.0))).to_double()))) > ((Float::from_double(0.0)).to_double()) {
+          if (yold[np1 - 1] + (-Float::from_double(1.0)).to_double()) *
+            (work[iw + n - 1] + (-Float::from_double(1.0)).to_double()) >
+            Float::from_double(0.0).to_double() {
             dcopy(np1, work, iw - 1, 1, yold, 0, 1)
             dcopy(np1, work, iwp - 1, 1, ypold, 0, 1)
           } else {

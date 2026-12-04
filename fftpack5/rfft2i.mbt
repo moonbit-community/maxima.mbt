@@ -2,50 +2,84 @@
 // share/fftpack5/lisp/rfft2i.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine RFFT2I (share/fftpack5/lisp/rfft2i.lisp).
-pub fn rfft2i(l : Int, m : Int, wsave : FixedArray[Double], lensav : Int, ier : Int) -> Int {
+pub fn rfft2i(
+  l : Int32,
+  m : Int32,
+  wsave : FixedArray[Double],
+  lensav : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut lwsav : Int = 0
-  let mut mwsav : Int = 0
-  let mut ier1 : Int = 0
+  let mut lwsav : Int32 = 0
+  let mut mwsav : Int32 = 0
+  let mut ier1 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         ier = 0
-        lwsav = (l + (f_int((Float::from_double(f_log((Float::from_int(l)).to_double()))).to_double()))) + 4
-        mwsav = ((2 * m) + (f_int((Float::from_double(f_log((Float::from_int(m)).to_double()))).to_double()))) + 4
-        if lensav < (lwsav + mwsav) {
+        lwsav = l +
+          f_int(
+            Float::from_double(f_log(Float::from_int(l).to_double())).to_double(),
+          ) +
+          4
+        mwsav = 2 * m +
+          f_int(
+            Float::from_double(f_log(Float::from_int(m).to_double())).to_double(),
+          ) +
+          4
+        if lensav < lwsav + mwsav {
           ier = 2
           xerfft("RFFT2I", 4)
           pc2 = 1
           continue tb1~
         }
-        let mv3 = rfftmi(l, wsave, 1 - 1, ((l + (f_int((Float::from_double(f_log((Float::from_int(l)).to_double()))).to_double()))) + 4), ier1)
+        let mv3 = rfftmi(
+          l,
+          wsave,
+          1 - 1,
+          l +
+          f_int(
+            Float::from_double(f_log(Float::from_int(l).to_double())).to_double(),
+          ) +
+          4,
+          ier1,
+        )
         ier1 = mv3
         if ier1 != 0 {
           ier = 20
-          xerfft("RFFT2I", (-5))
+          xerfft("RFFT2I", -5)
           pc2 = 1
           continue tb1~
         }
-        let mv4 = cfftmi(m, wsave, ((l + (f_int((Float::from_double(f_log((Float::from_int(l)).to_double()))).to_double()))) + 5) - 1, (((2 * m) + (f_int((Float::from_double(f_log((Float::from_int(m)).to_double()))).to_double()))) + 4), ier1)
+        let mv4 = cfftmi(
+          m,
+          wsave,
+          l +
+          f_int(
+            Float::from_double(f_log(Float::from_int(l).to_double())).to_double(),
+          ) +
+          5 -
+          1,
+          2 * m +
+          f_int(
+            Float::from_double(f_log(Float::from_int(m).to_double())).to_double(),
+          ) +
+          4,
+          ier1,
+        )
         ier1 = mv4
         if ier1 != 0 {
           ier = 20
-          xerfft("RFFT2I", (-5))
+          xerfft("RFFT2I", -5)
         }
         pc2 = 1
         continue tb1~
       }
-      1 => {
-        return ier
-      }
-      2 => {
-        return ier
-      }
+      1 => return ier
+      2 => return ier
       _ => panic()
     }
   }

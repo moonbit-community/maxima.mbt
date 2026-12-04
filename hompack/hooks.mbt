@@ -6,60 +6,154 @@
 
 ///|
 /// The closure F calls (f.lisp is only a skeleton).
-pub let f_hook : Ref[(FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise] = {
-  val: (_, _, _, _) => fail("HOMPACK: undefined user routine F"),
-}
+pub let f_hook : Ref[
+  (FixedArray[Double], Int32, FixedArray[Double], Int32) -> Unit raise,
+] = { val: (_, _, _, _) => fail("HOMPACK: undefined user routine F"), }
 
 ///|
 /// Fortran F: calls `f_hook`.
-pub fn f(x : FixedArray[Double], x_off : Int, v : FixedArray[Double], v_off : Int) -> Unit raise {
+pub fn f(
+  x : FixedArray[Double],
+  x_off : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+) -> Unit raise {
   (f_hook.val)(x, x_off, v, v_off)
 }
 
 ///|
 /// The closure FJAC calls (fjac.lisp is only a skeleton).
-pub let fjac_hook : Ref[(FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Unit raise] = {
-  val: (_, _, _, _, _) => fail("HOMPACK: undefined user routine FJAC"),
-}
+pub let fjac_hook : Ref[
+  (FixedArray[Double], Int32, FixedArray[Double], Int32, Int32) -> Unit raise,
+] = { val: (_, _, _, _, _) => fail("HOMPACK: undefined user routine FJAC"), }
 
 ///|
 /// Fortran FJAC: calls `fjac_hook`.
-pub fn fjac(x : FixedArray[Double], x_off : Int, v : FixedArray[Double], v_off : Int, k : Int) -> Unit raise {
+pub fn fjac(
+  x : FixedArray[Double],
+  x_off : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  k : Int32,
+) -> Unit raise {
   (fjac_hook.val)(x, x_off, v, v_off, k)
 }
 
 ///|
 /// The closure FJACS calls (fjacs.lisp is only a skeleton).
-pub let fjacs_hook : Ref[(FixedArray[Double], Int, FixedArray[Double], Int, Int, FixedArray[Int], Int) -> Unit raise] = {
+pub let fjacs_hook : Ref[
+  (
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Int32],
+    Int32,
+  ) -> Unit raise,
+] = {
   val: (_, _, _, _, _, _, _) => fail("HOMPACK: undefined user routine FJACS"),
 }
 
 ///|
 /// Fortran FJACS: calls `fjacs_hook`.
-pub fn fjacs(x : FixedArray[Double], x_off : Int, qr : FixedArray[Double], qr_off : Int, lenqr : Int, pivot : FixedArray[Int], pivot_off : Int) -> Unit raise {
+pub fn fjacs(
+  x : FixedArray[Double],
+  x_off : Int32,
+  qr : FixedArray[Double],
+  qr_off : Int32,
+  lenqr : Int32,
+  pivot : FixedArray[Int32],
+  pivot_off : Int32,
+) -> Unit raise {
   (fjacs_hook.val)(x, x_off, qr, qr_off, lenqr, pivot, pivot_off)
 }
 
 ///|
 /// The closure RHOA calls (rhoa.lisp is only a skeleton).
-pub let rhoa_hook : Ref[(FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Int], Int) -> Unit raise] = {
-  val: (_, _, _, _, _, _, _, _, _) => fail("HOMPACK: undefined user routine RHOA"),
+pub let rhoa_hook : Ref[
+  (
+    FixedArray[Double],
+    Int32,
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+  ) -> Unit raise,
+] = {
+  val: (_, _, _, _, _, _, _, _, _) => {
+    fail("HOMPACK: undefined user routine RHOA")
+  },
 }
 
 ///|
 /// Fortran RHOA: calls `rhoa_hook`.
-pub fn rhoa(a : FixedArray[Double], a_off : Int, lambda_ : Double, x : FixedArray[Double], x_off : Int, par : FixedArray[Double], par_off : Int, ipar : FixedArray[Int], ipar_off : Int) -> Unit raise {
+pub fn rhoa(
+  a : FixedArray[Double],
+  a_off : Int32,
+  lambda_ : Double,
+  x : FixedArray[Double],
+  x_off : Int32,
+  par : FixedArray[Double],
+  par_off : Int32,
+  ipar : FixedArray[Int32],
+  ipar_off : Int32,
+) -> Unit raise {
   (rhoa_hook.val)(a, a_off, lambda_, x, x_off, par, par_off, ipar, ipar_off)
 }
 
 ///|
 /// The closure RHOJS calls (rhojs.lisp is only a skeleton).
-pub let rhojs_hook : Ref[(FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Double], Int, Int, FixedArray[Int], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Int], Int) -> Unit raise] = {
-  val: (_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _) => fail("HOMPACK: undefined user routine RHOJS"),
+pub let rhojs_hook : Ref[
+  (
+    FixedArray[Double],
+    Int32,
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+  ) -> Unit raise,
+] = {
+  val: (_, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _) => {
+    fail("HOMPACK: undefined user routine RHOJS")
+  },
 }
 
 ///|
 /// Fortran RHOJS: calls `rhojs_hook`.
-pub fn rhojs(a : FixedArray[Double], a_off : Int, lambda_ : Double, x : FixedArray[Double], x_off : Int, qr : FixedArray[Double], qr_off : Int, lenqr : Int, pivot : FixedArray[Int], pivot_off : Int, pp : FixedArray[Double], pp_off : Int, par : FixedArray[Double], par_off : Int, ipar : FixedArray[Int], ipar_off : Int) -> Unit raise {
-  (rhojs_hook.val)(a, a_off, lambda_, x, x_off, qr, qr_off, lenqr, pivot, pivot_off, pp, pp_off, par, par_off, ipar, ipar_off)
+pub fn rhojs(
+  a : FixedArray[Double],
+  a_off : Int32,
+  lambda_ : Double,
+  x : FixedArray[Double],
+  x_off : Int32,
+  qr : FixedArray[Double],
+  qr_off : Int32,
+  lenqr : Int32,
+  pivot : FixedArray[Int32],
+  pivot_off : Int32,
+  pp : FixedArray[Double],
+  pp_off : Int32,
+  par : FixedArray[Double],
+  par_off : Int32,
+  ipar : FixedArray[Int32],
+  ipar_off : Int32,
+) -> Unit raise {
+  (rhojs_hook.val)(
+    a, a_off, lambda_, x, x_off, qr, qr_off, lenqr, pivot, pivot_off, pp, pp_off,
+    par, par_off, ipar, ipar_off,
+  )
 }

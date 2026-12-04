@@ -2,14 +2,22 @@
 // share/odepack/src/dsolsy.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DSOLSY (share/odepack/src/dsolsy.lisp).
-pub fn dsolsy(wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_off : Int, x : FixedArray[Double], x_off : Int, tem : FixedArray[Double], tem_off : Int) -> Unit {
-  let mut mu : Int = 0
-  let mut ml : Int = 0
-  let mut meband : Int = 0
-  let mut i : Int = 0
+pub fn dsolsy(
+  wm : FixedArray[Double],
+  wm_off : Int32,
+  iwm : FixedArray[Int32],
+  iwm_off : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  tem : FixedArray[Double],
+  tem_off : Int32,
+) -> Unit {
+  let mut mu : Int32 = 0
+  let mut ml : Int32 = 0
+  let mut meband : Int32 = 0
+  let mut i : Int32 = 0
   let mut r : Double = 0.0
   let mut phl0 : Double = 0.0
   let mut hl0 : Double = 0.0
@@ -46,7 +54,17 @@ pub fn dsolsy(wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_
         continue tb1~
       }
       1 => {
-        dgesl(wm, wm_off + (3 - 1), dls001_part_1[31], dls001_part_1[31], iwm, iwm_off + (21 - 1), x, x_off, 0)
+        dgesl(
+          wm,
+          wm_off + (3 - 1),
+          dls001_part_1[31],
+          dls001_part_1[31],
+          iwm,
+          iwm_off + (21 - 1),
+          x,
+          x_off,
+          0,
+        )
         return
       }
       2 => {
@@ -61,12 +79,12 @@ pub fn dsolsy(wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_
         let mut cnt3 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          di = 1.0 - (r * (1.0 + ((-1.0) / wm[wm_off + ((i + 2) - 1)])))
-          if (d_abs(di)) == 0.0 {
+          di = 1.0 - r * (1.0 + -1.0 / wm[wm_off + (i + 2 - 1)])
+          if d_abs(di) == 0.0 {
             pc2 = 4
             continue tb1~
           }
-          wm[wm_off + ((i + 2) - 1)] = 1.0 / di
+          wm[wm_off + (i + 2 - 1)] = 1.0 / di
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -77,7 +95,7 @@ pub fn dsolsy(wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_
         let mut cnt4 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          x[x_off + (i - 1)] = wm[wm_off + ((i + 2) - 1)] * x[x_off + (i - 1)]
+          x[x_off + (i - 1)] = wm[wm_off + (i + 2 - 1)] * x[x_off + (i - 1)]
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -90,13 +108,23 @@ pub fn dsolsy(wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_
       5 => {
         ml = iwm[iwm_off + (1 - 1)]
         mu = iwm[iwm_off + (2 - 1)]
-        meband = ((2 * ml) + mu) + 1
-        dgbsl(wm, wm_off + (3 - 1), meband, dls001_part_1[31], ml, mu, iwm, iwm_off + (21 - 1), x, x_off, 0)
+        meband = 2 * ml + mu + 1
+        dgbsl(
+          wm,
+          wm_off + (3 - 1),
+          meband,
+          dls001_part_1[31],
+          ml,
+          mu,
+          iwm,
+          iwm_off + (21 - 1),
+          x,
+          x_off,
+          0,
+        )
         return
       }
-      6 => {
-        return
-      }
+      6 => return
       _ => panic()
     }
   }

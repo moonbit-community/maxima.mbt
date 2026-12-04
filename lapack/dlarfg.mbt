@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlarfg.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlarfg_one : Double = 1.0
 
@@ -11,26 +10,33 @@ let dlarfg_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLARFG (share/lapack/{blas,lapack}/dlarfg.lisp).
-pub fn dlarfg(n : Int, alpha : Double, x : FixedArray[Double], x_off : Int, incx : Int, tau : Double) -> (Double, Double) {
+pub fn dlarfg(
+  n : Int32,
+  alpha : Double,
+  x : FixedArray[Double],
+  x_off : Int32,
+  incx : Int32,
+  tau : Double,
+) -> (Double, Double) {
   let mut alpha = alpha
   let mut tau = tau
   let mut beta : Double = 0.0
   let mut rsafmn : Double = 0.0
   let mut safmin : Double = 0.0
   let mut xnorm : Double = 0.0
-  let mut j : Int = 0
-  let mut knt : Int = 0
+  let mut j : Int32 = 0
+  let mut knt : Int32 = 0
   if n <= 1 {
     tau = dlarfg_zero
     return (alpha, tau)
   }
-  xnorm = dnrm2((n - 1), x, x_off, incx)
+  xnorm = dnrm2(n - 1, x, x_off, incx)
   if xnorm == dlarfg_zero {
     tau = dlarfg_zero
   } else {
-    beta = -(d_sign(dlapy2(alpha, xnorm), alpha))
-    safmin = (dlamch("S")) / (dlamch("E"))
-    if (d_abs(beta)) < safmin {
+    beta = -d_sign(dlapy2(alpha, xnorm), alpha)
+    safmin = dlamch("S") / dlamch("E")
+    if d_abs(beta) < safmin {
       let mut pc3 = 0
       tb2~: while true {
         match pc3 {
@@ -42,17 +48,17 @@ pub fn dlarfg(n : Int, alpha : Double, x : FixedArray[Double], x_off : Int, incx
           }
           1 => {
             knt = knt + 1
-            dscal((n - 1), rsafmn, x, x_off, incx)
+            dscal(n - 1, rsafmn, x, x_off, incx)
             beta = beta * rsafmn
             alpha = alpha * rsafmn
-            if (d_abs(beta)) < safmin {
+            if d_abs(beta) < safmin {
               pc3 = 1
               continue tb2~
             }
-            xnorm = dnrm2((n - 1), x, x_off, incx)
-            beta = -(d_sign(dlapy2(alpha, xnorm), alpha))
+            xnorm = dnrm2(n - 1, x, x_off, incx)
+            beta = -d_sign(dlapy2(alpha, xnorm), alpha)
             tau = (beta - alpha) / beta
-            dscal((n - 1), (dlarfg_one / (alpha - beta)), x, x_off, incx)
+            dscal(n - 1, dlarfg_one / (alpha - beta), x, x_off, incx)
             alpha = beta
             let mut cnt4 = i_max(0, (knt - 1 + 1) / 1)
             j = 1
@@ -68,7 +74,7 @@ pub fn dlarfg(n : Int, alpha : Double, x : FixedArray[Double], x_off : Int, incx
       }
     } else {
       tau = (beta - alpha) / beta
-      dscal((n - 1), (dlarfg_one / (alpha - beta)), x, x_off, incx)
+      dscal(n - 1, dlarfg_one / (alpha - beta), x, x_off, incx)
       alpha = beta
     }
   }

@@ -2,10 +2,10 @@
 /// `(make-array dims :initial-element x :element-type type :fill-pointer fp
 /// :adjustable a)`
 pub fn make_array(
-  dims : Array[Int],
-  initial? : Value = Nil,
-  elt? : String = "t",
-  fill? : Int,
+  dims : Array[Int32],
+  initial~ : Value = Nil,
+  elt~ : String = "t",
+  fill? : Int32,
 ) -> Value {
   let mut n = 1
   for d in dims {
@@ -21,19 +21,19 @@ pub fn make_array(
   } else {
     initial
   }
-  Vec({ data: Array::make(n, init), dims, fill, elt })
+  Vec({ data: Array::make(n, init), dims, fill, elt, })
 }
 
 ///|
 /// `(vector a b c ...)`
 pub fn vector(xs : Array[Value]) -> Value {
-  Vec({ data: xs.copy(), dims: [xs.length()], fill: None, elt: "t" })
+  Vec({ data: xs.copy(), dims: [xs.length()], fill: None, elt: "t", })
 }
 
 ///|
 /// A fresh adjustable string with a fill pointer (for `vector-push-extend`).
 pub fn make_string_buffer() -> Value {
-  Vec({ data: [], dims: [0], fill: Some(0), elt: "character" })
+  Vec({ data: [], dims: [0], fill: Some(0), elt: "character", })
 }
 
 ///|
@@ -61,14 +61,16 @@ pub fn vectorp(x : Value) -> Bool {
 }
 
 ///|
-fn row_major_index(a : LArray, idx : Array[Int]) -> Int raise LispError {
+fn row_major_index(a : LArray, idx : Array[Int32]) -> Int32 raise LispError {
   if idx.length() != a.dims.length() {
     raise SimpleError("aref: wrong number of subscripts")
   }
   let mut k = 0
   for i, d in a.dims {
     if idx[i] < 0 || idx[i] >= d {
-      raise SimpleError("aref: index \{idx[i]} out of bounds for dimension \{d}")
+      raise SimpleError(
+        "aref: index \{idx[i]} out of bounds for dimension \{d}",
+      )
     }
     k = k * d + idx[i]
   }
@@ -77,7 +79,7 @@ fn row_major_index(a : LArray, idx : Array[Int]) -> Int raise LispError {
 
 ///|
 /// `(aref a i ...)`
-pub fn aref(x : Value, idx : Array[Int]) -> Value raise LispError {
+pub fn aref(x : Value, idx : Array[Int32]) -> Value raise LispError {
   match x {
     Str(s) => Char(char_at(s, idx[0]))
     _ => {
@@ -89,7 +91,7 @@ pub fn aref(x : Value, idx : Array[Int]) -> Value raise LispError {
 
 ///|
 /// `(aref a i)` for vectors.
-pub fn aref1(x : Value, i : Int) -> Value raise LispError {
+pub fn aref1(x : Value, i : Int32) -> Value raise LispError {
   match x {
     Vec(a) if a.dims.length() == 1 =>
       if i >= 0 && i < a.data.length() {
@@ -103,7 +105,7 @@ pub fn aref1(x : Value, i : Int) -> Value raise LispError {
 
 ///|
 /// `(setf (aref a i ...) v)`; returns v.
-pub fn aset(x : Value, idx : Array[Int], v : Value) -> Value raise LispError {
+pub fn aset(x : Value, idx : Array[Int32], v : Value) -> Value raise LispError {
   let a = as_array(x)
   a.data[row_major_index(a, idx)] = v
   v
@@ -111,7 +113,7 @@ pub fn aset(x : Value, idx : Array[Int], v : Value) -> Value raise LispError {
 
 ///|
 /// `(setf (aref a i) v)` for vectors.
-pub fn aset1(x : Value, i : Int, v : Value) -> Value raise LispError {
+pub fn aset1(x : Value, i : Int32, v : Value) -> Value raise LispError {
   match x {
     Vec(a) if a.dims.length() == 1 && i >= 0 && i < a.data.length() => {
       a.data[i] = v
@@ -132,7 +134,7 @@ pub fn array_dimensions(x : Value) -> Value raise LispError {
 
 ///|
 /// `(array-dimension a k)`
-pub fn array_dimension(x : Value, k : Int) -> Int raise LispError {
+pub fn array_dimension(x : Value, k : Int32) -> Int32 raise LispError {
   match x {
     Str(s) => string_length(s)
     _ => as_array(x).dims[k]
@@ -141,7 +143,7 @@ pub fn array_dimension(x : Value, k : Int) -> Int raise LispError {
 
 ///|
 /// `(array-rank a)`
-pub fn array_rank(x : Value) -> Int raise LispError {
+pub fn array_rank(x : Value) -> Int32 raise LispError {
   match x {
     Str(_) => 1
     _ => as_array(x).dims.length()
@@ -150,7 +152,7 @@ pub fn array_rank(x : Value) -> Int raise LispError {
 
 ///|
 /// `(array-total-size a)`
-pub fn array_total_size(x : Value) -> Int raise LispError {
+pub fn array_total_size(x : Value) -> Int32 raise LispError {
   match x {
     Str(s) => string_length(s)
     _ => as_array(x).data.length()
@@ -159,7 +161,7 @@ pub fn array_total_size(x : Value) -> Int raise LispError {
 
 ///|
 /// `(fill-pointer a)`
-pub fn fill_pointer(x : Value) -> Int raise LispError {
+pub fn fill_pointer(x : Value) -> Int32 raise LispError {
   match as_array(x).fill {
     Some(f) => f
     None => raise SimpleError("array has no fill pointer")
@@ -168,7 +170,7 @@ pub fn fill_pointer(x : Value) -> Int raise LispError {
 
 ///|
 /// `(setf (fill-pointer a) n)`
-pub fn set_fill_pointer(x : Value, n : Int) -> Unit raise LispError {
+pub fn set_fill_pointer(x : Value, n : Int32) -> Unit raise LispError {
   let a = as_array(x)
   while a.data.length() < n {
     a.data.push(Nil)
@@ -178,7 +180,7 @@ pub fn set_fill_pointer(x : Value, n : Int) -> Unit raise LispError {
 
 ///|
 /// `(vector-push-extend v a)`; returns the index.
-pub fn vector_push_extend(v : Value, x : Value) -> Int raise LispError {
+pub fn vector_push_extend(v : Value, x : Value) -> Int32 raise LispError {
   let a = as_array(x)
   let f = match a.fill {
     Some(f) => f
@@ -208,8 +210,8 @@ pub fn vector_pop(x : Value) -> Value raise LispError {
 /// possible).
 pub fn adjust_array(
   x : Value,
-  dims : Array[Int],
-  initial? : Value = Nil,
+  dims : Array[Int32],
+  initial~ : Value = Nil,
 ) -> Value raise LispError {
   let a = as_array(x)
   let mut n = 1
@@ -279,7 +281,7 @@ pub fn list_to_vector(l : Value) -> Value {
 
 ///|
 /// `(elt seq i)` for lists, vectors and strings.
-pub fn elt(s : Value, i : Int) -> Value raise LispError {
+pub fn elt(s : Value, i : Int32) -> Value raise LispError {
   match s {
     Nil | Cons(_) => nth(i, s)
     _ => aref1(s, i)
@@ -288,7 +290,7 @@ pub fn elt(s : Value, i : Int) -> Value raise LispError {
 
 ///|
 /// `(subseq seq start end)` for lists, vectors and strings.
-pub fn subseq(s : Value, start : Int, end? : Int) -> Value raise LispError {
+pub fn subseq(s : Value, start : Int32, end? : Int32) -> Value raise LispError {
   match s {
     Str(str) => Str(substring(str, start, end?))
     Nil | Cons(_) => {
@@ -305,7 +307,7 @@ pub fn subseq(s : Value, start : Int, end? : Int) -> Value raise LispError {
       if a.elt == "character" {
         Str(lstring(s) |> substring(start, end=e))
       } else {
-        vector(a.data[start:e].to_array())
+        vector(a.data[start:e].to_owned())
       }
     }
     _ => raise type_error(s, "sequence")
@@ -316,7 +318,13 @@ pub fn subseq(s : Value, start : Int, end? : Int) -> Value raise LispError {
 /// `(copy-seq s)`
 pub fn copy_seq(s : Value) -> Value {
   match s {
-    Vec(a) => Vec({ data: a.data.copy(), dims: a.dims.copy(), fill: a.fill, elt: a.elt })
+    Vec(a) =>
+      Vec({
+        data: a.data.copy(),
+        dims: a.dims.copy(),
+        fill: a.fill,
+        elt: a.elt,
+      })
     Nil | Cons(_) => copy_list(s)
     _ => s
   }
@@ -328,12 +336,12 @@ pub fn copy_seq(s : Value) -> Value {
 ///|
 /// Make a defstruct instance.
 pub fn make_struct(stype : String, slots : Array[Value]) -> Value {
-  Struct({ stype: intern(stype), slots })
+  Struct({ stype: intern(stype), slots, })
 }
 
 ///|
 /// Read slot `i` of a struct.
-pub fn struct_ref(x : Value, i : Int) -> Value raise LispError {
+pub fn struct_ref(x : Value, i : Int32) -> Value raise LispError {
   match x {
     Struct(s) => s.slots[i]
     _ => raise type_error(x, "structure")
@@ -342,7 +350,7 @@ pub fn struct_ref(x : Value, i : Int) -> Value raise LispError {
 
 ///|
 /// Write slot `i` of a struct; returns v.
-pub fn struct_set(x : Value, i : Int, v : Value) -> Value raise LispError {
+pub fn struct_set(x : Value, i : Int32, v : Value) -> Value raise LispError {
   match x {
     Struct(s) => {
       s.slots[i] = v

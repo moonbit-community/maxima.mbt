@@ -2,34 +2,43 @@
 // share/odepack/src/dbnorm.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DBNORM (share/odepack/src/dbnorm.lisp).
-pub fn dbnorm(n : Int, a : FixedArray[Double], a_off : Int, nra : Int, ml : Int, mu : Int, w : FixedArray[Double], w_off : Int) -> Double {
+pub fn dbnorm(
+  n : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  nra : Int32,
+  ml : Int32,
+  mu : Int32,
+  w : FixedArray[Double],
+  w_off : Int32,
+) -> Double {
   let mut an : Double = 0.0
   let mut sum : Double = 0.0
-  let mut i : Int = 0
-  let mut i1 : Int = 0
-  let mut jlo : Int = 0
-  let mut jhi : Int = 0
-  let mut j : Int = 0
+  let mut i : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut jlo : Int32 = 0
+  let mut jhi : Int32 = 0
+  let mut j : Int32 = 0
   let mut dbnorm_v : Double = 0.0
   an = 0.0
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
   i = 1
   while cnt2 > 0 {
     sum = 0.0
-    i1 = (i + mu) + 1
-    jlo = i_max((i - ml), 1)
-    jhi = i_min((i + mu), n)
+    i1 = i + mu + 1
+    jlo = i_max(i - ml, 1)
+    jhi = i_min(i + mu, n)
     let mut cnt3 = i_max(0, (jhi - jlo + 1) / 1)
     j = jlo
     while cnt3 > 0 {
-      sum = sum + ((d_abs(a[a_off + (((i1 - j) - 1) + nra * (j - 1))])) / w[w_off + (j - 1)])
+      sum = sum +
+        d_abs(a[a_off + (i1 - j - 1 + nra * (j - 1))]) / w[w_off + (j - 1)]
       j = j + 1
       cnt3 = cnt3 - 1
     }
-    an = d_max(an, (sum * w[w_off + (i - 1)]))
+    an = d_max(an, sum * w[w_off + (i - 1)])
     i = i + 1
     cnt2 = cnt2 - 1
   }

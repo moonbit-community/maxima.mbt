@@ -2,10 +2,69 @@
 // share/odepack/src/dpcgs.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DPCGS (share/odepack/src/dpcgs.lisp).
-pub fn dpcgs(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : FixedArray[Double], savf_off : Int, r : FixedArray[Double], r_off : Int, wght : FixedArray[Double], wght_off : Int, n : Int, maxl : Int, delta : Double, hl0 : Double, jpre : Int, mnewt : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, psol : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Int], Int, FixedArray[Double], Int, Int, Int) -> Int raise, npsl : Int, x : FixedArray[Double], x_off : Int, p : FixedArray[Double], p_off : Int, w : FixedArray[Double], w_off : Int, z : FixedArray[Double], z_off : Int, lpcg : Int, wp : FixedArray[Double], wp_off : Int, iwp : FixedArray[Int], iwp_off : Int, wk : FixedArray[Double], wk_off : Int, iflag : Int) -> (Double, Double, Int, Int, Int) raise {
+pub fn dpcgs(
+  neq : FixedArray[Int32],
+  tn : Double,
+  y : FixedArray[Double],
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  r : FixedArray[Double],
+  r_off : Int32,
+  wght : FixedArray[Double],
+  wght_off : Int32,
+  n : Int32,
+  maxl : Int32,
+  delta : Double,
+  hl0 : Double,
+  jpre : Int32,
+  mnewt : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  psol : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  npsl : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  p : FixedArray[Double],
+  p_off : Int32,
+  w : FixedArray[Double],
+  w_off : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  lpcg : Int32,
+  wp : FixedArray[Double],
+  wp_off : Int32,
+  iwp : FixedArray[Int32],
+  iwp_off : Int32,
+  wk : FixedArray[Double],
+  wk_off : Int32,
+  iflag : Int32,
+) -> (Double, Double, Int32, Int32, Int32) raise {
   let mut tn = tn
   let mut hl0 = hl0
   let mut npsl = npsl
@@ -18,8 +77,8 @@ pub fn dpcgs(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : 
   let mut rnrm : Double = 0.0
   let mut ztr : Double = 0.0
   let mut ztr0 : Double = 0.0
-  let mut i : Int = 0
-  let mut ier : Int = 0
+  let mut i : Int32 = 0
+  let mut ier : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -58,7 +117,10 @@ pub fn dpcgs(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : 
           pc2 = 3
           continue tb1~
         }
-        let mv4 = psol(neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off, z, z_off, 3, ier)
+        let mv4 = psol(
+          neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off,
+          z, z_off, 3, ier,
+        )
         ier = mv4
         npsl = npsl + 1
         if ier != 0 {
@@ -74,7 +136,10 @@ pub fn dpcgs(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : 
         let mut cnt5 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          ztr = ztr + ((z[z_off + (i - 1)] * r[r_off + (i - 1)]) * (wght[wght_off + (i - 1)] * wght[wght_off + (i - 1)]))
+          ztr = ztr +
+            z[z_off + (i - 1)] *
+            r[r_off + (i - 1)] *
+            (wght[wght_off + (i - 1)] * wght[wght_off + (i - 1)])
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -95,7 +160,7 @@ pub fn dpcgs(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : 
         let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt6 > 0 {
-          p[p_off + (i - 1)] = z[z_off + (i - 1)] + (beta * p[p_off + (i - 1)])
+          p[p_off + (i - 1)] = z[z_off + (i - 1)] + beta * p[p_off + (i - 1)]
           i = i + 1
           cnt6 = cnt6 - 1
         }
@@ -103,12 +168,18 @@ pub fn dpcgs(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : 
         continue tb1~
       }
       5 => {
-        datp(neq, y, savf, savf_off, p, p_off, wght, wght_off, hl0, wk, wk_off, f, w, w_off)
+        datp(
+          neq, y, savf, savf_off, p, p_off, wght, wght_off, hl0, wk, wk_off, f, w,
+          w_off,
+        )
         ptw = 0.0
         let mut cnt7 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
-          ptw = ptw + ((p[p_off + (i - 1)] * w[w_off + (i - 1)]) * (wght[wght_off + (i - 1)] * wght[wght_off + (i - 1)]))
+          ptw = ptw +
+            p[p_off + (i - 1)] *
+            w[w_off + (i - 1)] *
+            (wght[wght_off + (i - 1)] * wght[wght_off + (i - 1)])
           i = i + 1
           cnt7 = cnt7 - 1
         }
@@ -132,7 +203,7 @@ pub fn dpcgs(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : 
         if rnrm <= 1.0 {
           iflag = 1
         }
-        if (rnrm <= bnrm) && (mnewt == 0) {
+        if rnrm <= bnrm && mnewt == 0 {
           iflag = 1
         }
         return (tn, hl0, npsl, lpcg, iflag)
@@ -150,9 +221,7 @@ pub fn dpcgs(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : 
         iflag = 4
         return (tn, hl0, npsl, lpcg, iflag)
       }
-      8 => {
-        return (tn, hl0, npsl, lpcg, iflag)
-      }
+      8 => return (tn, hl0, npsl, lpcg, iflag)
       _ => panic()
     }
   }

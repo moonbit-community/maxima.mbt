@@ -2,26 +2,65 @@
 // share/odepack/src/dsolpk.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DSOLPK (share/odepack/src/dsolpk.lisp).
-pub fn dsolpk(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[Double], savf_off : Int, x : FixedArray[Double], x_off : Int, ewt : FixedArray[Double], ewt_off : Int, wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_off : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, psol : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Int], Int, FixedArray[Double], Int, Int, Int) -> Int raise) -> Unit raise {
-  let mut npsl : Int = 0
-  let mut maxlp1 : Int = 0
-  let mut lz : Int = 0
-  let mut lwk : Int = 0
-  let mut lw : Int = 0
-  let mut lv : Int = 0
-  let mut lr : Int = 0
-  let mut lq : Int = 0
-  let mut lp : Int = 0
-  let mut lpcg : Int = 0
-  let mut lgmr : Int = 0
-  let mut liom : Int = 0
-  let mut lhes : Int = 0
-  let mut ldl : Int = 0
-  let mut lb : Int = 0
-  let mut iflag : Int = 0
+pub fn dsolpk(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+  wm : FixedArray[Double],
+  wm_off : Int32,
+  iwm : FixedArray[Int32],
+  iwm_off : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  psol : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+) -> Unit raise {
+  let mut npsl : Int32 = 0
+  let mut maxlp1 : Int32 = 0
+  let mut lz : Int32 = 0
+  let mut lwk : Int32 = 0
+  let mut lw : Int32 = 0
+  let mut lv : Int32 = 0
+  let mut lr : Int32 = 0
+  let mut lq : Int32 = 0
+  let mut lp : Int32 = 0
+  let mut lpcg : Int32 = 0
+  let mut lgmr : Int32 = 0
+  let mut liom : Int32 = 0
+  let mut lhes : Int32 = 0
+  let mut ldl : Int32 = 0
+  let mut lb : Int32 = 0
+  let mut iflag : Int32 = 0
   let mut hl0 : Double = 0.0
   let mut delta : Double = 0.0
   let mut pc2 = 0
@@ -75,12 +114,48 @@ pub fn dsolpk(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[D
       }
       1 => {
         lv = 1
-        lb = lv + (dls001_part_1[31] * dlpk01_part_1[6])
+        lb = lv + dls001_part_1[31] * dlpk01_part_1[6]
         lhes = lb + dls001_part_1[31]
-        lwk = lhes + (dlpk01_part_1[6] * dlpk01_part_1[6])
+        lwk = lhes + dlpk01_part_1[6] * dlpk01_part_1[6]
         dcopy(dls001_part_1[31], x, x_off, 1, wm, wm_off + (lb - 1), 1)
         dscal(dls001_part_1[31], dlpk01_part_0[3], ewt, ewt_off, 1)
-        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = dspiom(neq, dls001_part_0[216], y, savf, savf_off, wm, wm_off + (lb - 1), ewt, ewt_off, dls001_part_1[31], dlpk01_part_1[6], dlpk01_part_1[5], delta, hl0, dlpk01_part_1[0], dlpk01_part_1[7], f, psol, npsl, x, x_off, wm, wm_off + (lv - 1), wm, wm_off + (lhes - 1), iwm, iwm_off, liom, wm, wm_off + (dlpk01_part_1[2] - 1), iwm, iwm_off + (dlpk01_part_1[3] - 1), wm, wm_off + (lwk - 1), iflag)
+        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11) = dspiom(
+          neq,
+          dls001_part_0[216],
+          y,
+          savf,
+          savf_off,
+          wm,
+          wm_off + (lb - 1),
+          ewt,
+          ewt_off,
+          dls001_part_1[31],
+          dlpk01_part_1[6],
+          dlpk01_part_1[5],
+          delta,
+          hl0,
+          dlpk01_part_1[0],
+          dlpk01_part_1[7],
+          f,
+          psol,
+          npsl,
+          x,
+          x_off,
+          wm,
+          wm_off + (lv - 1),
+          wm,
+          wm_off + (lhes - 1),
+          iwm,
+          iwm_off,
+          liom,
+          wm,
+          wm_off + (dlpk01_part_1[2] - 1),
+          iwm,
+          iwm_off + (dlpk01_part_1[3] - 1),
+          wm,
+          wm_off + (lwk - 1),
+          iflag,
+        )
         dls001_part_0[216] = mv3
         dls001_part_1[31] = mv4
         dlpk01_part_1[6] = mv5
@@ -108,14 +183,54 @@ pub fn dsolpk(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[D
       2 => {
         maxlp1 = dlpk01_part_1[6] + 1
         lv = 1
-        lb = lv + (dls001_part_1[31] * dlpk01_part_1[6])
-        lhes = (lb + dls001_part_1[31]) + 1
-        lq = lhes + (dlpk01_part_1[6] * maxlp1)
-        lwk = lq + (2 * dlpk01_part_1[6])
-        ldl = lwk + ((i_min(1, (dlpk01_part_1[6] - dlpk01_part_1[5]))) * dls001_part_1[31])
+        lb = lv + dls001_part_1[31] * dlpk01_part_1[6]
+        lhes = lb + dls001_part_1[31] + 1
+        lq = lhes + dlpk01_part_1[6] * maxlp1
+        lwk = lq + 2 * dlpk01_part_1[6]
+        ldl = lwk +
+          i_min(1, dlpk01_part_1[6] - dlpk01_part_1[5]) * dls001_part_1[31]
         dcopy(dls001_part_1[31], x, x_off, 1, wm, wm_off + (lb - 1), 1)
         dscal(dls001_part_1[31], dlpk01_part_0[3], ewt, ewt_off, 1)
-        let (mv12, mv13, mv14, mv15, mv16, mv17, mv18, mv19, mv20) = dspigmr(neq, dls001_part_0[216], y, savf, savf_off, wm, wm_off + (lb - 1), ewt, ewt_off, dls001_part_1[31], dlpk01_part_1[6], maxlp1, dlpk01_part_1[5], delta, hl0, dlpk01_part_1[0], dlpk01_part_1[7], f, psol, npsl, x, x_off, wm, wm_off + (lv - 1), wm, wm_off + (lhes - 1), wm, wm_off + (lq - 1), lgmr, wm, wm_off + (dlpk01_part_1[2] - 1), iwm, iwm_off + (dlpk01_part_1[3] - 1), wm, wm_off + (lwk - 1), wm, wm_off + (ldl - 1), iflag)
+        let (mv12, mv13, mv14, mv15, mv16, mv17, mv18, mv19, mv20) = dspigmr(
+          neq,
+          dls001_part_0[216],
+          y,
+          savf,
+          savf_off,
+          wm,
+          wm_off + (lb - 1),
+          ewt,
+          ewt_off,
+          dls001_part_1[31],
+          dlpk01_part_1[6],
+          maxlp1,
+          dlpk01_part_1[5],
+          delta,
+          hl0,
+          dlpk01_part_1[0],
+          dlpk01_part_1[7],
+          f,
+          psol,
+          npsl,
+          x,
+          x_off,
+          wm,
+          wm_off + (lv - 1),
+          wm,
+          wm_off + (lhes - 1),
+          wm,
+          wm_off + (lq - 1),
+          lgmr,
+          wm,
+          wm_off + (dlpk01_part_1[2] - 1),
+          iwm,
+          iwm_off + (dlpk01_part_1[3] - 1),
+          wm,
+          wm_off + (lwk - 1),
+          wm,
+          wm_off + (ldl - 1),
+          iflag,
+        )
         dls001_part_0[216] = mv12
         dls001_part_1[31] = mv13
         maxlp1 = mv14
@@ -147,7 +262,42 @@ pub fn dsolpk(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[D
         lz = lw + dls001_part_1[31]
         lwk = lz + dls001_part_1[31]
         dcopy(dls001_part_1[31], x, x_off, 1, wm, wm_off + (lr - 1), 1)
-        let (mv21, mv22, mv23, mv24, mv25) = dpcg(neq, dls001_part_0[216], y, savf, savf_off, wm, wm_off + (lr - 1), ewt, ewt_off, dls001_part_1[31], dlpk01_part_1[6], delta, hl0, dlpk01_part_1[0], dlpk01_part_1[7], f, psol, npsl, x, x_off, wm, wm_off + (lp - 1), wm, wm_off + (lw - 1), wm, wm_off + (lz - 1), lpcg, wm, wm_off + (dlpk01_part_1[2] - 1), iwm, iwm_off + (dlpk01_part_1[3] - 1), wm, wm_off + (lwk - 1), iflag)
+        let (mv21, mv22, mv23, mv24, mv25) = dpcg(
+          neq,
+          dls001_part_0[216],
+          y,
+          savf,
+          savf_off,
+          wm,
+          wm_off + (lr - 1),
+          ewt,
+          ewt_off,
+          dls001_part_1[31],
+          dlpk01_part_1[6],
+          delta,
+          hl0,
+          dlpk01_part_1[0],
+          dlpk01_part_1[7],
+          f,
+          psol,
+          npsl,
+          x,
+          x_off,
+          wm,
+          wm_off + (lp - 1),
+          wm,
+          wm_off + (lw - 1),
+          wm,
+          wm_off + (lz - 1),
+          lpcg,
+          wm,
+          wm_off + (dlpk01_part_1[2] - 1),
+          iwm,
+          iwm_off + (dlpk01_part_1[3] - 1),
+          wm,
+          wm_off + (lwk - 1),
+          iflag,
+        )
         dls001_part_0[216] = mv21
         hl0 = mv22
         npsl = mv23
@@ -174,7 +324,42 @@ pub fn dsolpk(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[D
         lz = lw + dls001_part_1[31]
         lwk = lz + dls001_part_1[31]
         dcopy(dls001_part_1[31], x, x_off, 1, wm, wm_off + (lr - 1), 1)
-        let (mv26, mv27, mv28, mv29, mv30) = dpcgs(neq, dls001_part_0[216], y, savf, savf_off, wm, wm_off + (lr - 1), ewt, ewt_off, dls001_part_1[31], dlpk01_part_1[6], delta, hl0, dlpk01_part_1[0], dlpk01_part_1[7], f, psol, npsl, x, x_off, wm, wm_off + (lp - 1), wm, wm_off + (lw - 1), wm, wm_off + (lz - 1), lpcg, wm, wm_off + (dlpk01_part_1[2] - 1), iwm, iwm_off + (dlpk01_part_1[3] - 1), wm, wm_off + (lwk - 1), iflag)
+        let (mv26, mv27, mv28, mv29, mv30) = dpcgs(
+          neq,
+          dls001_part_0[216],
+          y,
+          savf,
+          savf_off,
+          wm,
+          wm_off + (lr - 1),
+          ewt,
+          ewt_off,
+          dls001_part_1[31],
+          dlpk01_part_1[6],
+          delta,
+          hl0,
+          dlpk01_part_1[0],
+          dlpk01_part_1[7],
+          f,
+          psol,
+          npsl,
+          x,
+          x_off,
+          wm,
+          wm_off + (lp - 1),
+          wm,
+          wm_off + (lw - 1),
+          wm,
+          wm_off + (lz - 1),
+          lpcg,
+          wm,
+          wm_off + (dlpk01_part_1[2] - 1),
+          iwm,
+          iwm_off + (dlpk01_part_1[3] - 1),
+          wm,
+          wm_off + (lwk - 1),
+          iflag,
+        )
         dls001_part_0[216] = mv26
         hl0 = mv27
         npsl = mv28
@@ -198,7 +383,32 @@ pub fn dsolpk(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[D
         lb = 1
         lwk = lb + dls001_part_1[31]
         dcopy(dls001_part_1[31], x, x_off, 1, wm, wm_off + (lb - 1), 1)
-        let (mv31, mv32, mv33, mv34) = dusol(neq, dls001_part_0[216], y, savf, savf_off, wm, wm_off + (lb - 1), ewt, ewt_off, dls001_part_1[31], delta, hl0, dlpk01_part_1[7], psol, npsl, x, x_off, wm, wm_off + (dlpk01_part_1[2] - 1), iwm, iwm_off + (dlpk01_part_1[3] - 1), wm, wm_off + (lwk - 1), iflag)
+        let (mv31, mv32, mv33, mv34) = dusol(
+          neq,
+          dls001_part_0[216],
+          y,
+          savf,
+          savf_off,
+          wm,
+          wm_off + (lb - 1),
+          ewt,
+          ewt_off,
+          dls001_part_1[31],
+          delta,
+          hl0,
+          dlpk01_part_1[7],
+          psol,
+          npsl,
+          x,
+          x_off,
+          wm,
+          wm_off + (dlpk01_part_1[2] - 1),
+          iwm,
+          iwm_off + (dlpk01_part_1[3] - 1),
+          wm,
+          wm_off + (lwk - 1),
+          iflag,
+        )
         dls001_part_0[216] = mv31
         hl0 = mv32
         npsl = mv33
@@ -216,9 +426,7 @@ pub fn dsolpk(neq : FixedArray[Int], y : FixedArray[Double], savf : FixedArray[D
         }
         return
       }
-      6 => {
-        return
-      }
+      6 => return
       _ => panic()
     }
   }

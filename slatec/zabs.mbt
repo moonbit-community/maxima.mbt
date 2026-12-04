@@ -2,7 +2,6 @@
 // src/numerical/slatec/zabs.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine ZABS (numerical/slatec/zabs.lisp).
 pub fn zabs(zr : Double, zi : Double) -> Double {
@@ -28,21 +27,19 @@ pub fn zabs(zr : Double, zi : Double) -> Double {
           continue tb1~
         }
         q = u / v
-        zabs_v = v * (f_sqrt((1.0 + (q * q))))
+        zabs_v = v * f_sqrt(1.0 + q * q)
         return zabs_v
       }
       1 => {
         q = v / u
-        zabs_v = u * (f_sqrt((1.0 + (q * q))))
+        zabs_v = u * f_sqrt(1.0 + q * q)
         return zabs_v
       }
       2 => {
         zabs_v = 0.0
         return zabs_v
       }
-      3 => {
-        return zabs_v
-      }
+      3 => return zabs_v
       _ => panic()
     }
   }

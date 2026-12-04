@@ -8,14 +8,16 @@
 // new value <-- old value + correction ("Numerical Recipes in Fortran").
 
 ///|
-fn d_eigens_by_jacobi(mm : Value, fld_name? : Value = q_d_floatfield) -> Value raise {
+fn d_eigens_by_jacobi(
+  mm : Value,
+  fld_name~ : Value = q_d_floatfield,
+) -> Value raise {
   if !list_member(fld_name, list2(q_d_floatfield, q_d_bigfloatfield)).truthy() {
     merr("The field must either be 'floatfield' or 'bigfloatfield'", [])
     |> ignore
   }
   let mm = mfuncall(q_d_mat_fullunblocker, list1(mm))
-  d_require_real_symmetric_matrix(mm, q_d_first, q_d_eigens_by_jacobi)
-  |> ignore
+  d_require_real_symmetric_matrix(mm, q_d_first, q_d_eigens_by_jacobi) |> ignore
   let mut sweeps = 0
   let mut rotations = 0
   let mut n = to_int(d_first(d_matrix_size(mm)))
@@ -31,7 +33,9 @@ fn d_eigens_by_jacobi(mm : Value, fld_name? : Value = q_d_floatfield) -> Value r
   let fsub = (a : Value, b : Value) => share_mring__call(fld, "sub", [a, b])
   let fmult = (a : Value, b : Value) => share_mring__call(fld, "mult", [a, b])
   let fdiv = (a : Value, b : Value) => share_mring__call(fld, "div", [a, b])
-  let fgreat = (a : Value, b : Value) => share_mring__call(fld, "great", [a, b]).truthy()
+  let fgreat = (a : Value, b : Value) => {
+    share_mring__call(fld, "great", [a, b]).truthy()
+  }
   let fmax = (a : Value, b : Value) => if fgreat(a, b) { a } else { b }
   let mat = share_linalgcholesky__array(
     n,
@@ -48,7 +52,7 @@ fn d_eigens_by_jacobi(mm : Value, fld_name? : Value = q_d_floatfield) -> Value r
     d_bfloat(div(Fix(1L), power(Fix(2L), symval(q_fpprec))))
   }
   n -= 1
-  for i in 0..=n {
+  for i in 0..<=n {
     aset(v, [i, i], one) |> ignore
     aset1(d, i, aref(mat, [i, i])) |> ignore
   }
@@ -57,8 +61,8 @@ fn d_eigens_by_jacobi(mm : Value, fld_name? : Value = q_d_floatfield) -> Value r
       merr("Exceeded maximum allowable number of Jacobi sweeps", []) |> ignore
     }
     sweeps += 1
-    for p in 0..=n {
-      for q in (p + 1)..=n {
+    for p in 0..<=n {
+      for q in (p + 1)..<=n {
         let mpq = aref(mat, [p, q])
         if !fzerop(mpq) {
           rotations += 1
@@ -80,24 +84,30 @@ fn d_eigens_by_jacobi(mm : Value, fld_name? : Value = q_d_floatfield) -> Value r
           for k in 0..<p {
             let g = aref(mat, [k, p])
             let h = aref(mat, [k, q])
-            aset(mat, [k, p], fsub(g, fmult(s, fadd(h, fmult(g, tau))))) |> ignore
-            aset(mat, [k, q], fadd(h, fmult(s, fsub(g, fmult(h, tau))))) |> ignore
+            aset(mat, [k, p], fsub(g, fmult(s, fadd(h, fmult(g, tau)))))
+            |> ignore
+            aset(mat, [k, q], fadd(h, fmult(s, fsub(g, fmult(h, tau)))))
+            |> ignore
           }
           for k in (p + 1)..<q {
             let g = aref(mat, [p, k])
             let h = aref(mat, [k, q])
-            aset(mat, [p, k], fsub(g, fmult(s, fadd(h, fmult(g, tau))))) |> ignore
-            aset(mat, [k, q], fadd(h, fmult(s, fsub(g, fmult(h, tau))))) |> ignore
+            aset(mat, [p, k], fsub(g, fmult(s, fadd(h, fmult(g, tau)))))
+            |> ignore
+            aset(mat, [k, q], fadd(h, fmult(s, fsub(g, fmult(h, tau)))))
+            |> ignore
           }
-          for k in (q + 1)..=n {
+          for k in (q + 1)..<=n {
             let g = aref(mat, [p, k])
             let h = aref(mat, [q, k])
-            aset(mat, [p, k], fsub(g, fmult(s, fadd(h, fmult(g, tau))))) |> ignore
-            aset(mat, [q, k], fadd(h, fmult(s, fsub(g, fmult(h, tau))))) |> ignore
+            aset(mat, [p, k], fsub(g, fmult(s, fadd(h, fmult(g, tau)))))
+            |> ignore
+            aset(mat, [q, k], fadd(h, fmult(s, fsub(g, fmult(h, tau)))))
+            |> ignore
           }
           aset(mat, [p, p], fsub(aref(mat, [p, p]), fmult(tee, mpq))) |> ignore
           aset(mat, [q, q], fadd(aref(mat, [q, q]), fmult(tee, mpq))) |> ignore
-          for k in 0..=n {
+          for k in 0..<=n {
             let g = aref(v, [k, p])
             let h = aref(v, [k, q])
             aset(v, [k, p], fsub(g, fmult(s, fadd(h, fmult(g, tau))))) |> ignore
@@ -107,7 +117,7 @@ fn d_eigens_by_jacobi(mm : Value, fld_name? : Value = q_d_floatfield) -> Value r
       }
     }
     let mut change = zero
-    for i in 0..=n {
+    for i in 0..<=n {
       let x = aref(mat, [i, i])
       change = fmax(
         change,
@@ -143,9 +153,9 @@ fn d_eigens_by_jacobi(mm : Value, fld_name? : Value = q_d_floatfield) -> Value r
   )
   |> ignore
   let mut res : Value = Nil
-  for i in 0..=n {
+  for i in 0..<=n {
     let mut row : Value = Nil
-    for j in 0..=n {
+    for j in 0..<=n {
       row = cons(aref(v, [i, j]), row)
     }
     row = reverse(row)

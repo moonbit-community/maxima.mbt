@@ -9,7 +9,7 @@ fn maxima_getenv(envvar : Value) -> Value raise {
 }
 
 ///|
-fn bye(exit_code? : Value = Fix(0L)) -> Value raise {
+fn bye(exit_code~ : Value = Fix(0L)) -> Value raise {
   // SB-EXT:QUIT unwinds the stack, which runs the cleanup form of
   // CL-USER::RUN: (delete-temp-files).
   let _ = delete_temp_files() catch { _ => Nil }
@@ -94,7 +94,7 @@ fn subtree_p(branch : Value, tree : Value, test_? : Value) -> Value raise {
     return Nil
   }
   member_if_test(branch, tree, fn(x, y) raise {
-    subtree_p(x, y, test_?=test_).truthy()
+    subtree_p(x, y, test_?).truthy()
   })
 }
 
@@ -131,7 +131,7 @@ fn prefixp(prefix : Value, sequence : Value, test_? : Value) -> Value raise {
       Str(str) => str.iter().map(c => Value::Char(c)).collect()
       Vec(a) =>
         match a.fill {
-          Some(f) => a.data[0:f].to_array()
+          Some(f) => a.data[0:f].to_owned()
           None => a.data
         }
       _ => list_to_array(s)
@@ -141,7 +141,7 @@ fn prefixp(prefix : Value, sequence : Value, test_? : Value) -> Value raise {
   let q = elems(sequence)
   // (mismatch sequence prefix :test test)
   let n = if p.length() < q.length() { p.length() } else { q.length() }
-  let mut m : Int? = None
+  let mut m : Int32? = None
   for i in 0..<n {
     let same = match test_ {
       Some(f) => funcall(f, [q[i], p[i]]).truthy()

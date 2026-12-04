@@ -9,7 +9,7 @@ fn optim__fill_subexp() -> Unit raise {
 }
 
 ///|
-fn optim__bucket(n : Int) -> Value raise {
+fn optim__bucket(n : Int32) -> Value raise {
   aref1(symval(q_ear_subexp), n)
 }
 
@@ -38,7 +38,8 @@ fn d_optimize(x0 : Value) -> Value raise {
       let result = if symval(q_vars) is Nil {
         x0
       } else {
-        if !eq(caar(x), q_mprog) || (d_listp(cadr(x)).truthy() && cdadr(x).truthy()) {
+        if !eq(caar(x), q_mprog) ||
+          (d_listp(cadr(x)).truthy() && cdadr(x).truthy()) {
           x = nreverse(cons(x, symval(q_ear_setqs)))
         } else {
           x = nreconc(symval(q_ear_setqs), cddr(x))

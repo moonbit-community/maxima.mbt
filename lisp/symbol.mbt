@@ -2,10 +2,10 @@
 let symbol_table : Map[String, Symbol] = Map([], capacity=32768)
 
 ///|
-let symbol_counter : Ref[Int] = Ref(0)
+let symbol_counter : Ref[Int32] = Ref(0)
 
 ///|
-let gensym_counter : Ref[Int] = Ref(1000)
+let gensym_counter : Ref[Int32] = Ref(1000)
 
 ///|
 fn new_symbol(name : String, interned : Bool) -> Symbol {
@@ -68,7 +68,7 @@ pub fn make_symbol(name : String) -> Value {
 
 ///|
 /// `(gensym)` / `(gensym "PREFIX")`
-pub fn gensym(prefix? : String = "g") -> Value {
+pub fn gensym(prefix~ : String = "g") -> Value {
   gensym_counter.val += 1
   Sym(new_symbol(prefix + gensym_counter.val.to_string(), false))
 }
@@ -96,7 +96,12 @@ pub fn symbol_name(x : Value) -> String raise LispError {
   match x {
     Nil => "nil"
     // CL keyword names exclude the package marker.
-    Sym(s) => if is_keyword_name(s.name) { s.name[1:].to_owned() } else { s.name }
+    Sym(s) =>
+      if is_keyword_name(s.name) {
+        s.name[1:].to_owned()
+      } else {
+        s.name
+      }
     _ => raise SimpleError("symbol-name: not a symbol: \{x}")
   }
 }
@@ -140,7 +145,7 @@ pub fn get(s : Value, prop : Value) -> Value {
 pub fn get_default(s : Value, prop : Value, default : Value) -> Value {
   guard plist_symbol(s) is Some(sy) else { return default }
   let mut pl = sy.plist
-  while pl is Cons({ car: k, cdr: Cons({ car: v, cdr: rest }) }) {
+  while pl is Cons({ car: k, cdr: Cons({ car: v, cdr: rest, }), }) {
     if eq(k, prop) {
       return v
     }
@@ -170,7 +175,7 @@ pub fn putprop(s : Value, v : Value, prop : Value) -> Value {
           _ => Nil
         }
       }
-      sy.plist = Cons({ car: prop, cdr: Cons({ car: v, cdr: sy.plist }) })
+      sy.plist = Cons({ car: prop, cdr: Cons({ car: v, cdr: sy.plist, }), })
       v
     }
     _ => v
@@ -317,7 +322,7 @@ pub fn bind(s : Value, v : Value) -> Binding {
     Sym(sy) => sy
     _ => intern("nil")
   }
-  let b = { sym: sy, old: sy.value, was_bound: sy.bound }
+  let b = { sym: sy, old: sy.value, was_bound: sy.bound, }
   sy.value = v
   sy.bound = true
   b
@@ -400,7 +405,12 @@ pub fn fboundp(s : Value) -> Bool {
 pub fn symbol_function(s : Value) -> Value raise LispError {
   match s {
     Sym({ func: Some(f), .. }) => Func(f)
-    _ => raise Condition(intern("undefined-function"), "undefined function \{s}", s)
+    _ =>
+      raise Condition(
+        intern("undefined-function"),
+        "undefined function \{s}",
+        s,
+      )
   }
 }
 
@@ -412,7 +422,7 @@ pub fn defun(
   name? : String,
 ) -> Unit {
   match s {
-    Sym(sy) => sy.func = Some({ name: name.unwrap_or(sy.name), call: f })
+    Sym(sy) => sy.func = Some({ name: name.unwrap_or(sy.name), call: f, })
     _ => ()
   }
 }
@@ -430,7 +440,7 @@ pub fn fmakunbound(s : Value) -> Value {
 ///|
 /// Wrap a MoonBit closure as a Lisp function value.
 pub fn lfunc(name : String, f : (Array[Value]) -> Value raise) -> Value {
-  Func({ name, call: f })
+  Func({ name, call: f, })
 }
 
 ///|

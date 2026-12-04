@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlasq2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlasq2_cbias : Double = 1.5
 
@@ -26,7 +25,12 @@ let dlasq2_hundrd : Double = 100.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLASQ2 (share/lapack/{blas,lapack}/dlasq2.lisp).
-pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
+pub fn dlasq2(
+  n : Int32,
+  z : FixedArray[Double],
+  z_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut d : Double = 0.0
   let mut desig : Double = 0.0
@@ -47,20 +51,20 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
   let mut tol2 : Double = 0.0
   let mut trace_ : Double = 0.0
   let mut zmax : Double = 0.0
-  let mut i0 : Int = 0
-  let mut i4 : Int = 0
-  let mut iinfo : Int = 0
-  let mut ipn4 : Int = 0
-  let mut iter : Int = 0
-  let mut iwhila : Int = 0
-  let mut iwhilb : Int = 0
-  let mut k : Int = 0
-  let mut n0 : Int = 0
-  let mut nbig : Int = 0
-  let mut ndiv : Int = 0
-  let mut nfail : Int = 0
-  let mut pp : Int = 0
-  let mut splt : Int = 0
+  let mut i0 : Int32 = 0
+  let mut i4 : Int32 = 0
+  let mut iinfo : Int32 = 0
+  let mut ipn4 : Int32 = 0
+  let mut iter : Int32 = 0
+  let mut iwhila : Int32 = 0
+  let mut iwhilb : Int32 = 0
+  let mut k : Int32 = 0
+  let mut n0 : Int32 = 0
+  let mut nbig : Int32 = 0
+  let mut ndiv : Int32 = 0
+  let mut nfail : Int32 = 0
+  let mut pp : Int32 = 0
+  let mut splt : Int32 = 0
   let mut ieee : Bool = false
   let mut pc2 = 0
   tb1~: while true {
@@ -84,7 +88,8 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
           }
           return info
         } else if n == 2 {
-          if (z[z_off + (2 - 1)] < dlasq2_zero) || (z[z_off + (3 - 1)] < dlasq2_zero) {
+          if z[z_off + (2 - 1)] < dlasq2_zero ||
+            z[z_off + (3 - 1)] < dlasq2_zero {
             info = -2
             xerbla("DLASQ2", 2)
             return info
@@ -93,14 +98,22 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
             z[z_off + (3 - 1)] = z[z_off + (1 - 1)]
             z[z_off + (1 - 1)] = d
           }
-          z[z_off + (5 - 1)] = (z[z_off + (1 - 1)] + z[z_off + (2 - 1)]) + z[z_off + (3 - 1)]
-          if z[z_off + (2 - 1)] > (z[z_off + (3 - 1)] * tol2) {
-            t_ = dlasq2_half * ((z[z_off + (1 - 1)] - z[z_off + (3 - 1)]) + z[z_off + (2 - 1)])
+          z[z_off + (5 - 1)] = z[z_off + (1 - 1)] +
+            z[z_off + (2 - 1)] +
+            z[z_off + (3 - 1)]
+          if z[z_off + (2 - 1)] > z[z_off + (3 - 1)] * tol2 {
+            t_ = dlasq2_half *
+              (z[z_off + (1 - 1)] - z[z_off + (3 - 1)] + z[z_off + (2 - 1)])
             s = z[z_off + (3 - 1)] * (z[z_off + (2 - 1)] / t_)
             if s <= t_ {
-              s = z[z_off + (3 - 1)] * (z[z_off + (2 - 1)] / (t_ * (dlasq2_one + (f_sqrt((dlasq2_one + (s / t_)))))))
+              s = z[z_off + (3 - 1)] *
+                (
+                  z[z_off + (2 - 1)] /
+                  (t_ * (dlasq2_one + f_sqrt(dlasq2_one + s / t_)))
+                )
             } else {
-              s = z[z_off + (3 - 1)] * (z[z_off + (2 - 1)] / (t_ + ((f_sqrt(t_)) * (f_sqrt((t_ + s))))))
+              s = z[z_off + (3 - 1)] *
+                (z[z_off + (2 - 1)] / (t_ + f_sqrt(t_) * f_sqrt(t_ + s)))
             }
             t_ = z[z_off + (1 - 1)] + (s + z[z_off + (2 - 1)])
             z[z_off + (3 - 1)] = z[z_off + (3 - 1)] * (z[z_off + (1 - 1)] / t_)
@@ -110,82 +123,84 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
           z[z_off + (6 - 1)] = z[z_off + (2 - 1)] + z[z_off + (1 - 1)]
           return info
         }
-        z[z_off + ((2 * n) - 1)] = dlasq2_zero
+        z[z_off + (2 * n - 1)] = dlasq2_zero
         emin = z[z_off + (2 - 1)]
         qmax = dlasq2_zero
         zmax = dlasq2_zero
         d = dlasq2_zero
         e = dlasq2_zero
-        let mut cnt3 = i_max(0, ((2 * (n + (-1))) - 1 + 2) / 2)
+        let mut cnt3 = i_max(0, (2 * (n + -1) - 1 + 2) / 2)
         k = 1
         while cnt3 > 0 {
           if z[z_off + (k - 1)] < dlasq2_zero {
             info = -(200 + k)
             xerbla("DLASQ2", 2)
             return info
-          } else if z[z_off + ((k + 1) - 1)] < dlasq2_zero {
-            info = -((200 + k) + 1)
+          } else if z[z_off + (k + 1 - 1)] < dlasq2_zero {
+            info = -(200 + k + 1)
             xerbla("DLASQ2", 2)
             return info
           }
           d = d + z[z_off + (k - 1)]
-          e = e + z[z_off + ((k + 1) - 1)]
+          e = e + z[z_off + (k + 1 - 1)]
           qmax = d_max(qmax, z[z_off + (k - 1)])
-          emin = d_min(emin, z[z_off + ((k + 1) - 1)])
-          zmax = d_max(d_max(qmax, zmax), z[z_off + ((k + 1) - 1)])
+          emin = d_min(emin, z[z_off + (k + 1 - 1)])
+          zmax = d_max(d_max(qmax, zmax), z[z_off + (k + 1 - 1)])
           k = k + 2
           cnt3 = cnt3 - 1
         }
-        if z[z_off + (((2 * n) + (-1)) - 1)] < dlasq2_zero {
-          info = -((200 + (2 * n)) - 1)
+        if z[z_off + (2 * n + -1 - 1)] < dlasq2_zero {
+          info = -(200 + 2 * n - 1)
           xerbla("DLASQ2", 2)
           return info
         }
-        d = d + z[z_off + (((2 * n) - 1) - 1)]
-        qmax = d_max(qmax, z[z_off + (((2 * n) - 1) - 1)])
+        d = d + z[z_off + (2 * n - 1 - 1)]
+        qmax = d_max(qmax, z[z_off + (2 * n - 1 - 1)])
         zmax = d_max(qmax, zmax)
         if e == dlasq2_zero {
           let mut cnt4 = i_max(0, (n - 2 + 1) / 1)
           k = 2
           while cnt4 > 0 {
-            z[z_off + (k - 1)] = z[z_off + (((2 * k) - 1) - 1)]
+            z[z_off + (k - 1)] = z[z_off + (2 * k - 1 - 1)]
             k = k + 1
             cnt4 = cnt4 - 1
           }
           let mv5 = dlasrt("D", n, z, z_off, iinfo)
           iinfo = mv5
-          z[z_off + (((2 * n) - 1) - 1)] = d
+          z[z_off + (2 * n - 1 - 1)] = d
           return info
         }
         trace_ = d + e
         if trace_ == dlasq2_zero {
-          z[z_off + (((2 * n) - 1) - 1)] = dlasq2_zero
+          z[z_off + (2 * n - 1 - 1)] = dlasq2_zero
           return info
         }
-        ieee = ((ilaenv(10, "DLASQ2", "N", 1, 2, 3, 4)) == 1) && ((ilaenv(11, "DLASQ2", "N", 1, 2, 3, 4)) == 1)
-        let mut cnt6 = i_max(0, (2 - (2 * n) + -2) / -2)
+        ieee = ilaenv(10, "DLASQ2", "N", 1, 2, 3, 4) == 1 &&
+          ilaenv(11, "DLASQ2", "N", 1, 2, 3, 4) == 1
+        let mut cnt6 = i_max(0, (2 - 2 * n + -2) / -2)
         k = 2 * n
         while cnt6 > 0 {
-          z[z_off + ((2 * k) - 1)] = dlasq2_zero
-          z[z_off + (((2 * k) - 1) - 1)] = z[z_off + (k - 1)]
-          z[z_off + (((2 * k) - 2) - 1)] = dlasq2_zero
-          z[z_off + (((2 * k) - 3) - 1)] = z[z_off + ((k - 1) - 1)]
-          k = k + (-2)
+          z[z_off + (2 * k - 1)] = dlasq2_zero
+          z[z_off + (2 * k - 1 - 1)] = z[z_off + (k - 1)]
+          z[z_off + (2 * k - 2 - 1)] = dlasq2_zero
+          z[z_off + (2 * k - 3 - 1)] = z[z_off + (k - 1 - 1)]
+          k = k + -2
           cnt6 = cnt6 - 1
         }
         i0 = 1
         n0 = n
-        if (dlasq2_cbias * z[z_off + (((4 * i0) + (-3)) - 1)]) < z[z_off + (((4 * n0) + (-3)) - 1)] {
+        if dlasq2_cbias * z[z_off + (4 * i0 + -3 - 1)] <
+          z[z_off + (4 * n0 + -3 - 1)] {
           ipn4 = 4 * (i0 + n0)
-          let mut cnt7 = i_max(0, ((2 * ((i0 + n0) + (-1))) - (4 * i0) + 4) / 4)
+          let mut cnt7 = i_max(0, (2 * (i0 + n0 + -1) - 4 * i0 + 4) / 4)
           i4 = 4 * i0
           while cnt7 > 0 {
-            temp = z[z_off + ((i4 - 3) - 1)]
-            z[z_off + ((i4 - 3) - 1)] = z[z_off + (((ipn4 - i4) - 3) - 1)]
-            z[z_off + (((ipn4 - i4) - 3) - 1)] = temp
-            temp = z[z_off + ((i4 - 1) - 1)]
-            z[z_off + ((i4 - 1) - 1)] = z[z_off + (((ipn4 - i4) - 5) - 1)]
-            z[z_off + (((ipn4 - i4) - 5) - 1)] = temp
+            temp = z[z_off + (i4 - 3 - 1)]
+            z[z_off + (i4 - 3 - 1)] = z[z_off + (ipn4 - i4 - 3 - 1)]
+            z[z_off + (ipn4 - i4 - 3 - 1)] = temp
+            temp = z[z_off + (i4 - 1 - 1)]
+            z[z_off + (i4 - 1 - 1)] = z[z_off + (ipn4 - i4 - 5 - 1)]
+            z[z_off + (ipn4 - i4 - 5 - 1)] = temp
             i4 = i4 + 4
             cnt7 = cnt7 - 1
           }
@@ -194,46 +209,57 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
         let mut cnt8 = i_max(0, (2 - 1 + 1) / 1)
         k = 1
         while cnt8 > 0 {
-          d = z[z_off + ((((4 * n0) + pp) - 3) - 1)]
-          let mut cnt9 = i_max(0, (((4 * i0) + pp) - ((4 * (n0 + (-1))) + pp) + -4) / -4)
-          i4 = (4 * (n0 + (-1))) + pp
+          d = z[z_off + (4 * n0 + pp - 3 - 1)]
+          let mut cnt9 = i_max(
+            0,
+            (4 * i0 + pp - (4 * (n0 + -1) + pp) + -4) / -4,
+          )
+          i4 = 4 * (n0 + -1) + pp
           while cnt9 > 0 {
-            if z[z_off + ((i4 + (-1)) - 1)] <= (tol2 * d) {
-              z[z_off + ((i4 - 1) - 1)] = -dlasq2_zero
-              d = z[z_off + ((i4 - 3) - 1)]
+            if z[z_off + (i4 + -1 - 1)] <= tol2 * d {
+              z[z_off + (i4 - 1 - 1)] = -dlasq2_zero
+              d = z[z_off + (i4 - 3 - 1)]
             } else {
-              d = z[z_off + ((i4 - 3) - 1)] * (d / (d + z[z_off + ((i4 - 1) - 1)]))
+              d = z[z_off + (i4 - 3 - 1)] * (d / (d + z[z_off + (i4 - 1 - 1)]))
             }
-            i4 = i4 + (-4)
+            i4 = i4 + -4
             cnt9 = cnt9 - 1
           }
-          emin = z[z_off + ((((4 * i0) + pp) + 1) - 1)]
-          d = z[z_off + ((((4 * i0) + pp) - 3) - 1)]
-          let mut cnt10 = i_max(0, (((4 * (n0 + (-1))) + pp) - ((4 * i0) + pp) + 4) / 4)
-          i4 = (4 * i0) + pp
+          emin = z[z_off + (4 * i0 + pp + 1 - 1)]
+          d = z[z_off + (4 * i0 + pp - 3 - 1)]
+          let mut cnt10 = i_max(0, (4 * (n0 + -1) + pp - (4 * i0 + pp) + 4) / 4)
+          i4 = 4 * i0 + pp
           while cnt10 > 0 {
-            z[z_off + (((i4 + ((-2) * pp)) - 2) - 1)] = d + z[z_off + ((i4 - 1) - 1)]
-            if z[z_off + ((i4 + (-1)) - 1)] <= (tol2 * d) {
-              z[z_off + ((i4 - 1) - 1)] = -dlasq2_zero
-              z[z_off + (((i4 + ((-2) * pp)) - 2) - 1)] = d
-              z[z_off + ((i4 + ((-2) * pp)) - 1)] = dlasq2_zero
-              d = z[z_off + ((i4 + 1) - 1)]
-            } else if ((safmin * z[z_off + ((i4 + 1) - 1)]) < z[z_off + (((i4 + ((-2) * pp)) + (-2)) - 1)]) && ((safmin * z[z_off + (((i4 + ((-2) * pp)) + (-2)) - 1)]) < z[z_off + ((i4 + 1) - 1)]) {
-              temp = z[z_off + ((i4 + 1) - 1)] / z[z_off + (((i4 + ((-2) * pp)) - 2) - 1)]
-              z[z_off + ((i4 + ((-2) * pp)) - 1)] = z[z_off + ((i4 - 1) - 1)] * temp
+            z[z_off + (i4 + -2 * pp - 2 - 1)] = d + z[z_off + (i4 - 1 - 1)]
+            if z[z_off + (i4 + -1 - 1)] <= tol2 * d {
+              z[z_off + (i4 - 1 - 1)] = -dlasq2_zero
+              z[z_off + (i4 + -2 * pp - 2 - 1)] = d
+              z[z_off + (i4 + -2 * pp - 1)] = dlasq2_zero
+              d = z[z_off + (i4 + 1 - 1)]
+            } else if safmin * z[z_off + (i4 + 1 - 1)] <
+              z[z_off + (i4 + -2 * pp + -2 - 1)] &&
+              safmin * z[z_off + (i4 + -2 * pp + -2 - 1)] <
+              z[z_off + (i4 + 1 - 1)] {
+              temp = z[z_off + (i4 + 1 - 1)] / z[z_off + (i4 + -2 * pp - 2 - 1)]
+              z[z_off + (i4 + -2 * pp - 1)] = z[z_off + (i4 - 1 - 1)] * temp
               d = d * temp
             } else {
-              z[z_off + ((i4 + ((-2) * pp)) - 1)] = z[z_off + ((i4 + 1) - 1)] * (z[z_off + ((i4 - 1) - 1)] / z[z_off + (((i4 + ((-2) * pp)) - 2) - 1)])
-              d = z[z_off + ((i4 + 1) - 1)] * (d / z[z_off + (((i4 + ((-2) * pp)) - 2) - 1)])
+              z[z_off + (i4 + -2 * pp - 1)] = z[z_off + (i4 + 1 - 1)] *
+                (z[z_off + (i4 - 1 - 1)] / z[z_off + (i4 + -2 * pp - 2 - 1)])
+              d = z[z_off + (i4 + 1 - 1)] *
+                (d / z[z_off + (i4 + -2 * pp - 2 - 1)])
             }
-            emin = d_min(emin, z[z_off + ((i4 + ((-2) * pp)) - 1)])
+            emin = d_min(emin, z[z_off + (i4 + -2 * pp - 1)])
             i4 = i4 + 4
             cnt10 = cnt10 - 1
           }
-          z[z_off + ((((4 * n0) - pp) - 2) - 1)] = d
-          qmax = z[z_off + ((((4 * i0) - pp) - 2) - 1)]
-          let mut cnt11 = i_max(0, ((((4 * n0) + (-pp)) + (-2)) - (((4 * i0) + (-pp)) + 2) + 4) / 4)
-          i4 = ((4 * i0) + (-pp)) + 2
+          z[z_off + (4 * n0 - pp - 2 - 1)] = d
+          qmax = z[z_off + (4 * i0 - pp - 2 - 1)]
+          let mut cnt11 = i_max(
+            0,
+            (4 * n0 + -pp + -2 - (4 * i0 + -pp + 2) + 4) / 4,
+          )
+          i4 = 4 * i0 + -pp + 2
           while cnt11 > 0 {
             qmax = d_max(qmax, z[z_off + (i4 - 1)])
             i4 = i4 + 4
@@ -246,7 +272,7 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
         iter = 2
         nfail = 0
         ndiv = 2 * (n0 - i0)
-        let mut cnt12 = i_max(0, ((n + 1) - 1 + 1) / 1)
+        let mut cnt12 = i_max(0, (n + 1 - 1 + 1) / 1)
         iwhila = 1
         while cnt12 > 0 {
           let mut pc14 = 0
@@ -261,7 +287,7 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
                 if n0 == n {
                   sigma = dlasq2_zero
                 } else {
-                  sigma = -z[z_off + (((4 * n0) - 1) - 1)]
+                  sigma = -z[z_off + (4 * n0 - 1 - 1)]
                 }
                 if sigma < dlasq2_zero {
                   info = 1
@@ -269,26 +295,29 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
                 }
                 emax = dlasq2_zero
                 if n0 > i0 {
-                  emin = d_abs(z[z_off + (((4 * n0) - 5) - 1)])
+                  emin = d_abs(z[z_off + (4 * n0 - 5 - 1)])
                 } else {
                   emin = dlasq2_zero
                 }
-                qmin = z[z_off + (((4 * n0) - 3) - 1)]
+                qmin = z[z_off + (4 * n0 - 3 - 1)]
                 qmax = qmin
-                let mut cnt15 = i_max(0, (8 - (4 * n0) + -4) / -4)
+                let mut cnt15 = i_max(0, (8 - 4 * n0 + -4) / -4)
                 i4 = 4 * n0
                 while cnt15 > 0 {
-                  if z[z_off + ((i4 - 5) - 1)] <= dlasq2_zero {
+                  if z[z_off + (i4 - 5 - 1)] <= dlasq2_zero {
                     pc14 = 1
                     continue tb13~
                   }
-                  if qmin >= (dlasq2_four * emax) {
-                    qmin = d_min(qmin, z[z_off + ((i4 - 3) - 1)])
-                    emax = d_max(emax, z[z_off + ((i4 - 5) - 1)])
+                  if qmin >= dlasq2_four * emax {
+                    qmin = d_min(qmin, z[z_off + (i4 - 3 - 1)])
+                    emax = d_max(emax, z[z_off + (i4 - 5 - 1)])
                   }
-                  qmax = d_max(qmax, (z[z_off + ((i4 - 7) - 1)] + z[z_off + ((i4 - 5) - 1)]))
-                  emin = d_min(emin, z[z_off + ((i4 - 5) - 1)])
-                  i4 = i4 + (-4)
+                  qmax = d_max(
+                    qmax,
+                    z[z_off + (i4 - 7 - 1)] + z[z_off + (i4 - 5 - 1)],
+                  )
+                  emin = d_min(emin, z[z_off + (i4 - 5 - 1)])
+                  i4 = i4 + -4
                   cnt15 = cnt15 - 1
                 }
                 i4 = 4
@@ -297,17 +326,23 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
               }
               1 => {
                 i0 = i4 / 4
-                z[z_off + (((4 * n0) - 1) - 1)] = emin
-                dmin = -(d_max(dlasq2_zero, (qmin + (((-dlasq2_two) * (f_sqrt(qmin))) * (f_sqrt(emax))))))
+                z[z_off + (4 * n0 - 1 - 1)] = emin
+                dmin = -d_max(
+                  dlasq2_zero,
+                  qmin + -dlasq2_two * f_sqrt(qmin) * f_sqrt(emax),
+                )
                 pp = 0
-                nbig = 30 * ((n0 - i0) + 1)
+                nbig = 30 * (n0 - i0 + 1)
                 let mut cnt16 = i_max(0, (nbig - 1 + 1) / 1)
                 iwhilb = 1
                 while cnt16 > 0 {
                   if i0 > n0 {
                     break tb13~
                   }
-                  let (mv17, mv18, mv19, mv20, mv21, mv22, mv23, mv24) = dlasq3(i0, n0, z, z_off, pp, dmin, sigma, desig, qmax, nfail, iter, ndiv, ieee)
+                  let (mv17, mv18, mv19, mv20, mv21, mv22, mv23, mv24) = dlasq3(
+                    i0, n0, z, z_off, pp, dmin, sigma, desig, qmax, nfail, iter,
+                    ndiv, ieee,
+                  )
                   n0 = mv17
                   dmin = mv18
                   sigma = mv19
@@ -317,31 +352,34 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
                   iter = mv23
                   ndiv = mv24
                   pp = 1 - pp
-                  if (pp == 0) && ((n0 + (-i0)) >= 3) {
-                    if (z[z_off + ((4 * n0) - 1)] <= (tol2 * qmax)) || (z[z_off + (((4 * n0) + (-1)) - 1)] <= (tol2 * sigma)) {
+                  if pp == 0 && n0 + -i0 >= 3 {
+                    if z[z_off + (4 * n0 - 1)] <= tol2 * qmax ||
+                      z[z_off + (4 * n0 + -1 - 1)] <= tol2 * sigma {
                       splt = i0 - 1
-                      qmax = z[z_off + (((4 * i0) - 3) - 1)]
-                      emin = z[z_off + (((4 * i0) - 1) - 1)]
-                      oldemn = z[z_off + ((4 * i0) - 1)]
-                      let mut cnt25 = i_max(0, ((4 * (n0 + (-3))) - (4 * i0) + 4) / 4)
+                      qmax = z[z_off + (4 * i0 - 3 - 1)]
+                      emin = z[z_off + (4 * i0 - 1 - 1)]
+                      oldemn = z[z_off + (4 * i0 - 1)]
+                      let mut cnt25 = i_max(0, (4 * (n0 + -3) - 4 * i0 + 4) / 4)
                       i4 = 4 * i0
                       while cnt25 > 0 {
-                        if (z[z_off + (i4 - 1)] <= (tol2 * z[z_off + ((i4 + (-3)) - 1)])) || (z[z_off + ((i4 + (-1)) - 1)] <= (tol2 * sigma)) {
-                          z[z_off + ((i4 - 1) - 1)] = -sigma
+                        if z[z_off + (i4 - 1)] <=
+                          tol2 * z[z_off + (i4 + -3 - 1)] ||
+                          z[z_off + (i4 + -1 - 1)] <= tol2 * sigma {
+                          z[z_off + (i4 - 1 - 1)] = -sigma
                           splt = i4 / 4
                           qmax = dlasq2_zero
-                          emin = z[z_off + ((i4 + 3) - 1)]
-                          oldemn = z[z_off + ((i4 + 4) - 1)]
+                          emin = z[z_off + (i4 + 3 - 1)]
+                          oldemn = z[z_off + (i4 + 4 - 1)]
                         } else {
-                          qmax = d_max(qmax, z[z_off + ((i4 + 1) - 1)])
-                          emin = d_min(emin, z[z_off + ((i4 - 1) - 1)])
+                          qmax = d_max(qmax, z[z_off + (i4 + 1 - 1)])
+                          emin = d_min(emin, z[z_off + (i4 - 1 - 1)])
                           oldemn = d_min(oldemn, z[z_off + (i4 - 1)])
                         }
                         i4 = i4 + 4
                         cnt25 = cnt25 - 1
                       }
-                      z[z_off + (((4 * n0) - 1) - 1)] = emin
-                      z[z_off + ((4 * n0) - 1)] = oldemn
+                      z[z_off + (4 * n0 - 1 - 1)] = emin
+                      z[z_off + (4 * n0 - 1)] = oldemn
                       i0 = splt + 1
                     }
                   }
@@ -364,7 +402,7 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
         let mut cnt26 = i_max(0, (n - 2 + 1) / 1)
         k = 2
         while cnt26 > 0 {
-          z[z_off + (k - 1)] = z[z_off + (((4 * k) - 3) - 1)]
+          z[z_off + (k - 1)] = z[z_off + (4 * k - 3 - 1)]
           k = k + 1
           cnt26 = cnt26 - 1
         }
@@ -375,19 +413,19 @@ pub fn dlasq2(n : Int, z : FixedArray[Double], z_off : Int, info : Int) -> Int {
         k = n
         while cnt28 > 0 {
           e = e + z[z_off + (k - 1)]
-          k = k + (-1)
+          k = k + -1
           cnt28 = cnt28 - 1
         }
-        z[z_off + (((2 * n) + 1) - 1)] = trace_
-        z[z_off + (((2 * n) + 2) - 1)] = e
-        z[z_off + (((2 * n) + 3) - 1)] = iter.to_double()
-        z[z_off + (((2 * n) + 4) - 1)] = (ndiv.to_double()) / ((i_pow(n, 2)).to_double())
-        z[z_off + (((2 * n) + 5) - 1)] = (dlasq2_hundrd * (nfail.to_double())) / (iter.to_double())
+        z[z_off + (2 * n + 1 - 1)] = trace_
+        z[z_off + (2 * n + 2 - 1)] = e
+        z[z_off + (2 * n + 3 - 1)] = iter.to_double()
+        z[z_off + (2 * n + 4 - 1)] = ndiv.to_double() / i_pow(n, 2).to_double()
+        z[z_off + (2 * n + 5 - 1)] = dlasq2_hundrd *
+          nfail.to_double() /
+          iter.to_double()
         return info
       }
-      2 => {
-        return info
-      }
+      2 => return info
       _ => panic()
     }
   }

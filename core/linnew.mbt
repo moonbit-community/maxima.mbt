@@ -19,12 +19,12 @@ let linnew__q_lhs : Value = sym("$lhs")
 let linnew__q_rhs : Value = sym("$rhs")
 
 ///|
-fn linnew__n() -> Int raise {
+fn linnew__n() -> Int32 raise {
   to_int(symval(q_ear_n))
 }
 
 ///|
-fn linnew__threshold() -> Int raise {
+fn linnew__threshold() -> Int32 raise {
   to_int(symval(q_ear_threshold))
 }
 
@@ -65,7 +65,7 @@ fn tmdet(a4 : Value, ear_n : Value) -> Value raise {
     set(q_ix, Fix(0L)) |> ignore
     set(q_nx, Fix(0L)) |> ignore
     let mut index : Value = Nil
-    for i in 1..=to_int(ear_n) {
+    for i in 1..<=to_int(ear_n) {
       index = cons(int(i), index)
     }
     index = nreverse(index)
@@ -84,7 +84,7 @@ fn tmlin(a4 : Value, ear_n : Value, m : Value, nx : Value) -> Value raise {
     let mut index : Value = Nil
     tmdefarray(ear_n) |> ignore
     tminitialflag() |> ignore
-    for i in 1..=to_int(ear_n) {
+    for i in 1..<=to_int(ear_n) {
       index = cons(int(i), index)
     }
     index = reverse(index)
@@ -94,7 +94,7 @@ fn tmlin(a4 : Value, ear_n : Value, m : Value, nx : Value) -> Value raise {
         let ix = to_int(symval(q_ix))
         let mut res : Value = Nil
         let lim = if ix == 0 { 1 } else { to_int(m) }
-        for i in 1..=lim {
+        for i in 1..<=lim {
           if !symval(q_d_wise).truthy() {
             tmkillarray(int(ix)) |> ignore
           }
@@ -212,16 +212,16 @@ fn tmratconv(bbb : Value, ear_n : Value, m : Value) -> Value raise {
     let n = to_int(ear_n)
     let m = to_int(m)
     let a2 = symval(q_ear_a2)
-    for k in 1..=n {
-      for j in 1..=m {
+    for k in 1..<=n {
+      for j in 1..<=m {
         let v = linnew__maref1(symval(q_ccc), [int(k), int(j)])
         aset(a2, [k, j], v) |> ignore
         newvar1(v) |> ignore
       }
     }
     newvar(cons(list1(q_mtimes), symval(q_vlist))) |> ignore
-    for k in 1..=n {
-      for j in 1..=m {
+    for k in 1..<=n {
+      for j in 1..<=m {
         aset(a2, [k, j], cdr(ratrep_star(aref(a2, [k, j])))) |> ignore
       }
     }
@@ -293,13 +293,15 @@ fn d_tmlinsolve(arglist : Value) -> Value raise {
         ])
       },
       mapcar(
-        e => meval(
-          list3(
-            list1(q_mplus),
-            funcall(linnew__q_lhs, [e]),
-            list2(list1(q_mminus), funcall(linnew__q_rhs, [e])),
-          ),
-        ),
+        e => {
+          meval(
+            list3(
+              list1(q_mplus),
+              funcall(linnew__q_lhs, [e]),
+              list2(list1(q_mminus), funcall(linnew__q_rhs, [e])),
+            ),
+          )
+        },
         equations,
       ),
     )
@@ -377,16 +379,20 @@ fn d_tmlin(ear_aa : Value, ear_n : Value, m : Value, nx : Value) -> Value raise 
       let r = cons(
         list1(q_mlist),
         mapcar(
-          res => cons(
-            list1(q_mlist),
-            mapcar(
-              result => cons(
-                list([q_mrat, q_simp, symval(q_varlist), symval(q_genvar)]),
-                result,
+          res => {
+            cons(
+              list1(q_mlist),
+              mapcar(
+                result => {
+                  cons(
+                    list([q_mrat, q_simp, symval(q_varlist), symval(q_genvar)]),
+                    result,
+                  )
+                },
+                res,
               ),
-              res,
-            ),
-          ),
+            )
+          },
           tmlin(q_ear_a2, ear_n, m, nx),
         ),
       )
@@ -443,13 +449,10 @@ fn tmdefarray(ear_n : Value) -> Value raise {
     }
     let n = to_int(ear_n)
     set(q_ear_tmarrays, make_array([1 + n], initial=Nil)) |> ignore
-    for i in 1..=n {
+    for i in 1..<=n {
       let name = if i == 1 { make_symbol("M") } else { gensym() }
       if n < linnew__threshold() {
-        set(
-          name,
-          make_array([1 + to_int(tmcombi(ear_n, int(i)))], initial=Nil),
-        )
+        set(name, make_array([1 + to_int(tmcombi(ear_n, int(i)))], initial=Nil))
         |> ignore
         aset1(symval(q_ear_tmarrays), i, get_array_pointer(name)) |> ignore
       } else {
@@ -465,7 +468,7 @@ fn tmdefarray(ear_n : Value) -> Value raise {
 /// (TMARRAYS I) is an atom, it is declared array. Otherwise it is hashed
 /// array.
 fn tmrearray(ear_n : Value) -> Value raise {
-  for i in 1..=to_int(ear_n) {
+  for i in 1..<=to_int(ear_n) {
     let a = aref1(symval(q_ear_tmarrays), i)
     if !atom(a) {
       tm_dolkill(car(a)) |> ignore
@@ -485,7 +488,7 @@ fn tmaccess(index : Value) -> Value raise {
     let mut sum : Value = Fix(0L)
     let mut x = 0
     let mut y = index
-    for i in 1..=l {
+    for i in 1..<=l {
       let mut j = x + 1
       while j != to_int(car(y)) {
         sum = num_add(sum, tmcombi(int(n - j), int(l - i)))
@@ -548,7 +551,7 @@ fn tmstore(name : Value, x : Value) -> Value raise {
 fn tmkillarray(ix : Value) -> Value raise {
   with_special(q_ix, ix, () => {
     let n = linnew__n()
-    for i in (1 + (n - to_int(ix)))..=n {
+    for i in (1 + (n - to_int(ix)))..<=n {
       if n < linnew__threshold() {
         fillarray(aref1(symval(q_ear_tmarrays), i), list1(Nil)) |> ignore
       } else {
@@ -591,25 +594,29 @@ fn d_tminverse(ear_aa : Value) -> Value raise {
       tmratconv(ear_aa, int(n), int(n)) |> ignore
       let one = cons(Fix(1L), Fix(1L))
       let zero = linnew__zero_rat()
-      for i in 1..=n {
-        for j in 1..=m {
+      for i in 1..<=n {
+        for j in 1..<=m {
           aset(symval(q_ear_a2), [i, n + j], if i == j { one } else { zero })
           |> ignore
         }
       }
       let r = mapcar(
-        res => cons(
-          list1(q_mlist),
-          mapcar(
-            result => d_ratdisrep(
-              cons(
-                list([q_mrat, q_simp, symval(q_varlist), symval(q_genvar)]),
-                result,
-              ),
+        res => {
+          cons(
+            list1(q_mlist),
+            mapcar(
+              result => {
+                d_ratdisrep(
+                  cons(
+                    list([q_mrat, q_simp, symval(q_varlist), symval(q_genvar)]),
+                    result,
+                  ),
+                )
+              },
+              res,
             ),
-            res,
-          ),
-        ),
+          )
+        },
         tmlin(q_ear_a2, int(n), int(m), symval(q_nx)),
       )
       list3(
@@ -632,7 +639,11 @@ fn linnew__rc(s : Value, i : Value) -> Value raise {
 ///|
 /// `(aref *b* (aref *row* i) (aref *col* j))`
 fn linnew__b(i : Value, j : Value) -> Value raise {
-  linnew__aref2(symval(q_ear_b), linnew__rc(q_ear_row, i), linnew__rc(q_ear_col, j))
+  linnew__aref2(
+    symval(q_ear_b),
+    linnew__rc(q_ear_row, i),
+    linnew__rc(q_ear_col, j),
+  )
 }
 
 ///|
@@ -651,7 +662,7 @@ fn tmpivot_isolate(k : Value) -> Value raise {
   if to_int(k) > n {
     t
   } else {
-    for i in to_int(k)..=n {
+    for i in to_int(k)..<=n {
       if linnew__b(int(i), k).truthy() {
         tmexchange(q_ear_row, k, int(i)) |> ignore
         if tmpivot_isolate(one_plus(k)).truthy() {
@@ -697,10 +708,10 @@ fn tmpermute(
   // (setf (symbol-array *indx*) (make-array (1+ nm) :initial-element nil))
   setf_get(symbol_value(q_ear_indx), q_array, make_array([1 + nm], initial=Nil))
   |> ignore
-  for i in 1..=nm {
+  for i in 1..<=nm {
     aset1(symbol_value(q_ear_indx), i, aref1(indexlist, i)) |> ignore
   }
-  for i in 1..=nm {
+  for i in 1..<=nm {
     if to_int(aref1(symval(q_ear_indx), i)) != i {
       tmmove(ax, ear_n, m, rbias, cbias, int(i), Fix(0L), flag) |> ignore
       let mut l = i
@@ -736,12 +747,8 @@ fn tmmove(
   let cb = to_int(cbias)
   let i = to_int(i)
   let j = to_int(j)
-  let ll = if eq(flag, q_ear_row) {
-    to_int(m) - cb
-  } else {
-    to_int(ear_n) - rb
-  }
-  for k in 1..=ll {
+  let ll = if eq(flag, q_ear_row) { to_int(m) - cb } else { to_int(ear_n) - rb }
+  for k in 1..<=ll {
     if eq(flag, q_ear_row) {
       aset(ax, [rb + j, cb + k], aref(ax, [rb + i, cb + k])) |> ignore
     } else {
@@ -756,8 +763,8 @@ fn tmmove(
 fn tmsymetricp(a3 : Value, ear_n : Value) -> Value raise {
   let a3 = get_array_pointer(a3)
   let n = to_int(ear_n)
-  for i in 1..=n {
-    for j in (i + 1)..=n {
+  for i in 1..<=n {
+    for j in (i + 1)..<=n {
       if !equal(aref(a3, [i, j]), aref(a3, [j, i])) {
         return Nil
       }
@@ -772,7 +779,12 @@ fn tmsymetricp(a3 : Value, ear_n : Value) -> Value raise {
 /// (L1 L2 ... LM) WHERE M IS THE NUMBER OF BLOCKS (STRONGLY CONNECTED
 /// SUBGRAPHS), AND L1 L2 ... ARE LIST OF ROW AND COLUMN NUMBERS WHICH BELONG
 /// TO EACH BLOCKS. THE LIST LOOKS LIKE ((R1 C1) (R2 C2) ...).
-fn tmlattice(a3 : Value, xrow : Value, xcol : Value, ear_n : Value) -> Value raise {
+fn tmlattice(
+  a3 : Value,
+  xrow : Value,
+  xcol : Value,
+  ear_n : Value,
+) -> Value raise {
   with_special(q_ear_n, ear_n, () => {
     let a3 = get_array_pointer(a3)
     let xrow = get_array_pointer(xrow)
@@ -781,8 +793,8 @@ fn tmlattice(a3 : Value, xrow : Value, xcol : Value, ear_n : Value) -> Value rai
     set(q_ear_b, make_array([1 + n, 1 + n], initial=Nil)) |> ignore
     set(q_ear_row, make_array([1 + n], initial=Nil)) |> ignore
     set(q_ear_col, make_array([1 + n], initial=Nil)) |> ignore
-    for i in 1..=n {
-      for j in 1..=n {
+    for i in 1..<=n {
+      for j in 1..<=n {
         aset(
           symval(q_ear_b),
           [i, j],
@@ -791,14 +803,14 @@ fn tmlattice(a3 : Value, xrow : Value, xcol : Value, ear_n : Value) -> Value rai
         |> ignore
       }
     }
-    for i in 0..=n {
+    for i in 0..<=n {
       aset1(symval(q_ear_row), i, int(i)) |> ignore
       aset1(symval(q_ear_col), i, int(i)) |> ignore
     }
     if tmpivot_isolate(Fix(1L)) is Nil {
       return Nil
     }
-    for i in 1..=n {
+    for i in 1..<=n {
       linnew__set_b(int(i), int(i), int(i))
       linnew__set_b(int(i), Fix(0L), t)
     }
@@ -830,7 +842,7 @@ fn tmpathp(j : Value, k : Value) -> Value raise {
   if equal(linnew__b(j, k), t) {
     list2(j, k)
   } else {
-    for jj in to_int(k)..=linnew__n() {
+    for jj in to_int(k)..<=linnew__n() {
       if equal(linnew__b(j, int(jj)), t) {
         let path = tmpathp(int(jj), k)
         if path.truthy() {
@@ -852,7 +864,7 @@ fn tmunify_loop(k : Value, chain : Value) -> Value raise {
   let dummyl = linnew__b(l, l)
   linnew__set_b(k, k, Nil)
   linnew__set_b(l, l, Nil)
-  for i in 1..=linnew__n() {
+  for i in 1..<=linnew__n() {
     let iv = int(i)
     let a = linnew__b(k, iv)
     linnew__set_b(k, iv, if a.truthy() { a } else { linnew__b(l, iv) })
@@ -905,7 +917,7 @@ fn tmsort1() -> Value raise {
   let mut i = 1
   while i <= linnew__n() {
     if linnew__b(int(i), Fix(0L)).truthy() && tmmaxp(int(i)).truthy() {
-      for j in 1..=linnew__n() {
+      for j in 1..<=linnew__n() {
         if j != i {
           linnew__set_b(int(i), int(j), Nil)
         }
@@ -921,7 +933,7 @@ fn tmsort1() -> Value raise {
 
 ///|
 fn tmmaxp(i : Value) -> Value raise {
-  for j in 1..=linnew__n() {
+  for j in 1..<=linnew__n() {
     if to_int(i) != j && linnew__b(int(j), i).truthy() {
       return Nil
     }
@@ -948,20 +960,12 @@ fn tmunpivot(
       let n = to_int(ear_n)
       set(q_ear_rowinv, make_array([1 + n], initial=Nil)) |> ignore
       set(q_ear_colinv, make_array([1 + n], initial=Nil)) |> ignore
-      for i in 1..=n {
-        aset1(
-          symval(q_ear_rowinv),
-          to_int(aref1(symval(q_ear_row), i)),
-          int(i),
-        )
+      for i in 1..<=n {
+        aset1(symval(q_ear_rowinv), to_int(aref1(symval(q_ear_row), i)), int(i))
         |> ignore
       }
-      for i in 1..=n {
-        aset1(
-          symval(q_ear_colinv),
-          to_int(aref1(symval(q_ear_col), i)),
-          int(i),
-        )
+      for i in 1..<=n {
+        aset1(symval(q_ear_colinv), to_int(aref1(symval(q_ear_col), i)), int(i))
         |> ignore
       }
       tmpermute(a3, ear_n, m, Fix(0L), ear_n, q_ear_colinv, ear_n, q_ear_row)

@@ -2,29 +2,39 @@
 // share/fftpack5/lisp/mrftb1.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine MRFTB1 (share/fftpack5/lisp/mrftb1.lisp).
-pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch : FixedArray[Double], wa : FixedArray[Double], wa_off : Int, fac : FixedArray[Double], fac_off : Int) -> Unit {
-  let mut ix4 : Int = 0
-  let mut ix3 : Int = 0
-  let mut ix2 : Int = 0
-  let mut idl1 : Int = 0
-  let mut ido : Int = 0
-  let mut l2 : Int = 0
-  let mut iw : Int = 0
-  let mut l1 : Int = 0
-  let mut j : Int = 0
-  let mut i : Int = 0
-  let mut m2 : Int = 0
-  let mut nl : Int = 0
-  let mut modn : Int = 0
+pub fn mrftb1(
+  m : Int32,
+  im : Int32,
+  n : Int32,
+  in_ : Int32,
+  c : FixedArray[Double],
+  ch : FixedArray[Double],
+  wa : FixedArray[Double],
+  wa_off : Int32,
+  fac : FixedArray[Double],
+  fac_off : Int32,
+) -> Unit {
+  let mut ix4 : Int32 = 0
+  let mut ix3 : Int32 = 0
+  let mut ix2 : Int32 = 0
+  let mut idl1 : Int32 = 0
+  let mut ido : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut iw : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut i : Int32 = 0
+  let mut m2 : Int32 = 0
+  let mut nl : Int32 = 0
+  let mut modn : Int32 = 0
   let mut halfm : Double = 0.0
   let mut half : Double = 0.0
-  let mut ip : Int = 0
-  let mut k1 : Int = 0
-  let mut na : Int = 0
-  let mut nf : Int = 0
+  let mut ip : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut na : Int32 = 0
+  let mut nf : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -35,7 +45,7 @@ pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
         k1 = 1
         while cnt3 > 0 {
           tb4~: while true {
-            ip = f_int(fac[fac_off + ((k1 + 2) - 1)])
+            ip = f_int(fac[fac_off + (k1 + 2 - 1)])
             na = 1 - na
             if ip <= 5 {
               break tb4~
@@ -65,8 +75,8 @@ pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
         i = 1
         while cnt5 > 0 {
           m2 = m2 + im
-          ch[(i - 1) + m * (1 - 1)] = c[(m2 - 1) + in_ * (1 - 1)]
-          ch[(i - 1) + m * (n - 1)] = c[(m2 - 1) + in_ * (n - 1)]
+          ch[i - 1 + m * (1 - 1)] = c[m2 - 1 + in_ * (1 - 1)]
+          ch[i - 1 + m * (n - 1)] = c[m2 - 1 + in_ * (n - 1)]
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -78,8 +88,8 @@ pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
           i = 1
           while cnt7 > 0 {
             m2 = m2 + im
-            ch[(i - 1) + m * (j - 1)] = half * c[(m2 - 1) + in_ * (j - 1)]
-            ch[(i - 1) + m * ((j + 1) - 1)] = halfm * c[(m2 - 1) + in_ * ((j + 1) - 1)]
+            ch[i - 1 + m * (j - 1)] = half * c[m2 - 1 + in_ * (j - 1)]
+            ch[i - 1 + m * (j + 1 - 1)] = halfm * c[m2 - 1 + in_ * (j + 1 - 1)]
             i = i + 1
             cnt7 = cnt7 - 1
           }
@@ -98,8 +108,9 @@ pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
           i = 1
           while cnt9 > 0 {
             m2 = m2 + im
-            c[(m2 - 1) + in_ * (j - 1)] = half * c[(m2 - 1) + in_ * (j - 1)]
-            c[(m2 - 1) + in_ * ((j + 1) - 1)] = halfm * c[(m2 - 1) + in_ * ((j + 1) - 1)]
+            c[m2 - 1 + in_ * (j - 1)] = half * c[m2 - 1 + in_ * (j - 1)]
+            c[m2 - 1 + in_ * (j + 1 - 1)] = halfm *
+              c[m2 - 1 + in_ * (j + 1 - 1)]
             i = i + 1
             cnt9 = cnt9 - 1
           }
@@ -119,7 +130,7 @@ pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
           tb11~: while true {
             match pc12 {
               0 => {
-                ip = f_int(fac[fac_off + ((k1 + 2) - 1)])
+                ip = f_int(fac[fac_off + (k1 + 2 - 1)])
                 l2 = ip * l1
                 ido = n / l2
                 idl1 = ido * l1
@@ -133,12 +144,44 @@ pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
                   pc12 = 1
                   continue tb11~
                 }
-                mradb4(m, ido, l1, c, im, in_, ch, 1, m, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1))
+                mradb4(
+                  m,
+                  ido,
+                  l1,
+                  c,
+                  im,
+                  in_,
+                  ch,
+                  1,
+                  m,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                )
                 pc12 = 2
                 continue tb11~
               }
               1 => {
-                mradb4(m, ido, l1, ch, 1, m, c, im, in_, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1))
+                mradb4(
+                  m,
+                  ido,
+                  l1,
+                  ch,
+                  1,
+                  m,
+                  c,
+                  im,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                )
                 pc12 = 2
                 continue tb11~
               }
@@ -180,12 +223,40 @@ pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
                   pc12 = 7
                   continue tb11~
                 }
-                mradb3(m, ido, l1, c, im, in_, ch, 1, m, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1))
+                mradb3(
+                  m,
+                  ido,
+                  l1,
+                  c,
+                  im,
+                  in_,
+                  ch,
+                  1,
+                  m,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                )
                 pc12 = 8
                 continue tb11~
               }
               7 => {
-                mradb3(m, ido, l1, ch, 1, m, c, im, in_, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1))
+                mradb3(
+                  m,
+                  ido,
+                  l1,
+                  ch,
+                  1,
+                  m,
+                  c,
+                  im,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                )
                 pc12 = 8
                 continue tb11~
               }
@@ -206,12 +277,48 @@ pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
                   pc12 = 10
                   continue tb11~
                 }
-                mradb5(m, ido, l1, c, im, in_, ch, 1, m, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1), wa, wa_off + (ix4 - 1))
+                mradb5(
+                  m,
+                  ido,
+                  l1,
+                  c,
+                  im,
+                  in_,
+                  ch,
+                  1,
+                  m,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                  wa,
+                  wa_off + (ix4 - 1),
+                )
                 pc12 = 11
                 continue tb11~
               }
               10 => {
-                mradb5(m, ido, l1, ch, 1, m, c, im, in_, wa, wa_off + (iw - 1), wa, wa_off + (ix2 - 1), wa, wa_off + (ix3 - 1), wa, wa_off + (ix4 - 1))
+                mradb5(
+                  m,
+                  ido,
+                  l1,
+                  ch,
+                  1,
+                  m,
+                  c,
+                  im,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                  wa,
+                  wa_off + (ix2 - 1),
+                  wa,
+                  wa_off + (ix3 - 1),
+                  wa,
+                  wa_off + (ix4 - 1),
+                )
                 pc12 = 11
                 continue tb11~
               }
@@ -225,12 +332,46 @@ pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
                   pc12 = 13
                   continue tb11~
                 }
-                mradbg(m, ido, ip, l1, idl1, c, c, c, im, in_, ch, ch, 1, m, wa, wa_off + (iw - 1))
+                mradbg(
+                  m,
+                  ido,
+                  ip,
+                  l1,
+                  idl1,
+                  c,
+                  c,
+                  c,
+                  im,
+                  in_,
+                  ch,
+                  ch,
+                  1,
+                  m,
+                  wa,
+                  wa_off + (iw - 1),
+                )
                 pc12 = 14
                 continue tb11~
               }
               13 => {
-                mradbg(m, ido, ip, l1, idl1, ch, ch, ch, 1, m, c, c, im, in_, wa, wa_off + (iw - 1))
+                mradbg(
+                  m,
+                  ido,
+                  ip,
+                  l1,
+                  idl1,
+                  ch,
+                  ch,
+                  ch,
+                  1,
+                  m,
+                  c,
+                  c,
+                  im,
+                  in_,
+                  wa,
+                  wa_off + (iw - 1),
+                )
                 pc12 = 14
                 continue tb11~
               }
@@ -243,7 +384,7 @@ pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
               }
               15 => {
                 l1 = l2
-                iw = iw + ((ip - 1) * ido)
+                iw = iw + (ip - 1) * ido
                 break tb11~
               }
               _ => panic()
@@ -254,9 +395,7 @@ pub fn mrftb1(m : Int, im : Int, n : Int, in_ : Int, c : FixedArray[Double], ch 
         }
         return
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

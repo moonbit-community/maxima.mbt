@@ -106,10 +106,16 @@ fn limit__stable_sort(
 /// rewrite expression exp by replacing members of MRV set omega with
 /// expressions in terms of new variable wsym. return cons pair of new version
 /// of exp and the log of the new variable wsym.
-fn mrv_rewrite(exp_ : Value, omega : Value, var_ : Value, wsym : Value) -> Value raise {
+fn mrv_rewrite(
+  exp_ : Value,
+  omega : Value,
+  var_ : Value,
+  wsym : Value,
+) -> Value raise {
   let mut exp_ = exp_
-  let omega = limit__stable_sort(omega, (x, y) => length(mrv(x, var_)) >
-    length(mrv(y, var_)))
+  let omega = limit__stable_sort(omega, (x, y) => {
+    length(mrv(x, var_)) > length(mrv(y, var_))
+  })
   let g = car(last(omega))
   let logg = logred(g)
   let sig = equal(mrv_sign(logg, var_), Fix(1L))
@@ -217,19 +223,18 @@ fn mrv_leadterm(exp_ : Value, var_ : Value, omega : Value) -> Value raise {
 ///|
 fn mrv_moveup(l : Value, var_ : Value) -> Value raise {
   mapcar(
-    exp_ => simplify_log_of_exp(
-      syntactic_substitute(mk(q_mexpt, [q_d__pcte, var_]), var_, exp_),
-    ),
+    exp_ => {
+      simplify_log_of_exp(
+        syntactic_substitute(mk(q_mexpt, [q_d__pcte, var_]), var_, exp_),
+      )
+    },
     l,
   )
 }
 
 ///|
 fn mrv_movedown(l : Value, var_ : Value) -> Value raise {
-  mapcar(
-    exp_ => syntactic_substitute(mk_simp(q_p_log, [var_]), var_, exp_),
-    l,
-  )
+  mapcar(exp_ => syntactic_substitute(mk_simp(q_p_log, [var_]), var_, exp_), l)
 }
 
 ///|
@@ -269,9 +274,9 @@ fn calculate_series(exp_ : Value, var_ : Value) -> Value raise {
   // Keep the user-level $TAYLOR_LOGEXPAND out of the Gruntz-internal series
   // arithmetic; same policy and same guard as TLIMIT-TAYLOR.
   let tle = lbool(!has_complex_singular_log_p(exp_, var_, Fix(0L)).truthy())
-  let simplifier = lfunc("calculate-series-simplifier", a => sratsimp(
-    extra_simp(arg(a, 0)),
-  ))
+  let simplifier = lfunc("calculate-series-simplifier", a => {
+    sratsimp(extra_simp(arg(a, 0)))
+  })
   let was_internal = get(var_, q_internal)
   let bs = bind_all([
     (q_silent_taylor_flag, t),
@@ -282,16 +287,17 @@ fn calculate_series(exp_ : Value, var_ : Value) -> Value raise {
     (q_d_taylor_simplifier, simplifier),
   ])
   defer unbind_all(bs)
-  let r : Result[Value, Error] = try Ok({
-    putprop(var_, t, q_internal) |> ignore
-    let texp = partial_logarc(exp_, list1(q_p_atan))
-    log_simp_plus_or_minus_i(
-      catch_tag(q_taylor_catch, () => d_taylor(
-        texp,
-        list([var_, Fix(0L), symval(q_d_lhospitallim)]),
-      )),
-    )
-  }) catch {
+  let r : Result[Value, Error] = Ok(
+    {
+      putprop(var_, t, q_internal) |> ignore
+      let texp = partial_logarc(exp_, list1(q_p_atan))
+      log_simp_plus_or_minus_i(
+        catch_tag(q_taylor_catch, () => {
+          d_taylor(texp, list([var_, Fix(0L), symval(q_d_lhospitallim)]))
+        }),
+      )
+    },
+  ) catch {
     e => Err(e)
   }
   d_killcontext(list1(cntx)) |> ignore
@@ -397,7 +403,10 @@ fn mrv_sign_sum(e : Value, x : Value) -> Value raise {
     // both minf terms and inf terms: do the inf or minf terms dominate?
     let ans = d_limit(
       list([
-        div(fapply(q_mplus, infterms), mul2(Fix(-1L), fapply(q_mplus, minfterms))),
+        div(
+          fapply(q_mplus, infterms),
+          mul2(Fix(-1L), fapply(q_mplus, minfterms)),
+        ),
         x,
         q_d_inf,
       ]),
@@ -582,7 +591,12 @@ fn limitinf(exp_ : Value, var_ : Value) -> Value raise {
 /// user-level function equivalent to $limit. direction must be specified if
 /// limit point is not infinite. The arguments are checked and a failure of
 /// taylor is caught.
-fn d_gruntz(expr : Value, var_ : Value, val : Value, rest_ : Value) -> Value raise {
+fn d_gruntz(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+  rest_ : Value,
+) -> Value raise {
   if length(rest_) > 1 {
     merr("gruntz: too many arguments; expected just 3 or 4", []) |> ignore
   }
@@ -592,11 +606,11 @@ fn d_gruntz(expr : Value, var_ : Value, val : Value, rest_ : Value) -> Value rai
     !limit__memq(dir, [q_d_plus, q_d_minus]) {
     merr("gruntz: direction must be 'plus' or 'minus'", []) |> ignore
   }
-  let ans = catch_tag(q_taylor_catch, () => with_special(
-    q_silent_taylor_flag,
-    t,
-    () => gruntz1(expr, var_, val, list1(dir)),
-  ))
+  let ans = catch_tag(q_taylor_catch, () => {
+    with_special(q_silent_taylor_flag, t, () => {
+      gruntz1(expr, var_, val, list1(dir))
+    })
+  })
   if ans is Nil || eq(ans, t) {
     if dir.truthy() {
       cons(list2(q_d_gruntz, q_simp), list([expr, var_, val, dir]))
@@ -642,10 +656,7 @@ fn extra_simp(e : Value) -> Value raise {
     eq(t, mgrp(Fix(0L), cadr(e))) {
     // log(negative number) --> log(-negative number) + %i*%pi. This is needed
     // for a nice result for integrate(x^3/(exp(x)-1),x,0,inf), for example.
-    add2(
-      ftake(q_p_log, [mul2(Fix(-1L), cadr(e))]),
-      mul2(q_d__pcti, q_d__pctpi),
-    )
+    add2(ftake(q_p_log, [mul2(Fix(-1L), cadr(e))]), mul2(q_d__pcti, q_d__pctpi))
   } else if var_present && mplusp(e).truthy() {
     // When e isn't freeof var and e is a sum, map extra-simp over the
     // summands, add the results, and apply sin-sq-cos-sq-sub.
@@ -724,7 +735,12 @@ fn resimp_extra_simp(e : Value) -> Value raise {
 /// point to inf and the limit variable to a gensym. Since the limit point is
 /// possibly altered by this function, we need to make the appropriate
 /// assumptions on the limit variable. This is done in a supcontext.
-fn gruntz1(exp_ : Value, var_ : Value, val : Value, rest_ : Value) -> Value raise {
+fn gruntz1(
+  exp_ : Value,
+  var_ : Value,
+  val : Value,
+  rest_ : Value,
+) -> Value raise {
   if length(rest_) > 1 {
     merr("gruntz: too many arguments; expected just 3 or 4", []) |> ignore
   }
@@ -742,42 +758,38 @@ fn gruntz1(exp_ : Value, var_ : Value, val : Value, rest_ : Value) -> Value rais
   } else if eq(val, q_d_zerob) {
     maxima_substitute(div_star(Fix(-1L), newvar_), var_, exp_)
   } else if eq(dir, q_d_plus) {
-    maxima_substitute(
-      add2_star(val, div_star(Fix(1L), newvar_)),
-      var_,
-      exp_,
-    )
+    maxima_substitute(add2_star(val, div_star(Fix(1L), newvar_)), var_, exp_)
   } else if eq(dir, q_d_minus) {
-    maxima_substitute(
-      add2_star(val, div_star(Fix(-1L), newvar_)),
-      var_,
-      exp_,
-    )
+    maxima_substitute(add2_star(val, div_star(Fix(-1L), newvar_)), var_, exp_)
   } else {
     merr("gruntz: direction must be 'plus' or 'minus'; found: ~M", [dir])
   }
   let cx = d_supcontext(Nil)
-  let r : Result[Value, Error] = try Ok({
+  let r : Result[Value, Error] = Ok(
     // *large-positive-number* < newvar
-    mfuncall(
-      q_d_assume,
-      list1(ftake(q_mlessp, [symval(q_ear_large_positive_number), newvar_])),
-    )
-    |> ignore
-    // *large-positive-number* < prin-inf
-    mfuncall(
-      q_d_assume,
-      list1(ftake(q_mlessp, [symval(q_ear_large_positive_number), q_prin_inf])),
-    )
-    |> ignore
-    d_activate(list1(cx)) |> ignore // not sure this is needed, but OK
-    exp_ = resimplify(exp_) // simplify in new context
-    // Additional simplifications. EXTRA-SIMP reads the limit variable from
-    // the special VAR.
-    let e0 = exp_
-    exp_ = with_special(q_var, newvar_, () => resimp_extra_simp(sratsimp(e0)))
-    limitinf(exp_, newvar_) // compute & return limit
-  }) catch {
+    {
+      mfuncall(
+        q_d_assume,
+        list1(ftake(q_mlessp, [symval(q_ear_large_positive_number), newvar_])),
+      )
+      |> ignore
+      // *large-positive-number* < prin-inf
+      mfuncall(
+        q_d_assume,
+        list1(
+          ftake(q_mlessp, [symval(q_ear_large_positive_number), q_prin_inf]),
+        ),
+      )
+      |> ignore
+      d_activate(list1(cx)) |> ignore // not sure this is needed, but OK
+      exp_ = resimplify(exp_) // simplify in new context
+      // Additional simplifications. EXTRA-SIMP reads the limit variable from
+      // the special VAR.
+      let e0 = exp_
+      exp_ = with_special(q_var, newvar_, () => resimp_extra_simp(sratsimp(e0)))
+      limitinf(exp_, newvar_) // compute & return limit
+    },
+  ) catch {
     e => Err(e)
   }
   d_killcontext(list1(cx)) |> ignore // kill context & forget all new facts.

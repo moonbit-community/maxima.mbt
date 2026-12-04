@@ -2,21 +2,35 @@
 // share/{hompack/lisp,lapack/blas}/fode.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine FODE (share/{hompack/lisp,lapack/blas}/fode.lisp).
-pub fn fode(s : Double, y : FixedArray[Double], yp : FixedArray[Double], ypold : FixedArray[Double], a : FixedArray[Double], qr : FixedArray[Double], alpha : FixedArray[Double], tz : FixedArray[Double], pivot : FixedArray[Int], nfe : Int, n : Int, iflag : Int, par : FixedArray[Double], ipar : FixedArray[Int]) -> (Int, Int) raise {
+pub fn fode(
+  s : Double,
+  y : FixedArray[Double],
+  yp : FixedArray[Double],
+  ypold : FixedArray[Double],
+  a : FixedArray[Double],
+  qr : FixedArray[Double],
+  alpha : FixedArray[Double],
+  tz : FixedArray[Double],
+  pivot : FixedArray[Int32],
+  nfe : Int32,
+  n : Int32,
+  iflag : Int32,
+  par : FixedArray[Double],
+  ipar : FixedArray[Int32],
+) -> (Int32, Int32) raise {
   let mut nfe = nfe
   let mut iflag = iflag
-  let mut i : Int = 0
-  let mut ierr : Int = 0
-  let mut ik : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut kp1 : Int = 0
-  let mut kpiv : Int = 0
-  let mut lw : Int = 0
-  let mut np1 : Int = 0
+  let mut i : Int32 = 0
+  let mut ierr : Int32 = 0
+  let mut ik : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kp1 : Int32 = 0
+  let mut kpiv : Int32 = 0
+  let mut lw : Int32 = 0
+  let mut np1 : Int32 = 0
   let mut sum : Double = 0.0
   let mut ypnorm : Double = 0.0
   let mut pc2 = 0
@@ -25,11 +39,24 @@ pub fn fode(s : Double, y : FixedArray[Double], yp : FixedArray[Double], ypold :
       0 => {
         np1 = n + 1
         nfe = nfe + 1
-        if iflag == (-2) {
+        if iflag == -2 {
           let mut cnt3 = i_max(0, (np1 - 1 + 1) / 1)
           k = 1
           while cnt3 > 0 {
-            let mv4 = rhojac(a, 0, y[1 - 1], y, 2 - 1, qr, (1 - 1) + n * (k - 1), k, par, 0, ipar, 0)
+            let mv4 = rhojac(
+              a,
+              0,
+              y[1 - 1],
+              y,
+              2 - 1,
+              qr,
+              1 - 1 + n * (k - 1),
+              k,
+              par,
+              0,
+              ipar,
+              0,
+            )
             y[1 - 1] = mv4
             k = k + 1
             cnt3 = cnt3 - 1
@@ -40,7 +67,7 @@ pub fn fode(s : Double, y : FixedArray[Double], yp : FixedArray[Double], ypold :
             let mut cnt5 = i_max(0, (n - 1 + 1) / 1)
             j = 1
             while cnt5 > 0 {
-              qr[(j - 1) + n * (1 - 1)] = a[j - 1] - tz[j - 1]
+              qr[j - 1 + n * (1 - 1)] = a[j - 1] - tz[j - 1]
               j = j + 1
               cnt5 = cnt5 - 1
             }
@@ -52,11 +79,12 @@ pub fn fode(s : Double, y : FixedArray[Double], yp : FixedArray[Double], ypold :
               let mut cnt7 = i_max(0, (n - 1 + 1) / 1)
               j = 1
               while cnt7 > 0 {
-                qr[(j - 1) + n * (kp1 - 1)] = (-y[1 - 1]) * tz[j - 1]
+                qr[j - 1 + n * (kp1 - 1)] = -y[1 - 1] * tz[j - 1]
                 j = j + 1
                 cnt7 = cnt7 - 1
               }
-              qr[(k - 1) + n * (kp1 - 1)] = ((Float::from_double(1.0)).to_double()) + qr[(k - 1) + n * (kp1 - 1)]
+              qr[k - 1 + n * (kp1 - 1)] = Float::from_double(1.0).to_double() +
+                qr[k - 1 + n * (kp1 - 1)]
               k = k + 1
               cnt6 = cnt6 - 1
             }
@@ -64,7 +92,7 @@ pub fn fode(s : Double, y : FixedArray[Double], yp : FixedArray[Double], ypold :
             let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
             j = 1
             while cnt8 > 0 {
-              qr[(j - 1) + n * (1 - 1)] = (tz[j - 1] - y[(j + 1) - 1]) + a[j - 1]
+              qr[j - 1 + n * (1 - 1)] = tz[j - 1] - y[j + 1 - 1] + a[j - 1]
               j = j + 1
               cnt8 = cnt8 - 1
             }
@@ -76,11 +104,13 @@ pub fn fode(s : Double, y : FixedArray[Double], yp : FixedArray[Double], ypold :
               let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
               j = 1
               while cnt10 > 0 {
-                qr[(j - 1) + n * (kp1 - 1)] = y[1 - 1] * tz[j - 1]
+                qr[j - 1 + n * (kp1 - 1)] = y[1 - 1] * tz[j - 1]
                 j = j + 1
                 cnt10 = cnt10 - 1
               }
-              qr[(k - 1) + n * (kp1 - 1)] = (((Float::from_double(1.0)).to_double()) - y[1 - 1]) + qr[(k - 1) + n * (kp1 - 1)]
+              qr[k - 1 + n * (kp1 - 1)] = Float::from_double(1.0).to_double() -
+                y[1 - 1] +
+                qr[k - 1 + n * (kp1 - 1)]
               k = k + 1
               cnt9 = cnt9 - 1
             }
@@ -96,21 +126,21 @@ pub fn fode(s : Double, y : FixedArray[Double], yp : FixedArray[Double], ypold :
         return (nfe, iflag)
       }
       1 => {
-        tz[np1 - 1] = (Float::from_double(1.0)).to_double()
+        tz[np1 - 1] = Float::from_double(1.0).to_double()
         let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
         lw = 1
         while cnt12 > 0 {
           i = np1 - lw
           ik = i + 1
-          sum = (Float::from_double(0.0)).to_double()
+          sum = Float::from_double(0.0).to_double()
           let mut cnt13 = i_max(0, (np1 - ik + 1) / 1)
           j = ik
           while cnt13 > 0 {
-            sum = sum + (qr[(i - 1) + n * (j - 1)] * tz[j - 1])
+            sum = sum + qr[i - 1 + n * (j - 1)] * tz[j - 1]
             j = j + 1
             cnt13 = cnt13 - 1
           }
-          tz[i - 1] = (-sum) / alpha[i - 1]
+          tz[i - 1] = -sum / alpha[i - 1]
           lw = lw + 1
           cnt12 = cnt12 - 1
         }
@@ -123,7 +153,8 @@ pub fn fode(s : Double, y : FixedArray[Double], yp : FixedArray[Double], ypold :
           k = k + 1
           cnt14 = cnt14 - 1
         }
-        if (ddot(np1, yp, 0, 1, ypold, 0, 1)) >= ((Float::from_double(0.0)).to_double()) {
+        if ddot(np1, yp, 0, 1, ypold, 0, 1) >=
+          Float::from_double(0.0).to_double() {
           pc2 = 2
           continue tb1~
         }
@@ -147,9 +178,7 @@ pub fn fode(s : Double, y : FixedArray[Double], yp : FixedArray[Double], ypold :
         }
         return (nfe, iflag)
       }
-      3 => {
-        return (nfe, iflag)
-      }
+      3 => return (nfe, iflag)
       _ => panic()
     }
   }

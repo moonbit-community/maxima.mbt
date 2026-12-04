@@ -2,19 +2,54 @@
 // share/odepack/src/dainvg.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DAINVG (share/odepack/src/dainvg.lisp).
-pub fn dainvg(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Int raise, adda : (FixedArray[Int], Double, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, Int) -> Unit raise, neq : FixedArray[Int], t_ : Double, y : FixedArray[Double], ydot : FixedArray[Double], ydot_off : Int, miter : Int, ml : Int, mu : Int, pw : FixedArray[Double], pw_off : Int, ipvt : FixedArray[Int], ipvt_off : Int, ier : Int) -> (Double, Int, Int, Int) raise {
+pub fn dainvg(
+  res : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  adda : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Unit raise,
+  neq : FixedArray[Int32],
+  t_ : Double,
+  y : FixedArray[Double],
+  ydot : FixedArray[Double],
+  ydot_off : Int32,
+  miter : Int32,
+  ml : Int32,
+  mu : Int32,
+  pw : FixedArray[Double],
+  pw_off : Int32,
+  ipvt : FixedArray[Int32],
+  ipvt_off : Int32,
+  ier : Int32,
+) -> (Double, Int32, Int32, Int32) raise {
   let mut t_ = t_
   let mut ml = ml
   let mut mu = mu
   let mut ier = ier
-  let mut i : Int = 0
-  let mut lenpw : Int = 0
-  let mut mlp1 : Int = 0
-  let mut nrowpw : Int = 0
-  let mut itemp : Int = 0
+  let mut i : Int32 = 0
+  let mut lenpw : Int32 = 0
+  let mut mlp1 : Int32 = 0
+  let mut nrowpw : Int32 = 0
+  let mut itemp : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -53,7 +88,7 @@ pub fn dainvg(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArra
         return (t_, ml, mu, ier)
       }
       2 => {
-        nrowpw = ((2 * ml) + mu) + 1
+        nrowpw = 2 * ml + mu + 1
         lenpw = neq[1 - 1] * nrowpw
         let mut cnt6 = i_max(0, (lenpw - 1 + 1) / 1)
         i = 1
@@ -80,12 +115,22 @@ pub fn dainvg(res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArra
         return (t_, ml, mu, ier)
       }
       3 => {
-        dgbsl(pw, pw_off, nrowpw, neq[0], ml, mu, ipvt, ipvt_off, ydot, ydot_off, 0)
+        dgbsl(
+          pw,
+          pw_off,
+          nrowpw,
+          neq[0],
+          ml,
+          mu,
+          ipvt,
+          ipvt_off,
+          ydot,
+          ydot_off,
+          0,
+        )
         return (t_, ml, mu, ier)
       }
-      4 => {
-        return (t_, ml, mu, ier)
-      }
+      4 => return (t_, ml, mu, ier)
       _ => panic()
     }
   }

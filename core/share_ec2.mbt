@@ -12,18 +12,15 @@ fn d_ec2_set_curve(red : Value, a : Value, b : Value) -> Value raise {
     if integerp(red) {
       red
     } else {
-      with_specials([(q_ear_gf_char, Fix(2L)), (q_ear_ef_arith_q, Nil)], () => gf_x2n(
-        gf_p2x_red(red, Str("ec2_set_curve")),
-      ))
+      with_specials([(q_ear_gf_char, Fix(2L)), (q_ear_ef_arith_q, Nil)], () => {
+        gf_x2n(gf_p2x_red(red, Str("ec2_set_curve")))
+      })
     },
   )
   |> ignore
   if !(integerp(a) && integerp(b)) {
     let fn_ : Value = Str("ec2_set_curve")
-    ec__err(
-      "Second and third argument to `~m' must be an integer.",
-      [fn_],
-    )
+    ec__err("Second and third argument to `~m' must be an integer.", [fn_])
     |> ignore
   }
   with_special(q_ear_f2_red, symval(q_ear_ec2_red), () => {
@@ -48,15 +45,14 @@ fn ec2_set_q(fun : Value) -> Value raise {
 
 ///|
 /// the reduction polynomial; optional: return poly as number
-fn d_ec2_reduction(rtype? : Value = Nil) -> Value raise {
+fn d_ec2_reduction(rtype~ : Value = Nil) -> Value raise {
   ec2_set_q(Str("ec2_reduction")) |> ignore
-  with_specials([(q_ear_gf_char, Fix(2L)), (q_ear_ef_arith_q, Nil)], () => if equal(
-      rtype,
-      q_d_number,
-    ) {
-    symval(q_ear_ec2_red)
-  } else {
-    gf_x2p(gf_n2x(symval(q_ear_ec2_red)))
+  with_specials([(q_ear_gf_char, Fix(2L)), (q_ear_ef_arith_q, Nil)], () => {
+    if equal(rtype, q_d_number) {
+      symval(q_ear_ec2_red)
+    } else {
+      gf_x2p(gf_n2x(symval(q_ear_ec2_red)))
+    }
   })
 }
 
@@ -71,10 +67,9 @@ fn ec2_m2l(pt_m : Value, fn_ : Value) -> Value raise {
   if !(d_listp(pt_m).truthy() && pt.truthy() && every(n => integerp(n), pt)) {
     return ec__err("`~m': Unsuitable argument: ~m", [fn_, pt_m])
   }
-  with_special(q_ear_f2_red, symval(q_ear_ec2_red), () => mapcar(
-    n => f2_red(n),
-    pt,
-  ))
+  with_special(q_ear_f2_red, symval(q_ear_ec2_red), () => {
+    mapcar(n => f2_red(n), pt)
+  })
 }
 
 ///|
@@ -89,9 +84,7 @@ fn ec2_l2m(pt : Value) -> Value raise {
 ///|
 /// point addition (in affine coords)
 fn d_ec2_add(pt : Value, qt : Value) -> Value raise {
-  ec2_l2m(
-    ec2_add(ec2_m2l(pt, Str("ec2_add")), ec2_m2l(qt, Str("ec2_add"))),
-  )
+  ec2_l2m(ec2_add(ec2_m2l(pt, Str("ec2_add")), ec2_m2l(qt, Str("ec2_add"))))
 }
 
 ///|
@@ -341,10 +334,7 @@ fn ec2_point_p(pt : Value) -> Value raise { // check only non-infinite points
     let y = cadr(pt)
     let l = logxor(f2_times(y, y), f2_times(x, y))
     let r = logxor(
-      logxor(
-        f2_pow(x, ec__i(3)),
-        f2_times(symval(q_ear_ec2_a), f2_times(x, x)),
-      ),
+      logxor(f2_pow(x, ec__i(3)), f2_times(symval(q_ear_ec2_a), f2_times(x, x))),
       symval(q_ear_ec2_b),
     )
     lbool(num_eq(l, r))
@@ -353,7 +343,11 @@ fn ec2_point_p(pt : Value) -> Value raise { // check only non-infinite points
 
 ///|
 /// order of a point (as a factor of a given group order)
-fn d_ec2_point_order(pt : Value, ord : Value, fs_ord? : Value = Nil) -> Value raise {
+fn d_ec2_point_order(
+  pt : Value,
+  ord : Value,
+  fs_ord~ : Value = Nil,
+) -> Value raise {
   let fn_ : Value = Str("ec2_point_order")
   ec2_set_q(fn_) |> ignore
   let pt = ec2_m2l(pt, fn_)
@@ -362,10 +356,9 @@ fn d_ec2_point_order(pt : Value, ord : Value, fs_ord? : Value = Nil) -> Value ra
     |> ignore
   }
   if !(integerp(ord) && num_gt(ord, Fix(0L))) {
-    ec__err(
-      "`~m': Second argument must be a positive integer. Found ~m.",
-      [fn_, ord],
-    )
+    ec__err("`~m': Second argument must be a positive integer. Found ~m.", [
+      fn_, ord,
+    ])
     |> ignore
   }
   let fs_ord = ec__fs_ord(fs_ord, ord, fn_)

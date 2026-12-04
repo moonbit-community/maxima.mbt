@@ -2,22 +2,39 @@
 // share/colnew/lisp/gblock.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine GBLOCK (share/colnew/lisp/gblock.lisp).
-pub fn gblock(h : Double, gi : FixedArray[Double], gi_off : Int, nrow : Int, irow : Int, wi : FixedArray[Double], wi_off : Int, vi : FixedArray[Double], vi_off : Int, kd : Int, rhsz : FixedArray[Double], rhsz_off : Int, rhsdmz : FixedArray[Double], rhsdmz_off : Int, ipvtw : FixedArray[Int], ipvtw_off : Int, mode : Int) -> Unit {
-  let mut jcomp : Int = 0
-  let mut ll : Int = 0
-  let mut jd : Int = 0
+pub fn gblock(
+  h : Double,
+  gi : FixedArray[Double],
+  gi_off : Int32,
+  nrow : Int32,
+  irow : Int32,
+  wi : FixedArray[Double],
+  wi_off : Int32,
+  vi : FixedArray[Double],
+  vi_off : Int32,
+  kd : Int32,
+  rhsz : FixedArray[Double],
+  rhsz_off : Int32,
+  rhsdmz : FixedArray[Double],
+  rhsdmz_off : Int32,
+  ipvtw : FixedArray[Int32],
+  ipvtw_off : Int32,
+  mode : Int32,
+) -> Unit {
+  let mut jcomp : Int32 = 0
+  let mut ll : Int32 = 0
+  let mut jd : Int32 = 0
   let mut rsum : Double = 0.0
-  let mut ind : Int = 0
-  let mut jcol : Int = 0
-  let mut id : Int = 0
-  let mut mj : Int = 0
-  let mut icomp : Int = 0
-  let mut ir : Int = 0
-  let mut j : Int = 0
-  let mut l : Int = 0
+  let mut ind : Int32 = 0
+  let mut jcol : Int32 = 0
+  let mut id : Int32 = 0
+  let mut mj : Int32 = 0
+  let mut icomp : Int32 = 0
+  let mut ir : Int32 = 0
+  let mut j : Int32 = 0
+  let mut l : Int32 = 0
   let mut fact : Double = 0.0
   let basm : FixedArray[Double] = FixedArray::make(5, 0.0)
   let hb : FixedArray[Double] = FixedArray::make(28, 0.0)
@@ -30,12 +47,12 @@ pub fn gblock(h : Double, gi : FixedArray[Double], gi_off : Int, nrow : Int, iro
         let mut cnt3 = i_max(0, (colord_part_0[4] - 1 + 1) / 1)
         l = 1
         while cnt3 > 0 {
-          fact = (fact * h) / (l.to_double())
-          basm[(l + 1) - 1] = fact
+          fact = fact * h / l.to_double()
+          basm[l + 1 - 1] = fact
           let mut cnt4 = i_max(0, (colord_part_0[0] - 1 + 1) / 1)
           j = 1
           while cnt4 > 0 {
-            hb[(j - 1) + 7 * (l - 1)] = fact * colbas_part_0[(j - 1) + 7 * (l - 1)]
+            hb[j - 1 + 7 * (l - 1)] = fact * colbas_part_0[j - 1 + 7 * (l - 1)]
             j = j + 1
             cnt4 = cnt4 - 1
           }
@@ -63,12 +80,12 @@ pub fn gblock(h : Double, gi : FixedArray[Double], gi_off : Int, nrow : Int, iro
           let mut cnt6 = i_max(0, (colord_part_0[2] - 1 + 1) / 1)
           ir = 1
           while cnt6 > 0 {
-            gi[gi_off + ((((irow - 1) + ir) - 1) + nrow * (j - 1))] = 0.0
-            gi[gi_off + ((((irow - 1) + ir) - 1) + nrow * ((colord_part_0[2] + j) - 1))] = 0.0
+            gi[gi_off + (irow - 1 + ir - 1 + nrow * (j - 1))] = 0.0
+            gi[gi_off + (irow - 1 + ir - 1 + nrow * (colord_part_0[2] + j - 1))] = 0.0
             ir = ir + 1
             cnt6 = cnt6 - 1
           }
-          gi[gi_off + ((((irow - 1) + j) - 1) + nrow * ((colord_part_0[2] + j) - 1))] = 1.0
+          gi[gi_off + (irow - 1 + j - 1 + nrow * (colord_part_0[2] + j - 1))] = 1.0
           j = j + 1
           cnt5 = cnt5 - 1
         }
@@ -90,12 +107,14 @@ pub fn gblock(h : Double, gi : FixedArray[Double], gi_off : Int, nrow : Int, iro
               let mut cnt10 = i_max(0, (colord_part_0[0] - 1 + 1) / 1)
               j = 1
               while cnt10 > 0 {
-                rsum = rsum - (hb[(j - 1) + 7 * (l - 1)] * vi[vi_off + ((ind - 1) + kd * (jcol - 1))])
+                rsum = rsum -
+                  hb[j - 1 + 7 * (l - 1)] *
+                  vi[vi_off + (ind - 1 + kd * (jcol - 1))]
                 ind = ind + colord_part_0[1]
                 j = j + 1
                 cnt10 = cnt10 - 1
               }
-              gi[gi_off + ((id - 1) + nrow * (jcol - 1))] = rsum
+              gi[gi_off + (id - 1 + nrow * (jcol - 1))] = rsum
               jcol = jcol + 1
               cnt9 = cnt9 - 1
             }
@@ -103,7 +122,9 @@ pub fn gblock(h : Double, gi : FixedArray[Double], gi_off : Int, nrow : Int, iro
             let mut cnt11 = i_max(0, (l - 1 + 1) / 1)
             ll = 1
             while cnt11 > 0 {
-              gi[gi_off + ((id - 1) + nrow * ((jd + ll) - 1))] = gi[gi_off + ((id - 1) + nrow * ((jd + ll) - 1))] - basm[ll - 1]
+              gi[gi_off + (id - 1 + nrow * (jd + ll - 1))] = gi[gi_off +
+                (id - 1 + nrow * (jd + ll - 1))] -
+                basm[ll - 1]
               ll = ll + 1
               cnt11 = cnt11 - 1
             }
@@ -131,12 +152,13 @@ pub fn gblock(h : Double, gi : FixedArray[Double], gi_off : Int, nrow : Int, iro
             let mut cnt14 = i_max(0, (colord_part_0[0] - 1 + 1) / 1)
             j = 1
             while cnt14 > 0 {
-              rsum = rsum + (hb[(j - 1) + 7 * (l - 1)] * rhsdmz[rhsdmz_off + (ind - 1)])
+              rsum = rsum +
+                hb[j - 1 + 7 * (l - 1)] * rhsdmz[rhsdmz_off + (ind - 1)]
               ind = ind + colord_part_0[1]
               j = j + 1
               cnt14 = cnt14 - 1
             }
-            rhsz[rhsz_off + ((ir - l) - 1)] = rsum
+            rhsz[rhsz_off + (ir - l - 1)] = rsum
             l = l + 1
             cnt13 = cnt13 - 1
           }
@@ -145,9 +167,7 @@ pub fn gblock(h : Double, gi : FixedArray[Double], gi_off : Int, nrow : Int, iro
         }
         return
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

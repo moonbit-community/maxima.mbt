@@ -19,19 +19,23 @@ let autol__q_l : Value = sym(invert_case("_l"))
 ///|
 fn aload(file : Value) -> Value raise {
   // *load-verbose* has no counterpart in the port.
-  let tem = with_special(q_d_system, list1(list1(q_mlist)), () => d_file_search1(
-    file,
-    list3(list1(q_mlist), q_d_file_search_lisp, q_d_system),
-  ))
+  let tem = with_special(q_d_system, list1(list1(q_mlist)), () => {
+    d_file_search1(
+      file,
+      list3(list1(q_mlist), q_d_file_search_lisp, q_d_system),
+    )
+  })
   if tem.truthy() {
     let path = match tem {
       Str(s) => s
       _ => princ_to_string(tem)
     }
-    with_special(q_ear_read_base, Fix(10L), () => if share_try_load(path) {
-      t
-    } else {
-      (autol__load_lisp_hook.val)(path)
+    with_special(q_ear_read_base, Fix(10L), () => {
+      if share_try_load(path) {
+        t
+      } else {
+        (autol__load_lisp_hook.val)(path)
+      }
     })
   } else {
     Nil
@@ -82,13 +86,10 @@ fn autom(fun : Value, file : Value) -> Value raise {
 /// for defmspec
 fn auto_mspec(fun : Value, file : Value) -> Value raise {
   if get(fun, q_mfexpr_star) is Nil {
-    let stub = lfunc(
-      (symbol_name(fun) catch { _ => "auto-mspec" }),
-      args => {
-        aload(file) |> ignore
-        funcall(get(fun, q_mfexpr_star), [arg(args, 0)])
-      },
-    )
+    let stub = lfunc(symbol_name(fun) catch { _ => "auto-mspec" }, args => {
+      aload(file) |> ignore
+      funcall(get(fun, q_mfexpr_star), [arg(args, 0)])
+    })
     setf_get(fun, q_mfexpr_star, stub)
   } else {
     Nil

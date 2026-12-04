@@ -24,19 +24,22 @@ fn alt_format_prompt(
   control_string : Value,
   arguments : Value,
 ) -> Value raise {
-  let call = () => with_special(q_ear_merror_signals__dolerror_p, t, () => {
-    let prompt = mfuncall(
-      symval(q_d_alt_format_prompt),
-      list([destination, control_string, arguments]),
-    )
-    if stringp(prompt) {
-      prompt
-    } else {
-      merr("alt_format_prompt returned an object of type ~a, needed a string.", [
-        prompt,
-      ])
-    }
-  })
+  let call = () => {
+    with_special(q_ear_merror_signals__dolerror_p, t, () => {
+      let prompt = mfuncall(
+        symval(q_d_alt_format_prompt),
+        list([destination, control_string, arguments]),
+      )
+      if stringp(prompt) {
+        prompt
+      } else {
+        merr(
+          "alt_format_prompt returned an object of type ~a, needed a string.",
+          [prompt],
+        )
+      }
+    })
+  }
   call() catch {
     LispError::Throw(_, _) as e => raise e
     LispError::ReturnFrom(_, _) as e => raise e
@@ -140,7 +143,7 @@ fn stripdollar(x : Value) -> Value raise {
     _ => return x
   }
   if name.length() > 0 && (name.has_prefix("$") || name.has_prefix("%")) {
-    sym(name.substring(start=1))
+    sym(name[1:].to_owned())
   } else {
     x
   }
@@ -150,10 +153,8 @@ fn stripdollar(x : Value) -> Value raise {
 fn init_prompt_util() -> Unit raise {
   defvar_init(
     q_d_default_format_prompt,
-    lfunc("default-format-prompt", args => default_format_prompt(
-      arg(args, 0),
-      arg(args, 1),
-      arg(args, 2),
-    )),
+    lfunc("default-format-prompt", args => {
+      default_format_prompt(arg(args, 0), arg(args, 1), arg(args, 2))
+    }),
   )
 }

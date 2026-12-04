@@ -5,7 +5,7 @@
 /// If stop-simplify is true then it only works if have linear dichotomy.
 /// It returns a list of ldata.  (The second definition in the file; the
 /// first one is `#+old`.)
-fn make_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise {
+fn make_dichotomy(ldata : Value, open_g~ : Value = Fix(1L)) -> Value raise {
   if symval(q_ear_stop_simplify).truthy() {
     merr("how did *stop-simplify* get  here", []) |> ignore
   }
@@ -34,8 +34,7 @@ fn make_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise {
     sheafa__show("*STOP-SIMPLIFY*", symval(q_ear_stop_simplify))
   }
   let mut answ : Value = Nil
-  if symval(q_ear_refine_opens) is Nil &&
-    symval(q_ear_stop_simplify).truthy() {
+  if symval(q_ear_refine_opens) is Nil && symval(q_ear_stop_simplify).truthy() {
     let ss = symval(q_ear_stop_simplify)
     let (lds, ggs) = ldata_refinement(
       ldata,
@@ -142,8 +141,8 @@ fn order_variables_by_occurence(list_eqns : Value) -> Value raise {
 /// not give ideal containment.
 fn simp_lead(
   eqns : Value,
-  open_g? : Value = Fix(1L),
-  variables? : Value = Nil,
+  open_g~ : Value = Fix(1L),
+  variables~ : Value = Nil,
 ) -> Value raise {
   let eqns = copy_list(eqns)
   sheafa__show("(LENGTH EQNS)", int(length(eqns)))
@@ -203,8 +202,8 @@ fn test_simp_lead(eqns : Value) -> Value raise {
 ///|
 fn simp_lead1(
   eqns : Value,
-  open_g? : Value = Fix(1L),
-  variables? : Value = Nil,
+  open_g~ : Value = Fix(1L),
+  variables~ : Value = Nil,
 ) -> Value raise {
   let mut eqns = union_equal(list1(eqns))
   let mut variables = variables
@@ -217,10 +216,10 @@ fn simp_lead1(
     variables = vari
     let tem = var_
     let deg_vector = mapcar(u => pdegree(u, var_), eqns)
-    let degs = sort_list(zl_union(list1(delete(Fix(0L), copy_list(deg_vector)))), (
-      a,
-      b,
-    ) => alphalessp(a, b).truthy())
+    let degs = sort_list(
+      zl_union(list1(delete(Fix(0L), copy_list(deg_vector)))),
+      (a, b) => alphalessp(a, b).truthy(),
+    )
     let mut start_over = false
     for i in degs.iter() {
       let mut jv = deg_vector
@@ -292,7 +291,7 @@ fn simp_lead1(
 }
 
 ///|
-fn affine_open(list_vars : Value, inequal? : Value = Fix(1L)) -> Value raise {
+fn affine_open(list_vars : Value, inequal~ : Value = Fix(1L)) -> Value raise {
   let mut fns : Value = Nil
   if atom(car(list_vars)) {
     if sheafa__get(car(list_vars), q_disrep).truthy() {
@@ -309,9 +308,9 @@ fn affine_open(list_vars : Value, inequal? : Value = Fix(1L)) -> Value raise {
 
 ///|
 fn construct_pre_ldata_sheaves(
-  s_var? : Value = Nil,
-  data? : Value = Nil,
-  opens? : Value = Nil,
+  s_var~ : Value = Nil,
+  data~ : Value = Nil,
+  opens~ : Value = Nil,
 ) -> Value raise {
   sheafa__check_arg(
     data is Nil || car(data) is Nil || eq(car(car(car(data))), q_ldata),
@@ -372,8 +371,8 @@ fn grobner_remember(basis : Value) -> Value raise {
 fn variety_ldata_subset(
   ld1 : Value,
   ld2 : Value,
-  open_g? : Value = Fix(1L),
-  ignore_ldata_inequalities? : Value = Nil,
+  open_g~ : Value = Fix(1L),
+  ignore_ldata_inequalities~ : Value = Nil,
 ) -> (Value, Value) raise {
   if ignore_ldata_inequalities.truthy() {
     let (cont, unit) = grobner_subset(
@@ -407,9 +406,9 @@ fn variety_ldata_subset(
 ///|
 fn delete_redundant_ldata(
   list_ld : Value,
-  open_g? : Value = Fix(1L),
-  gg? : Value = Fix(1L),
-  ignore_ldata_inequalities? : Value = Nil,
+  open_g~ : Value = Fix(1L),
+  gg~ : Value = Fix(1L),
+  ignore_ldata_inequalities~ : Value = Nil,
 ) -> Value raise {
   let gg = sftimes(open_g, gg)
   let kept = Collector::new()
@@ -434,12 +433,7 @@ fn delete_redundant_ldata(
       if !(member_equal(int(vi), redundant).truthy() ||
         member_equal(int(wi), redundant).truthy() ||
         vi == wi) {
-        if variety_ldata_subset(
-            v,
-            w,
-            open_g=gg,
-            ignore_ldata_inequalities~,
-          ).0.truthy() {
+        if variety_ldata_subset(v, w, open_g=gg, ignore_ldata_inequalities~).0.truthy() {
           redundant = cons(int(vi), redundant)
           format(t, "~2%Deleting redundant component", []) |> ignore
           fsh(v) |> ignore
@@ -557,7 +551,7 @@ fn d_list_irreducible_factors(poly : Value) -> Value raise {
 }
 
 ///|
-fn d_show_solution_tree(full_format? : Value = Nil) -> Value raise {
+fn d_show_solution_tree(full_format~ : Value = Nil) -> Value raise {
   for v in cdr(symval(q_d_solution_tree)).iter() {
     let tem = from_case(v)
     match length(tem) {
@@ -573,8 +567,7 @@ fn d_show_solution_tree(full_format? : Value = Nil) -> Value raise {
           i__dolgrind(v) |> ignore
         }
       }
-      2 =>
-        format(t, "~%    Subcase ~A", [string_grind(second(tem))]) |> ignore
+      2 => format(t, "~%    Subcase ~A", [string_grind(second(tem))]) |> ignore
       3 =>
         format(t, "~%       Subsubcase ~A", [string_grind(third(tem))])
         |> ignore
@@ -606,7 +599,7 @@ fn d_eliminate_nonzero_factors(system : Value, l : Value) -> Value raise {
 fn d_cancel_factors_and_denominators(
   variety : Value,
   factors_to_elim : Value,
-  homogeneous? : Value = Nil,
+  homogeneous~ : Value = Nil,
 ) -> Value raise {
   let mut factors_to_elim = factors_to_elim
   if atom(factors_to_elim) {
@@ -658,8 +651,7 @@ fn d_cancel_factors_and_denominators(
     }
   }
   match type_ {
-    "general" =>
-      cons(list1(q_mlist), mapcar(w => new_disrep(w), system))
+    "general" => cons(list1(q_mlist), mapcar(w => new_disrep(w), system))
     "$rat" => cons(list1(q_mlist), mapcar(w => header_poly(w), system))
     _ => system
   }
@@ -672,7 +664,7 @@ fn d_cancel_factors_and_denominators(
 fn d_blowup_chart(
   chart : Value,
   variety : Value,
-  homogeneous? : Value = Nil,
+  homogeneous~ : Value = Nil,
 ) -> Value raise {
   sheafa__check_arg(d_listp(chart).truthy(), "macsyma list")
   sheafa__check_arg(d_listp(variety).truthy(), "macsyma list")
@@ -765,8 +757,8 @@ fn d_remove_linears(eqns : Value) -> Value raise {
 fn find_minimal(
   in_list : Value,
   ordering : Value,
-  such_that? : Value = Nil,
-  ind? : Value = Nil,
+  such_that~ : Value = Nil,
+  ind~ : Value = Nil,
 ) -> Value raise {
   let p_ind = sym("find-minimal-ind")
   let p_list = sym("find-minimal-in-list")
@@ -798,7 +790,10 @@ fn find_minimal(
 /// The counting function tests `(member v vars)` (not `(member v w)`), so
 /// every count is 0 and the order is that of ALL-VARS.
 fn find_good_variable_order(ideal : Value) -> Value raise {
-  let vars = mapcar(x => cdr(x), mapcar(x => d_list_variables(x, Nil), cdr(ideal)))
+  let vars = mapcar(
+    x => cdr(x),
+    mapcar(x => d_list_variables(x, Nil), cdr(ideal)),
+  )
   let all_vars = zl_union(list1(apply(sym("append"), vars)))
   let f = (v : Value) => {
     let mut tem = 0
@@ -845,7 +840,7 @@ fn poly_linearp(poly : Value, var_ : Value, may_invert : Value) -> Value raise {
 /// remaining eqns, then it calls itself on the remaining equations.  (The
 /// RETURN-FROM only leaves the block SUE, so the computed list is
 /// discarded and EQNS is returned.)
-fn remove_linears(eqns : Value, may_invert? : Value = Fix(1L)) -> Value raise {
+fn remove_linears(eqns : Value, may_invert~ : Value = Fix(1L)) -> Value raise {
   sheafa__check_arg(
     affine_polynomialp(car(eqns)).truthy(),
     "first term not  polynomial",
@@ -883,7 +878,7 @@ fn remove_linears(eqns : Value, may_invert? : Value = Fix(1L)) -> Value raise {
 /// *to-invert*
 fn d_ritt_set(
   ideal_generators : Value,
-  may_invert? : Value = Fix(1L),
+  may_invert~ : Value = Fix(1L),
 ) -> Value raise {
   let id = sheafa__make_ideal()
   set(q_d_ideal, id) |> ignore
@@ -1052,7 +1047,9 @@ fn add_to_chain(poly : Value, chain : Value) -> Value raise {
     }
     format(t, "~%adding ..", []) |> ignore
     sh(poly) |> ignore
-    chain = sort_list(cons(poly, chain), (u, v) => pointergp(p__var(u), p__var(v)).truthy())
+    chain = sort_list(cons(poly, chain), (u, v) => {
+      pointergp(p__var(u), p__var(v)).truthy()
+    })
     chain
   }
 }
@@ -1176,7 +1173,7 @@ fn new_testdivide(f : Value, g : Value) -> Value raise {
 fn eliminate_highest_power_dividing_homogeneously(
   list_fns : Value,
   divisor : Value,
-  highest_deg? : Value = Fix(10000L),
+  highest_deg~ : Value = Fix(10000L),
 ) -> Value raise {
   if numberp(divisor) && equal(num_abs(divisor), Fix(1L)) {
     list_fns
@@ -1204,7 +1201,7 @@ fn eliminate_highest_power_dividing_homogeneously(
 fn sort_remember(
   list_ : Value,
   predicate : Value,
-  key? : Value = Nil,
+  key~ : Value = Nil,
 ) -> (Value, Value) raise {
   let c = Collector::new()
   let mut i = 0
@@ -1266,9 +1263,9 @@ fn sort_by_ordering(list_ : Value, ordering : Value) -> Value raise {
 fn copy_sort(
   list_ : Value,
   predicate : Value,
-  key? : Value = Nil,
-  slow_key? : Value = Nil,
-  remember? : Value = Nil,
+  key~ : Value = Nil,
+  slow_key~ : Value = Nil,
+  remember~ : Value = Nil,
 ) -> (Value, Value) raise {
   if slow_key.truthy() {
     let (_, order) = sort_remember(
@@ -1300,10 +1297,12 @@ fn eliminate_common_factors(list_functions : Value) -> Value raise {
   let (list_fns, order) = copy_sort(
     list_functions,
     lfunc("<", args => lbool(num_lt(args[0], args[1]))),
-    slow_key=lfunc("eliminate-common-factors-key", args => num_add(
-      pcomplexity(function_numerator(args[0])),
-      pcomplexity(function_denominator(args[0])),
-    )),
+    slow_key=lfunc("eliminate-common-factors-key", args => {
+      num_add(
+        pcomplexity(function_numerator(args[0])),
+        pcomplexity(function_denominator(args[0])),
+      )
+    }),
   )
   let firs = car(list_fns)
   let mut num_gcd : Value = Nil
@@ -1326,12 +1325,14 @@ fn eliminate_common_factors(list_functions : Value) -> Value raise {
   }
   un_sort(
     mapcar(
-      v => st_rat(
-        cons(
-          pquotient(function_numerator(v), num_gcd),
-          pquotient(function_denominator(v), denom_gcd),
-        ),
-      ),
+      v => {
+        st_rat(
+          cons(
+            pquotient(function_numerator(v), num_gcd),
+            pquotient(function_denominator(v), denom_gcd),
+          ),
+        )
+      },
       list_fns,
     ),
     order,
@@ -1363,7 +1364,8 @@ fn reduce_rational_map_old(rmap : Value) -> Value raise {
     mapcar(v => pquotient(v, gc1), sheafa__rmap_fns(rmap)),
   )
   |> ignore
-  sheafa__set_rmap_denom(answ, pquotient(sheafa__rmap_denom(rmap), gc)) |> ignore
+  sheafa__set_rmap_denom(answ, pquotient(sheafa__rmap_denom(rmap), gc))
+  |> ignore
   answ
 }
 
@@ -1518,7 +1520,7 @@ fn xxx(i : Value) -> Value raise {
 fn ichart(i : Value, firstk : Value, dim : Value) -> Value raise {
   let n = to_int(dim)
   let c1 = Collector::new()
-  for j in 1..=n {
+  for j in 1..<=n {
     if num_le(int(j), firstk) && !eql(int(j), i) {
       c1.add(xxx(int(j)))
     } else {
@@ -1529,7 +1531,7 @@ fn ichart(i : Value, firstk : Value, dim : Value) -> Value raise {
   let fns = mapcar(v => ratreduce(v, den), c1.result())
   let pss = construct_rmap(fns)
   let c2 = Collector::new()
-  for j in 1..=n {
+  for j in 1..<=n {
     if num_le(int(j), firstk) && !eql(i, int(j)) {
       c2.add(ptimes(xxx(i), xxx(int(j))))
     } else {
@@ -1570,7 +1572,7 @@ fn des(obj : Value, stream? : Value) -> Value raise {
         describe_components(obj) |> ignore
       } else if eq(head, q_s_var) {
         format(t, "~%S Variety with basic open sets :", []) |> ignore
-        des(cdr(obj), stream=stream) |> ignore
+        des(cdr(obj), stream~) |> ignore
       } else if macsyma_typep(obj).truthy() {
         string_grind(obj, stream~) |> ignore
       } else {
@@ -1579,7 +1581,7 @@ fn des(obj : Value, stream? : Value) -> Value raise {
           if listp(v) && (eq(car(v), q_ldata) || eq(car(v), q_zopen)) {
             format(t, "Number ~D :", [int(i)]) |> ignore
           }
-          des(v, stream=stream) |> ignore
+          des(v, stream~) |> ignore
           i += 1
         }
       }
@@ -1601,7 +1603,7 @@ fn pls_opens(pls : Value) -> Value raise {
 /// MULTIPLE-VALUE-SETQ.
 fn sheafa__dimensions(
   lis_dat : Value,
-  dim : Int,
+  dim : Int32,
   reorder : Bool,
   collect_new : Bool,
 ) -> (Value, Value) raise {
@@ -1663,7 +1665,7 @@ fn describe_pls(pls : Value) -> Value raise {
 ///|
 fn make_component_history(
   pls : Value,
-  add_to_open_history? : Value = t,
+  add_to_open_history~ : Value = t,
 ) -> Value raise {
   let res = Collector::new()
   let mut ops = pls_opens(pls)
@@ -1696,7 +1698,7 @@ fn zopen_dim(zop : Value) -> Value raise {
 fn init_share_sheafa() -> Unit raise {
   if !boundp(q_ear_xxx) {
     let c = Collector::new()
-    for i in 1..=30 {
+    for i in 1..<=30 {
       c.add(add_newvar(sym("$x" + i.to_string())).0)
     }
     set(q_ear_xxx, c.result()) |> ignore
@@ -1711,12 +1713,10 @@ fn init_share_sheafa() -> Unit raise {
     set(q_ear_vvv, c.result()) |> ignore
   }
   if !boundp(q_ear_vforx) {
-    set(q_ear_vforx, zl_pairlis(symval(q_ear_xxx), symval(q_ear_vvv)))
-    |> ignore
+    set(q_ear_vforx, zl_pairlis(symval(q_ear_xxx), symval(q_ear_vvv))) |> ignore
   }
   if !boundp(q_ear_xforv) {
-    set(q_ear_xforv, zl_pairlis(symval(q_ear_vvv), symval(q_ear_xxx)))
-    |> ignore
+    set(q_ear_xforv, zl_pairlis(symval(q_ear_vvv), symval(q_ear_xxx))) |> ignore
   }
   if !boundp(q_ear_p3) {
     set(q_ear_p3, sheafa__make_s_var()) |> ignore

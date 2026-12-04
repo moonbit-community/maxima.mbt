@@ -37,10 +37,14 @@ fn info_print_prompt(prompt_count : Value) -> Value raise {
 ///|
 /// (parse-integer line :start pos :junk-allowed t): the integer (or NIL)
 /// and the index where parsing stopped.
-fn cl_info__parse_integer_junk(cs : Array[Char], start : Int) -> (Value, Int) {
+fn cl_info__parse_integer_junk(
+  cs : Array[Char],
+  start : Int32,
+) -> (Value, Int32) {
   let n = cs.length()
   let mut i = start
-  while i < n && (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
+  while i < n &&
+        (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n' || cs[i] == '\r') {
     i += 1
   }
   if i >= n {
@@ -53,7 +57,7 @@ fn cl_info__parse_integer_junk(cs : Array[Char], start : Int) -> (Value, Int) {
   } else if cs[i] == '+' {
     i += 1
   }
-  let digits = StringBuilder::new()
+  let digits = StringBuilder::StringBuilder()
   while i < n && digit_char_p(cs[i]) is Some(_) {
     digits.write_char(cs[i])
     i += 1
@@ -88,13 +92,15 @@ fn info_parse_user_choice(nitems : Value) -> Value raise {
       break
     }
     if minusp(nth_) || num_ge(nth_, nitems) {
-      suprv1__fmt(symval(q_ear_debug_io), "~&Discarding invalid number ~d.", [nth_])
+      suprv1__fmt(symval(q_ear_debug_io), "~&Discarding invalid number ~d.", [
+        nth_,
+      ])
       |> ignore
     } else {
       list.add(nth_)
     }
   }
-  let rest = string_right_trim(" \t\n;", chars_to_string(cs[pos:].to_array()))
+  let rest = string_right_trim(" \t\n;", chars_to_string(cs[pos:].to_owned()))
   let mut keyword : Value = Nil
   for entry in symval(q_n_plusselect_by_keyword_alist_plus).iter() {
     let mut found = false
@@ -111,7 +117,11 @@ fn info_parse_user_choice(nitems : Value) -> Value raise {
   }
   if keyword is Nil {
     keyword = cl_info__q_noop
-    suprv1__fmt(symval(q_ear_debug_io), "~&Ignoring trailing garbage in input.", [])
+    suprv1__fmt(
+      symval(q_ear_debug_io),
+      "~&Ignoring trailing garbage in input.",
+      [],
+    )
     |> ignore
   }
   cons(keyword, list.result())
@@ -139,7 +149,7 @@ fn info_select_info_items(selection : Value, items : Value) -> Value raise {
 /// multiple consecutive slashes into a single slash.
 fn info_combine_path(list_ : Value) -> Value raise {
   let raw_path = lstring(format(Nil, "~{~A~^/~}", [list_]))
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   let mut prev_slash = false
   for c in raw_path {
     if c == '/' {
@@ -168,7 +178,7 @@ fn cl_info__warn(msg : String) -> Unit {
 fn cl_info__index_warning(detail_lines : Array[String]) -> String {
   let prefix = "(Details: CL-INFO::LOAD-PRIMARY-INDEX: "
   let indent = " ".repeat(string_length(prefix))
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   sb.write_string("Maxima is unable to set up the help system.\n")
   sb.write_string(prefix)
   for i, l in detail_lines {
@@ -188,7 +198,9 @@ fn cl_info__load_index(path : String) -> Unit {
   if !probe_file(path) {
     cl_info__warn(
       cl_info__index_warning([
-        "Couldn't load", "\"" + path + "\":", "file does not exist.",
+        "Couldn't load",
+        "\"" + path + "\":",
+        "file does not exist.",
       ]),
     )
     return
@@ -426,7 +438,7 @@ fn info_strip_quotes(s : Value) -> Value raise {
     let last_char = cs[n - 1]
     if (first_char == '\'' && last_char == '\'') ||
       (first_char == '"' && last_char == '"') {
-      Str(chars_to_string(cs[1:n - 1].to_array()))
+      Str(chars_to_string(cs[1:n - 1].to_owned()))
     } else {
       s
     }
@@ -456,14 +468,19 @@ fn cl_info__string_lessp(a : String, b : String) -> Bool {
 }
 
 ///|
-fn info_find_regex_matches(regex_string : Value, hashtable : Value) -> Value raise {
+fn info_find_regex_matches(
+  regex_string : Value,
+  hashtable : Value,
+) -> Value raise {
   // Do the search ignoring case by wrapping the regex-string in "(?i:...)"
   let regex : Value = Str("(?i:" + lstring(regex_string) + ")")
   let mut regex_matches : Value = Nil
   let compiled = rx_pregexp(regex)
   maphash(
-    (key, value) => if rx_pregexp_match_positions(compiled, key).truthy() {
-      regex_matches = cons(cons(key, value), regex_matches)
+    (key, value) => {
+      if rx_pregexp_match_positions(compiled, key).truthy() {
+        regex_matches = cons(cons(key, value), regex_matches)
+      }
     },
     hashtable,
   )
@@ -493,7 +510,7 @@ fn cl_info__merge_path(filename : String, dir_name : Value) -> String {
   } else {
     // (merge-pathnames name dir): the directory part of DIR.
     match dir.rev_find("/") {
-      Some(k) => dir.substring(end=k + 1) + filename
+      Some(k) => dir[:k + 1].to_owned() + filename
       None => filename
     }
   }
@@ -501,8 +518,8 @@ fn cl_info__merge_path(filename : String, dir_name : Value) -> String {
 
 ///|
 /// Decode UTF-8 OCTETS[start:] into at most COUNT characters.
-fn cl_info__decode_utf8(octets : Bytes, start : Int, count : Int) -> String {
-  let sb = StringBuilder::new()
+fn cl_info__decode_utf8(octets : Bytes, start : Int32, count : Int32) -> String {
+  let sb = StringBuilder::StringBuilder()
   let n = octets.length()
   let mut i = start
   let mut k = 0
@@ -551,15 +568,13 @@ fn info_read_info_text(dir_name : Value, parameters : Value) -> Value raise {
   }
   // (read-sequence text in :start 0 :end char-count) on a string made by
   // (make-string char-count): characters not read stay as they were.
-  let text = cl_info__decode_utf8(octets, to_int(byte_offset), to_int(char_count))
-  let missing = to_int(char_count) - string_length(text)
-  Str(
-    if missing > 0 {
-      text + String::make(missing, '\u{0}')
-    } else {
-      text
-    },
+  let text = cl_info__decode_utf8(
+    octets,
+    to_int(byte_offset),
+    to_int(char_count),
   )
+  let missing = to_int(char_count) - string_length(text)
+  Str(if missing > 0 { text + String::make(missing, '\u{0}') } else { text })
 }
 
 // --------------- build help topic indices ---------------

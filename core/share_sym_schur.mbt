@@ -124,11 +124,10 @@ fn chvaretdegre(listofvar : Value) -> Value raise {
   // (franz.exploden (car (last (sort listofvar 'string-lessp)))): the
   // characters of the printed name of the greatest variable; its first
   // character (the "$") is dropped.
-  let sorted = sort_list(listofvar, (a, b) => string_compare(
-      string_upcase(symbol_name(a)),
-      string_upcase(symbol_name(b)),
-    ) <
-    0)
+  let sorted = sort_list(listofvar, (a, b) => {
+    string_compare(string_upcase(symbol_name(a)), string_upcase(symbol_name(b))) <
+    0
+  })
   let chars = string_chars(symbol_name(car(last(sorted))))
   let hj = chars[1:].to_owned()
   let mut i = int(1)
@@ -514,7 +513,12 @@ fn crefils(rfin : Value, debut : Value, lfils : Value) -> Value raise {
 ///|
 /// ai --> ai-1 et mi reste si ai > 1; disparition ai --> ai-1 = 0;
 /// ai --> ai + 1 = 2; il en reste mi-2 egales a 1
-fn tombecube(rfin : Value, ai : Value, mi : Value, debut : Value) -> Value raise {
+fn tombecube(
+  rfin : Value,
+  ai : Value,
+  mi : Value,
+  debut : Value,
+) -> Value raise {
   if eql(int(1), mi) {
     if eql(int(1), ai) {
       reverse(arrivecube(rfin))

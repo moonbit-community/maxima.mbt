@@ -31,7 +31,8 @@ fn vtk3d_points(arg : Value) -> Value raise {
   let ay = vector(list_to_array(y))
   let az = vector(list_to_array(z))
   // check enhanced3d model
-  check_enhanced3d_model(Str("points"), share_draw_vtk__ints([0, 1, 3])) |> ignore
+  check_enhanced3d_model(Str("points"), share_draw_vtk__ints([0, 1, 3]))
+  |> ignore
   if share_draw_vtk__e3d() > 0 {
     scalars = make_array([n], elt="flonum")
     if share_draw_vtk__e3d() == 1 {
@@ -81,7 +82,9 @@ fn vtk3d_points(arg : Value) -> Value raise {
     lstring(vtkpoints_code(points_name, source_name, ax, ay, az))
   if share_draw_vtk__e3d() > 0 {
     output_string = output_string +
-      lstring(vtkfloatarray_code(floatarray_name, source_name, scalars, addarr=Nil))
+      lstring(
+        vtkfloatarray_code(floatarray_name, source_name, scalars, addarr=Nil),
+      )
   }
   if points_joined.truthy() {
     // true or impulses
@@ -117,7 +120,12 @@ fn vtk3d_points(arg : Value) -> Value raise {
           cells.add(share_draw_vtk__ints([2 * k, 2 * k + 1]))
         }
         let s3 = lstring(
-          vtkcellarray_code(cellarray_name2, source_name2, Fix(1L), cells.result()),
+          vtkcellarray_code(
+            cellarray_name2,
+            source_name2,
+            Fix(1L),
+            cells.result(),
+          ),
         )
         let s4 = lstring(vtktransform_code(trans_name))
         s1 +
@@ -133,7 +141,12 @@ fn vtk3d_points(arg : Value) -> Value raise {
           idx.add(int(k))
         }
         let s1 = lstring(
-          vtkcellarray_code(cellarray_name, source_name, Fix(1L), list1(idx.result())),
+          vtkcellarray_code(
+            cellarray_name,
+            source_name,
+            Fix(1L),
+            list1(idx.result()),
+          ),
         )
         let s2 = lstring(vtktransform_code(trans_name))
         s1 +
@@ -144,7 +157,9 @@ fn vtk3d_points(arg : Value) -> Value raise {
       })
     output_string = output_string +
       (if share_draw_vtk__e3d() > 0 {
-        share_draw_vtk__f("~a.SetLookupTable(~a)~%", [mapper_name, lookup_table_name])
+        share_draw_vtk__f("~a.SetLookupTable(~a)~%", [
+          mapper_name, lookup_table_name,
+        ])
       } else {
         ""
       })
@@ -239,14 +254,19 @@ fn vtk3d_points(arg : Value) -> Value raise {
       share_draw_vtk__f("~a=vtk.vtkPolyData()~%", [polydata_name])
     output_string = output_string +
       share_draw_vtk__f("~a.SetPoints(~a)~%", [polydata_name, glyphpoints_name])
-    let ints2 = (cells : Array[Array[Int]]) => list(
-      cells.map(c => share_draw_vtk__ints(c)),
-    )
+    let ints2 = (cells : Array[Array[Int32]]) => {
+      list(cells.map(c => share_draw_vtk__ints(c)))
+    }
     output_string = output_string +
       (match pt {
         0 =>
           lstring(
-            vtkcellarray_code(cellarray_name, polydata_name, Fix(0L), ints2([[0]])),
+            vtkcellarray_code(
+              cellarray_name,
+              polydata_name,
+              Fix(0L),
+              ints2([[0]]),
+            ),
           )
         1 | 2 =>
           lstring(
@@ -295,10 +315,14 @@ fn vtk3d_points(arg : Value) -> Value raise {
         ),
       )
     output_string = output_string +
-      share_draw_vtk__f("~a~%", [vtkpolydatamapper_code(mapper_name, filter_name, t)])
+      share_draw_vtk__f("~a~%", [
+        vtkpolydatamapper_code(mapper_name, filter_name, t),
+      ])
     output_string = output_string +
       (if share_draw_vtk__e3d() > 0 {
-        share_draw_vtk__f("~a.SetLookupTable(~a)~%", [mapper_name, lookup_table_name])
+        share_draw_vtk__f("~a.SetLookupTable(~a)~%", [
+          mapper_name, lookup_table_name,
+        ])
       } else {
         ""
       })
@@ -341,13 +365,17 @@ fn vtk3d_points(arg : Value) -> Value raise {
           // cylinder glyph
           share_draw_vtk__f(
             "~a=vtk.vtkCylinderSource()~%~a.SetRadius(~a)~%~a.SetHeight(~a)~%",
-            [solidsource_name, solidsource_name, half, solidsource_name, point_size],
+            [
+              solidsource_name, solidsource_name, half, solidsource_name, point_size,
+            ],
           )
         _ =>
           // cone glyph
           share_draw_vtk__f(
             "~a=vtk.vtkConeSource()~%~a.SetRadius(~a)~%~a.SetHeight(~a)~%",
-            [solidsource_name, solidsource_name, half, solidsource_name, point_size],
+            [
+              solidsource_name, solidsource_name, half, solidsource_name, point_size,
+            ],
           )
       })
     output_string = output_string +
@@ -355,21 +383,29 @@ fn vtk3d_points(arg : Value) -> Value raise {
         vtkglyph3d_code(
           filter_name,
           source_name,
-          format(Nil, "SetSourceConnection(~a.GetOutputPort())", [solidsource_name]),
+          format(Nil, "SetSourceConnection(~a.GetOutputPort())", [
+            solidsource_name,
+          ]),
         ),
       )
     output_string = output_string +
-      share_draw_vtk__f("~a~%", [vtkpolydatamapper_code(mapper_name, filter_name, t)])
+      share_draw_vtk__f("~a~%", [
+        vtkpolydatamapper_code(mapper_name, filter_name, t),
+      ])
     output_string = output_string +
       (if share_draw_vtk__e3d() > 0 {
-        share_draw_vtk__f("~a.SetLookupTable(~a)~%", [mapper_name, lookup_table_name])
+        share_draw_vtk__f("~a.SetLookupTable(~a)~%", [
+          mapper_name, lookup_table_name,
+        ])
       } else {
         ""
       })
     output_string = output_string +
       share_draw_vtk__f("bounds.append(~a.GetBounds())~%", [mapper_name])
     output_string = output_string +
-      share_draw_vtk__f("~a~%", [vtkactor_glyph_code(actor_name, color, opacity)])
+      share_draw_vtk__f("~a~%", [
+        vtkactor_glyph_code(actor_name, color, opacity),
+      ])
     output_string = output_string +
       share_draw_vtk__f("~a~%", [
         vtkextractpolydatageometry_code(get_extract_name(), t, t),
@@ -382,11 +418,14 @@ fn vtk3d_points(arg : Value) -> Value raise {
 
 ///|
 /// The x and y lists of the 2d points object (POINTS-LIST input formats).
-fn share_draw_vtk__points2d_xy(arg1 : Value, arg2 : Value) -> (Value, Value) raise {
+fn share_draw_vtk__points2d_xy(
+  arg1 : Value,
+  arg2 : Value,
+) -> (Value, Value) raise {
   let fl = share_draw__float_list
-  let count_from_1 = (n : Int) => {
+  let count_from_1 = (n : Int32) => {
     let c = Collector::new()
-    for xx in 1..=n {
+    for xx in 1..<=n {
       c.add(d_float(int(xx)))
     }
     c.result()
@@ -432,7 +471,7 @@ fn share_draw_vtk__points2d_xy(arg1 : Value, arg2 : Value) -> (Value, Value) rai
 
 ///|
 /// 2D: points([[x1,y1], [x2,y2], [x3,y3],...])
-fn vtk2d_points(arg1 : Value, arg2? : Value = Nil) -> Value raise {
+fn vtk2d_points(arg1 : Value, arg2~ : Value = Nil) -> Value raise {
   let pointsjoined = get_option(q_d_points_joined)
   let pointtype = get_option(q_d_point_type)
   let pointsize = d_float(get_option(q_d_point_size))
@@ -443,9 +482,12 @@ fn vtk2d_points(arg1 : Value, arg2? : Value = Nil) -> Value raise {
   let arrayx_name = get_arrayx_name()
   let arrayy_name = get_arrayy_name()
   let table_name = get_table_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   if share_draw_vtk__trim_key(key) != "" {
-    set(q_ear_vtk_2dkey_counter, num_add(symval(q_ear_vtk_2dkey_counter), Fix(1L)))
+    set(
+      q_ear_vtk_2dkey_counter,
+      num_add(symval(q_ear_vtk_2dkey_counter), Fix(1L)),
+    )
     |> ignore
   }
   // check type of input
@@ -454,18 +496,22 @@ fn vtk2d_points(arg1 : Value, arg2? : Value = Nil) -> Value raise {
   let (x, y) = share_draw__transform_lists2(x, y)
   let ax = vector(list_to_array(x))
   let ay = vector(list_to_array(y))
-  let c255 = () => [
-    share_draw_vtk__c255(first(color)),
-    share_draw_vtk__c255(second(color)),
-    share_draw_vtk__c255(third(color)),
-  ]
+  let c255 = () => {
+    [
+      share_draw_vtk__c255(first(color)),
+      share_draw_vtk__c255(second(color)),
+      share_draw_vtk__c255(third(color)),
+    ]
+  }
   // python code
   str.write_string(share_draw_vtk__f("~a=vtk.vtkFloatArray()~%", [arrayx_name]))
   str.write_string(
     share_draw_vtk__f("~a.SetName(\"~a\")~%", [arrayx_name, arrayx_name]),
   )
   str.write_string(share_draw_vtk__f("~a=vtk.vtkFloatArray()~%", [arrayy_name]))
-  str.write_string(share_draw_vtk__f("~a.SetName(\"~a\")~%", [arrayy_name, key]))
+  str.write_string(
+    share_draw_vtk__f("~a.SetName(\"~a\")~%", [arrayy_name, key]),
+  )
   for i in 0..<n {
     str.write_string(
       share_draw_vtk__f("~a.InsertNextValue(~a)~%", [arrayx_name, aref1(ax, i)]),
@@ -475,14 +521,20 @@ fn vtk2d_points(arg1 : Value, arg2? : Value = Nil) -> Value raise {
     )
   }
   str.write_string(share_draw_vtk__f("~a=vtk.vtkTable()~%", [table_name]))
-  str.write_string(share_draw_vtk__f("~a.AddColumn(~a)~%", [table_name, arrayx_name]))
+  str.write_string(
+    share_draw_vtk__f("~a.AddColumn(~a)~%", [table_name, arrayx_name]),
+  )
   str.write_string(
     share_draw_vtk__f("~a.AddColumn(~a)~%~%", [table_name, arrayy_name]),
   )
   let chart = symval(q_ear_vtk_chart_counter)
   if equal(pointsjoined, t) {
-    str.write_string(share_draw_vtk__f("line = chart~a.AddPlot(~a)~%", [chart, Fix(0L)]))
-    str.write_string(share_draw_vtk__f("line.SetInputData(~a,0,1)~%", [table_name]))
+    str.write_string(
+      share_draw_vtk__f("line = chart~a.AddPlot(~a)~%", [chart, Fix(0L)]),
+    )
+    str.write_string(
+      share_draw_vtk__f("line.SetInputData(~a,0,1)~%", [table_name]),
+    )
     str.write_string(share_draw_vtk__f("line.SetColor(~a,~a,~a,255)~%", c255()))
     str.write_string(share_draw_vtk__f("line.SetWidth(~a)~%", [linewidth]))
     str.write_string(share_draw_vtk__f("#line.SetLegendVisibility(0)~%", []))
@@ -529,9 +581,13 @@ fn vtk2d_points(arg1 : Value, arg2? : Value = Nil) -> Value raise {
         ]),
       )
       str.write_string(share_draw_vtk__f("line.SetInputData(~a,0,1)~%", [tbl]))
-      str.write_string(share_draw_vtk__f("line.SetColor(~a,~a,~a,255)~%", c255()))
+      str.write_string(
+        share_draw_vtk__f("line.SetColor(~a,~a,~a,255)~%", c255()),
+      )
       str.write_string(share_draw_vtk__f("line.SetWidth(~a)~%", [linewidth]))
-      str.write_string(share_draw_vtk__f("#line.SetLegendVisibility(0)~%~%", []))
+      str.write_string(
+        share_draw_vtk__f("#line.SetLegendVisibility(0)~%~%", []),
+      )
     }
   }
   str.write_string(
@@ -540,7 +596,9 @@ fn vtk2d_points(arg1 : Value, arg2? : Value = Nil) -> Value raise {
       Fix(1L),
     ]),
   )
-  str.write_string(share_draw_vtk__f("line.SetInputData(~a,0,1)~%", [table_name]))
+  str.write_string(
+    share_draw_vtk__f("line.SetInputData(~a,0,1)~%", [table_name]),
+  )
   str.write_string(share_draw_vtk__f("line.SetColor(~a,~a,~a,255)~%", c255()))
   str.write_string(share_draw_vtk__f("line.SetWidth(~a)~%", [pointsize]))
   str.write_string(
@@ -552,7 +610,9 @@ fn vtk2d_points(arg1 : Value, arg2? : Value = Nil) -> Value raise {
       },
     ]),
   )
-  let pt_is = (vals : Array[Int]) => vals.iter().any(v => eql(pointtype, int(v)))
+  let pt_is = (vals : Array[Int32]) => {
+    vals.iter().any(v => eql(pointtype, int(v)))
+  }
   let marker = if pt_is([-1, 0]) {
     0
   } else if pt_is([1]) {
@@ -568,7 +628,9 @@ fn vtk2d_points(arg1 : Value, arg2? : Value = Nil) -> Value raise {
   } else {
     3
   }
-  str.write_string(share_draw_vtk__f("line.SetMarkerStyle(~a)~%~%", [int(marker)]))
+  str.write_string(
+    share_draw_vtk__f("line.SetMarkerStyle(~a)~%~%", [int(marker)]),
+  )
   Str(str.to_string())
 }
 
@@ -602,7 +664,7 @@ fn vtk3d_parametric(
   let tmax = d_float(parmax)
   let mut tt = tmin
   let eps = num_div(num_sub(tmax, tmin), num_sub(nticks, Fix(1L)))
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let mut count = -1
   let mut lookup_table_name : Value = Nil
   let mut scalars : Value = Nil
@@ -647,7 +709,9 @@ fn vtk3d_parametric(
   // python code
   str.write_string(share_draw_vtk__f("~a=vtk.vtkPolyData()~%", [source_name]))
   str.write_string(
-    share_draw_vtk__f("~a~%", [vtkpoints_code(points_name, source_name, x, y, z)]),
+    share_draw_vtk__f("~a~%", [
+      vtkpoints_code(points_name, source_name, x, y, z),
+    ]),
   )
   let idx = Collector::new()
   for k in 0..<nt {
@@ -655,7 +719,12 @@ fn vtk3d_parametric(
   }
   str.write_string(
     share_draw_vtk__f("~a~%", [
-      vtkcellarray_code(cellarray_name, source_name, Fix(1L), list1(idx.result())),
+      vtkcellarray_code(
+        cellarray_name,
+        source_name,
+        Fix(1L),
+        list1(idx.result()),
+      ),
     ]),
   )
   str.write_string(share_draw_vtk__f("~a~%", [vtktransform_code(trans_name)]))
@@ -685,14 +754,20 @@ fn vtk3d_parametric(
       ]),
     )
     str.write_string(
-      share_draw_vtk__f("~a~%", [vtkpolydatamapper_code(mapper_name, filter_name, t)]),
+      share_draw_vtk__f("~a~%", [
+        vtkpolydatamapper_code(mapper_name, filter_name, t),
+      ]),
     )
   } else {
     str.write_string(
-      share_draw_vtk__f("~a~%", [vtkpolydatamapper_code(mapper_name, filter_name, t)]),
+      share_draw_vtk__f("~a~%", [
+        vtkpolydatamapper_code(mapper_name, filter_name, t),
+      ]),
     )
   }
-  str.write_string(share_draw_vtk__f("bounds.append(~a.GetBounds())~%", [mapper_name]))
+  str.write_string(
+    share_draw_vtk__f("bounds.append(~a.GetBounds())~%", [mapper_name]),
+  )
   str.write_string(
     share_draw_vtk__f("~a~%", [
       vtkactor_code(actor_name, Nil, color, opacity, linewidth, wiredsurface),
@@ -710,7 +785,9 @@ fn vtk3d_parametric(
       ]),
     )
     str.write_string(
-      share_draw_vtk__f("~a.SetLookupTable(~a)~%", [mapper_name, lookup_table_name]),
+      share_draw_vtk__f("~a.SetLookupTable(~a)~%", [
+        mapper_name, lookup_table_name,
+      ]),
     )
     sethash(
       symval(q_ear_vtk_extract_counter),
@@ -750,18 +827,24 @@ fn vtk2d_parametric(
   let table_name = get_table_name()
   let tmin = d_float(parmin)
   let tmax = d_float(parmax)
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let b1 = bind(q_d_numer, t)
   defer unbind(b1)
   let eps = num_div(num_sub(tmax, tmin), num_sub(d_float(nticks), Fix(1L)))
   let mut tt = d_float(parmin)
-  let b2 = bind(share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart))
+  let b2 = bind(
+    share_draw__q_plot_realpart,
+    symval(share_draw__q_plot_realpart),
+  )
   defer unbind(b2)
   if num_lt(tmax, tmin) {
     merr("draw2d (parametric): illegal range", []) |> ignore
   }
   if share_draw_vtk__trim_key(key) != "" {
-    set(q_ear_vtk_2dkey_counter, num_add(symval(q_ear_vtk_2dkey_counter), Fix(1L)))
+    set(
+      q_ear_vtk_2dkey_counter,
+      num_add(symval(q_ear_vtk_2dkey_counter), Fix(1L)),
+    )
     |> ignore
   }
   if !share_draw_vtk__subsetp_like(
@@ -795,7 +878,9 @@ fn vtk2d_parametric(
     share_draw_vtk__f("~a.SetName(\"~a\")~%", [arrayx_name, arrayx_name]),
   )
   str.write_string(share_draw_vtk__f("~a=vtk.vtkFloatArray()~%", [arrayy_name]))
-  str.write_string(share_draw_vtk__f("~a.SetName(\"~a\")~%", [arrayy_name, key]))
+  str.write_string(
+    share_draw_vtk__f("~a.SetName(\"~a\")~%", [arrayy_name, key]),
+  )
   let mut i = 0
   while i < result.length() {
     str.write_string(
@@ -807,12 +892,20 @@ fn vtk2d_parametric(
     i = i + 2
   }
   str.write_string(share_draw_vtk__f("~a=vtk.vtkTable()~%", [table_name]))
-  str.write_string(share_draw_vtk__f("~a.AddColumn(~a)~%", [table_name, arrayx_name]))
-  str.write_string(share_draw_vtk__f("~a.AddColumn(~a)~%", [table_name, arrayy_name]))
   str.write_string(
-    share_draw_vtk__f("line=chart~a.AddPlot(0)~%", [symval(q_ear_vtk_chart_counter)]),
+    share_draw_vtk__f("~a.AddColumn(~a)~%", [table_name, arrayx_name]),
   )
-  str.write_string(share_draw_vtk__f("line.SetInputData(~a,0,1)~%", [table_name]))
+  str.write_string(
+    share_draw_vtk__f("~a.AddColumn(~a)~%", [table_name, arrayy_name]),
+  )
+  str.write_string(
+    share_draw_vtk__f("line=chart~a.AddPlot(0)~%", [
+      symval(q_ear_vtk_chart_counter),
+    ]),
+  )
+  str.write_string(
+    share_draw_vtk__f("line.SetInputData(~a,0,1)~%", [table_name]),
+  )
   str.write_string(
     share_draw_vtk__f("line.SetColor(~a,~a,~a,255)~%", [
       share_draw_vtk__c255(first(color)),
@@ -887,7 +980,7 @@ fn vtk3d_parametric_surface(
   let actor_name = get_actor_name()
   let trans_name = get_trans_name()
   let filter_name = get_filter_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let mut scalars2_count = -1
   let mut scalars_count = -1
   let nx = to_int(xu_grid) + 1
@@ -898,9 +991,15 @@ fn vtk3d_parametric_surface(
   let mut scalars : Value = Nil
   let mut scalars2 : Value = Nil
   let mut lookup_table_name : Value = Nil
-  check_enhanced3d_model(Str("parametric_surface"), share_draw_vtk__ints([0, 2, 3, 99]))
+  check_enhanced3d_model(
+    Str("parametric_surface"),
+    share_draw_vtk__ints([0, 2, 3, 99]),
+  )
   |> ignore
-  check_isolines_model(Str("parametric_surface"), share_draw_vtk__ints([0, 2, 3, 99]))
+  check_isolines_model(
+    Str("parametric_surface"),
+    share_draw_vtk__ints([0, 2, 3, 99]),
+  )
   |> ignore
   if share_draw_vtk__e3d() == 99 {
     update_enhanced3d_expression(list([list1(q_mlist), par1, par2])) |> ignore
@@ -941,7 +1040,8 @@ fn vtk3d_parametric_surface(
       match share_draw_vtk__e3d() {
         2 | 99 => {
           scalars_count = scalars_count + 1
-          aset1(scalars, scalars_count, share_draw_vtk__e3d_fun([uu, vv])) |> ignore
+          aset1(scalars, scalars_count, share_draw_vtk__e3d_fun([uu, vv]))
+          |> ignore
         }
         3 => {
           scalars_count = scalars_count + 1
@@ -991,8 +1091,8 @@ fn vtk3d_parametric_surface(
     wiredsurface,
   )
   share_draw_vtk__surface_tail(
-    str, mapper_name, source_name, points_name, filter_name, lookup_table_name,
-    scalars, scalars2, linewidth,
+    str, mapper_name, source_name, points_name, filter_name, lookup_table_name, scalars,
+    scalars2, linewidth,
   )
   Str(str.to_string())
 }
@@ -1087,7 +1187,7 @@ fn vtk3d_explicit(
   let actor_name = get_actor_name()
   let trans_name = get_trans_name()
   let filter_name = get_filter_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let b = bind(q_d_numer, t)
   defer unbind(b)
   let mut count = -1
@@ -1108,7 +1208,10 @@ fn vtk3d_explicit(
   if share_draw_vtk__iso() == 99 {
     update_isolines_expression(list([list1(q_mlist), par1, par2])) |> ignore
   }
-  let fcn = share_draw__coerce_float_fun(fcn, list([list1(q_mlist), par1, par2]))
+  let fcn = share_draw__coerce_float_fun(
+    fcn,
+    list([list1(q_mlist), par1, par2]),
+  )
   let x = make_array([nx * ny], elt="flonum")
   let y = make_array([nx * ny], elt="flonum")
   let z = make_array([nx * ny], elt="flonum")
@@ -1135,7 +1238,8 @@ fn vtk3d_explicit(
       match share_draw_vtk__e3d() {
         2 | 99 => {
           scalars_count = scalars_count + 1
-          aset1(scalars, scalars_count, share_draw_vtk__e3d_fun([xx, yy])) |> ignore
+          aset1(scalars, scalars_count, share_draw_vtk__e3d_fun([xx, yy]))
+          |> ignore
         }
         3 => {
           scalars_count = scalars_count + 1
@@ -1185,8 +1289,8 @@ fn vtk3d_explicit(
     wiredsurface,
   )
   share_draw_vtk__surface_tail(
-    str, mapper_name, source_name, points_name, filter_name, lookup_table_name,
-    scalars, scalars2, linewidth,
+    str, mapper_name, source_name, points_name, filter_name, lookup_table_name, scalars,
+    scalars2, linewidth,
   )
   Str(str.to_string())
 }
@@ -1215,8 +1319,11 @@ fn vtk2d_explicit(
   let arrayx_name = get_arrayx_name()
   let arrayy_name = get_arrayy_name()
   let table_name = get_table_name()
-  let str = StringBuilder::new()
-  let b1 = bind(share_draw__q_plot_realpart, symval(share_draw__q_plot_realpart))
+  let str = StringBuilder::StringBuilder()
+  let b1 = bind(
+    share_draw__q_plot_realpart,
+    symval(share_draw__q_plot_realpart),
+  )
   defer unbind(b1)
   let b2 = bind(q_d_numer, t)
   defer unbind(b2)
@@ -1225,7 +1332,10 @@ fn vtk2d_explicit(
     merr("draw2d (explicit): illegal range", []) |> ignore
   }
   if share_draw_vtk__trim_key(key) != "" {
-    set(q_ear_vtk_2dkey_counter, num_add(symval(q_ear_vtk_2dkey_counter), Fix(1L)))
+    set(
+      q_ear_vtk_2dkey_counter,
+      num_add(symval(q_ear_vtk_2dkey_counter), Fix(1L)),
+    )
     |> ignore
   }
   if get_option(q_d_logx).truthy() {
@@ -1287,7 +1397,8 @@ fn vtk2d_explicit(
           item = it
         }
       }
-      merr("draw2d (explicit): non defined variable in term ~M", [item]) |> ignore
+      merr("draw2d (explicit): non defined variable in term ~M", [item])
+      |> ignore
     }
     if result is Cons(_) {
       sublst = cddr(sublst)
@@ -1346,7 +1457,9 @@ fn vtk2d_explicit(
     share_draw_vtk__f("~a.SetName(\"~a\")~%", [arrayx_name, arrayx_name]),
   )
   str.write_string(share_draw_vtk__f("~a=vtk.vtkFloatArray()~%", [arrayy_name]))
-  str.write_string(share_draw_vtk__f("~a.SetName(\"~a\")~%", [arrayy_name, key]))
+  str.write_string(
+    share_draw_vtk__f("~a.SetName(\"~a\")~%", [arrayy_name, key]),
+  )
   let mut i = 0
   while i < length(result) {
     if !equal(aref1(result_array, i + 1), t) {
@@ -1368,8 +1481,12 @@ fn vtk2d_explicit(
     i = i + 2
   }
   str.write_string(share_draw_vtk__f("~a=vtk.vtkTable()~%", [table_name]))
-  str.write_string(share_draw_vtk__f("~a.AddColumn(~a)~%", [table_name, arrayx_name]))
-  str.write_string(share_draw_vtk__f("~a.AddColumn(~a)~%", [table_name, arrayy_name]))
+  str.write_string(
+    share_draw_vtk__f("~a.AddColumn(~a)~%", [table_name, arrayx_name]),
+  )
+  str.write_string(
+    share_draw_vtk__f("~a.AddColumn(~a)~%", [table_name, arrayy_name]),
+  )
   str.write_string(
     share_draw_vtk__f("line=chart~a.AddPlot(~a)~%", [
       symval(q_ear_vtk_chart_counter),
@@ -1380,7 +1497,9 @@ fn vtk2d_explicit(
       },
     ]),
   )
-  str.write_string(share_draw_vtk__f("line.SetInputData(~a,0,1)~%", [table_name]))
+  str.write_string(
+    share_draw_vtk__f("line.SetInputData(~a,0,1)~%", [table_name]),
+  )
   let col = if get_option(q_d_filled_func).truthy() { fillcolor } else { color }
   str.write_string(
     share_draw_vtk__f("line.SetColor(~a,~a,~a,255)~%", [
@@ -1422,7 +1541,7 @@ fn vtk3d_elevation_grid(
   let actor_name = get_actor_name()
   let trans_name = get_trans_name()
   let filter_name = get_filter_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let mut yi = num_add(fy0, fheight)
   let mut count = -1
   let mut scalars : Value = Nil
@@ -1466,7 +1585,8 @@ fn vtk3d_elevation_grid(
       match share_draw_vtk__e3d() {
         2 => {
           scalars_count = scalars_count + 1
-          aset1(scalars, scalars_count, share_draw_vtk__e3d_fun([xx, yy])) |> ignore
+          aset1(scalars, scalars_count, share_draw_vtk__e3d_fun([xx, yy]))
+          |> ignore
         }
         3 => {
           scalars_count = scalars_count + 1
@@ -1516,8 +1636,8 @@ fn vtk3d_elevation_grid(
     wiredsurface,
   )
   share_draw_vtk__surface_tail(
-    str, mapper_name, source_name, points_name, filter_name, lookup_table_name,
-    scalars, scalars2, linewidth,
+    str, mapper_name, source_name, points_name, filter_name, lookup_table_name, scalars,
+    scalars2, linewidth,
   )
   Str(str.to_string())
 }
@@ -1569,18 +1689,20 @@ fn vtk3d_implicit(
   let actor_name = get_actor_name()
   let trans_name = get_trans_name()
   let filter_name = get_filter_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let mut scalars : Value = Nil
   let mut scalars2 : Value = Nil
   check_enhanced3d_model(Str("implicit"), share_draw_vtk__ints([0, 3, 99]))
   |> ignore
-  check_isolines_model(Str("implicit"), share_draw_vtk__ints([0, 3, 99])) |> ignore
+  check_isolines_model(Str("implicit"), share_draw_vtk__ints([0, 3, 99]))
+  |> ignore
   if share_draw_vtk__e3d() == 99 {
     update_enhanced3d_expression(list([list1(q_mlist), par1, par2, par3]))
     |> ignore
   }
   if share_draw_vtk__iso() == 99 {
-    update_isolines_expression(list([list1(q_mlist), par1, par2, par3])) |> ignore
+    update_isolines_expression(list([list1(q_mlist), par1, par2, par3]))
+    |> ignore
   }
   let vertices = find_triangles(
     expr, par1, fxmin, fxmax, par2, fymin, fymax, par3, fzmin, fzmax,
@@ -1642,8 +1764,8 @@ fn vtk3d_implicit(
     wiredsurface,
   )
   share_draw_vtk__surface_tail(
-    str, mapper_name, source_name, points_name, filter_name, lookup_table_name,
-    scalars, scalars2, linewidth,
+    str, mapper_name, source_name, points_name, filter_name, lookup_table_name, scalars,
+    scalars2, linewidth,
   )
   Str(str.to_string())
 }
@@ -1680,11 +1802,15 @@ fn vtk3d_label(lab : Value) -> Value raise {
         ]) +
         share_draw_vtk__f("~a.ScalarVisibilityOff()~%", [polydatamapper_name]) +
         share_draw_vtk__f("~a=vtk.vtkFollower()~%", [labelactor_name]) +
-        share_draw_vtk__f("~a.SetMapper(~a)~%", [labelactor_name, polydatamapper_name]) +
+        share_draw_vtk__f("~a.SetMapper(~a)~%", [
+          labelactor_name, polydatamapper_name,
+        ]) +
         share_draw_vtk__f("~a.SetScale(~a,~a,~a)~%", [
           labelactor_name, font_size, font_size, font_size,
         ]) +
-        share_draw_vtk__f("~a.AddPosition(~a,~a,~a)~%", [labelactor_name, fx, fy, fz]) +
+        share_draw_vtk__f("~a.AddPosition(~a,~a,~a)~%", [
+          labelactor_name, fx, fy, fz,
+        ]) +
         share_draw_vtk__f("~a.GetProperty().SetColor(~a,~a,~a)~%~%", [
           labelactor_name,
           first(colist),
@@ -1743,7 +1869,7 @@ fn vtk3d_tube(
   let filter_name = get_filter_name()
   let mapper_name = get_mapper_name()
   let actor_name = get_actor_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let mut count = -1
   let mut scalars : Value = Nil
   let mut scalars2 : Value = Nil
@@ -1774,8 +1900,10 @@ fn vtk3d_tube(
     ) {
     merr("draw3d (tube): non defined variable", []) |> ignore
   }
-  check_enhanced3d_model(Str("tube"), share_draw_vtk__ints([0, 1, 3, 99])) |> ignore
-  check_isolines_model(Str("tube"), share_draw_vtk__ints([0, 1, 3, 99])) |> ignore
+  check_enhanced3d_model(Str("tube"), share_draw_vtk__ints([0, 1, 3, 99]))
+  |> ignore
+  check_isolines_model(Str("tube"), share_draw_vtk__ints([0, 1, 3, 99]))
+  |> ignore
   if share_draw_vtk__e3d() == 99 {
     update_enhanced3d_expression(list2(list1(q_mlist), par)) |> ignore
   }
@@ -1797,7 +1925,7 @@ fn vtk3d_tube(
     scalars2 = make_array([nu * nv], elt="flonum")
   }
   // macro VTK-CHECK-TUBE-EXTREME
-  let check_tube_extreme = (ex : Int, cx : Value, cy : Value, cz : Value) => {
+  let check_tube_extreme = (ex : Int32, cx : Value, cy : Value, cz : Value) => {
     if equal(nth(ex, get_option(q_d_capping)), t) {
       let mut cxx = cx
       let mut cyy = cy
@@ -1812,11 +1940,16 @@ fn vtk3d_tube(
         match share_draw_vtk__e3d() {
           1 | 99 => {
             scalars_count = scalars_count + 1
-            aset1(scalars, scalars_count, share_draw_vtk__e3d_fun([tt])) |> ignore
+            aset1(scalars, scalars_count, share_draw_vtk__e3d_fun([tt]))
+            |> ignore
           }
           3 => {
             scalars_count = scalars_count + 1
-            aset1(scalars, scalars_count, share_draw_vtk__e3d_fun([cxx, cyy, czz]))
+            aset1(
+              scalars,
+              scalars_count,
+              share_draw_vtk__e3d_fun([cxx, cyy, czz]),
+            )
             |> ignore
           }
           _ => ()
@@ -1860,7 +1993,9 @@ fn vtk3d_tube(
     }
     let r = funcall(radius, [tt])
     // calculate the unitary normal vector
-    let mut module_ = lsqrt(num_sum([num_mul(nx, nx), num_mul(ny, ny), num_mul(nz, nz)]))
+    let mut module_ = lsqrt(
+      num_sum([num_mul(nx, nx), num_mul(ny, ny), num_mul(nz, nz)]),
+    )
     nx = num_div(nx, module_)
     ny = num_div(ny, module_)
     nz = num_div(nz, module_)
@@ -1920,7 +2055,8 @@ fn vtk3d_tube(
         match share_draw_vtk__e3d() {
           1 | 99 => {
             scalars_count = scalars_count + 1
-            aset1(scalars, scalars_count, share_draw_vtk__e3d_fun([tt])) |> ignore
+            aset1(scalars, scalars_count, share_draw_vtk__e3d_fun([tt]))
+            |> ignore
           }
           3 => {
             scalars_count = scalars_count + 1
@@ -1935,11 +2071,16 @@ fn vtk3d_tube(
         match share_draw_vtk__iso() {
           1 | 99 => {
             scalars2_count = scalars2_count + 1
-            aset1(scalars2, scalars2_count, share_draw_vtk__iso_fun([tt])) |> ignore
+            aset1(scalars2, scalars2_count, share_draw_vtk__iso_fun([tt]))
+            |> ignore
           }
           3 => {
             scalars2_count = scalars2_count + 1
-            aset1(scalars2, scalars2_count, share_draw_vtk__iso_fun([xx, yy, zz]))
+            aset1(
+              scalars2,
+              scalars2_count,
+              share_draw_vtk__iso_fun([xx, yy, zz]),
+            )
             |> ignore
           }
           _ => ()
@@ -1973,8 +2114,8 @@ fn vtk3d_tube(
     wiredsurface,
   )
   share_draw_vtk__surface_tail(
-    str, mapper_name, source_name, points_name, filter_name, lookup_table_name,
-    scalars, scalars2, linewidth,
+    str, mapper_name, source_name, points_name, filter_name, lookup_table_name, scalars,
+    scalars2, linewidth,
   )
   Str(str.to_string())
 }
@@ -2067,7 +2208,10 @@ fn make_vtk_scene_2d(args : Value) -> Value raise {
     }
   }
   // scene allocation
-  set(q_ear_allocations, cons(get_option(q_d_allocation), symval(q_ear_allocations)))
+  set(
+    q_ear_allocations,
+    cons(get_option(q_d_allocation), symval(q_ear_allocations)),
+  )
   |> ignore
   let s1 = lstring(vtkchartxy_code(chart_name))
   Str(s1 + objects + lstring(vtkrenderer2d_code(chart_name, renderer_name)))
@@ -2200,9 +2344,12 @@ fn make_vtk_scene_3d(args : Value) -> Value raise {
     }
   }
   // scene allocation
-  set(q_ear_allocations, cons(get_option(q_d_allocation), symval(q_ear_allocations)))
+  set(
+    q_ear_allocations,
+    cons(get_option(q_d_allocation), symval(q_ear_allocations)),
+  )
   |> ignore
-  let s = StringBuilder::new()
+  let s = StringBuilder::StringBuilder()
   s.write_string(objects)
   if num_gt(symval(q_ear_vtk_extract_counter), Fix(0L)) {
     s.write_string(lstring(scenebounds()))
@@ -2229,7 +2376,9 @@ fn make_vtk_scene_3d(args : Value) -> Value raise {
   s.write_string(lstring(vtktextproperty_code(textproperty_name)))
   s.write_string(
     lstring(
-      vtkcubeaxesactor2d_code(cubeaxesactor2d_name, appenddata_name, textproperty_name),
+      vtkcubeaxesactor2d_code(
+        cubeaxesactor2d_name, appenddata_name, textproperty_name,
+      ),
     ),
   )
   s.write_string(
@@ -2258,18 +2407,19 @@ fn draw_vtk(args : Value) -> Value raise {
   ini_local_option_variables() |> ignore
   user_defaults() |> ignore
   set(q_ear_allocations, Nil) |> ignore
-  for c in [
-    q_ear_vtk_appenddata_counter, q_ear_vtk_extract_counter, q_ear_vtk_outline_counter,
-    q_ear_vtk_polydatamapper_counter, q_ear_vtk_outlineactor_counter, q_ear_vtk_textproperty_counter,
-    q_ear_vtk_cubeaxesactor2d_counter, q_ear_vtk_camera_counter, q_ear_vtk_renderer_counter,
-    q_ear_vtk_source_counter, q_ear_vtk_mapper_counter, q_ear_vtk_actor_counter,
-    q_ear_vtk_labelactor_counter, q_ear_vtk_trans_counter, q_ear_vtk_filter_counter,
-    q_ear_vtk_data_file_counter, q_ear_vtk_floatarray_counter, q_ear_vtk_points_counter,
-    q_ear_vtk_glyphpoints_counter, q_ear_vtk_polydata_counter, q_ear_vtk_cellarray_counter,
-    q_ear_vtk_solidsource_counter, q_ear_vtk_triangle_counter, q_ear_vtk_label_counter,
-    q_ear_vtk_chart_counter, q_ear_vtk_table_counter, q_ear_vtk_arrayx_counter,
-    q_ear_vtk_arrayy_counter, q_ear_vtk_2dkey_counter, q_ear_vtk_isolines_counter,
-  ] {
+  for
+    c in [
+      q_ear_vtk_appenddata_counter, q_ear_vtk_extract_counter, q_ear_vtk_outline_counter,
+      q_ear_vtk_polydatamapper_counter, q_ear_vtk_outlineactor_counter, q_ear_vtk_textproperty_counter,
+      q_ear_vtk_cubeaxesactor2d_counter, q_ear_vtk_camera_counter, q_ear_vtk_renderer_counter,
+      q_ear_vtk_source_counter, q_ear_vtk_mapper_counter, q_ear_vtk_actor_counter,
+      q_ear_vtk_labelactor_counter, q_ear_vtk_trans_counter, q_ear_vtk_filter_counter,
+      q_ear_vtk_data_file_counter, q_ear_vtk_floatarray_counter, q_ear_vtk_points_counter,
+      q_ear_vtk_glyphpoints_counter, q_ear_vtk_polydata_counter, q_ear_vtk_cellarray_counter,
+      q_ear_vtk_solidsource_counter, q_ear_vtk_triangle_counter, q_ear_vtk_label_counter,
+      q_ear_vtk_chart_counter, q_ear_vtk_table_counter, q_ear_vtk_arrayx_counter,
+      q_ear_vtk_arrayy_counter, q_ear_vtk_2dkey_counter, q_ear_vtk_isolines_counter,
+    ] {
     set(c, Fix(0L)) |> ignore
   }
   set(q_ear_lookup_tables, Nil) |> ignore
@@ -2304,7 +2454,7 @@ fn draw_vtk(args : Value) -> Value raise {
   let gfn = share_draw__plot_temp_file(
     format(Nil, "maxout~d.py", [share_draw__getpid()]),
   )
-  let cmdstorage = StringBuilder::new()
+  let cmdstorage = StringBuilder::StringBuilder()
   // pull in required packages
   cmdstorage.write_string(
     share_draw_vtk__f("~a~%~a~%~%~a~%~a~%~%~a~%~%", [

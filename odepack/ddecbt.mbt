@@ -2,23 +2,34 @@
 // share/odepack/src/ddecbt.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DDECBT (share/odepack/src/ddecbt.lisp).
-pub fn ddecbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedArray[Double], b_off : Int, c : FixedArray[Double], c_off : Int, ip : FixedArray[Int], ip_off : Int, ier : Int) -> Int {
+pub fn ddecbt(
+  m : Int32,
+  n : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  c : FixedArray[Double],
+  c_off : Int32,
+  ip : FixedArray[Int32],
+  ip_off : Int32,
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
   let mut dp : Double = 0.0
-  let mut nm1 : Int = 0
-  let mut nm2 : Int = 0
-  let mut km1 : Int = 0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
+  let mut nm1 : Int32 = 0
+  let mut nm2 : Int32 = 0
+  let mut km1 : Int32 = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        if (m < 1) || (n < 4) {
+        if m < 1 || n < 4 {
           pc2 = 2
           continue tb1~
         }
@@ -34,8 +45,28 @@ pub fn ddecbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         let mut cnt4 = i_max(0, (m - 1 + 1) / 1)
         j = 1
         while cnt4 > 0 {
-          dgesl(a, a_off, m, m, ip, ip_off, b, b_off + ((1 - 1) + m * ((j - 1) + m * (1 - 1))), 0)
-          dgesl(a, a_off, m, m, ip, ip_off, c, c_off + ((1 - 1) + m * ((j - 1) + m * (1 - 1))), 0)
+          dgesl(
+            a,
+            a_off,
+            m,
+            m,
+            ip,
+            ip_off,
+            b,
+            b_off + (1 - 1 + m * (j - 1 + m * (1 - 1))),
+            0,
+          )
+          dgesl(
+            a,
+            a_off,
+            m,
+            m,
+            ip,
+            ip_off,
+            c,
+            c_off + (1 - 1 + m * (j - 1 + m * (1 - 1))),
+            0,
+          )
           j = j + 1
           cnt4 = cnt4 - 1
         }
@@ -45,8 +76,18 @@ pub fn ddecbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           let mut cnt6 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt6 > 0 {
-            dp = ddot(m, c, c_off + ((i - 1) + m * ((1 - 1) + m * (2 - 1))), m, c, c_off + ((1 - 1) + m * ((j - 1) + m * (1 - 1))), 1)
-            b[b_off + ((i - 1) + m * ((j - 1) + m * (2 - 1)))] = b[b_off + ((i - 1) + m * ((j - 1) + m * (2 - 1)))] - dp
+            dp = ddot(
+              m,
+              c,
+              c_off + (i - 1 + m * (1 - 1 + m * (2 - 1))),
+              m,
+              c,
+              c_off + (1 - 1 + m * (j - 1 + m * (1 - 1))),
+              1,
+            )
+            b[b_off + (i - 1 + m * (j - 1 + m * (2 - 1)))] = b[b_off +
+              (i - 1 + m * (j - 1 + m * (2 - 1)))] -
+              dp
             i = i + 1
             cnt6 = cnt6 - 1
           }
@@ -63,15 +104,33 @@ pub fn ddecbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
             let mut cnt9 = i_max(0, (m - 1 + 1) / 1)
             i = 1
             while cnt9 > 0 {
-              dp = ddot(m, c, c_off + ((i - 1) + m * ((1 - 1) + m * (k - 1))), m, b, b_off + ((1 - 1) + m * ((j - 1) + m * (km1 - 1))), 1)
-              a[a_off + ((i - 1) + m * ((j - 1) + m * (k - 1)))] = a[a_off + ((i - 1) + m * ((j - 1) + m * (k - 1)))] - dp
+              dp = ddot(
+                m,
+                c,
+                c_off + (i - 1 + m * (1 - 1 + m * (k - 1))),
+                m,
+                b,
+                b_off + (1 - 1 + m * (j - 1 + m * (km1 - 1))),
+                1,
+              )
+              a[a_off + (i - 1 + m * (j - 1 + m * (k - 1)))] = a[a_off +
+                (i - 1 + m * (j - 1 + m * (k - 1)))] -
+                dp
               i = i + 1
               cnt9 = cnt9 - 1
             }
             j = j + 1
             cnt8 = cnt8 - 1
           }
-          let mv10 = dgefa(a, a_off + ((1 - 1) + m * ((1 - 1) + m * (k - 1))), m, m, ip, ip_off + ((1 - 1) + m * (k - 1)), ier)
+          let mv10 = dgefa(
+            a,
+            a_off + (1 - 1 + m * (1 - 1 + m * (k - 1))),
+            m,
+            m,
+            ip,
+            ip_off + (1 - 1 + m * (k - 1)),
+            ier,
+          )
           ier = mv10
           if ier != 0 {
             pc2 = 1
@@ -80,7 +139,17 @@ pub fn ddecbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           let mut cnt11 = i_max(0, (m - 1 + 1) / 1)
           j = 1
           while cnt11 > 0 {
-            dgesl(a, a_off + ((1 - 1) + m * ((1 - 1) + m * (k - 1))), m, m, ip, ip_off + ((1 - 1) + m * (k - 1)), b, b_off + ((1 - 1) + m * ((j - 1) + m * (k - 1))), 0)
+            dgesl(
+              a,
+              a_off + (1 - 1 + m * (1 - 1 + m * (k - 1))),
+              m,
+              m,
+              ip,
+              ip_off + (1 - 1 + m * (k - 1)),
+              b,
+              b_off + (1 - 1 + m * (j - 1 + m * (k - 1))),
+              0,
+            )
             j = j + 1
             cnt11 = cnt11 - 1
           }
@@ -93,8 +162,18 @@ pub fn ddecbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           let mut cnt13 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt13 > 0 {
-            dp = ddot(m, b, b_off + ((i - 1) + m * ((1 - 1) + m * (n - 1))), m, b, b_off + ((1 - 1) + m * ((j - 1) + m * (nm2 - 1))), 1)
-            c[c_off + ((i - 1) + m * ((j - 1) + m * (n - 1)))] = c[c_off + ((i - 1) + m * ((j - 1) + m * (n - 1)))] - dp
+            dp = ddot(
+              m,
+              b,
+              b_off + (i - 1 + m * (1 - 1 + m * (n - 1))),
+              m,
+              b,
+              b_off + (1 - 1 + m * (j - 1 + m * (nm2 - 1))),
+              1,
+            )
+            c[c_off + (i - 1 + m * (j - 1 + m * (n - 1)))] = c[c_off +
+              (i - 1 + m * (j - 1 + m * (n - 1)))] -
+              dp
             i = i + 1
             cnt13 = cnt13 - 1
           }
@@ -107,15 +186,33 @@ pub fn ddecbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
           let mut cnt15 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt15 > 0 {
-            dp = ddot(m, c, c_off + ((i - 1) + m * ((1 - 1) + m * (n - 1))), m, b, b_off + ((1 - 1) + m * ((j - 1) + m * (nm1 - 1))), 1)
-            a[a_off + ((i - 1) + m * ((j - 1) + m * (n - 1)))] = a[a_off + ((i - 1) + m * ((j - 1) + m * (n - 1)))] - dp
+            dp = ddot(
+              m,
+              c,
+              c_off + (i - 1 + m * (1 - 1 + m * (n - 1))),
+              m,
+              b,
+              b_off + (1 - 1 + m * (j - 1 + m * (nm1 - 1))),
+              1,
+            )
+            a[a_off + (i - 1 + m * (j - 1 + m * (n - 1)))] = a[a_off +
+              (i - 1 + m * (j - 1 + m * (n - 1)))] -
+              dp
             i = i + 1
             cnt15 = cnt15 - 1
           }
           j = j + 1
           cnt14 = cnt14 - 1
         }
-        let mv16 = dgefa(a, a_off + ((1 - 1) + m * ((1 - 1) + m * (n - 1))), m, m, ip, ip_off + ((1 - 1) + m * (n - 1)), ier)
+        let mv16 = dgefa(
+          a,
+          a_off + (1 - 1 + m * (1 - 1 + m * (n - 1))),
+          m,
+          m,
+          ip,
+          ip_off + (1 - 1 + m * (n - 1)),
+          ier,
+        )
         ier = mv16
         k = n
         if ier != 0 {
@@ -132,9 +229,7 @@ pub fn ddecbt(m : Int, n : Int, a : FixedArray[Double], a_off : Int, b : FixedAr
         ier = -1
         return ier
       }
-      3 => {
-        return ier
-      }
+      3 => return ier
       _ => panic()
     }
   }

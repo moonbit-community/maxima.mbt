@@ -70,10 +70,7 @@ fn mnlogp(pot : Value) -> Value raise {
     cdddr(pot) is Nil &&
     (
       maxima_integerp(cadr(pot)).truthy() ||
-      (
-        symval(q_d__pcte_to_numlog).truthy() &&
-        d_numberp(cadr(pot)).truthy()
-      )
+      (symval(q_d__pcte_to_numlog).truthy() && d_numberp(cadr(pot)).truthy())
     ) {
     power(cadr(caddr(pot)), cadr(pot))
   } else {
@@ -142,9 +139,7 @@ fn zerores(r1 : Value, r2 : Value) -> Value raise {
 
 ///|
 fn evnump(n : Value) -> Value raise {
-  lbool(
-    (integerp(n) && evenp(n)) || (ratnump(n).truthy() && evenp(cadr(n))),
-  )
+  lbool((integerp(n) && evenp(n)) || (ratnump(n).truthy() && evenp(cadr(n))))
 }
 
 ///|
@@ -159,9 +154,7 @@ fn simplexpon(e : Value) -> Value raise {
     r
   } else {
     lbool(
-      eq(symval(q_d_domain), q_d_real) &&
-      ratnump(e).truthy() &&
-      oddp(caddr(e)),
+      eq(symval(q_d_domain), q_d_real) && ratnump(e).truthy() && oddp(caddr(e)),
     )
   }
 }
@@ -199,10 +192,12 @@ fn neg_real_root_p(base : Value, inner : Value, e : Value) -> Value raise {
 
 ///|
 fn neg_principal_power(base : Value, e : Value) -> Value raise {
-  with_special(q_d__pctemode, t, () => mul2(
-    power(neg(base), e),
-    power_star(q_d__pcte, list([list1(q_mtimes), e, q_d__pctpi, q_d__pcti])),
-  ))
+  with_special(q_d__pctemode, t, () => {
+    mul2(
+      power(neg(base), e),
+      power_star(q_d__pcte, list([list1(q_mtimes), e, q_d__pctpi, q_d__pcti])),
+    )
+  })
 }
 
 ///|
@@ -364,9 +359,7 @@ fn great(x : Value, y : Value) -> Value raise {
     ordfna(x, y)
   } else if eq(caar(x), q_rat) {
     if eq(caar(y), q_rat) {
-      lbool(
-        num_gt(num_mul(caddr(y), cadr(x)), num_mul(caddr(x), cadr(y))),
-      )
+      lbool(num_gt(num_mul(caddr(y), cadr(x)), num_mul(caddr(x), cadr(y))))
     } else {
       Nil
     }
@@ -385,7 +378,9 @@ fn great(x : Value, y : Value) -> Value raise {
   } else if simp__ordfn_op_p(caar(x)) || simp__ordfn_op_p(caar(y)) {
     ordfn(x, y)
   } else if eq(caar(x), q_mrat) || eq(caar(y), q_mrat) {
-    raise LispError::SimpleError("GREAT: internal error: unexpected MRAT argument")
+    raise LispError::SimpleError(
+      "GREAT: internal error: unexpected MRAT argument",
+    )
   } else {
     let mut x1 = margs(x)
     let mut y1 = margs(y)
@@ -504,13 +499,11 @@ fn ordlist(a : Value, b : Value, cx : Value, cy : Value) -> Value raise {
       }
     } else if l2 == 0 {
       return lbool(
-        !(
-          if eq(cx, cy) && l1 == 1 {
-            great(if eq(cy, q_mplus) { Fix(0L) } else { Fix(1L) }, car(a))
-          } else {
-            Nil
-          }
-        ).truthy(),
+        !(if eq(cx, cy) && l1 == 1 {
+          great(if eq(cy, q_mplus) { Fix(0L) } else { Fix(1L) }, car(a))
+        } else {
+          Nil
+        }).truthy(),
       )
     }
     let c = av[l1 - 1]
@@ -881,15 +874,17 @@ fn nrthk(in_ : Value, nth_root : Value) -> Value raise {
         Fix(-1L)
       }
     } else if symval(q_d_m1pbranch).truthy() {
-      with_special(q_d__pctemode, t, () => power_star(
-        q_d__pcte,
-        list([
-          list1(q_mtimes),
-          list3(list1(q_rat), Fix(1L), nth_root),
-          q_d__pctpi,
-          q_d__pcti,
-        ]),
-      ))
+      with_special(q_d__pctemode, t, () => {
+        power_star(
+          q_d__pcte,
+          list([
+            list1(q_mtimes),
+            list3(list1(q_rat), Fix(1L), nth_root),
+            q_d__pctpi,
+            q_d__pcti,
+          ]),
+        )
+      })
     } else {
       simp__nrthk2(Fix(-1L), nth_root)
     }
@@ -915,7 +910,12 @@ fn simp__quotient(a : Value, b : Value) -> Value raise {
 /// Computes the NTH-ROOT of X
 fn simpnrt(x : Value, nth_root : Value) -> Value raise {
   with_specials(
-    [(q_varlist, Nil), (q_genvar, Nil), (q_d_factorflag, Nil), (q_d_dontfactor, Nil)],
+    [
+      (q_varlist, Nil),
+      (q_genvar, Nil),
+      (q_d_factorflag, Nil),
+      (q_d_dontfactor, Nil),
+    ],
     () => {
       let mut simp_in : Value = Nil
       let mut simp_out : Value = Nil
@@ -941,7 +941,7 @@ fn simpnrt(x : Value, nth_root : Value) -> Value raise {
         } else if equal(cadr(x), Fix(1L)) &&
           integerp(car(x)) &&
           plusp(car(x)) &&
-          {
+          ({
             let y = pnthrootp(car(x), nth_root)
             if y.truthy() {
               simp_out = cons(y, simp_out)
@@ -949,7 +949,7 @@ fn simpnrt(x : Value, nth_root : Value) -> Value raise {
             } else {
               false
             }
-          } {
+          }) {
           ()
         } else {
           if !num_gt(nth_root, num_abs(cadr(x))) {
@@ -974,18 +974,18 @@ fn simpnrt(x : Value, nth_root : Value) -> Value raise {
       }
       let si = simp_in
       let so = simp_out
-      with_special(q_d__pctemode, t, () => simplifya(
-        list3(list1(q_mtimes), si, so),
-        lbool(
-          !(
-            atom(si) ||
+      with_special(q_d__pctemode, t, () => {
+        simplifya(
+          list3(list1(q_mtimes), si, so),
+          lbool(
+            !(atom(si) ||
             atom(cadr(si)) ||
             eq(caaadr(si), q_mplus) ||
             eq(caaadr(si), q_mtimes) ||
-            eq(caaadr(si), q_rat)
+            eq(caaadr(si), q_rat)),
           ),
-        ),
-      ))
+        )
+      })
     },
   )
 }
@@ -1087,15 +1087,20 @@ fn bprog(r : Value, s : Value, bprog_var : Value) -> Value raise {
     }
     let mut f1 = psquorem1(cdr(p1b), cdr(p2b), t)
     let f1v = f1
-    let (f2, p1b_new) = with_special(q_d_algebraic, Nil, () => (
-      psimp(bprog_var, cadr(f1v)),
-      psimp(bprog_var, caddr(f1v)),
-    ))
+    let (f2, p1b_new) = with_special(q_d_algebraic, Nil, () => {
+      (psimp(bprog_var, cadr(f1v)), psimp(bprog_var, caddr(f1v)))
+    })
     p1b = p1b_new
     p1b = pquotientchk(p1b, a)
     f1 = car(f1)
-    coef1r = pquotientchk(pdifference(ptimes(f1, coef1r), ptimes(f2, coef2r)), a)
-    coef1s = pquotientchk(pdifference(ptimes(f1, coef1s), ptimes(f2, coef2s)), a)
+    coef1r = pquotientchk(
+      pdifference(ptimes(f1, coef1r), ptimes(f2, coef2r)),
+      a,
+    )
+    coef1s = pquotientchk(
+      pdifference(ptimes(f1, coef1s), ptimes(f2, coef2s)),
+      a,
+    )
     a = f1
   }
   Nil

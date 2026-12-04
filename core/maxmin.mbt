@@ -45,7 +45,7 @@ fn maxmin__errcatch(f : () -> Value raise) -> Value raise {
 ///|
 /// Expansion of `with-errcatch-tag-$errors` / `rat-error-to-merror`.
 fn maxmin__with_errcatch_tag_errors(f : () -> Value raise) -> Value raise {
-  let caught = f() catch {
+  let caught = try f() catch {
     LispError::Throw(tag, args) if eq(tag, q_rat_err) => {
       apply(q_merror, args) |> ignore
       return Nil
@@ -59,10 +59,9 @@ fn maxmin__with_errcatch_tag_errors(f : () -> Value raise) -> Value raise {
   match caught {
     Some(v) => v
     None =>
-      with_special(q_ear_merror_signals__dolerror_p, t, () => merr(
-        "An error was caught by errcatch.",
-        [],
-      ))
+      with_special(q_ear_merror_signals__dolerror_p, t, () => {
+        merr("An error was caught by errcatch.", [])
+      })
   }
 }
 
@@ -122,7 +121,7 @@ fn maxmin__sort(l : Value) -> Value raise {
 }
 
 ///|
-fn maxmin__effort_gt(n : Int) -> Bool raise {
+fn maxmin__effort_gt(n : Int32) -> Bool raise {
   num_gt(symval(q_d_maxmin_effort), int(n))
 }
 
@@ -292,7 +291,10 @@ fn simp_min(l : Value, tmp : Value, z : Value) -> Value raise {
   let mut l = mapcar(x => limitneg(x), acc)
   l = simplifya(cons(list1(q_d_max), l), t)
   if max_p(l).truthy() {
-    cons(get(q_d_min, q_msimpind), maxmin__sort(mapcar(x => limitneg(x), cdr(l))))
+    cons(
+      get(q_d_min, q_msimpind),
+      maxmin__sort(mapcar(x => limitneg(x), cdr(l))),
+    )
   } else {
     limitneg(l)
   }
@@ -387,9 +389,9 @@ fn lenient_extended_realp(e : Value) -> Value raise {
     ).truthy() {
     return Nil
   }
-  let s = with_special(q_d_errormsg, Nil, () => maxmin__errcatch(() => d_sign(
-    e,
-  )))
+  let s = with_special(q_d_errormsg, Nil, () => {
+    maxmin__errcatch(() => d_sign(e))
+  })
   memq(
     car(s),
     list([q_d_pnz, q_d_neg, q_d_nz, q_d_zero, q_d_pz, q_d_pos, q_d_pn]),
@@ -408,7 +410,9 @@ fn lenient_realp(e : Value) -> Value raise {
 ///|
 /// The definition of $RATIONALIZE installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let maxmin__redefined_rationalize : Ref[((Value) -> Value raise)?] = Ref::new(None)
+let maxmin__redefined_rationalize : Ref[((Value) -> Value raise)?] = Ref::Ref(
+  None,
+)
 
 ///|
 fn d_rationalize(e : Value) -> Value raise {
@@ -429,10 +433,7 @@ fn d_rationalize(e : Value) -> Value raise {
     _ =>
       if d_bfloatp(e).truthy() {
         cl_rat_to_maxima(
-          num_mul(
-            cadr(e),
-            expt(int(2), num_sub(caddr(e), third(car(e)))),
-          ),
+          num_mul(cadr(e), expt(int(2), num_sub(caddr(e), third(car(e))))),
         )
       } else if d_mapatom(e).truthy() {
         e

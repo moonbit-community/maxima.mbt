@@ -387,13 +387,7 @@ fn dim__dolamatrix(form : Value, result : Value) -> Value raise {
             list3(
               list1(q_lambda),
               list3(list1(q_mlist), q_i, q_j),
-              list([
-                q_mfuncall,
-                list2(q_quote, q_d_get_element),
-                form,
-                q_i,
-                q_j,
-              ]),
+              list([q_mfuncall, list2(q_quote, q_d_get_element), form, q_i, q_j]),
             ),
             d__at_function(form, q_d_nr),
             j2=d__at_function(form, q_d_nc),

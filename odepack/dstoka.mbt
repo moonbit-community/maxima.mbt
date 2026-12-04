@@ -2,21 +2,96 @@
 // share/odepack/src/dstoka.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DSTOKA (share/odepack/src/dstoka.lisp).
-pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Double], yh_off : Int, nyh : Int, yh1 : FixedArray[Double], yh1_off : Int, ewt : FixedArray[Double], ewt_off : Int, savf : FixedArray[Double], savf_off : Int, savx : FixedArray[Double], savx_off : Int, acor : FixedArray[Double], acor_off : Int, wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_off : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, jac : ((FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, Int, FixedArray[Double], Int, FixedArray[Int], Int, Int) -> Int raise, psol : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Int], Int, FixedArray[Double], Int, Int, Int) -> Int raise) -> Unit raise {
-  let mut nslow : Int = 0
-  let mut newq : Int = 0
-  let mut ncf : Int = 0
-  let mut m : Int = 0
-  let mut jok : Int = 0
-  let mut jb : Int = 0
-  let mut j : Int = 0
-  let mut iret : Int = 0
-  let mut iredo : Int = 0
-  let mut i1 : Int = 0
-  let mut i : Int = 0
+pub fn dstoka(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  yh : FixedArray[Double],
+  yh_off : Int32,
+  nyh : Int32,
+  yh1 : FixedArray[Double],
+  yh1_off : Int32,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  savx : FixedArray[Double],
+  savx_off : Int32,
+  acor : FixedArray[Double],
+  acor_off : Int32,
+  wm : FixedArray[Double],
+  wm_off : Int32,
+  iwm : FixedArray[Int32],
+  iwm_off : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  jac : (
+    (
+      FixedArray[Int32],
+      Double,
+      FixedArray[Double],
+      Int32,
+      FixedArray[Double],
+      Int32,
+    ) -> Unit raise,
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Double,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  psol : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+) -> Unit raise {
+  let mut nslow : Int32 = 0
+  let mut newq : Int32 = 0
+  let mut ncf : Int32 = 0
+  let mut m : Int32 = 0
+  let mut jok : Int32 = 0
+  let mut jb : Int32 = 0
+  let mut j : Int32 = 0
+  let mut iret : Int32 = 0
+  let mut iredo : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i : Int32 = 0
   let mut told : Double = 0.0
   let mut stiff : Double = 0.0
   let mut roc : Double = 0.0
@@ -52,11 +127,11 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           pc2 = 9
           continue tb1~
         }
-        if dls001_part_1[16] == (-1) {
+        if dls001_part_1[16] == -1 {
           pc2 = 1
           continue tb1~
         }
-        if dls001_part_1[16] == (-2) {
+        if dls001_part_1[16] == -2 {
           pc2 = 6
           continue tb1~
         }
@@ -114,25 +189,30 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt3 = i_max(0, (dls001_part_1[18] - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          dls001_part_0[2 + (i - 1)] = dls001_part_0[15 + ((i - 1) + 13 * (dls001_part_1[32] - 1))]
+          dls001_part_0[2 + (i - 1)] = dls001_part_0[15 +
+            (i - 1 + 13 * (dls001_part_1[32] - 1))]
           i = i + 1
           cnt3 = cnt3 - 1
         }
         dls001_part_1[10] = dls001_part_1[32] * nyh
-        dls001_part_0[215] = (dls001_part_0[215] * dls001_part_0[2 + (1 - 1)]) / dls001_part_0[210]
+        dls001_part_0[215] = dls001_part_0[215] *
+          dls001_part_0[2 + (1 - 1)] /
+          dls001_part_0[210]
         dls001_part_0[210] = dls001_part_0[2 + (1 - 1)]
-        dls001_part_0[0] = 0.5 / ((dls001_part_1[32] + 2).to_double())
-        dlpk01_part_0[1] = dls001_part_0[0] * (dls001_part_0[173 + ((2 - 1) + 3 * (dls001_part_1[32] - 1))])
-        ddn = (dvnorm(dls001_part_1[31], savf, savf_off, ewt, ewt_off)) / (dls001_part_0[173 + ((1 - 1) + 3 * (dls001_part_1[18] - 1))])
-        exdn = 1.0 / (dls001_part_1[18].to_double())
-        rhdn = 1.0 / ((1.3 * (f_pow(ddn, exdn))) + (1.3e-06))
+        dls001_part_0[0] = 0.5 / (dls001_part_1[32] + 2).to_double()
+        dlpk01_part_0[1] = dls001_part_0[0] *
+          dls001_part_0[173 + (2 - 1 + 3 * (dls001_part_1[32] - 1))]
+        ddn = dvnorm(dls001_part_1[31], savf, savf_off, ewt, ewt_off) /
+          dls001_part_0[173 + (1 - 1 + 3 * (dls001_part_1[18] - 1))]
+        exdn = 1.0 / dls001_part_1[18].to_double()
+        rhdn = 1.0 / (1.3 * f_pow(ddn, exdn) + 1.3e-06)
         rh = d_min(rhdn, 1.0)
         iredo = 3
         if dls001_part_0[211] == dls001_part_0[171] {
           pc2 = 7
           continue tb1~
         }
-        rh = d_min(rh, d_abs((dls001_part_0[211] / dls001_part_0[171])))
+        rh = d_min(rh, d_abs(dls001_part_0[211] / dls001_part_0[171]))
         dls001_part_0[211] = dls001_part_0[171]
         pc2 = 8
         continue tb1~
@@ -146,15 +226,19 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt4 = i_max(0, (dls001_part_1[18] - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          dls001_part_0[2 + (i - 1)] = dls001_part_0[15 + ((i - 1) + 13 * (dls001_part_1[32] - 1))]
+          dls001_part_0[2 + (i - 1)] = dls001_part_0[15 +
+            (i - 1 + 13 * (dls001_part_1[32] - 1))]
           i = i + 1
           cnt4 = cnt4 - 1
         }
         dls001_part_1[10] = dls001_part_1[32] * nyh
-        dls001_part_0[215] = (dls001_part_0[215] * dls001_part_0[2 + (1 - 1)]) / dls001_part_0[210]
+        dls001_part_0[215] = dls001_part_0[215] *
+          dls001_part_0[2 + (1 - 1)] /
+          dls001_part_0[210]
         dls001_part_0[210] = dls001_part_0[2 + (1 - 1)]
-        dls001_part_0[0] = 0.5 / ((dls001_part_1[32] + 2).to_double())
-        dlpk01_part_0[1] = dls001_part_0[0] * (dls001_part_0[173 + ((2 - 1) + 3 * (dls001_part_1[32] - 1))])
+        dls001_part_0[0] = 0.5 / (dls001_part_1[32] + 2).to_double()
+        dlpk01_part_0[1] = dls001_part_0[0] *
+          dls001_part_0[173 + (2 - 1 + 3 * (dls001_part_1[32] - 1))]
         match iret {
           1 => {
             pc2 = 6
@@ -185,13 +269,14 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       7 => {
-        rh = d_max(rh, (dls001_part_0[212] / (d_abs(dls001_part_0[211]))))
+        rh = d_max(rh, dls001_part_0[212] / d_abs(dls001_part_0[211]))
         pc2 = 8
         continue tb1~
       }
       8 => {
         rh = d_min(rh, dls001_part_0[172])
-        rh = rh / (d_max(1.0, (((d_abs(dls001_part_0[211])) * dls001_part_0[213]) * rh)))
+        rh = rh /
+          d_max(1.0, d_abs(dls001_part_0[211]) * dls001_part_0[213] * rh)
         r = 1.0
         let mut cnt5 = i_max(0, (dls001_part_1[18] - 2 + 1) / 1)
         j = 2
@@ -200,7 +285,9 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt6 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
           i = 1
           while cnt6 > 0 {
-            yh[yh_off + ((i - 1) + nyh * (j - 1))] = yh[yh_off + ((i - 1) + nyh * (j - 1))] * r
+            yh[yh_off + (i - 1 + nyh * (j - 1))] = yh[yh_off +
+              (i - 1 + nyh * (j - 1))] *
+              r
             i = i + 1
             cnt6 = cnt6 - 1
           }
@@ -218,16 +305,16 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       9 => {
-        if (dls002_part_1[0] == 0) || (dlpk01_part_1[1] == 0) {
+        if dls002_part_1[0] == 0 || dlpk01_part_1[1] == 0 {
           drc = 0.0
           dls001_part_1[7] = 0
           dls001_part_0[1] = 0.7
         } else {
-          drc = d_abs((dls001_part_0[215] - 1.0))
+          drc = d_abs(dls001_part_0[215] - 1.0)
           if drc > dls001_part_0[209] {
             dls001_part_1[7] = dls001_part_1[26]
           }
-          if dls001_part_1[33] >= (dls001_part_1[11] + dls001_part_1[29]) {
+          if dls001_part_1[33] >= dls001_part_1[11] + dls001_part_1[29] {
             dls001_part_1[7] = dls001_part_1[26]
           }
         }
@@ -240,7 +327,8 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt8 = i_max(0, (dls001_part_1[10] - i1 + 1) / 1)
           i = i1
           while cnt8 > 0 {
-            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] + yh1[yh1_off + ((i + nyh) - 1)]
+            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] +
+              yh1[yh1_off + (i + nyh - 1)]
             i = i + 1
             cnt8 = cnt8 - 1
           }
@@ -259,31 +347,34 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt9 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
-          y[i - 1] = yh[yh_off + ((i - 1) + nyh * (1 - 1))]
+          y[i - 1] = yh[yh_off + (i - 1 + nyh * (1 - 1))]
           i = i + 1
           cnt9 = cnt9 - 1
         }
         f(neq, dls001_part_0[216], y, 0, savf, savf_off)
         dls001_part_1[34] = dls001_part_1[34] + 1
-        if (dls002_part_1[0] == 0) || (dls001_part_1[7] <= 0) {
+        if dls002_part_1[0] == 0 || dls001_part_1[7] <= 0 {
           pc2 = 11
           continue tb1~
         }
         jok = 1
-        if (dls001_part_1[33] == 0) || (dls001_part_1[33] > (dls002_part_1[2] + 50)) {
+        if dls001_part_1[33] == 0 || dls001_part_1[33] > dls002_part_1[2] + 50 {
           jok = -1
         }
-        if (dls001_part_1[12] == 1) && (drc < 0.2) {
+        if dls001_part_1[12] == 1 && drc < 0.2 {
           jok = -1
         }
         if dls001_part_1[12] == 2 {
           jok = -1
         }
-        if jok == (-1) {
+        if jok == -1 {
           dls002_part_1[2] = dls001_part_1[33]
           dls002_part_1[3] = dls002_part_1[3] + 1
         }
-        let mv10 = dsetpk(neq, y, yh1, yh1_off, ewt, ewt_off, acor, acor_off, savf, savf_off, jok, wm, wm_off, iwm, iwm_off, f, jac)
+        let mv10 = dsetpk(
+          neq, y, yh1, yh1_off, ewt, ewt_off, acor, acor_off, savf, savf_off, jok,
+          wm, wm_off, iwm, iwm_off, f, jac,
+        )
         jok = mv10
         dls001_part_1[7] = 0
         dls001_part_0[215] = 1.0
@@ -316,7 +407,9 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt12 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt12 > 0 {
-          savf[savf_off + (i - 1)] = (dls001_part_0[211] * savf[savf_off + (i - 1)]) - yh[yh_off + ((i - 1) + nyh * (2 - 1))]
+          savf[savf_off + (i - 1)] = dls001_part_0[211] *
+            savf[savf_off + (i - 1)] -
+            yh[yh_off + (i - 1 + nyh * (2 - 1))]
           y[i - 1] = savf[savf_off + (i - 1)] - acor[acor_off + (i - 1)]
           i = i + 1
           cnt12 = cnt12 - 1
@@ -325,7 +418,8 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt13 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt13 > 0 {
-          y[i - 1] = yh[yh_off + ((i - 1) + nyh * (1 - 1))] + (dls001_part_0[2 + (1 - 1)] * savf[savf_off + (i - 1)])
+          y[i - 1] = yh[yh_off + (i - 1 + nyh * (1 - 1))] +
+            dls001_part_0[2 + (1 - 1)] * savf[savf_off + (i - 1)]
           acor[acor_off + (i - 1)] = savf[savf_off + (i - 1)]
           i = i + 1
           cnt13 = cnt13 - 1
@@ -338,12 +432,17 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt14 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt14 > 0 {
-          savx[savx_off + (i - 1)] = (dls001_part_0[211] * savf[savf_off + (i - 1)]) - (yh[yh_off + ((i - 1) + nyh * (2 - 1))] + acor[acor_off + (i - 1)])
+          savx[savx_off + (i - 1)] = dls001_part_0[211] *
+            savf[savf_off + (i - 1)] -
+            (yh[yh_off + (i - 1 + nyh * (2 - 1))] + acor[acor_off + (i - 1)])
           i = i + 1
           cnt14 = cnt14 - 1
         }
         dfnorm_v = dvnorm(dls001_part_1[31], savx, savx_off, ewt, ewt_off)
-        dsolpk(neq, y, savf, savf_off, savx, savx_off, ewt, ewt_off, wm, wm_off, iwm, iwm_off, f, psol)
+        dsolpk(
+          neq, y, savf, savf_off, savx, savx_off, ewt, ewt_off, wm, wm_off, iwm,
+          iwm_off, f, psol,
+        )
         if dls001_part_1[14] < 0 {
           pc2 = 16
           continue tb1~
@@ -353,14 +452,16 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           continue tb1~
         }
         del = dvnorm(dls001_part_1[31], savx, savx_off, ewt, ewt_off)
-        if del > (1.0e-08) {
-          stiff = d_max(stiff, (dfnorm_v / del))
+        if del > 1.0e-08 {
+          stiff = d_max(stiff, dfnorm_v / del)
         }
         let mut cnt15 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt15 > 0 {
-          acor[acor_off + (i - 1)] = acor[acor_off + (i - 1)] + savx[savx_off + (i - 1)]
-          y[i - 1] = yh[yh_off + ((i - 1) + nyh * (1 - 1))] + (dls001_part_0[2 + (1 - 1)] * acor[acor_off + (i - 1)])
+          acor[acor_off + (i - 1)] = acor[acor_off + (i - 1)] +
+            savx[savx_off + (i - 1)]
+          y[i - 1] = yh[yh_off + (i - 1 + nyh * (1 - 1))] +
+            dls001_part_0[2 + (1 - 1)] * acor[acor_off + (i - 1)]
           i = i + 1
           cnt15 = cnt15 - 1
         }
@@ -369,10 +470,10 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
       }
       14 => {
         if m != 0 {
-          roc = d_max(0.05, (del / delp))
-          dls001_part_0[1] = d_max((0.2 * dls001_part_0[1]), roc)
+          roc = d_max(0.05, del / delp)
+          dls001_part_0[1] = d_max(0.2 * dls001_part_0[1], roc)
         }
-        dcon = (del * (d_min(1.0, (1.5 * dls001_part_0[1])))) / dlpk01_part_0[1]
+        dcon = del * d_min(1.0, 1.5 * dls001_part_0[1]) / dlpk01_part_0[1]
         if dcon <= 1.0 {
           pc2 = 17
           continue tb1~
@@ -382,7 +483,7 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           pc2 = 15
           continue tb1~
         }
-        if (m >= 2) && (del > (2.0 * delp)) {
+        if m >= 2 && del > 2.0 * delp {
           pc2 = 15
           continue tb1~
         }
@@ -421,7 +522,7 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           pc2 = 10
           continue tb1~
         }
-        if (dls001_part_1[15] == 1) || (dlpk01_part_1[1] == 0) {
+        if dls001_part_1[15] == 1 || dlpk01_part_1[1] == 0 {
           pc2 = 16
           continue tb1~
         }
@@ -443,18 +544,19 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt17 = i_max(0, (dls001_part_1[10] - i1 + 1) / 1)
           i = i1
           while cnt17 > 0 {
-            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] - yh1[yh1_off + ((i + nyh) - 1)]
+            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] -
+              yh1[yh1_off + (i + nyh - 1)]
             i = i + 1
             cnt17 = cnt17 - 1
           }
           jb = jb + 1
           cnt16 = cnt16 - 1
         }
-        if (dls001_part_1[13] < 0) || (dls001_part_1[14] < 0) {
+        if dls001_part_1[13] < 0 || dls001_part_1[14] < 0 {
           pc2 = 31
           continue tb1~
         }
-        if (d_abs(dls001_part_0[211])) <= (dls001_part_0[212] * 1.00001) {
+        if d_abs(dls001_part_0[211]) <= dls001_part_0[212] * 1.00001 {
           pc2 = 30
           continue tb1~
         }
@@ -474,10 +576,11 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           dls002_part_0[0] = 0.5 * (dls002_part_0[0] + stiff)
         }
         if m == 0 {
-          dsm = del / (dls001_part_0[173 + ((2 - 1) + 3 * (dls001_part_1[32] - 1))])
+          dsm = del / dls001_part_0[173 + (2 - 1 + 3 * (dls001_part_1[32] - 1))]
         }
         if m > 0 {
-          dsm = (dvnorm(dls001_part_1[31], acor, acor_off, ewt, ewt_off)) / (dls001_part_0[173 + ((2 - 1) + 3 * (dls001_part_1[32] - 1))])
+          dsm = dvnorm(dls001_part_1[31], acor, acor_off, ewt, ewt_off) /
+            dls001_part_0[173 + (2 - 1 + 3 * (dls001_part_1[32] - 1))]
         }
         if dsm > 1.0 {
           pc2 = 18
@@ -489,7 +592,7 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         if dls002_part_1[0] == 0 {
           dls002_part_1[1] = dls002_part_1[1] + 1
         }
-        if (dls002_part_1[0] > 0) && (dls002_part_0[0] < 1.5) {
+        if dls002_part_1[0] > 0 && dls002_part_0[0] < 1.5 {
           dls002_part_1[0] = 0
         }
         dls001_part_0[214] = dls001_part_0[211]
@@ -500,7 +603,9 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt19 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
           i = 1
           while cnt19 > 0 {
-            yh[yh_off + ((i - 1) + nyh * (j - 1))] = yh[yh_off + ((i - 1) + nyh * (j - 1))] + (dls001_part_0[2 + (j - 1)] * acor[acor_off + (i - 1)])
+            yh[yh_off + (i - 1 + nyh * (j - 1))] = yh[yh_off +
+              (i - 1 + nyh * (j - 1))] +
+              dls001_part_0[2 + (j - 1)] * acor[acor_off + (i - 1)]
             i = i + 1
             cnt19 = cnt19 - 1
           }
@@ -523,7 +628,8 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt20 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt20 > 0 {
-          yh[yh_off + ((i - 1) + nyh * (dls001_part_1[8] - 1))] = acor[acor_off + (i - 1)]
+          yh[yh_off + (i - 1 + nyh * (dls001_part_1[8] - 1))] = acor[acor_off +
+            (i - 1)]
           i = i + 1
           cnt20 = cnt20 - 1
         }
@@ -541,7 +647,8 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           let mut cnt22 = i_max(0, (dls001_part_1[10] - i1 + 1) / 1)
           i = i1
           while cnt22 > 0 {
-            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] - yh1[yh1_off + ((i + nyh) - 1)]
+            yh1[yh1_off + (i - 1)] = yh1[yh1_off + (i - 1)] -
+              yh1[yh1_off + (i + nyh - 1)]
             i = i + 1
             cnt22 = cnt22 - 1
           }
@@ -549,11 +656,11 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           cnt21 = cnt21 - 1
         }
         dls001_part_0[172] = 2.0
-        if (d_abs(dls001_part_0[211])) <= (dls001_part_0[212] * 1.00001) {
+        if d_abs(dls001_part_0[211]) <= dls001_part_0[212] * 1.00001 {
           pc2 = 29
           continue tb1~
         }
-        if dls001_part_1[17] <= (-3) {
+        if dls001_part_1[17] <= -3 {
           pc2 = 28
           continue tb1~
         }
@@ -571,27 +678,36 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt23 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt23 > 0 {
-          savf[savf_off + (i - 1)] = acor[acor_off + (i - 1)] - (yh[yh_off + ((i - 1) + nyh * (dls001_part_1[8] - 1))])
+          savf[savf_off + (i - 1)] = acor[acor_off + (i - 1)] -
+            yh[yh_off + (i - 1 + nyh * (dls001_part_1[8] - 1))]
           i = i + 1
           cnt23 = cnt23 - 1
         }
-        dup = (dvnorm(dls001_part_1[31], savf, savf_off, ewt, ewt_off)) / (dls001_part_0[173 + ((3 - 1) + 3 * (dls001_part_1[32] - 1))])
-        exup = 1.0 / ((dls001_part_1[18] + 1).to_double())
-        rhup = 1.0 / ((1.4 * (f_pow(dup, exup))) + (1.4e-06))
+        dup = dvnorm(dls001_part_1[31], savf, savf_off, ewt, ewt_off) /
+          dls001_part_0[173 + (3 - 1 + 3 * (dls001_part_1[32] - 1))]
+        exup = 1.0 / (dls001_part_1[18] + 1).to_double()
+        rhup = 1.0 / (1.4 * f_pow(dup, exup) + 1.4e-06)
         pc2 = 20
         continue tb1~
       }
       20 => {
-        exsm = 1.0 / (dls001_part_1[18].to_double())
-        rhsm = 1.0 / ((1.2 * (f_pow(dsm, exsm))) + (1.2e-06))
+        exsm = 1.0 / dls001_part_1[18].to_double()
+        rhsm = 1.0 / (1.2 * f_pow(dsm, exsm) + 1.2e-06)
         rhdn = 0.0
         if dls001_part_1[32] == 1 {
           pc2 = 21
           continue tb1~
         }
-        ddn = (dvnorm(dls001_part_1[31], yh, yh_off + ((1 - 1) + nyh * (dls001_part_1[18] - 1)), ewt, ewt_off)) / (dls001_part_0[173 + ((1 - 1) + 3 * (dls001_part_1[32] - 1))])
-        exdn = 1.0 / (dls001_part_1[32].to_double())
-        rhdn = 1.0 / ((1.3 * (f_pow(ddn, exdn))) + (1.3e-06))
+        ddn = dvnorm(
+            dls001_part_1[31],
+            yh,
+            yh_off + (1 - 1 + nyh * (dls001_part_1[18] - 1)),
+            ewt,
+            ewt_off,
+          ) /
+          dls001_part_0[173 + (1 - 1 + 3 * (dls001_part_1[32] - 1))]
+        exdn = 1.0 / dls001_part_1[32].to_double()
+        rhdn = 1.0 / (1.3 * f_pow(ddn, exdn) + 1.3e-06)
         pc2 = 21
         continue tb1~
       }
@@ -620,7 +736,7 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
       23 => {
         newq = dls001_part_1[32] - 1
         rh = rhdn
-        if (dls001_part_1[17] < 0) && (rh > 1.0) {
+        if dls001_part_1[17] < 0 && rh > 1.0 {
           rh = 1.0
         }
         pc2 = 26
@@ -633,11 +749,13 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
           pc2 = 25
           continue tb1~
         }
-        r = (dls001_part_0[2 + (dls001_part_1[18] - 1)]) / (dls001_part_1[18].to_double())
+        r = dls001_part_0[2 + (dls001_part_1[18] - 1)] /
+          dls001_part_1[18].to_double()
         let mut cnt24 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt24 > 0 {
-          yh[yh_off + ((i - 1) + nyh * ((newq + 1) - 1))] = acor[acor_off + (i - 1)] * r
+          yh[yh_off + (i - 1 + nyh * (newq + 1 - 1))] = acor[acor_off + (i - 1)] *
+            r
           i = i + 1
           cnt24 = cnt24 - 1
         }
@@ -650,11 +768,11 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       26 => {
-        if (dls001_part_1[17] == 0) && (rh < 1.1) {
+        if dls001_part_1[17] == 0 && rh < 1.1 {
           pc2 = 25
           continue tb1~
         }
-        if dls001_part_1[17] <= (-2) {
+        if dls001_part_1[17] <= -2 {
           rh = d_min(rh, 0.2)
         }
         if newq == dls001_part_1[32] {
@@ -672,17 +790,17 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       28 => {
-        if dls001_part_1[17] == (-10) {
+        if dls001_part_1[17] == -10 {
           pc2 = 29
           continue tb1~
         }
         rh = 0.1
-        rh = d_max((dls001_part_0[212] / (d_abs(dls001_part_0[211]))), rh)
+        rh = d_max(dls001_part_0[212] / d_abs(dls001_part_0[211]), rh)
         dls001_part_0[211] = dls001_part_0[211] * rh
         let mut cnt25 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt25 > 0 {
-          y[i - 1] = yh[yh_off + ((i - 1) + nyh * (1 - 1))]
+          y[i - 1] = yh[yh_off + (i - 1 + nyh * (1 - 1))]
           i = i + 1
           cnt25 = cnt25 - 1
         }
@@ -691,7 +809,8 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         let mut cnt26 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt26 > 0 {
-          yh[yh_off + ((i - 1) + nyh * (2 - 1))] = dls001_part_0[211] * savf[savf_off + (i - 1)]
+          yh[yh_off + (i - 1 + nyh * (2 - 1))] = dls001_part_0[211] *
+            savf[savf_off + (i - 1)]
           i = i + 1
           cnt26 = cnt26 - 1
         }
@@ -728,7 +847,7 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         continue tb1~
       }
       33 => {
-        r = 1.0 / (dls001_part_0[173 + ((2 - 1) + 3 * (dls001_part_1[36] - 1))])
+        r = 1.0 / dls001_part_0[173 + (2 - 1 + 3 * (dls001_part_1[36] - 1))]
         let mut cnt27 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
         while cnt27 > 0 {
@@ -744,9 +863,7 @@ pub fn dstoka(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Dou
         dls001_part_1[16] = 1
         return
       }
-      35 => {
-        return
-      }
+      35 => return
       _ => panic()
     }
   }

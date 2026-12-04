@@ -2,42 +2,68 @@
 // share/{hompack/lisp,lapack/blas}/qrfaqf.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine QRFAQF (share/{hompack/lisp,lapack/blas}/qrfaqf.lisp).
-pub fn qrfaqf(qt : FixedArray[Double], qt_off : Int, r : FixedArray[Double], r_off : Int, n : Int, iflag : Int) -> Int {
+pub fn qrfaqf(
+  qt : FixedArray[Double],
+  qt_off : Int32,
+  r : FixedArray[Double],
+  r_off : Int32,
+  n : Int32,
+  iflag : Int32,
+) -> Int32 {
   let mut iflag = iflag
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut indexr : Int = 0
-  let mut f2cl_lib_isign : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut indexr : Int32 = 0
+  let mut f2cl_lib_isign : Int32 = 0
   let mut one : Double = 0.0
   let mut tau : Double = 0.0
   let mut temp : Double = 0.0
-  one = (Float::from_double(1.0)).to_double()
+  one = Float::from_double(1.0).to_double()
   indexr = 1
-  let mut cnt2 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+  let mut cnt2 = i_max(0, (n + -1 - 1 + 1) / 1)
   k = 1
   while cnt2 > 0 {
-    temp = dnrm2(((n - k) + 1), qt, qt_off + ((k - 1) + n * (k - 1)), 1)
-    if temp == ((Float::from_double(0.0)).to_double()) {
+    temp = dnrm2(n - k + 1, qt, qt_off + (k - 1 + n * (k - 1)), 1)
+    if temp == Float::from_double(0.0).to_double() {
       iflag = 4
       return iflag
     } else {
-      f2cl_lib_isign = f_int(d_sign(one, qt[qt_off + ((k - 1) + n * (k - 1))]))
-      r[r_off + (indexr - 1)] = ((-f2cl_lib_isign).to_double()) * temp
-      temp = (f2cl_lib_isign.to_double()) / temp
-      dscal(((n - k) + 1), temp, qt, qt_off + ((k - 1) + n * (k - 1)), 1)
-      qt[qt_off + ((k - 1) + n * (k - 1))] = qt[qt_off + ((k - 1) + n * (k - 1))] + ((Float::from_double(1.0)).to_double())
+      f2cl_lib_isign = f_int(d_sign(one, qt[qt_off + (k - 1 + n * (k - 1))]))
+      r[r_off + (indexr - 1)] = (-f2cl_lib_isign).to_double() * temp
+      temp = f2cl_lib_isign.to_double() / temp
+      dscal(n - k + 1, temp, qt, qt_off + (k - 1 + n * (k - 1)), 1)
+      qt[qt_off + (k - 1 + n * (k - 1))] = qt[qt_off + (k - 1 + n * (k - 1))] +
+        Float::from_double(1.0).to_double()
       indexr = indexr + 1
       let mut cnt3 = i_max(0, (n - (k + 1) + 1) / 1)
       j = k + 1
       while cnt3 > 0 {
-        tau = (ddot(((n - k) + 1), qt, qt_off + ((k - 1) + n * (k - 1)), 1, qt, qt_off + ((k - 1) + n * (j - 1)), 1)) / qt[qt_off + ((k - 1) + n * (k - 1))]
-        r[r_off + (indexr - 1)] = qt[qt_off + ((k - 1) + n * (j - 1))] - (tau * qt[qt_off + ((k - 1) + n * (k - 1))])
+        tau = ddot(
+            n - k + 1,
+            qt,
+            qt_off + (k - 1 + n * (k - 1)),
+            1,
+            qt,
+            qt_off + (k - 1 + n * (j - 1)),
+            1,
+          ) /
+          qt[qt_off + (k - 1 + n * (k - 1))]
+        r[r_off + (indexr - 1)] = qt[qt_off + (k - 1 + n * (j - 1))] -
+          tau * qt[qt_off + (k - 1 + n * (k - 1))]
         indexr = indexr + 1
-        daxpy((n - k), -tau, qt, qt_off + (((k + 1) - 1) + n * (k - 1)), 1, qt, qt_off + (((k + 1) - 1) + n * (j - 1)), 1)
+        daxpy(
+          n - k,
+          -tau,
+          qt,
+          qt_off + (k + 1 - 1 + n * (k - 1)),
+          1,
+          qt,
+          qt_off + (k + 1 - 1 + n * (j - 1)),
+          1,
+        )
         j = j + 1
         cnt3 = cnt3 - 1
       }
@@ -45,30 +71,56 @@ pub fn qrfaqf(qt : FixedArray[Double], qt_off : Int, r : FixedArray[Double], r_o
     k = k + 1
     cnt2 = cnt2 - 1
   }
-  if qt[qt_off + ((n - 1) + n * (n - 1))] == ((Float::from_double(0.0)).to_double()) {
+  if qt[qt_off + (n - 1 + n * (n - 1))] == Float::from_double(0.0).to_double() {
     iflag = 4
     return iflag
   }
-  r[r_off + (indexr - 1)] = qt[qt_off + ((n - 1) + n * (n - 1))]
-  qt[qt_off + ((n - 1) + n * (n - 1))] = (Float::from_double(1.0)).to_double()
-  let mut cnt4 = i_max(0, (1 - (n + (-1)) + -1) / -1)
-  k = n + (-1)
+  r[r_off + (indexr - 1)] = qt[qt_off + (n - 1 + n * (n - 1))]
+  qt[qt_off + (n - 1 + n * (n - 1))] = Float::from_double(1.0).to_double()
+  let mut cnt4 = i_max(0, (1 - (n + -1) + -1) / -1)
+  k = n + -1
   while cnt4 > 0 {
-    temp = qt[qt_off + ((k - 1) + n * (k - 1))]
-    qt[qt_off + ((k - 1) + n * (k - 1))] = ((Float::from_double(1.0)).to_double()) - qt[qt_off + ((k - 1) + n * (k - 1))]
-    dcopy((n - k), qt, qt_off + (((k + 1) - 1) + n * (k - 1)), 1, qt, qt_off + ((k - 1) + n * ((k + 1) - 1)), n)
-    dscal((n - k), -one, qt, qt_off + ((k - 1) + n * ((k + 1) - 1)), n)
-    let mut cnt5 = i_max(0, ((k + 1) - n + -1) / -1)
+    temp = qt[qt_off + (k - 1 + n * (k - 1))]
+    qt[qt_off + (k - 1 + n * (k - 1))] = Float::from_double(1.0).to_double() -
+      qt[qt_off + (k - 1 + n * (k - 1))]
+    dcopy(
+      n - k,
+      qt,
+      qt_off + (k + 1 - 1 + n * (k - 1)),
+      1,
+      qt,
+      qt_off + (k - 1 + n * (k + 1 - 1)),
+      n,
+    )
+    dscal(n - k, -one, qt, qt_off + (k - 1 + n * (k + 1 - 1)), n)
+    let mut cnt5 = i_max(0, (k + 1 - n + -1) / -1)
     i = n
     while cnt5 > 0 {
-      tau = -(ddot((n - k), qt, qt_off + ((i - 1) + n * ((k + 1) - 1)), n, qt, qt_off + ((k - 1) + n * ((k + 1) - 1)), n))
-      qt[qt_off + ((i - 1) + n * (k - 1))] = -tau
+      tau = -ddot(
+        n - k,
+        qt,
+        qt_off + (i - 1 + n * (k + 1 - 1)),
+        n,
+        qt,
+        qt_off + (k - 1 + n * (k + 1 - 1)),
+        n,
+      )
+      qt[qt_off + (i - 1 + n * (k - 1))] = -tau
       tau = tau / temp
-      daxpy((n - k), tau, qt, qt_off + ((k - 1) + n * ((k + 1) - 1)), n, qt, qt_off + ((i - 1) + n * ((k + 1) - 1)), n)
-      i = i + (-1)
+      daxpy(
+        n - k,
+        tau,
+        qt,
+        qt_off + (k - 1 + n * (k + 1 - 1)),
+        n,
+        qt,
+        qt_off + (i - 1 + n * (k + 1 - 1)),
+        n,
+      )
+      i = i + -1
       cnt5 = cnt5 - 1
     }
-    k = k + (-1)
+    k = k + -1
     cnt4 = cnt4 - 1
   }
   iflag

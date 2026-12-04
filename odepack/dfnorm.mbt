@@ -2,14 +2,19 @@
 // share/odepack/src/dfnorm.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DFNORM (share/odepack/src/dfnorm.lisp).
-pub fn dfnorm(n : Int, a : FixedArray[Double], a_off : Int, w : FixedArray[Double], w_off : Int) -> Double {
+pub fn dfnorm(
+  n : Int32,
+  a : FixedArray[Double],
+  a_off : Int32,
+  w : FixedArray[Double],
+  w_off : Int32,
+) -> Double {
   let mut an : Double = 0.0
   let mut sum : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
   let mut dfnorm_v : Double = 0.0
   an = 0.0
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
@@ -19,11 +24,11 @@ pub fn dfnorm(n : Int, a : FixedArray[Double], a_off : Int, w : FixedArray[Doubl
     let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
     j = 1
     while cnt3 > 0 {
-      sum = sum + ((d_abs(a[a_off + ((i - 1) + n * (j - 1))])) / w[w_off + (j - 1)])
+      sum = sum + d_abs(a[a_off + (i - 1 + n * (j - 1))]) / w[w_off + (j - 1)]
       j = j + 1
       cnt3 = cnt3 - 1
     }
-    an = d_max(an, (sum * w[w_off + (i - 1)]))
+    an = d_max(an, sum * w[w_off + (i - 1)])
     i = i + 1
     cnt2 = cnt2 - 1
   }

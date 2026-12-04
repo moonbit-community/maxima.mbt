@@ -10,7 +10,7 @@ fn rd(s : StringBuilder, x : Double) -> Unit {
 }
 
 ///|
-fn ri(s : StringBuilder, n : Int) -> Unit {
+fn ri(s : StringBuilder, n : Int32) -> Unit {
   s.write_string(" i" + n.to_string())
 }
 
@@ -22,7 +22,9 @@ fn rb(s : StringBuilder, b : Bool) -> Unit {
 ///|
 fn rc(s : StringBuilder, z : Complex) -> Unit {
   s.write_string(
-    " c" + z.re.reinterpret_as_int64().to_string() + "," +
+    " c" +
+    z.re.reinterpret_as_int64().to_string() +
+    "," +
     z.im.reinterpret_as_int64().to_string(),
   )
 }
@@ -35,7 +37,7 @@ fn mix(h : UInt64, w : Int64) -> UInt64 {
 ///|
 /// Arrays of more than 64 elements are rendered as an FNV-1a hash of their
 /// bit patterns.
-fn rhash(s : StringBuilder, n : Int, h : UInt64) -> Unit {
+fn rhash(s : StringBuilder, n : Int32, h : UInt64) -> Unit {
   s.write_string(" |h" + n.to_string() + ":" + h.to_string())
 }
 
@@ -56,7 +58,7 @@ fn rad(s : StringBuilder, a : FixedArray[Double]) -> Unit {
 }
 
 ///|
-fn rai(s : StringBuilder, a : FixedArray[Int]) -> Unit {
+fn rai(s : StringBuilder, a : FixedArray[Int32]) -> Unit {
   if a.length() > 64 {
     let mut h = 14695981039346656037UL
     for x in a {
@@ -109,7 +111,9 @@ fn ref_case(body : (StringBuilder) -> Unit raise) -> String raise {
   {
     let saved = @f2cl.output_hook.val
     @f2cl.output_hook.val = t => text.write_string(t)
-    defer { @f2cl.output_hook.val = saved }
+    defer {
+      @f2cl.output_hook.val = saved
+    }
     body(s)
   }
   s.write_string(" s\"" + quote_text(text.to_string()) + "\"")
@@ -126,16 +130,31 @@ fn cvec(xs : Array[(Double, Double)]) -> FixedArray[Complex] {
   FixedArray::from_array(xs.map(p => cplx(p.0, p.1)))
 }
 
-
 ///|
-let rob_f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_neq, _t, y, yo, ydot, dofs) => {
+let rob_f : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+) -> Unit raise = (_neq, _t, y, yo, ydot, dofs) => {
   ydot[dofs + 0] = -0.04 * y[yo + 0] + 1.0e4 * y[yo + 1] * y[yo + 2]
   ydot[dofs + 2] = 3.0e7 * y[yo + 1] * y[yo + 1]
   ydot[dofs + 1] = -ydot[dofs + 0] - ydot[dofs + 2]
 }
 
 ///|
-let rob_jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise = (_neq, _t, y, _ml, _mu, pd, po, nrpd) => {
+let rob_jac : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  Int32,
+  FixedArray[Double],
+  Int32,
+  Int32,
+) -> Unit raise = (_neq, _t, y, _ml, _mu, pd, po, nrpd) => {
   pd[po + 0] = -0.04
   pd[po + 1] = 0.04
   pd[po + 2] = 0.0
@@ -148,13 +167,29 @@ let rob_jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray
 }
 
 ///|
-let osc_f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_neq, t, y, yo, ydot, dofs) => {
+let osc_f : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+) -> Unit raise = (_neq, t, y, yo, ydot, dofs) => {
   ydot[dofs + 0] = y[yo + 1]
   ydot[dofs + 1] = -1.0 * y[yo + 0] - 0.1 * y[yo + 1] - @f2cl.f_sin(t)
 }
 
 ///|
-let osc_jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise = (_neq, _t, _y, _ml, _mu, pd, po, nrpd) => {
+let osc_jac : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  Int32,
+  FixedArray[Double],
+  Int32,
+  Int32,
+) -> Unit raise = (_neq, _t, _y, _ml, _mu, pd, po, nrpd) => {
   pd[po + 0] = 0.0
   pd[po + 1] = -1.0
   pd[po + nrpd] = 1.0
@@ -164,16 +199,32 @@ let osc_jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray
 ///|
 fn ode_run(
   s : StringBuilder,
-  f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise,
-  jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise,
-  mf : Int,
-  itol : Int,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Unit raise,
+  mf : Int32,
+  itol : Int32,
   rtol : Double,
   atols : Array[Double],
   y0 : Array[Double],
   t0 : Double,
   tout0 : Double,
-  nout : Int,
+  nout : Int32,
   factor : Double,
   maxima_style : Bool,
 ) -> Unit raise {
@@ -192,8 +243,23 @@ fn ode_run(
       tt = t0
     }
     let (rt, ri_) = dlsode(
-      f, [neq], y, tt, tout, itol, [rtol], dvec(atols), 1, istate, 0, rwork, lrw,
-      iwork, liw, jac, mf,
+      f,
+      [neq],
+      y,
+      tt,
+      tout,
+      itol,
+      [rtol],
+      dvec(atols),
+      1,
+      istate,
+      0,
+      rwork,
+      lrw,
+      iwork,
+      liw,
+      jac,
+      mf,
     )
     tt = rt
     istate = ri_
@@ -216,13 +282,13 @@ fn ode_run(
 ///|
 fn ode_loop(
   s : StringBuilder,
-  step : (Double, Double, Int) -> (Double, Int) raise,
+  step : (Double, Double, Int32) -> (Double, Int32) raise,
   y : FixedArray[Double],
   t0 : Double,
   tout0 : Double,
-  nout : Int,
+  nout : Int32,
   factor : Double,
-  istate0 : Int,
+  istate0 : Int32,
   extra : (() -> Unit)?,
 ) -> Unit raise {
   let mut tt = t0
@@ -252,13 +318,33 @@ fn ode_loop(
 }
 
 ///|
-let rob_g : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int) -> Unit raise = (neq, _t, y, yo, _ng, gout, go) => {
+let rob_g : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  Int32,
+  FixedArray[Double],
+  Int32,
+) -> Unit raise = (neq, _t, y, yo, _ng, gout, go) => {
   gout[go] = y[yo] - 1.0e-4
   gout[go + 1] = y[yo + neq[0] - 1] - 1.0e-2
 }
 
 ///|
-let rob_jacs : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Int], Int, FixedArray[Int], Int, FixedArray[Double], Int) -> Unit raise = (_neq, _t, y, yo, j, _ian, _iano, _jan, _jano, pdj, po) => {
+let rob_jacs : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  Int32,
+  FixedArray[Int32],
+  Int32,
+  FixedArray[Int32],
+  Int32,
+  FixedArray[Double],
+  Int32,
+) -> Unit raise = (_neq, _t, y, yo, j, _ian, _iano, _jan, _jano, pdj, po) => {
   match j {
     1 => {
       pdj[po] = -0.04
@@ -279,7 +365,17 @@ let rob_jacs : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArra
 }
 
 ///|
-let rob_res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Int raise = (_neq, _t, y, yo, s, so, r, ro, ires) => {
+let rob_res : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  Int32,
+) -> Int32 raise = (_neq, _t, y, yo, s, so, r, ro, ires) => {
   let y0 = y[yo]
   let y1 = y[yo + 1]
   let y2 = y[yo + 2]
@@ -293,7 +389,17 @@ let rob_res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Doub
 }
 
 ///|
-let rob_adda : (FixedArray[Int], Double, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, Int) -> Unit raise = (_neq, _t, _y, _yo, _ml, _mu, p, po, nrowp) => {
+let rob_adda : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  Int32,
+  Int32,
+  FixedArray[Double],
+  Int32,
+  Int32,
+) -> Unit raise = (_neq, _t, _y, _yo, _ml, _mu, p, po, nrowp) => {
   for i in 0..<3 {
     p[po + i + i * nrowp] = p[po + i + i * nrowp] + 1.0
   }
@@ -301,17 +407,17 @@ let rob_adda : (FixedArray[Int], Double, FixedArray[Double], Int, Int, Int, Fixe
 
 ///|
 fn rob_jaci(
-  neq : FixedArray[Int],
+  neq : FixedArray[Int32],
   t : Double,
   y : FixedArray[Double],
-  yo : Int,
+  yo : Int32,
   _s : FixedArray[Double],
-  _so : Int,
-  ml : Int,
-  mu : Int,
+  _so : Int32,
+  ml : Int32,
+  mu : Int32,
   p : FixedArray[Double],
-  po : Int,
-  nrowp : Int,
+  po : Int32,
+  nrowp : Int32,
 ) -> Unit raise {
   // rob_jac reads y from its start
   let yy = FixedArray::make(3, 0.0)
@@ -322,31 +428,53 @@ fn rob_jaci(
 }
 
 ///|
-let rob_addas : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Int], Int, FixedArray[Int], Int, FixedArray[Double], Int) -> Unit raise = (_neq, _t, _y, _yo, j, _ian, _iano, _jan, _jano, p, po) => {
+let rob_addas : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  Int32,
+  FixedArray[Int32],
+  Int32,
+  FixedArray[Int32],
+  Int32,
+  FixedArray[Double],
+  Int32,
+) -> Unit raise = (_neq, _t, _y, _yo, j, _ian, _iano, _jan, _jano, p, po) => {
   p[po + j - 1] = p[po + j - 1] + 1.0
 }
 
 ///|
 fn rob_jacis(
-  neq : FixedArray[Int],
+  neq : FixedArray[Int32],
   t : Double,
   y : FixedArray[Double],
-  yo : Int,
+  yo : Int32,
   _s : FixedArray[Double],
-  _so : Int,
-  j : Int,
-  ian : FixedArray[Int],
-  iano : Int,
-  jan : FixedArray[Int],
-  jano : Int,
+  _so : Int32,
+  j : Int32,
+  ian : FixedArray[Int32],
+  iano : Int32,
+  jan : FixedArray[Int32],
+  jano : Int32,
   p : FixedArray[Double],
-  po : Int,
+  po : Int32,
 ) -> Unit raise {
   rob_jacs(neq, t, y, yo, j, ian, iano, jan, jano, p, po)
 }
 
 ///|
-let heat_res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Int) -> Int raise = (neq, _t, y, yo, s, so, r, ro, ires) => {
+let heat_res : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  Int32,
+) -> Int32 raise = (neq, _t, y, yo, s, so, r, ro, ires) => {
   let n = neq[0]
   for i in 0..<n {
     let yl = if i > 0 { y[yo + i - 1] } else { 0.0 }
@@ -357,14 +485,57 @@ let heat_res : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Dou
 }
 
 ///|
-let heat_adda : (FixedArray[Int], Double, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_neq, _t, _y, _yo, _mb, nb, pa, pao, _pb, _pbo, _pc, _pco) => {
+let heat_adda : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  Int32,
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+) -> Unit raise = (_neq, _t, _y, _yo, _mb, nb, pa, pao, _pb, _pbo, _pc, _pco) => {
   for k in 0..<nb {
     pa[pao + k] = pa[pao + k] + 1.0
   }
 }
 
 ///|
-let heat_jac : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, Int, Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise = (_neq, _t, _y, _yo, _s, _so, _mb, nb, pa, pao, pb, pbo, pc, pco) => {
+let heat_jac : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  Int32,
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+) -> Unit raise = (
+  _neq,
+  _t,
+  _y,
+  _yo,
+  _s,
+  _so,
+  _mb,
+  nb,
+  pa,
+  pao,
+  pb,
+  pbo,
+  pc,
+  pco,
+) => {
   for k in 0..<nb {
     pa[pao + k] = -2.0
     pb[pbo + k] = if k < nb - 1 { 1.0 } else { 0.0 }
@@ -373,22 +544,148 @@ let heat_jac : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Dou
 }
 
 ///|
-let id_jac : ((FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Int], Int, Int) -> Int raise = (_f, _neq, _t, _y, _yo, _ysv, _ysvo, _rewt, _rewto, _fty, _ftyo, _v, _vo, _hl0, _wp, _wpo, _iwp, _iwpo, _ier) => {
-  0
-}
+let id_jac : (
+  (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  Double,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Int32],
+  Int32,
+  Int32,
+) -> Int32 raise = (
+  _f,
+  _neq,
+  _t,
+  _y,
+  _yo,
+  _ysv,
+  _ysvo,
+  _rewt,
+  _rewto,
+  _fty,
+  _ftyo,
+  _v,
+  _vo,
+  _hl0,
+  _wp,
+  _wpo,
+  _iwp,
+  _iwpo,
+  _ier,
+) => 0
 
 ///|
-let id_jack : ((FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, Int, FixedArray[Double], Int, FixedArray[Int], Int, Int) -> Int raise = (_f, _neq, _t, _y, _yo, _ysv, _ysvo, _rewt, _rewto, _fty, _ftyo, _v, _vo, _hl0, _jok, _wp, _wpo, _iwp, _iwpo, _ier) => {
-  0
-}
+let id_jack : (
+  (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  Double,
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Int32],
+  Int32,
+  Int32,
+) -> Int32 raise = (
+  _f,
+  _neq,
+  _t,
+  _y,
+  _yo,
+  _ysv,
+  _ysvo,
+  _rewt,
+  _rewto,
+  _fty,
+  _ftyo,
+  _v,
+  _vo,
+  _hl0,
+  _jok,
+  _wp,
+  _wpo,
+  _iwp,
+  _iwpo,
+  _ier,
+) => 0
 
 ///|
-let id_psol : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Int], Int, FixedArray[Double], Int, Int, Int) -> Int raise = (_neq, _t, _y, _yo, _fty, _ftyo, _wk, _wko, _hl0, _wp, _wpo, _iwp, _iwpo, _b, _bo, _lr, _ier) => {
-  0
-}
+let id_psol : (
+  FixedArray[Int32],
+  Double,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  Double,
+  FixedArray[Double],
+  Int32,
+  FixedArray[Int32],
+  Int32,
+  FixedArray[Double],
+  Int32,
+  Int32,
+  Int32,
+) -> Int32 raise = (
+  _neq,
+  _t,
+  _y,
+  _yo,
+  _fty,
+  _ftyo,
+  _wk,
+  _wko,
+  _hl0,
+  _wp,
+  _wpo,
+  _iwp,
+  _iwpo,
+  _b,
+  _bo,
+  _lr,
+  _ier,
+) => 0
 
 ///|
-fn set_iwork(iwork : FixedArray[Int], iw : Array[(Int, Int)]) -> Unit {
+fn set_iwork(iwork : FixedArray[Int32], iw : Array[(Int32, Int32)]) -> Unit {
   for p in iw {
     iwork[p.0] = p.1
   }
@@ -398,20 +695,36 @@ fn set_iwork(iwork : FixedArray[Int], iw : Array[(Int, Int)]) -> Unit {
 fn ode_explicit(
   s : StringBuilder,
   solver : String,
-  f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise,
-  jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise,
-  mf : Int,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Unit raise,
+  mf : Int32,
   y0 : Array[Double],
   rtol : Double,
   atol : Double,
   t0 : Double,
   tout0 : Double,
-  nout : Int,
+  nout : Int32,
   factor : Double,
-  lrw : Int,
-  liw : Int,
-  iopt : Int,
-  iw : Array[(Int, Int)],
+  lrw : Int32,
+  liw : Int32,
+  iopt : Int32,
+  iw : Array[(Int32, Int32)],
   extra : Bool,
 ) -> Unit raise {
   let neq = y0.length()
@@ -420,32 +733,119 @@ fn ode_explicit(
   let iwork = FixedArray::make(liw, 0)
   let jroot = FixedArray::make(2, 0)
   set_iwork(iwork, iw)
-  let step = fn(tt : Double, tout : Double, istate : Int) -> (Double, Int) raise {
+  let step = fn(
+    tt : Double,
+    tout : Double,
+    istate : Int32,
+  ) -> (Double, Int32) raise {
     match solver {
       "dlsoda" =>
         dlsoda(
-          f, [neq], y, tt, tout, 1, [rtol], [atol], 1, istate, iopt, rwork, lrw, iwork, liw,
-          jac, mf,
+          f,
+          [neq],
+          y,
+          tt,
+          tout,
+          1,
+          [rtol],
+          [atol],
+          1,
+          istate,
+          iopt,
+          rwork,
+          lrw,
+          iwork,
+          liw,
+          jac,
+          mf,
         )
       "dlsodes" =>
         dlsodes(
-          f, [neq], y, tt, tout, 1, [rtol], [atol], 1, istate, iopt, rwork, lrw, iwork, liw,
-          rob_jacs, mf,
+          f,
+          [neq],
+          y,
+          tt,
+          tout,
+          1,
+          [rtol],
+          [atol],
+          1,
+          istate,
+          iopt,
+          rwork,
+          lrw,
+          iwork,
+          liw,
+          rob_jacs,
+          mf,
         )
       "dlsodar" =>
         dlsodar(
-          f, [neq], y, tt, tout, 1, [rtol], [atol], 1, istate, iopt, rwork, lrw, iwork, liw,
-          jac, mf, rob_g, 2, jroot,
+          f,
+          [neq],
+          y,
+          tt,
+          tout,
+          1,
+          [rtol],
+          [atol],
+          1,
+          istate,
+          iopt,
+          rwork,
+          lrw,
+          iwork,
+          liw,
+          jac,
+          mf,
+          rob_g,
+          2,
+          jroot,
         )
       "dlsodpk" =>
         dlsodpk(
-          f, [neq], y, tt, tout, 1, [rtol], [atol], 1, istate, iopt, rwork, lrw, iwork, liw,
-          id_jac, id_psol, mf,
+          f,
+          [neq],
+          y,
+          tt,
+          tout,
+          1,
+          [rtol],
+          [atol],
+          1,
+          istate,
+          iopt,
+          rwork,
+          lrw,
+          iwork,
+          liw,
+          id_jac,
+          id_psol,
+          mf,
         )
       _ =>
         dlsodkr(
-          f, [neq], y, tt, tout, 1, [rtol], [atol], 1, istate, iopt, rwork, lrw, iwork, liw,
-          id_jack, id_psol, mf, rob_g, 2, jroot,
+          f,
+          [neq],
+          y,
+          tt,
+          tout,
+          1,
+          [rtol],
+          [atol],
+          1,
+          istate,
+          iopt,
+          rwork,
+          lrw,
+          iwork,
+          liw,
+          id_jack,
+          id_psol,
+          mf,
+          rob_g,
+          2,
+          jroot,
         )
     }
   }
@@ -472,19 +872,19 @@ fn ode_explicit(
 fn ode_implicit(
   s : StringBuilder,
   solver : String,
-  mf : Int,
+  mf : Int32,
   y0 : Array[Double],
   yd0 : Array[Double],
-  istate0 : Int,
+  istate0 : Int32,
   rtol : Double,
   atol : Double,
   t0 : Double,
   tout0 : Double,
-  nout : Int,
+  nout : Int32,
   factor : Double,
-  lrw : Int,
-  liw : Int,
-  iw : Array[(Int, Int)],
+  lrw : Int32,
+  liw : Int32,
+  iw : Array[(Int32, Int32)],
 ) -> Unit raise {
   let neq = y0.length()
   let y = dvec(y0)
@@ -492,22 +892,77 @@ fn ode_implicit(
   let rwork = FixedArray::make(lrw, 0.0)
   let iwork = FixedArray::make(liw, 0)
   set_iwork(iwork, iw)
-  let step = fn(tt : Double, tout : Double, istate : Int) -> (Double, Int) raise {
+  let step = fn(
+    tt : Double,
+    tout : Double,
+    istate : Int32,
+  ) -> (Double, Int32) raise {
     match solver {
       "dlsodi" =>
         dlsodi(
-          rob_res, rob_adda, rob_jaci, [neq], y, ydoti, tt, tout, 1, [rtol], [atol], 1, istate,
-          0, rwork, lrw, iwork, liw, mf,
+          rob_res,
+          rob_adda,
+          rob_jaci,
+          [neq],
+          y,
+          ydoti,
+          tt,
+          tout,
+          1,
+          [rtol],
+          [atol],
+          1,
+          istate,
+          0,
+          rwork,
+          lrw,
+          iwork,
+          liw,
+          mf,
         )
       "dlsoibt" =>
         dlsoibt(
-          heat_res, heat_adda, heat_jac, [neq], y, ydoti, tt, tout, 1, [rtol], [atol], 1, istate,
-          0, rwork, lrw, iwork, liw, mf,
+          heat_res,
+          heat_adda,
+          heat_jac,
+          [neq],
+          y,
+          ydoti,
+          tt,
+          tout,
+          1,
+          [rtol],
+          [atol],
+          1,
+          istate,
+          0,
+          rwork,
+          lrw,
+          iwork,
+          liw,
+          mf,
         )
       _ =>
         dlsodis(
-          rob_res, rob_addas, rob_jacis, [neq], y, ydoti, tt, tout, 1, [rtol], [atol], 1, istate,
-          0, rwork, lrw, iwork, liw, mf,
+          rob_res,
+          rob_addas,
+          rob_jacis,
+          [neq],
+          y,
+          ydoti,
+          tt,
+          tout,
+          1,
+          [rtol],
+          [atol],
+          1,
+          istate,
+          0,
+          rwork,
+          lrw,
+          iwork,
+          liw,
+          mf,
         )
     }
   }
@@ -520,120 +975,382 @@ fn ode_implicit(
 ///|
 test "sbcl reference 0: robertson mf=21 (rtest_dlsode)" {
   let r = ref_case(s => {
-    ode_run(s, rob_f, rob_jac, 21, 2, 0.0001, [1.0e-06, 1.0e-10, 1.0e-06], [1.0, 0.0, 0.0], 0.0, 0.4, 12, 10.0, true)
+    ode_run(
+      s,
+      rob_f,
+      rob_jac,
+      21,
+      2,
+      0.0001,
+      [1.0e-06, 1.0e-10, 1.0e-06],
+      [1.0, 0.0, 0.0],
+      0.0,
+      0.4,
+      12,
+      10.0,
+      true,
+    )
   })
-  assert_eq(r, " d4600877379321698714 i2 | d4607048865120063765 d4540122277690588481 d4579681535997584801 d4616189618054758400 i2 | d4606331365986414664 d4537233771745401308 d4591471228780724538 d4630826316843712512 i2 | d4604622617920947191 d4531539265950522957 d4598791056220710571 d4645744490609377280 i2 | d4601786829254865358 d4524719183448388965 d4603124785106432423 d4661014508095930368 i2 | d4595767417481249800 d4516547175900443471 d4605532561449561620 d4675730371722084352 i2 | d4585777012908242175 d4505220721685396710 d4606831405347748598 d4690615560138915840 i2 | d4572339935839215992 d4491580764384377820 d4607137966170668297 d4705844345939427328 i2 | d4557897808704427667 d4477066711354110983 d4607177771725332937 d4720637518976909312 i2 | d4542955708271430025 d4462271738935767827 d4607181940838906903 d4735490495139020800 i2 | d4528100821446902037 d4447351169942591803 d4607182369309496824 d4750679015621132288 i2 | d4512947863133200372 d4432118405475233743 d4607182414179793864 d4765547686130614272 i2 | d-4723361688634453596 d-4804163302021133208 d4607182419122951807 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i330 i405 i69 i1 i1 i0 i58 i23 i0 i0 i1 i3 i3 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4761431391158259029 d4764954093315609254 d4767299377861577826 d0 d0 d0 d0 d0 d0 d0 d4506240104615535536 d4425522340409762272 d4607182417096729669 d4514641135109424169 d4433893925859843781 d-4708730875378534676 d4506487682909804785 d4425781948721318632 d-4716884324378783914 d4486588992146244304 d4405790352372217712 d-4736783022714834464 d-4742070276122267886 d-4822901076691651356 d4481301779644610618 d4501390004805056841 d4420655428165225295 d-4721982003726027129 d4490088828488384512 d0 d4740489844733199428 d4607182418789532923 d0 d-4402151248993715476 d4699835215440914736 d4605817243925385651 d4643543902465049876 d4607182418800017408 d4605817241043084723 d4696836949091290642 d4756540482051710165 d4666668739958928310 d4515576344058975418 d4434874561953722784 d-4707795663058386813 d4511922441517767651 d4431261936494119690 d-4711449562059133100 s\"\"")
+  assert_eq(
+    r, " d4600877379321698714 i2 | d4607048865120063765 d4540122277690588481 d4579681535997584801 d4616189618054758400 i2 | d4606331365986414664 d4537233771745401308 d4591471228780724538 d4630826316843712512 i2 | d4604622617920947191 d4531539265950522957 d4598791056220710571 d4645744490609377280 i2 | d4601786829254865358 d4524719183448388965 d4603124785106432423 d4661014508095930368 i2 | d4595767417481249800 d4516547175900443471 d4605532561449561620 d4675730371722084352 i2 | d4585777012908242175 d4505220721685396710 d4606831405347748598 d4690615560138915840 i2 | d4572339935839215992 d4491580764384377820 d4607137966170668297 d4705844345939427328 i2 | d4557897808704427667 d4477066711354110983 d4607177771725332937 d4720637518976909312 i2 | d4542955708271430025 d4462271738935767827 d4607181940838906903 d4735490495139020800 i2 | d4528100821446902037 d4447351169942591803 d4607182369309496824 d4750679015621132288 i2 | d4512947863133200372 d4432118405475233743 d4607182414179793864 d4765547686130614272 i2 | d-4723361688634453596 d-4804163302021133208 d4607182419122951807 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i330 i405 i69 i1 i1 i0 i58 i23 i0 i0 i1 i3 i3 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4761431391158259029 d4764954093315609254 d4767299377861577826 d0 d0 d0 d0 d0 d0 d0 d4506240104615535536 d4425522340409762272 d4607182417096729669 d4514641135109424169 d4433893925859843781 d-4708730875378534676 d4506487682909804785 d4425781948721318632 d-4716884324378783914 d4486588992146244304 d4405790352372217712 d-4736783022714834464 d-4742070276122267886 d-4822901076691651356 d4481301779644610618 d4501390004805056841 d4420655428165225295 d-4721982003726027129 d4490088828488384512 d0 d4740489844733199428 d4607182418789532923 d0 d-4402151248993715476 d4699835215440914736 d4605817243925385651 d4643543902465049876 d4607182418800017408 d4605817241043084723 d4696836949091290642 d4756540482051710165 d4666668739958928310 d4515576344058975418 d4434874561953722784 d-4707795663058386813 d4511922441517767651 d4431261936494119690 d-4711449562059133100 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 1: robertson mf=22" {
   let r = ref_case(s => {
-    ode_run(s, rob_f, rob_jac, 22, 2, 0.0001, [1.0e-06, 1.0e-10, 1.0e-06], [1.0, 0.0, 0.0], 0.0, 0.4, 12, 10.0, false)
+    ode_run(
+      s,
+      rob_f,
+      rob_jac,
+      22,
+      2,
+      0.0001,
+      [1.0e-06, 1.0e-10, 1.0e-06],
+      [1.0, 0.0, 0.0],
+      0.0,
+      0.4,
+      12,
+      10.0,
+      false,
+    )
   })
-  assert_eq(r, " d4600877379321698714 i2 | d4607048865120298861 d4540122277690442450 d4579681535982539420 d4616189618054758400 i2 | d4606331365983935021 d4537233771730288871 d4591471228800565373 d4630826316843712512 i2 | d4604622617920419917 d4531539265946916076 d4598791056221765231 d4645744490609377280 i2 | d4601786829253631374 d4524719183441741322 d4603124785107049444 d4661014508095930368 i2 | d4595767417474866040 d4516547175883313045 d4605532561451157577 d4675730371722084352 i2 | d4585777012925173976 d4505220721706686327 d4606831405346690356 d4690615560138915840 i2 | d4572339935854511839 d4491580764400560570 d4607137966170548804 d4705844345939427328 i2 | d4557897808793442783 d4477066711447629960 d4607177771725246009 d4720637518976909312 i2 | d4542955715322862115 d4462271746331028478 d4607181940838476501 d4735490495139020800 i2 | d4528100882023450998 d4447351233464071186 d4607182369309034624 d4750679015621132288 i2 | d4512947926292266426 d4432118471700692962 d4607182414179733608 d4765547686130614272 i2 | d-4723367864474429272 d-4804169777857323128 d4607182419122583763 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i330 i612 i69 i1 i1 i0 i58 i23 i0 i0 i1 i3 i3 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4761431028867761455 d4764953484236112670 d4767298960954340742 d0 d0 d0 d0 d0 d0 d0 d4506243949897596852 d4425526372479514068 d4607182417095813078 d4514642337412802440 d4433895186566138749 d-4708729673255480928 d4506487683632899309 d4425781949477632318 d-4716884323658237246 d4486588961464151120 d4405790320389233520 d-4736783053351709232 d-4742070285253951492 d-4822901087912699680 d4481301770511453944 d4501389777541867609 d4420655189783752315 d-4721982231985043623 d4490088828488384512 d0 d4740489381001008134 d4607182418789532249 d0 d-4402151691243009051 d4699834510910119431 d4605817108346338417 d4643543594750948106 d4607182418800017408 d4605817105464035953 d4696836949088506379 d4756540482051642187 d4666668739958910786 d4515577482202295017 d4434875755392541589 d-4707794524774628779 d4511923551253188596 d4431263100135254372 d-4711448452307752128 s\"\"")
+  assert_eq(
+    r, " d4600877379321698714 i2 | d4607048865120298861 d4540122277690442450 d4579681535982539420 d4616189618054758400 i2 | d4606331365983935021 d4537233771730288871 d4591471228800565373 d4630826316843712512 i2 | d4604622617920419917 d4531539265946916076 d4598791056221765231 d4645744490609377280 i2 | d4601786829253631374 d4524719183441741322 d4603124785107049444 d4661014508095930368 i2 | d4595767417474866040 d4516547175883313045 d4605532561451157577 d4675730371722084352 i2 | d4585777012925173976 d4505220721706686327 d4606831405346690356 d4690615560138915840 i2 | d4572339935854511839 d4491580764400560570 d4607137966170548804 d4705844345939427328 i2 | d4557897808793442783 d4477066711447629960 d4607177771725246009 d4720637518976909312 i2 | d4542955715322862115 d4462271746331028478 d4607181940838476501 d4735490495139020800 i2 | d4528100882023450998 d4447351233464071186 d4607182369309034624 d4750679015621132288 i2 | d4512947926292266426 d4432118471700692962 d4607182414179733608 d4765547686130614272 i2 | d-4723367864474429272 d-4804169777857323128 d4607182419122583763 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i330 i612 i69 i1 i1 i0 i58 i23 i0 i0 i1 i3 i3 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4761431028867761455 d4764953484236112670 d4767298960954340742 d0 d0 d0 d0 d0 d0 d0 d4506243949897596852 d4425526372479514068 d4607182417095813078 d4514642337412802440 d4433895186566138749 d-4708729673255480928 d4506487683632899309 d4425781949477632318 d-4716884323658237246 d4486588961464151120 d4405790320389233520 d-4736783053351709232 d-4742070285253951492 d-4822901087912699680 d4481301770511453944 d4501389777541867609 d4420655189783752315 d-4721982231985043623 d4490088828488384512 d0 d4740489381001008134 d4607182418789532249 d0 d-4402151691243009051 d4699834510910119431 d4605817108346338417 d4643543594750948106 d4607182418800017408 d4605817105464035953 d4696836949088506379 d4756540482051642187 d4666668739958910786 d4515577482202295017 d4434875755392541589 d-4707794524774628779 d4511923551253188596 d4431263100135254372 d-4711448452307752128 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 2: robertson mf=21 itol=1" {
   let r = ref_case(s => {
-    ode_run(s, rob_f, rob_jac, 21, 1, 1.0e-06, [1.0e-08], [1.0, 0.0, 0.0], 0.0, 0.4, 8, 10.0, false)
+    ode_run(
+      s,
+      rob_f,
+      rob_jac,
+      21,
+      1,
+      1.0e-06,
+      [1.0e-08],
+      [1.0, 0.0, 0.0],
+      0.0,
+      0.4,
+      8,
+      10.0,
+      false,
+    )
   })
-  assert_eq(r, " d4600877379321698714 i2 | d4607048861310003641 d4540122263071632247 d4579681779898537586 d4616189618054758400 i2 | d4606331408138355455 d4537233930002326683 d4591470891526561206 d4630826316843712512 i2 | d4604622807056443211 d4531539781751925644 d4598790677933977521 d4645744490609377280 i2 | d4601787416782187065 d4524720242864671124 d4603124491338730216 d4661014508095930368 i2 | d4595768562273022774 d4516549034655582156 d4605532275249845726 d4675730371722084352 i2 | d4585778945254549374 d4505222928885904428 d4606831284575578165 d4690615560138915840 i2 | d4572343511382291472 d4491584555748232886 d4607137938236625037 d4705844345939427328 i2 | d4557905673433920789 d4477074967896322317 d4607177764044902289 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i479 i641 i76 i4 i4 i0 i58 i23 i0 i0 i1 i2 i3 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4684676690889523615 d4686267765778661878 d4705946254466717363 d0 d0 d0 d0 d0 d0 d0 d4557850161207500105 d4477016696838140798 d4607177818256277980 d-4685183947342739830 d-4765872578776906040 d4538188119812276439 d4518714056509378183 d4437944296059704107 d-4704657955922703490 d-4724226439033061168 d-4804980878097438755 d4499145616374585866 d4482426065164635954 d4401477422141600448 d-4740945948938575890 d-4728607125063271314 d-4809629274469983103 d4494764929792023050 d4490088828488384512 d0 d4657464597776713236 d4607178643285181206 d0 d-4485091511434351089 d4688187447187210240 d4586079766707792329 d-4612665505426493400 d4560030634411810816 d4607182557001534094 d4726144675132322576 d4726483294457070552 d4696756574930526336 d4486998113842944290 d4401871259047627012 d-4736373910884843286 d-4746387073012252484 d-4826335175571052151 d4476984986834556345 s\"\"")
+  assert_eq(
+    r, " d4600877379321698714 i2 | d4607048861310003641 d4540122263071632247 d4579681779898537586 d4616189618054758400 i2 | d4606331408138355455 d4537233930002326683 d4591470891526561206 d4630826316843712512 i2 | d4604622807056443211 d4531539781751925644 d4598790677933977521 d4645744490609377280 i2 | d4601787416782187065 d4524720242864671124 d4603124491338730216 d4661014508095930368 i2 | d4595768562273022774 d4516549034655582156 d4605532275249845726 d4675730371722084352 i2 | d4585778945254549374 d4505222928885904428 d4606831284575578165 d4690615560138915840 i2 | d4572343511382291472 d4491584555748232886 d4607137938236625037 d4705844345939427328 i2 | d4557905673433920789 d4477074967896322317 d4607177764044902289 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i479 i641 i76 i4 i4 i0 i58 i23 i0 i0 i1 i2 i3 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4684676690889523615 d4686267765778661878 d4705946254466717363 d0 d0 d0 d0 d0 d0 d0 d4557850161207500105 d4477016696838140798 d4607177818256277980 d-4685183947342739830 d-4765872578776906040 d4538188119812276439 d4518714056509378183 d4437944296059704107 d-4704657955922703490 d-4724226439033061168 d-4804980878097438755 d4499145616374585866 d4482426065164635954 d4401477422141600448 d-4740945948938575890 d-4728607125063271314 d-4809629274469983103 d4494764929792023050 d4490088828488384512 d0 d4657464597776713236 d4607178643285181206 d0 d-4485091511434351089 d4688187447187210240 d4586079766707792329 d-4612665505426493400 d4560030634411810816 d4607182557001534094 d4726144675132322576 d4726483294457070552 d4696756574930526336 d4486998113842944290 d4401871259047627012 d-4736373910884843286 d-4746387073012252484 d-4826335175571052151 d4476984986834556345 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 3: robertson mf=10 (excess work)" {
   let r = ref_case(s => {
-    ode_run(s, rob_f, rob_jac, 10, 2, 0.0001, [1.0e-06, 1.0e-10, 1.0e-06], [1.0, 0.0, 0.0], 0.0, 0.4, 6, 10.0, true)
+    ode_run(
+      s,
+      rob_f,
+      rob_jac,
+      10,
+      2,
+      0.0001,
+      [1.0e-06, 1.0e-10, 1.0e-06],
+      [1.0, 0.0, 0.0],
+      0.0,
+      0.4,
+      6,
+      10.0,
+      true,
+    )
   })
-  assert_eq(r, " d4592653319603086368 i-1 | d4607143334179652036 d4540397430657787792 d4571611661326888643 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i500 i533 i0 i2 i2 i0 i68 i20 i0 i0 |h68:4836772190247086167 s\" DLSODE-  At current T (=R1), MXSTEP (=I1) steps                                 \\n       taken on this call before reaching TOUT                                   \\n      In above message,  I1 =       500\\n      In above message,  R1 =  0.1108682443063D+00\\n\"")
+  assert_eq(
+    r, " d4592653319603086368 i-1 | d4607143334179652036 d4540397430657787792 d4571611661326888643 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i500 i533 i0 i2 i2 i0 i68 i20 i0 i0 |h68:4836772190247086167 s\" DLSODE-  At current T (=R1), MXSTEP (=I1) steps                                 \\n       taken on this call before reaching TOUT                                   \\n      In above message,  I1 =       500\\n      In above message,  R1 =  0.1108682443063D+00\\n\"",
+  )
 }
 
 ///|
 test "sbcl reference 4: oscillator mf=10" {
   let r = ref_case(s => {
-    ode_run(s, osc_f, osc_jac, 10, 1, 1.0e-08, [1.0e-10], [1.0, 0.0], 0.0, 0.5, 20, 0.0, true)
+    ode_run(
+      s,
+      osc_f,
+      osc_jac,
+      10,
+      1,
+      1.0e-08,
+      [1.0e-10],
+      [1.0, 0.0],
+      0.0,
+      0.5,
+      20,
+      0.0,
+      true,
+    )
   })
-  assert_eq(r, " d4602678819172646912 i2 | d4605917118421187837 d-4619922983010472260 d4607182418800017408 i2 | d4601023251603069191 d-4615254675592617325 d4609434218613702656 i2 | d-4624011629983676468 d-4613321418332801445 d4611686018427387904 i2 | d-4615459010063358247 d-4613170680729307739 d4612811918334230528 i2 | d-4612126335560901560 d-4615264031139490400 d4613937818241073152 i2 | d-4611029848572168598 d-4624514821069091288 d4615063718147915776 i2 | d-4611355292253180191 d4606149681979441868 d4616189618054758400 i2 | d-4614324201219146409 d4611705566481896314 d4616752568008179712 i2 | d-4626916820981656736 d4613374843630041223 d4617315517961601024 i2 | d4608207211853667440 d4613593761641014784 d4617878467915022336 i2 | d4612853675266841312 d4612120456572251777 d4618441417868443648 i2 | d4614635260493042489 d4606108814624110099 d4619004367821864960 i2 | d4614696151331163378 d-4617970178440487279 d4619567317775286272 i2 | d4612845327758574399 d-4610695254719890319 d4620130267728707584 i2 | d4606988063215031625 d-4608103332863586005 d4620693217682128896 i2 | d-4616764133466111964 d-4607387484915941472 d4620974692658839552 i2 | d-4609963049166810615 d-4608886341949336869 d4621256167635550208 i2 | d-4607147591257071008 d-4613062158871505484 d4621537642612260864 i2 | d-4606767813562506808 d4600819656162010288 d4621819117588971520 i2 | d-4608020459427624953 d4612866852592969185 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i190 i211 i0 i5 i5 i0 i52 i20 i0 i0 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4590051170595063744 d4590051170595063744 d4621846164874833388 d0 d0 d0 d0 d0 d0 d0 d-4608303669678620573 d4613285315844223285 d4596467688023980314 d4598808873570687193 d4577298242243724691 d-4649377789483884905 d-4673379755280243708 d-4669380162832072832 d-4695282714506426452 d4522929852651802372 d4492625031735967456 d4501542923860419934 d-4764691240954762696 d4461280582491915144 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4516337114305789952 d-4718495548940746752 d4718012664612389302 d4720794495989899549 d4516337114305789952 d-4718495548940746752 d4490525561245768087 d-4744361054670789022 s\"\"")
+  assert_eq(
+    r, " d4602678819172646912 i2 | d4605917118421187837 d-4619922983010472260 d4607182418800017408 i2 | d4601023251603069191 d-4615254675592617325 d4609434218613702656 i2 | d-4624011629983676468 d-4613321418332801445 d4611686018427387904 i2 | d-4615459010063358247 d-4613170680729307739 d4612811918334230528 i2 | d-4612126335560901560 d-4615264031139490400 d4613937818241073152 i2 | d-4611029848572168598 d-4624514821069091288 d4615063718147915776 i2 | d-4611355292253180191 d4606149681979441868 d4616189618054758400 i2 | d-4614324201219146409 d4611705566481896314 d4616752568008179712 i2 | d-4626916820981656736 d4613374843630041223 d4617315517961601024 i2 | d4608207211853667440 d4613593761641014784 d4617878467915022336 i2 | d4612853675266841312 d4612120456572251777 d4618441417868443648 i2 | d4614635260493042489 d4606108814624110099 d4619004367821864960 i2 | d4614696151331163378 d-4617970178440487279 d4619567317775286272 i2 | d4612845327758574399 d-4610695254719890319 d4620130267728707584 i2 | d4606988063215031625 d-4608103332863586005 d4620693217682128896 i2 | d-4616764133466111964 d-4607387484915941472 d4620974692658839552 i2 | d-4609963049166810615 d-4608886341949336869 d4621256167635550208 i2 | d-4607147591257071008 d-4613062158871505484 d4621537642612260864 i2 | d-4606767813562506808 d4600819656162010288 d4621819117588971520 i2 | d-4608020459427624953 d4612866852592969185 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i190 i211 i0 i5 i5 i0 i52 i20 i0 i0 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4590051170595063744 d4590051170595063744 d4621846164874833388 d0 d0 d0 d0 d0 d0 d0 d-4608303669678620573 d4613285315844223285 d4596467688023980314 d4598808873570687193 d4577298242243724691 d-4649377789483884905 d-4673379755280243708 d-4669380162832072832 d-4695282714506426452 d4522929852651802372 d4492625031735967456 d4501542923860419934 d-4764691240954762696 d4461280582491915144 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4516337114305789952 d-4718495548940746752 d4718012664612389302 d4720794495989899549 d4516337114305789952 d-4718495548940746752 d4490525561245768087 d-4744361054670789022 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 5: oscillator mf=21" {
   let r = ref_case(s => {
-    ode_run(s, osc_f, osc_jac, 21, 1, 1.0e-06, [1.0e-08], [1.0, 0.0], 0.0, 0.5, 20, 0.0, false)
+    ode_run(
+      s,
+      osc_f,
+      osc_jac,
+      21,
+      1,
+      1.0e-06,
+      [1.0e-08],
+      [1.0, 0.0],
+      0.0,
+      0.5,
+      20,
+      0.0,
+      false,
+    )
   })
-  assert_eq(r, " d4602678819172646912 i2 | d4605917120574033741 d-4619922979115667478 d4607182418800017408 i2 | d4601023238143271569 d-4615254673833901413 d4609434218613702656 i2 | d-4624011597146351841 d-4613321420608665843 d4611686018427387904 i2 | d-4615459001608337621 d-4613170690714788813 d4612811918334230528 i2 | d-4612126331964318944 d-4615264055544580134 d4613937818241073152 i2 | d-4611029856054030414 d-4624514963291388387 d4615063718147915776 i2 | d-4611355308690503123 d4606149729552158658 d4616189618054758400 i2 | d-4614324252285983924 d4611705568826400528 d4616752568008179712 i2 | d-4626917293358174980 d4613374830159762177 d4617315517961601024 i2 | d4608207252792805464 d4613593733811681547 d4617878467915022336 i2 | d4612853679253479391 d4612120416816303576 d4618441417868443648 i2 | d4614635241102537495 d4606108648865181500 d4619004367821864960 i2 | d4614696111549459881 d-4617970068883775108 d4619567317775286272 i2 | d4612845276223754192 d-4610695248653967106 d4620130267728707584 i2 | d4606987845214374214 d-4608103356189317675 d4620693217682128896 i2 | d-4616763974101768483 d-4607387534851759572 d4620974692658839552 i2 | d-4609963038625506199 d-4608886412159062596 d4621256167635550208 i2 | d-4607147608865729137 d-4613062319821385355 d4621537642612260864 i2 | d-4606767851970295722 d4600820085895348527 d4621819117588971520 i2 | d-4608020554367735969 d4612866869222205098 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i150 i192 i24 i5 i5 i0 i44 i22 i0 i0 i1 i2 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4591142110946679892 d4591142110946679892 d4621847413694744313 d0 d0 d0 d0 d0 d0 d0 d-4608317325199447386 d4613304370687959685 d4597973445182140115 d4599841008393849577 d4580026749801121386 d-4646887123815948294 d-4669610439543236697 d-4665597560856371570 d-4690417240125036084 d4528797397247640884 d4497627415109793425 d4510434802195336069 d4490088828488384512 d0 d4607182418800017408 d-4637537326519552210 d-4637537326519552210 d4607207130452475465 d4688343628342599540 d4690969687284382008 d4613304370687959685 d4615760925775589298 d4510885307170882966 d4517885814436968232 s\"\"")
+  assert_eq(
+    r, " d4602678819172646912 i2 | d4605917120574033741 d-4619922979115667478 d4607182418800017408 i2 | d4601023238143271569 d-4615254673833901413 d4609434218613702656 i2 | d-4624011597146351841 d-4613321420608665843 d4611686018427387904 i2 | d-4615459001608337621 d-4613170690714788813 d4612811918334230528 i2 | d-4612126331964318944 d-4615264055544580134 d4613937818241073152 i2 | d-4611029856054030414 d-4624514963291388387 d4615063718147915776 i2 | d-4611355308690503123 d4606149729552158658 d4616189618054758400 i2 | d-4614324252285983924 d4611705568826400528 d4616752568008179712 i2 | d-4626917293358174980 d4613374830159762177 d4617315517961601024 i2 | d4608207252792805464 d4613593733811681547 d4617878467915022336 i2 | d4612853679253479391 d4612120416816303576 d4618441417868443648 i2 | d4614635241102537495 d4606108648865181500 d4619004367821864960 i2 | d4614696111549459881 d-4617970068883775108 d4619567317775286272 i2 | d4612845276223754192 d-4610695248653967106 d4620130267728707584 i2 | d4606987845214374214 d-4608103356189317675 d4620693217682128896 i2 | d-4616763974101768483 d-4607387534851759572 d4620974692658839552 i2 | d-4609963038625506199 d-4608886412159062596 d4621256167635550208 i2 | d-4607147608865729137 d-4613062319821385355 d4621537642612260864 i2 | d-4606767851970295722 d4600820085895348527 d4621819117588971520 i2 | d-4608020554367735969 d4612866869222205098 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i150 i192 i24 i5 i5 i0 i44 i22 i0 i0 i1 i2 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4591142110946679892 d4591142110946679892 d4621847413694744313 d0 d0 d0 d0 d0 d0 d0 d-4608317325199447386 d4613304370687959685 d4597973445182140115 d4599841008393849577 d4580026749801121386 d-4646887123815948294 d-4669610439543236697 d-4665597560856371570 d-4690417240125036084 d4528797397247640884 d4497627415109793425 d4510434802195336069 d4490088828488384512 d0 d4607182418800017408 d-4637537326519552210 d-4637537326519552210 d4607207130452475465 d4688343628342599540 d4690969687284382008 d4613304370687959685 d4615760925775589298 d4510885307170882966 d4517885814436968232 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 6: oscillator mf=22" {
   let r = ref_case(s => {
-    ode_run(s, osc_f, osc_jac, 22, 1, 1.0e-06, [1.0e-08], [1.0, 0.0], 0.0, 0.5, 20, 0.0, true)
+    ode_run(
+      s,
+      osc_f,
+      osc_jac,
+      22,
+      1,
+      1.0e-06,
+      [1.0e-08],
+      [1.0, 0.0],
+      0.0,
+      0.5,
+      20,
+      0.0,
+      true,
+    )
   })
-  assert_eq(r, " d4602678819172646912 i2 | d4605917120574066893 d-4619922979115611466 d4607182418800017408 i2 | d4601023238143426692 d-4615254673833893747 d4609434218613702656 i2 | d-4624011597146358233 d-4613321420608654220 d4611686018427387904 i2 | d-4615459001608339629 d-4613170690714769546 d4612811918334230528 i2 | d-4612126331964321886 d-4615264055544528312 d4613937818241073152 i2 | d-4611029856054035435 d-4624514963291531862 d4615063718147915776 i2 | d-4611355308690526428 d4606149729552224932 d4616189618054758400 i2 | d-4614324252286099452 d4611705568826406464 d4616752568008179712 i2 | d-4626917293360366877 d4613374830159699178 d4617315517961601024 i2 | d4608207252792893712 d4613593733811653792 d4617878467915022336 i2 | d4612853679253496302 d4612120416816235636 d4618441417868443648 i2 | d4614635241102495022 d4606108648864775520 d4619004367821864960 i2 | d4614696111549267762 d-4617970068883103146 d4619567317775286272 i2 | d4612845276223342817 d-4610695248654532427 d4620130267728707584 i2 | d4606987845212216925 d-4608103356189852938 d4620693217682128896 i2 | d-4616763974101338561 d-4607387534852077358 d4620974692658839552 i2 | d-4609963038625849580 d-4608886412161388252 d4621256167635550208 i2 | d-4607147608866608451 d-4613062319826262632 d4621537642612260864 i2 | d-4606767851970693649 d4600820085896319743 d4621819117588971520 i2 | d-4608020554367996456 d4612866869222357128 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i150 i240 i24 i5 i5 i0 i44 i22 i0 i0 i1 i2 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4591141897889696422 d4591141897889696422 d4621847439390944858 d0 d0 d0 d0 d0 d0 d0 d-4608317604649478961 d4613304762254435651 d4597973718749604031 d4599840636275008180 d4580025922850948606 d-4646887031724780396 d-4669610524187383780 d-4665598116610470008 d-4690418322253487340 d4528797204910125536 d4497629173778752451 d4510433822691913172 d4490088828488384512 d0 d4607182418800017408 d-4637537513102421920 d-4637537513142710176 d4607207129411012290 d4688343770077206854 d4690969096698760499 d4613304762254435647 d4615760690492981778 d4510885257590473189 d4517884990950512750 s\"\"")
+  assert_eq(
+    r, " d4602678819172646912 i2 | d4605917120574066893 d-4619922979115611466 d4607182418800017408 i2 | d4601023238143426692 d-4615254673833893747 d4609434218613702656 i2 | d-4624011597146358233 d-4613321420608654220 d4611686018427387904 i2 | d-4615459001608339629 d-4613170690714769546 d4612811918334230528 i2 | d-4612126331964321886 d-4615264055544528312 d4613937818241073152 i2 | d-4611029856054035435 d-4624514963291531862 d4615063718147915776 i2 | d-4611355308690526428 d4606149729552224932 d4616189618054758400 i2 | d-4614324252286099452 d4611705568826406464 d4616752568008179712 i2 | d-4626917293360366877 d4613374830159699178 d4617315517961601024 i2 | d4608207252792893712 d4613593733811653792 d4617878467915022336 i2 | d4612853679253496302 d4612120416816235636 d4618441417868443648 i2 | d4614635241102495022 d4606108648864775520 d4619004367821864960 i2 | d4614696111549267762 d-4617970068883103146 d4619567317775286272 i2 | d4612845276223342817 d-4610695248654532427 d4620130267728707584 i2 | d4606987845212216925 d-4608103356189852938 d4620693217682128896 i2 | d-4616763974101338561 d-4607387534852077358 d4620974692658839552 i2 | d-4609963038625849580 d-4608886412161388252 d4621256167635550208 i2 | d-4607147608866608451 d-4613062319826262632 d4621537642612260864 i2 | d-4606767851970693649 d4600820085896319743 d4621819117588971520 i2 | d-4608020554367996456 d4612866869222357128 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i150 i240 i24 i5 i5 i0 i44 i22 i0 i0 i1 i2 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d4591141897889696422 d4591141897889696422 d4621847439390944858 d0 d0 d0 d0 d0 d0 d0 d-4608317604649478961 d4613304762254435651 d4597973718749604031 d4599840636275008180 d4580025922850948606 d-4646887031724780396 d-4669610524187383780 d-4665598116610470008 d-4690418322253487340 d4528797204910125536 d4497629173778752451 d4510433822691913172 d4490088828488384512 d0 d4607182418800017408 d-4637537513102421920 d-4637537513142710176 d4607207129411012290 d4688343770077206854 d4690969096698760499 d4613304762254435647 d4615760690492981778 d4510885257590473189 d4517884990950512750 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 7: illegal input (negative rtol)" {
   let r = ref_case(s => {
-    ode_run(s, osc_f, osc_jac, 22, 1, (-1.0e-06), [1.0e-08], [1.0, 0.0], 0.0, 0.5, 2, 0.0, true)
+    ode_run(
+      s,
+      osc_f,
+      osc_jac,
+      22,
+      1,
+      -1.0e-06,
+      [1.0e-08],
+      [1.0, 0.0],
+      0.0,
+      0.5,
+      2,
+      0.0,
+      true,
+    )
   })
-  assert_eq(r, " d0 i-3 | d4607182418800017408 d0 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i44 i22 i0 i0 i0 i0 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 s\" DLSODE-  RTOL(I1) is R1  <  0.0                                                 \\n      In above message,  I1 =         1\\n      In above message,  R1 = -0.1000000000000D-05\\n\"")
+  assert_eq(
+    r, " d0 i-3 | d4607182418800017408 d0 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i44 i22 i0 i0 i0 i0 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 s\" DLSODE-  RTOL(I1) is R1  <  0.0                                                 \\n      In above message,  I1 =         1\\n      In above message,  R1 = -0.1000000000000D-05\\n\"",
+  )
 }
 
 ///|
 test "sbcl reference 8: tout = t" {
   let r = ref_case(s => {
-    ode_run(s, osc_f, osc_jac, 10, 1, 1.0e-06, [1.0e-08], [1.0, 0.0], 0.0, 0.0, 1, 0.0, true)
+    ode_run(
+      s,
+      osc_f,
+      osc_jac,
+      10,
+      1,
+      1.0e-06,
+      [1.0e-08],
+      [1.0, 0.0],
+      0.0,
+      0.0,
+      1,
+      0.0,
+      true,
+    )
   })
-  assert_eq(r, " d0 i1 | d4607182418800017408 d0 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 s\"\"")
+  assert_eq(
+    r, " d0 i1 | d4607182418800017408 d0 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 | d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 d0 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 9: dlsoda robertson jt=1" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsoda", rob_f, rob_jac, 1, [1.0, 0.0, 0.0], 0.0001, 1.0e-08, 0.0, 0.4, 10, 10.0, 100, 40, 0, [], false)
+    ode_explicit(
+      s,
+      "dlsoda",
+      rob_f,
+      rob_jac,
+      1,
+      [1.0, 0.0, 0.0],
+      0.0001,
+      1.0e-08,
+      0.0,
+      0.4,
+      10,
+      10.0,
+      100,
+      40,
+      0,
+      [],
+      false,
+    )
   })
-  assert_eq(r, " d4600877379321698714 i2 | d4607048862269507086 d4540122265876628506 d4579681718479360486 d4616189618054758400 i2 | d4606331366523564761 d4537233775612411292 d4591471224482579677 d4630826316843712512 i2 | d4604622602416791773 d4531539171323894938 d4598791087231909186 d4645744490609377280 i2 | d4601786734782658526 d4524718956417387770 d4603124832343401898 d4661014508095930368 i2 | d4595767457446384173 d4516547256272862790 d4605532551458201381 d4675730371722084352 i2 | d4585777534757951898 d4505221318395181902 d4606831372731999474 d4690615560138915840 i2 | d4572341828773272202 d4491582771844297860 d4607137951382061161 d4705844345939427328 i2 | d4557904475277824392 d4477073710735110661 d4607177765214981286 d4720637518976909312 i2 | d4542799777388133218 d4462108216125697044 d4607181950356210806 d4735490495139020800 i2 | d4527755081285340136 d4446988628984256464 d4607182371947295477 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i332 i422 i63 i4 i4 i0 i68 i23 i2 i2 i1 i2 i3 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:11040305718590634030 s\"\"")
+  assert_eq(
+    r, " d4600877379321698714 i2 | d4607048862269507086 d4540122265876628506 d4579681718479360486 d4616189618054758400 i2 | d4606331366523564761 d4537233775612411292 d4591471224482579677 d4630826316843712512 i2 | d4604622602416791773 d4531539171323894938 d4598791087231909186 d4645744490609377280 i2 | d4601786734782658526 d4524718956417387770 d4603124832343401898 d4661014508095930368 i2 | d4595767457446384173 d4516547256272862790 d4605532551458201381 d4675730371722084352 i2 | d4585777534757951898 d4505221318395181902 d4606831372731999474 d4690615560138915840 i2 | d4572341828773272202 d4491582771844297860 d4607137951382061161 d4705844345939427328 i2 | d4557904475277824392 d4477073710735110661 d4607177765214981286 d4720637518976909312 i2 | d4542799777388133218 d4462108216125697044 d4607181950356210806 d4735490495139020800 i2 | d4527755081285340136 d4446988628984256464 d4607182371947295477 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i332 i422 i63 i4 i4 i0 i68 i23 i2 i2 i1 i2 i3 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:11040305718590634030 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 10: dlsoda robertson jt=2" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsoda", rob_f, rob_jac, 2, [1.0, 0.0, 0.0], 1.0e-06, 1.0e-10, 0.0, 0.4, 10, 10.0, 100, 40, 0, [], false)
+    ode_explicit(
+      s,
+      "dlsoda",
+      rob_f,
+      rob_jac,
+      2,
+      [1.0, 0.0, 0.0],
+      1.0e-06,
+      1.0e-10,
+      0.0,
+      0.4,
+      10,
+      10.0,
+      100,
+      40,
+      0,
+      [],
+      false,
+    )
   })
-  assert_eq(r, " d4600877379321698714 i2 | d4607048861038695298 d4540122262163441488 d4579681797265819366 d4616189618054758400 i2 | d4606331406720883098 d4537233943290230247 d4591470902863095975 d4630826316843712512 i2 | d4604622814985769168 d4531539802559402726 d4598790662074690604 d4645744490609377280 i2 | d4601787435366254086 d4524720274610758382 d4603124482046575608 d4661014508095930368 i2 | d4595768548725153995 d4516549131010312019 d4605532278636721035 d4675730371722084352 i2 | d4585778924840239145 d4505222906225411825 d4606831285851477952 d4690615560138915840 i2 | d4572343494759182978 d4491584533832321929 d4607137938366493714 d4705844345939427328 i2 | d4557905983159133478 d4477075293490851319 d4607177763742435048 d4720637518976909312 i2 | d4542803277912319526 d4462111887305806597 d4607181950142554915 d4735490495139020800 i2 | d4527762396961255006 d4446996300115110374 d4607182371891481077 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i771 i1416 i111 i5 i5 i0 i68 i23 i2 i2 i1 i2 i3 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:13396802773008451918 s\"\"")
+  assert_eq(
+    r, " d4600877379321698714 i2 | d4607048861038695298 d4540122262163441488 d4579681797265819366 d4616189618054758400 i2 | d4606331406720883098 d4537233943290230247 d4591470902863095975 d4630826316843712512 i2 | d4604622814985769168 d4531539802559402726 d4598790662074690604 d4645744490609377280 i2 | d4601787435366254086 d4524720274610758382 d4603124482046575608 d4661014508095930368 i2 | d4595768548725153995 d4516549131010312019 d4605532278636721035 d4675730371722084352 i2 | d4585778924840239145 d4505222906225411825 d4606831285851477952 d4690615560138915840 i2 | d4572343494759182978 d4491584533832321929 d4607137938366493714 d4705844345939427328 i2 | d4557905983159133478 d4477075293490851319 d4607177763742435048 d4720637518976909312 i2 | d4542803277912319526 d4462111887305806597 d4607181950142554915 d4735490495139020800 i2 | d4527762396961255006 d4446996300115110374 d4607182371891481077 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i771 i1416 i111 i5 i5 i0 i68 i23 i2 i2 i1 i2 i3 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:13396802773008451918 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 11: dlsoda oscillator jt=2 (stays nonstiff)" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsoda", osc_f, osc_jac, 2, [1.0, 0.0], 1.0e-08, 1.0e-10, 0.0, 0.5, 20, 0.0, 100, 40, 0, [], false)
+    ode_explicit(
+      s,
+      "dlsoda",
+      osc_f,
+      osc_jac,
+      2,
+      [1.0, 0.0],
+      1.0e-08,
+      1.0e-10,
+      0.0,
+      0.5,
+      20,
+      0.0,
+      100,
+      40,
+      0,
+      [],
+      false,
+    )
   })
-  assert_eq(r, " d4602678819172646912 i2 | d4605917118466310267 d-4619922983211658685 d4607182418800017408 i2 | d4601023252241254373 d-4615254675811014587 d4609434218613702656 i2 | d-4624011631243554352 d-4613321418472627576 d4611686018427387904 i2 | d-4615459010397801586 d-4613170680688495836 d4612811918334230528 i2 | d-4612126335806348464 d-4615264030785121190 d4613937818241073152 i2 | d-4611029848398553775 d-4624514817680939336 d4615063718147915776 i2 | d-4611355291883293216 d4606149680823240036 d4616189618054758400 i2 | d-4614324200053887981 d4611705566309554066 d4616752568008179712 i2 | d-4626916810970353613 d4613374843823813245 d4617315517961601024 i2 | d4608207210952322944 d4613593762087603109 d4617878467915022336 i2 | d4612853674907429247 d4612120457361670937 d4618441417868443648 i2 | d4614635260635486019 d4606108817724343612 d4619004367821864960 i2 | d4614696151886450715 d-4617970181095078809 d4619567317775286272 i2 | d4612845328661705618 d-4610695255190784556 d4620130267728707584 i2 | d4606988067355340552 d-4608103332717737623 d4620693217682128896 i2 | d-4616764136987912572 d-4607387484265612494 d4620974692658839552 i2 | d-4609963049750044174 d-4608886340748739321 d4621256167635550208 i2 | d-4607147591331177831 d-4613062155001289547 d4621537642612260864 i2 | d-4606767813154169786 d4600819641019712796 d4621819117588971520 i2 | d-4608020457654988145 d4612866851254930230 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i143 i309 i0 i8 i8 i0 i52 i22 i1 i1 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:14413461797484316776 s\"\"")
+  assert_eq(
+    r, " d4602678819172646912 i2 | d4605917118466310267 d-4619922983211658685 d4607182418800017408 i2 | d4601023252241254373 d-4615254675811014587 d4609434218613702656 i2 | d-4624011631243554352 d-4613321418472627576 d4611686018427387904 i2 | d-4615459010397801586 d-4613170680688495836 d4612811918334230528 i2 | d-4612126335806348464 d-4615264030785121190 d4613937818241073152 i2 | d-4611029848398553775 d-4624514817680939336 d4615063718147915776 i2 | d-4611355291883293216 d4606149680823240036 d4616189618054758400 i2 | d-4614324200053887981 d4611705566309554066 d4616752568008179712 i2 | d-4626916810970353613 d4613374843823813245 d4617315517961601024 i2 | d4608207210952322944 d4613593762087603109 d4617878467915022336 i2 | d4612853674907429247 d4612120457361670937 d4618441417868443648 i2 | d4614635260635486019 d4606108817724343612 d4619004367821864960 i2 | d4614696151886450715 d-4617970181095078809 d4619567317775286272 i2 | d4612845328661705618 d-4610695255190784556 d4620130267728707584 i2 | d4606988067355340552 d-4608103332717737623 d4620693217682128896 i2 | d-4616764136987912572 d-4607387484265612494 d4620974692658839552 i2 | d-4609963049750044174 d-4608886340748739321 d4621256167635550208 i2 | d-4607147591331177831 d-4613062155001289547 d4621537642612260864 i2 | d-4606767813154169786 d4600819641019712796 d4621819117588971520 i2 | d-4608020457654988145 d4612866851254930230 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i143 i309 i0 i8 i8 i0 i52 i22 i1 i1 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:14413461797484316776 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 12: dlsodar robertson roots" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsodar", rob_f, rob_jac, 1, [1.0, 0.0, 0.0], 0.0001, 1.0e-08, 0.0, 0.4, 14, 10.0, 100, 40, 0, [], true)
+    ode_explicit(
+      s,
+      "dlsodar",
+      rob_f,
+      rob_jac,
+      1,
+      [1.0, 0.0, 0.0],
+      0.0001,
+      1.0e-08,
+      0.0,
+      0.4,
+      14,
+      10.0,
+      100,
+      40,
+      0,
+      [],
+      true,
+    )
   })
-  assert_eq(r, " d4598427748055455506 i3 | d4607092034206787770 d4540246474339750780 d4576918229304087675 | i0 i1 d4600877379321698714 i2 | d4607048862269507086 d4540122265876628506 d4579681718479360486 | i0 i0 d4616189618054758400 i2 | d4606331366523564761 d4537233775612411292 d4591471224482579677 | i0 i0 d4630826316843712512 i2 | d4604622602416791773 d4531539171323894938 d4598791087231909186 | i0 i0 d4645744490609377280 i2 | d4601786734782658526 d4524718956417387770 d4603124832343401898 | i0 i0 d4661014508095930368 i2 | d4595767457446384173 d4516547256272862790 d4605532551458201381 | i0 i0 d4675730371722084352 i2 | d4585777534757951898 d4505221318395181902 d4606831372731999474 | i0 i0 d4690615560138915840 i2 | d4572341828773272202 d4491582771844297860 d4607137951382061161 | i0 i0 d4705844345939427328 i2 | d4557904475277824392 d4477073710735110661 d4607177765214981286 | i0 i0 d4716345387948313340 i3 | d4547007122018943789 d4466301520816886678 d4607181518076488702 | i1 i0 d4720637518976909312 i2 | d4542799759678036233 d4462108197553284827 d4607181950357291747 | i0 i0 d4735490495139020800 i2 | d4527755081733041555 d4446988629453768771 d4607182371947292058 | i0 i0 d4750679015621132288 i2 | d4513010544135019704 d4432184131343284481 d4607182414120016377 | i0 i0 d4765547686130614272 i2 | d4498187464947319140 d4417516071457043000 d4607182418317299130 | i0 i0 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i400 i370 i471 i73 i2 i2 i0 i74 i23 i2 i2 i1 i2 i3 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:16053857019106613714 s\"\"")
+  assert_eq(
+    r, " d4598427748055455506 i3 | d4607092034206787770 d4540246474339750780 d4576918229304087675 | i0 i1 d4600877379321698714 i2 | d4607048862269507086 d4540122265876628506 d4579681718479360486 | i0 i0 d4616189618054758400 i2 | d4606331366523564761 d4537233775612411292 d4591471224482579677 | i0 i0 d4630826316843712512 i2 | d4604622602416791773 d4531539171323894938 d4598791087231909186 | i0 i0 d4645744490609377280 i2 | d4601786734782658526 d4524718956417387770 d4603124832343401898 | i0 i0 d4661014508095930368 i2 | d4595767457446384173 d4516547256272862790 d4605532551458201381 | i0 i0 d4675730371722084352 i2 | d4585777534757951898 d4505221318395181902 d4606831372731999474 | i0 i0 d4690615560138915840 i2 | d4572341828773272202 d4491582771844297860 d4607137951382061161 | i0 i0 d4705844345939427328 i2 | d4557904475277824392 d4477073710735110661 d4607177765214981286 | i0 i0 d4716345387948313340 i3 | d4547007122018943789 d4466301520816886678 d4607181518076488702 | i1 i0 d4720637518976909312 i2 | d4542799759678036233 d4462108197553284827 d4607181950357291747 | i0 i0 d4735490495139020800 i2 | d4527755081733041555 d4446988629453768771 d4607182371947292058 | i0 i0 d4750679015621132288 i2 | d4513010544135019704 d4432184131343284481 d4607182414120016377 | i0 i0 d4765547686130614272 i2 | d4498187464947319140 d4417516071457043000 d4607182418317299130 | i0 i0 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i400 i370 i471 i73 i2 i2 i0 i74 i23 i2 i2 i1 i2 i3 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:16053857019106613714 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 13: dlsodar oscillator jt=2 roots" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsodar", osc_f, osc_jac, 2, [1.0, 0.0], 1.0e-06, 1.0e-08, 0.0, 1.0, 12, 0.0, 100, 40, 0, [], true)
+    ode_explicit(
+      s,
+      "dlsodar",
+      osc_f,
+      osc_jac,
+      2,
+      [1.0, 0.0],
+      1.0e-06,
+      1.0e-08,
+      0.0,
+      1.0,
+      12,
+      0.0,
+      100,
+      40,
+      0,
+      [],
+      true,
+    )
   })
-  assert_eq(r, " d4607182418800017408 i2 | d4601023238348217372 d-4615254675049550253 | i0 i0 d4608530676201746417 i3 | d4547007122018925056 d-4613927425099077485 | i1 i0 d4611686018427387904 i2 | d-4615459005907004481 d-4613170685799612785 | i0 i0 d4613937818241073152 i2 | d-4611029851510539558 d-4624514847337705117 | i0 i0 d4614236848338244446 i3 | d-4610987906619436604 d4576918229304087872 | i0 i1 d4616189618054758400 i2 | d-4614324209564288290 d4611705564639602863 | i0 i0 d4616834507075665103 i3 | d4547007122018990080 d4613507203324345050 | i1 i0 d4617315517961601024 i2 | d4608207207920025626 d4613593755032547670 | i0 i0 d4618441417868443648 i2 | d4614635251526326656 d4606108792680051832 | i0 i0 d4618739924892015186 i3 | d4614905047711985540 d4576918229304086240 | i0 i1 d4619567317775286272 i2 | d4612845317424458381 d-4610695260375148784 | i0 i0 d4620423685220040703 i3 | d4547007122018859008 d-4607462296089099084 | i1 i0 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i154 i80 i174 i0 i6 i6 i0 i58 i22 i1 i1 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:14149814725821607171 s\"\"")
+  assert_eq(
+    r, " d4607182418800017408 i2 | d4601023238348217372 d-4615254675049550253 | i0 i0 d4608530676201746417 i3 | d4547007122018925056 d-4613927425099077485 | i1 i0 d4611686018427387904 i2 | d-4615459005907004481 d-4613170685799612785 | i0 i0 d4613937818241073152 i2 | d-4611029851510539558 d-4624514847337705117 | i0 i0 d4614236848338244446 i3 | d-4610987906619436604 d4576918229304087872 | i0 i1 d4616189618054758400 i2 | d-4614324209564288290 d4611705564639602863 | i0 i0 d4616834507075665103 i3 | d4547007122018990080 d4613507203324345050 | i1 i0 d4617315517961601024 i2 | d4608207207920025626 d4613593755032547670 | i0 i0 d4618441417868443648 i2 | d4614635251526326656 d4606108792680051832 | i0 i0 d4618739924892015186 i3 | d4614905047711985540 d4576918229304086240 | i0 i1 d4619567317775286272 i2 | d4612845317424458381 d-4610695260375148784 | i0 i0 d4620423685220040703 i3 | d4547007122018859008 d-4607462296089099084 | i1 i0 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i154 i80 i174 i0 i6 i6 i0 i58 i22 i1 i1 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:14149814725821607171 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 14: dlsodes robertson mf=121 (TYPE-ERROR in the Lisp)" {
   let raised = try {
     ref_case(s => {
-      ode_explicit(s, "dlsodes", rob_f, rob_jac, 121, [1.0, 0.0, 0.0], 0.0001, 1.0e-08, 0.0, 0.4, 8, 10.0, 600, 60, 0, [], false)
+      ode_explicit(
+        s,
+        "dlsodes",
+        rob_f,
+        rob_jac,
+        121,
+        [1.0, 0.0, 0.0],
+        0.0001,
+        1.0e-08,
+        0.0,
+        0.4,
+        8,
+        10.0,
+        600,
+        60,
+        0,
+        [],
+        false,
+      )
     })
     |> ignore
     false
@@ -647,7 +1364,25 @@ test "sbcl reference 14: dlsodes robertson mf=121 (TYPE-ERROR in the Lisp)" {
 test "sbcl reference 15: dlsodes robertson mf=222 (TYPE-ERROR in the Lisp)" {
   let raised = try {
     ref_case(s => {
-      ode_explicit(s, "dlsodes", rob_f, rob_jac, 222, [1.0, 0.0, 0.0], 0.0001, 1.0e-08, 0.0, 0.4, 8, 10.0, 600, 60, 0, [], false)
+      ode_explicit(
+        s,
+        "dlsodes",
+        rob_f,
+        rob_jac,
+        222,
+        [1.0, 0.0, 0.0],
+        0.0001,
+        1.0e-08,
+        0.0,
+        0.4,
+        8,
+        10.0,
+        600,
+        60,
+        0,
+        [],
+        false,
+      )
     })
     |> ignore
     false
@@ -661,7 +1396,25 @@ test "sbcl reference 15: dlsodes robertson mf=222 (TYPE-ERROR in the Lisp)" {
 test "sbcl reference 16: dlsodes oscillator mf=10 (TYPE-ERROR in the Lisp)" {
   let raised = try {
     ref_case(s => {
-      ode_explicit(s, "dlsodes", osc_f, osc_jac, 10, [1.0, 0.0], 1.0e-06, 1.0e-08, 0.0, 0.5, 10, 0.0, 600, 60, 0, [], false)
+      ode_explicit(
+        s,
+        "dlsodes",
+        osc_f,
+        osc_jac,
+        10,
+        [1.0, 0.0],
+        1.0e-06,
+        1.0e-08,
+        0.0,
+        0.5,
+        10,
+        0.0,
+        600,
+        60,
+        0,
+        [],
+        false,
+      )
     })
     |> ignore
     false
@@ -674,104 +1427,352 @@ test "sbcl reference 16: dlsodes oscillator mf=10 (TYPE-ERROR in the Lisp)" {
 ///|
 test "sbcl reference 17: dlsodpk robertson mf=21" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsodpk", rob_f, rob_jac, 21, [1.0, 0.0, 0.0], 0.0001, 1.0e-08, 0.0, 0.4, 6, 10.0, 600, 60, 0, [], false)
+    ode_explicit(
+      s,
+      "dlsodpk",
+      rob_f,
+      rob_jac,
+      21,
+      [1.0, 0.0, 0.0],
+      0.0001,
+      1.0e-08,
+      0.0,
+      0.4,
+      6,
+      10.0,
+      600,
+      60,
+      0,
+      [],
+      false,
+    )
   })
-  assert_eq(r, " d4600877379321698714 i2 | d4607048861253785698 d4540122263518914744 d4579681783494738983 d4616189618054758400 i2 | d4606331356343801941 d4537233733535560585 d4591471305930954848 d4630826316843712512 i2 | d4604622503807293931 d4531539005437326496 d4598791284455967311 d4645744490609377280 i2 | d4601786415512145222 d4524718565010955061 d4603124991980151639 d4661014508095930368 i2 | d4595766847313322258 d4516546350916338460 d4605532703992330269 d4675730371722084352 i2 | d4585776743641112644 d4505220428064657900 d4606831422177014196 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i171 i671 i0 i4 i4 i0 i74 i33 i289 i381 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i1 i2 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:12229756372970616456 s\"\"")
+  assert_eq(
+    r, " d4600877379321698714 i2 | d4607048861253785698 d4540122263518914744 d4579681783494738983 d4616189618054758400 i2 | d4606331356343801941 d4537233733535560585 d4591471305930954848 d4630826316843712512 i2 | d4604622503807293931 d4531539005437326496 d4598791284455967311 d4645744490609377280 i2 | d4601786415512145222 d4524718565010955061 d4603124991980151639 d4661014508095930368 i2 | d4595766847313322258 d4516546350916338460 d4605532703992330269 d4675730371722084352 i2 | d4585776743641112644 d4505220428064657900 d4606831422177014196 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i171 i671 i0 i4 i4 i0 i74 i33 i289 i381 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i1 i2 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:12229756372970616456 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 18: dlsodpk oscillator mf=22 jpre=1" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsodpk", osc_f, osc_jac, 22, [1.0, 0.0], 1.0e-06, 1.0e-08, 0.0, 0.5, 10, 0.0, 600, 60, 1, [(2, 1), (3, 1)], false)
+    ode_explicit(
+      s,
+      "dlsodpk",
+      osc_f,
+      osc_jac,
+      22,
+      [1.0, 0.0],
+      1.0e-06,
+      1.0e-08,
+      0.0,
+      0.5,
+      10,
+      0.0,
+      600,
+      60,
+      1,
+      [(2, 1), (3, 1)],
+      false,
+    )
   })
-  assert_eq(r, " d4602678819172646912 i2 | d4605917121028116810 d-4619922979686632512 d4607182418800017408 i2 | d4601023237694448561 d-4615254673188946719 d4609434218613702656 i2 | d-4624011596621320912 d-4613321419036787862 d4611686018427387904 i2 | d-4615459000225259270 d-4613170688827653226 d4612811918334230528 i2 | d-4612126330368040940 d-4615264054245345319 d4613937818241073152 i2 | d-4611029855151119327 d-4624514961751376215 d4615063718147915776 i2 | d-4611355306686077998 d4606149732580389221 d4616189618054758400 i2 | d-4614324249594445908 d4611705570578048667 d4616752568008179712 i2 | d-4626917292283921578 d4613374832120518590 d4617315517961601024 i2 | d4608207255720540144 d4613593737185913401 | i0 i0 i1 i1 i0 i0 i0 i0 i0 i0 i77 i204 i12 i5 i5 i0 i59 i30 i92 i111 i191 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:11966337029059863512 s\"\"")
+  assert_eq(
+    r, " d4602678819172646912 i2 | d4605917121028116810 d-4619922979686632512 d4607182418800017408 i2 | d4601023237694448561 d-4615254673188946719 d4609434218613702656 i2 | d-4624011596621320912 d-4613321419036787862 d4611686018427387904 i2 | d-4615459000225259270 d-4613170688827653226 d4612811918334230528 i2 | d-4612126330368040940 d-4615264054245345319 d4613937818241073152 i2 | d-4611029855151119327 d-4624514961751376215 d4615063718147915776 i2 | d-4611355306686077998 d4606149732580389221 d4616189618054758400 i2 | d-4614324249594445908 d4611705570578048667 d4616752568008179712 i2 | d-4626917292283921578 d4613374832120518590 d4617315517961601024 i2 | d4608207255720540144 d4613593737185913401 | i0 i0 i1 i1 i0 i0 i0 i0 i0 i0 i77 i204 i12 i5 i5 i0 i59 i30 i92 i111 i191 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:11966337029059863512 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 19: dlsodpk oscillator mf=10" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsodpk", osc_f, osc_jac, 10, [1.0, 0.0], 1.0e-06, 1.0e-08, 0.0, 0.5, 10, 0.0, 600, 60, 0, [], false)
+    ode_explicit(
+      s,
+      "dlsodpk",
+      osc_f,
+      osc_jac,
+      10,
+      [1.0, 0.0],
+      1.0e-06,
+      1.0e-08,
+      0.0,
+      0.5,
+      10,
+      0.0,
+      600,
+      60,
+      0,
+      [],
+      false,
+    )
   })
-  assert_eq(r, " d4602678819172646912 i2 | d4605917118782590682 d-4619922982424323815 d4607182418800017408 i2 | d4601023230681438179 d-4615254673398668548 d4609434218613702656 i2 | d-4624011597540954083 d-4613321419855882846 d4611686018427387904 i2 | d-4615459002761562526 d-4613170685903584594 d4612811918334230528 i2 | d-4612126330635013883 d-4615264050413982911 d4613937818241073152 i2 | d-4611029853831565886 d-4624514938353199719 d4615063718147915776 i2 | d-4611355303348282210 d4606149719087032586 d4616189618054758400 i2 | d-4614324230906663774 d4611705570460329500 d4616752568008179712 i2 | d-4626917066089281479 d4613374839751844860 d4617315517961601024 i2 | d4608207232976210959 d4613593750935349533 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i73 i111 i0 i6 i6 i0 i52 i30 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:1896025241952285859 s\"\"")
+  assert_eq(
+    r, " d4602678819172646912 i2 | d4605917118782590682 d-4619922982424323815 d4607182418800017408 i2 | d4601023230681438179 d-4615254673398668548 d4609434218613702656 i2 | d-4624011597540954083 d-4613321419855882846 d4611686018427387904 i2 | d-4615459002761562526 d-4613170685903584594 d4612811918334230528 i2 | d-4612126330635013883 d-4615264050413982911 d4613937818241073152 i2 | d-4611029853831565886 d-4624514938353199719 d4615063718147915776 i2 | d-4611355303348282210 d4606149719087032586 d4616189618054758400 i2 | d-4614324230906663774 d4611705570460329500 d4616752568008179712 i2 | d-4626917066089281479 d4613374839751844860 d4617315517961601024 i2 | d4608207232976210959 d4613593750935349533 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i73 i111 i0 i6 i6 i0 i52 i30 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:1896025241952285859 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 20: dlsodpk robertson mf=23" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsodpk", rob_f, rob_jac, 23, [1.0, 0.0, 0.0], 0.0001, 1.0e-08, 0.0, 0.4, 5, 10.0, 600, 60, 0, [], false)
+    ode_explicit(
+      s,
+      "dlsodpk",
+      rob_f,
+      rob_jac,
+      23,
+      [1.0, 0.0, 0.0],
+      0.0001,
+      1.0e-08,
+      0.0,
+      0.4,
+      5,
+      10.0,
+      600,
+      60,
+      0,
+      [],
+      false,
+    )
   })
-  assert_eq(r, " d4600877379321698714 i2 | d4607048881025445907 d4540122305278403459 d4579680517945362603 d4612022311812326888 i-1 | d4606627708311640370 d4538463903022413337 d4589032359417264745 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i724 i4101 i0 i2 i2 i0 i65 i30 i1142 i2958 i0 i355 i880 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:9979742762352033364 s\" DLSODPK-  At current T (=R1), MXSTEP (=I1) steps            \\n       taken on this call before reaching TOUT               \\n      In above message,  I1 =       500\\n      In above message,  R1 =  0.2149344263595D+01\\n\"")
+  assert_eq(
+    r, " d4600877379321698714 i2 | d4607048881025445907 d4540122305278403459 d4579680517945362603 d4612022311812326888 i-1 | d4606627708311640370 d4538463903022413337 d4589032359417264745 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i724 i4101 i0 i2 i2 i0 i65 i30 i1142 i2958 i0 i355 i880 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:9979742762352033364 s\" DLSODPK-  At current T (=R1), MXSTEP (=I1) steps            \\n       taken on this call before reaching TOUT               \\n      In above message,  I1 =       500\\n      In above message,  R1 =  0.2149344263595D+01\\n\"",
+  )
 }
 
 ///|
 test "sbcl reference 21: dlsodpk robertson mf=24" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsodpk", rob_f, rob_jac, 24, [1.0, 0.0, 0.0], 0.0001, 1.0e-08, 0.0, 0.4, 5, 10.0, 600, 60, 0, [], false)
+    ode_explicit(
+      s,
+      "dlsodpk",
+      rob_f,
+      rob_jac,
+      24,
+      [1.0, 0.0, 0.0],
+      0.0001,
+      1.0e-08,
+      0.0,
+      0.4,
+      5,
+      10.0,
+      600,
+      60,
+      0,
+      [],
+      false,
+    )
   })
-  assert_eq(r, " d4600877379321698714 i2 | d4607048862084775248 d4540122266406497301 d4579681730300128111 d4616189618054758400 i2 | d4606331432371182298 d4537234017812877058 d4591470697642508383 d4626663239433110843 i-1 | d4605175628851953781 d4533207909490173548 d4597194747326199211 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i597 i3799 i0 i1 i1 i0 i65 i30 i1004 i2794 i0 i281 i905 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:3680346829640752586 s\" DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2040214291737D+01   R2 =  0.9047619104385D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2095577334800D+01   R2 =  0.9166666865349D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2150940377863D+01   R2 =  0.9200000166893D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2206303420926D+01   R2 =  0.9230769276619D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2261666463989D+01   R2 =  0.9259259104729D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2317029507052D+01   R2 =  0.9333333373070D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2372392550114D+01   R2 =  0.9354838728905D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2427755593177D+01   R2 =  0.9375000000000D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2538481679303D+01   R2 =  0.9393939375877D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2593844722366D+01   R2 =  0.9428571462631D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4441087601124D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4441087601124D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4468223953822D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4468223953822D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4495360306520D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4495360306520D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4522496659218D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4522496659218D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4549633011916D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4549633011916D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4576769364614D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4576769364614D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4603905717311D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4603905717311D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4631042070009D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4631042070009D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4685314775405D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4685314775405D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4739587480801D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4739587480801D+01   R2 =  0.1000000000000D+01\\n DLSODPK-  At current T (=R1), MXSTEP (=I1) steps            \\n       taken on this call before reaching TOUT               \\n      In above message,  I1 =       500\\n      In above message,  R1 =  0.2120977793745D+02\\n\"")
+  assert_eq(
+    r, " d4600877379321698714 i2 | d4607048862084775248 d4540122266406497301 d4579681730300128111 d4616189618054758400 i2 | d4606331432371182298 d4537234017812877058 d4591470697642508383 d4626663239433110843 i-1 | d4605175628851953781 d4533207909490173548 d4597194747326199211 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i597 i3799 i0 i1 i1 i0 i65 i30 i1004 i2794 i0 i281 i905 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:3680346829640752586 s\" DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2040214291737D+01   R2 =  0.9047619104385D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2095577334800D+01   R2 =  0.9166666865349D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2150940377863D+01   R2 =  0.9200000166893D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2206303420926D+01   R2 =  0.9230769276619D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2261666463989D+01   R2 =  0.9259259104729D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2317029507052D+01   R2 =  0.9333333373070D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2372392550114D+01   R2 =  0.9354838728905D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2427755593177D+01   R2 =  0.9375000000000D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2538481679303D+01   R2 =  0.9393939375877D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.2593844722366D+01   R2 =  0.9428571462631D+00\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4441087601124D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4441087601124D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4468223953822D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4468223953822D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4495360306520D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4495360306520D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4522496659218D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4522496659218D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4549633011916D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4549633011916D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4576769364614D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4576769364614D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4603905717311D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4603905717311D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4631042070009D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4631042070009D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4685314775405D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4685314775405D+01   R2 =  0.1000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by average no. of linear iterations = R2    \\n      In above,  R1 =  0.4739587480801D+01   R2 =  0.3000000000000D+01\\n DLSODPK- Warning. Poor iterative algorithm performance seen \\n       at T = R1 by linear convergence failure rate = R2     \\n      In above,  R1 =  0.4739587480801D+01   R2 =  0.1000000000000D+01\\n DLSODPK-  At current T (=R1), MXSTEP (=I1) steps            \\n       taken on this call before reaching TOUT               \\n      In above message,  I1 =       500\\n      In above message,  R1 =  0.2120977793745D+02\\n\"",
+  )
 }
 
 ///|
 test "sbcl reference 22: dlsodpk robertson mf=29" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsodpk", rob_f, rob_jac, 29, [1.0, 0.0, 0.0], 0.0001, 1.0e-08, 0.0, 0.4, 5, 10.0, 600, 60, 0, [], false)
+    ode_explicit(
+      s,
+      "dlsodpk",
+      rob_f,
+      rob_jac,
+      29,
+      [1.0, 0.0, 0.0],
+      0.0001,
+      1.0e-08,
+      0.0,
+      0.4,
+      5,
+      10.0,
+      600,
+      60,
+      0,
+      [],
+      false,
+    )
   })
-  assert_eq(r, " d4595432907413037757 i-1 | d4607121867171718752 d4540334271597003755 d4574359931772513040 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i500 i1447 i0 i1 i1 i0 i56 i30 i1446 i0 i1442 i226 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:10285955193101592340 s\" DLSODPK-  At current T (=R1), MXSTEP (=I1) steps            \\n       taken on this call before reaching TOUT               \\n      In above message,  I1 =       500\\n      In above message,  R1 =  0.1738855482520D+00\\n\"")
+  assert_eq(
+    r, " d4595432907413037757 i-1 | d4607121867171718752 d4540334271597003755 d4574359931772513040 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i500 i1447 i0 i1 i1 i0 i56 i30 i1446 i0 i1442 i226 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:10285955193101592340 s\" DLSODPK-  At current T (=R1), MXSTEP (=I1) steps            \\n       taken on this call before reaching TOUT               \\n      In above message,  I1 =       500\\n      In above message,  R1 =  0.1738855482520D+00\\n\"",
+  )
 }
 
 ///|
 test "sbcl reference 23: dlsodkr robertson mf=21 roots" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsodkr", rob_f, rob_jac, 21, [1.0, 0.0, 0.0], 0.0001, 1.0e-08, 0.0, 0.4, 8, 10.0, 600, 60, 0, [], true)
+    ode_explicit(
+      s,
+      "dlsodkr",
+      rob_f,
+      rob_jac,
+      21,
+      [1.0, 0.0, 0.0],
+      0.0001,
+      1.0e-08,
+      0.0,
+      0.4,
+      8,
+      10.0,
+      600,
+      60,
+      0,
+      [],
+      true,
+    )
   })
-  assert_eq(r, " d4598427409941639285 i3 | d4607092034206756610 d4540246474850298055 d4576918229304087675 | i0 i1 d4600877379321698714 i2 | d4607048859059580177 d4540122256782893667 d4579681923950205169 | i0 i0 d4616189618054758400 i2 | d4606331365688982503 d4537233785961736252 d4591471231156711042 | i0 i0 d4630826316843712512 i2 | d4604622497069631181 d4531538993607801658 d4598791297931653827 | i0 i0 d4645744490609377280 i2 | d4601786355856874358 d4524718458239108719 d4603125021808194373 | i0 i0 d4661014508095930368 i2 | d4595766903193550387 d4516546440459885448 d4605532690022187845 | i0 i0 d4675730371722084352 i2 | d4585776714731285762 d4505220396052398601 d4606831423983886013 | i0 i0 d4690615560138915840 i2 | d4572342219011018547 d4491583186541642521 d4607137948333316407 | i0 i0 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i225 i209 i866 i2 i4 i4 i0 i80 i33 i327 i492 i0 i0 i0 i20 i2 i0 i0 i0 i0 i0 i1 i2 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:17296304019973449186 s\"\"")
+  assert_eq(
+    r, " d4598427409941639285 i3 | d4607092034206756610 d4540246474850298055 d4576918229304087675 | i0 i1 d4600877379321698714 i2 | d4607048859059580177 d4540122256782893667 d4579681923950205169 | i0 i0 d4616189618054758400 i2 | d4606331365688982503 d4537233785961736252 d4591471231156711042 | i0 i0 d4630826316843712512 i2 | d4604622497069631181 d4531538993607801658 d4598791297931653827 | i0 i0 d4645744490609377280 i2 | d4601786355856874358 d4524718458239108719 d4603125021808194373 | i0 i0 d4661014508095930368 i2 | d4595766903193550387 d4516546440459885448 d4605532690022187845 | i0 i0 d4675730371722084352 i2 | d4585776714731285762 d4505220396052398601 d4606831423983886013 | i0 i0 d4690615560138915840 i2 | d4572342219011018547 d4491583186541642521 d4607137948333316407 | i0 i0 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i225 i209 i866 i2 i4 i4 i0 i80 i33 i327 i492 i0 i0 i0 i20 i2 i0 i0 i0 i0 i0 i1 i2 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:17296304019973449186 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 24: dlsodkr oscillator mf=22 jpre=2 roots" {
   let r = ref_case(s => {
-    ode_explicit(s, "dlsodkr", osc_f, osc_jac, 22, [1.0, 0.0], 1.0e-06, 1.0e-08, 0.0, 1.0, 10, 0.0, 600, 60, 1, [(2, 2), (3, 1)], true)
+    ode_explicit(
+      s,
+      "dlsodkr",
+      osc_f,
+      osc_jac,
+      22,
+      [1.0, 0.0],
+      1.0e-06,
+      1.0e-08,
+      0.0,
+      1.0,
+      10,
+      0.0,
+      600,
+      60,
+      1,
+      [(2, 2), (3, 1)],
+      true,
+    )
   })
-  assert_eq(r, " d4607182418800017408 i2 | d4601023213652938939 d-4615254673095942695 | i0 i0 d4608530671097632479 i3 | d4547007122018930688 d-4613927429360294415 | i1 i0 d4611686018427387904 i2 | d-4615458997664063561 d-4613170694137721714 | i0 i0 d4613937818241073152 i2 | d-4611029857089520059 d-4624514989366623569 | i0 i0 d4614236840905261905 i3 | d-4610987914696447414 d4576918229304087680 | i0 i1 d4616189618054758400 i2 | d-4614324258018939574 d4611705570000891632 | i0 i0 d4616834501581766479 i3 | d4547007122018956928 d4613507186381894580 | i1 i0 d4617315517961601024 i2 | d4608207257222427686 d4613593733901739586 | i0 i0 d4618441417868443648 i2 | d4614635238765117288 d4606108615581432940 | i0 i0 d4618739919028315926 i3 | d4614905022125162595 d4576918229304087616 | i0 i1 | i0 i0 i2 i1 i0 i0 i0 i0 i0 i157 i98 i172 i0 i5 i5 i0 i65 i30 i0 i0 i0 i0 i0 i98 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:2232086736511231975 s\"\"")
+  assert_eq(
+    r, " d4607182418800017408 i2 | d4601023213652938939 d-4615254673095942695 | i0 i0 d4608530671097632479 i3 | d4547007122018930688 d-4613927429360294415 | i1 i0 d4611686018427387904 i2 | d-4615458997664063561 d-4613170694137721714 | i0 i0 d4613937818241073152 i2 | d-4611029857089520059 d-4624514989366623569 | i0 i0 d4614236840905261905 i3 | d-4610987914696447414 d4576918229304087680 | i0 i1 d4616189618054758400 i2 | d-4614324258018939574 d4611705570000891632 | i0 i0 d4616834501581766479 i3 | d4547007122018956928 d4613507186381894580 | i1 i0 d4617315517961601024 i2 | d4608207257222427686 d4613593733901739586 | i0 i0 d4618441417868443648 i2 | d4614635238765117288 d4606108615581432940 | i0 i0 d4618739919028315926 i3 | d4614905022125162595 d4576918229304087616 | i0 i1 | i0 i0 i2 i1 i0 i0 i0 i0 i0 i157 i98 i172 i0 i5 i5 i0 i65 i30 i0 i0 i0 i0 i0 i98 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h600:2232086736511231975 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 25: dlsodi robertson mf=21 istate=0" {
   let r = ref_case(s => {
-    ode_implicit(s, "dlsodi", 21, [1.0, 0.0, 0.0], [0.0, 0.0, 0.0], 0, 0.0001, 1.0e-08, 0.0, 0.4, 8, 10.0, 100, 40, [])
+    ode_implicit(
+      s,
+      "dlsodi",
+      21,
+      [1.0, 0.0, 0.0],
+      [0.0, 0.0, 0.0],
+      0,
+      0.0001,
+      1.0e-08,
+      0.0,
+      0.4,
+      8,
+      10.0,
+      100,
+      40,
+      [],
+    )
   })
-  assert_eq(r, " d4600877379321698714 i2 | d4607048861484358216 d4540122264050511633 d4579681768736021388 d4616189618054758400 i2 | d4606331366218040831 d4537233767297522994 d4591471226928801067 d4630826316843712512 i2 | d4604622542442691566 d4531538985164251070 d4598791207185790728 d4645744490609377280 i2 | d4601786584920627741 d4524718710634153558 d4603124907275354869 d4661014508095930368 i2 | d4595767118861333990 d4516546736847088873 d4605532636104959283 d4675730371722084352 i2 | d4585776988513476606 d4505220693793119458 d4606831406872428096 d4690615560138915840 i2 | d4572341148456190309 d4491582052332716048 d4607137956697059806 d4705844345939427328 i2 | d4557903841208359737 d4477073045043390778 d4607177765834192225 | d-4764809789974833756 d-4845650574218554494 d4458562282938173097 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i252 i313 i54 i4 i4 i0 i58 i23 i0 i0 i1 i2 i3 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:14748591403249054050 s\"\"")
+  assert_eq(
+    r, " d4600877379321698714 i2 | d4607048861484358216 d4540122264050511633 d4579681768736021388 d4616189618054758400 i2 | d4606331366218040831 d4537233767297522994 d4591471226928801067 d4630826316843712512 i2 | d4604622542442691566 d4531538985164251070 d4598791207185790728 d4645744490609377280 i2 | d4601786584920627741 d4524718710634153558 d4603124907275354869 d4661014508095930368 i2 | d4595767118861333990 d4516546736847088873 d4605532636104959283 d4675730371722084352 i2 | d4585776988513476606 d4505220693793119458 d4606831406872428096 d4690615560138915840 i2 | d4572341148456190309 d4491582052332716048 d4607137956697059806 d4705844345939427328 i2 | d4557903841208359737 d4477073045043390778 d4607177765834192225 | d-4764809789974833756 d-4845650574218554494 d4458562282938173097 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i252 i313 i54 i4 i4 i0 i58 i23 i0 i0 i1 i2 i3 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:14748591403249054050 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 26: dlsodi robertson mf=22 istate=1" {
   let r = ref_case(s => {
-    ode_implicit(s, "dlsodi", 22, [1.0, 0.0, 0.0], [(-0.04), 0.04, 0.0], 1, 0.0001, 1.0e-08, 0.0, 0.4, 8, 10.0, 100, 40, [])
+    ode_implicit(
+      s,
+      "dlsodi",
+      22,
+      [1.0, 0.0, 0.0],
+      [-0.04, 0.04, 0.0],
+      1,
+      0.0001,
+      1.0e-08,
+      0.0,
+      0.4,
+      8,
+      10.0,
+      100,
+      40,
+      [],
+    )
   })
-  assert_eq(r, " d4600877379321698714 i2 | d4607048861484573584 d4540122264051088419 d4579681768722235682 d4616189618054758400 i2 | d4606331366218334862 d4537233767315002801 d4591471226926444591 d4630826316843712512 i2 | d4604622542445546224 d4531538985179949876 d4598791207180080942 d4645744490609377280 i2 | d4601786584938598435 d4524718710664654901 d4603124907266369412 d4661014508095930368 i2 | d4595767118893959386 d4516546736884149613 d4605532636096802904 d4675730371722084352 i2 | d4585776988721336318 d4505220694029090998 d4606831406859436810 d4690615560138915840 i2 | d4572341149890554982 d4491582053851685954 d4607137956685853788 d4705844345939427328 i2 | d4557903854142883278 d4477073058621082263 d4607177765821560805 | d-4764818755879226773 d-4845655281760338245 d4458553316997864386 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i252 i528 i54 i4 i4 i0 i58 i23 i0 i0 i1 i2 i3 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:1499737536988741799 s\"\"")
+  assert_eq(
+    r, " d4600877379321698714 i2 | d4607048861484573584 d4540122264051088419 d4579681768722235682 d4616189618054758400 i2 | d4606331366218334862 d4537233767315002801 d4591471226926444591 d4630826316843712512 i2 | d4604622542445546224 d4531538985179949876 d4598791207180080942 d4645744490609377280 i2 | d4601786584938598435 d4524718710664654901 d4603124907266369412 d4661014508095930368 i2 | d4595767118893959386 d4516546736884149613 d4605532636096802904 d4675730371722084352 i2 | d4585776988721336318 d4505220694029090998 d4606831406859436810 d4690615560138915840 i2 | d4572341149890554982 d4491582053851685954 d4607137956685853788 d4705844345939427328 i2 | d4557903854142883278 d4477073058621082263 d4607177765821560805 | d-4764818755879226773 d-4845655281760338245 d4458553316997864386 | i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i252 i528 i54 i4 i4 i0 i58 i23 i0 i0 i1 i2 i3 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h100:1499737536988741799 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 27: dlsoibt heat mf=21" {
   let r = ref_case(s => {
-    ode_implicit(s, "dlsoibt", 21, [1.0, 2.0, 3.0, 2.0, 1.0], [0.0, 0.0, 0.0, 0.0, 0.0], 0, 1.0e-06, 1.0e-08, 0.0, 0.1, 8, 0.0, 300, 60, [(0, 1), (1, 5)])
+    ode_implicit(
+      s,
+      "dlsoibt",
+      21,
+      [1.0, 2.0, 3.0, 2.0, 1.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0],
+      0,
+      1.0e-06,
+      1.0e-08,
+      0.0,
+      0.1,
+      8,
+      0.0,
+      300,
+      60,
+      [(0, 1), (1, 5)],
+    )
   })
-  assert_eq(r, " d4591870180066957722 i2 | d4607179830489437072 d4611646463958534491 d4613528340632018492 d4611646463958534491 d4607179830489437073 d4596373779694328218 i2 | d4607164468802021242 d4611546097310112875 d4613186470327785588 d4611546097310112875 d4607164468802021242 d4599075939470750516 i2 | d4607129690417605171 d4611405809375893714 d4612895465409611914 d4611405809375893714 d4607129690417605171 d4600877379321698714 i2 | d4607073216083938066 d4611239895638861571 d4612643213036849631 d4611239895638861571 d4607073216083938066 d4602678819172646912 i2 | d4606995304449307952 d4611058176436478929 d4612420849455554321 d4611058176436478929 d4606995304449307952 d4603579539098121011 i2 | d4606897644279110982 d4610867357053564068 d4612221858888235013 d4610867357053564068 d4606897644279110982 d4604480259023595110 i2 | d4606782614088591777 d4610672016749802118 d4612041401887453123 d4610672016749802118 d4606782614088591777 d4605380978949069209 i2 | d4606652857170299041 d4610475247869615937 d4611875867898004417 d4610475247869615937 d4606652857170299041 | d-4628736639986128384 d-4621832960926565792 d-4618852713591849803 d-4621832960926565794 d-4628736639986128384 | i1 i5 i0 i0 i0 i0 i0 i0 i0 i0 i29 i36 i6 i5 i5 i0 i82 i25 i0 i0 i1 i1 i1 i1 i1 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h300:11677847644559584683 s\"\"")
+  assert_eq(
+    r, " d4591870180066957722 i2 | d4607179830489437072 d4611646463958534491 d4613528340632018492 d4611646463958534491 d4607179830489437073 d4596373779694328218 i2 | d4607164468802021242 d4611546097310112875 d4613186470327785588 d4611546097310112875 d4607164468802021242 d4599075939470750516 i2 | d4607129690417605171 d4611405809375893714 d4612895465409611914 d4611405809375893714 d4607129690417605171 d4600877379321698714 i2 | d4607073216083938066 d4611239895638861571 d4612643213036849631 d4611239895638861571 d4607073216083938066 d4602678819172646912 i2 | d4606995304449307952 d4611058176436478929 d4612420849455554321 d4611058176436478929 d4606995304449307952 d4603579539098121011 i2 | d4606897644279110982 d4610867357053564068 d4612221858888235013 d4610867357053564068 d4606897644279110982 d4604480259023595110 i2 | d4606782614088591777 d4610672016749802118 d4612041401887453123 d4610672016749802118 d4606782614088591777 d4605380978949069209 i2 | d4606652857170299041 d4610475247869615937 d4611875867898004417 d4610475247869615937 d4606652857170299041 | d-4628736639986128384 d-4621832960926565792 d-4618852713591849803 d-4621832960926565794 d-4628736639986128384 | i1 i5 i0 i0 i0 i0 i0 i0 i0 i0 i29 i36 i6 i5 i5 i0 i82 i25 i0 i0 i1 i1 i1 i1 i1 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h300:11677847644559584683 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 28: dlsoibt heat mf=22" {
   let r = ref_case(s => {
-    ode_implicit(s, "dlsoibt", 22, [1.0, 2.0, 3.0, 2.0, 1.0], [0.0, 0.0, 0.0, 0.0, 0.0], 0, 1.0e-06, 1.0e-08, 0.0, 0.1, 8, 0.0, 300, 60, [(0, 1), (1, 5)])
+    ode_implicit(
+      s,
+      "dlsoibt",
+      22,
+      [1.0, 2.0, 3.0, 2.0, 1.0],
+      [0.0, 0.0, 0.0, 0.0, 0.0],
+      0,
+      1.0e-06,
+      1.0e-08,
+      0.0,
+      0.1,
+      8,
+      0.0,
+      300,
+      60,
+      [(0, 1), (1, 5)],
+    )
   })
-  assert_eq(r, " d4591870180066957722 i2 | d4607179830489437076 d4611646463958534485 d4613528340632018498 d4611646463958534487 d4607179830489437076 d4596373779694328218 i2 | d4607164468802021237 d4611546097310112880 d4613186470327785582 d4611546097310112882 d4607164468802021238 d4599075939470750516 i2 | d4607129690417605172 d4611405809375893710 d4612895465409611914 d4611405809375893713 d4607129690417605173 d4600877379321698714 i2 | d4607073216083938064 d4611239895638861568 d4612643213036849629 d4611239895638861571 d4607073216083938067 d4602678819172646912 i2 | d4606995304449307951 d4611058176436478923 d4612420849455554319 d4611058176436478929 d4606995304449307954 d4603579539098121011 i2 | d4606897644279110985 d4610867357053564059 d4612221858888235017 d4610867357053564060 d4606897644279110990 d4604480259023595110 i2 | d4606782614088591779 d4610672016749802111 d4612041401887453124 d4610672016749802113 d4606782614088591782 d4605380978949069209 i2 | d4606652857170299051 d4610475247869615920 d4611875867898004424 d4610475247869615924 d4606652857170299053 | d-4628736639985457718 d-4621832960926609753 d-4618852713592522973 d-4621832960926609732 d-4628736639985457725 | i1 i5 i0 i0 i0 i0 i0 i0 i0 i0 i29 i60 i6 i5 i5 i0 i82 i25 i0 i0 i1 i1 i1 i1 i1 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h300:14282298675982148127 s\"\"")
+  assert_eq(
+    r, " d4591870180066957722 i2 | d4607179830489437076 d4611646463958534485 d4613528340632018498 d4611646463958534487 d4607179830489437076 d4596373779694328218 i2 | d4607164468802021237 d4611546097310112880 d4613186470327785582 d4611546097310112882 d4607164468802021238 d4599075939470750516 i2 | d4607129690417605172 d4611405809375893710 d4612895465409611914 d4611405809375893713 d4607129690417605173 d4600877379321698714 i2 | d4607073216083938064 d4611239895638861568 d4612643213036849629 d4611239895638861571 d4607073216083938067 d4602678819172646912 i2 | d4606995304449307951 d4611058176436478923 d4612420849455554319 d4611058176436478929 d4606995304449307954 d4603579539098121011 i2 | d4606897644279110985 d4610867357053564059 d4612221858888235017 d4610867357053564060 d4606897644279110990 d4604480259023595110 i2 | d4606782614088591779 d4610672016749802111 d4612041401887453124 d4610672016749802113 d4606782614088591782 d4605380978949069209 i2 | d4606652857170299051 d4610475247869615920 d4611875867898004424 d4610475247869615924 d4606652857170299053 | d-4628736639985457718 d-4621832960926609753 d-4618852713592522973 d-4621832960926609732 d-4628736639985457725 | i1 i5 i0 i0 i0 i0 i0 i0 i0 i0 i29 i60 i6 i5 i5 i0 i82 i25 i0 i0 i1 i1 i1 i1 i1 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 i0 |h300:14282298675982148127 s\"\"",
+  )
 }
 
 ///|
 test "sbcl reference 29: dlsodis robertson mf=121 (TYPE-ERROR in the Lisp)" {
   let raised = try {
     ref_case(s => {
-      ode_implicit(s, "dlsodis", 121, [1.0, 0.0, 0.0], [0.0, 0.0, 0.0], 0, 0.0001, 1.0e-08, 0.0, 0.4, 8, 10.0, 1000, 100, [])
+      ode_implicit(
+        s,
+        "dlsodis",
+        121,
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0],
+        0,
+        0.0001,
+        1.0e-08,
+        0.0,
+        0.4,
+        8,
+        10.0,
+        1000,
+        100,
+        [],
+      )
     })
     |> ignore
     false
@@ -785,7 +1786,23 @@ test "sbcl reference 29: dlsodis robertson mf=121 (TYPE-ERROR in the Lisp)" {
 test "sbcl reference 30: dlsodis robertson mf=222 (TYPE-ERROR in the Lisp)" {
   let raised = try {
     ref_case(s => {
-      ode_implicit(s, "dlsodis", 222, [1.0, 0.0, 0.0], [0.0, 0.0, 0.0], 0, 0.0001, 1.0e-08, 0.0, 0.4, 8, 10.0, 1000, 100, [])
+      ode_implicit(
+        s,
+        "dlsodis",
+        222,
+        [1.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0],
+        0,
+        0.0001,
+        1.0e-08,
+        0.0,
+        0.4,
+        8,
+        10.0,
+        1000,
+        100,
+        [],
+      )
     })
     |> ignore
     false

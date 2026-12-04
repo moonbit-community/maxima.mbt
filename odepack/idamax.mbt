@@ -2,15 +2,19 @@
 // share/odepack/src/idamax.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine IDAMAX (share/odepack/src/idamax.lisp).
-pub fn idamax(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Int {
-  let mut i : Int = 0
-  let mut ix : Int = 0
+pub fn idamax(
+  n : Int32,
+  dx : FixedArray[Double],
+  dx_off : Int32,
+  incx : Int32,
+) -> Int32 {
+  let mut i : Int32 = 0
+  let mut ix : Int32 = 0
   let mut dmax : Double = 0.0
   let mut xmag : Double = 0.0
-  let mut idamax_v : Int = 0
+  let mut idamax_v : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -29,7 +33,7 @@ pub fn idamax(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Int
         }
         ix = 1
         if incx < 0 {
-          ix = ((1 - n) * incx) + 1
+          ix = (1 - n) * incx + 1
         }
         dmax = d_abs(dx[dx_off + (ix - 1)])
         ix = ix + incx
@@ -62,9 +66,7 @@ pub fn idamax(n : Int, dx : FixedArray[Double], dx_off : Int, incx : Int) -> Int
         }
         return idamax_v
       }
-      2 => {
-        return idamax_v
-      }
+      2 => return idamax_v
       _ => panic()
     }
   }

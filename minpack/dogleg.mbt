@@ -2,7 +2,6 @@
 // share/minpack/lisp/dogleg.lisp (f2cl translation of MINPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dogleg_one : Double = 1.0
 
@@ -11,7 +10,23 @@ let dogleg_zero : Double = 0.0
 
 ///|
 /// Translated from MINPACK routine DOGLEG (share/minpack/lisp/dogleg.lisp).
-pub fn dogleg(n : Int, r : FixedArray[Double], r_off : Int, lr : Int, diag : FixedArray[Double], diag_off : Int, qtb : FixedArray[Double], qtb_off : Int, delta : Double, x : FixedArray[Double], x_off : Int, wa1 : FixedArray[Double], wa1_off : Int, wa2 : FixedArray[Double], wa2_off : Int) -> Unit {
+pub fn dogleg(
+  n : Int32,
+  r : FixedArray[Double],
+  r_off : Int32,
+  lr : Int32,
+  diag : FixedArray[Double],
+  diag_off : Int32,
+  qtb : FixedArray[Double],
+  qtb_off : Int32,
+  delta : Double,
+  x : FixedArray[Double],
+  x_off : Int32,
+  wa1 : FixedArray[Double],
+  wa1_off : Int32,
+  wa2 : FixedArray[Double],
+  wa2_off : Int32,
+) -> Unit {
   let mut alpha : Double = 0.0
   let mut bnorm : Double = 0.0
   let mut epsmch : Double = 0.0
@@ -20,18 +35,18 @@ pub fn dogleg(n : Int, r : FixedArray[Double], r_off : Int, lr : Int, diag : Fix
   let mut sgnorm : Double = 0.0
   let mut sum : Double = 0.0
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut jj : Int = 0
-  let mut jp1 : Int = 0
-  let mut k : Int = 0
-  let mut l : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jj : Int32 = 0
+  let mut jp1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut l : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         epsmch = dpmpar(1)
-        jj = ((n * (n + 1)) / 2) + 1
+        jj = n * (n + 1) / 2 + 1
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         k = 1
         while cnt3 > 0 {
@@ -39,7 +54,7 @@ pub fn dogleg(n : Int, r : FixedArray[Double], r_off : Int, lr : Int, diag : Fix
           tb4~: while true {
             match pc5 {
               0 => {
-                j = (n - k) + 1
+                j = n - k + 1
                 jp1 = j + 1
                 jj = jj - k
                 l = jj + 1
@@ -51,7 +66,7 @@ pub fn dogleg(n : Int, r : FixedArray[Double], r_off : Int, lr : Int, diag : Fix
                 let mut cnt6 = i_max(0, (n - jp1 + 1) / 1)
                 i = jp1
                 while cnt6 > 0 {
-                  sum = sum + (r[r_off + (l - 1)] * x[x_off + (i - 1)])
+                  sum = sum + r[r_off + (l - 1)] * x[x_off + (i - 1)]
                   l = l + 1
                   i = i + 1
                   cnt6 = cnt6 - 1
@@ -70,7 +85,7 @@ pub fn dogleg(n : Int, r : FixedArray[Double], r_off : Int, lr : Int, diag : Fix
                 i = 1
                 while cnt7 > 0 {
                   temp = d_max(temp, d_abs(r[r_off + (l - 1)]))
-                  l = (l + n) - i
+                  l = l + n - i
                   i = i + 1
                   cnt7 = cnt7 - 1
                 }
@@ -112,12 +127,14 @@ pub fn dogleg(n : Int, r : FixedArray[Double], r_off : Int, lr : Int, diag : Fix
           let mut cnt10 = i_max(0, (n - j + 1) / 1)
           i = j
           while cnt10 > 0 {
-            wa1[wa1_off + (i - 1)] = wa1[wa1_off + (i - 1)] + (r[r_off + (l - 1)] * temp)
+            wa1[wa1_off + (i - 1)] = wa1[wa1_off + (i - 1)] +
+              r[r_off + (l - 1)] * temp
             l = l + 1
             i = i + 1
             cnt10 = cnt10 - 1
           }
-          wa1[wa1_off + (j - 1)] = wa1[wa1_off + (j - 1)] / diag[diag_off + (j - 1)]
+          wa1[wa1_off + (j - 1)] = wa1[wa1_off + (j - 1)] /
+            diag[diag_off + (j - 1)]
           j = j + 1
           cnt9 = cnt9 - 1
         }
@@ -131,7 +148,9 @@ pub fn dogleg(n : Int, r : FixedArray[Double], r_off : Int, lr : Int, diag : Fix
         let mut cnt11 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt11 > 0 {
-          wa1[wa1_off + (j - 1)] = (wa1[wa1_off + (j - 1)] / gnorm) / diag[diag_off + (j - 1)]
+          wa1[wa1_off + (j - 1)] = wa1[wa1_off + (j - 1)] /
+            gnorm /
+            diag[diag_off + (j - 1)]
           j = j + 1
           cnt11 = cnt11 - 1
         }
@@ -143,7 +162,7 @@ pub fn dogleg(n : Int, r : FixedArray[Double], r_off : Int, lr : Int, diag : Fix
           let mut cnt13 = i_max(0, (n - j + 1) / 1)
           i = j
           while cnt13 > 0 {
-            sum = sum + (r[r_off + (l - 1)] * wa1[wa1_off + (i - 1)])
+            sum = sum + r[r_off + (l - 1)] * wa1[wa1_off + (i - 1)]
             l = l + 1
             i = i + 1
             cnt13 = cnt13 - 1
@@ -153,25 +172,32 @@ pub fn dogleg(n : Int, r : FixedArray[Double], r_off : Int, lr : Int, diag : Fix
           cnt12 = cnt12 - 1
         }
         temp = enorm(n, wa2, wa2_off)
-        sgnorm = (gnorm / temp) / temp
+        sgnorm = gnorm / temp / temp
         alpha = dogleg_zero
         if sgnorm >= delta {
           pc2 = 1
           continue tb1~
         }
         bnorm = enorm(n, qtb, qtb_off)
-        temp = ((bnorm / gnorm) * (bnorm / qnorm)) * (sgnorm / delta)
-        temp = (temp - ((delta / qnorm) * (d_sq(sgnorm / delta)))) + (f_sqrt(((d_sq(temp - (delta / qnorm))) + ((dogleg_one - (d_sq(delta / qnorm))) * (dogleg_one - (d_sq(sgnorm / delta)))))))
-        alpha = ((delta / qnorm) * (dogleg_one - (d_sq(sgnorm / delta)))) / temp
+        temp = bnorm / gnorm * (bnorm / qnorm) * (sgnorm / delta)
+        temp = temp -
+          delta / qnorm * d_sq(sgnorm / delta) +
+          f_sqrt(
+            d_sq(temp - delta / qnorm) +
+            (dogleg_one - d_sq(delta / qnorm)) *
+            (dogleg_one - d_sq(sgnorm / delta)),
+          )
+        alpha = delta / qnorm * (dogleg_one - d_sq(sgnorm / delta)) / temp
         pc2 = 1
         continue tb1~
       }
       1 => {
-        temp = (dogleg_one - alpha) * (d_min(sgnorm, delta))
+        temp = (dogleg_one - alpha) * d_min(sgnorm, delta)
         let mut cnt14 = i_max(0, (n - 1 + 1) / 1)
         j = 1
         while cnt14 > 0 {
-          x[x_off + (j - 1)] = (temp * wa1[wa1_off + (j - 1)]) + (alpha * x[x_off + (j - 1)])
+          x[x_off + (j - 1)] = temp * wa1[wa1_off + (j - 1)] +
+            alpha * x[x_off + (j - 1)]
           j = j + 1
           cnt14 = cnt14 - 1
         }
@@ -183,9 +209,7 @@ pub fn dogleg(n : Int, r : FixedArray[Double], r_off : Int, lr : Int, diag : Fix
         pc2 = 3
         continue tb1~
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

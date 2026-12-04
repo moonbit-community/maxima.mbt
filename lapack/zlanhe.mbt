@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zlanhe.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zlanhe_one : Double = 1.0
 
@@ -11,13 +10,20 @@ let zlanhe_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine ZLANHE (share/lapack/{blas,lapack}/zlanhe.lisp).
-pub fn zlanhe(norm : String, uplo : String, n : Int, a : FixedArray[Complex], lda : Int, work : FixedArray[Double]) -> Double {
+pub fn zlanhe(
+  norm : String,
+  uplo : String,
+  n : Int32,
+  a : FixedArray[Complex],
+  lda : Int32,
+  work : FixedArray[Double],
+) -> Double {
   let mut absa : Double = 0.0
   let mut scale : Double = 0.0
   let mut sum : Double = 0.0
   let mut value : Double = 0.0
-  let mut i : Int = 0
-  let mut j : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
   let mut zlanhe_v : Double = 0.0
   if n == 0 {
     value = zlanhe_zero
@@ -27,14 +33,14 @@ pub fn zlanhe(norm : String, uplo : String, n : Int, a : FixedArray[Complex], ld
       let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
       j = 1
       while cnt2 > 0 {
-        let mut cnt3 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
+        let mut cnt3 = i_max(0, (j + -1 - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          value = d_max(value, c_abs(a[(i - 1) + lda * (j - 1)]))
+          value = d_max(value, c_abs(a[i - 1 + lda * (j - 1)]))
           i = i + 1
           cnt3 = cnt3 - 1
         }
-        value = d_max(value, d_abs(a[(j - 1) + lda * (j - 1)].re))
+        value = d_max(value, d_abs(a[j - 1 + lda * (j - 1)].re))
         j = j + 1
         cnt2 = cnt2 - 1
       }
@@ -42,11 +48,11 @@ pub fn zlanhe(norm : String, uplo : String, n : Int, a : FixedArray[Complex], ld
       let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
       j = 1
       while cnt4 > 0 {
-        value = d_max(value, d_abs(a[(j - 1) + lda * (j - 1)].re))
+        value = d_max(value, d_abs(a[j - 1 + lda * (j - 1)].re))
         let mut cnt5 = i_max(0, (n - (j + 1) + 1) / 1)
         i = j + 1
         while cnt5 > 0 {
-          value = d_max(value, c_abs(a[(i - 1) + lda * (j - 1)]))
+          value = d_max(value, c_abs(a[i - 1 + lda * (j - 1)]))
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -54,23 +60,23 @@ pub fn zlanhe(norm : String, uplo : String, n : Int, a : FixedArray[Complex], ld
         cnt4 = cnt4 - 1
       }
     }
-  } else if lsame(norm, "I") || lsame(norm, "O") || (norm == "1") {
+  } else if lsame(norm, "I") || lsame(norm, "O") || norm == "1" {
     value = zlanhe_zero
     if lsame(uplo, "U") {
       let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
       j = 1
       while cnt6 > 0 {
         sum = zlanhe_zero
-        let mut cnt7 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
+        let mut cnt7 = i_max(0, (j + -1 - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
-          absa = c_abs(a[(i - 1) + lda * (j - 1)])
+          absa = c_abs(a[i - 1 + lda * (j - 1)])
           sum = sum + absa
           work[i - 1] = work[i - 1] + absa
           i = i + 1
           cnt7 = cnt7 - 1
         }
-        work[j - 1] = sum + (d_abs(a[(j - 1) + lda * (j - 1)].re))
+        work[j - 1] = sum + d_abs(a[j - 1 + lda * (j - 1)].re)
         j = j + 1
         cnt6 = cnt6 - 1
       }
@@ -92,11 +98,11 @@ pub fn zlanhe(norm : String, uplo : String, n : Int, a : FixedArray[Complex], ld
       let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
       j = 1
       while cnt10 > 0 {
-        sum = work[j - 1] + (d_abs(a[(j - 1) + lda * (j - 1)].re))
+        sum = work[j - 1] + d_abs(a[j - 1 + lda * (j - 1)].re)
         let mut cnt11 = i_max(0, (n - (j + 1) + 1) / 1)
         i = j + 1
         while cnt11 > 0 {
-          absa = c_abs(a[(i - 1) + lda * (j - 1)])
+          absa = c_abs(a[i - 1 + lda * (j - 1)])
           sum = sum + absa
           work[i - 1] = work[i - 1] + absa
           i = i + 1
@@ -114,17 +120,31 @@ pub fn zlanhe(norm : String, uplo : String, n : Int, a : FixedArray[Complex], ld
       let mut cnt12 = i_max(0, (n - 2 + 1) / 1)
       j = 2
       while cnt12 > 0 {
-        let (mv13, mv14) = zlassq((j - 1), a, (1 - 1) + lda * (j - 1), 1, scale, sum)
+        let (mv13, mv14) = zlassq(
+          j - 1,
+          a,
+          1 - 1 + lda * (j - 1),
+          1,
+          scale,
+          sum,
+        )
         scale = mv13
         sum = mv14
         j = j + 1
         cnt12 = cnt12 - 1
       }
     } else {
-      let mut cnt15 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+      let mut cnt15 = i_max(0, (n + -1 - 1 + 1) / 1)
       j = 1
       while cnt15 > 0 {
-        let (mv16, mv17) = zlassq((n - j), a, ((j + 1) - 1) + lda * (j - 1), 1, scale, sum)
+        let (mv16, mv17) = zlassq(
+          n - j,
+          a,
+          j + 1 - 1 + lda * (j - 1),
+          1,
+          scale,
+          sum,
+        )
         scale = mv16
         sum = mv17
         j = j + 1
@@ -135,19 +155,19 @@ pub fn zlanhe(norm : String, uplo : String, n : Int, a : FixedArray[Complex], ld
     let mut cnt18 = i_max(0, (n - 1 + 1) / 1)
     i = 1
     while cnt18 > 0 {
-      if (a[(i - 1) + lda * (i - 1)].re) != zlanhe_zero {
-        absa = d_abs(a[(i - 1) + lda * (i - 1)].re)
+      if a[i - 1 + lda * (i - 1)].re != zlanhe_zero {
+        absa = d_abs(a[i - 1 + lda * (i - 1)].re)
         if scale < absa {
-          sum = zlanhe_one + (sum * (d_sq(scale / absa)))
+          sum = zlanhe_one + sum * d_sq(scale / absa)
           scale = absa
         } else {
-          sum = sum + (d_sq(absa / scale))
+          sum = sum + d_sq(absa / scale)
         }
       }
       i = i + 1
       cnt18 = cnt18 - 1
     }
-    value = scale * (f_sqrt(sum))
+    value = scale * f_sqrt(sum)
   }
   zlanhe_v = value
   zlanhe_v

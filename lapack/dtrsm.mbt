@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dtrsm.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dtrsm_one : Double = 1.0
 
@@ -11,13 +10,27 @@ let dtrsm_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DTRSM (share/lapack/{blas,lapack}/dtrsm.lisp).
-pub fn dtrsm(side : String, uplo : String, transa : String, diag : String, m : Int, n : Int, alpha : Double, a : FixedArray[Double], a_off : Int, lda : Int, b : FixedArray[Double], b_off : Int, ldb_ : Int) -> Unit {
+pub fn dtrsm(
+  side : String,
+  uplo : String,
+  transa : String,
+  diag : String,
+  m : Int32,
+  n : Int32,
+  alpha : Double,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  ldb_ : Int32,
+) -> Unit {
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut nrowa : Int = 0
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut nrowa : Int32 = 0
   let mut lside : Bool = false
   let mut nounit : Bool = false
   let mut upper : Bool = false
@@ -30,21 +43,21 @@ pub fn dtrsm(side : String, uplo : String, transa : String, diag : String, m : I
   nounit = lsame(diag, "N")
   upper = lsame(uplo, "U")
   info = 0
-  if !lside && !(lsame(side, "R")) {
+  if !lside && !lsame(side, "R") {
     info = 1
-  } else if !upper && !(lsame(uplo, "L")) {
+  } else if !upper && !lsame(uplo, "L") {
     info = 2
-  } else if !(lsame(transa, "N")) && !(lsame(transa, "T")) && !(lsame(transa, "C")) {
+  } else if !lsame(transa, "N") && !lsame(transa, "T") && !lsame(transa, "C") {
     info = 3
-  } else if !(lsame(diag, "U")) && !(lsame(diag, "N")) {
+  } else if !lsame(diag, "U") && !lsame(diag, "N") {
     info = 4
   } else if m < 0 {
     info = 5
   } else if n < 0 {
     info = 6
-  } else if lda < (i_max(1, nrowa)) {
+  } else if lda < i_max(1, nrowa) {
     info = 9
-  } else if ldb_ < (i_max(1, m)) {
+  } else if ldb_ < i_max(1, m) {
     info = 11
   }
   if info != 0 {
@@ -61,7 +74,7 @@ pub fn dtrsm(side : String, uplo : String, transa : String, diag : String, m : I
       let mut cnt3 = i_max(0, (m - 1 + 1) / 1)
       i = 1
       while cnt3 > 0 {
-        b[b_off + ((i - 1) + ldb_ * (j - 1))] = dtrsm_zero
+        b[b_off + (i - 1 + ldb_ * (j - 1))] = dtrsm_zero
         i = i + 1
         cnt3 = cnt3 - 1
       }
@@ -80,7 +93,8 @@ pub fn dtrsm(side : String, uplo : String, transa : String, diag : String, m : I
             let mut cnt5 = i_max(0, (m - 1 + 1) / 1)
             i = 1
             while cnt5 > 0 {
-              b[b_off + ((i - 1) + ldb_ * (j - 1))] = alpha * b[b_off + ((i - 1) + ldb_ * (j - 1))]
+              b[b_off + (i - 1 + ldb_ * (j - 1))] = alpha *
+                b[b_off + (i - 1 + ldb_ * (j - 1))]
               i = i + 1
               cnt5 = cnt5 - 1
             }
@@ -88,19 +102,24 @@ pub fn dtrsm(side : String, uplo : String, transa : String, diag : String, m : I
           let mut cnt6 = i_max(0, (1 - m + -1) / -1)
           k = m
           while cnt6 > 0 {
-            if b[b_off + ((k - 1) + ldb_ * (j - 1))] != dtrsm_zero {
+            if b[b_off + (k - 1 + ldb_ * (j - 1))] != dtrsm_zero {
               if nounit {
-                b[b_off + ((k - 1) + ldb_ * (j - 1))] = b[b_off + ((k - 1) + ldb_ * (j - 1))] / a[a_off + ((k - 1) + lda * (k - 1))]
+                b[b_off + (k - 1 + ldb_ * (j - 1))] = b[b_off +
+                  (k - 1 + ldb_ * (j - 1))] /
+                  a[a_off + (k - 1 + lda * (k - 1))]
               }
-              let mut cnt7 = i_max(0, ((k + (-1)) - 1 + 1) / 1)
+              let mut cnt7 = i_max(0, (k + -1 - 1 + 1) / 1)
               i = 1
               while cnt7 > 0 {
-                b[b_off + ((i - 1) + ldb_ * (j - 1))] = b[b_off + ((i - 1) + ldb_ * (j - 1))] - (b[b_off + ((k - 1) + ldb_ * (j - 1))] * a[a_off + ((i - 1) + lda * (k - 1))])
+                b[b_off + (i - 1 + ldb_ * (j - 1))] = b[b_off +
+                  (i - 1 + ldb_ * (j - 1))] -
+                  b[b_off + (k - 1 + ldb_ * (j - 1))] *
+                  a[a_off + (i - 1 + lda * (k - 1))]
                 i = i + 1
                 cnt7 = cnt7 - 1
               }
             }
-            k = k + (-1)
+            k = k + -1
             cnt6 = cnt6 - 1
           }
           j = j + 1
@@ -114,7 +133,8 @@ pub fn dtrsm(side : String, uplo : String, transa : String, diag : String, m : I
             let mut cnt9 = i_max(0, (m - 1 + 1) / 1)
             i = 1
             while cnt9 > 0 {
-              b[b_off + ((i - 1) + ldb_ * (j - 1))] = alpha * b[b_off + ((i - 1) + ldb_ * (j - 1))]
+              b[b_off + (i - 1 + ldb_ * (j - 1))] = alpha *
+                b[b_off + (i - 1 + ldb_ * (j - 1))]
               i = i + 1
               cnt9 = cnt9 - 1
             }
@@ -122,14 +142,19 @@ pub fn dtrsm(side : String, uplo : String, transa : String, diag : String, m : I
           let mut cnt10 = i_max(0, (m - 1 + 1) / 1)
           k = 1
           while cnt10 > 0 {
-            if b[b_off + ((k - 1) + ldb_ * (j - 1))] != dtrsm_zero {
+            if b[b_off + (k - 1 + ldb_ * (j - 1))] != dtrsm_zero {
               if nounit {
-                b[b_off + ((k - 1) + ldb_ * (j - 1))] = b[b_off + ((k - 1) + ldb_ * (j - 1))] / a[a_off + ((k - 1) + lda * (k - 1))]
+                b[b_off + (k - 1 + ldb_ * (j - 1))] = b[b_off +
+                  (k - 1 + ldb_ * (j - 1))] /
+                  a[a_off + (k - 1 + lda * (k - 1))]
               }
               let mut cnt11 = i_max(0, (m - (k + 1) + 1) / 1)
               i = k + 1
               while cnt11 > 0 {
-                b[b_off + ((i - 1) + ldb_ * (j - 1))] = b[b_off + ((i - 1) + ldb_ * (j - 1))] - (b[b_off + ((k - 1) + ldb_ * (j - 1))] * a[a_off + ((i - 1) + lda * (k - 1))])
+                b[b_off + (i - 1 + ldb_ * (j - 1))] = b[b_off +
+                  (i - 1 + ldb_ * (j - 1))] -
+                  b[b_off + (k - 1 + ldb_ * (j - 1))] *
+                  a[a_off + (i - 1 + lda * (k - 1))]
                 i = i + 1
                 cnt11 = cnt11 - 1
               }
@@ -141,230 +166,246 @@ pub fn dtrsm(side : String, uplo : String, transa : String, diag : String, m : I
           cnt8 = cnt8 - 1
         }
       }
+    } else if upper {
+      let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
+      j = 1
+      while cnt12 > 0 {
+        let mut cnt13 = i_max(0, (m - 1 + 1) / 1)
+        i = 1
+        while cnt13 > 0 {
+          temp = alpha * b[b_off + (i - 1 + ldb_ * (j - 1))]
+          let mut cnt14 = i_max(0, (i + -1 - 1 + 1) / 1)
+          k = 1
+          while cnt14 > 0 {
+            temp = temp -
+              a[a_off + (k - 1 + lda * (i - 1))] *
+              b[b_off + (k - 1 + ldb_ * (j - 1))]
+            k = k + 1
+            cnt14 = cnt14 - 1
+          }
+          if nounit {
+            temp = temp / a[a_off + (i - 1 + lda * (i - 1))]
+          }
+          b[b_off + (i - 1 + ldb_ * (j - 1))] = temp
+          i = i + 1
+          cnt13 = cnt13 - 1
+        }
+        j = j + 1
+        cnt12 = cnt12 - 1
+      }
     } else {
-      if upper {
-        let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
-        j = 1
-        while cnt12 > 0 {
-          let mut cnt13 = i_max(0, (m - 1 + 1) / 1)
-          i = 1
-          while cnt13 > 0 {
-            temp = alpha * b[b_off + ((i - 1) + ldb_ * (j - 1))]
-            let mut cnt14 = i_max(0, ((i + (-1)) - 1 + 1) / 1)
-            k = 1
-            while cnt14 > 0 {
-              temp = temp - (a[a_off + ((k - 1) + lda * (i - 1))] * b[b_off + ((k - 1) + ldb_ * (j - 1))])
-              k = k + 1
-              cnt14 = cnt14 - 1
-            }
-            if nounit {
-              temp = temp / a[a_off + ((i - 1) + lda * (i - 1))]
-            }
-            b[b_off + ((i - 1) + ldb_ * (j - 1))] = temp
-            i = i + 1
-            cnt13 = cnt13 - 1
+      let mut cnt15 = i_max(0, (n - 1 + 1) / 1)
+      j = 1
+      while cnt15 > 0 {
+        let mut cnt16 = i_max(0, (1 - m + -1) / -1)
+        i = m
+        while cnt16 > 0 {
+          temp = alpha * b[b_off + (i - 1 + ldb_ * (j - 1))]
+          let mut cnt17 = i_max(0, (m - (i + 1) + 1) / 1)
+          k = i + 1
+          while cnt17 > 0 {
+            temp = temp -
+              a[a_off + (k - 1 + lda * (i - 1))] *
+              b[b_off + (k - 1 + ldb_ * (j - 1))]
+            k = k + 1
+            cnt17 = cnt17 - 1
           }
-          j = j + 1
-          cnt12 = cnt12 - 1
-        }
-      } else {
-        let mut cnt15 = i_max(0, (n - 1 + 1) / 1)
-        j = 1
-        while cnt15 > 0 {
-          let mut cnt16 = i_max(0, (1 - m + -1) / -1)
-          i = m
-          while cnt16 > 0 {
-            temp = alpha * b[b_off + ((i - 1) + ldb_ * (j - 1))]
-            let mut cnt17 = i_max(0, (m - (i + 1) + 1) / 1)
-            k = i + 1
-            while cnt17 > 0 {
-              temp = temp - (a[a_off + ((k - 1) + lda * (i - 1))] * b[b_off + ((k - 1) + ldb_ * (j - 1))])
-              k = k + 1
-              cnt17 = cnt17 - 1
-            }
-            if nounit {
-              temp = temp / a[a_off + ((i - 1) + lda * (i - 1))]
-            }
-            b[b_off + ((i - 1) + ldb_ * (j - 1))] = temp
-            i = i + (-1)
-            cnt16 = cnt16 - 1
+          if nounit {
+            temp = temp / a[a_off + (i - 1 + lda * (i - 1))]
           }
-          j = j + 1
-          cnt15 = cnt15 - 1
+          b[b_off + (i - 1 + ldb_ * (j - 1))] = temp
+          i = i + -1
+          cnt16 = cnt16 - 1
         }
+        j = j + 1
+        cnt15 = cnt15 - 1
       }
     }
-  } else {
-    if lsame(transa, "N") {
-      if upper {
-        let mut cnt18 = i_max(0, (n - 1 + 1) / 1)
-        j = 1
-        while cnt18 > 0 {
-          if alpha != dtrsm_one {
-            let mut cnt19 = i_max(0, (m - 1 + 1) / 1)
-            i = 1
-            while cnt19 > 0 {
-              b[b_off + ((i - 1) + ldb_ * (j - 1))] = alpha * b[b_off + ((i - 1) + ldb_ * (j - 1))]
-              i = i + 1
-              cnt19 = cnt19 - 1
-            }
+  } else if lsame(transa, "N") {
+    if upper {
+      let mut cnt18 = i_max(0, (n - 1 + 1) / 1)
+      j = 1
+      while cnt18 > 0 {
+        if alpha != dtrsm_one {
+          let mut cnt19 = i_max(0, (m - 1 + 1) / 1)
+          i = 1
+          while cnt19 > 0 {
+            b[b_off + (i - 1 + ldb_ * (j - 1))] = alpha *
+              b[b_off + (i - 1 + ldb_ * (j - 1))]
+            i = i + 1
+            cnt19 = cnt19 - 1
           }
-          let mut cnt20 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
-          k = 1
-          while cnt20 > 0 {
-            if a[a_off + ((k - 1) + lda * (j - 1))] != dtrsm_zero {
-              let mut cnt21 = i_max(0, (m - 1 + 1) / 1)
-              i = 1
-              while cnt21 > 0 {
-                b[b_off + ((i - 1) + ldb_ * (j - 1))] = b[b_off + ((i - 1) + ldb_ * (j - 1))] - (a[a_off + ((k - 1) + lda * (j - 1))] * b[b_off + ((i - 1) + ldb_ * (k - 1))])
-                i = i + 1
-                cnt21 = cnt21 - 1
-              }
-            }
-            k = k + 1
-            cnt20 = cnt20 - 1
-          }
-          if nounit {
-            temp = dtrsm_one / a[a_off + ((j - 1) + lda * (j - 1))]
-            let mut cnt22 = i_max(0, (m - 1 + 1) / 1)
-            i = 1
-            while cnt22 > 0 {
-              b[b_off + ((i - 1) + ldb_ * (j - 1))] = temp * b[b_off + ((i - 1) + ldb_ * (j - 1))]
-              i = i + 1
-              cnt22 = cnt22 - 1
-            }
-          }
-          j = j + 1
-          cnt18 = cnt18 - 1
         }
-      } else {
-        let mut cnt23 = i_max(0, (1 - n + -1) / -1)
-        j = n
-        while cnt23 > 0 {
-          if alpha != dtrsm_one {
-            let mut cnt24 = i_max(0, (m - 1 + 1) / 1)
-            i = 1
-            while cnt24 > 0 {
-              b[b_off + ((i - 1) + ldb_ * (j - 1))] = alpha * b[b_off + ((i - 1) + ldb_ * (j - 1))]
-              i = i + 1
-              cnt24 = cnt24 - 1
-            }
-          }
-          let mut cnt25 = i_max(0, (n - (j + 1) + 1) / 1)
-          k = j + 1
-          while cnt25 > 0 {
-            if a[a_off + ((k - 1) + lda * (j - 1))] != dtrsm_zero {
-              let mut cnt26 = i_max(0, (m - 1 + 1) / 1)
-              i = 1
-              while cnt26 > 0 {
-                b[b_off + ((i - 1) + ldb_ * (j - 1))] = b[b_off + ((i - 1) + ldb_ * (j - 1))] - (a[a_off + ((k - 1) + lda * (j - 1))] * b[b_off + ((i - 1) + ldb_ * (k - 1))])
-                i = i + 1
-                cnt26 = cnt26 - 1
-              }
-            }
-            k = k + 1
-            cnt25 = cnt25 - 1
-          }
-          if nounit {
-            temp = dtrsm_one / a[a_off + ((j - 1) + lda * (j - 1))]
-            let mut cnt27 = i_max(0, (m - 1 + 1) / 1)
-            i = 1
-            while cnt27 > 0 {
-              b[b_off + ((i - 1) + ldb_ * (j - 1))] = temp * b[b_off + ((i - 1) + ldb_ * (j - 1))]
-              i = i + 1
-              cnt27 = cnt27 - 1
-            }
-          }
-          j = j + (-1)
-          cnt23 = cnt23 - 1
-        }
-      }
-    } else {
-      if upper {
-        let mut cnt28 = i_max(0, (1 - n + -1) / -1)
-        k = n
-        while cnt28 > 0 {
-          if nounit {
-            temp = dtrsm_one / a[a_off + ((k - 1) + lda * (k - 1))]
-            let mut cnt29 = i_max(0, (m - 1 + 1) / 1)
-            i = 1
-            while cnt29 > 0 {
-              b[b_off + ((i - 1) + ldb_ * (k - 1))] = temp * b[b_off + ((i - 1) + ldb_ * (k - 1))]
-              i = i + 1
-              cnt29 = cnt29 - 1
-            }
-          }
-          let mut cnt30 = i_max(0, ((k + (-1)) - 1 + 1) / 1)
-          j = 1
-          while cnt30 > 0 {
-            if a[a_off + ((j - 1) + lda * (k - 1))] != dtrsm_zero {
-              temp = a[a_off + ((j - 1) + lda * (k - 1))]
-              let mut cnt31 = i_max(0, (m - 1 + 1) / 1)
-              i = 1
-              while cnt31 > 0 {
-                b[b_off + ((i - 1) + ldb_ * (j - 1))] = b[b_off + ((i - 1) + ldb_ * (j - 1))] - (temp * b[b_off + ((i - 1) + ldb_ * (k - 1))])
-                i = i + 1
-                cnt31 = cnt31 - 1
-              }
-            }
-            j = j + 1
-            cnt30 = cnt30 - 1
-          }
-          if alpha != dtrsm_one {
-            let mut cnt32 = i_max(0, (m - 1 + 1) / 1)
-            i = 1
-            while cnt32 > 0 {
-              b[b_off + ((i - 1) + ldb_ * (k - 1))] = alpha * b[b_off + ((i - 1) + ldb_ * (k - 1))]
-              i = i + 1
-              cnt32 = cnt32 - 1
-            }
-          }
-          k = k + (-1)
-          cnt28 = cnt28 - 1
-        }
-      } else {
-        let mut cnt33 = i_max(0, (n - 1 + 1) / 1)
+        let mut cnt20 = i_max(0, (j + -1 - 1 + 1) / 1)
         k = 1
-        while cnt33 > 0 {
-          if nounit {
-            temp = dtrsm_one / a[a_off + ((k - 1) + lda * (k - 1))]
-            let mut cnt34 = i_max(0, (m - 1 + 1) / 1)
+        while cnt20 > 0 {
+          if a[a_off + (k - 1 + lda * (j - 1))] != dtrsm_zero {
+            let mut cnt21 = i_max(0, (m - 1 + 1) / 1)
             i = 1
-            while cnt34 > 0 {
-              b[b_off + ((i - 1) + ldb_ * (k - 1))] = temp * b[b_off + ((i - 1) + ldb_ * (k - 1))]
+            while cnt21 > 0 {
+              b[b_off + (i - 1 + ldb_ * (j - 1))] = b[b_off +
+                (i - 1 + ldb_ * (j - 1))] -
+                a[a_off + (k - 1 + lda * (j - 1))] *
+                b[b_off + (i - 1 + ldb_ * (k - 1))]
               i = i + 1
-              cnt34 = cnt34 - 1
-            }
-          }
-          let mut cnt35 = i_max(0, (n - (k + 1) + 1) / 1)
-          j = k + 1
-          while cnt35 > 0 {
-            if a[a_off + ((j - 1) + lda * (k - 1))] != dtrsm_zero {
-              temp = a[a_off + ((j - 1) + lda * (k - 1))]
-              let mut cnt36 = i_max(0, (m - 1 + 1) / 1)
-              i = 1
-              while cnt36 > 0 {
-                b[b_off + ((i - 1) + ldb_ * (j - 1))] = b[b_off + ((i - 1) + ldb_ * (j - 1))] - (temp * b[b_off + ((i - 1) + ldb_ * (k - 1))])
-                i = i + 1
-                cnt36 = cnt36 - 1
-              }
-            }
-            j = j + 1
-            cnt35 = cnt35 - 1
-          }
-          if alpha != dtrsm_one {
-            let mut cnt37 = i_max(0, (m - 1 + 1) / 1)
-            i = 1
-            while cnt37 > 0 {
-              b[b_off + ((i - 1) + ldb_ * (k - 1))] = alpha * b[b_off + ((i - 1) + ldb_ * (k - 1))]
-              i = i + 1
-              cnt37 = cnt37 - 1
+              cnt21 = cnt21 - 1
             }
           }
           k = k + 1
-          cnt33 = cnt33 - 1
+          cnt20 = cnt20 - 1
+        }
+        if nounit {
+          temp = dtrsm_one / a[a_off + (j - 1 + lda * (j - 1))]
+          let mut cnt22 = i_max(0, (m - 1 + 1) / 1)
+          i = 1
+          while cnt22 > 0 {
+            b[b_off + (i - 1 + ldb_ * (j - 1))] = temp *
+              b[b_off + (i - 1 + ldb_ * (j - 1))]
+            i = i + 1
+            cnt22 = cnt22 - 1
+          }
+        }
+        j = j + 1
+        cnt18 = cnt18 - 1
+      }
+    } else {
+      let mut cnt23 = i_max(0, (1 - n + -1) / -1)
+      j = n
+      while cnt23 > 0 {
+        if alpha != dtrsm_one {
+          let mut cnt24 = i_max(0, (m - 1 + 1) / 1)
+          i = 1
+          while cnt24 > 0 {
+            b[b_off + (i - 1 + ldb_ * (j - 1))] = alpha *
+              b[b_off + (i - 1 + ldb_ * (j - 1))]
+            i = i + 1
+            cnt24 = cnt24 - 1
+          }
+        }
+        let mut cnt25 = i_max(0, (n - (j + 1) + 1) / 1)
+        k = j + 1
+        while cnt25 > 0 {
+          if a[a_off + (k - 1 + lda * (j - 1))] != dtrsm_zero {
+            let mut cnt26 = i_max(0, (m - 1 + 1) / 1)
+            i = 1
+            while cnt26 > 0 {
+              b[b_off + (i - 1 + ldb_ * (j - 1))] = b[b_off +
+                (i - 1 + ldb_ * (j - 1))] -
+                a[a_off + (k - 1 + lda * (j - 1))] *
+                b[b_off + (i - 1 + ldb_ * (k - 1))]
+              i = i + 1
+              cnt26 = cnt26 - 1
+            }
+          }
+          k = k + 1
+          cnt25 = cnt25 - 1
+        }
+        if nounit {
+          temp = dtrsm_one / a[a_off + (j - 1 + lda * (j - 1))]
+          let mut cnt27 = i_max(0, (m - 1 + 1) / 1)
+          i = 1
+          while cnt27 > 0 {
+            b[b_off + (i - 1 + ldb_ * (j - 1))] = temp *
+              b[b_off + (i - 1 + ldb_ * (j - 1))]
+            i = i + 1
+            cnt27 = cnt27 - 1
+          }
+        }
+        j = j + -1
+        cnt23 = cnt23 - 1
+      }
+    }
+  } else if upper {
+    let mut cnt28 = i_max(0, (1 - n + -1) / -1)
+    k = n
+    while cnt28 > 0 {
+      if nounit {
+        temp = dtrsm_one / a[a_off + (k - 1 + lda * (k - 1))]
+        let mut cnt29 = i_max(0, (m - 1 + 1) / 1)
+        i = 1
+        while cnt29 > 0 {
+          b[b_off + (i - 1 + ldb_ * (k - 1))] = temp *
+            b[b_off + (i - 1 + ldb_ * (k - 1))]
+          i = i + 1
+          cnt29 = cnt29 - 1
         }
       }
+      let mut cnt30 = i_max(0, (k + -1 - 1 + 1) / 1)
+      j = 1
+      while cnt30 > 0 {
+        if a[a_off + (j - 1 + lda * (k - 1))] != dtrsm_zero {
+          temp = a[a_off + (j - 1 + lda * (k - 1))]
+          let mut cnt31 = i_max(0, (m - 1 + 1) / 1)
+          i = 1
+          while cnt31 > 0 {
+            b[b_off + (i - 1 + ldb_ * (j - 1))] = b[b_off +
+              (i - 1 + ldb_ * (j - 1))] -
+              temp * b[b_off + (i - 1 + ldb_ * (k - 1))]
+            i = i + 1
+            cnt31 = cnt31 - 1
+          }
+        }
+        j = j + 1
+        cnt30 = cnt30 - 1
+      }
+      if alpha != dtrsm_one {
+        let mut cnt32 = i_max(0, (m - 1 + 1) / 1)
+        i = 1
+        while cnt32 > 0 {
+          b[b_off + (i - 1 + ldb_ * (k - 1))] = alpha *
+            b[b_off + (i - 1 + ldb_ * (k - 1))]
+          i = i + 1
+          cnt32 = cnt32 - 1
+        }
+      }
+      k = k + -1
+      cnt28 = cnt28 - 1
+    }
+  } else {
+    let mut cnt33 = i_max(0, (n - 1 + 1) / 1)
+    k = 1
+    while cnt33 > 0 {
+      if nounit {
+        temp = dtrsm_one / a[a_off + (k - 1 + lda * (k - 1))]
+        let mut cnt34 = i_max(0, (m - 1 + 1) / 1)
+        i = 1
+        while cnt34 > 0 {
+          b[b_off + (i - 1 + ldb_ * (k - 1))] = temp *
+            b[b_off + (i - 1 + ldb_ * (k - 1))]
+          i = i + 1
+          cnt34 = cnt34 - 1
+        }
+      }
+      let mut cnt35 = i_max(0, (n - (k + 1) + 1) / 1)
+      j = k + 1
+      while cnt35 > 0 {
+        if a[a_off + (j - 1 + lda * (k - 1))] != dtrsm_zero {
+          temp = a[a_off + (j - 1 + lda * (k - 1))]
+          let mut cnt36 = i_max(0, (m - 1 + 1) / 1)
+          i = 1
+          while cnt36 > 0 {
+            b[b_off + (i - 1 + ldb_ * (j - 1))] = b[b_off +
+              (i - 1 + ldb_ * (j - 1))] -
+              temp * b[b_off + (i - 1 + ldb_ * (k - 1))]
+            i = i + 1
+            cnt36 = cnt36 - 1
+          }
+        }
+        j = j + 1
+        cnt35 = cnt35 - 1
+      }
+      if alpha != dtrsm_one {
+        let mut cnt37 = i_max(0, (m - 1 + 1) / 1)
+        i = 1
+        while cnt37 > 0 {
+          b[b_off + (i - 1 + ldb_ * (k - 1))] = alpha *
+            b[b_off + (i - 1 + ldb_ * (k - 1))]
+          i = i + 1
+          cnt37 = cnt37 - 1
+        }
+      }
+      k = k + 1
+      cnt33 = cnt33 - 1
     }
   }
 }

@@ -15,21 +15,23 @@ fn tex_ezunits(x : Value, l : Value, r : Value) -> Value raise {
 fn mathrm_ify(e : Value) -> Value raise {
   let v = reverse(cdr(d_listofvars(e)))
   let l = mapcar(
-    s => if get(s, q_texword).truthy() {
-      s
-    } else {
-      let g = gensym()
-      putprop(
-        g,
-        Str(
-          "\\mathrm{" +
-          lstring(maybe_invert_string_case(Str(symbol_name(stripdollar(s))))) +
-          "}",
-        ),
-        q_texword,
-      )
-      |> ignore
-      g
+    s => {
+      if get(s, q_texword).truthy() {
+        s
+      } else {
+        let g = gensym()
+        putprop(
+          g,
+          Str(
+            "\\mathrm{" +
+            lstring(maybe_invert_string_case(Str(symbol_name(stripdollar(s))))) +
+            "}",
+          ),
+          q_texword,
+        )
+        |> ignore
+        g
+      }
     },
     v,
   )

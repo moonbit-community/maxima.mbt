@@ -2,19 +2,28 @@
 // src/numerical/slatec/zbesk.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine ZBESK (numerical/slatec/zbesk.lisp).
-pub fn zbesk(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : FixedArray[Double], cyi : FixedArray[Double], nz : Int, ierr : Int) -> (Int, Int) {
+pub fn zbesk(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  cyr : FixedArray[Double],
+  cyi : FixedArray[Double],
+  nz : Int32,
+  ierr : Int32,
+) -> (Int32, Int32) {
   let mut nz = nz
   let mut ierr = ierr
-  let mut k : Int = 0
-  let mut k1 : Int = 0
-  let mut k2 : Int = 0
-  let mut mr : Int = 0
-  let mut nn : Int = 0
-  let mut nuf : Int = 0
-  let mut nw : Int = 0
+  let mut k : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut mr : Int32 = 0
+  let mut nn : Int32 = 0
+  let mut nuf : Int32 = 0
+  let mut nw : Int32 = 0
   let mut aa : Double = 0.0
   let mut alim : Double = 0.0
   let mut aln : Double = 0.0
@@ -35,13 +44,14 @@ pub fn zbesk(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
       0 => {
         ierr = 0
         nz = 0
-        if (zi == ((Float::from_double(0.0)).to_double())) && (zr == ((Float::from_double(0.0)).to_double())) {
+        if zi == Float::from_double(0.0).to_double() &&
+          zr == Float::from_double(0.0).to_double() {
           ierr = 1
         }
         if fnu < 0.0 {
           ierr = 1
         }
-        if (kode < 1) || (kode > 2) {
+        if kode < 1 || kode > 2 {
           ierr = 1
         }
         if n < 1 {
@@ -56,18 +66,18 @@ pub fn zbesk(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         k2 = i1mach(16)
         r1m5 = d1mach(5)
         k = i_min(i_abs(k1), i_abs(k2))
-        elim = 2.303 * (((k.to_double()) * r1m5) - 3.0)
-        k1 = (i1mach(14)) - 1
-        aa = r1m5 * (k1.to_double())
+        elim = 2.303 * (k.to_double() * r1m5 - 3.0)
+        k1 = i1mach(14) - 1
+        aa = r1m5 * k1.to_double()
         dig = d_min(aa, 18.0)
         aa = aa * 2.303
-        alim = elim + (d_max(-aa, (-41.45)))
-        fnul = 10.0 + (6.0 * (dig - 3.0))
-        rl = (1.2 * dig) + 3.0
+        alim = elim + d_max(-aa, -41.45)
+        fnul = 10.0 + 6.0 * (dig - 3.0)
+        rl = 1.2 * dig + 3.0
         az = zabs(zr, zi)
-        fn_ = fnu + ((nn - 1).to_double())
+        fn_ = fnu + (nn - 1).to_double()
         aa = 0.5 / tol
-        bb = (i1mach9_as_double()) * 0.5
+        bb = i1mach9_as_double() * 0.5
         aa = d_min(aa, bb)
         if az > aa {
           pc2 = 9
@@ -84,7 +94,7 @@ pub fn zbesk(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         if fn_ > aa {
           ierr = 3
         }
-        ufl = (d1mach(1)) * 1000.0
+        ufl = d1mach(1) * 1000.0
         if az < ufl {
           pc2 = 7
           continue tb1~
@@ -106,7 +116,7 @@ pub fn zbesk(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
           continue tb1~
         }
         arg = 0.5 * az
-        aln = (-fn_) * (f_log(arg))
+        aln = -fn_ * f_log(arg)
         if aln > elim {
           pc2 = 7
           continue tb1~
@@ -115,7 +125,9 @@ pub fn zbesk(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         continue tb1~
       }
       1 => {
-        let mv3 = zuoik(zr, zi, fnu, kode, 2, nn, cyr, cyi, nuf, tol, elim, alim)
+        let mv3 = zuoik(
+          zr, zi, fnu, kode, 2, nn, cyr, cyi, nuf, tol, elim, alim,
+        )
         nuf = mv3
         if nuf < 0 {
           pc2 = 7
@@ -153,7 +165,9 @@ pub fn zbesk(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         if zi < 0.0 {
           mr = -1
         }
-        let mv5 = zacon(zr, zi, fnu, kode, mr, nn, cyr, cyi, nw, rl, fnul, tol, elim, alim)
+        let mv5 = zacon(
+          zr, zi, fnu, kode, mr, nn, cyr, cyi, nw, rl, fnul, tol, elim, alim,
+        )
         nw = mv5
         if nw < 0 {
           pc2 = 8
@@ -176,7 +190,9 @@ pub fn zbesk(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         continue tb1~
       }
       5 => {
-        let mv6 = zbunk(zr, zi, fnu, kode, mr, nn, cyr, cyi, nw, tol, elim, alim)
+        let mv6 = zbunk(
+          zr, zi, fnu, kode, mr, nn, cyr, cyi, nw, tol, elim, alim,
+        )
         nw = mv6
         if nw < 0 {
           pc2 = 8
@@ -198,7 +214,7 @@ pub fn zbesk(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         return (nz, ierr)
       }
       8 => {
-        if nw == (-1) {
+        if nw == -1 {
           pc2 = 7
           continue tb1~
         }
@@ -211,9 +227,7 @@ pub fn zbesk(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         ierr = 4
         return (nz, ierr)
       }
-      10 => {
-        return (nz, ierr)
-      }
+      10 => return (nz, ierr)
       _ => panic()
     }
   }

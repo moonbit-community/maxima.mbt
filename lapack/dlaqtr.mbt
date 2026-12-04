@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlaqtr.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlaqtr_zero : Double = 0.0
 
@@ -11,7 +10,23 @@ let dlaqtr_one : Double = 1.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLAQTR (share/lapack/{blas,lapack}/dlaqtr.lisp).
-pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__off : Int, ldt : Int, b : FixedArray[Double], b_off : Int, w : Double, scale : Double, x : FixedArray[Double], x_off : Int, work : FixedArray[Double], work_off : Int, info : Int) -> (Double, Int) {
+pub fn dlaqtr(
+  ltran : Bool,
+  lreal : Bool,
+  n : Int32,
+  t_ : FixedArray[Double],
+  t__off : Int32,
+  ldt : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  w : Double,
+  scale : Double,
+  x : FixedArray[Double],
+  x_off : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+  info : Int32,
+) -> (Double, Int32) {
   let mut scale = scale
   let mut info = info
   let d : FixedArray[Double] = FixedArray::make(4, 0.0)
@@ -31,15 +46,15 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
   let mut xmax : Double = 0.0
   let mut xnorm : Double = 0.0
   let mut z : Double = 0.0
-  let mut i : Int = 0
-  let mut ierr : Int = 0
-  let mut j : Int = 0
-  let mut j1 : Int = 0
-  let mut j2 : Int = 0
-  let mut jnext : Int = 0
-  let mut k : Int = 0
-  let mut n1 : Int = 0
-  let mut n2 : Int = 0
+  let mut i : Int32 = 0
+  let mut ierr : Int32 = 0
+  let mut j : Int32 = 0
+  let mut j1 : Int32 = 0
+  let mut j2 : Int32 = 0
+  let mut jnext : Int32 = 0
+  let mut k : Int32 = 0
+  let mut n1 : Int32 = 0
+  let mut n2 : Int32 = 0
   let mut notran : Bool = false
   notran = !ltran
   info = 0
@@ -47,18 +62,23 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
     return (scale, info)
   }
   eps = dlamch("P")
-  smlnum = (dlamch("S")) / eps
+  smlnum = dlamch("S") / eps
   bignum = dlaqtr_one / smlnum
   xnorm = dlange("M", n, n, t_, t__off, ldt, d, 0)
   if !lreal {
     xnorm = d_max(d_max(xnorm, d_abs(w)), dlange("M", n, 1, b, b_off, n, d, 0))
   }
-  smin = d_max(smlnum, (eps * xnorm))
+  smin = d_max(smlnum, eps * xnorm)
   work[work_off + (1 - 1)] = dlaqtr_zero
   let mut cnt2 = i_max(0, (n - 2 + 1) / 1)
   j = 2
   while cnt2 > 0 {
-    work[work_off + (j - 1)] = dasum((j - 1), t_, t__off + ((1 - 1) + ldt * (j - 1)), 1)
+    work[work_off + (j - 1)] = dasum(
+      j - 1,
+      t_,
+      t__off + (1 - 1 + ldt * (j - 1)),
+      1,
+    )
     j = j + 1
     cnt2 = cnt2 - 1
   }
@@ -66,7 +86,8 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
     let mut cnt3 = i_max(0, (n - 2 + 1) / 1)
     i = 2
     while cnt3 > 0 {
-      work[work_off + (i - 1)] = work[work_off + (i - 1)] + (d_abs(b[b_off + (i - 1)]))
+      work[work_off + (i - 1)] = work[work_off + (i - 1)] +
+        d_abs(b[b_off + (i - 1)])
       i = i + 1
       cnt3 = cnt3 - 1
     }
@@ -98,15 +119,15 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
           j2 = j
           jnext = j - 1
           if j > 1 {
-            if t_[t__off + ((j - 1) + ldt * ((j + (-1)) - 1))] != dlaqtr_zero {
+            if t_[t__off + (j - 1 + ldt * (j + -1 - 1))] != dlaqtr_zero {
               j1 = j - 1
               jnext = j - 2
             }
           }
           if j1 == j2 {
             xj = d_abs(x[x_off + (j1 - 1)])
-            tjj = d_abs(t_[t__off + ((j1 - 1) + ldt * (j1 - 1))])
-            tmp = t_[t__off + ((j1 - 1) + ldt * (j1 - 1))]
+            tjj = d_abs(t_[t__off + (j1 - 1 + ldt * (j1 - 1))])
+            tmp = t_[t__off + (j1 - 1 + ldt * (j1 - 1))]
             if tjj < smin {
               tmp = smin
               tjj = smin
@@ -116,7 +137,7 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
               break tb5~
             }
             if tjj < dlaqtr_one {
-              if xj > (bignum * tjj) {
+              if xj > bignum * tjj {
                 rec = dlaqtr_one / xj
                 dscal(n, rec, x, x_off, 1)
                 scale = scale * rec
@@ -127,20 +148,50 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
             xj = d_abs(x[x_off + (j1 - 1)])
             if xj > dlaqtr_one {
               rec = dlaqtr_one / xj
-              if work[work_off + (j1 - 1)] > ((bignum + (-xmax)) * rec) {
+              if work[work_off + (j1 - 1)] > (bignum + -xmax) * rec {
                 dscal(n, rec, x, x_off, 1)
                 scale = scale * rec
               }
             }
             if j1 > 1 {
-              daxpy((j1 - 1), -x[x_off + (j1 - 1)], t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off, 1)
-              k = idamax((j1 - 1), x, x_off, 1)
+              daxpy(
+                j1 - 1,
+                -x[x_off + (j1 - 1)],
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
+              k = idamax(j1 - 1, x, x_off, 1)
               xmax = d_abs(x[x_off + (k - 1)])
             }
           } else {
-            d[(1 - 1) + 2 * (1 - 1)] = x[x_off + (j1 - 1)]
-            d[(2 - 1) + 2 * (1 - 1)] = x[x_off + (j2 - 1)]
-            let (mv6, mv7, mv8) = dlaln2(false, 2, 1, smin, dlaqtr_one, t_, t__off + ((j1 - 1) + ldt * (j1 - 1)), ldt, dlaqtr_one, dlaqtr_one, d, 0, 2, dlaqtr_zero, dlaqtr_zero, v, 2, scaloc, xnorm, ierr)
+            d[1 - 1 + 2 * (1 - 1)] = x[x_off + (j1 - 1)]
+            d[2 - 1 + 2 * (1 - 1)] = x[x_off + (j2 - 1)]
+            let (mv6, mv7, mv8) = dlaln2(
+              false,
+              2,
+              1,
+              smin,
+              dlaqtr_one,
+              t_,
+              t__off + (j1 - 1 + ldt * (j1 - 1)),
+              ldt,
+              dlaqtr_one,
+              dlaqtr_one,
+              d,
+              0,
+              2,
+              dlaqtr_zero,
+              dlaqtr_zero,
+              v,
+              2,
+              scaloc,
+              xnorm,
+              ierr,
+            )
             scaloc = mv6
             xnorm = mv7
             ierr = mv8
@@ -151,26 +202,48 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
               dscal(n, scaloc, x, x_off, 1)
               scale = scale * scaloc
             }
-            x[x_off + (j1 - 1)] = v[(1 - 1) + 2 * (1 - 1)]
-            x[x_off + (j2 - 1)] = v[(2 - 1) + 2 * (1 - 1)]
-            xj = d_max(d_abs(v[(1 - 1) + 2 * (1 - 1)]), d_abs(v[(2 - 1) + 2 * (1 - 1)]))
+            x[x_off + (j1 - 1)] = v[1 - 1 + 2 * (1 - 1)]
+            x[x_off + (j2 - 1)] = v[2 - 1 + 2 * (1 - 1)]
+            xj = d_max(
+              d_abs(v[1 - 1 + 2 * (1 - 1)]),
+              d_abs(v[2 - 1 + 2 * (1 - 1)]),
+            )
             if xj > dlaqtr_one {
               rec = dlaqtr_one / xj
-              if (d_max(work[work_off + (j1 - 1)], work[work_off + (j2 - 1)])) > ((bignum + (-xmax)) * rec) {
+              if d_max(work[work_off + (j1 - 1)], work[work_off + (j2 - 1)]) >
+                (bignum + -xmax) * rec {
                 dscal(n, rec, x, x_off, 1)
                 scale = scale * rec
               }
             }
             if j1 > 1 {
-              daxpy((j1 - 1), -x[x_off + (j1 - 1)], t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off, 1)
-              daxpy((j1 - 1), -x[x_off + (j2 - 1)], t_, t__off + ((1 - 1) + ldt * (j2 - 1)), 1, x, x_off, 1)
-              k = idamax((j1 - 1), x, x_off, 1)
+              daxpy(
+                j1 - 1,
+                -x[x_off + (j1 - 1)],
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
+              daxpy(
+                j1 - 1,
+                -x[x_off + (j2 - 1)],
+                t_,
+                t__off + (1 - 1 + ldt * (j2 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
+              k = idamax(j1 - 1, x, x_off, 1)
               xmax = d_abs(x[x_off + (k - 1)])
             }
           }
           break tb5~
         }
-        j = j + (-1)
+        j = j + -1
         cnt4 = cnt4 - 1
       }
     } else {
@@ -186,7 +259,7 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
           j2 = j
           jnext = j + 1
           if j < n {
-            if t_[t__off + (((j + 1) - 1) + ldt * (j - 1))] != dlaqtr_zero {
+            if t_[t__off + (j + 1 - 1 + ldt * (j - 1))] != dlaqtr_zero {
               j2 = j + 1
               jnext = j + 2
             }
@@ -195,23 +268,32 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
             xj = d_abs(x[x_off + (j1 - 1)])
             if xmax > dlaqtr_one {
               rec = dlaqtr_one / xmax
-              if work[work_off + (j1 - 1)] > ((bignum + (-xj)) * rec) {
+              if work[work_off + (j1 - 1)] > (bignum + -xj) * rec {
                 dscal(n, rec, x, x_off, 1)
                 scale = scale * rec
                 xmax = xmax * rec
               }
             }
-            x[x_off + (j1 - 1)] = x[x_off + (j1 - 1)] - (ddot((j1 - 1), t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off, 1))
+            x[x_off + (j1 - 1)] = x[x_off + (j1 - 1)] -
+              ddot(
+                j1 - 1,
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
             xj = d_abs(x[x_off + (j1 - 1)])
-            tjj = d_abs(t_[t__off + ((j1 - 1) + ldt * (j1 - 1))])
-            tmp = t_[t__off + ((j1 - 1) + ldt * (j1 - 1))]
+            tjj = d_abs(t_[t__off + (j1 - 1 + ldt * (j1 - 1))])
+            tmp = t_[t__off + (j1 - 1 + ldt * (j1 - 1))]
             if tjj < smin {
               tmp = smin
               tjj = smin
               info = 1
             }
             if tjj < dlaqtr_one {
-              if xj > (bignum * tjj) {
+              if xj > bignum * tjj {
                 rec = dlaqtr_one / xj
                 dscal(n, rec, x, x_off, 1)
                 scale = scale * rec
@@ -224,15 +306,55 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
             xj = d_max(d_abs(x[x_off + (j1 - 1)]), d_abs(x[x_off + (j2 - 1)]))
             if xmax > dlaqtr_one {
               rec = dlaqtr_one / xmax
-              if (d_max(work[work_off + (j2 - 1)], work[work_off + (j1 - 1)])) > ((bignum + (-xj)) * rec) {
+              if d_max(work[work_off + (j2 - 1)], work[work_off + (j1 - 1)]) >
+                (bignum + -xj) * rec {
                 dscal(n, rec, x, x_off, 1)
                 scale = scale * rec
                 xmax = xmax * rec
               }
             }
-            d[(1 - 1) + 2 * (1 - 1)] = x[x_off + (j1 - 1)] - (ddot((j1 - 1), t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off, 1))
-            d[(2 - 1) + 2 * (1 - 1)] = x[x_off + (j2 - 1)] - (ddot((j1 - 1), t_, t__off + ((1 - 1) + ldt * (j2 - 1)), 1, x, x_off, 1))
-            let (mv11, mv12, mv13) = dlaln2(true, 2, 1, smin, dlaqtr_one, t_, t__off + ((j1 - 1) + ldt * (j1 - 1)), ldt, dlaqtr_one, dlaqtr_one, d, 0, 2, dlaqtr_zero, dlaqtr_zero, v, 2, scaloc, xnorm, ierr)
+            d[1 - 1 + 2 * (1 - 1)] = x[x_off + (j1 - 1)] -
+              ddot(
+                j1 - 1,
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
+            d[2 - 1 + 2 * (1 - 1)] = x[x_off + (j2 - 1)] -
+              ddot(
+                j1 - 1,
+                t_,
+                t__off + (1 - 1 + ldt * (j2 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
+            let (mv11, mv12, mv13) = dlaln2(
+              true,
+              2,
+              1,
+              smin,
+              dlaqtr_one,
+              t_,
+              t__off + (j1 - 1 + ldt * (j1 - 1)),
+              ldt,
+              dlaqtr_one,
+              dlaqtr_one,
+              d,
+              0,
+              2,
+              dlaqtr_zero,
+              dlaqtr_zero,
+              v,
+              2,
+              scaloc,
+              xnorm,
+              ierr,
+            )
             scaloc = mv11
             xnorm = mv12
             ierr = mv13
@@ -243,9 +365,12 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
               dscal(n, scaloc, x, x_off, 1)
               scale = scale * scaloc
             }
-            x[x_off + (j1 - 1)] = v[(1 - 1) + 2 * (1 - 1)]
-            x[x_off + (j2 - 1)] = v[(2 - 1) + 2 * (1 - 1)]
-            xmax = d_max(d_max(d_abs(x[x_off + (j1 - 1)]), d_abs(x[x_off + (j2 - 1)])), xmax)
+            x[x_off + (j1 - 1)] = v[1 - 1 + 2 * (1 - 1)]
+            x[x_off + (j2 - 1)] = v[2 - 1 + 2 * (1 - 1)]
+            xmax = d_max(
+              d_max(d_abs(x[x_off + (j1 - 1)]), d_abs(x[x_off + (j2 - 1)])),
+              xmax,
+            )
           }
           break tb10~
         }
@@ -254,7 +379,7 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
       }
     }
   } else {
-    sminw = d_max((eps * (d_abs(w))), smin)
+    sminw = d_max(eps * d_abs(w), smin)
     if notran {
       jnext = n
       let mut cnt14 = i_max(0, (1 - n + -1) / -1)
@@ -268,7 +393,7 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
           j2 = j
           jnext = j - 1
           if j > 1 {
-            if t_[t__off + ((j - 1) + ldt * ((j + (-1)) - 1))] != dlaqtr_zero {
+            if t_[t__off + (j - 1 + ldt * (j + -1 - 1))] != dlaqtr_zero {
               j1 = j - 1
               jnext = j - 2
             }
@@ -278,9 +403,9 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
             if j1 == 1 {
               z = b[b_off + (1 - 1)]
             }
-            xj = (d_abs(x[x_off + (j1 - 1)])) + (d_abs(x[x_off + ((n + j1) - 1)]))
-            tjj = (d_abs(t_[t__off + ((j1 - 1) + ldt * (j1 - 1))])) + (d_abs(z))
-            tmp = t_[t__off + ((j1 - 1) + ldt * (j1 - 1))]
+            xj = d_abs(x[x_off + (j1 - 1)]) + d_abs(x[x_off + (n + j1 - 1)])
+            tjj = d_abs(t_[t__off + (j1 - 1 + ldt * (j1 - 1))]) + d_abs(z)
+            tmp = t_[t__off + (j1 - 1 + ldt * (j1 - 1))]
             if tjj < sminw {
               tmp = sminw
               tjj = sminw
@@ -290,46 +415,97 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
               break tb15~
             }
             if tjj < dlaqtr_one {
-              if xj > (bignum * tjj) {
+              if xj > bignum * tjj {
                 rec = dlaqtr_one / xj
                 dscal(n2, rec, x, x_off, 1)
                 scale = scale * rec
                 xmax = xmax * rec
               }
             }
-            let (mv16, mv17) = dladiv(x[x_off + (j1 - 1)], x[x_off + ((n + j1) - 1)], tmp, z, sr, si)
+            let (mv16, mv17) = dladiv(
+              x[x_off + (j1 - 1)],
+              x[x_off + (n + j1 - 1)],
+              tmp,
+              z,
+              sr,
+              si,
+            )
             sr = mv16
             si = mv17
             x[x_off + (j1 - 1)] = sr
-            x[x_off + ((n + j1) - 1)] = si
-            xj = (d_abs(x[x_off + (j1 - 1)])) + (d_abs(x[x_off + ((n + j1) - 1)]))
+            x[x_off + (n + j1 - 1)] = si
+            xj = d_abs(x[x_off + (j1 - 1)]) + d_abs(x[x_off + (n + j1 - 1)])
             if xj > dlaqtr_one {
               rec = dlaqtr_one / xj
-              if work[work_off + (j1 - 1)] > ((bignum + (-xmax)) * rec) {
+              if work[work_off + (j1 - 1)] > (bignum + -xmax) * rec {
                 dscal(n2, rec, x, x_off, 1)
                 scale = scale * rec
               }
             }
             if j1 > 1 {
-              daxpy((j1 - 1), -x[x_off + (j1 - 1)], t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off, 1)
-              daxpy((j1 - 1), -x[x_off + ((n + j1) - 1)], t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off + ((n + 1) - 1), 1)
-              x[x_off + (1 - 1)] = x[x_off + (1 - 1)] + (b[b_off + (j1 - 1)] * x[x_off + ((n + j1) - 1)])
-              x[x_off + ((n + 1) - 1)] = x[x_off + ((n + 1) - 1)] - (b[b_off + (j1 - 1)] * x[x_off + (j1 - 1)])
+              daxpy(
+                j1 - 1,
+                -x[x_off + (j1 - 1)],
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
+              daxpy(
+                j1 - 1,
+                -x[x_off + (n + j1 - 1)],
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off + (n + 1 - 1),
+                1,
+              )
+              x[x_off + (1 - 1)] = x[x_off + (1 - 1)] +
+                b[b_off + (j1 - 1)] * x[x_off + (n + j1 - 1)]
+              x[x_off + (n + 1 - 1)] = x[x_off + (n + 1 - 1)] -
+                b[b_off + (j1 - 1)] * x[x_off + (j1 - 1)]
               xmax = dlaqtr_zero
-              let mut cnt18 = i_max(0, ((j1 + (-1)) - 1 + 1) / 1)
+              let mut cnt18 = i_max(0, (j1 + -1 - 1 + 1) / 1)
               k = 1
               while cnt18 > 0 {
-                xmax = d_max(xmax, ((d_abs(x[x_off + (k - 1)])) + (d_abs(x[x_off + ((k + n) - 1)]))))
+                xmax = d_max(
+                  xmax,
+                  d_abs(x[x_off + (k - 1)]) + d_abs(x[x_off + (k + n - 1)]),
+                )
                 k = k + 1
                 cnt18 = cnt18 - 1
               }
             }
           } else {
-            d[(1 - 1) + 2 * (1 - 1)] = x[x_off + (j1 - 1)]
-            d[(2 - 1) + 2 * (1 - 1)] = x[x_off + (j2 - 1)]
-            d[(1 - 1) + 2 * (2 - 1)] = x[x_off + ((n + j1) - 1)]
-            d[(2 - 1) + 2 * (2 - 1)] = x[x_off + ((n + j2) - 1)]
-            let (mv19, mv20, mv21) = dlaln2(false, 2, 2, sminw, dlaqtr_one, t_, t__off + ((j1 - 1) + ldt * (j1 - 1)), ldt, dlaqtr_one, dlaqtr_one, d, 0, 2, dlaqtr_zero, -w, v, 2, scaloc, xnorm, ierr)
+            d[1 - 1 + 2 * (1 - 1)] = x[x_off + (j1 - 1)]
+            d[2 - 1 + 2 * (1 - 1)] = x[x_off + (j2 - 1)]
+            d[1 - 1 + 2 * (2 - 1)] = x[x_off + (n + j1 - 1)]
+            d[2 - 1 + 2 * (2 - 1)] = x[x_off + (n + j2 - 1)]
+            let (mv19, mv20, mv21) = dlaln2(
+              false,
+              2,
+              2,
+              sminw,
+              dlaqtr_one,
+              t_,
+              t__off + (j1 - 1 + ldt * (j1 - 1)),
+              ldt,
+              dlaqtr_one,
+              dlaqtr_one,
+              d,
+              0,
+              2,
+              dlaqtr_zero,
+              -w,
+              v,
+              2,
+              scaloc,
+              xnorm,
+              ierr,
+            )
             scaloc = mv19
             xnorm = mv20
             ierr = mv21
@@ -337,33 +513,80 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
               info = 2
             }
             if scaloc != dlaqtr_one {
-              dscal((2 * n), scaloc, x, x_off, 1)
+              dscal(2 * n, scaloc, x, x_off, 1)
               scale = scaloc * scale
             }
-            x[x_off + (j1 - 1)] = v[(1 - 1) + 2 * (1 - 1)]
-            x[x_off + (j2 - 1)] = v[(2 - 1) + 2 * (1 - 1)]
-            x[x_off + ((n + j1) - 1)] = v[(1 - 1) + 2 * (2 - 1)]
-            x[x_off + ((n + j2) - 1)] = v[(2 - 1) + 2 * (2 - 1)]
-            xj = d_max(((d_abs(v[(1 - 1) + 2 * (1 - 1)])) + (d_abs(v[(1 - 1) + 2 * (2 - 1)]))), ((d_abs(v[(2 - 1) + 2 * (1 - 1)])) + (d_abs(v[(2 - 1) + 2 * (2 - 1)]))))
+            x[x_off + (j1 - 1)] = v[1 - 1 + 2 * (1 - 1)]
+            x[x_off + (j2 - 1)] = v[2 - 1 + 2 * (1 - 1)]
+            x[x_off + (n + j1 - 1)] = v[1 - 1 + 2 * (2 - 1)]
+            x[x_off + (n + j2 - 1)] = v[2 - 1 + 2 * (2 - 1)]
+            xj = d_max(
+              d_abs(v[1 - 1 + 2 * (1 - 1)]) + d_abs(v[1 - 1 + 2 * (2 - 1)]),
+              d_abs(v[2 - 1 + 2 * (1 - 1)]) + d_abs(v[2 - 1 + 2 * (2 - 1)]),
+            )
             if xj > dlaqtr_one {
               rec = dlaqtr_one / xj
-              if (d_max(work[work_off + (j1 - 1)], work[work_off + (j2 - 1)])) > ((bignum + (-xmax)) * rec) {
+              if d_max(work[work_off + (j1 - 1)], work[work_off + (j2 - 1)]) >
+                (bignum + -xmax) * rec {
                 dscal(n2, rec, x, x_off, 1)
                 scale = scale * rec
               }
             }
             if j1 > 1 {
-              daxpy((j1 - 1), -x[x_off + (j1 - 1)], t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off, 1)
-              daxpy((j1 - 1), -x[x_off + (j2 - 1)], t_, t__off + ((1 - 1) + ldt * (j2 - 1)), 1, x, x_off, 1)
-              daxpy((j1 - 1), -x[x_off + ((n + j1) - 1)], t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off + ((n + 1) - 1), 1)
-              daxpy((j1 - 1), -x[x_off + ((n + j2) - 1)], t_, t__off + ((1 - 1) + ldt * (j2 - 1)), 1, x, x_off + ((n + 1) - 1), 1)
-              x[x_off + (1 - 1)] = (x[x_off + (1 - 1)] + (b[b_off + (j1 - 1)] * x[x_off + ((n + j1) - 1)])) + (b[b_off + (j2 - 1)] * x[x_off + ((n + j2) - 1)])
-              x[x_off + ((n + 1) - 1)] = (x[x_off + ((n + 1) - 1)] - (b[b_off + (j1 - 1)] * x[x_off + (j1 - 1)])) - (b[b_off + (j2 - 1)] * x[x_off + (j2 - 1)])
+              daxpy(
+                j1 - 1,
+                -x[x_off + (j1 - 1)],
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
+              daxpy(
+                j1 - 1,
+                -x[x_off + (j2 - 1)],
+                t_,
+                t__off + (1 - 1 + ldt * (j2 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
+              daxpy(
+                j1 - 1,
+                -x[x_off + (n + j1 - 1)],
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off + (n + 1 - 1),
+                1,
+              )
+              daxpy(
+                j1 - 1,
+                -x[x_off + (n + j2 - 1)],
+                t_,
+                t__off + (1 - 1 + ldt * (j2 - 1)),
+                1,
+                x,
+                x_off + (n + 1 - 1),
+                1,
+              )
+              x[x_off + (1 - 1)] = x[x_off + (1 - 1)] +
+                b[b_off + (j1 - 1)] * x[x_off + (n + j1 - 1)] +
+                b[b_off + (j2 - 1)] * x[x_off + (n + j2 - 1)]
+              x[x_off + (n + 1 - 1)] = x[x_off + (n + 1 - 1)] -
+                b[b_off + (j1 - 1)] * x[x_off + (j1 - 1)] -
+                b[b_off + (j2 - 1)] * x[x_off + (j2 - 1)]
               xmax = dlaqtr_zero
-              let mut cnt22 = i_max(0, ((j1 + (-1)) - 1 + 1) / 1)
+              let mut cnt22 = i_max(0, (j1 + -1 - 1 + 1) / 1)
               k = 1
               while cnt22 > 0 {
-                xmax = d_max(((d_abs(x[x_off + (k - 1)])) + (d_abs(x[x_off + ((k + n) - 1)]))), xmax)
+                xmax = d_max(
+                  d_abs(x[x_off + (k - 1)]) + d_abs(x[x_off + (k + n - 1)]),
+                  xmax,
+                )
                 k = k + 1
                 cnt22 = cnt22 - 1
               }
@@ -371,7 +594,7 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
           }
           break tb15~
         }
-        j = j + (-1)
+        j = j + -1
         cnt14 = cnt14 - 1
       }
     } else {
@@ -387,72 +610,167 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
           j2 = j
           jnext = j + 1
           if j < n {
-            if t_[t__off + (((j + 1) - 1) + ldt * (j - 1))] != dlaqtr_zero {
+            if t_[t__off + (j + 1 - 1 + ldt * (j - 1))] != dlaqtr_zero {
               j2 = j + 1
               jnext = j + 2
             }
           }
           if j1 == j2 {
-            xj = (d_abs(x[x_off + (j1 - 1)])) + (d_abs(x[x_off + ((j1 + n) - 1)]))
+            xj = d_abs(x[x_off + (j1 - 1)]) + d_abs(x[x_off + (j1 + n - 1)])
             if xmax > dlaqtr_one {
               rec = dlaqtr_one / xmax
-              if work[work_off + (j1 - 1)] > ((bignum + (-xj)) * rec) {
+              if work[work_off + (j1 - 1)] > (bignum + -xj) * rec {
                 dscal(n2, rec, x, x_off, 1)
                 scale = scale * rec
                 xmax = xmax * rec
               }
             }
-            x[x_off + (j1 - 1)] = x[x_off + (j1 - 1)] - (ddot((j1 - 1), t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off, 1))
-            x[x_off + ((n + j1) - 1)] = x[x_off + ((n + j1) - 1)] - (ddot((j1 - 1), t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off + ((n + 1) - 1), 1))
+            x[x_off + (j1 - 1)] = x[x_off + (j1 - 1)] -
+              ddot(
+                j1 - 1,
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
+            x[x_off + (n + j1 - 1)] = x[x_off + (n + j1 - 1)] -
+              ddot(
+                j1 - 1,
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off + (n + 1 - 1),
+                1,
+              )
             if j1 > 1 {
-              x[x_off + (j1 - 1)] = x[x_off + (j1 - 1)] - (b[b_off + (j1 - 1)] * x[x_off + ((n + 1) - 1)])
-              x[x_off + ((n + j1) - 1)] = x[x_off + ((n + j1) - 1)] + (b[b_off + (j1 - 1)] * x[x_off + (1 - 1)])
+              x[x_off + (j1 - 1)] = x[x_off + (j1 - 1)] -
+                b[b_off + (j1 - 1)] * x[x_off + (n + 1 - 1)]
+              x[x_off + (n + j1 - 1)] = x[x_off + (n + j1 - 1)] +
+                b[b_off + (j1 - 1)] * x[x_off + (1 - 1)]
             }
-            xj = (d_abs(x[x_off + (j1 - 1)])) + (d_abs(x[x_off + ((j1 + n) - 1)]))
+            xj = d_abs(x[x_off + (j1 - 1)]) + d_abs(x[x_off + (j1 + n - 1)])
             z = w
             if j1 == 1 {
               z = b[b_off + (1 - 1)]
             }
-            tjj = (d_abs(t_[t__off + ((j1 - 1) + ldt * (j1 - 1))])) + (d_abs(z))
-            tmp = t_[t__off + ((j1 - 1) + ldt * (j1 - 1))]
+            tjj = d_abs(t_[t__off + (j1 - 1 + ldt * (j1 - 1))]) + d_abs(z)
+            tmp = t_[t__off + (j1 - 1 + ldt * (j1 - 1))]
             if tjj < sminw {
               tmp = sminw
               tjj = sminw
               info = 1
             }
             if tjj < dlaqtr_one {
-              if xj > (bignum * tjj) {
+              if xj > bignum * tjj {
                 rec = dlaqtr_one / xj
                 dscal(n2, rec, x, x_off, 1)
                 scale = scale * rec
                 xmax = xmax * rec
               }
             }
-            let (mv25, mv26) = dladiv(x[x_off + (j1 - 1)], x[x_off + ((n + j1) - 1)], tmp, -z, sr, si)
+            let (mv25, mv26) = dladiv(
+              x[x_off + (j1 - 1)],
+              x[x_off + (n + j1 - 1)],
+              tmp,
+              -z,
+              sr,
+              si,
+            )
             sr = mv25
             si = mv26
             x[x_off + (j1 - 1)] = sr
-            x[x_off + ((j1 + n) - 1)] = si
-            xmax = d_max(((d_abs(x[x_off + (j1 - 1)])) + (d_abs(x[x_off + ((j1 + n) - 1)]))), xmax)
+            x[x_off + (j1 + n - 1)] = si
+            xmax = d_max(
+              d_abs(x[x_off + (j1 - 1)]) + d_abs(x[x_off + (j1 + n - 1)]),
+              xmax,
+            )
           } else {
-            xj = d_max(((d_abs(x[x_off + (j1 - 1)])) + (d_abs(x[x_off + ((n + j1) - 1)]))), ((d_abs(x[x_off + (j2 - 1)])) + (d_abs(x[x_off + ((n + j2) - 1)]))))
+            xj = d_max(
+              d_abs(x[x_off + (j1 - 1)]) + d_abs(x[x_off + (n + j1 - 1)]),
+              d_abs(x[x_off + (j2 - 1)]) + d_abs(x[x_off + (n + j2 - 1)]),
+            )
             if xmax > dlaqtr_one {
               rec = dlaqtr_one / xmax
-              if (d_max(work[work_off + (j1 - 1)], work[work_off + (j2 - 1)])) > ((bignum + (-xj)) / xmax) {
+              if d_max(work[work_off + (j1 - 1)], work[work_off + (j2 - 1)]) >
+                (bignum + -xj) / xmax {
                 dscal(n2, rec, x, x_off, 1)
                 scale = scale * rec
                 xmax = xmax * rec
               }
             }
-            d[(1 - 1) + 2 * (1 - 1)] = x[x_off + (j1 - 1)] - (ddot((j1 - 1), t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off, 1))
-            d[(2 - 1) + 2 * (1 - 1)] = x[x_off + (j2 - 1)] - (ddot((j1 - 1), t_, t__off + ((1 - 1) + ldt * (j2 - 1)), 1, x, x_off, 1))
-            d[(1 - 1) + 2 * (2 - 1)] = x[x_off + ((n + j1) - 1)] - (ddot((j1 - 1), t_, t__off + ((1 - 1) + ldt * (j1 - 1)), 1, x, x_off + ((n + 1) - 1), 1))
-            d[(2 - 1) + 2 * (2 - 1)] = x[x_off + ((n + j2) - 1)] - (ddot((j1 - 1), t_, t__off + ((1 - 1) + ldt * (j2 - 1)), 1, x, x_off + ((n + 1) - 1), 1))
-            d[(1 - 1) + 2 * (1 - 1)] = d[(1 - 1) + 2 * (1 - 1)] - (b[b_off + (j1 - 1)] * x[x_off + ((n + 1) - 1)])
-            d[(2 - 1) + 2 * (1 - 1)] = d[(2 - 1) + 2 * (1 - 1)] - (b[b_off + (j2 - 1)] * x[x_off + ((n + 1) - 1)])
-            d[(1 - 1) + 2 * (2 - 1)] = d[(1 - 1) + 2 * (2 - 1)] + (b[b_off + (j1 - 1)] * x[x_off + (1 - 1)])
-            d[(2 - 1) + 2 * (2 - 1)] = d[(2 - 1) + 2 * (2 - 1)] + (b[b_off + (j2 - 1)] * x[x_off + (1 - 1)])
-            let (mv27, mv28, mv29) = dlaln2(true, 2, 2, sminw, dlaqtr_one, t_, t__off + ((j1 - 1) + ldt * (j1 - 1)), ldt, dlaqtr_one, dlaqtr_one, d, 0, 2, dlaqtr_zero, w, v, 2, scaloc, xnorm, ierr)
+            d[1 - 1 + 2 * (1 - 1)] = x[x_off + (j1 - 1)] -
+              ddot(
+                j1 - 1,
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
+            d[2 - 1 + 2 * (1 - 1)] = x[x_off + (j2 - 1)] -
+              ddot(
+                j1 - 1,
+                t_,
+                t__off + (1 - 1 + ldt * (j2 - 1)),
+                1,
+                x,
+                x_off,
+                1,
+              )
+            d[1 - 1 + 2 * (2 - 1)] = x[x_off + (n + j1 - 1)] -
+              ddot(
+                j1 - 1,
+                t_,
+                t__off + (1 - 1 + ldt * (j1 - 1)),
+                1,
+                x,
+                x_off + (n + 1 - 1),
+                1,
+              )
+            d[2 - 1 + 2 * (2 - 1)] = x[x_off + (n + j2 - 1)] -
+              ddot(
+                j1 - 1,
+                t_,
+                t__off + (1 - 1 + ldt * (j2 - 1)),
+                1,
+                x,
+                x_off + (n + 1 - 1),
+                1,
+              )
+            d[1 - 1 + 2 * (1 - 1)] = d[1 - 1 + 2 * (1 - 1)] -
+              b[b_off + (j1 - 1)] * x[x_off + (n + 1 - 1)]
+            d[2 - 1 + 2 * (1 - 1)] = d[2 - 1 + 2 * (1 - 1)] -
+              b[b_off + (j2 - 1)] * x[x_off + (n + 1 - 1)]
+            d[1 - 1 + 2 * (2 - 1)] = d[1 - 1 + 2 * (2 - 1)] +
+              b[b_off + (j1 - 1)] * x[x_off + (1 - 1)]
+            d[2 - 1 + 2 * (2 - 1)] = d[2 - 1 + 2 * (2 - 1)] +
+              b[b_off + (j2 - 1)] * x[x_off + (1 - 1)]
+            let (mv27, mv28, mv29) = dlaln2(
+              true,
+              2,
+              2,
+              sminw,
+              dlaqtr_one,
+              t_,
+              t__off + (j1 - 1 + ldt * (j1 - 1)),
+              ldt,
+              dlaqtr_one,
+              dlaqtr_one,
+              d,
+              0,
+              2,
+              dlaqtr_zero,
+              w,
+              v,
+              2,
+              scaloc,
+              xnorm,
+              ierr,
+            )
             scaloc = mv27
             xnorm = mv28
             ierr = mv29
@@ -463,11 +781,17 @@ pub fn dlaqtr(ltran : Bool, lreal : Bool, n : Int, t_ : FixedArray[Double], t__o
               dscal(n2, scaloc, x, x_off, 1)
               scale = scaloc * scale
             }
-            x[x_off + (j1 - 1)] = v[(1 - 1) + 2 * (1 - 1)]
-            x[x_off + (j2 - 1)] = v[(2 - 1) + 2 * (1 - 1)]
-            x[x_off + ((n + j1) - 1)] = v[(1 - 1) + 2 * (2 - 1)]
-            x[x_off + ((n + j2) - 1)] = v[(2 - 1) + 2 * (2 - 1)]
-            xmax = d_max(d_max(((d_abs(x[x_off + (j1 - 1)])) + (d_abs(x[x_off + ((n + j1) - 1)]))), ((d_abs(x[x_off + (j2 - 1)])) + (d_abs(x[x_off + ((n + j2) - 1)])))), xmax)
+            x[x_off + (j1 - 1)] = v[1 - 1 + 2 * (1 - 1)]
+            x[x_off + (j2 - 1)] = v[2 - 1 + 2 * (1 - 1)]
+            x[x_off + (n + j1 - 1)] = v[1 - 1 + 2 * (2 - 1)]
+            x[x_off + (n + j2 - 1)] = v[2 - 1 + 2 * (2 - 1)]
+            xmax = d_max(
+              d_max(
+                d_abs(x[x_off + (j1 - 1)]) + d_abs(x[x_off + (n + j1 - 1)]),
+                d_abs(x[x_off + (j2 - 1)]) + d_abs(x[x_off + (n + j2 - 1)]),
+              ),
+              xmax,
+            )
           }
           break tb24~
         }

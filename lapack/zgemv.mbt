@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zgemv.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zgemv_one : Complex = cplx(1.0, 0.0)
 
@@ -11,28 +10,43 @@ let zgemv_zero : Complex = cplx(0.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZGEMV (share/lapack/{blas,lapack}/zgemv.lisp).
-pub fn zgemv(trans : String, m : Int, n : Int, alpha : Complex, a : FixedArray[Complex], a_off : Int, lda : Int, x : FixedArray[Complex], x_off : Int, incx : Int, beta : Complex, y : FixedArray[Complex], y_off : Int, incy : Int) -> Unit {
+pub fn zgemv(
+  trans : String,
+  m : Int32,
+  n : Int32,
+  alpha : Complex,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  x : FixedArray[Complex],
+  x_off : Int32,
+  incx : Int32,
+  beta : Complex,
+  y : FixedArray[Complex],
+  y_off : Int32,
+  incy : Int32,
+) -> Unit {
   let mut noconj : Bool = false
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut ix : Int = 0
-  let mut iy : Int = 0
-  let mut j : Int = 0
-  let mut jx : Int = 0
-  let mut jy : Int = 0
-  let mut kx : Int = 0
-  let mut ky : Int = 0
-  let mut lenx : Int = 0
-  let mut leny : Int = 0
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut iy : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jx : Int32 = 0
+  let mut jy : Int32 = 0
+  let mut kx : Int32 = 0
+  let mut ky : Int32 = 0
+  let mut lenx : Int32 = 0
+  let mut leny : Int32 = 0
   let mut temp : Complex = cplx(0.0, 0.0)
   info = 0
-  if !(lsame(trans, "N")) && !(lsame(trans, "T")) && !(lsame(trans, "C")) {
+  if !lsame(trans, "N") && !lsame(trans, "T") && !lsame(trans, "C") {
     info = 1
   } else if m < 0 {
     info = 2
   } else if n < 0 {
     info = 3
-  } else if lda < (i_max(1, m)) {
+  } else if lda < i_max(1, m) {
     info = 6
   } else if incx == 0 {
     info = 8
@@ -43,7 +57,7 @@ pub fn zgemv(trans : String, m : Int, n : Int, alpha : Complex, a : FixedArray[C
     xerbla("ZGEMV ", info)
     return
   }
-  if (m == 0) || (n == 0) || ((c_eq(alpha, zgemv_zero)) && (c_eq(beta, zgemv_one))) {
+  if m == 0 || n == 0 || (c_eq(alpha, zgemv_zero) && c_eq(beta, zgemv_one)) {
     return
   }
   noconj = lsame(trans, "T")
@@ -57,12 +71,12 @@ pub fn zgemv(trans : String, m : Int, n : Int, alpha : Complex, a : FixedArray[C
   if incx > 0 {
     kx = 1
   } else {
-    kx = 1 - ((lenx - 1) * incx)
+    kx = 1 - (lenx - 1) * incx
   }
   if incy > 0 {
     ky = 1
   } else {
-    ky = 1 - ((leny - 1) * incy)
+    ky = 1 - (leny - 1) * incy
   }
   if !c_eq(beta, zgemv_one) {
     if incy == 1 {
@@ -120,7 +134,10 @@ pub fn zgemv(trans : String, m : Int, n : Int, alpha : Complex, a : FixedArray[C
           let mut cnt7 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt7 > 0 {
-            y[y_off + (i - 1)] = c_add(y[y_off + (i - 1)], c_mul(temp, a[a_off + ((i - 1) + lda * (j - 1))]))
+            y[y_off + (i - 1)] = c_add(
+              y[y_off + (i - 1)],
+              c_mul(temp, a[a_off + (i - 1 + lda * (j - 1))]),
+            )
             i = i + 1
             cnt7 = cnt7 - 1
           }
@@ -139,7 +156,10 @@ pub fn zgemv(trans : String, m : Int, n : Int, alpha : Complex, a : FixedArray[C
           let mut cnt9 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt9 > 0 {
-            y[y_off + (iy - 1)] = c_add(y[y_off + (iy - 1)], c_mul(temp, a[a_off + ((i - 1) + lda * (j - 1))]))
+            y[y_off + (iy - 1)] = c_add(
+              y[y_off + (iy - 1)],
+              c_mul(temp, a[a_off + (i - 1 + lda * (j - 1))]),
+            )
             iy = iy + incy
             i = i + 1
             cnt9 = cnt9 - 1
@@ -161,7 +181,10 @@ pub fn zgemv(trans : String, m : Int, n : Int, alpha : Complex, a : FixedArray[C
           let mut cnt11 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt11 > 0 {
-            temp = c_add(temp, c_mul(a[a_off + ((i - 1) + lda * (j - 1))], x[x_off + (i - 1)]))
+            temp = c_add(
+              temp,
+              c_mul(a[a_off + (i - 1 + lda * (j - 1))], x[x_off + (i - 1)]),
+            )
             i = i + 1
             cnt11 = cnt11 - 1
           }
@@ -169,7 +192,13 @@ pub fn zgemv(trans : String, m : Int, n : Int, alpha : Complex, a : FixedArray[C
           let mut cnt12 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt12 > 0 {
-            temp = c_add(temp, c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), x[x_off + (i - 1)]))
+            temp = c_add(
+              temp,
+              c_mul(
+                c_conj(a[a_off + (i - 1 + lda * (j - 1))]),
+                x[x_off + (i - 1)],
+              ),
+            )
             i = i + 1
             cnt12 = cnt12 - 1
           }
@@ -189,7 +218,10 @@ pub fn zgemv(trans : String, m : Int, n : Int, alpha : Complex, a : FixedArray[C
           let mut cnt14 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt14 > 0 {
-            temp = c_add(temp, c_mul(a[a_off + ((i - 1) + lda * (j - 1))], x[x_off + (ix - 1)]))
+            temp = c_add(
+              temp,
+              c_mul(a[a_off + (i - 1 + lda * (j - 1))], x[x_off + (ix - 1)]),
+            )
             ix = ix + incx
             i = i + 1
             cnt14 = cnt14 - 1
@@ -198,7 +230,13 @@ pub fn zgemv(trans : String, m : Int, n : Int, alpha : Complex, a : FixedArray[C
           let mut cnt15 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt15 > 0 {
-            temp = c_add(temp, c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), x[x_off + (ix - 1)]))
+            temp = c_add(
+              temp,
+              c_mul(
+                c_conj(a[a_off + (i - 1 + lda * (j - 1))]),
+                x[x_off + (ix - 1)],
+              ),
+            )
             ix = ix + incx
             i = i + 1
             cnt15 = cnt15 - 1

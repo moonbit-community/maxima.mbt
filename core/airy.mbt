@@ -111,17 +111,15 @@ fn airy_ai_hypergeometric(z : Value) -> Value raise {
 /// log(10) digits. On the negative real axis, realpart(z^(3/2)) is zero and
 /// nothing is lost.
 fn airy_cancellation_digits(z : Value) -> Value raise {
-  let w = try {
-    realpart(
-      num_mul(
-        num_div(Fix(4L), Fix(3L)),
-        expt(
-          complex(d_float(d_realpart(z)), i=d_float(d_imagpart(z))),
-          num_div(Fix(3L), Fix(2L)),
-        ),
+  let w = realpart(
+    num_mul(
+      num_div(Fix(4L), Fix(3L)),
+      expt(
+        complex(d_float(d_realpart(z)), i=d_float(d_imagpart(z))),
+        num_div(Fix(3L), Fix(2L)),
       ),
-    )
-  } catch {
+    ),
+  ) catch {
     _ => Nil
   }
   if realp(w) && plusp(w) {
@@ -155,9 +153,9 @@ fn airy_bfloat_with_guard_digits(z : Value, builder : Value) -> Value raise {
     // BUILDER is called inside the widened scope on purpose: It forms
     // z^3/9, and building that at the caller's FPPREC would round the
     // argument before the extra digits could do any good.
-    let hi = airy__bind_fpprec(needed, () => d_rectform(
-      d_bfloat(funcall(builder, [z])),
-    ))
+    let hi = airy__bind_fpprec(needed, () => {
+      d_rectform(d_bfloat(funcall(builder, [z])))
+    })
     d_rectform(d_bfloat(hi))
   } else {
     Nil
@@ -659,8 +657,7 @@ fn init_airy() -> Unit raise {
   sethash(q_p_airy_ai, flonum_op, q_airy_ai) |> ignore
 
   // Derivative dAi/dz of Airy function Ai(z)
-  putprop(q_p_airy_dai, q_simplim_pctairy_dai, q_simplim_pctfunction)
-  |> ignore
+  putprop(q_p_airy_dai, q_simplim_pctairy_dai, q_simplim_pctfunction) |> ignore
   airy__defgrad(q_p_airy_dai, [maxima_lit("$z*airy_ai(z)")])
   putprop(q_p_airy_dai, lread("((z) ((%airy_ai) z))"), q_integral) |> ignore
   putprop(q_p_airy_dai, bags(), q_distribute_over) |> ignore
@@ -687,8 +684,7 @@ fn init_airy() -> Unit raise {
   sethash(q_p_airy_bi, flonum_op, q_airy_bi) |> ignore
 
   // Derivative dBi/dz of Airy function Bi(z)
-  putprop(q_p_airy_dbi, q_simplim_pctairy_dbi, q_simplim_pctfunction)
-  |> ignore
+  putprop(q_p_airy_dbi, q_simplim_pctairy_dbi, q_simplim_pctfunction) |> ignore
   airy__defgrad(q_p_airy_dbi, [maxima_lit("$z*airy_bi(z)")])
   putprop(q_p_airy_dbi, lread("((z) ((%airy_bi) z))"), q_integral) |> ignore
   putprop(q_p_airy_dbi, bags(), q_distribute_over) |> ignore

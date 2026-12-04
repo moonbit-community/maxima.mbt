@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dnrm2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dnrm2_one : Double = 1.0
 
@@ -11,14 +10,19 @@ let dnrm2_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DNRM2 (share/lapack/{blas,lapack}/dnrm2.lisp).
-pub fn dnrm2(n : Int, x : FixedArray[Double], x_off : Int, incx : Int) -> Double {
+pub fn dnrm2(
+  n : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  incx : Int32,
+) -> Double {
   let mut absxi : Double = 0.0
   let mut norm : Double = 0.0
   let mut scale : Double = 0.0
   let mut ssq : Double = 0.0
-  let mut ix : Int = 0
+  let mut ix : Int32 = 0
   let mut dnrm2_v : Double = 0.0
-  if (n < 1) || (incx < 1) {
+  if n < 1 || incx < 1 {
     norm = dnrm2_zero
   } else if n == 1 {
     norm = d_abs(x[x_off + (1 - 1)])
@@ -26,22 +30,22 @@ pub fn dnrm2(n : Int, x : FixedArray[Double], x_off : Int, incx : Int) -> Double
     scale = dnrm2_zero
     ssq = dnrm2_one
     let step3 = incx
-    let mut cnt2 = i_max(0, ((1 + ((n + (-1)) * incx)) - 1 + step3) / step3)
+    let mut cnt2 = i_max(0, (1 + (n + -1) * incx - 1 + step3) / step3)
     ix = 1
     while cnt2 > 0 {
       if x[x_off + (ix - 1)] != dnrm2_zero {
         absxi = d_abs(x[x_off + (ix - 1)])
         if scale < absxi {
-          ssq = dnrm2_one + (ssq * (d_sq(scale / absxi)))
+          ssq = dnrm2_one + ssq * d_sq(scale / absxi)
           scale = absxi
         } else {
-          ssq = ssq + (d_sq(absxi / scale))
+          ssq = ssq + d_sq(absxi / scale)
         }
       }
       ix = ix + incx
       cnt2 = cnt2 - 1
     }
-    norm = scale * (f_sqrt(ssq))
+    norm = scale * f_sqrt(ssq)
   }
   dnrm2_v = norm
   dnrm2_v

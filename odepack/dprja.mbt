@@ -2,27 +2,60 @@
 // share/odepack/src/dprja.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DPRJA (share/odepack/src/dprja.lisp).
-pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Double], yh_off : Int, nyh : Int, ewt : FixedArray[Double], ewt_off : Int, ftem : FixedArray[Double], ftem_off : Int, savf : FixedArray[Double], savf_off : Int, wm : FixedArray[Double], wm_off : Int, iwm : FixedArray[Int], iwm_off : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, jac : (FixedArray[Int], Double, FixedArray[Double], Int, Int, FixedArray[Double], Int, Int) -> Unit raise) -> Unit raise {
-  let mut np1 : Int = 0
-  let mut mu : Int = 0
-  let mut ml3 : Int = 0
-  let mut ml : Int = 0
-  let mut meband : Int = 0
-  let mut meb1 : Int = 0
-  let mut mband : Int = 0
-  let mut mba : Int = 0
-  let mut lenp : Int = 0
-  let mut jj : Int = 0
-  let mut j1 : Int = 0
-  let mut j : Int = 0
-  let mut ii : Int = 0
-  let mut ier : Int = 0
-  let mut i2 : Int = 0
-  let mut i1 : Int = 0
-  let mut i : Int = 0
+pub fn dprja(
+  neq : FixedArray[Int32],
+  y : FixedArray[Double],
+  yh : FixedArray[Double],
+  yh_off : Int32,
+  nyh : Int32,
+  ewt : FixedArray[Double],
+  ewt_off : Int32,
+  ftem : FixedArray[Double],
+  ftem_off : Int32,
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  wm : FixedArray[Double],
+  wm_off : Int32,
+  iwm : FixedArray[Int32],
+  iwm_off : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  jac : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+  ) -> Unit raise,
+) -> Unit raise {
+  let mut np1 : Int32 = 0
+  let mut mu : Int32 = 0
+  let mut ml3 : Int32 = 0
+  let mut ml : Int32 = 0
+  let mut meband : Int32 = 0
+  let mut meb1 : Int32 = 0
+  let mut mband : Int32 = 0
+  let mut mba : Int32 = 0
+  let mut lenp : Int32 = 0
+  let mut jj : Int32 = 0
+  let mut j1 : Int32 = 0
+  let mut j : Int32 = 0
+  let mut ii : Int32 = 0
+  let mut ier : Int32 = 0
+  let mut i2 : Int32 = 0
+  let mut i1 : Int32 = 0
+  let mut i : Int32 = 0
   let mut yjj : Double = 0.0
   let mut yj : Double = 0.0
   let mut yi : Double = 0.0
@@ -71,16 +104,25 @@ pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         let mut cnt3 = i_max(0, (lenp - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          wm[wm_off + ((i + 2) - 1)] = 0.0
+          wm[wm_off + (i + 2 - 1)] = 0.0
           i = i + 1
           cnt3 = cnt3 - 1
         }
-        jac(neq, dls001_part_0[216], y, 0, 0, wm, wm_off + (3 - 1), dls001_part_1[31])
+        jac(
+          neq,
+          dls001_part_0[216],
+          y,
+          0,
+          0,
+          wm,
+          wm_off + (3 - 1),
+          dls001_part_1[31],
+        )
         con = -hl0
         let mut cnt4 = i_max(0, (lenp - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
-          wm[wm_off + ((i + 2) - 1)] = wm[wm_off + ((i + 2) - 1)] * con
+          wm[wm_off + (i + 2 - 1)] = wm[wm_off + (i + 2 - 1)] * con
           i = i + 1
           cnt4 = cnt4 - 1
         }
@@ -89,7 +131,11 @@ pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
       }
       2 => {
         fac = dmnorm(dls001_part_1[31], savf, savf_off, ewt, ewt_off)
-        r0 = (((1000.0 * (d_abs(dls001_part_0[211]))) * dls001_part_0[217]) * (dls001_part_1[31].to_double())) * fac
+        r0 = 1000.0 *
+          d_abs(dls001_part_0[211]) *
+          dls001_part_0[217] *
+          dls001_part_1[31].to_double() *
+          fac
         if r0 == 0.0 {
           r0 = 1.0
         }
@@ -99,14 +145,17 @@ pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         j = 1
         while cnt5 > 0 {
           yj = y[j - 1]
-          r = d_max((srur * (d_abs(yj))), (r0 / ewt[ewt_off + (j - 1)]))
+          r = d_max(srur * d_abs(yj), r0 / ewt[ewt_off + (j - 1)])
           y[j - 1] = y[j - 1] + r
-          fac = (-hl0) / r
+          fac = -hl0 / r
           f(neq, dls001_part_0[216], y, 0, ftem, ftem_off)
           let mut cnt6 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
           i = 1
           while cnt6 > 0 {
-            wm[wm_off + ((i + j1) - 1)] = (ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]) * fac
+            wm[wm_off + (i + j1 - 1)] = (
+                ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]
+              ) *
+              fac
             i = i + 1
             cnt6 = cnt6 - 1
           }
@@ -120,7 +169,14 @@ pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         continue tb1~
       }
       3 => {
-        dlsa01_part_0[21] = (dfnorm(dls001_part_1[31], wm, wm_off + (3 - 1), ewt, ewt_off)) / (d_abs(hl0))
+        dlsa01_part_0[21] = dfnorm(
+            dls001_part_1[31],
+            wm,
+            wm_off + (3 - 1),
+            ewt,
+            ewt_off,
+          ) /
+          d_abs(hl0)
         j = 3
         np1 = dls001_part_1[31] + 1
         let mut cnt7 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
@@ -131,27 +187,33 @@ pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
           i = i + 1
           cnt7 = cnt7 - 1
         }
-        let mv8 = dgefa(wm, wm_off + (3 - 1), dls001_part_1[31], dls001_part_1[31], iwm, iwm_off + (21 - 1), ier)
+        let mv8 = dgefa(
+          wm,
+          wm_off + (3 - 1),
+          dls001_part_1[31],
+          dls001_part_1[31],
+          iwm,
+          iwm_off + (21 - 1),
+          ier,
+        )
         ier = mv8
         if ier != 0 {
           dls001_part_1[13] = 1
         }
         return
       }
-      4 => {
-        return
-      }
+      4 => return
       5 => {
         ml = iwm[iwm_off + (1 - 1)]
         mu = iwm[iwm_off + (2 - 1)]
         ml3 = ml + 3
-        mband = (ml + mu) + 1
+        mband = ml + mu + 1
         meband = mband + ml
         lenp = meband * dls001_part_1[31]
         let mut cnt9 = i_max(0, (lenp - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
-          wm[wm_off + ((i + 2) - 1)] = 0.0
+          wm[wm_off + (i + 2 - 1)] = 0.0
           i = i + 1
           cnt9 = cnt9 - 1
         }
@@ -160,7 +222,7 @@ pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         let mut cnt10 = i_max(0, (lenp - 1 + 1) / 1)
         i = 1
         while cnt10 > 0 {
-          wm[wm_off + ((i + 2) - 1)] = wm[wm_off + ((i + 2) - 1)] * con
+          wm[wm_off + (i + 2 - 1)] = wm[wm_off + (i + 2 - 1)] * con
           i = i + 1
           cnt10 = cnt10 - 1
         }
@@ -170,13 +232,17 @@ pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
       6 => {
         ml = iwm[iwm_off + (1 - 1)]
         mu = iwm[iwm_off + (2 - 1)]
-        mband = (ml + mu) + 1
+        mband = ml + mu + 1
         mba = i_min(mband, dls001_part_1[31])
         meband = mband + ml
         meb1 = meband - 1
         srur = wm[wm_off + (1 - 1)]
         fac = dmnorm(dls001_part_1[31], savf, savf_off, ewt, ewt_off)
-        r0 = (((1000.0 * (d_abs(dls001_part_0[211]))) * dls001_part_0[217]) * (dls001_part_1[31].to_double())) * fac
+        r0 = 1000.0 *
+          d_abs(dls001_part_0[211]) *
+          dls001_part_0[217] *
+          dls001_part_1[31].to_double() *
+          fac
         if r0 == 0.0 {
           r0 = 1.0
         }
@@ -188,7 +254,7 @@ pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
           i = j
           while cnt12 > 0 {
             yi = y[i - 1]
-            r = d_max((srur * (d_abs(yi))), (r0 / ewt[ewt_off + (i - 1)]))
+            r = d_max(srur * d_abs(yi), r0 / ewt[ewt_off + (i - 1)])
             y[i - 1] = y[i - 1] + r
             i = i + mband
             cnt12 = cnt12 - 1
@@ -198,17 +264,20 @@ pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
           let mut cnt14 = i_max(0, (dls001_part_1[31] - j + step15) / step15)
           jj = j
           while cnt14 > 0 {
-            y[jj - 1] = yh[yh_off + ((jj - 1) + nyh * (1 - 1))]
+            y[jj - 1] = yh[yh_off + (jj - 1 + nyh * (1 - 1))]
             yjj = y[jj - 1]
-            r = d_max((srur * (d_abs(yjj))), (r0 / ewt[ewt_off + (jj - 1)]))
-            fac = (-hl0) / r
-            i1 = i_max((jj - mu), 1)
-            i2 = i_min((jj + ml), dls001_part_1[31])
-            ii = ((jj * meb1) - ml) + 2
+            r = d_max(srur * d_abs(yjj), r0 / ewt[ewt_off + (jj - 1)])
+            fac = -hl0 / r
+            i1 = i_max(jj - mu, 1)
+            i2 = i_min(jj + ml, dls001_part_1[31])
+            ii = jj * meb1 - ml + 2
             let mut cnt16 = i_max(0, (i2 - i1 + 1) / 1)
             i = i1
             while cnt16 > 0 {
-              wm[wm_off + ((ii + i) - 1)] = (ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]) * fac
+              wm[wm_off + (ii + i - 1)] = (
+                  ftem[ftem_off + (i - 1)] - savf[savf_off + (i - 1)]
+                ) *
+                fac
               i = i + 1
               cnt16 = cnt16 - 1
             }
@@ -223,7 +292,17 @@ pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
         continue tb1~
       }
       7 => {
-        dlsa01_part_0[21] = (dbnorm(dls001_part_1[31], wm, wm_off + ((ml + 3) - 1), meband, ml, mu, ewt, ewt_off)) / (d_abs(hl0))
+        dlsa01_part_0[21] = dbnorm(
+            dls001_part_1[31],
+            wm,
+            wm_off + (ml + 3 - 1),
+            meband,
+            ml,
+            mu,
+            ewt,
+            ewt_off,
+          ) /
+          d_abs(hl0)
         ii = mband + 2
         let mut cnt17 = i_max(0, (dls001_part_1[31] - 1 + 1) / 1)
         i = 1
@@ -233,16 +312,24 @@ pub fn dprja(neq : FixedArray[Int], y : FixedArray[Double], yh : FixedArray[Doub
           i = i + 1
           cnt17 = cnt17 - 1
         }
-        let mv18 = dgbfa(wm, wm_off + (3 - 1), meband, dls001_part_1[31], ml, mu, iwm, iwm_off + (21 - 1), ier)
+        let mv18 = dgbfa(
+          wm,
+          wm_off + (3 - 1),
+          meband,
+          dls001_part_1[31],
+          ml,
+          mu,
+          iwm,
+          iwm_off + (21 - 1),
+          ier,
+        )
         ier = mv18
         if ier != 0 {
           dls001_part_1[13] = 1
         }
         return
       }
-      8 => {
-        return
-      }
+      8 => return
       _ => panic()
     }
   }

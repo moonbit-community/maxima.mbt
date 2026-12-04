@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dgebal.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dgebal_zero : Double = 0.0
 
@@ -17,7 +16,17 @@ let dgebal_factor : Double = 0.95
 
 ///|
 /// Translated from BLAS/LAPACK routine DGEBAL (share/lapack/{blas,lapack}/dgebal.lisp).
-pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : Int, ihi : Int, scale : FixedArray[Double], scale_off : Int, info : Int) -> (Int, Int, Int) {
+pub fn dgebal(
+  job : String,
+  n : Int32,
+  a : FixedArray[Double],
+  lda : Int32,
+  ilo : Int32,
+  ihi : Int32,
+  scale : FixedArray[Double],
+  scale_off : Int32,
+  info : Int32,
+) -> (Int32, Int32, Int32) {
   let mut ilo = ilo
   let mut ihi = ihi
   let mut info = info
@@ -32,25 +41,28 @@ pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : In
   let mut sfmax2 : Double = 0.0
   let mut sfmin1 : Double = 0.0
   let mut sfmin2 : Double = 0.0
-  let mut i : Int = 0
-  let mut ica : Int = 0
-  let mut iexc : Int = 0
-  let mut ira : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut l : Int = 0
-  let mut m : Int = 0
+  let mut i : Int32 = 0
+  let mut ica : Int32 = 0
+  let mut iexc : Int32 = 0
+  let mut ira : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut l : Int32 = 0
+  let mut m : Int32 = 0
   let mut noconv : Bool = false
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         info = 0
-        if !(lsame(job, "N")) && !(lsame(job, "P")) && !(lsame(job, "S")) && !(lsame(job, "B")) {
+        if !lsame(job, "N") &&
+          !lsame(job, "P") &&
+          !lsame(job, "S") &&
+          !lsame(job, "B") {
           info = -1
         } else if n < 0 {
           info = -2
-        } else if lda < (i_max(1, n)) {
+        } else if lda < i_max(1, n) {
           info = -4
         }
         if info != 0 {
@@ -87,8 +99,16 @@ pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : In
           pc2 = 2
           continue tb1~
         }
-        dswap(l, a, (1 - 1) + lda * (j - 1), 1, a, (1 - 1) + lda * (m - 1), 1)
-        dswap(((n - k) + 1), a, (j - 1) + lda * (k - 1), lda, a, (m - 1) + lda * (k - 1), lda)
+        dswap(l, a, 1 - 1 + lda * (j - 1), 1, a, 1 - 1 + lda * (m - 1), 1)
+        dswap(
+          n - k + 1,
+          a,
+          j - 1 + lda * (k - 1),
+          lda,
+          a,
+          m - 1 + lda * (k - 1),
+          lda,
+        )
         pc2 = 2
         continue tb1~
       }
@@ -128,7 +148,7 @@ pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : In
                 if i == j {
                   break tb7~
                 }
-                if a[(j - 1) + lda * (i - 1)] != dgebal_zero {
+                if a[j - 1 + lda * (i - 1)] != dgebal_zero {
                   break tb5~
                 }
                 break tb7~
@@ -142,7 +162,7 @@ pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : In
             continue tb1~
             break tb5~
           }
-          j = j + (-1)
+          j = j + -1
           cnt4 = cnt4 - 1
         }
         pc2 = 6
@@ -165,7 +185,7 @@ pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : In
                 if i == j {
                   break tb11~
                 }
-                if a[(i - 1) + lda * (j - 1)] != dgebal_zero {
+                if a[i - 1 + lda * (j - 1)] != dgebal_zero {
                   break tb9~
                 }
                 break tb11~
@@ -197,7 +217,7 @@ pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : In
           pc2 = 9
           continue tb1~
         }
-        sfmin1 = (dlamch("S")) / (dlamch("P"))
+        sfmin1 = dlamch("S") / dlamch("P")
         sfmax1 = dgebal_one / sfmin1
         sfmin2 = sfmin1 * dgebal_sclfac
         sfmax2 = dgebal_one / sfmin2
@@ -222,18 +242,18 @@ pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : In
                     if j == i {
                       break tb17~
                     }
-                    c = c + (d_abs(a[(j - 1) + lda * (i - 1)]))
-                    r = r + (d_abs(a[(i - 1) + lda * (j - 1)]))
+                    c = c + d_abs(a[j - 1 + lda * (i - 1)])
+                    r = r + d_abs(a[i - 1 + lda * (j - 1)])
                     break tb17~
                   }
                   j = j + 1
                   cnt16 = cnt16 - 1
                 }
-                ica = idamax(l, a, (1 - 1) + lda * (i - 1), 1)
-                ca = d_abs(a[(ica - 1) + lda * (i - 1)])
-                ira = idamax(((n - k) + 1), a, (i - 1) + lda * (k - 1), lda)
-                ra = d_abs(a[(i - 1) + lda * (((ira + k) - 1) - 1)])
-                if (c == dgebal_zero) || (r == dgebal_zero) {
+                ica = idamax(l, a, 1 - 1 + lda * (i - 1), 1)
+                ca = d_abs(a[ica - 1 + lda * (i - 1)])
+                ira = idamax(n - k + 1, a, i - 1 + lda * (k - 1), lda)
+                ra = d_abs(a[i - 1 + lda * (ira + k - 1 - 1)])
+                if c == dgebal_zero || r == dgebal_zero {
                   break tb14~
                 }
                 g = r / dgebal_sclfac
@@ -243,7 +263,9 @@ pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : In
                 continue tb14~
               }
               1 => {
-                if (c >= g) || ((d_max(d_max(f, c), ca)) >= sfmax2) || ((d_min(d_min(r, g), ra)) <= sfmin2) {
+                if c >= g ||
+                  d_max(d_max(f, c), ca) >= sfmax2 ||
+                  d_min(d_min(r, g), ra) <= sfmin2 {
                   pc15 = 2
                   continue tb14~
                 }
@@ -262,7 +284,9 @@ pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : In
                 continue tb14~
               }
               3 => {
-                if (g < r) || ((d_max(r, ra)) >= sfmax2) || ((d_min(d_min(d_min(f, c), g), ca)) <= sfmin2) {
+                if g < r ||
+                  d_max(r, ra) >= sfmax2 ||
+                  d_min(d_min(d_min(f, c), g), ca) <= sfmin2 {
                   pc15 = 4
                   continue tb14~
                 }
@@ -276,24 +300,24 @@ pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : In
                 continue tb14~
               }
               4 => {
-                if (c + r) >= (dgebal_factor * s) {
+                if c + r >= dgebal_factor * s {
                   break tb14~
                 }
-                if (f < dgebal_one) && (scale[scale_off + (i - 1)] < dgebal_one) {
-                  if (f * scale[scale_off + (i - 1)]) <= sfmin1 {
+                if f < dgebal_one && scale[scale_off + (i - 1)] < dgebal_one {
+                  if f * scale[scale_off + (i - 1)] <= sfmin1 {
                     break tb14~
                   }
                 }
-                if (f > dgebal_one) && (scale[scale_off + (i - 1)] > dgebal_one) {
-                  if scale[scale_off + (i - 1)] >= (sfmax1 / f) {
+                if f > dgebal_one && scale[scale_off + (i - 1)] > dgebal_one {
+                  if scale[scale_off + (i - 1)] >= sfmax1 / f {
                     break tb14~
                   }
                 }
                 g = dgebal_one / f
                 scale[scale_off + (i - 1)] = scale[scale_off + (i - 1)] * f
                 noconv = true
-                dscal(((n - k) + 1), g, a, (i - 1) + lda * (k - 1), lda)
-                dscal(l, f, a, (1 - 1) + lda * (i - 1), 1)
+                dscal(n - k + 1, g, a, i - 1 + lda * (k - 1), lda)
+                dscal(l, f, a, 1 - 1 + lda * (i - 1), 1)
                 break tb14~
               }
               _ => panic()
@@ -314,9 +338,7 @@ pub fn dgebal(job : String, n : Int, a : FixedArray[Double], lda : Int, ilo : In
         ihi = l
         return (ilo, ihi, info)
       }
-      10 => {
-        return (ilo, ihi, info)
-      }
+      10 => return (ilo, ihi, info)
       _ => panic()
     }
   }

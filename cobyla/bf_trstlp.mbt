@@ -2,14 +2,37 @@
 // share/cobyla/lisp/bf-trstlp.lisp (f2cl translation of Powell's COBYLA, edited for bigfloat arithmetic).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COBYLA routine TRSTLP (share/cobyla/lisp/bf-trstlp.lisp).
-pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Array[T], b_off : Int, rho : T, dx : Array[T], dx_off : Int, ifull : Int, iact : FixedArray[Int], z : Array[T], z_off : Int, zdota : Array[T], zdota_off : Int, vmultc : Array[T], vmultc_off : Int, sdirn : Array[T], sdirn_off : Int, dxnew : Array[T], dxnew_off : Int, vmultd : Array[T], vmultd_off : Int) -> Int raise {
+pub fn[T : BfReal] bf_trstlp(
+  n : Int32,
+  m : Int32,
+  a : Array[T],
+  a_off : Int32,
+  b : Array[T],
+  b_off : Int32,
+  rho : T,
+  dx : Array[T],
+  dx_off : Int32,
+  ifull : Int32,
+  iact : FixedArray[Int32],
+  z : Array[T],
+  z_off : Int32,
+  zdota : Array[T],
+  zdota_off : Int32,
+  vmultc : Array[T],
+  vmultc_off : Int32,
+  sdirn : Array[T],
+  sdirn_off : Int32,
+  dxnew : Array[T],
+  dxnew_off : Int32,
+  vmultd : Array[T],
+  vmultd_off : Int32,
+) -> Int32 raise {
   let mut ifull = ifull
   let mut sumabs : T = T::from_double(0.0)
   let mut sum : T = T::from_double(0.0)
-  let mut kl : Int = 0
+  let mut kl : Int32 = 0
   let mut zdwabs : T = T::from_double(0.0)
   let mut zdotw : T = T::from_double(0.0)
   let mut resold : T = T::from_double(0.0)
@@ -19,34 +42,34 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
   let mut sd : T = T::from_double(0.0)
   let mut dd : T = T::from_double(0.0)
   let mut vsave : T = T::from_double(0.0)
-  let mut isave : Int = 0
-  let mut kw : Int = 0
-  let mut iout : Int = 0
+  let mut isave : Int32 = 0
+  let mut kw : Int32 = 0
+  let mut iout : Int32 = 0
   let mut tempa : T = T::from_double(0.0)
   let mut zdvabs : T = T::from_double(0.0)
   let mut zdotv : T = T::from_double(0.0)
   let mut ratio : T = T::from_double(0.0)
   let mut beta : T = T::from_double(0.0)
   let mut alpha : T = T::from_double(0.0)
-  let mut kp : Int = 0
+  let mut kp : Int32 = 0
   let mut accb : T = T::from_double(0.0)
   let mut acca : T = T::from_double(0.0)
   let mut temp : T = T::from_double(0.0)
   let mut spabs : T = T::from_double(0.0)
   let mut sp : T = T::from_double(0.0)
   let mut tot : T = T::from_double(0.0)
-  let mut kk : Int = 0
-  let mut nactx : Int = 0
+  let mut kk : Int32 = 0
+  let mut nactx : Int32 = 0
   let mut optnew : T = T::from_double(0.0)
-  let mut icount : Int = 0
+  let mut icount : Int32 = 0
   let mut optold : T = T::from_double(0.0)
-  let mut icon : Int = 0
-  let mut k : Int = 0
-  let mut j : Int = 0
-  let mut i : Int = 0
+  let mut icon : Int32 = 0
+  let mut k : Int32 = 0
+  let mut j : Int32 = 0
+  let mut i : Int32 = 0
   let mut resmax : T = T::from_double(0.0)
-  let mut nact : Int = 0
-  let mut mcon : Int = 0
+  let mut nact : Int32 = 0
+  let mut mcon : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -61,11 +84,11 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
           let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
           j = 1
           while cnt4 > 0 {
-            z[z_off + ((i - 1) + n * (j - 1))] = T::from_double(0.0)
+            z[z_off + (i - 1 + n * (j - 1))] = T::from_double(0.0)
             j = j + 1
             cnt4 = cnt4 - 1
           }
-          z[z_off + ((i - 1) + n * (i - 1))] = T::from_double(1.0)
+          z[z_off + (i - 1 + n * (i - 1))] = T::from_double(1.0)
           dx[dx_off + (i - 1)] = T::from_double(0.0)
           i = i + 1
           cnt3 = cnt3 - 1
@@ -118,12 +141,15 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
           let mut cnt8 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt8 > 0 {
-            optnew = T::sub(optnew, T::mul(dx[dx_off + (i - 1)], a[a_off + ((i - 1) + n * (mcon - 1))]))
+            optnew = T::sub(
+              optnew,
+              T::mul(dx[dx_off + (i - 1)], a[a_off + (i - 1 + n * (mcon - 1))]),
+            )
             i = i + 1
             cnt8 = cnt8 - 1
           }
         }
-        if (icount == 0) || (T::lt(optnew, optold)) {
+        if icount == 0 || T::lt(optnew, optold) {
           optold = optnew
           nactx = nact
           icount = 3
@@ -145,7 +171,7 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt9 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt9 > 0 {
-          dxnew[dxnew_off + (i - 1)] = a[a_off + ((i - 1) + n * (kk - 1))]
+          dxnew[dxnew_off + (i - 1)] = a[a_off + (i - 1 + n * (kk - 1))]
           i = i + 1
           cnt9 = cnt9 - 1
         }
@@ -161,7 +187,10 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
           let mut cnt10 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt10 > 0 {
-            temp = T::mul(z[z_off + ((i - 1) + n * (k - 1))], dxnew[dxnew_off + (i - 1)])
+            temp = T::mul(
+              z[z_off + (i - 1 + n * (k - 1))],
+              dxnew[dxnew_off + (i - 1)],
+            )
             sp = T::add(sp, temp)
             spabs = T::add(spabs, T::abs(temp))
             i = i + 1
@@ -169,7 +198,7 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
           }
           acca = T::add(spabs, T::mul(T::from_double(0.1), T::abs(sp)))
           accb = T::add(spabs, T::mul(T::from_double(0.2), T::abs(sp)))
-          if (T::ge(spabs, acca)) || (T::ge(acca, accb)) {
+          if T::ge(spabs, acca) || T::ge(acca, accb) {
             sp = T::from_double(0.0)
           }
           if T::eq(tot, T::from_double(0.0)) {
@@ -183,9 +212,15 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
             let mut cnt11 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt11 > 0 {
-              temp = T::add(T::mul(alpha, z[z_off + ((i - 1) + n * (k - 1))]), T::mul(beta, z[z_off + ((i - 1) + n * (kp - 1))]))
-              z[z_off + ((i - 1) + n * (kp - 1))] = T::sub(T::mul(alpha, z[z_off + ((i - 1) + n * (kp - 1))]), T::mul(beta, z[z_off + ((i - 1) + n * (k - 1))]))
-              z[z_off + ((i - 1) + n * (k - 1))] = temp
+              temp = T::add(
+                T::mul(alpha, z[z_off + (i - 1 + n * (k - 1))]),
+                T::mul(beta, z[z_off + (i - 1 + n * (kp - 1))]),
+              )
+              z[z_off + (i - 1 + n * (kp - 1))] = T::sub(
+                T::mul(alpha, z[z_off + (i - 1 + n * (kp - 1))]),
+                T::mul(beta, z[z_off + (i - 1 + n * (k - 1))]),
+              )
+              z[z_off + (i - 1 + n * (k - 1))] = temp
               i = i + 1
               cnt11 = cnt11 - 1
             }
@@ -213,7 +248,10 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt12 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt12 > 0 {
-          temp = T::mul(z[z_off + ((i - 1) + n * (k - 1))], dxnew[dxnew_off + (i - 1)])
+          temp = T::mul(
+            z[z_off + (i - 1 + n * (k - 1))],
+            dxnew[dxnew_off + (i - 1)],
+          )
           zdotv = T::add(zdotv, temp)
           zdvabs = T::add(zdvabs, T::abs(temp))
           i = i + 1
@@ -221,11 +259,11 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         }
         acca = T::add(zdvabs, T::mul(T::from_double(0.1), T::abs(zdotv)))
         accb = T::add(zdvabs, T::mul(T::from_double(0.2), T::abs(zdotv)))
-        if (T::lt(zdvabs, acca)) && (T::lt(acca, accb)) {
+        if T::lt(zdvabs, acca) && T::lt(acca, accb) {
           temp = T::div(zdotv, zdota[zdota_off + (k - 1)])
-          if (T::gt(temp, T::from_double(0.0))) && (iact[k - 1] <= m) {
+          if T::gt(temp, T::from_double(0.0)) && iact[k - 1] <= m {
             tempa = T::div(vmultc[vmultc_off + (k - 1)], temp)
-            if (T::lt(ratio, T::from_double(0.0))) || (T::lt(tempa, ratio)) {
+            if T::lt(ratio, T::from_double(0.0)) || T::lt(tempa, ratio) {
               ratio = tempa
               iout = k
             }
@@ -235,7 +273,10 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
             let mut cnt13 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt13 > 0 {
-              dxnew[dxnew_off + (i - 1)] = T::sub(dxnew[dxnew_off + (i - 1)], T::mul(temp, a[a_off + ((i - 1) + n * (kw - 1))]))
+              dxnew[dxnew_off + (i - 1)] = T::sub(
+                dxnew[dxnew_off + (i - 1)],
+                T::mul(temp, a[a_off + (i - 1 + n * (kw - 1))]),
+              )
               i = i + 1
               cnt13 = cnt13 - 1
             }
@@ -256,7 +297,13 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt14 = i_max(0, (nact - 1 + 1) / 1)
         k = 1
         while cnt14 > 0 {
-          vmultc[vmultc_off + (k - 1)] = T::max(T::from_double(0.0), T::sub(vmultc[vmultc_off + (k - 1)], T::mul(ratio, vmultd[vmultd_off + (k - 1)])))
+          vmultc[vmultc_off + (k - 1)] = T::max(
+            T::from_double(0.0),
+            T::sub(
+              vmultc[vmultc_off + (k - 1)],
+              T::mul(ratio, vmultd[vmultd_off + (k - 1)]),
+            ),
+          )
           k = k + 1
           cnt14 = cnt14 - 1
         }
@@ -278,21 +325,41 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
                 let mut cnt17 = i_max(0, (n - 1 + 1) / 1)
                 i = 1
                 while cnt17 > 0 {
-                  sp = T::add(sp, T::mul(z[z_off + ((i - 1) + n * (k - 1))], a[a_off + ((i - 1) + n * (kw - 1))]))
+                  sp = T::add(
+                    sp,
+                    T::mul(
+                      z[z_off + (i - 1 + n * (k - 1))],
+                      a[a_off + (i - 1 + n * (kw - 1))],
+                    ),
+                  )
                   i = i + 1
                   cnt17 = cnt17 - 1
                 }
-                temp = T::sqrt(T::add(T::mul(sp, sp), T::expt(zdota[zdota_off + (kp - 1)], T::from_int(2))))
+                temp = T::sqrt(
+                  T::add(
+                    T::mul(sp, sp),
+                    T::expt(zdota[zdota_off + (kp - 1)], T::from_int(2)),
+                  ),
+                )
                 alpha = T::div(zdota[zdota_off + (kp - 1)], temp)
                 beta = T::div(sp, temp)
-                zdota[zdota_off + (kp - 1)] = T::mul(alpha, zdota[zdota_off + (k - 1)])
+                zdota[zdota_off + (kp - 1)] = T::mul(
+                  alpha,
+                  zdota[zdota_off + (k - 1)],
+                )
                 zdota[zdota_off + (k - 1)] = temp
                 let mut cnt18 = i_max(0, (n - 1 + 1) / 1)
                 i = 1
                 while cnt18 > 0 {
-                  temp = T::add(T::mul(alpha, z[z_off + ((i - 1) + n * (kp - 1))]), T::mul(beta, z[z_off + ((i - 1) + n * (k - 1))]))
-                  z[z_off + ((i - 1) + n * (kp - 1))] = T::sub(T::mul(alpha, z[z_off + ((i - 1) + n * (k - 1))]), T::mul(beta, z[z_off + ((i - 1) + n * (kp - 1))]))
-                  z[z_off + ((i - 1) + n * (k - 1))] = temp
+                  temp = T::add(
+                    T::mul(alpha, z[z_off + (i - 1 + n * (kp - 1))]),
+                    T::mul(beta, z[z_off + (i - 1 + n * (k - 1))]),
+                  )
+                  z[z_off + (i - 1 + n * (kp - 1))] = T::sub(
+                    T::mul(alpha, z[z_off + (i - 1 + n * (k - 1))]),
+                    T::mul(beta, z[z_off + (i - 1 + n * (kp - 1))]),
+                  )
+                  z[z_off + (i - 1 + n * (k - 1))] = temp
                   i = i + 1
                   cnt18 = cnt18 - 1
                 }
@@ -315,7 +382,13 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt19 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt19 > 0 {
-          temp = T::add(temp, T::mul(z[z_off + ((i - 1) + n * (nact - 1))], a[a_off + ((i - 1) + n * (kk - 1))]))
+          temp = T::add(
+            temp,
+            T::mul(
+              z[z_off + (i - 1 + n * (nact - 1))],
+              a[a_off + (i - 1 + n * (kk - 1))],
+            ),
+          )
           i = i + 1
           cnt19 = cnt19 - 1
         }
@@ -332,27 +405,47 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
       5 => {
         iact[icon - 1] = iact[nact - 1]
         iact[nact - 1] = kk
-        if (mcon > m) && (kk != mcon) {
+        if mcon > m && kk != mcon {
           k = nact - 1
           sp = T::from_double(0.0)
           let mut cnt20 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt20 > 0 {
-            sp = T::add(sp, T::mul(z[z_off + ((i - 1) + n * (k - 1))], a[a_off + ((i - 1) + n * (kk - 1))]))
+            sp = T::add(
+              sp,
+              T::mul(
+                z[z_off + (i - 1 + n * (k - 1))],
+                a[a_off + (i - 1 + n * (kk - 1))],
+              ),
+            )
             i = i + 1
             cnt20 = cnt20 - 1
           }
-          temp = T::sqrt(T::add(T::mul(sp, sp), T::expt(zdota[zdota_off + (nact - 1)], T::from_int(2))))
+          temp = T::sqrt(
+            T::add(
+              T::mul(sp, sp),
+              T::expt(zdota[zdota_off + (nact - 1)], T::from_int(2)),
+            ),
+          )
           alpha = T::div(zdota[zdota_off + (nact - 1)], temp)
           beta = T::div(sp, temp)
-          zdota[zdota_off + (nact - 1)] = T::mul(alpha, zdota[zdota_off + (k - 1)])
+          zdota[zdota_off + (nact - 1)] = T::mul(
+            alpha,
+            zdota[zdota_off + (k - 1)],
+          )
           zdota[zdota_off + (k - 1)] = temp
           let mut cnt21 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt21 > 0 {
-            temp = T::add(T::mul(alpha, z[z_off + ((i - 1) + n * (nact - 1))]), T::mul(beta, z[z_off + ((i - 1) + n * (k - 1))]))
-            z[z_off + ((i - 1) + n * (nact - 1))] = T::sub(T::mul(alpha, z[z_off + ((i - 1) + n * (k - 1))]), T::mul(beta, z[z_off + ((i - 1) + n * (nact - 1))]))
-            z[z_off + ((i - 1) + n * (k - 1))] = temp
+            temp = T::add(
+              T::mul(alpha, z[z_off + (i - 1 + n * (nact - 1))]),
+              T::mul(beta, z[z_off + (i - 1 + n * (k - 1))]),
+            )
+            z[z_off + (i - 1 + n * (nact - 1))] = T::sub(
+              T::mul(alpha, z[z_off + (i - 1 + n * (k - 1))]),
+              T::mul(beta, z[z_off + (i - 1 + n * (nact - 1))]),
+            )
+            z[z_off + (i - 1 + n * (k - 1))] = temp
             i = i + 1
             cnt21 = cnt21 - 1
           }
@@ -371,7 +464,13 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt22 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt22 > 0 {
-          temp = T::add(temp, T::mul(sdirn[sdirn_off + (i - 1)], a[a_off + ((i - 1) + n * (kk - 1))]))
+          temp = T::add(
+            temp,
+            T::mul(
+              sdirn[sdirn_off + (i - 1)],
+              a[a_off + (i - 1 + n * (kk - 1))],
+            ),
+          )
           i = i + 1
           cnt22 = cnt22 - 1
         }
@@ -380,7 +479,10 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt23 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt23 > 0 {
-          sdirn[sdirn_off + (i - 1)] = T::sub(sdirn[sdirn_off + (i - 1)], T::mul(temp, z[z_off + ((i - 1) + n * (nact - 1))]))
+          sdirn[sdirn_off + (i - 1)] = T::sub(
+            sdirn[sdirn_off + (i - 1)],
+            T::mul(temp, z[z_off + (i - 1 + n * (nact - 1))]),
+          )
           i = i + 1
           cnt23 = cnt23 - 1
         }
@@ -408,21 +510,41 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
                 let mut cnt26 = i_max(0, (n - 1 + 1) / 1)
                 i = 1
                 while cnt26 > 0 {
-                  sp = T::add(sp, T::mul(z[z_off + ((i - 1) + n * (k - 1))], a[a_off + ((i - 1) + n * (kk - 1))]))
+                  sp = T::add(
+                    sp,
+                    T::mul(
+                      z[z_off + (i - 1 + n * (k - 1))],
+                      a[a_off + (i - 1 + n * (kk - 1))],
+                    ),
+                  )
                   i = i + 1
                   cnt26 = cnt26 - 1
                 }
-                temp = T::sqrt(T::add(T::mul(sp, sp), T::expt(zdota[zdota_off + (kp - 1)], T::from_int(2))))
+                temp = T::sqrt(
+                  T::add(
+                    T::mul(sp, sp),
+                    T::expt(zdota[zdota_off + (kp - 1)], T::from_int(2)),
+                  ),
+                )
                 alpha = T::div(zdota[zdota_off + (kp - 1)], temp)
                 beta = T::div(sp, temp)
-                zdota[zdota_off + (kp - 1)] = T::mul(alpha, zdota[zdota_off + (k - 1)])
+                zdota[zdota_off + (kp - 1)] = T::mul(
+                  alpha,
+                  zdota[zdota_off + (k - 1)],
+                )
                 zdota[zdota_off + (k - 1)] = temp
                 let mut cnt27 = i_max(0, (n - 1 + 1) / 1)
                 i = 1
                 while cnt27 > 0 {
-                  temp = T::add(T::mul(alpha, z[z_off + ((i - 1) + n * (kp - 1))]), T::mul(beta, z[z_off + ((i - 1) + n * (k - 1))]))
-                  z[z_off + ((i - 1) + n * (kp - 1))] = T::sub(T::mul(alpha, z[z_off + ((i - 1) + n * (k - 1))]), T::mul(beta, z[z_off + ((i - 1) + n * (kp - 1))]))
-                  z[z_off + ((i - 1) + n * (k - 1))] = temp
+                  temp = T::add(
+                    T::mul(alpha, z[z_off + (i - 1 + n * (kp - 1))]),
+                    T::mul(beta, z[z_off + (i - 1 + n * (k - 1))]),
+                  )
+                  z[z_off + (i - 1 + n * (kp - 1))] = T::sub(
+                    T::mul(alpha, z[z_off + (i - 1 + n * (k - 1))]),
+                    T::mul(beta, z[z_off + (i - 1 + n * (kp - 1))]),
+                  )
+                  z[z_off + (i - 1 + n * (k - 1))] = temp
                   i = i + 1
                   cnt27 = cnt27 - 1
                 }
@@ -450,14 +572,23 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt28 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt28 > 0 {
-          temp = T::add(temp, T::mul(sdirn[sdirn_off + (i - 1)], z[z_off + ((i - 1) + n * ((nact + 1) - 1))]))
+          temp = T::add(
+            temp,
+            T::mul(
+              sdirn[sdirn_off + (i - 1)],
+              z[z_off + (i - 1 + n * (nact + 1 - 1))],
+            ),
+          )
           i = i + 1
           cnt28 = cnt28 - 1
         }
         let mut cnt29 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt29 > 0 {
-          sdirn[sdirn_off + (i - 1)] = T::sub(sdirn[sdirn_off + (i - 1)], T::mul(temp, z[z_off + ((i - 1) + n * ((nact + 1) - 1))]))
+          sdirn[sdirn_off + (i - 1)] = T::sub(
+            sdirn[sdirn_off + (i - 1)],
+            T::mul(temp, z[z_off + (i - 1 + n * (nact + 1 - 1))]),
+          )
           i = i + 1
           cnt29 = cnt29 - 1
         }
@@ -471,7 +602,10 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt30 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt30 > 0 {
-          sdirn[sdirn_off + (i - 1)] = T::mul(temp, z[z_off + ((i - 1) + n * (nact - 1))])
+          sdirn[sdirn_off + (i - 1)] = T::mul(
+            temp,
+            z[z_off + (i - 1 + n * (nact - 1))],
+          )
           i = i + 1
           cnt30 = cnt30 - 1
         }
@@ -485,10 +619,19 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt31 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt31 > 0 {
-          if T::ge(T::abs(dx[dx_off + (i - 1)]), T::mul(T::from_double((Float::from_double(1.0e-06)).to_double()), rho)) {
+          if T::ge(
+              T::abs(dx[dx_off + (i - 1)]),
+              T::mul(
+                T::from_double(Float::from_double(1.0e-06).to_double()),
+                rho,
+              ),
+            ) {
             dd = T::sub(dd, T::expt(dx[dx_off + (i - 1)], T::from_int(2)))
           }
-          sd = T::add(sd, T::mul(dx[dx_off + (i - 1)], sdirn[sdirn_off + (i - 1)]))
+          sd = T::add(
+            sd,
+            T::mul(dx[dx_off + (i - 1)], sdirn[sdirn_off + (i - 1)]),
+          )
           ss = T::add(ss, T::expt(sdirn[sdirn_off + (i - 1)], T::from_int(2)))
           i = i + 1
           cnt31 = cnt31 - 1
@@ -498,7 +641,13 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
           continue tb1~
         }
         temp = T::sqrt(T::mul(ss, dd))
-        if T::ge(T::abs(sd), T::mul(T::from_double((Float::from_double(1.0e-06)).to_double()), temp)) {
+        if T::ge(
+            T::abs(sd),
+            T::mul(
+              T::from_double(Float::from_double(1.0e-06).to_double()),
+              temp,
+            ),
+          ) {
           temp = T::sqrt(T::add(T::mul(ss, dd), T::mul(sd, sd)))
         }
         stpful = T::div(dd, T::add(temp, sd))
@@ -506,7 +655,7 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         if mcon == m {
           acca = T::add(step_, T::mul(T::from_double(0.1), resmax))
           accb = T::add(step_, T::mul(T::from_double(0.2), resmax))
-          if (T::ge(step_, acca)) || (T::ge(acca, accb)) {
+          if T::ge(step_, acca) || T::ge(acca, accb) {
             pc2 = 10
             continue tb1~
           }
@@ -515,7 +664,10 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt32 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt32 > 0 {
-          dxnew[dxnew_off + (i - 1)] = T::add(dx[dx_off + (i - 1)], T::mul(step_, sdirn[sdirn_off + (i - 1)]))
+          dxnew[dxnew_off + (i - 1)] = T::add(
+            dx[dx_off + (i - 1)],
+            T::mul(step_, sdirn[sdirn_off + (i - 1)]),
+          )
           i = i + 1
           cnt32 = cnt32 - 1
         }
@@ -530,7 +682,13 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
             let mut cnt34 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt34 > 0 {
-              temp = T::sub(temp, T::mul(a[a_off + ((i - 1) + n * (kk - 1))], dxnew[dxnew_off + (i - 1)]))
+              temp = T::sub(
+                temp,
+                T::mul(
+                  a[a_off + (i - 1 + n * (kk - 1))],
+                  dxnew[dxnew_off + (i - 1)],
+                ),
+              )
               i = i + 1
               cnt34 = cnt34 - 1
             }
@@ -549,7 +707,10 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt35 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt35 > 0 {
-          temp = T::mul(z[z_off + ((i - 1) + n * (k - 1))], dxnew[dxnew_off + (i - 1)])
+          temp = T::mul(
+            z[z_off + (i - 1 + n * (k - 1))],
+            dxnew[dxnew_off + (i - 1)],
+          )
           zdotw = T::add(zdotw, temp)
           zdwabs = T::add(zdwabs, T::abs(temp))
           i = i + 1
@@ -557,7 +718,7 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         }
         acca = T::add(zdwabs, T::mul(T::from_double(0.1), T::abs(zdotw)))
         accb = T::add(zdwabs, T::mul(T::from_double(0.2), T::abs(zdotw)))
-        if (T::ge(zdwabs, acca)) || (T::ge(acca, accb)) {
+        if T::ge(zdwabs, acca) || T::ge(acca, accb) {
           zdotw = T::from_double(0.0)
         }
         vmultd[vmultd_off + (k - 1)] = T::div(zdotw, zdota[zdota_off + (k - 1)])
@@ -566,7 +727,13 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
           let mut cnt36 = i_max(0, (n - 1 + 1) / 1)
           i = 1
           while cnt36 > 0 {
-            dxnew[dxnew_off + (i - 1)] = T::sub(dxnew[dxnew_off + (i - 1)], T::mul(vmultd[vmultd_off + (k - 1)], a[a_off + ((i - 1) + n * (kk - 1))]))
+            dxnew[dxnew_off + (i - 1)] = T::sub(
+              dxnew[dxnew_off + (i - 1)],
+              T::mul(
+                vmultd[vmultd_off + (k - 1)],
+                a[a_off + (i - 1 + n * (kk - 1))],
+              ),
+            )
             i = i + 1
             cnt36 = cnt36 - 1
           }
@@ -575,12 +742,18 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
           continue tb1~
         }
         if mcon > m {
-          vmultd[vmultd_off + (nact - 1)] = T::max(T::from_double(0.0), vmultd[vmultd_off + (nact - 1)])
+          vmultd[vmultd_off + (nact - 1)] = T::max(
+            T::from_double(0.0),
+            vmultd[vmultd_off + (nact - 1)],
+          )
         }
         let mut cnt37 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt37 > 0 {
-          dxnew[dxnew_off + (i - 1)] = T::add(dx[dx_off + (i - 1)], T::mul(step_, sdirn[sdirn_off + (i - 1)]))
+          dxnew[dxnew_off + (i - 1)] = T::add(
+            dx[dx_off + (i - 1)],
+            T::mul(step_, sdirn[sdirn_off + (i - 1)]),
+          )
           i = i + 1
           cnt37 = cnt37 - 1
         }
@@ -595,16 +768,33 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
             let mut cnt39 = i_max(0, (n - 1 + 1) / 1)
             i = 1
             while cnt39 > 0 {
-              temp = T::mul(a[a_off + ((i - 1) + n * (kk - 1))], dxnew[dxnew_off + (i - 1)])
+              temp = T::mul(
+                a[a_off + (i - 1 + n * (kk - 1))],
+                dxnew[dxnew_off + (i - 1)],
+              )
               sum = T::add(sum, temp)
               sumabs = T::add(sumabs, T::abs(temp))
               i = i + 1
               cnt39 = cnt39 - 1
             }
-            acca = T::add(sumabs, T::mul(T::from_double((Float::from_double(0.1)).to_double()), T::abs(sum)))
-            accb = T::add(sumabs, T::mul(T::from_double((Float::from_double(0.2)).to_double()), T::abs(sum)))
-            if (T::ge(sumabs, acca)) || (T::ge(acca, accb)) {
-              sum = T::coerce_bigfloat(T::from_double((Float::from_double(0.0)).to_double()))
+            acca = T::add(
+              sumabs,
+              T::mul(
+                T::from_double(Float::from_double(0.1).to_double()),
+                T::abs(sum),
+              ),
+            )
+            accb = T::add(
+              sumabs,
+              T::mul(
+                T::from_double(Float::from_double(0.2).to_double()),
+                T::abs(sum),
+              ),
+            )
+            if T::ge(sumabs, acca) || T::ge(acca, accb) {
+              sum = T::coerce_bigfloat(
+                T::from_double(Float::from_double(0.0).to_double()),
+              )
             }
             vmultd[vmultd_off + (k - 1)] = sum
             k = k + 1
@@ -617,7 +807,10 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         k = 1
         while cnt40 > 0 {
           if T::lt(vmultd[vmultd_off + (k - 1)], T::from_double(0.0)) {
-            temp = T::div(vmultc[vmultc_off + (k - 1)], T::sub(vmultc[vmultc_off + (k - 1)], vmultd[vmultd_off + (k - 1)]))
+            temp = T::div(
+              vmultc[vmultc_off + (k - 1)],
+              T::sub(vmultc[vmultc_off + (k - 1)], vmultd[vmultd_off + (k - 1)]),
+            )
             if T::lt(temp, ratio) {
               ratio = temp
               icon = k
@@ -630,14 +823,23 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         let mut cnt41 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt41 > 0 {
-          dx[dx_off + (i - 1)] = T::add(T::mul(temp, dx[dx_off + (i - 1)]), T::mul(ratio, dxnew[dxnew_off + (i - 1)]))
+          dx[dx_off + (i - 1)] = T::add(
+            T::mul(temp, dx[dx_off + (i - 1)]),
+            T::mul(ratio, dxnew[dxnew_off + (i - 1)]),
+          )
           i = i + 1
           cnt41 = cnt41 - 1
         }
         let mut cnt42 = i_max(0, (mcon - 1 + 1) / 1)
         k = 1
         while cnt42 > 0 {
-          vmultc[vmultc_off + (k - 1)] = T::max(T::from_double(0.0), T::add(T::mul(temp, vmultc[vmultc_off + (k - 1)]), T::mul(ratio, vmultd[vmultd_off + (k - 1)])))
+          vmultc[vmultc_off + (k - 1)] = T::max(
+            T::from_double(0.0),
+            T::add(
+              T::mul(temp, vmultc[vmultc_off + (k - 1)]),
+              T::mul(ratio, vmultd[vmultd_off + (k - 1)]),
+            ),
+          )
           k = k + 1
           cnt42 = cnt42 - 1
         }
@@ -674,12 +876,8 @@ pub fn [T : BfReal]bf_trstlp(n : Int, m : Int, a : Array[T], a_off : Int, b : Ar
         pc2 = 12
         continue tb1~
       }
-      12 => {
-        return ifull
-      }
-      13 => {
-        return ifull
-      }
+      12 => return ifull
+      13 => return ifull
       _ => panic()
     }
   }

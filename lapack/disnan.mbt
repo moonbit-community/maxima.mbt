@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/disnan.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DISNAN (share/lapack/{blas,lapack}/disnan.lisp).
 pub fn disnan(din : Double) -> Bool {

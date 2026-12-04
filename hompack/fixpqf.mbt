@@ -2,52 +2,78 @@
 // share/{hompack/lisp,lapack/blas}/fixpqf.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
+///|
+let fixpqf_limitd : Int32 = 1000
 
 ///|
-let fixpqf_limitd : Int = 1000
+let fixpqf_wk : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpqf_wk : Ref[Double] = { val: 0.0 }
+let fixpqf_s : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpqf_s : Ref[Double] = { val: 0.0 }
+let fixpqf_relerr : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpqf_relerr : Ref[Double] = { val: 0.0 }
+let fixpqf_hold : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpqf_hold : Ref[Double] = { val: 0.0 }
+let fixpqf_h : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpqf_h : Ref[Double] = { val: 0.0 }
+let fixpqf_abserr : Ref[Double] = { val: 0.0, }
 
 ///|
-let fixpqf_abserr : Ref[Double] = { val: 0.0 }
+let fixpqf_np1 : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpqf_np1 : Ref[Int] = { val: 0 }
+let fixpqf_limit : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpqf_limit : Ref[Int] = { val: 0 }
+let fixpqf_jw : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpqf_jw : Ref[Int] = { val: 0 }
+let fixpqf_iter : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpqf_iter : Ref[Int] = { val: 0 }
+let fixpqf_iflagc : Ref[Int32] = { val: 0, }
 
 ///|
-let fixpqf_iflagc : Ref[Int] = { val: 0 }
+let fixpqf_start : Ref[Bool] = { val: false, }
 
 ///|
-let fixpqf_start : Ref[Bool] = { val: false }
-
-///|
-let fixpqf_crash : Ref[Bool] = { val: false }
+let fixpqf_crash : Ref[Bool] = { val: false, }
 
 ///|
 /// Translated from HOMPACK routine FIXPQF (share/{hompack/lisp,lapack/blas}/fixpqf.lisp).
-pub fn fixpqf(n : Int, y : FixedArray[Double], iflag : Int, arcre : Double, arcae : Double, ansre : Double, ansae : Double, trace_ : Int, a : FixedArray[Double], nfe : Int, arclen : Double, yp : FixedArray[Double], yold : FixedArray[Double], ypold : FixedArray[Double], qt : FixedArray[Double], r : FixedArray[Double], f0 : FixedArray[Double], f1 : FixedArray[Double], z0 : FixedArray[Double], dz : FixedArray[Double], w : FixedArray[Double], t_ : FixedArray[Double], ysav : FixedArray[Double], sspar : FixedArray[Double], par : FixedArray[Double], ipar : FixedArray[Int]) -> (Int, Double, Double, Double, Int, Double) raise {
+pub fn fixpqf(
+  n : Int32,
+  y : FixedArray[Double],
+  iflag : Int32,
+  arcre : Double,
+  arcae : Double,
+  ansre : Double,
+  ansae : Double,
+  trace_ : Int32,
+  a : FixedArray[Double],
+  nfe : Int32,
+  arclen : Double,
+  yp : FixedArray[Double],
+  yold : FixedArray[Double],
+  ypold : FixedArray[Double],
+  qt : FixedArray[Double],
+  r : FixedArray[Double],
+  f0 : FixedArray[Double],
+  f1 : FixedArray[Double],
+  z0 : FixedArray[Double],
+  dz : FixedArray[Double],
+  w : FixedArray[Double],
+  t_ : FixedArray[Double],
+  ysav : FixedArray[Double],
+  sspar : FixedArray[Double],
+  par : FixedArray[Double],
+  ipar : FixedArray[Int32],
+) -> (Int32, Double, Double, Double, Int32, Double) raise {
   let mut iflag = iflag
   let mut arcre = arcre
   let mut arcae = arcae
@@ -58,10 +84,12 @@ pub fn fixpqf(n : Int, y : FixedArray[Double], iflag : Int, arcre : Double, arca
   tb1~: while true {
     match pc2 {
       0 => {
-        if (n <= 0) || (ansre <= ((Float::from_double(0.0)).to_double())) || (ansae < ((Float::from_double(0.0)).to_double())) {
+        if n <= 0 ||
+          ansre <= Float::from_double(0.0).to_double() ||
+          ansae < Float::from_double(0.0).to_double() {
           iflag = 7
         }
-        if (iflag >= (-2)) && (iflag <= 0) {
+        if iflag >= -2 && iflag <= 0 {
           pc2 = 1
           continue tb1~
         }
@@ -77,12 +105,12 @@ pub fn fixpqf(n : Int, y : FixedArray[Double], iflag : Int, arcre : Double, arca
         return (iflag, arcre, arcae, ansre, nfe, arclen)
       }
       1 => {
-        arclen = (Float::from_double(0.0)).to_double()
-        if arcre <= ((Float::from_double(0.0)).to_double()) {
-          arcre = ((Float::from_double(0.5)).to_double()) * (f_sqrt(ansre))
+        arclen = Float::from_double(0.0).to_double()
+        if arcre <= Float::from_double(0.0).to_double() {
+          arcre = Float::from_double(0.5).to_double() * f_sqrt(ansre)
         }
-        if arcae <= ((Float::from_double(0.0)).to_double()) {
-          arcae = ((Float::from_double(0.5)).to_double()) * (f_sqrt(ansae))
+        if arcae <= Float::from_double(0.0).to_double() {
+          arcae = Float::from_double(0.5).to_double() * f_sqrt(ansae)
         }
         nfe = 0
         fixpqf_iflagc.val = iflag
@@ -91,31 +119,35 @@ pub fn fixpqf(n : Int, y : FixedArray[Double], iflag : Int, arcre : Double, arca
         fixpqf_crash.val = false
         fixpqf_relerr.val = arcre
         fixpqf_abserr.val = arcae
-        fixpqf_hold.val = (Float::from_double(1.0)).to_double()
-        fixpqf_h.val = (Float::from_double(0.1)).to_double()
-        fixpqf_s.val = (Float::from_double(0.0)).to_double()
-        ypold[1 - 1] = (Float::from_double(1.0)).to_double()
-        y[1 - 1] = (Float::from_double(0.0)).to_double()
+        fixpqf_hold.val = Float::from_double(1.0).to_double()
+        fixpqf_h.val = Float::from_double(0.1).to_double()
+        fixpqf_s.val = Float::from_double(0.0).to_double()
+        ypold[1 - 1] = Float::from_double(1.0).to_double()
+        y[1 - 1] = Float::from_double(0.0).to_double()
         let mut cnt3 = i_max(0, (fixpqf_np1.val - 2 + 1) / 1)
         fixpqf_jw.val = 2
         while cnt3 > 0 {
-          ypold[fixpqf_jw.val - 1] = (Float::from_double(0.0)).to_double()
+          ypold[fixpqf_jw.val - 1] = Float::from_double(0.0).to_double()
           fixpqf_jw.val = fixpqf_jw.val + 1
           cnt3 = cnt3 - 1
         }
-        if sspar[1 - 1] <= ((Float::from_double(0.0)).to_double()) {
-          sspar[1 - 1] = (((Float::from_double(f_sqrt((((Float::from_int(n)) + (Float::from_double(1.0)))).to_double()))) + (Float::from_double(4.0))).to_double()) * (d1mach(4))
+        if sspar[1 - 1] <= Float::from_double(0.0).to_double() {
+          sspar[1 - 1] = (Float::from_double(
+              f_sqrt((Float::from_int(n) + Float::from_double(1.0)).to_double()),
+            ) +
+            Float::from_double(4.0)).to_double() *
+            d1mach(4)
         }
-        if sspar[2 - 1] <= ((Float::from_double(0.0)).to_double()) {
-          sspar[2 - 1] = (Float::from_double(1.0)).to_double()
+        if sspar[2 - 1] <= Float::from_double(0.0).to_double() {
+          sspar[2 - 1] = Float::from_double(1.0).to_double()
         }
-        if sspar[3 - 1] <= ((Float::from_double(0.0)).to_double()) {
-          sspar[3 - 1] = (Float::from_double(0.1)).to_double()
+        if sspar[3 - 1] <= Float::from_double(0.0).to_double() {
+          sspar[3 - 1] = Float::from_double(0.1).to_double()
         }
-        if sspar[4 - 1] <= ((Float::from_double(0.0)).to_double()) {
-          sspar[4 - 1] = (Float::from_double(7.0)).to_double()
+        if sspar[4 - 1] <= Float::from_double(0.0).to_double() {
+          sspar[4 - 1] = Float::from_double(7.0).to_double()
         }
-        if fixpqf_iflagc.val >= (-1) {
+        if fixpqf_iflagc.val >= -1 {
           dcopy(n, y, 2 - 1, 1, a, 0, 1)
         }
         pc2 = 2
@@ -130,12 +162,40 @@ pub fn fixpqf(n : Int, y : FixedArray[Double], iflag : Int, arcre : Double, arca
         let mut cnt4 = i_max(0, (fixpqf_limit.val - 1 + 1) / 1)
         fixpqf_iter.val = 1
         while cnt4 > 0 {
-          if y[1 - 1] < ((Float::from_double(0.0)).to_double()) {
+          if y[1 - 1] < Float::from_double(0.0).to_double() {
             arclen = fixpqf_s.val
             iflag = 5
             return (iflag, arcre, arcae, ansre, nfe, arclen)
           }
-          let (mv5, mv6, mv7, mv8, mv9, mv10, mv11, mv12, mv13, mv14) = stepqf(n, nfe, fixpqf_iflagc.val, fixpqf_start.val, fixpqf_crash.val, fixpqf_hold.val, fixpqf_h.val, fixpqf_wk.val, fixpqf_relerr.val, fixpqf_abserr.val, fixpqf_s.val, y, yp, yold, ypold, a, qt, r, f0, f1, z0, dz, w, t_, sspar, par, ipar)
+          let (mv5, mv6, mv7, mv8, mv9, mv10, mv11, mv12, mv13, mv14) = stepqf(
+            n,
+            nfe,
+            fixpqf_iflagc.val,
+            fixpqf_start.val,
+            fixpqf_crash.val,
+            fixpqf_hold.val,
+            fixpqf_h.val,
+            fixpqf_wk.val,
+            fixpqf_relerr.val,
+            fixpqf_abserr.val,
+            fixpqf_s.val,
+            y,
+            yp,
+            yold,
+            ypold,
+            a,
+            qt,
+            r,
+            f0,
+            f1,
+            z0,
+            dz,
+            w,
+            t_,
+            sspar,
+            par,
+            ipar,
+          )
           nfe = mv5
           fixpqf_iflagc.val = mv6
           fixpqf_start.val = mv7
@@ -166,7 +226,7 @@ pub fn fixpqf(n : Int, y : FixedArray[Double], iflag : Int, arcre : Double, arca
             fixpqf_limit.val = fixpqf_limit.val - fixpqf_iter.val
             return (iflag, arcre, arcae, ansre, nfe, arclen)
           }
-          if y[1 - 1] >= ((Float::from_double(1.0)).to_double()) {
+          if y[1 - 1] >= Float::from_double(1.0).to_double() {
             pc2 = 4
             continue tb1~
           }
@@ -179,21 +239,42 @@ pub fn fixpqf(n : Int, y : FixedArray[Double], iflag : Int, arcre : Double, arca
       }
       4 => {
         dcopy(fixpqf_np1.val, yold, 0, 1, ysav, 0, 1)
-        let mv15 = rootqf(n, nfe, fixpqf_iflagc.val, ansre, ansae, y, yp, yold, ypold, a, qt, r, dz, z0, w, t_, f0, f1, par, ipar)
+        let mv15 = rootqf(
+          n,
+          nfe,
+          fixpqf_iflagc.val,
+          ansre,
+          ansae,
+          y,
+          yp,
+          yold,
+          ypold,
+          a,
+          qt,
+          r,
+          dz,
+          z0,
+          w,
+          t_,
+          f0,
+          f1,
+          par,
+          ipar,
+        )
         fixpqf_iflagc.val = mv15
         iflag = 1
         if fixpqf_iflagc.val > 0 {
           iflag = fixpqf_iflagc.val
         }
         dcopy(fixpqf_np1.val, y, 0, 1, dz, 0, 1)
-        fixpqf_wk.val = (Float::from_double(-1.0)).to_double()
+        fixpqf_wk.val = Float::from_double(-1.0).to_double()
         daxpy(fixpqf_np1.val, fixpqf_wk.val, ysav, 0, 1, dz, 0, 1)
-        arclen = (fixpqf_s.val - fixpqf_hold.val) + (dnrm2(fixpqf_np1.val, dz, 0, 1))
+        arclen = fixpqf_s.val -
+          fixpqf_hold.val +
+          dnrm2(fixpqf_np1.val, dz, 0, 1)
         return (iflag, arcre, arcae, ansre, nfe, arclen)
       }
-      5 => {
-        return (iflag, arcre, arcae, ansre, nfe, arclen)
-      }
+      5 => return (iflag, arcre, arcae, ansre, nfe, arclen)
       _ => panic()
     }
   }

@@ -11,32 +11,32 @@
 ///|
 pub(open) trait BfReal {
   /// A CL double-float / integer as a value.
-  from_double(Double) -> Self
-  from_int(Int) -> Self
+  fn from_double(Double) -> Self
+  fn from_int(Int32) -> Self
   /// The two-argument generic arithmetic.
-  add(Self, Self) -> Self raise
-  sub(Self, Self) -> Self raise
-  mul(Self, Self) -> Self raise
-  div(Self, Self) -> Self raise
-  neg(Self) -> Self raise
-  expt(Self, Self) -> Self raise
+  fn add(Self, Self) -> Self raise
+  fn sub(Self, Self) -> Self raise
+  fn mul(Self, Self) -> Self raise
+  fn div(Self, Self) -> Self raise
+  fn neg(Self) -> Self raise
+  fn expt(Self, Self) -> Self raise
   /// The two-argument comparisons.
-  lt(Self, Self) -> Bool raise
-  gt(Self, Self) -> Bool raise
-  le(Self, Self) -> Bool raise
-  ge(Self, Self) -> Bool raise
-  eq(Self, Self) -> Bool raise
+  fn lt(Self, Self) -> Bool raise
+  fn gt(Self, Self) -> Bool raise
+  fn le(Self, Self) -> Bool raise
+  fn ge(Self, Self) -> Bool raise
+  fn eq(Self, Self) -> Bool raise
   /// `(max a b)`, `(min a b)`
-  max(Self, Self) -> Self raise
-  min(Self, Self) -> Self raise
-  abs(Self) -> Self raise
-  sqrt(Self) -> Self raise
+  fn max(Self, Self) -> Self raise
+  fn min(Self, Self) -> Self raise
+  fn abs(Self) -> Self raise
+  fn sqrt(Self) -> Self raise
   /// `(coerce x 'bigfloat)`
-  coerce_bigfloat(Self) -> Self raise
+  fn coerce_bigfloat(Self) -> Self raise
   /// The text of the value under a FORMAT directive of the Fortran output
   /// (`~w,d,e,k,'o,,'E/bigfloat:format-e/`).
-  format_directive(Self, String) -> String
+  fn format_directive(Self, String) -> String
   /// The user routine CALCFC(N, M, X, F, CON), which the Lisp calls by name:
   /// returns F; CON is a section (with its offset) of COBYLA's work array.
-  calcfc(Int, Int, Array[Self], Self, Array[Self], Int) -> Self raise
+  fn calcfc(Int32, Int32, Array[Self], Self, Array[Self], Int32) -> Self raise
 }

@@ -2,7 +2,6 @@
 // src/numerical/slatec/zairy.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zairy_tth : Double = 0.6666666666666666
 
@@ -29,19 +28,28 @@ let zairy_conei : Double = 0.0
 
 ///|
 /// Translated from SLATEC routine ZAIRY (numerical/slatec/zairy.lisp).
-pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii : Double, nz : Int, ierr : Int) -> (Double, Double, Int, Int) {
+pub fn zairy(
+  zr : Double,
+  zi : Double,
+  id : Int32,
+  kode : Int32,
+  air : Double,
+  aii : Double,
+  nz : Int32,
+  ierr : Int32,
+) -> (Double, Double, Int32, Int32) {
   let mut air = air
   let mut aii = aii
   let mut nz = nz
   let mut ierr = ierr
   let cyr : FixedArray[Double] = FixedArray::make(1, 0.0)
   let cyi : FixedArray[Double] = FixedArray::make(1, 0.0)
-  let mut iflag : Int = 0
-  let mut k : Int = 0
-  let mut k1 : Int = 0
-  let mut k2 : Int = 0
-  let mut mr : Int = 0
-  let mut nn : Int = 0
+  let mut iflag : Int32 = 0
+  let mut k : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut mr : Int32 = 0
+  let mut nn : Int32 = 0
   let mut aa : Double = 0.0
   let mut ad : Double = 0.0
   let mut ak : Double = 0.0
@@ -88,10 +96,10 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
       0 => {
         ierr = 0
         nz = 0
-        if (id < 0) || (id > 1) {
+        if id < 0 || id > 1 {
           ierr = 1
         }
-        if (kode < 1) || (kode > 2) {
+        if kode < 1 || kode > 2 {
           ierr = 1
         }
         if ierr != 0 {
@@ -113,7 +121,7 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
           continue tb1~
         }
         aa = az * az
-        if aa < (tol / az) {
+        if aa < tol / az {
           pc2 = 1
           continue tb1~
         }
@@ -122,38 +130,38 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
         trm2r = zairy_coner
         trm2i = zairy_conei
         atrm = 1.0
-        str = (zr * zr) - (zi * zi)
-        sti = (zr * zi) + (zi * zr)
-        z3r = (str * zr) - (sti * zi)
-        z3i = (str * zi) + (sti * zr)
+        str = zr * zr - zi * zi
+        sti = zr * zi + zi * zr
+        z3r = str * zr - sti * zi
+        z3i = str * zi + sti * zr
         az3 = az * aa
         ak = 2.0 + fid
-        bk = (3.0 - fid) - fid
+        bk = 3.0 - fid - fid
         ck = 4.0 - fid
-        dk = (3.0 + fid) + fid
+        dk = 3.0 + fid + fid
         d1 = ak * dk
         d2 = bk * ck
         ad = d_min(d1, d2)
-        ak = 24.0 + (9.0 * fid)
-        bk = 30.0 - (9.0 * fid)
+        ak = 24.0 + 9.0 * fid
+        bk = 30.0 - 9.0 * fid
         let mut cnt3 = i_max(0, (25 - 1 + 1) / 1)
         k = 1
         while cnt3 > 0 {
-          str = ((trm1r * z3r) - (trm1i * z3i)) / d1
-          trm1i = ((trm1r * z3i) + (trm1i * z3r)) / d1
+          str = (trm1r * z3r - trm1i * z3i) / d1
+          trm1i = (trm1r * z3i + trm1i * z3r) / d1
           trm1r = str
           s1r = s1r + trm1r
           s1i = s1i + trm1i
-          str = ((trm2r * z3r) - (trm2i * z3i)) / d2
-          trm2i = ((trm2r * z3i) + (trm2i * z3r)) / d2
+          str = (trm2r * z3r - trm2i * z3i) / d2
+          trm2i = (trm2r * z3i + trm2i * z3r) / d2
           trm2r = str
           s2r = s2r + trm2r
           s2i = s2i + trm2i
-          atrm = (atrm * az3) / ad
+          atrm = atrm * az3 / ad
           d1 = d1 + ak
           d2 = d2 + bk
           ad = d_min(d1, d2)
-          if atrm < (tol * ad) {
+          if atrm < tol * ad {
             pc2 = 1
             continue tb1~
           }
@@ -170,36 +178,36 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
           pc2 = 2
           continue tb1~
         }
-        air = (s1r * zairy_c1) - (zairy_c2 * ((zr * s2r) - (zi * s2i)))
-        aii = (s1i * zairy_c1) - (zairy_c2 * ((zr * s2i) + (zi * s2r)))
+        air = s1r * zairy_c1 - zairy_c2 * (zr * s2r - zi * s2i)
+        aii = s1i * zairy_c1 - zairy_c2 * (zr * s2i + zi * s2r)
         if kode == 1 {
           return (air, aii, nz, ierr)
         }
         let (mv4, mv5) = zsqrt_(zr, zi, str, sti)
         str = mv4
         sti = mv5
-        ztar = zairy_tth * ((zr * str) - (zi * sti))
-        ztai = zairy_tth * ((zr * sti) + (zi * str))
+        ztar = zairy_tth * (zr * str - zi * sti)
+        ztai = zairy_tth * (zr * sti + zi * str)
         let (mv6, mv7) = zexp(ztar, ztai, str, sti)
         str = mv6
         sti = mv7
-        ptr = (air * str) - (aii * sti)
-        aii = (air * sti) + (aii * str)
+        ptr = air * str - aii * sti
+        aii = air * sti + aii * str
         air = ptr
         return (air, aii, nz, ierr)
       }
       2 => {
-        air = (-s2r) * zairy_c2
-        aii = (-s2i) * zairy_c2
+        air = -s2r * zairy_c2
+        aii = -s2i * zairy_c2
         if az <= tol {
           pc2 = 3
           continue tb1~
         }
-        str = (zr * s1r) - (zi * s1i)
-        sti = (zr * s1i) + (zi * s1r)
+        str = zr * s1r - zi * s1i
+        sti = zr * s1i + zi * s1r
         cc = zairy_c1 / (1.0 + fid)
-        air = air + (cc * ((str * zr) - (sti * zi)))
-        aii = aii + (cc * ((str * zi) + (sti * zr)))
+        air = air + cc * (str * zr - sti * zi)
+        aii = aii + cc * (str * zi + sti * zr)
         pc2 = 3
         continue tb1~
       }
@@ -210,13 +218,13 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
         let (mv8, mv9) = zsqrt_(zr, zi, str, sti)
         str = mv8
         sti = mv9
-        ztar = zairy_tth * ((zr * str) - (zi * sti))
-        ztai = zairy_tth * ((zr * sti) + (zi * str))
+        ztar = zairy_tth * (zr * str - zi * sti)
+        ztai = zairy_tth * (zr * sti + zi * str)
         let (mv10, mv11) = zexp(ztar, ztai, str, sti)
         str = mv10
         sti = mv11
-        ptr = (str * air) - (sti * aii)
-        aii = (str * aii) + (sti * air)
+        ptr = str * air - sti * aii
+        aii = str * aii + sti * air
         air = ptr
         return (air, aii, nz, ierr)
       }
@@ -226,16 +234,16 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
         k2 = i1mach(16)
         r1m5 = d1mach(5)
         k = i_min(i_abs(k1), i_abs(k2))
-        elim = 2.303 * (((k.to_double()) * r1m5) - 3.0)
-        k1 = (i1mach(14)) - 1
-        aa = r1m5 * (k1.to_double())
+        elim = 2.303 * (k.to_double() * r1m5 - 3.0)
+        k1 = i1mach(14) - 1
+        aa = r1m5 * k1.to_double()
         dig = d_min(aa, 18.0)
         aa = aa * 2.303
-        alim = elim + (d_max(-aa, (-41.45)))
-        rl = (1.2 * dig) + 3.0
+        alim = elim + d_max(-aa, -41.45)
+        rl = 1.2 * dig + 3.0
         alaz = f_log(az)
         aa = 0.5 / tol
-        bb = (i1mach9_as_double()) * 0.5
+        bb = i1mach9_as_double() * 0.5
         aa = d_min(aa, bb)
         aa = f_pow(aa, zairy_tth)
         if az > aa {
@@ -249,8 +257,8 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
         let (mv12, mv13) = zsqrt_(zr, zi, csqr, csqi)
         csqr = mv12
         csqi = mv13
-        ztar = zairy_tth * ((zr * csqr) - (zi * csqi))
-        ztai = zairy_tth * ((zr * csqi) + (zi * csqr))
+        ztar = zairy_tth * (zr * csqr - zi * csqi)
+        ztai = zairy_tth * (zr * csqi + zi * csqr)
         iflag = 0
         sfac = 1.0
         ak = ztai
@@ -259,7 +267,7 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
           continue tb1~
         }
         bk = ztar
-        ck = -(d_abs(bk))
+        ck = -d_abs(bk)
         ztar = ck
         ztai = ak
         pc2 = 5
@@ -281,7 +289,7 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
       }
       6 => {
         aa = ztar
-        if (aa >= 0.0) && (zr > 0.0) {
+        if aa >= 0.0 && zr > 0.0 {
           pc2 = 8
           continue tb1~
         }
@@ -289,11 +297,11 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
           pc2 = 7
           continue tb1~
         }
-        if aa > (-alim) {
+        if aa > -alim {
           pc2 = 7
           continue tb1~
         }
-        aa = (0.25 * alaz) - aa
+        aa = 0.25 * alaz - aa
         iflag = 1
         sfac = tol
         if aa > elim {
@@ -308,7 +316,9 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
         if zi < 0.0 {
           mr = -1
         }
-        let mv14 = zacai(ztar, ztai, fnu, kode, mr, 1, cyr, cyi, nn, rl, tol, elim, alim)
+        let mv14 = zacai(
+          ztar, ztai, fnu, kode, mr, 1, cyr, cyi, nn, rl, tol, elim, alim,
+        )
         nn = mv14
         if nn < 0 {
           pc2 = 20
@@ -327,10 +337,10 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
           pc2 = 9
           continue tb1~
         }
-        aa = ((-0.25) * alaz) - aa
+        aa = -0.25 * alaz - aa
         iflag = 2
         sfac = 1.0 / tol
-        if aa < (-elim) {
+        if aa < -elim {
           pc2 = 18
           continue tb1~
         }
@@ -338,7 +348,9 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
         continue tb1~
       }
       9 => {
-        let mv15 = zbknu(ztar, ztai, fnu, kode, 1, cyr, cyi, nz, tol, elim, alim)
+        let mv15 = zbknu(
+          ztar, ztai, fnu, kode, 1, cyr, cyi, nz, tol, elim, alim,
+        )
         nz = mv15
         pc2 = 10
         continue tb1~
@@ -354,13 +366,13 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
           pc2 = 11
           continue tb1~
         }
-        air = (csqr * s1r) - (csqi * s1i)
-        aii = (csqr * s1i) + (csqi * s1r)
+        air = csqr * s1r - csqi * s1i
+        aii = csqr * s1i + csqi * s1r
         return (air, aii, nz, ierr)
       }
       11 => {
-        air = -((zr * s1r) - (zi * s1i))
-        aii = -((zr * s1i) + (zi * s1r))
+        air = -(zr * s1r - zi * s1i)
+        aii = -(zr * s1i + zi * s1r)
         return (air, aii, nz, ierr)
       }
       12 => {
@@ -370,23 +382,23 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
           pc2 = 13
           continue tb1~
         }
-        str = (s1r * csqr) - (s1i * csqi)
-        s1i = (s1r * csqi) + (s1i * csqr)
+        str = s1r * csqr - s1i * csqi
+        s1i = s1r * csqi + s1i * csqr
         s1r = str
         air = s1r / sfac
         aii = s1i / sfac
         return (air, aii, nz, ierr)
       }
       13 => {
-        str = -((s1r * zr) - (s1i * zi))
-        s1i = -((s1r * zi) + (s1i * zr))
+        str = -(s1r * zr - s1i * zi)
+        s1i = -(s1r * zi + s1i * zr)
         s1r = str
         air = s1r / sfac
         aii = s1i / sfac
         return (air, aii, nz, ierr)
       }
       14 => {
-        aa = 1000.0 * (d1mach(1))
+        aa = 1000.0 * d1mach(1)
         s1r = zairy_zeror
         s1i = zairy_zeroi
         if id == 1 {
@@ -415,14 +427,14 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
           pc2 = 17
           continue tb1~
         }
-        s1r = 0.5 * ((zr * zr) - (zi * zi))
+        s1r = 0.5 * (zr * zr - zi * zi)
         s1i = zr * zi
         pc2 = 17
         continue tb1~
       }
       17 => {
-        air = air + (zairy_c1 * s1r)
-        aii = aii + (zairy_c1 * s1i)
+        air = air + zairy_c1 * s1r
+        aii = aii + zairy_c1 * s1i
         return (air, aii, nz, ierr)
       }
       18 => {
@@ -437,7 +449,7 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
         return (air, aii, nz, ierr)
       }
       20 => {
-        if nn == (-1) {
+        if nn == -1 {
           pc2 = 19
           continue tb1~
         }
@@ -450,9 +462,7 @@ pub fn zairy(zr : Double, zi : Double, id : Int, kode : Int, air : Double, aii :
         nz = 0
         return (air, aii, nz, ierr)
       }
-      22 => {
-        return (air, aii, nz, ierr)
-      }
+      22 => return (air, aii, nz, ierr)
       _ => panic()
     }
   }

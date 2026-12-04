@@ -29,13 +29,13 @@
 
 ///|
 /// The CL rational n/d.
-fn ellipt__q(n : Int, d : Int) -> Value {
+fn ellipt__q(n : Int32, d : Int32) -> Value {
   Ratio(@bigint.BigInt::from_int(n), @bigint.BigInt::from_int(d))
 }
 
 ///|
 /// The CL integer n.
-fn ellipt__i(n : Int) -> Value {
+fn ellipt__i(n : Int32) -> Value {
   Fix(n.to_int64())
 }
 
@@ -90,15 +90,17 @@ fn bf_descending_base_p(u : Value, m : Value) -> Value raise {
   // is still covered by the test.
   lbool(
     bf_lt(bf_abs(m), bf_epsilon(u)) &&
-    (bf_realp(u) ||
-    bf_zerop(m) ||
-    bf_lt(
-      bf_abs(m),
-      bf_mul(
-        bf_epsilon(u),
-        bf_exp(bf_mul(ellipt__i(-2), bf_abs(bf_imagpart(u)))),
-      ),
-    )),
+    (
+      bf_realp(u) ||
+      bf_zerop(m) ||
+      bf_lt(
+        bf_abs(m),
+        bf_mul(
+          bf_epsilon(u),
+          bf_exp(bf_mul(ellipt__i(-2), bf_abs(bf_imagpart(u)))),
+        ),
+      )
+    ),
   )
 }
 
@@ -172,10 +174,7 @@ fn bf_elliptic_sn_cn_dn_descending(
           bf_sub(ellipt__i(1), p)
         } else {
           bf_add(
-            bf_div(
-              bf_mul(ellipt__i(2), root_m1),
-              bf_add(ellipt__i(1), root_m1),
-            ),
+            bf_div(bf_mul(ellipt__i(2), root_m1), bf_add(ellipt__i(1), root_m1)),
             bf_mul(bf_mul(root_mu, c), c),
           )
         },
@@ -471,10 +470,12 @@ fn bf_bferrtol(args : Value) -> Value raise {
   // Compute error tolerance as sqrt(2^(-fpprec)).  Not sure this is quite
   // right, but it makes the routines more accurate as fpprec increases.
   let l = mapcar(
-    x => if rationalp(bf_realpart(x)) {
-      Flo(double_float_epsilon)
-    } else {
-      bf_epsilon(x)
+    x => {
+      if rationalp(bf_realpart(x)) {
+        Flo(double_float_epsilon)
+      } else {
+        bf_epsilon(x)
+      }
     },
     args,
   )
@@ -603,10 +604,7 @@ fn bf_bf_rd(x : Value, y : Value, z : Value) -> Value raise {
   let mut xn = x
   let mut yn = y
   let mut zn = z
-  let a = bf_div(
-    bf_add(bf_add(xn, yn), bf_mul(ellipt__i(3), zn)),
-    ellipt__i(5),
-  )
+  let a = bf_div(bf_add(bf_add(xn, yn), bf_mul(ellipt__i(3), zn)), ellipt__i(5))
   let epslon = bf_div(
     bf_max(
       bf_abs(bf_sub(a, xn)),
@@ -636,10 +634,7 @@ fn bf_bf_rd(x : Value, y : Value, z : Value) -> Value raise {
   let xndev = bf_div(bf_mul(bf_sub(a, x), power4), an)
   let yndev = bf_div(bf_mul(bf_sub(a, y), power4), an)
   let zndev = bf_neg(bf_mul(bf_add(xndev, yndev), ellipt__q(1, 3)))
-  let ee2 = bf_sub(
-    bf_mul(xndev, yndev),
-    bf_muln([ellipt__i(6), zndev, zndev]),
-  )
+  let ee2 = bf_sub(bf_mul(xndev, yndev), bf_muln([ellipt__i(6), zndev, zndev]))
   let ee3 = bf_mul(
     bf_sub(
       bf_muln([ellipt__i(3), xndev, yndev]),
@@ -700,10 +695,7 @@ fn bf_bf_rf(x : Value, y : Value, z : Value) -> Value raise {
   let xndev = bf_div(bf_mul(bf_sub(a, x), power4), an)
   let yndev = bf_div(bf_mul(bf_sub(a, y), power4), an)
   let zndev = bf_neg(bf_add(xndev, yndev))
-  let ee2 = bf_sub(
-    bf_mul(xndev, yndev),
-    bf_muln([ellipt__i(6), zndev, zndev]),
-  )
+  let ee2 = bf_sub(bf_mul(xndev, yndev), bf_muln([ellipt__i(6), zndev, zndev]))
   let ee3 = bf_muln([xndev, yndev, zndev])
   let s = bf_addn([
     ellipt__i(1),
@@ -728,11 +720,7 @@ fn bf_bf_rj1(x : Value, y : Value, z : Value, p : Value) -> Value raise {
   let epslon = bf_div(
     bf_max(
       bf_abs(bf_sub(a, xn)),
-      list3(
-        bf_abs(bf_sub(a, yn)),
-        bf_abs(bf_sub(a, zn)),
-        bf_abs(bf_sub(a, pn)),
-      ),
+      list3(bf_abs(bf_sub(a, yn)), bf_abs(bf_sub(a, zn)), bf_abs(bf_sub(a, pn))),
     ),
     bf_bferrtol(list([x, y, z, p])),
   )
@@ -834,10 +822,7 @@ fn bf_bf_rj(x : Value, y : Value, z : Value, p : Value) -> Value raise {
       bf_muln([
         ellipt__i(3),
         bf_sqrt(
-          bf_div(
-            bf_muln([xn, yn, zn]),
-            bf_add(bf_mul(xn, zn), bf_mul(pn, qn)),
-          ),
+          bf_div(bf_muln([xn, yn, zn]), bf_add(bf_mul(xn, zn), bf_mul(pn, qn))),
         ),
         bf_bf_rc(bf_add(bf_mul(xn, zn), bf_mul(pn, qn)), bf_mul(pn, qn)),
       ]),
@@ -868,10 +853,7 @@ fn bf_bf_elliptic_f(phi : Value, m : Value) -> Value raise {
       // F(z|1) = log(tan(z/2+%pi/4))
       bf_log(
         bf_tan(
-          bf_add(
-            bf_div(phi, ellipt__i(2)),
-            bf_div(bf_p_pi(phi), ellipt__i(4)),
-          ),
+          bf_add(bf_div(phi, ellipt__i(2)), bf_div(bf_p_pi(phi), ellipt__i(4))),
         ),
       )
     } else {
@@ -1015,10 +997,7 @@ fn bf_bf_elliptic_pi(n : Value, phi : Value, m : Value) -> Value raise {
       bf_add(ellipt__i(1), bf_mul(k, sin_phi)),
     )
     bf_sub(
-      bf_mul(
-        sin_phi,
-        bf_bf_rf(bf_expt(cos_phi, ellipt__i(2)), k2sin, Flo(1.0)),
-      ),
+      bf_mul(sin_phi, bf_bf_rf(bf_expt(cos_phi, ellipt__i(2)), k2sin, Flo(1.0))),
       bf_muln([
         bf_div(nn, ellipt__i(3)),
         bf_expt(sin_phi, ellipt__i(3)),

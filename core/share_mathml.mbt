@@ -81,7 +81,7 @@ fn share_mathml__apply_mathml1(args : Value) -> Value raise {
 }
 
 ///|
-fn d_xml_sanitize(x : Value, strings? : Value = Str("'\"<>&;#")) -> Value raise {
+fn d_xml_sanitize(x : Value, strings~ : Value = Str("'\"<>&;#")) -> Value raise {
   let html_entities : Array[(Char, Array[Char])] = []
   for c in string_chars(share_mathml__str(strings)) {
     let code = c.to_int()
@@ -95,7 +95,7 @@ fn d_xml_sanitize(x : Value, strings? : Value = Str("'\"<>&;#")) -> Value raise 
       "The value NIL is not of type CHARACTER when coercing to STRING",
     )
   }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in chars {
     let mut done = false
     for e in html_entities {
@@ -115,7 +115,7 @@ fn d_xml_sanitize(x : Value, strings? : Value = Str("'\"<>&;#")) -> Value raise 
 }
 
 ///|
-fn mathml1(mexplabel : Value, filename? : Value = Nil) -> Value raise {
+fn mathml1(mexplabel : Value, filename~ : Value = Nil) -> Value raise {
   // CCOL is bound here as in CL, but MYPRINC keeps its column in its own
   // closure (mactex.lisp), so the binding does not affect it.
   with_specials([(q_texport, Nil), (q_d_gcprint, Nil)], () => {
@@ -150,11 +150,7 @@ fn mathml1(mexplabel : Value, filename? : Value = Nil) -> Value raise {
       } else {
         let y = mget(x, q_mmacro)
         if y.truthy() {
-          mexp = list([
-            list1(q_mdefmacro),
-            cons(list1(x), cdadr(y)),
-            caddr(y),
-          ])
+          mexp = list([list1(q_mdefmacro), cons(list1(x), cdadr(y)), caddr(y)])
         } else {
           let y = mget(x, q_aexpr)
           if y.truthy() {
@@ -167,15 +163,18 @@ fn mathml1(mexplabel : Value, filename? : Value = Nil) -> Value raise {
         }
       }
     }
-    if (!atom(mexp) &&
-      memq(caar(mexp), list([q_mdefine, q_mdefmacro])).truthy()) ||
+    if (
+        !atom(mexp) && memq(caar(mexp), list([q_mdefine, q_mdefmacro])).truthy()
+      ) ||
       itsalabel {
       let lab = if mexplabel.truthy() {
         aformat(Nil, Str("(~a) "), list1(stripdollar(mexplabel)))
       } else {
         Str("")
       }
-      let grind = Value::Str(with_output_to_string(st => mgrind(mexp, st) |> ignore))
+      let grind = Value::Str(
+        with_output_to_string(st => mgrind(mexp, st) |> ignore),
+      )
       format(texport, "<pre>~%~a~a;~%</pre>~%", [lab, d_xml_sanitize(grind)])
       |> ignore
     } else {
@@ -304,17 +303,17 @@ fn mathml_atom(x : Value, l : Value, r : Value) -> Value raise {
 ///|
 fn mathmlnumformat(atom_ : Value) -> Value raise {
   if integerp(atom_) {
-    strcat(
-      list([Str("<mn>"), format(Nil, "~d", [atom_]), Str("</mn> ")]),
-    )
+    strcat(list([Str("<mn>"), format(Nil, "~d", [atom_]), Str("</mn> ")]))
   } else {
     let r = explode(atom_)
-    let is_e = (c : Value) => match c {
-      Sym(_) => {
-        let n = symbol_name(c)
-        n == "e" || n == "E"
+    let is_e = (c : Value) => {
+      match c {
+        Sym(_) => {
+          let n = symbol_name(c)
+          n == "e" || n == "E"
+        }
+        _ => false
       }
-      _ => false
     }
     // is it ddd.ddde+EE
     let mut exponent = r
@@ -530,12 +529,7 @@ fn mathml_list(x : Value, l : Value, r : Value, sym_ : Value) -> Value raise {
 ///|
 /// we could patch this so sin x rather than sin(x), but instead we made sin
 /// a prefix operator
-fn mathml_function(
-  x : Value,
-  l : Value,
-  r : Value,
-  _op : Value,
-) -> Value raise {
+fn mathml_function(x : Value, l : Value, r : Value, _op : Value) -> Value raise {
   let l = mathml(mathmlword(caar(x)), l, Nil, q_mparen, q_mparen)
   let r = mathml(cons(list1(q_mprogn), cdr(x)), Nil, r, q_mparen, q_mparen)
   nconc(l, r)
@@ -675,9 +669,7 @@ fn mathml_mlabox(x : Value, l : Value, r : Value) -> Value raise {
           append(
             mathml(cadr(x), Nil, Nil, q_mparen, q_mparen),
             append(
-              share_mathml__strs([
-                "</menclose></menclose></mtd></mtr></mtable>",
-              ]),
+              share_mathml__strs(["</menclose></menclose></mtd></mtr></mtable>"]),
               r,
             ),
           ),
@@ -716,7 +708,7 @@ fn mathml_mexpt(x : Value, l : Value, r : Value) -> Value raise {
   // (sin x)^2 or (sin(x))^2. yet we must not display (a+b)^2 as
   // +^2(a,b)... or (sin(x))^(-1) as sin^(-1)x, which would be arcsine x
   let hack = eq(caar(x), q_mexpt) && // don't do this hack for mncexpt
-    {
+    ({
       let fx = cadr(x) // this is f(x)
       let f = if !atom(fx) && atom(caar(fx)) { caar(fx) } else { Nil } // this is f [or nil]
       let bascdr = if f.truthy() { cdr(fx) } else { Nil } // this is (x) [maybe (x,y..), or nil]
@@ -729,12 +721,7 @@ fn mathml_mexpt(x : Value, l : Value, r : Value) -> Value raise {
         memq(
           f,
           list([
-            q_p_sum,
-            q_p_product,
-            q_p_derivative,
-            q_p_integrate,
-            q_p_at,
-            q_p_lsum,
+            q_p_sum, q_p_product, q_p_derivative, q_p_integrate, q_p_at, q_p_lsum,
             q_p_limit,
           ]),
         )
@@ -757,7 +744,7 @@ fn mathml_mexpt(x : Value, l : Value, r : Value) -> Value raise {
       } else {
         false // won't doit. fall through
       }
-    }
+    })
   if !hack {
     l = mathml(
       cadr(x),
@@ -874,12 +861,14 @@ fn mathml_matrix(x : Value, l : Value, r : Value) -> Value raise {
       share_mathml__strs(["<mrow><mo form=\"prefix\">(</mo><mtable>"]),
       append(
         mapcan(
-          y => mathml_list(
-            cdr(y),
-            share_mathml__strs(["<mtr><mtd>"]),
-            share_mathml__strs(["</mtd></mtr> "]),
-            Str("</mtd><mtd>"),
-          ),
+          y => {
+            mathml_list(
+              cdr(y),
+              share_mathml__strs(["<mtr><mtd>"]),
+              share_mathml__strs(["</mtd></mtr> "]),
+              Str("</mtd><mtd>"),
+            )
+          },
           cdr(x),
         ),
         append(share_mathml__strs(["</mtable><mo>)</mo></mrow> "]), r),
@@ -1089,9 +1078,7 @@ fn mathml_at_difference(e : Value, l : Value, r : Value) -> Value raise {
 fn mathml_choose(x : Value, l : Value, r : Value) -> Value raise {
   share_mathml__append_all([
     l,
-    share_mathml__strs([
-      "<mrow><mo form=\"prefix\">(</mo><mtable><mtr><mtd>",
-    ]),
+    share_mathml__strs(["<mrow><mo form=\"prefix\">(</mo><mtable><mtr><mtd>"]),
     mathml(cadr(x), Nil, Nil, q_mparen, q_mparen),
     share_mathml__strs(["</mtd></mtr> <mtr><mtd>"]),
     mathml(caddr(x), Nil, Nil, q_mparen, q_mparen),
@@ -1214,8 +1201,7 @@ fn mathml_mcond(x : Value, l : Value, r : Value) -> Value raise {
           mathml(
             nth(4, x),
             share_mathml__strs([
-              "<mspace width=\"", ms, "\"/> <mi>else</mi><mspace width=\"", ms,
-              "\"/> ",
+              "<mspace width=\"", ms, "\"/> <mi>else</mi><mspace width=\"", ms, "\"/> ",
             ]),
             r,
             q_mcond,

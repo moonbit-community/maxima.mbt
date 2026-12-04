@@ -2,49 +2,65 @@
 // share/fftpack5/lisp/mradbg.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine MRADBG (share/fftpack5/lisp/mradbg.lisp).
-pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArray[Double], c1 : FixedArray[Double], c2 : FixedArray[Double], im1 : Int, in1 : Int, ch : FixedArray[Double], ch2 : FixedArray[Double], im2 : Int, in2 : Int, wa : FixedArray[Double], wa_off : Int) -> Unit {
-  let mut idij : Int = 0
-  let mut is_ : Int = 0
+pub fn mradbg(
+  m : Int32,
+  ido : Int32,
+  ip : Int32,
+  l1 : Int32,
+  idl1 : Int32,
+  cc : FixedArray[Double],
+  c1 : FixedArray[Double],
+  c2 : FixedArray[Double],
+  im1 : Int32,
+  in1 : Int32,
+  ch : FixedArray[Double],
+  ch2 : FixedArray[Double],
+  im2 : Int32,
+  in2 : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+) -> Unit {
+  let mut idij : Int32 = 0
+  let mut is_ : Int32 = 0
   let mut ar2h : Double = 0.0
   let mut ai2 : Double = 0.0
   let mut ar2 : Double = 0.0
   let mut ds2 : Double = 0.0
   let mut dc2 : Double = 0.0
-  let mut ik : Int = 0
+  let mut ik : Int32 = 0
   let mut ar1h : Double = 0.0
-  let mut lc : Int = 0
-  let mut l : Int = 0
+  let mut lc : Int32 = 0
+  let mut l : Int32 = 0
   let mut ai1 : Double = 0.0
   let mut ar1 : Double = 0.0
-  let mut ic : Int = 0
-  let mut j2 : Int = 0
-  let mut jc : Int = 0
-  let mut j : Int = 0
-  let mut m1 : Int = 0
-  let mut m2 : Int = 0
-  let mut i : Int = 0
-  let mut k : Int = 0
-  let mut ipph : Int = 0
-  let mut ipp2 : Int = 0
-  let mut nbd : Int = 0
-  let mut idp2 : Int = 0
+  let mut ic : Int32 = 0
+  let mut j2 : Int32 = 0
+  let mut jc : Int32 = 0
+  let mut j : Int32 = 0
+  let mut m1 : Int32 = 0
+  let mut m2 : Int32 = 0
+  let mut i : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ipph : Int32 = 0
+  let mut ipp2 : Int32 = 0
+  let mut nbd : Int32 = 0
+  let mut idp2 : Int32 = 0
   let mut dsp : Double = 0.0
   let mut dcp : Double = 0.0
   let mut arg : Double = 0.0
   let mut tpi : Double = 0.0
-  let mut m2s : Int = 0
-  let mut m1d : Int = 0
+  let mut m2s : Int32 = 0
+  let mut m1d : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        m1d = ((m - 1) * im1) + 1
+        m1d = (m - 1) * im1 + 1
         m2s = 1 - im2
-        tpi = (2.0 * 4.0) * (f_atan(1.0))
-        arg = tpi / ((Float::from_int(ip)).to_double())
+        tpi = 2.0 * 4.0 * f_atan(1.0)
+        arg = tpi / Float::from_int(ip).to_double()
         dcp = f_cos(arg)
         dsp = f_sin(arg)
         idp2 = ido + 2
@@ -67,7 +83,9 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
             m1 = 1
             while cnt5 > 0 {
               m2 = m2 + im2
-              ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (1 - 1)))] = cc[(m1 - 1) + in1 * ((i - 1) + ido * ((1 - 1) + ip * (k - 1)))]
+              ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (1 - 1)))] = cc[m1 -
+                1 +
+                in1 * (i - 1 + ido * (1 - 1 + ip * (k - 1)))]
               m1 = m1 + im1
               cnt5 = cnt5 - 1
             }
@@ -93,7 +111,9 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
             m1 = 1
             while cnt9 > 0 {
               m2 = m2 + im2
-              ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (1 - 1)))] = cc[(m1 - 1) + in1 * ((i - 1) + ido * ((1 - 1) + ip * (k - 1)))]
+              ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (1 - 1)))] = cc[m1 -
+                1 +
+                in1 * (i - 1 + ido * (1 - 1 + ip * (k - 1)))]
               m1 = m1 + im1
               cnt9 = cnt9 - 1
             }
@@ -121,8 +141,14 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
             m1 = 1
             while cnt13 > 0 {
               m2 = m2 + im2
-              ch[(m2 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))] = cc[(m1 - 1) + in1 * ((ido - 1) + ido * (((j2 - 2) - 1) + ip * (k - 1)))] + cc[(m1 - 1) + in1 * ((ido - 1) + ido * (((j2 - 2) - 1) + ip * (k - 1)))]
-              ch[(m2 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = cc[(m1 - 1) + in1 * ((1 - 1) + ido * (((j2 - 1) - 1) + ip * (k - 1)))] + cc[(m1 - 1) + in1 * ((1 - 1) + ido * (((j2 - 1) - 1) + ip * (k - 1)))]
+              ch[m2 - 1 + in2 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = cc[m1 -
+                1 +
+                in1 * (ido - 1 + ido * (j2 - 2 - 1 + ip * (k - 1)))] +
+                cc[m1 - 1 + in1 * (ido - 1 + ido * (j2 - 2 - 1 + ip * (k - 1)))]
+              ch[m2 - 1 + in2 * (1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] = cc[m1 -
+                1 +
+                in1 * (1 - 1 + ido * (j2 - 1 - 1 + ip * (k - 1)))] +
+                cc[m1 - 1 + in1 * (1 - 1 + ido * (j2 - 1 - 1 + ip * (k - 1)))]
               m1 = m1 + im1
               cnt13 = cnt13 - 1
             }
@@ -157,10 +183,30 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
               m1 = 1
               while cnt18 > 0 {
                 m2 = m2 + im2
-                ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] = cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((((2 * j) - 1) - 1) + ip * (k - 1)))] + cc[(m1 - 1) + in1 * (((ic - 1) - 1) + ido * ((((2 * j) - 2) - 1) + ip * (k - 1)))]
-                ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((((2 * j) - 1) - 1) + ip * (k - 1)))] - cc[(m1 - 1) + in1 * (((ic - 1) - 1) + ido * ((((2 * j) - 2) - 1) + ip * (k - 1)))]
-                ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] = cc[(m1 - 1) + in1 * ((i - 1) + ido * ((((2 * j) - 1) - 1) + ip * (k - 1)))] - cc[(m1 - 1) + in1 * ((ic - 1) + ido * ((((2 * j) - 2) - 1) + ip * (k - 1)))]
-                ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = cc[(m1 - 1) + in1 * ((i - 1) + ido * ((((2 * j) - 1) - 1) + ip * (k - 1)))] + cc[(m1 - 1) + in1 * ((ic - 1) + ido * ((((2 * j) - 2) - 1) + ip * (k - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = cc[m1 -
+                  1 +
+                  in1 * (i - 1 - 1 + ido * (2 * j - 1 - 1 + ip * (k - 1)))] +
+                  cc[m1 -
+                  1 +
+                  in1 * (ic - 1 - 1 + ido * (2 * j - 2 - 1 + ip * (k - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] = cc[m1 -
+                  1 +
+                  in1 * (i - 1 - 1 + ido * (2 * j - 1 - 1 + ip * (k - 1)))] -
+                  cc[m1 -
+                  1 +
+                  in1 * (ic - 1 - 1 + ido * (2 * j - 2 - 1 + ip * (k - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] = cc[m1 -
+                  1 +
+                  in1 * (i - 1 + ido * (2 * j - 1 - 1 + ip * (k - 1)))] -
+                  cc[m1 -
+                  1 +
+                  in1 * (ic - 1 + ido * (2 * j - 2 - 1 + ip * (k - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))] = cc[m1 -
+                  1 +
+                  in1 * (i - 1 + ido * (2 * j - 1 - 1 + ip * (k - 1)))] +
+                  cc[m1 -
+                  1 +
+                  in1 * (ic - 1 + ido * (2 * j - 2 - 1 + ip * (k - 1)))]
                 m1 = m1 + im1
                 cnt18 = cnt18 - 1
               }
@@ -194,10 +240,30 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
               m1 = 1
               while cnt23 > 0 {
                 m2 = m2 + im2
-                ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] = cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((((2 * j) - 1) - 1) + ip * (k - 1)))] + cc[(m1 - 1) + in1 * (((ic - 1) - 1) + ido * ((((2 * j) - 2) - 1) + ip * (k - 1)))]
-                ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = cc[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((((2 * j) - 1) - 1) + ip * (k - 1)))] - cc[(m1 - 1) + in1 * (((ic - 1) - 1) + ido * ((((2 * j) - 2) - 1) + ip * (k - 1)))]
-                ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] = cc[(m1 - 1) + in1 * ((i - 1) + ido * ((((2 * j) - 1) - 1) + ip * (k - 1)))] - cc[(m1 - 1) + in1 * ((ic - 1) + ido * ((((2 * j) - 2) - 1) + ip * (k - 1)))]
-                ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = cc[(m1 - 1) + in1 * ((i - 1) + ido * ((((2 * j) - 1) - 1) + ip * (k - 1)))] + cc[(m1 - 1) + in1 * ((ic - 1) + ido * ((((2 * j) - 2) - 1) + ip * (k - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = cc[m1 -
+                  1 +
+                  in1 * (i - 1 - 1 + ido * (2 * j - 1 - 1 + ip * (k - 1)))] +
+                  cc[m1 -
+                  1 +
+                  in1 * (ic - 1 - 1 + ido * (2 * j - 2 - 1 + ip * (k - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] = cc[m1 -
+                  1 +
+                  in1 * (i - 1 - 1 + ido * (2 * j - 1 - 1 + ip * (k - 1)))] -
+                  cc[m1 -
+                  1 +
+                  in1 * (ic - 1 - 1 + ido * (2 * j - 2 - 1 + ip * (k - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] = cc[m1 -
+                  1 +
+                  in1 * (i - 1 + ido * (2 * j - 1 - 1 + ip * (k - 1)))] -
+                  cc[m1 -
+                  1 +
+                  in1 * (ic - 1 + ido * (2 * j - 2 - 1 + ip * (k - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))] = cc[m1 -
+                  1 +
+                  in1 * (i - 1 + ido * (2 * j - 1 - 1 + ip * (k - 1)))] +
+                  cc[m1 -
+                  1 +
+                  in1 * (ic - 1 + ido * (2 * j - 2 - 1 + ip * (k - 1)))]
                 m1 = m1 + im1
                 cnt23 = cnt23 - 1
               }
@@ -220,8 +286,8 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
         l = 2
         while cnt25 > 0 {
           lc = ipp2 - l
-          ar1h = (dcp * ar1) - (dsp * ai1)
-          ai1 = (dcp * ai1) + (dsp * ar1)
+          ar1h = dcp * ar1 - dsp * ai1
+          ai1 = dcp * ai1 + dsp * ar1
           ar1 = ar1h
           let mut cnt26 = i_max(0, (idl1 - 1 + 1) / 1)
           ik = 1
@@ -232,8 +298,12 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
             m1 = 1
             while cnt27 > 0 {
               m2 = m2 + im2
-              c2[(m1 - 1) + in1 * ((ik - 1) + idl1 * (l - 1))] = ch2[(m2 - 1) + in2 * ((ik - 1) + idl1 * (1 - 1))] + (ar1 * ch2[(m2 - 1) + in2 * ((ik - 1) + idl1 * (2 - 1))])
-              c2[(m1 - 1) + in1 * ((ik - 1) + idl1 * (lc - 1))] = ai1 * ch2[(m2 - 1) + in2 * ((ik - 1) + idl1 * (ip - 1))]
+              c2[m1 - 1 + in1 * (ik - 1 + idl1 * (l - 1))] = ch2[m2 -
+                1 +
+                in2 * (ik - 1 + idl1 * (1 - 1))] +
+                ar1 * ch2[m2 - 1 + in2 * (ik - 1 + idl1 * (2 - 1))]
+              c2[m1 - 1 + in1 * (ik - 1 + idl1 * (lc - 1))] = ai1 *
+                ch2[m2 - 1 + in2 * (ik - 1 + idl1 * (ip - 1))]
               m1 = m1 + im1
               cnt27 = cnt27 - 1
             }
@@ -248,8 +318,8 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
           j = 3
           while cnt29 > 0 {
             jc = ipp2 - j
-            ar2h = (dc2 * ar2) - (ds2 * ai2)
-            ai2 = (dc2 * ai2) + (ds2 * ar2)
+            ar2h = dc2 * ar2 - ds2 * ai2
+            ai2 = dc2 * ai2 + ds2 * ar2
             ar2 = ar2h
             let mut cnt30 = i_max(0, (idl1 - 1 + 1) / 1)
             ik = 1
@@ -260,8 +330,14 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
               m1 = 1
               while cnt31 > 0 {
                 m2 = m2 + im2
-                c2[(m1 - 1) + in1 * ((ik - 1) + idl1 * (l - 1))] = c2[(m1 - 1) + in1 * ((ik - 1) + idl1 * (l - 1))] + (ar2 * ch2[(m2 - 1) + in2 * ((ik - 1) + idl1 * (j - 1))])
-                c2[(m1 - 1) + in1 * ((ik - 1) + idl1 * (lc - 1))] = c2[(m1 - 1) + in1 * ((ik - 1) + idl1 * (lc - 1))] + (ai2 * ch2[(m2 - 1) + in2 * ((ik - 1) + idl1 * (jc - 1))])
+                c2[m1 - 1 + in1 * (ik - 1 + idl1 * (l - 1))] = c2[m1 -
+                  1 +
+                  in1 * (ik - 1 + idl1 * (l - 1))] +
+                  ar2 * ch2[m2 - 1 + in2 * (ik - 1 + idl1 * (j - 1))]
+                c2[m1 - 1 + in1 * (ik - 1 + idl1 * (lc - 1))] = c2[m1 -
+                  1 +
+                  in1 * (ik - 1 + idl1 * (lc - 1))] +
+                  ai2 * ch2[m2 - 1 + in2 * (ik - 1 + idl1 * (jc - 1))]
                 m1 = m1 + im1
                 cnt31 = cnt31 - 1
               }
@@ -286,7 +362,10 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
             m1 = 1
             while cnt35 > 0 {
               m2 = m2 + im2
-              ch2[(m2 - 1) + in2 * ((ik - 1) + idl1 * (1 - 1))] = ch2[(m2 - 1) + in2 * ((ik - 1) + idl1 * (1 - 1))] + ch2[(m2 - 1) + in2 * ((ik - 1) + idl1 * (j - 1))]
+              ch2[m2 - 1 + in2 * (ik - 1 + idl1 * (1 - 1))] = ch2[m2 -
+                1 +
+                in2 * (ik - 1 + idl1 * (1 - 1))] +
+                ch2[m2 - 1 + in2 * (ik - 1 + idl1 * (j - 1))]
               m1 = m1 + im1
               cnt35 = cnt35 - 1
             }
@@ -309,8 +388,14 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
             m1 = 1
             while cnt39 > 0 {
               m2 = m2 + im2
-              ch[(m2 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))] = c1[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))] - c1[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-              ch[(m2 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = c1[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))] + c1[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
+              ch[m2 - 1 + in2 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = c1[m1 -
+                1 +
+                in1 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                c1[m1 - 1 + in1 * (1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+              ch[m2 - 1 + in2 * (1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] = c1[m1 -
+                1 +
+                in1 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                c1[m1 - 1 + in1 * (1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
               m1 = m1 + im1
               cnt39 = cnt39 - 1
             }
@@ -344,10 +429,22 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
               m1 = 1
               while cnt44 > 0 {
                 m2 = m2 + im2
-                ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] = c1[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] - c1[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-                ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = c1[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] + c1[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-                ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] = c1[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] + c1[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-                ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = c1[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] - c1[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = c1[m1 -
+                  1 +
+                  in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                  c1[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] = c1[m1 -
+                  1 +
+                  in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                  c1[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] = c1[m1 -
+                  1 +
+                  in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                  c1[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))] = c1[m1 -
+                  1 +
+                  in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                  c1[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
                 m1 = m1 + im1
                 cnt44 = cnt44 - 1
               }
@@ -380,10 +477,22 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
               m1 = 1
               while cnt49 > 0 {
                 m2 = m2 + im2
-                ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] = c1[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] - c1[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-                ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = c1[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] + c1[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-                ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] = c1[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] + c1[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
-                ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (jc - 1)))] = c1[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] - c1[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (jc - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = c1[m1 -
+                  1 +
+                  in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                  c1[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))] = c1[m1 -
+                  1 +
+                  in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                  c1[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] = c1[m1 -
+                  1 +
+                  in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                  c1[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
+                ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (jc - 1)))] = c1[m1 -
+                  1 +
+                  in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                  c1[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (jc - 1)))]
                 m1 = m1 + im1
                 cnt49 = cnt49 - 1
               }
@@ -412,7 +521,9 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
           m1 = 1
           while cnt52 > 0 {
             m2 = m2 + im2
-            c2[(m1 - 1) + in1 * ((ik - 1) + idl1 * (1 - 1))] = ch2[(m2 - 1) + in2 * ((ik - 1) + idl1 * (1 - 1))]
+            c2[m1 - 1 + in1 * (ik - 1 + idl1 * (1 - 1))] = ch2[m2 -
+              1 +
+              in2 * (ik - 1 + idl1 * (1 - 1))]
             m1 = m1 + im1
             cnt52 = cnt52 - 1
           }
@@ -431,7 +542,9 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
             m1 = 1
             while cnt56 > 0 {
               m2 = m2 + im2
-              c1[(m1 - 1) + in1 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))] = ch[(m2 - 1) + in2 * ((1 - 1) + ido * ((k - 1) + l1 * (j - 1)))]
+              c1[m1 - 1 + in1 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = ch[m2 -
+                1 +
+                in2 * (1 - 1 + ido * (k - 1 + l1 * (j - 1)))]
               m1 = m1 + im1
               cnt56 = cnt56 - 1
             }
@@ -464,8 +577,16 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
               m1 = 1
               while cnt61 > 0 {
                 m2 = m2 + im2
-                c1[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] = (wa[wa_off + ((idij - 1) - 1)] * ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))]) - (wa[wa_off + (idij - 1)] * ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))])
-                c1[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] = (wa[wa_off + ((idij - 1) - 1)] * ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))]) + (wa[wa_off + (idij - 1)] * ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))])
+                c1[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = wa[wa_off +
+                  (idij - 1 - 1)] *
+                  ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                  wa[wa_off + (idij - 1)] *
+                  ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))]
+                c1[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] = wa[wa_off +
+                  (idij - 1 - 1)] *
+                  ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                  wa[wa_off + (idij - 1)] *
+                  ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))]
                 m1 = m1 + im1
                 cnt61 = cnt61 - 1
               }
@@ -501,8 +622,16 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
               m1 = 1
               while cnt66 > 0 {
                 m2 = m2 + im2
-                c1[(m1 - 1) + in1 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))] = (wa[wa_off + ((idij - 1) - 1)] * ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))]) - (wa[wa_off + (idij - 1)] * ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))])
-                c1[(m1 - 1) + in1 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))] = (wa[wa_off + ((idij - 1) - 1)] * ch[(m2 - 1) + in2 * ((i - 1) + ido * ((k - 1) + l1 * (j - 1)))]) + (wa[wa_off + (idij - 1)] * ch[(m2 - 1) + in2 * (((i - 1) - 1) + ido * ((k - 1) + l1 * (j - 1)))])
+                c1[m1 - 1 + in1 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] = wa[wa_off +
+                  (idij - 1 - 1)] *
+                  ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))] -
+                  wa[wa_off + (idij - 1)] *
+                  ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))]
+                c1[m1 - 1 + in1 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] = wa[wa_off +
+                  (idij - 1 - 1)] *
+                  ch[m2 - 1 + in2 * (i - 1 + ido * (k - 1 + l1 * (j - 1)))] +
+                  wa[wa_off + (idij - 1)] *
+                  ch[m2 - 1 + in2 * (i - 1 - 1 + ido * (k - 1 + l1 * (j - 1)))]
                 m1 = m1 + im1
                 cnt66 = cnt66 - 1
               }
@@ -518,12 +647,8 @@ pub fn mradbg(m : Int, ido : Int, ip : Int, l1 : Int, idl1 : Int, cc : FixedArra
         pc2 = 8
         continue tb1~
       }
-      8 => {
-        return
-      }
-      9 => {
-        return
-      }
+      8 => return
+      9 => return
       _ => panic()
     }
   }

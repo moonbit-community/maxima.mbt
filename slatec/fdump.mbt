@@ -2,8 +2,8 @@
 // src/numerical/slatec/fdump.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine FDUMP (numerical/slatec/fdump.lisp).
 pub fn fdump() -> Unit {
+
 }

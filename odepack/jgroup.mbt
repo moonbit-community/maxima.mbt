@@ -2,19 +2,35 @@
 // share/odepack/src/jgroup.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine JGROUP (share/odepack/src/jgroup.lisp).
-pub fn jgroup(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int], ja_off : Int, maxg : Int, ngrp : Int, igp : FixedArray[Int], igp_off : Int, jgp : FixedArray[Int], jgp_off : Int, incl : FixedArray[Int], incl_off : Int, jdone : FixedArray[Int], jdone_off : Int, ier : Int) -> (Int, Int) {
+pub fn jgroup(
+  n : Int32,
+  ia : FixedArray[Int32],
+  ia_off : Int32,
+  ja : FixedArray[Int32],
+  ja_off : Int32,
+  maxg : Int32,
+  ngrp : Int32,
+  igp : FixedArray[Int32],
+  igp_off : Int32,
+  jgp : FixedArray[Int32],
+  jgp_off : Int32,
+  incl : FixedArray[Int32],
+  incl_off : Int32,
+  jdone : FixedArray[Int32],
+  jdone_off : Int32,
+  ier : Int32,
+) -> (Int32, Int32) {
   let mut ngrp = ngrp
   let mut ier = ier
-  let mut i : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut kmin : Int = 0
-  let mut kmax : Int = 0
-  let mut ncol : Int = 0
-  let mut ng : Int = 0
+  let mut i : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kmin : Int32 = 0
+  let mut kmax : Int32 = 0
+  let mut ncol : Int32 = 0
+  let mut ng : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -47,7 +63,7 @@ pub fn jgroup(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int],
                 break tb7~
               }
               kmin = ia[ia_off + (j - 1)]
-              kmax = ia[ia_off + ((j + 1) - 1)] - 1
+              kmax = ia[ia_off + (j + 1 - 1)] - 1
               let mut cnt8 = i_max(0, (kmax - kmin + 1) / 1)
               k = kmin
               while cnt8 > 0 {
@@ -97,9 +113,7 @@ pub fn jgroup(n : Int, ia : FixedArray[Int], ia_off : Int, ja : FixedArray[Int],
         ier = 1
         return (ngrp, ier)
       }
-      3 => {
-        return (ngrp, ier)
-      }
+      3 => return (ngrp, ier)
       _ => panic()
     }
   }

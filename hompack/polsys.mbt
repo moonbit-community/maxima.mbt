@@ -2,27 +2,48 @@
 // share/{hompack/lisp,lapack/blas}/polsys.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine POLSYS (share/{hompack/lisp,lapack/blas}/polsys.lisp).
-pub fn polsys(n : Int, numt : FixedArray[Int], coef : FixedArray[Double], kdeg : FixedArray[Int], iflg1 : Int, iflg2 : FixedArray[Int], epsbig : Double, epssml : Double, sspar : FixedArray[Double], numrr : Int, nn : Int, mmaxt : Int, ttotdg : Int, lenwk : Int, leniwk : Int, lambda_ : FixedArray[Double], roots : FixedArray[Double], arclen : FixedArray[Double], nfe : FixedArray[Int], wk : FixedArray[Double], iwk : FixedArray[Int]) -> (Int, Int) raise {
+pub fn polsys(
+  n : Int32,
+  numt : FixedArray[Int32],
+  coef : FixedArray[Double],
+  kdeg : FixedArray[Int32],
+  iflg1 : Int32,
+  iflg2 : FixedArray[Int32],
+  epsbig : Double,
+  epssml : Double,
+  sspar : FixedArray[Double],
+  numrr : Int32,
+  nn : Int32,
+  mmaxt : Int32,
+  ttotdg : Int32,
+  lenwk : Int32,
+  leniwk : Int32,
+  lambda_ : FixedArray[Double],
+  roots : FixedArray[Double],
+  arclen : FixedArray[Double],
+  nfe : FixedArray[Int32],
+  wk : FixedArray[Double],
+  iwk : FixedArray[Int32],
+) -> (Int32, Int32) raise {
   let mut iflg1 = iflg1
   let mut numrr = numrr
-  let lwk : FixedArray[Int] = FixedArray::make(19, 0)
-  let liwk : FixedArray[Int] = FixedArray::make(4, 0)
-  let wkoff : FixedArray[Int] = FixedArray::make(19, 0)
-  let iwkoff : FixedArray[Int] = FixedArray::make(4, 0)
-  let mut i : Int = 0
-  let mut ideg : Int = 0
-  let mut iideg : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut l : Int = 0
-  let mut leniww : Int = 0
-  let mut lenwkk : Int = 0
-  let mut maxt : Int = 0
-  let mut n2 : Int = 0
-  let mut totdg : Int = 0
+  let lwk : FixedArray[Int32] = FixedArray::make(19, 0)
+  let liwk : FixedArray[Int32] = FixedArray::make(4, 0)
+  let wkoff : FixedArray[Int32] = FixedArray::make(19, 0)
+  let iwkoff : FixedArray[Int32] = FixedArray::make(4, 0)
+  let mut i : Int32 = 0
+  let mut ideg : Int32 = 0
+  let mut iideg : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut l : Int32 = 0
+  let mut leniww : Int32 = 0
+  let mut lenwkk : Int32 = 0
+  let mut maxt : Int32 = 0
+  let mut n2 : Int32 = 0
+  let mut totdg : Int32 = 0
   if nn < n {
     iflg1 = -1
     return (iflg1, numrr)
@@ -53,7 +74,7 @@ pub fn polsys(n : Int, numt : FixedArray[Int], coef : FixedArray[Double], kdeg :
       let mut cnt5 = i_max(0, (n - 1 + 1) / 1)
       l = 1
       while cnt5 > 0 {
-        iideg = iideg + kdeg[(j - 1) + nn * ((l - 1) + (nn + 1) * (k - 1))]
+        iideg = iideg + kdeg[j - 1 + nn * (l - 1 + (nn + 1) * (k - 1))]
         l = l + 1
         cnt5 = cnt5 - 1
       }
@@ -71,17 +92,21 @@ pub fn polsys(n : Int, numt : FixedArray[Int], coef : FixedArray[Double], kdeg :
     iflg1 = -3
     return (iflg1, numrr)
   }
-  lenwkk = (((21 + (61 * n)) + (10 * (i_pow(n, 2)))) + ((7 * n) * mmaxt)) + ((4 * (i_pow(n, 2))) * mmaxt)
+  lenwkk = 21 +
+    61 * n +
+    10 * i_pow(n, 2) +
+    7 * n * mmaxt +
+    4 * i_pow(n, 2) * mmaxt
   if lenwk < lenwkk {
     iflg1 = -4
     return (iflg1, numrr)
   }
-  leniww = (43 + (7 * n)) + ((n * (n + 1)) * mmaxt)
+  leniww = 43 + 7 * n + n * (n + 1) * mmaxt
   if leniwk < leniww {
     iflg1 = -5
     return (iflg1, numrr)
   }
-  if (iflg1 != 0) && (iflg1 != 1) && (iflg1 != 10) && (iflg1 != 11) {
+  if iflg1 != 0 && iflg1 != 1 && iflg1 != 10 && iflg1 != 11 {
     iflg1 = -6
     return (iflg1, numrr)
   }
@@ -103,16 +128,20 @@ pub fn polsys(n : Int, numt : FixedArray[Int], coef : FixedArray[Double], kdeg :
   lwk[15 - 1] = n2 + 1
   lwk[16 - 1] = n2 + 1
   lwk[17 - 1] = 8
-  lwk[18 - 1] = (((2 + (28 * n)) + (6 * (i_pow(n, 2)))) + ((7 * n) * mmaxt)) + ((4 * (i_pow(n, 2))) * mmaxt)
+  lwk[18 - 1] = 2 +
+    28 * n +
+    6 * i_pow(n, 2) +
+    7 * n * mmaxt +
+    4 * i_pow(n, 2) * mmaxt
   liwk[1 - 1] = n
   liwk[2 - 1] = n
-  liwk[3 - 1] = (2 * n) + 1
-  liwk[4 - 1] = (42 + (2 * n)) + ((n * (n + 1)) * mmaxt)
+  liwk[3 - 1] = 2 * n + 1
+  liwk[4 - 1] = 42 + 2 * n + n * (n + 1) * mmaxt
   wkoff[1 - 1] = 1
   let mut cnt6 = i_max(0, (18 - 2 + 1) / 1)
   i = 2
   while cnt6 > 0 {
-    wkoff[i - 1] = wkoff[(i - 1) - 1] + lwk[(i - 1) - 1]
+    wkoff[i - 1] = wkoff[i - 1 - 1] + lwk[i - 1 - 1]
     i = i + 1
     cnt6 = cnt6 - 1
   }
@@ -120,18 +149,80 @@ pub fn polsys(n : Int, numt : FixedArray[Int], coef : FixedArray[Double], kdeg :
   let mut cnt7 = i_max(0, (4 - 2 + 1) / 1)
   i = 2
   while cnt7 > 0 {
-    iwkoff[i - 1] = iwkoff[(i - 1) - 1] + liwk[(i - 1) - 1]
+    iwkoff[i - 1] = iwkoff[i - 1 - 1] + liwk[i - 1 - 1]
     i = i + 1
     cnt7 = cnt7 - 1
   }
   let mut cnt8 = i_max(0, (8 - 1 + 1) / 1)
   j = 1
   while cnt8 > 0 {
-    wk[(wkoff[17 - 1] + (j - 1)) - 1] = sspar[j - 1]
+    wk[wkoff[17 - 1] + (j - 1) - 1] = sspar[j - 1]
     j = j + 1
     cnt8 = cnt8 - 1
   }
-  let mv9 = polyp(n, numt, coef, kdeg, iflg1, iflg2, epsbig, epssml, numrr, nn, mmaxt, ttotdg, lambda_, roots, arclen, nfe, totdg, wk, wkoff[1 - 1] - 1, wk, wkoff[2 - 1] - 1, wk, wkoff[3 - 1] - 1, wk, wkoff[4 - 1] - 1, wk, wkoff[5 - 1] - 1, wk, wkoff[6 - 1] - 1, wk, wkoff[7 - 1] - 1, wk, wkoff[8 - 1] - 1, wk, wkoff[9 - 1] - 1, wk, wkoff[10 - 1] - 1, wk, wkoff[11 - 1] - 1, wk, wkoff[12 - 1] - 1, wk, wkoff[13 - 1] - 1, wk, wkoff[14 - 1] - 1, wk, wkoff[15 - 1] - 1, wk, wkoff[16 - 1] - 1, wk, wkoff[17 - 1] - 1, wk, wkoff[18 - 1] - 1, iwk, iwkoff[1 - 1] - 1, iwk, iwkoff[2 - 1] - 1, iwk, iwkoff[3 - 1] - 1, iwk, iwkoff[4 - 1] - 1)
+  let mv9 = polyp(
+    n,
+    numt,
+    coef,
+    kdeg,
+    iflg1,
+    iflg2,
+    epsbig,
+    epssml,
+    numrr,
+    nn,
+    mmaxt,
+    ttotdg,
+    lambda_,
+    roots,
+    arclen,
+    nfe,
+    totdg,
+    wk,
+    wkoff[1 - 1] - 1,
+    wk,
+    wkoff[2 - 1] - 1,
+    wk,
+    wkoff[3 - 1] - 1,
+    wk,
+    wkoff[4 - 1] - 1,
+    wk,
+    wkoff[5 - 1] - 1,
+    wk,
+    wkoff[6 - 1] - 1,
+    wk,
+    wkoff[7 - 1] - 1,
+    wk,
+    wkoff[8 - 1] - 1,
+    wk,
+    wkoff[9 - 1] - 1,
+    wk,
+    wkoff[10 - 1] - 1,
+    wk,
+    wkoff[11 - 1] - 1,
+    wk,
+    wkoff[12 - 1] - 1,
+    wk,
+    wkoff[13 - 1] - 1,
+    wk,
+    wkoff[14 - 1] - 1,
+    wk,
+    wkoff[15 - 1] - 1,
+    wk,
+    wkoff[16 - 1] - 1,
+    wk,
+    wkoff[17 - 1] - 1,
+    wk,
+    wkoff[18 - 1] - 1,
+    iwk,
+    iwkoff[1 - 1] - 1,
+    iwk,
+    iwkoff[2 - 1] - 1,
+    iwk,
+    iwkoff[3 - 1] - 1,
+    iwk,
+    iwkoff[4 - 1] - 1,
+  )
   numrr = mv9
   (iflg1, numrr)
 }

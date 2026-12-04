@@ -136,10 +136,7 @@ fn trans1__tr_substinpart(form : Value) -> Value raise {
 ///|
 /// FOR-EVAL-THEN-MQUOTE-SIMP-ARGL
 fn for_eval_then_mquote_simp_argl(l : Value) -> Value raise {
-  mapcar(
-    x => list3(q_list, transl__quote(list2(q_mquote, q_simp)), x),
-    l,
-  )
+  mapcar(x => list3(q_list, transl__quote(list2(q_mquote, q_simp)), x), l)
 }
 
 ///|
@@ -245,10 +242,7 @@ fn trans1__tr_makelist(form : Value) -> Value raise {
   let form = cdr(form)
   let n_args = length(form)
   if n_args == 0 {
-    cons(
-      q_d_any,
-      list3(q_simplifya, transl__quote(list1(list1(q_mlist))), t),
-    )
+    cons(q_d_any, list3(q_simplifya, transl__quote(list1(list1(q_mlist))), t))
   } else if n_args == 1 {
     let exp_ = car(form)
     cons(
@@ -582,14 +576,15 @@ fn init_trans1() -> Unit raise {
   transl__deftr(q_d_alias, trans1__tr_alias)
   // most of these will lose in common since a local variable will not have
   // its value accessible to the mfexpr*.
-  for name in [
-    "$batch", "$batchload", "$closefile", "$compfile", "$declare", "$defstruct", "$demo",
-    "$dependencies", "$describe", "$dispfun", "$disprule", "$fundef", "$gradef", "$labels",
-    "$loadarrays", "$loadfile", "$new", "$numerval", "$options", "$ordergreat", "$orderless",
-    "$printfile", "$printprops", "$product", "%product", "$properties", "$propvars", "$rearray",
-    "$remarray", "$remfunction", "$remove", "$remvalue", "$setup_autoload", "$sum", "%sum",
-    "$translate", "$writefile",
-  ] {
+  for
+    name in [
+      "$batch", "$batchload", "$closefile", "$compfile", "$declare", "$defstruct",
+      "$demo", "$dependencies", "$describe", "$dispfun", "$disprule", "$fundef",
+      "$gradef", "$labels", "$loadarrays", "$loadfile", "$new", "$numerval", "$options",
+      "$ordergreat", "$orderless", "$printfile", "$printprops", "$product", "%product",
+      "$properties", "$propvars", "$rearray", "$remarray", "$remfunction", "$remove",
+      "$remvalue", "$setup_autoload", "$sum", "%sum", "$translate", "$writefile",
+    ] {
     transm__def_same_tr(sym(name), q_d_alias)
   }
 }

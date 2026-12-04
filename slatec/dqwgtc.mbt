@@ -2,10 +2,16 @@
 // src/numerical/slatec/dqwgtc.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQWGTC (numerical/slatec/dqwgtc.lisp).
-pub fn dqwgtc(x : Double, c : Double, p2 : Double, p3 : Double, p4 : Double, kp : Int) -> Double {
+pub fn dqwgtc(
+  x : Double,
+  c : Double,
+  p2 : Double,
+  p3 : Double,
+  p4 : Double,
+  kp : Int32,
+) -> Double {
   let mut dqwgtc_v : Double = 0.0
   dqwgtc_v = 1.0 / (x - c)
   dqwgtc_v

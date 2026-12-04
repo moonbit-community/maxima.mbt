@@ -2,11 +2,10 @@
 // share/odepack/src/dls001.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 // Fortran COMMON /DLS001/
 
 ///|
 let dls001_part_0 : FixedArray[Double] = FixedArray::make(218, 0.0)
 
 ///|
-let dls001_part_1 : FixedArray[Int] = FixedArray::make(37, 0)
+let dls001_part_1 : FixedArray[Int32] = FixedArray::make(37, 0)

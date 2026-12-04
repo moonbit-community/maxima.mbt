@@ -14,15 +14,15 @@
 
 ///|
 /// Scheduled timers: (id, deadline in ms of wall time, action).
-let share_timeout__timers : Array[(Int, UInt64, () -> Unit raise)] = []
+let share_timeout__timers : Array[(Int32, UInt64, () -> Unit raise)] = []
 
 ///|
-let share_timeout__next_id : Ref[Int] = { val: 0 }
+let share_timeout__next_id : Ref[Int32] = { val: 0, }
 
 ///|
 /// Earliest deadline of the scheduled timers, 0 when there is none. Read by
 /// `meval1` on every evaluation, so it must stay cheap.
-let share_timeout__deadline : Ref[UInt64] = { val: 0UL }
+let share_timeout__deadline : Ref[UInt64] = { val: 0UL, }
 
 ///|
 fn share_timeout__recompute_deadline() -> Unit {
@@ -40,7 +40,7 @@ fn share_timeout__recompute_deadline() -> Unit {
 fn share_timeout__schedule(
   seconds : Value,
   action : () -> Unit raise,
-) -> Int raise {
+) -> Int32 raise {
   let secs = to_double(seconds)
   let ms = if secs <= 0.0 { 0UL } else { (secs * 1000.0).to_uint64() }
   let id = share_timeout__next_id.val
@@ -52,7 +52,7 @@ fn share_timeout__schedule(
 
 ///|
 /// sb-ext:unschedule-timer.
-fn share_timeout__unschedule(id : Int) -> Unit {
+fn share_timeout__unschedule(id : Int32) -> Unit {
   for i, tm in share_timeout__timers {
     if tm.0 == id {
       share_timeout__timers.remove(i) |> ignore

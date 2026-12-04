@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zhetd2.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zhetd2_one : Complex = cplx(1.0, 0.0)
 
@@ -14,19 +13,32 @@ let zhetd2_half : Complex = cplx(0.5, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZHETD2 (share/lapack/{blas,lapack}/zhetd2.lisp).
-pub fn zhetd2(uplo : String, n : Int, a : FixedArray[Complex], a_off : Int, lda : Int, d : FixedArray[Double], d_off : Int, e : FixedArray[Double], e_off : Int, tau : FixedArray[Complex], tau_off : Int, info : Int) -> Int {
+pub fn zhetd2(
+  uplo : String,
+  n : Int32,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  d : FixedArray[Double],
+  d_off : Int32,
+  e : FixedArray[Double],
+  e_off : Int32,
+  tau : FixedArray[Complex],
+  tau_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
   let mut alpha : Complex = cplx(0.0, 0.0)
   let mut taui : Complex = cplx(0.0, 0.0)
-  let mut i : Int = 0
+  let mut i : Int32 = 0
   let mut upper : Bool = false
   info = 0
   upper = lsame(uplo, "U")
-  if !upper && !(lsame(uplo, "L")) {
+  if !upper && !lsame(uplo, "L") {
     info = -1
   } else if n < 0 {
     info = -2
-  } else if lda < (i_max(1, n)) {
+  } else if lda < i_max(1, n) {
     info = -4
   }
   if info != 0 {
@@ -37,57 +49,169 @@ pub fn zhetd2(uplo : String, n : Int, a : FixedArray[Complex], a_off : Int, lda 
     return info
   }
   if upper {
-    a[a_off + ((n - 1) + lda * (n - 1))] = cplx(a[a_off + ((n - 1) + lda * (n - 1))].re, 0.0)
-    let mut cnt2 = i_max(0, (1 - (n + (-1)) + -1) / -1)
-    i = n + (-1)
+    a[a_off + (n - 1 + lda * (n - 1))] = cplx(
+      a[a_off + (n - 1 + lda * (n - 1))].re,
+      0.0,
+    )
+    let mut cnt2 = i_max(0, (1 - (n + -1) + -1) / -1)
+    i = n + -1
     while cnt2 > 0 {
-      alpha = a[a_off + ((i - 1) + lda * ((i + 1) - 1))]
-      let (mv3, mv4) = zlarfg(i, alpha, a, a_off + ((1 - 1) + lda * ((i + 1) - 1)), 1, taui)
+      alpha = a[a_off + (i - 1 + lda * (i + 1 - 1))]
+      let (mv3, mv4) = zlarfg(
+        i,
+        alpha,
+        a,
+        a_off + (1 - 1 + lda * (i + 1 - 1)),
+        1,
+        taui,
+      )
       alpha = mv3
       taui = mv4
       e[e_off + (i - 1)] = alpha.re
       if !c_eq(taui, zhetd2_zero) {
-        a[a_off + ((i - 1) + lda * ((i + 1) - 1))] = zhetd2_one
-        zhemv(uplo, i, taui, a, a_off, lda, a, a_off + ((1 - 1) + lda * ((i + 1) - 1)), 1, zhetd2_zero, tau, tau_off, 1)
-        alpha = c_mul(c_mul(c_neg(zhetd2_half), taui), zdotc(i, tau, tau_off, 1, a, a_off + ((1 - 1) + lda * ((i + 1) - 1)), 1))
-        zaxpy(i, alpha, a, a_off + ((1 - 1) + lda * ((i + 1) - 1)), 1, tau, tau_off, 1)
-        zher2(uplo, i, c_neg(zhetd2_one), a, a_off + ((1 - 1) + lda * ((i + 1) - 1)), 1, tau, tau_off, 1, a, a_off, lda)
+        a[a_off + (i - 1 + lda * (i + 1 - 1))] = zhetd2_one
+        zhemv(
+          uplo,
+          i,
+          taui,
+          a,
+          a_off,
+          lda,
+          a,
+          a_off + (1 - 1 + lda * (i + 1 - 1)),
+          1,
+          zhetd2_zero,
+          tau,
+          tau_off,
+          1,
+        )
+        alpha = c_mul(
+          c_mul(c_neg(zhetd2_half), taui),
+          zdotc(i, tau, tau_off, 1, a, a_off + (1 - 1 + lda * (i + 1 - 1)), 1),
+        )
+        zaxpy(
+          i,
+          alpha,
+          a,
+          a_off + (1 - 1 + lda * (i + 1 - 1)),
+          1,
+          tau,
+          tau_off,
+          1,
+        )
+        zher2(
+          uplo,
+          i,
+          c_neg(zhetd2_one),
+          a,
+          a_off + (1 - 1 + lda * (i + 1 - 1)),
+          1,
+          tau,
+          tau_off,
+          1,
+          a,
+          a_off,
+          lda,
+        )
       } else {
-        a[a_off + ((i - 1) + lda * (i - 1))] = cplx(a[a_off + ((i - 1) + lda * (i - 1))].re, 0.0)
+        a[a_off + (i - 1 + lda * (i - 1))] = cplx(
+          a[a_off + (i - 1 + lda * (i - 1))].re,
+          0.0,
+        )
       }
-      a[a_off + ((i - 1) + lda * ((i + 1) - 1))] = cplx(e[e_off + (i - 1)], 0.0)
-      d[d_off + ((i + 1) - 1)] = a[a_off + (((i + 1) - 1) + lda * ((i + 1) - 1))].re
+      a[a_off + (i - 1 + lda * (i + 1 - 1))] = cplx(e[e_off + (i - 1)], 0.0)
+      d[d_off + (i + 1 - 1)] = a[a_off + (i + 1 - 1 + lda * (i + 1 - 1))].re
       tau[tau_off + (i - 1)] = taui
-      i = i + (-1)
+      i = i + -1
       cnt2 = cnt2 - 1
     }
-    d[d_off + (1 - 1)] = a[a_off + ((1 - 1) + lda * (1 - 1))].re
+    d[d_off + (1 - 1)] = a[a_off + (1 - 1 + lda * (1 - 1))].re
   } else {
-    a[a_off + ((1 - 1) + lda * (1 - 1))] = cplx(a[a_off + ((1 - 1) + lda * (1 - 1))].re, 0.0)
-    let mut cnt5 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+    a[a_off + (1 - 1 + lda * (1 - 1))] = cplx(
+      a[a_off + (1 - 1 + lda * (1 - 1))].re,
+      0.0,
+    )
+    let mut cnt5 = i_max(0, (n + -1 - 1 + 1) / 1)
     i = 1
     while cnt5 > 0 {
-      alpha = a[a_off + (((i + 1) - 1) + lda * (i - 1))]
-      let (mv6, mv7) = zlarfg((n - i), alpha, a, a_off + (((i_min((i + 2), n)) - 1) + lda * (i - 1)), 1, taui)
+      alpha = a[a_off + (i + 1 - 1 + lda * (i - 1))]
+      let (mv6, mv7) = zlarfg(
+        n - i,
+        alpha,
+        a,
+        a_off + (i_min(i + 2, n) - 1 + lda * (i - 1)),
+        1,
+        taui,
+      )
       alpha = mv6
       taui = mv7
       e[e_off + (i - 1)] = alpha.re
       if !c_eq(taui, zhetd2_zero) {
-        a[a_off + (((i + 1) - 1) + lda * (i - 1))] = zhetd2_one
-        zhemv(uplo, (n - i), taui, a, a_off + (((i + 1) - 1) + lda * ((i + 1) - 1)), lda, a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1, zhetd2_zero, tau, tau_off + (i - 1), 1)
-        alpha = c_mul(c_mul(c_neg(zhetd2_half), taui), zdotc((n - i), tau, tau_off + (i - 1), 1, a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1))
-        zaxpy((n - i), alpha, a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1, tau, tau_off + (i - 1), 1)
-        zher2(uplo, (n - i), c_neg(zhetd2_one), a, a_off + (((i + 1) - 1) + lda * (i - 1)), 1, tau, tau_off + (i - 1), 1, a, a_off + (((i + 1) - 1) + lda * ((i + 1) - 1)), lda)
+        a[a_off + (i + 1 - 1 + lda * (i - 1))] = zhetd2_one
+        zhemv(
+          uplo,
+          n - i,
+          taui,
+          a,
+          a_off + (i + 1 - 1 + lda * (i + 1 - 1)),
+          lda,
+          a,
+          a_off + (i + 1 - 1 + lda * (i - 1)),
+          1,
+          zhetd2_zero,
+          tau,
+          tau_off + (i - 1),
+          1,
+        )
+        alpha = c_mul(
+          c_mul(c_neg(zhetd2_half), taui),
+          zdotc(
+            n - i,
+            tau,
+            tau_off + (i - 1),
+            1,
+            a,
+            a_off + (i + 1 - 1 + lda * (i - 1)),
+            1,
+          ),
+        )
+        zaxpy(
+          n - i,
+          alpha,
+          a,
+          a_off + (i + 1 - 1 + lda * (i - 1)),
+          1,
+          tau,
+          tau_off + (i - 1),
+          1,
+        )
+        zher2(
+          uplo,
+          n - i,
+          c_neg(zhetd2_one),
+          a,
+          a_off + (i + 1 - 1 + lda * (i - 1)),
+          1,
+          tau,
+          tau_off + (i - 1),
+          1,
+          a,
+          a_off + (i + 1 - 1 + lda * (i + 1 - 1)),
+          lda,
+        )
       } else {
-        a[a_off + (((i + 1) - 1) + lda * ((i + 1) - 1))] = cplx(a[a_off + (((i + 1) - 1) + lda * ((i + 1) - 1))].re, 0.0)
+        a[a_off + (i + 1 - 1 + lda * (i + 1 - 1))] = cplx(
+          a[a_off + (i + 1 - 1 + lda * (i + 1 - 1))].re,
+          0.0,
+        )
       }
-      a[a_off + (((i + 1) - 1) + lda * (i - 1))] = cplx(e[e_off + (i - 1)], 0.0)
-      d[d_off + (i - 1)] = a[a_off + ((i - 1) + lda * (i - 1))].re
+      a[a_off + (i + 1 - 1 + lda * (i - 1))] = cplx(e[e_off + (i - 1)], 0.0)
+      d[d_off + (i - 1)] = a[a_off + (i - 1 + lda * (i - 1))].re
       tau[tau_off + (i - 1)] = taui
       i = i + 1
       cnt5 = cnt5 - 1
     }
-    d[d_off + (n - 1)] = a[a_off + ((n - 1) + lda * (n - 1))].re
+    d[d_off + (n - 1)] = a[a_off + (n - 1 + lda * (n - 1))].re
   }
   info
 }

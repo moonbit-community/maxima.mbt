@@ -2,10 +2,70 @@
 // share/odepack/src/dspiom.lisp (f2cl translation of ODEPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from ODEPACK routine DSPIOM (share/odepack/src/dspiom.lisp).
-pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf : FixedArray[Double], savf_off : Int, b : FixedArray[Double], b_off : Int, wght : FixedArray[Double], wght_off : Int, n : Int, maxl : Int, kmp : Int, delta : Double, hl0 : Double, jpre : Int, mnewt : Int, f : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int) -> Unit raise, psol : (FixedArray[Int], Double, FixedArray[Double], Int, FixedArray[Double], Int, FixedArray[Double], Int, Double, FixedArray[Double], Int, FixedArray[Int], Int, FixedArray[Double], Int, Int, Int) -> Int raise, npsl : Int, x : FixedArray[Double], x_off : Int, v : FixedArray[Double], v_off : Int, hes : FixedArray[Double], hes_off : Int, ipvt : FixedArray[Int], ipvt_off : Int, liom : Int, wp : FixedArray[Double], wp_off : Int, iwp : FixedArray[Int], iwp_off : Int, wk : FixedArray[Double], wk_off : Int, iflag : Int) -> (Double, Int, Int, Int, Double, Double, Int, Int, Int) raise {
+pub fn dspiom(
+  neq : FixedArray[Int32],
+  tn : Double,
+  y : FixedArray[Double],
+  savf : FixedArray[Double],
+  savf_off : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  wght : FixedArray[Double],
+  wght_off : Int32,
+  n : Int32,
+  maxl : Int32,
+  kmp : Int32,
+  delta : Double,
+  hl0 : Double,
+  jpre : Int32,
+  mnewt : Int32,
+  f : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+  ) -> Unit raise,
+  psol : (
+    FixedArray[Int32],
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Double,
+    FixedArray[Double],
+    Int32,
+    FixedArray[Int32],
+    Int32,
+    FixedArray[Double],
+    Int32,
+    Int32,
+    Int32,
+  ) -> Int32 raise,
+  npsl : Int32,
+  x : FixedArray[Double],
+  x_off : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  hes : FixedArray[Double],
+  hes_off : Int32,
+  ipvt : FixedArray[Int32],
+  ipvt_off : Int32,
+  liom : Int32,
+  wp : FixedArray[Double],
+  wp_off : Int32,
+  iwp : FixedArray[Int32],
+  iwp_off : Int32,
+  wk : FixedArray[Double],
+  wk_off : Int32,
+  iflag : Int32,
+) -> (Double, Int32, Int32, Int32, Double, Double, Int32, Int32, Int32) raise {
   let mut tn = tn
   let mut n = n
   let mut maxl = maxl
@@ -21,13 +81,13 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
   let mut rho : Double = 0.0
   let mut snormw : Double = 0.0
   let mut tem : Double = 0.0
-  let mut i : Int = 0
-  let mut ier : Int = 0
-  let mut info : Int = 0
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut ll : Int = 0
-  let mut lm1 : Int = 0
+  let mut i : Int32 = 0
+  let mut ier : Int32 = 0
+  let mut info : Int32 = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ll : Int32 = 0
+  let mut lm1 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -38,7 +98,8 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          v[v_off + ((i - 1) + n * (1 - 1))] = b[b_off + (i - 1)] * wght[wght_off + (i - 1)]
+          v[v_off + (i - 1 + n * (1 - 1))] = b[b_off + (i - 1)] *
+            wght[wght_off + (i - 1)]
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -67,11 +128,14 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
       }
       2 => {
         ier = 0
-        if (jpre == 0) || (jpre == 2) {
+        if jpre == 0 || jpre == 2 {
           pc2 = 3
           continue tb1~
         }
-        let mv5 = psol(neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off, b, b_off, 1, ier)
+        let mv5 = psol(
+          neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off,
+          b, b_off, 1, ier,
+        )
         ier = mv5
         npsl = 1
         if ier != 0 {
@@ -81,7 +145,8 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
         let mut cnt6 = i_max(0, (n - 1 + 1) / 1)
         i = 1
         while cnt6 > 0 {
-          v[v_off + ((i - 1) + n * (1 - 1))] = b[b_off + (i - 1)] * wght[wght_off + (i - 1)]
+          v[v_off + (i - 1 + n * (1 - 1))] = b[b_off + (i - 1)] *
+            wght[wght_off + (i - 1)]
           i = i + 1
           cnt6 = cnt6 - 1
         }
@@ -92,14 +157,14 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
       }
       3 => {
         tem = 1.0 / bnrm
-        dscal(n, tem, v, v_off + ((1 - 1) + n * (1 - 1)), 1)
+        dscal(n, tem, v, v_off + (1 - 1 + n * (1 - 1)), 1)
         let mut cnt7 = i_max(0, (maxl - 1 + 1) / 1)
         j = 1
         while cnt7 > 0 {
           let mut cnt8 = i_max(0, (maxl - 1 + 1) / 1)
           i = 1
           while cnt8 > 0 {
-            hes[hes_off + ((i - 1) + maxl * (j - 1))] = 0.0
+            hes[hes_off + (i - 1 + maxl * (j - 1))] = 0.0
             i = i + 1
             cnt8 = cnt8 - 1
           }
@@ -115,7 +180,32 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
             match pc11 {
               0 => {
                 liom = ll
-                let (mv12, mv13, mv14) = datv(neq, y, savf, savf_off, v, v_off + ((1 - 1) + n * (ll - 1)), wght, wght_off, x, x_off, f, psol, v, v_off + ((1 - 1) + n * ((ll + 1) - 1)), wk, wk_off, wp, wp_off, iwp, iwp_off, hl0, jpre, ier, npsl)
+                let (mv12, mv13, mv14) = datv(
+                  neq,
+                  y,
+                  savf,
+                  savf_off,
+                  v,
+                  v_off + (1 - 1 + n * (ll - 1)),
+                  wght,
+                  wght_off,
+                  x,
+                  x_off,
+                  f,
+                  psol,
+                  v,
+                  v_off + (1 - 1 + n * (ll + 1 - 1)),
+                  wk,
+                  wk_off,
+                  wp,
+                  wp_off,
+                  iwp,
+                  iwp_off,
+                  hl0,
+                  jpre,
+                  ier,
+                  npsl,
+                )
                 hl0 = mv12
                 ier = mv13
                 npsl = mv14
@@ -123,13 +213,27 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
                   pc2 = 8
                   continue tb1~
                 }
-                let mv15 = dorthog(v, v_off + ((1 - 1) + n * ((ll + 1) - 1)), v, v_off, hes, hes_off, n, ll, maxl, kmp, snormw)
+                let mv15 = dorthog(
+                  v,
+                  v_off + (1 - 1 + n * (ll + 1 - 1)),
+                  v,
+                  v_off,
+                  hes,
+                  hes_off,
+                  n,
+                  ll,
+                  maxl,
+                  kmp,
+                  snormw,
+                )
                 snormw = mv15
-                let mv16 = dhefa(hes, hes_off, maxl, ll, ipvt, ipvt_off, info, ll)
+                let mv16 = dhefa(
+                  hes, hes_off, maxl, ll, ipvt, ipvt_off, info, ll,
+                )
                 info = mv16
                 lm1 = ll - 1
-                if (ll > 1) && (ipvt[ipvt_off + (lm1 - 1)] == lm1) {
-                  prod = prod * hes[hes_off + ((ll - 1) + maxl * (lm1 - 1))]
+                if ll > 1 && ipvt[ipvt_off + (lm1 - 1)] == lm1 {
+                  prod = prod * hes[hes_off + (ll - 1 + maxl * (lm1 - 1))]
                 }
                 if info != ll {
                   pc11 = 1
@@ -147,7 +251,9 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
                 continue tb10~
               }
               1 => {
-                rho = (bnrm * snormw) * (d_abs((prod / hes[hes_off + ((ll - 1) + maxl * (ll - 1))])))
+                rho = bnrm *
+                  snormw *
+                  d_abs(prod / hes[hes_off + (ll - 1 + maxl * (ll - 1))])
                 if rho <= delta {
                   pc2 = 7
                   continue tb1~
@@ -160,9 +266,9 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
                 continue tb10~
               }
               2 => {
-                hes[hes_off + (((ll + 1) - 1) + maxl * (ll - 1))] = snormw
+                hes[hes_off + (ll + 1 - 1 + maxl * (ll - 1))] = snormw
                 tem = 1.0 / snormw
-                dscal(n, tem, v, v_off + ((1 - 1) + n * ((ll + 1) - 1)), 1)
+                dscal(n, tem, v, v_off + (1 - 1 + n * (ll + 1 - 1)), 1)
                 break tb10~
               }
               _ => panic()
@@ -179,7 +285,7 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
           pc2 = 6
           continue tb1~
         }
-        if (rho <= bnrm) && (mnewt == 0) {
+        if rho <= bnrm && mnewt == 0 {
           pc2 = 6
           continue tb1~
         }
@@ -216,7 +322,16 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
         let mut cnt19 = i_max(0, (ll - 1 + 1) / 1)
         i = 1
         while cnt19 > 0 {
-          daxpy(n, b[b_off + (i - 1)], v, v_off + ((1 - 1) + n * (i - 1)), 1, x, x_off, 1)
+          daxpy(
+            n,
+            b[b_off + (i - 1)],
+            v,
+            v_off + (1 - 1 + n * (i - 1)),
+            1,
+            x,
+            x_off,
+            1,
+          )
           i = i + 1
           cnt19 = cnt19 - 1
         }
@@ -230,7 +345,10 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
         if jpre <= 1 {
           return (tn, n, maxl, kmp, delta, hl0, npsl, liom, iflag)
         }
-        let mv21 = psol(neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off, x, x_off, 2, ier)
+        let mv21 = psol(
+          neq, tn, y, 0, savf, savf_off, wk, wk_off, hl0, wp, wp_off, iwp, iwp_off,
+          x, x_off, 2, ier,
+        )
         ier = mv21
         npsl = npsl + 1
         if ier != 0 {
@@ -248,9 +366,7 @@ pub fn dspiom(neq : FixedArray[Int], tn : Double, y : FixedArray[Double], savf :
         }
         return (tn, n, maxl, kmp, delta, hl0, npsl, liom, iflag)
       }
-      9 => {
-        return (tn, n, maxl, kmp, delta, hl0, npsl, liom, iflag)
-      }
+      9 => return (tn, n, maxl, kmp, delta, hl0, npsl, liom, iflag)
       _ => panic()
     }
   }

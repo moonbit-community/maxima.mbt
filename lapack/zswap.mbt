@@ -2,13 +2,20 @@
 // share/lapack/{blas,lapack}/zswap.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine ZSWAP (share/lapack/{blas,lapack}/zswap.lisp).
-pub fn zswap(n : Int, zx : FixedArray[Complex], zx_off : Int, incx : Int, zy : FixedArray[Complex], zy_off : Int, incy : Int) -> Unit {
-  let mut i : Int = 0
-  let mut ix : Int = 0
-  let mut iy : Int = 0
+pub fn zswap(
+  n : Int32,
+  zx : FixedArray[Complex],
+  zx_off : Int32,
+  incx : Int32,
+  zy : FixedArray[Complex],
+  zy_off : Int32,
+  incy : Int32,
+) -> Unit {
+  let mut i : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut iy : Int32 = 0
   let mut ztemp : Complex = cplx(0.0, 0.0)
   let mut pc2 = 0
   tb1~: while true {
@@ -17,17 +24,17 @@ pub fn zswap(n : Int, zx : FixedArray[Complex], zx_off : Int, incx : Int, zy : F
         if n <= 0 {
           return
         }
-        if (incx == 1) && (incy == 1) {
+        if incx == 1 && incy == 1 {
           pc2 = 1
           continue tb1~
         }
         ix = 1
         iy = 1
         if incx < 0 {
-          ix = ((1 - n) * incx) + 1
+          ix = (1 - n) * incx + 1
         }
         if incy < 0 {
-          iy = ((1 - n) * incy) + 1
+          iy = (1 - n) * incy + 1
         }
         let mut cnt3 = i_max(0, (n - 1 + 1) / 1)
         i = 1
@@ -54,9 +61,7 @@ pub fn zswap(n : Int, zx : FixedArray[Complex], zx_off : Int, incx : Int, zy : F
         }
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

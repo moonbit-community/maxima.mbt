@@ -26,7 +26,7 @@ fn ifactor__say(ctl : String, args : Array[Value]) -> Unit raise {
 }
 
 ///|
-fn ifactor__diff(i : Int) -> Value raise {
+fn ifactor__diff(i : Int32) -> Value raise {
   aref1(symval(q_ear_prime_diffs), i)
 }
 
@@ -54,7 +54,8 @@ fn d_ifactors(n : Value) -> Value raise {
   }
   ok = ok && plusp(n)
   if !ok {
-    merr("ifactors: argument must be a positive integer; found: ~M", [n]) |> ignore
+    merr("ifactors: argument must be a positive integer; found: ~M", [n])
+    |> ignore
   }
   let b = bind(q_d_intfaclim, Nil)
   defer unbind(b)
@@ -336,7 +337,7 @@ fn big_prime_var(y : Value, n : Value, bound : Value) -> Value raise {
   let mut q : Value = Fix(3L)
   let mut count = 1
   let mut d : Value = Fix(0L)
-  for i in 1..=half {
+  for i in 1..<=half {
     x[i] = num_mod(num_mul(y2, x[i - 1]), n)
   }
   y = power_mod(y, q, n)
@@ -364,7 +365,7 @@ fn big_prime_var(y : Value, n : Value, bound : Value) -> Value raise {
 ///|
 /// Pollard's p-1 factoring algorithm: in general a prime factor p of x is
 /// found, if p-1 is a product of prime powers q^k <= lim.
-fn get_one_factor_p_1(n : Value, lim? : Value = Fix(16000L)) -> Value raise {
+fn get_one_factor_p_1(n : Value, lim~ : Value = Fix(16000L)) -> Value raise {
   let mut base = num_add(Fix(2L), mt_random(num_sub(n, Fix(2L))))
   let anz : Value = Fix(256L)
   let mut d = num_gcd(base, n)
@@ -424,9 +425,10 @@ fn init_prime_diffs(n : Value) -> Value raise {
         set(q_ear_prime_diffs, adjust_array(arr, [nl], initial=Fix(0L)))
         |> ignore
         if ifactor__verbose() {
-          ifactor__say("init-prime-diffs: adjusting *prime-diffs* to size ~d~%", [
-            int(2 * length(symval(q_ear_prime_diffs))),
-          ])
+          ifactor__say(
+            "init-prime-diffs: adjusting *prime-diffs* to size ~d~%",
+            [int(2 * length(symval(q_ear_prime_diffs)))],
+          )
         }
       }
       set(q_ear_prime_diffs_limit, int(q2)) |> ignore
@@ -582,10 +584,7 @@ fn ecm_factor_with_curve(
   //
   let lim2 = num_mul(lim1, Fix(100L))
   let power_after_1 = p
-  let step_size = num_min(
-    num_div(lim1, Fix(2L)),
-    isqrt(num_div(lim2, Fix(2L))),
-  )
+  let step_size = num_min(num_div(lim1, Fix(2L)), isqrt(num_div(lim2, Fix(2L))))
   let d_step_size = num_mul(Fix(2L), step_size)
   let ss = to_int(step_size)
   let power_table : Array[Value] = Array::make(ss + 2, Nil)
@@ -598,7 +597,7 @@ fn ecm_factor_with_curve(
   init_prime_diffs(lim2) |> ignore
   power_table[1] = ecm_square(power_after_1, n, a)
   power_table[2] = ecm_square(power_table[1], n, a)
-  for i in 3..=ss {
+  for i in 3..<=ss {
     power_table[i] = ecm_product(
       power_table[i - 2],
       power_table[1],
@@ -619,7 +618,10 @@ fn ecm_factor_with_curve(
       let pte = power_table[to_int(power_table_pos)]
       let pp1 = car(pte)
       let pp2 = cadr(pte)
-      let coord_diffs = num_mod(num_sub(num_mul(sp1, pp2), num_mul(sp2, pp1)), n)
+      let coord_diffs = num_mod(
+        num_sub(num_mul(sp1, pp2), num_mul(sp2, pp1)),
+        n,
+      )
       buff_prod = num_mod(num_mul(coord_diffs, buff_prod), n)
       let dd = ifactor__diff(prime_diffs_pos)
       q1 = num_add(q1, dd)
@@ -658,10 +660,7 @@ fn get_one_factor_ecm(n : Value) -> Value raise {
     let x = num_mod(expt(u, Fix(3L)), n)
     let z = num_mod(expt(v, Fix(3L)), n)
     let a1 = num_mod(
-      num_mul(
-        expt(num_sub(v, u), Fix(3L)),
-        num_add(num_mul(Fix(3L), u), v),
-      ),
+      num_mul(expt(num_sub(v, u), Fix(3L)), num_add(num_mul(Fix(3L), u), v)),
       n,
     )
     let a2 = num_mod(num_mul(num_mul(Fix(4L), x), v), n)
@@ -670,7 +669,10 @@ fn get_one_factor_ecm(n : Value) -> Value raise {
       return num_gcd(a2, n)
     }
     let a = num_mod(num_mul(a1, a2_inv), n)
-    sigma = num_max(Fix(6L), num_mod(num_add(num_mul(sigma, sigma), Fix(1L)), n))
+    sigma = num_max(
+      Fix(6L),
+      num_mod(num_add(num_mul(sigma, sigma), Fix(1L)), n),
+    )
     if ifactor__verbose() {
       ifactor__say("ECM: trying with curve #~d of ~d (lim=~d)~%", [
         int(i + 1),
@@ -721,14 +723,10 @@ fn d_primep(n : Value) -> Value raise {
 }
 
 ///|
-let ifactor__b1 : Value = from_big(
-  @bigint.BigInt::from_string("318665857834031151167461"),
-)
+let ifactor__b1 : Value = from_big(318665857834031151167461N)
 
 ///|
-let ifactor__b2 : Value = from_big(
-  @bigint.BigInt::from_string("3317044064679887385961981"),
-)
+let ifactor__b2 : Value = from_big(3317044064679887385961981N)
 
 ///|
 fn primep(n : Value) -> Value raise {
@@ -767,9 +765,9 @@ fn primep(n : Value) -> Value raise {
 
 ///|
 /// The first K primes, as a list.
-fn ifactor__bases(k : Int) -> Value {
+fn ifactor__bases(k : Int32) -> Value {
   let ps : Array[Int64] = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]
-  list(ps[0:k].to_array().map(p => Fix(p)))
+  list(ps[0:k].to_owned().map(p => Fix(p)))
 }
 
 ///|
@@ -818,7 +816,7 @@ fn miller_rabin_kernel(
   n : Value,
   q : Value,
   k : Value,
-  x? : Value = Nil,
+  x~ : Value = Nil,
 ) -> Value raise {
   let x = if x is Nil {
     num_add(mt_random(num_sub(n, Fix(2L))), Fix(2L))
@@ -1007,10 +1005,9 @@ fn d_next_prime(n : Value) -> Value raise {
 ///|
 fn d_prev_prime(n : Value) -> Value raise {
   if !(integerp(n) && num_gt(n, Fix(2L))) {
-    merr(
-      "prev_prime: argument must be an integer greater than 2; found: ~M",
-      [n],
-    )
+    merr("prev_prime: argument must be an integer greater than 2; found: ~M", [
+      n,
+    ])
     |> ignore
   }
   if num_le(n, Fix(11L)) {
@@ -1138,7 +1135,10 @@ fn ifactor__boolean_setting(var_ : Value) -> Unit raise {
     lfunc("boolean-setting", args => {
       let v = arg(args, 1)
       if list_member(v, list2(t, Nil)) is Nil {
-        let names = [princ_to_string(stripdollar(t)), princ_to_string(stripdollar(Nil))]
+        let names = [
+          princ_to_string(stripdollar(t)),
+          princ_to_string(stripdollar(Nil)),
+        ]
         mseterr(
           arg(args, 0),
           v,
@@ -1155,35 +1155,38 @@ fn ifactor__boolean_setting(var_ : Value) -> Unit raise {
 
 ///|
 fn init_ifactor() -> Unit raise {
-  for v in [
-    q_d_save_primes, q_d_primep_number_of_tests, q_d_pollard_rho_limit, q_d_pollard_pm1_limit,
-    q_d_pollard_rho_tests, q_d_pollard_pm1_tests, q_d_pollard_rho_limit_step, q_d_pollard_pm1_limit_step,
-    q_d_ecm_number_of_curves, q_d_ecm_limit, q_d_ecm_max_limit, q_d_ecm_limit_delta,
-    q_d_ifactor_verbose, q_d_factors_only,
-  ] {
+  for
+    v in [
+      q_d_save_primes, q_d_primep_number_of_tests, q_d_pollard_rho_limit, q_d_pollard_pm1_limit,
+      q_d_pollard_rho_tests, q_d_pollard_pm1_tests, q_d_pollard_rho_limit_step, q_d_pollard_pm1_limit_step,
+      q_d_ecm_number_of_curves, q_d_ecm_limit, q_d_ecm_max_limit, q_d_ecm_limit_delta,
+      q_d_ifactor_verbose, q_d_factors_only,
+    ] {
     ifactor__defmvar_reset(v)
   }
   for v in [q_d_save_primes, q_d_ifactor_verbose, q_d_factors_only] {
     ifactor__boolean_setting(v)
   }
-  for v in [
-    q_d_primep_number_of_tests, q_d_pollard_rho_limit, q_d_pollard_pm1_limit, q_d_pollard_rho_tests,
-    q_d_pollard_pm1_tests, q_d_pollard_rho_limit_step, q_d_pollard_pm1_limit_step, q_d_ecm_number_of_curves,
-    q_d_ecm_limit, q_d_ecm_max_limit, q_d_ecm_limit_delta,
-  ] {
+  for
+    v in [
+      q_d_primep_number_of_tests, q_d_pollard_rho_limit, q_d_pollard_pm1_limit, q_d_pollard_rho_tests,
+      q_d_pollard_pm1_tests, q_d_pollard_rho_limit_step, q_d_pollard_pm1_limit_step,
+      q_d_ecm_number_of_curves, q_d_ecm_limit, q_d_ecm_max_limit, q_d_ecm_limit_delta,
+    ] {
     ifactor__integer_setting(v)
   }
   defvar_init(q_ear_largest_small_prime, car(last(symval(q_ear_small_primes))))
   defvar_init(q_ear_large_primes, Nil)
-  defvar_init(q_ear_prime_diffs, make_array([100000], initial=Fix(0L), elt="fixnum"))
+  defvar_init(
+    q_ear_prime_diffs,
+    make_array([100000], initial=Fix(0L), elt="fixnum"),
+  )
   defvar_init(
     q_ear_next_prime_ar,
     vector([Fix(0L), Fix(2L), Fix(3L), Fix(5L), Fix(5L), Fix(7L), Fix(7L)]),
   )
   defvar_init(
     q_ear_prev_prime_ar,
-    vector(
-      [0L, 0, 0, 2, 3, 3, 5, 5, 7, 7, 7, 7].map(x => Fix(x)),
-    ),
+    vector([0L, 0, 0, 2, 3, 3, 5, 5, 7, 7, 7, 7].map(x => Fix(x))),
   )
 }

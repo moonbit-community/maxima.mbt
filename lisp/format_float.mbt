@@ -12,9 +12,9 @@
 /// is a single-float.
 priv struct FFloat {
   f : BigInt
-  e : Int
-  digits : Int
-  min_e : Int
+  e : Int32
+  digits : Int32
+  min_e : Int32
   neg : Bool
   zero : Bool
   single : Bool
@@ -68,11 +68,11 @@ fn ffloat_of_single(x : Float) -> FFloat {
 
 ///|
 fn FFloat::abs(self : FFloat) -> FFloat {
-  { ..self, neg: false }
+  { ..self, neg: false, }
 }
 
 ///|
-fn ffloat_pow10(n : Int) -> BigInt {
+fn ffloat_pow10(n : Int32) -> BigInt {
   BigInt::from_int(10).pow(BigInt::from_int(n))
 }
 
@@ -82,9 +82,9 @@ fn ffloat_pow10(n : Int) -> BigInt {
 /// decimal position (relative to the leading digit when RELATIVEP).
 fn ffloat_to_digits(
   x : FFloat,
-  position? : Int? = None,
-  relativep? : Bool = false,
-) -> (Int, String) {
+  position~ : Int32? = None,
+  relativep~ : Bool = false,
+) -> (Int32, String) {
   if x.zero {
     return (0, "0")
   }
@@ -129,7 +129,7 @@ fn ffloat_to_digits(
     mp = two
     mm = BigInt::from_int(1)
   }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let generate = (r0 : BigInt, s : BigInt, mp0 : BigInt, mm0 : BigInt) => {
     let mut r = r0
     let mut mp = mp0
@@ -155,19 +155,19 @@ fn ffloat_to_digits(
         } else {
           d + 1
         }
-        sb.write_char(Int::unsafe_to_char(48 + d))
+        sb.write_char(Int32::unsafe_to_char(48 + d))
         break
       }
-      sb.write_char(Int::unsafe_to_char(48 + d))
+      sb.write_char(Int32::unsafe_to_char(48 + d))
     }
   }
   match position {
     None => {
-      let est = (
-        (e + f.bit_length() - 1).to_double() *
-          (@math.ln(2.0) / @math.ln(10.0)) -
-        1.0e-10
-      ).ceil().to_int()
+      let est = ((e + f.bit_length() - 1).to_double() *
+        (@math.ln(2.0) / @math.ln(10.0)) -
+        1.0e-10)
+        .ceil()
+        .to_int()
       let (r, s, mp, mm) = if est >= 0 {
         (r, s * ffloat_pow10(est), mp, mm)
       } else {
@@ -211,11 +211,7 @@ fn ffloat_to_digits(
         position = if lhs < rhs { k - position } else { k - position - 1 }
       }
       // Scale r, s, m+, m- so that x = s*10^position/2 is an integer.
-      let dsc = if position >= 0 {
-        two
-      } else {
-        two * ffloat_pow10(-position)
-      }
+      let dsc = if position >= 0 { two } else { two * ffloat_pow10(-position) }
       r = r * dsc
       s = s * dsc
       mp = mp * dsc
@@ -242,10 +238,10 @@ fn ffloat_to_digits(
         s = s * ten
       }
       while r > mm &&
-            {
+            ({
               let xx = (r + mp) * ten
               xx < s || (!high_ok && xx == s)
-            } {
+            }) {
         k = k - 1
         r = r * ten
         mp = mp * ten
@@ -259,7 +255,7 @@ fn ffloat_to_digits(
 
 ///|
 /// SBCL's FLONUM-EXPONENT.
-fn ffloat_exponent(x : FFloat) -> Int {
+fn ffloat_exponent(x : FFloat) -> Int32 {
   if x.zero {
     1
   } else {
@@ -271,12 +267,12 @@ fn ffloat_exponent(x : FFloat) -> Int {
 /// SBCL's FLONUM-TO-STRING: (string, length, leading-point, trailing-point).
 fn ffloat_to_string(
   x : FFloat,
-  width? : Int? = None,
-  fdigits? : Int? = None,
-  scale? : Int? = None,
-  fmin? : Int? = None,
-  exponent_zero? : Int? = None,
-) -> (String, Int, Bool, Bool) {
+  width~ : Int32? = None,
+  fdigits~ : Int32? = None,
+  scale~ : Int32? = None,
+  fmin~ : Int32? = None,
+  exponent_zero~ : Int32? = None,
+) -> (String, Int32, Bool, Bool) {
   let sc = scale.unwrap_or(0)
   let (e0, string) = match fdigits {
     Some(fd) =>
@@ -299,10 +295,7 @@ fn ffloat_to_string(
             position=Some(if pw < 1 { 1 } else { pw }),
             relativep=true,
           )
-          let fv = ffloat_to_digits(
-            x,
-            position=Some(-(fmin.unwrap_or(0) + sc)),
-          )
+          let fv = ffloat_to_digits(x, position=Some(-(fmin.unwrap_or(0) + sc)))
           if wv.1.length() >= fv.1.length() {
             wv
           } else {
@@ -317,7 +310,7 @@ fn ffloat_to_string(
     None => e0
   }
   let e = if x.zero { e1 } else { e1 + sc }
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   let len = string.length()
   if (e == 0 && exponent_zero is Some(_)) || e > 0 {
     out.write_view(string[:len.min(e)])
@@ -335,7 +328,7 @@ fn ffloat_to_string(
     }
   } else {
     out.write_char('.')
-    for _ in 0..<(-e) {
+    for _ in 0..<-e {
       out.write_char('0')
     }
     match fdigits {
@@ -372,9 +365,9 @@ fn ffloat_prin1(x : FFloat) -> String {
 fn ffloat_fixed_aux(
   sb : StringBuilder,
   x : FFloat,
-  w : Int?,
-  d : Int?,
-  k : Int?,
+  w : Int32?,
+  d : Int32?,
+  k : Int32?,
   ovf : Char?,
   pad : Char,
   atsign : Bool,
@@ -450,10 +443,10 @@ fn ffloat_fixed_aux(
 fn ffloat_exp_aux(
   sb : StringBuilder,
   x : FFloat,
-  w : Int?,
-  d : Int?,
-  e : Int?,
-  k : Int,
+  w : Int32?,
+  d : Int32?,
+  e : Int32?,
+  k : Int32,
   ovf : Char?,
   pad : Char,
   marker : Char?,
@@ -563,10 +556,10 @@ fn ffloat_exp_aux(
 fn ffloat_general_aux(
   sb : StringBuilder,
   x : FFloat,
-  w : Int?,
-  d : Int?,
-  e : Int?,
-  k : Int?,
+  w : Int32?,
+  d : Int32?,
+  e : Int32?,
+  k : Int32?,
   ovf : Char?,
   pad : Char,
   marker : Char?,
@@ -606,7 +599,18 @@ fn ffloat_general_aux(
       sb.write_char(ch)
     }
   } else {
-    ffloat_exp_aux(sb, x, w, Some(d), e, k.unwrap_or(1), ovf, pad, marker, atsign)
+    ffloat_exp_aux(
+      sb,
+      x,
+      w,
+      Some(d),
+      e,
+      k.unwrap_or(1),
+      ovf,
+      pad,
+      marker,
+      atsign,
+    )
   }
 }
 
@@ -623,7 +627,7 @@ fn ffloat_of_value(v : Value) -> FFloat? raise LispError {
 }
 
 ///|
-fn fmt_param_int(p : Value?) -> Int? {
+fn fmt_param_int(p : Value?) -> Int32? {
   match p {
     Some(Fix(n)) => Some(n.to_int())
     _ => None
@@ -640,7 +644,12 @@ fn fmt_param_char(p : Value?) -> Char? {
 
 ///|
 /// FORMAT-PRINC with mincol W: the printed argument padded on the right.
-fn fmt_princ_field(sb : StringBuilder, v : Value, w : Int?, pad : Char) -> Unit {
+fn fmt_princ_field(
+  sb : StringBuilder,
+  v : Value,
+  w : Int32?,
+  pad : Char,
+) -> Unit {
   let s = princ_to_string(v)
   sb.write_string(s)
   match w {
@@ -655,7 +664,7 @@ fn fmt_princ_field(sb : StringBuilder, v : Value, w : Int?, pad : Char) -> Unit 
 ///|
 /// Write `(decimal-string number)` right-justified in W (FORMAT-WRITE-FIELD
 /// for complex numbers given to ~F/~E/~G).
-fn fmt_number_field(sb : StringBuilder, v : Value, w : Int?) -> Unit {
+fn fmt_number_field(sb : StringBuilder, v : Value, w : Int32?) -> Unit {
   let s = princ_to_string(v)
   match w {
     Some(wn) =>
@@ -669,7 +678,12 @@ fn fmt_number_field(sb : StringBuilder, v : Value, w : Int?) -> Unit {
 
 ///|
 /// ~w,d,k,ovf,padF
-fn fmt_directive_f(sb : StringBuilder, arg : Value, params : Array[Value?], at : Bool) -> Unit raise LispError {
+fn fmt_directive_f(
+  sb : StringBuilder,
+  arg : Value,
+  params : Array[Value?],
+  at : Bool,
+) -> Unit raise LispError {
   let w = fmt_param_int(params.get(0).unwrap_or(None))
   let d = fmt_param_int(params.get(1).unwrap_or(None))
   let k = fmt_param_int(params.get(2).unwrap_or(None))
@@ -688,7 +702,12 @@ fn fmt_directive_f(sb : StringBuilder, arg : Value, params : Array[Value?], at :
 
 ///|
 /// ~w,d,e,k,ovf,pad,markE
-fn fmt_directive_e(sb : StringBuilder, arg : Value, params : Array[Value?], at : Bool) -> Unit raise LispError {
+fn fmt_directive_e(
+  sb : StringBuilder,
+  arg : Value,
+  params : Array[Value?],
+  at : Bool,
+) -> Unit raise LispError {
   let w = fmt_param_int(params.get(0).unwrap_or(None))
   let d = fmt_param_int(params.get(1).unwrap_or(None))
   let e = fmt_param_int(params.get(2).unwrap_or(None))
@@ -709,7 +728,12 @@ fn fmt_directive_e(sb : StringBuilder, arg : Value, params : Array[Value?], at :
 
 ///|
 /// ~w,d,e,k,ovf,pad,markG
-fn fmt_directive_g(sb : StringBuilder, arg : Value, params : Array[Value?], at : Bool) -> Unit raise LispError {
+fn fmt_directive_g(
+  sb : StringBuilder,
+  arg : Value,
+  params : Array[Value?],
+  at : Bool,
+) -> Unit raise LispError {
   let w = fmt_param_int(params.get(0).unwrap_or(None))
   let d = fmt_param_int(params.get(1).unwrap_or(None))
   let e = fmt_param_int(params.get(2).unwrap_or(None))

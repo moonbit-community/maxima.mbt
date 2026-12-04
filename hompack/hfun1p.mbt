@@ -2,20 +2,78 @@
 // share/{hompack/lisp,lapack/blas}/hfun1p.lisp (f2cl translation of HOMPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from HOMPACK routine HFUN1P (share/{hompack/lisp,lapack/blas}/hfun1p.lisp).
-pub fn hfun1p(qdg : FixedArray[Double], qdg_off : Int, lambda_ : Double, x : FixedArray[Double], x_off : Int, pdg : FixedArray[Double], pdg_off : Int, cl : FixedArray[Double], cl_off : Int, coef : FixedArray[Double], coef_off : Int, rho_v : FixedArray[Double], rho_v_off : Int, drhox : FixedArray[Double], drhox_off : Int, drhol : FixedArray[Double], drhol_off : Int, xdgm1 : FixedArray[Double], xdgm1_off : Int, xdg : FixedArray[Double], xdg_off : Int, g : FixedArray[Double], g_off : Int, dg : FixedArray[Double], dg_off : Int, pxdgm1 : FixedArray[Double], pxdgm1_off : Int, pxdg : FixedArray[Double], pxdg_off : Int, f_v : FixedArray[Double], f_v_off : Int, df : FixedArray[Double], df_off : Int, xx : FixedArray[Double], xx_off : Int, trm : FixedArray[Double], trm_off : Int, dtrm : FixedArray[Double], dtrm_off : Int, clx : FixedArray[Double], clx_off : Int, dxnp1 : FixedArray[Double], dxnp1_off : Int, n : Int, mmaxt : Int, ideg : FixedArray[Int], ideg_off : Int, numt : FixedArray[Int], numt_off : Int, kdeg : FixedArray[Int], kdeg_off : Int) -> Unit {
+pub fn hfun1p(
+  qdg : FixedArray[Double],
+  qdg_off : Int32,
+  lambda_ : Double,
+  x : FixedArray[Double],
+  x_off : Int32,
+  pdg : FixedArray[Double],
+  pdg_off : Int32,
+  cl : FixedArray[Double],
+  cl_off : Int32,
+  coef : FixedArray[Double],
+  coef_off : Int32,
+  rho_v : FixedArray[Double],
+  rho_v_off : Int32,
+  drhox : FixedArray[Double],
+  drhox_off : Int32,
+  drhol : FixedArray[Double],
+  drhol_off : Int32,
+  xdgm1 : FixedArray[Double],
+  xdgm1_off : Int32,
+  xdg : FixedArray[Double],
+  xdg_off : Int32,
+  g : FixedArray[Double],
+  g_off : Int32,
+  dg : FixedArray[Double],
+  dg_off : Int32,
+  pxdgm1 : FixedArray[Double],
+  pxdgm1_off : Int32,
+  pxdg : FixedArray[Double],
+  pxdg_off : Int32,
+  f_v : FixedArray[Double],
+  f_v_off : Int32,
+  df : FixedArray[Double],
+  df_off : Int32,
+  xx : FixedArray[Double],
+  xx_off : Int32,
+  trm : FixedArray[Double],
+  trm_off : Int32,
+  dtrm : FixedArray[Double],
+  dtrm_off : Int32,
+  clx : FixedArray[Double],
+  clx_off : Int32,
+  dxnp1 : FixedArray[Double],
+  dxnp1_off : Int32,
+  n : Int32,
+  mmaxt : Int32,
+  ideg : FixedArray[Int32],
+  ideg_off : Int32,
+  numt : FixedArray[Int32],
+  numt_off : Int32,
+  kdeg : FixedArray[Int32],
+  kdeg_off : Int32,
+) -> Unit {
   let mut oneml : Double = 0.0
-  let mut j : Int = 0
-  let mut j2 : Int = 0
-  let mut j2m1 : Int = 0
-  let mut k : Int = 0
-  let mut k2 : Int = 0
-  let mut k2m1 : Int = 0
-  gfunp(n, ideg, ideg_off, pdg, pdg_off, qdg, qdg_off, x, x_off, xdgm1, xdgm1_off, xdg, xdg_off, pxdgm1, pxdgm1_off, pxdg, pxdg_off, g, g_off, dg, dg_off)
-  ffunp(n, numt, numt_off, mmaxt, kdeg, kdeg_off, coef, coef_off, cl, cl_off, x, x_off, xx, xx_off, trm, trm_off, dtrm, dtrm_off, clx, clx_off, dxnp1, dxnp1_off, f_v, f_v_off, df, df_off)
-  oneml = ((Float::from_double(1.0)).to_double()) - lambda_
+  let mut j : Int32 = 0
+  let mut j2 : Int32 = 0
+  let mut j2m1 : Int32 = 0
+  let mut k : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut k2m1 : Int32 = 0
+  gfunp(
+    n, ideg, ideg_off, pdg, pdg_off, qdg, qdg_off, x, x_off, xdgm1, xdgm1_off, xdg,
+    xdg_off, pxdgm1, pxdgm1_off, pxdg, pxdg_off, g, g_off, dg, dg_off,
+  )
+  ffunp(
+    n, numt, numt_off, mmaxt, kdeg, kdeg_off, coef, coef_off, cl, cl_off, x, x_off,
+    xx, xx_off, trm, trm_off, dtrm, dtrm_off, clx, clx_off, dxnp1, dxnp1_off, f_v,
+    f_v_off, df, df_off,
+  )
+  oneml = Float::from_double(1.0).to_double() - lambda_
   let mut cnt2 = i_max(0, (n - 1 + 1) / 1)
   j = 1
   while cnt2 > 0 {
@@ -26,21 +84,36 @@ pub fn hfun1p(qdg : FixedArray[Double], qdg_off : Int, lambda_ : Double, x : Fix
     while cnt3 > 0 {
       k2 = 2 * k
       k2m1 = k2 - 1
-      drhox[drhox_off + ((j2m1 - 1) + (2 * n) * (k2m1 - 1))] = lambda_ * df[df_off + ((1 - 1) + 2 * ((j - 1) + n * (k - 1)))]
-      drhox[drhox_off + ((j2 - 1) + (2 * n) * (k2 - 1))] = drhox[drhox_off + ((j2m1 - 1) + (2 * n) * (k2m1 - 1))]
-      drhox[drhox_off + ((j2 - 1) + (2 * n) * (k2m1 - 1))] = lambda_ * df[df_off + ((2 - 1) + 2 * ((j - 1) + n * (k - 1)))]
-      drhox[drhox_off + ((j2m1 - 1) + (2 * n) * (k2 - 1))] = -drhox[drhox_off + ((j2 - 1) + (2 * n) * (k2m1 - 1))]
+      drhox[drhox_off + (j2m1 - 1 + 2 * n * (k2m1 - 1))] = lambda_ *
+        df[df_off + (1 - 1 + 2 * (j - 1 + n * (k - 1)))]
+      drhox[drhox_off + (j2 - 1 + 2 * n * (k2 - 1))] = drhox[drhox_off +
+        (j2m1 - 1 + 2 * n * (k2m1 - 1))]
+      drhox[drhox_off + (j2 - 1 + 2 * n * (k2m1 - 1))] = lambda_ *
+        df[df_off + (2 - 1 + 2 * (j - 1 + n * (k - 1)))]
+      drhox[drhox_off + (j2m1 - 1 + 2 * n * (k2 - 1))] = -drhox[drhox_off +
+        (j2 - 1 + 2 * n * (k2m1 - 1))]
       k = k + 1
       cnt3 = cnt3 - 1
     }
-    drhox[drhox_off + ((j2m1 - 1) + (2 * n) * (j2m1 - 1))] = drhox[drhox_off + ((j2m1 - 1) + (2 * n) * (j2m1 - 1))] + (oneml * dg[dg_off + ((1 - 1) + 2 * (j - 1))])
-    drhox[drhox_off + ((j2 - 1) + (2 * n) * (j2 - 1))] = drhox[drhox_off + ((j2m1 - 1) + (2 * n) * (j2m1 - 1))]
-    drhox[drhox_off + ((j2 - 1) + (2 * n) * (j2m1 - 1))] = drhox[drhox_off + ((j2 - 1) + (2 * n) * (j2m1 - 1))] + (oneml * dg[dg_off + ((2 - 1) + 2 * (j - 1))])
-    drhox[drhox_off + ((j2m1 - 1) + (2 * n) * (j2 - 1))] = -drhox[drhox_off + ((j2 - 1) + (2 * n) * (j2m1 - 1))]
-    drhol[drhol_off + (j2m1 - 1)] = f_v[f_v_off + ((1 - 1) + 2 * (j - 1))] - g[g_off + ((1 - 1) + 2 * (j - 1))]
-    drhol[drhol_off + (j2 - 1)] = f_v[f_v_off + ((2 - 1) + 2 * (j - 1))] - g[g_off + ((2 - 1) + 2 * (j - 1))]
-    rho_v[rho_v_off + (j2m1 - 1)] = (lambda_ * f_v[f_v_off + ((1 - 1) + 2 * (j - 1))]) + (oneml * g[g_off + ((1 - 1) + 2 * (j - 1))])
-    rho_v[rho_v_off + (j2 - 1)] = (lambda_ * f_v[f_v_off + ((2 - 1) + 2 * (j - 1))]) + (oneml * g[g_off + ((2 - 1) + 2 * (j - 1))])
+    drhox[drhox_off + (j2m1 - 1 + 2 * n * (j2m1 - 1))] = drhox[drhox_off +
+      (j2m1 - 1 + 2 * n * (j2m1 - 1))] +
+      oneml * dg[dg_off + (1 - 1 + 2 * (j - 1))]
+    drhox[drhox_off + (j2 - 1 + 2 * n * (j2 - 1))] = drhox[drhox_off +
+      (j2m1 - 1 + 2 * n * (j2m1 - 1))]
+    drhox[drhox_off + (j2 - 1 + 2 * n * (j2m1 - 1))] = drhox[drhox_off +
+      (j2 - 1 + 2 * n * (j2m1 - 1))] +
+      oneml * dg[dg_off + (2 - 1 + 2 * (j - 1))]
+    drhox[drhox_off + (j2m1 - 1 + 2 * n * (j2 - 1))] = -drhox[drhox_off +
+      (j2 - 1 + 2 * n * (j2m1 - 1))]
+    drhol[drhol_off + (j2m1 - 1)] = f_v[f_v_off + (1 - 1 + 2 * (j - 1))] -
+      g[g_off + (1 - 1 + 2 * (j - 1))]
+    drhol[drhol_off + (j2 - 1)] = f_v[f_v_off + (2 - 1 + 2 * (j - 1))] -
+      g[g_off + (2 - 1 + 2 * (j - 1))]
+    rho_v[rho_v_off + (j2m1 - 1)] = lambda_ *
+      f_v[f_v_off + (1 - 1 + 2 * (j - 1))] +
+      oneml * g[g_off + (1 - 1 + 2 * (j - 1))]
+    rho_v[rho_v_off + (j2 - 1)] = lambda_ * f_v[f_v_off + (2 - 1 + 2 * (j - 1))] +
+      oneml * g[g_off + (2 - 1 + 2 * (j - 1))]
     j = j + 1
     cnt2 = cnt2 - 1
   }

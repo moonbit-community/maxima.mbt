@@ -39,16 +39,10 @@ fn aj(f : Value, j : Value, n : Value) -> Value raise {
   let mut sum = int(0)
   let mut k = int(0)
   while num_le(k, one_minus(n)) {
-    let h = num_mul(
-      num_mul(Flo(3.141592653589793), num_add(k, Flo(0.5))),
-      in_,
-    )
+    let h = num_mul(num_mul(Flo(3.141592653589793), num_add(k, Flo(0.5))), in_)
     sum = num_add(
       sum,
-      num_mul(
-        cachecos(num_mul(h, j)),
-        mapply1(f, list1(cachecos(h)), f, f),
-      ),
+      num_mul(cachecos(num_mul(h, j)), mapply1(f, list1(cachecos(h)), f, f)),
     )
     k = one_plus(k)
   }
@@ -145,7 +139,7 @@ fn d_chebmul(a : Value, b : Value) -> Value raise {
       ans[d] = num_add(ans[d], term)
     }
   }
-  for i in 1..=(la + lb - 2) {
+  for i in 1..<=(la + lb - 2) {
     // not ans[0]
     ans[i] = num_mul(ans[i], Flo(0.5))
   }
@@ -166,10 +160,9 @@ fn d_chebcomp(f : Value, g : Value, n : Value) -> Value raise {
 ///|
 fn d_chebplus(f : Value, g : Value) -> Value raise {
   d_tocheb(
-    lfunc("chebplus", args => num_add(
-      d_cheb_call(f, args[0]),
-      d_cheb_call(g, args[0]),
-    )),
+    lfunc("chebplus", args => {
+      num_add(d_cheb_call(f, args[0]), d_cheb_call(g, args[0]))
+    }),
     int(if length(f) > length(g) { length(f) } else { length(g) }),
   )
 }
@@ -177,10 +170,9 @@ fn d_chebplus(f : Value, g : Value) -> Value raise {
 ///|
 fn d_chebtimes(f : Value, g : Value) -> Value raise {
   d_tocheb(
-    lfunc("chebtimes", args => num_mul(
-      d_cheb_call(f, args[0]),
-      d_cheb_call(g, args[0]),
-    )),
+    lfunc("chebtimes", args => {
+      num_mul(d_cheb_call(f, args[0]), d_cheb_call(g, args[0]))
+    }),
     int(length(f) + length(g) - 1),
   )
 }

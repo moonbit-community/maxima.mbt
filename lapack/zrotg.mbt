@@ -2,10 +2,14 @@
 // share/lapack/{blas,lapack}/zrotg.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine ZROTG (share/lapack/{blas,lapack}/zrotg.lisp).
-pub fn zrotg(ca : Complex, cb : Complex, c : Double, s : Complex) -> (Complex, Double, Complex) {
+pub fn zrotg(
+  ca : Complex,
+  cb : Complex,
+  c : Double,
+  s : Complex,
+) -> (Complex, Double, Complex) {
   let mut ca = ca
   let mut c = c
   let mut s = s
@@ -16,7 +20,7 @@ pub fn zrotg(ca : Complex, cb : Complex, c : Double, s : Complex) -> (Complex, D
   tb1~: while true {
     match pc2 {
       0 => {
-        if (c_abs(ca)) != 0.0 {
+        if c_abs(ca) != 0.0 {
           pc2 = 1
           continue tb1~
         }
@@ -27,21 +31,21 @@ pub fn zrotg(ca : Complex, cb : Complex, c : Double, s : Complex) -> (Complex, D
         continue tb1~
       }
       1 => {
-        scale = (c_abs(ca)) + (c_abs(cb))
-        norm = scale * (f_sqrt(((d_sq(c_abs(c_div(ca, cplx(scale, 0.0))))) + (d_sq(c_abs(c_div(cb, cplx(scale, 0.0))))))))
+        scale = c_abs(ca) + c_abs(cb)
+        norm = scale *
+          f_sqrt(
+            d_sq(c_abs(c_div(ca, cplx(scale, 0.0)))) +
+            d_sq(c_abs(c_div(cb, cplx(scale, 0.0)))),
+          )
         alpha = c_div(ca, cplx(c_abs(ca), 0.0))
-        c = (c_abs(ca)) / norm
+        c = c_abs(ca) / norm
         s = c_div(c_mul(alpha, c_conj(cb)), cplx(norm, 0.0))
         ca = c_mul_d(alpha, norm)
         pc2 = 2
         continue tb1~
       }
-      2 => {
-        return (ca, c, s)
-      }
-      3 => {
-        return (ca, c, s)
-      }
+      2 => return (ca, c, s)
+      3 => return (ca, c, s)
       _ => panic()
     }
   }

@@ -2,7 +2,6 @@
 // src/numerical/slatec/zbesi.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zbesi_pi_ : Double = 3.141592653589793
 
@@ -14,15 +13,25 @@ let zbesi_conei : Double = 0.0
 
 ///|
 /// Translated from SLATEC routine ZBESI (numerical/slatec/zbesi.lisp).
-pub fn zbesi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : FixedArray[Double], cyi : FixedArray[Double], nz : Int, ierr : Int) -> (Int, Int) {
+pub fn zbesi(
+  zr : Double,
+  zi : Double,
+  fnu : Double,
+  kode : Int32,
+  n : Int32,
+  cyr : FixedArray[Double],
+  cyi : FixedArray[Double],
+  nz : Int32,
+  ierr : Int32,
+) -> (Int32, Int32) {
   let mut nz = nz
   let mut ierr = ierr
-  let mut i : Int = 0
-  let mut inu : Int = 0
-  let mut k : Int = 0
-  let mut k1 : Int = 0
-  let mut k2 : Int = 0
-  let mut nn : Int = 0
+  let mut i : Int32 = 0
+  let mut inu : Int32 = 0
+  let mut k : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut nn : Int32 = 0
   let mut aa : Double = 0.0
   let mut alim : Double = 0.0
   let mut arg : Double = 0.0
@@ -53,7 +62,7 @@ pub fn zbesi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         if fnu < 0.0 {
           ierr = 1
         }
-        if (kode < 1) || (kode > 2) {
+        if kode < 1 || kode > 2 {
           ierr = 1
         }
         if n < 1 {
@@ -67,18 +76,18 @@ pub fn zbesi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         k2 = i1mach(16)
         r1m5 = d1mach(5)
         k = i_min(i_abs(k1), i_abs(k2))
-        elim = 2.303 * (((k.to_double()) * r1m5) - 3.0)
-        k1 = (i1mach(14)) - 1
-        aa = r1m5 * (k1.to_double())
+        elim = 2.303 * (k.to_double() * r1m5 - 3.0)
+        k1 = i1mach(14) - 1
+        aa = r1m5 * k1.to_double()
         dig = d_min(aa, 18.0)
         aa = aa * 2.303
-        alim = elim + (d_max(-aa, (-41.45)))
-        rl = (1.2 * dig) + 3.0
-        fnul = 10.0 + (6.0 * (dig - 3.0))
+        alim = elim + d_max(-aa, -41.45)
+        rl = 1.2 * dig + 3.0
+        fnul = 10.0 + 6.0 * (dig - 3.0)
         az = zabs(zr, zi)
-        fn_ = fnu + ((n - 1).to_double())
+        fn_ = fnu + (n - 1).to_double()
         aa = 0.5 / tol
-        bb = (i1mach9_as_double()) * 0.5
+        bb = i1mach9_as_double() * 0.5
         aa = d_min(aa, bb)
         if az > aa {
           pc2 = 4
@@ -106,13 +115,13 @@ pub fn zbesi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         znr = -zr
         zni = -zi
         inu = f_int(fnu)
-        arg = (fnu - (inu.to_double())) * zbesi_pi_
+        arg = (fnu - inu.to_double()) * zbesi_pi_
         if zi < 0.0 {
           arg = -arg
         }
         csgnr = f_cos(arg)
         csgni = f_sin(arg)
-        if (i_mod(inu, 2)) == 0 {
+        if i_mod(inu, 2) == 0 {
           pc2 = 1
           continue tb1~
         }
@@ -122,7 +131,9 @@ pub fn zbesi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         continue tb1~
       }
       1 => {
-        let mv3 = zbinu(znr, zni, fnu, kode, n, cyr, cyi, nz, rl, fnul, tol, elim, alim)
+        let mv3 = zbinu(
+          znr, zni, fnu, kode, n, cyr, cyi, nz, rl, fnul, tol, elim, alim,
+        )
         nz = mv3
         if nz < 0 {
           pc2 = 2
@@ -136,7 +147,7 @@ pub fn zbesi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
           return (nz, ierr)
         }
         rtol = 1.0 / tol
-        ascle = ((d1mach(1)) * rtol) * 1000.0
+        ascle = d1mach(1) * rtol * 1000.0
         let mut cnt4 = i_max(0, (nn - 1 + 1) / 1)
         i = 1
         while cnt4 > 0 {
@@ -147,7 +158,7 @@ pub fn zbesi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
                 aa = cyr[i - 1]
                 bb = cyi[i - 1]
                 atol = 1.0
-                if (d_max(d_abs(aa), d_abs(bb))) > ascle {
+                if d_max(d_abs(aa), d_abs(bb)) > ascle {
                   pc6 = 1
                   continue tb5~
                 }
@@ -158,8 +169,8 @@ pub fn zbesi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
                 continue tb5~
               }
               1 => {
-                str = (aa * csgnr) - (bb * csgni)
-                sti = (aa * csgni) + (bb * csgnr)
+                str = aa * csgnr - bb * csgni
+                sti = aa * csgni + bb * csgnr
                 cyr[i - 1] = str * atol
                 cyi[i - 1] = sti * atol
                 csgnr = -csgnr
@@ -175,7 +186,7 @@ pub fn zbesi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         return (nz, ierr)
       }
       2 => {
-        if nz == (-2) {
+        if nz == -2 {
           pc2 = 3
           continue tb1~
         }
@@ -193,9 +204,7 @@ pub fn zbesi(zr : Double, zi : Double, fnu : Double, kode : Int, n : Int, cyr : 
         ierr = 4
         return (nz, ierr)
       }
-      5 => {
-        return (nz, ierr)
-      }
+      5 => return (nz, ierr)
       _ => panic()
     }
   }

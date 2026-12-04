@@ -35,17 +35,19 @@ fn init_transf() -> Unit raise {
   )
   |> ignore
   transl__deftr(q_p_sin, form => translate_with_flonum_op(form, Nil))
-  for name in [
-    "%cos", "%tan", "%cot", "%csc", "%sec", "%acot", "%sinh", "%cosh", "%tanh", "%coth",
-    "%csch", "%sech", "%asinh", "%acsch", "%atan", "%atan2", "%erf", "%exp",
-  ] {
+  for
+    name in [
+      "%cos", "%tan", "%cot", "%csc", "%sec", "%acot", "%sinh", "%cosh", "%tanh",
+      "%coth", "%csch", "%sech", "%asinh", "%acsch", "%atan", "%atan2", "%erf", "%exp",
+    ] {
     transm__def_same_tr(sym(name), q_p_sin)
   }
   transl__deftr(q_p_acos, form => translate_with_flonum_op(form, t))
-  for name in [
-    "%asin", "%asec", "%acsc", "%acosh", "%asech", "%atanh", "%acoth", "%log", "%plog",
-    "%sqrt",
-  ] {
+  for
+    name in [
+      "%asin", "%asec", "%acsc", "%acosh", "%asech", "%atanh", "%acoth", "%log",
+      "%plog", "%sqrt",
+    ] {
     transm__def_same_tr(sym(name), q_p_acos)
   }
 }

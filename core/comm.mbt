@@ -187,14 +187,7 @@ fn d_depends(args : Value) -> Value raise {
 ///|
 fn depends1(x : Value, y : Value) -> Value raise {
   nonsymchk(x, q_d_depends) |> ignore
-  cons(
-    list1(x),
-    if d_listp(y).truthy() {
-      cdr(y)
-    } else {
-      list1(y)
-    },
-  )
+  cons(list1(x), if d_listp(y).truthy() { cdr(y) } else { list1(y) })
 }
 
 ///|
@@ -293,7 +286,11 @@ fn d_gradef(l : Value) -> Value raise {
     putprop(
       caar(z),
       sublis(
-        mapcar2((a, b) => cons(a, b), cdr(z), mapcar(x => stripdollar(x), cdr(z))),
+        mapcar2(
+          (a, b) => cons(a, b),
+          cdr(z),
+          mapcar(x => stripdollar(x), cdr(z)),
+        ),
         cons(cdr(z), l),
       ),
       q_grad,
@@ -422,29 +419,31 @@ fn chainrule(e : Value, x : Value) -> Value raise {
     if w is Nil {
       Fix(0L)
     } else {
-      with_special(q_derivflag, Nil, () => addn(
-        mapcar(
-          u => {
-            let y = sdiff(u, x)
-            if equal(y, Fix(0L)) {
-              Fix(0L)
-            } else {
-              let g = atomgrad(e, u)
-              list3(
-                list1(q_mtimes),
-                if g.truthy() {
-                  g
-                } else {
-                  list4(list1(q_p_derivative), e, u, Fix(1L))
-                },
-                y,
-              )
-            }
-          },
-          w,
-        ),
-        Nil,
-      ))
+      with_special(q_derivflag, Nil, () => {
+        addn(
+          mapcar(
+            u => {
+              let y = sdiff(u, x)
+              if equal(y, Fix(0L)) {
+                Fix(0L)
+              } else {
+                let g = atomgrad(e, u)
+                list3(
+                  list1(q_mtimes),
+                  if g.truthy() {
+                    g
+                  } else {
+                    list4(list1(q_p_derivative), e, u, Fix(1L))
+                  },
+                  y,
+                )
+              }
+            },
+            w,
+          ),
+          Nil,
+        )
+      })
     }
   }
 }
@@ -494,10 +493,12 @@ fn sdiff(e : Value, x : Value) -> Value raise {
   } else if eq(caar(e), q_mexpt) {
     diffexpt(e, x)
   } else if eq(caar(e), q_mnctimes) {
-    with_special(q_d_dotdistrib, t, () => add2(
-      ncmuln(cons(sdiff(cadr(e), x), cddr(e)), t),
-      ncmul2(cadr(e), sdiff(cons(list1(q_mnctimes), cddr(e)), x)),
-    ))
+    with_special(q_d_dotdistrib, t, () => {
+      add2(
+        ncmuln(cons(sdiff(cadr(e), x), cddr(e)), t),
+        ncmul2(cadr(e), sdiff(cons(list1(q_mnctimes), cddr(e)), x)),
+      )
+    })
   } else if symval(q_d_vect_cross).truthy() && eq(caar(e), q_d_op_tl) {
     add2_star(
       list3(list1(q_d_op_tl), cadr(e), sdiff(caddr(e), x)),
@@ -560,10 +561,7 @@ fn sdiffgrad(e : Value, x : Value) -> Value raise {
   let fun = caar(e)
   if eq(fun, q_mqapply) && zl_get(caaadr(e), q_grad).truthy() {
     // Change the array function f[n](x) to f(n,x), call sdiffgrad again.
-    let result = sdiffgrad(
-      cons(list1(caaadr(e)), append(cdadr(e), cddr(e))),
-      x,
-    )
+    let result = sdiffgrad(cons(list1(caaadr(e)), append(cdadr(e), cddr(e))), x)
     // If noun form for f(n,x), adjust the noun form for f[n](x)
     return if isinop(result, q_p_derivative).truthy() {
       if !depends(e, x).truthy() {
@@ -583,7 +581,8 @@ fn sdiffgrad(e : Value, x : Value) -> Value raise {
     }
   }
   // two line extension for hypergeometric.
-  if equal(fun, q_p_hypergeometric) && get(q_p_hypergeometric, q_operators).truthy() {
+  if equal(fun, q_p_hypergeometric) &&
+    get(q_p_hypergeometric, q_operators).truthy() {
     return diff_hypergeometric(second(e), third(e), fourth(e), x)
   }
   let grad : Value = if eq(fun, q_mqapply) { Nil } else { zl_get(fun, q_grad) }
@@ -622,9 +621,9 @@ fn sdiffgrad(e : Value, x : Value) -> Value raise {
       } else if functionp_(car(l1)).truthy() {
         comm__grad_final.val = false
         let d = apply(car(l1), cdr(e))
-        let final = comm__grad_final.val
+        let is_final = comm__grad_final.val
         comm__grad_final.val = false
-        if final {
+        if is_final {
           d
         } else {
           d_psubstitute(subst, d)
@@ -680,11 +679,7 @@ fn sdifftimes(l : Value, x : Value) -> Value raise {
 ///|
 fn diffexpt(e : Value, x : Value) -> Value raise {
   if mnump(caddr(e)).truthy() {
-    mul3(
-      caddr(e),
-      power(cadr(e), addk(caddr(e), Fix(-1L))),
-      sdiff(cadr(e), x),
-    )
+    mul3(caddr(e), power(cadr(e), addk(caddr(e), Fix(-1L))), sdiff(cadr(e), x))
   } else {
     mul2(
       e,
@@ -698,10 +693,9 @@ fn diffexpt(e : Value, x : Value) -> Value raise {
 
 ///|
 fn diff_pctderiv(e : Value) -> Value raise {
-  with_special(q_derivflag, Nil, () => simplifya(
-    cons(list1(q_p_derivative), e),
-    t,
-  ))
+  with_special(q_derivflag, Nil, () => {
+    simplifya(cons(list1(q_p_derivative), e), t)
+  })
 }
 
 ///|
@@ -801,17 +795,19 @@ fn disp1(ll : Value, lablist : Value, eqnsp : Value) -> Value raise {
         nconc(lablist, list1(elabel(ans))) |> ignore
       }
       let tim = acall__get_internal_run_time()
-      with_special(q_ear_display_labels_p, lbool(lablist.truthy()), () => displa(
-        list3(
-          list1(q_mlabel),
-          if lablist.truthy() {
-            symval(q_ear_linelabel)
-          } else {
-            Nil
-          },
-          ans,
-        ),
-      ))
+      with_special(q_ear_display_labels_p, lbool(lablist.truthy()), () => {
+        displa(
+          list3(
+            list1(q_mlabel),
+            if lablist.truthy() {
+              symval(q_ear_linelabel)
+            } else {
+              Nil
+            },
+            ans,
+          ),
+        )
+      })
       |> ignore
       mterpri() |> ignore
       timeorg(tim) |> ignore
@@ -948,13 +944,9 @@ fn d_inpart(args : Value) -> Value raise {
 
 ///|
 fn d_substpart(l : Value) -> Value raise {
-  with_special(q_substp, t, () => mpart(
-    cdr(l),
-    t,
-    Nil,
-    symval(q_d_inflag),
-    q_d_substpart,
-  ))
+  with_special(q_substp, t, () => {
+    mpart(cdr(l), t, Nil, symval(q_d_inflag), q_d_substpart)
+  })
 }
 
 ///|
@@ -971,7 +963,9 @@ fn part1(
   inflag : Value,
   fn_ : Value,
 ) -> Value raise {
-  with_special(q_substp, t, () => mpart(arglist, substflag, dispflag, inflag, fn_))
+  with_special(q_substp, t, () => {
+    mpart(arglist, substflag, dispflag, inflag, fn_)
+  })
 }
 
 ///|
@@ -1048,11 +1042,9 @@ fn mpart(
   if substflag.truthy() {
     // Replace all occurrences of 'rat with 'mquotient when in subst.
     let e0 = exp_
-    exp_ = with_special(q_d_simp, Nil, () => maxima_substitute(
-      q_mquotient,
-      q_rat,
-      e0,
-    ))
+    exp_ = with_special(q_d_simp, Nil, () => {
+      maxima_substitute(q_mquotient, q_rat, e0)
+    })
   }
   let exp_star = exp_
   let mut arg : Value = Nil
@@ -1098,11 +1090,16 @@ fn mpart(
           if substflag.truthy() {
             substitem = getopr(meval(substitem))
             if mnump(substitem).truthy() {
-              merr("~:M: argument cannot be a number; found ~M", [fn_, substitem])
+              merr("~:M: argument cannot be a number; found ~M", [
+                fn_, substitem,
+              ])
               |> ignore
             } else if !atom(substitem) {
               if !eq(caar(exp_), q_mqapply) {
-                rplaca(rplacd(exp_, cons(car(exp_), cdr(exp_))), list1(q_mqapply))
+                rplaca(
+                  rplacd(exp_, cons(car(exp_), cdr(exp_))),
+                  list1(q_mqapply),
+                )
                 |> ignore
               }
               rplaca(cdr(exp_), substitem) |> ignore
@@ -1114,7 +1111,8 @@ fn mpart(
               exp_,
               cons(
                 substitem,
-                if memq(q_array, cdar(exp_)).truthy() && !mopp(substitem).truthy() {
+                if memq(q_array, cdar(exp_)).truthy() &&
+                  !mopp(substitem).truthy() {
                   list1(q_array)
                 } else {
                   Nil
@@ -1148,7 +1146,8 @@ fn mpart(
           lbl = 5
           continue
         } else if !fixnump(arg) {
-          merr("~:M: argument must be an integer; found ~M", [fn_, arg]) |> ignore
+          merr("~:M: argument must be an integer; found ~M", [fn_, arg])
+          |> ignore
         } else if num_lt(arg, Fix(0L)) {
           lbl = 4
           continue
@@ -1241,7 +1240,8 @@ fn mpart(
         exp1 = exp_
         for a in arg1.iter() {
           if !fixnump(a) {
-            merr("~:M: argument must be an integer; found ~M", [fn_, a]) |> ignore
+            merr("~:M: argument must be an integer; found ~M", [fn_, a])
+            |> ignore
           }
         }
         if specp && eq(caar(arg), q_mlist) {
@@ -1404,10 +1404,8 @@ fn d_append(args : Value) -> Value raise {
       u => {
         let u = specrepcheck(u)
         atomchk(u, q_d_append, Nil) |> ignore
-        if !(
-            alike1(op, mop(u)).truthy() &&
-            arrp == memq(q_array, cdar(u)).truthy()
-          ) {
+        if !(alike1(op, mop(u)).truthy() &&
+          arrp == memq(q_array, cdar(u)).truthy()) {
           merr("append: operators of arguments must all be the same.", [])
           |> ignore
         }
@@ -1451,7 +1449,7 @@ fn d_first(e : Value) -> Value raise {
 
 ///|
 /// The functions second thru tenth (MAKE-NTH in the Lisp code).
-fn comm__make_nth(e : Value, sim : Value, i : Int) -> Value raise {
+fn comm__make_nth(e : Value, sim : Value, i : Int32) -> Value raise {
   let e = format1(e)
   atomchk(e, sim, Nil) |> ignore
   if length(margs(e)) < i {
@@ -1749,9 +1747,11 @@ fn try_float_computation(thunk : Value) -> Value raise {
       (q_errcatch, cons(symval(q_bindlist), symval(q_loclist))),
       (q_ear_mdebug, Nil),
     ],
-    () => match errset(() => funcall0(thunk)) {
-      Some(v) => if comm__bad_number_p(v) { Nil } else { v }
-      None => Nil
+    () => {
+      match errset(() => funcall0(thunk)) {
+        Some(v) => if comm__bad_number_p(v) { Nil } else { v }
+        None => Nil
+      }
     },
   )
 }
@@ -1894,10 +1894,7 @@ fn d_float(e : Value) -> Value raise {
       let im = cdr(ri)
       let s = num_lcm(d_denom(re), d_denom(im))
       let p = d_expand(mul2(s, n))
-      sub(
-        d_float(list2(list1(q_p_log), p)),
-        d_float(list2(list1(q_p_log), s)),
-      )
+      sub(d_float(list2(list1(q_p_log), p)), d_float(list2(list1(q_p_log), s)))
     }
   } else if eq(caar(e), q_p_erf) && eq(second(e), q_d__pcti) {
     // Handle like erf(%i).  float(%i) (via recur-apply below) just returns
@@ -1911,7 +1908,7 @@ fn d_float(e : Value) -> Value raise {
 }
 
 ///|
-fn d_coeff(e : Value, x : Value, n? : Value = Fix(1L)) -> Value raise {
+fn d_coeff(e : Value, x : Value, n~ : Value = Fix(1L)) -> Value raise {
   if equal(n, Fix(0L)) {
     coeff(e, x, Fix(0L))
   } else {
@@ -2254,9 +2251,7 @@ fn init_comm() -> Unit raise {
   }
   comm__defgrad(q_p_atan2, list2(q_d_x, q_d_y), [
     lread("((mquotient) $y ((mplus) ((mexpt) $y 2) ((mexpt) $x 2)))"),
-    lread(
-      "((mminus) ((mquotient) $x ((mplus) ((mexpt) $y 2) ((mexpt) $x 2))))",
-    ),
+    lread("((mminus) ((mquotient) $x ((mplus) ((mexpt) $y 2) ((mexpt) $x 2))))"),
   ])
   comm__defgrad(q_d_li, list2(q_d_n, q_d_x), [
     // wrt n
@@ -2273,7 +2268,7 @@ fn init_comm() -> Unit raise {
     lread("((mqapply) (($psi array) ((mplus) $n 1)) $x)"),
   ])
   // second thru tenth (MAKE-NTH)
-  let nths : Array[(Value, Int)] = [
+  let nths : Array[(Value, Int32)] = [
     (q_d_second, 2),
     (q_d_third, 3),
     (comm__q_d_fourth, 4),
@@ -2303,7 +2298,11 @@ fn init_comm() -> Unit raise {
     check_arity("$lopow", args, 2)
     d_lopow(arg(args, 0), arg(args, 1))
   })
-  defun(comm__q_findpowers, args => findpowers(arg(args, 0), arg(args, 1), arg(args, 2)))
-  defun(q_findpowers1, args => findpowers1(arg(args, 0), arg(args, 1), arg(args, 2)))
+  defun(comm__q_findpowers, args => {
+    findpowers(arg(args, 0), arg(args, 1), arg(args, 2))
+  })
+  defun(q_findpowers1, args => {
+    findpowers1(arg(args, 0), arg(args, 1), arg(args, 2))
+  })
   defun(comm__q_checkpow, args => checkpow(arg(args, 0), arg(args, 1)))
 }

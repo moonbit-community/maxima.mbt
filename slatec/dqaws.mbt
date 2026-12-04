@@ -2,10 +2,38 @@
 // src/numerical/slatec/dqaws.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQAWS (numerical/slatec/dqaws.lisp).
-pub fn dqaws(f : (Double) -> Double raise, a : Double, b : Double, alfa : Double, beta : Double, integr : Int, epsabs : Double, epsrel : Double, result : Double, abserr : Double, neval : Int, ier : Int, limit : Int, lenw : Int, last_ : Int, iwork : FixedArray[Int], work : FixedArray[Double]) -> (Double, Double, Double, Double, Int, Double, Double, Int, Int, Int) raise {
+pub fn dqaws(
+  f : (Double) -> Double raise,
+  a : Double,
+  b : Double,
+  alfa : Double,
+  beta : Double,
+  integr : Int32,
+  epsabs : Double,
+  epsrel : Double,
+  result : Double,
+  abserr : Double,
+  neval : Int32,
+  ier : Int32,
+  limit : Int32,
+  lenw : Int32,
+  last_ : Int32,
+  iwork : FixedArray[Int32],
+  work : FixedArray[Double],
+) -> (
+  Double,
+  Double,
+  Double,
+  Double,
+  Int32,
+  Double,
+  Double,
+  Int32,
+  Int32,
+  Int32,
+) raise {
   let mut a = a
   let mut b = b
   let mut alfa = alfa
@@ -16,10 +44,10 @@ pub fn dqaws(f : (Double) -> Double raise, a : Double, b : Double, alfa : Double
   let mut neval = neval
   let mut ier = ier
   let mut last_ = last_
-  let mut lvl : Int = 0
-  let mut l1 : Int = 0
-  let mut l2 : Int = 0
-  let mut l3 : Int = 0
+  let mut lvl : Int32 = 0
+  let mut l1 : Int32 = 0
+  let mut l2 : Int32 = 0
+  let mut l3 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -29,14 +57,38 @@ pub fn dqaws(f : (Double) -> Double raise, a : Double, b : Double, alfa : Double
         last_ = 0
         result = 0.0
         abserr = 0.0
-        if (limit < 2) || (lenw < (limit * 4)) {
+        if limit < 2 || lenw < limit * 4 {
           pc2 = 1
           continue tb1~
         }
         l1 = limit + 1
         l2 = limit + l1
         l3 = limit + l2
-        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11, mv12) = dqawse(f, a, b, alfa, beta, integr, epsabs, epsrel, limit, result, abserr, neval, ier, work, 1 - 1, work, l1 - 1, work, l2 - 1, work, l3 - 1, iwork, last_)
+        let (mv3, mv4, mv5, mv6, mv7, mv8, mv9, mv10, mv11, mv12) = dqawse(
+          f,
+          a,
+          b,
+          alfa,
+          beta,
+          integr,
+          epsabs,
+          epsrel,
+          limit,
+          result,
+          abserr,
+          neval,
+          ier,
+          work,
+          1 - 1,
+          work,
+          l1 - 1,
+          work,
+          l2 - 1,
+          work,
+          l3 - 1,
+          iwork,
+          last_,
+        )
         a = mv3
         b = mv4
         alfa = mv5
@@ -60,9 +112,7 @@ pub fn dqaws(f : (Double) -> Double raise, a : Double, b : Double, alfa : Double
         }
         return (a, b, alfa, beta, integr, result, abserr, neval, ier, last_)
       }
-      2 => {
-        return (a, b, alfa, beta, integr, result, abserr, neval, ier, last_)
-      }
+      2 => return (a, b, alfa, beta, integr, result, abserr, neval, ier, last_)
       _ => panic()
     }
   }

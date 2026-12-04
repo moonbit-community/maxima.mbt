@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dgemm.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dgemm_one : Double = 1.0
 
@@ -11,15 +10,32 @@ let dgemm_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DGEMM (share/lapack/{blas,lapack}/dgemm.lisp).
-pub fn dgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha : Double, a : FixedArray[Double], a_off : Int, lda : Int, b : FixedArray[Double], b_off : Int, ldb_ : Int, beta : Double, c : FixedArray[Double], c_off : Int, ldc : Int) -> Unit {
+pub fn dgemm(
+  transa : String,
+  transb : String,
+  m : Int32,
+  n : Int32,
+  k : Int32,
+  alpha : Double,
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  b : FixedArray[Double],
+  b_off : Int32,
+  ldb_ : Int32,
+  beta : Double,
+  c : FixedArray[Double],
+  c_off : Int32,
+  ldc : Int32,
+) -> Unit {
   let mut temp : Double = 0.0
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut j : Int = 0
-  let mut l : Int = 0
-  let mut ncola : Int = 0
-  let mut nrowa : Int = 0
-  let mut nrowb : Int = 0
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut j : Int32 = 0
+  let mut l : Int32 = 0
+  let mut ncola : Int32 = 0
+  let mut nrowa : Int32 = 0
+  let mut nrowb : Int32 = 0
   let mut nota : Bool = false
   let mut notb : Bool = false
   nota = lsame(transa, "N")
@@ -37,9 +53,9 @@ pub fn dgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
     nrowb = n
   }
   info = 0
-  if !nota && !(lsame(transa, "C")) && !(lsame(transa, "T")) {
+  if !nota && !lsame(transa, "C") && !lsame(transa, "T") {
     info = 1
-  } else if !notb && !(lsame(transb, "C")) && !(lsame(transb, "T")) {
+  } else if !notb && !lsame(transb, "C") && !lsame(transb, "T") {
     info = 2
   } else if m < 0 {
     info = 3
@@ -47,18 +63,18 @@ pub fn dgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
     info = 4
   } else if k < 0 {
     info = 5
-  } else if lda < (i_max(1, nrowa)) {
+  } else if lda < i_max(1, nrowa) {
     info = 8
-  } else if ldb_ < (i_max(1, nrowb)) {
+  } else if ldb_ < i_max(1, nrowb) {
     info = 10
-  } else if ldc < (i_max(1, m)) {
+  } else if ldc < i_max(1, m) {
     info = 13
   }
   if info != 0 {
     xerbla("DGEMM ", info)
     return
   }
-  if (m == 0) || (n == 0) || (((alpha == dgemm_zero) || (k == 0)) && (beta == dgemm_one)) {
+  if m == 0 || n == 0 || ((alpha == dgemm_zero || k == 0) && beta == dgemm_one) {
     return
   }
   if alpha == dgemm_zero {
@@ -69,7 +85,7 @@ pub fn dgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
         let mut cnt3 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          c[c_off + ((i - 1) + ldc * (j - 1))] = dgemm_zero
+          c[c_off + (i - 1 + ldc * (j - 1))] = dgemm_zero
           i = i + 1
           cnt3 = cnt3 - 1
         }
@@ -83,7 +99,8 @@ pub fn dgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
         let mut cnt5 = i_max(0, (m - 1 + 1) / 1)
         i = 1
         while cnt5 > 0 {
-          c[c_off + ((i - 1) + ldc * (j - 1))] = beta * c[c_off + ((i - 1) + ldc * (j - 1))]
+          c[c_off + (i - 1 + ldc * (j - 1))] = beta *
+            c[c_off + (i - 1 + ldc * (j - 1))]
           i = i + 1
           cnt5 = cnt5 - 1
         }
@@ -102,7 +119,7 @@ pub fn dgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt7 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt7 > 0 {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = dgemm_zero
+            c[c_off + (i - 1 + ldc * (j - 1))] = dgemm_zero
             i = i + 1
             cnt7 = cnt7 - 1
           }
@@ -110,7 +127,8 @@ pub fn dgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt8 = i_max(0, (m - 1 + 1) / 1)
           i = 1
           while cnt8 > 0 {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = beta * c[c_off + ((i - 1) + ldc * (j - 1))]
+            c[c_off + (i - 1 + ldc * (j - 1))] = beta *
+              c[c_off + (i - 1 + ldc * (j - 1))]
             i = i + 1
             cnt8 = cnt8 - 1
           }
@@ -118,12 +136,14 @@ pub fn dgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
         let mut cnt9 = i_max(0, (k - 1 + 1) / 1)
         l = 1
         while cnt9 > 0 {
-          if b[b_off + ((l - 1) + ldb_ * (j - 1))] != dgemm_zero {
-            temp = alpha * b[b_off + ((l - 1) + ldb_ * (j - 1))]
+          if b[b_off + (l - 1 + ldb_ * (j - 1))] != dgemm_zero {
+            temp = alpha * b[b_off + (l - 1 + ldb_ * (j - 1))]
             let mut cnt10 = i_max(0, (m - 1 + 1) / 1)
             i = 1
             while cnt10 > 0 {
-              c[c_off + ((i - 1) + ldc * (j - 1))] = c[c_off + ((i - 1) + ldc * (j - 1))] + (temp * a[a_off + ((i - 1) + lda * (l - 1))])
+              c[c_off + (i - 1 + ldc * (j - 1))] = c[c_off +
+                (i - 1 + ldc * (j - 1))] +
+                temp * a[a_off + (i - 1 + lda * (l - 1))]
               i = i + 1
               cnt10 = cnt10 - 1
             }
@@ -145,14 +165,17 @@ pub fn dgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
           let mut cnt13 = i_max(0, (k - 1 + 1) / 1)
           l = 1
           while cnt13 > 0 {
-            temp = temp + (a[a_off + ((l - 1) + lda * (i - 1))] * b[b_off + ((l - 1) + ldb_ * (j - 1))])
+            temp = temp +
+              a[a_off + (l - 1 + lda * (i - 1))] *
+              b[b_off + (l - 1 + ldb_ * (j - 1))]
             l = l + 1
             cnt13 = cnt13 - 1
           }
           if beta == dgemm_zero {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = alpha * temp
+            c[c_off + (i - 1 + ldc * (j - 1))] = alpha * temp
           } else {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = (alpha * temp) + (beta * c[c_off + ((i - 1) + ldc * (j - 1))])
+            c[c_off + (i - 1 + ldc * (j - 1))] = alpha * temp +
+              beta * c[c_off + (i - 1 + ldc * (j - 1))]
           }
           i = i + 1
           cnt12 = cnt12 - 1
@@ -161,73 +184,77 @@ pub fn dgemm(transa : String, transb : String, m : Int, n : Int, k : Int, alpha 
         cnt11 = cnt11 - 1
       }
     }
-  } else {
-    if nota {
-      let mut cnt14 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt14 > 0 {
-        if beta == dgemm_zero {
-          let mut cnt15 = i_max(0, (m - 1 + 1) / 1)
-          i = 1
-          while cnt15 > 0 {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = dgemm_zero
-            i = i + 1
-            cnt15 = cnt15 - 1
-          }
-        } else if beta != dgemm_one {
-          let mut cnt16 = i_max(0, (m - 1 + 1) / 1)
-          i = 1
-          while cnt16 > 0 {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = beta * c[c_off + ((i - 1) + ldc * (j - 1))]
-            i = i + 1
-            cnt16 = cnt16 - 1
-          }
-        }
-        let mut cnt17 = i_max(0, (k - 1 + 1) / 1)
-        l = 1
-        while cnt17 > 0 {
-          if b[b_off + ((j - 1) + ldb_ * (l - 1))] != dgemm_zero {
-            temp = alpha * b[b_off + ((j - 1) + ldb_ * (l - 1))]
-            let mut cnt18 = i_max(0, (m - 1 + 1) / 1)
-            i = 1
-            while cnt18 > 0 {
-              c[c_off + ((i - 1) + ldc * (j - 1))] = c[c_off + ((i - 1) + ldc * (j - 1))] + (temp * a[a_off + ((i - 1) + lda * (l - 1))])
-              i = i + 1
-              cnt18 = cnt18 - 1
-            }
-          }
-          l = l + 1
-          cnt17 = cnt17 - 1
-        }
-        j = j + 1
-        cnt14 = cnt14 - 1
-      }
-    } else {
-      let mut cnt19 = i_max(0, (n - 1 + 1) / 1)
-      j = 1
-      while cnt19 > 0 {
-        let mut cnt20 = i_max(0, (m - 1 + 1) / 1)
+  } else if nota {
+    let mut cnt14 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt14 > 0 {
+      if beta == dgemm_zero {
+        let mut cnt15 = i_max(0, (m - 1 + 1) / 1)
         i = 1
-        while cnt20 > 0 {
-          temp = dgemm_zero
-          let mut cnt21 = i_max(0, (k - 1 + 1) / 1)
-          l = 1
-          while cnt21 > 0 {
-            temp = temp + (a[a_off + ((l - 1) + lda * (i - 1))] * b[b_off + ((j - 1) + ldb_ * (l - 1))])
-            l = l + 1
-            cnt21 = cnt21 - 1
-          }
-          if beta == dgemm_zero {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = alpha * temp
-          } else {
-            c[c_off + ((i - 1) + ldc * (j - 1))] = (alpha * temp) + (beta * c[c_off + ((i - 1) + ldc * (j - 1))])
-          }
+        while cnt15 > 0 {
+          c[c_off + (i - 1 + ldc * (j - 1))] = dgemm_zero
           i = i + 1
-          cnt20 = cnt20 - 1
+          cnt15 = cnt15 - 1
         }
-        j = j + 1
-        cnt19 = cnt19 - 1
+      } else if beta != dgemm_one {
+        let mut cnt16 = i_max(0, (m - 1 + 1) / 1)
+        i = 1
+        while cnt16 > 0 {
+          c[c_off + (i - 1 + ldc * (j - 1))] = beta *
+            c[c_off + (i - 1 + ldc * (j - 1))]
+          i = i + 1
+          cnt16 = cnt16 - 1
+        }
       }
+      let mut cnt17 = i_max(0, (k - 1 + 1) / 1)
+      l = 1
+      while cnt17 > 0 {
+        if b[b_off + (j - 1 + ldb_ * (l - 1))] != dgemm_zero {
+          temp = alpha * b[b_off + (j - 1 + ldb_ * (l - 1))]
+          let mut cnt18 = i_max(0, (m - 1 + 1) / 1)
+          i = 1
+          while cnt18 > 0 {
+            c[c_off + (i - 1 + ldc * (j - 1))] = c[c_off +
+              (i - 1 + ldc * (j - 1))] +
+              temp * a[a_off + (i - 1 + lda * (l - 1))]
+            i = i + 1
+            cnt18 = cnt18 - 1
+          }
+        }
+        l = l + 1
+        cnt17 = cnt17 - 1
+      }
+      j = j + 1
+      cnt14 = cnt14 - 1
+    }
+  } else {
+    let mut cnt19 = i_max(0, (n - 1 + 1) / 1)
+    j = 1
+    while cnt19 > 0 {
+      let mut cnt20 = i_max(0, (m - 1 + 1) / 1)
+      i = 1
+      while cnt20 > 0 {
+        temp = dgemm_zero
+        let mut cnt21 = i_max(0, (k - 1 + 1) / 1)
+        l = 1
+        while cnt21 > 0 {
+          temp = temp +
+            a[a_off + (l - 1 + lda * (i - 1))] *
+            b[b_off + (j - 1 + ldb_ * (l - 1))]
+          l = l + 1
+          cnt21 = cnt21 - 1
+        }
+        if beta == dgemm_zero {
+          c[c_off + (i - 1 + ldc * (j - 1))] = alpha * temp
+        } else {
+          c[c_off + (i - 1 + ldc * (j - 1))] = alpha * temp +
+            beta * c[c_off + (i - 1 + ldc * (j - 1))]
+        }
+        i = i + 1
+        cnt20 = cnt20 - 1
+      }
+      j = j + 1
+      cnt19 = cnt19 - 1
     }
   }
 }

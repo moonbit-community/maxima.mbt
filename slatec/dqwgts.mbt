@@ -2,10 +2,16 @@
 // src/numerical/slatec/dqwgts.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from SLATEC routine DQWGTS (numerical/slatec/dqwgts.lisp).
-pub fn dqwgts(x : Double, a : Double, b : Double, alfa : Double, beta : Double, integr : Int) -> Double {
+pub fn dqwgts(
+  x : Double,
+  a : Double,
+  b : Double,
+  alfa : Double,
+  beta : Double,
+  integr : Int32,
+) -> Double {
   let mut bmx : Double = 0.0
   let mut xma : Double = 0.0
   let mut dqwgts_v : Double = 0.0
@@ -15,7 +21,7 @@ pub fn dqwgts(x : Double, a : Double, b : Double, alfa : Double, beta : Double, 
       0 => {
         xma = x - a
         bmx = b - x
-        dqwgts_v = (f_pow(xma, alfa)) * (f_pow(bmx, beta))
+        dqwgts_v = f_pow(xma, alfa) * f_pow(bmx, beta)
         match integr {
           1 => {
             pc2 = 4
@@ -39,26 +45,22 @@ pub fn dqwgts(x : Double, a : Double, b : Double, alfa : Double, beta : Double, 
         continue tb1~
       }
       1 => {
-        dqwgts_v = dqwgts_v * (f_log(xma))
+        dqwgts_v = dqwgts_v * f_log(xma)
         pc2 = 4
         continue tb1~
       }
       2 => {
-        dqwgts_v = dqwgts_v * (f_log(bmx))
+        dqwgts_v = dqwgts_v * f_log(bmx)
         pc2 = 4
         continue tb1~
       }
       3 => {
-        dqwgts_v = (dqwgts_v * (f_log(xma))) * (f_log(bmx))
+        dqwgts_v = dqwgts_v * f_log(xma) * f_log(bmx)
         pc2 = 4
         continue tb1~
       }
-      4 => {
-        return dqwgts_v
-      }
-      5 => {
-        return dqwgts_v
-      }
+      4 => return dqwgts_v
+      5 => return dqwgts_v
       _ => panic()
     }
   }

@@ -15,7 +15,7 @@ fn share_prmathml__port() -> Value raise {
 }
 
 ///|
-fn share_prmathml__ccol() -> Int raise {
+fn share_prmathml__ccol() -> Int32 raise {
   to_int(symval(q_ccol))
 }
 
@@ -55,9 +55,7 @@ fn d_prmathml(margs : Value) -> Value raise {
         princ(Str(" wrong No. of Arguments given ")) |> ignore
       }
       if memq(mexpress, symval(q_d_labels)).truthy() {
-        mexplabel = sym(
-          "(" + princ_to_string(fullstrip1(mexpress)) + ")",
-        )
+        mexplabel = sym("(" + princ_to_string(fullstrip1(mexpress)) + ")")
         mexpress = symval(mexpress)
       } else {
         mexplabel = Nil
@@ -101,8 +99,9 @@ fn d_prmathml(margs : Value) -> Value raise {
       let port = share_prmathml__port()
       // CL's 'C is the symbol named "C"; EXPLODE of the label makes one
       // symbol per character.
-      let label_has_c = () => mexplabel.truthy() &&
-        memq(sym("C"), explode(mexplabel)).truthy()
+      let label_has_c = () => {
+        mexplabel.truthy() && memq(sym("C"), explode(mexplabel)).truthy()
+      }
       if symval(q_d_lamprworksheet).truthy() && label_has_c() {
         format(port, "\\begin{verbatim}~%~a ", [mexplabel]) |> ignore
         mgrind(mexpress, port) |> ignore
@@ -183,7 +182,10 @@ fn mpr_engine(mexpress : Value, lop : Value, rop : Value) -> Value raise {
 fn row_begin(str : Value) -> Value raise {
   myterpri() |> ignore
   princ(str, stream=share_prmathml__port()) |> ignore
-  set(share_prmathml__q_indent, num_add(symval(share_prmathml__q_indent), Fix(1L)))
+  set(
+    share_prmathml__q_indent,
+    num_add(symval(share_prmathml__q_indent), Fix(1L)),
+  )
   |> ignore
   set(q_ear_row, t)
 }
@@ -200,7 +202,10 @@ fn myindent() -> Value raise {
 
 ///|
 fn row_end(str : Value) -> Value raise {
-  set(share_prmathml__q_indent, num_sub(symval(share_prmathml__q_indent), Fix(1L)))
+  set(
+    share_prmathml__q_indent,
+    num_sub(symval(share_prmathml__q_indent), Fix(1L)),
+  )
   |> ignore
   myterpri() |> ignore
   princ(str, stream=share_prmathml__port()) |> ignore
@@ -409,7 +414,7 @@ fn mpr_at_difference(mexpress : Value) -> Value raise {
 /// COERCE of a list of characters and strings to a string: CL signals a
 /// type error for the strings.
 fn share_prmathml__coerce_chars(l : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in l.iter() {
     match c {
       Char(ch) => sb.write_char(ch)
@@ -440,7 +445,9 @@ fn mpr_atom(chr : Value) -> Value raise {
     }
     share_prmathml__t("<mi>")
     tprinc(
-      share_prmathml__coerce_chars(mapcar(c => handle_rsw(c), exploden(my_atom))),
+      share_prmathml__coerce_chars(
+        mapcar(c => handle_rsw(c), exploden(my_atom)),
+      ),
     )
     |> ignore
     tprinc(Str("</mi>"))
@@ -479,9 +486,7 @@ fn handle_rsw(c : Value) -> Value raise {
 /// replaces the first).
 fn mpr_binomial(mexpress : Value) -> Value raise {
   row_begin(
-    Str(
-      "<mrow><mfenced open='(' close=')'><mfrac linethickness='0'><mrow>",
-    ),
+    Str("<mrow><mfenced open='(' close=')'><mfrac linethickness='0'><mrow>"),
   )
   |> ignore
   mpr_engine(cadr(mexpress), q_mparen, q_mparen) |> ignore
@@ -752,14 +757,7 @@ fn p__op(symbol : Value) -> Value raise {
 ///|
 /// ($substitute -inf minf e), evaluated
 fn share_prmathml__subst_minf(e : Value) -> Value raise {
-  meval(
-    list([
-      list1(q_d_substitute),
-      mk(q_mminus, [q_d_inf]),
-      q_d_minf,
-      e,
-    ]),
-  )
+  meval(list([list1(q_d_substitute), mk(q_mminus, [q_d_inf]), q_d_minf, e]))
 }
 
 ///|
@@ -1046,9 +1044,9 @@ fn mpr_sumprod(mexpress : Value) -> Value raise {
 ///|
 /// mPr-times handles multiplication
 fn mpr_times(mexpress : Value) -> Value raise {
-  with_specials([(q_lop, q_mtimes), (q_rop, q_mtimes)], () => mpr_infix(
-    mexpress,
-  ))
+  with_specials([(q_lop, q_mtimes), (q_rop, q_mtimes)], () => {
+    mpr_infix(mexpress)
+  })
 }
 
 ///|
@@ -1074,7 +1072,10 @@ fn mathml_presentation_lambda(mexpress : Value) -> Value raise {
 /// An improvement on the default, but not much.
 fn mathml_presentation_buildinfo(mexpress : Value) -> Value raise {
   mpr_engine(
-    cons(list1(q_d_matrix), mapcar(e => list([list1(q_mlist), e]), cdr(mexpress))),
+    cons(
+      list1(q_d_matrix),
+      mapcar(e => list([list1(q_mlist), e]), cdr(mexpress)),
+    ),
     q_mparen,
     q_mparen,
   )
@@ -1082,7 +1083,10 @@ fn mathml_presentation_buildinfo(mexpress : Value) -> Value raise {
 
 ///|
 /// (setup '(name (prop value) ...))
-fn share_prmathml__setup(name : Value, props : Array[(Value, Value)]) -> Unit raise {
+fn share_prmathml__setup(
+  name : Value,
+  props : Array[(Value, Value)],
+) -> Unit raise {
   setup(cons(name, list(props.map(p => list([p.0, p.1]))))) |> ignore
 }
 
@@ -1093,7 +1097,7 @@ fn init_share_n_cp_r_cm_ath_cm__cl_() -> Unit raise {
   let lb = q_mpr_lbp
   let rb = q_mpr_rbp
   let ch = q_chchr
-  let f = (x : Int) => Value::Fix(x.to_int64())
+  let f = (x : Int32) => Value::Fix(x.to_int64())
   // Operators
   share_prmathml__setup(q_mlist, [(pr, q_mpr_list)])
   share_prmathml__setup(q_mplus, [
@@ -1108,7 +1112,11 @@ fn init_share_n_cp_r_cm_ath_cm__cl_() -> Unit raise {
     (rb, f(100)),
     (ch, s("-")),
   ])
-  share_prmathml__setup(q_mquote, [(pr, q_mpr_prefix), (rb, f(201)), (ch, s("'"))])
+  share_prmathml__setup(q_mquote, [
+    (pr, q_mpr_prefix),
+    (rb, f(201)),
+    (ch, s("'")),
+  ])
   share_prmathml__setup(q_mand, [
     (pr, q_mpr_infix),
     (lb, f(60)),
@@ -1121,7 +1129,11 @@ fn init_share_n_cp_r_cm_ath_cm__cl_() -> Unit raise {
     (rb, f(50)),
     (ch, s("or")),
   ])
-  share_prmathml__setup(q_mnot, [(pr, q_mpr_prefix), (rb, f(70)), (ch, s("&not;"))])
+  share_prmathml__setup(q_mnot, [
+    (pr, q_mpr_prefix),
+    (rb, f(70)),
+    (ch, s("&not;")),
+  ])
   let infix80 : Array[(Value, String)] = [
     (q_mgreaterp, "&gt;"),
     (q_mgeqp, "&ge;"),
@@ -1200,7 +1212,11 @@ fn init_share_n_cp_r_cm_ath_cm__cl_() -> Unit raise {
     (ch, s("&CenterDot;")),
   ])
   share_prmathml__setup(q_mexpt, [(pr, q_mpr_expt), (lb, f(140)), (rb, f(139))])
-  share_prmathml__setup(q_mncexpt, [(pr, q_mpr_expt), (lb, f(135)), (rb, f(134))])
+  share_prmathml__setup(q_mncexpt, [
+    (pr, q_mpr_expt),
+    (lb, f(135)),
+    (rb, f(134)),
+  ])
   share_prmathml__setup(q_p_at, [(pr, q_mpr_at)])
   share_prmathml__setup(q_d_at, [(pr, q_mpr_at)])
   share_prmathml__setup(q_p_at_difference, [(pr, q_mpr_at_difference)])

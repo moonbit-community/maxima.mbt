@@ -11,8 +11,8 @@
 fn ellipt__kc_clause(
   u : Value,
   m : Value,
-  n : Int,
-  int_case : (Int, Value) -> Value raise,
+  n : Int32,
+  int_case : (Int32, Value) -> Value raise,
   half_case : (() -> Value raise)?,
   give_up : () -> Value raise,
 ) -> Value? raise {
@@ -121,40 +121,42 @@ fn simp__pctjacobi_ns(
       u,
       m,
       4,
-      (r, const_) => match r {
-        0 =>
-          // ns(4*m*K+u) = ns(u)
-          // ns(0) = infinity
-          if zerop1(const_).truthy() {
-            dbz_err1(q_jacobi_ns)
-          } else {
-            ftake(q_p_jacobi_ns, [const_, m])
-          }
-        1 =>
-          // ns(4*m*K + K + u) = ns(K+u) = dc(u)
-          // ns(K) = 1
-          if zerop1(const_).truthy() {
-            int(1)
-          } else {
-            ftake(q_p_jacobi_dc, [const_, m])
-          }
-        2 =>
-          // ns(4*m*K+2*K + u) = ns(2*K+u) = -ns(u)
-          // ns(2*K) = infinity
-          if zerop1(const_).truthy() {
-            dbz_err1(q_jacobi_ns)
-          } else {
-            neg(ftake(q_p_jacobi_ns, [const_, m]))
-          }
-        3 =>
-          // ns(4*m*K+3*K+u) = ns(2*K + K + u) = -ns(K+u) = -dc(u)
-          // ns(3*K) = -1
-          if zerop1(const_).truthy() {
-            int(-1)
-          } else {
-            neg(ftake(q_p_jacobi_dc, [const_, m]))
-          }
-        v => ellipt__ecase_error(v)
+      (r, const_) => {
+        match r {
+          0 =>
+            // ns(4*m*K+u) = ns(u)
+            // ns(0) = infinity
+            if zerop1(const_).truthy() {
+              dbz_err1(q_jacobi_ns)
+            } else {
+              ftake(q_p_jacobi_ns, [const_, m])
+            }
+          1 =>
+            // ns(4*m*K + K + u) = ns(K+u) = dc(u)
+            // ns(K) = 1
+            if zerop1(const_).truthy() {
+              int(1)
+            } else {
+              ftake(q_p_jacobi_dc, [const_, m])
+            }
+          2 =>
+            // ns(4*m*K+2*K + u) = ns(2*K+u) = -ns(u)
+            // ns(2*K) = infinity
+            if zerop1(const_).truthy() {
+              dbz_err1(q_jacobi_ns)
+            } else {
+              neg(ftake(q_p_jacobi_ns, [const_, m]))
+            }
+          3 =>
+            // ns(4*m*K+3*K+u) = ns(2*K + K + u) = -ns(K+u) = -dc(u)
+            // ns(3*K) = -1
+            if zerop1(const_).truthy() {
+              int(-1)
+            } else {
+              neg(ftake(q_p_jacobi_dc, [const_, m]))
+            }
+          v => ellipt__ecase_error(v)
+        }
       },
       Some(() => div(int(1), ftake(q_p_jacobi_sn, [u, m]))),
       give_up,
@@ -219,42 +221,44 @@ fn simp__pctjacobi_nc(
       u,
       m,
       4,
-      (r, const_) => match r {
-        0 =>
-          // nc(4*m*K+u) = nc(u)
-          // nc(0) = 1
-          if zerop1(const_).truthy() {
-            int(1)
-          } else {
-            ftake(q_p_jacobi_nc, [const_, m])
-          }
-        1 =>
-          // nc(4*m*K+K+u) = nc(K+u) = -ds(u)/sqrt(1-m)
-          // nc(K) = infinity
-          if zerop1(const_).truthy() {
-            dbz_err1(q_jacobi_nc)
-          } else {
-            neg(div(ftake(q_p_jacobi_ds, [const_, m]), ellipt__root_m1(m)))
-          }
-        2 =>
-          // nc(4*m*K+2*K+u) = nc(2*K+u) = -nc(u)
-          // nc(2*K) = -1
-          if zerop1(const_).truthy() {
-            int(-1)
-          } else {
-            neg(ftake(q_p_jacobi_nc, [const_, m]))
-          }
-        3 =>
-          // nc(4*m*K+3*K+u) = nc(3*K+u) = nc(2*K+K+u) =
-          // -nc(K+u) = ds(u)/sqrt(1-m)
-          //
-          // nc(3*K) = infinity
-          if zerop1(const_).truthy() {
-            dbz_err1(q_jacobi_nc)
-          } else {
-            div(ftake(q_p_jacobi_ds, [const_, m]), ellipt__root_m1(m))
-          }
-        v => ellipt__ecase_error(v)
+      (r, const_) => {
+        match r {
+          0 =>
+            // nc(4*m*K+u) = nc(u)
+            // nc(0) = 1
+            if zerop1(const_).truthy() {
+              int(1)
+            } else {
+              ftake(q_p_jacobi_nc, [const_, m])
+            }
+          1 =>
+            // nc(4*m*K+K+u) = nc(K+u) = -ds(u)/sqrt(1-m)
+            // nc(K) = infinity
+            if zerop1(const_).truthy() {
+              dbz_err1(q_jacobi_nc)
+            } else {
+              neg(div(ftake(q_p_jacobi_ds, [const_, m]), ellipt__root_m1(m)))
+            }
+          2 =>
+            // nc(4*m*K+2*K+u) = nc(2*K+u) = -nc(u)
+            // nc(2*K) = -1
+            if zerop1(const_).truthy() {
+              int(-1)
+            } else {
+              neg(ftake(q_p_jacobi_nc, [const_, m]))
+            }
+          3 =>
+            // nc(4*m*K+3*K+u) = nc(3*K+u) = nc(2*K+K+u) =
+            // -nc(K+u) = ds(u)/sqrt(1-m)
+            //
+            // nc(3*K) = infinity
+            if zerop1(const_).truthy() {
+              dbz_err1(q_jacobi_nc)
+            } else {
+              div(ftake(q_p_jacobi_ds, [const_, m]), ellipt__root_m1(m))
+            }
+          v => ellipt__ecase_error(v)
+        }
       },
       Some(() => div(int(1), ftake(q_p_jacobi_cn, [u, m]))),
       give_up,
@@ -317,25 +321,27 @@ fn simp__pctjacobi_nd(
       u,
       m,
       2,
-      (r, const_) => match r {
-        // nd has period 2K
-        0 =>
-          // nd(2*m*K+u) = nd(u)
-          // nd(0) = 1
-          if zerop1(const_).truthy() {
-            int(1)
-          } else {
-            ftake(q_p_jacobi_nd, [const_, m])
-          }
-        1 =>
-          // nd(2*m*K+K+u) = nd(K+u) = dn(u)/sqrt(1-m)
-          // nd(K) = 1/sqrt(1-m)
-          if zerop1(const_).truthy() {
-            power(sub(int(1), m), ellipt__mq(-1, 2))
-          } else {
-            div(ftake(q_p_jacobi_nd, [const_, m]), ellipt__root_m1(m))
-          }
-        v => ellipt__ecase_error(v)
+      (r, const_) => {
+        match r {
+          // nd has period 2K
+          0 =>
+            // nd(2*m*K+u) = nd(u)
+            // nd(0) = 1
+            if zerop1(const_).truthy() {
+              int(1)
+            } else {
+              ftake(q_p_jacobi_nd, [const_, m])
+            }
+          1 =>
+            // nd(2*m*K+K+u) = nd(K+u) = dn(u)/sqrt(1-m)
+            // nd(K) = 1/sqrt(1-m)
+            if zerop1(const_).truthy() {
+              power(sub(int(1), m), ellipt__mq(-1, 2))
+            } else {
+              div(ftake(q_p_jacobi_nd, [const_, m]), ellipt__root_m1(m))
+            }
+          v => ellipt__ecase_error(v)
+        }
       },
       None,
       give_up,
@@ -400,30 +406,29 @@ fn simp__pctjacobi_sc(
       u,
       m,
       2,
-      (r, const_) => match r {
-        0 =>
-          // sc(2*m*K+ u) = sc(u)
-          // sc(0) = 0
-          if zerop1(const_).truthy() {
-            int(1)
-          } else {
-            ftake(q_p_jacobi_sc, [const_, m])
-          }
-        1 =>
-          // sc(2*m*K + K + u) = sc(K+u)= - cs(u)/sqrt(1-m)
-          // sc(K) = infinity
-          if zerop1(const_).truthy() {
-            dbz_err1(q_jacobi_sc)
-          } else {
-            mul2(
-              int(-1),
-              div(
-                ftake_star(q_p_jacobi_cs, [const_, m]),
-                ellipt__root_m1(m),
-              ),
-            )
-          }
-        v => ellipt__ecase_error(v)
+      (r, const_) => {
+        match r {
+          0 =>
+            // sc(2*m*K+ u) = sc(u)
+            // sc(0) = 0
+            if zerop1(const_).truthy() {
+              int(1)
+            } else {
+              ftake(q_p_jacobi_sc, [const_, m])
+            }
+          1 =>
+            // sc(2*m*K + K + u) = sc(K+u)= - cs(u)/sqrt(1-m)
+            // sc(K) = infinity
+            if zerop1(const_).truthy() {
+              dbz_err1(q_jacobi_sc)
+            } else {
+              mul2(
+                int(-1),
+                div(ftake_star(q_p_jacobi_cs, [const_, m]), ellipt__root_m1(m)),
+              )
+            }
+          v => ellipt__ecase_error(v)
+        }
       },
       // From A&S 16.3.3 and 16.5.2:
       // sc(1/2*K) = 1/(1-m)^(1/4)
@@ -489,47 +494,51 @@ fn simp__pctjacobi_sd(
       u,
       m,
       4,
-      (r, const_) => match r {
-        0 =>
-          // sd(4*m*K+u) = sd(u)
-          // sd(0) = 0
-          if zerop1(const_).truthy() {
-            int(0)
-          } else {
-            ftake(q_p_jacobi_sd, [const_, m])
-          }
-        1 =>
-          // sd(4*m*K+K+u) = sd(K+u) = cn(u)/sqrt(1-m)
-          // sd(K) = 1/sqrt(m1)
-          if zerop1(const_).truthy() {
-            ellipt__root_m1(m)
-          } else {
-            div(ftake(q_p_jacobi_cn, [const_, m]), ellipt__root_m1(m))
-          }
-        2 =>
-          // sd(4*m*K+2*K+u) = sd(2*K+u) = -sd(u)
-          // sd(2*K) = 0
-          if zerop1(const_).truthy() {
-            int(0)
-          } else {
-            neg(ftake(q_p_jacobi_sd, [const_, m]))
-          }
-        3 =>
-          // sd(4*m*K+3*K+u) = sd(3*K+u) = sd(2*K+K+u) =
-          // -sd(K+u) = -cn(u)/sqrt(1-m)
-          // sd(3*K) = -1/sqrt(m1)
-          if zerop1(const_).truthy() {
-            neg(power(sub(int(1), m), ellipt__mq(-1, 2)))
-          } else {
-            neg(div(ftake(q_p_jacobi_cn, [const_, m]), ellipt__root_m1(m)))
-          }
-        v => ellipt__ecase_error(v)
+      (r, const_) => {
+        match r {
+          0 =>
+            // sd(4*m*K+u) = sd(u)
+            // sd(0) = 0
+            if zerop1(const_).truthy() {
+              int(0)
+            } else {
+              ftake(q_p_jacobi_sd, [const_, m])
+            }
+          1 =>
+            // sd(4*m*K+K+u) = sd(K+u) = cn(u)/sqrt(1-m)
+            // sd(K) = 1/sqrt(m1)
+            if zerop1(const_).truthy() {
+              ellipt__root_m1(m)
+            } else {
+              div(ftake(q_p_jacobi_cn, [const_, m]), ellipt__root_m1(m))
+            }
+          2 =>
+            // sd(4*m*K+2*K+u) = sd(2*K+u) = -sd(u)
+            // sd(2*K) = 0
+            if zerop1(const_).truthy() {
+              int(0)
+            } else {
+              neg(ftake(q_p_jacobi_sd, [const_, m]))
+            }
+          3 =>
+            // sd(4*m*K+3*K+u) = sd(3*K+u) = sd(2*K+K+u) =
+            // -sd(K+u) = -cn(u)/sqrt(1-m)
+            // sd(3*K) = -1/sqrt(m1)
+            if zerop1(const_).truthy() {
+              neg(power(sub(int(1), m), ellipt__mq(-1, 2)))
+            } else {
+              neg(div(ftake(q_p_jacobi_cn, [const_, m]), ellipt__root_m1(m)))
+            }
+          v => ellipt__ecase_error(v)
+        }
       },
       // jacobi_sn/jacobi_dn
-      Some(() => div(
-        ftake(q_p_jacobi_sn, [ellipt__half_kc(m), m]),
-        ftake(q_p_jacobi_dn, [ellipt__half_kc(m), m]),
-      )),
+      Some(() => {
+        div(
+          ftake(q_p_jacobi_sn, [ellipt__half_kc(m), m]),
+          ftake(q_p_jacobi_dn, [ellipt__half_kc(m), m]),
+        )
+      }),
       give_up,
     ) {
     Some(v) => return v
@@ -594,24 +603,26 @@ fn simp__pctjacobi_cs(
       u,
       m,
       2,
-      (r, const_) => match r {
-        0 =>
-          // cs(2*m*K + u) = cs(u)
-          // cs(0) = infinity
-          if zerop1(const_).truthy() {
-            dbz_err1(q_jacobi_cs)
-          } else {
-            ftake(q_p_jacobi_cs, [const_, m])
-          }
-        1 =>
-          // cs(K+u) = -sqrt(1-m)*sc(u)
-          // cs(K) = 0
-          if zerop1(const_).truthy() {
-            int(0)
-          } else {
-            neg(mul2(ellipt__root_m1(m), ftake(q_p_jacobi_sc, [const_, m])))
-          }
-        v => ellipt__ecase_error(v)
+      (r, const_) => {
+        match r {
+          0 =>
+            // cs(2*m*K + u) = cs(u)
+            // cs(0) = infinity
+            if zerop1(const_).truthy() {
+              dbz_err1(q_jacobi_cs)
+            } else {
+              ftake(q_p_jacobi_cs, [const_, m])
+            }
+          1 =>
+            // cs(K+u) = -sqrt(1-m)*sc(u)
+            // cs(K) = 0
+            if zerop1(const_).truthy() {
+              int(0)
+            } else {
+              neg(mul2(ellipt__root_m1(m), ftake(q_p_jacobi_sc, [const_, m])))
+            }
+          v => ellipt__ecase_error(v)
+        }
       },
       // 1/jacobi_sc
       Some(() => div(int(1), ftake(q_p_jacobi_sc, [ellipt__half_kc(m), m]))),
@@ -675,47 +686,51 @@ fn simp__pctjacobi_cd(
       u,
       m,
       4,
-      (r, const_) => match r {
-        0 =>
-          // cd(4*m*K + u) = cd(u)
-          // cd(0) = 1
-          if zerop1(const_).truthy() {
-            int(1)
-          } else {
-            ftake(q_p_jacobi_cd, [const_, m])
-          }
-        1 =>
-          // cd(4*m*K + K + u) = cd(K+u) = -sn(u)
-          // cd(K) = 0
-          if zerop1(const_).truthy() {
-            int(0)
-          } else {
-            neg(ftake(q_p_jacobi_sn, [const_, m]))
-          }
-        2 =>
-          // cd(4*m*K + 2*K + u) = cd(2*K+u) = -cd(u)
-          // cd(2*K) = -1
-          if zerop1(const_).truthy() {
-            int(-1)
-          } else {
-            neg(ftake(q_p_jacobi_cd, [const_, m]))
-          }
-        3 =>
-          // cd(4*m*K + 3*K + u) = cd(2*K + K + u) =
-          // -cd(K+u) = sn(u)
-          // cd(3*K) = 0
-          if zerop1(const_).truthy() {
-            int(0)
-          } else {
-            ftake(q_p_jacobi_sn, [const_, m])
-          }
-        v => ellipt__ecase_error(v)
+      (r, const_) => {
+        match r {
+          0 =>
+            // cd(4*m*K + u) = cd(u)
+            // cd(0) = 1
+            if zerop1(const_).truthy() {
+              int(1)
+            } else {
+              ftake(q_p_jacobi_cd, [const_, m])
+            }
+          1 =>
+            // cd(4*m*K + K + u) = cd(K+u) = -sn(u)
+            // cd(K) = 0
+            if zerop1(const_).truthy() {
+              int(0)
+            } else {
+              neg(ftake(q_p_jacobi_sn, [const_, m]))
+            }
+          2 =>
+            // cd(4*m*K + 2*K + u) = cd(2*K+u) = -cd(u)
+            // cd(2*K) = -1
+            if zerop1(const_).truthy() {
+              int(-1)
+            } else {
+              neg(ftake(q_p_jacobi_cd, [const_, m]))
+            }
+          3 =>
+            // cd(4*m*K + 3*K + u) = cd(2*K + K + u) =
+            // -cd(K+u) = sn(u)
+            // cd(3*K) = 0
+            if zerop1(const_).truthy() {
+              int(0)
+            } else {
+              ftake(q_p_jacobi_sn, [const_, m])
+            }
+          v => ellipt__ecase_error(v)
+        }
       },
       // jacobi_cn/jacobi_dn
-      Some(() => div(
-        ftake(q_p_jacobi_cn, [ellipt__half_kc(m), m]),
-        ftake(q_p_jacobi_dn, [ellipt__half_kc(m), m]),
-      )),
+      Some(() => {
+        div(
+          ftake(q_p_jacobi_cn, [ellipt__half_kc(m), m]),
+          ftake(q_p_jacobi_dn, [ellipt__half_kc(m), m]),
+        )
+      }),
       give_up,
     ) {
     Some(v) => return v
@@ -777,47 +792,51 @@ fn simp__pctjacobi_ds(
       u,
       m,
       4,
-      (r, const_) => match r {
-        0 =>
-          // ds(4*m*K + u) = ds(u)
-          // ds(0) = infinity
-          if zerop1(const_).truthy() {
-            dbz_err1(q_jacobi_ds)
-          } else {
-            ftake(q_p_jacobi_ds, [const_, m])
-          }
-        1 =>
-          // ds(4*m*K + K + u) = ds(K+u) = sqrt(1-m)*nc(u)
-          // ds(K) = sqrt(1-m)
-          if zerop1(const_).truthy() {
-            ellipt__root_m1(m)
-          } else {
-            mul2(ellipt__root_m1(m), ftake(q_p_jacobi_nc, [const_, m]))
-          }
-        2 =>
-          // ds(4*m*K + 2*K + u) = ds(2*K+u) = -ds(u)
-          // ds(0) = pole
-          if zerop1(const_).truthy() {
-            dbz_err1(q_jacobi_ds)
-          } else {
-            neg(ftake(q_p_jacobi_ds, [const_, m]))
-          }
-        3 =>
-          // ds(4*m*K + 3*K + u) = ds(2*K + K + u) =
-          // -ds(K+u) = -sqrt(1-m)*nc(u)
-          // ds(3*K) = -sqrt(1-m)
-          if zerop1(const_).truthy() {
-            neg(ellipt__root_m1(m))
-          } else {
-            neg(mul2(ellipt__root_m1(m), ftake(q_p_jacobi_nc, [u, m])))
-          }
-        v => ellipt__ecase_error(v)
+      (r, const_) => {
+        match r {
+          0 =>
+            // ds(4*m*K + u) = ds(u)
+            // ds(0) = infinity
+            if zerop1(const_).truthy() {
+              dbz_err1(q_jacobi_ds)
+            } else {
+              ftake(q_p_jacobi_ds, [const_, m])
+            }
+          1 =>
+            // ds(4*m*K + K + u) = ds(K+u) = sqrt(1-m)*nc(u)
+            // ds(K) = sqrt(1-m)
+            if zerop1(const_).truthy() {
+              ellipt__root_m1(m)
+            } else {
+              mul2(ellipt__root_m1(m), ftake(q_p_jacobi_nc, [const_, m]))
+            }
+          2 =>
+            // ds(4*m*K + 2*K + u) = ds(2*K+u) = -ds(u)
+            // ds(0) = pole
+            if zerop1(const_).truthy() {
+              dbz_err1(q_jacobi_ds)
+            } else {
+              neg(ftake(q_p_jacobi_ds, [const_, m]))
+            }
+          3 =>
+            // ds(4*m*K + 3*K + u) = ds(2*K + K + u) =
+            // -ds(K+u) = -sqrt(1-m)*nc(u)
+            // ds(3*K) = -sqrt(1-m)
+            if zerop1(const_).truthy() {
+              neg(ellipt__root_m1(m))
+            } else {
+              neg(mul2(ellipt__root_m1(m), ftake(q_p_jacobi_nc, [u, m])))
+            }
+          v => ellipt__ecase_error(v)
+        }
       },
       // jacobi_dn/jacobi_sn
-      Some(() => div(
-        ftake(q_p_jacobi_dn, [ellipt__half_kc(m), m]),
-        ftake(q_p_jacobi_sn, [ellipt__half_kc(m), m]),
-      )),
+      Some(() => {
+        div(
+          ftake(q_p_jacobi_dn, [ellipt__half_kc(m), m]),
+          ftake(q_p_jacobi_sn, [ellipt__half_kc(m), m]),
+        )
+      }),
       give_up,
     ) {
     Some(v) => return v
@@ -877,47 +896,51 @@ fn simp__pctjacobi_dc(
       u,
       m,
       4,
-      (r, const_) => match r {
-        0 =>
-          // dc(4*m*K + u) = dc(u)
-          // dc(0) = 1
-          if zerop1(const_).truthy() {
-            int(1)
-          } else {
-            ftake(q_p_jacobi_dc, [const_, m])
-          }
-        1 =>
-          // dc(4*m*K + K + u) = dc(K+u) = -ns(u)
-          // dc(K) = pole
-          if zerop1(const_).truthy() {
-            dbz_err1(q_jacobi_dc)
-          } else {
-            neg(ftake(q_p_jacobi_ns, [const_, m]))
-          }
-        2 =>
-          // dc(4*m*K + 2*K + u) = dc(2*K+u) = -dc(u)
-          // dc(2K) = -1
-          if zerop1(const_).truthy() {
-            int(-1)
-          } else {
-            neg(ftake(q_p_jacobi_dc, [const_, m]))
-          }
-        3 =>
-          // dc(4*m*K + 3*K + u) = dc(2*K + K + u) =
-          // -dc(K+u) = ns(u)
-          // dc(3*K) = ns(0) = inf
-          if zerop1(const_).truthy() {
-            dbz_err1(q_jacobi_dc)
-          } else {
-            ftake(q_p_jacobi_dc, [const_, m])
-          }
-        v => ellipt__ecase_error(v)
+      (r, const_) => {
+        match r {
+          0 =>
+            // dc(4*m*K + u) = dc(u)
+            // dc(0) = 1
+            if zerop1(const_).truthy() {
+              int(1)
+            } else {
+              ftake(q_p_jacobi_dc, [const_, m])
+            }
+          1 =>
+            // dc(4*m*K + K + u) = dc(K+u) = -ns(u)
+            // dc(K) = pole
+            if zerop1(const_).truthy() {
+              dbz_err1(q_jacobi_dc)
+            } else {
+              neg(ftake(q_p_jacobi_ns, [const_, m]))
+            }
+          2 =>
+            // dc(4*m*K + 2*K + u) = dc(2*K+u) = -dc(u)
+            // dc(2K) = -1
+            if zerop1(const_).truthy() {
+              int(-1)
+            } else {
+              neg(ftake(q_p_jacobi_dc, [const_, m]))
+            }
+          3 =>
+            // dc(4*m*K + 3*K + u) = dc(2*K + K + u) =
+            // -dc(K+u) = ns(u)
+            // dc(3*K) = ns(0) = inf
+            if zerop1(const_).truthy() {
+              dbz_err1(q_jacobi_dc)
+            } else {
+              ftake(q_p_jacobi_dc, [const_, m])
+            }
+          v => ellipt__ecase_error(v)
+        }
       },
       // jacobi_dn/jacobi_cn
-      Some(() => div(
-        ftake(q_p_jacobi_dn, [ellipt__half_kc(m), m]),
-        ftake(q_p_jacobi_cn, [ellipt__half_kc(m), m]),
-      )),
+      Some(() => {
+        div(
+          ftake(q_p_jacobi_dn, [ellipt__half_kc(m), m]),
+          ftake(q_p_jacobi_cn, [ellipt__half_kc(m), m]),
+        )
+      }),
       give_up,
     ) {
     Some(v) => return v
@@ -968,18 +991,12 @@ fn simp__pctinverse_jacobi_ns(
     let cu = complex(d_realpart(fu), i=d_imagpart(fu))
     let fm = d_float(m)
     return maxima_to(
-      elliptic_f(
-        lasin(num_inv(cu)),
-        complex(d_realpart(fm), i=d_imagpart(fm)),
-      ),
+      elliptic_f(lasin(num_inv(cu)), complex(d_realpart(fm), i=d_imagpart(fm))),
     )
   }
   if bigfloat_numerical_eval_p(list2(u, m)).truthy() {
     return maxima_to(
-      bf_bf_elliptic_f(
-        bf_asin(bf_inv(bf_to(d_bfloat(u)))),
-        bf_to(d_bfloat(m)),
-      ),
+      bf_bf_elliptic_f(bf_asin(bf_inv(bf_to(d_bfloat(u)))), bf_to(d_bfloat(m))),
     )
   }
   let args = complex_bigfloat_numerical_eval_p(list2(u, m))
@@ -987,10 +1004,7 @@ fn simp__pctinverse_jacobi_ns(
     let u = first(args)
     let m = second(args)
     return maxima_to(
-      bf_bf_elliptic_f(
-        bf_asin(bf_inv(bf_to(d_bfloat(u)))),
-        bf_to(d_bfloat(m)),
-      ),
+      bf_bf_elliptic_f(bf_asin(bf_inv(bf_to(d_bfloat(u)))), bf_to(d_bfloat(m))),
     )
   }
   if zerop1(m).truthy() {
@@ -1107,9 +1121,7 @@ fn simp__pctinverse_jacobi_sc(
   let m = simpcheck(nth(2, form), p__pctsimpflag)
   if ellipt__any_numerical_p(u, m) {
     ftake(q_p_inverse_jacobi_sn, [
-      d_rectform(
-        div(u, power(add2(int(1), mul2(u, u)), ellipt__mq(1, 2))),
-      ),
+      d_rectform(div(u, power(add2(int(1), mul2(u, u)), ellipt__mq(1, 2)))),
       m,
     ])
   } else if zerop1(u).truthy() {
@@ -1152,19 +1164,13 @@ fn simp__pctinverse_jacobi_sd(
   if ellipt__any_numerical_p(u, m) {
     ftake(q_p_inverse_jacobi_sn, [
       d_rectform(
-        div(
-          u,
-          power(add2(int(1), mul2(m, mul2(u, u))), ellipt__mq(1, 2)),
-        ),
+        div(u, power(add2(int(1), mul2(m, mul2(u, u))), ellipt__mq(1, 2))),
       ),
       m,
     ])
   } else if zerop1(u).truthy() {
     int(0)
-  } else if eql(
-      int(0),
-      d_ratsimp(sub(u, div(int(1), ellipt__root_m1(m))), Nil),
-    ) {
+  } else if eql(int(0), d_ratsimp(sub(u, div(int(1), ellipt__root_m1(m))), Nil)) {
     // inverse_jacobi_sd(1/sqrt(1-m), m) = elliptic_kc(m)
     //
     // We can see this from inverse_jacobi_sd(x,m) =
@@ -1233,15 +1239,17 @@ fn simp__pctinverse_jacobi_cd(
   let m = simpcheck(nth(2, form), p__pctsimpflag)
   if complex_float_numerical_eval_p(list2(u, m)).truthy() ||
     complex_bigfloat_numerical_eval_p(list2(u, m)).truthy() {
-    with_special(q_d_numer, t, () => ftake(q_p_inverse_jacobi_sn, [
-      d_rectform(
-        div(
-          power(mul2(sub(int(1), u), add2(int(1), u)), ellipt__mq(1, 2)),
-          power(sub(int(1), mul2(m, mul2(u, u))), ellipt__mq(1, 2)),
+    with_special(q_d_numer, t, () => {
+      ftake(q_p_inverse_jacobi_sn, [
+        d_rectform(
+          div(
+            power(mul2(sub(int(1), u), add2(int(1), u)), ellipt__mq(1, 2)),
+            power(sub(int(1), mul2(m, mul2(u, u))), ellipt__mq(1, 2)),
+          ),
         ),
-      ),
-      m,
-    ]))
+        m,
+      ])
+    })
   } else if onep1(u).truthy() {
     int(0)
   } else if zerop1(u).truthy() {
@@ -1451,10 +1459,7 @@ fn make_elliptic_e(e : Value) -> Value raise {
     }
     let u = cadr(e)
     let m = caddr(e)
-    ftake(q_p_elliptic_e, [
-      ftake(q_p_asin, [ftake(q_p_jacobi_sn, [u, m])]),
-      m,
-    ])
+    ftake(q_p_elliptic_e, [ftake(q_p_asin, [ftake(q_p_jacobi_sn, [u, m])]), m])
   } else {
     recur_apply(q_make_elliptic_e, e)
   }

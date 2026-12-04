@@ -9,17 +9,17 @@ fn todd_coxeter__state() -> Value {
 }
 
 ///|
-fn todd_coxeter__nvars() -> Int raise {
+fn todd_coxeter__nvars() -> Int32 raise {
   to_int(struct_ref(todd_coxeter__state(), 0))
 }
 
 ///|
-fn todd_coxeter__ncosets() -> Int raise {
+fn todd_coxeter__ncosets() -> Int32 raise {
   to_int(struct_ref(todd_coxeter__state(), 1))
 }
 
 ///|
-fn todd_coxeter__set_ncosets(n : Int) -> Unit raise {
+fn todd_coxeter__set_ncosets(n : Int32) -> Unit raise {
   struct_set(todd_coxeter__state(), 1, int(n)) |> ignore
 }
 
@@ -45,36 +45,36 @@ fn todd_coxeter__todo() -> Value {
 
 ///|
 /// The multiplication table for variable i.
-fn todd_coxeter__table(i : Int) -> Value raise {
+fn todd_coxeter__table(i : Int32) -> Value raise {
   aref1(todd_coxeter__multiply_table(), i + todd_coxeter__nvars())
 }
 
 ///|
-fn todd_coxeter__set_table(i : Int, v : Value) -> Unit raise {
+fn todd_coxeter__set_table(i : Int32, v : Value) -> Unit raise {
   aset1(todd_coxeter__multiply_table(), i + todd_coxeter__nvars(), v) |> ignore
 }
 
 ///|
 /// Multiply coset K times variable R.
-fn todd_coxeter__mult(k : Int, r : Int) -> Int raise {
+fn todd_coxeter__mult(k : Int32, r : Int32) -> Int32 raise {
   to_int(aref1(todd_coxeter__table(r), k))
 }
 
 ///|
-fn todd_coxeter__set_mult(k : Int, r : Int, s : Int) -> Unit raise {
+fn todd_coxeter__set_mult(k : Int32, r : Int32, s : Int32) -> Unit raise {
   aset1(todd_coxeter__table(r), k, int(s)) |> ignore
 }
 
 ///|
 /// Force  k . r = s and  k = s . r^-1
-fn todd_coxeter__define_mult(k : Int, r : Int, s : Int) -> Unit raise {
+fn todd_coxeter__define_mult(k : Int32, r : Int32, s : Int32) -> Unit raise {
   todd_coxeter__set_mult(k, r, s)
   todd_coxeter__set_mult(s, -r, k)
 }
 
 ///|
 /// cosets M < N are to be made equal
-fn todd_coxeter__push_todo(m : Int, n : Int) -> Unit raise {
+fn todd_coxeter__push_todo(m : Int32, n : Int32) -> Unit raise {
   vector_push_extend(int(m), todd_coxeter__todo()) |> ignore
   vector_push_extend(int(n), todd_coxeter__todo()) |> ignore
 }
@@ -162,7 +162,7 @@ fn set_up(nvars : Value, rels : Value, subgp : Value) -> Value raise {
     }
   }
   let mut last : Value = Nil
-  for i in -nv..=nv {
+  for i in -nv..<=nv {
     if i != 0 {
       last = make_array([10], initial=int(0))
       todd_coxeter__set_table(i, last)
@@ -244,13 +244,13 @@ fn doing_row(i : Value) -> Value raise {
 /// same time checks that (table i) for i > 0 does not have repeats.
 fn fill_in_inverses() -> Value raise {
   let nvars = todd_coxeter__nvars()
-  for i in 1..=nvars {
+  for i in 1..<=nvars {
     let ta1 = todd_coxeter__table(i)
     let ta2 = todd_coxeter__table(-i)
-    for j in 1..=todd_coxeter__ncosets() {
+    for j in 1..<=todd_coxeter__ncosets() {
       aset1(ta2, j, int(0)) |> ignore
     }
-    for j in 1..=todd_coxeter__ncosets() {
+    for j in 1..<=todd_coxeter__ncosets() {
       let s = to_int(aref1(ta1, j))
       if s != 0 {
         let sp = to_int(aref1(ta2, s))
@@ -281,7 +281,7 @@ fn replace_coset_in_multiply_table() -> Value raise {
       if symval(q_ear_debug).truthy() {
         format(t, "     ~a --> ~a ", [int(n), int(m)]) |> ignore
       }
-      for i in 1..=nvars {
+      for i in 1..<=nvars {
         let ta = todd_coxeter__table(i)
         let s2 = todd_coxeter__mult(n, i)
         if s2 != 0 {
@@ -351,14 +351,14 @@ fn next_coset() -> Value raise {
   let ta = todd_coxeter__table(1)
   if !(array_total_size(ta) > 1 + n) {
     let m = n + (n >> 1)
-    for i in -nvars..=nvars {
+    for i in -nvars..<=nvars {
       if i != 0 {
         let ta = todd_coxeter__table(i)
         todd_coxeter__set_table(i, adjust_array(ta, [m], initial=int(0)))
       }
     }
   }
-  for i in 1..=nvars {
+  for i in 1..<=nvars {
     aset1(todd_coxeter__table(i), n, int(0)) |> ignore
     aset1(todd_coxeter__table(-i), n, int(0)) |> ignore
   }
@@ -427,15 +427,9 @@ fn my_print(ro : Value, i : Value) -> Value raise {
   for rel in relations.iter() {
     let mut v = rel
     while !(v is Nil) {
-      format(
-        t,
-        if num_gt(car(v), int(0)) {
-          "~a"
-        } else {
-          "~(~a~)"
-        },
-        [nth(to_int(num_abs(car(v))), symval(q_ear_names))],
-      )
+      format(t, if num_gt(car(v), int(0)) { "~a" } else { "~(~a~)" }, [
+        nth(to_int(num_abs(car(v))), symval(q_ear_names)),
+      ])
       |> ignore
       if ro is Nil {
         return Nil
@@ -456,7 +450,7 @@ fn my_print(ro : Value, i : Value) -> Value raise {
 fn has_repeat(ar : Value) -> Value raise {
   let j = 1 + todd_coxeter__ncosets()
   let mut ans : Value = Nil
-  for k in 1..=todd_coxeter__ncosets() {
+  for k in 1..<=todd_coxeter__ncosets() {
     let tem = aref1(ar, k)
     if !eql(tem, int(0)) {
       let mut found = false
@@ -477,7 +471,7 @@ fn has_repeat(ar : Value) -> Value raise {
 ///|
 fn dcheck_tables() -> Value raise {
   if symval(q_ear_debug).truthy() {
-    for i in 1..=todd_coxeter__nvars() {
+    for i in 1..<=todd_coxeter__nvars() {
       let tem = has_repeat(todd_coxeter__table(i))
       if tem.truthy() {
         format(t, "~%Table ~a has repeat ~a ", [int(i), tem]) |> ignore
@@ -495,7 +489,7 @@ fn dprint_state() -> Value raise {
       todd_coxeter__todo(),
     ])
     |> ignore
-    for i in 1..=todd_coxeter__nvars() {
+    for i in 1..<=todd_coxeter__nvars() {
       format(t, "~%~a:~a", [
         nth(i, symval(q_ear_names)),
         subseq(todd_coxeter__table(i), 1, end=1 + todd_coxeter__ncosets()),

@@ -2,38 +2,44 @@
 // share/lapack/{blas,lapack}/zlassq.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zlassq_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine ZLASSQ (share/lapack/{blas,lapack}/zlassq.lisp).
-pub fn zlassq(n : Int, x : FixedArray[Complex], x_off : Int, incx : Int, scale : Double, sumsq : Double) -> (Double, Double) {
+pub fn zlassq(
+  n : Int32,
+  x : FixedArray[Complex],
+  x_off : Int32,
+  incx : Int32,
+  scale : Double,
+  sumsq : Double,
+) -> (Double, Double) {
   let mut scale = scale
   let mut sumsq = sumsq
   let mut temp1 : Double = 0.0
-  let mut ix : Int = 0
+  let mut ix : Int32 = 0
   if n > 0 {
     let step3 = incx
-    let mut cnt2 = i_max(0, ((1 + ((n + (-1)) * incx)) - 1 + step3) / step3)
+    let mut cnt2 = i_max(0, (1 + (n + -1) * incx - 1 + step3) / step3)
     ix = 1
     while cnt2 > 0 {
-      if (x[x_off + (ix - 1)].re) != zlassq_zero {
+      if x[x_off + (ix - 1)].re != zlassq_zero {
         temp1 = d_abs(x[x_off + (ix - 1)].re)
         if scale < temp1 {
-          sumsq = 1.0 + (sumsq * (d_sq(scale / temp1)))
+          sumsq = 1.0 + sumsq * d_sq(scale / temp1)
           scale = temp1
         } else {
-          sumsq = sumsq + (d_sq(temp1 / scale))
+          sumsq = sumsq + d_sq(temp1 / scale)
         }
       }
-      if (x[x_off + (ix - 1)].im) != zlassq_zero {
+      if x[x_off + (ix - 1)].im != zlassq_zero {
         temp1 = d_abs(x[x_off + (ix - 1)].im)
         if scale < temp1 {
-          sumsq = 1.0 + (sumsq * (d_sq(scale / temp1)))
+          sumsq = 1.0 + sumsq * d_sq(scale / temp1)
           scale = temp1
         } else {
-          sumsq = sumsq + (d_sq(temp1 / scale))
+          sumsq = sumsq + d_sq(temp1 / scale)
         }
       }
       ix = ix + incx

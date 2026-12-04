@@ -43,7 +43,7 @@ fn sqrtdenest2(e : Value) -> Value raise {
   if d_evenp(d_denom(b)).truthy() &&
     !mapatom(a).truthy() &&
     eq(mop(a), q_mplus) &&
-    {
+    ({
       // maximum of args(a)
       x = simplify(cons(list1(q_d_max), rest(a)))
       // a-x
@@ -51,7 +51,7 @@ fn sqrtdenest2(e : Value) -> Value raise {
       // sqrt(1-(y/x)^2)
       d = root(sub(Fix(1L), power(div(y, x), Fix(2L))), Fix(2L))
       d_numberp(d).truthy()
-    } {
+    }) {
     // (sqrt(x*(1+D)/2)+signum(y)*sqrt(x*(1-D)/2))^(2*b)
     let half = symval(q_n1_sl_sl2)
     power(

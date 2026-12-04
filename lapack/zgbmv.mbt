@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zgbmv.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zgbmv_one : Complex = cplx(1.0, 0.0)
 
@@ -11,24 +10,38 @@ let zgbmv_zero : Complex = cplx(0.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZGBMV (share/lapack/{blas,lapack}/zgbmv.lisp).
-pub fn zgbmv(trans : String, m : Int, n : Int, kl : Int, ku : Int, alpha : Complex, a : FixedArray[Complex], lda : Int, x : FixedArray[Complex], incx : Int, beta : Complex, y : FixedArray[Complex], incy : Int) -> Unit {
+pub fn zgbmv(
+  trans : String,
+  m : Int32,
+  n : Int32,
+  kl : Int32,
+  ku : Int32,
+  alpha : Complex,
+  a : FixedArray[Complex],
+  lda : Int32,
+  x : FixedArray[Complex],
+  incx : Int32,
+  beta : Complex,
+  y : FixedArray[Complex],
+  incy : Int32,
+) -> Unit {
   let mut noconj : Bool = false
-  let mut i : Int = 0
-  let mut info : Int = 0
-  let mut ix : Int = 0
-  let mut iy : Int = 0
-  let mut j : Int = 0
-  let mut jx : Int = 0
-  let mut jy : Int = 0
-  let mut k : Int = 0
-  let mut kup1 : Int = 0
-  let mut kx : Int = 0
-  let mut ky : Int = 0
-  let mut lenx : Int = 0
-  let mut leny : Int = 0
+  let mut i : Int32 = 0
+  let mut info : Int32 = 0
+  let mut ix : Int32 = 0
+  let mut iy : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jx : Int32 = 0
+  let mut jy : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kup1 : Int32 = 0
+  let mut kx : Int32 = 0
+  let mut ky : Int32 = 0
+  let mut lenx : Int32 = 0
+  let mut leny : Int32 = 0
   let mut temp : Complex = cplx(0.0, 0.0)
   info = 0
-  if !(lsame(trans, "N")) && !(lsame(trans, "T")) && !(lsame(trans, "C")) {
+  if !lsame(trans, "N") && !lsame(trans, "T") && !lsame(trans, "C") {
     info = 1
   } else if m < 0 {
     info = 2
@@ -38,7 +51,7 @@ pub fn zgbmv(trans : String, m : Int, n : Int, kl : Int, ku : Int, alpha : Compl
     info = 4
   } else if ku < 0 {
     info = 5
-  } else if lda < ((kl + ku) + 1) {
+  } else if lda < kl + ku + 1 {
     info = 8
   } else if incx == 0 {
     info = 10
@@ -49,7 +62,7 @@ pub fn zgbmv(trans : String, m : Int, n : Int, kl : Int, ku : Int, alpha : Compl
     xerbla("ZGBMV ", info)
     return
   }
-  if (m == 0) || (n == 0) || ((c_eq(alpha, zgbmv_zero)) && (c_eq(beta, zgbmv_one))) {
+  if m == 0 || n == 0 || (c_eq(alpha, zgbmv_zero) && c_eq(beta, zgbmv_one)) {
     return
   }
   noconj = lsame(trans, "T")
@@ -63,12 +76,12 @@ pub fn zgbmv(trans : String, m : Int, n : Int, kl : Int, ku : Int, alpha : Compl
   if incx > 0 {
     kx = 1
   } else {
-    kx = 1 - ((lenx - 1) * incx)
+    kx = 1 - (lenx - 1) * incx
   }
   if incy > 0 {
     ky = 1
   } else {
-    ky = 1 - ((leny - 1) * incy)
+    ky = 1 - (leny - 1) * incy
   }
   if !c_eq(beta, zgbmv_one) {
     if incy == 1 {
@@ -125,10 +138,16 @@ pub fn zgbmv(trans : String, m : Int, n : Int, kl : Int, ku : Int, alpha : Compl
         if !c_eq(x[jx - 1], zgbmv_zero) {
           temp = c_mul(alpha, x[jx - 1])
           k = kup1 - j
-          let mut cnt7 = i_max(0, ((i_min(m, (j + kl))) - (i_max(1, (j + (-ku)))) + 1) / 1)
-          i = i_max(1, (j + (-ku)))
+          let mut cnt7 = i_max(
+            0,
+            (i_min(m, j + kl) - i_max(1, j + -ku) + 1) / 1,
+          )
+          i = i_max(1, j + -ku)
           while cnt7 > 0 {
-            y[i - 1] = c_add(y[i - 1], c_mul(temp, a[((k + i) - 1) + lda * (j - 1)]))
+            y[i - 1] = c_add(
+              y[i - 1],
+              c_mul(temp, a[k + i - 1 + lda * (j - 1)]),
+            )
             i = i + 1
             cnt7 = cnt7 - 1
           }
@@ -145,10 +164,16 @@ pub fn zgbmv(trans : String, m : Int, n : Int, kl : Int, ku : Int, alpha : Compl
           temp = c_mul(alpha, x[jx - 1])
           iy = ky
           k = kup1 - j
-          let mut cnt9 = i_max(0, ((i_min(m, (j + kl))) - (i_max(1, (j + (-ku)))) + 1) / 1)
-          i = i_max(1, (j + (-ku)))
+          let mut cnt9 = i_max(
+            0,
+            (i_min(m, j + kl) - i_max(1, j + -ku) + 1) / 1,
+          )
+          i = i_max(1, j + -ku)
           while cnt9 > 0 {
-            y[iy - 1] = c_add(y[iy - 1], c_mul(temp, a[((k + i) - 1) + lda * (j - 1)]))
+            y[iy - 1] = c_add(
+              y[iy - 1],
+              c_mul(temp, a[k + i - 1 + lda * (j - 1)]),
+            )
             iy = iy + incy
             i = i + 1
             cnt9 = cnt9 - 1
@@ -171,18 +196,27 @@ pub fn zgbmv(trans : String, m : Int, n : Int, kl : Int, ku : Int, alpha : Compl
         temp = zgbmv_zero
         k = kup1 - j
         if noconj {
-          let mut cnt11 = i_max(0, ((i_min(m, (j + kl))) - (i_max(1, (j + (-ku)))) + 1) / 1)
-          i = i_max(1, (j + (-ku)))
+          let mut cnt11 = i_max(
+            0,
+            (i_min(m, j + kl) - i_max(1, j + -ku) + 1) / 1,
+          )
+          i = i_max(1, j + -ku)
           while cnt11 > 0 {
-            temp = c_add(temp, c_mul(a[((k + i) - 1) + lda * (j - 1)], x[i - 1]))
+            temp = c_add(temp, c_mul(a[k + i - 1 + lda * (j - 1)], x[i - 1]))
             i = i + 1
             cnt11 = cnt11 - 1
           }
         } else {
-          let mut cnt12 = i_max(0, ((i_min(m, (j + kl))) - (i_max(1, (j + (-ku)))) + 1) / 1)
-          i = i_max(1, (j + (-ku)))
+          let mut cnt12 = i_max(
+            0,
+            (i_min(m, j + kl) - i_max(1, j + -ku) + 1) / 1,
+          )
+          i = i_max(1, j + -ku)
           while cnt12 > 0 {
-            temp = c_add(temp, c_mul(c_conj(a[((k + i) - 1) + lda * (j - 1)]), x[i - 1]))
+            temp = c_add(
+              temp,
+              c_mul(c_conj(a[k + i - 1 + lda * (j - 1)]), x[i - 1]),
+            )
             i = i + 1
             cnt12 = cnt12 - 1
           }
@@ -200,19 +234,28 @@ pub fn zgbmv(trans : String, m : Int, n : Int, kl : Int, ku : Int, alpha : Compl
         ix = kx
         k = kup1 - j
         if noconj {
-          let mut cnt14 = i_max(0, ((i_min(m, (j + kl))) - (i_max(1, (j + (-ku)))) + 1) / 1)
-          i = i_max(1, (j + (-ku)))
+          let mut cnt14 = i_max(
+            0,
+            (i_min(m, j + kl) - i_max(1, j + -ku) + 1) / 1,
+          )
+          i = i_max(1, j + -ku)
           while cnt14 > 0 {
-            temp = c_add(temp, c_mul(a[((k + i) - 1) + lda * (j - 1)], x[ix - 1]))
+            temp = c_add(temp, c_mul(a[k + i - 1 + lda * (j - 1)], x[ix - 1]))
             ix = ix + incx
             i = i + 1
             cnt14 = cnt14 - 1
           }
         } else {
-          let mut cnt15 = i_max(0, ((i_min(m, (j + kl))) - (i_max(1, (j + (-ku)))) + 1) / 1)
-          i = i_max(1, (j + (-ku)))
+          let mut cnt15 = i_max(
+            0,
+            (i_min(m, j + kl) - i_max(1, j + -ku) + 1) / 1,
+          )
+          i = i_max(1, j + -ku)
           while cnt15 > 0 {
-            temp = c_add(temp, c_mul(c_conj(a[((k + i) - 1) + lda * (j - 1)]), x[ix - 1]))
+            temp = c_add(
+              temp,
+              c_mul(c_conj(a[k + i - 1 + lda * (j - 1)]), x[ix - 1]),
+            )
             ix = ix + incx
             i = i + 1
             cnt15 = cnt15 - 1

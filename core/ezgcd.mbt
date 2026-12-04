@@ -262,10 +262,7 @@ fn ez1call(
   }
   set(q_modulus, symval(q_plim)) |> ignore
   let lcd0 = caddar(factrs)
-  let mult = ctimes(
-    pcsub(lc1, symval(q_svals), symval(q_svars)),
-    crecip(lcd0),
-  )
+  let mult = ctimes(pcsub(lc1, symval(q_svals), symval(q_svars)), crecip(lcd0))
   factrs = list2(ptimes(mult, car(factrs)), ptimes(lcd0, cadr(factrs)))
   builder = newrep(builder)
   set(q_dlp, ezgcd__maxmultideg(cdr(oddelm(builder)))) |> ignore
@@ -425,18 +422,12 @@ fn ezgcd(pfl : Value, vl : Value, modulus : Value) -> Value raise {
     }
     set(q_lcprod, Fix(1L)) |> ignore
     set(q_svalsl, list1(symval(q_svals))) |> ignore
-    set(
-      q_nsvals,
-      expt(symval(q_tempprime), int(length(symval(q_svars)))),
-    )
+    set(q_nsvals, expt(symval(q_tempprime), int(length(symval(q_svars)))))
     |> ignore
     for lc in mapcar(x => caddr(x), pl).iter() {
       set(q_lcprod, ptimes(symval(q_lcprod), lc)) |> ignore
     }
-    if equal(
-        Fix(0L),
-        pcsub(symval(q_lcprod), symval(q_svals), symval(q_svars)),
-      ) {
+    if equal(Fix(0L), pcsub(symval(q_lcprod), symval(q_svals), symval(q_svars))) {
       evmapout = evmap(symval(q_svals), pl)
       if evmapout.truthy() {
         set(q_svals, car(evmapout)) |> ignore
@@ -550,7 +541,9 @@ fn ezgcd(pfl : Value, vl : Value, modulus : Value) -> Value raise {
       cofact0 = pquotient(car(temp), symval(q_d0))
       if numberp(newgcdcall(symval(q_d0), cofact0)) {
         builder = ith(pl, int(ith_))
-        if intersection(listovars(builder), symval(q_svars), pred2=(a, b) => equal(a, b)).truthy() {
+        if intersection(listovars(builder), symval(q_svars), pred2=(a, b) => {
+            equal(a, b)
+          }).truthy() {
           state = s_callez1
           continue
         }
@@ -768,7 +761,8 @@ fn fastcont(p : Value) -> Value raise {
     set(q_genvar, oldgenvar) |> ignore
     let temp = numberinlistp(tppl)
     if temp.truthy() {
-      if list_member(Fix(1L), tppl).truthy() || list_member(Fix(-1L), tppl).truthy() {
+      if list_member(Fix(1L), tppl).truthy() ||
+        list_member(Fix(-1L), tppl).truthy() {
         ans = Fix(1L)
       } else {
         ans = oldgcdl(temp, remove_equal(temp, tppl))
@@ -780,9 +774,9 @@ fn fastcont(p : Value) -> Value raise {
     if 4 > length(tppl) {
       tppl = bbsort(
         tppl,
-        lfunc("fastcont-lenodr", args => lbool(
-          length(arg(args, 0)) > length(arg(args, 1)),
-        )),
+        lfunc("fastcont-lenodr", args => {
+          lbool(length(arg(args, 0)) > length(arg(args, 1)))
+        }),
       )
     } else {
       let mut coefvarl = mapcar(x => listovars(x), tppl)
@@ -802,9 +796,9 @@ fn fastcont(p : Value) -> Value raise {
         tppl = mapcar2((x, y) => list2(x, y), nts, tppl)
         tppl = bbsort(
           tppl,
-          lfunc("fastcont-ntodr", args => lbool(
-            num_gt(car(arg(args, 0)), car(arg(args, 1))),
-          )),
+          lfunc("fastcont-ntodr", args => {
+            lbool(num_gt(car(arg(args, 0)), car(arg(args, 1))))
+          }),
         )
         tppl = mapcar(x => cadr(x), tppl)
       }

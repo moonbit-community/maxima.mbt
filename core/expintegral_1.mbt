@@ -163,10 +163,9 @@ fn simp__pctexpintegral_e(
   }
   let order = simpcheck(nth(1, form), p__pctsimpflag)
   let arg = simpcheck(nth(2, form), p__pctsimpflag)
-  let give_up = () => eqtest(
-    cons(list1(q_p_expintegral_e), list2(order, arg)),
-    form,
-  )
+  let give_up = () => {
+    eqtest(cons(list1(q_p_expintegral_e), list2(order, arg)), form)
+  }
   // Check for special values
   if eq(arg, q_d_inf) || expintegral__alike(arg, [Fix(-1L), q_d_minf]) {
     // arg is inf or -minf, return zero
@@ -218,10 +217,7 @@ fn simp__pctexpintegral_e(
         power(arg, num_add(order, Fix(-1L))),
         power(q_d__pcte, mul2(Fix(-1L), arg)),
         expintegral__sum(
-          index => div(
-            power(arg, index),
-            take(list1(q_mfactorial), [index]),
-          ),
+          index => div(power(arg, index), take(list1(q_mfactorial), [index])),
           Fix(0L),
           num_neg(order),
         ),
@@ -266,10 +262,12 @@ fn simp__pctexpintegral_e(
         mul2(
           power(q_d__pcte, mul2(Fix(-1L), arg)),
           expintegral__sum(
-            index => div(
-              power(arg, add2(index, Fix(-1L))),
-              take(list1(q_d_pochhammer), [num_sub(Fix(1L), order), index]),
-            ),
+            index => {
+              div(
+                power(arg, add2(index, Fix(-1L))),
+                take(list1(q_d_pochhammer), [num_sub(Fix(1L), order), index]),
+              )
+            },
             Fix(1L),
             num_sub(order, Fix(1L)),
           ),
@@ -358,13 +356,15 @@ fn simp__pctexpintegral_e(
             mul2(
               power(q_d__pcte, mul2(Fix(-1L), arg)),
               expintegral__sum(
-                index => div(
-                  power(arg, add2(index, half)),
-                  take(list1(q_d_pochhammer), [
-                    sub(half, n),
-                    addn_([index, n, Fix(1L)]),
-                  ]),
-                ),
+                index => {
+                  div(
+                    power(arg, add2(index, half)),
+                    take(list1(q_d_pochhammer), [
+                      sub(half, n),
+                      addn_([index, n, Fix(1L)]),
+                    ]),
+                  )
+                },
                 Fix(0L),
                 mul2(Fix(-1L), add2(n, Fix(1L))),
               ),
@@ -373,13 +373,15 @@ fn simp__pctexpintegral_e(
               Fix(-1L),
               power(q_d__pcte, mul2(Fix(-1L), arg)),
               expintegral__sum(
-                index => div(
-                  power(arg, add2(index, half)),
-                  take(list1(q_d_pochhammer), [
-                    sub(half, n),
-                    addn_([index, n, Fix(1L)]),
-                  ]),
-                ),
+                index => {
+                  div(
+                    power(arg, add2(index, half)),
+                    take(list1(q_d_pochhammer), [
+                      sub(half, n),
+                      addn_([index, n, Fix(1L)]),
+                    ]),
+                  )
+                },
                 num_neg(n),
                 Fix(-1L),
               ),
@@ -469,7 +471,7 @@ fn expintegral__debug() -> Bool {
 }
 
 ///|
-fn expintegral__set_max(s : Value, i : Int) -> Unit raise {
+fn expintegral__set_max(s : Value, i : Int32) -> Unit raise {
   set(s, num_max(symval(s), int(i))) |> ignore
 }
 
@@ -685,10 +687,7 @@ fn expintegral__negp(x : Value) -> Bool raise {
 ///|
 fn bfloat_expintegral_e(n : Value, z : Value) -> Value raise {
   let bindings = bind_all([
-    (
-      q_ear_expint_eps,
-      power(d_bfloat(Flo(10.0)), num_neg(symval(q_d_fpprec))),
-    ),
+    (q_ear_expint_eps, power(d_bfloat(Flo(10.0)), num_neg(symval(q_d_fpprec)))),
     // arbitrarily chosen, we need a better choice
     (q_ear_expint_maxit, Fix(5000L)),
   ])
@@ -792,10 +791,7 @@ fn bfloat_expintegral_e(n : Value, z : Value) -> Value raise {
 /// the values of Gamma for Complex Bigfloats.
 fn frac_bfloat_expintegral_e(n : Value, z : Value) -> Value raise {
   let bindings = bind_all([
-    (
-      q_ear_expint_eps,
-      power(d_bfloat(Flo(10.0)), num_neg(symval(q_d_fpprec))),
-    ),
+    (q_ear_expint_eps, power(d_bfloat(Flo(10.0)), num_neg(symval(q_d_fpprec)))),
     // arbitrarily chosen, we need a better choice
     (q_ear_expint_maxit, Fix(5000L)),
   ])
@@ -810,9 +806,7 @@ fn frac_bfloat_expintegral_e(n : Value, z : Value) -> Value raise {
   }
   let eps = symval(q_ear_expint_eps)
   let maxit = symval(q_ear_expint_maxit)
-  if (
-      eq(d_sign(d_realpart(z)), q_d_pos) || eq(d_sign(d_realpart(z)), q_d_zero)
-    ) &&
+  if (eq(d_sign(d_realpart(z)), q_d_pos) || eq(d_sign(d_realpart(z)), q_d_zero)) &&
     eq(d_sign(sub(cabs(z), one)), q_d_pos) {
     // We expand in continued fractions.
     if expintegral__debug() {
@@ -905,10 +899,7 @@ fn ei_asymptotic_expansion(pw : Value, z : Value) -> Value raise {
   let mut k : Value = Fix(0L)
   while num_le(k, pw) {
     terms.add(
-      mul2_star(
-        mk(q_mfactorial, [k]),
-        power_star(z, mul2_star(Fix(-1L), k)),
-      ),
+      mul2_star(mk(q_mfactorial, [k]), power_star(z, mul2_star(Fix(-1L), k))),
     )
     k = num_add(k, Fix(1L))
   }
@@ -926,9 +917,7 @@ fn ei_powerseries(pw : Value, z : Value) -> Value raise {
   let terms = Collector::new()
   let mut k : Value = Fix(1L)
   while num_le(k, pw) {
-    terms.add(
-      div_star(power_star(z, k), mul2_star(k, mk(q_mfactorial, [k]))),
-    )
+    terms.add(div_star(power_star(z, k), mul2_star(k, mk(q_mfactorial, [k]))))
     k = num_add(k, Fix(1L))
   }
   addn_star([

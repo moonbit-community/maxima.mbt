@@ -6,7 +6,7 @@
 /// If x is a symbol or a subvarp, return its general representation.
 /// Otherwise signal an error---the argument f is the string name of a
 /// function that requires the symbol.
-fn require_symbol(x : Value, f : Value, a? : Value = Nil) -> Value raise {
+fn require_symbol(x : Value, f : Value, a~ : Value = Nil) -> Value raise {
   ignore(a)
   share_odelin__require_symbol(x, f)
 }

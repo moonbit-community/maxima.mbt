@@ -5,10 +5,10 @@
 fn multbk(l : Value, ax : Value, m : Value) -> Value raise {
   let m = to_int(m)
   let mut l = l
-  for j in (m + 1)..=(2 * m) {
+  for j in (m + 1)..<=(2 * m) {
     let e = car(l)
     l = cdr(l)
-    for i in 1..=m {
+    for i in 1..<=m {
       aset(ax, [i, j], rattimes(e, aref(ax, [i, j]), t)) |> ignore
     }
   }
@@ -27,12 +27,12 @@ fn ctimemt(x : Value, y : Value) -> Value raise {
 }
 
 ///|
-fn newinv__ptr(i : Int) -> Int raise {
+fn newinv__ptr(i : Int32) -> Int32 raise {
   to_int(aref1(symval(q_ear_ptr), i))
 }
 
 ///|
-fn newinv__ptc(j : Int) -> Int raise {
+fn newinv__ptc(j : Int32) -> Int32 raise {
   to_int(aref1(symval(q_ear_ptc), j))
 }
 
@@ -64,7 +64,13 @@ fn stora(ax : Value, m : Value, ei : Value, r : Value) -> Value raise {
 }
 
 ///|
-fn prodhk(ax : Value, ri : Value, d : Value, r : Value, m : Value) -> Value raise {
+fn prodhk(
+  ax : Value,
+  ri : Value,
+  d : Value,
+  r : Value,
+  m : Value,
+) -> Value raise {
   with_special(q_ear_rr, Nil, () => {
     let n_starr0 = r
     let mut ei = ri
@@ -84,7 +90,13 @@ fn prodhk(ax : Value, ri : Value, d : Value, r : Value, m : Value) -> Value rais
 }
 
 ///|
-fn obmtrx(ax : Value, r : Value, s : Value, i : Value, j : Value) -> Value raise {
+fn obmtrx(
+  ax : Value,
+  r : Value,
+  s : Value,
+  i : Value,
+  j : Value,
+) -> Value raise {
   let mut ans : Value = Nil
   let mut dr : Value = Nil
   let mut r = to_int(r)

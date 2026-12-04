@@ -2,7 +2,6 @@
 // src/numerical/slatec/zbiry.lisp (f2cl translation of SLATEC/QUADPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zbiry_tth : Double = 0.6666666666666666
 
@@ -26,16 +25,24 @@ let zbiry_conei : Double = 0.0
 
 ///|
 /// Translated from SLATEC routine ZBIRY (numerical/slatec/zbiry.lisp).
-pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii : Double, ierr : Int) -> (Double, Double, Int) {
+pub fn zbiry(
+  zr : Double,
+  zi : Double,
+  id : Int32,
+  kode : Int32,
+  bir : Double,
+  bii : Double,
+  ierr : Int32,
+) -> (Double, Double, Int32) {
   let mut bir = bir
   let mut bii = bii
   let mut ierr = ierr
   let cyr : FixedArray[Double] = FixedArray::make(2, 0.0)
   let cyi : FixedArray[Double] = FixedArray::make(2, 0.0)
-  let mut k : Int = 0
-  let mut k1 : Int = 0
-  let mut k2 : Int = 0
-  let mut nz : Int = 0
+  let mut k : Int32 = 0
+  let mut k1 : Int32 = 0
+  let mut k2 : Int32 = 0
+  let mut nz : Int32 = 0
   let mut aa : Double = 0.0
   let mut ad : Double = 0.0
   let mut ak : Double = 0.0
@@ -83,10 +90,10 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
       0 => {
         ierr = 0
         nz = 0
-        if (id < 0) || (id > 1) {
+        if id < 0 || id > 1 {
           ierr = 1
         }
-        if (kode < 1) || (kode > 2) {
+        if kode < 1 || kode > 2 {
           ierr = 1
         }
         if ierr != 0 {
@@ -95,7 +102,7 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
         az = zabs(zr, zi)
         tol = d_max(d1mach(4), 1.0e-18)
         fid = id.to_double()
-        if az > ((Float::from_double(1.0)).to_double()) {
+        if az > Float::from_double(1.0).to_double() {
           pc2 = 4
           continue tb1~
         }
@@ -108,7 +115,7 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
           continue tb1~
         }
         aa = az * az
-        if aa < (tol / az) {
+        if aa < tol / az {
           pc2 = 1
           continue tb1~
         }
@@ -117,38 +124,38 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
         trm2r = zbiry_coner
         trm2i = zbiry_conei
         atrm = 1.0
-        str = (zr * zr) - (zi * zi)
-        sti = (zr * zi) + (zi * zr)
-        z3r = (str * zr) - (sti * zi)
-        z3i = (str * zi) + (sti * zr)
+        str = zr * zr - zi * zi
+        sti = zr * zi + zi * zr
+        z3r = str * zr - sti * zi
+        z3i = str * zi + sti * zr
         az3 = az * aa
         ak = 2.0 + fid
-        bk = (3.0 - fid) - fid
+        bk = 3.0 - fid - fid
         ck = 4.0 - fid
-        dk = (3.0 + fid) + fid
+        dk = 3.0 + fid + fid
         d1 = ak * dk
         d2 = bk * ck
         ad = d_min(d1, d2)
-        ak = 24.0 + (9.0 * fid)
-        bk = 30.0 - (9.0 * fid)
+        ak = 24.0 + 9.0 * fid
+        bk = 30.0 - 9.0 * fid
         let mut cnt3 = i_max(0, (25 - 1 + 1) / 1)
         k = 1
         while cnt3 > 0 {
-          str = ((trm1r * z3r) - (trm1i * z3i)) / d1
-          trm1i = ((trm1r * z3i) + (trm1i * z3r)) / d1
+          str = (trm1r * z3r - trm1i * z3i) / d1
+          trm1i = (trm1r * z3i + trm1i * z3r) / d1
           trm1r = str
           s1r = s1r + trm1r
           s1i = s1i + trm1i
-          str = ((trm2r * z3r) - (trm2i * z3i)) / d2
-          trm2i = ((trm2r * z3i) + (trm2i * z3r)) / d2
+          str = (trm2r * z3r - trm2i * z3i) / d2
+          trm2i = (trm2r * z3i + trm2i * z3r) / d2
           trm2r = str
           s2r = s2r + trm2r
           s2i = s2i + trm2i
-          atrm = (atrm * az3) / ad
+          atrm = atrm * az3 / ad
           d1 = d1 + ak
           d2 = d2 + bk
           ad = d_min(d1, d2)
-          if atrm < (tol * ad) {
+          if atrm < tol * ad {
             pc2 = 1
             continue tb1~
           }
@@ -165,18 +172,18 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
           pc2 = 2
           continue tb1~
         }
-        bir = (zbiry_c1 * s1r) + (zbiry_c2 * ((zr * s2r) - (zi * s2i)))
-        bii = (zbiry_c1 * s1i) + (zbiry_c2 * ((zr * s2i) + (zi * s2r)))
+        bir = zbiry_c1 * s1r + zbiry_c2 * (zr * s2r - zi * s2i)
+        bii = zbiry_c1 * s1i + zbiry_c2 * (zr * s2i + zi * s2r)
         if kode == 1 {
           return (bir, bii, ierr)
         }
         let (mv4, mv5) = zsqrt_(zr, zi, str, sti)
         str = mv4
         sti = mv5
-        ztar = zbiry_tth * ((zr * str) - (zi * sti))
-        ztai = zbiry_tth * ((zr * sti) + (zi * str))
+        ztar = zbiry_tth * (zr * str - zi * sti)
+        ztai = zbiry_tth * (zr * sti + zi * str)
         aa = ztar
-        aa = -(d_abs(aa))
+        aa = -d_abs(aa)
         eaa = f_exp(aa)
         bir = bir * eaa
         bii = bii * eaa
@@ -190,10 +197,10 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
           continue tb1~
         }
         cc = zbiry_c1 / (1.0 + fid)
-        str = (s1r * zr) - (s1i * zi)
-        sti = (s1r * zi) + (s1i * zr)
-        bir = bir + (cc * ((str * zr) - (sti * zi)))
-        bii = bii + (cc * ((str * zi) + (sti * zr)))
+        str = s1r * zr - s1i * zi
+        sti = s1r * zi + s1i * zr
+        bir = bir + cc * (str * zr - sti * zi)
+        bii = bii + cc * (str * zi + sti * zr)
         pc2 = 3
         continue tb1~
       }
@@ -204,10 +211,10 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
         let (mv6, mv7) = zsqrt_(zr, zi, str, sti)
         str = mv6
         sti = mv7
-        ztar = zbiry_tth * ((zr * str) - (zi * sti))
-        ztai = zbiry_tth * ((zr * sti) + (zi * str))
+        ztar = zbiry_tth * (zr * str - zi * sti)
+        ztai = zbiry_tth * (zr * sti + zi * str)
         aa = ztar
-        aa = -(d_abs(aa))
+        aa = -d_abs(aa)
         eaa = f_exp(aa)
         bir = bir * eaa
         bii = bii * eaa
@@ -219,16 +226,16 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
         k2 = i1mach(16)
         r1m5 = d1mach(5)
         k = i_min(i_abs(k1), i_abs(k2))
-        elim = 2.303 * (((k.to_double()) * r1m5) - 3.0)
-        k1 = (i1mach(14)) - 1
-        aa = r1m5 * (k1.to_double())
+        elim = 2.303 * (k.to_double() * r1m5 - 3.0)
+        k1 = i1mach(14) - 1
+        aa = r1m5 * k1.to_double()
         dig = d_min(aa, 18.0)
         aa = aa * 2.303
-        alim = elim + (d_max(-aa, (-41.45)))
-        rl = (1.2 * dig) + 3.0
-        fnul = 10.0 + (6.0 * (dig - 3.0))
+        alim = elim + d_max(-aa, -41.45)
+        rl = 1.2 * dig + 3.0
+        fnul = 10.0 + 6.0 * (dig - 3.0)
         aa = 0.5 / tol
-        bb = (i1mach9_as_double()) * 0.5
+        bb = i1mach9_as_double() * 0.5
         aa = d_min(aa, bb)
         aa = f_pow(aa, zbiry_tth)
         if az > aa {
@@ -242,8 +249,8 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
         let (mv8, mv9) = zsqrt_(zr, zi, csqr, csqi)
         csqr = mv8
         csqi = mv9
-        ztar = zbiry_tth * ((zr * csqr) - (zi * csqi))
-        ztai = zbiry_tth * ((zr * csqi) + (zi * csqr))
+        ztar = zbiry_tth * (zr * csqr - zi * csqi)
+        ztai = zbiry_tth * (zr * csqi + zi * csqr)
         sfac = 1.0
         ak = ztai
         if zr >= 0.0 {
@@ -251,14 +258,14 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
           continue tb1~
         }
         bk = ztar
-        ck = -(d_abs(bk))
+        ck = -d_abs(bk)
         ztar = ck
         ztai = ak
         pc2 = 5
         continue tb1~
       }
       5 => {
-        if (zi != 0.0) || (zr > 0.0) {
+        if zi != 0.0 || zr > 0.0 {
           pc2 = 6
           continue tb1~
         }
@@ -278,7 +285,7 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
           pc2 = 7
           continue tb1~
         }
-        bb = bb + (0.25 * (f_log(az)))
+        bb = bb + 0.25 * f_log(az)
         sfac = tol
         if bb > elim {
           pc2 = 11
@@ -289,7 +296,7 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
       }
       7 => {
         fmr = 0.0
-        if (aa >= 0.0) && (zr > 0.0) {
+        if aa >= 0.0 && zr > 0.0 {
           pc2 = 8
           continue tb1~
         }
@@ -303,7 +310,9 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
         continue tb1~
       }
       8 => {
-        let mv10 = zbinu(ztar, ztai, fnu, kode, 1, cyr, cyi, nz, rl, fnul, tol, elim, alim)
+        let mv10 = zbinu(
+          ztar, ztai, fnu, kode, 1, cyr, cyi, nz, rl, fnul, tol, elim, alim,
+        )
         nz = mv10
         if nz < 0 {
           pc2 = 12
@@ -313,10 +322,12 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
         z3r = sfac
         str = f_cos(aa)
         sti = f_sin(aa)
-        s1r = ((str * cyr[1 - 1]) - (sti * cyi[1 - 1])) * z3r
-        s1i = ((str * cyi[1 - 1]) + (sti * cyr[1 - 1])) * z3r
+        s1r = (str * cyr[1 - 1] - sti * cyi[1 - 1]) * z3r
+        s1i = (str * cyi[1 - 1] + sti * cyr[1 - 1]) * z3r
         fnu = (2.0 - fid) / 3.0
-        let mv11 = zbinu(ztar, ztai, fnu, kode, 2, cyr, cyi, nz, rl, fnul, tol, elim, alim)
+        let mv11 = zbinu(
+          ztar, ztai, fnu, kode, 2, cyr, cyi, nz, rl, fnul, tol, elim, alim,
+        )
         nz = mv11
         cyr[1 - 1] = cyr[1 - 1] * z3r
         cyi[1 - 1] = cyi[1 - 1] * z3r
@@ -325,34 +336,34 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
         let (mv12, mv13) = zdiv(cyr[1 - 1], cyi[1 - 1], ztar, ztai, str, sti)
         str = mv12
         sti = mv13
-        s2r = ((fnu + fnu) * str) + cyr[2 - 1]
-        s2i = ((fnu + fnu) * sti) + cyi[2 - 1]
+        s2r = (fnu + fnu) * str + cyr[2 - 1]
+        s2i = (fnu + fnu) * sti + cyi[2 - 1]
         aa = fmr * (fnu - 1.0)
         str = f_cos(aa)
         sti = f_sin(aa)
-        s1r = zbiry_coef * ((s1r + (s2r * str)) - (s2i * sti))
-        s1i = zbiry_coef * ((s1i + (s2r * sti)) + (s2i * str))
+        s1r = zbiry_coef * (s1r + s2r * str - s2i * sti)
+        s1i = zbiry_coef * (s1i + s2r * sti + s2i * str)
         if id == 1 {
           pc2 = 9
           continue tb1~
         }
-        str = (csqr * s1r) - (csqi * s1i)
-        s1i = (csqr * s1i) + (csqi * s1r)
+        str = csqr * s1r - csqi * s1i
+        s1i = csqr * s1i + csqi * s1r
         s1r = str
         bir = s1r / sfac
         bii = s1i / sfac
         return (bir, bii, ierr)
       }
       9 => {
-        str = (zr * s1r) - (zi * s1i)
-        s1i = (zr * s1i) + (zi * s1r)
+        str = zr * s1r - zi * s1i
+        s1i = zr * s1i + zi * s1r
         s1r = str
         bir = s1r / sfac
         bii = s1i / sfac
         return (bir, bii, ierr)
       }
       10 => {
-        aa = (zbiry_c1 * (1.0 - fid)) + (fid * zbiry_c2)
+        aa = zbiry_c1 * (1.0 - fid) + fid * zbiry_c2
         bir = aa
         bii = 0.0
         return (bir, bii, ierr)
@@ -363,7 +374,7 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
         return (bir, bii, ierr)
       }
       12 => {
-        if nz == (-1) {
+        if nz == -1 {
           pc2 = 11
           continue tb1~
         }
@@ -376,9 +387,7 @@ pub fn zbiry(zr : Double, zi : Double, id : Int, kode : Int, bir : Double, bii :
         nz = 0
         return (bir, bii, ierr)
       }
-      14 => {
-        return (bir, bii, ierr)
-      }
+      14 => return (bir, bii, ierr)
       _ => panic()
     }
   }

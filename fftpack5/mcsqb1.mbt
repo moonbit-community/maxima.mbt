@@ -2,31 +2,39 @@
 // share/fftpack5/lisp/mcsqb1.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from FFTPACK5 routine MCSQB1 (share/fftpack5/lisp/mcsqb1.lisp).
-pub fn mcsqb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double], wsave : FixedArray[Double], work : FixedArray[Double], ier : Int) -> Int {
+pub fn mcsqb1(
+  lot : Int32,
+  jump : Int32,
+  n : Int32,
+  inc : Int32,
+  x : FixedArray[Double],
+  wsave : FixedArray[Double],
+  work : FixedArray[Double],
+  ier : Int32,
+) -> Int32 {
   let mut ier = ier
-  let mut m1 : Int = 0
-  let mut kc : Int = 0
-  let mut k : Int = 0
-  let mut ier1 : Int = 0
-  let mut lnwk : Int = 0
-  let mut lnsv : Int = 0
-  let mut lenx : Int = 0
-  let mut modn : Int = 0
+  let mut m1 : Int32 = 0
+  let mut kc : Int32 = 0
+  let mut k : Int32 = 0
+  let mut ier1 : Int32 = 0
+  let mut lnwk : Int32 = 0
+  let mut lnsv : Int32 = 0
+  let mut lenx : Int32 = 0
+  let mut modn : Int32 = 0
   let mut xim1 : Double = 0.0
-  let mut m : Int = 0
-  let mut i : Int = 0
-  let mut np2 : Int = 0
-  let mut ns2 : Int = 0
-  let mut lj : Int = 0
+  let mut m : Int32 = 0
+  let mut i : Int32 = 0
+  let mut np2 : Int32 = 0
+  let mut ns2 : Int32 = 0
+  let mut lj : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
         ier = 0
-        lj = ((lot - 1) * jump) + 1
+        lj = (lot - 1) * jump + 1
         ns2 = (n + 1) / 2
         np2 = n + 2
         let mut cnt3 = i_max(0, (n - 3 + 2) / 2)
@@ -36,9 +44,10 @@ pub fn mcsqb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
           let mut cnt4 = i_max(0, (lj - 1 + step5) / step5)
           m = 1
           while cnt4 > 0 {
-            xim1 = x[(m - 1) + inc * ((i - 1) - 1)] + x[(m - 1) + inc * (i - 1)]
-            x[(m - 1) + inc * (i - 1)] = 0.5 * (x[(m - 1) + inc * ((i - 1) - 1)] - x[(m - 1) + inc * (i - 1)])
-            x[(m - 1) + inc * ((i - 1) - 1)] = 0.5 * xim1
+            xim1 = x[m - 1 + inc * (i - 1 - 1)] + x[m - 1 + inc * (i - 1)]
+            x[m - 1 + inc * (i - 1)] = 0.5 *
+              (x[m - 1 + inc * (i - 1 - 1)] - x[m - 1 + inc * (i - 1)])
+            x[m - 1 + inc * (i - 1 - 1)] = 0.5 * xim1
             m = m + jump
             cnt4 = cnt4 - 1
           }
@@ -49,7 +58,7 @@ pub fn mcsqb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         let mut cnt6 = i_max(0, (lj - 1 + step7) / step7)
         m = 1
         while cnt6 > 0 {
-          x[(m - 1) + inc * (1 - 1)] = 0.5 * x[(m - 1) + inc * (1 - 1)]
+          x[m - 1 + inc * (1 - 1)] = 0.5 * x[m - 1 + inc * (1 - 1)]
           m = m + jump
           cnt6 = cnt6 - 1
         }
@@ -62,7 +71,7 @@ pub fn mcsqb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         let mut cnt8 = i_max(0, (lj - 1 + step9) / step9)
         m = 1
         while cnt8 > 0 {
-          x[(m - 1) + inc * (n - 1)] = 0.5 * x[(m - 1) + inc * (n - 1)]
+          x[m - 1 + inc * (n - 1)] = 0.5 * x[m - 1 + inc * (n - 1)]
           m = m + jump
           cnt8 = cnt8 - 1
         }
@@ -70,14 +79,32 @@ pub fn mcsqb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         continue tb1~
       }
       1 => {
-        lenx = (((lot - 1) * jump) + (inc * (n - 1))) + 1
-        lnsv = (n + (f_int((((Float::from_double(f_log((Float::from_int(n)).to_double()))).to_double()) / (f_log(2.0)))))) + 4
+        lenx = (lot - 1) * jump + inc * (n - 1) + 1
+        lnsv = n +
+          f_int(
+            Float::from_double(f_log(Float::from_int(n).to_double())).to_double() /
+            f_log(2.0),
+          ) +
+          4
         lnwk = lot * n
-        let mv10 = rfftmb(lot, jump, n, inc, x, lenx, wsave, (n + 1) - 1, lnsv, work, lnwk, ier1)
+        let mv10 = rfftmb(
+          lot,
+          jump,
+          n,
+          inc,
+          x,
+          lenx,
+          wsave,
+          n + 1 - 1,
+          lnsv,
+          work,
+          lnwk,
+          ier1,
+        )
         ier1 = mv10
         if ier1 != 0 {
           ier = 20
-          xerfft("MCSQB1", (-5))
+          xerfft("MCSQB1", -5)
           pc2 = 3
           continue tb1~
         }
@@ -91,8 +118,12 @@ pub fn mcsqb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
           m = 1
           while cnt12 > 0 {
             m1 = m1 + 1
-            work[(m1 - 1) + lot * (k - 1)] = (wsave[(k - 1) - 1] * x[(m - 1) + inc * (kc - 1)]) + (wsave[(kc - 1) - 1] * x[(m - 1) + inc * (k - 1)])
-            work[(m1 - 1) + lot * (kc - 1)] = (wsave[(k - 1) - 1] * x[(m - 1) + inc * (k - 1)]) - (wsave[(kc - 1) - 1] * x[(m - 1) + inc * (kc - 1)])
+            work[m1 - 1 + lot * (k - 1)] = wsave[k - 1 - 1] *
+              x[m - 1 + inc * (kc - 1)] +
+              wsave[kc - 1 - 1] * x[m - 1 + inc * (k - 1)]
+            work[m1 - 1 + lot * (kc - 1)] = wsave[k - 1 - 1] *
+              x[m - 1 + inc * (k - 1)] -
+              wsave[kc - 1 - 1] * x[m - 1 + inc * (kc - 1)]
             m = m + jump
             cnt12 = cnt12 - 1
           }
@@ -107,7 +138,8 @@ pub fn mcsqb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         let mut cnt14 = i_max(0, (lj - 1 + step15) / step15)
         m = 1
         while cnt14 > 0 {
-          x[(m - 1) + inc * ((ns2 + 1) - 1)] = wsave[ns2 - 1] * (x[(m - 1) + inc * ((ns2 + 1) - 1)] + x[(m - 1) + inc * ((ns2 + 1) - 1)])
+          x[m - 1 + inc * (ns2 + 1 - 1)] = wsave[ns2 - 1] *
+            (x[m - 1 + inc * (ns2 + 1 - 1)] + x[m - 1 + inc * (ns2 + 1 - 1)])
           m = m + jump
           cnt14 = cnt14 - 1
         }
@@ -125,8 +157,10 @@ pub fn mcsqb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
           m = 1
           while cnt17 > 0 {
             m1 = m1 + 1
-            x[(m - 1) + inc * (k - 1)] = work[(m1 - 1) + lot * (k - 1)] + work[(m1 - 1) + lot * (kc - 1)]
-            x[(m - 1) + inc * (kc - 1)] = work[(m1 - 1) + lot * (k - 1)] - work[(m1 - 1) + lot * (kc - 1)]
+            x[m - 1 + inc * (k - 1)] = work[m1 - 1 + lot * (k - 1)] +
+              work[m1 - 1 + lot * (kc - 1)]
+            x[m - 1 + inc * (kc - 1)] = work[m1 - 1 + lot * (k - 1)] -
+              work[m1 - 1 + lot * (kc - 1)]
             m = m + jump
             cnt17 = cnt17 - 1
           }
@@ -137,19 +171,16 @@ pub fn mcsqb1(lot : Int, jump : Int, n : Int, inc : Int, x : FixedArray[Double],
         let mut cnt19 = i_max(0, (lj - 1 + step20) / step20)
         m = 1
         while cnt19 > 0 {
-          x[(m - 1) + inc * (1 - 1)] = x[(m - 1) + inc * (1 - 1)] + x[(m - 1) + inc * (1 - 1)]
+          x[m - 1 + inc * (1 - 1)] = x[m - 1 + inc * (1 - 1)] +
+            x[m - 1 + inc * (1 - 1)]
           m = m + jump
           cnt19 = cnt19 - 1
         }
         pc2 = 3
         continue tb1~
       }
-      3 => {
-        return ier
-      }
-      4 => {
-        return ier
-      }
+      3 => return ier
+      4 => return ier
       _ => panic()
     }
   }

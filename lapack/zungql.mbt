@@ -2,48 +2,59 @@
 // share/lapack/{blas,lapack}/zungql.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zungql_zero : Complex = cplx(0.0, 0.0)
 
 ///|
 /// Translated from BLAS/LAPACK routine ZUNGQL (share/lapack/{blas,lapack}/zungql.lisp).
-pub fn zungql(m : Int, n : Int, k : Int, a : FixedArray[Complex], lda : Int, tau : FixedArray[Complex], tau_off : Int, work : FixedArray[Complex], work_off : Int, lwork : Int, info : Int) -> (Int, Int) {
+pub fn zungql(
+  m : Int32,
+  n : Int32,
+  k : Int32,
+  a : FixedArray[Complex],
+  lda : Int32,
+  tau : FixedArray[Complex],
+  tau_off : Int32,
+  work : FixedArray[Complex],
+  work_off : Int32,
+  lwork : Int32,
+  info : Int32,
+) -> (Int32, Int32) {
   let mut lda = lda
   let mut info = info
-  let mut i : Int = 0
-  let mut ib : Int = 0
-  let mut iinfo : Int = 0
-  let mut iws : Int = 0
-  let mut j : Int = 0
-  let mut kk : Int = 0
-  let mut l : Int = 0
-  let mut ldwork : Int = 0
-  let mut lwkopt : Int = 0
-  let mut nb : Int = 0
-  let mut nbmin : Int = 0
-  let mut nx : Int = 0
+  let mut i : Int32 = 0
+  let mut ib : Int32 = 0
+  let mut iinfo : Int32 = 0
+  let mut iws : Int32 = 0
+  let mut j : Int32 = 0
+  let mut kk : Int32 = 0
+  let mut l : Int32 = 0
+  let mut ldwork : Int32 = 0
+  let mut lwkopt : Int32 = 0
+  let mut nb : Int32 = 0
+  let mut nbmin : Int32 = 0
+  let mut nx : Int32 = 0
   let mut lquery : Bool = false
   info = 0
-  lquery = lwork == (-1)
+  lquery = lwork == -1
   if m < 0 {
     info = -1
-  } else if (n < 0) || (n > m) {
+  } else if n < 0 || n > m {
     info = -2
-  } else if (k < 0) || (k > n) {
+  } else if k < 0 || k > n {
     info = -3
-  } else if lda < (i_max(1, m)) {
+  } else if lda < i_max(1, m) {
     info = -5
   }
   if info == 0 {
     if n == 0 {
       lwkopt = 1
     } else {
-      nb = ilaenv(1, "ZUNGQL", " ", m, n, k, (-1))
+      nb = ilaenv(1, "ZUNGQL", " ", m, n, k, -1)
       lwkopt = n * nb
     }
     work[work_off + (1 - 1)] = cplx(lwkopt.to_double(), 0.0)
-    if (lwork < (i_max(1, n))) && !lquery {
+    if lwork < i_max(1, n) && !lquery {
       info = -8
     }
   }
@@ -59,26 +70,26 @@ pub fn zungql(m : Int, n : Int, k : Int, a : FixedArray[Complex], lda : Int, tau
   nbmin = 2
   nx = 0
   iws = n
-  if (nb > 1) && (nb < k) {
-    nx = i_max(0, ilaenv(3, "ZUNGQL", " ", m, n, k, (-1)))
+  if nb > 1 && nb < k {
+    nx = i_max(0, ilaenv(3, "ZUNGQL", " ", m, n, k, -1))
     if nx < k {
       ldwork = n
       iws = ldwork * nb
       if lwork < iws {
         nb = lwork / ldwork
-        nbmin = i_max(2, ilaenv(2, "ZUNGQL", " ", m, n, k, (-1)))
+        nbmin = i_max(2, ilaenv(2, "ZUNGQL", " ", m, n, k, -1))
       }
     }
   }
-  if (nb >= nbmin) && (nb < k) && (nx < k) {
-    kk = i_min(k, (((((k - nx) + nb) - 1) / nb) * nb))
-    let mut cnt2 = i_max(0, ((n + (-kk)) - 1 + 1) / 1)
+  if nb >= nbmin && nb < k && nx < k {
+    kk = i_min(k, (k - nx + nb - 1) / nb * nb)
+    let mut cnt2 = i_max(0, (n + -kk - 1 + 1) / 1)
     j = 1
     while cnt2 > 0 {
-      let mut cnt3 = i_max(0, (m - ((m + (-kk)) + 1) + 1) / 1)
-      i = (m + (-kk)) + 1
+      let mut cnt3 = i_max(0, (m - (m + -kk + 1) + 1) / 1)
+      i = m + -kk + 1
       while cnt3 > 0 {
-        a[(i - 1) + lda * (j - 1)] = zungql_zero
+        a[i - 1 + lda * (j - 1)] = zungql_zero
         i = i + 1
         cnt3 = cnt3 - 1
       }
@@ -88,29 +99,86 @@ pub fn zungql(m : Int, n : Int, k : Int, a : FixedArray[Complex], lda : Int, tau
   } else {
     kk = 0
   }
-  let (mv4, mv5) = zung2l((m - kk), (n - kk), (k - kk), a, 0, lda, tau, tau_off, work, work_off, iinfo)
+  let (mv4, mv5) = zung2l(
+    m - kk,
+    n - kk,
+    k - kk,
+    a,
+    0,
+    lda,
+    tau,
+    tau_off,
+    work,
+    work_off,
+    iinfo,
+  )
   lda = mv4
   iinfo = mv5
   if kk > 0 {
     let step7 = nb
-    let mut cnt6 = i_max(0, (k - ((k + (-kk)) + 1) + step7) / step7)
-    i = (k + (-kk)) + 1
+    let mut cnt6 = i_max(0, (k - (k + -kk + 1) + step7) / step7)
+    i = k + -kk + 1
     while cnt6 > 0 {
-      ib = i_min(nb, ((k - i) + 1))
-      if ((n + (-k)) + i) > 1 {
-        zlarft("Backward", "Columnwise", ((((m - k) + i) + ib) - 1), ib, a, (1 - 1) + lda * (((n - k) + i) - 1), lda, tau, tau_off + (i - 1), work, work_off, ldwork)
-        zlarfb("Left", "No transpose", "Backward", "Columnwise", ((((m - k) + i) + ib) - 1), (((n - k) + i) - 1), ib, a, (1 - 1) + lda * (((n - k) + i) - 1), lda, work, work_off, ldwork, a, 0, lda, work, work_off + ((ib + 1) - 1), ldwork)
+      ib = i_min(nb, k - i + 1)
+      if n + -k + i > 1 {
+        zlarft(
+          "Backward",
+          "Columnwise",
+          m - k + i + ib - 1,
+          ib,
+          a,
+          1 - 1 + lda * (n - k + i - 1),
+          lda,
+          tau,
+          tau_off + (i - 1),
+          work,
+          work_off,
+          ldwork,
+        )
+        zlarfb(
+          "Left",
+          "No transpose",
+          "Backward",
+          "Columnwise",
+          m - k + i + ib - 1,
+          n - k + i - 1,
+          ib,
+          a,
+          1 - 1 + lda * (n - k + i - 1),
+          lda,
+          work,
+          work_off,
+          ldwork,
+          a,
+          0,
+          lda,
+          work,
+          work_off + (ib + 1 - 1),
+          ldwork,
+        )
       }
-      let (mv8, mv9) = zung2l(((((m - k) + i) + ib) - 1), ib, ib, a, (1 - 1) + lda * (((n - k) + i) - 1), lda, tau, tau_off + (i - 1), work, work_off, iinfo)
+      let (mv8, mv9) = zung2l(
+        m - k + i + ib - 1,
+        ib,
+        ib,
+        a,
+        1 - 1 + lda * (n - k + i - 1),
+        lda,
+        tau,
+        tau_off + (i - 1),
+        work,
+        work_off,
+        iinfo,
+      )
       lda = mv8
       iinfo = mv9
-      let mut cnt10 = i_max(0, (((((n + (-k)) + i) + ib) + (-1)) - ((n + (-k)) + i) + 1) / 1)
-      j = (n + (-k)) + i
+      let mut cnt10 = i_max(0, (n + -k + i + ib + -1 - (n + -k + i) + 1) / 1)
+      j = n + -k + i
       while cnt10 > 0 {
-        let mut cnt11 = i_max(0, (m - (((m + (-k)) + i) + ib) + 1) / 1)
-        l = ((m + (-k)) + i) + ib
+        let mut cnt11 = i_max(0, (m - (m + -k + i + ib) + 1) / 1)
+        l = m + -k + i + ib
         while cnt11 > 0 {
-          a[(l - 1) + lda * (j - 1)] = zungql_zero
+          a[l - 1 + lda * (j - 1)] = zungql_zero
           l = l + 1
           cnt11 = cnt11 - 1
         }

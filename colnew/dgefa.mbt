@@ -2,16 +2,23 @@
 // share/colnew/lisp/dgefa.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine DGEFA (share/colnew/lisp/dgefa.lisp).
-pub fn dgefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : FixedArray[Int], ipvt_off : Int, info : Int) -> Int {
+pub fn dgefa(
+  a : FixedArray[Double],
+  a_off : Int32,
+  lda : Int32,
+  n : Int32,
+  ipvt : FixedArray[Int32],
+  ipvt_off : Int32,
+  info : Int32,
+) -> Int32 {
   let mut info = info
-  let mut j : Int = 0
-  let mut k : Int = 0
-  let mut kp1 : Int = 0
-  let mut l : Int = 0
-  let mut nm1 : Int = 0
+  let mut j : Int32 = 0
+  let mut k : Int32 = 0
+  let mut kp1 : Int32 = 0
+  let mut l : Int32 = 0
+  let mut nm1 : Int32 = 0
   let mut t_ : Double = 0.0
   let mut pc2 = 0
   tb1~: while true {
@@ -31,9 +38,11 @@ pub fn dgefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
             match pc5 {
               0 => {
                 kp1 = k + 1
-                l = ((idamax(((n - k) + 1), a, a_off + ((k - 1) + lda * (k - 1)), 1)) + k) - 1
+                l = idamax(n - k + 1, a, a_off + (k - 1 + lda * (k - 1)), 1) +
+                  k -
+                  1
                 ipvt[ipvt_off + (k - 1)] = l
-                if a[a_off + ((l - 1) + lda * (k - 1))] == 0.0 {
+                if a[a_off + (l - 1 + lda * (k - 1))] == 0.0 {
                   pc5 = 2
                   continue tb4~
                 }
@@ -41,15 +50,16 @@ pub fn dgefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
                   pc5 = 1
                   continue tb4~
                 }
-                t_ = a[a_off + ((l - 1) + lda * (k - 1))]
-                a[a_off + ((l - 1) + lda * (k - 1))] = a[a_off + ((k - 1) + lda * (k - 1))]
-                a[a_off + ((k - 1) + lda * (k - 1))] = t_
+                t_ = a[a_off + (l - 1 + lda * (k - 1))]
+                a[a_off + (l - 1 + lda * (k - 1))] = a[a_off +
+                  (k - 1 + lda * (k - 1))]
+                a[a_off + (k - 1 + lda * (k - 1))] = t_
                 pc5 = 1
                 continue tb4~
               }
               1 => {
-                t_ = (-1.0) / a[a_off + ((k - 1) + lda * (k - 1))]
-                dscal((n - k), t_, a, a_off + (((k + 1) - 1) + lda * (k - 1)), 1)
+                t_ = -1.0 / a[a_off + (k - 1 + lda * (k - 1))]
+                dscal(n - k, t_, a, a_off + (k + 1 - 1 + lda * (k - 1)), 1)
                 let mut cnt6 = i_max(0, (n - kp1 + 1) / 1)
                 j = kp1
                 while cnt6 > 0 {
@@ -57,18 +67,28 @@ pub fn dgefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
                   tb7~: while true {
                     match pc8 {
                       0 => {
-                        t_ = a[a_off + ((l - 1) + lda * (j - 1))]
+                        t_ = a[a_off + (l - 1 + lda * (j - 1))]
                         if l == k {
                           pc8 = 1
                           continue tb7~
                         }
-                        a[a_off + ((l - 1) + lda * (j - 1))] = a[a_off + ((k - 1) + lda * (j - 1))]
-                        a[a_off + ((k - 1) + lda * (j - 1))] = t_
+                        a[a_off + (l - 1 + lda * (j - 1))] = a[a_off +
+                          (k - 1 + lda * (j - 1))]
+                        a[a_off + (k - 1 + lda * (j - 1))] = t_
                         pc8 = 1
                         continue tb7~
                       }
                       1 => {
-                        daxpy((n - k), t_, a, a_off + (((k + 1) - 1) + lda * (k - 1)), 1, a, a_off + (((k + 1) - 1) + lda * (j - 1)), 1)
+                        daxpy(
+                          n - k,
+                          t_,
+                          a,
+                          a_off + (k + 1 - 1 + lda * (k - 1)),
+                          1,
+                          a,
+                          a_off + (k + 1 - 1 + lda * (j - 1)),
+                          1,
+                        )
                         break tb7~
                       }
                       _ => panic()
@@ -94,14 +114,12 @@ pub fn dgefa(a : FixedArray[Double], a_off : Int, lda : Int, n : Int, ipvt : Fix
       }
       1 => {
         ipvt[ipvt_off + (n - 1)] = n
-        if a[a_off + ((n - 1) + lda * (n - 1))] == 0.0 {
+        if a[a_off + (n - 1 + lda * (n - 1))] == 0.0 {
           info = n
         }
         return info
       }
-      2 => {
-        return info
-      }
+      2 => return info
       _ => panic()
     }
   }

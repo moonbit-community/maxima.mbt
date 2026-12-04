@@ -8,13 +8,13 @@
 // Private helpers shared by numth_*.mbt.
 
 ///|
-fn numth__i(n : Int) -> Value {
+fn numth__i(n : Int32) -> Value {
   Fix(n.to_int64())
 }
 
 ///|
 /// `(= x n)` for a small integer n.
-fn numth__eqi(x : Value, n : Int) -> Bool raise {
+fn numth__eqi(x : Value, n : Int32) -> Bool raise {
   num_eq(x, Fix(n.to_int64()))
 }
 
@@ -169,7 +169,7 @@ fn numth__merge(
 ///|
 /// compute the sum of the k'th powers of the divisors of the absolute
 /// value of n
-fn d_divsum(n : Value, k? : Value = Fix(1L)) -> Value raise {
+fn d_divsum(n : Value, k~ : Value = Fix(1L)) -> Value raise {
   if integerp(k) && integerp(n) {
     let n = num_abs(n)
     if minusp(k) {
@@ -185,7 +185,7 @@ fn d_divsum(n : Value, k? : Value = Fix(1L)) -> Value raise {
 ///|
 /// divsum assumes its arguments to be non-negative integers.
 fn divsum(n : Value, k : Value) -> Value raise {
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     if num_le(n, Fix(1L)) {
       Fix(1L)
     } else if zerop(k) {
@@ -226,7 +226,7 @@ fn d_totient(n : Value) -> Value raise {
 ///|
 /// totient assumes its argument to be an integer.
 fn totient(n : Value) -> Value raise {
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     if num_lt(n, Fix(2L)) {
       n
     } else {
@@ -266,7 +266,7 @@ fn jacobi(a : Value, b : Value) -> Value raise {
   if evenp(a) && evenp(b) {
     return Fix(0L)
   }
-  let tab2 : Array[Int] = [0, 1, 0, -1, 0, -1, 0, 1]
+  let tab2 : Array[Int32] = [0, 1, 0, -1, 0, -1, 0, 1]
   let mut a = a
   let mut b = b
   let mut k = 1
@@ -315,9 +315,7 @@ fn jacobi(a : Value, b : Value) -> Value raise {
 /// factor over the gaussian primes
 fn d_gcfactor(n : Value) -> Value raise {
   let n = cdr(
-    d_totaldisrep(
-      d_bothcoef(d_rat(d_rectform(n), list1(q_d__pcti)), q_d__pcti),
-    ),
+    d_totaldisrep(d_bothcoef(d_rat(d_rectform(n), list1(q_d__pcti)), q_d__pcti)),
   )
   if !(integerp(first(n)) && integerp(second(n))) {
     return gcdisp(nreverse(n))
@@ -431,7 +429,7 @@ fn gcfactor(a : Value, b : Value) -> Value raise {
   if zerop(a) && zerop(b) {
     return list2(Fix(0L), Fix(1L))
   }
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     let mut e1 : Value = Fix(0L)
     let mut e2 : Value = Fix(0L)
     let mut econt : Value = Fix(0L)
@@ -471,9 +469,7 @@ fn gcfactor(a : Value, b : Value) -> Value raise {
         continue
       } else if equal(p, car(nl)) {
         // gcremainder: remainder(real((a+bi)cd~),p), z~ is complex conjugate
-        if zerop(
-            num_rem(num_add(num_mul(a, car(cd)), num_mul(b, cadr(cd))), p),
-          ) {
+        if zerop(num_rem(num_add(num_mul(a, car(cd)), num_mul(b, cadr(cd))), p)) {
           e1 = cadr(nl)
           dc = cd
         } else {
@@ -579,7 +575,7 @@ fn numth__lispify_fs(fs : Value, msg : String) -> Value raise {
 /// optional argument: ifactors of totient(n) as returned in Maxima by
 ///    block([factors_only:false], ifactors(totient(n)))
 ///    e.g. [[2, 3], [3, 1], ... ]
-fn d_zn_order(x : Value, n : Value, fs_phi? : Value = Nil) -> Value raise {
+fn d_zn_order(x : Value, n : Value, fs_phi~ : Value = Nil) -> Value raise {
   if !(integerp(x) && integerp(n)) {
     return if fs_phi.truthy() {
       list([list1(q_d_zn_order), x, n, fs_phi])
@@ -653,7 +649,7 @@ fn zn_h_order(x : Value, n : Value, ord : Value, fs_ord : Value) -> Value raise 
 ///
 /// returns a list of the form (phi ((p1 e1) ... (pk ek)))
 fn totient_with_factors(n : Value) -> Value raise {
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     let mut phi : Value = Fix(1L)
     let mut fs : Value = Nil
     let fs_n = get_factor_list(n)
@@ -703,7 +699,7 @@ fn totient_from_factors(fs_phi : Value) -> Value raise {
 ///   x^(phi/p) mod n # 1
 ///
 /// optional argument: ifactors of totient(n)
-fn d_zn_primroot_p(x : Value, n : Value, fs_phi? : Value = Nil) -> Value raise {
+fn d_zn_primroot_p(x : Value, n : Value, fs_phi~ : Value = Nil) -> Value raise {
   if !(integerp(x) && integerp(n)) {
     return if fs_phi.truthy() {
       list([list1(q_d_zn_primroot_p), x, n, fs_phi])
@@ -740,7 +736,12 @@ fn d_zn_primroot_p(x : Value, n : Value, fs_phi? : Value = Nil) -> Value raise {
 }
 
 ///|
-fn zn_primroot_p(x : Value, n : Value, phi : Value, fs_phi : Value) -> Value raise {
+fn zn_primroot_p(
+  x : Value,
+  n : Value,
+  phi : Value,
+  fs_phi : Value,
+) -> Value raise {
   if !numth__eqi(num_gcd(x, n), 1) {
     return Nil
   }
@@ -756,7 +757,7 @@ fn zn_primroot_p(x : Value, n : Value, phi : Value, fs_phi : Value) -> Value rai
 /// find the smallest primitive root modulo n
 ///
 /// optional argument: ifactors of totient(n)
-fn d_zn_primroot(n : Value, fs_phi? : Value = Nil) -> Value raise {
+fn d_zn_primroot(n : Value, fs_phi~ : Value = Nil) -> Value raise {
   if !integerp(n) {
     return if fs_phi.truthy() {
       list([list1(q_d_zn_primroot), n, fs_phi])
@@ -806,7 +807,7 @@ fn cyclic_p(n : Value) -> Value raise {
       return Nil
     }
   }
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     let mut len = 0
     let (n1, fs) = get_small_factors(n)
     let n = n1
@@ -836,11 +837,9 @@ fn zn_primroot(n : Value, phi : Value, fs_phi : Value) -> Value raise {
     }
     if num_eq(i, symval(q_d_zn_primroot_limit)) {
       if symval(q_d_zn_primroot_verbose).truthy() {
-        format(
-          t,
-          "`zn_primroot' stopped at zn_primroot_limit = ~A~%",
-          [symval(q_d_zn_primroot_limit)],
-        )
+        format(t, "`zn_primroot' stopped at zn_primroot_limit = ~A~%", [
+          symval(q_d_zn_primroot_limit),
+        ])
         |> ignore
       }
       return Nil
@@ -853,7 +852,7 @@ fn zn_primroot(n : Value, phi : Value, fs_phi : Value) -> Value raise {
 // Chinese Remainder Theorem
 
 ///|
-let numth__chinese_warned : Ref[Bool] = Ref::new(false)
+let numth__chinese_warned : Ref[Bool] = Ref::Ref(false)
 
 ///|
 /// `chinese` is deprecated in favour of `solve_congruences`.
@@ -879,7 +878,7 @@ fn d_chinese(a : Value) -> Value raise {
 fn d_solve_congruences(
   rems : Value,
   mods : Value,
-  return_lcm_q? : Value = Nil,
+  return_lcm_q~ : Value = Nil,
 ) -> Value raise {
   let mut rems = rems
   let mut mods = mods
@@ -970,7 +969,12 @@ fn zn_gcdex2(x : Value, y : Value) -> Value raise {
 /// containing a
 ///
 /// optional argument: ifactors of zn_order(g,n)
-fn d_zn_log(a : Value, g : Value, n : Value, fs_ord? : Value = Nil) -> Value raise {
+fn d_zn_log(
+  a : Value,
+  g : Value,
+  n : Value,
+  fs_ord~ : Value = Nil,
+) -> Value raise {
   if !(integerp(a) && integerp(g) && integerp(n)) {
     return if fs_ord.truthy() {
       list([list1(q_d_zn_log), a, g, n, fs_ord])
@@ -998,7 +1002,7 @@ fn d_zn_log(a : Value, g : Value, n : Value, fs_ord? : Value = Nil) -> Value rai
       )
     } else {
       let ord = d_zn_order(g, n)
-      numth__nofaclim(fn() { cons(ord, get_factor_list(ord)) })
+      numth__nofaclim(() => cons(ord, get_factor_list(ord)))
     }
     if zerop(num_mod(num_sub(a, num_mul(g, g)), n)) {
       Fix(2L)
@@ -1022,7 +1026,13 @@ fn d_zn_log(a : Value, g : Value, n : Value, fs_ord? : Value = Nil) -> Value rai
 ///   Solve g^x = a mod n.
 ///   Assume, that a is an element of (Z/nZ)*
 ///     and g is a generator of (Z/nZ)* or of a subgroup containing a.
-fn zn_dlog(a : Value, g : Value, n : Value, ord : Value, fs_ord : Value) -> Value raise {
+fn zn_dlog(
+  a : Value,
+  g : Value,
+  n : Value,
+  ord : Value,
+  fs_ord : Value,
+) -> Value raise {
   let mut mods : Value = Nil
   let mut dlogs : Value = Nil
   let g_inv = inv_mod(g, n)
@@ -1185,7 +1195,11 @@ fn dlog_f(
 ) -> (Value, Value, Value) raise {
   let m = num_mod(b, Fix(3L))
   if numth__eqi(m, 0) {
-    (num_mod(num_mul(b, b), n), num_mod(ash(y, 1), ord), num_mod(ash(z, 1), ord))
+    (
+      num_mod(num_mul(b, b), n),
+      num_mod(ash(y, 1), ord),
+      num_mod(ash(z, 1), ord),
+    )
   } else if numth__eqi(m, 1) {
     // avoid stationary case b=1 => b*b=1
     (num_mod(num_mul(a, b), n), y, num_mod(num_add(z, Fix(1L)), ord))
@@ -1218,10 +1232,7 @@ fn d_zn_carmichael_lambda(m : Value) -> Value raise {
       zn_characteristic_factors(m, lambda_only=t)
     }
   } else {
-    numth__err(
-      "`zn_carmichael_lambda': Argument must be a positive integer.",
-      [],
-    )
+    numth__err("`zn_carmichael_lambda': Argument must be a positive integer.", [])
   }
 }
 
@@ -1232,8 +1243,11 @@ fn d_zn_carmichael_lambda(m : Value) -> Value raise {
 /// (zn-characteristic-factors 104) --> (2 2 12)
 /// => Z104* is isomorphic to M2 x M2 x M12
 ///    the direct product of modulo multiplication groups of order 2 resp. 12
-fn zn_characteristic_factors(m : Value, lambda_only? : Value = Nil) -> Value raise {
-  numth__nofaclim(fn() {
+fn zn_characteristic_factors(
+  m : Value,
+  lambda_only~ : Value = Nil,
+) -> Value raise {
+  numth__nofaclim(() => {
     let pe_list = get_factor_list(m) // def. 29 part A
     let shanks_phi = sort_list(
       // part D
@@ -1285,7 +1299,7 @@ fn zn_shanks_phi_step_bc(pe : Value) -> Value raise {
       qd = nconc(qd, list1(list2(Fix(2L), num_sub(e, Fix(2L)))))
     }
   } else {
-    qd = numth__nofaclim(fn() { get_factor_list(one_minus(p)) })
+    qd = numth__nofaclim(() => get_factor_list(one_minus(p)))
     if num_gt(e, Fix(1L)) {
       qd = nconc(qd, list1(list2(p, one_minus(e))))
     }
@@ -1332,7 +1346,7 @@ fn d_zn_factor_generators(m : Value) -> Value raise {
 /// The proof of theorem 44 contains the construction of the factor
 /// generators.
 fn zn_factor_generators(m : Value) -> Value raise {
-  numth__nofaclim(fn() {
+  numth__nofaclim(() => {
     let mut fs = numth__sort_car(get_factor_list(m))
     let mut pe = car(fs)
     let mut p = car(pe)
@@ -1402,7 +1416,9 @@ fn zn_factor_generators(m : Value) -> Value raise {
       let ia = inv_mod(a, b)
       let a0 = a
       gs = mapcar(
-        g => num_add(num_mul(a0, num_mod(num_mul(ia, num_sub(Fix(1L), g)), b)), g),
+        g => {
+          num_add(num_mul(a0, num_mod(num_mul(ia, num_sub(Fix(1L), g)), b)), g)
+        },
         gs,
       )
       gs = cons(h, gs)
@@ -1421,10 +1437,12 @@ fn zn_factor_generators(m : Value) -> Value raise {
       let f = car(rf)
       pegs_c.add(
         mapcar(
-          pe => append(
-            pe,
-            list1(power_mod(g, numth__trunc(ord, expt(car(pe), cadr(pe))), m)),
-          ),
+          pe => {
+            append(
+              pe,
+              list1(power_mod(g, numth__trunc(ord, expt(car(pe), cadr(pe))), m)),
+            )
+          },
           f,
         ),
       )
@@ -1432,9 +1450,9 @@ fn zn_factor_generators(m : Value) -> Value raise {
       ro = cdr(ro)
       rf = cdr(rf)
     }
-    let pegs = sort_list(append_n(list_to_array(pegs_c.result())), (a, b) => zn_pe_gt(
-        a, b,
-      ).truthy())
+    let pegs = sort_list(append_n(list_to_array(pegs_c.result())), (a, b) => {
+      zn_pe_gt(a, b).truthy()
+    })
     let mut todo = pegs
     let mut fgs : Value = Nil
     while todo is Cons(_) {
@@ -1464,12 +1482,18 @@ fn zn_factor_generators(m : Value) -> Value raise {
 /// If the residue class a is an r-th power modulo n and contained in a
 /// multiplication subgroup of (Z/nZ), return all r-th roots from this
 /// subgroup and false otherwise.
-fn d_zn_nth_root(a : Value, r : Value, n : Value, fs_n? : Value = Nil) -> Value raise {
+fn d_zn_nth_root(
+  a : Value,
+  r : Value,
+  n : Value,
+  fs_n~ : Value = Nil,
+) -> Value raise {
   let mut fs_n = fs_n
   if !(integerp(a) && integerp(r) && integerp(n)) {
-    numth__err("`zn_nth_root' needs three integer arguments. Found ~m, ~m, ~m.", [
-      a, r, n,
-    ])
+    numth__err(
+      "`zn_nth_root' needs three integer arguments. Found ~m, ~m, ~m.",
+      [a, r, n],
+    )
     |> ignore
   }
   if !(num_gt(r, Fix(0L)) && num_gt(n, Fix(0L))) {
@@ -1499,11 +1523,11 @@ fn d_zn_nth_root(a : Value, r : Value, n : Value, fs_n? : Value = Nil) -> Value 
 }
 
 ///|
-fn zn_nrt(a : Value, r : Value, n : Value, fs_n? : Value = Nil) -> Value raise {
+fn zn_nrt(a : Value, r : Value, n : Value, fs_n~ : Value = Nil) -> Value raise {
   let mut a = a
   let mut fs_n = fs_n
   if !fs_n.truthy() {
-    fs_n = numth__nofaclim(fn() { get_factor_list(n) })
+    fs_n = numth__nofaclim(() => get_factor_list(n))
   }
   a = num_mod(a, n)
   if every(x => onep(x).truthy(), mapcar(x => second(x), fs_n)) {
@@ -1621,7 +1645,7 @@ fn zq_nrt(a : Value, r : Value, p : Value, q : Value) -> Value raise {
     let ord = num_mul(one_minus(p), numth__trunc(q, p))
     rts = list1(power_mod(a, inv_mod(r, ord), q)) //   unique solution
   } else {
-    rts = numth__nofaclim(fn() {
+    rts = numth__nofaclim(() => {
       let mut rs = get_factor_list(r)
       rs = numth__sort_car(rs)
       rs = numth__apply_nconc(
@@ -1758,8 +1782,7 @@ fn zq_amm(a : Value, r : Value, p : Value, q : Value) -> Value raise {
     } else {
       let mut n : Value = Fix(2L)
       while true {
-        if numth__eqi(num_gcd(n, q), 1) &&
-          !numth__eqi(power_mod(n, s, q), 1) {
+        if numth__eqi(num_gcd(n, q), 1) && !numth__eqi(power_mod(n, s, q), 1) {
           // n is no r-th power
           g = power_mod(n, u, q)
           break
@@ -1770,10 +1793,10 @@ fn zq_amm(a : Value, r : Value, p : Value, q : Value) -> Value raise {
     let re = expt(r, e)
     let om = power_mod(g, numth__trunc(re, r), q) // r-th root of unity
     if !numth__eqi(r, 3) ||
-      {
+      ({
         m = num_mod(ord, Fix(9L))
         numth__eqi(m, 0)
-      } {
+      }) {
       // map a from Zq* to C_{r^e} x C_u:
       let ar = power_mod(a, u, q) // in C_{r^e}
       let au = power_mod(a, re, q) // in C_u
@@ -1897,7 +1920,7 @@ fn d_zn_add_table(n : Value) -> Value raise {
 ///  The optional g allows to choose subsets of (Z/nZ). Show i with
 ///  gcd(i,n) = g resp. all i#0.
 ///  If n # 1 add row and column headings for better readability.
-fn d_zn_mult_table(n : Value, g? : Value = Nil) -> Value raise {
+fn d_zn_mult_table(n : Value, g~ : Value = Nil) -> Value raise {
   zn_table_errchk(n, Str("zn_mult_table")) |> ignore
   let mut g = g
   let mut i0 : Value = Fix(1L)
@@ -1959,7 +1982,11 @@ fn d_zn_mult_table(n : Value, g? : Value = Nil) -> Value raise {
 ///
 ///  The optional g allows to choose subsets of (Z/nZ). Show i with
 ///  gcd(i,n) = g resp. all i.
-fn d_zn_power_table(n : Value, g? : Value = Nil, e? : Value = Nil) -> Value raise {
+fn d_zn_power_table(
+  n : Value,
+  g~ : Value = Nil,
+  e~ : Value = Nil,
+) -> Value raise {
   zn_table_errchk(n, Str("zn_power_table")) |> ignore
   let mut g = g
   let mut e = e
@@ -1978,10 +2005,7 @@ fn d_zn_power_table(n : Value, g? : Value = Nil, e? : Value = Nil) -> Value rais
   if e is Nil {
     e = zn_characteristic_factors(n, lambda_only=t)
   } else if !fixnump(e) {
-    numth__err(
-      "`zn_power_table': The opt third arg must be a small fixnum.",
-      [],
-    )
+    numth__err("`zn_power_table': The opt third arg must be a small fixnum.", [])
     |> ignore
   }
   let mut res : Value = Nil
@@ -1991,12 +2015,7 @@ fn d_zn_power_table(n : Value, g? : Value = Nil, e? : Value = Nil) -> Value rais
       res = cons(
         mfuncall(
           q_d_makelist,
-          list([
-            list([list1(q_power_mod), i, q_d_j, n]),
-            q_d_j,
-            Fix(1L),
-            e,
-          ]),
+          list([list([list1(q_power_mod), i, q_d_j, n]), q_d_j, Fix(1L), e]),
         ),
         res,
       )

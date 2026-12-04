@@ -83,8 +83,8 @@ fn psublis(
   a_list : Value,
   denom : Value,
   poly : Value,
-  degree? : Value = Nil,
-  vars_to_sub? : Value = Nil,
+  degree~ : Value = Nil,
+  vars_to_sub~ : Value = Nil,
 ) -> Value raise {
   let tem = if vars_to_sub.truthy() {
     vars_to_sub
@@ -236,7 +236,7 @@ fn polyop(
   number_op : Value,
   poly_op : Value,
   rat_op : Value,
-  rat_switch? : Value = Nil,
+  rat_switch~ : Value = Nil,
 ) -> Value raise {
   let rat_fn : (Value, Value) -> Value raise = if rat_switch.truthy() {
     (a, b) => funcall(rat_op, [a, b, t])
@@ -380,15 +380,10 @@ fn n_plus(x : Value, y : Value) -> Value raise {
 
 ///|
 fn n1_star(x : Value, y : Value) -> Value raise {
-  polybas__polyop(
-    x,
-    y,
-    Fix(1L),
-    Fix(1L),
-    (a, b) => num_mul(a, b),
-    ptimes,
-    (a, b) => rattimes(a, b, t),
-  )
+  polybas__polyop(x, y, Fix(1L), Fix(1L), (a, b) => num_mul(a, b), ptimes, (
+    a,
+    b,
+  ) => rattimes(a, b, t))
 }
 
 ///|
@@ -603,10 +598,10 @@ fn find_in_ordered_list(
   } else if funcall(order_equal, [x, car(a_list)]).truthy() {
     after = 0
     already_there = a_list
-  } else if {
+  } else if ({
       tem = last(a_list)
       funcall(order_equal, [x, car(tem)]).truthy()
-    } {
+    }) {
     after = leng - 1
     already_there = tem
   } else if funcall(order_function, [x, car(tem)]) is Nil {
@@ -637,7 +632,9 @@ fn find_in_ordered_list(
     }
   }
   if symval(q_ear_check_order).truthy() {
-    tem = member_if_test(x, a_list, (a, b) => funcall(order_equal, [a, b]).truthy())
+    tem = member_if_test(x, a_list, (a, b) => {
+      funcall(order_equal, [a, b]).truthy()
+    })
     if tem.truthy() {
       iassert(lbool(already_there.truthy())) |> ignore
       iassert(lbool(after == leng - length(tem))) |> ignore

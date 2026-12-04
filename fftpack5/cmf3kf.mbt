@@ -2,7 +2,6 @@
 // share/fftpack5/lisp/cmf3kf.lisp (f2cl translation of FFTPACK 5.1).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let cmf3kf_taur : Double = -0.5
 
@@ -11,35 +10,48 @@ let cmf3kf_taui : Double = -0.866025403784439
 
 ///|
 /// Translated from FFTPACK5 routine CMF3KF (share/fftpack5/lisp/cmf3kf.lisp).
-pub fn cmf3kf(lot : Int, ido : Int, l1 : Int, na : Int, cc : FixedArray[Double], im1 : Int, in1 : Int, ch : FixedArray[Double], im2 : Int, in2 : Int, wa : FixedArray[Double], wa_off : Int) -> Unit {
+pub fn cmf3kf(
+  lot : Int32,
+  ido : Int32,
+  l1 : Int32,
+  na : Int32,
+  cc : FixedArray[Double],
+  im1 : Int32,
+  in1 : Int32,
+  ch : FixedArray[Double],
+  im2 : Int32,
+  in2 : Int32,
+  wa : FixedArray[Double],
+  wa_off : Int32,
+) -> Unit {
   let mut di3 : Double = 0.0
   let mut di2 : Double = 0.0
   let mut dr3 : Double = 0.0
   let mut dr2 : Double = 0.0
-  let mut i : Int = 0
-  let mut m2 : Int = 0
+  let mut i : Int32 = 0
+  let mut m2 : Int32 = 0
   let mut ci3 : Double = 0.0
   let mut cr3 : Double = 0.0
   let mut ci2 : Double = 0.0
   let mut ti2 : Double = 0.0
   let mut cr2 : Double = 0.0
   let mut tr2 : Double = 0.0
-  let mut m1 : Int = 0
-  let mut k : Int = 0
+  let mut m1 : Int32 = 0
+  let mut k : Int32 = 0
   let mut sn : Double = 0.0
-  let mut m2s : Int = 0
-  let mut m1d : Int = 0
+  let mut m2s : Int32 = 0
+  let mut m1d : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
       0 => {
-        m1d = ((lot - 1) * im1) + 1
+        m1d = (lot - 1) * im1 + 1
         m2s = 1 - im2
         if ido > 1 {
           pc2 = 2
           continue tb1~
         }
-        sn = 1.0 / ((Float::from_int((3 * l1))).to_double())
+        sn = 1.0 / Float::from_int(3 * l1).to_double()
         if na == 1 {
           pc2 = 1
           continue tb1~
@@ -51,18 +63,78 @@ pub fn cmf3kf(lot : Int, ido : Int, l1 : Int, na : Int, cc : FixedArray[Double],
           let mut cnt4 = i_max(0, (m1d - 1 + step5) / step5)
           m1 = 1
           while cnt4 > 0 {
-            tr2 = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] + cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))]
-            cr2 = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + (cmf3kf_taur * tr2)
-            cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] = sn * (cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + tr2)
-            ti2 = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] + cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))]
-            ci2 = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + (cmf3kf_taur * ti2)
-            cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] = sn * (cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + ti2)
-            cr3 = cmf3kf_taui * (cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] - cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))])
-            ci3 = cmf3kf_taui * (cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] - cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))])
-            cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] = sn * (cr2 - ci3)
-            cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))] = sn * (cr2 + ci3)
-            cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] = sn * (ci2 + cr3)
-            cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))] = sn * (ci2 - cr3)
+            tr2 = cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] +
+              cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+            cr2 = cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              cmf3kf_taur * tr2
+            cc[1 -
+            1 +
+            2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] = sn *
+              (
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+                tr2
+              )
+            ti2 = cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] +
+              cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+            ci2 = cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              cmf3kf_taur * ti2
+            cc[2 -
+            1 +
+            2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] = sn *
+              (
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+                ti2
+              )
+            cr3 = cmf3kf_taui *
+              (
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] -
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+              )
+            ci3 = cmf3kf_taui *
+              (
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] -
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+              )
+            cc[1 -
+            1 +
+            2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] = sn *
+              (cr2 - ci3)
+            cc[1 -
+            1 +
+            2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))] = sn *
+              (cr2 + ci3)
+            cc[2 -
+            1 +
+            2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] = sn *
+              (ci2 + cr3)
+            cc[2 -
+            1 +
+            2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))] = sn *
+              (ci2 - cr3)
             m1 = m1 + im1
             cnt4 = cnt4 - 1
           }
@@ -81,18 +153,66 @@ pub fn cmf3kf(lot : Int, ido : Int, l1 : Int, na : Int, cc : FixedArray[Double],
           m1 = 1
           while cnt7 > 0 {
             m2 = m2 + im2
-            tr2 = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] + cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))]
-            cr2 = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + (cmf3kf_taur * tr2)
-            ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 3 * (1 - 1))))] = sn * (cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + tr2)
-            ti2 = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] + cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))]
-            ci2 = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + (cmf3kf_taur * ti2)
-            ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 3 * (1 - 1))))] = sn * (cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + ti2)
-            cr3 = cmf3kf_taui * (cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] - cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))])
-            ci3 = cmf3kf_taui * (cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] - cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))])
-            ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 3 * (1 - 1))))] = sn * (cr2 - ci3)
-            ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 3 * (1 - 1))))] = sn * (cr2 + ci3)
-            ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 3 * (1 - 1))))] = sn * (ci2 + cr3)
-            ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 3 * (1 - 1))))] = sn * (ci2 - cr3)
+            tr2 = cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] +
+              cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+            cr2 = cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              cmf3kf_taur * tr2
+            ch[1 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 3 * (1 - 1))))] = sn *
+              (
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+                tr2
+              )
+            ti2 = cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] +
+              cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+            ci2 = cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              cmf3kf_taur * ti2
+            ch[2 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 3 * (1 - 1))))] = sn *
+              (
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+                ti2
+              )
+            cr3 = cmf3kf_taui *
+              (
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] -
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+              )
+            ci3 = cmf3kf_taui *
+              (
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] -
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+              )
+            ch[1 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 3 * (1 - 1))))] = sn *
+              (cr2 - ci3)
+            ch[1 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 3 * (1 - 1))))] = sn *
+              (cr2 + ci3)
+            ch[2 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 3 * (1 - 1))))] = sn *
+              (ci2 + cr3)
+            ch[2 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 3 * (1 - 1))))] = sn *
+              (ci2 - cr3)
             m1 = m1 + im1
             cnt7 = cnt7 - 1
           }
@@ -111,18 +231,60 @@ pub fn cmf3kf(lot : Int, ido : Int, l1 : Int, na : Int, cc : FixedArray[Double],
           m1 = 1
           while cnt10 > 0 {
             m2 = m2 + im2
-            tr2 = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] + cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))]
-            cr2 = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + (cmf3kf_taur * tr2)
-            ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 3 * (1 - 1))))] = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + tr2
-            ti2 = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] + cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))]
-            ci2 = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + (cmf3kf_taur * ti2)
-            ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 3 * (1 - 1))))] = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (1 - 1))))] + ti2
-            cr3 = cmf3kf_taui * (cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] - cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))])
-            ci3 = cmf3kf_taui * (cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (2 - 1))))] - cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((1 - 1) + ido * (3 - 1))))])
-            ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 3 * (1 - 1))))] = cr2 - ci3
-            ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 3 * (1 - 1))))] = cr2 + ci3
-            ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 3 * (1 - 1))))] = ci2 + cr3
-            ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 3 * (1 - 1))))] = ci2 - cr3
+            tr2 = cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] +
+              cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+            cr2 = cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              cmf3kf_taur * tr2
+            ch[1 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 3 * (1 - 1))))] = cc[1 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              tr2
+            ti2 = cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] +
+              cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+            ci2 = cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              cmf3kf_taur * ti2
+            ch[2 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 3 * (1 - 1))))] = cc[2 -
+              1 +
+              2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (1 - 1))))] +
+              ti2
+            cr3 = cmf3kf_taui *
+              (
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] -
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+              )
+            ci3 = cmf3kf_taui *
+              (
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (2 - 1))))] -
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (1 - 1 + ido * (3 - 1))))]
+              )
+            ch[1 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 3 * (1 - 1))))] = cr2 -
+              ci3
+            ch[1 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 3 * (1 - 1))))] = cr2 +
+              ci3
+            ch[2 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 3 * (1 - 1))))] = ci2 +
+              cr3
+            ch[2 - 1 + 2 * (m2 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 3 * (1 - 1))))] = ci2 -
+              cr3
             m1 = m1 + im1
             cnt10 = cnt10 - 1
           }
@@ -141,22 +303,84 @@ pub fn cmf3kf(lot : Int, ido : Int, l1 : Int, na : Int, cc : FixedArray[Double],
             m1 = 1
             while cnt14 > 0 {
               m2 = m2 + im2
-              tr2 = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1))))] + cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (3 - 1))))]
-              cr2 = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1))))] + (cmf3kf_taur * tr2)
-              ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 3 * (i - 1))))] = cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1))))] + tr2
-              ti2 = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1))))] + cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (3 - 1))))]
-              ci2 = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1))))] + (cmf3kf_taur * ti2)
-              ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((1 - 1) + 3 * (i - 1))))] = cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (1 - 1))))] + ti2
-              cr3 = cmf3kf_taui * (cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1))))] - cc[(1 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (3 - 1))))])
-              ci3 = cmf3kf_taui * (cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (2 - 1))))] - cc[(2 - 1) + 2 * ((m1 - 1) + in1 * ((k - 1) + l1 * ((i - 1) + ido * (3 - 1))))])
+              tr2 = cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1))))] +
+                cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (3 - 1))))]
+              cr2 = cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1))))] +
+                cmf3kf_taur * tr2
+              ch[1 -
+              1 +
+              2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 3 * (i - 1))))] = cc[1 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1))))] +
+                tr2
+              ti2 = cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1))))] +
+                cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (3 - 1))))]
+              ci2 = cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1))))] +
+                cmf3kf_taur * ti2
+              ch[2 -
+              1 +
+              2 * (m2 - 1 + in2 * (k - 1 + l1 * (1 - 1 + 3 * (i - 1))))] = cc[2 -
+                1 +
+                2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (1 - 1))))] +
+                ti2
+              cr3 = cmf3kf_taui *
+                (
+                  cc[1 -
+                  1 +
+                  2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1))))] -
+                  cc[1 -
+                  1 +
+                  2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (3 - 1))))]
+                )
+              ci3 = cmf3kf_taui *
+                (
+                  cc[2 -
+                  1 +
+                  2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (2 - 1))))] -
+                  cc[2 -
+                  1 +
+                  2 * (m1 - 1 + in1 * (k - 1 + l1 * (i - 1 + ido * (3 - 1))))]
+                )
               dr2 = cr2 - ci3
               dr3 = cr2 + ci3
               di2 = ci2 + cr3
               di3 = ci2 - cr3
-              ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 3 * (i - 1))))] = (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 2 * (1 - 1)))] * di2) - (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 2 * (2 - 1)))] * dr2)
-              ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((2 - 1) + 3 * (i - 1))))] = (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 2 * (1 - 1)))] * dr2) + (wa[wa_off + ((i - 1) + ido * ((1 - 1) + 2 * (2 - 1)))] * di2)
-              ch[(2 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 3 * (i - 1))))] = (wa[wa_off + ((i - 1) + ido * ((2 - 1) + 2 * (1 - 1)))] * di3) - (wa[wa_off + ((i - 1) + ido * ((2 - 1) + 2 * (2 - 1)))] * dr3)
-              ch[(1 - 1) + 2 * ((m2 - 1) + in2 * ((k - 1) + l1 * ((3 - 1) + 3 * (i - 1))))] = (wa[wa_off + ((i - 1) + ido * ((2 - 1) + 2 * (1 - 1)))] * dr3) + (wa[wa_off + ((i - 1) + ido * ((2 - 1) + 2 * (2 - 1)))] * di3)
+              ch[2 -
+              1 +
+              2 * (m2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 3 * (i - 1))))] = wa[wa_off +
+                (i - 1 + ido * (1 - 1 + 2 * (1 - 1)))] *
+                di2 -
+                wa[wa_off + (i - 1 + ido * (1 - 1 + 2 * (2 - 1)))] * dr2
+              ch[1 -
+              1 +
+              2 * (m2 - 1 + in2 * (k - 1 + l1 * (2 - 1 + 3 * (i - 1))))] = wa[wa_off +
+                (i - 1 + ido * (1 - 1 + 2 * (1 - 1)))] *
+                dr2 +
+                wa[wa_off + (i - 1 + ido * (1 - 1 + 2 * (2 - 1)))] * di2
+              ch[2 -
+              1 +
+              2 * (m2 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 3 * (i - 1))))] = wa[wa_off +
+                (i - 1 + ido * (2 - 1 + 2 * (1 - 1)))] *
+                di3 -
+                wa[wa_off + (i - 1 + ido * (2 - 1 + 2 * (2 - 1)))] * dr3
+              ch[1 -
+              1 +
+              2 * (m2 - 1 + in2 * (k - 1 + l1 * (3 - 1 + 3 * (i - 1))))] = wa[wa_off +
+                (i - 1 + ido * (2 - 1 + 2 * (1 - 1)))] *
+                dr3 +
+                wa[wa_off + (i - 1 + ido * (2 - 1 + 2 * (2 - 1)))] * di3
               m1 = m1 + im1
               cnt14 = cnt14 - 1
             }
@@ -168,9 +392,7 @@ pub fn cmf3kf(lot : Int, ido : Int, l1 : Int, na : Int, cc : FixedArray[Double],
         }
         return
       }
-      3 => {
-        return
-      }
+      3 => return
       _ => panic()
     }
   }

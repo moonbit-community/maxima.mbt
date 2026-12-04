@@ -2,17 +2,26 @@
 // share/colnew/lisp/rkbas.lisp (f2cl translation of COLNEW).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from COLNEW routine RKBAS (share/colnew/lisp/rkbas.lisp).
-pub fn rkbas(s : Double, coef : FixedArray[Double], coef_off : Int, k : Int, m : Int, rkb : FixedArray[Double], rkb_off : Int, dm : FixedArray[Double], mode : Int) -> Unit {
+pub fn rkbas(
+  s : Double,
+  coef : FixedArray[Double],
+  coef_off : Int32,
+  k : Int32,
+  m : Int32,
+  rkb : FixedArray[Double],
+  rkb_off : Int32,
+  dm : FixedArray[Double],
+  mode : Int32,
+) -> Unit {
   let t_ : FixedArray[Double] = FixedArray::make(10, 0.0)
-  let mut j : Int = 0
+  let mut j : Int32 = 0
   let mut p : Double = 0.0
-  let mut lb : Int = 0
-  let mut l : Int = 0
-  let mut i : Int = 0
-  let mut kpm1 : Int = 0
+  let mut lb : Int32 = 0
+  let mut l : Int32 = 0
+  let mut i : Int32 = 0
+  let mut kpm1 : Int32 = 0
   let mut pc2 = 0
   tb1~: while true {
     match pc2 {
@@ -21,30 +30,30 @@ pub fn rkbas(s : Double, coef : FixedArray[Double], coef_off : Int, k : Int, m :
           pc2 = 1
           continue tb1~
         }
-        kpm1 = (k + m) - 1
+        kpm1 = k + m - 1
         let mut cnt3 = i_max(0, (kpm1 - 1 + 1) / 1)
         i = 1
         while cnt3 > 0 {
-          t_[i - 1] = s / (i.to_double())
+          t_[i - 1] = s / i.to_double()
           i = i + 1
           cnt3 = cnt3 - 1
         }
         let mut cnt4 = i_max(0, (m - 1 + 1) / 1)
         l = 1
         while cnt4 > 0 {
-          lb = (k + l) + 1
+          lb = k + l + 1
           let mut cnt5 = i_max(0, (k - 1 + 1) / 1)
           i = 1
           while cnt5 > 0 {
-            p = coef[coef_off + ((1 - 1) + k * (i - 1))]
+            p = coef[coef_off + (1 - 1 + k * (i - 1))]
             let mut cnt6 = i_max(0, (k - 2 + 1) / 1)
             j = 2
             while cnt6 > 0 {
-              p = (p * t_[(lb - j) - 1]) + coef[coef_off + ((j - 1) + k * (i - 1))]
+              p = p * t_[lb - j - 1] + coef[coef_off + (j - 1 + k * (i - 1))]
               j = j + 1
               cnt6 = cnt6 - 1
             }
-            rkb[rkb_off + ((i - 1) + 7 * (l - 1))] = p
+            rkb[rkb_off + (i - 1 + 7 * (l - 1))] = p
             i = i + 1
             cnt5 = cnt5 - 1
           }
@@ -57,11 +66,11 @@ pub fn rkbas(s : Double, coef : FixedArray[Double], coef_off : Int, k : Int, m :
         let mut cnt7 = i_max(0, (k - 1 + 1) / 1)
         i = 1
         while cnt7 > 0 {
-          p = coef[coef_off + ((1 - 1) + k * (i - 1))]
+          p = coef[coef_off + (1 - 1 + k * (i - 1))]
           let mut cnt8 = i_max(0, (k - 2 + 1) / 1)
           j = 2
           while cnt8 > 0 {
-            p = (p * t_[((k + 1) - j) - 1]) + coef[coef_off + ((j - 1) + k * (i - 1))]
+            p = p * t_[k + 1 - j - 1] + coef[coef_off + (j - 1 + k * (i - 1))]
             j = j + 1
             cnt8 = cnt8 - 1
           }
@@ -72,13 +81,11 @@ pub fn rkbas(s : Double, coef : FixedArray[Double], coef_off : Int, k : Int, m :
         return
       }
       1 => {
-        rkb[rkb_off + ((1 - 1) + 7 * (1 - 1))] = 1.0
+        rkb[rkb_off + (1 - 1 + 7 * (1 - 1))] = 1.0
         dm[1 - 1] = 1.0
         return
       }
-      2 => {
-        return
-      }
+      2 => return
       _ => panic()
     }
   }

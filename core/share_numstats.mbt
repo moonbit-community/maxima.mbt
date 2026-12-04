@@ -97,7 +97,7 @@ fn swpoly(cc : Value, x : Value) -> Value raise {
 }
 
 ///|
-fn share_numstats__vector_length(v : Value) -> Int raise {
+fn share_numstats__vector_length(v : Value) -> Int32 raise {
   match v {
     Vec(a) => a.data.length()
     _ => length(v)
@@ -135,7 +135,7 @@ fn share_numstats__expt(x : Double, y : Double) -> Double raise {
 }
 
 ///|
-fn share_numstats__signum(n : Int) -> Double {
+fn share_numstats__signum(n : Int32) -> Double {
   if n > 0 {
     1.0
   } else if n < 0 {
@@ -152,7 +152,7 @@ fn share_numstats__signum(n : Int) -> Double {
 /// Algorithm AS R94, Applied Statistics (1995), vol.44, no.4, 547-551
 /// Argument 'x' is a Maxima list containing numbers. Optional argument 'n1'
 /// is the number of uncensored observations.
-fn d_test_normality(x : Value, n1? : Value = Nil) -> Value raise {
+fn d_test_normality(x : Value, n1~ : Value = Nil) -> Value raise {
   let mut x = x
   if !(d_listp(x).truthy() ||
     (d_matrixp(x).truthy() && num_eq(d_length(d_first(x)), Fix(1L)))) {
@@ -294,8 +294,7 @@ fn d_test_normality(x : Value, n1? : Value = Nil) -> Value raise {
     sx = sx + xi
     i = i + 1
     if i != j {
-      sa = sa +
-        share_numstats__signum(i - j) * a[if i < j { i } else { j }]
+      sa = sa + share_numstats__signum(i - j) * a[if i < j { i } else { j }]
     }
     xx = xi
     j = j - 1
@@ -384,8 +383,7 @@ fn d_test_normality(x : Value, n1? : Value = Nil) -> Value raise {
       s = s * zsd
     }
     pw = 0.5 -
-      0.5 *
-      to_double(mfuncall(q_p_erf, list1(Flo((y - m) / (1.41421356 * s)))))
+      0.5 * to_double(mfuncall(q_p_erf, list1(Flo((y - m) / (1.41421356 * s)))))
   }
   fin()
 

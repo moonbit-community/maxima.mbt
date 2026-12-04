@@ -17,35 +17,35 @@ pub(all) struct Complex {
 
 ///|
 pub fn cplx(re : Double, im : Double) -> Complex {
-  { re, im }
+  { re, im, }
 }
 
 ///|
-pub let c_zero : Complex = { re: 0.0, im: 0.0 }
+pub let c_zero : Complex = { re: 0.0, im: 0.0, }
 
 ///|
 pub fn c_add(a : Complex, b : Complex) -> Complex {
-  { re: a.re + b.re, im: a.im + b.im }
+  { re: a.re + b.re, im: a.im + b.im, }
 }
 
 ///|
 pub fn c_sub(a : Complex, b : Complex) -> Complex {
-  { re: a.re - b.re, im: a.im - b.im }
+  { re: a.re - b.re, im: a.im - b.im, }
 }
 
 ///|
 pub fn c_mul(a : Complex, b : Complex) -> Complex {
-  { re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re }
+  { re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re, }
 }
 
 ///|
 pub fn d_mul_c(x : Double, b : Complex) -> Complex {
-  { re: x * b.re, im: x * b.im }
+  { re: x * b.re, im: x * b.im, }
 }
 
 ///|
 pub fn c_mul_d(a : Complex, x : Double) -> Complex {
-  { re: a.re * x, im: a.im * x }
+  { re: a.re * x, im: a.im * x, }
 }
 
 ///|
@@ -57,22 +57,22 @@ pub fn c_div(x : Complex, y : Complex) -> Complex {
   if ry.abs() > iy.abs() {
     let r = iy / ry
     let dn = ry + r * iy
-    { re: (rx + ix * r) / dn, im: (ix - rx * r) / dn }
+    { re: (rx + ix * r) / dn, im: (ix - rx * r) / dn, }
   } else {
     let r = ry / iy
     let dn = iy + r * ry
-    { re: (rx * r + ix) / dn, im: (ix * r - rx) / dn }
+    { re: (rx * r + ix) / dn, im: (ix * r - rx) / dn, }
   }
 }
 
 ///|
 pub fn c_neg(a : Complex) -> Complex {
-  { re: -a.re, im: -a.im }
+  { re: -a.re, im: -a.im, }
 }
 
 ///|
 pub fn c_conj(a : Complex) -> Complex {
-  { re: a.re, im: -a.im }
+  { re: a.re, im: -a.im, }
 }
 
 ///|
@@ -87,13 +87,13 @@ pub fn c_abs(a : Complex) -> Double {
 }
 
 ///|
-fn pow2(k : Int) -> Double {
+fn pow2(k : Int32) -> Double {
   // 2^k for -1022 <= k <= 1023
   ((k + 1023).to_int64() << 52).reinterpret_as_double()
 }
 
 ///|
-fn scalb(x : Double, k : Int) -> Double {
+fn scalb(x : Double, k : Int32) -> Double {
   // x * 2^k, exact unless it over/underflows
   let mut r = x
   let mut n = k
@@ -110,7 +110,7 @@ fn scalb(x : Double, k : Int) -> Double {
 
 ///|
 /// SBCL's LOGB-FINITE: the unbiased exponent of a finite nonzero x.
-fn logb_finite(x : Double) -> Int {
+fn logb_finite(x : Double) -> Int32 {
   let bits = x.reinterpret_as_int64()
   let e = ((bits >> 52) & 0x7FFL).to_int()
   if e == 0 {
@@ -130,7 +130,7 @@ fn logb_finite(x : Double) -> Int {
 ///|
 /// SBCL's CSSQS: |z|^2 scaled to avoid overflow/underflow, as (rho, k) with
 /// |z|^2 = rho * 4^k.
-fn cssqs(x : Double, y : Double) -> (Double, Int) {
+fn cssqs(x : Double, y : Double) -> (Double, Int32) {
   let rho = x * x + y * y
   if (rho.is_nan() || rho.is_inf()) && (x.is_inf() || y.is_inf()) {
     return (@double.infinity, 0)
@@ -175,5 +175,5 @@ pub fn c_sqrt(z : Complex) -> Complex {
       nu = d_sign(rho, y)
     }
   }
-  { re: eta, im: nu }
+  { re: eta, im: nu, }
 }

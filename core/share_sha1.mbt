@@ -2,12 +2,12 @@
 // (pseudorandom number generation according to RFC 3447, appendix B.2.1).
 
 ///|
-fn share_sha1__u32(v : Value) -> UInt raise {
+fn share_sha1__u32(v : Value) -> UInt32 raise {
   to_big(logand(v, Fix(0xffffffffL))).to_uint()
 }
 
 ///|
-fn share_sha1__val(u : UInt) -> Value {
+fn share_sha1__val(u : UInt32) -> Value {
   Fix(u.to_uint64().reinterpret_as_int64())
 }
 
@@ -40,7 +40,7 @@ fn sha_right_rotation(i32 : Value, k : Value) -> Value raise {
 ///|
 /// The first 32 bits of the fractional parts of the cube roots of the
 /// first 64 primes (2,..,311).
-let share_sha1__k2 : Array[UInt] = [
+let share_sha1__k2 : Array[UInt32] = [
   0x428A2F98, 0x71374491, 0xB5C0FBCF, 0xE9B5DBA5, 0x3956C25B, 0x59F111F1, 0x923F82A4,
   0xAB1C5ED5, 0xD807AA98, 0x12835B01, 0x243185BE, 0x550C7DC3, 0x72BE5D74, 0x80DEB1FE,
   0x9BDC06A7, 0xC19BF174, 0xE49B69C1, 0xEFBE4786, 0x0FC19DC6, 0x240CA1CC, 0x2DE92C6F,
@@ -55,9 +55,9 @@ let share_sha1__k2 : Array[UInt] = [
 
 ///|
 /// Copy a 512 bit message into 16 32 bit big-endian words.
-fn share_sha1__words16(vec : Value) -> Array[UInt] raise {
+fn share_sha1__words16(vec : Value) -> Array[UInt32] raise {
   let v = as_array(vec).data
-  let w : Array[UInt] = []
+  let w : Array[UInt32] = []
   let mut inc = -1
   for _ in 0..<16 {
     let x = logior(
@@ -71,7 +71,7 @@ fn share_sha1__words16(vec : Value) -> Array[UInt] raise {
 }
 
 ///|
-fn share_sha1__rotr(x : UInt, k : Int) -> UInt {
+fn share_sha1__rotr(x : UInt32, k : Int32) -> UInt32 {
   (x >> k) | (x << (32 - k))
 }
 
@@ -91,11 +91,11 @@ fn sha256_words(vec : Value) -> Value raise {
 
 ///|
 fn sha256_worker() -> Value raise {
-  let h : Array[UInt] = []
+  let h : Array[UInt32] = []
   for v in symval(q_ear_h2).iter() {
     h.push(share_sha1__u32(v))
   }
-  let w : Array[UInt] = []
+  let w : Array[UInt32] = []
   for v in as_array(symval(q_ear_w2)).data {
     w.push(share_sha1__u32(v))
   }
@@ -162,7 +162,12 @@ fn sha_len64(bits : Value) -> Value raise {
 }
 
 ///|
-fn sha_final(bytes : Value, off : Value, len : Value, nr : Value) -> Value raise {
+fn sha_final(
+  bytes : Value,
+  off : Value,
+  len : Value,
+  nr : Value,
+) -> Value raise {
   let mut bytes = bytes
   // don't modify bytes
   if bytes.truthy() {
@@ -187,11 +192,11 @@ fn sha_final(bytes : Value, off : Value, len : Value, nr : Value) -> Value raise
 
 ///|
 fn sha1_worker() -> Value raise {
-  let h : Array[UInt] = []
+  let h : Array[UInt32] = []
   for v in symval(q_ear_h1).iter() {
     h.push(share_sha1__u32(v))
   }
-  let w : Array[UInt] = []
+  let w : Array[UInt32] = []
   for v in as_array(symval(q_ear_w1)).data {
     w.push(share_sha1__u32(v))
   }
@@ -247,7 +252,8 @@ fn share_sha1__bytes(s : Value, name : String) -> Value raise {
   } else {
     gf_merror(
       Str(
-        "`" + name +
+        "`" +
+        name +
         "': Argument must be a string, a non-negative integer or a list of octets.",
       ),
       Nil,
@@ -257,7 +263,7 @@ fn share_sha1__bytes(s : Value, name : String) -> Value raise {
 
 ///|
 /// Hash BYTES with the SHA function NR (160 or 256).
-fn share_sha1__digest(bytes : Value, nr : Int) -> Unit raise {
+fn share_sha1__digest(bytes : Value, nr : Int32) -> Unit raise {
   let mut bytes = bytes
   let len = length(bytes)
   let mut off = len
@@ -284,21 +290,23 @@ fn share_sha1__return(h : Value, rtype : Value, name : String) -> Value raise {
     }
     acc
   } else if equal(rtype, q_d_string) {
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     for x in h.iter() {
       sb.write_string(share_cryptools__hex(x, 8))
     }
     Str(string_downcase(sb.to_string()))
   } else {
     gf_merror(
-      Str("`" + name + "': Optional argument must be 'list, 'number or 'string."),
+      Str(
+        "`" + name + "': Optional argument must be 'list, 'number or 'string.",
+      ),
       Nil,
     )
   }
 }
 
 ///|
-fn d_sha1sum(s : Value, rtype? : Value = q_d_string) -> Value raise {
+fn d_sha1sum(s : Value, rtype~ : Value = q_d_string) -> Value raise {
   let bytes = share_sha1__bytes(s, "sha1sum")
   set(
     q_ear_h1,
@@ -318,7 +326,11 @@ fn d_sha1sum(s : Value, rtype? : Value = q_d_string) -> Value raise {
 // *** MGF1_SHA1 **************************************************************
 
 ///|
-fn d_mgf1_sha1(seed : Value, len : Value, rtype? : Value = q_d_number) -> Value raise {
+fn d_mgf1_sha1(
+  seed : Value,
+  len : Value,
+  rtype~ : Value = q_d_number,
+) -> Value raise {
   let err_msg : Value = Str("Unsuitable arguments to `mgf1_sha1': ~m, ~m")
   let s = if integerp(seed) && num_ge(seed, int(0)) {
     number_to_octets(seed)
@@ -359,7 +371,7 @@ fn d_mgf1_sha1(seed : Value, len : Value, rtype? : Value = q_d_number) -> Value 
 // *** SHA256 *****************************************************************
 
 ///|
-fn d_sha256sum(s : Value, rtype? : Value = q_d_string) -> Value raise {
+fn d_sha256sum(s : Value, rtype~ : Value = q_d_string) -> Value raise {
   let bytes = share_sha1__bytes(s, "sha256sum")
   // the first 32 bits of the fractional parts of the square roots of the
   // first 8 primes (2,..,19)

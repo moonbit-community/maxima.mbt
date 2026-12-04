@@ -11,7 +11,11 @@ declare fn intl_read_belong(stream : Value) -> Value raise
 
 ///|
 /// defun intl::locate-domain-file -- intl.lisp:76
-declare fn intl_locate_domain_file(domain : Value, locale : Value, locale_dir : Value) -> Value raise
+declare fn intl_locate_domain_file(
+  domain : Value,
+  locale : Value,
+  locale_dir : Value,
+) -> Value raise
 
 ///|
 /// defun intl::find-encoding -- intl.lisp:94
@@ -28,28 +32,53 @@ declare fn intl_parse_expr(string_ : Value, pos : Value) -> Value raise
 
 ///|
 /// defun intl::load-domain -- intl.lisp:306
-declare fn intl_load_domain(domain : Value, locale : Value, locale_dir? : Value) -> Value raise
+declare fn intl_load_domain(
+  domain : Value,
+  locale : Value,
+  locale_dir? : Value,
+) -> Value raise
 
 ///|
 /// defun intl::find-domain -- intl.lisp:338
-declare fn intl_find_domain(domain : Value, locale : Value, locale_dir? : Value) -> Value raise
+declare fn intl_find_domain(
+  domain : Value,
+  locale : Value,
+  locale_dir? : Value,
+) -> Value raise
 
 ///|
 /// defun intl::string-to-octets -- intl.lisp:345
-declare fn intl_string_to_octets(string_ : Value, encoding : Value) -> Value raise
+declare fn intl_string_to_octets(
+  string_ : Value,
+  encoding : Value,
+) -> Value raise
 
 ///|
 /// defun intl::octets-to-string -- intl.lisp:364
-declare fn intl_octets_to_string(octets : Value, encoding : Value) -> Value raise
+declare fn intl_octets_to_string(
+  octets : Value,
+  encoding : Value,
+) -> Value raise
 
 ///|
 /// defun intl::octets= -- intl.lisp:380
-declare fn intl_octets_eq(a : Value, b : Value, start1? : Value = Fix(0L), end1? : Value, start2? : Value = Fix(0L), end2? : Value) -> Value raise
+declare fn intl_octets_eq(
+  a : Value,
+  b : Value,
+  start1~ : Value = Fix(0L),
+  end1? : Value,
+  start2~ : Value = Fix(0L),
+  end2? : Value,
+) -> Value raise
 
 ///|
 /// defun intl::search-domain -- intl.lisp:391
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn intl_search_domain(octets : Value, domain : Value, pos : Value) -> (Value, Value) raise
+declare fn intl_search_domain(
+  octets : Value,
+  domain : Value,
+  pos : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun intl::domain-lookup -- intl.lisp:427
@@ -57,7 +86,11 @@ declare fn intl_domain_lookup(string_ : Value, domain : Value) -> Value raise
 
 ///|
 /// defun intl::domain-lookup-plural -- intl.lisp:447
-declare fn intl_domain_lookup_plural(singular : Value, plural : Value, domain : Value) -> Value raise
+declare fn intl_domain_lookup_plural(
+  singular : Value,
+  plural : Value,
+  domain : Value,
+) -> Value raise
 
 ///|
 /// defun intl::getenv -- intl.lisp:489
@@ -65,7 +98,7 @@ declare fn intl_getenv(var_ : Value) -> Value raise
 
 ///|
 /// defun intl::setlocale -- intl.lisp:501
-declare fn intl_setlocale(locale? : Value = Nil) -> Value raise
+declare fn intl_setlocale(locale~ : Value = Nil) -> Value raise
 
 ///|
 /// defun intl::dgettext -- intl.lisp:522
@@ -73,15 +106,27 @@ declare fn intl_dgettext(domain : Value, string_ : Value) -> Value raise
 
 ///|
 /// defun intl::dngettext -- intl.lisp:528
-declare fn intl_dngettext(domain : Value, singular : Value, plural : Value, n : Value) -> Value raise
+declare fn intl_dngettext(
+  domain : Value,
+  singular : Value,
+  plural : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun intl::note-translatable -- intl.lisp:548
-declare fn intl_note_translatable(domain : Value, string_ : Value, plural? : Value = Nil) -> Value raise
+declare fn intl_note_translatable(
+  domain : Value,
+  string_ : Value,
+  plural~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun intl::read-translatable-string -- intl.lisp:581
-declare fn intl_read_translatable_string(stream : Value, char_ : Value) -> Value raise
+declare fn intl_read_translatable_string(
+  stream : Value,
+  char_ : Value,
+) -> Value raise
 
 ///|
 /// defun intl::read-comment -- intl.lisp:598
@@ -89,7 +134,11 @@ declare fn intl_read_comment(stream : Value, char_ : Value) -> Value raise
 
 ///|
 /// defun intl::read-nested-comment -- intl.lisp:624
-declare fn intl_read_nested_comment(stream : Value, subchar : Value, arg : Value) -> Value raise
+declare fn intl_read_nested_comment(
+  stream : Value,
+  subchar : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun intl::install -- intl.lisp:661
@@ -97,7 +146,7 @@ declare fn intl_install() -> Value raise
 
 ///|
 /// defun intl::dump-pot-files -- intl.lisp:670
-declare fn intl_dump_pot_files(copyright? : Value = Nil) -> Value raise
+declare fn intl_dump_pot_files(copyright~ : Value = Nil) -> Value raise
 
 ///|
 /// defun putprop -- globals.lisp:311
@@ -123,47 +172,82 @@ declare fn maxima_version1() -> Value raise
 ///|
 /// defun pregexp::pregexp-read-pattern -- pregexp.lisp:16
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rx_pregexp_read_pattern(s : Value, i : Value, n : Value) -> (Value, Value) raise
+declare fn rx_pregexp_read_pattern(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun pregexp::pregexp-read-branch -- pregexp.lisp:29
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rx_pregexp_read_branch(s : Value, i : Value, n : Value) -> (Value, Value) raise
+declare fn rx_pregexp_read_branch(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun pregexp::pregexp-read-piece -- pregexp.lisp:40
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rx_pregexp_read_piece(s : Value, i : Value, n : Value) -> (Value, Value) raise
+declare fn rx_pregexp_read_piece(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun pregexp::pregexp-read-escaped-number -- pregexp.lisp:88
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rx_pregexp_read_escaped_number(s : Value, i : Value, n : Value) -> (Value, Value) raise
+declare fn rx_pregexp_read_escaped_number(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun pregexp::pregexp-read-escaped-char -- pregexp.lisp:100
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rx_pregexp_read_escaped_char(s : Value, i : Value) -> (Value, Value) raise
+declare fn rx_pregexp_read_escaped_char(
+  s : Value,
+  i : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun pregexp::pregexp-read-posix-char-class -- pregexp.lisp:118
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rx_pregexp_read_posix_char_class(s : Value, i : Value, n : Value) -> (Value, Value) raise
+declare fn rx_pregexp_read_posix_char_class(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun pregexp::pregexp-read-cluster-type -- pregexp.lisp:139
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rx_pregexp_read_cluster_type(s : Value, i : Value) -> (Value, Value) raise
+declare fn rx_pregexp_read_cluster_type(
+  s : Value,
+  i : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun pregexp::pregexp-read-subpattern -- pregexp.lisp:169
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rx_pregexp_read_subpattern(s : Value, i : Value, n : Value) -> (Value, Value) raise
+declare fn rx_pregexp_read_subpattern(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun pregexp::pregexp-wrap-quantifier-if-any -- pregexp.lisp:184
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rx_pregexp_wrap_quantifier_if_any(re : Value, s : Value, i : Value, n : Value) -> (Value, Value) raise
+declare fn rx_pregexp_wrap_quantifier_if_any(
+  re : Value,
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun pregexp::pregexp-whitespacep -- pregexp.lisp:215
@@ -172,16 +256,31 @@ declare fn rx_pregexp_whitespacep(c : Value) -> Value raise
 ///|
 /// defun pregexp::pregexp-read-nums -- pregexp.lisp:219
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn rx_pregexp_read_nums(s : Value, i : Value, n : Value) -> (Value, Value, Value) raise
+declare fn rx_pregexp_read_nums(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun pregexp::pregexp-read-char-list -- pregexp.lisp:243
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rx_pregexp_read_char_list(s : Value, i : Value, n : Value) -> (Value, Value) raise
+declare fn rx_pregexp_read_char_list(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun pregexp::pregexp-string-match -- pregexp.lisp:280
-declare fn rx_pregexp_string_match(s1 : Value, s : Value, i : Value, n : Value, sk : Value, fk : Value) -> Value raise
+declare fn rx_pregexp_string_match(
+  s1 : Value,
+  s : Value,
+  i : Value,
+  n : Value,
+  sk : Value,
+  fk : Value,
+) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-char-word? -- pregexp.lisp:293
@@ -189,11 +288,18 @@ declare fn rx_pregexp_char_word_q(c : Value) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-at-word-boundary-p -- pregexp.lisp:296
-declare fn rx_pregexp_at_word_boundary_p(s : Value, i : Value, n : Value) -> Value raise
+declare fn rx_pregexp_at_word_boundary_p(
+  s : Value,
+  i : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-check-if-in-char-class-p -- pregexp.lisp:306
-declare fn rx_pregexp_check_if_in_char_class_p(c : Value, char_class : Value) -> Value raise
+declare fn rx_pregexp_check_if_in_char_class_p(
+  c : Value,
+  char_class : Value,
+) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-make-backref-list -- pregexp.lisp:331
@@ -201,11 +307,23 @@ declare fn rx_pregexp_make_backref_list(re : Value) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-match-positions-aux -- pregexp.lisp:340
-declare fn rx_pregexp_match_positions_aux(re : Value, s : Value, sn : Value, start : Value, n : Value, i : Value) -> Value raise
+declare fn rx_pregexp_match_positions_aux(
+  re : Value,
+  s : Value,
+  sn : Value,
+  start : Value,
+  n : Value,
+  i : Value,
+) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-replace-aux -- pregexp.lisp:524
-declare fn rx_pregexp_replace_aux(str : Value, ins : Value, n : Value, backrefs : Value) -> Value raise
+declare fn rx_pregexp_replace_aux(
+  str : Value,
+  ins : Value,
+  n : Value,
+  backrefs : Value,
+) -> Value raise
 
 ///|
 /// defun pregexp::pregexp -- pregexp.lisp:547
@@ -213,11 +331,21 @@ declare fn rx_pregexp(s : Value) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-match-positions -- pregexp.lisp:551
-declare fn rx_pregexp_match_positions(pat : Value, str : Value, start? : Value = Nil, end? : Value = Nil) -> Value raise
+declare fn rx_pregexp_match_positions(
+  pat : Value,
+  str : Value,
+  start~ : Value = Nil,
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-match -- pregexp.lisp:567
-declare fn rx_pregexp_match(pat : Value, str : Value, start? : Value = Nil, end? : Value = Nil) -> Value raise
+declare fn rx_pregexp_match(
+  pat : Value,
+  str : Value,
+  start~ : Value = Nil,
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-split -- pregexp.lisp:577
@@ -225,11 +353,19 @@ declare fn rx_pregexp_split(pat : Value, str : Value) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-replace -- pregexp.lisp:596
-declare fn rx_pregexp_replace(pat : Value, str : Value, ins : Value) -> Value raise
+declare fn rx_pregexp_replace(
+  pat : Value,
+  str : Value,
+  ins : Value,
+) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-replace* -- pregexp.lisp:608
-declare fn rx_pregexp_replace_star(pat : Value, str : Value, ins : Value) -> Value raise
+declare fn rx_pregexp_replace_star(
+  pat : Value,
+  str : Value,
+  ins : Value,
+) -> Value raise
 
 ///|
 /// defun pregexp::pregexp-quote -- pregexp.lisp:632
@@ -245,7 +381,10 @@ declare fn info_parse_user_choice(nitems : Value) -> Value raise
 
 ///|
 /// defun cl-info::select-info-items -- cl-info.lisp:45
-declare fn info_select_info_items(selection : Value, items : Value) -> Value raise
+declare fn info_select_info_items(
+  selection : Value,
+  items : Value,
+) -> Value raise
 
 ///|
 /// defun cl-info::combine-path -- cl-info.lisp:60
@@ -309,15 +448,25 @@ declare fn info_regex_sanitize(s : Value) -> Value raise
 
 ///|
 /// defun cl-info::find-regex-matches -- cl-info.lisp:230
-declare fn info_find_regex_matches(regex_string : Value, hashtable : Value) -> Value raise
+declare fn info_find_regex_matches(
+  regex_string : Value,
+  hashtable : Value,
+) -> Value raise
 
 ///|
 /// defun cl-info::read-info-text -- cl-info.lisp:246
-declare fn info_read_info_text(dir_name : Value, parameters : Value) -> Value raise
+declare fn info_read_info_text(
+  dir_name : Value,
+  parameters : Value,
+) -> Value raise
 
 ///|
 /// defun cl-info::load-info-hashtables -- cl-info.lisp:268
-declare fn info_load_info_hashtables(dir_name : Value, deffn_defvr_pairs : Value, section_pairs : Value) -> Value raise
+declare fn info_load_info_hashtables(
+  dir_name : Value,
+  deffn_defvr_pairs : Value,
+  section_pairs : Value,
+) -> Value raise
 
 ///|
 /// defun cl-info::ensure-info-tables -- cl-info.lisp:278
@@ -341,11 +490,19 @@ declare fn let_macro_get_last_var(pattern : Value) -> Value raise
 
 ///|
 /// defun let-macro-hair -- letmac.lisp:84
-declare fn let_macro_hair(pattern : Value, code : Value, cell : Value) -> Value raise
+declare fn let_macro_hair(
+  pattern : Value,
+  code : Value,
+  cell : Value,
+) -> Value raise
 
 ///|
 /// defun make-operation -- clmacs.lisp:12
-declare fn make_operation(n_dottype : Value, n_dotop : Value, n_dotreturn : Value) -> Value raise
+declare fn make_operation(
+  n_dottype : Value,
+  n_dotop : Value,
+  n_dotreturn : Value,
+) -> Value raise
 
 ///|
 /// defun quot -- clmacs.lisp:60
@@ -441,11 +598,19 @@ declare fn make_equal_hash_table(not_dim1 : Value) -> Value raise
 
 ///|
 /// defun collect-normal-expander -- defmfun-check.lisp:14
-declare fn collect_normal_expander(n__value : Value, fun : Value, forms : Value) -> Value raise
+declare fn collect_normal_expander(
+  n__value : Value,
+  fun : Value,
+  forms : Value,
+) -> Value raise
 
 ///|
 /// defun collect-list-expander -- defmfun-check.lisp:14
-declare fn collect_list_expander(n__value : Value, n__tail : Value, forms : Value) -> Value raise
+declare fn collect_list_expander(
+  n__value : Value,
+  n__tail : Value,
+  forms : Value,
+) -> Value raise
 
 ///|
 /// defun parse-lambda-list -- defmfun-check.lisp:14
@@ -454,23 +619,46 @@ declare fn parse_lambda_list(list_ : Value) -> Value raise
 ///|
 /// defun parse-body -- defmfun-check.lisp:14
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn parse_body(body : Value, environment : Value, doc_string_allowed? : Value = t) -> (Value, Value, Value) raise
+declare fn parse_body(
+  body : Value,
+  environment : Value,
+  doc_string_allowed~ : Value = t,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun defmfun-keywords -- defmfun-check.lisp:211
-declare fn defmfun_keywords(fname : Value, options : Value, valid_keywords : Value) -> Value raise
+declare fn defmfun_keywords(
+  fname : Value,
+  options : Value,
+  valid_keywords : Value,
+) -> Value raise
 
 ///|
 /// defun defmfun-arity-error -- defmfun-check.lisp:245
-declare fn defmfun_arity_error(control : Value, fname : Value, expected : Value, nargs : Value, args : Value) -> Value raise
+declare fn defmfun_arity_error(
+  control : Value,
+  fname : Value,
+  expected : Value,
+  nargs : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun sub-arg-count-check -- defmfun-check.lisp:844
-declare fn sub_arg_count_check(required_sub_count : Value, required_arg_count : Value, expr : Value, pretty_name : Value) -> Value raise
+declare fn sub_arg_count_check(
+  required_sub_count : Value,
+  required_arg_count : Value,
+  expr : Value,
+  pretty_name : Value,
+) -> Value raise
 
 ///|
 /// defun wna-err -- defmfun-check.lisp:880
-declare fn wna_err(exprs : Value, required_arg_count? : Value = Nil, pretty_name? : Value = Nil) -> Value raise
+declare fn wna_err(
+  exprs : Value,
+  required_arg_count~ : Value = Nil,
+  pretty_name~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun improper-arg-err -- defmfun-check.lisp:889
@@ -478,7 +666,11 @@ declare fn improper_arg_err(exp_ : Value, fn_ : Value) -> Value raise
 
 ///|
 /// defun arg-count-check -- defmfun-check.lisp:896
-declare fn arg_count_check(required_arg_count : Value, expr : Value, pretty_name? : Value) -> Value raise
+declare fn arg_count_check(
+  required_arg_count : Value,
+  expr : Value,
+  pretty_name? : Value,
+) -> Value raise
 
 ///|
 /// defun oneargcheck -- defmfun-check.lisp:901
@@ -571,11 +763,15 @@ declare fn appears_in(tree : Value, var_ : Value) -> Value raise
 
 ///|
 /// defun ml-typep -- commac.lisp:47
-declare fn ml_typep(x : Value, type_? : Value = Nil) -> Value raise
+declare fn ml_typep(x : Value, type_~ : Value = Nil) -> Value raise
 
 ///|
 /// defun *array -- commac.lisp:90
-declare fn n_stararray(name : Value, maclisp_type : Value, dimlist : Value) -> Value raise
+declare fn n_stararray(
+  name : Value,
+  maclisp_type : Value,
+  dimlist : Value,
+) -> Value raise
 
 ///|
 /// defun onep -- commac.lisp:167
@@ -611,7 +807,9 @@ declare fn exploden_format_float(symb : Value) -> Value raise
 
 ///|
 /// defun exploden-format-float-readably-except-special-values -- commac.lisp:263
-declare fn exploden_format_float_readably_except_special_values(x : Value) -> Value raise
+declare fn exploden_format_float_readably_except_special_values(
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun fix-up-exponent-in-place -- commac.lisp:278
@@ -700,23 +898,31 @@ declare fn flatsize(sym_ : Value) -> Value raise
 
 ///|
 /// defun tyi-raw -- commac.lisp:546
-declare fn tyi_raw(stream? : Value, eof_option? : Value = Nil) -> Value raise
+declare fn tyi_raw(stream? : Value, eof_option~ : Value = Nil) -> Value raise
 
 ///|
 /// defun tyi -- commac.lisp:556
-declare fn tyi(stream? : Value, eof_option? : Value = Nil) -> Value raise
+declare fn tyi(stream? : Value, eof_option~ : Value = Nil) -> Value raise
 
 ///|
 /// defun backslash-check -- commac.lisp:570
-declare fn backslash_check(ch : Value, stream : Value, eof_option : Value) -> Value raise
+declare fn backslash_check(
+  ch : Value,
+  stream : Value,
+  eof_option : Value,
+) -> Value raise
 
 ///|
 /// defun eat-continuations -- commac.lisp:582
-declare fn eat_continuations(ch : Value, stream : Value, eof_option : Value) -> Value raise
+declare fn eat_continuations(
+  ch : Value,
+  stream : Value,
+  eof_option : Value,
+) -> Value raise
 
 ///|
 /// defmfun $timedate -- commac.lisp:595
-declare fn d_timedate(time? : Value, tz? : Value = Nil) -> Value raise
+declare fn d_timedate(time? : Value, tz~ : Value = Nil) -> Value raise
 
 ///|
 /// defun match-date-yyyy-mm-dd -- commac.lisp:666
@@ -753,7 +959,10 @@ declare fn d_parse_timedate(s : Value) -> Value raise
 ///|
 /// defun pregexp-extract-groups-integers -- commac.lisp:751
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn pregexp_extract_groups_integers(matches : Value, s : Value) -> (Value, Value) raise
+declare fn pregexp_extract_groups_integers(
+  matches : Value,
+  s : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun parse-integer-or-sign -- commac.lisp:757
@@ -761,15 +970,32 @@ declare fn parse_integer_or_sign(s : Value) -> Value raise
 
 ///|
 /// defun encode-time-with-all-parts -- commac.lisp:790
-declare fn encode_time_with_all_parts(year : Value, month : Value, day : Value, hours : Value, minutes : Value, seconds_integer : Value, seconds_fraction : Value, tz : Value) -> Value raise
+declare fn encode_time_with_all_parts(
+  year : Value,
+  month : Value,
+  day : Value,
+  hours : Value,
+  minutes : Value,
+  seconds_integer : Value,
+  seconds_fraction : Value,
+  tz : Value,
+) -> Value raise
 
 ///|
 /// defmfun $encode_time -- commac.lisp:799
-declare fn d_encode_time(year : Value, month : Value, day : Value, hours : Value, minutes : Value, seconds : Value, tz_offset? : Value = Nil) -> Value raise
+declare fn d_encode_time(
+  year : Value,
+  month : Value,
+  day : Value,
+  hours : Value,
+  minutes : Value,
+  seconds : Value,
+  tz_offset~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $decode_time -- commac.lisp:813
-declare fn d_decode_time(seconds : Value, tz? : Value = Nil) -> Value raise
+declare fn d_decode_time(seconds : Value, tz~ : Value = Nil) -> Value raise
 
 ///|
 /// defun functionp -- commac.lisp:835
@@ -785,7 +1011,10 @@ declare fn tr_format(sstring : Value, argl : Value) -> Value raise
 
 ///|
 /// defun command-line::cl-option-description -- command-line.lisp:35
-declare fn cmdline_cl_option_description(name : Value, arg : Value) -> Value raise
+declare fn cmdline_cl_option_description(
+  name : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun command-line::print-help-string -- command-line.lisp:45
@@ -793,11 +1022,17 @@ declare fn cmdline_print_help_string(help_string : Value) -> Value raise
 
 ///|
 /// defun command-line::list-cl-options -- command-line.lisp:63
-declare fn cmdline_list_cl_options(cl_option_list : Value, texi_table_form? : Value = Nil) -> Value raise
+declare fn cmdline_list_cl_options(
+  cl_option_list : Value,
+  texi_table_form~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun command-line::process-args -- command-line.lisp:101
-declare fn cmdline_process_args(args : Value, cl_option_list : Value) -> Value raise
+declare fn cmdline_process_args(
+  args : Value,
+  cl_option_list : Value,
+) -> Value raise
 
 ///|
 /// defun command-line::get-application-args -- command-line.lisp:149
@@ -818,7 +1053,10 @@ declare fn getopt_is_long_option(arg : Value) -> Value raise
 ///|
 /// defun getopt::decompose-arg -- getopt.lisp:78
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn getopt_decompose_arg(arg : Value, option_type : Value) -> (Value, Value) raise
+declare fn getopt_decompose_arg(
+  arg : Value,
+  option_type : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun getopt::analyze-arg -- getopt.lisp:88
@@ -827,25 +1065,46 @@ declare fn getopt_analyze_arg(arg : Value) -> (Value, Value, Value) raise
 
 ///|
 /// defun getopt::find-option -- getopt.lisp:99
-declare fn getopt_find_option(name : Value, options : Value, allow_exact_match? : Value = Nil) -> Value raise
+declare fn getopt_find_option(
+  name : Value,
+  options : Value,
+  allow_exact_match~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun getopt::match-option -- getopt.lisp:106
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn getopt_match_option(arg : Value, options : Value, allow_exact_match? : Value = Nil) -> (Value, Value, Value, Value) raise
+declare fn getopt_match_option(
+  arg : Value,
+  options : Value,
+  allow_exact_match~ : Value = Nil,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun getopt::match-unique-abbreviation -- getopt.lisp:115
-declare fn getopt_match_unique_abbreviation(abbr : Value, strings : Value, allow_exact_match? : Value = Nil) -> Value raise
+declare fn getopt_match_unique_abbreviation(
+  abbr : Value,
+  strings : Value,
+  allow_exact_match~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun getopt::getopt -- getopt.lisp:135
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn getopt_getopt(args : Value, options : Value, allow_exact_match? : Value = Nil) -> (Value, Value, Value) raise
+declare fn getopt_getopt(
+  args : Value,
+  options : Value,
+  allow_exact_match~ : Value = Nil,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun make-parser-fun-def -- defcal.lisp:18
-declare fn make_parser_fun_def(op : Value, p : Value, bvl : Value, body : Value) -> Value raise
+declare fn make_parser_fun_def(
+  op : Value,
+  p : Value,
+  bvl : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun *define-initial-symbols -- defcal.lisp:55
@@ -1045,7 +1304,11 @@ declare fn lisp_array_alike1(x : Value, y : Value) -> Value raise
 
 ///|
 /// defun lisp-array-elements-alike1 -- simp-utils.lisp:71
-declare fn lisp_array_elements_alike1(x : Value, y : Value, n : Value) -> Value raise
+declare fn lisp_array_elements_alike1(
+  x : Value,
+  y : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun alike1 -- simp-utils.lisp:76
@@ -1089,7 +1352,11 @@ declare fn memalike(x : Value, l : Value) -> Value raise
 
 ///|
 /// defun find-duplicate -- mutils.lisp:79
-declare fn find_duplicate(list_ : Value, test_? : Value, key? : Value = Nil) -> Value raise
+declare fn find_duplicate(
+  list_ : Value,
+  test_? : Value,
+  key~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun subexpression-matches-p -- mutils.lisp:95
@@ -1281,15 +1548,18 @@ declare fn scalar_or_constant_p(x : Value, flag : Value) -> Value raise
 
 ///|
 /// defun consttermp -- simp.lisp:135
-declare fn consttermp(x : Value, constant? : Value = Nil) -> Value raise
+declare fn consttermp(x : Value, constant~ : Value = Nil) -> Value raise
 
 ///|
 /// defun scalarclass -- simp.lisp:142
-declare fn scalarclass(exp_ : Value, constant? : Value = Nil) -> Value raise
+declare fn scalarclass(exp_ : Value, constant~ : Value = Nil) -> Value raise
 
 ///|
 /// defun scalarclass-list -- simp.lisp:193
-declare fn scalarclass_list(llist : Value, constant? : Value = Nil) -> Value raise
+declare fn scalarclass_list(
+  llist : Value,
+  constant~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun constmx -- simp.lisp:204
@@ -1405,7 +1675,13 @@ declare fn plusin(x : Value, fm : Value) -> Value raise
 
 ///|
 /// defun merge-power-terms -- simp.lisp:1148
-declare fn merge_power_terms(v : Value, e1 : Value, w : Value, e2 : Value, a : Value) -> Value raise
+declare fn merge_power_terms(
+  v : Value,
+  e1 : Value,
+  w : Value,
+  e2 : Value,
+  a : Value,
+) -> Value raise
 
 ///|
 /// defun mxplusc -- simp.lisp:1187
@@ -1425,7 +1701,11 @@ declare fn addmx(x1 : Value, x2 : Value) -> Value raise
 
 ///|
 /// simplifier simp-%log -- simp.lisp:1247
-declare fn simp__pctlog(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctlog(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun simpln1 -- simp.lisp:1312
@@ -1505,7 +1785,11 @@ declare fn simpinteg(x : Value, vestigial : Value, z : Value) -> Value raise
 
 ///|
 /// defun simpbigfloat -- simp.lisp:1762
-declare fn simpbigfloat(x : Value, vestigial : Value, simp_flag : Value) -> Value raise
+declare fn simpbigfloat(
+  x : Value,
+  vestigial : Value,
+  simp_flag : Value,
+) -> Value raise
 
 ///|
 /// defun simp-exp -- simp.lisp:1778
@@ -1513,11 +1797,19 @@ declare fn simp_exp(x : Value, y : Value, z : Value) -> Value raise
 
 ///|
 /// defun simplambda -- simp.lisp:1786
-declare fn simplambda(x : Value, vestigial : Value, simp_flag : Value) -> Value raise
+declare fn simplambda(
+  x : Value,
+  vestigial : Value,
+  simp_flag : Value,
+) -> Value raise
 
 ///|
 /// defun simpmdef -- simp.lisp:1811
-declare fn simpmdef(x : Value, vestigial : Value, simp_flag : Value) -> Value raise
+declare fn simpmdef(
+  x : Value,
+  vestigial : Value,
+  simp_flag : Value,
+) -> Value raise
 
 ///|
 /// defun simpmap -- simp.lisp:1816
@@ -1545,7 +1837,11 @@ declare fn signum1(x : Value) -> Value raise
 
 ///|
 /// simplifier simp-%signum -- simp.lisp:1959
-declare fn simp__pctsignum(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctsignum(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun exptrl -- simp.lisp:1999
@@ -1613,7 +1909,11 @@ declare fn neg_number_p(x : Value) -> Value raise
 
 ///|
 /// defun neg-real-root-p -- simp.lisp:3042
-declare fn neg_real_root_p(base : Value, inner : Value, e : Value) -> Value raise
+declare fn neg_real_root_p(
+  base : Value,
+  inner : Value,
+  e : Value,
+) -> Value raise
 
 ///|
 /// defun neg-principal-power -- simp.lisp:3047
@@ -1621,7 +1921,11 @@ declare fn neg_principal_power(base : Value, e : Value) -> Value raise
 
 ///|
 /// defun neg-power-product -- simp.lisp:3057
-declare fn neg_power_product(base : Value, e1 : Value, e2 : Value) -> Value raise
+declare fn neg_power_product(
+  base : Value,
+  e1 : Value,
+  e2 : Value,
+) -> Value raise
 
 ///|
 /// defun noneg -- simp.lisp:3072
@@ -1718,7 +2022,11 @@ declare fn expandtimes(a : Value) -> Value raise
 
 ///|
 /// defun expand1 -- simp.lisp:3474
-declare fn expand1(exp_ : Value, d_expop : Value, d_expon : Value) -> Value raise
+declare fn expand1(
+  exp_ : Value,
+  d_expop : Value,
+  d_expon : Value,
+) -> Value raise
 
 ///|
 /// defun fixexpand -- simp.lisp:3481
@@ -1846,7 +2154,11 @@ declare fn recur_apply(fun : Value, e : Value) -> Value raise
 
 ///|
 /// defun subst-except-second-arg -- basic-util.lisp:32
-declare fn subst_except_second_arg(x : Value, y : Value, z : Value) -> Value raise
+declare fn subst_except_second_arg(
+  x : Value,
+  y : Value,
+  z : Value,
+) -> Value raise
 
 ///|
 /// defun subst0 -- basic-util.lisp:69
@@ -1858,7 +2170,13 @@ declare fn subst1(x : Value, y : Value, z : Value) -> Value raise
 
 ///|
 /// defun subst2 -- basic-util.lisp:111
-declare fn subst2(x : Value, y : Value, z : Value, negxpty : Value, timesp : Value) -> Value raise
+declare fn subst2(
+  x : Value,
+  y : Value,
+  z : Value,
+  negxpty : Value,
+  timesp : Value,
+) -> Value raise
 
 ///|
 /// defun maxima-substitute -- basic-util.lisp:129
@@ -1938,11 +2256,21 @@ declare fn coefft(e : Value, p : Value, ind : Value) -> Value raise
 
 ///|
 /// defun coeffport -- schatc.lisp:319
-declare fn coeffport(e : Value, p : Value, ident : Value, ind : Value) -> Value raise
+declare fn coeffport(
+  e : Value,
+  p : Value,
+  ident : Value,
+  ind : Value,
+) -> Value raise
 
 ///|
 /// defun coeffret -- schatc.lisp:342
-declare fn coeffret(e : Value, p : Value, ident : Value, ind : Value) -> Value raise
+declare fn coeffret(
+  e : Value,
+  p : Value,
+  ident : Value,
+  ind : Value,
+) -> Value raise
 
 ///|
 /// defun coeffpt -- schatc.lisp:357
@@ -1962,7 +2290,12 @@ declare fn sch_loop(e : Value, lp : Value) -> Value raise
 
 ///|
 /// defun coefftt -- schatc.lisp:455
-declare fn coefftt(exp_ : Value, pat : Value, ind : Value, opind : Value) -> Value raise
+declare fn coefftt(
+  exp_ : Value,
+  pat : Value,
+  ind : Value,
+  opind : Value,
+) -> Value raise
 
 ///|
 /// defun restore -- schatc.lisp:480
@@ -2102,7 +2435,7 @@ declare fn scan_macsyma_string() -> Value raise
 
 ///|
 /// defun scan-string -- nparse.lisp:355
-declare fn scan_string(init_? : Value = Nil) -> Value raise
+declare fn scan_string(init_~ : Value = Nil) -> Value raise
 
 ///|
 /// defun readlist -- nparse.lisp:369
@@ -2118,7 +2451,12 @@ declare fn cl_rat_to_maxima(x : Value) -> Value raise
 
 ///|
 /// defun scan-digits -- nparse.lisp:486
-declare fn scan_digits(data : Value, continuation_q : Value, continuation : Value, exponent_p? : Value = Nil) -> Value raise
+declare fn scan_digits(
+  data : Value,
+  continuation_q : Value,
+  continuation : Value,
+  exponent_p~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun scan-number-after-dot -- nparse.lisp:504
@@ -2162,7 +2500,11 @@ declare fn mstringp(x : Value) -> Value raise
 
 ///|
 /// defun inherit-propl -- nparse.lisp:685
-declare fn inherit_propl(op_to : Value, op_from : Value, getl : Value) -> Value raise
+declare fn inherit_propl(
+  op_to : Value,
+  op_from : Value,
+  getl : Value,
+) -> Value raise
 
 ///|
 /// defun nud-call -- nparse.lisp:722
@@ -2178,11 +2520,19 @@ declare fn set_lbp_and_rbp(op : Value, lbp : Value, rbp : Value) -> Value raise
 
 ///|
 /// defun collision-lookup -- nparse.lisp:814
-declare fn collision_lookup(op : Value, active_bitmask : Value, key_bitmask : Value) -> Value raise
+declare fn collision_lookup(
+  op : Value,
+  active_bitmask : Value,
+  key_bitmask : Value,
+) -> Value raise
 
 ///|
 /// defun collision-check -- nparse.lisp:822
-declare fn collision_check(op : Value, active_bitmask : Value, key : Value) -> Value raise
+declare fn collision_check(
+  op : Value,
+  active_bitmask : Value,
+  key : Value,
+) -> Value raise
 
 ///|
 /// defun lbp -- nparse.lisp:846
@@ -2218,7 +2568,10 @@ declare fn mread_prompter(stream : Value, char_ : Value) -> Value raise
 
 ///|
 /// defun mread-raw -- nparse.lisp:930
-declare fn mread_raw(ear_parse_stream : Value, ear_mread_eof_obj? : Value = Nil) -> Value raise
+declare fn mread_raw(
+  ear_parse_stream : Value,
+  ear_mread_eof_obj~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun parse -- nparse.lisp:975
@@ -2298,31 +2651,71 @@ declare fn mopstrip(x : Value) -> Value raise
 
 ///|
 /// defmfun $prefix -- nparse.lisp:1641
-declare fn d_prefix(operator : Value, rbp? : Value = Fix(180L), rpos? : Value = q_d_any, pos? : Value = q_d_any) -> Value raise
+declare fn d_prefix(
+  operator : Value,
+  rbp~ : Value = Fix(180L),
+  rpos~ : Value = q_d_any,
+  pos~ : Value = q_d_any,
+) -> Value raise
 
 ///|
 /// defmfun $postfix -- nparse.lisp:1648
-declare fn d_postfix(operator : Value, lbp? : Value = Fix(180L), lpos? : Value = q_d_any, pos? : Value = q_d_any) -> Value raise
+declare fn d_postfix(
+  operator : Value,
+  lbp~ : Value = Fix(180L),
+  lpos~ : Value = q_d_any,
+  pos~ : Value = q_d_any,
+) -> Value raise
 
 ///|
 /// defmfun $infix -- nparse.lisp:1655
-declare fn d_infix(operator : Value, lbp? : Value = Fix(180L), rbp? : Value = Fix(180L), lpos? : Value = q_d_any, rpos? : Value = q_d_any, pos? : Value = q_d_any) -> Value raise
+declare fn d_infix(
+  operator : Value,
+  lbp~ : Value = Fix(180L),
+  rbp~ : Value = Fix(180L),
+  lpos~ : Value = q_d_any,
+  rpos~ : Value = q_d_any,
+  pos~ : Value = q_d_any,
+) -> Value raise
 
 ///|
 /// defmfun $nary -- nparse.lisp:1664
-declare fn d_nary(operator : Value, bp? : Value = Fix(180L), argpos? : Value = q_d_any, pos? : Value = q_d_any) -> Value raise
+declare fn d_nary(
+  operator : Value,
+  bp~ : Value = Fix(180L),
+  argpos~ : Value = q_d_any,
+  pos~ : Value = q_d_any,
+) -> Value raise
 
 ///|
 /// defmfun $matchfix -- nparse.lisp:1671
-declare fn d_matchfix(operator : Value, match_ : Value, argpos? : Value = q_d_any, pos? : Value = q_d_any) -> Value raise
+declare fn d_matchfix(
+  operator : Value,
+  match_ : Value,
+  argpos~ : Value = q_d_any,
+  pos~ : Value = q_d_any,
+) -> Value raise
 
 ///|
 /// defmfun $nofix -- nparse.lisp:1679
-declare fn d_nofix(operator : Value, pos? : Value = q_d_any) -> Value raise
+declare fn d_nofix(operator : Value, pos~ : Value = q_d_any) -> Value raise
 
 ///|
 /// defun def-operator -- nparse.lisp:1705
-declare fn def_operator(op : Value, pos : Value, lbp : Value, lpos : Value, rbp : Value, rpos : Value, sp1 : Value, sp2 : Value, parse_data : Value, grind_fn : Value, dim_fn : Value, match_ : Value) -> Value raise
+declare fn def_operator(
+  op : Value,
+  pos : Value,
+  lbp : Value,
+  lpos : Value,
+  rbp : Value,
+  rpos : Value,
+  sp1 : Value,
+  sp2 : Value,
+  parse_data : Value,
+  grind_fn : Value,
+  dim_fn : Value,
+  match_ : Value,
+) -> Value raise
 
 ///|
 /// defun op-setup -- nparse.lisp:1740
@@ -2386,7 +2779,11 @@ declare fn d__read_aux(arg : Value, stream : Value) -> Value raise
 
 ///|
 /// defun x$-cl-macro-read -- nparse.lisp:1908
-declare fn x_dol_cl_macro_read(stream : Value, sub_char : Value, arg : Value) -> Value raise
+declare fn x_dol_cl_macro_read(
+  stream : Value,
+  sub_char : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun find-lisp-readtable-for-macsyma -- nparse.lisp:1914
@@ -2426,7 +2823,12 @@ declare fn defa(desc : Value) -> Value raise
 
 ///|
 /// defun defa1 -- mrgmac.lisp:125
-declare fn defa1(desc : Value, bas : Value, cdr_ : Value, result : Value) -> Value raise
+declare fn defa1(
+  desc : Value,
+  bas : Value,
+  cdr_ : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun mode -- mrgmac.lisp:145
@@ -2446,7 +2848,11 @@ declare fn selector(x : Value, env : Value) -> Value raise
 
 ///|
 /// defun call-with-safe-recursion -- safe-recursion.lisp:35
-declare fn call_with_safe_recursion(name : Value, arg : Value, thunk : Value) -> Value raise
+declare fn call_with_safe_recursion(
+  name : Value,
+  arg : Value,
+  thunk : Value,
+) -> Value raise
 
 ///|
 /// defun pzerop -- ratmac.lisp:86
@@ -2462,7 +2868,7 @@ declare fn maxima_getenv(envvar : Value) -> Value raise
 
 ///|
 /// defun bye -- utils.lisp:37
-declare fn bye(exit_code? : Value = Fix(0L)) -> Value raise
+declare fn bye(exit_code~ : Value = Fix(0L)) -> Value raise
 
 ///|
 /// defun map2c -- utils.lisp:62
@@ -2482,7 +2888,11 @@ declare fn amongl(x : Value, l : Value) -> Value raise
 
 ///|
 /// defun subtree-p -- utils.lisp:94
-declare fn subtree_p(branch : Value, tree : Value, test_? : Value) -> Value raise
+declare fn subtree_p(
+  branch : Value,
+  tree : Value,
+  test_? : Value,
+) -> Value raise
 
 ///|
 /// defun dot2l -- utils.lisp:104
@@ -2494,7 +2904,11 @@ declare fn cput(base : Value, val : Value, sel : Value) -> Value raise
 
 ///|
 /// defun prefixp -- utils.lisp:124
-declare fn prefixp(prefix : Value, sequence : Value, test_? : Value) -> Value raise
+declare fn prefixp(
+  prefix : Value,
+  sequence : Value,
+  test_? : Value,
+) -> Value raise
 
 ///|
 /// defmfun $sumcontract -- sumcon.lisp:15
@@ -2522,7 +2936,7 @@ declare fn sumcombine2(sum1 : Value, sum2 : Value) -> Value raise
 
 ///|
 /// defun get-free-index -- sumcon.lisp:119
-declare fn get_free_index(llist : Value, i? : Value = Nil) -> Value raise
+declare fn get_free_index(llist : Value, i~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $bashindices -- sumcon.lisp:130
@@ -2602,11 +3016,21 @@ declare fn mformat(n : Value) -> Value raise
 
 ///|
 /// defun aformat -- mformt.lisp:110
-declare fn aformat(destination : Value, control_string : Value, arguments : Value) -> Value raise
+declare fn aformat(
+  destination : Value,
+  control_string : Value,
+  arguments : Value,
+) -> Value raise
 
 ///|
 /// defun output-text* -- mformt.lisp:117
-declare fn output_text_star(stream : Value, text : Value, displa_p : Value, pre__pct_p : Value, post__pct_p : Value) -> Value raise
+declare fn output_text_star(
+  stream : Value,
+  text : Value,
+  displa_p : Value,
+  pre__pct_p : Value,
+  post__pct_p : Value,
+) -> Value raise
 
 ///|
 /// defun displaf -- mformt.lisp:133
@@ -2618,11 +3042,15 @@ declare fn mtell(l : Value) -> Value raise
 
 ///|
 /// defmfun $assoc -- mutils-fn.lisp:23
-declare fn d_assoc(key : Value, ielist : Value, default? : Value = Nil) -> Value raise
+declare fn d_assoc(
+  key : Value,
+  ielist : Value,
+  default~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $gensym -- mutils-fn.lisp:48
-declare fn d_gensym(x? : Value = Nil) -> Value raise
+declare fn d_gensym(x~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $ratp -- mutils-fn.lisp:64
@@ -2674,11 +3102,19 @@ declare fn mgen2(h : Value) -> Value raise
 
 ///|
 /// defun memsimilarl -- outmis.lisp:75
-declare fn memsimilarl(item : Value, list_ : Value, linechar : Value) -> Value raise
+declare fn memsimilarl(
+  item : Value,
+  list_ : Value,
+  linechar : Value,
+) -> Value raise
 
 ///|
 /// defun memsimilar -- outmis.lisp:82
-declare fn memsimilar(item1 : Value, item2 : Value, item2ev : Value) -> Value raise
+declare fn memsimilar(
+  item1 : Value,
+  item2 : Value,
+  item2ev : Value,
+) -> Value raise
 
 ///|
 /// defmfun $pickapart -- outmis.lisp:89
@@ -2734,15 +3170,29 @@ declare fn dispmatchdeclares(l : Value) -> Value raise
 
 ///|
 /// defmfun $changevar -- outmis.lisp:329
-declare fn d_changevar(expr : Value, trans : Value, nvar : Value, ovar : Value) -> Value raise
+declare fn d_changevar(
+  expr : Value,
+  trans : Value,
+  nvar : Value,
+  ovar : Value,
+) -> Value raise
 
 ///|
 /// defun solvable -- outmis.lisp:341
-declare fn solvable(l : Value, var_ : Value, errswitch? : Value = Nil) -> Value raise
+declare fn solvable(
+  l : Value,
+  var_ : Value,
+  errswitch~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun changevar -- outmis.lisp:350
-declare fn changevar(expr : Value, trans : Value, nvar : Value, ovar : Value) -> Value raise
+declare fn changevar(
+  expr : Value,
+  trans : Value,
+  nvar : Value,
+  ovar : Value,
+) -> Value raise
 
 ///|
 /// defun kernsubst -- outmis.lisp:429
@@ -2818,7 +3268,11 @@ declare fn marray_type_unknown(x : Value) -> Value raise
 
 ///|
 /// defun marrayref-gensub -- ar.lisp:118
-declare fn marrayref_gensub(aarray : Value, ind1 : Value, inds : Value) -> Value raise
+declare fn marrayref_gensub(
+  aarray : Value,
+  ind1 : Value,
+  inds : Value,
+) -> Value raise
 
 ///|
 /// defun bad-index-error -- ar.lisp:152
@@ -2826,7 +3280,12 @@ declare fn bad_index_error(indices : Value) -> Value raise
 
 ///|
 /// defun marrayset-gensub -- ar.lisp:162
-declare fn marrayset_gensub(val : Value, aarray : Value, ind1 : Value, inds : Value) -> Value raise
+declare fn marrayset_gensub(
+  val : Value,
+  aarray : Value,
+  ind1 : Value,
+  inds : Value,
+) -> Value raise
 
 ///|
 /// defun meval1-extend -- ar.lisp:176
@@ -2842,7 +3301,11 @@ declare fn d_substitute(new_ : Value, old : Value, expr? : Value) -> Value raise
 
 ///|
 /// defmfun $psubstitute -- comm.lisp:61
-declare fn d_psubstitute(old : Value, new_ : Value, expr? : Value) -> Value raise
+declare fn d_psubstitute(
+  old : Value,
+  new_ : Value,
+  expr? : Value,
+) -> Value raise
 
 ///|
 /// defun expthack -- comm.lisp:104
@@ -3002,7 +3465,13 @@ declare fn d_substinpart(l : Value) -> Value raise
 
 ///|
 /// defun part1 -- comm.lisp:648
-declare fn part1(arglist : Value, substflag : Value, dispflag : Value, inflag : Value, fn_ : Value) -> Value raise
+declare fn part1(
+  arglist : Value,
+  substflag : Value,
+  dispflag : Value,
+  inflag : Value,
+  fn_ : Value,
+) -> Value raise
 
 ///|
 /// defun make-mbox-for-mpart -- comm.lisp:652
@@ -3010,7 +3479,13 @@ declare fn make_mbox_for_mpart(e : Value, label : Value) -> Value raise
 
 ///|
 /// defun mpart -- comm.lisp:657
-declare fn mpart(arglist : Value, substflag : Value, dispflag : Value, inflag : Value, fn_ : Value) -> Value raise
+declare fn mpart(
+  arglist : Value,
+  substflag : Value,
+  dispflag : Value,
+  inflag : Value,
+  fn_ : Value,
+) -> Value raise
 
 ///|
 /// defun getop -- comm.lisp:804
@@ -3115,7 +3590,7 @@ declare fn d_float(e : Value) -> Value raise
 
 ///|
 /// defmfun $coeff -- comm.lisp:1116
-declare fn d_coeff(e : Value, x : Value, n? : Value = Fix(1L)) -> Value raise
+declare fn d_coeff(e : Value, x : Value, n~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defun coeff-contains-powers -- comm.lisp:1141
@@ -3187,7 +3662,11 @@ declare fn d_atvalue(exp_ : Value, eqs : Value, val : Value) -> Value raise
 
 ///|
 /// defun simp-%at -- comm2.lisp:167
-declare fn simp__pctat(expr : Value, ignored : Value, simp_flag : Value) -> Value raise
+declare fn simp__pctat(
+  expr : Value,
+  ignored : Value,
+  simp_flag : Value,
+) -> Value raise
 
 ///|
 /// defun at-not-dependent -- comm2.lisp:181
@@ -3288,7 +3767,7 @@ declare fn d_nterms(e : Value) -> Value raise
 
 ///|
 /// defmfun $fibtophi -- comm2.lisp:490
-declare fn d_fibtophi(e : Value, lnorecurse? : Value = Nil) -> Value raise
+declare fn d_fibtophi(e : Value, lnorecurse~ : Value = Nil) -> Value raise
 
 ///|
 /// defmspec $numerval -- comm2.lisp:499
@@ -3340,7 +3819,13 @@ declare fn dsfunc1(dsn : Value, dso : Value) -> Value raise
 
 ///|
 /// defmfun $genmatrix -- comm2.lisp:636
-declare fn d_genmatrix(a : Value, i2 : Value, j2? : Value, i1? : Value = Fix(1L), j1? : Value) -> Value raise
+declare fn d_genmatrix(
+  a : Value,
+  i2 : Value,
+  j2? : Value,
+  i1~ : Value = Fix(1L),
+  j1? : Value,
+) -> Value raise
 
 ///|
 /// defmfun $copymatrix -- comm2.lisp:658
@@ -3428,7 +3913,11 @@ declare fn d_macroexpand1(form : Value) -> Value raise
 
 ///|
 /// defun simpmdefmacro -- mmacro.lisp:115
-declare fn simpmdefmacro(x : Value, ignored : Value, simp_flag : Value) -> Value raise
+declare fn simpmdefmacro(
+  x : Value,
+  ignored : Value,
+  simp_flag : Value,
+) -> Value raise
 
 ///|
 /// defun lambda-expr-fun -- mlisp.lisp:81
@@ -3436,7 +3925,12 @@ declare fn lambda_expr_fun(fn_ : Value) -> Value raise
 
 ///|
 /// defun mapply1 -- mlisp.lisp:102
-declare fn mapply1(fn_ : Value, args : Value, fnname : Value, form : Value) -> Value raise
+declare fn mapply1(
+  fn_ : Value,
+  args : Value,
+  fnname : Value,
+  form : Value,
+) -> Value raise
 
 ///|
 /// defun mcall -- mlisp.lisp:149
@@ -3448,11 +3942,17 @@ declare fn mevalargs(args : Value) -> Value raise
 
 ///|
 /// defun pop-mlambda-call-stack -- mlisp.lisp:161
-declare fn pop_mlambda_call_stack(fnname? : Value = Nil) -> Value raise
+declare fn pop_mlambda_call_stack(fnname~ : Value = Nil) -> Value raise
 
 ///|
 /// defun mlambda -- mlisp.lisp:178
-declare fn mlambda(fn_ : Value, args : Value, fnname : Value, noeval : Value, form : Value) -> Value raise
+declare fn mlambda(
+  fn_ : Value,
+  args : Value,
+  fnname : Value,
+  noeval : Value,
+  form : Value,
+) -> Value raise
 
 ///|
 /// defmspec mprogn -- mlisp.lisp:224
@@ -3513,7 +4013,11 @@ declare fn symbol_values_in(expr : Value) -> Value raise
 
 ///|
 /// defun mbind-doit -- mlisp.lisp:518
-declare fn mbind_doit(lamvars : Value, fnargs : Value, fnname : Value) -> Value raise
+declare fn mbind_doit(
+  lamvars : Value,
+  fnargs : Value,
+  fnname : Value,
+) -> Value raise
 
 ///|
 /// defun mbind -- mlisp.lisp:549
@@ -3585,7 +4089,11 @@ declare fn defstruct1(z : Value) -> Value raise
 
 ///|
 /// defun simpstruct -- mlisp.lisp:905
-declare fn simpstruct(expr : Value, unused : Value, args_simplified : Value) -> Value raise
+declare fn simpstruct(
+  expr : Value,
+  unused : Value,
+  args_simplified : Value,
+) -> Value raise
 
 ///|
 /// defun namesonly -- mlisp.lisp:917
@@ -3637,7 +4145,11 @@ declare fn d_subvarp(x : Value) -> Value raise
 
 ///|
 /// defun mseterr -- mlisp.lisp:1227
-declare fn mseterr(name : Value, val : Value, reason? : Value = Nil) -> Value raise
+declare fn mseterr(
+  name : Value,
+  val : Value,
+  reason~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun numerset -- mlisp.lisp:1240
@@ -3709,7 +4221,12 @@ declare fn d_put(atom_ : Value, val : Value, ind : Value) -> Value raise
 
 ///|
 /// defun prop1 -- mlisp.lisp:1458
-declare fn prop1(fun : Value, atom_ : Value, val : Value, ind : Value) -> Value raise
+declare fn prop1(
+  fun : Value,
+  atom_ : Value,
+  val : Value,
+  ind : Value,
+) -> Value raise
 
 ///|
 /// defmspec $declare -- mlisp.lisp:1475
@@ -3717,7 +4234,12 @@ declare fn d_declare(l : Value) -> Value raise
 
 ///|
 /// defun declare1 -- mlisp.lisp:1503
-declare fn declare1(vars : Value, val : Value, prop : Value, mpropp : Value) -> Value raise
+declare fn declare1(
+  vars : Value,
+  val : Value,
+  prop : Value,
+  mpropp : Value,
+) -> Value raise
 
 ///|
 /// defun linchk -- mlisp.lisp:1543
@@ -3737,7 +4259,13 @@ declare fn declsetup(x : Value, fn_ : Value) -> Value raise
 
 ///|
 /// defun remove1 -- mlisp.lisp:1605
-declare fn remove1(vars : Value, prop : Value, mpropp : Value, info : Value, funp : Value) -> Value raise
+declare fn remove1(
+  vars : Value,
+  prop : Value,
+  mpropp : Value,
+  info : Value,
+  funp : Value,
+) -> Value raise
 
 ///|
 /// defun remove-transl-fun-props -- mlisp.lisp:1648
@@ -3881,7 +4409,11 @@ declare fn d_define(l : Value) -> Value raise
 
 ///|
 /// defun set-lineinfo -- mlisp.lisp:2164
-declare fn set_lineinfo(fnname : Value, lineinfo : Value, body : Value) -> Value raise
+declare fn set_lineinfo(
+  fnname : Value,
+  lineinfo : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defmspec mdefine -- mlisp.lisp:2170
@@ -3893,7 +4425,13 @@ declare fn mredef_check(fnname : Value) -> Value raise
 
 ///|
 /// defun mdefarray -- mlisp.lisp:2238
-declare fn mdefarray(fun : Value, subs : Value, args : Value, body : Value, mqdef : Value) -> Value raise
+declare fn mdefarray(
+  fun : Value,
+  subs : Value,
+  args : Value,
+  body : Value,
+  mqdef : Value,
+) -> Value raise
 
 ///|
 /// defun mspecfunp -- mlisp.lisp:2250
@@ -3905,7 +4443,12 @@ declare fn mdefine1(args : Value, body : Value) -> Value raise
 
 ///|
 /// defun mdefchk -- mlisp.lisp:2260
-declare fn mdefchk(fun : Value, args : Value, ary : Value, mqdef : Value) -> Value raise
+declare fn mdefchk(
+  fun : Value,
+  args : Value,
+  ary : Value,
+  mqdef : Value,
+) -> Value raise
 
 ///|
 /// defun mdefparam -- mlisp.lisp:2279
@@ -3949,7 +4492,11 @@ declare fn d_fundef(x : Value) -> Value raise
 
 ///|
 /// defun consfundef -- mlisp.lisp:2334
-declare fn consfundef(x : Value, maexprp : Value, stringp_ : Value) -> Value raise
+declare fn consfundef(
+  x : Value,
+  maexprp : Value,
+  stringp_ : Value,
+) -> Value raise
 
 ///|
 /// defmfun $funmake -- mlisp.lisp:2362
@@ -3977,7 +4524,10 @@ declare fn mdo(form : Value) -> Value raise
 
 ///|
 /// defun key-value-pairs-given-key-lists -- mlisp.lisp:2420
-declare fn key_value_pairs_given_key_lists(x : Value, key_lists : Value) -> Value raise
+declare fn key_value_pairs_given_key_lists(
+  x : Value,
+  key_lists : Value,
+) -> Value raise
 
 ///|
 /// defun key-value-pairs-for-hashed-array -- mlisp.lisp:2423
@@ -4001,7 +4551,7 @@ declare fn mprog(prog : Value) -> Value raise
 
 ///|
 /// defun mreturn -- mlisp.lisp:2513
-declare fn mreturn(x? : Value = Nil, args : Value) -> Value raise
+declare fn mreturn(x~ : Value = Nil, args : Value) -> Value raise
 
 ///|
 /// defmspec mgo -- mlisp.lisp:2521
@@ -4065,7 +4615,11 @@ declare fn mmacroexpanded(form : Value) -> Value raise
 
 ///|
 /// defun simpbuildq -- buildq.lisp:55
-declare fn simpbuildq(x : Value, ignored : Value, simp_flags : Value) -> Value raise
+declare fn simpbuildq(
+  x : Value,
+  ignored : Value,
+  simp_flags : Value,
+) -> Value raise
 
 ///|
 /// defmspec $buildq -- buildq.lisp:70
@@ -4085,7 +4639,10 @@ declare fn mbuildq_associate(atom_ : Value, alist : Value) -> Value raise
 
 ///|
 /// defun mbuildq-splice-associate -- buildq.lisp:183
-declare fn mbuildq_splice_associate(expression : Value, alist : Value) -> Value raise
+declare fn mbuildq_splice_associate(
+  expression : Value,
+  alist : Value,
+) -> Value raise
 
 ///|
 /// defun slatec::fdump -- numerical/slatec/fdump.lisp:20
@@ -4094,12 +4651,20 @@ declare fn slatec_fdump() -> Value raise
 ///|
 /// defun slatec::j4save -- numerical/slatec/j4save.lisp:25
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn slatec_j4save(iwhich : Value, ivalue : Value, iset : Value) -> (Value, Value, Value, Value) raise
+declare fn slatec_j4save(
+  iwhich : Value,
+  ivalue : Value,
+  iset : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::initds -- numerical/slatec/initds.lisp:20
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn slatec_initds(os : Value, nos : Value, eta : Value) -> (Value, Value, Value, Value) raise
+declare fn slatec_initds(
+  os : Value,
+  nos : Value,
+  eta : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::xgetua -- numerical/slatec/xgetua.lisp:20
@@ -4109,12 +4674,25 @@ declare fn slatec_xgetua(iunita : Value, n : Value) -> (Value, Value) raise
 ///|
 /// defun slatec::xermsg -- numerical/slatec/xermsg.lisp:20
 /// Returns 5 values (CL multiple values) as a tuple.
-declare fn slatec_xermsg(librar : Value, subrou : Value, messg : Value, nerr : Value, level : Value) -> (Value, Value, Value, Value, Value) raise
+declare fn slatec_xermsg(
+  librar : Value,
+  subrou : Value,
+  messg : Value,
+  nerr : Value,
+  level : Value,
+) -> (Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::xercnt -- numerical/slatec/xercnt.lisp:20
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn slatec_xercnt(librar : Value, subrou : Value, messg : Value, nerr : Value, level : Value, kontrl : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_xercnt(
+  librar : Value,
+  subrou : Value,
+  messg : Value,
+  nerr : Value,
+  level : Value,
+  kontrl : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::xerhlt -- numerical/slatec/xerhlt.lisp:20
@@ -4123,12 +4701,21 @@ declare fn slatec_xerhlt(messg : Value) -> Value raise
 ///|
 /// defun slatec::xerprn -- numerical/slatec/xerprn.lisp:22
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn slatec_xerprn(prefix : Value, npref : Value, messg : Value, nwrap : Value) -> (Value, Value, Value, Value) raise
+declare fn slatec_xerprn(
+  prefix : Value,
+  npref : Value,
+  messg : Value,
+  nwrap : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dcsevl -- numerical/slatec/dcsevl.lisp:23
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn slatec_dcsevl(x : Value, cs : Value, n : Value) -> (Value, Value, Value, Value) raise
+declare fn slatec_dcsevl(
+  x : Value,
+  cs : Value,
+  n : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::d9lgmc -- numerical/slatec/d9lgmc.lisp:47
@@ -4158,12 +4745,20 @@ declare fn slatec_dlngam(x : Value) -> (Value, Value) raise
 ///|
 /// defun slatec::d9b0mp -- numerical/slatec/d9b0mp.lisp:207
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn slatec_d9b0mp(x : Value, ampl : Value, theta : Value) -> (Value, Value, Value) raise
+declare fn slatec_d9b0mp(
+  x : Value,
+  ampl : Value,
+  theta : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun slatec::d9b1mp -- numerical/slatec/d9b1mp.lisp:204
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn slatec_d9b1mp(x : Value, ampl : Value, theta : Value) -> (Value, Value, Value) raise
+declare fn slatec_d9b1mp(
+  x : Value,
+  ampl : Value,
+  theta : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun slatec::dbesj0 -- numerical/slatec/dbesj0.lisp:48
@@ -4178,17 +4773,38 @@ declare fn slatec_dbesj1(x : Value) -> (Value, Value) raise
 ///|
 /// defun slatec::djairy -- numerical/slatec/djairy.lisp:264
 /// Returns 5 values (CL multiple values) as a tuple.
-declare fn slatec_djairy(x : Value, rx : Value, c : Value, ai : Value, dai : Value) -> (Value, Value, Value, Value, Value) raise
+declare fn slatec_djairy(
+  x : Value,
+  rx : Value,
+  c : Value,
+  ai : Value,
+  dai : Value,
+) -> (Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dasyjy -- numerical/slatec/dasyjy.lisp:258
 /// Returns 8 values (CL multiple values) as a tuple.
-declare fn slatec_dasyjy(funjy : Value, x : Value, fnu : Value, flgjy : Value, in_ : Value, y : Value, wk : Value, iflw : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dasyjy(
+  funjy : Value,
+  x : Value,
+  fnu : Value,
+  flgjy : Value,
+  in_ : Value,
+  y : Value,
+  wk : Value,
+  iflw : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dbesj -- numerical/slatec/dbesj.lisp:38
 /// Returns 5 values (CL multiple values) as a tuple.
-declare fn slatec_dbesj(x : Value, alpha : Value, n : Value, y : Value, nz : Value) -> (Value, Value, Value, Value, Value) raise
+declare fn slatec_dbesj(
+  x : Value,
+  alpha : Value,
+  n : Value,
+  y : Value,
+  nz : Value,
+) -> (Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dbsi0e -- numerical/slatec/dbsi0e.lisp:171
@@ -4213,17 +4829,43 @@ declare fn slatec_dbesi1(x : Value) -> (Value, Value) raise
 ///|
 /// defun slatec::dasyik -- numerical/slatec/dasyik.lisp:62
 /// Returns 8 values (CL multiple values) as a tuple.
-declare fn slatec_dasyik(x : Value, fnu : Value, kode : Value, flgik : Value, ra : Value, arg : Value, in_ : Value, y : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dasyik(
+  x : Value,
+  fnu : Value,
+  kode : Value,
+  flgik : Value,
+  ra : Value,
+  arg : Value,
+  in_ : Value,
+  y : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dbesi -- numerical/slatec/dbesi.lisp:22
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn slatec_dbesi(x : Value, alpha : Value, kode : Value, n : Value, y : Value, nz : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dbesi(
+  x : Value,
+  alpha : Value,
+  kode : Value,
+  n : Value,
+  y : Value,
+  nz : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zbesi -- numerical/slatec/zbesi.lisp:22
 /// Returns 9 values (CL multiple values) as a tuple.
-declare fn slatec_zbesi(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, cyr : Value, cyi : Value, nz : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zbesi(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zabs -- numerical/slatec/zabs.lisp:20
@@ -4233,127 +4875,586 @@ declare fn slatec_zabs(zr : Value, zi : Value) -> (Value, Value, Value) raise
 ///|
 /// defun slatec::zacai -- numerical/slatec/zacai.lisp:22
 /// Returns 13 values (CL multiple values) as a tuple.
-declare fn slatec_zacai(zr : Value, zi : Value, fnu : Value, kode : Value, mr : Value, n : Value, yr : Value, yi : Value, nz : Value, rl : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zacai(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  mr : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  rl : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zairy -- numerical/slatec/zairy.lisp:29
 /// Returns 8 values (CL multiple values) as a tuple.
-declare fn slatec_zairy(zr : Value, zi : Value, id : Value, kode : Value, air : Value, aii : Value, nz : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zairy(
+  zr : Value,
+  zi : Value,
+  id : Value,
+  kode : Value,
+  air : Value,
+  aii : Value,
+  nz : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zasyi -- numerical/slatec/zasyi.lisp:27
 /// Returns 12 values (CL multiple values) as a tuple.
-declare fn slatec_zasyi(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, rl : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zasyi(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  rl : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zbesj -- numerical/slatec/zbesj.lisp:22
 /// Returns 9 values (CL multiple values) as a tuple.
-declare fn slatec_zbesj(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, cyr : Value, cyi : Value, nz : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zbesj(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zbinu -- numerical/slatec/zbinu.lisp:22
 /// Returns 13 values (CL multiple values) as a tuple.
-declare fn slatec_zbinu(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, cyr : Value, cyi : Value, nz : Value, rl : Value, fnul : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zbinu(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  rl : Value,
+  fnul : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zbknu -- numerical/slatec/zbknu.lisp:46
 /// Returns 11 values (CL multiple values) as a tuple.
-declare fn slatec_zbknu(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zbknu(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zbuni -- numerical/slatec/zbuni.lisp:20
 /// Returns 14 values (CL multiple values) as a tuple.
-declare fn slatec_zbuni(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, nui : Value, nlast : Value, fnul : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zbuni(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  nui : Value,
+  nlast : Value,
+  fnul : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zdiv -- numerical/slatec/zdiv.lisp:20
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn slatec_zdiv(ar : Value, ai : Value, br : Value, bi : Value, cr : Value, ci : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zdiv(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+  cr : Value,
+  ci : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zexp -- numerical/slatec/zexp.lisp:20
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn slatec_zexp(ar : Value, ai : Value, br : Value, bi : Value) -> (Value, Value, Value, Value) raise
+declare fn slatec_zexp(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zkscl -- numerical/slatec/zkscl.lisp:22
 /// Returns 12 values (CL multiple values) as a tuple.
-declare fn slatec_zkscl(zrr : Value, zri : Value, fnu : Value, n : Value, yr : Value, yi : Value, nz : Value, rzr : Value, rzi : Value, ascle : Value, tol : Value, elim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zkscl(
+  zrr : Value,
+  zri : Value,
+  fnu : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  rzr : Value,
+  rzi : Value,
+  ascle : Value,
+  tol : Value,
+  elim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zlog -- numerical/slatec/zlog.lisp:22
 /// Returns 5 values (CL multiple values) as a tuple.
-declare fn slatec_zlog(ar : Value, ai : Value, br : Value, bi : Value, ierr : Value) -> (Value, Value, Value, Value, Value) raise
+declare fn slatec_zlog(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zmlri -- numerical/slatec/zmlri.lisp:22
 /// Returns 9 values (CL multiple values) as a tuple.
-declare fn slatec_zmlri(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zmlri(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zmlt -- numerical/slatec/zmlt.lisp:20
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn slatec_zmlt(ar : Value, ai : Value, br : Value, bi : Value, cr : Value, ci : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zmlt(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+  cr : Value,
+  ci : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zrati -- numerical/slatec/zrati.lisp:26
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_zrati(zr : Value, zi : Value, fnu : Value, n : Value, cyr : Value, cyi : Value, tol : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zrati(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  tol : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zs1s2 -- numerical/slatec/zs1s2.lisp:22
 /// Returns 10 values (CL multiple values) as a tuple.
-declare fn slatec_zs1s2(zrr : Value, zri : Value, s1r : Value, s1i : Value, s2r : Value, s2i : Value, nz : Value, ascle : Value, alim : Value, iuf : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zs1s2(
+  zrr : Value,
+  zri : Value,
+  s1r : Value,
+  s1i : Value,
+  s2r : Value,
+  s2i : Value,
+  nz : Value,
+  ascle : Value,
+  alim : Value,
+  iuf : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zseri -- numerical/slatec/zseri.lisp:22
 /// Returns 11 values (CL multiple values) as a tuple.
-declare fn slatec_zseri(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zseri(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zshch -- numerical/slatec/zshch.lisp:20
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn slatec_zshch(zr : Value, zi : Value, cshr : Value, cshi : Value, cchr : Value, cchi : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zshch(
+  zr : Value,
+  zi : Value,
+  cshr : Value,
+  cshi : Value,
+  cchr : Value,
+  cchi : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zsqrt$ -- numerical/slatec/zsqrt.lisp:22
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn slatec_zsqrt_dol(ar : Value, ai : Value, br : Value, bi : Value) -> (Value, Value, Value, Value) raise
+declare fn slatec_zsqrt_dol(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zuchk -- numerical/slatec/zuchk.lisp:20
 /// Returns 5 values (CL multiple values) as a tuple.
-declare fn slatec_zuchk(yr : Value, yi : Value, nz : Value, ascle : Value, tol : Value) -> (Value, Value, Value, Value, Value) raise
+declare fn slatec_zuchk(
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  ascle : Value,
+  tol : Value,
+) -> (Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zunhj -- numerical/slatec/zunhj.lisp:528
 /// Returns 17 values (CL multiple values) as a tuple.
-declare fn slatec_zunhj(zr : Value, zi : Value, fnu : Value, ipmtr : Value, tol : Value, phir : Value, phii : Value, argr : Value, argi : Value, zeta1r : Value, zeta1i : Value, zeta2r : Value, zeta2i : Value, asumr : Value, asumi : Value, bsumr : Value, bsumi : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zunhj(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  ipmtr : Value,
+  tol : Value,
+  phir : Value,
+  phii : Value,
+  argr : Value,
+  argi : Value,
+  zeta1r : Value,
+  zeta1i : Value,
+  zeta2r : Value,
+  zeta2i : Value,
+  asumr : Value,
+  asumi : Value,
+  bsumr : Value,
+  bsumi : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zuni1 -- numerical/slatec/zuni1.lisp:22
 /// Returns 13 values (CL multiple values) as a tuple.
-declare fn slatec_zuni1(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, nlast : Value, fnul : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zuni1(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  nlast : Value,
+  fnul : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zuni2 -- numerical/slatec/zuni2.lisp:35
 /// Returns 13 values (CL multiple values) as a tuple.
-declare fn slatec_zuni2(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, nlast : Value, fnul : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zuni2(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  nlast : Value,
+  fnul : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zunik -- numerical/slatec/zunik.lisp:110
 /// Returns 17 values (CL multiple values) as a tuple.
-declare fn slatec_zunik(zrr : Value, zri : Value, fnu : Value, ikflg : Value, ipmtr : Value, tol : Value, init_ : Value, phir : Value, phii : Value, zeta1r : Value, zeta1i : Value, zeta2r : Value, zeta2i : Value, sumr : Value, sumi : Value, cwrkr : Value, cwrki : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zunik(
+  zrr : Value,
+  zri : Value,
+  fnu : Value,
+  ikflg : Value,
+  ipmtr : Value,
+  tol : Value,
+  init_ : Value,
+  phir : Value,
+  phii : Value,
+  zeta1r : Value,
+  zeta1i : Value,
+  zeta2r : Value,
+  zeta2i : Value,
+  sumr : Value,
+  sumi : Value,
+  cwrkr : Value,
+  cwrki : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zuoik -- numerical/slatec/zuoik.lisp:22
 /// Returns 12 values (CL multiple values) as a tuple.
-declare fn slatec_zuoik(zr : Value, zi : Value, fnu : Value, kode : Value, ikflg : Value, n : Value, yr : Value, yi : Value, nuf : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zuoik(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  ikflg : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nuf : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zwrsk -- numerical/slatec/zwrsk.lisp:20
 /// Returns 13 values (CL multiple values) as a tuple.
-declare fn slatec_zwrsk(zrr : Value, zri : Value, fnu : Value, kode : Value, n : Value, yr : Value, yi : Value, nz : Value, cwr : Value, cwi : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zwrsk(
+  zrr : Value,
+  zri : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  cwr : Value,
+  cwi : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dbesy0 -- numerical/slatec/dbesy0.lisp:51
@@ -4368,47 +5469,206 @@ declare fn slatec_dbesy1(x : Value) -> (Value, Value) raise
 ///|
 /// defun slatec::dbesy -- numerical/slatec/dbesy.lisp:25
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn slatec_dbesy(x : Value, fnu : Value, n : Value, y : Value) -> (Value, Value, Value, Value) raise
+declare fn slatec_dbesy(
+  x : Value,
+  fnu : Value,
+  n : Value,
+  y : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dbsynu -- numerical/slatec/dbsynu.lisp:34
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn slatec_dbsynu(x : Value, fnu : Value, n : Value, y : Value) -> (Value, Value, Value, Value) raise
+declare fn slatec_dbsynu(
+  x : Value,
+  fnu : Value,
+  n : Value,
+  y : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dyairy -- numerical/slatec/dyairy.lisp:298
 /// Returns 5 values (CL multiple values) as a tuple.
-declare fn slatec_dyairy(x : Value, rx : Value, c : Value, bi : Value, dbi : Value) -> (Value, Value, Value, Value, Value) raise
+declare fn slatec_dyairy(
+  x : Value,
+  rx : Value,
+  c : Value,
+  bi : Value,
+  dbi : Value,
+) -> (Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zbesy -- numerical/slatec/zbesy.lisp:20
 /// Returns 11 values (CL multiple values) as a tuple.
-declare fn slatec_zbesy(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, cyr : Value, cyi : Value, nz : Value, cwrkr : Value, cwrki : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zbesy(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  cwrkr : Value,
+  cwrki : Value,
+  ierr : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zbesh -- numerical/slatec/zbesh.lisp:22
 /// Returns 10 values (CL multiple values) as a tuple.
-declare fn slatec_zbesh(zr : Value, zi : Value, fnu : Value, kode : Value, m : Value, n : Value, cyr : Value, cyi : Value, nz : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zbesh(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  m : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zacon -- numerical/slatec/zacon.lisp:22
 /// Returns 14 values (CL multiple values) as a tuple.
-declare fn slatec_zacon(zr : Value, zi : Value, fnu : Value, kode : Value, mr : Value, n : Value, yr : Value, yi : Value, nz : Value, rl : Value, fnul : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zacon(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  mr : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  rl : Value,
+  fnul : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zbunk -- numerical/slatec/zbunk.lisp:20
 /// Returns 12 values (CL multiple values) as a tuple.
-declare fn slatec_zbunk(zr : Value, zi : Value, fnu : Value, kode : Value, mr : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zbunk(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  mr : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zunk1 -- numerical/slatec/zunk1.lisp:22
 /// Returns 12 values (CL multiple values) as a tuple.
-declare fn slatec_zunk1(zr : Value, zi : Value, fnu : Value, kode : Value, mr : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zunk1(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  mr : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::zunk2 -- numerical/slatec/zunk2.lisp:41
 /// Returns 12 values (CL multiple values) as a tuple.
-declare fn slatec_zunk2(zr : Value, zi : Value, fnu : Value, kode : Value, mr : Value, n : Value, yr : Value, yi : Value, nz : Value, tol : Value, elim : Value, alim : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zunk2(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  mr : Value,
+  n : Value,
+  yr : Value,
+  yi : Value,
+  nz : Value,
+  tol : Value,
+  elim : Value,
+  alim : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dbesk0 -- numerical/slatec/dbesk0.lisp:46
@@ -4433,22 +5693,50 @@ declare fn slatec_dbsk1e(x : Value) -> (Value, Value) raise
 ///|
 /// defun slatec::dbesk -- numerical/slatec/dbesk.lisp:25
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn slatec_dbesk(x : Value, fnu : Value, kode : Value, n : Value, y : Value, nz : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dbesk(
+  x : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  y : Value,
+  nz : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dbsknu -- numerical/slatec/dbsknu.lisp:33
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn slatec_dbsknu(x : Value, fnu : Value, kode : Value, n : Value, y : Value, nz : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dbsknu(
+  x : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  y : Value,
+  nz : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::zbesk -- numerical/slatec/zbesk.lisp:20
 /// Returns 9 values (CL multiple values) as a tuple.
-declare fn slatec_zbesk(zr : Value, zi : Value, fnu : Value, kode : Value, n : Value, cyr : Value, cyi : Value, nz : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zbesk(
+  zr : Value,
+  zi : Value,
+  fnu : Value,
+  kode : Value,
+  n : Value,
+  cyr : Value,
+  cyi : Value,
+  nz : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::d9aimp -- numerical/slatec/d9aimp.lisp:431
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn slatec_d9aimp(x : Value, ampl : Value, theta : Value) -> (Value, Value, Value) raise
+declare fn slatec_d9aimp(
+  x : Value,
+  ampl : Value,
+  theta : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun slatec::daie -- numerical/slatec/daie.lisp:166
@@ -4473,7 +5761,15 @@ declare fn slatec_dbi(x : Value) -> (Value, Value) raise
 ///|
 /// defun slatec::zbiry -- numerical/slatec/zbiry.lisp:28
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_zbiry(zr : Value, zi : Value, id : Value, kode : Value, bir : Value, bii : Value, ierr : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_zbiry(
+  zr : Value,
+  zi : Value,
+  id : Value,
+  kode : Value,
+  bir : Value,
+  bii : Value,
+  ierr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::derf -- numerical/slatec/derf.lisp:54
@@ -4503,187 +5799,1002 @@ declare fn slatec_dspenc(x : Value) -> (Value, Value) raise
 ///|
 /// defun slatec::d9upak -- numerical/slatec/d9upak.lisp:20
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn slatec_d9upak(x : Value, y : Value, n : Value) -> (Value, Value, Value) raise
+declare fn slatec_d9upak(
+  x : Value,
+  y : Value,
+  n : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqwgtf -- numerical/slatec/dqwgtf.lisp:20
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_dqwgtf(x : Value, omega : Value, p2 : Value, p3 : Value, p4 : Value, integr : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqwgtf(
+  x : Value,
+  omega : Value,
+  p2 : Value,
+  p3 : Value,
+  p4 : Value,
+  integr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqcheb -- numerical/slatec/dqcheb.lisp:20
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn slatec_dqcheb(x : Value, fval : Value, cheb12 : Value, cheb24 : Value) -> (Value, Value, Value, Value) raise
+declare fn slatec_dqcheb(
+  x : Value,
+  fval : Value,
+  cheb12 : Value,
+  cheb24 : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqk15w -- numerical/slatec/dqk15w.lisp:41
 /// Returns 13 values (CL multiple values) as a tuple.
-declare fn slatec_dqk15w(f : Value, w : Value, p1 : Value, p2 : Value, p3 : Value, p4 : Value, kp : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqk15w(
+  f : Value,
+  w : Value,
+  p1 : Value,
+  p2 : Value,
+  p3 : Value,
+  p4 : Value,
+  kp : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqwgts -- numerical/slatec/dqwgts.lisp:20
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_dqwgts(x : Value, a : Value, b : Value, alfa : Value, beta : Value, integr : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqwgts(
+  x : Value,
+  a : Value,
+  b : Value,
+  alfa : Value,
+  beta : Value,
+  integr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqwgtc -- numerical/slatec/dqwgtc.lisp:20
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_dqwgtc(x : Value, c : Value, p2 : Value, p3 : Value, p4 : Value, kp : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqwgtc(
+  x : Value,
+  c : Value,
+  p2 : Value,
+  p3 : Value,
+  p4 : Value,
+  kp : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dgtsl -- numerical/slatec/dgtsl.lisp:20
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn slatec_dgtsl(n : Value, c : Value, d : Value, e : Value, b : Value, info : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dgtsl(
+  n : Value,
+  c : Value,
+  d : Value,
+  e : Value,
+  b : Value,
+  info : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqk15 -- numerical/slatec/dqk15.lisp:42
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_dqk15(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqk15(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqk31 -- numerical/slatec/dqk31.lisp:53
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_dqk31(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqk31(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqk41 -- numerical/slatec/dqk41.lisp:61
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_dqk41(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqk41(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqk51 -- numerical/slatec/dqk51.lisp:70
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_dqk51(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqk51(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqk61 -- numerical/slatec/dqk61.lisp:75
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_dqk61(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqk61(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqk21 -- numerical/slatec/dqk21.lisp:47
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_dqk21(f : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqk21(
+  f : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqk15i -- numerical/slatec/dqk15i.lisp:43
 /// Returns 9 values (CL multiple values) as a tuple.
-declare fn slatec_dqk15i(f : Value, boun : Value, inf : Value, a : Value, b : Value, result : Value, abserr : Value, resabs : Value, resasc : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqk15i(
+  f : Value,
+  boun : Value,
+  inf : Value,
+  a : Value,
+  b : Value,
+  result : Value,
+  abserr : Value,
+  resabs : Value,
+  resasc : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqelg -- numerical/slatec/dqelg.lisp:20
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn slatec_dqelg(n : Value, epstab : Value, result : Value, abserr : Value, res3la : Value, nres : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqelg(
+  n : Value,
+  epstab : Value,
+  result : Value,
+  abserr : Value,
+  res3la : Value,
+  nres : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqpsrt -- numerical/slatec/dqpsrt.lisp:20
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_dqpsrt(limit : Value, last_dol : Value, maxerr : Value, ermax : Value, elist : Value, iord : Value, nrmax : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqpsrt(
+  limit : Value,
+  last_dol : Value,
+  maxerr : Value,
+  ermax : Value,
+  elist : Value,
+  iord : Value,
+  nrmax : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqc25s -- numerical/slatec/dqc25s.lisp:30
 /// Returns 16 values (CL multiple values) as a tuple.
-declare fn slatec_dqc25s(f : Value, a : Value, b : Value, bl : Value, br : Value, alfa : Value, beta : Value, ri : Value, rj : Value, rg : Value, rh : Value, result : Value, abserr : Value, resasc : Value, integr : Value, nev : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqc25s(
+  f : Value,
+  a : Value,
+  b : Value,
+  bl : Value,
+  br : Value,
+  alfa : Value,
+  beta : Value,
+  ri : Value,
+  rj : Value,
+  rg : Value,
+  rh : Value,
+  result : Value,
+  abserr : Value,
+  resasc : Value,
+  integr : Value,
+  nev : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqmomo -- numerical/slatec/dqmomo.lisp:20
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn slatec_dqmomo(alfa : Value, beta : Value, ri : Value, rj : Value, rg : Value, rh : Value, integr : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqmomo(
+  alfa : Value,
+  beta : Value,
+  ri : Value,
+  rj : Value,
+  rg : Value,
+  rh : Value,
+  integr : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqc25c -- numerical/slatec/dqc25c.lisp:30
 /// Returns 8 values (CL multiple values) as a tuple.
-declare fn slatec_dqc25c(f : Value, a : Value, b : Value, c : Value, result : Value, abserr : Value, krul : Value, neval : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqc25c(
+  f : Value,
+  a : Value,
+  b : Value,
+  c : Value,
+  result : Value,
+  abserr : Value,
+  krul : Value,
+  neval : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqc25f -- numerical/slatec/dqc25f.lisp:30
 /// Returns 15 values (CL multiple values) as a tuple.
-declare fn slatec_dqc25f(f : Value, a : Value, b : Value, omega : Value, integr : Value, nrmom : Value, maxp1 : Value, ksave : Value, result : Value, abserr : Value, neval : Value, resabs : Value, resasc : Value, momcom : Value, chebmo : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqc25f(
+  f : Value,
+  a : Value,
+  b : Value,
+  omega : Value,
+  integr : Value,
+  nrmom : Value,
+  maxp1 : Value,
+  ksave : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  resabs : Value,
+  resasc : Value,
+  momcom : Value,
+  chebmo : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqage -- numerical/slatec/dqage.lisp:20
 /// Returns 17 values (CL multiple values) as a tuple.
-declare fn slatec_dqage(f : Value, a : Value, b : Value, epsabs : Value, epsrel : Value, key : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqage(
+  f : Value,
+  a : Value,
+  b : Value,
+  epsabs : Value,
+  epsrel : Value,
+  key : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqagie -- numerical/slatec/dqagie.lisp:20
 /// Returns 16 values (CL multiple values) as a tuple.
-declare fn slatec_dqagie(f : Value, bound : Value, inf : Value, epsabs : Value, epsrel : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqagie(
+  f : Value,
+  bound : Value,
+  inf : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqagp -- numerical/slatec/dqagp.lisp:20
 /// Returns 16 values (CL multiple values) as a tuple.
-declare fn slatec_dqagp(f : Value, a : Value, b : Value, npts2 : Value, points : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, leniw : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqagp(
+  f : Value,
+  a : Value,
+  b : Value,
+  npts2 : Value,
+  points : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  leniw : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqagpe -- numerical/slatec/dqagpe.lisp:20
 /// Returns 21 values (CL multiple values) as a tuple.
-declare fn slatec_dqagpe(f : Value, a : Value, b : Value, npts2 : Value, points : Value, epsabs : Value, epsrel : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, pts : Value, iord : Value, level : Value, ndin : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqagpe(
+  f : Value,
+  a : Value,
+  b : Value,
+  npts2 : Value,
+  points : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  pts : Value,
+  iord : Value,
+  level : Value,
+  ndin : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqagse -- numerical/slatec/dqagse.lisp:20
 /// Returns 16 values (CL multiple values) as a tuple.
-declare fn slatec_dqagse(f : Value, a : Value, b : Value, epsabs : Value, epsrel : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqagse(
+  f : Value,
+  a : Value,
+  b : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqawfe -- numerical/slatec/dqawfe.lisp:22
 /// Returns 23 values (CL multiple values) as a tuple.
-declare fn slatec_dqawfe(f : Value, a : Value, omega : Value, integr : Value, epsabs : Value, limlst : Value, limit : Value, maxp1 : Value, result : Value, abserr : Value, neval : Value, ier : Value, rslst : Value, erlst : Value, ierlst : Value, lst : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, nnlog : Value, chebmo : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqawfe(
+  f : Value,
+  a : Value,
+  omega : Value,
+  integr : Value,
+  epsabs : Value,
+  limlst : Value,
+  limit : Value,
+  maxp1 : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  rslst : Value,
+  erlst : Value,
+  ierlst : Value,
+  lst : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  nnlog : Value,
+  chebmo : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqawoe -- numerical/slatec/dqawoe.lisp:20
 /// Returns 23 values (CL multiple values) as a tuple.
-declare fn slatec_dqawoe(f : Value, a : Value, b : Value, omega : Value, integr : Value, epsabs : Value, epsrel : Value, limit : Value, icall : Value, maxp1 : Value, result : Value, abserr : Value, neval : Value, ier : Value, last_dol : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, nnlog : Value, momcom : Value, chebmo : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqawoe(
+  f : Value,
+  a : Value,
+  b : Value,
+  omega : Value,
+  integr : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  icall : Value,
+  maxp1 : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  last_dol : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  nnlog : Value,
+  momcom : Value,
+  chebmo : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqawse -- numerical/slatec/dqawse.lisp:20
 /// Returns 19 values (CL multiple values) as a tuple.
-declare fn slatec_dqawse(f : Value, a : Value, b : Value, alfa : Value, beta : Value, integr : Value, epsabs : Value, epsrel : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqawse(
+  f : Value,
+  a : Value,
+  b : Value,
+  alfa : Value,
+  beta : Value,
+  integr : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqawce -- numerical/slatec/dqawce.lisp:20
 /// Returns 17 values (CL multiple values) as a tuple.
-declare fn slatec_dqawce(f : Value, a : Value, b : Value, c : Value, epsabs : Value, epsrel : Value, limit : Value, result : Value, abserr : Value, neval : Value, ier : Value, alist : Value, blist : Value, rlist : Value, elist : Value, iord : Value, last_dol : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqawce(
+  f : Value,
+  a : Value,
+  b : Value,
+  c : Value,
+  epsabs : Value,
+  epsrel : Value,
+  limit : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  alist : Value,
+  blist : Value,
+  rlist : Value,
+  elist : Value,
+  iord : Value,
+  last_dol : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqng -- numerical/slatec/dqng.lisp:141
 /// Returns 9 values (CL multiple values) as a tuple.
-declare fn slatec_dqng(f : Value, a : Value, b : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqng(
+  f : Value,
+  a : Value,
+  b : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun slatec::dqag -- numerical/slatec/dqag.lisp:20
 /// Returns 15 values (CL multiple values) as a tuple.
-declare fn slatec_dqag(f : Value, a : Value, b : Value, epsabs : Value, epsrel : Value, key : Value, result : Value, abserr : Value, neval : Value, ier : Value, limit : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqag(
+  f : Value,
+  a : Value,
+  b : Value,
+  epsabs : Value,
+  epsrel : Value,
+  key : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limit : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqags -- numerical/slatec/dqags.lisp:20
 /// Returns 14 values (CL multiple values) as a tuple.
-declare fn slatec_dqags(f : Value, a : Value, b : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, limit : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqags(
+  f : Value,
+  a : Value,
+  b : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limit : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqagi -- numerical/slatec/dqagi.lisp:20
 /// Returns 14 values (CL multiple values) as a tuple.
-declare fn slatec_dqagi(f : Value, bound : Value, inf : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, limit : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqagi(
+  f : Value,
+  bound : Value,
+  inf : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limit : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqawf -- numerical/slatec/dqawf.lisp:20
 /// Returns 16 values (CL multiple values) as a tuple.
-declare fn slatec_dqawf(f : Value, a : Value, omega : Value, integr : Value, epsabs : Value, result : Value, abserr : Value, neval : Value, ier : Value, limlst : Value, lst : Value, leniw : Value, maxp1 : Value, lenw : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqawf(
+  f : Value,
+  a : Value,
+  omega : Value,
+  integr : Value,
+  epsabs : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limlst : Value,
+  lst : Value,
+  leniw : Value,
+  maxp1 : Value,
+  lenw : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqawo -- numerical/slatec/dqawo.lisp:20
 /// Returns 17 values (CL multiple values) as a tuple.
-declare fn slatec_dqawo(f : Value, a : Value, b : Value, omega : Value, integr : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, leniw : Value, maxp1 : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqawo(
+  f : Value,
+  a : Value,
+  b : Value,
+  omega : Value,
+  integr : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  leniw : Value,
+  maxp1 : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqaws -- numerical/slatec/dqaws.lisp:20
 /// Returns 17 values (CL multiple values) as a tuple.
-declare fn slatec_dqaws(f : Value, a : Value, b : Value, alfa : Value, beta : Value, integr : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, limit : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqaws(
+  f : Value,
+  a : Value,
+  b : Value,
+  alfa : Value,
+  beta : Value,
+  integr : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limit : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun slatec::dqawc -- numerical/slatec/dqawc.lisp:20
 /// Returns 15 values (CL multiple values) as a tuple.
-declare fn slatec_dqawc(f : Value, a : Value, b : Value, c : Value, epsabs : Value, epsrel : Value, result : Value, abserr : Value, neval : Value, ier : Value, limit : Value, lenw : Value, last_dol : Value, iwork : Value, work : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn slatec_dqawc(
+  f : Value,
+  a : Value,
+  b : Value,
+  c : Value,
+  epsabs : Value,
+  epsrel : Value,
+  result : Value,
+  abserr : Value,
+  neval : Value,
+  ier : Value,
+  limit : Value,
+  lenw : Value,
+  last_dol : Value,
+  iwork : Value,
+  work : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun float-or-lose -- numerical/slatec/quadpack.lisp:19
@@ -4691,43 +6802,127 @@ declare fn float_or_lose(val : Value) -> Value raise
 
 ///|
 /// defmfun $quad_qag -- numerical/slatec/quadpack.lisp:40
-declare fn d_quad_qag(fun : Value, var_ : Value, a : Value, b : Value, key : Value, epsrel? : Value = Flo(1.0e-08), limit? : Value = Fix(200L), epsabs? : Value = Flo(0.0)) -> Value raise
+declare fn d_quad_qag(
+  fun : Value,
+  var_ : Value,
+  a : Value,
+  b : Value,
+  key : Value,
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  epsabs~ : Value = Flo(0.0),
+) -> Value raise
 
 ///|
 /// defmfun $quad_qags -- numerical/slatec/quadpack.lisp:73
-declare fn d_quad_qags(fun : Value, var_ : Value, a : Value, b : Value, epsrel? : Value = Flo(1.0e-08), limit? : Value = Fix(200L), epsabs? : Value = Flo(0.0)) -> Value raise
+declare fn d_quad_qags(
+  fun : Value,
+  var_ : Value,
+  a : Value,
+  b : Value,
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  epsabs~ : Value = Flo(0.0),
+) -> Value raise
 
 ///|
 /// defmfun $quad_qagi -- numerical/slatec/quadpack.lisp:102
-declare fn d_quad_qagi(fun : Value, var_ : Value, a : Value, b : Value, epsrel? : Value = Flo(1.0e-08), limit? : Value = Fix(200L), epsabs? : Value = Flo(0.0)) -> Value raise
+declare fn d_quad_qagi(
+  fun : Value,
+  var_ : Value,
+  a : Value,
+  b : Value,
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  epsabs~ : Value = Flo(0.0),
+) -> Value raise
 
 ///|
 /// defmfun $quad_qawc -- numerical/slatec/quadpack.lisp:165
-declare fn d_quad_qawc(fun : Value, var_ : Value, c : Value, a : Value, b : Value, epsrel? : Value = Flo(1.0e-08), limit? : Value = Fix(200L), epsabs? : Value = Flo(0.0)) -> Value raise
+declare fn d_quad_qawc(
+  fun : Value,
+  var_ : Value,
+  c : Value,
+  a : Value,
+  b : Value,
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  epsabs~ : Value = Flo(0.0),
+) -> Value raise
 
 ///|
 /// defmfun $quad_qawf -- numerical/slatec/quadpack.lisp:195
-declare fn d_quad_qawf(fun : Value, var_ : Value, a : Value, omega : Value, trig : Value, epsabs? : Value = Flo(1.0e-10), limit? : Value = Fix(200L), maxp1? : Value = Fix(100L), limlst? : Value = Fix(10L)) -> Value raise
+declare fn d_quad_qawf(
+  fun : Value,
+  var_ : Value,
+  a : Value,
+  omega : Value,
+  trig : Value,
+  epsabs~ : Value = Flo(1.0e-10),
+  limit~ : Value = Fix(200L),
+  maxp1~ : Value = Fix(100L),
+  limlst~ : Value = Fix(10L),
+) -> Value raise
 
 ///|
 /// defmfun $quad_qawo -- numerical/slatec/quadpack.lisp:236
-declare fn d_quad_qawo(fun : Value, var_ : Value, a : Value, b : Value, omega : Value, trig_name : Value, epsrel? : Value = Flo(1.0e-08), limit? : Value = Fix(200L), maxp1? : Value = Fix(100L), epsabs? : Value = Flo(0.0)) -> Value raise
+declare fn d_quad_qawo(
+  fun : Value,
+  var_ : Value,
+  a : Value,
+  b : Value,
+  omega : Value,
+  trig_name : Value,
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  maxp1~ : Value = Fix(100L),
+  epsabs~ : Value = Flo(0.0),
+) -> Value raise
 
 ///|
 /// defmfun $quad_qaws -- numerical/slatec/quadpack.lisp:279
-declare fn d_quad_qaws(fun : Value, var_ : Value, a : Value, b : Value, alfa : Value, beta : Value, wfun : Value, epsrel? : Value = Flo(1.0e-08), limit? : Value = Fix(200L), epsabs? : Value = Flo(0.0)) -> Value raise
+declare fn d_quad_qaws(
+  fun : Value,
+  var_ : Value,
+  a : Value,
+  b : Value,
+  alfa : Value,
+  beta : Value,
+  wfun : Value,
+  epsrel~ : Value = Flo(1.0e-08),
+  limit~ : Value = Fix(200L),
+  epsabs~ : Value = Flo(0.0),
+) -> Value raise
 
 ///|
 /// defmfun $quad_qagp -- numerical/slatec/quadpack.lisp:313
-declare fn d_quad_qagp(fun : Value, var_ : Value, a : Value, b : Value, points : Value, epsrel? : Value = Flo(1.0e-08), epsabs? : Value = Flo(0.0), limit? : Value = Fix(200L)) -> Value raise
+declare fn d_quad_qagp(
+  fun : Value,
+  var_ : Value,
+  a : Value,
+  b : Value,
+  points : Value,
+  epsrel~ : Value = Flo(1.0e-08),
+  epsabs~ : Value = Flo(0.0),
+  limit~ : Value = Fix(200L),
+) -> Value raise
 
 ///|
 /// defun quad_argument_check -- numerical/slatec/quadpack.lisp:369
-declare fn quad_argument_check(name : Value, exp_ : Value, var_ : Value, ll : Value, ul : Value) -> Value raise
+declare fn quad_argument_check(
+  name : Value,
+  exp_ : Value,
+  var_ : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun quad-control -- numerical/slatec/quadpack.lisp:382
-declare fn quad_control(parameter : Value, new_value? : Value = Nil) -> Value raise
+declare fn quad_control(
+  parameter : Value,
+  new_value~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $quad_control -- numerical/slatec/quadpack.lisp:393
@@ -4787,7 +6982,7 @@ declare fn d_ordermagnitudep(a : Value, b : Value) -> Value raise
 
 ///|
 /// defmfun $multthru -- simp-fn.lisp:88
-declare fn d_multthru(e1 : Value, e2? : Value = Nil) -> Value raise
+declare fn d_multthru(e1 : Value, e2~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $expand -- simp-fn.lisp:130
@@ -4795,7 +6990,12 @@ declare fn d_expand(exp_ : Value, expop? : Value, expon? : Value) -> Value raise
 
 ///|
 /// defmfun $integrate -- simp-fn.lisp:137
-declare fn d_integrate(expr : Value, x : Value, lo? : Value = Nil, hi? : Value = Nil) -> Value raise
+declare fn d_integrate(
+  expr : Value,
+  x : Value,
+  lo~ : Value = Nil,
+  hi~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $demoivre -- csimp.lisp:29
@@ -4922,7 +7122,11 @@ declare fn d_realpart(xx : Value) -> Value raise
 
 ///|
 /// simplifier simp-%realpart -- rpart.lisp:59
-declare fn simp__pctrealpart(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctrealpart(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defmfun $imagpart -- rpart.lisp:80
@@ -4930,7 +7134,11 @@ declare fn d_imagpart(xx : Value) -> Value raise
 
 ///|
 /// simplifier simp-%imagpart -- rpart.lisp:82
-declare fn simp__pctimagpart(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctimagpart(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defmfun $rectform -- rpart.lisp:103
@@ -4950,11 +7158,19 @@ declare fn cabs(xx : Value) -> Value raise
 
 ///|
 /// simplifier simp-%cabs -- rpart.lisp:130
-declare fn simp__pctcabs(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcabs(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%carg -- rpart.lisp:147
-declare fn simp__pctcarg(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcarg(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun trisplit -- rpart.lisp:170
@@ -4990,7 +7206,12 @@ declare fn risplit_expt_fixnum_pow(sp : Value, power : Value) -> Value raise
 
 ///|
 /// defun risplit-expt-general-form -- rpart.lisp:329
-declare fn risplit_expt_general_form(r : Value, theta : Value, alpha : Value, beta : Value) -> Value raise
+declare fn risplit_expt_general_form(
+  r : Value,
+  theta : Value,
+  alpha : Value,
+  beta : Value,
+) -> Value raise
 
 ///|
 /// defun risplit-expt-inexact-pow -- rpart.lisp:339
@@ -5002,7 +7223,11 @@ declare fn risplit_expt_real_hatrat(base : Value, power : Value) -> Value raise
 
 ///|
 /// defun risplit-expt-sqrt-pow -- rpart.lisp:371
-declare fn risplit_expt_sqrt_pow(base : Value, sp : Value, power : Value) -> Value raise
+declare fn risplit_expt_sqrt_pow(
+  base : Value,
+  sp : Value,
+  power : Value,
+) -> Value raise
 
 ///|
 /// defun risplit-noun -- rpart.lisp:419
@@ -5074,7 +7299,7 @@ declare fn absarg_product_arg(args : Value) -> Value raise
 
 ///|
 /// defun absarg -- rpart.lisp:835
-declare fn absarg(l : Value, absflag? : Value = Nil) -> Value raise
+declare fn absarg(l : Value, absflag~ : Value = Nil) -> Value raise
 
 ///|
 /// defun hypotenuse-numerical -- rpart.lisp:944
@@ -5122,15 +7347,49 @@ declare fn fpformat(l : Value) -> Value raise
 
 ///|
 /// defun bfloat-format-e -- float.lisp:199
-declare fn bfloat_format_e(stream : Value, arg : Value, colonp : Value, atp : Value, w? : Value = Nil, d? : Value = Nil, e? : Value = Nil, k? : Value = Fix(1L), overflowchar? : Value = Nil, padchar? : Value = Char(' '), exponentchar? : Value = Nil) -> Value raise
+declare fn bfloat_format_e(
+  stream : Value,
+  arg : Value,
+  colonp : Value,
+  atp : Value,
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  e~ : Value = Nil,
+  k~ : Value = Fix(1L),
+  overflowchar~ : Value = Nil,
+  padchar~ : Value = Char(' '),
+  exponentchar~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun bfloat-format-f -- float.lisp:361
-declare fn bfloat_format_f(stream : Value, number : Value, colonp : Value, atsign : Value, w? : Value = Nil, d? : Value = Nil, k? : Value = Fix(0L), ovf? : Value = Nil, pad? : Value = Char(' ')) -> Value raise
+declare fn bfloat_format_f(
+  stream : Value,
+  number : Value,
+  colonp : Value,
+  atsign : Value,
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  k~ : Value = Fix(0L),
+  ovf~ : Value = Nil,
+  pad~ : Value = Char(' '),
+) -> Value raise
 
 ///|
 /// defun bfloat-format-g -- float.lisp:474
-declare fn bfloat_format_g(stream : Value, arg : Value, colonp : Value, atsign : Value, w? : Value = Nil, d? : Value = Nil, e? : Value = Nil, k? : Value = Fix(1L), ovf? : Value = Nil, pad? : Value = Char(' '), exponentchar? : Value = Nil) -> Value raise
+declare fn bfloat_format_g(
+  stream : Value,
+  arg : Value,
+  colonp : Value,
+  atsign : Value,
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  e~ : Value = Nil,
+  k~ : Value = Fix(1L),
+  ovf~ : Value = Nil,
+  pad~ : Value = Char(' '),
+  exponentchar~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun bigfloatp -- float.lisp:592
@@ -5194,7 +7453,7 @@ declare fn fpatan(x : Value) -> Value raise
 
 ///|
 /// defun big-float-atan -- float.lisp:973
-declare fn big_float_atan(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_atan(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// defun fpatan2 -- float.lisp:992
@@ -5306,12 +7565,20 @@ declare fn comp_bf_pctgamma(prec : Value) -> Value raise
 ///|
 /// defun split-gamma-1 -- float.lisp:1537
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn split_gamma_1(i : Value, j : Value, n2 : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn split_gamma_1(
+  i : Value,
+  j : Value,
+  n2 : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun split-gamma-2 -- float.lisp:1569
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn split_gamma_2(i : Value, j : Value, n2_star32 : Value) -> (Value, Value, Value) raise
+declare fn split_gamma_2(
+  i : Value,
+  j : Value,
+  n2_star32 : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun comp-log2 -- float.lisp:1595
@@ -5324,7 +7591,12 @@ declare fn n_staratanh_1_slk(n : Value, k : Value) -> Value raise
 ///|
 /// defun split-atanh-1/k -- float.lisp:1623
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn split_atanh_1_slk(i : Value, j : Value, k : Value, k2 : Value) -> (Value, Value, Value) raise
+declare fn split_atanh_1_slk(
+  i : Value,
+  j : Value,
+  k : Value,
+  k2 : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun log-n -- float.lisp:1643
@@ -5337,7 +7609,14 @@ declare fn log_u_sl2_hatk(u : Value, k : Value, prec : Value) -> Value raise
 ///|
 /// defun split-log-1+u/v -- float.lisp:1690
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn split_log_1_plusu_slv(i : Value, j : Value, u : Value, u2 : Value, w : Value, w2 : Value) -> (Value, Value, Value, Value) raise
+declare fn split_log_1_plusu_slv(
+  i : Value,
+  j : Value,
+  u : Value,
+  u2 : Value,
+  w : Value,
+  w2 : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun fpcatalan1 -- float.lisp:1706
@@ -5445,7 +7724,10 @@ declare fn fpentier(f : Value) -> Value raise
 
 ///|
 /// defun fpintpart -- float.lisp:2084
-declare fn fpintpart(f : Value, skip_exponent_check_p? : Value = Nil) -> Value raise
+declare fn fpintpart(
+  f : Value,
+  skip_exponent_check_p~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun logbigfloat -- float.lisp:2095
@@ -5473,7 +7755,7 @@ declare fn fpsinh(x : Value) -> Value raise
 
 ///|
 /// defun big-float-sinh -- float.lisp:2258
-declare fn big_float_sinh(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_sinh(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// defun fpasinh -- float.lisp:2265
@@ -5486,7 +7768,7 @@ declare fn complex_asinh(x : Value, y : Value) -> (Value, Value) raise
 
 ///|
 /// defun big-float-asinh -- float.lisp:2315
-declare fn big_float_asinh(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_asinh(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// defun fpasin-core -- float.lisp:2322
@@ -5508,7 +7790,7 @@ declare fn complex_asin(x : Value, y : Value) -> (Value, Value) raise
 
 ///|
 /// defun big-float-asin -- float.lisp:2445
-declare fn big_float_asin(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_asin(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// defun fptanh -- float.lisp:2453
@@ -5521,11 +7803,11 @@ declare fn complex_tanh(x : Value, y : Value) -> (Value, Value) raise
 
 ///|
 /// defun big-float-tanh -- float.lisp:2473
-declare fn big_float_tanh(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_tanh(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// defun big-float-tan -- float.lisp:2481
-declare fn big_float_tan(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_tan(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// defun fpatanh -- float.lisp:2488
@@ -5538,7 +7820,7 @@ declare fn complex_atanh(x : Value, y : Value) -> (Value, Value) raise
 
 ///|
 /// defun big-float-atanh -- float.lisp:2588
-declare fn big_float_atanh(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_atanh(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// defun fpacos -- float.lisp:2598
@@ -5551,19 +7833,24 @@ declare fn complex_acos(x : Value, y : Value) -> (Value, Value) raise
 
 ///|
 /// defun big-float-acos -- float.lisp:2620
-declare fn big_float_acos(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_acos(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// defun kahan-acosh -- float.lisp:2630
-declare fn kahan_acosh(re_w_1 : Value, im_w_1 : Value, re_w_plus1 : Value, im_w_plus1 : Value) -> Value raise
+declare fn kahan_acosh(
+  re_w_1 : Value,
+  im_w_1 : Value,
+  re_w_plus1 : Value,
+  im_w_plus1 : Value,
+) -> Value raise
 
 ///|
 /// defun big-float-acosh -- float.lisp:2638
-declare fn big_float_acosh(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_acosh(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// defun big-float-asech -- float.lisp:2644
-declare fn big_float_asech(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_asech(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// defun complex-log -- float.lisp:2652
@@ -5572,15 +7859,19 @@ declare fn complex_log(x : Value, y : Value) -> (Value, Value) raise
 
 ///|
 /// defun big-float-log -- float.lisp:2676
-declare fn big_float_log(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_log(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// defun big-float-sqrt -- float.lisp:2710
-declare fn big_float_sqrt(x : Value, y? : Value = Nil) -> Value raise
+declare fn big_float_sqrt(x : Value, y~ : Value = Nil) -> Value raise
 
 ///|
 /// simplifier simp-%plog -- csimp2.lisp:26
-declare fn simp__pctplog(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctplog(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun patan -- csimp2.lisp:78
@@ -5588,7 +7879,11 @@ declare fn patan(r : Value, i : Value) -> Value raise
 
 ///|
 /// simplifier simp-%binomial -- csimp2.lisp:131
-declare fn simp__pctbinomial(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctbinomial(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun bincomp -- csimp2.lisp:169
@@ -5604,7 +7899,11 @@ declare fn binocomp(u : Value, v : Value) -> Value raise
 
 ///|
 /// simplifier simp-%beta -- csimp2.lisp:217
-declare fn simp__pctbeta(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctbeta(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun beta-expand-integer -- csimp2.lisp:355
@@ -5612,11 +7911,19 @@ declare fn beta_expand_integer(u : Value, v : Value) -> Value raise
 
 ///|
 /// defun beta-expand-add-integer -- csimp2.lisp:369
-declare fn beta_expand_add_integer(n : Value, u : Value, v : Value) -> Value raise
+declare fn beta_expand_add_integer(
+  n : Value,
+  u : Value,
+  v : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%gamma -- csimp2.lisp:391
-declare fn simp__pctgamma(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctgamma(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun gamma-sign -- csimp2.lisp:481
@@ -5648,7 +7955,13 @@ declare fn d_zeromatrix(m : Value, n : Value) -> Value raise
 
 ///|
 /// defmfun $ematrix -- csimp2.lisp:638
-declare fn d_ematrix(m : Value, n : Value, var_ : Value, i : Value, j : Value) -> Value raise
+declare fn d_ematrix(
+  m : Value,
+  n : Value,
+  var_ : Value,
+  i : Value,
+  j : Value,
+) -> Value raise
 
 ///|
 /// defun list-of-mlists -- csimp2.lisp:659
@@ -5696,7 +8009,13 @@ declare fn comdenom1(a : Value, b : Value, c : Value, d : Value) -> Value raise
 
 ///|
 /// defun xrutout -- csimp2.lisp:800
-declare fn xrutout(ax : Value, n : Value, m : Value, varl : Value, ind : Value) -> Value raise
+declare fn xrutout(
+  ax : Value,
+  n : Value,
+  m : Value,
+  varl : Value,
+  ind : Value,
+) -> Value raise
 
 ///|
 /// defmfun $zeroequiv -- zero.lisp:15
@@ -5728,7 +8047,7 @@ declare fn bf_intofp(re : Value) -> Value raise
 
 ///|
 /// defun bigfloat::bigfloat -- numeric.lisp:95
-declare fn bf_bigfloat(re : Value, im? : Value = Nil) -> Value raise
+declare fn bf_bigfloat(re : Value, im~ : Value = Nil) -> Value raise
 
 ///|
 /// defun bigfloat::expt-extra-bits -- numeric.lisp:193
@@ -5776,11 +8095,11 @@ declare fn bf_op_sl_eq(number : Value, more_numbers : Value) -> Value raise
 
 ///|
 /// defun bigfloat::log -- numeric.lisp:1429
-declare fn bf_log(a : Value, b? : Value = Nil) -> Value raise
+declare fn bf_log(a : Value, b~ : Value = Nil) -> Value raise
 
 ///|
 /// defun bigfloat::atan -- numeric.lisp:1544
-declare fn bf_atan(a : Value, b? : Value = Nil) -> Value raise
+declare fn bf_atan(a : Value, b~ : Value = Nil) -> Value raise
 
 ///|
 /// defun bigfloat::max -- numeric.lisp:1627
@@ -5792,19 +8111,19 @@ declare fn bf_min(number : Value, more_numbers : Value) -> Value raise
 
 ///|
 /// defun bigfloat::complex -- numeric.lisp:1683
-declare fn bf_complex(a : Value, b? : Value = Nil) -> Value raise
+declare fn bf_complex(a : Value, b~ : Value = Nil) -> Value raise
 
 ///|
 /// defun bigfloat::to -- numeric.lisp:1904
-declare fn bf_to(maxima_num : Value, imag? : Value = Nil) -> Value raise
+declare fn bf_to(maxima_num : Value, imag~ : Value = Nil) -> Value raise
 
 ///|
 /// defun bigfloat::maybe-to -- numeric.lisp:1916
-declare fn bf_maybe_to(maxima_num : Value, imag? : Value = Nil) -> Value raise
+declare fn bf_maybe_to(maxima_num : Value, imag~ : Value = Nil) -> Value raise
 
 ///|
 /// defun bigfloat::%to -- numeric.lisp:1923
-declare fn bf_p_to(maxima_num : Value, imag? : Value = Nil) -> Value raise
+declare fn bf_p_to(maxima_num : Value, imag~ : Value = Nil) -> Value raise
 
 ///|
 /// defun bigfloat::fp2single -- numeric.lisp:2094
@@ -5824,19 +8143,56 @@ declare fn bf_sum_power_series(x : Value, f : Value) -> Value raise
 
 ///|
 /// defun bigfloat::format-e -- numeric.lisp:2486
-declare fn bf_format_e(stream : Value, number : Value, colonp : Value, atp : Value, w? : Value = Nil, d? : Value = Nil, e? : Value = Nil, k? : Value = Nil, overflowchar? : Value = Nil, padchar? : Value = Nil, exponentchar? : Value = Nil) -> Value raise
+declare fn bf_format_e(
+  stream : Value,
+  number : Value,
+  colonp : Value,
+  atp : Value,
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  e~ : Value = Nil,
+  k~ : Value = Nil,
+  overflowchar~ : Value = Nil,
+  padchar~ : Value = Nil,
+  exponentchar~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun bigfloat::format-f -- numeric.lisp:2640
-declare fn bf_format_f(stream : Value, number : Value, colonp : Value, atp : Value, w? : Value = Nil, d? : Value = Nil, k? : Value = Nil, overflowchar? : Value = Nil, padchar? : Value = Nil) -> Value raise
+declare fn bf_format_f(
+  stream : Value,
+  number : Value,
+  colonp : Value,
+  atp : Value,
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  k~ : Value = Nil,
+  overflowchar~ : Value = Nil,
+  padchar~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun bigfloat::format-g -- numeric.lisp:2678
-declare fn bf_format_g(stream : Value, number : Value, colonp : Value, atp : Value, w? : Value = Nil, d? : Value = Nil, e? : Value = Nil, k? : Value = Nil, overflowchar? : Value = Nil, padchar? : Value = Nil, marker? : Value = Nil) -> Value raise
+declare fn bf_format_g(
+  stream : Value,
+  number : Value,
+  colonp : Value,
+  atp : Value,
+  w~ : Value = Nil,
+  d~ : Value = Nil,
+  e~ : Value = Nil,
+  k~ : Value = Nil,
+  overflowchar~ : Value = Nil,
+  padchar~ : Value = Nil,
+  marker~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun setup-client -- server.lisp:26
-declare fn setup_client(port : Value, host? : Value = Str("localhost")) -> Value raise
+declare fn setup_client(
+  port : Value,
+  host~ : Value = Str("localhost"),
+) -> Value raise
 
 ///|
 /// defun close-client -- server.lisp:61
@@ -5844,11 +8200,18 @@ declare fn close_client() -> Value raise
 
 ///|
 /// defun open-socket -- server.lisp:70
-declare fn open_socket(host : Value, port : Value, bin? : Value = Nil) -> Value raise
+declare fn open_socket(
+  host : Value,
+  port : Value,
+  bin~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun start-client -- server.lisp:114
-declare fn start_client(port : Value, host? : Value = Str("localhost")) -> Value raise
+declare fn start_client(
+  port : Value,
+  host~ : Value = Str("localhost"),
+) -> Value raise
 
 ///|
 /// defun getpid-from-environment -- server.lisp:120
@@ -5864,15 +8227,27 @@ declare fn xchdir(w : Value) -> Value raise
 
 ///|
 /// defun format-prompt -- prompt-util.lisp:39
-declare fn format_prompt(destination : Value, control_string : Value, arguments : Value) -> Value raise
+declare fn format_prompt(
+  destination : Value,
+  control_string : Value,
+  arguments : Value,
+) -> Value raise
 
 ///|
 /// defun alt-format-prompt -- prompt-util.lisp:45
-declare fn alt_format_prompt(destination : Value, control_string : Value, arguments : Value) -> Value raise
+declare fn alt_format_prompt(
+  destination : Value,
+  control_string : Value,
+  arguments : Value,
+) -> Value raise
 
 ///|
 /// defun default-format-prompt -- prompt-util.lisp:53
-declare fn default_format_prompt(destination : Value, control_string : Value, arguments : Value) -> Value raise
+declare fn default_format_prompt(
+  destination : Value,
+  control_string : Value,
+  arguments : Value,
+) -> Value raise
 
 ///|
 /// defun main-prompt -- prompt-util.lisp:88
@@ -6012,11 +8387,11 @@ declare fn d_alias(form : Value) -> Value raise
 
 ///|
 /// defun alias -- suprv1.lisp:503
-declare fn alias(x : Value, y : Value) -> Value raise
+declare fn alias_(x : Value, y : Value) -> Value raise
 
 ///|
 /// defun remalias -- suprv1.lisp:514
-declare fn remalias(x : Value, remp? : Value = Nil) -> Value raise
+declare fn remalias(x : Value, remp~ : Value = Nil) -> Value raise
 
 ///|
 /// defun fullstrip -- suprv1.lisp:525
@@ -6100,7 +8475,7 @@ declare fn timeorg(tim : Value) -> Value raise
 
 ///|
 /// defmfun $quit -- suprv1.lisp:756
-declare fn d_quit(exit_code? : Value = Fix(0L)) -> Value raise
+declare fn d_quit(exit_code~ : Value = Fix(0L)) -> Value raise
 
 ///|
 /// defun mterpri -- suprv1.lisp:765
@@ -6112,11 +8487,19 @@ declare fn d_status(form : Value) -> Value raise
 
 ///|
 /// defmfun $at_difference -- suprv1.lisp:811
-declare fn d_at_difference(e : Value, x : Value, a : Value, b : Value) -> Value raise
+declare fn d_at_difference(
+  e : Value,
+  x : Value,
+  a : Value,
+  b : Value,
+) -> Value raise
 
 ///|
 /// defun dimension-%at_difference -- suprv1.lisp:816
-declare fn dimension__pctat_difference(form : Value, result : Value) -> Value raise
+declare fn dimension__pctat_difference(
+  form : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun toplevel-macsyma-eval -- macsys.lisp:17
@@ -6124,11 +8507,15 @@ declare fn toplevel_macsyma_eval(x : Value) -> Value raise
 
 ///|
 /// defun used-area -- macsys.lisp:39
-declare fn used_area(unused? : Value = Nil) -> Value raise
+declare fn used_area(unused~ : Value = Nil) -> Value raise
 
 ///|
 /// defun continue -- macsys.lisp:87
-declare fn continue_(input_stream? : Value, batch_or_demo_flag? : Value = Nil, one_shot? : Value = Nil) -> Value raise
+declare fn continue_(
+  input_stream? : Value,
+  batch_or_demo_flag~ : Value = Nil,
+  one_shot~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $break -- macsys.lisp:243
@@ -6140,7 +8527,7 @@ declare fn mbreak_loop() -> Value raise
 
 ///|
 /// defun merrbreak -- macsys.lisp:260
-declare fn merrbreak(arg? : Value = Nil) -> Value raise
+declare fn merrbreak(arg~ : Value = Nil) -> Value raise
 
 ///|
 /// defun retrieve -- macsys.lisp:264
@@ -6177,7 +8564,10 @@ declare fn dimension_build_info(form : Value, result : Value) -> Value raise
 
 ///|
 /// defun macsyma-top-level -- macsys.lisp:421
-declare fn macsyma_top_level(input_stream? : Value, batch_flag? : Value = Nil) -> Value raise
+declare fn macsyma_top_level(
+  input_stream? : Value,
+  batch_flag~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun maxima-banner -- macsys.lisp:441
@@ -6233,7 +8623,10 @@ declare fn d_room(arg? : Value) -> Value raise
 
 ///|
 /// defun maxima-lisp-debugger -- macsys.lisp:642
-declare fn maxima_lisp_debugger(condition : Value, me_or_my_encapsulation : Value) -> Value raise
+declare fn maxima_lisp_debugger(
+  condition : Value,
+  me_or_my_encapsulation : Value,
+) -> Value raise
 
 ///|
 /// defun initialize-real-and-run-time -- macsys.lisp:668
@@ -6277,7 +8670,11 @@ declare fn wxmx_member_name(octets : Value) -> Value raise
 
 ///|
 /// defun wxmx-stored-member -- wxmx.lisp:56
-declare fn wxmx_stored_member(stream : Value, name : Value, filename : Value) -> Value raise
+declare fn wxmx_stored_member(
+  stream : Value,
+  name : Value,
+  filename : Value,
+) -> Value raise
 
 ///|
 /// defun wxmx-code-char -- wxmx.lisp:99
@@ -6297,11 +8694,21 @@ declare fn wxmx_push_reference(name : Value, string_ : Value) -> Value raise
 
 ///|
 /// defun wxmx-push-text -- wxmx.lisp:178
-declare fn wxmx_push_text(xml : Value, start : Value, end : Value, string_ : Value) -> Value raise
+declare fn wxmx_push_text(
+  xml : Value,
+  start : Value,
+  end : Value,
+  string_ : Value,
+) -> Value raise
 
 ///|
 /// defun wxmx-push-lines -- wxmx.lisp:193
-declare fn wxmx_push_lines(xml : Value, start : Value, end : Value, string_ : Value) -> Value raise
+declare fn wxmx_push_lines(
+  xml : Value,
+  start : Value,
+  end : Value,
+  string_ : Value,
+) -> Value raise
 
 ///|
 /// defun wxmx-content-input -- wxmx.lisp:206
@@ -6349,7 +8756,11 @@ declare fn d_batchload(filename_or_stream : Value) -> Value raise
 
 ///|
 /// defun batchload-stream -- mload.lisp:104
-declare fn batchload_stream(in_stream : Value, autoloading_p? : Value = Nil, truename? : Value = Nil) -> Value raise
+declare fn batchload_stream(
+  in_stream : Value,
+  autoloading_p~ : Value = Nil,
+  truename~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $file_search1 -- mload.lisp:136
@@ -6393,7 +8804,10 @@ declare fn d_setup_autoload(filename : Value, functions : Value) -> Value raise
 
 ///|
 /// defmfun $batch -- mload.lisp:258
-declare fn d_batch(filename_or_stream : Value, demo? : Value = q_kw_batch) -> Value raise
+declare fn d_batch(
+  filename_or_stream : Value,
+  demo~ : Value = q_kw_batch,
+) -> Value raise
 
 ///|
 /// defmfun $demo -- mload.lisp:285
@@ -6401,7 +8815,11 @@ declare fn d_demo(filename : Value) -> Value raise
 
 ///|
 /// defun batch-stream -- mload.lisp:291
-declare fn batch_stream(in_stream : Value, demo : Value, truename? : Value = Nil) -> Value raise
+declare fn batch_stream(
+  in_stream : Value,
+  demo : Value,
+  truename~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $float_approx_equal -- mload.lisp:340
@@ -6429,16 +8847,32 @@ declare fn batch_equal_check(expected : Value, result : Value) -> Value raise
 
 ///|
 /// defun print-test-batch-problem -- mload.lisp:464
-declare fn print_test_batch_problem(out : Value, filename : Value, problem_no : Value, problem_lineno : Value, input : Value) -> Value raise
+declare fn print_test_batch_problem(
+  out : Value,
+  filename : Value,
+  problem_no : Value,
+  problem_lineno : Value,
+  input : Value,
+) -> Value raise
 
 ///|
 /// defun test-batch -- mload.lisp:492
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn test_batch(filename : Value, expected_errors : Value, out? : Value, show_expected? : Value = Nil, show_all? : Value = Nil, showtime? : Value = Nil) -> (Value, Value, Value, Value) raise
+declare fn test_batch(
+  filename : Value,
+  expected_errors : Value,
+  out? : Value,
+  show_expected~ : Value = Nil,
+  show_all~ : Value = Nil,
+  showtime~ : Value = Nil,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun list-variable-bindings -- mload.lisp:673
-declare fn list_variable_bindings(expr : Value, str? : Value = Nil) -> Value raise
+declare fn list_variable_bindings(
+  expr : Value,
+  str~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun load-relative-templates -- mload.lisp:692
@@ -6446,7 +8880,7 @@ declare fn load_relative_templates(templates : Value) -> Value raise
 
 ///|
 /// defmfun $file_search -- mload.lisp:708
-declare fn d_file_search(name : Value, paths? : Value = Nil) -> Value raise
+declare fn d_file_search(name : Value, paths~ : Value = Nil) -> Value raise
 
 ///|
 /// defun file-exists-p -- mload.lisp:724
@@ -6482,7 +8916,10 @@ declare fn pathname_versionless_match_p(p1 : Value, p2 : Value) -> Value raise
 
 ///|
 /// defun collect-directories -- mload.lisp:827
-declare fn collect_directories(pathname : Value, descendp? : Value) -> Value raise
+declare fn collect_directories(
+  pathname : Value,
+  descendp? : Value,
+) -> Value raise
 
 ///|
 /// defun file-mtime -- mload.lisp:957
@@ -6526,7 +8963,11 @@ declare fn make_directory_cached_filterp() -> Value raise
 
 ///|
 /// defun directory-cached -- mload.lisp:1208
-declare fn directory_cached(path : Value, mtime_cache : Value, filterp? : Value) -> Value raise
+declare fn directory_cached(
+  path : Value,
+  mtime_cache : Value,
+  filterp? : Value,
+) -> Value raise
 
 ///|
 /// defun new-file-search -- mload.lisp:1416
@@ -6554,16 +8995,32 @@ declare fn intersect_tests(tests : Value) -> Value raise
 
 ///|
 /// defun print-testsuite-summary -- mload.lisp:1526
-declare fn print_testsuite_summary(errs : Value, unexpected_pass : Value, error_count : Value, total_count : Value) -> Value raise
+declare fn print_testsuite_summary(
+  errs : Value,
+  unexpected_pass : Value,
+  error_count : Value,
+  total_count : Value,
+) -> Value raise
 
 ///|
 /// defun validate-given-tests -- mload.lisp:1558
-declare fn validate_given_tests(tests : Value, share_tests_p : Value) -> Value raise
+declare fn validate_given_tests(
+  tests : Value,
+  share_tests_p : Value,
+) -> Value raise
 
 ///|
 /// defmfun $run_testsuite -- mload.lisp:1582
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn d_run_testsuite(tests? : Value = Nil, display_all? : Value = Nil, display_known_bugs? : Value = Nil, share_tests? : Value = Nil, time? : Value = Nil, debug_? : Value = Nil, answers_from_file? : Value = t) -> (Value, Value) raise
+declare fn d_run_testsuite(
+  tests~ : Value = Nil,
+  display_all~ : Value = Nil,
+  display_known_bugs~ : Value = Nil,
+  share_tests~ : Value = Nil,
+  time~ : Value = Nil,
+  debug_~ : Value = Nil,
+  answers_from_file~ : Value = t,
+) -> (Value, Value) raise
 
 ///|
 /// defmfun $get_tex_environment_default -- mactex.lisp:63
@@ -6575,11 +9032,18 @@ declare fn d_get_tex_environment(x : Value) -> Value raise
 
 ///|
 /// defmfun $set_tex_environment_default -- mactex.lisp:71
-declare fn d_set_tex_environment_default(env_open : Value, env_close : Value) -> Value raise
+declare fn d_set_tex_environment_default(
+  env_open : Value,
+  env_close : Value,
+) -> Value raise
 
 ///|
 /// defmfun $set_tex_environment -- mactex.lisp:77
-declare fn d_set_tex_environment(x : Value, env_open : Value, env_close : Value) -> Value raise
+declare fn d_set_tex_environment(
+  x : Value,
+  env_open : Value,
+  env_close : Value,
+) -> Value raise
 
 ///|
 /// defun get-tex-environment -- mactex.lisp:84
@@ -6599,7 +9063,10 @@ declare fn quote__pct(sym_ : Value) -> Value raise
 
 ///|
 /// defun tex1 -- mactex.lisp:130
-declare fn tex1(mexplabel : Value, filename_or_stream? : Value = Nil) -> Value raise
+declare fn tex1(
+  mexplabel : Value,
+  filename_or_stream~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun reset-ccol -- mactex.lisp:219
@@ -6607,11 +9074,17 @@ declare fn reset_ccol() -> Value raise
 
 ///|
 /// defun myprinc -- mactex.lisp:221
-declare fn myprinc(chstr : Value, texport? : Value = Nil) -> Value raise
+declare fn myprinc(chstr : Value, texport~ : Value = Nil) -> Value raise
 
 ///|
 /// defun tex -- mactex.lisp:233
-declare fn tex(x : Value, l : Value, r : Value, lop : Value, rop : Value) -> Value raise
+declare fn tex(
+  x : Value,
+  l : Value,
+  r : Value,
+  lop : Value,
+  rop : Value,
+) -> Value raise
 
 ///|
 /// defun tex-atom -- mactex.lisp:248
@@ -6655,7 +9128,11 @@ declare fn tex_array(x : Value, l : Value, r : Value) -> Value raise
 
 ///|
 /// defun tex-array-display-indices -- mactex.lisp:358
-declare fn tex_array_display_indices(x : Value, l : Value, r : Value) -> Value raise
+declare fn tex_array_display_indices(
+  x : Value,
+  l : Value,
+  r : Value,
+) -> Value raise
 
 ///|
 /// defun tex-array-simple -- mactex.lisp:381
@@ -6663,11 +9140,21 @@ declare fn tex_array_simple(x : Value, l : Value, r : Value) -> Value raise
 
 ///|
 /// defun tex-function -- mactex.lisp:398
-declare fn tex_function(x : Value, l : Value, r : Value, op : Value) -> Value raise
+declare fn tex_function(
+  x : Value,
+  l : Value,
+  r : Value,
+  op : Value,
+) -> Value raise
 
 ///|
 /// defun tex-list -- mactex.lisp:406
-declare fn tex_list(x : Value, l : Value, r : Value, sym_ : Value) -> Value raise
+declare fn tex_list(
+  x : Value,
+  l : Value,
+  r : Value,
+  sym_ : Value,
+) -> Value raise
 
 ///|
 /// defun tex-prefix -- mactex.lisp:416
@@ -6723,7 +9210,11 @@ declare fn tex_mexpt_trig_like_fn_p(f : Value) -> Value raise
 
 ///|
 /// defun maybe-tex-mexpt-trig-like -- mactex.lisp:612
-declare fn maybe_tex_mexpt_trig_like(x : Value, l : Value, r : Value) -> Value raise
+declare fn maybe_tex_mexpt_trig_like(
+  x : Value,
+  l : Value,
+  r : Value,
+) -> Value raise
 
 ///|
 /// defun tex-mexpt -- mactex.lisp:646
@@ -6863,7 +9354,11 @@ declare fn d_texend(filename : Value) -> Value raise
 
 ///|
 /// defun make-maxima-tex-glue -- mactex.lisp:1161
-declare fn make_maxima_tex_glue(op : Value, f : Value, previous_f : Value) -> Value raise
+declare fn make_maxima_tex_glue(
+  op : Value,
+  f : Value,
+  previous_f : Value,
+) -> Value raise
 
 ///|
 /// defmfun $tex1 -- mactex.lisp:1179
@@ -6875,7 +9370,7 @@ declare fn tex_space_after_control_word(s : Value) -> Value raise
 
 ///|
 /// defmfun $texput -- mactex.lisp:1210
-declare fn d_texput(e : Value, s : Value, tx? : Value = Nil) -> Value raise
+declare fn d_texput(e : Value, s : Value, tx~ : Value = Nil) -> Value raise
 
 ///|
 /// defun infolstchk -- dskfn.lisp:22
@@ -6911,7 +9406,12 @@ declare fn mpropschk(item : Value, rename : Value) -> Value raise
 
 ///|
 /// defun dskary -- dskfn.lisp:267
-declare fn dskary(item : Value, rename : Value, val : Value, ind : Value) -> Value raise
+declare fn dskary(
+  item : Value,
+  rename : Value,
+  val : Value,
+  ind : Value,
+) -> Value raise
 
 ///|
 /// defun extopchk -- dskfn.lisp:284
@@ -7087,7 +9587,12 @@ declare fn oldrep(p : Value) -> Value raise
 
 ///|
 /// defun completevector -- factor.lisp:396
-declare fn completevector(l : Value, n : Value, m : Value, v : Value) -> Value raise
+declare fn completevector(
+  l : Value,
+  n : Value,
+  m : Value,
+  v : Value,
+) -> Value raise
 
 ///|
 /// defun degvector -- factor.lisp:402
@@ -7143,7 +9648,12 @@ declare fn zff(v : Value, f : Value, g : Value) -> Value raise
 
 ///|
 /// defun zfact -- factor.lisp:537
-declare fn zfact(u : Value, fl : Value, limk : Value, many_star : Value) -> Value raise
+declare fn zfact(
+  u : Value,
+  fl : Value,
+  limk : Value,
+  many_star : Value,
+) -> Value raise
 
 ///|
 /// defun zfactsplit -- factor.lisp:547
@@ -7211,7 +9721,13 @@ declare fn rand(n : Value, modulus : Value) -> Value raise
 
 ///|
 /// defun trufac -- factor.lisp:771
-declare fn trufac(v : Value, lp : Value, olfact : Value, many_star : Value, modulus : Value) -> Value raise
+declare fn trufac(
+  v : Value,
+  lp : Value,
+  olfact : Value,
+  many_star : Value,
+  modulus : Value,
+) -> Value raise
 
 ///|
 /// defun multideg -- factor.lisp:806
@@ -7243,7 +9759,12 @@ declare fn remov2(a : Value, b : Value, c : Value, d2 : Value) -> Value raise
 
 ///|
 /// defun remov1 -- factor.lisp:960
-declare fn remov1(a : Value, lt1 : Value, lp1 : Value, d2 : Value) -> Value raise
+declare fn remov1(
+  a : Value,
+  lt1 : Value,
+  lp1 : Value,
+  d2 : Value,
+) -> Value raise
 
 ///|
 /// defun remov0 -- factor.lisp:972
@@ -7291,7 +9812,12 @@ declare fn npctimes1(c : Value, ear_p : Value) -> Value raise
 
 ///|
 /// defun x**q1 -- factor.lisp:1190
-declare fn x_star_starq1(term : Value, u : Value, m : Value, ear_p : Value) -> Value raise
+declare fn x_star_starq1(
+  term : Value,
+  u : Value,
+  m : Value,
+  ear_p : Value,
+) -> Value raise
 
 ///|
 /// defun cptomf -- factor.lisp:1201
@@ -7353,7 +9879,11 @@ declare fn polyst(a : Value) -> Value raise
 ///|
 /// defun cdinf -- lesfac.lisp:40
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn cdinf(a : Value, b : Value, both : Value) -> (Value, Value, Value) raise
+declare fn cdinf(
+  a : Value,
+  b : Value,
+  both : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun cd1 -- lesfac.lisp:48
@@ -7611,7 +10141,12 @@ declare fn tracemod(v : Value) -> Value raise
 
 ///|
 /// defun otracemod -- algfac.lisp:249
-declare fn otracemod(term : Value, q : Value, m : Value, prime : Value) -> Value raise
+declare fn otracemod(
+  term : Value,
+  q : Value,
+  m : Value,
+  prime : Value,
+) -> Value raise
 
 ///|
 /// defun tracemod0 -- algfac.lisp:260
@@ -7828,7 +10363,10 @@ declare fn big_prime_var(y : Value, n : Value, bound : Value) -> Value raise
 
 ///|
 /// defun get-one-factor-p-1 -- ifactor.lisp:317
-declare fn get_one_factor_p_1(n : Value, lim? : Value = Fix(16000L)) -> Value raise
+declare fn get_one_factor_p_1(
+  n : Value,
+  lim~ : Value = Fix(16000L),
+) -> Value raise
 
 ///|
 /// defun init-prime-diffs -- ifactor.lisp:349
@@ -7844,7 +10382,12 @@ declare fn d_inv_mod(a : Value, m : Value) -> Value raise
 
 ///|
 /// defun ecm-product -- ifactor.lisp:398
-declare fn ecm_product(q : Value, p1 : Value, p2 : Value, n : Value) -> Value raise
+declare fn ecm_product(
+  q : Value,
+  p1 : Value,
+  p2 : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun ecm-square -- ifactor.lisp:410
@@ -7852,11 +10395,22 @@ declare fn ecm_square(p : Value, n : Value, a : Value) -> Value raise
 
 ///|
 /// defun ecm-power -- ifactor.lisp:421
-declare fn ecm_power(base : Value, e : Value, n : Value, a : Value) -> Value raise
+declare fn ecm_power(
+  base : Value,
+  e : Value,
+  n : Value,
+  a : Value,
+) -> Value raise
 
 ///|
 /// defun ecm-factor-with-curve -- ifactor.lisp:434
-declare fn ecm_factor_with_curve(n : Value, x : Value, z : Value, a : Value, lim1 : Value) -> Value raise
+declare fn ecm_factor_with_curve(
+  n : Value,
+  x : Value,
+  z : Value,
+  a : Value,
+  lim1 : Value,
+) -> Value raise
 
 ///|
 /// defun get-one-factor-ecm -- ifactor.lisp:516
@@ -7889,7 +10443,12 @@ declare fn miller_rabin_decomposition(n : Value) -> (Value, Value) raise
 
 ///|
 /// defun miller-rabin-kernel -- ifactor.lisp:629
-declare fn miller_rabin_kernel(n : Value, q : Value, k : Value, x? : Value = Nil) -> Value raise
+declare fn miller_rabin_kernel(
+  n : Value,
+  q : Value,
+  k : Value,
+  x~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $power_mod -- ifactor.lisp:643
@@ -7969,7 +10528,11 @@ declare fn set_modulus(m : Value) -> Value raise
 
 ///|
 /// defun pcoefadd -- rat3a.lisp:210
-declare fn pcoefadd(exponent : Value, coeff : Value, remainder : Value) -> Value raise
+declare fn pcoefadd(
+  exponent : Value,
+  coeff : Value,
+  remainder : Value,
+) -> Value raise
 
 ///|
 /// defun pplus -- rat3a.lisp:218
@@ -8017,7 +10580,12 @@ declare fn pcsubst(p : Value, val : Value, var2 : Value) -> Value raise
 
 ///|
 /// defun ptcsub -- rat3a.lisp:404
-declare fn ptcsub(terms : Value, val : Value, vals : Value, vars : Value) -> Value raise
+declare fn ptcsub(
+  terms : Value,
+  val : Value,
+  vals : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defun ptcsub-args -- rat3a.lisp:426
@@ -8081,7 +10649,12 @@ declare fn ptptquotient(u : Value, v : Value) -> Value raise
 
 ///|
 /// defun ptpt-subtract-powered-product -- rat3a.lisp:734
-declare fn ptpt_subtract_powered_product(u : Value, v : Value, q : Value, k : Value) -> Value raise
+declare fn ptpt_subtract_powered_product(
+  u : Value,
+  v : Value,
+  q : Value,
+  k : Value,
+) -> Value raise
 
 ///|
 /// defun algord -- rat3a.lisp:764
@@ -8477,7 +11050,13 @@ declare fn monomgcd(p : Value, q : Value) -> Value raise
 
 ///|
 /// defun linhack -- rat3c.lisp:151
-declare fn linhack(pol1 : Value, pol2 : Value, nonlindeg : Value, var2 : Value, cofac_q : Value) -> Value raise
+declare fn linhack(
+  pol1 : Value,
+  pol2 : Value,
+  nonlindeg : Value,
+  var2 : Value,
+  cofac_q : Value,
+) -> Value raise
 
 ///|
 /// defun lin-var-find -- rat3c.lisp:180
@@ -8485,7 +11064,11 @@ declare fn lin_var_find(a : Value, b : Value, c : Value) -> Value raise
 
 ///|
 /// defun linhackcontent -- rat3c.lisp:188
-declare fn linhackcontent(var2 : Value, pol : Value, nonlindeg : Value) -> Value raise
+declare fn linhackcontent(
+  var2 : Value,
+  pol : Value,
+  nonlindeg : Value,
+) -> Value raise
 
 ///|
 /// defun oldgcd -- rat3c.lisp:198
@@ -8497,7 +11080,11 @@ declare fn pgcdexpon(p : Value) -> Value raise
 
 ///|
 /// defun pexpon*// -- rat3c.lisp:232
-declare fn pexpon_star_sl_sl(p : Value, n : Value, op_star_q : Value) -> Value raise
+declare fn pexpon_star_sl_sl(
+  p : Value,
+  n : Value,
+  op_star_q : Value,
+) -> Value raise
 
 ///|
 /// defun redgcd -- rat3c.lisp:244
@@ -8633,11 +11220,21 @@ declare fn univar(x : Value) -> Value raise
 
 ///|
 /// defun lagrange3 -- rat3c.lisp:504
-declare fn lagrange3(u : Value, uk : Value, p : Value, qk : Value) -> Value raise
+declare fn lagrange3(
+  u : Value,
+  uk : Value,
+  p : Value,
+  qk : Value,
+) -> Value raise
 
 ///|
 /// defun lagrange33 -- rat3c.lisp:513
-declare fn lagrange33(u : Value, uk : Value, qk : Value, xk : Value) -> Value raise
+declare fn lagrange33(
+  u : Value,
+  uk : Value,
+  qk : Value,
+  xk : Value,
+) -> Value raise
 
 ///|
 /// defun mrateval -- rat3e.lisp:36
@@ -9022,7 +11619,7 @@ declare fn rform(x : Value) -> Value raise
 
 ///|
 /// defmfun $ratcoef -- nrat4.lisp:32
-declare fn d_ratcoef(e : Value, x : Value, n? : Value = Fix(1L)) -> Value raise
+declare fn d_ratcoef(e : Value, x : Value, n~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defun ratcoeff -- nrat4.lisp:35
@@ -9034,7 +11631,11 @@ declare fn minimize_varlist(ratfun : Value) -> Value raise
 
 ///|
 /// defun minvarlist-mrat -- nrat4.lisp:64
-declare fn minvarlist_mrat(vars : Value, gens : Value, ratform : Value) -> Value raise
+declare fn minvarlist_mrat(
+  vars : Value,
+  gens : Value,
+  ratform : Value,
+) -> Value raise
 
 ///|
 /// defun ratcoef -- nrat4.lisp:78
@@ -9086,11 +11687,21 @@ declare fn everysubst(a : Value, b : Value, maxpow : Value) -> Value raise
 
 ///|
 /// defun everypterms -- nrat4.lisp:251
-declare fn everypterms(x : Value, p : Value, n : Value, maxpow : Value) -> Value raise
+declare fn everypterms(
+  x : Value,
+  p : Value,
+  n : Value,
+  maxpow : Value,
+) -> Value raise
 
 ///|
 /// defun everypterms1 -- nrat4.lisp:270
-declare fn everypterms1(l : Value, k : Value, n : Value, j : Value) -> Value raise
+declare fn everypterms1(
+  l : Value,
+  k : Value,
+  n : Value,
+  j : Value,
+) -> Value raise
 
 ///|
 /// defun substforsum -- nrat4.lisp:277
@@ -9206,7 +11817,11 @@ declare fn rzcontent(r : Value) -> Value raise
 
 ///|
 /// defun spc5 -- nrat4.lisp:555
-declare fn spc5(vl : Value, oldvarlist : Value, oldgenvar : Value) -> Value raise
+declare fn spc5(
+  vl : Value,
+  oldvarlist : Value,
+  oldgenvar : Value,
+) -> Value raise
 
 ///|
 /// defun spc5b -- nrat4.lisp:580
@@ -9258,15 +11873,27 @@ declare fn flgreat1(p : Value, q : Value) -> Value raise
 
 ///|
 /// defun newgcd -- ratout.lisp:22
-declare fn newgcd(ratout_x : Value, ratout_y : Value, modulus : Value) -> Value raise
+declare fn newgcd(
+  ratout_x : Value,
+  ratout_y : Value,
+  modulus : Value,
+) -> Value raise
 
 ///|
 /// defun pgathercoef -- ratout.lisp:48
-declare fn pgathercoef(p : Value, ratout__starchk : Value, ratout__starres : Value) -> Value raise
+declare fn pgathercoef(
+  p : Value,
+  ratout__starchk : Value,
+  ratout__starres : Value,
+) -> Value raise
 
 ///|
 /// defun pgath1 -- ratout.lisp:70
-declare fn pgath1(p : Value, ratout__starmax : Value, ratout__starvar : Value) -> Value raise
+declare fn pgath1(
+  p : Value,
+  ratout__starmax : Value,
+  ratout__starvar : Value,
+) -> Value raise
 
 ///|
 /// defun pnext -- ratout.lisp:80
@@ -9282,11 +11909,20 @@ declare fn pdegreer(ratout_x : Value) -> Value raise
 
 ///|
 /// defun pgcdp -- ratout.lisp:123
-declare fn pgcdp(ratout_bigf1 : Value, ratout_bigf2 : Value, modulus : Value) -> Value raise
+declare fn pgcdp(
+  ratout_bigf1 : Value,
+  ratout_bigf2 : Value,
+  modulus : Value,
+) -> Value raise
 
 ///|
 /// defun monicgcd -- ratout.lisp:278
-declare fn monicgcd(ratout_gcd : Value, ratout_x : Value, ratout_y : Value, lcf : Value) -> Value raise
+declare fn monicgcd(
+  ratout_gcd : Value,
+  ratout_x : Value,
+  ratout_y : Value,
+  lcf : Value,
+) -> Value raise
 
 ///|
 /// defun pgcdm -- ratout.lisp:288
@@ -9318,7 +11954,11 @@ declare fn ap1(ratout_x : Value, l : Value) -> Value raise
 
 ///|
 /// defun ptts1 -- ratout.lisp:471
-declare fn ptts1(ratout_x : Value, ratout_n : Value, ratout_y : Value) -> Value raise
+declare fn ptts1(
+  ratout_x : Value,
+  ratout_n : Value,
+  ratout_y : Value,
+) -> Value raise
 
 ///|
 /// defun p1 -- ratout.lisp:477
@@ -9350,7 +11990,12 @@ declare fn pinterpolate4(ratout_x : Value, ratout_n : Value) -> Value raise
 
 ///|
 /// defun pinterpolate5 -- ratout.lisp:525
-declare fn pinterpolate5(ratout_x : Value, i : Value, j : Value, ratout_n : Value) -> Value raise
+declare fn pinterpolate5(
+  ratout_x : Value,
+  i : Value,
+  j : Value,
+  ratout_n : Value,
+) -> Value raise
 
 ///|
 /// defun pinterpolate6 -- ratout.lisp:534
@@ -9386,19 +12031,37 @@ declare fn pweight(ratout_x : Value) -> Value raise
 
 ///|
 /// defun wtptimes -- ratout.lisp:632
-declare fn wtptimes(ratout_x : Value, ratout_y : Value, ratout_wtsofar : Value) -> Value raise
+declare fn wtptimes(
+  ratout_x : Value,
+  ratout_y : Value,
+  ratout_wtsofar : Value,
+) -> Value raise
 
 ///|
 /// defun wtptimes1 -- ratout.lisp:655
-declare fn wtptimes1(ratout_x : Value, ratout_y : Value, ratout_xweight : Value, ratout_wtsofar : Value) -> Value raise
+declare fn wtptimes1(
+  ratout_x : Value,
+  ratout_y : Value,
+  ratout_xweight : Value,
+  ratout_wtsofar : Value,
+) -> Value raise
 
 ///|
 /// defun wtpctimes -- ratout.lisp:739
-declare fn wtpctimes(c : Value, p : Value, ratout_wtsofar : Value) -> Value raise
+declare fn wtpctimes(
+  c : Value,
+  p : Value,
+  ratout_wtsofar : Value,
+) -> Value raise
 
 ///|
 /// defun wtpctimes1 -- ratout.lisp:745
-declare fn wtpctimes1(c : Value, ratout_x : Value, xwt : Value, ratout_wtsofar : Value) -> Value raise
+declare fn wtpctimes1(
+  c : Value,
+  ratout_x : Value,
+  xwt : Value,
+  ratout_wtsofar : Value,
+) -> Value raise
 
 ///|
 /// defun wtpexpt -- ratout.lisp:764
@@ -9462,19 +12125,24 @@ declare fn warn_undefined_variable(form : Value) -> Value raise
 
 ///|
 /// defun warn-undeclared -- transl.lisp:267
-declare fn warn_undeclared(form : Value, comment? : Value = Nil) -> Value raise
+declare fn warn_undeclared(form : Value, comment~ : Value = Nil) -> Value raise
 
 ///|
 /// defun warn-meval -- transl.lisp:281
-declare fn warn_meval(form : Value, comment? : Value = Nil) -> Value raise
+declare fn warn_meval(form : Value, comment~ : Value = Nil) -> Value raise
 
 ///|
 /// defun warn-mode -- transl.lisp:291
-declare fn warn_mode(var_ : Value, mode : Value, newmode : Value, comment? : Value = Nil) -> Value raise
+declare fn warn_mode(
+  var_ : Value,
+  mode : Value,
+  newmode : Value,
+  comment~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun warn-fexpr -- transl.lisp:305
-declare fn warn_fexpr(form : Value, comment? : Value = Nil) -> Value raise
+declare fn warn_fexpr(form : Value, comment~ : Value = Nil) -> Value raise
 
 ///|
 /// defun macsyma-special-macro-p -- transl.lisp:318
@@ -9534,11 +12202,11 @@ declare fn translate_function(name : Value) -> Value raise
 
 ///|
 /// defun punt-to-meval -- transl.lisp:531
-declare fn punt_to_meval(form : Value, mode? : Value = q_d_any) -> Value raise
+declare fn punt_to_meval(form : Value, mode~ : Value = q_d_any) -> Value raise
 
 ///|
 /// defun trfail -- transl.lisp:534
-declare fn trfail(x : Value, msg? : Value = Nil) -> Value raise
+declare fn trfail(x : Value, msg~ : Value = Nil) -> Value raise
 
 ///|
 /// defun translate-and-eval-macsyma-expression -- transl.lisp:540
@@ -9578,7 +12246,11 @@ declare fn translate_form(form : Value) -> Value raise
 
 ///|
 /// defun tr-macsyma-user-function-call -- transl.lisp:770
-declare fn tr_macsyma_user_function_call(function : Value, args : Value, form : Value) -> Value raise
+declare fn tr_macsyma_user_function_call(
+  function : Value,
+  args : Value,
+  form : Value,
+) -> Value raise
 
 ///|
 /// defun attempt-translate-random-macro-op -- transl.lisp:800
@@ -9622,7 +12294,11 @@ declare fn d_declare_translated(fns : Value) -> Value raise
 
 ///|
 /// defun tr-lambda -- transl.lisp:915
-declare fn tr_lambda(form : Value, tr_body? : Value, tr_body_argl : Value) -> Value raise
+declare fn tr_lambda(
+  form : Value,
+  tr_body? : Value,
+  tr_body_argl : Value,
+) -> Value raise
 
 ///|
 /// defun make-declares -- transl.lisp:987
@@ -9638,7 +12314,11 @@ declare fn go_tag_p(e : Value) -> Value raise
 
 ///|
 /// defun tr-mprog-body -- transl.lisp:1062
-declare fn tr_mprog_body(body : Value, val_list : Value, arglist : Value) -> Value raise
+declare fn tr_mprog_body(
+  body : Value,
+  val_list : Value,
+  arglist : Value,
+) -> Value raise
 
 ///|
 /// defun mcond-eval-symbols-tr -- transl.lisp:1171
@@ -9754,7 +12434,11 @@ declare fn compile_function(f : Value) -> Value raise
 
 ///|
 /// defmfun $compile_file -- transs.lisp:90
-declare fn d_compile_file(input_file : Value, bin_file? : Value = Nil, translation_output_file? : Value = Nil) -> Value raise
+declare fn d_compile_file(
+  input_file : Value,
+  bin_file~ : Value = Nil,
+  translation_output_file~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun maxima-string -- transs.lisp:115
@@ -9762,7 +12446,10 @@ declare fn maxima_string(symb : Value) -> Value raise
 
 ///|
 /// defmfun $translate_file -- transs.lisp:118
-declare fn d_translate_file(input_file : Value, output_file? : Value = Nil) -> Value raise
+declare fn d_translate_file(
+  input_file : Value,
+  output_file~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun pprint-defmtrfun -- transs.lisp:127
@@ -9778,7 +12465,10 @@ declare fn alter_pathname(pathname : Value, options : Value) -> Value raise
 
 ///|
 /// defun delete-with-side-effects-if -- transs.lisp:163
-declare fn delete_with_side_effects_if(test_ : Value, list_ : Value) -> Value raise
+declare fn delete_with_side_effects_if(
+  test_ : Value,
+  list_ : Value,
+) -> Value raise
 
 ///|
 /// defun insert-necessary-function-declares -- transs.lisp:177
@@ -9790,7 +12480,10 @@ declare fn print_transl_herald(stream : Value) -> Value raise
 
 ///|
 /// defun translate-file -- transs.lisp:236
-declare fn translate_file(in_file_name : Value, out_file_name : Value) -> Value raise
+declare fn translate_file(
+  in_file_name : Value,
+  out_file_name : Value,
+) -> Value raise
 
 ///|
 /// defun print* -- transs.lisp:263
@@ -9818,7 +12511,13 @@ declare fn for_eval_then_mquote_simp_argl(l : Value) -> Value raise
 
 ///|
 /// defun substpart-translation -- trans1.lisp:115
-declare fn substpart_translation(form : Value, flag1 : Value, flag2 : Value, flag3 : Value, fn_ : Value) -> Value raise
+declare fn substpart_translation(
+  form : Value,
+  flag1 : Value,
+  flag2 : Value,
+  flag3 : Value,
+  fn_ : Value,
+) -> Value raise
 
 ///|
 /// defun tr-maset -- trans2.lisp:57
@@ -9942,7 +12641,10 @@ declare fn untrans_op(op : Value) -> Value raise
 
 ///|
 /// defun translate-with-flonum-op -- transf.lisp:25
-declare fn translate_with_flonum_op(form : Value, can_branch_p : Value) -> Value raise
+declare fn translate_with_flonum_op(
+  form : Value,
+  can_branch_p : Value,
+) -> Value raise
 
 ///|
 /// defun tr-gensym -- trutil.lisp:15
@@ -9958,7 +12660,11 @@ declare fn push_pre_transl_form(form : Value) -> Value raise
 
 ///|
 /// defun tr-nargs-check -- trutil.lisp:52
-declare fn tr_nargs_check(form : Value, args_p? : Value = Nil, nargs? : Value) -> Value raise
+declare fn tr_nargs_check(
+  form : Value,
+  args_p~ : Value = Nil,
+  nargs? : Value,
+) -> Value raise
 
 ///|
 /// defun mseemingly-unbound -- trmode.lisp:21
@@ -9982,7 +12688,11 @@ declare fn ir_or_extend(x : Value) -> Value raise
 
 ///|
 /// defun ass-eq-ref -- trmode.lisp:120
-declare fn ass_eq_ref(table : Value, key : Value, dflt? : Value = Nil) -> Value raise
+declare fn ass_eq_ref(
+  table : Value,
+  key : Value,
+  dflt~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun ass-eq-set -- trmode.lisp:126
@@ -10010,7 +12720,11 @@ declare fn chekvalue(my_v : Value, mode : Value, val? : Value) -> Value raise
 
 ///|
 /// defun signal-mode-error -- trmode.lisp:216
-declare fn signal_mode_error(object_ : Value, mode : Value, value : Value) -> Value raise
+declare fn signal_mode_error(
+  object_ : Value,
+  mode : Value,
+  value : Value,
+) -> Value raise
 
 ///|
 /// defun put-mode -- trmode.lisp:222
@@ -10030,7 +12744,7 @@ declare fn udm_err(mode : Value) -> Value raise
 
 ///|
 /// defun wrap-pred -- trpred.lisp:18
-declare fn wrap_pred(form : Value, evalp? : Value = t) -> Value raise
+declare fn wrap_pred(form : Value, evalp~ : Value = t) -> Value raise
 
 ///|
 /// defun tr-is/maybe -- trpred.lisp:25
@@ -10050,11 +12764,20 @@ declare fn trp_mnot(form : Value) -> Value raise
 
 ///|
 /// defun mand/mor_tr -- trpred.lisp:114
-declare fn mand_slmor_tr(mop : Value, operands : Value, top : Value, bot : Value) -> Value raise
+declare fn mand_slmor_tr(
+  mop : Value,
+  operands : Value,
+  top : Value,
+  bot : Value,
+) -> Value raise
 
 ///|
 /// defun simplify-mand/mor-operands_tr -- trpred.lisp:142
-declare fn simplify_mand_slmor_operands_tr(operands : Value, top : Value, bot : Value) -> Value raise
+declare fn simplify_mand_slmor_operands_tr(
+  operands : Value,
+  top : Value,
+  bot : Value,
+) -> Value raise
 
 ///|
 /// defun map-trp -- trpred.lisp:145
@@ -10062,7 +12785,13 @@ declare fn map_trp(l : Value) -> Value raise
 
 ///|
 /// defun trp-mand/mor -- trpred.lisp:153
-declare fn trp_mand_slmor(operands : Value, lisp_op : Value, max_op : Value, top : Value, bot : Value) -> Value raise
+declare fn trp_mand_slmor(
+  operands : Value,
+  lisp_op : Value,
+  max_op : Value,
+  top : Value,
+  bot : Value,
+) -> Value raise
 
 ///|
 /// defun trp-mand -- trpred.lisp:165
@@ -10074,7 +12803,11 @@ declare fn trp_mor(form : Value) -> Value raise
 
 ///|
 /// defun trp-inequality -- trpred.lisp:173
-declare fn trp_inequality(args : Value, lisp_op : Value, max_op : Value) -> Value raise
+declare fn trp_inequality(
+  args : Value,
+  lisp_op : Value,
+  max_op : Value,
+) -> Value raise
 
 ///|
 /// defun trp-mlessp -- trpred.lisp:186
@@ -10102,7 +12835,11 @@ declare fn trp_mnotequal(form : Value) -> Value raise
 
 ///|
 /// defun trp-$equality -- trpred.lisp:210
-declare fn trp__dolequality(args : Value, lisp_op : Value, max_op : Value) -> Value raise
+declare fn trp__dolequality(
+  args : Value,
+  lisp_op : Value,
+  max_op : Value,
+) -> Value raise
 
 ///|
 /// defun trp-$equal -- trpred.lisp:221
@@ -10126,11 +12863,23 @@ declare fn rest_arg_lambda(bvl : Value, body : Value) -> Value raise
 
 ///|
 /// defun lambda-with-free-vars -- transq.lisp:76
-declare fn lambda_with_free_vars(bvl : Value, fvl : Value, cfvl : Value, lambda_header : Value, body : Value) -> Value raise
+declare fn lambda_with_free_vars(
+  bvl : Value,
+  fvl : Value,
+  cfvl : Value,
+  lambda_header : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun make-tlambda -- transq.lisp:87
-declare fn make_tlambda(bvl : Value, fvl : Value, cfvl : Value, rest_p : Value, body : Value) -> Value raise
+declare fn make_tlambda(
+  bvl : Value,
+  fvl : Value,
+  cfvl : Value,
+  rest_p : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun interval-error -- acall.lisp:25
@@ -10154,19 +12903,36 @@ declare fn d_arraysetapply(ar : Value, inds : Value, val : Value) -> Value raise
 
 ///|
 /// defun marrayset -- acall.lisp:102
-declare fn marrayset(val : Value, aarray : Value, all_inds : Value) -> Value raise
+declare fn marrayset(
+  val : Value,
+  aarray : Value,
+  all_inds : Value,
+) -> Value raise
 
 ///|
 /// defun list-ref -- acall.lisp:150
-declare fn list_ref(l : Value, indexl : Value, set_flag? : Value = Nil, val? : Value = Nil) -> Value raise
+declare fn list_ref(
+  l : Value,
+  indexl : Value,
+  set_flag~ : Value = Nil,
+  val~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun display-for-tr -- acall.lisp:176
-declare fn display_for_tr(labelsp : Value, equationsp : Value, argl : Value) -> Value raise
+declare fn display_for_tr(
+  labelsp : Value,
+  equationsp : Value,
+  argl : Value,
+) -> Value raise
 
 ///|
 /// defun insure-array-props -- acall.lisp:206
-declare fn insure_array_props(fnname : Value, ignore_mode : Value, number_of_args : Value) -> Value raise
+declare fn insure_array_props(
+  fnname : Value,
+  ignore_mode : Value,
+  number_of_args : Value,
+) -> Value raise
 
 ///|
 /// defun mapply-tr -- acall.lisp:239
@@ -10182,11 +12948,19 @@ declare fn maplist_tr(fun : Value, l1 : Value, l : Value) -> Value raise
 
 ///|
 /// defun boole-verify -- acall.lisp:263
-declare fn boole_verify(form : Value, error_q : Value, d_unknown_q : Value) -> Value raise
+declare fn boole_verify(
+  form : Value,
+  error_q : Value,
+  d_unknown_q : Value,
+) -> Value raise
 
 ///|
 /// defun boole-eval -- acall.lisp:273
-declare fn boole_eval(form : Value, error_q : Value, d_unknown_q : Value) -> Value raise
+declare fn boole_eval(
+  form : Value,
+  error_q : Value,
+  d_unknown_q : Value,
+) -> Value raise
 
 ///|
 /// defun $is-boole-verify -- acall.lisp:282
@@ -10226,7 +13000,11 @@ declare fn marrayref1_dol(aarray : Value, index : Value) -> Value raise
 
 ///|
 /// defun marrayset1$ -- acall.lisp:336
-declare fn marrayset1_dol(value : Value, aarray : Value, index : Value) -> Value raise
+declare fn marrayset1_dol(
+  value : Value,
+  aarray : Value,
+  index : Value,
+) -> Value raise
 
 ///|
 /// defun application-operator -- acall.lisp:346
@@ -10254,7 +13032,11 @@ declare fn mapcar_eval(x : Value) -> Value raise
 
 ///|
 /// defun mfunction-call-aux -- fcall.lisp:79
-declare fn mfunction_call_aux(f : Value, argl : Value, autoloaded_already_q : Value) -> Value raise
+declare fn mfunction_call_aux(
+  f : Value,
+  argl : Value,
+  autoloaded_already_q : Value,
+) -> Value raise
 
 ///|
 /// defun maybe-msymeval -- fcall.lisp:114
@@ -10274,11 +13056,19 @@ declare fn meta_add2lnc(item : Value, ssymbol : Value) -> Value raise
 
 ///|
 /// defun meta-putprop -- trprop.lisp:34
-declare fn meta_putprop(ssymbol : Value, item : Value, key : Value) -> Value raise
+declare fn meta_putprop(
+  ssymbol : Value,
+  item : Value,
+  key : Value,
+) -> Value raise
 
 ///|
 /// defun meta-mputprop -- trprop.lisp:39
-declare fn meta_mputprop(ssymbol : Value, item : Value, key : Value) -> Value raise
+declare fn meta_mputprop(
+  ssymbol : Value,
+  item : Value,
+  key : Value,
+) -> Value raise
 
 ///|
 /// defun meta-fset -- trprop.lisp:44
@@ -10294,7 +13084,10 @@ declare fn bigfloat_or_number_p(x : Value) -> Value raise
 
 ///|
 /// defun complex-number-p -- numerical-utils.lisp:33
-declare fn complex_number_p(u : Value, ntypep? : Value = q_numberp) -> Value raise
+declare fn complex_number_p(
+  u : Value,
+  ntypep~ : Value = q_numberp,
+) -> Value raise
 
 ///|
 /// defun integer-representation-p -- numerical-utils.lisp:57
@@ -10354,11 +13147,19 @@ declare fn bessel_j_integral_2(v : Value, z : Value) -> Value raise
 
 ///|
 /// defun simplim%bessel_j -- bessel.lisp:111
-declare fn simplim_pctbessel_j(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctbessel_j(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%bessel_j -- bessel.lisp:139
-declare fn simp__pctbessel_j(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctbessel_j(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun bessel-j-hypergeometric -- bessel.lisp:252
@@ -10374,11 +13175,19 @@ declare fn bessel_y_integral_2(n : Value, z : Value) -> Value raise
 
 ///|
 /// defun simplim%bessel_y -- bessel.lisp:431
-declare fn simplim_pctbessel_y(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctbessel_y(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%bessel_y -- bessel.lisp:466
-declare fn simp__pctbessel_y(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctbessel_y(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun bessel-y-hypergeometric -- bessel.lisp:542
@@ -10394,11 +13203,19 @@ declare fn bessel_i_integral_2(v : Value, z : Value) -> Value raise
 
 ///|
 /// defun simplim%bessel_i -- bessel.lisp:754
-declare fn simplim_pctbessel_i(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctbessel_i(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%bessel_i -- bessel.lisp:789
-declare fn simp__pctbessel_i(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctbessel_i(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun bessel-i-hypergeometric -- bessel.lisp:901
@@ -10414,11 +13231,19 @@ declare fn bessel_k_integral_2(n : Value, z : Value) -> Value raise
 
 ///|
 /// defun simplim%bessel_k -- bessel.lisp:1102
-declare fn simplim_pctbessel_k(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctbessel_k(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%bessel_k -- bessel.lisp:1139
-declare fn simp__pctbessel_k(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctbessel_k(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun bessel-k-hypergeometric -- bessel.lisp:1209
@@ -10482,7 +13307,11 @@ declare fn d_scaled_bessel_i(d_n : Value, d_x : Value) -> Value raise
 
 ///|
 /// simplifier simp-%hankel_1 -- bessel.lisp:1637
-declare fn simp__pcthankel_1(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcthankel_1(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun hankel-1 -- bessel.lisp:1678
@@ -10490,7 +13319,11 @@ declare fn hankel_1(v : Value, z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%hankel_2 -- bessel.lisp:1720
-declare fn simp__pcthankel_2(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcthankel_2(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun hankel-2 -- bessel.lisp:1761
@@ -10498,11 +13331,19 @@ declare fn hankel_2(v : Value, z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%struve_h -- bessel.lisp:1805
-declare fn simp__pctstruve_h(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctstruve_h(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%struve_l -- bessel.lisp:2033
-declare fn simp__pctstruve_l(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctstruve_l(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defmspec $gauss -- bessel.lisp:2249
@@ -10514,7 +13355,11 @@ declare fn airy_ai(z : Value) -> Value raise
 
 ///|
 /// defun simplim%airy_ai -- airy.lisp:68
-declare fn simplim_pctairy_ai(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctairy_ai(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun airy-ai-hypergeometric -- airy.lisp:78
@@ -10526,11 +13371,18 @@ declare fn airy_cancellation_digits(z : Value) -> Value raise
 
 ///|
 /// defun airy-bfloat-with-guard-digits -- airy.lisp:127
-declare fn airy_bfloat_with_guard_digits(z : Value, builder : Value) -> Value raise
+declare fn airy_bfloat_with_guard_digits(
+  z : Value,
+  builder : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%airy_ai -- airy.lisp:137
-declare fn simp__pctairy_ai(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctairy_ai(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun airy-dai -- airy.lisp:163
@@ -10538,7 +13390,11 @@ declare fn airy_dai(z : Value) -> Value raise
 
 ///|
 /// defun simplim%airy_dai -- airy.lisp:169
-declare fn simplim_pctairy_dai(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctairy_dai(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun airy-dai-hypergeometric -- airy.lisp:180
@@ -10546,7 +13402,11 @@ declare fn airy_dai_hypergeometric(z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%airy_dai -- airy.lisp:203
-declare fn simp__pctairy_dai(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctairy_dai(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun airy-bi -- airy.lisp:250
@@ -10554,7 +13414,11 @@ declare fn airy_bi(z : Value) -> Value raise
 
 ///|
 /// defun simplim%airy_bi -- airy.lisp:256
-declare fn simplim_pctairy_bi(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctairy_bi(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun airy-bi-hypergeometric -- airy.lisp:267
@@ -10562,7 +13426,11 @@ declare fn airy_bi_hypergeometric(z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%airy_bi -- airy.lisp:287
-declare fn simp__pctairy_bi(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctairy_bi(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun airy-dbi -- airy.lisp:314
@@ -10570,7 +13438,11 @@ declare fn airy_dbi(z : Value) -> Value raise
 
 ///|
 /// defun simplim%airy_dbi -- airy.lisp:320
-declare fn simplim_pctairy_dbi(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctairy_dbi(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun airy-dbi-hypergeometric -- airy.lisp:331
@@ -10578,7 +13450,11 @@ declare fn airy_dbi_hypergeometric(z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%airy_dbi -- airy.lisp:353
-declare fn simp__pctairy_dbi(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctairy_dbi(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun airy-ai-real -- airy.lisp:369
@@ -10615,7 +13491,11 @@ declare fn airy_dbi_complex(z : Value) -> Value raise
 ///|
 /// defun bigfloat::descending-transform -- ellipt.lisp:57
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn bf_descending_transform(u : Value, m : Value, root_m1 : Value) -> (Value, Value, Value, Value) raise
+declare fn bf_descending_transform(
+  u : Value,
+  m : Value,
+  root_m1 : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun bigfloat::descending-base-p -- ellipt.lisp:82
@@ -10623,12 +13503,20 @@ declare fn bf_descending_base_p(u : Value, m : Value) -> Value raise
 
 ///|
 /// defun bigfloat::elliptic-sn-descending -- ellipt.lisp:107
-declare fn bf_elliptic_sn_descending(u : Value, m : Value, root_m1 : Value) -> Value raise
+declare fn bf_elliptic_sn_descending(
+  u : Value,
+  m : Value,
+  root_m1 : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::elliptic-sn-cn-dn-descending -- ellipt.lisp:123
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn bf_elliptic_sn_cn_dn_descending(u : Value, m : Value, root_m1 : Value) -> (Value, Value, Value) raise
+declare fn bf_elliptic_sn_cn_dn_descending(
+  u : Value,
+  m : Value,
+  root_m1 : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun bigfloat::sn -- ellipt.lisp:169
@@ -10645,7 +13533,12 @@ declare fn bf_cn(u : Value, m : Value) -> Value raise
 ///|
 /// defun bigfloat::agm -- ellipt.lisp:317
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn bf_agm(a0 : Value, b0 : Value, c0 : Value, tol : Value) -> (Value, Value, Value, Value) raise
+declare fn bf_agm(
+  a0 : Value,
+  b0 : Value,
+  c0 : Value,
+  tol : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun bigfloat::jacobi-am-agm -- ellipt.lisp:355
@@ -10725,27 +13618,51 @@ declare fn kc_arg2(exp_ : Value, m : Value) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_sn -- ellipt.lisp:1015
-declare fn simp__pctjacobi_sn(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_sn(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_cn -- ellipt.lisp:1157
-declare fn simp__pctjacobi_cn(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_cn(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_dn -- ellipt.lisp:1258
-declare fn simp__pctjacobi_dn(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_dn(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_sn -- ellipt.lisp:1354
-declare fn simp__pctinverse_jacobi_sn(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_sn(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_cn -- ellipt.lisp:1426
-declare fn simp__pctinverse_jacobi_cn(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_cn(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_dn -- ellipt.lisp:1466
-declare fn simp__pctinverse_jacobi_dn(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_dn(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun crf -- ellipt.lisp:1512
@@ -10769,27 +13686,51 @@ declare fn elliptic_ec(m : Value) -> Value raise
 
 ///|
 /// simplifier simp-%elliptic_f -- ellipt.lisp:1862
-declare fn simp__pctelliptic_f(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctelliptic_f(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%elliptic_e -- ellipt.lisp:1904
-declare fn simp__pctelliptic_e(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctelliptic_e(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%elliptic_kc -- ellipt.lisp:1977
-declare fn simplim_pctelliptic_kc(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctelliptic_kc(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%elliptic_kc -- ellipt.lisp:1989
-declare fn simp__pctelliptic_kc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctelliptic_kc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%elliptic_ec -- ellipt.lisp:2094
-declare fn simp__pctelliptic_ec(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctelliptic_ec(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%elliptic_pi -- ellipt.lisp:2179
-declare fn simp__pctelliptic_pi(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctelliptic_pi(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun elliptic-pi-complete -- ellipt.lisp:2224
@@ -10801,91 +13742,179 @@ declare fn elliptic_pi(n : Value, phi : Value, m : Value) -> Value raise
 
 ///|
 /// simplifier simp-%carlson_rc -- ellipt.lisp:2323
-declare fn simp__pctcarlson_rc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcarlson_rc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%carlson_rd -- ellipt.lisp:2410
-declare fn simp__pctcarlson_rd(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcarlson_rd(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%carlson_rf -- ellipt.lisp:2504
-declare fn simp__pctcarlson_rf(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcarlson_rf(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%carlson_rj -- ellipt.lisp:2616
-declare fn simp__pctcarlson_rj(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcarlson_rj(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_ns -- ellipt.lisp:2676
-declare fn simp__pctjacobi_ns(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_ns(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_nc -- ellipt.lisp:2787
-declare fn simp__pctjacobi_nc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_nc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_nd -- ellipt.lisp:2902
-declare fn simp__pctjacobi_nd(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_nd(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_sc -- ellipt.lisp:3002
-declare fn simp__pctjacobi_sc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_sc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_sd -- ellipt.lisp:3113
-declare fn simp__pctjacobi_sd(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_sd(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_cs -- ellipt.lisp:3243
-declare fn simp__pctjacobi_cs(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_cs(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_cd -- ellipt.lisp:3357
-declare fn simp__pctjacobi_cd(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_cd(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_ds -- ellipt.lisp:3483
-declare fn simp__pctjacobi_ds(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_ds(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_dc -- ellipt.lisp:3647
-declare fn simp__pctjacobi_dc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_dc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_ns -- ellipt.lisp:3774
-declare fn simp__pctinverse_jacobi_ns(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_ns(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_nc -- ellipt.lisp:3830
-declare fn simp__pctinverse_jacobi_nc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_nc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_nd -- ellipt.lisp:3869
-declare fn simp__pctinverse_jacobi_nd(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_nd(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_sc -- ellipt.lisp:3918
-declare fn simp__pctinverse_jacobi_sc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_sc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_sd -- ellipt.lisp:3964
-declare fn simp__pctinverse_jacobi_sd(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_sd(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_cs -- ellipt.lisp:4008
-declare fn simp__pctinverse_jacobi_cs(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_cs(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_cd -- ellipt.lisp:4046
-declare fn simp__pctinverse_jacobi_cd(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_cd(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_ds -- ellipt.lisp:4084
-declare fn simp__pctinverse_jacobi_ds(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_ds(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_jacobi_dc -- ellipt.lisp:4131
-declare fn simp__pctinverse_jacobi_dc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_jacobi_dc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun make-elliptic-f -- ellipt.lisp:4151
@@ -10909,7 +13938,11 @@ declare fn elliptic_eu(u : Value, m : Value) -> Value raise
 
 ///|
 /// simplifier simp-%elliptic_eu -- ellipt.lisp:4317
-declare fn simp__pctelliptic_eu(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctelliptic_eu(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun risplit-sn-cn-dn -- ellipt.lisp:4556
@@ -10917,7 +13950,11 @@ declare fn risplit_sn_cn_dn(expr : Value) -> Value raise
 
 ///|
 /// simplifier simp-%jacobi_am -- ellipt.lisp:4625
-declare fn simp__pctjacobi_am(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctjacobi_am(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defmspec $interpolate -- intpol.lisp:28
@@ -10925,16 +13962,33 @@ declare fn d_interpolate(form : Value) -> Value raise
 
 ///|
 /// defun bigfloat::find-root-subr -- intpol.lisp:42
-declare fn bf_find_root_subr(f : Value, left : Value, right : Value, abserr? : Value, relerr? : Value) -> Value raise
+declare fn bf_find_root_subr(
+  f : Value,
+  left : Value,
+  right : Value,
+  abserr? : Value,
+  relerr? : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::interpolate-check -- intpol.lisp:121
-declare fn bf_interpolate_check(a : Value, c : Value, b : Value, fc : Value, abserr : Value, relerr : Value) -> Value raise
+declare fn bf_interpolate_check(
+  a : Value,
+  c : Value,
+  b : Value,
+  fc : Value,
+  abserr : Value,
+  relerr : Value,
+) -> Value raise
 
 ///|
 /// defun %find-root -- intpol.lisp:129
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn p_find_root(name : Value, fun_or_expr : Value, args : Value) -> (Value, Value) raise
+declare fn p_find_root(
+  name : Value,
+  fun_or_expr : Value,
+  args : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defmfun $find_root -- intpol.lisp:186
@@ -10978,7 +14032,13 @@ declare fn mprint(x : Value, out : Value) -> Value raise
 
 ///|
 /// defun msize -- mgrind.lisp:122
-declare fn msize(x : Value, l : Value, r : Value, lop : Value, rop : Value) -> Value raise
+declare fn msize(
+  x : Value,
+  l : Value,
+  r : Value,
+  lop : Value,
+  rop : Value,
+) -> Value raise
 
 ///|
 /// defun msize-atom -- mgrind.lisp:133
@@ -10994,7 +14054,12 @@ declare fn msize_array(x : Value, l : Value, r : Value) -> Value raise
 
 ///|
 /// defun msize-function -- mgrind.lisp:179
-declare fn msize_function(x : Value, l : Value, r : Value, op : Value) -> Value raise
+declare fn msize_function(
+  x : Value,
+  l : Value,
+  r : Value,
+  op : Value,
+) -> Value raise
 
 ///|
 /// defun msize-list -- mgrind.lisp:190
@@ -11054,7 +14119,12 @@ declare fn msz(x : Value, l : Value, r : Value) -> Value raise
 
 ///|
 /// defun msznary -- mgrind.lisp:410
-declare fn msznary(x : Value, l : Value, r : Value, dissym : Value) -> Value raise
+declare fn msznary(
+  x : Value,
+  l : Value,
+  r : Value,
+  dissym : Value,
+) -> Value raise
 
 ///|
 /// defun msz-bigfloat -- mgrind.lisp:424
@@ -11154,7 +14224,14 @@ declare fn linear_displa(form : Value) -> Value raise
 
 ///|
 /// defun dimension -- displa.lisp:113
-declare fn dimension(form : Value, result : Value, lop : Value, rop : Value, w : Value, right : Value) -> Value raise
+declare fn dimension(
+  form : Value,
+  result : Value,
+  lop : Value,
+  rop : Value,
+  w : Value,
+  right : Value,
+) -> Value raise
 
 ///|
 /// defun dimension-atom -- displa.lisp:134
@@ -11175,11 +14252,35 @@ declare fn dimension_array(x : Value, result : Value) -> Value raise
 ///|
 /// defun dimension-indices -- displa.lisp:216
 /// Returns 16 values (CL multiple values) as a tuple.
-declare fn dimension_indices(base_symbol : Value, indices : Value) -> (Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value, Value) raise
+declare fn dimension_indices(
+  base_symbol : Value,
+  indices : Value,
+) -> (
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+  Value,
+) raise
 
 ///|
 /// defun extract-indices -- displa.lisp:267
-declare fn extract_indices(indices : Value, display_indices : Value, index_flag : Value) -> Value raise
+declare fn extract_indices(
+  indices : Value,
+  display_indices : Value,
+  index_flag : Value,
+) -> Value raise
 
 ///|
 /// defun safe-$get -- displa.lisp:272
@@ -11195,7 +14296,11 @@ declare fn dimension_prefix(form : Value, result : Value) -> Value raise
 
 ///|
 /// defun dimension-list -- displa.lisp:305
-declare fn dimension_list(form : Value, result : Value, separator? : Value = Nil) -> Value raise
+declare fn dimension_list(
+  form : Value,
+  result : Value,
+  separator~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun dimension-infix -- displa.lisp:319
@@ -11207,15 +14312,36 @@ declare fn dimension_nary(form : Value, result : Value) -> Value raise
 
 ///|
 /// defun dimnary-mtext -- displa.lisp:374
-declare fn dimnary_mtext(form : Value, result : Value, lop : Value, op : Value, rop : Value, w : Value) -> Value raise
+declare fn dimnary_mtext(
+  form : Value,
+  result : Value,
+  lop : Value,
+  op : Value,
+  rop : Value,
+  w : Value,
+) -> Value raise
 
 ///|
 /// defun dimnary -- displa.lisp:400
-declare fn dimnary(form : Value, result : Value, lop : Value, op : Value, rop : Value, w : Value) -> Value raise
+declare fn dimnary(
+  form : Value,
+  result : Value,
+  lop : Value,
+  op : Value,
+  rop : Value,
+  w : Value,
+) -> Value raise
 
 ///|
 /// defun dimnary-boolean -- displa.lisp:443
-declare fn dimnary_boolean(form : Value, result : Value, lop : Value, op : Value, rop : Value, w : Value) -> Value raise
+declare fn dimnary_boolean(
+  form : Value,
+  result : Value,
+  lop : Value,
+  op : Value,
+  rop : Value,
+  w : Value,
+) -> Value raise
 
 ///|
 /// defun dimension-postfix -- displa.lisp:451
@@ -11235,7 +14361,15 @@ declare fn dimension_superscript(form : Value, result : Value) -> Value raise
 
 ///|
 /// defun dsumprod -- displa.lisp:524
-declare fn dsumprod(form : Value, result : Value, d__form : Value, symbol_w_above : Value, symbol_w_below : Value, symbol_h : Value, symbol_d : Value) -> Value raise
+declare fn dsumprod(
+  form : Value,
+  result : Value,
+  d__form : Value,
+  symbol_w_above : Value,
+  symbol_w_below : Value,
+  symbol_h : Value,
+  symbol_d : Value,
+) -> Value raise
 
 ///|
 /// defun dim-mdefine -- displa.lisp:576
@@ -11259,7 +14393,17 @@ declare fn dim_mquotient(form : Value, result : Value) -> Value raise
 
 ///|
 /// defun dratio -- displa.lisp:644
-declare fn dratio(result : Value, num : Value, w1 : Value, h1 : Value, d1 : Value, den : Value, w2 : Value, h2 : Value, d2 : Value) -> Value raise
+declare fn dratio(
+  result : Value,
+  num : Value,
+  w1 : Value,
+  h1 : Value,
+  d1 : Value,
+  den : Value,
+  w2 : Value,
+  h2 : Value,
+  d2 : Value,
+) -> Value raise
 
 ///|
 /// defun stardisp -- displa.lisp:664
@@ -11271,7 +14415,11 @@ declare fn dim__pctintegrate(form : Value, result : Value) -> Value raise
 
 ///|
 /// defun dim-derivative-sym -- displa.lisp:699
-declare fn dim_derivative_sym(form : Value, d : Value, di : Value) -> Value raise
+declare fn dim_derivative_sym(
+  form : Value,
+  d : Value,
+  di : Value,
+) -> Value raise
 
 ///|
 /// defun dim-%derivative -- displa.lisp:714
@@ -11339,7 +14487,12 @@ declare fn dim__dolmatrix(form : Value, result : Value) -> Value raise
 
 ///|
 /// defun matout -- displa.lisp:1240
-declare fn matout(dmstr : Value, cstr : Value, rstr : Value, result : Value) -> Value raise
+declare fn matout(
+  dmstr : Value,
+  cstr : Value,
+  rstr : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun colout -- displa.lisp:1260
@@ -11367,7 +14520,10 @@ declare fn dim_mlabox_unicode(form : Value, result : Value) -> Value raise
 
 ///|
 /// defun dim-mlabox-unicode-default -- displa.lisp:1317
-declare fn dim_mlabox_unicode_default(form : Value, result : Value) -> Value raise
+declare fn dim_mlabox_unicode_default(
+  form : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun dim-mlabox-ascii -- displa.lisp:1341
@@ -11419,15 +14575,30 @@ declare fn tyotbsp(n : Value) -> Value raise
 
 ///|
 /// defun draw-linear -- displa.lisp:1544
-declare fn draw_linear(dmstr : Value, oldrow : Value, oldcol : Value) -> Value raise
+declare fn draw_linear(
+  dmstr : Value,
+  oldrow : Value,
+  oldcol : Value,
+) -> Value raise
 
 ///|
 /// defun d-hbar -- displa.lisp:1598
-declare fn d__hbar(linear_q : Value, w : Value, char_? : Value = Nil) -> Value raise
+declare fn d__hbar(
+  linear_q : Value,
+  w : Value,
+  char_~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun d-vbar -- displa.lisp:1615
-declare fn d__vbar(linear_q : Value, h : Value, d : Value, char_body? : Value = Nil, char_head? : Value = Nil, char_foot? : Value = Nil) -> Value raise
+declare fn d__vbar(
+  linear_q : Value,
+  h : Value,
+  d : Value,
+  char_body~ : Value = Nil,
+  char_head~ : Value = Nil,
+  char_foot~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun d-integralsign -- displa.lisp:1642
@@ -11443,31 +14614,67 @@ declare fn d__sumsign(linear_q : Value) -> Value raise
 
 ///|
 /// defun d-matrix -- displa.lisp:1681
-declare fn d__matrix(linear_q : Value, direction : Value, h : Value, d : Value) -> Value raise
+declare fn d__matrix(
+  linear_q : Value,
+  direction : Value,
+  h : Value,
+  d : Value,
+) -> Value raise
 
 ///|
 /// defun d-matrix-unicode -- displa.lisp:1699
-declare fn d__matrix_unicode(linear_q : Value, direction : Value, h : Value, d : Value) -> Value raise
+declare fn d__matrix_unicode(
+  linear_q : Value,
+  direction : Value,
+  h : Value,
+  d : Value,
+) -> Value raise
 
 ///|
 /// defun d-matrix-ascii -- displa.lisp:1707
-declare fn d__matrix_ascii(linear_q : Value, direction : Value, h : Value, d : Value) -> Value raise
+declare fn d__matrix_ascii(
+  linear_q : Value,
+  direction : Value,
+  h : Value,
+  d : Value,
+) -> Value raise
 
 ///|
 /// defun d-box -- displa.lisp:1712
-declare fn d__box(linear_q : Value, h : Value, d : Value, w : Value, body : Value) -> Value raise
+declare fn d__box(
+  linear_q : Value,
+  h : Value,
+  d : Value,
+  w : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun d-box-unicode -- displa.lisp:1718
-declare fn d__box_unicode(h : Value, d : Value, w : Value, body : Value) -> Value raise
+declare fn d__box_unicode(
+  h : Value,
+  d : Value,
+  w : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun d-box-unicode-default -- displa.lisp:1730
-declare fn d__box_unicode_default(h : Value, d : Value, w : Value, body : Value) -> Value raise
+declare fn d__box_unicode_default(
+  h : Value,
+  d : Value,
+  w : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun d-box-ascii -- displa.lisp:1740
-declare fn d__box_ascii(h : Value, d : Value, w : Value, body : Value) -> Value raise
+declare fn d__box_ascii(
+  h : Value,
+  d : Value,
+  w : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun pinterp -- spgcd.lisp:35
@@ -11483,7 +14690,12 @@ declare fn eval_mon(mon : Value, pt : Value) -> Value raise
 
 ///|
 /// defun one-step -- spgcd.lisp:84
-declare fn one_step(mat : Value, row : Value, col : Value, n : Value) -> Value raise
+declare fn one_step(
+  mat : Value,
+  row : Value,
+  col : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun monicize-row -- spgcd.lisp:97
@@ -11491,7 +14703,14 @@ declare fn monicize_row(mat : Value, row : Value, n : Value) -> Value raise
 
 ///|
 /// defun fill-row -- spgcd.lisp:108
-declare fn fill_row(skel : Value, mat : Value, n : Value, row : Value, pt : Value, val : Value) -> Value raise
+declare fn fill_row(
+  skel : Value,
+  mat : Value,
+  n : Value,
+  row : Value,
+  pt : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun swap-rows -- spgcd.lisp:120
@@ -11527,7 +14746,13 @@ declare fn clear_lobjs(lobjs : Value) -> Value raise
 
 ///|
 /// defun sparse-lift -- spgcd.lisp:273
-declare fn sparse_lift(c : Value, f : Value, g : Value, l_lobjs : Value, vars : Value) -> Value raise
+declare fn sparse_lift(
+  c : Value,
+  f : Value,
+  g : Value,
+  l_lobjs : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defun lifting-factors-image -- spgcd.lisp:285
@@ -11535,11 +14760,24 @@ declare fn lifting_factors_image(c : Value, f : Value, g : Value) -> Value raise
 
 ///|
 /// defun zgcd-lift* -- spgcd.lisp:292
-declare fn zgcd_lift_star(c : Value, f : Value, g : Value, vars : Value, degb : Value) -> Value raise
+declare fn zgcd_lift_star(
+  c : Value,
+  f : Value,
+  g : Value,
+  vars : Value,
+  degb : Value,
+) -> Value raise
 
 ///|
 /// defun zgcd-lift -- spgcd.lisp:307
-declare fn zgcd_lift(c : Value, f : Value, g : Value, vars : Value, vals : Value, degb : Value) -> Value raise
+declare fn zgcd_lift(
+  c : Value,
+  f : Value,
+  g : Value,
+  vars : Value,
+  vals : Value,
+  degb : Value,
+) -> Value raise
 
 ///|
 /// defun make-linsols -- spgcd.lisp:342
@@ -11575,7 +14813,12 @@ declare fn disrep_monom(monom : Value, c : Value, vars : Value) -> Value raise
 
 ///|
 /// defun merge-sol-lin-z -- spgcd.lisp:500
-declare fn merge_sol_lin_z(l1 : Value, l2 : Value, c : Value, new_coef_bound : Value) -> Value raise
+declare fn merge_sol_lin_z(
+  l1 : Value,
+  l2 : Value,
+  c : Value,
+  new_coef_bound : Value,
+) -> Value raise
 
 ///|
 /// defun gcd-degree-vector -- spgcd.lisp:524
@@ -11587,7 +14830,11 @@ declare fn dlf_mumblify(a : Value, b : Value) -> Value raise
 
 ///|
 /// defun determine-lifting-factor -- spgcd.lisp:548
-declare fn determine_lifting_factor(f_degv : Value, g_degv : Value, gcd_degv : Value) -> Value raise
+declare fn determine_lifting_factor(
+  f_degv : Value,
+  g_degv : Value,
+  gcd_degv : Value,
+) -> Value raise
 
 ///|
 /// defun excise-extra-variables -- spgcd.lisp:556
@@ -11647,7 +14894,13 @@ declare fn ptimesmerge(pl1 : Value, pl2 : Value) -> Value raise
 
 ///|
 /// defun ez1call -- ezgcd.lisp:107
-declare fn ez1call(builder : Value, factrs : Value, lc1 : Value, valist : Value, ovarlist : Value) -> Value raise
+declare fn ez1call(
+  builder : Value,
+  factrs : Value,
+  lc1 : Value,
+  valist : Value,
+  ovarlist : Value,
+) -> Value raise
 
 ///|
 /// defun getd0 -- ezgcd.lisp:153
@@ -11707,7 +14960,7 @@ declare fn verify_html_index() -> Value raise
 
 ///|
 /// defmfun $verify_html_index -- verify-html-index.lisp:167
-declare fn d_verify_html_index(timep? : Value = Nil) -> Value raise
+declare fn d_verify_html_index(timep~ : Value = Nil) -> Value raise
 
 ///|
 /// defmspec $example -- macdes.lisp:16
@@ -11763,7 +15016,10 @@ declare fn display_frontend_topics(wanted : Value) -> Value raise
 
 ///|
 /// defun set-output-format-for-help -- macdes.lisp:255
-declare fn set_output_format_for_help(assign_var : Value, val : Value) -> Value raise
+declare fn set_output_format_for_help(
+  assign_var : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defmfun $unknown -- inmis.lisp:18
@@ -11787,7 +15043,12 @@ declare fn myadd2lnc(item : Value, list_ : Value) -> Value raise
 
 ///|
 /// defun maybe-reset -- inmis.lisp:67
-declare fn maybe_reset(key : Value, val : Value, actually_reset : Value, reset_verbose : Value) -> Value raise
+declare fn maybe_reset(
+  key : Value,
+  val : Value,
+  actually_reset : Value,
+  reset_verbose : Value,
+) -> Value raise
 
 ///|
 /// defmspec $reset_verbosely -- inmis.lisp:89
@@ -12268,7 +15529,12 @@ declare fn mevalp1(pat : Value) -> Value raise
 
 ///|
 /// defun mevalp2 -- compar.lisp:513
-declare fn mevalp2(patevalled : Value, pred : Value, arg1 : Value, arg2 : Value) -> Value raise
+declare fn mevalp2(
+  patevalled : Value,
+  pred : Value,
+  arg1 : Value,
+  arg2 : Value,
+) -> Value raise
 
 ///|
 /// defun pre-err -- compar.lisp:524
@@ -12296,7 +15562,7 @@ declare fn d_assume(x : Value) -> Value raise
 
 ///|
 /// defun assume -- compar.lisp:576
-declare fn assume(pat : Value) -> Value raise
+declare fn assume_(pat : Value) -> Value raise
 
 ///|
 /// defun assume-kind -- compar.lisp:591
@@ -12400,7 +15666,11 @@ declare fn has_int_symbols(e : Value) -> Value raise
 
 ///|
 /// defun infinitesimal-limit -- compar.lisp:918
-declare fn infinitesimal_limit(a : Value, eps : Value, dir : Value) -> Value raise
+declare fn infinitesimal_limit(
+  a : Value,
+  eps : Value,
+  dir : Value,
+) -> Value raise
 
 ///|
 /// defun nmr -- compar.lisp:923
@@ -12428,11 +15698,20 @@ declare fn asksign1(d_askexp : Value) -> Value raise
 
 ///|
 /// defun match-sign -- compar.lisp:1025
-declare fn match_sign(sgn : Value, domain : Value, expression : Value, squared : Value) -> Value raise
+declare fn match_sign(
+  sgn : Value,
+  domain : Value,
+  expression : Value,
+  squared : Value,
+) -> Value raise
 
 ///|
 /// defun ensure-sign -- compar.lisp:1053
-declare fn ensure_sign(expr : Value, domain? : Value = Nil, squared? : Value = Nil) -> Value raise
+declare fn ensure_sign(
+  expr : Value,
+  domain~ : Value = Nil,
+  squared~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun clearsign -- compar.lisp:1086
@@ -12460,7 +15739,7 @@ declare fn provably_nonzero_p(e : Value) -> Value raise
 
 ///|
 /// defun meqp -- compar.lisp:1186
-declare fn meqp(a : Value, b : Value, csign? : Value = t) -> Value raise
+declare fn meqp(a : Value, b : Value, csign~ : Value = t) -> Value raise
 
 ///|
 /// defun array-meqp -- compar.lisp:1250
@@ -12512,7 +15791,7 @@ declare fn mgqp(a : Value, b : Value) -> Value raise
 
 ///|
 /// defun mnqp -- compar.lisp:1352
-declare fn mnqp(x : Value, y : Value, csign? : Value = t) -> Value raise
+declare fn mnqp(x : Value, y : Value, csign~ : Value = t) -> Value raise
 
 ///|
 /// defun c-$pn -- compar.lisp:1358
@@ -12584,7 +15863,12 @@ declare fn sign_mtimes(x : Value) -> Value raise
 
 ///|
 /// defun sign-mtimes-finish -- compar.lisp:1695
-declare fn sign_mtimes_finish(s : Value, m : Value, o : Value, e : Value) -> Value raise
+declare fn sign_mtimes_finish(
+  s : Value,
+  m : Value,
+  o : Value,
+  e : Value,
+) -> Value raise
 
 ///|
 /// defun sign-mplus -- compar.lisp:1714
@@ -12737,7 +16021,10 @@ declare fn maxima_integerp(x : Value) -> Value raise
 
 ///|
 /// defun check-integer-facts -- compar.lisp:2802
-declare fn check_integer_facts(x : Value, mode? : Value = q_integer) -> Value raise
+declare fn check_integer_facts(
+  x : Value,
+  mode~ : Value = q_integer,
+) -> Value raise
 
 ///|
 /// defun nonintegerp -- compar.lisp:2839
@@ -12977,7 +16264,7 @@ declare fn initialize_zeroab(c : Value) -> Value raise
 
 ///|
 /// defmfun $askinteger -- askp.lisp:35
-declare fn d_askinteger(x : Value, mode? : Value = q_d_integer) -> Value raise
+declare fn d_askinteger(x : Value, mode~ : Value = q_d_integer) -> Value raise
 
 ///|
 /// defun ask-integer -- askp.lisp:40
@@ -12997,7 +16284,11 @@ declare fn ask_declare(x : Value, property : Value) -> Value raise
 
 ///|
 /// defun ask-prop -- askp.lisp:87
-declare fn ask_prop(object_ : Value, property : Value, fun_or_number : Value) -> Value raise
+declare fn ask_prop(
+  object_ : Value,
+  property : Value,
+  fun_or_number : Value,
+) -> Value raise
 
 ///|
 /// defun varp -- var-predicate.lisp:20
@@ -13041,7 +16332,11 @@ declare fn d_hgfred(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
 
 ///|
 /// defun hgfsimp-exec -- hyp.lisp:126
-declare fn hgfsimp_exec(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
+declare fn hgfsimp_exec(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun hgfsimp -- hyp.lisp:140
@@ -13061,7 +16356,11 @@ declare fn del(a : Value, b : Value) -> Value raise
 
 ///|
 /// defun simpg-exec -- hyp.lisp:180
-declare fn simpg_exec(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
+declare fn simpg_exec(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun intdiffl1l2 -- hyp.lisp:203
@@ -13073,7 +16372,12 @@ declare fn intdiff(arg_l1 : Value, arg_l2 : Value) -> Value raise
 
 ///|
 /// defun create-poly -- hyp.lisp:230
-declare fn create_poly(arg_l1 : Value, arg_l2 : Value, n : Value, arg : Value) -> Value raise
+declare fn create_poly(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  n : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun 1f1polys -- hyp.lisp:250
@@ -13093,11 +16397,21 @@ declare fn n2f0polys(arg_l1 : Value, n : Value, arg : Value) -> Value raise
 
 ///|
 /// defun interhermpol -- hyp.lisp:416
-declare fn interhermpol(n : Value, a : Value, b : Value, x : Value) -> Value raise
+declare fn interhermpol(
+  n : Value,
+  a : Value,
+  b : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun 2f1polys -- hyp.lisp:431
-declare fn n2f1polys(arg_l1 : Value, arg_l2 : Value, n : Value, arg : Value) -> Value raise
+declare fn n2f1polys(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  n : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun jacobpol -- hyp.lisp:492
@@ -13121,7 +16435,12 @@ declare fn d_hgfpoly(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
 
 ///|
 /// defun create-any-poly -- hyp.lisp:525
-declare fn create_any_poly(arg_l1 : Value, arg_l2 : Value, n : Value, arg : Value) -> Value raise
+declare fn create_any_poly(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  n : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun mull -- hyp.lisp:545
@@ -13133,11 +16452,21 @@ declare fn incr1(l : Value) -> Value raise
 
 ///|
 /// defun dispatch-spec-simp -- hyp.lisp:554
-declare fn dispatch_spec_simp(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
+declare fn dispatch_spec_simp(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun simp2>f<2 -- hyp.lisp:591
-declare fn simp2_gtf_lt2(arg_l1 : Value, arg_l2 : Value, len1 : Value, len2 : Value, arg : Value) -> Value raise
+declare fn simp2_gtf_lt2(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  len1 : Value,
+  len2 : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun bestrig -- hyp.lisp:645
@@ -13181,23 +16510,60 @@ declare fn step7(a : Value, b : Value, c : Value, arg : Value) -> Value raise
 
 ///|
 /// defun step7-core -- hyp.lisp:1063
-declare fn step7_core(a : Value, b : Value, c : Value, arg : Value) -> Value raise
+declare fn step7_core(
+  a : Value,
+  b : Value,
+  c : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun step-7-pp -- hyp.lisp:1102
-declare fn step_7_pp(a : Value, b : Value, c : Value, p : Value, r : Value, z : Value, fun : Value) -> Value raise
+declare fn step_7_pp(
+  a : Value,
+  b : Value,
+  c : Value,
+  p : Value,
+  r : Value,
+  z : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun step-7-pm -- hyp.lisp:1111
-declare fn step_7_pm(a : Value, b : Value, c : Value, p : Value, r : Value, z : Value, fun : Value) -> Value raise
+declare fn step_7_pm(
+  a : Value,
+  b : Value,
+  c : Value,
+  p : Value,
+  r : Value,
+  z : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun step-7-mp -- hyp.lisp:1120
-declare fn step_7_mp(a : Value, b : Value, c : Value, p : Value, r : Value, z : Value, fun : Value) -> Value raise
+declare fn step_7_mp(
+  a : Value,
+  b : Value,
+  c : Value,
+  p : Value,
+  r : Value,
+  z : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun step-7-mm -- hyp.lisp:1130
-declare fn step_7_mm(a : Value, b : Value, c : Value, p : Value, r : Value, z : Value, fun : Value) -> Value raise
+declare fn step_7_mm(
+  a : Value,
+  b : Value,
+  c : Value,
+  p : Value,
+  r : Value,
+  z : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun simpr2f1 -- hyp.lisp:1137
@@ -13249,11 +16615,21 @@ declare fn legen(n : Value, m : Value, x : Value, pq : Value) -> Value raise
 
 ///|
 /// defun legpol-core -- hyp.lisp:1843
-declare fn legpol_core(a : Value, b : Value, c : Value, arg : Value) -> Value raise
+declare fn legpol_core(
+  a : Value,
+  b : Value,
+  c : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun gered1 -- hyp.lisp:1948
-declare fn gered1(arg_l1 : Value, arg_l2 : Value, simpflg : Value, arg : Value) -> Value raise
+declare fn gered1(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  simpflg : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun gered2 -- hyp.lisp:1966
@@ -13269,7 +16645,11 @@ declare fn trig_log(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
 
 ///|
 /// defun trig-log-3 -- hyp.lisp:2013
-declare fn trig_log_3(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
+declare fn trig_log_3(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun trig-3 -- hyp.lisp:2042
@@ -13281,15 +16661,27 @@ declare fn trig_sin(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
 
 ///|
 /// defun trig-log-3-exec -- hyp.lisp:2101
-declare fn trig_log_3_exec(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
+declare fn trig_log_3_exec(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun trig-log-3a-exec -- hyp.lisp:2135
-declare fn trig_log_3a_exec(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
+declare fn trig_log_3a_exec(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun trig-log-1 -- hyp.lisp:2173
-declare fn trig_log_1(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
+declare fn trig_log_1(
+  arg_l1 : Value,
+  arg_l2 : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun trig-log-1-pos -- hyp.lisp:2231
@@ -13357,7 +16749,12 @@ declare fn fpqform(arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
 
 ///|
 /// defun splitpfq -- hyp.lisp:3009
-declare fn splitpfq(l : Value, arg_l1 : Value, arg_l2 : Value, arg : Value) -> Value raise
+declare fn splitpfq(
+  l : Value,
+  arg_l1 : Value,
+  arg_l2 : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun combin -- hyp.lisp:3044
@@ -13377,39 +16774,100 @@ declare fn step4_a(a : Value, b : Value, c : Value, arg : Value) -> Value raise
 
 ///|
 /// defun as-15.2.3 -- hyp.lisp:3143
-declare fn as_15_dot2_dot3(a : Value, bb : Value, cx : Value, n : Value, arg : Value, fun : Value) -> Value raise
+declare fn as_15_dot2_dot3(
+  a : Value,
+  bb : Value,
+  cx : Value,
+  n : Value,
+  arg : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun as-15.2.4 -- hyp.lisp:3155
-declare fn as_15_dot2_dot4(axax : Value, bb : Value, c : Value, n : Value, arg : Value, fun : Value) -> Value raise
+declare fn as_15_dot2_dot4(
+  axax : Value,
+  bb : Value,
+  c : Value,
+  n : Value,
+  arg : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun as-15.2.5 -- hyp.lisp:3167
-declare fn as_15_dot2_dot5(a : Value, b : Value, c : Value, n : Value, arg : Value, fun : Value) -> Value raise
+declare fn as_15_dot2_dot5(
+  a : Value,
+  b : Value,
+  c : Value,
+  n : Value,
+  arg : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun as-15.2.6 -- hyp.lisp:3184
-declare fn as_15_dot2_dot6(a : Value, b : Value, c : Value, n : Value, arg : Value, fun : Value) -> Value raise
+declare fn as_15_dot2_dot6(
+  a : Value,
+  b : Value,
+  c : Value,
+  n : Value,
+  arg : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun as-15.2.7 -- hyp.lisp:3199
-declare fn as_15_dot2_dot7(a : Value, b : Value, c : Value, n : Value, arg : Value, fun : Value) -> Value raise
+declare fn as_15_dot2_dot7(
+  a : Value,
+  b : Value,
+  c : Value,
+  n : Value,
+  arg : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun as-15.2.8 -- hyp.lisp:3214
-declare fn as_15_dot2_dot8(axax : Value, b : Value, c : Value, n : Value, arg : Value, fun : Value) -> Value raise
+declare fn as_15_dot2_dot8(
+  axax : Value,
+  b : Value,
+  c : Value,
+  n : Value,
+  arg : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun as-15.2.2 -- hyp.lisp:3229
-declare fn as_15_dot2_dot2(a : Value, b : Value, c : Value, n : Value, arg : Value, fun : Value) -> Value raise
+declare fn as_15_dot2_dot2(
+  a : Value,
+  b : Value,
+  c : Value,
+  n : Value,
+  arg : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun as-15.2.9 -- hyp.lisp:3240
-declare fn as_15_dot2_dot9(a : Value, b : Value, c : Value, n : Value, arg : Value, fun : Value) -> Value raise
+declare fn as_15_dot2_dot9(
+  a : Value,
+  b : Value,
+  c : Value,
+  n : Value,
+  arg : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun step4-int -- hyp.lisp:3254
-declare fn step4_int(a : Value, b : Value, c : Value, arg : Value) -> Value raise
+declare fn step4_int(
+  a : Value,
+  b : Value,
+  c : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun s+c -- hyp.lisp:3292
@@ -13421,7 +16879,12 @@ declare fn nonnump(z : Value) -> Value raise
 
 ///|
 /// defun algiii -- hyp.lisp:3300
-declare fn algiii(fun : Value, m : Value, n : Value, aprime : Value) -> Value raise
+declare fn algiii(
+  fun : Value,
+  m : Value,
+  n : Value,
+  aprime : Value,
+) -> Value raise
 
 ///|
 /// defun factf -- hyp.lisp:3321
@@ -13457,7 +16920,12 @@ declare fn f86(fun : Value, m : Value, n : Value, a : Value) -> Value raise
 
 ///|
 /// defun hyp-atanh -- hyp.lisp:3549
-declare fn hyp_atanh(a : Value, b : Value, c : Value, arg : Value) -> Value raise
+declare fn hyp_atanh(
+  a : Value,
+  b : Value,
+  c : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun simp-charfun -- nummod.lisp:51
@@ -13474,7 +16942,11 @@ declare fn use_radcan_p(e : Value) -> Value raise
 
 ///|
 /// defun pretty-good-floor-or-ceiling -- nummod.lisp:107
-declare fn pretty_good_floor_or_ceiling(x : Value, fn_ : Value, digits? : Value = Nil) -> Value raise
+declare fn pretty_good_floor_or_ceiling(
+  x : Value,
+  fn_ : Value,
+  digits~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun simp-floor -- nummod.lisp:183
@@ -13490,7 +16962,11 @@ declare fn ceiling_integral(x : Value) -> Value raise
 
 ///|
 /// defun simplim%floor -- nummod.lisp:244
-declare fn simplim_pctfloor(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctfloor(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun simp-ceiling -- nummod.lisp:272
@@ -13498,7 +16974,11 @@ declare fn simp_ceiling(e : Value, e1 : Value, z : Value) -> Value raise
 
 ///|
 /// defun simplim%ceiling -- nummod.lisp:316
-declare fn simplim_pctceiling(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctceiling(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun simp-nummod -- nummod.lisp:350
@@ -13506,15 +16986,27 @@ declare fn simp_nummod(e : Value, e1 : Value, z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%round -- nummod.lisp:371
-declare fn simp__pctround(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctround(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%round -- nummod.lisp:406
-declare fn simplim_pctround(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctround(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%truncate -- nummod.lisp:439
-declare fn simp__pcttruncate(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcttruncate(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun signum-integral -- nummod.lisp:461
@@ -13538,7 +17030,11 @@ declare fn simp_multiple_values(e : Value, yy : Value, z : Value) -> Value raise
 
 ///|
 /// defun classify-hypergeometric -- hypergeometric.lisp:57
-declare fn classify_hypergeometric(a : Value, b : Value, x : Value) -> Value raise
+declare fn classify_hypergeometric(
+  a : Value,
+  b : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun tsimpcheck -- hypergeometric.lisp:92
@@ -13554,7 +17050,11 @@ declare fn lenient_complex_p(e : Value) -> Value raise
 
 ///|
 /// simplifier simp-%hypergeometric -- hypergeometric.lisp:146
-declare fn simp__pcthypergeometric(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcthypergeometric(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun hypergeometric-0f0 -- hypergeometric.lisp:238
@@ -13566,7 +17066,12 @@ declare fn hypergeometric_1f0(a : Value, x : Value) -> Value raise
 
 ///|
 /// defun hypergeometric-1f1 -- hypergeometric.lisp:253
-declare fn hypergeometric_1f1(a : Value, b : Value, x : Value, hg_type : Value) -> Value raise
+declare fn hypergeometric_1f1(
+  a : Value,
+  b : Value,
+  x : Value,
+  hg_type : Value,
+) -> Value raise
 
 ///|
 /// defun safe-float -- hypergeometric.lisp:263
@@ -13578,7 +17083,12 @@ declare fn number_coerce(x : Value, z : Value) -> Value raise
 
 ///|
 /// defun hypergeometric-2f1 -- hypergeometric.lisp:283
-declare fn hypergeometric_2f1(a : Value, b : Value, c : Value, x : Value) -> Value raise
+declare fn hypergeometric_2f1(
+  a : Value,
+  b : Value,
+  c : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::0f0-numeric -- hypergeometric.lisp:304
@@ -13591,26 +17101,51 @@ declare fn bf_1f0_numeric(a : Value, x : Value) -> Value raise
 ///|
 /// defun bigfloat::2f1-numeric-alt -- hypergeometric.lisp:329
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn bf_2f1_numeric_alt(a : Value, b : Value, c : Value, x : Value) -> (Value, Value) raise
+declare fn bf_2f1_numeric_alt(
+  a : Value,
+  b : Value,
+  c : Value,
+  x : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun bigfloat::2f1-numeric -- hypergeometric.lisp:348
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn bf_2f1_numeric(ma : Value, mb : Value, mc : Value, mx : Value, digits : Value) -> (Value, Value) raise
+declare fn bf_2f1_numeric(
+  ma : Value,
+  mb : Value,
+  mc : Value,
+  mx : Value,
+  digits : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun bigfloat::hypergeometric-by-series -- hypergeometric.lisp:447
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn bf_hypergeometric_by_series(a : Value, b : Value, x : Value) -> (Value, Value) raise
+declare fn bf_hypergeometric_by_series(
+  a : Value,
+  b : Value,
+  x : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun bigfloat::hypergeometric-poly-case -- hypergeometric.lisp:482
-declare fn bf_hypergeometric_poly_case(a : Value, b : Value, x : Value) -> Value raise
+declare fn bf_hypergeometric_poly_case(
+  a : Value,
+  b : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::hypergeometric-float-eval -- hypergeometric.lisp:495
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn bf_hypergeometric_float_eval(ma : Value, mb : Value, mx : Value, digits : Value, adjust_params? : Value = t) -> (Value, Value) raise
+declare fn bf_hypergeometric_float_eval(
+  ma : Value,
+  mb : Value,
+  mx : Value,
+  digits : Value,
+  adjust_params~ : Value = t,
+) -> (Value, Value) raise
 
 ///|
 /// defun bigfloat::in-unit-circle-p -- hypergeometric.lisp:569
@@ -13619,7 +17154,11 @@ declare fn bf_in_unit_circle_p(x : Value) -> Value raise
 ///|
 /// defun bigfloat::1f1-downward-recursion -- hypergeometric.lisp:578
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn bf_1f1_downward_recursion(a : Value, b : Value, x : Value) -> (Value, Value) raise
+declare fn bf_1f1_downward_recursion(
+  a : Value,
+  b : Value,
+  x : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun float-or-bigfloat-p -- hypergeometric.lisp:605
@@ -13627,27 +17166,54 @@ declare fn float_or_bigfloat_p(x : Value) -> Value raise
 
 ///|
 /// defun use-rational-hypergeometric-numerical-eval -- hypergeometric.lisp:614
-declare fn use_rational_hypergeometric_numerical_eval(a : Value, b : Value, x : Value) -> Value raise
+declare fn use_rational_hypergeometric_numerical_eval(
+  a : Value,
+  b : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun rational-hypergeometric-numerical-eval -- hypergeometric.lisp:626
-declare fn rational_hypergeometric_numerical_eval(a : Value, b : Value, x : Value) -> Value raise
+declare fn rational_hypergeometric_numerical_eval(
+  a : Value,
+  b : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun use-float-hypergeometric-numerical-eval -- hypergeometric.lisp:636
-declare fn use_float_hypergeometric_numerical_eval(a : Value, b : Value, x : Value) -> Value raise
+declare fn use_float_hypergeometric_numerical_eval(
+  a : Value,
+  b : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun hypergeometric-float-eval -- hypergeometric.lisp:665
-declare fn hypergeometric_float_eval(a : Value, b : Value, z : Value, digits : Value, return_type : Value) -> Value raise
+declare fn hypergeometric_float_eval(
+  a : Value,
+  b : Value,
+  z : Value,
+  digits : Value,
+  return_type : Value,
+) -> Value raise
 
 ///|
 /// defun hypergeometric-poly-case -- hypergeometric.lisp:692
-declare fn hypergeometric_poly_case(a : Value, b : Value, x : Value) -> Value raise
+declare fn hypergeometric_poly_case(
+  a : Value,
+  b : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun diff-hypergeometric -- hypergeometric.lisp:733
-declare fn diff_hypergeometric(a : Value, b : Value, z : Value, x : Value) -> Value raise
+declare fn diff_hypergeometric(
+  a : Value,
+  b : Value,
+  z : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun tex-hypergeometric -- hypergeometric.lisp:751
@@ -13699,15 +17265,29 @@ declare fn bf_running_error_gamma(x : Value) -> Value raise
 
 ///|
 /// defun bigfloat::running-error-hypergeometric -- nfloat.lisp:101
-declare fn bf_running_error_hypergeometric(a : Value, b : Value, x : Value, subs : Value, bits : Value) -> Value raise
+declare fn bf_running_error_hypergeometric(
+  a : Value,
+  b : Value,
+  x : Value,
+  subs : Value,
+  bits : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::running-error-sum -- nfloat.lisp:121
-declare fn bf_running_error_sum(l : Value, subs : Value, bits : Value) -> Value raise
+declare fn bf_running_error_sum(
+  l : Value,
+  subs : Value,
+  bits : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::running-error-product -- nfloat.lisp:139
-declare fn bf_running_error_product(l : Value, subs : Value, bits : Value) -> Value raise
+declare fn bf_running_error_product(
+  l : Value,
+  subs : Value,
+  bits : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::running-error-abs -- nfloat.lisp:158
@@ -13735,7 +17315,11 @@ declare fn bf_running_error_imagpart(l : Value) -> Value raise
 
 ///|
 /// defun bigfloat::running-error-eval -- nfloat.lisp:212
-declare fn bf_running_error_eval(e : Value, subs : Value, bits : Value) -> Value raise
+declare fn bf_running_error_eval(
+  e : Value,
+  subs : Value,
+  bits : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::log10-relative-error -- nfloat.lisp:321
@@ -13743,12 +17327,22 @@ declare fn bf_log10_relative_error(d : Value, e : Value) -> Value raise
 
 ///|
 /// defun bigfloat::not-done -- nfloat.lisp:334
-declare fn bf_not_done(err : Value, f : Value, eps : Value, machine_eps : Value) -> Value raise
+declare fn bf_not_done(
+  err : Value,
+  f : Value,
+  eps : Value,
+  machine_eps : Value,
+) -> Value raise
 
 ///|
 /// defun nfloat -- nfloat.lisp:341
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn nfloat(e : Value, subs : Value, digits : Value, max_digits : Value) -> (Value, Value) raise
+declare fn nfloat(
+  e : Value,
+  subs : Value,
+  digits : Value,
+  max_digits : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun simp-nfloat -- nfloat.lisp:370
@@ -13786,7 +17380,12 @@ declare fn aprog(q : Value, sinint_var : Value) -> (Value, Value) raise
 ///|
 /// defun cprog -- sinint.lisp:65
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn cprog(top : Value, bottom : Value, sinint_var : Value, sinint_pardenom : Value) -> (Value, Value) raise
+declare fn cprog(
+  top : Value,
+  bottom : Value,
+  sinint_var : Value,
+  sinint_pardenom : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun polyint -- sinint.lisp:107
@@ -13795,7 +17394,11 @@ declare fn polyint(p : Value, sinint_var : Value) -> Value raise
 ///|
 /// defun dprog -- sinint.lisp:131
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn dprog(ratarg : Value, sinint_ratform : Value, sinint_var : Value) -> (Value, Value) raise
+declare fn dprog(
+  ratarg : Value,
+  sinint_ratform : Value,
+  sinint_var : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun logmabs -- sinint.lisp:194
@@ -13807,23 +17410,52 @@ declare fn npask(npask_exp : Value) -> Value raise
 
 ///|
 /// defun integrate-use-rootsof -- sinint.lisp:214
-declare fn integrate_use_rootsof(f : Value, q : Value, variable : Value, sinint_ratform : Value) -> Value raise
+declare fn integrate_use_rootsof(
+  f : Value,
+  q : Value,
+  variable : Value,
+  sinint_ratform : Value,
+) -> Value raise
 
 ///|
 /// defun eprog -- sinint.lisp:252
-declare fn eprog(p : Value, sinint_ratform : Value, sinint_var : Value, sinint_switch1 : Value) -> Value raise
+declare fn eprog(
+  p : Value,
+  sinint_ratform : Value,
+  sinint_var : Value,
+  sinint_switch1 : Value,
+) -> Value raise
 
 ///|
 /// defun e3prog -- sinint.lisp:429
-declare fn e3prog(num : Value, denom : Value, cont : Value, sinint_ratform : Value, sinint_var : Value, sinint_switch1 : Value) -> Value raise
+declare fn e3prog(
+  num : Value,
+  denom : Value,
+  cont : Value,
+  sinint_ratform : Value,
+  sinint_var : Value,
+  sinint_switch1 : Value,
+) -> Value raise
 
 ///|
 /// defun eprogratd -- sinint.lisp:470
-declare fn eprogratd(a2e : Value, p1e : Value, p2e : Value, sinint_var : Value) -> Value raise
+declare fn eprogratd(
+  a2e : Value,
+  p1e : Value,
+  p2e : Value,
+  sinint_var : Value,
+) -> Value raise
 
 ///|
 /// defun enprog -- sinint.lisp:478
-declare fn enprog(num : Value, denom : Value, cont : Value, deg : Value, sinint_ratform : Value, sinint_var : Value) -> Value raise
+declare fn enprog(
+  num : Value,
+  denom : Value,
+  cont : Value,
+  deg : Value,
+  sinint_ratform : Value,
+  sinint_var : Value,
+) -> Value raise
 
 ///|
 /// defun zerocoefl -- sinint.lisp:551
@@ -13835,7 +17467,11 @@ declare fn ratsqrt(a : Value, sinint_ratform : Value) -> Value raise
 
 ///|
 /// defun fprog -- sinint.lisp:561
-declare fn fprog(rat_star : Value, sinint_ratform : Value, sinint_var : Value) -> Value raise
+declare fn fprog(
+  rat_star : Value,
+  sinint_ratform : Value,
+  sinint_var : Value,
+) -> Value raise
 
 ///|
 /// defun ratint -- sinint.lisp:570
@@ -13847,7 +17483,12 @@ declare fn intfactor(l : Value) -> Value raise
 
 ///|
 /// defun rischnoun -- risch.lisp:32
-declare fn rischnoun(exp1 : Value, risch_ratform : Value, risch_intvar : Value, exp2? : Value) -> Value raise
+declare fn rischnoun(
+  exp1 : Value,
+  risch_ratform : Value,
+  risch_intvar : Value,
+  exp2? : Value,
+) -> Value raise
 
 ///|
 /// defun getrischvar -- risch.lisp:36
@@ -13875,11 +17516,16 @@ declare fn spderivative(p : Value, risch_var : Value) -> Value raise
 
 ///|
 /// defun spderivative1 -- risch.lisp:82
-declare fn spderivative1(var1 : Value, deg : Value, coeff : Value, risch_var : Value) -> Value raise
+declare fn spderivative1(
+  var1 : Value,
+  deg : Value,
+  coeff : Value,
+  risch_var : Value,
+) -> Value raise
 
 ///|
 /// defun polylogp -- risch.lisp:97
-declare fn polylogp(exp_ : Value, sub? : Value = Nil) -> Value raise
+declare fn polylogp(exp_ : Value, sub~ : Value = Nil) -> Value raise
 
 ///|
 /// defun rischint -- risch.lisp:101
@@ -13891,7 +17537,11 @@ declare fn rischform(l : Value, risch_intvar : Value) -> Value raise
 
 ///|
 /// defun hypertrigint1 -- risch.lisp:195
-declare fn hypertrigint1(exp_ : Value, risch_var : Value, hyperfunc : Value) -> Value raise
+declare fn hypertrigint1(
+  exp_ : Value,
+  risch_var : Value,
+  hyperfunc : Value,
+) -> Value raise
 
 ///|
 /// defun trigin1 -- risch.lisp:208
@@ -13899,28 +17549,72 @@ declare fn trigin1(risch__starexp : Value, risch_var : Value) -> Value raise
 
 ///|
 /// defun tryrisch -- risch.lisp:253
-declare fn tryrisch(exp_ : Value, risch_mainvar : Value, risch_ratform : Value, risch_intvar : Value, risch_liflag : Value, risch_degree : Value, risch_var : Value) -> Value raise
+declare fn tryrisch(
+  exp_ : Value,
+  risch_mainvar : Value,
+  risch_ratform : Value,
+  risch_intvar : Value,
+  risch_liflag : Value,
+  risch_degree : Value,
+  risch_var : Value,
+) -> Value raise
 
 ///|
 /// defun tryrisch1 -- risch.lisp:284
-declare fn tryrisch1(exp_ : Value, risch_mainvar : Value, risch_ratform : Value, risch_intvar : Value, risch_liflag : Value, risch_degree : Value) -> Value raise
+declare fn tryrisch1(
+  exp_ : Value,
+  risch_mainvar : Value,
+  risch_ratform : Value,
+  risch_intvar : Value,
+  risch_liflag : Value,
+  risch_degree : Value,
+) -> Value raise
 
 ///|
 /// defun rischfprog -- risch.lisp:289
-declare fn rischfprog(rat : Value, risch_ratform : Value, risch_var : Value) -> Value raise
+declare fn rischfprog(
+  rat : Value,
+  risch_ratform : Value,
+  risch_var : Value,
+) -> Value raise
 
 ///|
 /// defun rischlogdprog -- risch.lisp:299
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn rischlogdprog(ratarg : Value, risch_ratform : Value, risch_intvar : Value, risch_liflag : Value, risch_var : Value, risch_expflag : Value, risch_mainvar : Value, risch_expint : Value, risch_degree : Value) -> (Value, Value, Value) raise
+declare fn rischlogdprog(
+  ratarg : Value,
+  risch_ratform : Value,
+  risch_intvar : Value,
+  risch_liflag : Value,
+  risch_var : Value,
+  risch_expflag : Value,
+  risch_mainvar : Value,
+  risch_expint : Value,
+  risch_degree : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun gennegs -- risch.lisp:368
-declare fn gennegs(denom : Value, num : Value, numdenom : Value, risch_klth : Value) -> Value raise
+declare fn gennegs(
+  denom : Value,
+  num : Value,
+  numdenom : Value,
+  risch_klth : Value,
+) -> Value raise
 
 ///|
 /// defun rischlogeprog -- risch.lisp:376
-declare fn rischlogeprog(p : Value, risch_ratform : Value, risch_switch1 : Value, risch_intvar : Value, risch_expstuff : Value, risch_var : Value, risch_expflag : Value, risch_mainvar : Value, risch_expint : Value) -> Value raise
+declare fn rischlogeprog(
+  p : Value,
+  risch_ratform : Value,
+  risch_switch1 : Value,
+  risch_intvar : Value,
+  risch_expstuff : Value,
+  risch_var : Value,
+  risch_expflag : Value,
+  risch_mainvar : Value,
+  risch_expint : Value,
+) -> Value raise
 
 ///|
 /// defun findint -- risch.lisp:450
@@ -13928,7 +17622,11 @@ declare fn findint(exp_ : Value) -> Value raise
 
 ///|
 /// defun logequiv -- risch.lisp:456
-declare fn logequiv(fn1 : Value, fn2 : Value, risch_intvar : Value) -> Value raise
+declare fn logequiv(
+  fn1 : Value,
+  fn2 : Value,
+  risch_intvar : Value,
+) -> Value raise
 
 ///|
 /// defun remabs -- risch.lisp:460
@@ -13941,12 +17639,31 @@ declare fn getfnsplit(l : Value, risch_intvar : Value) -> (Value, Value) raise
 
 ///|
 /// defun getfncoeff -- risch.lisp:472
-declare fn getfncoeff(a : Value, form : Value, risch_intvar : Value, risch_liflag : Value, risch_degree : Value, risch_cary : Value, risch_nogood : Value, risch_lians : Value) -> Value raise
+declare fn getfncoeff(
+  a : Value,
+  form : Value,
+  risch_intvar : Value,
+  risch_liflag : Value,
+  risch_degree : Value,
+  risch_cary : Value,
+  risch_nogood : Value,
+  risch_lians : Value,
+) -> Value raise
 
 ///|
 /// defun rischlogpoly -- risch.lisp:558
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rischlogpoly(exp_ : Value, risch_ratform : Value, risch_intvar : Value, risch_liflag : Value, risch_var : Value, risch_expflag : Value, risch_mainvar : Value, risch_expint : Value, risch_degree : Value) -> (Value, Value) raise
+declare fn rischlogpoly(
+  exp_ : Value,
+  risch_ratform : Value,
+  risch_intvar : Value,
+  risch_liflag : Value,
+  risch_var : Value,
+  risch_expflag : Value,
+  risch_mainvar : Value,
+  risch_expint : Value,
+  risch_degree : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun make-li -- risch.lisp:620
@@ -13955,19 +17672,51 @@ declare fn make_li(sub : Value, arg : Value) -> Value raise
 ///|
 /// defun dilog -- risch.lisp:626
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn dilog(l : Value, risch_intvar : Value, risch_degree : Value, risch_nogood : Value) -> (Value, Value) raise
+declare fn dilog(
+  l : Value,
+  risch_intvar : Value,
+  risch_degree : Value,
+  risch_nogood : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun exppolycontrol -- risch.lisp:667
-declare fn exppolycontrol(flag : Value, f : Value, a : Value, expg : Value, n : Value, risch_ratform : Value, risch_intvar : Value, risch_liflag : Value, risch_degree : Value, risch_mainvar : Value) -> Value raise
+declare fn exppolycontrol(
+  flag : Value,
+  f : Value,
+  a : Value,
+  expg : Value,
+  n : Value,
+  risch_ratform : Value,
+  risch_intvar : Value,
+  risch_liflag : Value,
+  risch_degree : Value,
+  risch_mainvar : Value,
+) -> Value raise
 
 ///|
 /// defun rischexppoly -- risch.lisp:691
-declare fn rischexppoly(risch_expint : Value, risch_var : Value, risch_ratform : Value, risch_intvar : Value, risch_liflag : Value, risch_degree : Value, risch_mainvar : Value) -> Value raise
+declare fn rischexppoly(
+  risch_expint : Value,
+  risch_var : Value,
+  risch_ratform : Value,
+  risch_intvar : Value,
+  risch_liflag : Value,
+  risch_degree : Value,
+  risch_mainvar : Value,
+) -> Value raise
 
 ///|
 /// defun rischexpvar -- risch.lisp:744
-declare fn rischexpvar(flag : Value, l : Value, risch_ratform : Value, risch_intvar : Value, risch_y : Value, risch_var : Value, risch_mainvar : Value) -> Value raise
+declare fn rischexpvar(
+  flag : Value,
+  l : Value,
+  risch_ratform : Value,
+  risch_intvar : Value,
+  risch_y : Value,
+  risch_var : Value,
+  risch_mainvar : Value,
+) -> Value raise
 
 ///|
 /// defun lsa -- risch.lisp:928
@@ -13981,11 +17730,20 @@ declare fn lsafix(l : Value, n : Value) -> Value raise
 ///|
 /// defun findpr -- risch.lisp:960
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn findpr(alist : Value, flist : Value, risch_y : Value, risch_mainvar : Value) -> (Value, Value) raise
+declare fn findpr(
+  alist : Value,
+  flist : Value,
+  risch_y : Value,
+  risch_mainvar : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun fpr-dif -- risch.lisp:979
-declare fn fpr_dif(fterm : Value, alpha : Value, risch_mainvar : Value) -> Value raise
+declare fn fpr_dif(
+  fterm : Value,
+  alpha : Value,
+  risch_mainvar : Value,
+) -> Value raise
 
 ///|
 /// defun findflist -- risch.lisp:990
@@ -13993,19 +17751,51 @@ declare fn findflist(a : Value, llist : Value) -> Value raise
 
 ///|
 /// defun rischexplog -- risch.lisp:996
-declare fn rischexplog(expexpflag : Value, flag : Value, f : Value, a : Value, l : Value, risch_ratform : Value, risch_intvar : Value, risch_liflag : Value, risch_degree : Value, risch_y : Value, risch_var : Value, risch_mainvar : Value) -> Value raise
+declare fn rischexplog(
+  expexpflag : Value,
+  flag : Value,
+  f : Value,
+  a : Value,
+  l : Value,
+  risch_ratform : Value,
+  risch_intvar : Value,
+  risch_liflag : Value,
+  risch_degree : Value,
+  risch_y : Value,
+  risch_var : Value,
+  risch_mainvar : Value,
+) -> Value raise
 
 ///|
 /// defun erfarg -- risch.lisp:1297
-declare fn erfarg(exparg : Value, coef : Value, risch_ratform : Value, risch_mainvar : Value) -> Value raise
+declare fn erfarg(
+  exparg : Value,
+  coef : Value,
+  risch_ratform : Value,
+  risch_mainvar : Value,
+) -> Value raise
 
 ///|
 /// defun erfarg2 -- risch.lisp:1312
-declare fn erfarg2(exparg : Value, coeff : Value, risch_ratform : Value, risch_intvar : Value, risch_mainvar : Value) -> Value raise
+declare fn erfarg2(
+  exparg : Value,
+  coeff : Value,
+  risch_ratform : Value,
+  risch_intvar : Value,
+  risch_mainvar : Value,
+) -> Value raise
 
 ///|
 /// defun cxerfarg -- risch.lisp:1343
-declare fn cxerfarg(ans : Value, expg : Value, n : Value, numdenom : Value, risch_ratform : Value, risch_intvar : Value, risch_mainvar : Value) -> Value raise
+declare fn cxerfarg(
+  ans : Value,
+  expg : Value,
+  n : Value,
+  numdenom : Value,
+  risch_ratform : Value,
+  risch_intvar : Value,
+  risch_mainvar : Value,
+) -> Value raise
 
 ///|
 /// defun explist -- risch.lisp:1378
@@ -14014,7 +17804,10 @@ declare fn explist(p : Value, oarg : Value, exps : Value) -> Value raise
 ///|
 /// defun intsetup -- risch.lisp:1392
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn intsetup(exp_ : Value, risch__starvar : Value) -> (Value, Value) raise
+declare fn intsetup(
+  exp_ : Value,
+  risch__starvar : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun leadop -- risch.lisp:1448
@@ -14070,47 +17863,140 @@ declare fn intir3(exp_ : Value, x : Value) -> Value raise
 
 ///|
 /// defun intir3-r0test -- irinte.lisp:83
-declare fn intir3_r0test(assoclist : Value, x : Value, e : Value, f : Value, g : Value, r0 : Value) -> Value raise
+declare fn intir3_r0test(
+  assoclist : Value,
+  x : Value,
+  e : Value,
+  f : Value,
+  g : Value,
+  r0 : Value,
+) -> Value raise
 
 ///|
 /// defun intir1-ref -- irinte.lisp:91
-declare fn intir1_ref(d : Value, p : Value, r0 : Value, e0 : Value, r1 : Value, e1 : Value, r2 : Value, e2 : Value, x : Value) -> Value raise
+declare fn intir1_ref(
+  d : Value,
+  p : Value,
+  r0 : Value,
+  e0 : Value,
+  r1 : Value,
+  e1 : Value,
+  r2 : Value,
+  e2 : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun pp-intir1 -- irinte.lisp:108
-declare fn pp_intir1(d : Value, p : Value, r0 : Value, e0 : Value, r1 : Value, e1 : Value, r2 : Value, e2 : Value, x : Value) -> Value raise
+declare fn pp_intir1(
+  d : Value,
+  p : Value,
+  r0 : Value,
+  e0 : Value,
+  r1 : Value,
+  e1 : Value,
+  r2 : Value,
+  e2 : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun mm-intir1 -- irinte.lisp:116
-declare fn mm_intir1(d : Value, p : Value, r0 : Value, e0 : Value, r1 : Value, e1 : Value, r2 : Value, e2 : Value, x : Value) -> Value raise
+declare fn mm_intir1(
+  d : Value,
+  p : Value,
+  r0 : Value,
+  e0 : Value,
+  r1 : Value,
+  e1 : Value,
+  r2 : Value,
+  e2 : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun pm-intir1 -- irinte.lisp:125
-declare fn pm_intir1(d : Value, p : Value, r0 : Value, e0 : Value, rofpos : Value, epos : Value, rofneg : Value, eneg : Value, x : Value) -> Value raise
+declare fn pm_intir1(
+  d : Value,
+  p : Value,
+  r0 : Value,
+  e0 : Value,
+  rofpos : Value,
+  epos : Value,
+  rofneg : Value,
+  eneg : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun pp-intir1-exec -- irinte.lisp:138
-declare fn pp_intir1_exec(d : Value, p : Value, r0 : Value, e0 : Value, rofmax : Value, emax : Value, rofmin : Value, emin : Value, x : Value) -> Value raise
+declare fn pp_intir1_exec(
+  d : Value,
+  p : Value,
+  r0 : Value,
+  e0 : Value,
+  rofmax : Value,
+  emax : Value,
+  rofmin : Value,
+  emin : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun mm-intir1-exec -- irinte.lisp:144
-declare fn mm_intir1_exec(d : Value, p : Value, r0 : Value, e0 : Value, rofmin : Value, emin : Value, rofmax : Value, emax : Value, x : Value) -> Value raise
+declare fn mm_intir1_exec(
+  d : Value,
+  p : Value,
+  r0 : Value,
+  e0 : Value,
+  rofmin : Value,
+  emin : Value,
+  rofmax : Value,
+  emax : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun intir1-exec -- irinte.lisp:155
-declare fn intir1_exec(d : Value, p : Value, r0 : Value, e0 : Value, rofmax : Value, emax : Value, rofmin : Value, emin : Value, x : Value) -> Value raise
+declare fn intir1_exec(
+  d : Value,
+  p : Value,
+  r0 : Value,
+  e0 : Value,
+  rofmax : Value,
+  emax : Value,
+  rofmin : Value,
+  emin : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun intir1-merge-exact-p -- irinte.lisp:178
-declare fn intir1_merge_exact_p(r1 : Value, r2 : Value, x : Value) -> Value raise
+declare fn intir1_merge_exact_p(
+  r1 : Value,
+  r2 : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun intir1-unsplit -- irinte.lisp:196
-declare fn intir1_unsplit(e : Value, q : Value, r1 : Value, r2 : Value) -> Value raise
+declare fn intir1_unsplit(
+  e : Value,
+  q : Value,
+  r1 : Value,
+  r2 : Value,
+) -> Value raise
 
 ///|
 /// defun intir3-ref -- irinte.lisp:204
-declare fn intir3_ref(assoclist : Value, x : Value, e : Value, f : Value, g : Value, r0 : Value) -> Value raise
+declare fn intir3_ref(
+  assoclist : Value,
+  x : Value,
+  e : Value,
+  f : Value,
+  g : Value,
+  r0 : Value,
+) -> Value raise
 
 ///|
 /// defun root+anything -- irinte.lisp:216
@@ -14118,15 +18004,41 @@ declare fn root_plusanything(exp_ : Value, var2 : Value) -> Value raise
 
 ///|
 /// defun pns-intir3 -- irinte.lisp:235
-declare fn pns_intir3(x : Value, e : Value, f : Value, g : Value, d : Value, p : Value, r0 : Value, e0 : Value) -> Value raise
+declare fn pns_intir3(
+  x : Value,
+  e : Value,
+  f : Value,
+  g : Value,
+  d : Value,
+  p : Value,
+  r0 : Value,
+  e0 : Value,
+) -> Value raise
 
 ///|
 /// defun zs-intir3 -- irinte.lisp:248
-declare fn zs_intir3(x : Value, e : Value, f : Value, d : Value, p : Value, r0 : Value, e0 : Value) -> Value raise
+declare fn zs_intir3(
+  x : Value,
+  e : Value,
+  f : Value,
+  d : Value,
+  p : Value,
+  r0 : Value,
+  e0 : Value,
+) -> Value raise
 
 ///|
 /// defun ns-intir3 -- irinte.lisp:267
-declare fn ns_intir3(xx : Value, ee : Value, fff : Value, gg : Value, dd : Value, pp : Value, r0 : Value, e0 : Value) -> Value raise
+declare fn ns_intir3(
+  xx : Value,
+  ee : Value,
+  fff : Value,
+  gg : Value,
+  dd : Value,
+  pp : Value,
+  r0 : Value,
+  e0 : Value,
+) -> Value raise
 
 ///|
 /// defun intir -- irinte.lisp:271
@@ -14166,7 +18078,11 @@ declare fn restorex(expr : Value, var2 : Value, expt_ : Value) -> Value raise
 
 ///|
 /// defun distrestorex -- irinte.lisp:396
-declare fn distrestorex(factors : Value, var2 : Value, expt_ : Value) -> Value raise
+declare fn distrestorex(
+  factors : Value,
+  var2 : Value,
+  expt_ : Value,
+) -> Value raise
 
 ///|
 /// defun timestest -- irinte.lisp:410
@@ -14258,19 +18174,47 @@ declare fn signdis1(c : Value, b : Value, a : Value) -> Value raise
 
 ///|
 /// defun signdis2 -- irinte.lisp:767
-declare fn signdis2(c : Value, b : Value, a : Value, signc : Value, signb : Value) -> Value raise
+declare fn signdis2(
+  c : Value,
+  b : Value,
+  a : Value,
+  signc : Value,
+  signb : Value,
+) -> Value raise
 
 ///|
 /// defun signdis3 -- irinte.lisp:781
-declare fn signdis3(c : Value, b : Value, a : Value, signa : Value, ec_1 : Value) -> Value raise
+declare fn signdis3(
+  c : Value,
+  b : Value,
+  a : Value,
+  signa : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun nummnumn -- irinte.lisp:791
-declare fn nummnumn(poszpowlist : Value, pluspowfo1 : Value, p : Value, c : Value, b : Value, a : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn nummnumn(
+  poszpowlist : Value,
+  pluspowfo1 : Value,
+  p : Value,
+  c : Value,
+  b : Value,
+  a : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun numn -- irinte.lisp:895
-declare fn numn(p : Value, c : Value, b : Value, a : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn numn(
+  p : Value,
+  c : Value,
+  b : Value,
+  a : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun augmult -- irinte.lisp:931
@@ -14278,47 +18222,121 @@ declare fn augmult(x : Value) -> Value raise
 
 ///|
 /// defun denmdenn -- irinte.lisp:935
-declare fn denmdenn(negpowlist : Value, p : Value, c : Value, b : Value, a : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn denmdenn(
+  negpowlist : Value,
+  p : Value,
+  c : Value,
+  b : Value,
+  a : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun denn -- irinte.lisp:1026
-declare fn denn(p : Value, c : Value, b : Value, a : Value, x : Value) -> Value raise
+declare fn denn(
+  p : Value,
+  c : Value,
+  b : Value,
+  a : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun den1denn -- irinte.lisp:1078
-declare fn den1denn(p : Value, c : Value, b : Value, a : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn den1denn(
+  p : Value,
+  c : Value,
+  b : Value,
+  a : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun den1den1 -- irinte.lisp:1113
-declare fn den1den1(c : Value, b : Value, a : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn den1den1(
+  c : Value,
+  b : Value,
+  a : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun noconstquad -- irinte.lisp:1185
-declare fn noconstquad(negpowlist : Value, p : Value, c : Value, b : Value, x : Value) -> Value raise
+declare fn noconstquad(
+  negpowlist : Value,
+  p : Value,
+  c : Value,
+  b : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun trivial1 -- irinte.lisp:1255
-declare fn trivial1(negpowlist : Value, p : Value, c : Value, x : Value) -> Value raise
+declare fn trivial1(
+  negpowlist : Value,
+  p : Value,
+  c : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun nummdenn -- irinte.lisp:1273
-declare fn nummdenn(poszpowlist : Value, p : Value, c : Value, b : Value, a : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn nummdenn(
+  poszpowlist : Value,
+  p : Value,
+  c : Value,
+  b : Value,
+  a : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun denmnumn -- irinte.lisp:1479
-declare fn denmnumn(negpowlist : Value, pow : Value, c : Value, b : Value, a : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn denmnumn(
+  negpowlist : Value,
+  pow : Value,
+  c : Value,
+  b : Value,
+  a : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun nonconstquadenum -- irinte.lisp:1600
-declare fn nonconstquadenum(negpowlist : Value, p : Value, c : Value, b : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn nonconstquadenum(
+  negpowlist : Value,
+  p : Value,
+  c : Value,
+  b : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun casegen -- irinte.lisp:1614
-declare fn casegen(m : Value, p : Value, c : Value, b : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn casegen(
+  m : Value,
+  p : Value,
+  c : Value,
+  b : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun case1 -- irinte.lisp:1640
-declare fn case1(negpowlist : Value, c : Value, b : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn case1(
+  negpowlist : Value,
+  c : Value,
+  b : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun r1m -- irinte.lisp:1734
@@ -14326,11 +18344,24 @@ declare fn r1m(m : Value) -> Value raise
 
 ///|
 /// defun case0 -- irinte.lisp:1738
-declare fn case0(power : Value, c : Value, b : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn case0(
+  power : Value,
+  c : Value,
+  b : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun den1numn -- irinte.lisp:1785
-declare fn den1numn(p : Value, c : Value, b : Value, a : Value, x : Value, ec_1 : Value) -> Value raise
+declare fn den1numn(
+  p : Value,
+  c : Value,
+  b : Value,
+  a : Value,
+  x : Value,
+  ec_1 : Value,
+) -> Value raise
 
 ///|
 /// defun distrint -- irinte.lisp:1815
@@ -14370,7 +18401,11 @@ declare fn intform(expres : Value, var2 : Value) -> Value raise
 
 ///|
 /// defun integrator -- sin.lisp:285
-declare fn integrator(ear_exp : Value, var2 : Value, stack? : Value = Nil) -> Value raise
+declare fn integrator(
+  ear_exp : Value,
+  var2 : Value,
+  stack~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun separc -- sin.lisp:466
@@ -14390,7 +18425,10 @@ declare fn m2_b_starx_plusa(expr : Value, var2 : Value) -> Value raise
 
 ///|
 /// defun m2-c*x^2+b*x+a -- sin.lisp:540
-declare fn m2_c_starx_hat2_plusb_starx_plusa(expr : Value, var2 : Value) -> Value raise
+declare fn m2_c_starx_hat2_plusb_starx_plusa(
+  expr : Value,
+  var2 : Value,
+) -> Value raise
 
 ///|
 /// defun m2-a*x+b/c*x+d -- sin.lisp:549
@@ -14418,7 +18456,12 @@ declare fn checkderiv(expr : Value, var2 : Value) -> Value raise
 
 ///|
 /// defun checkderiv1 -- sin.lisp:619
-declare fn checkderiv1(expr : Value, wrt : Value, old_wrt : Value, var2 : Value) -> Value raise
+declare fn checkderiv1(
+  expr : Value,
+  wrt : Value,
+  old_wrt : Value,
+  var2 : Value,
+) -> Value raise
 
 ///|
 /// defun integrallookups -- sin.lisp:639
@@ -14474,11 +18517,16 @@ declare fn denomfind(x : Value) -> Value raise
 
 ///|
 /// defun make-new-var -- sin.lisp:773
-declare fn make_new_var(prefix : Value, expr? : Value = Nil) -> Value raise
+declare fn make_new_var(prefix : Value, expr~ : Value = Nil) -> Value raise
 
 ///|
 /// defun superexpt -- sin.lisp:822
-declare fn superexpt(expr : Value, var2 : Value, bas1 : Value, pow1 : Value) -> Value raise
+declare fn superexpt(
+  expr : Value,
+  var2 : Value,
+  bas1 : Value,
+  pow1 : Value,
+) -> Value raise
 
 ///|
 /// defun elemxpt -- sin.lisp:853
@@ -14486,7 +18534,12 @@ declare fn elemxpt(expr : Value, var2 : Value, new_var : Value) -> Value raise
 
 ///|
 /// defun ratroot -- sin.lisp:926
-declare fn ratroot(expr : Value, var2 : Value, ratroot2 : Value, w : Value) -> Value raise
+declare fn ratroot(
+  expr : Value,
+  var2 : Value,
+  ratroot2 : Value,
+  w : Value,
+) -> Value raise
 
 ///|
 /// defun subst4 -- sin.lisp:996
@@ -14494,7 +18547,14 @@ declare fn subst4(ex : Value, k : Value, ratroot2 : Value) -> Value raise
 
 ///|
 /// defun subst41 -- sin.lisp:1009
-declare fn subst41(expr : Value, a : Value, b : Value, k : Value, ratroot2 : Value, old_var : Value) -> Value raise
+declare fn subst41(
+  expr : Value,
+  a : Value,
+  b : Value,
+  k : Value,
+  ratroot2 : Value,
+  old_var : Value,
+) -> Value raise
 
 ///|
 /// defun chebyf -- sin.lisp:1035
@@ -14522,7 +18582,11 @@ declare fn simple_trig_arg(expr : Value, var2 : Value) -> Value raise
 
 ///|
 /// defun monstertrig -- sin.lisp:1319
-declare fn monstertrig(expr : Value, var2 : Value, trigarg : Value) -> Value raise
+declare fn monstertrig(
+  expr : Value,
+  var2 : Value,
+  trigarg : Value,
+) -> Value raise
 
 ///|
 /// defun trig2 -- sin.lisp:1493
@@ -14554,11 +18618,23 @@ declare fn trigfree(x : Value) -> Value raise
 
 ///|
 /// defun rat1 -- sin.lisp:1529
-declare fn rat1(expr : Value, aa : Value, bb : Value, cc : Value, offset? : Value = Fix(1L)) -> Value raise
+declare fn rat1(
+  expr : Value,
+  aa : Value,
+  bb : Value,
+  cc : Value,
+  offset~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun rats -- sin.lisp:1539
-declare fn rats(expr : Value, aa : Value, b1 : Value, cc : Value, offset : Value) -> Value raise
+declare fn rats(
+  expr : Value,
+  aa : Value,
+  b1 : Value,
+  cc : Value,
+  offset : Value,
+) -> Value raise
 
 ///|
 /// defun f3 -- sin.lisp:1553
@@ -14566,7 +18642,7 @@ declare fn f3(y : Value, cc : Value, offset : Value) -> Value raise
 
 ///|
 /// defun odd1 -- sin.lisp:1566
-declare fn odd1(n : Value, cc : Value, offset? : Value = Fix(1L)) -> Value raise
+declare fn odd1(n : Value, cc : Value, offset~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defun subvar -- sin.lisp:1578
@@ -14594,7 +18670,13 @@ declare fn intsum(form : Value, var2 : Value) -> Value raise
 
 ///|
 /// defun intsum1 -- sin.lisp:1899
-declare fn intsum1(expr : Value, idx : Value, ll : Value, ul : Value, var2 : Value) -> Value raise
+declare fn intsum1(
+  expr : Value,
+  idx : Value,
+  ll : Value,
+  ul : Value,
+  var2 : Value,
+) -> Value raise
 
 ///|
 /// defun finds -- sin.lisp:1905
@@ -14610,11 +18692,15 @@ declare fn partial_integration(form : Value, var2 : Value) -> Value raise
 
 ///|
 /// defun every-trigarg-alike -- sin.lisp:1966
-declare fn every_trigarg_alike(y : Value, arg : Value, var_? : Value = Nil) -> Value raise
+declare fn every_trigarg_alike(
+  y : Value,
+  arg : Value,
+  var_~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun find-first-trigarg -- sin.lisp:1977
-declare fn find_first_trigarg(y : Value, var_? : Value = Nil) -> Value raise
+declare fn find_first_trigarg(y : Value, var_~ : Value = Nil) -> Value raise
 
 ///|
 /// defun matchsum -- sin.lisp:1989
@@ -14630,7 +18716,12 @@ declare fn expands(arg1 : Value, arg2 : Value) -> Value raise
 
 ///|
 /// defun subst10 -- sin.lisp:2023
-declare fn subst10(ex : Value, var2 : Value, dd : Value, new_var : Value) -> Value raise
+declare fn subst10(
+  ex : Value,
+  var2 : Value,
+  dd : Value,
+  new_var : Value,
+) -> Value raise
 
 ///|
 /// defun powerlist -- sin.lisp:2032
@@ -14646,7 +18737,13 @@ declare fn subliss(alist : Value, expr : Value) -> Value raise
 
 ///|
 /// defun substint -- sin.lisp:2173
-declare fn substint(x : Value, y : Value, expres : Value, var2 : Value, expr : Value) -> Value raise
+declare fn substint(
+  x : Value,
+  y : Value,
+  expres : Value,
+  var2 : Value,
+  expr : Value,
+) -> Value raise
 
 ///|
 /// defun substint1 -- sin.lisp:2178
@@ -14870,7 +18967,14 @@ declare fn pscplus1(c : Value, l : Value) -> Value raise
 
 ///|
 /// defun psplus2 -- hayat.lisp:452
-declare fn psplus2(varh : Value, trunc : Value, xx : Value, yy : Value, ans : Value, a : Value) -> Value raise
+declare fn psplus2(
+  varh : Value,
+  trunc : Value,
+  xx : Value,
+  yy : Value,
+  ans : Value,
+  a : Value,
+) -> Value raise
 
 ///|
 /// defun psdiff1 -- hayat.lisp:477
@@ -14878,7 +18982,14 @@ declare fn psdiff1(x : Value, y : Value) -> Value raise
 
 ///|
 /// defun psdiff2 -- hayat.lisp:482
-declare fn psdiff2(varh : Value, trunc : Value, xx : Value, yy : Value, ans : Value, a : Value) -> Value raise
+declare fn psdiff2(
+  varh : Value,
+  trunc : Value,
+  xx : Value,
+  yy : Value,
+  ans : Value,
+  a : Value,
+) -> Value raise
 
 ///|
 /// defun psminus -- hayat.lisp:516
@@ -14922,7 +19033,12 @@ declare fn psfloat(p : Value) -> Value raise
 
 ///|
 /// defun psfloat1 -- hayat.lisp:583
-declare fn psfloat1(p : Value, trunc : Value, l : Value, ans : Value) -> Value raise
+declare fn psfloat1(
+  p : Value,
+  trunc : Value,
+  l : Value,
+  ans : Value,
+) -> Value raise
 
 ///|
 /// defun pstrunc -- hayat.lisp:591
@@ -14946,7 +19062,12 @@ declare fn pstimes_star1(xa : Value, ya : Value) -> Value raise
 
 ///|
 /// defun pstimes*2 -- hayat.lisp:631
-declare fn pstimes_star2(xa : Value, ya : Value, trunc : Value, ans : Value) -> Value raise
+declare fn pstimes_star2(
+  xa : Value,
+  ya : Value,
+  trunc : Value,
+  ans : Value,
+) -> Value raise
 
 ///|
 /// defun pscsubst -- hayat.lisp:660
@@ -14958,15 +19079,35 @@ declare fn pscsubst1(v : Value, u : Value) -> Value raise
 
 ///|
 /// defun get-series -- hayat.lisp:675
-declare fn get_series(func : Value, trunc : Value, var2 : Value, e : Value, c : Value) -> Value raise
+declare fn get_series(
+  func : Value,
+  trunc : Value,
+  var2 : Value,
+  e : Value,
+  c : Value,
+) -> Value raise
 
 ///|
 /// defun psmonsubst -- hayat.lisp:682
-declare fn psmonsubst(p : Value, trunc : Value, e : Value, c : Value) -> Value raise
+declare fn psmonsubst(
+  p : Value,
+  trunc : Value,
+  e : Value,
+  c : Value,
+) -> Value raise
 
 ///|
 /// defun psmonsubst1 -- hayat.lisp:689
-declare fn psmonsubst1(p : Value, trunc : Value, e : Value, c : Value, l : Value, ans : Value, cc : Value, el : Value) -> Value raise
+declare fn psmonsubst1(
+  p : Value,
+  trunc : Value,
+  e : Value,
+  c : Value,
+  l : Value,
+  ans : Value,
+  cc : Value,
+  el : Value,
+) -> Value raise
 
 ///|
 /// defun psexpon-gcd -- hayat.lisp:707
@@ -14986,7 +19127,19 @@ declare fn psexpt(p : Value, n : Value) -> Value raise
 
 ///|
 /// defun psexpt1 -- hayat.lisp:785
-declare fn psexpt1(varh : Value, trunc : Value, l : Value, n : Value, s : Value, inc : Value, m : Value, mr : Value, ans : Value, r : Value, linv : Value) -> Value raise
+declare fn psexpt1(
+  varh : Value,
+  trunc : Value,
+  l : Value,
+  n : Value,
+  s : Value,
+  inc : Value,
+  m : Value,
+  mr : Value,
+  ans : Value,
+  r : Value,
+  linv : Value,
+) -> Value raise
 
 ///|
 /// defun psderivative -- hayat.lisp:829
@@ -14994,11 +19147,22 @@ declare fn psderivative(p : Value, v : Value) -> Value raise
 
 ///|
 /// defun psderiv1 -- hayat.lisp:839
-declare fn psderiv1(varh : Value, trunc : Value, l : Value, ans : Value) -> Value raise
+declare fn psderiv1(
+  varh : Value,
+  trunc : Value,
+  l : Value,
+  ans : Value,
+) -> Value raise
 
 ///|
 /// defun psderiv2 -- hayat.lisp:847
-declare fn psderiv2(varh : Value, trunc : Value, v : Value, l : Value, ans : Value) -> Value raise
+declare fn psderiv2(
+  varh : Value,
+  trunc : Value,
+  v : Value,
+  l : Value,
+  ans : Value,
+) -> Value raise
 
 ///|
 /// defun psdp -- hayat.lisp:855
@@ -15006,11 +19170,22 @@ declare fn psdp(p : Value) -> Value raise
 
 ///|
 /// defun psdp1 -- hayat.lisp:880
-declare fn psdp1(varh : Value, trunc : Value, l : Value, ans : Value, dx : Value) -> Value raise
+declare fn psdp1(
+  varh : Value,
+  trunc : Value,
+  l : Value,
+  ans : Value,
+  dx : Value,
+) -> Value raise
 
 ///|
 /// defun psdp2 -- hayat.lisp:897
-declare fn psdp2(varh : Value, trunc : Value, l : Value, ans : Value) -> Value raise
+declare fn psdp2(
+  varh : Value,
+  trunc : Value,
+  l : Value,
+  ans : Value,
+) -> Value raise
 
 ///|
 /// defun psexpt-log-ord -- hayat.lisp:944
@@ -15174,7 +19349,15 @@ declare fn gvar_lim(gvar : Value) -> Value raise
 
 ///|
 /// defun psexpt-fn1 -- hayat.lisp:1455
-declare fn psexpt_fn1(varh : Value, trunc : Value, l : Value, inc : Value, m : Value, mr : Value, ans : Value) -> Value raise
+declare fn psexpt_fn1(
+  varh : Value,
+  trunc : Value,
+  l : Value,
+  inc : Value,
+  m : Value,
+  mr : Value,
+  ans : Value,
+) -> Value raise
 
 ///|
 /// defun psexpt-fn2 -- hayat.lisp:1482
@@ -15202,7 +19385,15 @@ declare fn ps_gt(ps : Value) -> Value raise
 
 ///|
 /// defun pslog1 -- hayat.lisp:1593
-declare fn pslog1(varh : Value, trunc : Value, l : Value, inc : Value, m : Value, mr : Value, ans : Value) -> Value raise
+declare fn pslog1(
+  varh : Value,
+  trunc : Value,
+  l : Value,
+  inc : Value,
+  m : Value,
+  mr : Value,
+  ans : Value,
+) -> Value raise
 
 ///|
 /// defun pslog-monom -- hayat.lisp:1627
@@ -15226,11 +19417,22 @@ declare fn getexp_fun(fun : Value, var_ : Value, pw : Value) -> Value raise
 
 ///|
 /// defun expexp-funs -- hayat.lisp:1738
-declare fn expexp_funs(pw : Value, l : Value, sign : Value, chng : Value, inc : Value) -> Value raise
+declare fn expexp_funs(
+  pw : Value,
+  l : Value,
+  sign : Value,
+  chng : Value,
+  inc : Value,
+) -> Value raise
 
 ///|
 /// defun expsi_series -- hayat.lisp:1756
-declare fn expsi_series(i : Value, sign : Value, ifac : Value, max_ : Value) -> Value raise
+declare fn expsi_series(
+  i : Value,
+  sign : Value,
+  ifac : Value,
+  max_ : Value,
+) -> Value raise
 
 ///|
 /// defun exp_%expintegral_si -- hayat.lisp:1767
@@ -15238,7 +19440,13 @@ declare fn exp__pctexpintegral_si(pw : Value, l : Value) -> Value raise
 
 ///|
 /// defun explog-funs -- hayat.lisp:1774
-declare fn explog_funs(pw : Value, l : Value, sign : Value, chng : Value, inc : Value) -> Value raise
+declare fn explog_funs(
+  pw : Value,
+  l : Value,
+  sign : Value,
+  chng : Value,
+  inc : Value,
+) -> Value raise
 
 ///|
 /// defun exptan-funs -- hayat.lisp:1783
@@ -15246,7 +19454,13 @@ declare fn exptan_funs(pw : Value, l : Value, chng : Value) -> Value raise
 
 ///|
 /// defun expcot-funs -- hayat.lisp:1798
-declare fn expcot_funs(pw : Value, l : Value, sign : Value, chng : Value, plus : Value) -> Value raise
+declare fn expcot_funs(
+  pw : Value,
+  l : Value,
+  sign : Value,
+  chng : Value,
+  plus : Value,
+) -> Value raise
 
 ///|
 /// defun expsec-funs -- hayat.lisp:1813
@@ -15358,7 +19572,12 @@ declare fn taylor2(e : Value) -> Value raise
 
 ///|
 /// defun compatvarlist -- hayat.lisp:2280
-declare fn compatvarlist(a : Value, b : Value, c : Value, d : Value) -> Value raise
+declare fn compatvarlist(
+  a : Value,
+  b : Value,
+  c : Value,
+  d : Value,
+) -> Value raise
 
 ///|
 /// defun re-taylor -- hayat.lisp:2289
@@ -15370,7 +19589,11 @@ declare fn re_taylor_recurse(ps : Value) -> Value raise
 
 ///|
 /// defun var-expand -- hayat.lisp:2338
-declare fn var_expand(var2 : Value, exp_ : Value, dont_truncate_q : Value) -> Value raise
+declare fn var_expand(
+  var2 : Value,
+  exp_ : Value,
+  dont_truncate_q : Value,
+) -> Value raise
 
 ///|
 /// defun expand -- hayat.lisp:2397
@@ -15382,7 +19605,11 @@ declare fn try_expansion(arg : Value, func : Value) -> Value raise
 
 ///|
 /// defun symbolic-expand -- hayat.lisp:2508
-declare fn symbolic_expand(ign : Value, psarg : Value, func : Value) -> Value raise
+declare fn symbolic_expand(
+  ign : Value,
+  psarg : Value,
+  func : Value,
+) -> Value raise
 
 ///|
 /// defun expand-sing-trig? -- hayat.lisp:2515
@@ -15394,7 +19621,11 @@ declare fn trig_const(a : Value, arg : Value, func : Value) -> Value raise
 
 ///|
 /// defun multiple-%pi -- hayat.lisp:2529
-declare fn multiple__pctpi(a : Value, const_ : Value, func : Value) -> Value raise
+declare fn multiple__pctpi(
+  a : Value,
+  const_ : Value,
+  func : Value,
+) -> Value raise
 
 ///|
 /// defun ps-lt-sign -- hayat.lisp:2563
@@ -15514,7 +19745,11 @@ declare fn tslog(arg : Value) -> Value raise
 
 ///|
 /// defun get-lexp -- hayat.lisp:3044
-declare fn get_lexp(exp_ : Value, e_start : Value, zerocheck_q : Value) -> Value raise
+declare fn get_lexp(
+  exp_ : Value,
+  e_start : Value,
+  zerocheck_q : Value,
+) -> Value raise
 
 ///|
 /// defun 1p -- hayat.lisp:3076
@@ -15654,7 +19889,12 @@ declare fn polelist(d : Value, region : Value, region1 : Value) -> Value raise
 
 ///|
 /// defun polelist-var -- residu.lisp:112
-declare fn polelist_var(var1 : Value, d : Value, region : Value, region1 : Value) -> Value raise
+declare fn polelist_var(
+  var1 : Value,
+  d : Value,
+  region : Value,
+  region1 : Value,
+) -> Value raise
 
 ///|
 /// defun solvecase -- residu.lisp:177
@@ -15666,11 +19906,22 @@ declare fn solvecase_var(e : Value, var1 : Value) -> Value raise
 
 ///|
 /// defun res -- residu.lisp:194
-declare fn res(n : Value, d : Value, region : Value, region1 : Value) -> Value raise
+declare fn res(
+  n : Value,
+  d : Value,
+  region : Value,
+  region1 : Value,
+) -> Value raise
 
 ///|
 /// defun res-var -- residu.lisp:237
-declare fn res_var(var1 : Value, n : Value, d : Value, region : Value, region1 : Value) -> Value raise
+declare fn res_var(
+  var1 : Value,
+  n : Value,
+  d : Value,
+  region : Value,
+  region1 : Value,
+) -> Value raise
 
 ///|
 /// defun residue -- residu.lisp:287
@@ -15678,7 +19929,12 @@ declare fn residue(zn : Value, factors : Value, pl : Value) -> Value raise
 
 ///|
 /// defun residue-var -- residu.lisp:297
-declare fn residue_var(var1 : Value, zn : Value, factors : Value, pl : Value) -> Value raise
+declare fn residue_var(
+  var1 : Value,
+  zn : Value,
+  factors : Value,
+  pl : Value,
+) -> Value raise
 
 ///|
 /// defun res1 -- residu.lisp:314
@@ -15686,7 +19942,12 @@ declare fn res1(zn : Value, zd : Value, pl1 : Value) -> Value raise
 
 ///|
 /// defun res1-var -- residu.lisp:323
-declare fn res1_var(var1 : Value, zn : Value, zd : Value, pl1 : Value) -> Value raise
+declare fn res1_var(
+  var1 : Value,
+  zn : Value,
+  zd : Value,
+  pl1 : Value,
+) -> Value raise
 
 ///|
 /// defun resprog0 -- residu.lisp:332
@@ -15694,7 +19955,13 @@ declare fn resprog0(f : Value, g : Value, n : Value, n2 : Value) -> Value raise
 
 ///|
 /// defun resprog0-var -- residu.lisp:344
-declare fn resprog0_var(var1 : Value, f : Value, g : Value, n : Value, n2 : Value) -> Value raise
+declare fn resprog0_var(
+  var1 : Value,
+  f : Value,
+  g : Value,
+  n : Value,
+  n2 : Value,
+) -> Value raise
 
 ///|
 /// defun resm0 -- residu.lisp:357
@@ -15702,7 +19969,13 @@ declare fn resm0(e : Value, n : Value, pole : Value, m : Value) -> Value raise
 
 ///|
 /// defun resm0-var -- residu.lisp:363
-declare fn resm0_var(var1 : Value, e : Value, n : Value, pole : Value, m : Value) -> Value raise
+declare fn resm0_var(
+  var1 : Value,
+  e : Value,
+  n : Value,
+  pole : Value,
+  m : Value,
+) -> Value raise
 
 ///|
 /// defun remfactor -- residu.lisp:369
@@ -15723,7 +19996,12 @@ declare fn snumden(e : Value) -> Value raise
 ///|
 /// defun snumden-var -- residu.lisp:463
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn snumden_var(e : Value, var1 : Value, sn : Value, sd : Value) -> (Value, Value, Value) raise
+declare fn snumden_var(
+  e : Value,
+  var1 : Value,
+  sn : Value,
+  sd : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defmfun $residue -- residu.lisp:486
@@ -15739,11 +20017,21 @@ declare fn resm1_var(var1 : Value, e : Value, pole : Value) -> Value raise
 
 ///|
 /// defmfun $defint -- defint.lisp:185
-declare fn d_defint(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn d_defint(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun eezz -- defint.lisp:244
-declare fn eezz(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value raise
+declare fn eezz(
+  exp_ : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun sinintp -- defint.lisp:255
@@ -15759,7 +20047,12 @@ declare fn antideriv(a : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun get-limit -- defint.lisp:310
-declare fn get_limit(exp_ : Value, ivar : Value, val : Value, dir? : Value) -> Value raise
+declare fn get_limit(
+  exp_ : Value,
+  ivar : Value,
+  val : Value,
+  dir? : Value,
+) -> Value raise
 
 ///|
 /// defun limit-no-err -- defint.lisp:323
@@ -15767,11 +20060,24 @@ declare fn limit_no_err(argvec : Value) -> Value raise
 
 ///|
 /// defun test-inverse -- defint.lisp:329
-declare fn test_inverse(fun1 : Value, var1 : Value, fun2 : Value, var2 : Value, val : Value) -> Value raise
+declare fn test_inverse(
+  fun1 : Value,
+  var1 : Value,
+  fun2 : Value,
+  var2 : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun intcv-root -- defint.lisp:344
-declare fn intcv_root(nv : Value, ivar : Value, root : Value, n : Value, ll : Value, ul : Value) -> Value raise
+declare fn intcv_root(
+  nv : Value,
+  ivar : Value,
+  root : Value,
+  n : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun nested-radical-p -- defint.lisp:367
@@ -15779,15 +20085,34 @@ declare fn nested_radical_p(e : Value, var_ : Value) -> Value raise
 
 ///|
 /// defun intcv -- defint.lisp:384
-declare fn intcv(nv : Value, flag : Value, ivar : Value, ll : Value, ul : Value, skip_nested? : Value = Nil) -> Value raise
+declare fn intcv(
+  nv : Value,
+  flag : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+  skip_nested~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun intcv1 -- defint.lisp:428
-declare fn intcv1(d : Value, nv : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn intcv1(
+  d : Value,
+  nv : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun intcv2 -- defint.lisp:437
-declare fn intcv2(d : Value, nv : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn intcv2(
+  d : Value,
+  nv : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun limcp -- defint.lisp:460
@@ -15795,23 +20120,48 @@ declare fn limcp(a : Value, b : Value, c : Value, d : Value) -> Value raise
 
 ///|
 /// defun integrand-changevar -- defint.lisp:468
-declare fn integrand_changevar(d : Value, newvar : Value, exp_ : Value, ivar : Value) -> Value raise
+declare fn integrand_changevar(
+  d : Value,
+  newvar : Value,
+  exp_ : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun defint -- defint.lisp:472
-declare fn defint(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn defint(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun defint-list -- defint.lisp:531
-declare fn defint_list(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn defint_list(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun initial-analysis -- defint.lisp:542
-declare fn initial_analysis(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn initial_analysis(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun parse-integrand -- defint.lisp:556
-declare fn parse_integrand(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn parse_integrand(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun rmconst1 -- defint.lisp:568
@@ -15819,15 +20169,30 @@ declare fn rmconst1(e : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun method-by-limits -- defint.lisp:574
-declare fn method_by_limits(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn method_by_limits(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun dintegrate -- defint.lisp:602
-declare fn dintegrate(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn dintegrate(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun method-radical-poly -- defint.lisp:637
-declare fn method_radical_poly(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn method_radical_poly(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun symmetric-intervalp -- defint.lisp:653
@@ -15835,16 +20200,32 @@ declare fn symmetric_intervalp(ll : Value, ul : Value) -> Value raise
 
 ///|
 /// defun principal-value-integral -- defint.lisp:658
-declare fn principal_value_integral(exp_ : Value, ivar : Value, ll : Value, ul : Value, poles : Value) -> Value raise
+declare fn principal_value_integral(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+  poles : Value,
+) -> Value raise
 
 ///|
 /// defun take-principal -- defint.lisp:671
-declare fn take_principal(anti_deriv : Value, ll : Value, ul : Value, ivar : Value, poles : Value) -> Value raise
+declare fn take_principal(
+  anti_deriv : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+  poles : Value,
+) -> Value raise
 
 ///|
 /// defun interval-list -- defint.lisp:702
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn interval_list(pole_list : Value, ll : Value, ul : Value) -> (Value, Value, Value) raise
+declare fn interval_list(
+  pole_list : Value,
+  ll : Value,
+  ul : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun cv -- defint.lisp:725
@@ -15852,7 +20233,12 @@ declare fn cv(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
 
 ///|
 /// defun ratfnt -- defint.lisp:752
-declare fn ratfnt(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn ratfnt(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun pqr -- defint.lisp:784
@@ -15860,7 +20246,13 @@ declare fn pqr(e : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun intbyterm -- defint.lisp:793
-declare fn intbyterm(exp_ : Value, ear_nodiverg : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn intbyterm(
+  exp_ : Value,
+  ear_nodiverg : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun kindp34 -- defint.lisp:810
@@ -15873,11 +20265,19 @@ declare fn diverg() -> Value raise
 ///|
 /// defun make-defint-assumptions -- defint.lisp:833
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn make_defint_assumptions(ask_or_not : Value, ivar : Value, ll : Value, ul : Value) -> (Value, Value, Value) raise
+declare fn make_defint_assumptions(
+  ask_or_not : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun restore-defint-assumptions -- defint.lisp:873
-declare fn restore_defint_assumptions(old_assumptions : Value, assumptions : Value) -> Value raise
+declare fn restore_defint_assumptions(
+  old_assumptions : Value,
+  assumptions : Value,
+) -> Value raise
 
 ///|
 /// defun make-global-assumptions -- defint.lisp:881
@@ -15890,7 +20290,12 @@ declare fn forget_global_assumptions() -> Value raise
 ///|
 /// defun order-limits -- defint.lisp:917
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn order_limits(ask_or_not : Value, ivar : Value, ll : Value, ul : Value) -> (Value, Value, Value) raise
+declare fn order_limits(
+  ask_or_not : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun complm -- defint.lisp:958
@@ -15906,19 +20311,41 @@ declare fn discontinuities(expr : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun discontinuities-in-interval -- defint.lisp:1136
-declare fn discontinuities_in_interval(exprs : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn discontinuities_in_interval(
+  exprs : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun whole-intsubs -- defint.lisp:1158
-declare fn whole_intsubs(e : Value, a : Value, b : Value, ivar : Value, discontinuousp? : Value = Nil) -> Value raise
+declare fn whole_intsubs(
+  e : Value,
+  a : Value,
+  b : Value,
+  ivar : Value,
+  discontinuousp~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun easy-subs -- defint.lisp:1179
-declare fn easy_subs(e : Value, ll : Value, ul : Value, ivar : Value, discontinuousp? : Value = Nil) -> Value raise
+declare fn easy_subs(
+  e : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+  discontinuousp~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun limit-subs -- defint.lisp:1217
-declare fn limit_subs(e : Value, ll : Value, ul : Value, ivar : Value) -> Value raise
+declare fn limit_subs(
+  e : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun combine-ll-ans-ul-ans -- defint.lisp:1226
@@ -15926,23 +20353,51 @@ declare fn combine_ll_ans_ul_ans(a1 : Value, a2 : Value) -> Value raise
 
 ///|
 /// defun same-sheet-subs -- defint.lisp:1238
-declare fn same_sheet_subs(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value raise
+declare fn same_sheet_subs(
+  exp_ : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun atan-poles -- defint.lisp:1262
-declare fn atan_poles(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value raise
+declare fn atan_poles(
+  exp_ : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun atan-pole1 -- defint.lisp:1265
-declare fn atan_pole1(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value raise
+declare fn atan_pole1(
+  exp_ : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun difapply -- defint.lisp:1297
-declare fn difapply(ivar : Value, n : Value, d : Value, s : Value, fn1 : Value) -> Value raise
+declare fn difapply(
+  ivar : Value,
+  n : Value,
+  d : Value,
+  s : Value,
+  fn1 : Value,
+) -> Value raise
 
 ///|
 /// defun diffhk -- defint.lisp:1320
-declare fn diffhk(fn1 : Value, n : Value, d : Value, r : Value, m : Value, ivar : Value) -> Value raise
+declare fn diffhk(
+  fn1 : Value,
+  n : Value,
+  d : Value,
+  r : Value,
+  m : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun principal -- defint.lisp:1328
@@ -15955,7 +20410,11 @@ declare fn rib(e : Value, s : Value, ivar : Value) -> Value raise
 ///|
 /// defun ptimes%e -- defint.lisp:1355
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn ptimes_pcte(term : Value, n : Value, ivar : Value) -> (Value, Value) raise
+declare fn ptimes_pcte(
+  term : Value,
+  n : Value,
+  ivar : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun csemidown -- defint.lisp:1386
@@ -16003,7 +20462,12 @@ declare fn oddfn(e : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun ztoinf -- defint.lisp:1547
-declare fn ztoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn ztoinf(
+  grand : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun ztorat -- defint.lisp:1637
@@ -16019,7 +20483,12 @@ declare fn logquad(exp_ : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun mtoinf -- defint.lisp:1690
-declare fn mtoinf(grand : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn mtoinf(
+  grand : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun linpower0 -- defint.lisp:1813
@@ -16035,11 +20504,23 @@ declare fn mtorat(n : Value, d : Value, s : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun zmtorat -- defint.lisp:1853
-declare fn zmtorat(n : Value, d : Value, s : Value, fn1 : Value, ivar : Value) -> Value raise
+declare fn zmtorat(
+  n : Value,
+  d : Value,
+  s : Value,
+  fn1 : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun pfrnum -- defint.lisp:1887
-declare fn pfrnum(f : Value, g : Value, n : Value, n2 : Value, ivar : Value) -> Value raise
+declare fn pfrnum(
+  f : Value,
+  g : Value,
+  n : Value,
+  n2 : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun polyform -- defint.lisp:1898
@@ -16071,11 +20552,22 @@ declare fn sinrx(e : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun ssp -- defint.lisp:2009
-declare fn ssp(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn ssp(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun scmp -- defint.lisp:2073
-declare fn scmp(c : Value, n : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn scmp(
+  c : Value,
+  n : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun sevn -- defint.lisp:2098
@@ -16140,19 +20632,39 @@ declare fn intsc_antideriv(sc : Value, b : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun sin-cos-intsubs -- defint.lisp:2448
-declare fn sin_cos_intsubs(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn sin_cos_intsubs(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun sin-cos-intsubs1 -- defint.lisp:2457
-declare fn sin_cos_intsubs1(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn sin_cos_intsubs1(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun try-intsubs -- defint.lisp:2464
-declare fn try_intsubs(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value raise
+declare fn try_intsubs(
+  exp_ : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun try-defint -- defint.lisp:2471
-declare fn try_defint(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn try_defint(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun scprod -- defint.lisp:2480
@@ -16168,7 +20680,12 @@ declare fn bygamma(m : Value, n : Value) -> Value raise
 
 ///|
 /// defun powerofx -- defint.lisp:2522
-declare fn powerofx(e : Value, x : Value, p : Value, ivar : Value) -> Value raise
+declare fn powerofx(
+  e : Value,
+  x : Value,
+  p : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun bata0 -- defint.lisp:2536
@@ -16182,16 +20699,28 @@ declare fn zto1(e : Value, ivar : Value, ul : Value) -> Value raise
 ///|
 /// defun batap-new -- defint.lisp:2663
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn batap_new(e : Value, ivar : Value, ul : Value) -> (Value, Value, Value, Value) raise
+declare fn batap_new(
+  e : Value,
+  ivar : Value,
+  ul : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun batap-inf -- defint.lisp:2692
 /// Returns 5 values (CL multiple values) as a tuple.
-declare fn batap_inf(e : Value, ivar : Value) -> (Value, Value, Value, Value, Value) raise
+declare fn batap_inf(
+  e : Value,
+  ivar : Value,
+) -> (Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun batapp -- defint.lisp:2715
-declare fn batapp(e : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn batapp(
+  e : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun gamma1 -- defint.lisp:2742
@@ -16207,7 +20736,12 @@ declare fn unitcir(grand : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun logx1 -- defint.lisp:2776
-declare fn logx1(exp_ : Value, ll : Value, ul : Value, ivar : Value) -> Value raise
+declare fn logx1(
+  exp_ : Value,
+  ll : Value,
+  ul : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun scaxn -- defint.lisp:2823
@@ -16224,7 +20758,11 @@ declare fn lognxp(a : Value, ivar : Value) -> Value raise
 ///|
 /// defun logcpi0 -- defint.lisp:2880
 /// Returns 7 values (CL multiple values) as a tuple.
-declare fn logcpi0(n : Value, d : Value, ivar : Value) -> (Value, Value, Value, Value, Value, Value, Value) raise
+declare fn logcpi0(
+  n : Value,
+  d : Value,
+  ivar : Value,
+) -> (Value, Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun lognx2 -- defint.lisp:2919
@@ -16232,15 +20770,36 @@ declare fn lognx2(nn : Value, dn : Value, pl : Value, rl : Value) -> Value raise
 
 ///|
 /// defun logcpj -- defint.lisp:2932
-declare fn logcpj(n : Value, d : Value, i : Value, ivar : Value, plm : Value, pl : Value, rl : Value, pl1 : Value, rl1 : Value) -> Value raise
+declare fn logcpj(
+  n : Value,
+  d : Value,
+  i : Value,
+  ivar : Value,
+  plm : Value,
+  pl : Value,
+  rl : Value,
+  pl1 : Value,
+  rl1 : Value,
+) -> Value raise
 
 ///|
 /// defun log*rat -- defint.lisp:2955
-declare fn log_starrat(n : Value, d : Value, m : Value, ivar : Value) -> Value raise
+declare fn log_starrat(
+  n : Value,
+  d : Value,
+  m : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun fan -- defint.lisp:2981
-declare fn fan(p : Value, m : Value, a : Value, n : Value, b : Value) -> Value raise
+declare fn fan(
+  p : Value,
+  m : Value,
+  a : Value,
+  n : Value,
+  b : Value,
+) -> Value raise
 
 ///|
 /// defun makpoly -- defint.lisp:3006
@@ -16252,11 +20811,22 @@ declare fn coefsolve(n : Value, cl : Value, e : Value) -> Value raise
 
 ///|
 /// defun log-transform -- defint.lisp:3034
-declare fn log_transform(p : Value, pe : Value, d : Value, ivar : Value, ul : Value) -> Value raise
+declare fn log_transform(
+  p : Value,
+  pe : Value,
+  d : Value,
+  ivar : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun rectzto%pi2 -- defint.lisp:3059
-declare fn rectzto_pctpi2(p : Value, pe : Value, d : Value, ivar : Value) -> Value raise
+declare fn rectzto_pctpi2(
+  p : Value,
+  pe : Value,
+  d : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun genpoly -- defint.lisp:3133
@@ -16288,24 +20858,50 @@ declare fn funclogor_pcte(e : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun dintbypart -- defint.lisp:3233
-declare fn dintbypart(u : Value, v : Value, a : Value, b : Value, ivar : Value) -> Value raise
+declare fn dintbypart(
+  u : Value,
+  v : Value,
+  a : Value,
+  b : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun dintexp -- defint.lisp:3260
-declare fn dintexp(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn dintexp(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun dintlog -- defint.lisp:3288
-declare fn dintlog(exp_ : Value, arg : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn dintlog(
+  exp_ : Value,
+  arg : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun derivat -- defint.lisp:3335
-declare fn derivat(ivar : Value, n : Value, e : Value, pt : Value) -> Value raise
+declare fn derivat(
+  ivar : Value,
+  n : Value,
+  e : Value,
+  pt : Value,
+) -> Value raise
 
 ///|
 /// defun maybpc -- defint.lisp:3344
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn maybpc(e : Value, ivar : Value, nd_var : Value) -> (Value, Value) raise
+declare fn maybpc(
+  e : Value,
+  ivar : Value,
+  nd_var : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun ggr -- defint.lisp:3412
@@ -16354,7 +20950,13 @@ declare fn sqdtc(e : Value, ind : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun difap1 -- defint.lisp:3619
-declare fn difap1(e : Value, pwr : Value, ivar : Value, m : Value, pt : Value) -> Value raise
+declare fn difap1(
+  e : Value,
+  pwr : Value,
+  ivar : Value,
+  m : Value,
+  pt : Value,
+) -> Value raise
 
 ///|
 /// defun sqrtinvolve -- defint.lisp:3628
@@ -16378,23 +20980,45 @@ declare fn p_i_out_of_denom(exp_ : Value) -> Value raise
 
 ///|
 /// defun poles-in-interval -- defint.lisp:3720
-declare fn poles_in_interval(exp_ : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn poles_in_interval(
+  exp_ : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun limit-pole -- defint.lisp:3768
-declare fn limit_pole(exp_ : Value, ivar : Value, limit : Value, direction : Value) -> Value raise
+declare fn limit_pole(
+  exp_ : Value,
+  ivar : Value,
+  limit : Value,
+  direction : Value,
+) -> Value raise
 
 ///|
 /// defun special-convergent-formp -- defint.lisp:3785
-declare fn special_convergent_formp(exp_ : Value, limit : Value, ivar : Value) -> Value raise
+declare fn special_convergent_formp(
+  exp_ : Value,
+  limit : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun exp-converg-form -- defint.lisp:3792
-declare fn exp_converg_form(exp_ : Value, limit : Value, ivar : Value) -> Value raise
+declare fn exp_converg_form(
+  exp_ : Value,
+  limit : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun sc-converg-form -- defint.lisp:3808
-declare fn sc_converg_form(exp_ : Value, limit : Value, ivar : Value) -> Value raise
+declare fn sc_converg_form(
+  exp_ : Value,
+  limit : Value,
+  ivar : Value,
+) -> Value raise
 
 ///|
 /// defun is-a-pole -- defint.lisp:3830
@@ -16406,11 +21030,19 @@ declare fn in_interval(place : Value, ll : Value, ul : Value) -> Value raise
 
 ///|
 /// defun strictly-in-interval -- defint.lisp:3850
-declare fn strictly_in_interval(place : Value, ll : Value, ul : Value) -> Value raise
+declare fn strictly_in_interval(
+  place : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun real-roots -- defint.lisp:3858
-declare fn real_roots(exp_ : Value, ivar : Value, multi? : Value = Nil) -> Value raise
+declare fn real_roots(
+  exp_ : Value,
+  ivar : Value,
+  multi~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun ask-greateq -- defint.lisp:3898
@@ -16430,7 +21062,12 @@ declare fn m2_log_exp_2(expr : Value, ivar : Value) -> Value raise
 
 ///|
 /// defun defint-log-exp -- defint.lisp:4039
-declare fn defint_log_exp(expr : Value, ivar : Value, ll : Value, ul : Value) -> Value raise
+declare fn defint_log_exp(
+  expr : Value,
+  ivar : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun substl -- hypgeo.lisp:62
@@ -16698,7 +21335,10 @@ declare fn m2_onegammaincomplete(expr : Value, var2 : Value) -> Value raise
 
 ///|
 /// defun m2-onegamma-incomplete-lower -- hypgeo.lisp:652
-declare fn m2_onegamma_incomplete_lower(expr : Value, var2 : Value) -> Value raise
+declare fn m2_onegamma_incomplete_lower(
+  expr : Value,
+  var2 : Value,
+) -> Value raise
 
 ///|
 /// defun m2-struve_h -- hypgeo.lisp:661
@@ -16898,7 +21538,13 @@ declare fn negtest(l : Value, s : Value) -> Value raise
 
 ///|
 /// defun ltscale -- hypgeo.lisp:1327
-declare fn ltscale(u : Value, c : Value, par0 : Value, e : Value, f : Value) -> Value raise
+declare fn ltscale(
+  u : Value,
+  c : Value,
+  par0 : Value,
+  e : Value,
+  f : Value,
+) -> Value raise
 
 ///|
 /// defun lt-exec -- hypgeo.lisp:1335
@@ -17038,7 +21684,13 @@ declare fn f1p137(pow : Value) -> Value raise
 
 ///|
 /// defun lt-arbpow2 -- hypgeo.lisp:2548
-declare fn lt_arbpow2(c : Value, a : Value, b : Value, pow1 : Value, pow2 : Value) -> Value raise
+declare fn lt_arbpow2(
+  c : Value,
+  a : Value,
+  b : Value,
+  pow1 : Value,
+  pow2 : Value,
+) -> Value raise
 
 ///|
 /// defun lt-log -- hypgeo.lisp:2605
@@ -17058,7 +21710,12 @@ declare fn whittest(r : Value, a : Value, i1 : Value, i2 : Value) -> Value raise
 
 ///|
 /// defun f16p217test -- hypgeo.lisp:2705
-declare fn f16p217test(r : Value, a : Value, i1 : Value, i2 : Value) -> Value raise
+declare fn f16p217test(
+  r : Value,
+  a : Value,
+  i1 : Value,
+  i2 : Value,
+) -> Value raise
 
 ///|
 /// defun lt-bessel_k0 -- hypgeo.lisp:2745
@@ -17066,23 +21723,58 @@ declare fn lt_bessel_k0(rest_ : Value, arg : Value) -> Value raise
 
 ///|
 /// defun fractest -- hypgeo.lisp:2773
-declare fn fractest(r : Value, a1 : Value, a2 : Value, i1 : Value, i11 : Value, i2 : Value, i21 : Value, flg : Value) -> Value raise
+declare fn fractest(
+  r : Value,
+  a1 : Value,
+  a2 : Value,
+  i1 : Value,
+  i11 : Value,
+  i2 : Value,
+  i21 : Value,
+  flg : Value,
+) -> Value raise
 
 ///|
 /// defun fractest1 -- hypgeo.lisp:2803
-declare fn fractest1(r : Value, a1 : Value, a2 : Value, i1 : Value, i2 : Value, i : Value, flg : Value) -> Value raise
+declare fn fractest1(
+  r : Value,
+  a1 : Value,
+  a2 : Value,
+  i1 : Value,
+  i2 : Value,
+  i : Value,
+  flg : Value,
+) -> Value raise
 
 ///|
 /// defun fractest2 -- hypgeo.lisp:2836
-declare fn fractest2(r : Value, a1 : Value, i1 : Value, i11 : Value, flg : Value) -> Value raise
+declare fn fractest2(
+  r : Value,
+  a1 : Value,
+  i1 : Value,
+  i11 : Value,
+  flg : Value,
+) -> Value raise
 
 ///|
 /// defun integertest -- hypgeo.lisp:2870
-declare fn integertest(r : Value, arg : Value, i1 : Value, i2 : Value, flg : Value) -> Value raise
+declare fn integertest(
+  r : Value,
+  arg : Value,
+  i1 : Value,
+  i2 : Value,
+  flg : Value,
+) -> Value raise
 
 ///|
 /// defun dispatchpoltrans -- hypgeo.lisp:2876
-declare fn dispatchpoltrans(r : Value, x : Value, i1 : Value, i2 : Value, flg : Value) -> Value raise
+declare fn dispatchpoltrans(
+  r : Value,
+  x : Value,
+  i1 : Value,
+  i2 : Value,
+  flg : Value,
+) -> Value raise
 
 ///|
 /// defun ltw -- hypgeo.lisp:2901
@@ -17106,7 +21798,13 @@ declare fn utpjac(x : Value, n : Value) -> Value raise
 
 ///|
 /// defun pjactest -- hypgeo.lisp:2966
-declare fn pjactest(rest_ : Value, arg : Value, index1 : Value, index2 : Value, index3 : Value) -> Value raise
+declare fn pjactest(
+  rest_ : Value,
+  arg : Value,
+  index1 : Value,
+  index2 : Value,
+  index3 : Value,
+) -> Value raise
 
 ///|
 /// defun lt1yref -- hypgeo.lisp:2983
@@ -17130,7 +21828,10 @@ declare fn gammaincompletetw(a : Value, x : Value) -> Value raise
 
 ///|
 /// defun gamma_incomplete-to-gamma-incomplete-lower -- hypgeo.lisp:3085
-declare fn gamma_incomplete_to_gamma_incomplete_lower(a : Value, x : Value) -> Value raise
+declare fn gamma_incomplete_to_gamma_incomplete_lower(
+  a : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun ytj -- hypgeo.lisp:3103
@@ -17158,7 +21859,12 @@ declare fn desjy(v : Value, z : Value, flg : Value) -> Value raise
 
 ///|
 /// defun numjory -- hypgeo.lisp:3201
-declare fn numjory(v : Value, sort_ : Value, z : Value, flg : Value) -> Value raise
+declare fn numjory(
+  v : Value,
+  sort_ : Value,
+  z : Value,
+  flg : Value,
+) -> Value raise
 
 ///|
 /// defun desmjy -- hypgeo.lisp:3219
@@ -17190,7 +21896,13 @@ declare fn lt1j(rest_ : Value, arg : Value, index : Value) -> Value raise
 
 ///|
 /// defun lt2j -- hypgeo.lisp:3335
-declare fn lt2j(rest_ : Value, arg1 : Value, arg2 : Value, index1 : Value, index2 : Value) -> Value raise
+declare fn lt2j(
+  rest_ : Value,
+  arg1 : Value,
+  arg2 : Value,
+  index1 : Value,
+  index2 : Value,
+) -> Value raise
 
 ///|
 /// defun lt1j^2 -- hypgeo.lisp:3343
@@ -17198,7 +21910,11 @@ declare fn lt1j_hat2(rest_ : Value, arg : Value, index : Value) -> Value raise
 
 ///|
 /// defun lt1gamma-incomplete-lower -- hypgeo.lisp:3363
-declare fn lt1gamma_incomplete_lower(rest_ : Value, arg1 : Value, arg2 : Value) -> Value raise
+declare fn lt1gamma_incomplete_lower(
+  rest_ : Value,
+  arg1 : Value,
+  arg2 : Value,
+) -> Value raise
 
 ///|
 /// defun lt1m -- hypgeo.lisp:3367
@@ -17230,23 +21946,41 @@ declare fn lt1e(rest_ : Value, arg : Value) -> Value raise
 
 ///|
 /// defun lt1hstruve -- hypgeo.lisp:3395
-declare fn lt1hstruve(rest_ : Value, arg1 : Value, index1 : Value) -> Value raise
+declare fn lt1hstruve(
+  rest_ : Value,
+  arg1 : Value,
+  index1 : Value,
+) -> Value raise
 
 ///|
 /// defun lt1lstruve -- hypgeo.lisp:3399
-declare fn lt1lstruve(rest_ : Value, arg1 : Value, index1 : Value) -> Value raise
+declare fn lt1lstruve(
+  rest_ : Value,
+  arg1 : Value,
+  index1 : Value,
+) -> Value raise
 
 ///|
 /// defun lt1s -- hypgeo.lisp:3403
-declare fn lt1s(rest_ : Value, arg1 : Value, index1 : Value, index2 : Value) -> Value raise
+declare fn lt1s(
+  rest_ : Value,
+  arg1 : Value,
+  index1 : Value,
+  index2 : Value,
+) -> Value raise
 
 ///|
 /// defun lt-ltp -- hypgeo.lisp:3418
-declare fn lt_ltp(flg : Value, rest_ : Value, arg : Value, index : Value) -> Value raise
+declare fn lt_ltp(
+  flg : Value,
+  rest_ : Value,
+  arg : Value,
+  index : Value,
+) -> Value raise
 
 ///|
 /// defun ref -- hypgeo.lisp:3451
-declare fn ref(flg : Value, index : Value, arg : Value) -> Value raise
+declare fn ref_(flg : Value, index : Value, arg : Value) -> Value raise
 
 ///|
 /// defun ref-fpq -- hypgeo.lisp:3483
@@ -17338,7 +22072,13 @@ declare fn f19cond(a : Value, m : Value, l1 : Value, l2 : Value) -> Value raise
 
 ///|
 /// defun f19p220-simp -- hypgeo.lisp:3869
-declare fn f19p220_simp(s : Value, l1 : Value, l2 : Value, cf : Value, k : Value) -> Value raise
+declare fn f19p220_simp(
+  s : Value,
+  l1 : Value,
+  l2 : Value,
+  cf : Value,
+  k : Value,
+) -> Value raise
 
 ///|
 /// defun addarglist -- hypgeo.lisp:3881
@@ -17346,7 +22086,11 @@ declare fn addarglist(s : Value, k : Value) -> Value raise
 
 ///|
 /// defun m2-d*x^m*%e^a*x -- hypgeo.lisp:3894
-declare fn m2_d_starx_hatm_star_pcte_hata_starx(expr : Value, var2 : Value, par : Value) -> Value raise
+declare fn m2_d_starx_hatm_star_pcte_hata_starx(
+  expr : Value,
+  var2 : Value,
+  par : Value,
+) -> Value raise
 
 ///|
 /// defun m2-f+c -- hypgeo.lisp:3906
@@ -17382,7 +22126,12 @@ declare fn f50cond(a : Value, l : Value, v : Value) -> Value raise
 
 ///|
 /// defun f50p188-simp -- hypgeo.lisp:4044
-declare fn f50p188_simp(d : Value, u : Value, v : Value, a : Value) -> Value raise
+declare fn f50p188_simp(
+  d : Value,
+  u : Value,
+  v : Value,
+  a : Value,
+) -> Value raise
 
 ///|
 /// defun exponentiate -- laplac.lisp:25
@@ -17406,11 +22155,21 @@ declare fn remlaplace(e : Value) -> Value raise
 
 ///|
 /// defun laplace -- laplac.lisp:60
-declare fn laplace(fun : Value, time_var : Value, parm : Value, dvar? : Value = Nil) -> Value raise
+declare fn laplace(
+  fun : Value,
+  time_var : Value,
+  parm : Value,
+  dvar~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun check-call-to-$specint -- laplac.lisp:124
-declare fn check_call_to__dolspecint(result : Value, fun : Value, time_var : Value, parm : Value) -> Value raise
+declare fn check_call_to__dolspecint(
+  result : Value,
+  fun : Value,
+  time_var : Value,
+  parm : Value,
+) -> Value raise
 
 ///|
 /// defun laplus -- laplac.lisp:147
@@ -17422,11 +22181,21 @@ declare fn laptimes(fun : Value, time_var : Value, parm : Value) -> Value raise
 
 ///|
 /// defun lapexpt -- laplac.lisp:186
-declare fn lapexpt(fun : Value, rest_ : Value, time_var : Value, parm : Value) -> Value raise
+declare fn lapexpt(
+  fun : Value,
+  rest_ : Value,
+  time_var : Value,
+  parm : Value,
+) -> Value raise
 
 ///|
 /// defun mydefint -- laplac.lisp:330
-declare fn mydefint(f : Value, x : Value, a : Value, parm : Value) -> Value raise
+declare fn mydefint(
+  f : Value,
+  x : Value,
+  a : Value,
+  parm : Value,
+) -> Value raise
 
 ///|
 /// defun createname -- laplac.lisp:350
@@ -17434,7 +22203,12 @@ declare fn createname(head : Value, tail : Value) -> Value raise
 
 ///|
 /// defun hackit -- laplac.lisp:354
-declare fn hackit(exponent : Value, rest_ : Value, time_var : Value, parm : Value) -> Value raise
+declare fn hackit(
+  exponent : Value,
+  rest_ : Value,
+  time_var : Value,
+  parm : Value,
+) -> Value raise
 
 ///|
 /// defun afixsign -- laplac.lisp:363
@@ -17442,23 +22216,52 @@ declare fn afixsign(funct : Value, signswitch : Value) -> Value raise
 
 ///|
 /// defun lapshift -- laplac.lisp:368
-declare fn lapshift(fun : Value, rest_ : Value, time_var : Value, parm : Value) -> Value raise
+declare fn lapshift(
+  fun : Value,
+  rest_ : Value,
+  time_var : Value,
+  parm : Value,
+) -> Value raise
 
 ///|
 /// defun mostpart -- laplac.lisp:385
-declare fn mostpart(f : Value, parm : Value, sign : Value, a : Value, b : Value) -> Value raise
+declare fn mostpart(
+  f : Value,
+  parm : Value,
+  sign : Value,
+  a : Value,
+  b : Value,
+) -> Value raise
 
 ///|
 /// defun compose -- laplac.lisp:397
-declare fn compose(fun : Value, parm : Value, whichsign : Value, a : Value, b : Value) -> Value raise
+declare fn compose(
+  fun : Value,
+  parm : Value,
+  whichsign : Value,
+  a : Value,
+  b : Value,
+) -> Value raise
 
 ///|
 /// defun lapsin -- laplac.lisp:410
-declare fn lapsin(fun : Value, rest_ : Value, trigswitch : Value, time_var : Value, parm : Value) -> Value raise
+declare fn lapsin(
+  fun : Value,
+  rest_ : Value,
+  trigswitch : Value,
+  time_var : Value,
+  parm : Value,
+) -> Value raise
 
 ///|
 /// defun lapsinh -- laplac.lisp:452
-declare fn lapsinh(fun : Value, rest_ : Value, switch : Value, time_var : Value, parm : Value) -> Value raise
+declare fn lapsinh(
+  fun : Value,
+  rest_ : Value,
+  switch : Value,
+  time_var : Value,
+  parm : Value,
+) -> Value raise
 
 ///|
 /// defun laplog -- laplac.lisp:479
@@ -17470,11 +22273,21 @@ declare fn raiseup(fbase : Value, exponent : Value) -> Value raise
 
 ///|
 /// defun laphstep -- laplac.lisp:498
-declare fn laphstep(fun : Value, rest_ : Value, time_var : Value, parm : Value) -> Value raise
+declare fn laphstep(
+  fun : Value,
+  rest_ : Value,
+  time_var : Value,
+  parm : Value,
+) -> Value raise
 
 ///|
 /// defun lapdelta -- laplac.lisp:527
-declare fn lapdelta(fun : Value, rest_ : Value, time_var : Value, parm : Value) -> Value raise
+declare fn lapdelta(
+  fun : Value,
+  rest_ : Value,
+  time_var : Value,
+  parm : Value,
+) -> Value raise
 
 ///|
 /// defun laperf -- laplac.lisp:549
@@ -17490,7 +22303,12 @@ declare fn lapdiff(fun : Value, time_var : Value, parm : Value) -> Value raise
 
 ///|
 /// defun lapint -- laplac.lisp:645
-declare fn lapint(fun : Value, time_var : Value, parm : Value, dvar : Value) -> Value raise
+declare fn lapint(
+  fun : Value,
+  time_var : Value,
+  parm : Value,
+  dvar : Value,
+) -> Value raise
 
 ///|
 /// defmfun $ilt -- laplac.lisp:719
@@ -17502,19 +22320,48 @@ declare fn maxima_rationalp(le : Value, v : Value) -> Value raise
 
 ///|
 /// defun ilt0 -- laplac.lisp:746
-declare fn ilt0(exp_ : Value, ils : Value, ilt : Value, s_var : Value) -> Value raise
+declare fn ilt0(
+  exp_ : Value,
+  ils : Value,
+  ilt : Value,
+  s_var : Value,
+) -> Value raise
 
 ///|
 /// defun ilt1 -- laplac.lisp:815
-declare fn ilt1(p : Value, q : Value, k : Value, laplac_ratform : Value, ils : Value, ilt : Value, s_var : Value) -> Value raise
+declare fn ilt1(
+  p : Value,
+  q : Value,
+  k : Value,
+  laplac_ratform : Value,
+  ils : Value,
+  ilt : Value,
+  s_var : Value,
+) -> Value raise
 
 ///|
 /// defun ilt2 -- laplac.lisp:826
-declare fn ilt2(p : Value, k : Value, laplac_ratform : Value, ils : Value, ilt : Value, z : Value, q : Value, s_var : Value) -> Value raise
+declare fn ilt2(
+  p : Value,
+  k : Value,
+  laplac_ratform : Value,
+  ils : Value,
+  ilt : Value,
+  z : Value,
+  q : Value,
+  s_var : Value,
+) -> Value raise
 
 ///|
 /// defun ilt3 -- laplac.lisp:892
-declare fn ilt3(p : Value, laplac_ratform : Value, ils : Value, ilt : Value, q : Value, s_var : Value) -> Value raise
+declare fn ilt3(
+  p : Value,
+  laplac_ratform : Value,
+  ils : Value,
+  ilt : Value,
+  q : Value,
+  s_var : Value,
+) -> Value raise
 
 ///|
 /// defun sqrt1-x^2 -- trigi.lisp:19
@@ -17546,7 +22393,11 @@ declare fn domain_error(x : Value, f : Value) -> Value raise
 
 ///|
 /// defun handle-%piargs-trig -- trigi.lisp:51
-declare fn handle__pctpiargs_trig(form : Value, y : Value, name : Value) -> Value raise
+declare fn handle__pctpiargs_trig(
+  form : Value,
+  y : Value,
+  name : Value,
+) -> Value raise
 
 ///|
 /// defun maxima-branch-asin -- trigi.lisp:73
@@ -17598,7 +22449,11 @@ declare fn odd_function_reflect_nonzero(op : Value, x : Value) -> Value raise
 
 ///|
 /// defun apply-reflection-simp -- trigi.lisp:475
-declare fn apply_reflection_simp(op : Value, x : Value, b? : Value = t) -> Value raise
+declare fn apply_reflection_simp(
+  op : Value,
+  x : Value,
+  b~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun taylorize -- trigi.lisp:479
@@ -17614,11 +22469,19 @@ declare fn big_float_eval(op : Value, z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%sin -- trigi.lisp:530
-declare fn simp__pctsin(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctsin(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%cos -- trigi.lisp:553
-declare fn simp__pctcos(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcos(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun %piargs-sin/cos -- trigi.lisp:577
@@ -17626,7 +22489,11 @@ declare fn p_piargs_sin_slcos(x : Value) -> Value raise
 
 ///|
 /// defun filter-sum -- trigi.lisp:595
-declare fn filter_sum(pred : Value, form : Value, simp_flag : Value) -> Value raise
+declare fn filter_sum(
+  pred : Value,
+  form : Value,
+  simp_flag : Value,
+) -> Value raise
 
 ///|
 /// defun get-const-or-int-terms -- trigi.lisp:613
@@ -17642,11 +22509,19 @@ declare fn has_const_or_int_term(form : Value, var_ : Value) -> Value raise
 
 ///|
 /// simplifier simp-%tan -- trigi.lisp:639
-declare fn simp__pcttan(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcttan(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%cot -- trigi.lisp:662
-declare fn simp__pctcot(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcot(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun %piargs-tan/cot -- trigi.lisp:692
@@ -17654,11 +22529,19 @@ declare fn p_piargs_tan_slcot(x : Value) -> Value raise
 
 ///|
 /// simplifier simp-%csc -- trigi.lisp:733
-declare fn simp__pctcsc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcsc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%sec -- trigi.lisp:761
-declare fn simp__pctsec(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctsec(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun %piargs-csc/sec -- trigi.lisp:788
@@ -17666,7 +22549,11 @@ declare fn p_piargs_csc_slsec(x : Value) -> Value raise
 
 ///|
 /// simplifier simp-%atan -- trigi.lisp:805
-declare fn simp__pctatan(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctatan(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun %piargs -- trigi.lisp:858
@@ -17770,79 +22657,155 @@ declare fn initialize_atan2_hashtable() -> Value raise
 
 ///|
 /// simplifier simp-%atan2 -- trigi.lisp:1131
-declare fn simp__pctatan2(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctatan2(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun hyperbolic-of-inverse -- trigo.lisp:28
-declare fn hyperbolic_of_inverse(fun : Value, invfun : Value, x : Value) -> Value raise
+declare fn hyperbolic_of_inverse(
+  fun : Value,
+  invfun : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%sinh -- trigo.lisp:66
-declare fn simp__pctsinh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctsinh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%cosh -- trigo.lisp:81
-declare fn simp__pctcosh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcosh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%tanh -- trigo.lisp:96
-declare fn simp__pcttanh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcttanh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%coth -- trigo.lisp:111
-declare fn simp__pctcoth(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcoth(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%csch -- trigo.lisp:128
-declare fn simp__pctcsch(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctcsch(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%sech -- trigo.lisp:145
-declare fn simp__pctsech(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctsech(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%asin -- trigo.lisp:162
-declare fn simp__pctasin(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctasin(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%acos -- trigo.lisp:207
-declare fn simp__pctacos(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctacos(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%acot -- trigo.lisp:250
-declare fn simp__pctacot(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctacot(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%acsc -- trigo.lisp:281
-declare fn simp__pctacsc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctacsc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%asec -- trigo.lisp:309
-declare fn simp__pctasec(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctasec(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%asinh -- trigo.lisp:335
-declare fn simp__pctasinh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctasinh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%acosh -- trigo.lisp:348
-declare fn simp__pctacosh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctacosh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%atanh -- trigo.lisp:358
-declare fn simp__pctatanh(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctatanh(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%acoth -- trigo.lisp:372
-declare fn simp__pctacoth(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctacoth(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%acsch -- trigo.lisp:385
-declare fn simp__pctacsch(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctacsch(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%asech -- trigo.lisp:398
-declare fn simp__pctasech(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctasech(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defmfun $trigexpand -- trigo.lisp:411
@@ -17854,7 +22817,13 @@ declare fn trigexpand(op : Value, arg : Value) -> Value raise
 
 ///|
 /// defun sin/cos-plus -- trigo.lisp:446
-declare fn sin_slcos_plus(l : Value, n : Value, f1 : Value, f2 : Value, flag : Value) -> Value raise
+declare fn sin_slcos_plus(
+  l : Value,
+  n : Value,
+  f1 : Value,
+  f2 : Value,
+  flag : Value,
+) -> Value raise
 
 ///|
 /// defun tan-plus -- trigo.lisp:455
@@ -17866,35 +22835,83 @@ declare fn cot_plus(l : Value, f : Value, flag : Value) -> Value raise
 
 ///|
 /// defun csc/sec-plus -- trigo.lisp:473
-declare fn csc_slsec_plus(l : Value, n : Value, f1 : Value, f2 : Value, flag : Value) -> Value raise
+declare fn csc_slsec_plus(
+  l : Value,
+  n : Value,
+  f1 : Value,
+  f2 : Value,
+  flag : Value,
+) -> Value raise
 
 ///|
 /// defun sin/cos-times -- trigo.lisp:480
-declare fn sin_slcos_times(l : Value, m : Value, n : Value, f1 : Value, f2 : Value, flag : Value) -> Value raise
+declare fn sin_slcos_times(
+  l : Value,
+  m : Value,
+  n : Value,
+  f1 : Value,
+  f2 : Value,
+  flag : Value,
+) -> Value raise
 
 ///|
 /// defun tan-times -- trigo.lisp:494
-declare fn tan_times(l : Value, n : Value, f : Value, flag : Value) -> Value raise
+declare fn tan_times(
+  l : Value,
+  n : Value,
+  f : Value,
+  flag : Value,
+) -> Value raise
 
 ///|
 /// defun cot-times -- trigo.lisp:510
-declare fn cot_times(l : Value, n : Value, f : Value, flag : Value) -> Value raise
+declare fn cot_times(
+  l : Value,
+  n : Value,
+  f : Value,
+  flag : Value,
+) -> Value raise
 
 ///|
 /// defun csc/sec-times -- trigo.lisp:524
-declare fn csc_slsec_times(l : Value, m : Value, n : Value, f1 : Value, f2 : Value, flag : Value) -> Value raise
+declare fn csc_slsec_times(
+  l : Value,
+  m : Value,
+  n : Value,
+  f1 : Value,
+  f2 : Value,
+  flag : Value,
+) -> Value raise
 
 ///|
 /// defun mpc -- trigo.lisp:529
-declare fn mpc(dl : Value, ul : Value, result : Value, f1 : Value, f2 : Value, di : Value, ui : Value) -> Value raise
+declare fn mpc(
+  dl : Value,
+  ul : Value,
+  result : Value,
+  f1 : Value,
+  f2 : Value,
+  di : Value,
+  ui : Value,
+) -> Value raise
 
 ///|
 /// defun mpc1 -- trigo.lisp:539
-declare fn mpc1(dl : Value, ul : Value, result : Value, f : Value, di : Value, ui : Value) -> Value raise
+declare fn mpc1(
+  dl : Value,
+  ul : Value,
+  result : Value,
+  f : Value,
+  di : Value,
+  ui : Value,
+) -> Value raise
 
 ///|
 /// defmfun $trigreduce -- trgred.lisp:64
-declare fn d_trigreduce(exp_ : Value, var_? : Value = q_n_starnovar) -> Value raise
+declare fn d_trigreduce(
+  exp_ : Value,
+  var_~ : Value = q_n_starnovar,
+) -> Value raise
 
 ///|
 /// defun sp1 -- trgred.lisp:74
@@ -17930,7 +22947,12 @@ declare fn sp1add(e : Value) -> Value raise
 
 ///|
 /// defun sp1addbuc -- trgred.lisp:318
-declare fn sp1addbuc(f : Value, arg : Value, n : Value, b : Value) -> Value raise
+declare fn sp1addbuc(
+  f : Value,
+  arg : Value,
+  n : Value,
+  b : Value,
+) -> Value raise
 
 ///|
 /// defun sp1putbuc -- trgred.lisp:325
@@ -17962,7 +22984,12 @@ declare fn sp1sincos2(arg : Value, l : Value, trig : Value) -> Value raise
 
 ///|
 /// defun sp1sincos1 -- trgred.lisp:411
-declare fn sp1sincos1(s : Value, l : Value, arg : Value, trig : Value) -> Value raise
+declare fn sp1sincos1(
+  s : Value,
+  l : Value,
+  arg : Value,
+  trig : Value,
+) -> Value raise
 
 ///|
 /// defun sp1addto -- trgred.lisp:446
@@ -17983,7 +23010,7 @@ declare fn non_negative_split(terms : Value) -> (Value, Value) raise
 
 ///|
 /// defun sp1log -- trgred.lisp:502
-declare fn sp1log(e : Value, no_recurse? : Value = Nil) -> Value raise
+declare fn sp1log(e : Value, no_recurse~ : Value = Nil) -> Value raise
 
 ///|
 /// defun sp1log2 -- trgred.lisp:557
@@ -17995,7 +23022,11 @@ declare fn sp1trig(e : Value) -> Value raise
 
 ///|
 /// defun expand-trig-of-sum -- trgred.lisp:586
-declare fn expand_trig_of_sum(trigfun : Value, a : Value, b : Value) -> Value raise
+declare fn expand_trig_of_sum(
+  trigfun : Value,
+  a : Value,
+  b : Value,
+) -> Value raise
 
 ///|
 /// defun sp1trigex -- trgred.lisp:598
@@ -18027,11 +23058,21 @@ declare fn cosh_hatn(p_n : Value, v : Value) -> Value raise
 
 ///|
 /// defun sc^n -- trgred.lisp:673
-declare fn sc_hatn(p_n : Value, v : Value, fn_ : Value, fl : Value, coef : Value) -> Value raise
+declare fn sc_hatn(
+  p_n : Value,
+  v : Value,
+  fn_ : Value,
+  fl : Value,
+  coef : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%li -- specfn.lisp:41
-declare fn simp__pctli(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctli(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun lisimp-negative-integer -- specfn.lisp:85
@@ -18055,7 +23096,11 @@ declare fn exp_dolli_fun(pw : Value, subl : Value, l : Value) -> Value raise
 
 ///|
 /// defun li-asymptotic-expansion -- specfn.lisp:205
-declare fn li_asymptotic_expansion(pw : Value, s : Value, z : Value) -> Value raise
+declare fn li_asymptotic_expansion(
+  pw : Value,
+  s : Value,
+  z : Value,
+) -> Value raise
 
 ///|
 /// defun cheby -- specfn.lisp:220
@@ -18087,7 +23132,11 @@ declare fn pole_err(exp_ : Value) -> Value raise
 
 ///|
 /// simplifier simp-%psi -- specfn.lisp:319
-declare fn simp__pctpsi(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctpsi(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun expgam-fun -- specfn.lisp:507
@@ -18099,7 +23148,12 @@ declare fn expplygam_funs(pw : Value, subl : Value, l : Value) -> Value raise
 
 ///|
 /// defun rcplygam -- specfn.lisp:544
-declare fn rcplygam(k : Value, sf_sign : Value, subl : Value, sf_last : Value) -> Value raise
+declare fn rcplygam(
+  k : Value,
+  sf_sign : Value,
+  subl : Value,
+  sf_last : Value,
+) -> Value raise
 
 ///|
 /// defun plygam-ord -- specfn.lisp:554
@@ -18119,7 +23173,11 @@ declare fn plygam_const(a : Value, arg : Value, func : Value) -> Value raise
 
 ///|
 /// simplifier simp-%lambert_w -- specfn.lisp:665
-declare fn simp__pctlambert_w(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctlambert_w(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun init-lambert-w-k -- specfn.lisp:696
@@ -18139,7 +23197,11 @@ declare fn bf_lambert_branch_approx(z : Value) -> Value raise
 
 ///|
 /// defun bigfloat::lambert-w-k -- specfn.lisp:794
-declare fn bf_lambert_w_k(k : Value, z : Value, maxiter? : Value = Fix(50L)) -> Value raise
+declare fn bf_lambert_w_k(
+  k : Value,
+  z : Value,
+  maxiter~ : Value = Fix(50L),
+) -> Value raise
 
 ///|
 /// defun bigfloat::bfloat-init-lambert-w-k -- specfn.lisp:817
@@ -18151,11 +23213,19 @@ declare fn bf_check_lambert_w_k(k : Value, w : Value, z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%generalized_lambert_w -- specfn.lisp:906
-declare fn simp__pctgeneralized_lambert_w(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctgeneralized_lambert_w(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%kbateman -- specfn.lisp:942
-declare fn simp__pctkbateman(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctkbateman(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::li-using-powers-of-log -- specfn.lisp:986
@@ -18196,11 +23266,21 @@ declare fn get_array_pointer(symbol : Value) -> Value raise
 
 ///|
 /// defun solcoef -- mat.lisp:37
-declare fn solcoef(m : Value, n_starc : Value, varl : Value, flag : Value) -> Value raise
+declare fn solcoef(
+  m : Value,
+  n_starc : Value,
+  varl : Value,
+  flag : Value,
+) -> Value raise
 
 ///|
 /// defun formx -- mat.lisp:54
-declare fn formx(flag : Value, nam : Value, eql_ : Value, varl : Value) -> Value raise
+declare fn formx(
+  flag : Value,
+  nam : Value,
+  eql_ : Value,
+  varl : Value,
+) -> Value raise
 
 ///|
 /// defun dependsall -- mat.lisp:81
@@ -18256,11 +23336,23 @@ declare fn recoverorder2() -> Value raise
 
 ///|
 /// defun moverow -- mat.lisp:328
-declare fn moverow(ax : Value, ear_n : Value, ear_m : Value, i : Value, j : Value) -> Value raise
+declare fn moverow(
+  ax : Value,
+  ear_n : Value,
+  ear_m : Value,
+  i : Value,
+  j : Value,
+) -> Value raise
 
 ///|
 /// defun movecol -- mat.lisp:332
-declare fn movecol(ax : Value, ear_n : Value, ear_m : Value, i : Value, j : Value) -> Value raise
+declare fn movecol(
+  ax : Value,
+  ear_n : Value,
+  ear_m : Value,
+  i : Value,
+  j : Value,
+) -> Value raise
 
 ///|
 /// defun complexity -- mat.lisp:343
@@ -18268,15 +23360,30 @@ declare fn complexity(exp_ : Value) -> Value raise
 
 ///|
 /// defun complexity/row -- mat.lisp:349
-declare fn complexity_slrow(ax : Value, i : Value, j1 : Value, j2 : Value) -> Value raise
+declare fn complexity_slrow(
+  ax : Value,
+  i : Value,
+  j1 : Value,
+  j2 : Value,
+) -> Value raise
 
 ///|
 /// defun complexity/col -- mat.lisp:354
-declare fn complexity_slcol(ax : Value, j : Value, i1 : Value, i2 : Value) -> Value raise
+declare fn complexity_slcol(
+  ax : Value,
+  j : Value,
+  i1 : Value,
+  i2 : Value,
+) -> Value raise
 
 ///|
 /// defun zerop/row -- mat.lisp:359
-declare fn zerop_slrow(ax : Value, i : Value, j1 : Value, j2 : Value) -> Value raise
+declare fn zerop_slrow(
+  ax : Value,
+  i : Value,
+  j1 : Value,
+  j2 : Value,
+) -> Value raise
 
 ///|
 /// defun pivot -- mat.lisp:365
@@ -18565,7 +23672,12 @@ declare fn d_row(mat : Value, m : Value) -> Value raise
 
 ///|
 /// defmfun $setelmx -- matrix.lisp:607
-declare fn d_setelmx(elm : Value, m : Value, n : Value, mat : Value) -> Value raise
+declare fn d_setelmx(
+  elm : Value,
+  m : Value,
+  n : Value,
+  mat : Value,
+) -> Value raise
 
 ///|
 /// defmfun $transpose -- matrix.lisp:624
@@ -18593,11 +23705,22 @@ declare fn tmdet(a4 : Value, ear_n : Value) -> Value raise
 
 ///|
 /// defun tmlin -- linnew.lisp:76
-declare fn tmlin(a4 : Value, ear_n : Value, m : Value, nx : Value) -> Value raise
+declare fn tmlin(
+  a4 : Value,
+  ear_n : Value,
+  m : Value,
+  nx : Value,
+) -> Value raise
 
 ///|
 /// defun tminor -- linnew.lisp:107
-declare fn tminor(a4 : Value, ear_n : Value, k : Value, index : Value, jright : Value) -> Value raise
+declare fn tminor(
+  a4 : Value,
+  ear_n : Value,
+  k : Value,
+  index : Value,
+  jright : Value,
+) -> Value raise
 
 ///|
 /// defun extract -- linnew.lisp:148
@@ -18621,7 +23744,12 @@ declare fn tmerge(vars : Value, outvars : Value) -> Value raise
 
 ///|
 /// defmfun $tmlin -- linnew.lisp:263
-declare fn d_tmlin(ear_aa : Value, ear_n : Value, m : Value, nx : Value) -> Value raise
+declare fn d_tmlin(
+  ear_aa : Value,
+  ear_n : Value,
+  m : Value,
+  nx : Value,
+) -> Value raise
 
 ///|
 /// defun tmkill -- linnew.lisp:280
@@ -18681,11 +23809,29 @@ declare fn tmexchange(rowcol : Value, i : Value, j : Value) -> Value raise
 
 ///|
 /// defun tmpermute -- linnew.lisp:590
-declare fn tmpermute(ax : Value, ear_n : Value, m : Value, rbias : Value, cbias : Value, indexlist : Value, nm : Value, flag : Value) -> Value raise
+declare fn tmpermute(
+  ax : Value,
+  ear_n : Value,
+  m : Value,
+  rbias : Value,
+  cbias : Value,
+  indexlist : Value,
+  nm : Value,
+  flag : Value,
+) -> Value raise
 
 ///|
 /// defun tmmove -- linnew.lisp:614
-declare fn tmmove(ax : Value, ear_n : Value, m : Value, rbias : Value, cbias : Value, i : Value, j : Value, flag : Value) -> Value raise
+declare fn tmmove(
+  ax : Value,
+  ear_n : Value,
+  m : Value,
+  rbias : Value,
+  cbias : Value,
+  i : Value,
+  j : Value,
+  flag : Value,
+) -> Value raise
 
 ///|
 /// defun tmsymetricp -- linnew.lisp:630
@@ -18693,7 +23839,12 @@ declare fn tmsymetricp(a3 : Value, ear_n : Value) -> Value raise
 
 ///|
 /// defun tmlattice -- linnew.lisp:652
-declare fn tmlattice(a3 : Value, xrow : Value, xcol : Value, ear_n : Value) -> Value raise
+declare fn tmlattice(
+  a3 : Value,
+  xrow : Value,
+  xcol : Value,
+  ear_n : Value,
+) -> Value raise
 
 ///|
 /// defun tmlattice1 -- linnew.lisp:678
@@ -18721,7 +23872,13 @@ declare fn tmmaxp(i : Value) -> Value raise
 
 ///|
 /// defun tmunpivot -- linnew.lisp:779
-declare fn tmunpivot(a3 : Value, ear_row : Value, ear_col : Value, ear_n : Value, m : Value) -> Value raise
+declare fn tmunpivot(
+  a3 : Value,
+  ear_row : Value,
+  ear_col : Value,
+  ear_n : Value,
+  m : Value,
+) -> Value raise
 
 ///|
 /// defun sprdet -- sprdet.lisp:20
@@ -18825,15 +23982,35 @@ declare fn stora(ax : Value, m : Value, ei : Value, r : Value) -> Value raise
 
 ///|
 /// defun prodhk -- newinv.lisp:51
-declare fn prodhk(ax : Value, ri : Value, d : Value, r : Value, m : Value) -> Value raise
+declare fn prodhk(
+  ax : Value,
+  ri : Value,
+  d : Value,
+  r : Value,
+  m : Value,
+) -> Value raise
 
 ///|
 /// defun obmtrx -- newinv.lisp:65
-declare fn obmtrx(ax : Value, r : Value, s : Value, i : Value, j : Value) -> Value raise
+declare fn obmtrx(
+  ax : Value,
+  r : Value,
+  s : Value,
+  i : Value,
+  j : Value,
+) -> Value raise
 
 ///|
 /// defun bmhk -- newinv.lisp:84
-declare fn bmhk(ax : Value, da : Value, b : Value, nc : Value, c0 : Value, detl : Value, n_starr0 : Value) -> Value raise
+declare fn bmhk(
+  ax : Value,
+  da : Value,
+  b : Value,
+  nc : Value,
+  c0 : Value,
+  detl : Value,
+  n_starr0 : Value,
+) -> Value raise
 
 ///|
 /// defun newinv -- newinv.lisp:107
@@ -18933,7 +24110,11 @@ declare fn proc__doltellsimpafter(l : Value) -> Value raise
 
 ///|
 /// defun announce-rule-firing -- matcom.lisp:579
-declare fn announce_rule_firing(rulename : Value, expr : Value, simplified_expr : Value) -> Value raise
+declare fn announce_rule_firing(
+  rulename : Value,
+  expr : Value,
+  simplified_expr : Value,
+) -> Value raise
 
 ///|
 /// defmspec $defrule -- matcom.lisp:584
@@ -18949,7 +24130,10 @@ declare fn definitely_so(e : Value) -> Value raise
 
 ///|
 /// defun getdec -- matcom.lisp:677
-declare fn getdec(pattern_variable : Value, match_against : Value) -> Value raise
+declare fn getdec(
+  pattern_variable : Value,
+  match_against : Value,
+) -> Value raise
 
 ///|
 /// defun compilematch -- matcom.lisp:716
@@ -19017,7 +24201,11 @@ declare fn part_plus(e : Value, p : Value, preds : Value) -> Value raise
 
 ///|
 /// defun part+-not-mplus -- matrun.lisp:157
-declare fn part_plus_not_mplus(e : Value, p : Value, preds : Value) -> Value raise
+declare fn part_plus_not_mplus(
+  e : Value,
+  p : Value,
+  preds : Value,
+) -> Value raise
 
 ///|
 /// defun part+-mplus -- matrun.lisp:160
@@ -19029,7 +24217,11 @@ declare fn part_star(e : Value, p : Value, preds : Value) -> Value raise
 
 ///|
 /// defun part*-not-mtimes -- matrun.lisp:203
-declare fn part_star_not_mtimes(e : Value, p : Value, preds : Value) -> Value raise
+declare fn part_star_not_mtimes(
+  e : Value,
+  p : Value,
+  preds : Value,
+) -> Value raise
 
 ///|
 /// defun part*-mtimes -- matrun.lisp:206
@@ -19041,7 +24233,11 @@ declare fn d_apply1(l : Value) -> Value raise
 
 ///|
 /// defun apply1 -- matrun.lisp:251
-declare fn apply1(expr : Value, n_starrule : Value, depth : Value) -> Value raise
+declare fn apply1(
+  expr : Value,
+  n_starrule : Value,
+  depth : Value,
+) -> Value raise
 
 ///|
 /// defmspec $applyb1 -- matrun.lisp:271
@@ -19097,7 +24293,11 @@ declare fn nisaddon(x : Value, llist : Value) -> Value raise
 
 ///|
 /// defun nistreebuilder -- nisimp.lisp:106
-declare fn nistreebuilder(tree : Value, perm : Value, function : Value) -> Value raise
+declare fn nistreebuilder(
+  tree : Value,
+  perm : Value,
+  function : Value,
+) -> Value raise
 
 ///|
 /// defun nisswcar -- nisimp.lisp:122
@@ -19173,11 +24373,19 @@ declare fn nisextract(x : Value) -> Value raise
 
 ///|
 /// defun nisargschecker -- nisimp.lisp:352
-declare fn nisargschecker(listargs : Value, treeargs : Value, argasslist : Value) -> Value raise
+declare fn nisargschecker(
+  listargs : Value,
+  treeargs : Value,
+  argasslist : Value,
+) -> Value raise
 
 ///|
 /// defun nisexpocheck -- nisimp.lisp:365
-declare fn nisexpocheck(listpower : Value, treepower : Value, argasslist : Value) -> Value raise
+declare fn nisexpocheck(
+  listpower : Value,
+  treepower : Value,
+  argasslist : Value,
+) -> Value raise
 
 ///|
 /// defun nisargmatch -- nisimp.lisp:387
@@ -19197,7 +24405,12 @@ declare fn d_tlimit(args : Value) -> Value raise
 
 ///|
 /// defmfun $tldefint -- tlimit.lisp:57
-declare fn d_tldefint(exp_ : Value, var_ : Value, ll : Value, ul : Value) -> Value raise
+declare fn d_tldefint(
+  exp_ : Value,
+  var_ : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun tlimp -- tlimit.lisp:71
@@ -19213,15 +24426,30 @@ declare fn atan2_to_atan(e : Value) -> Value raise
 
 ///|
 /// defun has-complex-singular-log-p -- tlimit.lisp:110
-declare fn has_complex_singular_log_p(expr : Value, var_ : Value, pt : Value) -> Value raise
+declare fn has_complex_singular_log_p(
+  expr : Value,
+  var_ : Value,
+  pt : Value,
+) -> Value raise
 
 ///|
 /// defun tlimit-taylor -- tlimit.lisp:145
-declare fn tlimit_taylor(e : Value, x : Value, pt : Value, n : Value, d? : Value = Fix(0L)) -> Value raise
+declare fn tlimit_taylor(
+  e : Value,
+  x : Value,
+  pt : Value,
+  n : Value,
+  d~ : Value = Fix(0L),
+) -> Value raise
 
 ///|
 /// defun taylim -- tlimit.lisp:192
-declare fn taylim(e : Value, var_ : Value, val : Value, flag? : Value = Nil) -> Value raise
+declare fn taylim(
+  e : Value,
+  var_ : Value,
+  val : Value,
+  flag~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun limit-method-think -- tlimit.lisp:244
@@ -19233,7 +24461,11 @@ declare fn liminv_new_val(val : Value) -> Value raise
 
 ///|
 /// defun limit-method-reciprocal-limit-point -- tlimit.lisp:254
-declare fn limit_method_reciprocal_limit_point(e : Value, var_ : Value, val : Value) -> Value raise
+declare fn limit_method_reciprocal_limit_point(
+  e : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun successful-limit-result-p -- tlimit.lisp:266
@@ -19241,7 +24473,12 @@ declare fn successful_limit_result_p(ans : Value) -> Value raise
 
 ///|
 /// defun limit-by-methods -- tlimit.lisp:279
-declare fn limit_by_methods(e : Value, x : Value, pt : Value, methods : Value) -> Value raise
+declare fn limit_by_methods(
+  e : Value,
+  x : Value,
+  pt : Value,
+  methods : Value,
+) -> Value raise
 
 ///|
 /// defun power-of-x-p -- tlimit.lisp:320
@@ -19285,11 +24522,19 @@ declare fn limit_list(exp1 : Value, rest_ : Value) -> Value raise
 
 ///|
 /// defun limit-context -- limit.lisp:275
-declare fn limit_context(var_ : Value, val : Value, direction : Value) -> Value raise
+declare fn limit_context(
+  var_ : Value,
+  val : Value,
+  direction : Value,
+) -> Value raise
 
 ///|
 /// defun make-limit-assumptions -- limit.lisp:284
-declare fn make_limit_assumptions(var_ : Value, val : Value, direction : Value) -> Value raise
+declare fn make_limit_assumptions(
+  var_ : Value,
+  val : Value,
+  direction : Value,
+) -> Value raise
 
 ///|
 /// defun restore-assumptions -- limit.lisp:304
@@ -19297,7 +24542,12 @@ declare fn restore_assumptions() -> Value raise
 
 ///|
 /// defun both-side -- limit.lisp:319
-declare fn both_side(exp_ : Value, var_ : Value, val : Value, preserve? : Value = Nil) -> Value raise
+declare fn both_side(
+  exp_ : Value,
+  var_ : Value,
+  val : Value,
+  preserve~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun limunknown -- limit.lisp:351
@@ -19337,7 +24587,10 @@ declare fn count_atoms_matching(predicate : Value, expr : Value) -> Value raise
 
 ///|
 /// defun simpinf-ic -- limit.lisp:513
-declare fn simpinf_ic(exp_ : Value, infinity_count? : Value = Nil) -> Value raise
+declare fn simpinf_ic(
+  exp_ : Value,
+  infinity_count~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun simpinf-times -- limit.lisp:565
@@ -19361,7 +24614,12 @@ declare fn has_float(e : Value) -> Value raise
 
 ///|
 /// defun limit -- limit.lisp:677
-declare fn limit(exp_ : Value, var_ : Value, val : Value, ear_i : Value) -> Value raise
+declare fn limit(
+  exp_ : Value,
+  var_ : Value,
+  val : Value,
+  ear_i : Value,
+) -> Value raise
 
 ///|
 /// defun root-order -- limit.lisp:721
@@ -19369,11 +24627,20 @@ declare fn root_order(e : Value, var_ : Value) -> Value raise
 
 ///|
 /// defun root-subst -- limit.lisp:742
-declare fn root_subst(e : Value, var_ : Value, k : Value, tvar : Value) -> Value raise
+declare fn root_subst(
+  e : Value,
+  var_ : Value,
+  k : Value,
+  tvar : Value,
+) -> Value raise
 
 ///|
 /// defun ratlim-in-root -- limit.lisp:759
-declare fn ratlim_in_root(exp_ : Value, var_ : Value, val : Value) -> Value raise
+declare fn ratlim_in_root(
+  exp_ : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun limitsimp -- limit.lisp:770
@@ -19429,7 +24696,12 @@ declare fn n_sl_hashalike(e : Value, f : Value) -> Value raise
 
 ///|
 /// defun limit2 -- limit.lisp:989
-declare fn limit2(n : Value, dn : Value, var_ : Value, val : Value) -> Value raise
+declare fn limit2(
+  n : Value,
+  dn : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun expfactorp -- limit.lisp:1097
@@ -19449,7 +24721,11 @@ declare fn unrat(exp_ : Value) -> Value raise
 
 ///|
 /// defun get-newexp&factors -- limit.lisp:1195
-declare fn get_newexp_ampfactors(exp_ : Value, degree : Value, var_ : Value) -> Value raise
+declare fn get_newexp_ampfactors(
+  exp_ : Value,
+  degree : Value,
+  var_ : Value,
+) -> Value raise
 
 ///|
 /// defun leading-coef -- limit.lisp:1223
@@ -19461,7 +24737,12 @@ declare fn ratdegree(rat : Value) -> Value raise
 
 ///|
 /// defun limfact2 -- limit.lisp:1231
-declare fn limfact2(n : Value, d : Value, var_ : Value, val : Value) -> Value raise
+declare fn limfact2(
+  n : Value,
+  d : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun operator-with-array-flag -- limit.lisp:1244
@@ -19485,7 +24766,12 @@ declare fn stirling0(e : Value) -> Value raise
 
 ///|
 /// defun gamma-incomplete-asymptotic -- limit.lisp:1324
-declare fn gamma_incomplete_asymptotic(e : Value, x : Value, pt : Value, n : Value) -> Value raise
+declare fn gamma_incomplete_asymptotic(
+  e : Value,
+  x : Value,
+  pt : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun stirling -- limit.lisp:1355
@@ -19590,7 +24876,11 @@ declare fn behavior(exp_ : Value, var_ : Value, val : Value) -> Value raise
 
 ///|
 /// defun behavior-all-same -- limit.lisp:1857
-declare fn behavior_all_same(exp_ : Value, var_ : Value, val : Value) -> Value raise
+declare fn behavior_all_same(
+  exp_ : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun behavior-expt -- limit.lisp:1865
@@ -19598,7 +24888,11 @@ declare fn behavior_expt(bas : Value, expo : Value) -> Value raise
 
 ///|
 /// defun behavior-by-diff -- limit.lisp:1878
-declare fn behavior_by_diff(exp_ : Value, var_ : Value, val : Value) -> Value raise
+declare fn behavior_by_diff(
+  exp_ : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun try-lhospital -- limit.lisp:1898
@@ -19644,7 +24938,10 @@ declare fn trig_right_placep(trig_type : Value, arg : Value) -> Value raise
 ///|
 /// defun remove-singularities -- limit.lisp:2089
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn remove_singularities(numer : Value, denom : Value) -> (Value, Value, Value) raise
+declare fn remove_singularities(
+  numer : Value,
+  denom : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun var-or-const -- limit.lisp:2138
@@ -19665,15 +24962,27 @@ declare fn inside_outside_unit_circle(e : Value) -> Value raise
 
 ///|
 /// defun bounded-away-from-zero -- limit.lisp:2211
-declare fn bounded_away_from_zero(e : Value, tiny_positive? : Value = Nil) -> Value raise
+declare fn bounded_away_from_zero(
+  e : Value,
+  tiny_positive~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun limit-ind-to-power -- limit.lisp:2222
-declare fn limit_ind_to_power(bas : Value, expo : Value, el : Value) -> Value raise
+declare fn limit_ind_to_power(
+  bas : Value,
+  expo : Value,
+  el : Value,
+) -> Value raise
 
 ///|
 /// defun simplimexpt -- limit.lisp:2285
-declare fn simplimexpt(bas : Value, expo : Value, bl : Value, el : Value) -> Value raise
+declare fn simplimexpt(
+  bas : Value,
+  expo : Value,
+  bl : Value,
+  el : Value,
+) -> Value raise
 
 ///|
 /// defun even1 -- limit.lisp:2443
@@ -19713,7 +25022,11 @@ declare fn simplimplus_term_ratio(term : Value, i : Value) -> Value raise
 
 ///|
 /// defun simplimplus-dominance -- limit.lisp:2877
-declare fn simplimplus_dominance(terms : Value, infl : Value, answer : Value) -> Value raise
+declare fn simplimplus_dominance(
+  terms : Value,
+  infl : Value,
+  answer : Value,
+) -> Value raise
 
 ///|
 /// defun simplimplus-with-finite -- limit.lisp:2930
@@ -19797,7 +25110,11 @@ declare fn notinvolve(exp_ : Value, nn_star : Value) -> Value raise
 
 ///|
 /// defun notinvolve-var -- limit.lisp:3084
-declare fn notinvolve_var(exp_ : Value, var1 : Value, nn_star : Value) -> Value raise
+declare fn notinvolve_var(
+  exp_ : Value,
+  var1 : Value,
+  nn_star : Value,
+) -> Value raise
 
 ///|
 /// defun sheur1 -- limit.lisp:3095
@@ -19813,7 +25130,13 @@ declare fn cpa(r1 : Value, r2 : Value, flag : Value) -> Value raise
 
 ///|
 /// defun cpa-indeterm -- limit.lisp:3160
-declare fn cpa_indeterm(ans : Value, d : Value, t1 : Value, t2 : Value, flag : Value) -> Value raise
+declare fn cpa_indeterm(
+  ans : Value,
+  d : Value,
+  t1 : Value,
+  t2 : Value,
+  flag : Value,
+) -> Value raise
 
 ///|
 /// defun add-up-deg -- limit.lisp:3178
@@ -19881,7 +25204,12 @@ declare fn cnv(expl : Value, val : Value) -> Value raise
 
 ///|
 /// defun pwtaylor -- limit.lisp:3483
-declare fn pwtaylor(exp_ : Value, var_ : Value, l : Value, terms : Value) -> Value raise
+declare fn pwtaylor(
+  exp_ : Value,
+  var_ : Value,
+  l : Value,
+  terms : Value,
+) -> Value raise
 
 ///|
 /// defun rdsget -- limit.lisp:3504
@@ -19929,7 +25257,13 @@ declare fn radlim(e : Value, n : Value, d : Value) -> Value raise
 
 ///|
 /// defun ratrad -- limit.lisp:3639
-declare fn ratrad(e : Value, n : Value, d : Value, nl : Value, dl : Value) -> Value raise
+declare fn ratrad(
+  e : Value,
+  n : Value,
+  d : Value,
+  nl : Value,
+  dl : Value,
+) -> Value raise
 
 ///|
 /// defun non-real-sign -- limit.lisp:3660
@@ -19953,19 +25287,35 @@ declare fn simplim_pctlimit(e : Value, x : Value, pt : Value) -> Value raise
 
 ///|
 /// defun simplim%unit_step -- limit.lisp:3779
-declare fn simplim_pctunit_step(e : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctunit_step(
+  e : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%conjugate -- limit.lisp:3792
-declare fn simplim_pctconjugate(e : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctconjugate(
+  e : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%imagpart -- limit.lisp:3799
-declare fn simplim_pctimagpart(e : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctimagpart(
+  e : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%realpart -- limit.lisp:3808
-declare fn simplim_pctrealpart(e : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctrealpart(
+  e : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun simplimfact -- limit.lisp:3818
@@ -19997,11 +25347,22 @@ declare fn simplimsc(exp_ : Value, fn_ : Value, arg : Value) -> Value raise
 
 ///|
 /// defun simplim%tan -- limit.lisp:4013
-declare fn simplim_pcttan(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pcttan(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun branch-cut-limit -- limit.lisp:4058
-declare fn branch_cut_limit(cut_part : Value, side : Value, value : Value, mirror : Value, var_ : Value, val : Value) -> Value raise
+declare fn branch_cut_limit(
+  cut_part : Value,
+  side : Value,
+  value : Value,
+  mirror : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%asinh -- limit.lisp:4066
@@ -20041,7 +25402,11 @@ declare fn simplim_pctli(expr : Value, x : Value, pt : Value) -> Value raise
 
 ///|
 /// defun simplim$psi -- limit.lisp:4333
-declare fn simplim_dolpsi(order : Value, arg : Value, val : Value) -> Value raise
+declare fn simplim_dolpsi(
+  order : Value,
+  arg : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%inverse_jacobi_ns -- limit.lisp:4358
@@ -20077,7 +25442,12 @@ declare fn lfibtophi(e : Value) -> Value raise
 
 ///|
 /// defmfun $ldefint -- limit.lisp:4415
-declare fn d_ldefint(exp_ : Value, var_ : Value, ll : Value, ul : Value) -> Value raise
+declare fn d_ldefint(
+  exp_ : Value,
+  var_ : Value,
+  ll : Value,
+  ul : Value,
+) -> Value raise
 
 ///|
 /// defun nounlimit -- limit.lisp:4425
@@ -20085,7 +25455,12 @@ declare fn nounlimit(exp_ : Value, var_ : Value, val : Value) -> Value raise
 
 ///|
 /// defun derivative-subst -- limit.lisp:4439
-declare fn derivative_subst(exp_ : Value, val : Value, var_ : Value, realvar : Value) -> Value raise
+declare fn derivative_subst(
+  exp_ : Value,
+  val : Value,
+  var_ : Value,
+  realvar : Value,
+) -> Value raise
 
 ///|
 /// defun oscip -- limit.lisp:4453
@@ -20121,15 +25496,28 @@ declare fn mrv_compare(a : Value, b : Value, var_ : Value) -> Value raise
 
 ///|
 /// defun mrv-rewrite -- limit.lisp:4586
-declare fn mrv_rewrite(exp_ : Value, omega : Value, var_ : Value, wsym : Value) -> Value raise
+declare fn mrv_rewrite(
+  exp_ : Value,
+  omega : Value,
+  var_ : Value,
+  wsym : Value,
+) -> Value raise
 
 ///|
 /// defun mrv-rewrite-logs -- limit.lisp:4617
-declare fn mrv_rewrite_logs(exp_ : Value, wsym : Value, logw : Value) -> Value raise
+declare fn mrv_rewrite_logs(
+  exp_ : Value,
+  wsym : Value,
+  logw : Value,
+) -> Value raise
 
 ///|
 /// defun mrv-leadterm -- limit.lisp:4636
-declare fn mrv_leadterm(exp_ : Value, var_ : Value, omega : Value) -> Value raise
+declare fn mrv_leadterm(
+  exp_ : Value,
+  var_ : Value,
+  omega : Value,
+) -> Value raise
 
 ///|
 /// defun mrv-moveup -- limit.lisp:4670
@@ -20201,7 +25589,12 @@ declare fn limitinf(exp_ : Value, var_ : Value) -> Value raise
 
 ///|
 /// defmfun $gruntz -- limit.lisp:4931
-declare fn d_gruntz(expr : Value, var_ : Value, val : Value, rest_ : Value) -> Value raise
+declare fn d_gruntz(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+  rest_ : Value,
+) -> Value raise
 
 ///|
 /// defun extra-simp -- limit.lisp:4975
@@ -20213,11 +25606,20 @@ declare fn resimp_extra_simp(e : Value) -> Value raise
 
 ///|
 /// defun gruntz1 -- limit.lisp:5048
-declare fn gruntz1(exp_ : Value, var_ : Value, val : Value, rest_ : Value) -> Value raise
+declare fn gruntz1(
+  exp_ : Value,
+  var_ : Value,
+  val : Value,
+  rest_ : Value,
+) -> Value raise
 
 ///|
 /// defun syntactic-substitute -- limit.lisp:5085
-declare fn syntactic_substitute(y : Value, x : Value, exp_ : Value) -> Value raise
+declare fn syntactic_substitute(
+  y : Value,
+  x : Value,
+  exp_ : Value,
+) -> Value raise
 
 ///|
 /// defun simplify-log-of-exp -- limit.lisp:5095
@@ -20265,7 +25667,11 @@ declare fn ceil(a : Value, b : Value) -> Value raise
 
 ///|
 /// defun sturmapc -- polyrz.lisp:87
-declare fn sturmapc(fn_ : Value, llist : Value, multiplicity : Value) -> Value raise
+declare fn sturmapc(
+  fn_ : Value,
+  llist : Value,
+  multiplicity : Value,
+) -> Value raise
 
 ///|
 /// defun findroots -- polyrz.lisp:93
@@ -20309,7 +25715,11 @@ declare fn makpoint(pt : Value) -> Value raise
 
 ///|
 /// defmfun $nroots -- polyrz.lisp:173
-declare fn d_nroots(exp_ : Value, l? : Value = q_d_minf, r? : Value = q_d_inf) -> Value raise
+declare fn d_nroots(
+  exp_ : Value,
+  l~ : Value = q_d_minf,
+  r~ : Value = q_d_inf,
+) -> Value raise
 
 ///|
 /// defun nroots -- polyrz.lisp:177
@@ -20405,7 +25815,12 @@ declare fn scale_sl() -> Value raise
 
 ///|
 /// defun cdivid-sl -- cpoly.lisp:434
-declare fn cdivid_sl(ar : Value, ai : Value, br : Value, bi : Value) -> Value raise
+declare fn cdivid_sl(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+) -> Value raise
 
 ///|
 /// defun cmod-sl -- cpoly.lisp:453
@@ -20457,7 +25872,12 @@ declare fn fpzerop(x : Value) -> Value raise
 
 ///|
 /// defun bf-cdivid-sl -- cpoly.lisp:882
-declare fn bf__cdivid_sl(ar : Value, ai : Value, br : Value, bi : Value) -> Value raise
+declare fn bf__cdivid_sl(
+  ar : Value,
+  ai : Value,
+  br : Value,
+  bi : Value,
+) -> Value raise
 
 ///|
 /// defun fpsqrt -- cpoly.lisp:903
@@ -20565,7 +25985,11 @@ declare fn ssolve(exp_ : Value, n_starvar : Value) -> Value raise
 
 ///|
 /// defun solve -- solve.lisp:209
-declare fn solve(n_starexp : Value, n_starvar : Value, mult : Value) -> Value raise
+declare fn solve(
+  n_starexp : Value,
+  n_starvar : Value,
+  mult : Value,
+) -> Value raise
 
 ///|
 /// defun float2rat -- solve.lisp:290
@@ -20573,7 +25997,11 @@ declare fn float2rat(exp_ : Value) -> Value raise
 
 ///|
 /// defun easy-cases -- solve.lisp:302
-declare fn easy_cases(n_starexp : Value, n_starvar : Value, mult : Value) -> Value raise
+declare fn easy_cases(
+  n_starexp : Value,
+  n_starvar : Value,
+  mult : Value,
+) -> Value raise
 
 ///|
 /// defun trig-subst-p -- solve.lisp:333
@@ -20625,15 +26053,30 @@ declare fn solve_simplist(list_of_things : Value) -> Value raise
 
 ///|
 /// defun solve-by-decomposition -- solve.lisp:556
-declare fn solve_by_decomposition(poly : Value, n_star_dolvar : Value) -> Value raise
+declare fn solve_by_decomposition(
+  poly : Value,
+  n_star_dolvar : Value,
+) -> Value raise
 
 ///|
 /// defun decomp-trace -- solve.lisp:570
-declare fn decomp_trace(eqn : Value, decomp : Value, var_ : Value, n_star_dolvar : Value, mult : Value) -> Value raise
+declare fn decomp_trace(
+  eqn : Value,
+  decomp : Value,
+  var_ : Value,
+  n_star_dolvar : Value,
+  mult : Value,
+) -> Value raise
 
 ///|
 /// defun decomp-chain -- solve.lisp:589
-declare fn decomp_chain(rsol : Value, decomp : Value, var_ : Value, n_star_dolvar : Value, mult : Value) -> Value raise
+declare fn decomp_chain(
+  rsol : Value,
+  decomp : Value,
+  var_ : Value,
+  n_star_dolvar : Value,
+  mult : Value,
+) -> Value raise
 
 ///|
 /// defun re-solve -- solve.lisp:599
@@ -20657,7 +26100,11 @@ declare fn solventh_p(exp_ : Value, n_starg : Value) -> Value raise
 
 ///|
 /// defun solventh3 -- solve.lisp:666
-declare fn solventh3(w : Value, n_starpower : Value, n_starvarb : Value) -> Value raise
+declare fn solventh3(
+  w : Value,
+  n_starpower : Value,
+  n_starvarb : Value,
+) -> Value raise
 
 ///|
 /// defun solventh1 -- solve.lisp:680
@@ -20673,11 +26120,19 @@ declare fn of_form_a_starf_ltx_gt_hatn_plusb(e : Value) -> Value raise
 
 ///|
 /// defun solve-a*f<x>^n+b -- solve.lisp:702
-declare fn solve_a_starf_ltx_gt_hatn_plusb(exp_ : Value, d__pctemode : Value) -> Value raise
+declare fn solve_a_starf_ltx_gt_hatn_plusb(
+  exp_ : Value,
+  d__pctemode : Value,
+) -> Value raise
 
 ///|
 /// defun solve-a*f<x>^n+b1 -- solve.lisp:714
-declare fn solve_a_starf_ltx_gt_hatn_plusb1(var_ : Value, root : Value, n : Value, thisn : Value) -> Value raise
+declare fn solve_a_starf_ltx_gt_hatn_plusb1(
+  var_ : Value,
+  root : Value,
+  n : Value,
+  thisn : Value,
+) -> Value raise
 
 ///|
 /// defun adispline -- solve.lisp:723
@@ -20721,7 +26176,12 @@ declare fn d_linsolve(eql_ : Value, varl : Value) -> Value raise
 
 ///|
 /// defun solvex -- solve.lisp:965
-declare fn solvex(eql_ : Value, varl : Value, ind : Value, flag : Value) -> Value raise
+declare fn solvex(
+  eql_ : Value,
+  varl : Value,
+  ind : Value,
+  flag : Value,
+) -> Value raise
 
 ///|
 /// defun linsort -- solve.lisp:998
@@ -20853,7 +26313,11 @@ declare fn memberroot(a : Value, x : Value, eps : Value) -> Value raise
 
 ///|
 /// defun commonroots -- algsys.lisp:446
-declare fn commonroots(eps : Value, solnl1 : Value, solnl2 : Value) -> Value raise
+declare fn commonroots(
+  eps : Value,
+  solnl1 : Value,
+  solnl2 : Value,
+) -> Value raise
 
 ///|
 /// defun remove-mult -- algsys.lisp:460
@@ -20992,7 +26456,11 @@ declare fn p__coef_main(p : Value, n : Value) -> (Value, Value) raise
 
 ///|
 /// defun mlistcan-$all -- mtrace.lisp:194
-declare fn mlistcan__dolall(fun : Value, llist : Value, default : Value) -> Value raise
+declare fn mlistcan__dolall(
+  fun : Value,
+  llist : Value,
+  default : Value,
+) -> Value raise
 
 ///|
 /// defmspec $trace -- mtrace.lisp:206
@@ -21020,7 +26488,11 @@ declare fn macsyma_trace(fun : Value) -> Value raise
 
 ///|
 /// defun macsyma-trace-sub -- mtrace.lisp:234
-declare fn macsyma_trace_sub(fun : Value, handler : Value, ilist : Value) -> Value raise
+declare fn macsyma_trace_sub(
+  fun : Value,
+  handler : Value,
+  ilist : Value,
+) -> Value raise
 
 ///|
 /// defun macsyma-untrace -- mtrace.lisp:267
@@ -21028,11 +26500,19 @@ declare fn macsyma_untrace(fun : Value) -> Value raise
 
 ///|
 /// defun macsyma-untrace-sub -- mtrace.lisp:270
-declare fn macsyma_untrace_sub(fun : Value, handler : Value, ilist : Value) -> Value raise
+declare fn macsyma_untrace_sub(
+  fun : Value,
+  handler : Value,
+  ilist : Value,
+) -> Value raise
 
 ///|
 /// defun put-trace-info -- mtrace.lisp:289
-declare fn put_trace_info(fun : Value, type_ : Value, ilist : Value) -> Value raise
+declare fn put_trace_info(
+  fun : Value,
+  type_ : Value,
+  ilist : Value,
+) -> Value raise
 
 ///|
 /// defun rem-trace-info -- mtrace.lisp:301
@@ -21044,7 +26524,11 @@ declare fn get_bang(x : Value, y : Value) -> Value raise
 
 ///|
 /// defun trace-fshadow -- mtrace.lisp:335
-declare fn trace_fshadow(fun : Value, type_ : Value, value : Value) -> Value raise
+declare fn trace_fshadow(
+  fun : Value,
+  type_ : Value,
+  value : Value,
+) -> Value raise
 
 ///|
 /// defun trace-unfshadow -- mtrace.lisp:381
@@ -21057,11 +26541,18 @@ declare fn trace_fsymeval(fun : Value) -> Value raise
 ///|
 /// defun trace/get-user-visible-args -- mtrace.lisp:444
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn trace_slget_user_visible_args(fun : Value, iargs : Value) -> (Value, Value) raise
+declare fn trace_slget_user_visible_args(
+  fun : Value,
+  iargs : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun trace/get-internal-args -- mtrace.lisp:451
-declare fn trace_slget_internal_args(fun : Value, uargs : Value, extras : Value) -> Value raise
+declare fn trace_slget_internal_args(
+  fun : Value,
+  uargs : Value,
+  extras : Value,
+) -> Value raise
 
 ///|
 /// defun trace-handler -- mtrace.lisp:458
@@ -21074,7 +26565,11 @@ declare fn trace_option_p(function : Value, keyword : Value) -> Value raise
 
 ///|
 /// defun trace-enter-print -- mtrace.lisp:537
-declare fn trace_enter_print(fun : Value, lev : Value, largs : Value) -> Value raise
+declare fn trace_enter_print(
+  fun : Value,
+  lev : Value,
+  largs : Value,
+) -> Value raise
 
 ///|
 /// defun mopstringnam -- mtrace.lisp:553
@@ -21082,19 +26577,35 @@ declare fn mopstringnam(x : Value) -> Value raise
 
 ///|
 /// defun trace-exit-print -- mtrace.lisp:556
-declare fn trace_exit_print(fun : Value, lev : Value, ret_val : Value) -> Value raise
+declare fn trace_exit_print(
+  fun : Value,
+  lev : Value,
+  ret_val : Value,
+) -> Value raise
 
 ///|
 /// defun trace-enter-break -- mtrace.lisp:569
-declare fn trace_enter_break(fun : Value, lev : Value, largs : Value) -> Value raise
+declare fn trace_enter_break(
+  fun : Value,
+  lev : Value,
+  largs : Value,
+) -> Value raise
 
 ///|
 /// defun trace-exit-break -- mtrace.lisp:580
-declare fn trace_exit_break(fun : Value, lev : Value, ret_vals : Value) -> Value raise
+declare fn trace_exit_break(
+  fun : Value,
+  lev : Value,
+  ret_vals : Value,
+) -> Value raise
 
 ///|
 /// defun pred-$read -- mtrace.lisp:601
-declare fn pred__dolread(predicate : Value, argl : Value, bad_message : Value) -> Value raise
+declare fn pred__dolread(
+  predicate : Value,
+  argl : Value,
+  bad_message : Value,
+) -> Value raise
 
 ///|
 /// defun ask-choicep -- mtrace.lisp:607
@@ -21102,7 +26613,11 @@ declare fn ask_choicep(llist : Value, header_message : Value) -> Value raise
 
 ///|
 /// defun trace-error-break -- mtrace.lisp:624
-declare fn trace_error_break(fun : Value, level : Value, largs : Value) -> Value raise
+declare fn trace_error_break(
+  fun : Value,
+  level : Value,
+  largs : Value,
+) -> Value raise
 
 ///|
 /// defun macsyma-fsymeval -- mtrace.lisp:649
@@ -21114,7 +26629,11 @@ declare fn macsyma_fsymeval_sub(fun : Value) -> Value raise
 
 ///|
 /// defun make-trace-hook -- mtrace.lisp:678
-declare fn make_trace_hook(fun : Value, type_ : Value, handler : Value) -> Value raise
+declare fn make_trace_hook(
+  fun : Value,
+  type_ : Value,
+  handler : Value,
+) -> Value raise
 
 ///|
 /// defun trace-apply -- mtrace.lisp:685
@@ -21146,7 +26665,12 @@ declare fn micro_per_call_to_sec(runtime : Value, calls : Value) -> Value raise
 
 ///|
 /// defun timer-mlist -- mtrace.lisp:737
-declare fn timer_mlist(function : Value, calls : Value, runtime : Value, gctime : Value) -> Value raise
+declare fn timer_mlist(
+  function : Value,
+  calls : Value,
+  runtime : Value,
+  gctime : Value,
+) -> Value raise
 
 ///|
 /// defmspec $timer_info -- mtrace.lisp:744
@@ -21175,12 +26699,17 @@ declare fn timer_handler(fun : Value, largs : Value) -> Value raise
 ///|
 /// defun frame-info -- mdebug.lisp:33
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn frame_info(n : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn frame_info(
+  n : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun print-one-frame -- mdebug.lisp:53
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn print_one_frame(n : Value, print_frame_number : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn print_one_frame(
+  n : Value,
+  print_frame_number : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun break-call -- mdebug.lisp:77
@@ -21188,7 +26717,12 @@ declare fn break_call(key : Value, args : Value, prop : Value) -> Value raise
 
 ///|
 /// defun complete-prop -- mdebug.lisp:77
-declare fn complete_prop(sym_ : Value, package_ : Value, prop : Value, return_list? : Value = Nil) -> Value raise
+declare fn complete_prop(
+  sym_ : Value,
+  package_ : Value,
+  prop : Value,
+  return_list~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $backtrace -- mdebug.lisp:127
@@ -21200,23 +26734,28 @@ declare fn init_break_points() -> Value raise
 
 ///|
 /// defun step-into -- mdebug.lisp:151
-declare fn step_into(ignored? : Value = Nil) -> Value raise
+declare fn step_into(ignored~ : Value = Nil) -> Value raise
 
 ///|
 /// defun step-next -- mdebug.lisp:157
-declare fn step_next(n? : Value = Fix(1L)) -> Value raise
+declare fn step_next(n~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defun maybe-break -- mdebug.lisp:164
-declare fn maybe_break(form : Value, line_info : Value, fun : Value, env : Value) -> Value raise
+declare fn maybe_break(
+  form : Value,
+  line_info : Value,
+  fun : Value,
+  env : Value,
+) -> Value raise
 
 ///|
 /// defun break-step-into -- mdebug.lisp:175
-declare fn break_step_into(form : Value, env? : Value = Nil) -> Value raise
+declare fn break_step_into(form : Value, env~ : Value = Nil) -> Value raise
 
 ///|
 /// defun break-step-next -- mdebug.lisp:181
-declare fn break_step_next(form : Value, env? : Value = Nil) -> Value raise
+declare fn break_step_next(form : Value, env~ : Value = Nil) -> Value raise
 
 ///|
 /// defun set-full-lineinfo -- mdebug.lisp:193
@@ -21232,11 +26771,20 @@ declare fn first_form_line(form : Value, line : Value) -> Value raise
 
 ///|
 /// defun split-string -- mdebug.lisp:240
-declare fn split_string_(string_ : Value, bag : Value, start? : Value = Fix(0L)) -> Value raise
+declare fn split_string_(
+  string_ : Value,
+  bag : Value,
+  start~ : Value = Fix(0L),
+) -> Value raise
 
 ///|
 /// defun dbm-read -- mdebug.lisp:266
-declare fn dbm_read(stream? : Value, eof_error_p? : Value = t, eof_value? : Value = Nil, repeat_if_newline? : Value = Nil) -> Value raise
+declare fn dbm_read(
+  stream? : Value,
+  eof_error_p~ : Value = t,
+  eof_value~ : Value = Nil,
+  repeat_if_newline~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun set-env -- mdebug.lisp:382
@@ -21248,7 +26796,7 @@ declare fn break_dbm_loop(at : Value) -> Value raise
 
 ///|
 /// defun break-quit -- mdebug.lisp:437
-declare fn break_quit(level? : Value = Fix(0L)) -> Value raise
+declare fn break_quit(level~ : Value = Fix(0L)) -> Value raise
 
 ///|
 /// defun break-current -- mdebug.lisp:446
@@ -21260,7 +26808,7 @@ declare fn def_break(keyword : Value, fun : Value, doc : Value) -> Value raise
 
 ///|
 /// defun break-help -- mdebug.lisp:458
-declare fn break_help(key? : Value = Nil) -> Value raise
+declare fn break_help(key~ : Value = Nil) -> Value raise
 
 ///|
 /// defun *break-points* -- mdebug.lisp:503
@@ -21268,7 +26816,11 @@ declare fn ear_break_points(form : Value) -> Value raise
 
 ///|
 /// defun break-function -- mdebug.lisp:512
-declare fn break_function(fun : Value, li? : Value = Fix(0L), absolute? : Value = Nil) -> Value raise
+declare fn break_function(
+  fun : Value,
+  li~ : Value = Fix(0L),
+  absolute~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun make-break-point -- mdebug.lisp:561
@@ -21316,7 +26868,10 @@ declare fn remove_bindings(the_bindlist : Value) -> Value raise
 
 ///|
 /// defun break-frame -- mdebug.lisp:745
-declare fn break_frame(n? : Value = Fix(0L), print_frame_number? : Value = t) -> Value raise
+declare fn break_frame(
+  n~ : Value = Fix(0L),
+  print_frame_number~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun conjugate-expintegral-e -- expintegral.lisp:142
@@ -21324,15 +26879,29 @@ declare fn conjugate_expintegral_e(args : Value) -> Value raise
 
 ///|
 /// defun expintegral-cut-limit -- expintegral.lisp:190
-declare fn expintegral_cut_limit(value : Value, arg : Value, var_ : Value, val : Value, principal_value_p : Value) -> Value raise
+declare fn expintegral_cut_limit(
+  value : Value,
+  arg : Value,
+  var_ : Value,
+  val : Value,
+  principal_value_p : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%expintegral_e -- expintegral.lisp:202
-declare fn simplim_pctexpintegral_e(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctexpintegral_e(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%expintegral_e -- expintegral.lisp:233
-declare fn simp__pctexpintegral_e(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctexpintegral_e(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun expintegral-e -- expintegral.lisp:522
@@ -21364,19 +26933,35 @@ declare fn conjugate_expintegral_e1(args : Value) -> Value raise
 
 ///|
 /// defun simplim%expintegral_e1 -- expintegral.lisp:910
-declare fn simplim_pctexpintegral_e1(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctexpintegral_e1(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%expintegral_e1 -- expintegral.lisp:930
-declare fn simp__pctexpintegral_e1(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctexpintegral_e1(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%expintegral_ei -- expintegral.lisp:1025
-declare fn simplim_pctexpintegral_ei(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctexpintegral_ei(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%expintegral_ei -- expintegral.lisp:1044
-declare fn simp__pctexpintegral_ei(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctexpintegral_ei(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun expintegral-ei -- expintegral.lisp:1145
@@ -21392,11 +26977,19 @@ declare fn conjugate_expintegral_li(args : Value) -> Value raise
 
 ///|
 /// defun simplim%expintegral_li -- expintegral.lisp:1225
-declare fn simplim_pctexpintegral_li(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctexpintegral_li(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%expintegral_li -- expintegral.lisp:1249
-declare fn simp__pctexpintegral_li(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctexpintegral_li(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun expintegral-li -- expintegral.lisp:1337
@@ -21408,11 +27001,19 @@ declare fn bfloat_expintegral_li(z : Value) -> Value raise
 
 ///|
 /// defun simplim%expintegral_si -- expintegral.lisp:1381
-declare fn simplim_pctexpintegral_si(e : Value, x : Value, pt : Value) -> Value raise
+declare fn simplim_pctexpintegral_si(
+  e : Value,
+  x : Value,
+  pt : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%expintegral_si -- expintegral.lisp:1394
-declare fn simp__pctexpintegral_si(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctexpintegral_si(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun expintegral-si -- expintegral.lisp:1484
@@ -21424,11 +27025,19 @@ declare fn bfloat_expintegral_si(z : Value) -> Value raise
 
 ///|
 /// defun simplim%expintegral_shi -- expintegral.lisp:1544
-declare fn simplim_pctexpintegral_shi(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctexpintegral_shi(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%expintegral_shi -- expintegral.lisp:1560
-declare fn simp__pctexpintegral_shi(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctexpintegral_shi(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun expintegral-shi -- expintegral.lisp:1648
@@ -21444,11 +27053,19 @@ declare fn conjugate_expintegral_ci(args : Value) -> Value raise
 
 ///|
 /// defun simplim%expintegral_ci -- expintegral.lisp:1712
-declare fn simplim_pctexpintegral_ci(e : Value, x : Value, pt : Value) -> Value raise
+declare fn simplim_pctexpintegral_ci(
+  e : Value,
+  x : Value,
+  pt : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%expintegral_ci -- expintegral.lisp:1736
-declare fn simp__pctexpintegral_ci(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctexpintegral_ci(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun expintegral-ci -- expintegral.lisp:1834
@@ -21464,11 +27081,19 @@ declare fn conjugate_expintegral_chi(args : Value) -> Value raise
 
 ///|
 /// defun simplim%expintegral_chi -- expintegral.lisp:1903
-declare fn simplim_pctexpintegral_chi(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctexpintegral_chi(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%expintegral_chi -- expintegral.lisp:1925
-declare fn simp__pctexpintegral_chi(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctexpintegral_chi(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun expintegral-chi -- expintegral.lisp:2022
@@ -21484,7 +27109,11 @@ declare fn d_expint(x : Value) -> Value raise
 
 ///|
 /// simplifier simp-%double_factorial -- gamma.lisp:133
-declare fn simp__pctdouble_factorial(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctdouble_factorial(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun double-factorial -- gamma.lisp:216
@@ -21500,11 +27129,19 @@ declare fn conjugate_gamma_incomplete(args : Value) -> Value raise
 
 ///|
 /// defun simplim%gamma_incomplete -- gamma.lisp:369
-declare fn simplim_pctgamma_incomplete(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctgamma_incomplete(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%gamma_incomplete_lower -- gamma.lisp:499
-declare fn simp__pctgamma_incomplete_lower(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctgamma_incomplete_lower(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun gamma-incomplete-lower-expand -- gamma.lisp:520
@@ -21512,11 +27149,19 @@ declare fn gamma_incomplete_lower_expand(a : Value, z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%gamma_incomplete -- gamma.lisp:627
-declare fn simp__pctgamma_incomplete(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctgamma_incomplete(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun gamma-incomplete -- gamma.lisp:1014
-declare fn gamma_h_incomplete(a : Value, x : Value, regularized? : Value = Nil) -> Value raise
+declare fn gamma_h_incomplete(
+  a : Value,
+  x : Value,
+  regularized~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun %gamma-incomplete -- gamma.lisp:1072
@@ -21537,7 +27182,11 @@ declare fn conjugate_gamma_incomplete_generalized(args : Value) -> Value raise
 
 ///|
 /// simplifier simp-%gamma_incomplete_generalized -- gamma.lisp:1433
-declare fn simp__pctgamma_incomplete_generalized(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctgamma_incomplete_generalized(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun conjugate-gamma-incomplete-regularized -- gamma.lisp:1573
@@ -21545,7 +27194,11 @@ declare fn conjugate_gamma_incomplete_regularized(args : Value) -> Value raise
 
 ///|
 /// simplifier simp-%gamma_incomplete_regularized -- gamma.lisp:1609
-declare fn simp__pctgamma_incomplete_regularized(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctgamma_incomplete_regularized(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defmfun $log_gamma -- gamma.lisp:1802
@@ -21557,7 +27210,11 @@ declare fn log_gamma_integral(x : Value) -> Value raise
 
 ///|
 /// defun simp-log-gamma -- gamma.lisp:1835
-declare fn simp_log_gamma(expr : Value, z : Value, simpflag : Value) -> Value raise
+declare fn simp_log_gamma(
+  expr : Value,
+  z : Value,
+  simpflag : Value,
+) -> Value raise
 
 ///|
 /// defun log-gamma-lanczos -- gamma.lisp:1892
@@ -21577,7 +27234,11 @@ declare fn erf_hypergeometric(z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%erf -- gamma.lisp:2093
-declare fn simp__pcterf(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcterf(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun erf -- gamma.lisp:2155
@@ -21605,23 +27266,43 @@ declare fn bf_bf_erfc(z : Value) -> Value raise
 
 ///|
 /// defun simplim%erf_generalized -- gamma.lisp:2335
-declare fn simplim_pcterf_generalized(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pcterf_generalized(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%erf_generalized -- gamma.lisp:2375
-declare fn simp__pcterf_generalized(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcterf_generalized(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%erfc -- gamma.lisp:2470
-declare fn simplim_pcterfc(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pcterfc(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%erfc -- gamma.lisp:2502
-declare fn simp__pcterfc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcterfc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%erfi -- gamma.lisp:2589
-declare fn simplim_pcterfi(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pcterfi(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::bf-erfi -- gamma.lisp:2607
@@ -21629,31 +27310,61 @@ declare fn bf_bf_erfi(z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%erfi -- gamma.lisp:2624
-declare fn simp__pcterfi(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcterfi(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%inverse_erf -- gamma.lisp:2704
-declare fn simplim_pctinverse_erf(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctinverse_erf(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_erf -- gamma.lisp:2719
-declare fn simp__pctinverse_erf(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_erf(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%inverse_erfc -- gamma.lisp:2779
-declare fn simplim_pctinverse_erfc(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctinverse_erfc(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%inverse_erfc -- gamma.lisp:2796
-declare fn simp__pctinverse_erfc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctinverse_erfc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun float-newton -- gamma.lisp:2827
-declare fn float_newton(expr : Value, var_ : Value, x0 : Value, eps : Value) -> Value raise
+declare fn float_newton(
+  expr : Value,
+  var_ : Value,
+  x0 : Value,
+  eps : Value,
+) -> Value raise
 
 ///|
 /// defun bfloat-newton -- gamma.lisp:2840
-declare fn bfloat_newton(expr : Value, var_ : Value, x0 : Value, eps : Value) -> Value raise
+declare fn bfloat_newton(
+  expr : Value,
+  var_ : Value,
+  x0 : Value,
+  eps : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::bf-inverse-erf -- gamma.lisp:2860
@@ -21665,11 +27376,21 @@ declare fn bf_bf_inverse_erfc(z : Value) -> Value raise
 
 ///|
 /// defun bigfloat::bf-newton -- gamma.lisp:2967
-declare fn bf_bf_newton(f : Value, df : Value, z : Value, start : Value, eps : Value) -> Value raise
+declare fn bf_bf_newton(
+  f : Value,
+  df : Value,
+  z : Value,
+  start : Value,
+  eps : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%fresnel_s -- gamma.lisp:3039
-declare fn simplim_pctfresnel_s(exp_ : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctfresnel_s(
+  exp_ : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun bigfloat::bf-fresnel -- gamma.lisp:3059
@@ -21686,23 +27407,43 @@ declare fn bf_bf_fresnel_c(z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%fresnel_s -- gamma.lisp:3139
-declare fn simp__pctfresnel_s(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctfresnel_s(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%fresnel_c -- gamma.lisp:3227
-declare fn simplim_pctfresnel_c(exp_ : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctfresnel_c(
+  exp_ : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%fresnel_c -- gamma.lisp:3239
-declare fn simp__pctfresnel_c(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctfresnel_c(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%beta_incomplete -- gamma.lisp:3346
-declare fn simp__pctbeta_incomplete(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctbeta_incomplete(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun beta-incomplete-expand-negative-integer -- gamma.lisp:3549
-declare fn beta_incomplete_expand_negative_integer(a : Value, b : Value, z : Value) -> Value raise
+declare fn beta_incomplete_expand_negative_integer(
+  a : Value,
+  b : Value,
+  z : Value,
+) -> Value raise
 
 ///|
 /// defun beta-incomplete -- gamma.lisp:3562
@@ -21710,7 +27451,11 @@ declare fn beta_incomplete(a : Value, b : Value, z : Value) -> Value raise
 
 ///|
 /// defun numeric-beta-incomplete -- gamma.lisp:3574
-declare fn numeric_beta_incomplete(a : Value, b : Value, z : Value) -> Value raise
+declare fn numeric_beta_incomplete(
+  a : Value,
+  b : Value,
+  z : Value,
+) -> Value raise
 
 ///|
 /// defun conjugate-beta-incomplete-generalized -- gamma.lisp:3655
@@ -21718,11 +27463,19 @@ declare fn conjugate_beta_incomplete_generalized(args : Value) -> Value raise
 
 ///|
 /// simplifier simp-%beta_incomplete_generalized -- gamma.lisp:3719
-declare fn simp__pctbeta_incomplete_generalized(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctbeta_incomplete_generalized(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%beta_incomplete_regularized -- gamma.lisp:3933
-declare fn simp__pctbeta_incomplete_regularized(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctbeta_incomplete_regularized(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun z-function -- plasma.lisp:24
@@ -21746,19 +27499,28 @@ declare fn mt_generate_seed() -> Value raise
 
 ///|
 /// defun mt19937::int-init-random-state -- rand-mt19937.lisp:66
-declare fn mt_int_init_random_state(seed? : Value = Fix(5489L), state? : Value = Nil) -> Value raise
+declare fn mt_int_init_random_state(
+  seed~ : Value = Fix(5489L),
+  state~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun mt19937::vec-init-random-state -- rand-mt19937.lisp:115
-declare fn mt_vec_init_random_state(key : Value, state? : Value = Nil) -> Value raise
+declare fn mt_vec_init_random_state(
+  key : Value,
+  state~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun mt19937::init-random-state -- rand-mt19937.lisp:156
-declare fn mt_init_random_state(seed? : Value = Fix(5489L), state? : Value = Nil) -> Value raise
+declare fn mt_init_random_state(
+  seed~ : Value = Fix(5489L),
+  state~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun mt19937::make-random-state -- rand-mt19937.lisp:174
-declare fn mt_make_random_state(state? : Value = Nil) -> Value raise
+declare fn mt_make_random_state(state~ : Value = Nil) -> Value raise
 
 ///|
 /// defun mt19937::random-mt19937-update -- rand-mt19937.lisp:207
@@ -21858,7 +27620,11 @@ declare fn makegamma1(e : Value) -> Value raise
 
 ///|
 /// simplifier simp-%genfact -- asum.lisp:356
-declare fn simp__pctgenfact(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctgenfact(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defmspec $sum -- asum.lisp:401
@@ -21874,19 +27640,40 @@ declare fn simpsum(x : Value, y : Value, z : Value) -> Value raise
 
 ///|
 /// defun simpsum1-save -- asum.lisp:435
-declare fn simpsum1_save(exp_ : Value, i : Value, lo : Value, hi : Value) -> Value raise
+declare fn simpsum1_save(
+  exp_ : Value,
+  i : Value,
+  lo : Value,
+  hi : Value,
+) -> Value raise
 
 ///|
 /// defun dosum -- asum.lisp:471
-declare fn dosum(expr : Value, ind : Value, low : Value, hi : Value, sump : Value, evaluate_summand? : Value = t) -> Value raise
+declare fn dosum(
+  expr : Value,
+  ind : Value,
+  low : Value,
+  hi : Value,
+  sump : Value,
+  evaluate_summand~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun subst-if-not-freeof -- asum.lisp:499
-declare fn subst_if_not_freeof(x : Value, y : Value, expr : Value) -> Value raise
+declare fn subst_if_not_freeof(
+  x : Value,
+  y : Value,
+  expr : Value,
+) -> Value raise
 
 ///|
 /// defun mevalsumarg -- asum.lisp:506
-declare fn mevalsumarg(expr : Value, ind : Value, low : Value, hi : Value) -> Value raise
+declare fn mevalsumarg(
+  expr : Value,
+  ind : Value,
+  low : Value,
+  hi : Value,
+) -> Value raise
 
 ///|
 /// defun apparently-integer -- asum.lisp:537
@@ -21902,11 +27689,21 @@ declare fn simpsum1(e : Value, k : Value, lo : Value, hi : Value) -> Value raise
 
 ///|
 /// defun simpprod1 -- asum.lisp:610
-declare fn simpprod1(e : Value, k : Value, lo : Value, hi : Value) -> Value raise
+declare fn simpprod1(
+  e : Value,
+  k : Value,
+  lo : Value,
+  hi : Value,
+) -> Value raise
 
 ///|
 /// defun simpprod1-save -- asum.lisp:679
-declare fn simpprod1_save(exp_ : Value, i : Value, lo : Value, hi : Value) -> Value raise
+declare fn simpprod1_save(
+  exp_ : Value,
+  i : Value,
+  lo : Value,
+  hi : Value,
+) -> Value raise
 
 ///|
 /// defun gensumindex -- asum.lisp:710
@@ -22111,11 +27908,18 @@ declare fn lispm_rearray(ar : Value, dims : Value) -> Value raise
 
 ///|
 /// defun simpnct -- mdot.lisp:46
-declare fn simpnct(exp_ : Value, vestigial : Value, simp_flag : Value) -> Value raise
+declare fn simpnct(
+  exp_ : Value,
+  vestigial : Value,
+  simp_flag : Value,
+) -> Value raise
 
 ///|
 /// defun commutative-productp -- mdot.lisp:132
-declare fn commutative_productp(first_factor : Value, remainder : Value) -> Value raise
+declare fn commutative_productp(
+  first_factor : Value,
+  remainder : Value,
+) -> Value raise
 
 ///|
 /// defun simpnct-sc-or-const-p -- mdot.lisp:140
@@ -22147,7 +27951,11 @@ declare fn partition_product(product : Value) -> Value raise
 
 ///|
 /// defun outer-constant -- mdot.lisp:191
-declare fn outer_constant(constant : Value, nonscalar1 : Value, nonscalar2 : Value) -> Value raise
+declare fn outer_constant(
+  constant : Value,
+  nonscalar1 : Value,
+  nonscalar2 : Value,
+) -> Value raise
 
 ///|
 /// defun simpnct-base -- mdot.lisp:194
@@ -22175,7 +27983,11 @@ declare fn scalar_matrix_productp(term1 : Value, term2 : Value) -> Value raise
 
 ///|
 /// defun simpncexpt -- mdot.lisp:216
-declare fn simpncexpt(exp_ : Value, vestigial : Value, simp_flag : Value) -> Value raise
+declare fn simpncexpt(
+  exp_ : Value,
+  vestigial : Value,
+  simp_flag : Value,
+) -> Value raise
 
 ///|
 /// defun simpnct-invert -- mdot.lisp:269
@@ -22187,7 +27999,10 @@ declare fn identitymx(x : Value) -> Value raise
 
 ///|
 /// defun simpnct-merge-product -- mdot.lisp:301
-declare fn simpnct_merge_product(first_factor : Value, remainder : Value) -> Value raise
+declare fn simpnct_merge_product(
+  first_factor : Value,
+  remainder : Value,
+) -> Value raise
 
 ///|
 /// defun simpnct-antisym-check -- mdot.lisp:333
@@ -22199,7 +28014,10 @@ declare fn d_powerseries(expr : Value, var_ : Value, pt : Value) -> Value raise
 
 ///|
 /// defun powerseries-expansion-error -- series.lisp:36
-declare fn powerseries_expansion_error(message? : Value = Nil, arguments : Value) -> Value raise
+declare fn powerseries_expansion_error(
+  message~ : Value = Nil,
+  arguments : Value,
+) -> Value raise
 
 ///|
 /// defun powerseries -- series.lisp:42
@@ -22211,7 +28029,12 @@ declare fn intdiff_vars_in_expr(expr : Value) -> Value raise
 
 ///|
 /// defun sbstpt -- series.lisp:91
-declare fn sbstpt(exp_ : Value, sexp : Value, var1 : Value, usexp : Value) -> Value raise
+declare fn sbstpt(
+  exp_ : Value,
+  sexp : Value,
+  var1 : Value,
+  usexp : Value,
+) -> Value raise
 
 ///|
 /// defun seriesexpand* -- series.lisp:106
@@ -22259,7 +28082,10 @@ declare fn distinct_nonzero_roots_p(roots : Value) -> Value raise
 
 ///|
 /// defun has-distinct-nonzero-roots-p -- series.lisp:334
-declare fn has_distinct_nonzero_roots_p(poly : Value, var_ : Value) -> Value raise
+declare fn has_distinct_nonzero_roots_p(
+  poly : Value,
+  var_ : Value,
+) -> Value raise
 
 ///|
 /// defun expand-distinct-roots -- series.lisp:348
@@ -22291,7 +28117,12 @@ declare fn psp2form(coeff : Value, exp_ : Value, bas : Value) -> Value raise
 
 ///|
 /// defun srintegexpd -- series.lisp:504
-declare fn srintegexpd(n : Value, a : Value, m : Value, c : Value) -> Value raise
+declare fn srintegexpd(
+  n : Value,
+  a : Value,
+  m : Value,
+  c : Value,
+) -> Value raise
 
 ///|
 /// defun sratp -- series.lisp:533
@@ -22353,11 +28184,20 @@ declare fn sp2integ13(exp_ : Value, ind : Value, lol : Value) -> Value raise
 ///|
 /// defun int-diff-substitute -- series.lisp:835
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn int_diff_substitute(new_ : Value, old : Value, expression : Value) -> (Value, Value) raise
+declare fn int_diff_substitute(
+  new_ : Value,
+  old : Value,
+  expression : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun sp2integ2 -- series.lisp:866
-declare fn sp2integ2(exp_ : Value, v : Value, lo : Value, hi : Value) -> Value raise
+declare fn sp2integ2(
+  exp_ : Value,
+  v : Value,
+  lo : Value,
+  hi : Value,
+) -> Value raise
 
 ///|
 /// defun sp3reconst -- series.lisp:920
@@ -22365,7 +28205,12 @@ declare fn sp3reconst(e : Value) -> Value raise
 
 ///|
 /// defun sp3substpn -- series.lisp:924
-declare fn sp3substpn(vars : Value, vals : Value, exp_ : Value, n : Value) -> Value raise
+declare fn sp3substpn(
+  vars : Value,
+  vals : Value,
+  exp_ : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun sp3substp1 -- series.lisp:927
@@ -22385,7 +28230,7 @@ declare fn sp3form1(e : Value) -> Value raise
 
 ///|
 /// defmfun $divsum -- numth.lisp:26
-declare fn d_divsum(n : Value, k? : Value = Fix(1L)) -> Value raise
+declare fn d_divsum(n : Value, k~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defun divsum -- numth.lisp:36
@@ -22449,15 +28294,29 @@ declare fn zn_quo(n : Value, d : Value, p : Value) -> Value raise
 
 ///|
 /// defmfun $zn_order -- numth.lisp:319
-declare fn d_zn_order(x : Value, n : Value, fs_phi? : Value = Nil) -> Value raise
+declare fn d_zn_order(
+  x : Value,
+  n : Value,
+  fs_phi~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun zn_order -- numth.lisp:346
-declare fn zn_order(x : Value, n : Value, phi : Value, fs_phi : Value) -> Value raise
+declare fn zn_order(
+  x : Value,
+  n : Value,
+  phi : Value,
+  fs_phi : Value,
+) -> Value raise
 
 ///|
 /// defun zn-order -- numth.lisp:352
-declare fn zn_h_order(x : Value, n : Value, ord : Value, fs_ord : Value) -> Value raise
+declare fn zn_h_order(
+  x : Value,
+  n : Value,
+  ord : Value,
+  fs_ord : Value,
+) -> Value raise
 
 ///|
 /// defun totient-with-factors -- numth.lisp:372
@@ -22469,15 +28328,24 @@ declare fn totient_from_factors(fs_phi : Value) -> Value raise
 
 ///|
 /// defmfun $zn_primroot_p -- numth.lisp:410
-declare fn d_zn_primroot_p(x : Value, n : Value, fs_phi? : Value = Nil) -> Value raise
+declare fn d_zn_primroot_p(
+  x : Value,
+  n : Value,
+  fs_phi~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun zn-primroot-p -- numth.lisp:434
-declare fn zn_primroot_p(x : Value, n : Value, phi : Value, fs_phi : Value) -> Value raise
+declare fn zn_primroot_p(
+  x : Value,
+  n : Value,
+  phi : Value,
+  fs_phi : Value,
+) -> Value raise
 
 ///|
 /// defmfun $zn_primroot -- numth.lisp:446
-declare fn d_zn_primroot(n : Value, fs_phi? : Value = Nil) -> Value raise
+declare fn d_zn_primroot(n : Value, fs_phi~ : Value = Nil) -> Value raise
 
 ///|
 /// defun cyclic-p -- numth.lisp:472
@@ -22493,7 +28361,11 @@ declare fn d_chinese(a : Value) -> Value raise
 
 ///|
 /// defmfun $solve_congruences -- numth.lisp:505
-declare fn d_solve_congruences(rems : Value, mods : Value, return_lcm_q? : Value = Nil) -> Value raise
+declare fn d_solve_congruences(
+  rems : Value,
+  mods : Value,
+  return_lcm_q~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun solve-congruences -- numth.lisp:522
@@ -22505,15 +28377,31 @@ declare fn zn_gcdex2(x : Value, y : Value) -> Value raise
 
 ///|
 /// defmfun $zn_log -- numth.lisp:563
-declare fn d_zn_log(a : Value, g : Value, n : Value, fs_ord? : Value = Nil) -> Value raise
+declare fn d_zn_log(
+  a : Value,
+  g : Value,
+  n : Value,
+  fs_ord~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun zn-dlog -- numth.lisp:601
-declare fn zn_dlog(a : Value, g : Value, n : Value, ord : Value, fs_ord : Value) -> Value raise
+declare fn zn_dlog(
+  a : Value,
+  g : Value,
+  n : Value,
+  ord : Value,
+  fs_ord : Value,
+) -> Value raise
 
 ///|
 /// defun dlog-baby-giant -- numth.lisp:627
-declare fn dlog_baby_giant(a : Value, g : Value, p : Value, n : Value) -> Value raise
+declare fn dlog_baby_giant(
+  a : Value,
+  g : Value,
+  p : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun dlog-naive -- numth.lisp:653
@@ -22526,7 +28414,15 @@ declare fn dlog_rho(a : Value, g : Value, p : Value, n : Value) -> Value raise
 ///|
 /// defun dlog-f -- numth.lisp:692
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn dlog_f(b : Value, y : Value, z : Value, a : Value, g : Value, ord : Value, n : Value) -> (Value, Value, Value) raise
+declare fn dlog_f(
+  b : Value,
+  y : Value,
+  z : Value,
+  a : Value,
+  g : Value,
+  ord : Value,
+  n : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defmfun $zn_characteristic_factors -- numth.lisp:705
@@ -22538,7 +28434,10 @@ declare fn d_zn_carmichael_lambda(m : Value) -> Value raise
 
 ///|
 /// defun zn-characteristic-factors -- numth.lisp:725
-declare fn zn_characteristic_factors(m : Value, lambda_only? : Value = Nil) -> Value raise
+declare fn zn_characteristic_factors(
+  m : Value,
+  lambda_only~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun zn-shanks-phi-step-bc -- numth.lisp:746
@@ -22558,11 +28457,21 @@ declare fn zn_factor_generators(m : Value) -> Value raise
 
 ///|
 /// defmfun $zn_nth_root -- numth.lisp:863
-declare fn d_zn_nth_root(a : Value, r : Value, n : Value, fs_n? : Value = Nil) -> Value raise
+declare fn d_zn_nth_root(
+  a : Value,
+  r : Value,
+  n : Value,
+  fs_n~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun zn-nrt -- numth.lisp:878
-declare fn zn_nrt(a : Value, r : Value, n : Value, fs_n? : Value = Nil) -> Value raise
+declare fn zn_nrt(
+  a : Value,
+  r : Value,
+  n : Value,
+  fs_n~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun zn-distrib-lists -- numth.lisp:944
@@ -22594,11 +28503,15 @@ declare fn d_zn_add_table(n : Value) -> Value raise
 
 ///|
 /// defmfun $zn_mult_table -- numth.lisp:1143
-declare fn d_zn_mult_table(n : Value, g? : Value = Nil) -> Value raise
+declare fn d_zn_mult_table(n : Value, g~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $zn_power_table -- numth.lisp:1172
-declare fn d_zn_power_table(n : Value, g? : Value = Nil, e? : Value = Nil) -> Value raise
+declare fn d_zn_power_table(
+  n : Value,
+  g~ : Value = Nil,
+  e~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun gf-balanced-info -- numth.lisp:1265
@@ -22739,11 +28652,21 @@ declare fn f2_divide(a : Value, b : Value) -> (Value, Value) raise
 
 ///|
 /// defmfun $gf_set -- numth.lisp:1712
-declare fn d_gf_set(p : Value, a1? : Value = Nil, a2? : Value = Nil, a3? : Value = Nil) -> Value raise
+declare fn d_gf_set(
+  p : Value,
+  a1~ : Value = Nil,
+  a2~ : Value = Nil,
+  a3~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $gf_set_data -- numth.lisp:1720
-declare fn d_gf_set_data(p : Value, a1? : Value = Nil, a2? : Value = Nil, a3? : Value = Nil) -> Value raise
+declare fn d_gf_set_data(
+  p : Value,
+  a1~ : Value = Nil,
+  a2~ : Value = Nil,
+  a3~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun gf-set-rat-header -- numth.lisp:1772
@@ -22759,7 +28682,11 @@ declare fn d_ef_set_data(red : Value) -> Value raise
 
 ///|
 /// defun gf-data-short-print -- numth.lisp:1817
-declare fn gf_data_short_print(struct_ : Value, stream : Value, i : Value) -> Value raise
+declare fn gf_data_short_print(
+  struct_ : Value,
+  stream : Value,
+  i : Value,
+) -> Value raise
 
 ///|
 /// defmfun $gf_get_data -- numth.lisp:1823
@@ -22767,7 +28694,11 @@ declare fn d_gf_get_data() -> Value raise
 
 ///|
 /// defun ef-data-short-print -- numth.lisp:1841
-declare fn ef_data_short_print(struct_ : Value, stream : Value, i : Value) -> Value raise
+declare fn ef_data_short_print(
+  struct_ : Value,
+  stream : Value,
+  i : Value,
+) -> Value raise
 
 ///|
 /// defmfun $ef_get_data -- numth.lisp:1845
@@ -22775,7 +28706,7 @@ declare fn d_ef_get_data() -> Value raise
 
 ///|
 /// defmfun $gf_info -- numth.lisp:1858
-declare fn d_gf_info(t_q? : Value = t) -> Value raise
+declare fn d_gf_info(t_q~ : Value = t) -> Value raise
 
 ///|
 /// defun totient-by-fs-n -- numth.lisp:1879
@@ -22787,7 +28718,7 @@ declare fn d_gf_infolist() -> Value raise
 
 ///|
 /// defmfun $ef_info -- numth.lisp:1897
-declare fn d_ef_info(t_q? : Value = t) -> Value raise
+declare fn d_ef_info(t_q~ : Value = t) -> Value raise
 
 ///|
 /// defmfun $ef_infolist -- numth.lisp:1916
@@ -22803,7 +28734,7 @@ declare fn d_ef_unset() -> Value raise
 
 ///|
 /// defmfun $gf_minimal_set -- numth.lisp:1949
-declare fn d_gf_minimal_set(p : Value, red? : Value = Nil) -> Value raise
+declare fn d_gf_minimal_set(p : Value, red~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $ef_minimal_set -- numth.lisp:1966
@@ -22879,7 +28810,7 @@ declare fn gf_x2cre(x : Value) -> Value raise
 
 ///|
 /// defun gf-disrep -- numth.lisp:2192
-declare fn gf_disrep(x : Value, var_? : Value = q_d_x) -> Value raise
+declare fn gf_disrep(x : Value, var_~ : Value = q_d_x) -> Value raise
 
 ///|
 /// defmfun $gf_eval -- numth.lisp:2220
@@ -22903,7 +28834,11 @@ declare fn gf_np2smod(x : Value) -> Value raise
 
 ///|
 /// defun *f-np2smod -- numth.lisp:2266
-declare fn n_starf_np2smod(x : Value, p : Value, cp2smod_fn : Value) -> Value raise
+declare fn n_starf_np2smod(
+  x : Value,
+  p : Value,
+  cp2smod_fn : Value,
+) -> Value raise
 
 ///|
 /// defun gf-cp2smod -- numth.lisp:2275
@@ -23007,11 +28942,21 @@ declare fn gf_nplus(x : Value, y : Value) -> Value raise
 
 ///|
 /// defun gf-xyecplus -- numth.lisp:2572
-declare fn gf_xyecplus(x : Value, y : Value, e : Value, c : Value) -> Value raise
+declare fn gf_xyecplus(
+  x : Value,
+  y : Value,
+  e : Value,
+  c : Value,
+) -> Value raise
 
 ///|
 /// defun gf-nxyecplus -- numth.lisp:2580
-declare fn gf_nxyecplus(x : Value, y : Value, e : Value, c : Value) -> Value raise
+declare fn gf_nxyecplus(
+  x : Value,
+  y : Value,
+  e : Value,
+  c : Value,
+) -> Value raise
 
 ///|
 /// defun gf-times -- numth.lisp:2641
@@ -23031,7 +28976,14 @@ declare fn gf_pow_dol(x : Value, n : Value, red : Value) -> Value raise
 
 ///|
 /// defun *f-pow$ -- numth.lisp:2759
-declare fn n_starf_pow_dol(x : Value, n : Value, red : Value, p : Value, card : Value, x_hatp_powers : Value) -> Value raise
+declare fn n_starf_pow_dol(
+  x : Value,
+  n : Value,
+  red : Value,
+  p : Value,
+  card : Value,
+  x_hatp_powers : Value,
+) -> Value raise
 
 ///|
 /// defun gf-rem -- numth.lisp:2783
@@ -23068,7 +29020,7 @@ declare fn d_ef_p2n(p : Value) -> Value raise
 
 ///|
 /// defmfun $gf_p2n -- numth.lisp:2908
-declare fn d_gf_p2n(p : Value, gf_char? : Value = Nil) -> Value raise
+declare fn d_gf_p2n(p : Value, gf_char~ : Value = Nil) -> Value raise
 
 ///|
 /// defun gf-x2n -- numth.lisp:2918
@@ -23080,7 +29032,7 @@ declare fn gf_n2p_errchk(fun : Value, n : Value) -> Value raise
 
 ///|
 /// defmfun $gf_n2p -- numth.lisp:2936
-declare fn d_gf_n2p(n : Value, gf_char? : Value = Nil) -> Value raise
+declare fn d_gf_n2p(n : Value, gf_char~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $ef_n2p -- numth.lisp:2948
@@ -23092,11 +29044,11 @@ declare fn gf_n2x(n : Value) -> Value raise
 
 ///|
 /// defmfun $ef_p2l -- numth.lisp:2968
-declare fn d_ef_p2l(p : Value, len? : Value = Fix(0L)) -> Value raise
+declare fn d_ef_p2l(p : Value, len~ : Value = Fix(0L)) -> Value raise
 
 ///|
 /// defmfun $gf_p2l -- numth.lisp:2973
-declare fn d_gf_p2l(p : Value, len? : Value = Fix(0L)) -> Value raise
+declare fn d_gf_p2l(p : Value, len~ : Value = Fix(0L)) -> Value raise
 
 ///|
 /// defun gf-x2l -- numth.lisp:2978
@@ -23132,11 +29084,11 @@ declare fn gf_l2n(l : Value) -> Value raise
 
 ///|
 /// defmfun $gf_n2l -- numth.lisp:3045
-declare fn d_gf_n2l(n : Value, len? : Value = Fix(0L)) -> Value raise
+declare fn d_gf_n2l(n : Value, len~ : Value = Fix(0L)) -> Value raise
 
 ///|
 /// defmfun $ef_n2l -- numth.lisp:3053
-declare fn d_ef_n2l(n : Value, len? : Value = Fix(0L)) -> Value raise
+declare fn d_ef_n2l(n : Value, len~ : Value = Fix(0L)) -> Value raise
 
 ///|
 /// defun gf-n2l -- numth.lisp:3061
@@ -23148,7 +29100,7 @@ declare fn gf_n2l_twoargs(n : Value, len : Value) -> Value raise
 
 ///|
 /// defmfun $gf_irreducible_p -- numth.lisp:3086
-declare fn d_gf_irreducible_p(a : Value, p? : Value = Nil) -> Value raise
+declare fn d_gf_irreducible_p(a : Value, p~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $ef_irreducible_p -- numth.lisp:3102
@@ -23196,11 +29148,23 @@ declare fn ef_prim_p(x : Value) -> Value raise
 
 ///|
 /// defun *f-prim-p-1 -- numth.lisp:3245
-declare fn n_starf_prim_p_1(x : Value, red : Value, ord : Value, fs_ord : Value) -> Value raise
+declare fn n_starf_prim_p_1(
+  x : Value,
+  red : Value,
+  ord : Value,
+  fs_ord : Value,
+) -> Value raise
 
 ///|
 /// defun *f-prim-p-2 -- numth.lisp:3251
-declare fn n_starf_prim_p_2(x : Value, q : Value, red : Value, fs : Value, fs_base_q : Value, x_hatq_powers : Value) -> Value raise
+declare fn n_starf_prim_p_2(
+  x : Value,
+  q : Value,
+  red : Value,
+  fs : Value,
+  fs_base_q : Value,
+  x_hatq_powers : Value,
+) -> Value raise
 
 ///|
 /// defmfun $gf_jacobi -- numth.lisp:3282
@@ -23264,7 +29228,11 @@ declare fn ef_prim() -> Value raise
 
 ///|
 /// defun *f-prim -- numth.lisp:3412
-declare fn n_starf_prim(inc : Value, e : Value, prim_p_fn : Value) -> Value raise
+declare fn n_starf_prim(
+  inc : Value,
+  e : Value,
+  prim_p_fn : Value,
+) -> Value raise
 
 ///|
 /// defun gf-precomp -- numth.lisp:3430
@@ -23276,7 +29244,11 @@ declare fn ef_precomp() -> Value raise
 
 ///|
 /// defun *f-precomp -- numth.lisp:3436
-declare fn n_starf_precomp(q__1_ : Value, ord : Value, fs_ord : Value) -> Value raise
+declare fn n_starf_precomp(
+  q__1_ : Value,
+  ord : Value,
+  fs_ord : Value,
+) -> Value raise
 
 ///|
 /// defun gf-x^p-powers -- numth.lisp:3469
@@ -23284,7 +29256,7 @@ declare fn gf_x_hatp_powers(q : Value, n : Value, red : Value) -> Value raise
 
 ///|
 /// defmfun $gf_primitive_poly_p -- numth.lisp:3487
-declare fn d_gf_primitive_poly_p(a : Value, p? : Value = Nil) -> Value raise
+declare fn d_gf_primitive_poly_p(a : Value, p~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $ef_primitive_poly_p -- numth.lisp:3499
@@ -23296,7 +29268,11 @@ declare fn gf_primpoly_p(y : Value, q : Value, n : Value) -> Value raise
 
 ///|
 /// defun gf-primpoly-p-exit -- numth.lisp:3557
-declare fn gf_primpoly_p_exit(y : Value, fs_r_base_q : Value, x_hatq_powers : Value) -> Value raise
+declare fn gf_primpoly_p_exit(
+  y : Value,
+  fs_r_base_q : Value,
+  x_hatq_powers : Value,
+) -> Value raise
 
 ///|
 /// defmfun $gf_primitive_poly -- numth.lisp:3572
@@ -23312,15 +29288,23 @@ declare fn gf_primpoly(q : Value, n : Value) -> Value raise
 
 ///|
 /// defun gf-primpoly-p2 -- numth.lisp:3622
-declare fn gf_primpoly_p2(y : Value, p : Value, e : Value, q : Value, n : Value, fs_q_1 : Value, fs_r_base_q : Value) -> Value raise
+declare fn gf_primpoly_p2(
+  y : Value,
+  p : Value,
+  e : Value,
+  q : Value,
+  n : Value,
+  fs_q_1 : Value,
+  fs_r_base_q : Value,
+) -> Value raise
 
 ///|
 /// defmfun $gf_random -- numth.lisp:3650
-declare fn d_gf_random(p? : Value = Nil, n? : Value = Nil) -> Value raise
+declare fn d_gf_random(p~ : Value = Nil, n~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $ef_random -- numth.lisp:3659
-declare fn d_ef_random(q? : Value = Nil, n? : Value = Nil) -> Value raise
+declare fn d_ef_random(q~ : Value = Nil, n~ : Value = Nil) -> Value raise
 
 ///|
 /// defun gf-random -- numth.lisp:3666
@@ -23328,7 +29312,7 @@ declare fn gf_random(q : Value, n : Value) -> Value raise
 
 ///|
 /// defmfun $gf_factor -- numth.lisp:3679
-declare fn d_gf_factor(a : Value, p? : Value = Nil) -> Value raise
+declare fn d_gf_factor(a : Value, p~ : Value = Nil) -> Value raise
 
 ///|
 /// defun gf-ns2pmod-factors -- numth.lisp:3704
@@ -23365,7 +29349,10 @@ declare fn gf_pth_root(x : Value) -> Value raise
 ///|
 /// defun gf-gcd-cofactors -- numth.lisp:3797
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn gf_gcd_cofactors(x : Value, dx : Value) -> (Value, Value, Value) raise
+declare fn gf_gcd_cofactors(
+  x : Value,
+  dx : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun gf-square-free -- numth.lisp:3801
@@ -23385,7 +29372,11 @@ declare fn gf_trace_poly_f2(x : Value, m : Value, red : Value) -> Value raise
 
 ///|
 /// defun gf-equal-degree-factors -- numth.lisp:3857
-declare fn gf_equal_degree_factors(x_and_d : Value, q : Value, mult : Value) -> Value raise
+declare fn gf_equal_degree_factors(
+  x_and_d : Value,
+  q : Value,
+  mult : Value,
+) -> Value raise
 
 ///|
 /// defmfun $ef_gcd -- numth.lisp:3889
@@ -23393,7 +29384,7 @@ declare fn d_ef_gcd(a : Value, b : Value) -> Value raise
 
 ///|
 /// defmfun $gf_gcd -- numth.lisp:3894
-declare fn d_gf_gcd(a : Value, b : Value, p? : Value = Nil) -> Value raise
+declare fn d_gf_gcd(a : Value, b : Value, p~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $gf_gcdex -- numth.lisp:3910
@@ -23417,15 +29408,20 @@ declare fn gf_unit_p(x : Value, red : Value) -> Value raise
 
 ///|
 /// defmfun $gf_order -- numth.lisp:3944
-declare fn d_gf_order(a? : Value = Nil) -> Value raise
+declare fn d_gf_order(a~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $ef_order -- numth.lisp:3953
-declare fn d_ef_order(a? : Value = Nil) -> Value raise
+declare fn d_ef_order(a~ : Value = Nil) -> Value raise
 
 ///|
 /// defun gf-ord -- numth.lisp:3964
-declare fn gf_ord(x : Value, ord : Value, fs_ord : Value, red : Value) -> Value raise
+declare fn gf_ord(
+  x : Value,
+  ord : Value,
+  fs_ord : Value,
+  red : Value,
+) -> Value raise
 
 ///|
 /// defun gf-ord-by-table -- numth.lisp:3980
@@ -23449,7 +29445,12 @@ declare fn d_ef_degree(a : Value) -> Value raise
 
 ///|
 /// defun *f-deg -- numth.lisp:4036
-declare fn n_starf_deg(x : Value, n : Value, red : Value, x_hatq_powers : Value) -> Value raise
+declare fn n_starf_deg(
+  x : Value,
+  n : Value,
+  red : Value,
+  x_hatq_powers : Value,
+) -> Value raise
 
 ///|
 /// defmfun $gf_minimal_poly -- numth.lisp:4046
@@ -23461,7 +29462,11 @@ declare fn d_ef_minimal_poly(a : Value) -> Value raise
 
 ///|
 /// defun gf-minpoly -- numth.lisp:4064
-declare fn gf_minpoly(x : Value, red : Value, x_hatq_powers : Value) -> Value raise
+declare fn gf_minpoly(
+  x : Value,
+  red : Value,
+  x_hatq_powers : Value,
+) -> Value raise
 
 ///|
 /// defun gf-zx -- numth.lisp:4081
@@ -23489,7 +29494,11 @@ declare fn d_ef_trace(a : Value) -> Value raise
 
 ///|
 /// defun gf-trace -- numth.lisp:4128
-declare fn gf_trace(x : Value, red : Value, x_hatq_powers : Value) -> Value raise
+declare fn gf_trace(
+  x : Value,
+  red : Value,
+  x_hatq_powers : Value,
+) -> Value raise
 
 ///|
 /// defmfun $gf_norm -- numth.lisp:4140
@@ -23565,7 +29574,12 @@ declare fn ef_maybe_normal_basis(x : Value) -> Value raise
 
 ///|
 /// defun *f-maybe-normal-basis -- numth.lisp:4256
-declare fn n_starf_maybe_normal_basis(x : Value, x_hatq_powers : Value, e : Value, red : Value) -> Value raise
+declare fn n_starf_maybe_normal_basis(
+  x : Value,
+  x_hatq_powers : Value,
+  e : Value,
+  red : Value,
+) -> Value raise
 
 ///|
 /// defun gf-x2array -- numth.lisp:4269
@@ -23581,7 +29595,12 @@ declare fn d_ef_normal_basis_rep(a : Value, m_inv : Value) -> Value raise
 
 ///|
 /// defun gf-normal-basis-rep -- numth.lisp:4298
-declare fn gf_normal_basis_rep(x : Value, m_inv : Value, e : Value, matmult_fn : Value) -> Value raise
+declare fn gf_normal_basis_rep(
+  x : Value,
+  m_inv : Value,
+  e : Value,
+  matmult_fn : Value,
+) -> Value raise
 
 ///|
 /// defmfun $gf_matneg -- numth.lisp:4309
@@ -23685,7 +29704,7 @@ declare fn d_ef_index(a : Value) -> Value raise
 
 ///|
 /// defmfun $gf_log -- numth.lisp:4519
-declare fn d_gf_log(a : Value, b? : Value = Nil) -> Value raise
+declare fn d_gf_log(a : Value, b~ : Value = Nil) -> Value raise
 
 ///|
 /// defun gf-log-errchk1 -- numth.lisp:4533
@@ -23693,11 +29712,15 @@ declare fn gf_log_errchk1(prim : Value, fun : Value) -> Value raise
 
 ///|
 /// defun gf-log-errchk2 -- numth.lisp:4539
-declare fn gf_log_errchk2(x : Value, prim_p_fn : Value, fun : Value) -> Value raise
+declare fn gf_log_errchk2(
+  x : Value,
+  prim_p_fn : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defmfun $ef_log -- numth.lisp:4544
-declare fn d_ef_log(a : Value, b? : Value = Nil) -> Value raise
+declare fn d_ef_log(a : Value, b~ : Value = Nil) -> Value raise
 
 ///|
 /// defun gf-dlogb -- numth.lisp:4563
@@ -23709,7 +29732,12 @@ declare fn ef_dlogb(a : Value, b : Value) -> Value raise
 
 ///|
 /// defun *f-dlogb -- numth.lisp:4569
-declare fn n_starf_dlogb(a : Value, b : Value, dlog_fn : Value, ord : Value) -> Value raise
+declare fn n_starf_dlogb(
+  a : Value,
+  b : Value,
+  dlog_fn : Value,
+  ord : Value,
+) -> Value raise
 
 ///|
 /// defun gf-dlog -- numth.lisp:4577
@@ -23721,12 +29749,26 @@ declare fn ef_dlog(a : Value) -> Value raise
 
 ///|
 /// defun *f-dlog -- numth.lisp:4583
-declare fn n_starf_dlog(a : Value, g : Value, red : Value, ord : Value, fs_ord : Value) -> Value raise
+declare fn n_starf_dlog(
+  a : Value,
+  g : Value,
+  red : Value,
+  ord : Value,
+  fs_ord : Value,
+) -> Value raise
 
 ///|
 /// defun gf-dlog-f -- numth.lisp:4615
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn gf_dlog_f(b : Value, y : Value, z : Value, a : Value, g : Value, p : Value, red : Value) -> (Value, Value, Value) raise
+declare fn gf_dlog_f(
+  b : Value,
+  y : Value,
+  z : Value,
+  a : Value,
+  g : Value,
+  p : Value,
+  red : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun gf-dlog-naive -- numth.lisp:4628
@@ -23734,11 +29776,21 @@ declare fn gf_dlog_naive(a : Value, g : Value, red : Value) -> Value raise
 
 ///|
 /// defun gf-dlog-baby-giant -- numth.lisp:4635
-declare fn gf_dlog_baby_giant(a : Value, g : Value, p : Value, red : Value) -> Value raise
+declare fn gf_dlog_baby_giant(
+  a : Value,
+  g : Value,
+  p : Value,
+  red : Value,
+) -> Value raise
 
 ///|
 /// defun gf-dlog-rho-brent -- numth.lisp:4661
-declare fn gf_dlog_rho_brent(a : Value, g : Value, p : Value, red : Value) -> Value raise
+declare fn gf_dlog_rho_brent(
+  a : Value,
+  g : Value,
+  p : Value,
+  red : Value,
+) -> Value raise
 
 ///|
 /// defmfun $ef_nth_root -- numth.lisp:4700
@@ -23774,15 +29826,20 @@ declare fn gf_add_table(card : Value) -> Value raise
 
 ///|
 /// defmfun $gf_mult_table -- numth.lisp:4835
-declare fn d_gf_mult_table(all_q? : Value = Nil) -> Value raise
+declare fn d_gf_mult_table(all_q~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $ef_mult_table -- numth.lisp:4840
-declare fn d_ef_mult_table(all_q? : Value = Nil) -> Value raise
+declare fn d_ef_mult_table(all_q~ : Value = Nil) -> Value raise
 
 ///|
 /// defun gf-mult-table -- numth.lisp:4845
-declare fn gf_mult_table(red : Value, irred_q : Value, card : Value, all_q : Value) -> Value raise
+declare fn gf_mult_table(
+  red : Value,
+  irred_q : Value,
+  card : Value,
+  all_q : Value,
+) -> Value raise
 
 ///|
 /// defmfun $gf_power_table -- numth.lisp:4866
@@ -23799,7 +29856,13 @@ declare fn gf_power_table_args(args : Value) -> (Value, Value) raise
 
 ///|
 /// defun gf-power-table -- numth.lisp:4901
-declare fn gf_power_table(red : Value, irred_q : Value, card : Value, cols : Value, all_q : Value) -> Value raise
+declare fn gf_power_table(
+  red : Value,
+  irred_q : Value,
+  card : Value,
+  cols : Value,
+  all_q : Value,
+) -> Value raise
 
 ///|
 /// defun eshift -- pade.lisp:38
@@ -23807,7 +29870,11 @@ declare fn eshift(poly : Value, expon : Value) -> Value raise
 
 ///|
 /// defmfun $pade -- pade.lisp:46
-declare fn d_pade(taylor_form : Value, n__bound : Value, d__bound : Value) -> Value raise
+declare fn d_pade(
+  taylor_form : Value,
+  n__bound : Value,
+  d__bound : Value,
+) -> Value raise
 
 ///|
 /// defun pade -- pade.lisp:58
@@ -23967,7 +30034,11 @@ declare fn euler(p_a_star : Value) -> Value raise
 
 ///|
 /// simplifier simp-%euler -- combin.lisp:355
-declare fn simp__pcteuler(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcteuler(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun bern -- combin.lisp:379
@@ -23975,7 +30046,11 @@ declare fn bern(p_a_star : Value) -> Value raise
 
 ///|
 /// simplifier simp-%bern -- combin.lisp:404
-declare fn simp__pctbern(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctbern(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defmfun $bernpoly -- combin.lisp:451
@@ -23987,11 +30062,19 @@ declare fn d_eulerpoly(x : Value, s : Value) -> Value raise
 
 ///|
 /// defun simplim%zeta -- combin.lisp:527
-declare fn simplim_pctzeta(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_pctzeta(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// simplifier simp-%zeta -- combin.lisp:545
-declare fn simp__pctzeta(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctzeta(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun float-zeta -- combin.lisp:626
@@ -24147,7 +30230,12 @@ declare fn cfexpand(ll : Value) -> Value raise
 
 ///|
 /// defun simpsum2 -- combin.lisp:1110
-declare fn simpsum2(exp_ : Value, i : Value, lo : Value, hi : Value) -> Value raise
+declare fn simpsum2(
+  exp_ : Value,
+  i : Value,
+  lo : Value,
+  hi : Value,
+) -> Value raise
 
 ///|
 /// defun adsum -- combin.lisp:1132
@@ -24159,11 +30247,22 @@ declare fn adusum(e : Value) -> Value raise
 
 ///|
 /// defun fpolysum -- combin.lisp:1137
-declare fn fpolysum(e : Value, lo : Value, hi : Value, poly_var : Value) -> Value raise
+declare fn fpolysum(
+  e : Value,
+  lo : Value,
+  hi : Value,
+  poly_var : Value,
+) -> Value raise
 
 ///|
 /// defun fbino -- combin.lisp:1172
-declare fn fbino(e : Value, y : Value, lo : Value, hi : Value, poly_var : Value) -> Value raise
+declare fn fbino(
+  e : Value,
+  y : Value,
+  lo : Value,
+  hi : Value,
+  poly_var : Value,
+) -> Value raise
 
 ///|
 /// defun isum -- combin.lisp:1272
@@ -24171,7 +30270,14 @@ declare fn isum(e : Value, lo : Value, poly_var : Value) -> Value raise
 
 ///|
 /// defun sumsum -- combin.lisp:1330
-declare fn sumsum(e : Value, poly_var : Value, lo : Value, hi : Value, n_starplus : Value, n_startimes : Value) -> Value raise
+declare fn sumsum(
+  e : Value,
+  poly_var : Value,
+  lo : Value,
+  hi : Value,
+  n_starplus : Value,
+  n_startimes : Value,
+) -> Value raise
 
 ///|
 /// defmspec $product -- combin.lisp:1380
@@ -24347,7 +30453,7 @@ declare fn d_in_exactly_one(l : Value) -> Value raise
 
 ///|
 /// defmfun $powerset -- nset.lisp:303
-declare fn d_powerset(a : Value, k? : Value = Nil) -> Value raise
+declare fn d_powerset(a : Value, k~ : Value = Nil) -> Value raise
 
 ///|
 /// defun power-set -- nset.lisp:314
@@ -24367,7 +30473,11 @@ declare fn d_permutations(a : Value) -> Value raise
 
 ///|
 /// defun permutation-lex-successor -- nset.lisp:399
-declare fn permutation_lex_successor(n : Value, p : Value, r : Value) -> Value raise
+declare fn permutation_lex_successor(
+  n : Value,
+  p : Value,
+  r : Value,
+) -> Value raise
 
 ///|
 /// defmfun $random_permutation -- nset.lisp:425
@@ -24376,7 +30486,12 @@ declare fn d_random_permutation(a : Value) -> Value raise
 ///|
 /// defun b-search-expr -- nset.lisp:467
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn b_search_expr(x : Value, l : Value, lo : Value, len : Value) -> (Value, Value, Value) raise
+declare fn b_search_expr(
+  x : Value,
+  l : Value,
+  lo : Value,
+  len : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defmfun $flatten -- nset.lisp:518
@@ -24440,7 +30555,7 @@ declare fn cartesian_product(b : Value) -> Value raise
 
 ///|
 /// defmfun $set_partitions -- nset.lisp:719
-declare fn d_set_partitions(a : Value, n__sub? : Value = Nil) -> Value raise
+declare fn d_set_partitions(a : Value, n__sub~ : Value = Nil) -> Value raise
 
 ///|
 /// defun set-partitions -- nset.lisp:733
@@ -24448,7 +30563,7 @@ declare fn set_partitions(a : Value, n : Value) -> Value raise
 
 ///|
 /// defmfun $integer_partitions -- nset.lisp:762
-declare fn d_integer_partitions(n : Value, len? : Value = Nil) -> Value raise
+declare fn d_integer_partitions(n : Value, len~ : Value = Nil) -> Value raise
 
 ///|
 /// defun integer-partitions -- nset.lisp:775
@@ -24456,15 +30571,22 @@ declare fn integer_partitions(n : Value) -> Value raise
 
 ///|
 /// defun fixed-length-partitions -- nset.lisp:791
-declare fn fixed_length_partitions(n : Value, b : Value, len : Value) -> Value raise
+declare fn fixed_length_partitions(
+  n : Value,
+  b : Value,
+  len : Value,
+) -> Value raise
 
 ///|
 /// defmfun $num_partitions -- nset.lisp:811
-declare fn d_num_partitions(n : Value, lst? : Value = Nil) -> Value raise
+declare fn d_num_partitions(n : Value, lst~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $num_distinct_partitions -- nset.lisp:845
-declare fn d_num_distinct_partitions(n : Value, lst? : Value = Nil) -> Value raise
+declare fn d_num_distinct_partitions(
+  n : Value,
+  lst~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $kron_delta -- nset.lisp:901
@@ -24512,15 +30634,29 @@ declare fn d_multinomial_coeff(a : Value) -> Value raise
 
 ///|
 /// defmfun $rreduce -- nset.lisp:1110
-declare fn d_rreduce(f : Value, s : Value, init_? : Value = q_no_init) -> Value raise
+declare fn d_rreduce(
+  f : Value,
+  s : Value,
+  init_~ : Value = q_no_init,
+) -> Value raise
 
 ///|
 /// defmfun $lreduce -- nset.lisp:1116
-declare fn d_lreduce(f : Value, s : Value, init_? : Value = q_no_init) -> Value raise
+declare fn d_lreduce(
+  f : Value,
+  s : Value,
+  init_~ : Value = q_no_init,
+) -> Value raise
 
 ///|
 /// defun rl-reduce -- nset.lisp:1119
-declare fn rl_reduce(f : Value, s : Value, left : Value, init_ : Value, fn_ : Value) -> Value raise
+declare fn rl_reduce(
+  f : Value,
+  s : Value,
+  left : Value,
+  init_ : Value,
+  fn_ : Value,
+) -> Value raise
 
 ///|
 /// defun xappend -- nset.lisp:1136
@@ -24528,11 +30664,19 @@ declare fn xappend(s : Value) -> Value raise
 
 ///|
 /// defmfun $xreduce -- nset.lisp:1161
-declare fn d_xreduce(f : Value, s : Value, init_? : Value = q_no_init) -> Value raise
+declare fn d_xreduce(
+  f : Value,
+  s : Value,
+  init_~ : Value = q_no_init,
+) -> Value raise
 
 ///|
 /// defmfun $tree_reduce -- nset.lisp:1188
-declare fn d_tree_reduce(f : Value, a : Value, init_? : Value = q_no_init) -> Value raise
+declare fn d_tree_reduce(
+  f : Value,
+  a : Value,
+  init_~ : Value = q_no_init,
+) -> Value raise
 
 ///|
 /// defmfun $identity -- nset.lisp:1210
@@ -24588,7 +30732,11 @@ declare fn betweenp(x : Value, p : Value) -> Value raise
 
 ///|
 /// defun simplim$max -- maxmin.lisp:87
-declare fn simplim_dolmax(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_dolmax(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun max-p -- maxmin.lisp:93
@@ -24608,7 +30756,11 @@ declare fn limitneg(x : Value) -> Value raise
 
 ///|
 /// defun simplim$min -- maxmin.lisp:226
-declare fn simplim_dolmin(expr : Value, var_ : Value, val : Value) -> Value raise
+declare fn simplim_dolmin(
+  expr : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defun simp-min -- maxmin.lisp:234
@@ -24804,7 +30956,11 @@ declare fn simp_conjugate(e : Value, f : Value, z : Value) -> Value raise
 
 ///|
 /// simplifier simp-%hstep -- hstep.lisp:44
-declare fn simp__pcthstep(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pcthstep(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%hstep -- hstep.lisp:64
@@ -24828,7 +30984,11 @@ declare fn sinc_float(x : Value) -> Value raise
 
 ///|
 /// simplifier simp-%sinc -- sinc.lisp:59
-declare fn simp__pctsinc(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise
+declare fn simp__pctsinc(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise
 
 ///|
 /// defun simplim%sinc -- sinc.lisp:77
@@ -24848,7 +31008,7 @@ declare fn sign_sinc(e : Value) -> Value raise
 
 ///|
 /// defmfun $sort -- mstuff.lisp:15
-declare fn d_sort(l : Value, f? : Value = q_lessthan) -> Value raise
+declare fn d_sort(l : Value, f~ : Value = q_lessthan) -> Value raise
 
 ///|
 /// defun mfunction1 -- mstuff.lisp:29
@@ -24880,11 +31040,21 @@ declare fn d_nonnegintegerp(n : Value) -> Value raise
 
 ///|
 /// defmfun $polynomialp -- polynomialp.lisp:33
-declare fn d_polynomialp(p : Value, vars : Value, coeffp? : Value = q_d_constantp, exponp? : Value = q_d_nonnegintegerp) -> Value raise
+declare fn d_polynomialp(
+  p : Value,
+  vars : Value,
+  coeffp~ : Value = q_d_constantp,
+  exponp~ : Value = q_d_nonnegintegerp,
+) -> Value raise
 
 ///|
 /// defun polynomialp -- polynomialp.lisp:45
-declare fn polynomialp(p : Value, vars : Value, coeffp : Value, exponp : Value) -> Value raise
+declare fn polynomialp(
+  p : Value,
+  vars : Value,
+  coeffp : Value,
+  exponp : Value,
+) -> Value raise
 
 ///|
 /// defun poislim1 -- pois2.lisp:17
@@ -25136,7 +31306,13 @@ declare fn argsubst(c : Value) -> Value raise
 
 ///|
 /// defmfun $poissubst -- pois3.lisp:662
-declare fn d_poissubst(aa : Value, bb : Value, cc : Value, dd? : Value = Nil, nn? : Value = Nil) -> Value raise
+declare fn d_poissubst(
+  aa : Value,
+  bb : Value,
+  cc : Value,
+  dd~ : Value = Nil,
+  nn~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun poissubstco1 -- pois3.lisp:672
@@ -25144,15 +31320,31 @@ declare fn poissubstco1(c : Value) -> Value raise
 
 ///|
 /// defun fancypoissubst -- pois3.lisp:679
-declare fn fancypoissubst(a : Value, b_star : Value, c : Value, d : Value, n : Value) -> Value raise
+declare fn fancypoissubst(
+  a : Value,
+  b_star : Value,
+  c : Value,
+  d : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun fancypois1s -- pois3.lisp:690
-declare fn fancypois1s(d : Value, dp : Value, n : Value, lim : Value) -> Value raise
+declare fn fancypois1s(
+  d : Value,
+  dp : Value,
+  n : Value,
+  lim : Value,
+) -> Value raise
 
 ///|
 /// defun fancypois1c -- pois3.lisp:699
-declare fn fancypois1c(d : Value, dp : Value, n : Value, lim : Value) -> Value raise
+declare fn fancypois1c(
+  d : Value,
+  dp : Value,
+  n : Value,
+  lim : Value,
+) -> Value raise
 
 ///|
 /// defun fancypac -- pois3.lisp:712
@@ -25184,15 +31376,26 @@ declare fn d_invert(args : Value) -> Value raise
 
 ///|
 /// defun invert-via-$invert_by_lu -- invert.lisp:51
-declare fn invert_via__dolinvert_by_lu(m : Value, field_name? : Value) -> Value raise
+declare fn invert_via__dolinvert_by_lu(
+  m : Value,
+  field_name? : Value,
+) -> Value raise
 
 ///|
 /// defun multiply-matrix-elements -- invert.lisp:65
-declare fn multiply_matrix_elements(a : Value, multiply : Value, m : Value) -> Value raise
+declare fn multiply_matrix_elements(
+  a : Value,
+  multiply : Value,
+  m : Value,
+) -> Value raise
 
 ///|
 /// defun todd-coxeter -- todd-coxeter.lisp:77
-declare fn todd_coxeter(nvars : Value, rels : Value, subgp : Value) -> Value raise
+declare fn todd_coxeter(
+  nvars : Value,
+  rels : Value,
+  subgp : Value,
+) -> Value raise
 
 ///|
 /// defun set-up -- todd-coxeter.lisp:92
@@ -25272,7 +31475,12 @@ declare fn rgb_color(clr : Value) -> Value raise
 
 ///|
 /// defun interpolate-color -- plotcolors.lisp:259
-declare fn interpolate_color(f : Value, rgb1 : Value, rgb2 : Value, rgb : Value) -> Value raise
+declare fn interpolate_color(
+  f : Value,
+  rgb1 : Value,
+  rgb2 : Value,
+  rgb : Value,
+) -> Value raise
 
 ///|
 /// defmfun $hsv -- plotcolors.lisp:275
@@ -25293,7 +31501,10 @@ declare fn maybe_realpart(x : Value) -> Value raise
 
 ///|
 /// defmfun $get_plot_option -- plot.lisp:114
-declare fn d_get_plot_option(name? : Value = Nil, n? : Value = Nil) -> Value raise
+declare fn d_get_plot_option(
+  name~ : Value = Nil,
+  n~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun quote-strings -- plot.lisp:132
@@ -25301,7 +31512,10 @@ declare fn quote_strings(opt : Value) -> Value raise
 
 ///|
 /// defun get-plot-option-string -- plot.lisp:140
-declare fn get_plot_option_string(option : Value, index? : Value = Fix(1L)) -> Value raise
+declare fn get_plot_option_string(
+  option : Value,
+  index~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defmfun $set_plot_option -- plot.lisp:147
@@ -25325,7 +31539,11 @@ declare fn print_pt1(f : Value, str : Value) -> Value raise
 
 ///|
 /// defun vertices-matrix -- plot.lisp:204
-declare fn vertices_matrix(points : Value, nxint : Value, nyint : Value) -> Value raise
+declare fn vertices_matrix(
+  points : Value,
+  nxint : Value,
+  nyint : Value,
+) -> Value raise
 
 ///|
 /// defun polygons -- plot.lisp:230
@@ -25334,7 +31552,15 @@ declare fn polygons(matrix : Value) -> Value raise
 ///|
 /// defun draw3d -- plot.lisp:252
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn draw3d(f : Value, minx : Value, maxx : Value, miny : Value, maxy : Value, nxint : Value, nyint : Value) -> (Value, Value) raise
+declare fn draw3d(
+  f : Value,
+  minx : Value,
+  maxx : Value,
+  miny : Value,
+  maxy : Value,
+  nxint : Value,
+  nyint : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun make-grid-vertices -- plot.lisp:301
@@ -25358,15 +31584,27 @@ declare fn d_spherical_to_xyz(pts : Value) -> Value raise
 
 ///|
 /// defmfun $make_transform -- plot.lisp:397
-declare fn d_make_transform(lvars : Value, fx : Value, fy : Value, fz : Value) -> Value raise
+declare fn d_make_transform(
+  lvars : Value,
+  fx : Value,
+  fy : Value,
+  fz : Value,
+) -> Value raise
 
 ///|
 /// defun %coerce-float-fun-check-args -- plot.lisp:416
-declare fn p_coerce_float_fun_check_args(actuals : Value, nargs : Value) -> Value raise
+declare fn p_coerce_float_fun_check_args(
+  actuals : Value,
+  nargs : Value,
+) -> Value raise
 
 ///|
 /// defun %coerce-float-fun -- plot.lisp:439
-declare fn p_coerce_float_fun(float_fun : Value, expr : Value, rest_ : Value) -> Value raise
+declare fn p_coerce_float_fun(
+  float_fun : Value,
+  expr : Value,
+  rest_ : Value,
+) -> Value raise
 
 ///|
 /// defun coerce-float-fun -- plot.lisp:557
@@ -25378,11 +31616,19 @@ declare fn coerce_bfloat_fun(expr : Value, rest_ : Value) -> Value raise
 
 ///|
 /// defun coerce-maxima-function-or-maxima-lambda -- plot.lisp:611
-declare fn coerce_maxima_function_or_maxima_lambda(args : Value, expr : Value, float_fun? : Value = q_d_float) -> Value raise
+declare fn coerce_maxima_function_or_maxima_lambda(
+  args : Value,
+  expr : Value,
+  float_fun~ : Value = q_d_float,
+) -> Value raise
 
 ///|
 /// defun coerce-lisp-function-or-lisp-lambda -- plot.lisp:633
-declare fn coerce_lisp_function_or_lisp_lambda(args : Value, expr : Value, float_fun? : Value = q_d_float) -> Value raise
+declare fn coerce_lisp_function_or_lisp_lambda(
+  args : Value,
+  expr : Value,
+  float_fun~ : Value = q_d_float,
+) -> Value raise
 
 ///|
 /// defun sort-ngons -- plot.lisp:656
@@ -25390,7 +31636,13 @@ declare fn sort_ngons(points : Value, edges : Value, n : Value) -> Value raise
 
 ///|
 /// defun copy-array-portion -- plot.lisp:699
-declare fn copy_array_portion(ar1 : Value, ar2 : Value, i1 : Value, i2 : Value, n1 : Value) -> Value raise
+declare fn copy_array_portion(
+  ar1 : Value,
+  ar2 : Value,
+  i1 : Value,
+  i2 : Value,
+  n1 : Value,
+) -> Value raise
 
 ///|
 /// defmfun $concat_polygons -- plot.lisp:706
@@ -25406,7 +31658,10 @@ declare fn draw2d_implicit(expr : Value, options : Value) -> Value raise
 
 ///|
 /// defun draw2d-parametric-adaptive -- plot.lisp:1148
-declare fn draw2d_parametric_adaptive(param : Value, options : Value) -> Value raise
+declare fn draw2d_parametric_adaptive(
+  param : Value,
+  options : Value,
+) -> Value raise
 
 ///|
 /// defun draw2d-discrete -- plot.lisp:1266
@@ -25426,23 +31681,64 @@ declare fn parse_points_xy(xy : Value) -> Value raise
 
 ///|
 /// defun slow-oscillation-p -- plot.lisp:1371
-declare fn slow_oscillation_p(f0 : Value, f1 : Value, f2 : Value, f3 : Value, f4 : Value) -> Value raise
+declare fn slow_oscillation_p(
+  f0 : Value,
+  f1 : Value,
+  f2 : Value,
+  f3 : Value,
+  f4 : Value,
+) -> Value raise
 
 ///|
 /// defun smooth-enough-p -- plot.lisp:1392
-declare fn smooth_enough_p(f_a : Value, f_a1 : Value, f_b : Value, f_b1 : Value, f_c : Value, eps : Value) -> Value raise
+declare fn smooth_enough_p(
+  f_a : Value,
+  f_a1 : Value,
+  f_b : Value,
+  f_b1 : Value,
+  f_c : Value,
+  eps : Value,
+) -> Value raise
 
 ///|
 /// defun adaptive-plot -- plot.lisp:1427
-declare fn adaptive_plot(fcn : Value, a : Value, b : Value, c : Value, f_a : Value, f_b : Value, f_c : Value, depth : Value, eps : Value) -> Value raise
+declare fn adaptive_plot(
+  fcn : Value,
+  a : Value,
+  b : Value,
+  c : Value,
+  f_a : Value,
+  f_b : Value,
+  f_c : Value,
+  depth : Value,
+  eps : Value,
+) -> Value raise
 
 ///|
 /// defun adaptive-parametric-plot -- plot.lisp:1460
-declare fn adaptive_parametric_plot(x_fcn : Value, y_fcn : Value, a : Value, b : Value, c : Value, x_a : Value, x_b : Value, x_c : Value, y_a : Value, y_b : Value, y_c : Value, depth : Value, eps : Value) -> Value raise
+declare fn adaptive_parametric_plot(
+  x_fcn : Value,
+  y_fcn : Value,
+  a : Value,
+  b : Value,
+  c : Value,
+  x_a : Value,
+  x_b : Value,
+  x_c : Value,
+  y_a : Value,
+  y_b : Value,
+  y_c : Value,
+  depth : Value,
+  eps : Value,
+) -> Value raise
 
 ///|
 /// defun draw2d -- plot.lisp:1511
-declare fn draw2d(fcn : Value, range : Value, plot_options : Value) -> Value raise
+declare fn draw2d(
+  fcn : Value,
+  range : Value,
+  plot_options : Value,
+) -> Value raise
 
 ///|
 /// defun get-range -- plot.lisp:1653
@@ -25454,15 +31750,26 @@ declare fn random_name(count : Value) -> Value raise
 
 ///|
 /// defun plot-temp-file0 -- plot.lisp:1689
-declare fn plot_temp_file0(file : Value, preserve_file? : Value = Nil) -> Value raise
+declare fn plot_temp_file0(
+  file : Value,
+  preserve_file~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun plot-temp-file -- plot.lisp:1699
-declare fn plot_temp_file(file : Value, preserve_file? : Value = Nil, plot_options? : Value = Nil) -> Value raise
+declare fn plot_temp_file(
+  file : Value,
+  preserve_file~ : Value = Nil,
+  plot_options~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun plot-file-path -- plot.lisp:1716
-declare fn plot_file_path(file : Value, preserve_file? : Value = Nil, plot_options? : Value = Nil) -> Value raise
+declare fn plot_file_path(
+  file : Value,
+  preserve_file~ : Value = Nil,
+  plot_options~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun plot-options-parser -- plot.lisp:1730
@@ -25494,11 +31801,21 @@ declare fn parse_elevation(el : Value) -> Value raise
 
 ///|
 /// defun check-option -- plot.lisp:2026
-declare fn check_option(option : Value, test_ : Value, type_ : Value, count? : Value = Nil) -> Value raise
+declare fn check_option(
+  option : Value,
+  test_ : Value,
+  type_ : Value,
+  count~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun check-option-b -- plot.lisp:2043
-declare fn check_option_b(option : Value, test_ : Value, type_ : Value, count? : Value = Nil) -> Value raise
+declare fn check_option_b(
+  option : Value,
+  test_ : Value,
+  type_ : Value,
+  count~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun check-option-boole -- plot.lisp:2075
@@ -25534,7 +31851,11 @@ declare fn getlevels(fmin : Value, fmax : Value, n : Value) -> Value raise
 
 ///|
 /// defmfun $plot2d -- plot.lisp:2239
-declare fn d_plot2d(fun : Value, xrange? : Value = Nil, extra_options : Value) -> Value raise
+declare fn d_plot2d(
+  fun : Value,
+  xrange~ : Value = Nil,
+  extra_options : Value,
+) -> Value raise
 
 ///|
 /// defun msymbolp -- plot.lisp:2412
@@ -25550,7 +31871,7 @@ declare fn d_zero_fun(x : Value, y : Value) -> Value raise
 
 ///|
 /// defun output-points -- plot.lisp:2432
-declare fn output_points(points : Value, m? : Value = Nil) -> Value raise
+declare fn output_points(points : Value, m~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $contour_plot -- plot.lisp:2450
@@ -25578,7 +31899,12 @@ declare fn gnuplot_pointtypes(types : Value, n : Value) -> Value raise
 
 ///|
 /// defun gnuplot-curve-style -- gnuplot_def.lisp:63
-declare fn gnuplot_curve_style(style : Value, colors : Value, types : Value, i : Value) -> Value raise
+declare fn gnuplot_curve_style(
+  style : Value,
+  colors : Value,
+  types : Value,
+  i : Value,
+) -> Value raise
 
 ///|
 /// defun gnuplot-palette -- gnuplot_def.lisp:115
@@ -25586,7 +31912,14 @@ declare fn gnuplot_palette(palette : Value) -> Value raise
 
 ///|
 /// defun gnuplot-plot3d-command -- gnuplot_def.lisp:161
-declare fn gnuplot_plot3d_command(file : Value, palette : Value, gstyles : Value, meshcolor : Value, titles : Value, n : Value) -> Value raise
+declare fn gnuplot_plot3d_command(
+  file : Value,
+  palette : Value,
+  gstyles : Value,
+  meshcolor : Value,
+  titles : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun gnuplot-terminal-and-file -- gnuplot_def.lisp:178
@@ -25594,7 +31927,11 @@ declare fn gnuplot_terminal_and_file(plot_options : Value) -> Value raise
 
 ///|
 /// defun gnuplot-process -- gnuplot_def.lisp:697
-declare fn gnuplot_process(plot_options : Value, file? : Value = Nil, out_file? : Value = Nil) -> Value raise
+declare fn gnuplot_process(
+  plot_options : Value,
+  file~ : Value = Nil,
+  out_file~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun start-gnuplot-process -- gnuplot_def.lisp:729
@@ -25626,7 +31963,10 @@ declare fn stop_gnuplot_process() -> Value raise
 
 ///|
 /// defun send-gnuplot-command -- gnuplot_def.lisp:791
-declare fn send_gnuplot_command(command : Value, recursive? : Value = Nil) -> Value raise
+declare fn send_gnuplot_command(
+  command : Value,
+  recursive~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $gnuplot_reset -- gnuplot_def.lisp:807
@@ -25634,7 +31974,7 @@ declare fn d_gnuplot_reset() -> Value raise
 
 ///|
 /// defmfun $gnuplot_replot -- gnuplot_def.lisp:811
-declare fn d_gnuplot_replot(s? : Value = Nil) -> Value raise
+declare fn d_gnuplot_replot(s~ : Value = Nil) -> Value raise
 
 ///|
 /// defun plot-set-gnuplot-script-file-name -- gnuplot_def.lisp:823
@@ -25646,7 +31986,11 @@ declare fn xmaxima_color(colors : Value, c : Value) -> Value raise
 
 ///|
 /// defun xmaxima-curve-style -- xmaxima_def.lisp:48
-declare fn xmaxima_curve_style(style : Value, colors : Value, i : Value) -> Value raise
+declare fn xmaxima_curve_style(
+  style : Value,
+  colors : Value,
+  i : Value,
+) -> Value raise
 
 ///|
 /// defun xmaxima-palette -- xmaxima_def.lisp:88
@@ -25654,7 +31998,11 @@ declare fn xmaxima_palette(palette : Value) -> Value raise
 
 ///|
 /// defmfun $tcl_output -- xmaxima_def.lisp:395
-declare fn d_tcl_output(lis : Value, i : Value, skip? : Value = Fix(2L)) -> Value raise
+declare fn d_tcl_output(
+  lis : Value,
+  i : Value,
+  skip~ : Value = Fix(2L),
+) -> Value raise
 
 ///|
 /// defun tcl-output-list -- xmaxima_def.lisp:416
@@ -25726,11 +32074,17 @@ declare fn maxima_parse_dirstring(str : Value) -> Value raise
 
 ///|
 /// defun set-pathnames-with-autoconf -- init-cl.lisp:83
-declare fn set_pathnames_with_autoconf(maxima_prefix_env : Value, maxima_docprefix_env : Value) -> Value raise
+declare fn set_pathnames_with_autoconf(
+  maxima_prefix_env : Value,
+  maxima_docprefix_env : Value,
+) -> Value raise
 
 ///|
 /// defun set-pathnames-without-autoconf -- init-cl.lisp:107
-declare fn set_pathnames_without_autoconf(maxima_prefix_env : Value, maxima_docprefix_env : Value) -> Value raise
+declare fn set_pathnames_without_autoconf(
+  maxima_prefix_env : Value,
+  maxima_docprefix_env : Value,
+) -> Value raise
 
 ///|
 /// defun default-userdir -- init-cl.lisp:126
@@ -25759,7 +32113,10 @@ declare fn list_avail_action() -> Value raise
 ///|
 /// defun process-maxima-args -- init-cl.lisp:373
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn process_maxima_args(input_stream : Value, batch_flag : Value) -> (Value, Value) raise
+declare fn process_maxima_args(
+  input_stream : Value,
+  batch_flag : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun delete-temp-files -- init-cl.lisp:604
@@ -25800,7 +32157,10 @@ declare fn maxima_read_eval_print_loop() -> Value raise
 
 ///|
 /// defun maxima-lisp-debugger-repl -- init-cl.lisp:834
-declare fn maxima_lisp_debugger_repl(condition : Value, me_or_my_encapsulation : Value) -> Value raise
+declare fn maxima_lisp_debugger_repl(
+  condition : Value,
+  me_or_my_encapsulation : Value,
+) -> Value raise
 
 ///|
 /// defmfun $help -- init-cl.lisp:843
@@ -25844,7 +32204,10 @@ declare fn ensure_terminator(s : Value) -> Value raise
 
 ///|
 /// defun sniffer-match -- ../share/stringproc/unicode-sniffer.lisp:45
-declare fn sniffer_match(initial_bytes : Value, signature_bytes : Value) -> Value raise
+declare fn sniffer_match(
+  initial_bytes : Value,
+  signature_bytes : Value,
+) -> Value raise
 
 ///|
 /// defun sniffer-match-search -- ../share/stringproc/unicode-sniffer.lisp:55
@@ -25880,7 +32243,10 @@ declare fn string_to_raw_bytes(str : Value) -> Value raise
 
 ///|
 /// defun set-*parse-utf-8-input* -- ../share/stringproc/stringproc.lisp:94
-declare fn set__starparse_utf_8_input_star(assign_var : Value, arg : Value) -> Value raise
+declare fn set__starparse_utf_8_input_star(
+  assign_var : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun io-error -- ../share/stringproc/stringproc.lisp:103
@@ -25904,19 +32270,23 @@ declare fn s_pos_error2(name : Value) -> Value raise
 
 ///|
 /// defun $openw -- ../share/stringproc/stringproc.lisp:133
-declare fn d_openw(file : Value, enc? : Value = Nil) -> Value raise
+declare fn d_openw(file : Value, enc~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $opena -- ../share/stringproc/stringproc.lisp:143
-declare fn d_opena(file : Value, enc? : Value = Nil) -> Value raise
+declare fn d_opena(file : Value, enc~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $openr -- ../share/stringproc/stringproc.lisp:165
-declare fn d_openr(file : Value, enc? : Value = Nil) -> Value raise
+declare fn d_openr(file : Value, enc~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $make_string_input_stream -- ../share/stringproc/stringproc.lisp:194
-declare fn d_make_string_input_stream(str : Value, start? : Value = Fix(1L), end? : Value = Nil) -> Value raise
+declare fn d_make_string_input_stream(
+  str : Value,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $make_string_output_stream -- ../share/stringproc/stringproc.lisp:203
@@ -25940,7 +32310,7 @@ declare fn d_flength(stream : Value) -> Value raise
 
 ///|
 /// defun $fposition -- ../share/stringproc/stringproc.lisp:230
-declare fn d_fposition(stream : Value, pos? : Value = Nil) -> Value raise
+declare fn d_fposition(stream : Value, pos~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $readline -- ../share/stringproc/stringproc.lisp:241
@@ -25960,11 +32330,11 @@ declare fn d_writebyte(i : Value, stream : Value) -> Value raise
 
 ///|
 /// defun $freshline -- ../share/stringproc/stringproc.lisp:271
-declare fn d_freshline(stream? : Value = Nil) -> Value raise
+declare fn d_freshline(stream~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $newline -- ../share/stringproc/stringproc.lisp:276
-declare fn d_newline(stream? : Value = Nil) -> Value raise
+declare fn d_newline(stream~ : Value = Nil) -> Value raise
 
 ///|
 /// defun get-encoding -- ../share/stringproc/stringproc.lisp:286
@@ -26165,7 +32535,10 @@ declare fn d_sexplode(str : Value) -> Value raise
 
 ///|
 /// defun $tokens -- ../share/stringproc/stringproc.lisp:891
-declare fn d_tokens(str : Value, test_? : Value = q_d_constituent) -> Value raise
+declare fn d_tokens(
+  str : Value,
+  test_~ : Value = q_d_constituent,
+) -> Value raise
 
 ///|
 /// defun tokens -- ../share/stringproc/stringproc.lisp:900
@@ -26201,11 +32574,15 @@ declare fn d_split(str : Value, args : Value) -> Value raise
 
 ///|
 /// defun split -- ../share/stringproc/stringproc.lisp:941
-declare fn split(str : Value, ds : Value, multiple_q? : Value = t) -> Value raise
+declare fn split(
+  str : Value,
+  ds : Value,
+  multiple_q~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun $simplode -- ../share/stringproc/stringproc.lisp:965
-declare fn d_simplode(li : Value, ds? : Value = Str("")) -> Value raise
+declare fn d_simplode(li : Value, ds~ : Value = Str("")) -> Value raise
 
 ///|
 /// defun $slength -- ../share/stringproc/stringproc.lisp:986
@@ -26229,7 +32606,11 @@ declare fn utf_8_sreverse(str : Value) -> Value raise
 
 ///|
 /// defun $substring -- ../share/stringproc/stringproc.lisp:1027
-declare fn d_substring(str : Value, start : Value, end? : Value = Nil) -> Value raise
+declare fn d_substring(
+  str : Value,
+  start : Value,
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $sequal -- ../share/stringproc/stringproc.lisp:1044
@@ -26257,7 +32638,14 @@ declare fn d_sgreaterpignore(s1 : Value, s2 : Value) -> Value raise
 
 ///|
 /// defun scompare -- ../share/stringproc/stringproc.lisp:1053
-declare fn scompare(s1 : Value, s2 : Value, name : Value, test_ : Value, lessp_q : Value, ccomp : Value) -> Value raise
+declare fn scompare(
+  s1 : Value,
+  s2 : Value,
+  name : Value,
+  test_ : Value,
+  lessp_q : Value,
+  ccomp : Value,
+) -> Value raise
 
 ///|
 /// defun chars-to-compare -- ../share/stringproc/stringproc.lisp:1061
@@ -26269,7 +32657,11 @@ declare fn parse_utf_8_header(str : Value, start : Value) -> Value raise
 
 ///|
 /// defun $smismatch -- ../share/stringproc/stringproc.lisp:1084
-declare fn d_smismatch(s1 : Value, s2 : Value, test_? : Value = q_d_sequal) -> Value raise
+declare fn d_smismatch(
+  s1 : Value,
+  s2 : Value,
+  test_~ : Value = q_d_sequal,
+) -> Value raise
 
 ///|
 /// defun $ssearch -- ../share/stringproc/stringproc.lisp:1101
@@ -26277,27 +32669,62 @@ declare fn d_ssearch(seq : Value, str : Value, args : Value) -> Value raise
 
 ///|
 /// defun ssearch -- ../share/stringproc/stringproc.lisp:1113
-declare fn ssearch(seq : Value, str : Value, test_? : Value = q_d_sequal, start? : Value = Fix(0L), end? : Value = Nil) -> Value raise
+declare fn ssearch(
+  seq : Value,
+  str : Value,
+  test_~ : Value = q_d_sequal,
+  start~ : Value = Fix(0L),
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun s-optional-args -- ../share/stringproc/stringproc.lisp:1120
-declare fn s_optional_args(name : Value, str : Value, args : Value) -> Value raise
+declare fn s_optional_args(
+  name : Value,
+  str : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun $ssubstfirst -- ../share/stringproc/stringproc.lisp:1143
-declare fn d_ssubstfirst(new_ : Value, old : Value, str : Value, args : Value) -> Value raise
+declare fn d_ssubstfirst(
+  new_ : Value,
+  old : Value,
+  str : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun ssubstfirst -- ../share/stringproc/stringproc.lisp:1151
-declare fn ssubstfirst(new_ : Value, old : Value, str : Value, test_? : Value = q_d_sequal, start? : Value = Fix(0L), end? : Value = Nil, matched_q? : Value = Nil) -> Value raise
+declare fn ssubstfirst(
+  new_ : Value,
+  old : Value,
+  str : Value,
+  test_~ : Value = q_d_sequal,
+  start~ : Value = Fix(0L),
+  end~ : Value = Nil,
+  matched_q~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $ssubst -- ../share/stringproc/stringproc.lisp:1159
-declare fn d_ssubst(new_ : Value, old : Value, str : Value, args : Value) -> Value raise
+declare fn d_ssubst(
+  new_ : Value,
+  old : Value,
+  str : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun ssubst -- ../share/stringproc/stringproc.lisp:1167
-declare fn ssubst(new_ : Value, old : Value, str : Value, test_? : Value = q_d_sequal, start? : Value = Fix(0L), end? : Value = Nil) -> Value raise
+declare fn ssubst(
+  new_ : Value,
+  old : Value,
+  str : Value,
+  test_~ : Value = q_d_sequal,
+  start~ : Value = Fix(0L),
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $sremovefirst -- ../share/stringproc/stringproc.lisp:1176
@@ -26305,7 +32732,13 @@ declare fn d_sremovefirst(seq : Value, str : Value, args : Value) -> Value raise
 
 ///|
 /// defun sremovefirst -- ../share/stringproc/stringproc.lisp:1184
-declare fn sremovefirst(seq : Value, str : Value, test_? : Value = q_d_sequal, start? : Value = Fix(0L), end? : Value = Nil) -> Value raise
+declare fn sremovefirst(
+  seq : Value,
+  str : Value,
+  test_~ : Value = q_d_sequal,
+  start~ : Value = Fix(0L),
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $sremove -- ../share/stringproc/stringproc.lisp:1192
@@ -26313,7 +32746,13 @@ declare fn d_sremove(seq : Value, str : Value, args : Value) -> Value raise
 
 ///|
 /// defun sremove -- ../share/stringproc/stringproc.lisp:1199
-declare fn sremove(seq : Value, str : Value, test_? : Value = q_d_sequal, start? : Value = Fix(0L), end? : Value = Nil) -> Value raise
+declare fn sremove(
+  seq : Value,
+  str : Value,
+  test_~ : Value = q_d_sequal,
+  start~ : Value = Fix(0L),
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $sinsert -- ../share/stringproc/stringproc.lisp:1208
@@ -26321,11 +32760,11 @@ declare fn d_sinsert(seq : Value, str : Value, pos : Value) -> Value raise
 
 ///|
 /// defun $ssort -- ../share/stringproc/stringproc.lisp:1220
-declare fn d_ssort(str : Value, test_? : Value = q_d_clessp) -> Value raise
+declare fn d_ssort(str : Value, test_~ : Value = q_d_clessp) -> Value raise
 
 ///|
 /// defun utf-8-ssort -- ../share/stringproc/stringproc.lisp:1236
-declare fn utf_8_ssort(str : Value, test_? : Value = q_clessp) -> Value raise
+declare fn utf_8_ssort(str : Value, test_~ : Value = q_clessp) -> Value raise
 
 ///|
 /// defun $strim -- ../share/stringproc/stringproc.lisp:1248
@@ -26341,19 +32780,37 @@ declare fn d_strimr(seq : Value, str : Value) -> Value raise
 
 ///|
 /// defun $supcase -- ../share/stringproc/stringproc.lisp:1261
-declare fn d_supcase(str : Value, start? : Value = Fix(1L), end? : Value = Nil) -> Value raise
+declare fn d_supcase(
+  str : Value,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $sdowncase -- ../share/stringproc/stringproc.lisp:1264
-declare fn d_sdowncase(str : Value, start? : Value = Fix(1L), end? : Value = Nil) -> Value raise
+declare fn d_sdowncase(
+  str : Value,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun change-case -- ../share/stringproc/stringproc.lisp:1267
-declare fn change_case(str : Value, name : Value, sfun : Value, start : Value, end : Value) -> Value raise
+declare fn change_case(
+  str : Value,
+  name : Value,
+  sfun : Value,
+  start : Value,
+  end : Value,
+) -> Value raise
 
 ///|
 /// defun $sinvertcase -- ../share/stringproc/stringproc.lisp:1280
-declare fn d_sinvertcase(str : Value, start? : Value = Fix(1L), end? : Value = Nil) -> Value raise
+declare fn d_sinvertcase(
+  str : Value,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun s-invert-case -- ../share/stringproc/stringproc.lisp:1296
@@ -26381,7 +32838,12 @@ declare fn d_printf(stream : Value, ctrls : Value, args : Value) -> Value raise
 
 ///|
 /// defun prepare-args -- ../share/stringproc/printf.lisp:89
-declare fn prepare_args(ctrls : Value, todo_ : Value, done : Value, loop_? : Value = Nil) -> Value raise
+declare fn prepare_args(
+  ctrls : Value,
+  todo_ : Value,
+  done : Value,
+  loop_~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun prepare-ctrls -- ../share/stringproc/printf.lisp:313
@@ -26413,23 +32875,32 @@ declare fn prepare_arg(params : Value, spec : Value, arg : Value) -> Value raise
 
 ///|
 /// defun bprintf -- ../share/stringproc/printf.lisp:483
-declare fn bprintf(bf : Value, wd : Value, dd : Value, ed : Value, xp : Value, ov : Value, pc : Value, at : Value) -> Value raise
+declare fn bprintf(
+  bf : Value,
+  wd : Value,
+  dd : Value,
+  ed : Value,
+  xp : Value,
+  ov : Value,
+  pc : Value,
+  at : Value,
+) -> Value raise
 
 ///|
 /// defun $string_to_octets -- ../share/stringproc/cryptools.lisp:125
-declare fn d_string_to_octets(str : Value, enc? : Value = Nil) -> Value raise
+declare fn d_string_to_octets(str : Value, enc~ : Value = Nil) -> Value raise
 
 ///|
 /// defun string-to-octets -- ../share/stringproc/cryptools.lisp:130
-declare fn string_to_octets(str : Value, enc? : Value = Nil) -> Value raise
+declare fn string_to_octets(str : Value, enc~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $octets_to_string -- ../share/stringproc/cryptools.lisp:151
-declare fn d_octets_to_string(ol : Value, enc? : Value = Nil) -> Value raise
+declare fn d_octets_to_string(ol : Value, enc~ : Value = Nil) -> Value raise
 
 ///|
 /// defun octets-to-string -- ../share/stringproc/cryptools.lisp:157
-declare fn octets_to_string(ol : Value, enc? : Value = Nil) -> Value raise
+declare fn octets_to_string(ol : Value, enc~ : Value = Nil) -> Value raise
 
 ///|
 /// defun word-to-octets -- ../share/stringproc/cryptools.lisp:177
@@ -26486,7 +32957,10 @@ declare fn crc24sum(lst : Value) -> Value raise
 
 ///|
 /// defmfun $crc24sum -- ../share/stringproc/cryptools.lisp:284
-declare fn d_crc24sum(octets : Value, rtype? : Value = q_d_string) -> Value raise
+declare fn d_crc24sum(
+  octets : Value,
+  rtype~ : Value = q_d_string,
+) -> Value raise
 
 ///|
 /// defun md5-not -- ../share/stringproc/md5.lisp:101
@@ -26534,7 +33008,7 @@ declare fn md5sum_stream(s : Value, rtype : Value) -> Value raise
 
 ///|
 /// defmfun $md5sum -- ../share/stringproc/md5.lisp:206
-declare fn d_md5sum(s : Value, rtype? : Value = q_d_string) -> Value raise
+declare fn d_md5sum(s : Value, rtype~ : Value = q_d_string) -> Value raise
 
 ///|
 /// defmfun $base64 -- ../share/stringproc/base64.lisp:76
@@ -26542,7 +33016,10 @@ declare fn d_base64(s : Value) -> Value raise
 
 ///|
 /// defmfun $base64_decode -- ../share/stringproc/base64.lisp:111
-declare fn d_base64_decode(s : Value, rtype? : Value = q_d_string) -> Value raise
+declare fn d_base64_decode(
+  s : Value,
+  rtype~ : Value = q_d_string,
+) -> Value raise
 
 ///|
 /// defun sha-not -- ../share/stringproc/sha1.lisp:109
@@ -26578,7 +33055,12 @@ declare fn sha_len64(bits : Value) -> Value raise
 
 ///|
 /// defun sha-final -- ../share/stringproc/sha1.lisp:196
-declare fn sha_final(bytes : Value, off : Value, len : Value, nr : Value) -> Value raise
+declare fn sha_final(
+  bytes : Value,
+  off : Value,
+  len : Value,
+  nr : Value,
+) -> Value raise
 
 ///|
 /// defun sha1-worker -- ../share/stringproc/sha1.lisp:214
@@ -26590,19 +33072,27 @@ declare fn sha1_words(vec : Value) -> Value raise
 
 ///|
 /// defmfun $sha1sum -- ../share/stringproc/sha1.lisp:261
-declare fn d_sha1sum(s : Value, rtype? : Value = q_d_string) -> Value raise
+declare fn d_sha1sum(s : Value, rtype~ : Value = q_d_string) -> Value raise
 
 ///|
 /// defmfun $mgf1_sha1 -- ../share/stringproc/sha1.lisp:297
-declare fn d_mgf1_sha1(seed : Value, len : Value, rtype? : Value = q_d_number) -> Value raise
+declare fn d_mgf1_sha1(
+  seed : Value,
+  len : Value,
+  rtype~ : Value = q_d_number,
+) -> Value raise
 
 ///|
 /// defmfun $sha256sum -- ../share/stringproc/sha1.lisp:320
-declare fn d_sha256sum(s : Value, rtype? : Value = q_d_string) -> Value raise
+declare fn d_sha256sum(s : Value, rtype~ : Value = q_d_string) -> Value raise
 
 ///|
 /// defun compiled-regex-print -- ../share/stringproc/sregex.lisp:93
-declare fn compiled_regex_print(struct_ : Value, stream : Value, i : Value) -> Value raise
+declare fn compiled_regex_print(
+  struct_ : Value,
+  stream : Value,
+  i : Value,
+) -> Value raise
 
 ///|
 /// defmfun $regex_compile -- ../share/stringproc/sregex.lisp:101
@@ -26610,7 +33100,11 @@ declare fn d_regex_compile(regex : Value) -> Value raise
 
 ///|
 /// defun regex-check-and-maybe-coerce -- ../share/stringproc/sregex.lisp:107
-declare fn regex_check_and_maybe_coerce(name : Value, regex : Value, args : Value) -> Value raise
+declare fn regex_check_and_maybe_coerce(
+  name : Value,
+  regex : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun regex-index-error -- ../share/stringproc/sregex.lisp:118
@@ -26618,15 +33112,29 @@ declare fn regex_index_error(name : Value) -> Value raise
 
 ///|
 /// defun regex-utf-8-pos-dec -- ../share/stringproc/sregex.lisp:126
-declare fn regex_utf_8_pos_dec(ov : Value, off : Value, pos : Value) -> Value raise
+declare fn regex_utf_8_pos_dec(
+  ov : Value,
+  off : Value,
+  pos : Value,
+) -> Value raise
 
 ///|
 /// defmfun $regex_match_pos -- ../share/stringproc/sregex.lisp:134
-declare fn d_regex_match_pos(regex : Value, str : Value, start? : Value = Fix(1L), end? : Value = Nil) -> Value raise
+declare fn d_regex_match_pos(
+  regex : Value,
+  str : Value,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $regex_match -- ../share/stringproc/sregex.lisp:158
-declare fn d_regex_match(regex : Value, str : Value, start? : Value = Fix(1L), end? : Value = Nil) -> Value raise
+declare fn d_regex_match(
+  regex : Value,
+  str : Value,
+  start~ : Value = Fix(1L),
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $regex_split -- ../share/stringproc/sregex.lisp:174
@@ -26634,11 +33142,19 @@ declare fn d_regex_split(regex : Value, str : Value) -> Value raise
 
 ///|
 /// defmfun $regex_subst_first -- ../share/stringproc/sregex.lisp:179
-declare fn d_regex_subst_first(replacement : Value, regex : Value, str : Value) -> Value raise
+declare fn d_regex_subst_first(
+  replacement : Value,
+  regex : Value,
+  str : Value,
+) -> Value raise
 
 ///|
 /// defmfun $regex_subst -- ../share/stringproc/sregex.lisp:186
-declare fn d_regex_subst(replacement : Value, regex : Value, str : Value) -> Value raise
+declare fn d_regex_subst(
+  replacement : Value,
+  regex : Value,
+  str : Value,
+) -> Value raise
 
 ///|
 /// defmfun $string_to_regex -- ../share/stringproc/sregex.lisp:191
@@ -26654,7 +33170,11 @@ declare fn monom_dimension(m : Value) -> Value raise
 
 ///|
 /// defun monom-total-degree -- ../share/contrib/Grobner/grobner.lisp:135
-declare fn monom_total_degree(m : Value, start? : Value = Fix(0L), end? : Value) -> Value raise
+declare fn monom_total_degree(
+  m : Value,
+  start~ : Value = Fix(0L),
+  end? : Value,
+) -> Value raise
 
 ///|
 /// defun monom-sugar -- ../share/contrib/Grobner/grobner.lisp:141
@@ -26674,15 +33194,29 @@ declare fn monom_divides_p(m1 : Value, m2 : Value) -> Value raise
 
 ///|
 /// defun monom-divides-monom-lcm-p -- ../share/contrib/Grobner/grobner.lisp:162
-declare fn monom_divides_monom_lcm_p(m1 : Value, m2 : Value, m3 : Value) -> Value raise
+declare fn monom_divides_monom_lcm_p(
+  m1 : Value,
+  m2 : Value,
+  m3 : Value,
+) -> Value raise
 
 ///|
 /// defun monom-lcm-divides-monom-lcm-p -- ../share/contrib/Grobner/grobner.lisp:167
-declare fn monom_lcm_divides_monom_lcm_p(m1 : Value, m2 : Value, m3 : Value, m4 : Value) -> Value raise
+declare fn monom_lcm_divides_monom_lcm_p(
+  m1 : Value,
+  m2 : Value,
+  m3 : Value,
+  m4 : Value,
+) -> Value raise
 
 ///|
 /// defun monom-lcm-equal-monom-lcm-p -- ../share/contrib/Grobner/grobner.lisp:172
-declare fn monom_lcm_equal_monom_lcm_p(m1 : Value, m2 : Value, m3 : Value, m4 : Value) -> Value raise
+declare fn monom_lcm_equal_monom_lcm_p(
+  m1 : Value,
+  m2 : Value,
+  m3 : Value,
+  m4 : Value,
+) -> Value raise
 
 ///|
 /// defun monom-divisible-by-p -- ../share/contrib/Grobner/grobner.lisp:177
@@ -26715,27 +33249,52 @@ declare fn monom_exponents(m : Value) -> Value raise
 ///|
 /// defun lex> -- ../share/contrib/Grobner/grobner.lisp:228
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn lex_gt(p : Value, q : Value, start? : Value = Fix(0L), end? : Value) -> (Value, Value) raise
+declare fn lex_gt(
+  p : Value,
+  q : Value,
+  start~ : Value = Fix(0L),
+  end? : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun grlex> -- ../share/contrib/Grobner/grobner.lisp:242
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn grlex_gt(p : Value, q : Value, start? : Value = Fix(0L), end? : Value) -> (Value, Value) raise
+declare fn grlex_gt(
+  p : Value,
+  q : Value,
+  start~ : Value = Fix(0L),
+  end? : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun grevlex> -- ../share/contrib/Grobner/grobner.lisp:256
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn grevlex_gt(p : Value, q : Value, start? : Value = Fix(0L), end? : Value) -> (Value, Value) raise
+declare fn grevlex_gt(
+  p : Value,
+  q : Value,
+  start~ : Value = Fix(0L),
+  end? : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun revlex> -- ../share/contrib/Grobner/grobner.lisp:270
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn revlex_gt(p : Value, q : Value, start? : Value = Fix(0L), end? : Value) -> (Value, Value) raise
+declare fn revlex_gt(
+  p : Value,
+  q : Value,
+  start~ : Value = Fix(0L),
+  end? : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun invlex> -- ../share/contrib/Grobner/grobner.lisp:287
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn invlex_gt(p : Value, q : Value, start? : Value = Fix(0L), end? : Value) -> (Value, Value) raise
+declare fn invlex_gt(
+  p : Value,
+  q : Value,
+  start~ : Value = Fix(0L),
+  end? : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun reverse-monomial-order -- ../share/contrib/Grobner/grobner.lisp:315
@@ -26748,15 +33307,26 @@ declare fn elimination_order(k : Value) -> Value raise
 ///|
 /// defun elimination-order-1 -- ../share/contrib/Grobner/grobner.lisp:342
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn elimination_order_1(p : Value, q : Value, start? : Value = Fix(0L), end? : Value) -> (Value, Value) raise
+declare fn elimination_order_1(
+  p : Value,
+  q : Value,
+  start~ : Value = Fix(0L),
+  end? : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun priority-queue-make-heap -- ../share/contrib/Grobner/grobner.lisp:361
-declare fn priority_queue_make_heap(element_type? : Value = q_fixnum) -> Value raise
+declare fn priority_queue_make_heap(
+  element_type~ : Value = q_fixnum,
+) -> Value raise
 
 ///|
 /// defun make-priority-queue -- ../share/contrib/Grobner/grobner.lisp:369
-declare fn make_priority_queue(element_type? : Value = q_fixnum, test_? : Value, element_key? : Value) -> Value raise
+declare fn make_priority_queue(
+  element_type~ : Value = q_fixnum,
+  test_? : Value,
+  element_key? : Value,
+) -> Value raise
 
 ///|
 /// defun priority-queue-insert -- ../share/contrib/Grobner/grobner.lisp:376
@@ -26776,20 +33346,35 @@ declare fn priority_queue_size(pq : Value) -> Value raise
 
 ///|
 /// defun priority-queue-upheap -- ../share/contrib/Grobner/grobner.lisp:388
-declare fn priority_queue_upheap(a : Value, k : Value, test_? : Value) -> Value raise
+declare fn priority_queue_upheap(
+  a : Value,
+  k : Value,
+  test_? : Value,
+) -> Value raise
 
 ///|
 /// defun priority-queue-heap-insert -- ../share/contrib/Grobner/grobner.lisp:405
-declare fn priority_queue_heap_insert(a : Value, item : Value, test_? : Value) -> Value raise
+declare fn priority_queue_heap_insert(
+  a : Value,
+  item : Value,
+  test_? : Value,
+) -> Value raise
 
 ///|
 /// defun priority-queue-downheap -- ../share/contrib/Grobner/grobner.lisp:409
-declare fn priority_queue_downheap(a : Value, k : Value, test_? : Value) -> Value raise
+declare fn priority_queue_downheap(
+  a : Value,
+  k : Value,
+  test_? : Value,
+) -> Value raise
 
 ///|
 /// defun priority-queue-heap-remove -- ../share/contrib/Grobner/grobner.lisp:427
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn priority_queue_heap_remove(a : Value, test_? : Value) -> (Value, Value) raise
+declare fn priority_queue_heap_remove(
+  a : Value,
+  test_? : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun priority-queue-heap-empty-p -- ../share/contrib/Grobner/grobner.lisp:433
@@ -26797,7 +33382,13 @@ declare fn priority_queue_heap_empty_p(a : Value) -> Value raise
 
 ///|
 /// defun make-term-variable -- ../share/contrib/Grobner/grobner.lisp:542
-declare fn make_term_variable(ring : Value, nvars : Value, pos : Value, power? : Value = Fix(1L), coeff? : Value) -> Value raise
+declare fn make_term_variable(
+  ring : Value,
+  nvars : Value,
+  pos : Value,
+  power~ : Value = Fix(1L),
+  coeff? : Value,
+) -> Value raise
 
 ///|
 /// defun term-sugar -- ../share/contrib/Grobner/grobner.lisp:552
@@ -26817,7 +33408,11 @@ declare fn termlist_lc(p : Value) -> Value raise
 
 ///|
 /// defun scalar-times-termlist -- ../share/contrib/Grobner/grobner.lisp:577
-declare fn scalar_times_termlist(ring : Value, c : Value, p : Value) -> Value raise
+declare fn scalar_times_termlist(
+  ring : Value,
+  c : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun term-mul -- ../share/contrib/Grobner/grobner.lisp:590
@@ -26825,11 +33420,19 @@ declare fn term_mul(ring : Value, term1 : Value, term2 : Value) -> Value raise
 
 ///|
 /// defun term-times-termlist -- ../share/contrib/Grobner/grobner.lisp:600
-declare fn term_times_termlist(ring : Value, term : Value, f : Value) -> Value raise
+declare fn term_times_termlist(
+  ring : Value,
+  term : Value,
+  f : Value,
+) -> Value raise
 
 ///|
 /// defun termlist-times-term -- ../share/contrib/Grobner/grobner.lisp:606
-declare fn termlist_times_term(ring : Value, f : Value, term : Value) -> Value raise
+declare fn termlist_times_term(
+  ring : Value,
+  f : Value,
+  term : Value,
+) -> Value raise
 
 ///|
 /// defun monom-times-term -- ../share/contrib/Grobner/grobner.lisp:611
@@ -26865,7 +33468,7 @@ declare fn termlist_expt(ring : Value, poly : Value, n : Value) -> Value raise
 
 ///|
 /// defun termlist-contract -- ../share/contrib/Grobner/grobner.lisp:726
-declare fn termlist_contract(p : Value, k? : Value = Fix(1L)) -> Value raise
+declare fn termlist_contract(p : Value, k~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defun termlist-extend -- ../share/contrib/Grobner/grobner.lisp:732
@@ -26941,7 +33544,7 @@ declare fn poly_nreverse(p : Value) -> Value raise
 
 ///|
 /// defun poly-contract -- ../share/contrib/Grobner/grobner.lisp:845
-declare fn poly_contract(p : Value, k? : Value = Fix(1L)) -> Value raise
+declare fn poly_contract(p : Value, k~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defun poly-extend -- ../share/contrib/Grobner/grobner.lisp:851
@@ -26961,15 +33564,27 @@ declare fn poly_standard_extension(plist : Value) -> Value raise
 
 ///|
 /// defun saturation-extension -- ../share/contrib/Grobner/grobner.lisp:874
-declare fn saturation_extension(ring : Value, f : Value, plist : Value) -> Value raise
+declare fn saturation_extension(
+  ring : Value,
+  f : Value,
+  plist : Value,
+) -> Value raise
 
 ///|
 /// defun polysaturation-extension -- ../share/contrib/Grobner/grobner.lisp:886
-declare fn polysaturation_extension(ring : Value, f : Value, plist : Value) -> Value raise
+declare fn polysaturation_extension(
+  ring : Value,
+  f : Value,
+  plist : Value,
+) -> Value raise
 
 ///|
 /// defun saturation-extension-1 -- ../share/contrib/Grobner/grobner.lisp:895
-declare fn saturation_extension_1(ring : Value, f : Value, p : Value) -> Value raise
+declare fn saturation_extension_1(
+  ring : Value,
+  f : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun coerce-coeff -- ../share/contrib/Grobner/grobner.lisp:905
@@ -26977,7 +33592,12 @@ declare fn coerce_coeff(ring : Value, expr : Value, vars : Value) -> Value raise
 
 ///|
 /// defun poly-eval -- ../share/contrib/Grobner/grobner.lisp:912
-declare fn poly_eval(ring : Value, expr : Value, vars : Value, list_marker? : Value = q_op_lb) -> Value raise
+declare fn poly_eval(
+  ring : Value,
+  expr : Value,
+  vars : Value,
+  list_marker~ : Value = q_op_lb,
+) -> Value raise
 
 ///|
 /// defun spoly -- ../share/contrib/Grobner/grobner.lisp:970
@@ -26994,12 +33614,23 @@ declare fn poly_content(ring : Value, p : Value) -> Value raise
 
 ///|
 /// defun grobner-op -- ../share/contrib/Grobner/grobner.lisp:1016
-declare fn grobner_op(ring : Value, c1 : Value, c2 : Value, m : Value, f : Value, g : Value) -> Value raise
+declare fn grobner_op(
+  ring : Value,
+  c1 : Value,
+  c2 : Value,
+  m : Value,
+  f : Value,
+  g : Value,
+) -> Value raise
 
 ///|
 /// defun poly-pseudo-divide -- ../share/contrib/Grobner/grobner.lisp:1028
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn poly_pseudo_divide(ring : Value, f : Value, fl : Value) -> (Value, Value, Value, Value) raise
+declare fn poly_pseudo_divide(
+  ring : Value,
+  f : Value,
+  fl : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun poly-exact-divide -- ../share/contrib/Grobner/grobner.lisp:1071
@@ -27008,12 +33639,24 @@ declare fn poly_exact_divide(ring : Value, f : Value, g : Value) -> Value raise
 ///|
 /// defun normal-form-step -- ../share/contrib/Grobner/grobner.lisp:1095
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn normal_form_step(ring : Value, fl : Value, p : Value, r : Value, c : Value, division_count : Value) -> (Value, Value, Value, Value) raise
+declare fn normal_form_step(
+  ring : Value,
+  fl : Value,
+  p : Value,
+  r : Value,
+  c : Value,
+  division_count : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun normal-form -- ../share/contrib/Grobner/grobner.lisp:1121
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn normal_form(ring : Value, f : Value, fl : Value, top_reduction_only? : Value) -> (Value, Value, Value) raise
+declare fn normal_form(
+  ring : Value,
+  f : Value,
+  fl : Value,
+  top_reduction_only? : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun buchberger-criterion -- ../share/contrib/Grobner/grobner.lisp:1151
@@ -27037,7 +33680,11 @@ declare fn make_pair_queue() -> Value raise
 
 ///|
 /// defun pair-queue-initialize -- ../share/contrib/Grobner/grobner.lisp:1229
-declare fn pair_queue_initialize(pq : Value, f : Value, start : Value) -> Value raise
+declare fn pair_queue_initialize(
+  pq : Value,
+  f : Value,
+  start : Value,
+) -> Value raise
 
 ///|
 /// defun pair-queue-insert -- ../share/contrib/Grobner/grobner.lisp:1243
@@ -27057,11 +33704,21 @@ declare fn pair_queue_empty_p(b : Value) -> Value raise
 
 ///|
 /// defun buchberger -- ../share/contrib/Grobner/grobner.lisp:1261
-declare fn buchberger(ring : Value, f : Value, start : Value, top_reduction_only? : Value) -> Value raise
+declare fn buchberger(
+  ring : Value,
+  f : Value,
+  start : Value,
+  top_reduction_only? : Value,
+) -> Value raise
 
 ///|
 /// defun parallel-buchberger -- ../share/contrib/Grobner/grobner.lisp:1312
-declare fn parallel_buchberger(ring : Value, f : Value, start : Value, top_reduction_only? : Value) -> Value raise
+declare fn parallel_buchberger(
+  ring : Value,
+  f : Value,
+  start : Value,
+  top_reduction_only? : Value,
+) -> Value raise
 
 ///|
 /// defun criterion-1 -- ../share/contrib/Grobner/grobner.lisp:1400
@@ -27069,16 +33726,29 @@ declare fn criterion_1(pair : Value) -> Value raise
 
 ///|
 /// defun criterion-2 -- ../share/contrib/Grobner/grobner.lisp:1411
-declare fn criterion_2(pair : Value, b_done : Value, partial_basis : Value) -> Value raise
+declare fn criterion_2(
+  pair : Value,
+  b_done : Value,
+  partial_basis : Value,
+) -> Value raise
 
 ///|
 /// defun gebauer-moeller -- ../share/contrib/Grobner/grobner.lisp:1455
-declare fn gebauer_moeller(ring : Value, f : Value, start : Value, top_reduction_only? : Value) -> Value raise
+declare fn gebauer_moeller(
+  ring : Value,
+  f : Value,
+  start : Value,
+  top_reduction_only? : Value,
+) -> Value raise
 
 ///|
 /// defun gebauer-moeller-update -- ../share/contrib/Grobner/grobner.lisp:1495
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn gebauer_moeller_update(g : Value, b : Value, h : Value) -> (Value, Value) raise
+declare fn gebauer_moeller_update(
+  g : Value,
+  b : Value,
+  h : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun reduction -- ../share/contrib/Grobner/grobner.lisp:1564
@@ -27102,11 +33772,21 @@ declare fn find_grobner_function(algorithm : Value) -> Value raise
 
 ///|
 /// defun grobner -- ../share/contrib/Grobner/grobner.lisp:1632
-declare fn grobner(ring : Value, f : Value, start? : Value = Fix(0L), top_reduction_only? : Value = Nil) -> Value raise
+declare fn grobner(
+  ring : Value,
+  f : Value,
+  start~ : Value = Fix(0L),
+  top_reduction_only~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun reduced-grobner -- ../share/contrib/Grobner/grobner.lisp:1638
-declare fn reduced_grobner(ring : Value, f : Value, start? : Value = Fix(0L), top_reduction_only? : Value) -> Value raise
+declare fn reduced_grobner(
+  ring : Value,
+  f : Value,
+  start~ : Value = Fix(0L),
+  top_reduction_only? : Value,
+) -> Value raise
 
 ///|
 /// defun set-pair-heuristic -- ../share/contrib/Grobner/grobner.lisp:1641
@@ -27126,19 +33806,40 @@ declare fn ring_intersection(plist : Value, k : Value) -> Value raise
 
 ///|
 /// defun elimination-ideal -- ../share/contrib/Grobner/grobner.lisp:1692
-declare fn elimination_ideal(ring : Value, flist : Value, k : Value, top_reduction_only? : Value, start? : Value = Fix(0L)) -> Value raise
+declare fn elimination_ideal(
+  ring : Value,
+  flist : Value,
+  k : Value,
+  top_reduction_only? : Value,
+  start~ : Value = Fix(0L),
+) -> Value raise
 
 ///|
 /// defun colon-ideal -- ../share/contrib/Grobner/grobner.lisp:1699
-declare fn colon_ideal(ring : Value, f : Value, g : Value, top_reduction_only? : Value) -> Value raise
+declare fn colon_ideal(
+  ring : Value,
+  f : Value,
+  g : Value,
+  top_reduction_only? : Value,
+) -> Value raise
 
 ///|
 /// defun colon-ideal-1 -- ../share/contrib/Grobner/grobner.lisp:1722
-declare fn colon_ideal_1(ring : Value, f : Value, g : Value, top_reduction_only? : Value) -> Value raise
+declare fn colon_ideal_1(
+  ring : Value,
+  f : Value,
+  g : Value,
+  top_reduction_only? : Value,
+) -> Value raise
 
 ///|
 /// defun ideal-intersection -- ../share/contrib/Grobner/grobner.lisp:1728
-declare fn ideal_intersection(ring : Value, f : Value, g : Value, top_reduction_only? : Value) -> Value raise
+declare fn ideal_intersection(
+  ring : Value,
+  f : Value,
+  g : Value,
+  top_reduction_only? : Value,
+) -> Value raise
 
 ///|
 /// defun poly-lcm -- ../share/contrib/Grobner/grobner.lisp:1745
@@ -27158,23 +33859,51 @@ declare fn grobner_member(ring : Value, p : Value, g : Value) -> Value raise
 
 ///|
 /// defun ideal-saturation-1 -- ../share/contrib/Grobner/grobner.lisp:1784
-declare fn ideal_saturation_1(ring : Value, f : Value, p : Value, start : Value, top_reduction_only? : Value) -> Value raise
+declare fn ideal_saturation_1(
+  ring : Value,
+  f : Value,
+  p : Value,
+  start : Value,
+  top_reduction_only? : Value,
+) -> Value raise
 
 ///|
 /// defun ideal-polysaturation-1 -- ../share/contrib/Grobner/grobner.lisp:1806
-declare fn ideal_polysaturation_1(ring : Value, f : Value, plist : Value, start : Value, top_reduction_only? : Value) -> Value raise
+declare fn ideal_polysaturation_1(
+  ring : Value,
+  f : Value,
+  plist : Value,
+  start : Value,
+  top_reduction_only? : Value,
+) -> Value raise
 
 ///|
 /// defun ideal-saturation -- ../share/contrib/Grobner/grobner.lisp:1816
-declare fn ideal_saturation(ring : Value, f : Value, g : Value, start : Value, top_reduction_only? : Value) -> Value raise
+declare fn ideal_saturation(
+  ring : Value,
+  f : Value,
+  g : Value,
+  start : Value,
+  top_reduction_only? : Value,
+) -> Value raise
 
 ///|
 /// defun ideal-polysaturation -- ../share/contrib/Grobner/grobner.lisp:1838
-declare fn ideal_polysaturation(ring : Value, f : Value, ideal_list : Value, start : Value, top_reduction_only? : Value) -> Value raise
+declare fn ideal_polysaturation(
+  ring : Value,
+  f : Value,
+  ideal_list : Value,
+  start : Value,
+  top_reduction_only? : Value,
+) -> Value raise
 
 ///|
 /// defun coerce-to-infix -- ../share/contrib/Grobner/grobner.lisp:1878
-declare fn coerce_to_infix(poly_type : Value, object_ : Value, vars : Value) -> Value raise
+declare fn coerce_to_infix(
+  poly_type : Value,
+  object_ : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defun equal-test-p -- ../share/contrib/Grobner/grobner.lisp:1937
@@ -27202,7 +33931,10 @@ declare fn parse_poly_list(expr : Value, vars : Value) -> Value raise
 
 ///|
 /// defun parse-poly-list-list -- ../share/contrib/Grobner/grobner.lisp:1996
-declare fn parse_poly_list_list(poly_list_list : Value, vars : Value) -> Value raise
+declare fn parse_poly_list_list(
+  poly_list_list : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defun find-order -- ../share/contrib/Grobner/grobner.lisp:2005
@@ -27218,7 +33950,11 @@ declare fn maxima_head() -> Value raise
 
 ///|
 /// defun coerce-to-maxima -- ../share/contrib/Grobner/grobner.lisp:2066
-declare fn coerce_to_maxima(poly_type : Value, object_ : Value, vars : Value) -> Value raise
+declare fn coerce_to_maxima(
+  poly_type : Value,
+  object_ : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defun remzero -- ../share/contrib/Grobner/grobner.lisp:2146
@@ -27238,15 +33974,27 @@ declare fn d_poly_content(p : Value, vars : Value) -> Value raise
 
 ///|
 /// defmfun $poly_pseudo_divide -- ../share/contrib/Grobner/grobner.lisp:2186
-declare fn d_poly_pseudo_divide(f : Value, fl : Value, vars : Value) -> Value raise
+declare fn d_poly_pseudo_divide(
+  f : Value,
+  fl : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_exact_divide -- ../share/contrib/Grobner/grobner.lisp:2198
-declare fn d_poly_exact_divide(f : Value, g : Value, vars : Value) -> Value raise
+declare fn d_poly_exact_divide(
+  f : Value,
+  g : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_normal_form -- ../share/contrib/Grobner/grobner.lisp:2202
-declare fn d_poly_normal_form(f : Value, fl : Value, vars : Value) -> Value raise
+declare fn d_poly_normal_form(
+  f : Value,
+  fl : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_buchberger_criterion -- ../share/contrib/Grobner/grobner.lisp:2208
@@ -27278,11 +34026,19 @@ declare fn d_poly_reduced_grobner(f : Value, vars : Value) -> Value raise
 
 ///|
 /// defmfun $poly_depends_p -- ../share/contrib/Grobner/grobner.lisp:2241
-declare fn d_poly_depends_p(p : Value, var_ : Value, mvars : Value) -> Value raise
+declare fn d_poly_depends_p(
+  p : Value,
+  var_ : Value,
+  mvars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_elimination_ideal -- ../share/contrib/Grobner/grobner.lisp:2248
-declare fn d_poly_elimination_ideal(flist : Value, k : Value, vars : Value) -> Value raise
+declare fn d_poly_elimination_ideal(
+  flist : Value,
+  k : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_colon_ideal -- ../share/contrib/Grobner/grobner.lisp:2253
@@ -27290,7 +34046,11 @@ declare fn d_poly_colon_ideal(f : Value, g : Value, vars : Value) -> Value raise
 
 ///|
 /// defmfun $poly_ideal_intersection -- ../share/contrib/Grobner/grobner.lisp:2257
-declare fn d_poly_ideal_intersection(f : Value, g : Value, vars : Value) -> Value raise
+declare fn d_poly_ideal_intersection(
+  f : Value,
+  g : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_lcm -- ../share/contrib/Grobner/grobner.lisp:2261
@@ -27302,39 +34062,77 @@ declare fn d_poly_gcd(f : Value, g : Value, vars : Value) -> Value raise
 
 ///|
 /// defmfun $poly_grobner_equal -- ../share/contrib/Grobner/grobner.lisp:2268
-declare fn d_poly_grobner_equal(g1 : Value, g2 : Value, vars : Value) -> Value raise
+declare fn d_poly_grobner_equal(
+  g1 : Value,
+  g2 : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_grobner_subsetp -- ../share/contrib/Grobner/grobner.lisp:2272
-declare fn d_poly_grobner_subsetp(g1 : Value, g2 : Value, vars : Value) -> Value raise
+declare fn d_poly_grobner_subsetp(
+  g1 : Value,
+  g2 : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_grobner_member -- ../share/contrib/Grobner/grobner.lisp:2276
-declare fn d_poly_grobner_member(p : Value, g : Value, vars : Value) -> Value raise
+declare fn d_poly_grobner_member(
+  p : Value,
+  g : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_ideal_saturation1 -- ../share/contrib/Grobner/grobner.lisp:2280
-declare fn d_poly_ideal_saturation1(f : Value, p : Value, vars : Value) -> Value raise
+declare fn d_poly_ideal_saturation1(
+  f : Value,
+  p : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_saturation_extension -- ../share/contrib/Grobner/grobner.lisp:2285
-declare fn d_poly_saturation_extension(f : Value, plist : Value, vars : Value, new_vars : Value) -> Value raise
+declare fn d_poly_saturation_extension(
+  f : Value,
+  plist : Value,
+  vars : Value,
+  new_vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_polysaturation_extension -- ../share/contrib/Grobner/grobner.lisp:2291
-declare fn d_poly_polysaturation_extension(f : Value, plist : Value, vars : Value, new_vars : Value) -> Value raise
+declare fn d_poly_polysaturation_extension(
+  f : Value,
+  plist : Value,
+  vars : Value,
+  new_vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_ideal_polysaturation1 -- ../share/contrib/Grobner/grobner.lisp:2297
-declare fn d_poly_ideal_polysaturation1(f : Value, plist : Value, vars : Value) -> Value raise
+declare fn d_poly_ideal_polysaturation1(
+  f : Value,
+  plist : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_ideal_saturation -- ../share/contrib/Grobner/grobner.lisp:2302
-declare fn d_poly_ideal_saturation(f : Value, g : Value, vars : Value) -> Value raise
+declare fn d_poly_ideal_saturation(
+  f : Value,
+  g : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defmfun $poly_ideal_polysaturation -- ../share/contrib/Grobner/grobner.lisp:2307
-declare fn d_poly_ideal_polysaturation(f : Value, ideal_list : Value, vars : Value) -> Value raise
+declare fn d_poly_ideal_polysaturation(
+  f : Value,
+  ideal_list : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defun maxima-to-lisp-complex-float -- ../share/orthopoly/orthopoly.lisp:22
@@ -27350,7 +34148,11 @@ declare fn lisp_complex_to_maxima(x : Value) -> Value raise
 
 ///|
 /// defun orthopoly-return-handler -- ../share/orthopoly/orthopoly.lisp:53
-declare fn orthopoly_return_handler(d : Value, f : Value, e : Value) -> Value raise
+declare fn orthopoly_return_handler(
+  d : Value,
+  f : Value,
+  e : Value,
+) -> Value raise
 
 ///|
 /// defun simp-unk -- ../share/orthopoly/orthopoly.lisp:70
@@ -27366,15 +34168,32 @@ declare fn d_intervalp(a : Value) -> Value raise
 
 ///|
 /// defun interval-mult -- ../share/orthopoly/orthopoly.lisp:102
-declare fn interval_mult(x : Value, a : Value, dx? : Value = Nil) -> Value raise
+declare fn interval_mult(x : Value, a : Value, dx~ : Value = Nil) -> Value raise
 
 ///|
 /// defun tex-sub-and-super-scripted-function -- ../share/orthopoly/orthopoly.lisp:122
-declare fn tex_sub_and_super_scripted_function(fn_ : Value, sub : Value, b1 : Value, sup : Value, b2 : Value, i : Value, x : Value, l : Value, r : Value) -> Value raise
+declare fn tex_sub_and_super_scripted_function(
+  fn_ : Value,
+  sub : Value,
+  b1 : Value,
+  sup : Value,
+  b2 : Value,
+  i : Value,
+  x : Value,
+  l : Value,
+  r : Value,
+) -> Value raise
 
 ///|
 /// defun dimension-sub-and-super-scripted-function -- ../share/orthopoly/orthopoly.lisp:141
-declare fn dimension_sub_and_super_scripted_function(fn_ : Value, sub : Value, sup : Value, b2 : Value, k : Value, x : Value) -> Value raise
+declare fn dimension_sub_and_super_scripted_function(
+  fn_ : Value,
+  sub : Value,
+  sup : Value,
+  b2 : Value,
+  k : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun use-float -- ../share/orthopoly/orthopoly.lisp:165
@@ -27383,12 +34202,23 @@ declare fn use_float(a : Value) -> Value raise
 ///|
 /// defun $hypergeo11 -- ../share/orthopoly/orthopoly.lisp:187
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn d_hypergeo11(a : Value, b : Value, x : Value, n : Value) -> (Value, Value) raise
+declare fn d_hypergeo11(
+  a : Value,
+  b : Value,
+  x : Value,
+  n : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun $hypergeo21 -- ../share/orthopoly/orthopoly.lisp:220
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn d_hypergeo21(a : Value, b : Value, c : Value, x : Value, n : Value) -> (Value, Value) raise
+declare fn d_hypergeo21(
+  a : Value,
+  b : Value,
+  c : Value,
+  x : Value,
+  n : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun $pochhammer -- ../share/orthopoly/orthopoly.lisp:268
@@ -27412,7 +34242,12 @@ declare fn dimension_pochhammer(form : Value, result : Value) -> Value raise
 
 ///|
 /// defun pochhammer-quotient -- ../share/orthopoly/orthopoly.lisp:358
-declare fn pochhammer_quotient(a : Value, b : Value, x : Value, n : Value) -> Value raise
+declare fn pochhammer_quotient(
+  a : Value,
+  b : Value,
+  x : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun use-hypergeo -- ../share/orthopoly/orthopoly.lisp:369
@@ -27520,7 +34355,10 @@ declare fn tex_assoc_legendre_q(x : Value, l : Value, r : Value) -> Value raise
 
 ///|
 /// defun dimension-assoc-legendre-q -- ../share/orthopoly/orthopoly.lisp:730
-declare fn dimension_assoc_legendre_q(form : Value, result : Value) -> Value raise
+declare fn dimension_assoc_legendre_q(
+  form : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun $assoc_legendre_p -- ../share/orthopoly/orthopoly.lisp:738
@@ -27532,7 +34370,10 @@ declare fn tex_assoc_legendre_p(x : Value, l : Value, r : Value) -> Value raise
 
 ///|
 /// defun dimension-assoc-legendre-p -- ../share/orthopoly/orthopoly.lisp:794
-declare fn dimension_assoc_legendre_p(form : Value, result : Value) -> Value raise
+declare fn dimension_assoc_legendre_p(
+  form : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun $hermite -- ../share/orthopoly/orthopoly.lisp:801
@@ -27580,11 +34421,18 @@ declare fn d_spherical_hankel1(n : Value, x : Value) -> Value raise
 
 ///|
 /// defun tex-spherical-hankel-1 -- ../share/orthopoly/orthopoly.lisp:943
-declare fn tex_spherical_hankel_1(x : Value, l : Value, r : Value) -> Value raise
+declare fn tex_spherical_hankel_1(
+  x : Value,
+  l : Value,
+  r : Value,
+) -> Value raise
 
 ///|
 /// defun dimension-spherical-hankel-1 -- ../share/orthopoly/orthopoly.lisp:948
-declare fn dimension_spherical_hankel_1(form : Value, result : Value) -> Value raise
+declare fn dimension_spherical_hankel_1(
+  form : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun $spherical_hankel2 -- ../share/orthopoly/orthopoly.lisp:955
@@ -27592,11 +34440,18 @@ declare fn d_spherical_hankel2(n : Value, x : Value) -> Value raise
 
 ///|
 /// defun tex-spherical-hankel-2 -- ../share/orthopoly/orthopoly.lisp:973
-declare fn tex_spherical_hankel_2(x : Value, l : Value, r : Value) -> Value raise
+declare fn tex_spherical_hankel_2(
+  x : Value,
+  l : Value,
+  r : Value,
+) -> Value raise
 
 ///|
 /// defun dimension-spherical-hankel-2 -- ../share/orthopoly/orthopoly.lisp:978
-declare fn dimension_spherical_hankel_2(form : Value, result : Value) -> Value raise
+declare fn dimension_spherical_hankel_2(
+  form : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun p-fun -- ../share/orthopoly/orthopoly.lisp:986
@@ -27612,11 +34467,18 @@ declare fn d_spherical_bessel_j(n : Value, x : Value) -> Value raise
 
 ///|
 /// defun tex-spherical-bessel-j -- ../share/orthopoly/orthopoly.lisp:1068
-declare fn tex_spherical_bessel_j(x : Value, l : Value, r : Value) -> Value raise
+declare fn tex_spherical_bessel_j(
+  x : Value,
+  l : Value,
+  r : Value,
+) -> Value raise
 
 ///|
 /// defun dimension-spherical-bessel-j -- ../share/orthopoly/orthopoly.lisp:1073
-declare fn dimension_spherical_bessel_j(form : Value, result : Value) -> Value raise
+declare fn dimension_spherical_bessel_j(
+  form : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun $spherical_bessel_y -- ../share/orthopoly/orthopoly.lisp:1079
@@ -27624,11 +34486,18 @@ declare fn d_spherical_bessel_y(n : Value, x : Value) -> Value raise
 
 ///|
 /// defun tex-spherical-bessel-y -- ../share/orthopoly/orthopoly.lisp:1118
-declare fn tex_spherical_bessel_y(x : Value, l : Value, r : Value) -> Value raise
+declare fn tex_spherical_bessel_y(
+  x : Value,
+  l : Value,
+  r : Value,
+) -> Value raise
 
 ///|
 /// defun dimension-spherical-bessel-y -- ../share/orthopoly/orthopoly.lisp:1123
-declare fn dimension_spherical_bessel_y(form : Value, result : Value) -> Value raise
+declare fn dimension_spherical_bessel_y(
+  form : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun assoc-leg-cos -- ../share/orthopoly/orthopoly.lisp:1136
@@ -27636,15 +34505,27 @@ declare fn assoc_leg_cos(n : Value, m : Value, x : Value) -> Value raise
 
 ///|
 /// defun $spherical_harmonic -- ../share/orthopoly/orthopoly.lisp:1141
-declare fn d_spherical_harmonic(n : Value, m : Value, th : Value, p : Value) -> Value raise
+declare fn d_spherical_harmonic(
+  n : Value,
+  m : Value,
+  th : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun tex-spherical-harmonic -- ../share/orthopoly/orthopoly.lisp:1160
-declare fn tex_spherical_harmonic(x : Value, l : Value, r : Value) -> Value raise
+declare fn tex_spherical_harmonic(
+  x : Value,
+  l : Value,
+  r : Value,
+) -> Value raise
 
 ///|
 /// defun dimension-spherical-harmonic -- ../share/orthopoly/orthopoly.lisp:1165
-declare fn dimension_spherical_harmonic(form : Value, result : Value) -> Value raise
+declare fn dimension_spherical_harmonic(
+  form : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun maxima-float-to-lisp-float -- ../share/orthopoly/orthopoly.lisp:1193
@@ -27657,12 +34538,21 @@ declare fn lisp_float_to_maxima_float(x : Value) -> Value raise
 ///|
 /// defun hypergeo11-float -- ../share/orthopoly/orthopoly.lisp:1209
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn hypergeo11_float(n : Value, b : Value, x : Value) -> (Value, Value) raise
+declare fn hypergeo11_float(
+  n : Value,
+  b : Value,
+  x : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun hypergeo21-float -- ../share/orthopoly/orthopoly.lisp:1249
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn hypergeo21_float(n : Value, b : Value, c : Value, x : Value) -> (Value, Value) raise
+declare fn hypergeo21_float(
+  n : Value,
+  b : Value,
+  c : Value,
+  x : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun check-arg-length -- ../share/orthopoly/orthopoly.lisp:1320
@@ -27682,7 +34572,11 @@ declare fn d_listofei(e : Value) -> Value raise
 
 ///|
 /// defun $require_ring -- ../share/linearalgebra/mring.lisp:86
-declare fn d_require_ring(ringname : Value, pos : Value, fun : Value) -> Value raise
+declare fn d_require_ring(
+  ringname : Value,
+  pos : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun coerce-expr-to-clcomplex -- ../share/linearalgebra/mring.lisp:117
@@ -27734,15 +34628,38 @@ declare fn setmatelem(m : Value, x : Value, i : Value, j : Value) -> Value raise
 
 ///|
 /// defun partial-matrix-prod -- ../share/linearalgebra/lu.lisp:26
-declare fn partial_matrix_prod(m : Value, p : Value, i : Value, k : Value, n : Value, fadd : Value, fsub : Value, fmult : Value, add_id : Value, fname : Value) -> Value raise
+declare fn partial_matrix_prod(
+  m : Value,
+  p : Value,
+  i : Value,
+  k : Value,
+  n : Value,
+  fadd : Value,
+  fsub : Value,
+  fmult : Value,
+  add_id : Value,
+  fname : Value,
+) -> Value raise
 
 ///|
 /// defun partial-matrix-prod-float -- ../share/linearalgebra/lu.lisp:37
-declare fn partial_matrix_prod_float(m : Value, p : Value, i : Value, k : Value, n : Value) -> Value raise
+declare fn partial_matrix_prod_float(
+  m : Value,
+  p : Value,
+  i : Value,
+  k : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun partial-matrix-prod-complex-float -- ../share/linearalgebra/lu.lisp:45
-declare fn partial_matrix_prod_complex_float(m : Value, p : Value, i : Value, k : Value, n : Value) -> Value raise
+declare fn partial_matrix_prod_complex_float(
+  m : Value,
+  p : Value,
+  i : Value,
+  k : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun array-infinity-norm -- ../share/linearalgebra/lu.lisp:56
@@ -27750,7 +34667,10 @@ declare fn array_infinity_norm(mat : Value, fn_ : Value) -> Value raise
 
 ///|
 /// defun $lu_factor -- ../share/linearalgebra/lu.lisp:60
-declare fn d_lu_factor(mat : Value, fld? : Value = q_d_generalring) -> Value raise
+declare fn d_lu_factor(
+  mat : Value,
+  fld~ : Value = q_d_generalring,
+) -> Value raise
 
 ///|
 /// defun $get_lu_factors -- ../share/linearalgebra/lu.lisp:82
@@ -27758,21 +34678,45 @@ declare fn d_get_lu_factors(x : Value) -> Value raise
 
 ///|
 /// defun lu-factor -- ../share/linearalgebra/lu.lisp:108
-declare fn lu_factor(m : Value, perm : Value, c : Value, fld : Value, cnd? : Value = Flo(1.0)) -> Value raise
+declare fn lu_factor(
+  m : Value,
+  perm : Value,
+  c : Value,
+  fld : Value,
+  cnd~ : Value = Flo(1.0),
+) -> Value raise
 
 ///|
 /// defun m-elem-reflect -- ../share/linearalgebra/lu.lisp:154
-declare fn m_elem_reflect(mat : Value, perm : Value, n : Value, r : Value, i : Value, j : Value) -> Value raise
+declare fn m_elem_reflect(
+  mat : Value,
+  perm : Value,
+  n : Value,
+  r : Value,
+  i : Value,
+  j : Value,
+) -> Value raise
 
 ///|
 /// defun mat-cond-by-lu -- ../share/linearalgebra/lu.lisp:165
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn mat_cond_by_lu(mat : Value, perm : Value, n : Value, fn_ : Value) -> (Value, Value) raise
+declare fn mat_cond_by_lu(
+  mat : Value,
+  perm : Value,
+  n : Value,
+  fn_ : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun triangular-mat-cond -- ../share/linearalgebra/lu.lisp:179
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn triangular_mat_cond(mat : Value, perm : Value, n : Value, fn_ : Value, r : Value) -> (Value, Value) raise
+declare fn triangular_mat_cond(
+  mat : Value,
+  perm : Value,
+  n : Value,
+  fn_ : Value,
+  r : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun $lu_backsub -- ../share/linearalgebra/lu.lisp:195
@@ -27780,15 +34724,24 @@ declare fn d_lu_backsub(m : Value, b1 : Value) -> Value raise
 
 ///|
 /// defun $invert_by_lu -- ../share/linearalgebra/lu.lisp:249
-declare fn d_invert_by_lu(m : Value, fld? : Value = q_d_generalring) -> Value raise
+declare fn d_invert_by_lu(
+  m : Value,
+  fld~ : Value = q_d_generalring,
+) -> Value raise
 
 ///|
 /// defun invert-by-lu-with-determinant -- ../share/linearalgebra/lu.lisp:254
-declare fn invert_by_lu_with_determinant(m : Value, fld_name : Value) -> Value raise
+declare fn invert_by_lu_with_determinant(
+  m : Value,
+  fld_name : Value,
+) -> Value raise
 
 ///|
 /// defun $determinant_by_lu -- ../share/linearalgebra/lu.lisp:262
-declare fn d_determinant_by_lu(m : Value, fld_name? : Value = q_d_generalring) -> Value raise
+declare fn d_determinant_by_lu(
+  m : Value,
+  fld_name~ : Value = q_d_generalring,
+) -> Value raise
 
 ///|
 /// defun determinant-by-lu-factors -- ../share/linearalgebra/lu.lisp:271
@@ -27800,7 +34753,11 @@ declare fn d_mat_cond(m : Value, p : Value) -> Value raise
 
 ///|
 /// defun $linsolve_by_lu -- ../share/linearalgebra/lu.lisp:295
-declare fn d_linsolve_by_lu(m : Value, b : Value, fld? : Value = q_d_generalring) -> Value raise
+declare fn d_linsolve_by_lu(
+  m : Value,
+  b : Value,
+  fld~ : Value = q_d_generalring,
+) -> Value raise
 
 ///|
 /// defun invertible-matrixp -- ../share/linearalgebra/lu.lisp:306
@@ -27808,11 +34765,17 @@ declare fn invertible_matrixp(mat : Value, fld : Value) -> Value raise
 
 ///|
 /// defun $cholesky -- ../share/linearalgebra/linalgcholesky.lisp:11
-declare fn d_cholesky(m : Value, fld_name? : Value = q_d_generalring) -> Value raise
+declare fn d_cholesky(
+  m : Value,
+  fld_name~ : Value = q_d_generalring,
+) -> Value raise
 
 ///|
 /// defun $eigens_by_jacobi -- ../share/linearalgebra/eigens-by-jacobi.lisp:27
-declare fn d_eigens_by_jacobi(mm : Value, fld_name? : Value = q_d_floatfield) -> Value raise
+declare fn d_eigens_by_jacobi(
+  mm : Value,
+  fld_name~ : Value = q_d_floatfield,
+) -> Value raise
 
 ///|
 /// defun $circulant -- ../share/linearalgebra/linalg-extra.lisp:13
@@ -27820,7 +34783,7 @@ declare fn d_circulant(lst : Value) -> Value raise
 
 ///|
 /// defun $cauchy_matrix -- ../share/linearalgebra/linalg-extra.lisp:25
-declare fn d_cauchy_matrix(p : Value, q? : Value = Nil) -> Value raise
+declare fn d_cauchy_matrix(p : Value, q~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $hessian -- ../share/linearalgebra/linalg-extra.lisp:41
@@ -27852,7 +34815,11 @@ declare fn d_sylvester_matrix(p : Value, q : Value, z : Value) -> Value raise
 
 ///|
 /// defun $krylov_matrix -- ../share/linearalgebra/linalg-extra.lisp:180
-declare fn d_krylov_matrix(v : Value, mat : Value, n? : Value = q_no_value) -> Value raise
+declare fn d_krylov_matrix(
+  v : Value,
+  mat : Value,
+  n~ : Value = q_no_value,
+) -> Value raise
 
 ///|
 /// defun rect-minus-one-power -- ../share/linearalgebra/matrixexp.lisp:33
@@ -27860,11 +34827,11 @@ declare fn rect_minus_one_power(e : Value) -> Value raise
 
 ///|
 /// defun final-simp -- ../share/linearalgebra/matrixexp.lisp:47
-declare fn final_simp(e : Value, depth? : Value = Fix(4L)) -> Value raise
+declare fn final_simp(e : Value, depth~ : Value = Fix(4L)) -> Value raise
 
 ///|
 /// defun matrixexp-simp -- ../share/linearalgebra/matrixexp.lisp:57
-declare fn matrixexp_simp(e : Value, depth? : Value = Fix(4L)) -> Value raise
+declare fn matrixexp_simp(e : Value, depth~ : Value = Fix(4L)) -> Value raise
 
 ///|
 /// defmfun $spectral_rep -- ../share/linearalgebra/matrixexp.lisp:69
@@ -27876,11 +34843,16 @@ declare fn nilpotent_p(mat : Value) -> Value raise
 
 ///|
 /// defmfun $matrixexp -- ../share/linearalgebra/matrixexp.lisp:144
-declare fn d_matrixexp(mat : Value, x? : Value = Fix(1L)) -> Value raise
+declare fn d_matrixexp(mat : Value, x~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defun require-lambda -- ../share/linearalgebra/matrixexp.lisp:172
-declare fn require_lambda(e : Value, n : Value, pos : Value, fun_name : Value) -> Value raise
+declare fn require_lambda(
+  e : Value,
+  n : Value,
+  pos : Value,
+  fun_name : Value,
+) -> Value raise
 
 ///|
 /// defmfun $matrixfun -- ../share/linearalgebra/matrixexp.lisp:180
@@ -27888,15 +34860,30 @@ declare fn d_matrixfun(lamexpr : Value, mat : Value) -> Value raise
 
 ///|
 /// defun rational-residue -- ../share/linearalgebra/matrixexp.lisp:214
-declare fn rational_residue(e : Value, var_ : Value, pt : Value, ker : Value, ord : Value) -> Value raise
+declare fn rational_residue(
+  e : Value,
+  var_ : Value,
+  pt : Value,
+  ker : Value,
+  ord : Value,
+) -> Value raise
 
 ///|
 /// defun inform -- ../share/linearalgebra/linalg-utilities.lisp:12
-declare fn inform(level : Value, pck : Value, msg : Value, arg : Value) -> Value raise
+declare fn inform(
+  level : Value,
+  pck : Value,
+  msg : Value,
+  arg : Value,
+) -> Value raise
 
 ///|
 /// defun $require_nonempty_matrix -- ../share/linearalgebra/linalg-utilities.lisp:16
-declare fn d_require_nonempty_matrix(m : Value, pos : Value, fun : Value) -> Value raise
+declare fn d_require_nonempty_matrix(
+  m : Value,
+  pos : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun $blockmatrixp -- ../share/linearalgebra/linalg-utilities.lisp:22
@@ -27908,11 +34895,19 @@ declare fn d_require_matrix(m : Value, pos : Value, fun : Value) -> Value raise
 
 ///|
 /// defun $require_unblockedmatrix -- ../share/linearalgebra/linalg-utilities.lisp:29
-declare fn d_require_unblockedmatrix(m : Value, pos : Value, fun : Value) -> Value raise
+declare fn d_require_unblockedmatrix(
+  m : Value,
+  pos : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun $require_square_matrix -- ../share/linearalgebra/linalg-utilities.lisp:33
-declare fn d_require_square_matrix(m : Value, pos : Value, fun : Value) -> Value raise
+declare fn d_require_square_matrix(
+  m : Value,
+  pos : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun array-elem -- ../share/linearalgebra/linalg-utilities.lisp:37
@@ -27920,15 +34915,27 @@ declare fn array_elem(m : Value, i : Value, j : Value) -> Value raise
 
 ///|
 /// defun $require_symmetric_matrix -- ../share/linearalgebra/linalg-utilities.lisp:40
-declare fn d_require_symmetric_matrix(m : Value, pos : Value, fun : Value) -> Value raise
+declare fn d_require_symmetric_matrix(
+  m : Value,
+  pos : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun $require_real_symmetric_matrix -- ../share/linearalgebra/linalg-utilities.lisp:49
-declare fn d_require_real_symmetric_matrix(m : Value, pos : Value, fun : Value) -> Value raise
+declare fn d_require_real_symmetric_matrix(
+  m : Value,
+  pos : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun $require_selfadjoint_matrix -- ../share/linearalgebra/linalg-utilities.lisp:57
-declare fn d_require_selfadjoint_matrix(m : Value, fun : Value, pos : Value) -> Value raise
+declare fn d_require_selfadjoint_matrix(
+  m : Value,
+  fun : Value,
+  pos : Value,
+) -> Value raise
 
 ///|
 /// defun $matrix_size -- ../share/linearalgebra/linalg-utilities.lisp:70
@@ -27940,7 +34947,11 @@ declare fn d_require_list(lst : Value, pos : Value, fun : Value) -> Value raise
 
 ///|
 /// defun $require_posinteger -- ../share/linearalgebra/linalg-utilities.lisp:78
-declare fn d_require_posinteger(i : Value, pos : Value, fun : Value) -> Value raise
+declare fn d_require_posinteger(
+  i : Value,
+  pos : Value,
+  fun : Value,
+) -> Value raise
 
 ///|
 /// defun matrix-map -- ../share/linearalgebra/linalg-utilities.lisp:82
@@ -27952,7 +34963,10 @@ declare fn full_matrix_map(fn_ : Value, m : Value) -> Value raise
 
 ///|
 /// defun $zerofor -- ../share/linearalgebra/linalg-utilities.lisp:95
-declare fn d_zerofor(mat : Value, fld_name? : Value = q_d_generalring) -> Value raise
+declare fn d_zerofor(
+  mat : Value,
+  fld_name~ : Value = q_d_generalring,
+) -> Value raise
 
 ///|
 /// defun zerofor -- ../share/linearalgebra/linalg-utilities.lisp:100
@@ -27960,7 +34974,10 @@ declare fn zerofor(mat : Value, zero : Value) -> Value raise
 
 ///|
 /// defun $identfor -- ../share/linearalgebra/linalg-utilities.lisp:111
-declare fn d_identfor(mat : Value, fld_name? : Value = q_d_generalring) -> Value raise
+declare fn d_identfor(
+  mat : Value,
+  fld_name~ : Value = q_d_generalring,
+) -> Value raise
 
 ///|
 /// defun identfor -- ../share/linearalgebra/linalg-utilities.lisp:117
@@ -27976,19 +34993,32 @@ declare fn d_zeromatrixp(m : Value) -> Value raise
 
 ///|
 /// defun array-to-row-list -- ../share/linearalgebra/linalg-utilities.lisp:143
-declare fn array_to_row_list(mat : Value, fn_? : Value = q_identity) -> Value raise
+declare fn array_to_row_list(
+  mat : Value,
+  fn_~ : Value = q_identity,
+) -> Value raise
 
 ///|
 /// defun array-to-maxima-matrix -- ../share/linearalgebra/linalg-utilities.lisp:155
-declare fn array_to_maxima_matrix(mat : Value, fn_? : Value = q_identity) -> Value raise
+declare fn array_to_maxima_matrix(
+  mat : Value,
+  fn_~ : Value = q_identity,
+) -> Value raise
 
 ///|
 /// defun array-to-maxima-list -- ../share/linearalgebra/linalg-utilities.lisp:158
-declare fn array_to_maxima_list(ar : Value, fn_? : Value = q_identity) -> Value raise
+declare fn array_to_maxima_list(
+  ar : Value,
+  fn_~ : Value = q_identity,
+) -> Value raise
 
 ///|
 /// defun maxima-to-array -- ../share/linearalgebra/linalg-utilities.lisp:161
-declare fn maxima_to_array(mat : Value, fn_? : Value = q_identity, typ? : Value = Nil) -> Value raise
+declare fn maxima_to_array(
+  mat : Value,
+  fn_~ : Value = q_identity,
+  typ~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun pwilt-add-parts -- ../share/diffequations/pwilt.lisp:30
@@ -28004,7 +35034,12 @@ declare fn pwilt_parts(e : Value, s : Value) -> Value raise
 
 ///|
 /// defun pwilt-one-part -- ../share/diffequations/pwilt.lisp:88
-declare fn pwilt_one_part(p : Value, s : Value, x : Value, xtemp : Value) -> Value raise
+declare fn pwilt_one_part(
+  p : Value,
+  s : Value,
+  x : Value,
+  xtemp : Value,
+) -> Value raise
 
 ///|
 /// defun pwilt-subst-periodic -- ../share/diffequations/pwilt.lisp:98
@@ -28032,7 +35067,11 @@ declare fn smash_float_into_integer(x : Value) -> Value raise
 
 ///|
 /// defun smash-decoded-float-32-into-integer -- ../share/numericalio/encode-decode-float.lisp:35
-declare fn smash_decoded_float_32_into_integer(significand : Value, exponent : Value, sign : Value) -> Value raise
+declare fn smash_decoded_float_32_into_integer(
+  significand : Value,
+  exponent : Value,
+  sign : Value,
+) -> Value raise
 
 ///|
 /// defun construct-float-32-from-integer -- ../share/numericalio/encode-decode-float.lisp:48
@@ -28041,11 +35080,17 @@ declare fn construct_float_32_from_integer(x : Value) -> Value raise
 ///|
 /// defun extract-smashed-float-32-from-integer -- ../share/numericalio/encode-decode-float.lisp:54
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn extract_smashed_float_32_from_integer(x : Value) -> (Value, Value, Value) raise
+declare fn extract_smashed_float_32_from_integer(
+  x : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun smash-decoded-float-64-into-integer -- ../share/numericalio/encode-decode-float.lisp:63
-declare fn smash_decoded_float_64_into_integer(significand : Value, exponent : Value, sign : Value) -> Value raise
+declare fn smash_decoded_float_64_into_integer(
+  significand : Value,
+  exponent : Value,
+  sign : Value,
+) -> Value raise
 
 ///|
 /// defun construct-float-64-from-integer -- ../share/numericalio/encode-decode-float.lisp:76
@@ -28054,7 +35099,9 @@ declare fn construct_float_64_from_integer(x : Value) -> Value raise
 ///|
 /// defun extract-smashed-float-64-from-integer -- ../share/numericalio/encode-decode-float.lisp:82
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn extract_smashed_float_64_from_integer(x : Value) -> (Value, Value, Value) raise
+declare fn extract_smashed_float_64_from_integer(
+  x : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun write-float -- ../share/numericalio/encode-decode-float.lisp:93
@@ -28078,7 +35125,11 @@ declare fn read_unsigned_integer(nb_bytes : Value, s : Value) -> Value raise
 
 ///|
 /// defun write-unsigned-integer -- ../share/numericalio/encode-decode-float.lisp:135
-declare fn write_unsigned_integer(quantity : Value, nb_bytes : Value, s : Value) -> Value raise
+declare fn write_unsigned_integer(
+  quantity : Value,
+  nb_bytes : Value,
+  s : Value,
+) -> Value raise
 
 ///|
 /// defun $assume_external_byte_order -- ../share/numericalio/numericalio.lisp:44
@@ -28102,15 +35153,26 @@ declare fn d_openr_binary(file : Value) -> Value raise
 
 ///|
 /// defun $read_matrix -- ../share/numericalio/numericalio.lisp:85
-declare fn d_read_matrix(stream_or_filename : Value, args : Value) -> Value raise
+declare fn d_read_matrix(
+  stream_or_filename : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun $read_binary_matrix -- ../share/numericalio/numericalio.lisp:101
-declare fn d_read_binary_matrix(stream_or_filename : Value, m : Value) -> Value raise
+declare fn d_read_binary_matrix(
+  stream_or_filename : Value,
+  m : Value,
+) -> Value raise
 
 ///|
 /// defun fill-matrix-from-list -- ../share/numericalio/numericalio.lisp:111
-declare fn fill_matrix_from_list(l : Value, m : Value, nrow : Value, ncol : Value) -> Value raise
+declare fn fill_matrix_from_list(
+  l : Value,
+  m : Value,
+  nrow : Value,
+  ncol : Value,
+) -> Value raise
 
 ///|
 /// defun $read_array -- ../share/numericalio/numericalio.lisp:122
@@ -28122,43 +35184,87 @@ declare fn d_read_binary_array(file_name : Value, args : Value) -> Value raise
 
 ///|
 /// defun read-into-existing-array -- ../share/numericalio/numericalio.lisp:139
-declare fn read_into_existing_array(file_name : Value, a : Value, sep_ch_flag : Value, mode : Value) -> Value raise
+declare fn read_into_existing_array(
+  file_name : Value,
+  a : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun read-into-existing-array-size-known -- ../share/numericalio/numericalio.lisp:148
-declare fn read_into_existing_array_size_known(stream_or_filename : Value, a : Value, sep_ch_flag : Value, mode : Value, n : Value) -> Value raise
+declare fn read_into_existing_array_size_known(
+  stream_or_filename : Value,
+  a : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun read-into-existing-array-size-known-from-stream -- ../share/numericalio/numericalio.lisp:162
-declare fn read_into_existing_array_size_known_from_stream(in_ : Value, a : Value, sep_ch_flag : Value, mode : Value, n : Value) -> Value raise
+declare fn read_into_existing_array_size_known_from_stream(
+  in_ : Value,
+  a : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun read-into-existing-array-size-unknown-from-stream -- ../share/numericalio/numericalio.lisp:170
-declare fn read_into_existing_array_size_unknown_from_stream(in_ : Value, a : Value, sep_ch : Value, mode : Value) -> Value raise
+declare fn read_into_existing_array_size_unknown_from_stream(
+  in_ : Value,
+  a : Value,
+  sep_ch : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun read-and-return-new-array -- ../share/numericalio/numericalio.lisp:178
-declare fn read_and_return_new_array(stream_or_filename : Value, sep_ch_flag : Value, mode : Value) -> Value raise
+declare fn read_and_return_new_array(
+  stream_or_filename : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun read-and-return-new-array-from-stream -- ../share/numericalio/numericalio.lisp:192
-declare fn read_and_return_new_array_from_stream(in_ : Value, sep_ch_flag : Value, mode : Value) -> Value raise
+declare fn read_and_return_new_array_from_stream(
+  in_ : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun $read_hashed_array -- ../share/numericalio/numericalio.lisp:199
-declare fn d_read_hashed_array(stream_or_filename : Value, a : Value, sep_ch_flag? : Value = Nil) -> Value raise
+declare fn d_read_hashed_array(
+  stream_or_filename : Value,
+  a : Value,
+  sep_ch_flag~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun read-hashed-array-from-stream -- ../share/numericalio/numericalio.lisp:211
-declare fn read_hashed_array_from_stream(in_ : Value, a : Value, sep_ch_flag : Value) -> Value raise
+declare fn read_hashed_array_from_stream(
+  in_ : Value,
+  a : Value,
+  sep_ch_flag : Value,
+) -> Value raise
 
 ///|
 /// defun $read_nested_list -- ../share/numericalio/numericalio.lisp:227
-declare fn d_read_nested_list(stream_or_filename : Value, sep_ch_flag? : Value = Nil) -> Value raise
+declare fn d_read_nested_list(
+  stream_or_filename : Value,
+  sep_ch_flag~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun read-nested-list-from-stream -- ../share/numericalio/numericalio.lisp:239
-declare fn read_nested_list_from_stream(in_ : Value, sep_ch_flag : Value) -> Value raise
+declare fn read_nested_list_from_stream(
+  in_ : Value,
+  sep_ch_flag : Value,
+) -> Value raise
 
 ///|
 /// defun $read_list -- ../share/numericalio/numericalio.lisp:247
@@ -28166,27 +35272,55 @@ declare fn d_read_list(stream_or_filename : Value, args : Value) -> Value raise
 
 ///|
 /// defun read-into-existing-list -- ../share/numericalio/numericalio.lisp:260
-declare fn read_into_existing_list(stream_or_filename : Value, l : Value, sep_ch_flag : Value, mode : Value, n : Value) -> Value raise
+declare fn read_into_existing_list(
+  stream_or_filename : Value,
+  l : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun read-into-existing-list-from-stream -- ../share/numericalio/numericalio.lisp:274
-declare fn read_into_existing_list_from_stream(in_ : Value, l : Value, sep_ch_flag : Value, mode : Value, n : Value) -> Value raise
+declare fn read_into_existing_list_from_stream(
+  in_ : Value,
+  l : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun read-list -- ../share/numericalio/numericalio.lisp:283
-declare fn read_list(stream_or_filename : Value, sep_ch_flag : Value, mode : Value, n : Value) -> Value raise
+declare fn read_list(
+  stream_or_filename : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun read-list-from-stream -- ../share/numericalio/numericalio.lisp:297
-declare fn read_list_from_stream(in_ : Value, sep_ch_flag : Value, mode : Value, n : Value) -> Value raise
+declare fn read_list_from_stream(
+  in_ : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun $read_binary_list -- ../share/numericalio/numericalio.lisp:310
-declare fn d_read_binary_list(stream_or_filename : Value, args : Value) -> Value raise
+declare fn d_read_binary_list(
+  stream_or_filename : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun $read_struct -- ../share/numericalio/numericalio.lisp:328
-declare fn d_read_struct(stream_or_filename : Value, args : Value) -> Value raise
+declare fn d_read_struct(
+  stream_or_filename : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun read-struct-separator-flag-p -- ../share/numericalio/numericalio.lisp:347
@@ -28210,7 +35344,11 @@ declare fn read_struct_repeated_name(fields : Value) -> Value raise
 
 ///|
 /// defun read-struct-from-stream -- ../share/numericalio/numericalio.lisp:400
-declare fn read_struct_from_stream(in_ : Value, sep_ch_flag : Value, name : Value) -> Value raise
+declare fn read_struct_from_stream(
+  in_ : Value,
+  sep_ch_flag : Value,
+  name : Value,
+) -> Value raise
 
 ///|
 /// defun make-mlist-from-string -- ../share/numericalio/numericalio.lisp:438
@@ -28238,15 +35376,27 @@ declare fn fast_blank_p(s : Value, start : Value, end : Value) -> Value raise
 
 ///|
 /// defun fast-skip-blanks -- ../share/numericalio/numericalio.lisp:520
-declare fn fast_skip_blanks(s : Value, start : Value, end : Value) -> Value raise
+declare fn fast_skip_blanks(
+  s : Value,
+  start : Value,
+  end : Value,
+) -> Value raise
 
 ///|
 /// defun fast-back-over-blanks -- ../share/numericalio/numericalio.lisp:524
-declare fn fast_back_over_blanks(s : Value, start : Value, end : Value) -> Value raise
+declare fn fast_back_over_blanks(
+  s : Value,
+  start : Value,
+  end : Value,
+) -> Value raise
 
 ///|
 /// defun scan-plain-number -- ../share/numericalio/numericalio.lisp:528
-declare fn scan_plain_number(s : Value, start : Value, end : Value) -> Value raise
+declare fn scan_plain_number(
+  s : Value,
+  start : Value,
+  end : Value,
+) -> Value raise
 
 ///|
 /// defun slow-mlist-from-string -- ../share/numericalio/numericalio.lisp:569
@@ -28258,11 +35408,19 @@ declare fn cons_appropriate_field(ll : Value, l : Value) -> Value raise
 
 ///|
 /// defun $read_lisp_array -- ../share/numericalio/numericalio.lisp:627
-declare fn d_read_lisp_array(file_name : Value, a : Value, sep_ch_flag? : Value = Nil) -> Value raise
+declare fn d_read_lisp_array(
+  file_name : Value,
+  a : Value,
+  sep_ch_flag~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $read_maxima_array -- ../share/numericalio/numericalio.lisp:630
-declare fn d_read_maxima_array(file_name : Value, a : Value, sep_ch_flag? : Value = Nil) -> Value raise
+declare fn d_read_maxima_array(
+  file_name : Value,
+  a : Value,
+  sep_ch_flag~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun reset-for-parse-next-element -- ../share/numericalio/numericalio.lisp:641
@@ -28274,55 +35432,113 @@ declare fn parse_next_element(in_ : Value, sep_ch : Value) -> Value raise
 
 ///|
 /// defun open-file-appropriately -- ../share/numericalio/numericalio.lisp:688
-declare fn open_file_appropriately(file_name : Value, mode : Value) -> Value raise
+declare fn open_file_appropriately(
+  file_name : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun $write_data -- ../share/numericalio/numericalio.lisp:697
-declare fn d_write_data(x : Value, stream_or_filename : Value, sep_ch_flag? : Value = Nil) -> Value raise
+declare fn d_write_data(
+  x : Value,
+  stream_or_filename : Value,
+  sep_ch_flag~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $write_binary_data -- ../share/numericalio/numericalio.lisp:700
-declare fn d_write_binary_data(x : Value, stream_or_filename : Value) -> Value raise
+declare fn d_write_binary_data(
+  x : Value,
+  stream_or_filename : Value,
+) -> Value raise
 
 ///|
 /// defun write-data -- ../share/numericalio/numericalio.lisp:703
-declare fn write_data(x : Value, stream_or_filename : Value, sep_ch_flag : Value, mode : Value) -> Value raise
+declare fn write_data(
+  x : Value,
+  stream_or_filename : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun write-matrix -- ../share/numericalio/numericalio.lisp:726
-declare fn write_matrix(m : Value, out : Value, sep_ch_flag : Value, mode : Value) -> Value raise
+declare fn write_matrix(
+  m : Value,
+  out : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun write-lisp-array -- ../share/numericalio/numericalio.lisp:730
-declare fn write_lisp_array(a : Value, out : Value, sep_ch_flag : Value, mode : Value) -> Value raise
+declare fn write_lisp_array(
+  a : Value,
+  out : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun write-lisp-array-helper -- ../share/numericalio/numericalio.lisp:734
-declare fn write_lisp_array_helper(a : Value, d : Value, indices : Value, out : Value, sep_ch : Value, mode : Value) -> Value raise
+declare fn write_lisp_array_helper(
+  a : Value,
+  d : Value,
+  indices : Value,
+  out : Value,
+  sep_ch : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun write-maxima-array -- ../share/numericalio/numericalio.lisp:747
-declare fn write_maxima_array(a : Value, out : Value, sep_ch_flag : Value, mode : Value) -> Value raise
+declare fn write_maxima_array(
+  a : Value,
+  out : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun write-hashed-array -- ../share/numericalio/numericalio.lisp:750
-declare fn write_hashed_array(a : Value, out : Value, sep_ch_flag : Value, mode : Value) -> Value raise
+declare fn write_hashed_array(
+  a : Value,
+  out : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun write-list -- ../share/numericalio/numericalio.lisp:762
-declare fn write_list(l : Value, out : Value, sep_ch_flag : Value, mode : Value) -> Value raise
+declare fn write_list(
+  l : Value,
+  out : Value,
+  sep_ch_flag : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun write-list-lowlevel -- ../share/numericalio/numericalio.lisp:766
-declare fn write_list_lowlevel(l : Value, out : Value, sep_ch : Value, mode : Value) -> Value raise
+declare fn write_list_lowlevel(
+  l : Value,
+  out : Value,
+  sep_ch : Value,
+  mode : Value,
+) -> Value raise
 
 ///|
 /// defun get-input-sep-ch -- ../share/numericalio/numericalio.lisp:793
-declare fn get_input_sep_ch(sep_ch_flag : Value, my_stream : Value) -> Value raise
+declare fn get_input_sep_ch(
+  sep_ch_flag : Value,
+  my_stream : Value,
+) -> Value raise
 
 ///|
 /// defun get-output-sep-ch -- ../share/numericalio/numericalio.lisp:800
-declare fn get_output_sep_ch(sep_ch_flag : Value, my_stream : Value) -> Value raise
+declare fn get_output_sep_ch(
+  sep_ch_flag : Value,
+  my_stream : Value,
+) -> Value raise
 
 ///|
 /// defun require-string -- ../share/numericalio/numericalio.lisp:831
@@ -28474,27 +35690,59 @@ declare fn rangpi3(n : Value, i : Value, flistpi : Value) -> Value raise
 
 ///|
 /// defun $puireduc0 -- ../share/sym/chbase.lisp:188
-declare fn d_puireduc0(min_ : Value, max_ : Value, d_lpui : Value, d_lelem : Value) -> Value raise
+declare fn d_puireduc0(
+  min_ : Value,
+  max_ : Value,
+  d_lpui : Value,
+  d_lelem : Value,
+) -> Value raise
 
 ///|
 /// defun puireduc -- ../share/sym/chbase.lisp:191
-declare fn puireduc(min_ : Value, max_ : Value, lpui : Value, lelem : Value) -> Value raise
+declare fn puireduc(
+  min_ : Value,
+  max_ : Value,
+  lpui : Value,
+  lelem : Value,
+) -> Value raise
 
 ///|
 /// defun $pm_ei2 -- ../share/sym/chbase.lisp:194
-declare fn d_pm_ei2(min_ : Value, max_ : Value, lpui : Value, lelem : Value) -> Value raise
+declare fn d_pm_ei2(
+  min_ : Value,
+  max_ : Value,
+  lpui : Value,
+  lelem : Value,
+) -> Value raise
 
 ///|
 /// defun $e_calbasepui -- ../share/sym/chbase.lisp:223
-declare fn d_e_calbasepui(card : Value, min_ : Value, max_ : Value, rlpui : Value, lelem : Value) -> Value raise
+declare fn d_e_calbasepui(
+  card : Value,
+  min_ : Value,
+  max_ : Value,
+  rlpui : Value,
+  lelem : Value,
+) -> Value raise
 
 ///|
 /// defun $e_calpui -- ../share/sym/chbase.lisp:243
-declare fn d_e_calpui(card : Value, rlpui : Value, lelem : Value, pn : Value) -> Value raise
+declare fn d_e_calpui(
+  card : Value,
+  rlpui : Value,
+  lelem : Value,
+  pn : Value,
+) -> Value raise
 
 ///|
 /// defun $pe_rallonge -- ../share/sym/chbase.lisp:255
-declare fn d_pe_rallonge(l1 : Value, min_ : Value, max_ : Value, list1 : Value, list2 : Value) -> Value raise
+declare fn d_pe_rallonge(
+  l1 : Value,
+  min_ : Value,
+  max_ : Value,
+  list1 : Value,
+  list2 : Value,
+) -> Value raise
 
 ///|
 /// defun $ele2comp_init -- ../share/sym/chbase.lisp:275
@@ -28510,7 +35758,13 @@ declare fn ele2comp(max_ : Value, lelem : Value) -> Value raise
 
 ///|
 /// defun e_calbasecomp -- ../share/sym/chbase.lisp:297
-declare fn e_calbasecomp(card : Value, min_ : Value, max_ : Value, rbarrivee : Value, badepart : Value) -> Value raise
+declare fn e_calbasecomp(
+  card : Value,
+  min_ : Value,
+  max_ : Value,
+  rbarrivee : Value,
+  badepart : Value,
+) -> Value raise
 
 ///|
 /// defun $pui2ele0 -- ../share/sym/chbase.lisp:325
@@ -28530,7 +35784,11 @@ declare fn macdonald_pui2ele(n : Value, lpui : Value) -> Value raise
 
 ///|
 /// defun macdonald2 -- ../share/sym/chbase.lisp:357
-declare fn macdonald2(exposant : Value, ote : Value, poule : Value) -> Value raise
+declare fn macdonald2(
+  exposant : Value,
+  ote : Value,
+  poule : Value,
+) -> Value raise
 
 ///|
 /// defun termine -- ../share/sym/chbase.lisp:372
@@ -28538,7 +35796,11 @@ declare fn termine(poule : Value) -> Value raise
 
 ///|
 /// defun chbase-met -- ../share/sym/chbase.lisp:389
-declare fn chbase_met(exposant : Value, ote : Value, poule : Value) -> Value raise
+declare fn chbase_met(
+  exposant : Value,
+  ote : Value,
+  poule : Value,
+) -> Value raise
 
 ///|
 /// defun girard_pui2ele -- ../share/sym/chbase.lisp:434
@@ -28546,23 +35808,48 @@ declare fn girard_pui2ele(max_ : Value, lpui : Value) -> Value raise
 
 ///|
 /// defun $elereduc0 -- ../share/sym/chbase.lisp:443
-declare fn d_elereduc0(min_ : Value, max_ : Value, lelem : Value, lpui : Value) -> Value raise
+declare fn d_elereduc0(
+  min_ : Value,
+  max_ : Value,
+  lelem : Value,
+  lpui : Value,
+) -> Value raise
 
 ///|
 /// defun elereduc -- ../share/sym/chbase.lisp:446
-declare fn elereduc(min_ : Value, max_ : Value, lelem : Value, lpui : Value) -> Value raise
+declare fn elereduc(
+  min_ : Value,
+  max_ : Value,
+  lelem : Value,
+  lpui : Value,
+) -> Value raise
 
 ///|
 /// defun $troncelem -- ../share/sym/chbase.lisp:450
-declare fn d_troncelem(min_ : Value, max_ : Value, lelem : Value, lpui : Value) -> Value raise
+declare fn d_troncelem(
+  min_ : Value,
+  max_ : Value,
+  lelem : Value,
+  lpui : Value,
+) -> Value raise
 
 ///|
 /// defun $p_baselem -- ../share/sym/chbase.lisp:464
-declare fn d_p_baselem(min_ : Value, max_ : Value, lelem : Value, lpui : Value) -> Value raise
+declare fn d_p_baselem(
+  min_ : Value,
+  max_ : Value,
+  lelem : Value,
+  lpui : Value,
+) -> Value raise
 
 ///|
 /// defun $p_calbaselem -- ../share/sym/chbase.lisp:485
-declare fn d_p_calbaselem(min_ : Value, max_ : Value, rlelem : Value, lpui : Value) -> Value raise
+declare fn d_p_calbaselem(
+  min_ : Value,
+  max_ : Value,
+  rlelem : Value,
+  lpui : Value,
+) -> Value raise
 
 ///|
 /// defun $p_calelem -- ../share/sym/chbase.lisp:500
@@ -28570,7 +35857,13 @@ declare fn d_p_calelem(rlelem : Value, lpui : Value, en : Value) -> Value raise
 
 ///|
 /// defun $ep_rallonge -- ../share/sym/chbase.lisp:509
-declare fn d_ep_rallonge(l1 : Value, min_ : Value, max_ : Value, list1 : Value, list2 : Value) -> Value raise
+declare fn d_ep_rallonge(
+  l1 : Value,
+  min_ : Value,
+  max_ : Value,
+  list1 : Value,
+  list2 : Value,
+) -> Value raise
 
 ///|
 /// defun $pui2comp_init -- ../share/sym/chbase.lisp:531
@@ -28586,7 +35879,13 @@ declare fn pui2comp(max_ : Value, lpui : Value) -> Value raise
 
 ///|
 /// defun p_calbasecomp -- ../share/sym/chbase.lisp:550
-declare fn p__calbasecomp(card : Value, min_ : Value, max_ : Value, rlcomp : Value, lpui : Value) -> Value raise
+declare fn p__calbasecomp(
+  card : Value,
+  min_ : Value,
+  max_ : Value,
+  rlcomp : Value,
+  lpui : Value,
+) -> Value raise
 
 ///|
 /// defun $comp2ele_init -- ../share/sym/chbase.lisp:571
@@ -28602,7 +35901,12 @@ declare fn comp2ele(max_ : Value, lcomp : Value) -> Value raise
 
 ///|
 /// defun c_calbaselem -- ../share/sym/chbase.lisp:595
-declare fn c_calbaselem(min_ : Value, max_ : Value, rlelem : Value, lcomp : Value) -> Value raise
+declare fn c_calbaselem(
+  min_ : Value,
+  max_ : Value,
+  rlelem : Value,
+  lcomp : Value,
+) -> Value raise
 
 ///|
 /// defun $comp2pui_init -- ../share/sym/chbase.lisp:614
@@ -28618,15 +35922,30 @@ declare fn comp2pui(max_ : Value, lcomp : Value) -> Value raise
 
 ///|
 /// defun c_calbasepui -- ../share/sym/chbase.lisp:633
-declare fn c_calbasepui(min_ : Value, max_ : Value, rlpui : Value, lcomp : Value) -> Value raise
+declare fn c_calbasepui(
+  min_ : Value,
+  max_ : Value,
+  rlpui : Value,
+  lcomp : Value,
+) -> Value raise
 
 ///|
 /// defun $complbase -- ../share/sym/chbase.lisp:657
-declare fn d_complbase(base : Value, rlist : Value, i : Value, sup : Value) -> Value raise
+declare fn d_complbase(
+  base : Value,
+  rlist : Value,
+  i : Value,
+  sup : Value,
+) -> Value raise
 
 ///|
 /// defun $complbase2 -- ../share/sym/chbase.lisp:665
-declare fn d_complbase2(base : Value, rlist : Value, i : Value, sup : Value) -> Value raise
+declare fn d_complbase2(
+  base : Value,
+  rlist : Value,
+  i : Value,
+  sup : Value,
+) -> Value raise
 
 ///|
 /// defun $debut -- ../share/sym/chbase.lisp:676
@@ -28746,7 +36065,11 @@ declare fn multi_ecrit(pol : Value, llvar : Value) -> Value raise
 
 ///|
 /// defun multi_ecrit_mon -- ../share/sym/util.lisp:315
-declare fn multi_ecrit_mon(coe : Value, llexposants : Value, llvar : Value) -> Value raise
+declare fn multi_ecrit_mon(
+  coe : Value,
+  llexposants : Value,
+  llvar : Value,
+) -> Value raise
 
 ///|
 /// defun ecrit_pol -- ../share/sym/util.lisp:333
@@ -28806,7 +36129,10 @@ declare fn d_multinomial(poids : Value, d_partition : Value) -> Value raise
 
 ///|
 /// defun multinomial -- ../share/sym/util.lisp:431
-declare fn multinomial(prec_multinomial : Value, partition : Value) -> Value raise
+declare fn multinomial(
+  prec_multinomial : Value,
+  partition : Value,
+) -> Value raise
 
 ///|
 /// defun nbperm0 -- ../share/sym/util.lisp:439
@@ -28818,7 +36144,12 @@ declare fn nbperm(lpermn : Value, part : Value) -> Value raise
 
 ///|
 /// defun nbperm2 -- ../share/sym/util.lisp:446
-declare fn nbperm2(perm : Value, n : Value, i : Value, mi : Value) -> Value raise
+declare fn nbperm2(
+  perm : Value,
+  n : Value,
+  i : Value,
+  mi : Value,
+) -> Value raise
 
 ///|
 /// defmfun $card_stab -- ../share/sym/util.lisp:458
@@ -28838,7 +36169,13 @@ declare fn multiplicites(s : Value, egal : Value) -> Value raise
 
 ///|
 /// defun multiplicites2 -- ../share/sym/util.lisp:478
-declare fn multiplicites2(s : Value, ai : Value, mi : Value, lmultip : Value, egal : Value) -> Value raise
+declare fn multiplicites2(
+  s : Value,
+  ai : Value,
+  mi : Value,
+  lmultip : Value,
+  egal : Value,
+) -> Value raise
 
 ///|
 /// defun prod_factor -- ../share/sym/util.lisp:489
@@ -28874,7 +36211,13 @@ declare fn ele2polynome(l_degre__dolelem : Value, d_z : Value) -> Value raise
 
 ///|
 /// defun genpoly2 -- ../share/sym/util.lisp:547
-declare fn genpoly2(exp_ : Value, sign : Value, d_pol : Value, l__dolelem : Value, d_z : Value) -> Value raise
+declare fn genpoly2(
+  exp_ : Value,
+  sign : Value,
+  d_pol : Value,
+  l__dolelem : Value,
+  d_z : Value,
+) -> Value raise
 
 ///|
 /// defun $pui2polynome -- ../share/sym/util.lisp:564
@@ -28946,7 +36289,10 @@ declare fn chercheexpo(expo : Value) -> Value raise
 
 ///|
 /// defun $distri_ecrit_init -- ../share/sym/ecrivain.lisp:29
-declare fn d_distri_ecrit_init(d_distribue : Value, d_lvar : Value) -> Value raise
+declare fn d_distri_ecrit_init(
+  d_distribue : Value,
+  d_lvar : Value,
+) -> Value raise
 
 ///|
 /// defun $ecrivain_sym -- ../share/sym/ecrivain.lisp:35
@@ -28958,19 +36304,35 @@ declare fn ecrit_mon(part : Value, lvar : Value, coe : Value) -> Value raise
 
 ///|
 /// defun arite_init -- ../share/sym/arite.lisp:47
-declare fn arite_init(degre : Value, arite : Value, d_puissances : Value) -> Value raise
+declare fn arite_init(
+  degre : Value,
+  arite : Value,
+  d_puissances : Value,
+) -> Value raise
 
 ///|
 /// defun arite_physique_init -- ../share/sym/arite.lisp:55
-declare fn arite_physique_init(degre : Value, arite : Value, d_puissances : Value) -> Value raise
+declare fn arite_physique_init(
+  degre : Value,
+  arite : Value,
+  d_puissances : Value,
+) -> Value raise
 
 ///|
 /// defun complete_pui_physique -- ../share/sym/arite.lisp:60
-declare fn complete_pui_physique(n : Value, p : Value, d_puissance_resolvante : Value) -> Value raise
+declare fn complete_pui_physique(
+  n : Value,
+  p : Value,
+  d_puissance_resolvante : Value,
+) -> Value raise
 
 ///|
 /// defun n_complete_pui -- ../share/sym/arite.lisp:82
-declare fn n__complete_pui(n : Value, p : Value, d_puissance_resolvante : Value) -> Value raise
+declare fn n__complete_pui(
+  n : Value,
+  p : Value,
+  d_puissance_resolvante : Value,
+) -> Value raise
 
 ///|
 /// defun $bidon -- ../share/sym/elem.lisp:53
@@ -28978,15 +36340,27 @@ declare fn d_bidon() -> Value raise
 
 ///|
 /// defun $multi_elem_init -- ../share/sym/elem.lisp:79
-declare fn d_multi_elem_init(d_multi_lelem : Value, d_multi_pc : Value, d_llvar : Value) -> Value raise
+declare fn d_multi_elem_init(
+  d_multi_lelem : Value,
+  d_multi_pc : Value,
+  d_llvar : Value,
+) -> Value raise
 
 ///|
 /// defun multi_elem -- ../share/sym/elem.lisp:85
-declare fn multi_elem(multi_lelem : Value, d_multi_pc : Value, l_dollvar : Value) -> Value raise
+declare fn multi_elem(
+  multi_lelem : Value,
+  d_multi_pc : Value,
+  l_dollvar : Value,
+) -> Value raise
 
 ///|
 /// defun $elem_init -- ../share/sym/elem.lisp:102
-declare fn d_elem_init(valei : Value, sym_ : Value, d_lvar : Value) -> Value raise
+declare fn d_elem_init(
+  valei : Value,
+  sym_ : Value,
+  d_lvar : Value,
+) -> Value raise
 
 ///|
 /// defun e_red1 -- ../share/sym/elem.lisp:139
@@ -29014,7 +36388,12 @@ declare fn factpart(i : Value) -> Value raise
 
 ///|
 /// defun devel1 -- ../share/sym/elem.lisp:217
-declare fn devel1(j : Value, coei : Value, lgi : Value, card : Value) -> Value raise
+declare fn devel1(
+  j : Value,
+  coei : Value,
+  lgi : Value,
+  card : Value,
+) -> Value raise
 
 ///|
 /// defun devel2 -- ../share/sym/elem.lisp:227
@@ -29022,15 +36401,32 @@ declare fn devel2(j : Value, nblib : Value, pilesol : Value) -> Value raise
 
 ///|
 /// defun devel3 -- ../share/sym/elem.lisp:243
-declare fn devel3(pilesol : Value, j : Value, nbpui1 : Value, r : Value, solu : Value, pile : Value) -> Value raise
+declare fn devel3(
+  pilesol : Value,
+  j : Value,
+  nbpui1 : Value,
+  r : Value,
+  solu : Value,
+  pile : Value,
+) -> Value raise
 
 ///|
 /// defun ramsol -- ../share/sym/elem.lisp:272
-declare fn ramsol(pj : Value, nbj : Value, r : Value, solu : Value) -> Value raise
+declare fn ramsol(
+  pj : Value,
+  nbj : Value,
+  r : Value,
+  solu : Value,
+) -> Value raise
 
 ///|
 /// defun ramsol2 -- ../share/sym/elem.lisp:277
-declare fn ramsol2(pj : Value, r : Value, coe : Value, solu : Value) -> Value raise
+declare fn ramsol2(
+  pj : Value,
+  r : Value,
+  coe : Value,
+  solu : Value,
+) -> Value raise
 
 ///|
 /// defun ramsolfin -- ../share/sym/elem.lisp:287
@@ -29058,7 +36454,12 @@ declare fn e_ecrit(solu : Value) -> Value raise
 
 ///|
 /// defun e_ecrit2 -- ../share/sym/elem.lisp:331
-declare fn e_ecrit2(solu : Value, listei : Value, mpol : Value, i_init : Value) -> Value raise
+declare fn e_ecrit2(
+  solu : Value,
+  listei : Value,
+  mpol : Value,
+  i_init : Value,
+) -> Value raise
 
 ///|
 /// defun $bidon2 -- ../share/sym/pui.lisp:46
@@ -29066,15 +36467,27 @@ declare fn d_bidon2() -> Value raise
 
 ///|
 /// defun $multi_pui_init -- ../share/sym/pui.lisp:56
-declare fn d_multi_pui_init(d_multi_lpui : Value, d_multi_pc : Value, d_llvar : Value) -> Value raise
+declare fn d_multi_pui_init(
+  d_multi_lpui : Value,
+  d_multi_pc : Value,
+  d_llvar : Value,
+) -> Value raise
 
 ///|
 /// defun multi_pui -- ../share/sym/pui.lisp:60
-declare fn multi_pui(multi_lpui : Value, d_multi_pc : Value, l_dollvar : Value) -> Value raise
+declare fn multi_pui(
+  multi_lpui : Value,
+  d_multi_pc : Value,
+  l_dollvar : Value,
+) -> Value raise
 
 ///|
 /// defun $pui_init -- ../share/sym/pui.lisp:95
-declare fn d_pui_init(valpi : Value, sym_ : Value, d_lvar : Value) -> Value raise
+declare fn d_pui_init(
+  valpi : Value,
+  sym_ : Value,
+  d_lvar : Value,
+) -> Value raise
 
 ///|
 /// defun p_red1 -- ../share/sym/pui.lisp:130
@@ -29102,7 +36515,13 @@ declare fn p__reducpart(part : Value, coe : Value, lg : Value) -> Value raise
 
 ///|
 /// defun constsol -- ../share/sym/pui.lisp:224
-declare fn constsol(coef : Value, m : Value, coe : Value, partf : Value, prsol : Value) -> Value raise
+declare fn constsol(
+  coef : Value,
+  m : Value,
+  coe : Value,
+  partf : Value,
+  prsol : Value,
+) -> Value raise
 
 ///|
 /// defun p_fact -- ../share/sym/pui.lisp:229
@@ -29114,7 +36533,12 @@ declare fn multpui(partf : Value, puim : Value) -> Value raise
 
 ///|
 /// defun multpui2 -- ../share/sym/pui.lisp:248
-declare fn multpui2(part : Value, puim : Value, s : Value, k : Value) -> Value raise
+declare fn multpui2(
+  part : Value,
+  puim : Value,
+  s : Value,
+  k : Value,
+) -> Value raise
 
 ///|
 /// defun restpart -- ../share/sym/pui.lisp:259
@@ -29126,11 +36550,19 @@ declare fn p__ecrit(solu : Value) -> Value raise
 
 ///|
 /// defun p_ecrit2 -- ../share/sym/pui.lisp:272
-declare fn p__ecrit2(solu : Value, listpi : Value, mpol : Value, i_init : Value) -> Value raise
+declare fn p__ecrit2(
+  solu : Value,
+  listpi : Value,
+  mpol : Value,
+  i_init : Value,
+) -> Value raise
 
 ///|
 /// defun $schur2comp_init -- ../share/sym/schur.lisp:65
-declare fn d_schur2comp_init(d_comp : Value, d_listofvars : Value) -> Value raise
+declare fn d_schur2comp_init(
+  d_comp : Value,
+  d_listofvars : Value,
+) -> Value raise
 
 ///|
 /// defun schur2comp_pol -- ../share/sym/schur.lisp:76
@@ -29170,11 +36602,19 @@ declare fn duale21(partition : Value) -> Value raise
 
 ///|
 /// defun 2duale21 -- ../share/sym/schur.lisp:218
-declare fn n2duale21(lmulti : Value, lpart : Value, partition1_duale : Value) -> Value raise
+declare fn n2duale21(
+  lmulti : Value,
+  lpart : Value,
+  partition1_duale : Value,
+) -> Value raise
 
 ///|
 /// defun chmultiplicites_parts -- ../share/sym/schur.lisp:231
-declare fn chmultiplicites_parts(partition : Value, lmulti : Value, lpart : Value) -> Value raise
+declare fn chmultiplicites_parts(
+  partition : Value,
+  lmulti : Value,
+  lpart : Value,
+) -> Value raise
 
 ///|
 /// defun $kostka_init -- ../share/sym/schur.lisp:243
@@ -29206,11 +36646,19 @@ declare fn new_tas0(l1 : Value, ltas : Value) -> Value raise
 
 ///|
 /// defun good_line -- ../share/sym/schur.lisp:294
-declare fn good_line(taille : Value, lcontrainte : Value, ltas : Value) -> Value raise
+declare fn good_line(
+  taille : Value,
+  lcontrainte : Value,
+  ltas : Value,
+) -> Value raise
 
 ///|
 /// defun good_line0 -- ../share/sym/schur.lisp:298
-declare fn good_line0(taille : Value, lcontrainte : Value, ltas : Value) -> Value raise
+declare fn good_line0(
+  taille : Value,
+  lcontrainte : Value,
+  ltas : Value,
+) -> Value raise
 
 ///|
 /// defun good_length -- ../share/sym/schur.lisp:323
@@ -29246,7 +36694,12 @@ declare fn crefils(rfin : Value, debut : Value, lfils : Value) -> Value raise
 
 ///|
 /// defun tombecube -- ../share/sym/schur.lisp:386
-declare fn tombecube(rfin : Value, ai : Value, mi : Value, debut : Value) -> Value raise
+declare fn tombecube(
+  rfin : Value,
+  ai : Value,
+  mi : Value,
+  debut : Value,
+) -> Value raise
 
 ///|
 /// defun rmet -- ../share/sym/schur.lisp:415
@@ -29270,7 +36723,12 @@ declare fn orbit(d_p : Value, d_lvar : Value) -> Value raise
 
 ///|
 /// defun orbit2 -- ../share/sym/direct.lisp:91
-declare fn orbit2(list_dolpol : Value, p__dist : Value, f_lvar : Value, d__lvar : Value) -> Value raise
+declare fn orbit2(
+  list_dolpol : Value,
+  p__dist : Value,
+  f_lvar : Value,
+  d__lvar : Value,
+) -> Value raise
 
 ///|
 /// defun permut_circu -- ../share/sym/direct.lisp:109
@@ -29290,7 +36748,11 @@ declare fn multi_orbit_init(d_p : Value, llvar : Value) -> Value raise
 
 ///|
 /// defun multi_orbit -- ../share/sym/direct.lisp:147
-declare fn multi_orbit(lpoli : Value, lpoli_plus1 : Value, llvar : Value) -> Value raise
+declare fn multi_orbit(
+  lpoli : Value,
+  lpoli_plus1 : Value,
+  llvar : Value,
+) -> Value raise
 
 ///|
 /// defun epure -- ../share/sym/direct.lisp:160
@@ -29302,7 +36764,11 @@ declare fn dans(l2 : Value, d_pol : Value) -> Value raise
 
 ///|
 /// defun $pui_direct_init -- ../share/sym/direct.lisp:242
-declare fn d_pui_direct_init(d_or : Value, d_llvar : Value, d_ldegre : Value) -> Value raise
+declare fn d_pui_direct_init(
+  d_or : Value,
+  d_llvar : Value,
+  d_ldegre : Value,
+) -> Value raise
 
 ///|
 /// defun pui_direct -- ../share/sym/direct.lisp:248
@@ -29310,19 +36776,35 @@ declare fn pui_direct(or : Value, llvar : Value, ldegre : Value) -> Value raise
 
 ///|
 /// defun pui_contract -- ../share/sym/direct.lisp:270
-declare fn pui_contract(d_pui_cont : Value, or : Value, llvar : Value, r : Value, ldegre_arite : Value) -> Value raise
+declare fn pui_contract(
+  d_pui_cont : Value,
+  or : Value,
+  llvar : Value,
+  r : Value,
+  ldegre_arite : Value,
+) -> Value raise
 
 ///|
 /// defun multi_partitions -- ../share/sym/direct.lisp:284
-declare fn multi_partitions(d_pol : Value, llvar : Value, ldegre_arite : Value) -> Value raise
+declare fn multi_partitions(
+  d_pol : Value,
+  llvar : Value,
+  ldegre_arite : Value,
+) -> Value raise
 
 ///|
 /// defun garde_que_partition_init -- ../share/sym/direct.lisp:311
-declare fn garde_que_partition_init(d_pol_dist : Value, degre_arite : Value) -> Value raise
+declare fn garde_que_partition_init(
+  d_pol_dist : Value,
+  degre_arite : Value,
+) -> Value raise
 
 ///|
 /// defun garde_que_partition -- ../share/sym/direct.lisp:328
-declare fn garde_que_partition(d_pol_dist : Value, degre_arite : Value) -> Value raise
+declare fn garde_que_partition(
+  d_pol_dist : Value,
+  degre_arite : Value,
+) -> Value raise
 
 ///|
 /// defun distribu -- ../share/sym/direct.lisp:344
@@ -29330,15 +36812,30 @@ declare fn distribu(multipartition : Value, pol_part : Value) -> Value raise
 
 ///|
 /// defun $direct_init -- ../share/sym/direct.lisp:352
-declare fn d_direct_init(d_lpol : Value, d_x : Value, d_p : Value, d_llvar : Value) -> Value raise
+declare fn d_direct_init(
+  d_lpol : Value,
+  d_x : Value,
+  d_p : Value,
+  d_llvar : Value,
+) -> Value raise
 
 ///|
 /// defun direct -- ../share/sym/direct.lisp:355
-declare fn direct(l_dolpol : Value, d_x : Value, d_p : Value, d_llvar : Value) -> Value raise
+declare fn direct(
+  l_dolpol : Value,
+  d_x : Value,
+  d_p : Value,
+  d_llvar : Value,
+) -> Value raise
 
 ///|
 /// defun direct-parallele -- ../share/sym/direct.lisp:382
-declare fn direct_parallele(l_dolpol : Value, d_x : Value, d_p : Value, d_llvar : Value) -> Value raise
+declare fn direct_parallele(
+  l_dolpol : Value,
+  d_x : Value,
+  d_p : Value,
+  d_llvar : Value,
+) -> Value raise
 
 ///|
 /// defun multi_polynome2ele -- ../share/sym/direct.lisp:421
@@ -29346,7 +36843,11 @@ declare fn multi_polynome2ele(l_dolpol : Value, d_y : Value) -> Value raise
 
 ///|
 /// defun multi_decomp_init -- ../share/sym/direct.lisp:431
-declare fn multi_decomp_init(d_multi_pc : Value, d_multi_base : Value, d_llvar : Value) -> Value raise
+declare fn multi_decomp_init(
+  d_multi_pc : Value,
+  d_multi_base : Value,
+  d_llvar : Value,
+) -> Value raise
 
 ///|
 /// defun multi_ele2pui -- ../share/sym/direct.lisp:442
@@ -29370,11 +36871,21 @@ declare fn d_init_pi2mon(n : Value, i : Value, infki : Value) -> Value raise
 
 ///|
 /// defun $pi2mon -- ../share/sym/kak.lisp:126
-declare fn d_pi2mon(n : Value, pui : Value, var_ : Value, sym_ : Value, coe : Value) -> Value raise
+declare fn d_pi2mon(
+  n : Value,
+  pui : Value,
+  var_ : Value,
+  sym_ : Value,
+  coe : Value,
+) -> Value raise
 
 ///|
 /// defun $init_monlgfix -- ../share/sym/kak.lisp:135
-declare fn d_init_monlgfix(pui : Value, var_ : Value, slvarh : Value) -> Value raise
+declare fn d_init_monlgfix(
+  pui : Value,
+  var_ : Value,
+  slvarh : Value,
+) -> Value raise
 
 ///|
 /// defun $e_rac -- ../share/sym/kak.lisp:159
@@ -29390,15 +36901,33 @@ declare fn d_init_piej(l : Value, infkl : Value, n : Value) -> Value raise
 
 ///|
 /// defun $piej -- ../share/sym/kak.lisp:186
-declare fn d_piej(pui : Value, var_ : Value, d_pi : Value, coe : Value, n : Value) -> Value raise
+declare fn d_piej(
+  pui : Value,
+  var_ : Value,
+  d_pi : Value,
+  coe : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun $piej_lgfix -- ../share/sym/kak.lisp:197
-declare fn d_piej_lgfix(pui : Value, var_ : Value, slvarh : Value, n : Value) -> Value raise
+declare fn d_piej_lgfix(
+  pui : Value,
+  var_ : Value,
+  slvarh : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun $monlgfix -- ../share/sym/kak.lisp:217
-declare fn d_monlgfix(pui : Value, rvar : Value, ote : Value, slvar : Value, poule : Value, maxote : Value) -> Value raise
+declare fn d_monlgfix(
+  pui : Value,
+  rvar : Value,
+  ote : Value,
+  slvar : Value,
+  poule : Value,
+  maxote : Value,
+) -> Value raise
 
 ///|
 /// defun $met -- ../share/sym/kak.lisp:233
@@ -29478,7 +37007,12 @@ declare fn partipol1(rat : Value, lpart : Value) -> Value raise
 
 ///|
 /// defun partipol2 -- ../share/sym/partpol.lisp:266
-declare fn partipol2(lpart : Value, rat : Value, part : Value, pile : Value) -> Value raise
+declare fn partipol2(
+  lpart : Value,
+  rat : Value,
+  part : Value,
+  pile : Value,
+) -> Value raise
 
 ///|
 /// defun $part2cont_init -- ../share/sym/partpol.lisp:278
@@ -29498,11 +37032,19 @@ declare fn prep(pol : Value) -> Value raise
 
 ///|
 /// defun $multsym_init -- ../share/sym/multmon.lisp:61
-declare fn d_multsym_init(d_1ppart : Value, d_2ppart : Value, card : Value) -> Value raise
+declare fn d_multsym_init(
+  d_1ppart : Value,
+  d_2ppart : Value,
+  card : Value,
+) -> Value raise
 
 ///|
 /// defun multsym -- ../share/sym/multmon.lisp:68
-declare fn multsym(n1ppart : Value, n2ppart : Value, card : Value) -> Value raise
+declare fn multsym(
+  n1ppart : Value,
+  n2ppart : Value,
+  card : Value,
+) -> Value raise
 
 ///|
 /// defun mult_term -- ../share/sym/multmon.lisp:81
@@ -29510,7 +37052,11 @@ declare fn mult_term(term1 : Value, term2 : Value, card : Value) -> Value raise
 
 ///|
 /// defun $multmon_init -- ../share/sym/multmon.lisp:92
-declare fn d_multmon_init(d_mi : Value, d_mj : Value, card : Value) -> Value raise
+declare fn d_multmon_init(
+  d_mi : Value,
+  d_mj : Value,
+  card : Value,
+) -> Value raise
 
 ///|
 /// defun fmon2part -- ../share/sym/multmon.lisp:102
@@ -29538,7 +37084,12 @@ declare fn parti_som_init(i : Value, j : Value, terparts : Value) -> Value raise
 
 ///|
 /// defun parti_som -- ../share/sym/multmon.lisp:167
-declare fn parti_som(i : Value, j : Value, ri : Value, rk : Value) -> Value raise
+declare fn parti_som(
+  i : Value,
+  j : Value,
+  ri : Value,
+  rk : Value,
+) -> Value raise
 
 ///|
 /// defun somme_coe -- ../share/sym/multmon.lisp:189
@@ -29578,7 +37129,12 @@ declare fn treillis(n : Value) -> Value raise
 
 ///|
 /// defun treillis2 -- ../share/sym/treillis.lisp:57
-declare fn treillis2(pui : Value, ote : Value, ltreillis : Value, poule : Value) -> Value raise
+declare fn treillis2(
+  pui : Value,
+  ote : Value,
+  ltreillis : Value,
+  poule : Value,
+) -> Value raise
 
 ///|
 /// defun $lgtreillis_init -- ../share/sym/treillis.lisp:74
@@ -29590,7 +37146,14 @@ declare fn lgtreillis(poids : Value, longueur : Value) -> Value raise
 
 ///|
 /// defun lgtreillis2 -- ../share/sym/treillis.lisp:85
-declare fn lgtreillis2(poids : Value, rlongueur : Value, ote : Value, maxote : Value, partition : Value, lpart : Value) -> Value raise
+declare fn lgtreillis2(
+  poids : Value,
+  rlongueur : Value,
+  ote : Value,
+  maxote : Value,
+  partition : Value,
+  lpart : Value,
+) -> Value raise
 
 ///|
 /// defun $ltreillis_init -- ../share/sym/treillis.lisp:109
@@ -29602,11 +37165,23 @@ declare fn ltreillis(poids : Value, longueur : Value) -> Value raise
 
 ///|
 /// defun ltreillis2 -- ../share/sym/treillis.lisp:119
-declare fn ltreillis2(poids : Value, rlongueur : Value, ote : Value, maxote : Value, partition : Value, lpart : Value) -> Value raise
+declare fn ltreillis2(
+  poids : Value,
+  rlongueur : Value,
+  ote : Value,
+  maxote : Value,
+  partition : Value,
+  lpart : Value,
+) -> Value raise
 
 ///|
 /// defun resolvante -- ../share/sym/resolv1.lisp:58
-declare fn resolvante(d_pol : Value, d_var : Value, d_fonction_resolvante : Value, d_list_var : Value) -> Value raise
+declare fn resolvante(
+  d_pol : Value,
+  d_var : Value,
+  d_fonction_resolvante : Value,
+  d_list_var : Value,
+) -> Value raise
 
 ///|
 /// defun cree_subs -- ../share/sym/resolv1.lisp:138
@@ -29614,35 +37189,80 @@ declare fn cree_subs(val : Value, d_ei : Value) -> Value raise
 
 ///|
 /// defun symetrique_resolvante -- ../share/sym/resolv1.lisp:151
-declare fn symetrique_resolvante(d_fct_resolvante : Value, d_list_var : Value, elementaires : Value) -> Value raise
+declare fn symetrique_resolvante(
+  d_fct_resolvante : Value,
+  d_list_var : Value,
+  elementaires : Value,
+) -> Value raise
 
 ///|
 /// defun puissances_symetrique_resolvante -- ../share/sym/resolv1.lisp:190
-declare fn puissances_symetrique_resolvante(ind : Value, arite_f : Value, f : Value, puif : Value, d_puissances : Value) -> Value raise
+declare fn puissances_symetrique_resolvante(
+  ind : Value,
+  arite_f : Value,
+  f : Value,
+  puif : Value,
+  d_puissances : Value,
+) -> Value raise
 
 ///|
 /// defun complete_pui -- ../share/sym/resolv1.lisp:214
-declare fn complete_pui(n : Value, p : Value, puissance_resolvante : Value) -> Value raise
+declare fn complete_pui(
+  n : Value,
+  p : Value,
+  puissance_resolvante : Value,
+) -> Value raise
 
 ///|
 /// defun linear_resolvante_init -- ../share/sym/resolv1.lisp:240
-declare fn linear_resolvante_init(d_pol : Value, d_var : Value, d_coeff : Value, alternee? : Value = Nil) -> Value raise
+declare fn linear_resolvante_init(
+  d_pol : Value,
+  d_var : Value,
+  d_coeff : Value,
+  alternee~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun linear_resolvante -- ../share/sym/resolv1.lisp:247
-declare fn linear_resolvante(coeff : Value, elementaires : Value, alternee? : Value = Nil) -> Value raise
+declare fn linear_resolvante(
+  coeff : Value,
+  elementaires : Value,
+  alternee~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun puissances_linear_resolvante -- ../share/sym/resolv1.lisp:288
-declare fn puissances_linear_resolvante(poids : Value, longueur : Value, permut_coeff : Value, d_puissances : Value, alternee : Value) -> Value raise
+declare fn puissances_linear_resolvante(
+  poids : Value,
+  longueur : Value,
+  permut_coeff : Value,
+  d_puissances : Value,
+  alternee : Value,
+) -> Value raise
 
 ///|
 /// defun pui_linear_resolvante -- ../share/sym/resolv1.lisp:321
-declare fn pui_linear_resolvante(permut_coeff : Value, poids : Value, longueur : Value, n : Value) -> Value raise
+declare fn pui_linear_resolvante(
+  permut_coeff : Value,
+  poids : Value,
+  longueur : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun somme_orbitale -- ../share/sym/resolv1.lisp:344
-declare fn somme_orbitale(poids : Value, rlongueur : Value, ote : Value, maxote : Value, partition : Value, lpart : Value, permut_coeff : Value, poids_init : Value, n : Value, p : Value) -> Value raise
+declare fn somme_orbitale(
+  poids : Value,
+  rlongueur : Value,
+  ote : Value,
+  maxote : Value,
+  partition : Value,
+  lpart : Value,
+  permut_coeff : Value,
+  poids_init : Value,
+  n : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun ev_forme_monomiale -- ../share/sym/resolv1.lisp:394
@@ -29682,7 +37302,11 @@ declare fn require_digraph(m : Value, ar : Value, gr : Value) -> Value raise
 
 ///|
 /// defun require-graph-or-digraph -- ../share/graphs/graph_core.lisp:67
-declare fn require_graph_or_digraph(m : Value, ar : Value, gr : Value) -> Value raise
+declare fn require_graph_or_digraph(
+  m : Value,
+  ar : Value,
+  gr : Value,
+) -> Value raise
 
 ///|
 /// defmfun $print_graph -- ../share/graphs/graph_core.lisp:71
@@ -29742,7 +37366,11 @@ declare fn is_vertex_in_graph(i : Value, gr : Value) -> Value raise
 
 ///|
 /// defun require-vertex-in-graph -- ../share/graphs/graph_core.lisp:183
-declare fn require_vertex_in_graph(m : Value, i : Value, gr : Value) -> Value raise
+declare fn require_vertex_in_graph(
+  m : Value,
+  i : Value,
+  gr : Value,
+) -> Value raise
 
 ///|
 /// defmfun $is_vertex_in_graph -- ../share/graphs/graph_core.lisp:187
@@ -29750,7 +37378,7 @@ declare fn d_is_vertex_in_graph(i : Value, gr : Value) -> Value raise
 
 ///|
 /// defmfun $add_vertex -- ../share/graphs/graph_core.lisp:192
-declare fn d_add_vertex(i : Value, gr? : Value = Nil) -> Value raise
+declare fn d_add_vertex(i : Value, gr~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $add_vertices -- ../share/graphs/graph_core.lisp:203
@@ -29830,7 +37458,11 @@ declare fn d_vertex_out_degree(v : Value, gr : Value) -> Value raise
 
 ///|
 /// defmfun $get_vertex_label -- ../share/graphs/graph_core.lisp:368
-declare fn d_get_vertex_label(v : Value, gr : Value, default? : Value = Nil) -> Value raise
+declare fn d_get_vertex_label(
+  v : Value,
+  gr : Value,
+  default~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun get-vertex-label -- ../share/graphs/graph_core.lisp:374
@@ -29842,11 +37474,17 @@ declare fn d_get_unique_vertex_by_label(l : Value, gr : Value) -> Value raise
 
 ///|
 /// defun get-unique-vertex-by-label -- ../share/graphs/graph_core.lisp:384
-declare fn get_h_unique_h_vertex_h_by_h_label(l : Value, gr : Value) -> Value raise
+declare fn get_h_unique_h_vertex_h_by_h_label(
+  l : Value,
+  gr : Value,
+) -> Value raise
 
 ///|
 /// defun get-all-vertices-by-label -- ../share/graphs/graph_core.lisp:391
-declare fn get_h_all_h_vertices_h_by_h_label(l : Value, gr : Value) -> Value raise
+declare fn get_h_all_h_vertices_h_by_h_label(
+  l : Value,
+  gr : Value,
+) -> Value raise
 
 ///|
 /// defmfun $get_all_vertices_by_label -- ../share/graphs/graph_core.lisp:397
@@ -29874,7 +37512,11 @@ declare fn require_medge(m : Value, ar : Value, e : Value) -> Value raise
 
 ///|
 /// defun require-edge-in-graph -- ../share/graphs/graph_core.lisp:443
-declare fn require_edge_in_graph(m : Value, e : Value, gr : Value) -> Value raise
+declare fn require_edge_in_graph(
+  m : Value,
+  e : Value,
+  gr : Value,
+) -> Value raise
 
 ///|
 /// defun m-edge-to-l-edge -- ../share/graphs/graph_core.lisp:447
@@ -29942,7 +37584,12 @@ declare fn d_contract_edges(el : Value, gr : Value) -> Value raise
 
 ///|
 /// defmfun $get_edge_weight -- ../share/graphs/graph_core.lisp:586
-declare fn d_get_edge_weight(e : Value, gr : Value, default? : Value = Nil, not_present? : Value = Nil) -> Value raise
+declare fn d_get_edge_weight(
+  e : Value,
+  gr : Value,
+  default~ : Value = Nil,
+  not_present~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun get-edge-weight -- ../share/graphs/graph_core.lisp:598
@@ -29966,7 +37613,11 @@ declare fn set_h_edge_h_weight(e : Value, w : Value, gr : Value) -> Value raise
 
 ///|
 /// defmfun $connect_vertices -- ../share/graphs/graph_core.lisp:641
-declare fn d_connect_vertices(sources : Value, sinks : Value, gr : Value) -> Value raise
+declare fn d_connect_vertices(
+  sources : Value,
+  sinks : Value,
+  gr : Value,
+) -> Value raise
 
 ///|
 /// defmfun $subdivide_edge -- ../share/graphs/graph_core.lisp:654
@@ -30006,7 +37657,11 @@ declare fn d_empty_digraph(n : Value) -> Value raise
 
 ///|
 /// defmfun $create_graph -- ../share/graphs/graph_core.lisp:720
-declare fn d_create_graph(v_list : Value, e_list : Value, dir? : Value = Nil) -> Value raise
+declare fn d_create_graph(
+  v_list : Value,
+  e_list : Value,
+  dir~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $cycle_graph -- ../share/graphs/graph_core.lisp:751
@@ -30026,7 +37681,7 @@ declare fn d_path_digraph(n : Value) -> Value raise
 
 ///|
 /// defmfun $petersen_graph -- ../share/graphs/graph_core.lisp:787
-declare fn d_petersen_graph(n? : Value = Nil, d? : Value = Nil) -> Value raise
+declare fn d_petersen_graph(n~ : Value = Nil, d~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $complement_graph -- ../share/graphs/graph_core.lisp:815
@@ -30078,7 +37733,11 @@ declare fn d_random_graph1(n : Value, m : Value) -> Value raise
 
 ///|
 /// defmfun $random_bipartite_graph -- ../share/graphs/graph_core.lisp:999
-declare fn d_random_bipartite_graph(a : Value, b : Value, p : Value) -> Value raise
+declare fn d_random_bipartite_graph(
+  a : Value,
+  b : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defmfun $random_digraph -- ../share/graphs/graph_core.lisp:1011
@@ -30294,7 +37953,12 @@ declare fn d_max_independent_set(gr : Value) -> Value raise
 
 ///|
 /// defun extend-clique -- ../share/graphs/graph_core.lisp:1873
-declare fn extend_clique(clique : Value, neigh : Value, coloring : Value, gr : Value) -> Value raise
+declare fn extend_clique(
+  clique : Value,
+  neigh : Value,
+  coloring : Value,
+  gr : Value,
+) -> Value raise
 
 ///|
 /// defmfun $vertex_coloring -- ../share/graphs/graph_core.lisp:1901
@@ -30322,7 +37986,11 @@ declare fn greedy_clique(g : Value) -> Value raise
 
 ///|
 /// defun extend-greedy-clique -- ../share/graphs/graph_core.lisp:2086
-declare fn extend_greedy_clique(clique : Value, neigh : Value, g : Value) -> Value raise
+declare fn extend_greedy_clique(
+  clique : Value,
+  neigh : Value,
+  g : Value,
+) -> Value raise
 
 ///|
 /// defmfun $hash_table -- ../share/graphs/graph_core.lisp:2111
@@ -30330,7 +37998,11 @@ declare fn d_hash_table() -> Value raise
 
 ///|
 /// defmfun $get_hash -- ../share/graphs/graph_core.lisp:2114
-declare fn d_get_hash(elt_ : Value, ht : Value, default? : Value = Nil) -> Value raise
+declare fn d_get_hash(
+  elt_ : Value,
+  ht : Value,
+  default~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $set_hash -- ../share/graphs/graph_core.lisp:2119
@@ -30366,7 +38038,13 @@ declare fn random_positions(v_list : Value, dimension : Value) -> Value raise
 
 ///|
 /// defmfun $spring_embedding -- ../share/graphs/spring_embedding.lisp:72
-declare fn d_spring_embedding(g : Value, depth : Value, fixed_vertices : Value, dimension : Value, continue_ : Value) -> Value raise
+declare fn d_spring_embedding(
+  g : Value,
+  depth : Value,
+  fixed_vertices : Value,
+  dimension : Value,
+  continue_ : Value,
+) -> Value raise
 
 ///|
 /// defmfun $is_isomorphic -- ../share/graphs/isomorphism.lisp:22
@@ -30382,7 +38060,15 @@ declare fn isomorphism_graphs(gr1 : Value, gr2 : Value) -> Value raise
 
 ///|
 /// defun extend-isomorphism-graphs -- ../share/graphs/isomorphism.lisp:80
-declare fn extend_isomorphism_graphs(mapping : Value, m1 : Value, m2 : Value, out1 : Value, out2 : Value, gr1 : Value, gr2 : Value) -> Value raise
+declare fn extend_isomorphism_graphs(
+  mapping : Value,
+  m1 : Value,
+  m2 : Value,
+  out1 : Value,
+  out2 : Value,
+  gr1 : Value,
+  gr2 : Value,
+) -> Value raise
 
 ///|
 /// defun isomorphism-digraphs -- ../share/graphs/isomorphism.lisp:153
@@ -30390,7 +38076,17 @@ declare fn isomorphism_digraphs(gr1 : Value, gr2 : Value) -> Value raise
 
 ///|
 /// defun extend-isomorphism-digraphs -- ../share/graphs/isomorphism.lisp:183
-declare fn extend_isomorphism_digraphs(mapping : Value, m1 : Value, m2 : Value, out1 : Value, out2 : Value, in1 : Value, in2 : Value, gr1 : Value, gr2 : Value) -> Value raise
+declare fn extend_isomorphism_digraphs(
+  mapping : Value,
+  m1 : Value,
+  m2 : Value,
+  out1 : Value,
+  out2 : Value,
+  in1 : Value,
+  in2 : Value,
+  gr1 : Value,
+  gr2 : Value,
+) -> Value raise
 
 ///|
 /// defmfun $max_matching -- ../share/graphs/matching.lisp:30
@@ -30398,11 +38094,20 @@ declare fn d_max_matching(gr : Value) -> Value raise
 
 ///|
 /// defun maximum-matching-bipartite -- ../share/graphs/matching.lisp:42
-declare fn maximum_matching_bipartite(gr : Value, a : Value, b : Value, cover? : Value = Nil) -> Value raise
+declare fn maximum_matching_bipartite(
+  gr : Value,
+  a : Value,
+  b : Value,
+  cover~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun get-cover-from-matching -- ../share/graphs/matching.lisp:117
-declare fn get_cover_from_matching(gr : Value, a : Value, matching : Value) -> Value raise
+declare fn get_cover_from_matching(
+  gr : Value,
+  a : Value,
+  matching : Value,
+) -> Value raise
 
 ///|
 /// defun main-vertex -- ../share/graphs/matching.lisp:159
@@ -30554,7 +38259,11 @@ declare fn is_planar_unconnected(g : Value) -> Value raise
 
 ///|
 /// defun graphs-pqueue-insert -- ../share/graphs/dijkstra.lisp:35
-declare fn graphs_pqueue_insert(v : Value, w : Value, queue : Value) -> Value raise
+declare fn graphs_pqueue_insert(
+  v : Value,
+  w : Value,
+  queue : Value,
+) -> Value raise
 
 ///|
 /// defun graphs-pqueue-emptyp -- ../share/graphs/dijkstra.lisp:70
@@ -30578,7 +38287,11 @@ declare fn graphs_pqueue_contains(v : Value, queue : Value) -> Value raise
 
 ///|
 /// defun graphs-pqueue-set-weight -- ../share/graphs/dijkstra.lisp:122
-declare fn graphs_pqueue_set_weight(v : Value, w : Value, queue : Value) -> Value raise
+declare fn graphs_pqueue_set_weight(
+  v : Value,
+  w : Value,
+  queue : Value,
+) -> Value raise
 
 ///|
 /// defun dijkstra -- ../share/graphs/dijkstra.lisp:144
@@ -30587,11 +38300,19 @@ declare fn dijkstra(v : Value, v1 : Value, g : Value) -> (Value, Value) raise
 
 ///|
 /// defmfun $shortest_weighted_path -- ../share/graphs/dijkstra.lisp:186
-declare fn d_shortest_weighted_path(v : Value, u : Value, g : Value) -> Value raise
+declare fn d_shortest_weighted_path(
+  v : Value,
+  u : Value,
+  g : Value,
+) -> Value raise
 
 ///|
 /// defun find-option -- ../share/graphs/wiener_index.lisp:38
-declare fn find_option(opt : Value, options : Value, default? : Value = Nil) -> Value raise
+declare fn find_option(
+  opt : Value,
+  options : Value,
+  default~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $floyd_warshall -- ../share/graphs/wiener_index.lisp:45
@@ -30620,7 +38341,10 @@ declare fn maxima_fft_mgetarray(marg : Value) -> Value raise
 
 ///|
 /// defun maxima-fft::fft-arg-check -- ../share/numeric/fft-core.lisp:12
-declare fn maxima_fft_fft_arg_check(user_fcn_name : Value, ary : Value) -> Value raise
+declare fn maxima_fft_fft_arg_check(
+  user_fcn_name : Value,
+  ary : Value,
+) -> Value raise
 
 ///|
 /// defun maxima-fft::make-empty-copy -- ../share/numeric/fft-core.lisp:20
@@ -30632,7 +38356,10 @@ declare fn maxima_fft_complex_to_polar(re : Value, im : Value) -> Value raise
 
 ///|
 /// defun maxima-fft::polar-to-complex -- ../share/numeric/fft-core.lisp:40
-declare fn maxima_fft_polar_to_complex(mag : Value, phase_ : Value) -> Value raise
+declare fn maxima_fft_polar_to_complex(
+  mag : Value,
+  phase_ : Value,
+) -> Value raise
 
 ///|
 /// defun maxima-fft::log-base2 -- ../share/numeric/fft-core.lisp:48
@@ -30661,11 +38388,17 @@ declare fn maxima_fft_complex_cl_vector__gtvector(array : Value) -> Value raise
 ///|
 /// defun maxima-fft::find-complex-fft-converters -- ../share/numeric/fft-core.lisp:132
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn maxima_fft_find_complex_fft_converters(object_ : Value, maxima_function_name? : Value = Str("fft")) -> (Value, Value) raise
+declare fn maxima_fft_find_complex_fft_converters(
+  object_ : Value,
+  maxima_function_name~ : Value = Str("fft"),
+) -> (Value, Value) raise
 
 ///|
 /// defun maxima-fft::fft-r2-nn -- ../share/numeric/fft-core.lisp:168
-declare fn maxima_fft_fft_r2_nn(x : Value, inverse_fft_p? : Value = Nil) -> Value raise
+declare fn maxima_fft_fft_r2_nn(
+  x : Value,
+  inverse_fft_p~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun maxima-fft::mlist->rfft-vector -- ../share/numeric/fft-core.lisp:240
@@ -30678,12 +38411,16 @@ declare fn maxima_fft_array__gtrfft_vector(array : Value) -> Value raise
 ///|
 /// defun maxima-fft::find-rfft-converters -- ../share/numeric/fft-core.lisp:267
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn maxima_fft_find_rfft_converters(object_ : Value) -> (Value, Value, Value) raise
+declare fn maxima_fft_find_rfft_converters(
+  object_ : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun maxima-fft::find-irfft-converters -- ../share/numeric/fft-core.lisp:305
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn maxima_fft_find_irfft_converters(object_ : Value) -> (Value, Value) raise
+declare fn maxima_fft_find_irfft_converters(
+  object_ : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun maxima-fft::seq->bfft-vector -- ../share/numeric/fft-core.lisp:345
@@ -30699,7 +38436,10 @@ declare fn maxima_fft_lisp_array__gtbfft_vector(arr : Value) -> Value raise
 
 ///|
 /// defun maxima-fft::bfft-vector->seq -- ../share/numeric/fft-core.lisp:358
-declare fn maxima_fft_bfft_vector__gtseq(arr : Value, seqtype : Value) -> Value raise
+declare fn maxima_fft_bfft_vector__gtseq(
+  arr : Value,
+  seqtype : Value,
+) -> Value raise
 
 ///|
 /// defun maxima-fft::bfft-vector->mlist -- ../share/numeric/fft-core.lisp:361
@@ -30711,12 +38451,17 @@ declare fn maxima_fft_bfft_vector__gtlisp_array(arr : Value) -> Value raise
 
 ///|
 /// defun maxima-fft::bfft-vector->maxima-symbol-array -- ../share/numeric/fft-core.lisp:367
-declare fn maxima_fft_bfft_vector__gtmaxima_symbol_array(arr : Value) -> Value raise
+declare fn maxima_fft_bfft_vector__gtmaxima_symbol_array(
+  arr : Value,
+) -> Value raise
 
 ///|
 /// defun maxima-fft::find-bf-fft-converter -- ../share/numeric/fft-core.lisp:377
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn maxima_fft_find_bf_fft_converter(input : Value, name? : Value = Str("bf_fft")) -> (Value, Value) raise
+declare fn maxima_fft_find_bf_fft_converter(
+  input : Value,
+  name~ : Value = Str("bf_fft"),
+) -> (Value, Value) raise
 
 ///|
 /// defun maxima-fft::mlist->bf-rfft-vector -- ../share/numeric/fft-core.lisp:395
@@ -30724,17 +38469,23 @@ declare fn maxima_fft_mlist__gtbf_rfft_vector(object_ : Value) -> Value raise
 
 ///|
 /// defun maxima-fft::lisp-array->bf-rfft-vector -- ../share/numeric/fft-core.lisp:405
-declare fn maxima_fft_lisp_array__gtbf_rfft_vector(object_ : Value) -> Value raise
+declare fn maxima_fft_lisp_array__gtbf_rfft_vector(
+  object_ : Value,
+) -> Value raise
 
 ///|
 /// defun maxima-fft::find-bf-rfft-converters -- ../share/numeric/fft-core.lisp:414
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn maxima_fft_find_bf_rfft_converters(object_ : Value) -> (Value, Value) raise
+declare fn maxima_fft_find_bf_rfft_converters(
+  object_ : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun maxima-fft::find-bf-irfft-converters -- ../share/numeric/fft-core.lisp:437
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn maxima_fft_find_bf_irfft_converters(object_ : Value) -> (Value, Value) raise
+declare fn maxima_fft_find_bf_irfft_converters(
+  object_ : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun bigfloat::sincos-table -- ../share/numeric/fft-core.lisp:475
@@ -30742,7 +38493,7 @@ declare fn bf_sincos_table(m : Value) -> Value raise
 
 ///|
 /// defun bigfloat::fft-r2-nn -- ../share/numeric/fft-core.lisp:502
-declare fn bf_fft_r2_nn(x : Value, inverse_fft_p? : Value = Nil) -> Value raise
+declare fn bf_fft_r2_nn(x : Value, inverse_fft_p~ : Value = Nil) -> Value raise
 
 ///|
 /// defun fft-converted -- ../share/numeric/fft-interface.lisp:10
@@ -30898,7 +38649,11 @@ declare fn decfptimes_star(a : Value, b : Value) -> Value raise
 
 ///|
 /// defun decfpintexpt -- ../share/numeric/decfp-core.lisp:586
-declare fn decfpintexpt(int_ : Value, nn : Value, fixprec : Value) -> Value raise
+declare fn decfpintexpt(
+  int_ : Value,
+  nn : Value,
+  fixprec : Value,
+) -> Value raise
 
 ///|
 /// defun decfpone -- ../share/numeric/decfp-core.lisp:595
@@ -30906,7 +38661,12 @@ declare fn decfpone() -> Value raise
 
 ///|
 /// defun advise-fun-simp -- ../share/numeric/decfp-core.lisp:792
-declare fn advise_fun_simp(r : Value, test_ : Value, var_ : Value, val : Value) -> Value raise
+declare fn advise_fun_simp(
+  r : Value,
+  test_ : Value,
+  var_ : Value,
+  val : Value,
+) -> Value raise
 
 ///|
 /// defmfun $decimalfpp -- ../share/numeric/decfp-core.lisp:816
@@ -30926,7 +38686,11 @@ declare fn pslq_nearest_integer(x : Value) -> Value raise
 
 ///|
 /// defun my-write-lisp-array -- ../share/pslq/pslq_integer_relation.lisp:103
-declare fn my_write_lisp_array(a : Value, s : Value, args : Value) -> Value raise
+declare fn my_write_lisp_array(
+  a : Value,
+  s : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun pslq-integer-relations -- ../share/pslq/pslq_integer_relation.lisp:116
@@ -30998,15 +38762,25 @@ declare fn list_subst(l : Value, p : Value) -> Value raise
 
 ///|
 /// defun $to_poly -- ../share/to_poly_solve/to_poly.lisp:47
-declare fn d_to_poly(p : Value, vars? : Value = q_convert_all_vars) -> Value raise
+declare fn d_to_poly(
+  p : Value,
+  vars~ : Value = q_convert_all_vars,
+) -> Value raise
 
 ///|
 /// defun to-polynomial -- ../share/to_poly_solve/to_poly.lisp:105
-declare fn to_polynomial(p : Value, vars : Value, convert_cnst : Value) -> Value raise
+declare fn to_polynomial(
+  p : Value,
+  vars : Value,
+  convert_cnst : Value,
+) -> Value raise
 
 ///|
 /// defun require-maxima-variable -- ../share/to_poly_solve/to_poly.lisp:222
-declare fn require_maxima_variable(x : Value, context_string : Value) -> Value raise
+declare fn require_maxima_variable(
+  x : Value,
+  context_string : Value,
+) -> Value raise
 
 ///|
 /// defun suppress-multiple-zeros -- ../share/to_poly_solve/to_poly.lisp:235
@@ -31026,7 +38800,11 @@ declare fn degree_upper_bound(p : Value, vars : Value) -> Value raise
 
 ///|
 /// defun unk-eliminate -- ../share/to_poly_solve/to_poly.lisp:289
-declare fn unk_eliminate(eqs : Value, vars : Value, pivots? : Value = Nil) -> Value raise
+declare fn unk_eliminate(
+  eqs : Value,
+  vars : Value,
+  pivots~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $elim -- ../share/to_poly_solve/to_poly.lisp:323
@@ -31072,7 +38850,10 @@ declare fn non_algebraic_subst(e : Value, vars : Value) -> (Value, Value) raise
 ///|
 /// defun non-algebraic-subst-list -- ../share/to_poly_solve/to_poly.lisp:452
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn non_algebraic_subst_list(l : Value, vars : Value) -> (Value, Value) raise
+declare fn non_algebraic_subst_list(
+  l : Value,
+  vars : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun simp-parg -- ../share/to_poly_solve/to_poly.lisp:501
@@ -31108,7 +38889,12 @@ declare fn simp_pderivop(x : Value, yy : Value, z : Value) -> Value raise
 
 ///|
 /// defun mapply-pdiff -- ../share/pdiff/pdiff.lisp:120
-declare fn mapply_pdiff(fn_ : Value, args : Value, fnname : Value, form : Value) -> Value raise
+declare fn mapply_pdiff(
+  fn_ : Value,
+  args : Value,
+  fnname : Value,
+  form : Value,
+) -> Value raise
 
 ///|
 /// defun sdiffgrad-pdiff -- ../share/pdiff/pdiff.lisp:133
@@ -31129,7 +38915,11 @@ declare fn d_convert_to_diff(e : Value) -> Value raise
 ///|
 /// defun romberg-subr -- ../share/numeric/romberg.lisp:25
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn romberg_subr(f : Value, left : Value, right : Value) -> (Value, Value, Value) raise
+declare fn romberg_subr(
+  f : Value,
+  left : Value,
+  right : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun $romberg -- ../share/numeric/romberg.lisp:94
@@ -31161,7 +38951,11 @@ declare fn simpcons(op : Value, args : Value) -> Value raise
 
 ///|
 /// defun user-simplifying -- ../share/contrib/simplifying.lisp:94
-declare fn user_simplifying(l : Value, ignore_ : Value, simpflag : Value) -> Value raise
+declare fn user_simplifying(
+  l : Value,
+  ignore_ : Value,
+  simpflag : Value,
+) -> Value raise
 
 ///|
 /// defmfun $cyclep -- ../share/combinatorics/combinatorics.lisp:85
@@ -31189,7 +38983,11 @@ declare fn check_list(lm : Value, caller : Value) -> Value raise
 
 ///|
 /// defun check-list-length -- ../share/combinatorics/combinatorics.lisp:120
-declare fn check_list_length(lm : Value, n : Value, caller : Value) -> Value raise
+declare fn check_list_length(
+  lm : Value,
+  n : Value,
+  caller : Value,
+) -> Value raise
 
 ///|
 /// defun check-pos-integer -- ../share/combinatorics/combinatorics.lisp:124
@@ -31197,7 +38995,12 @@ declare fn check_pos_integer(n : Value, caller : Value) -> Value raise
 
 ///|
 /// defun check-integer-n1-n2 -- ../share/combinatorics/combinatorics.lisp:128
-declare fn check_integer_n1_n2(r : Value, n1 : Value, n2 : Value, caller : Value) -> Value raise
+declare fn check_integer_n1_n2(
+  r : Value,
+  n1 : Value,
+  n2 : Value,
+  caller : Value,
+) -> Value raise
 
 ///|
 /// defmfun $permult -- ../share/combinatorics/combinatorics.lisp:134
@@ -31245,7 +39048,11 @@ declare fn perm_parity(n : Value, p : Value) -> Value raise
 
 ///|
 /// defmfun $perms_lex -- ../share/combinatorics/combinatorics.lisp:270
-declare fn d_perms_lex(n : Value, r0? : Value = Nil, rf? : Value = Nil) -> Value raise
+declare fn d_perms_lex(
+  n : Value,
+  r0~ : Value = Nil,
+  rf~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $perm_lex_next -- ../share/combinatorics/combinatorics.lisp:291
@@ -31265,7 +39072,11 @@ declare fn perm_lex_unrank(n : Value, r : Value, pa : Value) -> Value raise
 
 ///|
 /// defmfun $perms -- ../share/combinatorics/combinatorics.lisp:345
-declare fn d_perms(n : Value, r0? : Value = Nil, rf? : Value = Nil) -> Value raise
+declare fn d_perms(
+  n : Value,
+  r0~ : Value = Nil,
+  rf~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $perm_unrank -- ../share/combinatorics/combinatorics.lisp:367
@@ -31506,7 +39317,7 @@ declare fn contract4(l : Value) -> Value raise
 
 ///|
 /// defmfun $renorm -- ../share/tensor/itensor.lisp:1050
-declare fn d_renorm(e : Value, force? : Value = Nil) -> Value raise
+declare fn d_renorm(e : Value, force~ : Value = Nil) -> Value raise
 
 ///|
 /// defun neglist -- ../share/tensor/itensor.lisp:1076
@@ -31546,7 +39357,11 @@ declare fn d_kdels(l1 : Value, l2 : Value) -> Value raise
 
 ///|
 /// defun delta -- ../share/tensor/itensor.lisp:1447
-declare fn delta(lower : Value, upper : Value, eps? : Value = Fix(-1L)) -> Value raise
+declare fn delta(
+  lower : Value,
+  upper : Value,
+  eps~ : Value = Fix(-1L),
+) -> Value raise
 
 ///|
 /// defmfun $ishow -- ../share/tensor/itensor.lisp:1473
@@ -31642,7 +39457,7 @@ declare fn d_lc0(l1 : Value) -> Value raise
 
 ///|
 /// defmfun $levi_civita -- ../share/tensor/itensor.lisp:2435
-declare fn d_levi_civita(l1 : Value, l2? : Value = Nil) -> Value raise
+declare fn d_levi_civita(l1 : Value, l2~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $lc_l -- ../share/tensor/itensor.lisp:2453
@@ -31736,7 +39551,12 @@ declare fn d_components(tensor : Value, comp : Value) -> Value raise
 
 ///|
 /// defun select -- ../share/tensor/itensor.lisp:2786
-declare fn select(tensor : Value, l1 : Value, l2 : Value, l3 : Value) -> Value raise
+declare fn select(
+  tensor : Value,
+  l1 : Value,
+  l2 : Value,
+  l3 : Value,
+) -> Value raise
 
 ///|
 /// defmfun $entertensor -- ../share/tensor/itensor.lisp:2846
@@ -31764,7 +39584,14 @@ declare fn d_changename(a : Value, b : Value, e : Value) -> Value raise
 
 ///|
 /// defun changename -- ../share/tensor/itensor.lisp:2947
-declare fn changename(a : Value, indspec : Value, ncov : Value, ncontr : Value, b : Value, e : Value) -> Value raise
+declare fn changename(
+  a : Value,
+  indspec : Value,
+  ncov : Value,
+  ncontr : Value,
+  b : Value,
+  e : Value,
+) -> Value raise
 
 ///|
 /// defmfun $coord -- ../share/tensor/itensor.lisp:2964
@@ -31784,7 +39611,7 @@ declare fn listoftens(e : Value) -> Value raise
 
 ///|
 /// defun numlist -- ../share/tensor/itensor.lisp:2993
-declare fn numlist(n? : Value = Fix(1L)) -> Value raise
+declare fn numlist(n~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defmfun $showcomps -- ../share/tensor/itensor.lisp:3002
@@ -31824,19 +39651,42 @@ declare fn d_linear_program(a : Value, b : Value, c : Value) -> Value raise
 
 ///|
 /// defun simplex-sx -- ../share/simplex/simplex_algorithm.lisp:245
-declare fn simplex_sx(tab : Value, basis : Value, am : Value, m : Value, n : Value) -> Value raise
+declare fn simplex_sx(
+  tab : Value,
+  basis : Value,
+  am : Value,
+  m : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun pivot-sx -- ../share/simplex/simplex_algorithm.lisp:303
-declare fn pivot_sx(tab : Value, ip : Value, jp : Value, m : Value, n : Value) -> Value raise
+declare fn pivot_sx(
+  tab : Value,
+  ip : Value,
+  jp : Value,
+  m : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// defun run-out-of-basis-sx -- ../share/simplex/simplex_algorithm.lisp:333
-declare fn run_out_of_basis_sx(tab : Value, m : Value, n : Value, basis : Value, i : Value) -> Value raise
+declare fn run_out_of_basis_sx(
+  tab : Value,
+  m : Value,
+  n : Value,
+  basis : Value,
+  i : Value,
+) -> Value raise
 
 ///|
 /// defun scale-sx -- ../share/simplex/simplex_algorithm.lisp:355
-declare fn scale_sx(tab : Value, m : Value, n : Value, sc_fac : Value) -> Value raise
+declare fn scale_sx(
+  tab : Value,
+  m : Value,
+  n : Value,
+  sc_fac : Value,
+) -> Value raise
 
 ///|
 /// defun clast -- ../share/pytranslate/pytranslate.lisp:57
@@ -31856,7 +39706,10 @@ declare fn symbol_to_ir(form : Value) -> Value raise
 
 ///|
 /// defun symbol-to-dictionary-ir -- ../share/pytranslate/pytranslate.lisp:72
-declare fn symbol_to_dictionary_ir(form : Value, dict_name? : Value = Nil) -> Value raise
+declare fn symbol_to_dictionary_ir(
+  form : Value,
+  dict_name~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun plot-to-ir -- ../share/pytranslate/pytranslate.lisp:78
@@ -31908,11 +39761,11 @@ declare fn conditional_to_ir(form : Value) -> Value raise
 
 ///|
 /// defun if-to-ir -- ../share/pytranslate/pytranslate.lisp:224
-declare fn if_to_ir(form : Value, case_if? : Value = Nil) -> Value raise
+declare fn if_to_ir(form : Value, case_if~ : Value = Nil) -> Value raise
 
 ///|
 /// defun mcond-to-ir -- ../share/pytranslate/pytranslate.lisp:241
-declare fn mcond_to_ir(form : Value, is_expr? : Value = Nil) -> Value raise
+declare fn mcond_to_ir(form : Value, is_expr~ : Value = Nil) -> Value raise
 
 ///|
 /// defun mprog-variable-names-list -- ../share/pytranslate/pytranslate.lisp:245
@@ -31940,7 +39793,7 @@ declare fn but_first_mlist(form : Value) -> Value raise
 
 ///|
 /// defun mprog-to-ir -- ../share/pytranslate/pytranslate.lisp:276
-declare fn mprog_to_ir(form : Value, context? : Value = Nil) -> Value raise
+declare fn mprog_to_ir(form : Value, context~ : Value = Nil) -> Value raise
 
 ///|
 /// defun mprogn-to-ir -- ../share/pytranslate/pytranslate.lisp:340
@@ -31952,7 +39805,10 @@ declare fn array_gen_ir(dimensions : Value) -> Value raise
 
 ///|
 /// defun auxillary-array-to-ir -- ../share/pytranslate/pytranslate.lisp:379
-declare fn auxillary_array_to_ir(symbol : Value, dimensions : Value) -> Value raise
+declare fn auxillary_array_to_ir(
+  symbol : Value,
+  dimensions : Value,
+) -> Value raise
 
 ///|
 /// defun array-def-to-ir -- ../share/pytranslate/pytranslate.lisp:383
@@ -31980,67 +39836,110 @@ declare fn cons_to_ir(form : Value) -> Value raise
 
 ///|
 /// defun maxima-to-ir -- ../share/pytranslate/pytranslate.lisp:516
-declare fn maxima_to_ir(form : Value, is_stmt? : Value = Nil) -> Value raise
+declare fn maxima_to_ir(form : Value, is_stmt~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $pytranslate -- ../share/pytranslate/pytranslate.lisp:531
-declare fn d_pytranslate(form : Value, print_ir? : Value = Nil) -> Value raise
+declare fn d_pytranslate(form : Value, print_ir~ : Value = Nil) -> Value raise
 
 ///|
 /// defun ir-to-python -- ../share/pytranslate/pytranslate.lisp:569
-declare fn ir_to_python(form : Value, indentation_level? : Value = Fix(0L), is_stmt? : Value = Nil) -> Value raise
+declare fn ir_to_python(
+  form : Value,
+  indentation_level~ : Value = Fix(0L),
+  is_stmt~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun dictionary-to-python -- ../share/pytranslate/pytranslate.lisp:590
-declare fn dictionary_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn dictionary_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun obj-funcall-to-python -- ../share/pytranslate/pytranslate.lisp:597
-declare fn obj_funcall_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn obj_funcall_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun while-loop-to-python -- ../share/pytranslate/pytranslate.lisp:605
-declare fn while_loop_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn while_loop_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun for-list-to-python -- ../share/pytranslate/pytranslate.lisp:610
-declare fn for_list_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn for_list_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun lambda-to-python -- ../share/pytranslate/pytranslate.lisp:616
-declare fn lambda_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn lambda_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun conditional-to-python -- ../share/pytranslate/pytranslate.lisp:623
-declare fn conditional_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn conditional_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun cond-if-to-python -- ../share/pytranslate/pytranslate.lisp:629
-declare fn cond_if_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn cond_if_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun cond-else-to-python -- ../share/pytranslate/pytranslate.lisp:633
-declare fn cond_else_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn cond_else_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun cond-elif-to-python -- ../share/pytranslate/pytranslate.lisp:637
-declare fn cond_elif_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn cond_elif_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun element-array-to-python -- ../share/pytranslate/pytranslate.lisp:641
-declare fn element_array_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn element_array_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun func-def-to-python -- ../share/pytranslate/pytranslate.lisp:646
-declare fn func_def_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn func_def_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun struct-list-to-python -- ../share/pytranslate/pytranslate.lisp:654
-declare fn struct_list_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn struct_list_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun unary-op-to-python -- ../share/pytranslate/pytranslate.lisp:660
-declare fn unary_op_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn unary_op_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun del-to-python -- ../share/pytranslate/pytranslate.lisp:665
@@ -32048,23 +39947,38 @@ declare fn del_to_python(form : Value, indentation_level : Value) -> Value raise
 
 ///|
 /// defun funcall-to-python -- ../share/pytranslate/pytranslate.lisp:670
-declare fn funcall_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn funcall_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun string-to-python -- ../share/pytranslate/pytranslate.lisp:677
-declare fn string_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn string_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun assign-to-python -- ../share/pytranslate/pytranslate.lisp:684
-declare fn assign_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn assign_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun asterisk-to-python -- ../share/pytranslate/pytranslate.lisp:690
-declare fn asterisk_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn asterisk_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun symbol-to-python -- ../share/pytranslate/pytranslate.lisp:695
-declare fn symbol_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn symbol_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun op-no-bracket-template -- ../share/pytranslate/pytranslate.lisp:699
@@ -32072,7 +39986,10 @@ declare fn op_no_bracket_template(op : Value) -> Value raise
 
 ///|
 /// defun op-no-bracket-to-python -- ../share/pytranslate/pytranslate.lisp:703
-declare fn op_no_bracket_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn op_no_bracket_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun op-template -- ../share/pytranslate/pytranslate.lisp:709
@@ -32084,11 +40001,17 @@ declare fn op_to_python(form : Value, indentation_level : Value) -> Value raise
 
 ///|
 /// defun body-to-python -- ../share/pytranslate/pytranslate.lisp:736
-declare fn body_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn body_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun body-indented-to-python -- ../share/pytranslate/pytranslate.lisp:742
-declare fn body_indented_to_python(form : Value, indentation_level : Value) -> Value raise
+declare fn body_indented_to_python(
+  form : Value,
+  indentation_level : Value,
+) -> Value raise
 
 ///|
 /// defun num-to-python -- ../share/pytranslate/pytranslate.lisp:748
@@ -32120,7 +40043,11 @@ declare fn involution(e : Value) -> Value raise
 
 ///|
 /// defun simp-integer-sequence -- ../share/integer_sequence/integer_sequence.lisp:30
-declare fn simp_integer_sequence(e : Value, yy : Value, z : Value) -> Value raise
+declare fn simp_integer_sequence(
+  e : Value,
+  yy : Value,
+  z : Value,
+) -> Value raise
 
 ///|
 /// defun number-sign -- ../share/fourier_elim/fourier_elim.lisp:24
@@ -32160,11 +40087,16 @@ declare fn splitify(e : Value) -> Value raise
 
 ///|
 /// defun fe> -- ../share/fourier_elim/fourier_elim.lisp:161
-declare fn fe_gt(a : Value, b : Value, expand? : Value = Nil, use_splitify? : Value = t) -> Value raise
+declare fn fe_gt(
+  a : Value,
+  b : Value,
+  expand~ : Value = Nil,
+  use_splitify~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun m= -- ../share/fourier_elim/fourier_elim.lisp:246
-declare fn m_eq(a : Value, b : Value, use_splitify? : Value = t) -> Value raise
+declare fn m_eq(a : Value, b : Value, use_splitify~ : Value = t) -> Value raise
 
 ///|
 /// defun m-neq -- ../share/fourier_elim/fourier_elim.lisp:285
@@ -32204,7 +40136,11 @@ declare fn simplify_fe_args(pos : Value) -> Value raise
 
 ///|
 /// defun fourier-elim-one-variable -- ../share/fourier_elim/fourier_elim.lisp:516
-declare fn fourier_elim_one_variable(pos : Value, x : Value, need_simp? : Value = t) -> Value raise
+declare fn fourier_elim_one_variable(
+  pos : Value,
+  x : Value,
+  need_simp~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun apply-max -- ../share/fourier_elim/fourier_elim.lisp:568
@@ -32268,7 +40204,12 @@ declare fn d_opsubstif(id : Value, prd : Value, e : Value) -> Value raise
 
 ///|
 /// defun op-subst-if -- ../share/contrib/opsubst.lisp:143
-declare fn op_subst_if(fn_ : Value, fo : Value, prd : Value, e : Value) -> Value raise
+declare fn op_subst_if(
+  fn_ : Value,
+  fo : Value,
+  prd : Value,
+  e : Value,
+) -> Value raise
 
 ///|
 /// defun $gatherargs -- ../share/contrib/opsubst.lisp:166
@@ -32308,7 +40249,11 @@ declare fn os_copy_file(from_file : Value, to_file : Value) -> Value raise
 
 ///|
 /// defun $matching_parts -- ../share/contrib/format/coeflist.lisp:22
-declare fn d_matching_parts(expr : Value, predicate : Value, args : Value) -> Value raise
+declare fn d_matching_parts(
+  expr : Value,
+  predicate : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun $function_calls -- ../share/contrib/format/coeflist.lisp:36
@@ -32324,11 +40269,20 @@ declare fn totalspecdisrep(expr : Value) -> Value raise
 
 ///|
 /// defun instanciate-variable-list -- ../share/contrib/format/coeflist.lisp:63
-declare fn instanciate_variable_list(vars : Value, expr : Value, caller : Value, max_vars? : Value = Nil) -> Value raise
+declare fn instanciate_variable_list(
+  vars : Value,
+  expr : Value,
+  caller : Value,
+  max_vars~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun cl-reduce -- ../share/contrib/format/coeflist.lisp:83
-declare fn cl_reduce(function : Value, list_ : Value, key : Value) -> Value raise
+declare fn cl_reduce(
+  function : Value,
+  list_ : Value,
+  key : Value,
+) -> Value raise
 
 ///|
 /// defun map-mlist -- ../share/contrib/format/coeflist.lisp:90
@@ -32340,7 +40294,11 @@ declare fn clist_add(l1 : Value, l2 : Value) -> Value raise
 
 ///|
 /// defun clist-mul -- ../share/contrib/format/coeflist.lisp:126
-declare fn clist_mul(l1 : Value, l2 : Value, order? : Value = Nil) -> Value raise
+declare fn clist_mul(
+  l1 : Value,
+  l2 : Value,
+  order~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun clist-pow -- ../share/contrib/format/coeflist.lisp:142
@@ -32368,7 +40326,12 @@ declare fn tlist_add(l1 : Value, l2 : Value) -> Value raise
 
 ///|
 /// defun tlist-mul1 -- ../share/contrib/format/coeflist.lisp:241
-declare fn tlist_mul1(l1 : Value, l2 : Value, c1p : Value, c2p : Value) -> Value raise
+declare fn tlist_mul1(
+  l1 : Value,
+  l2 : Value,
+  c1p : Value,
+  c2p : Value,
+) -> Value raise
 
 ///|
 /// defun tlist-mul -- ../share/contrib/format/coeflist.lisp:269
@@ -32392,7 +40355,11 @@ declare fn untlist(tlist : Value, vars : Value) -> Value raise
 
 ///|
 /// defun $taylor_coeffs -- ../share/contrib/format/coeflist.lisp:364
-declare fn d_taylor_coeffs(expr : Value, var_ : Value, order : Value) -> Value raise
+declare fn d_taylor_coeffs(
+  expr : Value,
+  var_ : Value,
+  order : Value,
+) -> Value raise
 
 ///|
 /// defun slist-pow -- ../share/contrib/format/coeflist.lisp:386
@@ -32400,7 +40367,11 @@ declare fn slist_pow(s : Value, n : Value, order : Value) -> Value raise
 
 ///|
 /// defun $series_coeffs -- ../share/contrib/format/coeflist.lisp:413
-declare fn d_series_coeffs(expr : Value, var_ : Value, order : Value) -> Value raise
+declare fn d_series_coeffs(
+  expr : Value,
+  var_ : Value,
+  order : Value,
+) -> Value raise
 
 ///|
 /// defun unslist -- ../share/contrib/format/coeflist.lisp:450
@@ -32421,19 +40392,38 @@ declare fn partition_clist(list_ : Value, test_ : Value) -> (Value, Value) raise
 
 ///|
 /// defun $partition_poly -- ../share/contrib/format/coeflist.lisp:491
-declare fn d_partition_poly(expr : Value, test_ : Value, vars : Value) -> Value raise
+declare fn d_partition_poly(
+  expr : Value,
+  test_ : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defun $partition_trig -- ../share/contrib/format/coeflist.lisp:497
-declare fn d_partition_trig(expr : Value, sintest : Value, costest : Value, vars : Value) -> Value raise
+declare fn d_partition_trig(
+  expr : Value,
+  sintest : Value,
+  costest : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defun $partition_series -- ../share/contrib/format/coeflist.lisp:504
-declare fn d_partition_series(expr : Value, test_ : Value, var_ : Value, order : Value) -> Value raise
+declare fn d_partition_series(
+  expr : Value,
+  test_ : Value,
+  var_ : Value,
+  order : Value,
+) -> Value raise
 
 ///|
 /// defun $partition_taylor -- ../share/contrib/format/coeflist.lisp:510
-declare fn d_partition_taylor(expr : Value, test_ : Value, var_ : Value, order : Value) -> Value raise
+declare fn d_partition_taylor(
+  expr : Value,
+  test_ : Value,
+  var_ : Value,
+  order : Value,
+) -> Value raise
 
 ///|
 /// defun engineering-format -- ../share/contrib/engineering-format.lisp:47
@@ -32445,7 +40435,11 @@ declare fn ode_polynomialp(p : Value, x : Value) -> Value raise
 
 ///|
 /// defun require-linear-homogeneous-de -- ../share/contrib/diffequations/odelin.lisp:46
-declare fn require_linear_homogeneous_de(de : Value, y : Value, x : Value) -> Value raise
+declare fn require_linear_homogeneous_de(
+  de : Value,
+  y : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun $odelin -- ../share/contrib/diffequations/odelin.lisp:75
@@ -32518,11 +40512,23 @@ declare fn clean_equation(p : Value) -> Value raise
 
 ///|
 /// defun generic-de-solver -- ../share/contrib/diffequations/odelin.lisp:377
-declare fn generic_de_solver(v : Value, x : Value, params : Value, denom_filter : Value, degree_bound : Value, de_cnd : Value) -> Value raise
+declare fn generic_de_solver(
+  v : Value,
+  x : Value,
+  params : Value,
+  denom_filter : Value,
+  degree_bound : Value,
+  de_cnd : Value,
+) -> Value raise
 
 ///|
 /// defun get-de-cnd -- ../share/contrib/diffequations/odelin.lisp:416
-declare fn get_de_cnd(xi : Value, vh : Value, v : Value, x : Value) -> Value raise
+declare fn get_de_cnd(
+  xi : Value,
+  vh : Value,
+  v : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun bessel-xi-denom-filter -- ../share/contrib/diffequations/odelin.lisp:444
@@ -32530,7 +40536,11 @@ declare fn bessel_xi_denom_filter(n : Value) -> Value raise
 
 ///|
 /// defun bessel-xi-degree-bound -- ../share/contrib/diffequations/odelin.lisp:447
-declare fn bessel_xi_degree_bound(q : Value, v : Value, x : Value) -> Value raise
+declare fn bessel_xi_degree_bound(
+  q : Value,
+  v : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun bessel-de-solver -- ../share/contrib/diffequations/odelin.lisp:450
@@ -32542,7 +40552,11 @@ declare fn bessel_sqrt_xi_denom_filter(n : Value) -> Value raise
 
 ///|
 /// defun bessel-sqrt-xi-degree-bound -- ../share/contrib/diffequations/odelin.lisp:487
-declare fn bessel_sqrt_xi_degree_bound(q : Value, v : Value, x : Value) -> Value raise
+declare fn bessel_sqrt_xi_degree_bound(
+  q : Value,
+  v : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun bessel-sqrt-de-solver -- ../share/contrib/diffequations/odelin.lisp:490
@@ -32554,7 +40568,11 @@ declare fn hypergeo01_xi_denom_filter(n : Value) -> Value raise
 
 ///|
 /// defun hypergeo01-xi-degree-bound -- ../share/contrib/diffequations/odelin.lisp:526
-declare fn hypergeo01_xi_degree_bound(q : Value, v : Value, x : Value) -> Value raise
+declare fn hypergeo01_xi_degree_bound(
+  q : Value,
+  v : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun hypergeo01-de-solver -- ../share/contrib/diffequations/odelin.lisp:529
@@ -32566,7 +40584,11 @@ declare fn spherodialwave_xi_denom_filter(n : Value) -> Value raise
 
 ///|
 /// defun spherodialwave-xi-degree-bound -- ../share/contrib/diffequations/odelin.lisp:580
-declare fn spherodialwave_xi_degree_bound(q : Value, v : Value, x : Value) -> Value raise
+declare fn spherodialwave_xi_degree_bound(
+  q : Value,
+  v : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun spherodialwave-de-solver -- ../share/contrib/diffequations/odelin.lisp:583
@@ -32578,7 +40600,11 @@ declare fn hypergeo21_xi_denom_filter(n : Value) -> Value raise
 
 ///|
 /// defun hypergeo21-xi-degree-bound -- ../share/contrib/diffequations/odelin.lisp:637
-declare fn hypergeo21_xi_degree_bound(q : Value, v : Value, x : Value) -> Value raise
+declare fn hypergeo21_xi_degree_bound(
+  q : Value,
+  v : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun hypergeo21-de-solver -- ../share/contrib/diffequations/odelin.lisp:641
@@ -32618,7 +40644,11 @@ declare fn d_multibernstein_poly(k : Value, n : Value, x : Value) -> Value raise
 
 ///|
 /// defun multi-bernstein-poly-simp -- ../share/bernstein/bernstein.lisp:148
-declare fn multi_bernstein_poly_simp(e : Value, y : Value, z : Value) -> Value raise
+declare fn multi_bernstein_poly_simp(
+  e : Value,
+  y : Value,
+  z : Value,
+) -> Value raise
 
 ///|
 /// defun $amatrixmap -- ../share/amatrix/amatrix.lisp:9
@@ -32630,19 +40660,38 @@ declare fn amatrix_assign(e : Value, x : Value) -> Value raise
 
 ///|
 /// defun amatrix-assign1 -- ../share/amatrix/amatrix.lisp:50
-declare fn amatrix_assign1(lhs : Value, aa : Value, i : Value, j : Value, x : Value) -> Value raise
+declare fn amatrix_assign1(
+  lhs : Value,
+  aa : Value,
+  i : Value,
+  j : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-row-column -- ../share/amatrix/amatrix.lisp:79
-declare fn amatrix_assign1_row_column(aa : Value, i : Value, j : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_row_column(
+  aa : Value,
+  i : Value,
+  j : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-all-column -- ../share/amatrix/amatrix.lisp:85
-declare fn amatrix_assign1_all_column(aa : Value, j : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_all_column(
+  aa : Value,
+  j : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-row-all -- ../share/amatrix/amatrix.lisp:95
-declare fn amatrix_assign1_row_all(aa : Value, i : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_row_all(
+  aa : Value,
+  i : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-all-all -- ../share/amatrix/amatrix.lisp:105
@@ -32650,47 +40699,100 @@ declare fn amatrix_assign1_all_all(aa : Value, x : Value) -> Value raise
 
 ///|
 /// defun amatrix-assign1-list-integer -- ../share/amatrix/amatrix.lisp:119
-declare fn amatrix_assign1_list_integer(aa : Value, l : Value, j : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_list_integer(
+  aa : Value,
+  l : Value,
+  j : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-integer-list -- ../share/amatrix/amatrix.lisp:122
-declare fn amatrix_assign1_integer_list(aa : Value, i : Value, l : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_integer_list(
+  aa : Value,
+  i : Value,
+  l : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-list-all -- ../share/amatrix/amatrix.lisp:125
-declare fn amatrix_assign1_list_all(aa : Value, l : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_list_all(
+  aa : Value,
+  l : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-all-list -- ../share/amatrix/amatrix.lisp:139
-declare fn amatrix_assign1_all_list(aa : Value, l : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_all_list(
+  aa : Value,
+  l : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-list-list -- ../share/amatrix/amatrix.lisp:153
-declare fn amatrix_assign1_list_list(aa : Value, l1 : Value, l2 : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_list_list(
+  aa : Value,
+  l1 : Value,
+  l2 : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-amatrix-column -- ../share/amatrix/amatrix.lisp:177
-declare fn amatrix_assign1_amatrix_column(aa : Value, ai : Value, j : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_amatrix_column(
+  aa : Value,
+  ai : Value,
+  j : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-row-amatrix -- ../share/amatrix/amatrix.lisp:179
-declare fn amatrix_assign1_row_amatrix(aa : Value, i : Value, aj : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_row_amatrix(
+  aa : Value,
+  i : Value,
+  aj : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-amatrix-amatrix -- ../share/amatrix/amatrix.lisp:181
-declare fn amatrix_assign1_amatrix_amatrix(aa : Value, ai : Value, aj : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_amatrix_amatrix(
+  aa : Value,
+  ai : Value,
+  aj : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-boolean-column -- ../share/amatrix/amatrix.lisp:183
-declare fn amatrix_assign1_boolean_column(aa : Value, b : Value, j : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_boolean_column(
+  aa : Value,
+  b : Value,
+  j : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-row-boolean -- ../share/amatrix/amatrix.lisp:185
-declare fn amatrix_assign1_row_boolean(aa : Value, i : Value, b : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_row_boolean(
+  aa : Value,
+  i : Value,
+  b : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun amatrix-assign1-boolean-boolean -- ../share/amatrix/amatrix.lisp:187
-declare fn amatrix_assign1_boolean_boolean(aa : Value, b1 : Value, b2 : Value, x : Value) -> Value raise
+declare fn amatrix_assign1_boolean_boolean(
+  aa : Value,
+  b1 : Value,
+  b2 : Value,
+  x : Value,
+) -> Value raise
 
 ///|
 /// defun dim-$amatrix -- ../share/amatrix/amatrix.lisp:193
@@ -32714,7 +40816,15 @@ declare fn d_amatrix_multiply(m1 : Value, m2 : Value) -> Value raise
 
 ///|
 /// defun dot -- ../share/amatrix/amatrix.lisp:265
-declare fn dot(n : Value, a : Value, a0 : Value, ainc : Value, b : Value, b0 : Value, binc : Value) -> Value raise
+declare fn dot(
+  n : Value,
+  a : Value,
+  a0 : Value,
+  ainc : Value,
+  b : Value,
+  b0 : Value,
+  binc : Value,
+) -> Value raise
 
 ///|
 /// defun get-op-and-arg -- ../share/algebra/charsets/charsets_flatten.lisp:53
@@ -32895,7 +41005,16 @@ declare fn copy_array(array : Value) -> Value raise
 
 ///|
 /// defun edge-interpolation -- ../share/draw/grcommon.lisp:1921
-declare fn edge_interpolation(x1 : Value, y1 : Value, z1 : Value, x2 : Value, y2 : Value, z2 : Value, v1 : Value, v2 : Value) -> Value raise
+declare fn edge_interpolation(
+  x1 : Value,
+  y1 : Value,
+  z1 : Value,
+  x2 : Value,
+  y2 : Value,
+  z2 : Value,
+  v1 : Value,
+  v2 : Value,
+) -> Value raise
 
 ///|
 /// defun flatten -- ../share/draw/grcommon.lisp:1940
@@ -32903,7 +41022,18 @@ declare fn flatten(lis : Value) -> Value raise
 
 ///|
 /// defun find-triangles -- ../share/draw/grcommon.lisp:1947
-declare fn find_triangles(expr : Value, par1 : Value, xmin : Value, xmax : Value, par2 : Value, ymin : Value, ymax : Value, par3 : Value, zmin : Value, zmax : Value) -> Value raise
+declare fn find_triangles(
+  expr : Value,
+  par1 : Value,
+  xmin : Value,
+  xmax : Value,
+  par2 : Value,
+  ymin : Value,
+  ymax : Value,
+  par3 : Value,
+  zmin : Value,
+  zmax : Value,
+) -> Value raise
 
 ///|
 /// defun $draw -- ../share/draw/grcommon.lisp:2043
@@ -32936,11 +41066,23 @@ declare fn d_multiplot_mode(term : Value) -> Value raise
 
 ///|
 /// defun update-ranges-2d -- ../share/draw/gnuplot.lisp:108
-declare fn update_ranges_2d(xmin : Value, xmax : Value, ymin : Value, ymax : Value) -> Value raise
+declare fn update_ranges_2d(
+  xmin : Value,
+  xmax : Value,
+  ymin : Value,
+  ymax : Value,
+) -> Value raise
 
 ///|
 /// defun update-ranges-3d -- ../share/draw/gnuplot.lisp:116
-declare fn update_ranges_3d(xmin : Value, xmax : Value, ymin : Value, ymax : Value, zmin : Value, zmax : Value) -> Value raise
+declare fn update_ranges_3d(
+  xmin : Value,
+  xmax : Value,
+  ymin : Value,
+  ymax : Value,
+  zmin : Value,
+  zmax : Value,
+) -> Value raise
 
 ///|
 /// defun axes-to-plot -- ../share/draw/gnuplot.lisp:139
@@ -32960,11 +41102,11 @@ declare fn points_array_2d(arg : Value) -> Value raise
 
 ///|
 /// defun points-array-1d -- ../share/draw/gnuplot.lisp:339
-declare fn points_array_1d(arg1 : Value, arg2? : Value = Nil) -> Value raise
+declare fn points_array_1d(arg1 : Value, arg2~ : Value = Nil) -> Value raise
 
 ///|
 /// defun points-list -- ../share/draw/gnuplot.lisp:380
-declare fn points_list(arg1 : Value, arg2? : Value = Nil) -> Value raise
+declare fn points_list(arg1 : Value, arg2~ : Value = Nil) -> Value raise
 
 ///|
 /// defun points3d-command -- ../share/draw/gnuplot.lisp:463
@@ -32972,7 +41114,11 @@ declare fn points3d_command() -> Value raise
 
 ///|
 /// defun replace-substring -- ../share/draw/gnuplot.lisp:953
-declare fn replace_substring(string_ : Value, part : Value, replacement : Value) -> Value raise
+declare fn replace_substring(
+  string_ : Value,
+  part : Value,
+  replacement : Value,
+) -> Value raise
 
 ///|
 /// defun x-elements -- ../share/draw/gnuplot.lisp:1583
@@ -32988,15 +41134,36 @@ declare fn contains_zeros(i : Value, j : Value, sample : Value) -> Value raise
 
 ///|
 /// defun sample-data -- ../share/draw/gnuplot.lisp:1598
-declare fn sample_data(expr : Value, xmin : Value, xmax : Value, ymin : Value, ymax : Value, sample : Value, grid : Value) -> Value raise
+declare fn sample_data(
+  expr : Value,
+  xmin : Value,
+  xmax : Value,
+  ymin : Value,
+  ymax : Value,
+  sample : Value,
+  grid : Value,
+) -> Value raise
 
 ///|
 /// defun draw-print-segment -- ../share/draw/gnuplot.lisp:1615
-declare fn draw_print_segment(points : Value, xmin : Value, xdelta : Value, ymin : Value, ydelta : Value) -> Value raise
+declare fn draw_print_segment(
+  points : Value,
+  xmin : Value,
+  xdelta : Value,
+  ymin : Value,
+  ydelta : Value,
+) -> Value raise
 
 ///|
 /// defun draw-print-square -- ../share/draw/gnuplot.lisp:1623
-declare fn draw_print_square(xmin : Value, xmax : Value, ymin : Value, ymax : Value, sample : Value, grid : Value) -> Value raise
+declare fn draw_print_square(
+  xmin : Value,
+  xmax : Value,
+  ymin : Value,
+  ymax : Value,
+  sample : Value,
+  grid : Value,
+) -> Value raise
 
 ///|
 /// defun imp-pl-prepare-factor -- ../share/draw/gnuplot.lisp:1642
@@ -33156,7 +41323,11 @@ declare fn scenebounds() -> Value raise
 
 ///|
 /// defun vtkappendpolydata-code -- ../share/draw/vtk.lisp:179
-declare fn vtkappendpolydata_code(an : Value, fe : Value, fl : Value) -> Value raise
+declare fn vtkappendpolydata_code(
+  an : Value,
+  fe : Value,
+  fl : Value,
+) -> Value raise
 
 ///|
 /// defun vtkoutlinefilter-code -- ../share/draw/vtk.lisp:219
@@ -33164,15 +41335,27 @@ declare fn vtkoutlinefilter_code(on : Value, an : Value) -> Value raise
 
 ///|
 /// defun vtkpolydatamapper-code -- ../share/draw/vtk.lisp:224
-declare fn vtkpolydatamapper_code(mn : Value, fn_ : Value, con : Value) -> Value raise
+declare fn vtkpolydatamapper_code(
+  mn : Value,
+  fn_ : Value,
+  con : Value,
+) -> Value raise
 
 ///|
 /// defun vtkpolydatamapper-isoline-code -- ../share/draw/vtk.lisp:232
-declare fn vtkpolydatamapper_isoline_code(mn : Value, sn : Value, fn_ : Value) -> Value raise
+declare fn vtkpolydatamapper_isoline_code(
+  mn : Value,
+  sn : Value,
+  fn_ : Value,
+) -> Value raise
 
 ///|
 /// defun vtkextractpolydatageometry-code -- ../share/draw/vtk.lisp:238
-declare fn vtkextractpolydatageometry_code(en : Value, cell : Value, poin : Value) -> Value raise
+declare fn vtkextractpolydatageometry_code(
+  en : Value,
+  cell : Value,
+  poin : Value,
+) -> Value raise
 
 ///|
 /// defun vtktextproperty-code -- ../share/draw/vtk.lisp:248
@@ -33180,11 +41363,25 @@ declare fn vtktextproperty_code(tn : Value) -> Value raise
 
 ///|
 /// defun vtkcubeaxesactor2d-code -- ../share/draw/vtk.lisp:253
-declare fn vtkcubeaxesactor2d_code(can : Value, adn : Value, tn : Value) -> Value raise
+declare fn vtkcubeaxesactor2d_code(
+  can : Value,
+  adn : Value,
+  tn : Value,
+) -> Value raise
 
 ///|
 /// defun vtkrenderer3d-code -- ../share/draw/vtk.lisp:266
-declare fn vtkrenderer3d_code(rn : Value, an : Value, on : Value, bgcol : Value, cn : Value, rv : Value, rh : Value, fa : Value, fl : Value) -> Value raise
+declare fn vtkrenderer3d_code(
+  rn : Value,
+  an : Value,
+  on : Value,
+  bgcol : Value,
+  cn : Value,
+  rv : Value,
+  rh : Value,
+  fa : Value,
+  fl : Value,
+) -> Value raise
 
 ///|
 /// defun vtkrenderer2d-code -- ../share/draw/vtk.lisp:294
@@ -33196,11 +41393,21 @@ declare fn vtkchartxy_code(cn : Value) -> Value raise
 
 ///|
 /// defun vtkcellarray-code -- ../share/draw/vtk.lisp:361
-declare fn vtkcellarray_code(cn : Value, pn : Value, celldim : Value, ind : Value) -> Value raise
+declare fn vtkcellarray_code(
+  cn : Value,
+  pn : Value,
+  celldim : Value,
+  ind : Value,
+) -> Value raise
 
 ///|
 /// defun vtkfloatarray-code -- ../share/draw/vtk.lisp:380
-declare fn vtkfloatarray_code(fan : Value, sn : Value, values : Value, addarr? : Value = t) -> Value raise
+declare fn vtkfloatarray_code(
+  fan : Value,
+  sn : Value,
+  values : Value,
+  addarr~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun vtkglyph3d-code -- ../share/draw/vtk.lisp:398
@@ -33208,7 +41415,13 @@ declare fn vtkglyph3d_code(fn_ : Value, sn : Value, pdn : Value) -> Value raise
 
 ///|
 /// defun vtkpoints-code -- ../share/draw/vtk.lisp:405
-declare fn vtkpoints_code(pn : Value, sn : Value, x : Value, y : Value, z : Value) -> Value raise
+declare fn vtkpoints_code(
+  pn : Value,
+  sn : Value,
+  x : Value,
+  y : Value,
+  z : Value,
+) -> Value raise
 
 ///|
 /// defun vtktransform-code -- ../share/draw/vtk.lisp:419
@@ -33216,15 +41429,31 @@ declare fn vtktransform_code(tn : Value) -> Value raise
 
 ///|
 /// defun vtktransformfilter-code -- ../share/draw/vtk.lisp:422
-declare fn vtktransformfilter_code(fn_ : Value, sn : Value, tn : Value) -> Value raise
+declare fn vtktransformfilter_code(
+  fn_ : Value,
+  sn : Value,
+  tn : Value,
+) -> Value raise
 
 ///|
 /// defun vtktransformpolydatafilter-code -- ../share/draw/vtk.lisp:428
-declare fn vtktransformpolydatafilter_code(fn_ : Value, sn : Value, tn : Value, ds : Value) -> Value raise
+declare fn vtktransformpolydatafilter_code(
+  fn_ : Value,
+  sn : Value,
+  tn : Value,
+  ds : Value,
+) -> Value raise
 
 ///|
 /// defun vtkactor-code -- ../share/draw/vtk.lisp:436
-declare fn vtkactor_code(an : Value, mn : Value, col : Value, op : Value, lw : Value, ws : Value) -> Value raise
+declare fn vtkactor_code(
+  an : Value,
+  mn : Value,
+  col : Value,
+  op : Value,
+  lw : Value,
+  ws : Value,
+) -> Value raise
 
 ///|
 /// defun vtkactor-isoline-code -- ../share/draw/vtk.lisp:455
@@ -33232,11 +41461,19 @@ declare fn vtkactor_isoline_code(an : Value, lw : Value) -> Value raise
 
 ///|
 /// defun vtkactor-glyph-code -- ../share/draw/vtk.lisp:462
-declare fn vtkactor_glyph_code(an : Value, col : Value, op : Value) -> Value raise
+declare fn vtkactor_glyph_code(
+  an : Value,
+  col : Value,
+  op : Value,
+) -> Value raise
 
 ///|
 /// defun vtktubefilter-code -- ../share/draw/vtk.lisp:473
-declare fn vtktubefilter_code(tn : Value, fn_ : Value, lt : Value) -> Value raise
+declare fn vtktubefilter_code(
+  tn : Value,
+  fn_ : Value,
+  lt : Value,
+) -> Value raise
 
 ///|
 /// defun vtkcontourfilter-code -- ../share/draw/vtk.lisp:481
@@ -33256,7 +41493,11 @@ declare fn lookup_table_exists(pal : Value) -> Value raise
 
 ///|
 /// defun color-transform-function -- ../share/draw/vtk.lisp:631
-declare fn color_transform_function(c : Value, n : Value, f : Value) -> Value raise
+declare fn color_transform_function(
+  c : Value,
+  n : Value,
+  f : Value,
+) -> Value raise
 
 ///|
 /// defun check-lookup-table -- ../share/draw/vtk.lisp:689
@@ -33268,23 +41509,55 @@ declare fn build_surface_grid(nx : Value, ny : Value) -> Value raise
 
 ///|
 /// defun vtk3d-cone -- ../share/draw/vtk.lisp:782
-declare fn vtk3d_cone(cen : Value, rad : Value, hei : Value, dir : Value) -> Value raise
+declare fn vtk3d_cone(
+  cen : Value,
+  rad : Value,
+  hei : Value,
+  dir : Value,
+) -> Value raise
 
 ///|
 /// defun rotate -- ../share/draw/vtk.lisp:845
-declare fn rotate(x : Value, y : Value, z : Value, a : Value, b : Value, c : Value, u : Value, v : Value, w : Value, rad : Value) -> Value raise
+declare fn rotate(
+  x : Value,
+  y : Value,
+  z : Value,
+  a : Value,
+  b : Value,
+  c : Value,
+  u : Value,
+  v : Value,
+  w : Value,
+  rad : Value,
+) -> Value raise
 
 ///|
 /// defun vtk3d-prism -- ../share/draw/vtk.lisp:863
-declare fn vtk3d_prism(cen : Value, n : Value, edgp : Value, hei : Value, dir : Value) -> Value raise
+declare fn vtk3d_prism(
+  cen : Value,
+  n : Value,
+  edgp : Value,
+  hei : Value,
+  dir : Value,
+) -> Value raise
 
 ///|
 /// defun vtk3d-cylinder -- ../share/draw/vtk.lisp:962
-declare fn vtk3d_cylinder(cen : Value, rad : Value, hei : Value, dir : Value) -> Value raise
+declare fn vtk3d_cylinder(
+  cen : Value,
+  rad : Value,
+  hei : Value,
+  dir : Value,
+) -> Value raise
 
 ///|
 /// defun vtk3d-cube -- ../share/draw/vtk.lisp:1047
-declare fn vtk3d_cube(xlen : Value, ylen : Value, zlen : Value, cen : Value) -> Value raise
+declare fn vtk3d_cube(
+  xlen : Value,
+  ylen : Value,
+  zlen : Value,
+  cen : Value,
+) -> Value raise
 
 ///|
 /// defun vtk3d-sphere -- ../share/draw/vtk.lisp:1096
@@ -33292,7 +41565,11 @@ declare fn vtk3d_sphere(cen : Value, rad : Value) -> Value raise
 
 ///|
 /// defun vtk3d-parallelogram -- ../share/draw/vtk.lisp:1139
-declare fn vtk3d_parallelogram(ori : Value, p1 : Value, p2 : Value) -> Value raise
+declare fn vtk3d_parallelogram(
+  ori : Value,
+  p1 : Value,
+  p2 : Value,
+) -> Value raise
 
 ///|
 /// defun vtk3d-triangle -- ../share/draw/vtk.lisp:1201
@@ -33308,43 +41585,106 @@ declare fn vtk3d_points(arg : Value) -> Value raise
 
 ///|
 /// defun vtk2d-points -- ../share/draw/vtk.lisp:1619
-declare fn vtk2d_points(arg1 : Value, arg2? : Value = Nil) -> Value raise
+declare fn vtk2d_points(arg1 : Value, arg2~ : Value = Nil) -> Value raise
 
 ///|
 /// defun vtk3d-parametric -- ../share/draw/vtk.lisp:1760
-declare fn vtk3d_parametric(xfun : Value, yfun : Value, zfun : Value, par1 : Value, parmin : Value, parmax : Value) -> Value raise
+declare fn vtk3d_parametric(
+  xfun : Value,
+  yfun : Value,
+  zfun : Value,
+  par1 : Value,
+  parmin : Value,
+  parmax : Value,
+) -> Value raise
 
 ///|
 /// defun vtk2d-parametric -- ../share/draw/vtk.lisp:1857
-declare fn vtk2d_parametric(xfun : Value, yfun : Value, par : Value, parmin : Value, parmax : Value) -> Value raise
+declare fn vtk2d_parametric(
+  xfun : Value,
+  yfun : Value,
+  par : Value,
+  parmin : Value,
+  parmax : Value,
+) -> Value raise
 
 ///|
 /// defun vtk2d-polar -- ../share/draw/vtk.lisp:1935
-declare fn vtk2d_polar(radius : Value, ang : Value, minang : Value, maxang : Value) -> Value raise
+declare fn vtk2d_polar(
+  radius : Value,
+  ang : Value,
+  minang : Value,
+  maxang : Value,
+) -> Value raise
 
 ///|
 /// defun vtk3d-parametric_surface -- ../share/draw/vtk.lisp:1944
-declare fn vtk3d_parametric_surface(xfun : Value, yfun : Value, zfun : Value, par1 : Value, par1min : Value, par1max : Value, par2 : Value, par2min : Value, par2max : Value) -> Value raise
+declare fn vtk3d_parametric_surface(
+  xfun : Value,
+  yfun : Value,
+  zfun : Value,
+  par1 : Value,
+  par1min : Value,
+  par1max : Value,
+  par2 : Value,
+  par2min : Value,
+  par2max : Value,
+) -> Value raise
 
 ///|
 /// defun vtk3d-spherical -- ../share/draw/vtk.lisp:2066
-declare fn vtk3d_spherical(radius : Value, azi : Value, minazi : Value, maxazi : Value, zen : Value, minzen : Value, maxzen : Value) -> Value raise
+declare fn vtk3d_spherical(
+  radius : Value,
+  azi : Value,
+  minazi : Value,
+  maxazi : Value,
+  zen : Value,
+  minzen : Value,
+  maxzen : Value,
+) -> Value raise
 
 ///|
 /// defun vtk3d-cylindrical -- ../share/draw/vtk.lisp:2078
-declare fn vtk3d_cylindrical(r : Value, z : Value, minz : Value, maxz : Value, azi : Value, minazi : Value, maxazi : Value) -> Value raise
+declare fn vtk3d_cylindrical(
+  r : Value,
+  z : Value,
+  minz : Value,
+  maxz : Value,
+  azi : Value,
+  minazi : Value,
+  maxazi : Value,
+) -> Value raise
 
 ///|
 /// defun vtk3d-explicit -- ../share/draw/vtk.lisp:2090
-declare fn vtk3d_explicit(fcn : Value, par1 : Value, minval1 : Value, maxval1 : Value, par2 : Value, minval2 : Value, maxval2 : Value) -> Value raise
+declare fn vtk3d_explicit(
+  fcn : Value,
+  par1 : Value,
+  minval1 : Value,
+  maxval1 : Value,
+  par2 : Value,
+  minval2 : Value,
+  maxval2 : Value,
+) -> Value raise
 
 ///|
 /// defun vtk2d-explicit -- ../share/draw/vtk.lisp:2214
-declare fn vtk2d_explicit(fcn : Value, var_ : Value, minval : Value, maxval : Value) -> Value raise
+declare fn vtk2d_explicit(
+  fcn : Value,
+  var_ : Value,
+  minval : Value,
+  maxval : Value,
+) -> Value raise
 
 ///|
 /// defun vtk3d-elevation_grid -- ../share/draw/vtk.lisp:2356
-declare fn vtk3d_elevation_grid(mat : Value, x0 : Value, y0 : Value, width : Value, height : Value) -> Value raise
+declare fn vtk3d_elevation_grid(
+  mat : Value,
+  x0 : Value,
+  y0 : Value,
+  width : Value,
+  height : Value,
+) -> Value raise
 
 ///|
 /// defun build-surface-triangular-grid -- ../share/draw/vtk.lisp:2467
@@ -33352,7 +41692,18 @@ declare fn build_surface_triangular_grid(ntri : Value) -> Value raise
 
 ///|
 /// defun vtk3d-implicit -- ../share/draw/vtk.lisp:2475
-declare fn vtk3d_implicit(expr : Value, par1 : Value, xmin : Value, xmax : Value, par2 : Value, ymin : Value, ymax : Value, par3 : Value, zmin : Value, zmax : Value) -> Value raise
+declare fn vtk3d_implicit(
+  expr : Value,
+  par1 : Value,
+  xmin : Value,
+  xmax : Value,
+  par2 : Value,
+  ymin : Value,
+  ymax : Value,
+  par3 : Value,
+  zmin : Value,
+  zmax : Value,
+) -> Value raise
 
 ///|
 /// defun vtk3d-label -- ../share/draw/vtk.lisp:2578
@@ -33360,7 +41711,15 @@ declare fn vtk3d_label(lab : Value) -> Value raise
 
 ///|
 /// defun vtk3d-tube -- ../share/draw/vtk.lisp:2649
-declare fn vtk3d_tube(xfun : Value, yfun : Value, zfun : Value, rad : Value, par : Value, parmin : Value, parmax : Value) -> Value raise
+declare fn vtk3d_tube(
+  xfun : Value,
+  yfun : Value,
+  zfun : Value,
+  rad : Value,
+  par : Value,
+  parmin : Value,
+  parmax : Value,
+) -> Value raise
 
 ///|
 /// defun make-vtk-scene-2d -- ../share/draw/vtk.lisp:2852
@@ -33380,7 +41739,11 @@ declare fn cut_and_round(seq : Value) -> Value raise
 
 ///|
 /// defun $make_level_picture -- ../share/draw/picture.lisp:48
-declare fn d_make_level_picture(data : Value, wi? : Value = Nil, he? : Value = Nil) -> Value raise
+declare fn d_make_level_picture(
+  data : Value,
+  wi~ : Value = Nil,
+  he~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $picturep -- ../share/draw/picture.lisp:75
@@ -33392,7 +41755,11 @@ declare fn d_picture_equalp(pic1 : Value, pic2 : Value) -> Value raise
 
 ///|
 /// defun $make_rgb_picture -- ../share/draw/picture.lisp:111
-declare fn d_make_rgb_picture(redlevel : Value, greenlevel : Value, bluelevel : Value) -> Value raise
+declare fn d_make_rgb_picture(
+  redlevel : Value,
+  greenlevel : Value,
+  bluelevel : Value,
+) -> Value raise
 
 ///|
 /// defun $take_channel -- ../share/draw/picture.lisp:139
@@ -33420,7 +41787,11 @@ declare fn skip_whitespace(f : Value) -> Value raise
 
 ///|
 /// defun extract-r-g-b-bits -- ../share/draw/picture.lisp:292
-declare fn extract_r_g_b_bits(n__bits_per_color_output : Value, n__hex_digits_input : Value, value : Value) -> Value raise
+declare fn extract_r_g_b_bits(
+  n__bits_per_color_output : Value,
+  n__hex_digits_input : Value,
+  value : Value,
+) -> Value raise
 
 ///|
 /// defun read-colour -- ../share/draw/picture.lisp:304
@@ -33432,11 +41803,20 @@ declare fn read_charspec(f : Value, cnt : Value) -> Value raise
 
 ///|
 /// defun read-color-spec-for-type -- ../share/draw/picture.lisp:348
-declare fn read_color_spec_for_type(str : Value, cnt : Value, hash : Value, type_char : Value) -> Value raise
+declare fn read_color_spec_for_type(
+  str : Value,
+  cnt : Value,
+  hash : Value,
+  type_char : Value,
+) -> Value raise
 
 ///|
 /// defun read-color-spec -- ../share/draw/picture.lisp:361
-declare fn read_color_spec(str : Value, cnt : Value, hash : Value) -> Value raise
+declare fn read_color_spec(
+  str : Value,
+  cnt : Value,
+  hash : Value,
+) -> Value raise
 
 ///|
 /// defun $read_xpm -- ../share/draw/picture.lisp:367
@@ -33472,23 +41852,43 @@ declare fn kavrayskiy_projection_2d(lis : Value) -> Value raise
 
 ///|
 /// defun geomap -- ../share/draw/wbd.lisp:29485
-declare fn geomap(lis : Value, proj? : Value = Nil) -> Value raise
+declare fn geomap(lis : Value, proj~ : Value = Nil) -> Value raise
 
 ///|
 /// defun spherical_projection_3d -- ../share/draw/wbd.lisp:29543
-declare fn spherical_projection_3d(lis : Value, cx : Value, cy : Value, cz : Value, r : Value) -> Value raise
+declare fn spherical_projection_3d(
+  lis : Value,
+  cx : Value,
+  cy : Value,
+  cz : Value,
+  r : Value,
+) -> Value raise
 
 ///|
 /// defun cylindrical_projection_3d -- ../share/draw/wbd.lisp:29585
-declare fn cylindrical_projection_3d(lis : Value, cx : Value, cy : Value, cz : Value, r : Value, rc : Value) -> Value raise
+declare fn cylindrical_projection_3d(
+  lis : Value,
+  cx : Value,
+  cy : Value,
+  cz : Value,
+  r : Value,
+  rc : Value,
+) -> Value raise
 
 ///|
 /// defun conic_projection_3d -- ../share/draw/wbd.lisp:29625
-declare fn conic_projection_3d(lis : Value, cx : Value, cy : Value, cz : Value, r : Value, a : Value) -> Value raise
+declare fn conic_projection_3d(
+  lis : Value,
+  cx : Value,
+  cy : Value,
+  cz : Value,
+  r : Value,
+  a : Value,
+) -> Value raise
 
 ///|
 /// defun geomap3d -- ../share/draw/wbd.lisp:29670
-declare fn geomap3d(lis : Value, proj? : Value = Nil) -> Value raise
+declare fn geomap3d(lis : Value, proj~ : Value = Nil) -> Value raise
 
 ///|
 /// defun lngamma -- ../share/distrib/numdistrib.lisp:36
@@ -33516,7 +41916,14 @@ declare fn iigamma(x : Value, p : Value) -> Value raise
 
 ///|
 /// defun cdfnchi2 -- ../share/distrib/numdistrib.lisp:193
-declare fn cdfnchi2(x : Value, f : Value, theta : Value, errmax : Value, reltol : Value, itrmax : Value) -> Value raise
+declare fn cdfnchi2(
+  x : Value,
+  f : Value,
+  theta : Value,
+  errmax : Value,
+  reltol : Value,
+  itrmax : Value,
+) -> Value raise
 
 ///|
 /// defun qnchi2 -- ../share/distrib/numdistrib.lisp:317
@@ -33632,11 +42039,20 @@ declare fn afc(i : Value) -> Value raise
 
 ///|
 /// defun rndhypergeo-kachit -- ../share/distrib/numdistrib.lisp:1487
-declare fn rndhypergeo_kachit(nn1 : Value, nn2 : Value, kk : Value) -> Value raise
+declare fn rndhypergeo_kachit(
+  nn1 : Value,
+  nn2 : Value,
+  kk : Value,
+) -> Value raise
 
 ///|
 /// defun rndhypergeo -- ../share/distrib/numdistrib.lisp:1685
-declare fn rndhypergeo(n1 : Value, n2 : Value, n : Value, ss : Value) -> Value raise
+declare fn rndhypergeo(
+  n1 : Value,
+  n2 : Value,
+  n : Value,
+  ss : Value,
+) -> Value raise
 
 ///|
 /// defun rndnegbinom-devroye -- ../share/distrib/numdistrib.lisp:1710
@@ -33692,7 +42108,10 @@ declare fn d_format(expr : Value, templates : Value) -> Value raise
 
 ///|
 /// defun format-from-chain -- ../share/contrib/format/miller-format.lisp:29
-declare fn format_from_chain(expr : Value, ear_templates? : Value) -> Value raise
+declare fn format_from_chain(
+  expr : Value,
+  ear_templates? : Value,
+) -> Value raise
 
 ///|
 /// defun format-one -- ../share/contrib/format/miller-format.lisp:34
@@ -33700,7 +42119,7 @@ declare fn format_one(expr : Value, tmp : Value) -> Value raise
 
 ///|
 /// defun $format_piece -- ../share/contrib/format/miller-format.lisp:45
-declare fn d_format_piece(piece : Value, nth_? : Value = Nil) -> Value raise
+declare fn d_format_piece(piece : Value, nth_~ : Value = Nil) -> Value raise
 
 ///|
 /// defun format-w/o-subtemplates -- ../share/contrib/format/miller-format.lisp:57
@@ -33717,7 +42136,10 @@ declare fn template_p(expr : Value) -> Value raise
 ///|
 /// defun partition-arithmetic-template -- ../share/contrib/format/miller-format.lisp:114
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn partition_arithmetic_template(op : Value, args : Value) -> (Value, Value) raise
+declare fn partition_arithmetic_template(
+  op : Value,
+  args : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun $coerce_bag -- ../share/contrib/format/miller-format.lisp:163
@@ -33749,7 +42171,13 @@ declare fn format_fraction(frac : Value) -> Value raise
 
 ///|
 /// defmfun $lbfgs -- ../share/lbfgs/maxima-lbfgs.lisp:75
-declare fn d_lbfgs(fom_expr : Value, x_list : Value, x_initial : Value, eps : Value, iprint_list : Value) -> Value raise
+declare fn d_lbfgs(
+  fom_expr : Value,
+  x_list : Value,
+  x_initial : Value,
+  eps : Value,
+  iprint_list : Value,
+) -> Value raise
 
 ///|
 /// defmfun $dlsode_init -- ../share/odepack/dlsode-interface.lisp:26
@@ -33757,11 +42185,27 @@ declare fn d_dlsode_init(f : Value, vars : Value, mf : Value) -> Value raise
 
 ///|
 /// defmfun $dlsode_step -- ../share/odepack/dlsode-interface.lisp:110
-declare fn d_dlsode_step(init_y : Value, tt : Value, tout : Value, rtol : Value, atol : Value, istate : Value, state : Value) -> Value raise
+declare fn d_dlsode_step(
+  init_y : Value,
+  tt : Value,
+  tout : Value,
+  rtol : Value,
+  atol : Value,
+  istate : Value,
+  state : Value,
+) -> Value raise
 
 ///|
 /// defmfun $dlsode -- ../share/odepack/dlsode-interface.lisp:220
-declare fn d_dlsode(f : Value, yvars : Value, inity : Value, trange : Value, rtol : Value, atol : Value, mf : Value) -> Value raise
+declare fn d_dlsode(
+  f : Value,
+  yvars : Value,
+  inity : Value,
+  trange : Value,
+  rtol : Value,
+  atol : Value,
+  mf : Value,
+) -> Value raise
 
 ///|
 /// defun maxima-matrix-dims -- ../share/lapack/eigensys.lisp:3
@@ -33774,19 +42218,36 @@ declare fn complex_maxima_matrix_p(a : Value) -> Value raise
 
 ///|
 /// defun lapack-lispify-matrix -- ../share/lapack/eigensys.lisp:15
-declare fn lapack_lispify_matrix(a : Value, nrow : Value, ncol : Value, assume_complex_maxima_matrix_p? : Value = Nil) -> Value raise
+declare fn lapack_lispify_matrix(
+  a : Value,
+  nrow : Value,
+  ncol : Value,
+  assume_complex_maxima_matrix_p~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun lapack-maxify-matrix -- ../share/lapack/eigensys.lisp:41
-declare fn lapack_maxify_matrix(nrow : Value, ncol : Value, a : Value) -> Value raise
+declare fn lapack_maxify_matrix(
+  nrow : Value,
+  ncol : Value,
+  a : Value,
+) -> Value raise
 
 ///|
 /// defun $dgeev -- ../share/lapack/eigensys.lisp:56
-declare fn d_dgeev(a : Value, right_vec_p? : Value = Nil, left_vec_p? : Value = Nil) -> Value raise
+declare fn d_dgeev(
+  a : Value,
+  right_vec_p~ : Value = Nil,
+  left_vec_p~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $dgesvd -- ../share/lapack/eigensys.lisp:162
-declare fn d_dgesvd(a : Value, jobu? : Value = Nil, jobvt? : Value = Nil) -> Value raise
+declare fn d_dgesvd(
+  a : Value,
+  jobu~ : Value = Nil,
+  jobvt~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $dlange -- ../share/lapack/eigensys.lisp:246
@@ -33798,11 +42259,15 @@ declare fn d_zlange(norm : Value, a : Value) -> Value raise
 
 ///|
 /// defun $zgeev -- ../share/lapack/eigensys.lisp:307
-declare fn d_zgeev(a : Value, right_vec_p? : Value = Nil, left_vec_p? : Value = Nil) -> Value raise
+declare fn d_zgeev(
+  a : Value,
+  right_vec_p~ : Value = Nil,
+  left_vec_p~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $zheev -- ../share/lapack/eigensys.lisp:373
-declare fn d_zheev(a : Value, eigen_vector_p? : Value = Nil) -> Value raise
+declare fn d_zheev(a : Value, eigen_vector_p~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $dgesv -- ../share/lapack/dgesv.lisp:12
@@ -33814,47 +42279,103 @@ declare fn d_dgeqrf(a : Value) -> Value raise
 
 ///|
 /// defun dgeqrf-unpack -- ../share/lapack/dgeqrf.lisp:40
-declare fn dgeqrf_unpack(a_nrow : Value, a_ncol : Value, a_mat : Value, tau : Value) -> Value raise
+declare fn dgeqrf_unpack(
+  a_nrow : Value,
+  a_ncol : Value,
+  a_mat : Value,
+  tau : Value,
+) -> Value raise
 
 ///|
 /// defun dgeqrf-unpack-r -- ../share/lapack/dgeqrf.lisp:46
-declare fn dgeqrf_unpack_r(a_nrow : Value, a_ncol : Value, a_mat : Value) -> Value raise
+declare fn dgeqrf_unpack_r(
+  a_nrow : Value,
+  a_ncol : Value,
+  a_mat : Value,
+) -> Value raise
 
 ///|
 /// defun dgeqrf-unpack-q -- ../share/lapack/dgeqrf.lisp:61
-declare fn dgeqrf_unpack_q(a_nrow : Value, a_ncol : Value, a_mat : Value, tau : Value) -> Value raise
+declare fn dgeqrf_unpack_q(
+  a_nrow : Value,
+  a_ncol : Value,
+  a_mat : Value,
+  tau : Value,
+) -> Value raise
 
 ///|
 /// defun dgeqrf-h -- ../share/lapack/dgeqrf.lisp:71
-declare fn dgeqrf_h(i : Value, tau : Value, a_nrow : Value, a_mat : Value) -> Value raise
+declare fn dgeqrf_h(
+  i : Value,
+  tau : Value,
+  a_nrow : Value,
+  a_mat : Value,
+) -> Value raise
 
 ///|
 /// defun dgeqrf-v -- ../share/lapack/dgeqrf.lisp:83
-declare fn dgeqrf_v(i : Value, j : Value, a_nrow : Value, a_mat : Value) -> Value raise
+declare fn dgeqrf_v(
+  i : Value,
+  j : Value,
+  a_nrow : Value,
+  a_mat : Value,
+) -> Value raise
 
 ///|
 /// defun dgeqrf-multiply-into -- ../share/lapack/dgeqrf.lisp:89
-declare fn dgeqrf_multiply_into(n : Value, mat_1 : Value, mat_2 : Value) -> Value raise
+declare fn dgeqrf_multiply_into(
+  n : Value,
+  mat_1 : Value,
+  mat_2 : Value,
+) -> Value raise
 
 ///|
 /// defun dgeqrf-inner-product -- ../share/lapack/dgeqrf.lisp:97
-declare fn dgeqrf_inner_product(n : Value, mat_1 : Value, mat_2 : Value, i : Value, j : Value) -> Value raise
+declare fn dgeqrf_inner_product(
+  n : Value,
+  mat_1 : Value,
+  mat_2 : Value,
+  i : Value,
+  j : Value,
+) -> Value raise
 
 ///|
 /// defmfun $dgemm -- ../share/lapack/dgemm.lisp:5
-declare fn d_dgemm(a : Value, b : Value, c? : Value = Nil, transpose_a? : Value = Nil, transpose_b? : Value = Nil, alpha? : Value = Flo(1.0), beta? : Value = Flo(0.0)) -> Value raise
+declare fn d_dgemm(
+  a : Value,
+  b : Value,
+  c~ : Value = Nil,
+  transpose_a~ : Value = Nil,
+  transpose_b~ : Value = Nil,
+  alpha~ : Value = Flo(1.0),
+  beta~ : Value = Flo(0.0),
+) -> Value raise
 
 ///|
 /// defun $inference_result -- ../share/stats/inference_result.lisp:32
-declare fn d_inference_result(title : Value, val : Value, selection : Value) -> Value raise
+declare fn d_inference_result(
+  title : Value,
+  val : Value,
+  selection : Value,
+) -> Value raise
 
 ///|
 /// defun d-matrixz -- ../share/stats/inference_result.lisp:49
-declare fn d__matrixz(linear_q : Value, direction : Value, h : Value, d : Value) -> Value raise
+declare fn d__matrixz(
+  linear_q : Value,
+  direction : Value,
+  h : Value,
+  d : Value,
+) -> Value raise
 
 ///|
 /// defun matoutz -- ../share/stats/inference_result.lisp:53
-declare fn matoutz(dmstr : Value, cstr : Value, rstr : Value, result : Value) -> Value raise
+declare fn matoutz(
+  dmstr : Value,
+  cstr : Value,
+  rstr : Value,
+  result : Value,
+) -> Value raise
 
 ///|
 /// defun coloutz -- ../share/stats/inference_result.lisp:70
@@ -33902,7 +42423,7 @@ declare fn swpoly(cc : Value, x : Value) -> Value raise
 
 ///|
 /// defun $test_normality -- ../share/stats/numstats.lisp:109
-declare fn d_test_normality(x : Value, n1? : Value = Nil) -> Value raise
+declare fn d_test_normality(x : Value, n1~ : Value = Nil) -> Value raise
 
 ///|
 /// defmfun $integration_depth -- ../share/contrib/integration/abs_integrate.lisp:24
@@ -33946,7 +42467,11 @@ declare fn d_isunequal(a : Value, b : Value) -> Value raise
 
 ///|
 /// defun plotdf-option-to-tcl -- ../share/dynamics/plotdf.lisp:30
-declare fn plotdf_option_to_tcl(value : Value, s1 : Value, s2 : Value) -> Value raise
+declare fn plotdf_option_to_tcl(
+  value : Value,
+  s1 : Value,
+  s2 : Value,
+) -> Value raise
 
 ///|
 /// defun expr_to_str -- ../share/dynamics/plotdf.lisp:90
@@ -33970,7 +42495,12 @@ declare fn d_julia(x : Value, y : Value, extra_options : Value) -> Value raise
 
 ///|
 /// defmfun $rk -- ../share/dynamics/complex_dynamics.lisp:163
-declare fn d_rk(exprs : Value, vars : Value, initial : Value, domain : Value) -> Value raise
+declare fn d_rk(
+  exprs : Value,
+  vars : Value,
+  initial : Value,
+  domain : Value,
+) -> Value raise
 
 ///|
 /// defun tcl-vtk-option-value -- ../share/dynamics/visualization.lisp:24
@@ -34014,7 +42544,7 @@ declare fn fftpack5_inverse_rfft(x : Value, n : Value) -> Value raise
 
 ///|
 /// defun fftpack5::test-rfft -- ../share/fftpack5/fftpack5.lisp:144
-declare fn fftpack5_test_rfft(n : Value, verbose? : Value = Nil) -> Value raise
+declare fn fftpack5_test_rfft(n : Value, verbose~ : Value = Nil) -> Value raise
 
 ///|
 /// defun fftpack5::get-double-wsave-entry -- ../share/fftpack5/fftpack5.lisp:202
@@ -34030,7 +42560,7 @@ declare fn fftpack5_inverse_cfft(x : Value) -> Value raise
 
 ///|
 /// defun fftpack5::test-cfft -- ../share/fftpack5/fftpack5.lisp:266
-declare fn fftpack5_test_cfft(n : Value, verbose? : Value = Nil) -> Value raise
+declare fn fftpack5_test_cfft(n : Value, verbose~ : Value = Nil) -> Value raise
 
 ///|
 /// defun fftpack5::mlist->complex-cl-vector -- ../share/fftpack5/fftpack5-interface.lisp:7
@@ -34051,7 +42581,10 @@ declare fn fftpack5_complex_cl_vector__gtvector(array : Value) -> Value raise
 ///|
 /// defun fftpack5::find-complex-fft-converters -- ../share/fftpack5/fftpack5-interface.lisp:50
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn fftpack5_find_complex_fft_converters(object_ : Value, maxima_function_name? : Value = Str("fftpack5")) -> (Value, Value) raise
+declare fn fftpack5_find_complex_fft_converters(
+  object_ : Value,
+  maxima_function_name~ : Value = Str("fftpack5"),
+) -> (Value, Value) raise
 
 ///|
 /// defun fftpack5::mlist->rfft-vector -- ../share/fftpack5/fftpack5-interface.lisp:83
@@ -34064,12 +42597,16 @@ declare fn fftpack5_array__gtrfft_vector(array : Value) -> Value raise
 ///|
 /// defun fftpack5::find-rfft-converters -- ../share/fftpack5/fftpack5-interface.lisp:108
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn fftpack5_find_rfft_converters(object_ : Value) -> (Value, Value) raise
+declare fn fftpack5_find_rfft_converters(
+  object_ : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun fftpack5::find-irfft-converters -- ../share/fftpack5/fftpack5-interface.lisp:143
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn fftpack5_find_irfft_converters(object_ : Value) -> (Value, Value) raise
+declare fn fftpack5_find_irfft_converters(
+  object_ : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defmfun $fftpack5_fft -- ../share/fftpack5/fftpack5-interface.lisp:174
@@ -34085,7 +42622,10 @@ declare fn d_fftpack5_real_fft(input : Value) -> Value raise
 
 ///|
 /// defmfun $fftpack5_inverse_real_fft -- ../share/fftpack5/fftpack5-interface.lisp:242
-declare fn d_fftpack5_inverse_real_fft(input : Value, len : Value) -> Value raise
+declare fn d_fftpack5_inverse_real_fft(
+  input : Value,
+  len : Value,
+) -> Value raise
 
 ///|
 /// defun get-maxima-operator -- ../share/logic/logic.lisp:69
@@ -34297,7 +42837,10 @@ declare fn d_demorgan(expr : Value) -> Value raise
 
 ///|
 /// defun elementary-conjunct-disjunct -- ../share/logic/logic.lisp:638
-declare fn elementary_conjunct_disjunct(vars_vals : Value, b : Value) -> Value raise
+declare fn elementary_conjunct_disjunct(
+  vars_vals : Value,
+  b : Value,
+) -> Value raise
 
 ///|
 /// defun pdnf-pcnf -- ../share/logic/logic.lisp:647
@@ -34325,23 +42868,37 @@ declare fn combine_neighbours(minterm : Value, minterms : Value) -> Value raise
 
 ///|
 /// defun reduce-to-prime-implicants -- ../share/logic/Ksimplifier.lisp:49
-declare fn reduce_to_prime_implicants(numvar : Value, minterms : Value) -> Value raise
+declare fn reduce_to_prime_implicants(
+  numvar : Value,
+  minterms : Value,
+) -> Value raise
 
 ///|
 /// defun is-covered-by-implicant -- ../share/logic/Ksimplifier.lisp:62
-declare fn is_covered_by_implicant(minterm : Value, prime_implicant : Value) -> Value raise
+declare fn is_covered_by_implicant(
+  minterm : Value,
+  prime_implicant : Value,
+) -> Value raise
 
 ///|
 /// defun is-covered-by-set-of-implicants -- ../share/logic/Ksimplifier.lisp:75
-declare fn is_covered_by_set_of_implicants(minterm : Value, prime_implicants : Value) -> Value raise
+declare fn is_covered_by_set_of_implicants(
+  minterm : Value,
+  prime_implicants : Value,
+) -> Value raise
 
 ///|
 /// defun select-maximum-reduced-prime-implicants -- ../share/logic/Ksimplifier.lisp:80
-declare fn select_maximum_reduced_prime_implicants(implicant_by_minterms : Value) -> Value raise
+declare fn select_maximum_reduced_prime_implicants(
+  implicant_by_minterms : Value,
+) -> Value raise
 
 ///|
 /// defun reduce-to-minimum-cover -- ../share/logic/Ksimplifier.lisp:89
-declare fn reduce_to_minimum_cover(numvar : Value, minterms : Value) -> Value raise
+declare fn reduce_to_minimum_cover(
+  numvar : Value,
+  minterms : Value,
+) -> Value raise
 
 ///|
 /// defun decimal-to-binary -- ../share/logic/Ksimplifier.lisp:101
@@ -34349,15 +42906,24 @@ declare fn decimal_to_binary(numvar : Value, number : Value) -> Value raise
 
 ///|
 /// defun maxima-expression -- ../share/logic/Ksimplifier.lisp:113
-declare fn maxima_expression(minimum_cover : Value, list_of_variables : Value) -> Value raise
+declare fn maxima_expression(
+  minimum_cover : Value,
+  list_of_variables : Value,
+) -> Value raise
 
 ///|
 /// defun transform-to-intermediate -- ../share/logic/Ksimplifier.lisp:135
-declare fn transform_to_intermediate(expr : Value, substitution_table : Value) -> Value raise
+declare fn transform_to_intermediate(
+  expr : Value,
+  substitution_table : Value,
+) -> Value raise
 
 ///|
 /// defun substitute-intermediate -- ../share/logic/Ksimplifier.lisp:147
-declare fn substitute_intermediate(expr : Value, substitution_table : Value) -> Value raise
+declare fn substitute_intermediate(
+  expr : Value,
+  substitution_table : Value,
+) -> Value raise
 
 ///|
 /// defun $logic_simplify -- ../share/logic/Ksimplifier.lisp:155
@@ -34565,7 +43131,7 @@ declare fn nkomma(a : Value) -> Value raise
 
 ///|
 /// defun floatrelations -- ../share/contrib/lll.lisp:191
-declare fn floatrelations(x : Value, digits? : Value = Fix(10L)) -> Value raise
+declare fn floatrelations(x : Value, digits~ : Value = Fix(10L)) -> Value raise
 
 ///|
 /// defun test6 -- ../share/contrib/lll.lisp:208
@@ -34597,7 +43163,7 @@ declare fn max2str(expr : Value) -> Value raise
 
 ///|
 /// defun convert2algnum -- ../share/contrib/lll.lisp:222
-declare fn convert2algnum(x : Value, digits? : Value = Fix(10L)) -> Value raise
+declare fn convert2algnum(x : Value, digits~ : Value = Fix(10L)) -> Value raise
 
 ///|
 /// defun test7 -- ../share/contrib/lll.lisp:258
@@ -34697,12 +43263,21 @@ declare fn bs_carg11(z : Value, prec : Value) -> Value raise
 
 ///|
 /// defun complex-exp-%i*u/2^2k -- ../share/contrib/binsplit/binsplit.lisp:111
-declare fn complex_exp__pcti_staru_sl2_hat2k(u : Value, k : Value, prec : Value) -> Value raise
+declare fn complex_exp__pcti_staru_sl2_hat2k(
+  u : Value,
+  k : Value,
+  prec : Value,
+) -> Value raise
 
 ///|
 /// defun split-bs-exp-u/2^z -- ../share/contrib/binsplit/binsplit.lisp:118
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn split_bs_exp_u_sl2_hatz(i : Value, j : Value, u : Value, z : Value) -> (Value, Value, Value, Value) raise
+declare fn split_bs_exp_u_sl2_hatz(
+  i : Value,
+  j : Value,
+  u : Value,
+  z : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun complex-fptimes* -- ../share/contrib/binsplit/binsplit.lisp:139
@@ -34738,11 +43313,20 @@ declare fn bs_exp__pcti_starx(x : Value, prec : Value) -> Value raise
 
 ///|
 /// defun complex-exp-%i*u/2^2^k -- ../share/contrib/binsplit/binsplit.lisp:216
-declare fn complex_exp__pcti_staru_sl2_hat2_hatk(u : Value, k : Value, prec : Value) -> Value raise
+declare fn complex_exp__pcti_staru_sl2_hat2_hatk(
+  u : Value,
+  k : Value,
+  prec : Value,
+) -> Value raise
 
 ///|
 /// defun complex-exp-%i*u/2^z -- ../share/contrib/binsplit/binsplit.lisp:223
-declare fn complex_exp__pcti_staru_sl2_hatz(u : Value, z : Value, kk : Value, prec : Value) -> Value raise
+declare fn complex_exp__pcti_staru_sl2_hatz(
+  u : Value,
+  z : Value,
+  kk : Value,
+  prec : Value,
+) -> Value raise
 
 ///|
 /// defun $bs_expm1 -- ../share/contrib/binsplit/binsplit.lisp:250
@@ -34762,15 +43346,27 @@ declare fn bs_exp(x : Value) -> Value raise
 
 ///|
 /// defun bs-exp-u/2^2^k -- ../share/contrib/binsplit/binsplit.lisp:287
-declare fn bs_exp_u_sl2_hat2_hatk(u : Value, k : Value, prec : Value) -> Value raise
+declare fn bs_exp_u_sl2_hat2_hatk(
+  u : Value,
+  k : Value,
+  prec : Value,
+) -> Value raise
 
 ///|
 /// defun bs-exp-u/2^z-series-size -- ../share/contrib/binsplit/binsplit.lisp:302
-declare fn bs_exp_u_sl2_hatz_series_size(kk : Value, prec : Value) -> Value raise
+declare fn bs_exp_u_sl2_hatz_series_size(
+  kk : Value,
+  prec : Value,
+) -> Value raise
 
 ///|
 /// defun bs-exp-u/2^z -- ../share/contrib/binsplit/binsplit.lisp:310
-declare fn bs_exp_u_sl2_hatz(u : Value, z : Value, kk : Value, prec : Value) -> Value raise
+declare fn bs_exp_u_sl2_hatz(
+  u : Value,
+  z : Value,
+  kk : Value,
+  prec : Value,
+) -> Value raise
 
 ///|
 /// defun $bs_log1p -- ../share/contrib/binsplit/binsplit.lisp:328
@@ -34822,7 +43418,11 @@ declare fn my_freeof(unks : Value, q : Value) -> Value raise
 
 ///|
 /// defun $checkedalgsys -- ../share/contrib/diffequations/lazysolver.lisp:61
-declare fn d_checkedalgsys(eqs : Value, vars : Value, nz? : Value) -> Value raise
+declare fn d_checkedalgsys(
+  eqs : Value,
+  vars : Value,
+  nz? : Value,
+) -> Value raise
 
 ///|
 /// defun nonconstant-factors -- ../share/contrib/diffequations/lazysolver.lisp:80
@@ -34834,7 +43434,12 @@ declare fn unks_in_eq(eq_ : Value, unks : Value) -> Value raise
 
 ///|
 /// defun $aalgsys -- ../share/contrib/diffequations/lazysolver.lisp:109
-declare fn d_aalgsys(e_eqs : Value, eqs : Value, unks : Value, nz? : Value) -> Value raise
+declare fn d_aalgsys(
+  e_eqs : Value,
+  eqs : Value,
+  unks : Value,
+  nz? : Value,
+) -> Value raise
 
 ///|
 /// defun mbag-map -- ../share/contrib/diffequations/odeutils.lisp:30
@@ -34846,7 +43451,7 @@ declare fn number_of_unks(p : Value, unks : Value) -> Value raise
 
 ///|
 /// defun require-symbol -- ../share/contrib/diffequations/sqfr.lisp:25
-declare fn require_symbol(x : Value, f : Value, a? : Value = Nil) -> Value raise
+declare fn require_symbol(x : Value, f : Value, a~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $strictmysqfr -- ../share/contrib/diffequations/sqfr.lisp:32
@@ -34999,7 +43604,7 @@ declare fn d_mathml() -> Value raise
 
 ///|
 /// defun mltoma -- ../share/contrib/maximaMathML/mathml-maxima.lisp:37
-declare fn mltoma(ear_in? : Value = Nil) -> Value raise
+declare fn mltoma(ear_in~ : Value = Nil) -> Value raise
 
 ///|
 /// defun ml2ma -- ../share/contrib/maximaMathML/mathml-maxima.lisp:46
@@ -35035,7 +43640,9 @@ declare fn ml_ci(attributes : Value) -> Value raise
 
 ///|
 /// defun mathml-constant-to-maxima-constant -- ../share/contrib/maximaMathML/mathml-maxima.lisp:151
-declare fn mathml_constant_to_maxima_constant(name_string : Value) -> Value raise
+declare fn mathml_constant_to_maxima_constant(
+  name_string : Value,
+) -> Value raise
 
 ///|
 /// defun get-number -- ../share/contrib/maximaMathML/mathml-maxima.lisp:162
@@ -35047,12 +43654,12 @@ declare fn next_char() -> Value raise
 
 ///|
 /// defun get-tag -- ../share/contrib/maximaMathML/mathml-maxima.lisp:176
-declare fn get_tag(endc? : Value = Char('>')) -> Value raise
+declare fn get_tag(endc~ : Value = Char('>')) -> Value raise
 
 ///|
 /// defun get-atag -- ../share/contrib/maximaMathML/mathml-maxima.lisp:183
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn get_atag(endc? : Value = Nil) -> (Value, Value) raise
+declare fn get_atag(endc~ : Value = Nil) -> (Value, Value) raise
 
 ///|
 /// defun split-attribute -- ../share/contrib/maximaMathML/mathml-maxima.lisp:196
@@ -35068,11 +43675,11 @@ declare fn find_attribute(attr : Value, attrs_list : Value) -> Value raise
 
 ///|
 /// defun get-str -- ../share/contrib/maximaMathML/mathml-maxima.lisp:225
-declare fn get_str(endc? : Value = Nil) -> Value raise
+declare fn get_str(endc~ : Value = Nil) -> Value raise
 
 ///|
 /// defun get-token -- ../share/contrib/maximaMathML/mathml-maxima.lisp:235
-declare fn get_token(endc? : Value = Nil) -> Value raise
+declare fn get_token(endc~ : Value = Nil) -> Value raise
 
 ///|
 /// defun get-op -- ../share/contrib/maximaMathML/mathml-maxima.lisp:245
@@ -35316,15 +43923,24 @@ declare fn get_mathml_mathspace(sym_ : Value) -> Value raise
 
 ///|
 /// defun $xml_sanitize -- ../share/contrib/lurkmathml/mathml.lisp:72
-declare fn d_xml_sanitize(x : Value, strings? : Value = Str("'\"<>&;#")) -> Value raise
+declare fn d_xml_sanitize(
+  x : Value,
+  strings~ : Value = Str("'\"<>&;#"),
+) -> Value raise
 
 ///|
 /// defun mathml1 -- ../share/contrib/lurkmathml/mathml.lisp:86
-declare fn mathml1(mexplabel : Value, filename? : Value = Nil) -> Value raise
+declare fn mathml1(mexplabel : Value, filename~ : Value = Nil) -> Value raise
 
 ///|
 /// defun mathml -- ../share/contrib/lurkmathml/mathml.lisp:138
-declare fn mathml(x : Value, l : Value, r : Value, lop : Value, rop : Value) -> Value raise
+declare fn mathml(
+  x : Value,
+  l : Value,
+  r : Value,
+  lop : Value,
+  rop : Value,
+) -> Value raise
 
 ///|
 /// defun mathml-atom -- ../share/contrib/lurkmathml/mathml.lisp:161
@@ -35352,11 +43968,21 @@ declare fn mathml_array(x : Value, l : Value, r : Value) -> Value raise
 
 ///|
 /// defun mathml-list -- ../share/contrib/lurkmathml/mathml.lisp:299
-declare fn mathml_list(x : Value, l : Value, r : Value, sym_ : Value) -> Value raise
+declare fn mathml_list(
+  x : Value,
+  l : Value,
+  r : Value,
+  sym_ : Value,
+) -> Value raise
 
 ///|
 /// defun mathml-function -- ../share/contrib/lurkmathml/mathml.lisp:311
-declare fn mathml_function(x : Value, l : Value, r : Value, op : Value) -> Value raise
+declare fn mathml_function(
+  x : Value,
+  l : Value,
+  r : Value,
+  op : Value,
+) -> Value raise
 
 ///|
 /// defun mathml-prefix -- ../share/contrib/lurkmathml/mathml.lisp:318
@@ -35908,7 +44534,11 @@ declare fn pprin2(arg : Value) -> Value raise
 
 ///|
 /// defun gentranerr -- ../share/contrib/gentran/allgentran.lisp:1201
-declare fn gentranerr(msgtype : Value, exp_ : Value, msg1 : Value) -> Value raise
+declare fn gentranerr(
+  msgtype : Value,
+  exp_ : Value,
+  msg1 : Value,
+) -> Value raise
 
 ///|
 /// defun safe-car -- ../share/contrib/gentran/allgentran.lisp:1228
@@ -36472,7 +45102,13 @@ declare fn fortcall(stmt : Value) -> Value raise
 
 ///|
 /// defun fortdo -- ../share/contrib/gentran/allgentran.lisp:2875
-declare fn fortdo(var_ : Value, lo : Value, nextexp : Value, exitcond : Value, body : Value) -> Value raise
+declare fn fortdo(
+  var_ : Value,
+  lo : Value,
+  nextexp : Value,
+  exitcond : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun fortend -- ../share/contrib/gentran/allgentran.lisp:2893
@@ -36480,7 +45116,13 @@ declare fn fortend(stmt : Value) -> Value raise
 
 ///|
 /// defun fortfor -- ../share/contrib/gentran/allgentran.lisp:2897
-declare fn fortfor(var_ : Value, lo : Value, nextexp : Value, exitcond : Value, body : Value) -> Value raise
+declare fn fortfor(
+  var_ : Value,
+  lo : Value,
+  nextexp : Value,
+  exitcond : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun fortgoto -- ../share/contrib/gentran/allgentran.lisp:2925
@@ -36556,7 +45198,13 @@ declare fn mkffortdec(type_ : Value, varlist : Value) -> Value raise
 
 ///|
 /// defun mkffortdo -- ../share/contrib/gentran/allgentran.lisp:3129
-declare fn mkffortdo(stmtno : Value, var_ : Value, lo : Value, hi : Value, incr : Value) -> Value raise
+declare fn mkffortdo(
+  stmtno : Value,
+  var_ : Value,
+  lo : Value,
+  hi : Value,
+  incr : Value,
+) -> Value raise
 
 ///|
 /// defun mkffortend -- ../share/contrib/gentran/allgentran.lisp:3142
@@ -36584,7 +45232,12 @@ declare fn mkffortstop() -> Value raise
 
 ///|
 /// defun mkffortsubprogdec -- ../share/contrib/gentran/allgentran.lisp:3165
-declare fn mkffortsubprogdec(type_ : Value, stype : Value, name : Value, params : Value) -> Value raise
+declare fn mkffortsubprogdec(
+  type_ : Value,
+  stype : Value,
+  name : Value,
+  params : Value,
+) -> Value raise
 
 ///|
 /// defun quotstring -- ../share/contrib/gentran/allgentran.lisp:3180
@@ -36652,7 +45305,13 @@ declare fn ratcall(stmt : Value) -> Value raise
 
 ///|
 /// defun ratdo -- ../share/contrib/gentran/allgentran.lisp:3395
-declare fn ratdo(var_ : Value, lo : Value, nextexp : Value, exitcond : Value, body : Value) -> Value raise
+declare fn ratdo(
+  var_ : Value,
+  lo : Value,
+  nextexp : Value,
+  exitcond : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun ratend -- ../share/contrib/gentran/allgentran.lisp:3406
@@ -36660,7 +45319,13 @@ declare fn ratend(stmt : Value) -> Value raise
 
 ///|
 /// defun ratforfor -- ../share/contrib/gentran/allgentran.lisp:3410
-declare fn ratforfor(var_ : Value, lo : Value, nextexp : Value, cond : Value, body : Value) -> Value raise
+declare fn ratforfor(
+  var_ : Value,
+  lo : Value,
+  nextexp : Value,
+  cond : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun ratgoto -- ../share/contrib/gentran/allgentran.lisp:3425
@@ -36736,7 +45401,12 @@ declare fn mkfratdec(type_ : Value, varlist : Value) -> Value raise
 
 ///|
 /// defun mkfratdo -- ../share/contrib/gentran/allgentran.lisp:3595
-declare fn mkfratdo(var_ : Value, lo : Value, hi : Value, incr : Value) -> Value raise
+declare fn mkfratdo(
+  var_ : Value,
+  lo : Value,
+  hi : Value,
+  incr : Value,
+) -> Value raise
 
 ///|
 /// defun mkfratelse -- ../share/contrib/gentran/allgentran.lisp:3608
@@ -36756,7 +45426,13 @@ declare fn mkfratendgp() -> Value raise
 
 ///|
 /// defun mkfratfor -- ../share/contrib/gentran/allgentran.lisp:3622
-declare fn mkfratfor(var1 : Value, lo : Value, cond : Value, var2 : Value, nextexp : Value) -> Value raise
+declare fn mkfratfor(
+  var1 : Value,
+  lo : Value,
+  cond : Value,
+  var2 : Value,
+  nextexp : Value,
+) -> Value raise
 
 ///|
 /// defun mkfratgo -- ../share/contrib/gentran/allgentran.lisp:3636
@@ -36788,7 +45464,12 @@ declare fn mkfratstop() -> Value raise
 
 ///|
 /// defun mkfratsubprogdec -- ../share/contrib/gentran/allgentran.lisp:3668
-declare fn mkfratsubprogdec(type_ : Value, stype : Value, name : Value, params : Value) -> Value raise
+declare fn mkfratsubprogdec(
+  type_ : Value,
+  stype : Value,
+  name : Value,
+  params : Value,
+) -> Value raise
 
 ///|
 /// defun mkfratuntil -- ../share/contrib/gentran/allgentran.lisp:3682
@@ -36864,7 +45545,13 @@ declare fn cexpstmt(exp_ : Value) -> Value raise
 
 ///|
 /// defun cfor -- ../share/contrib/gentran/allgentran.lisp:3905
-declare fn cfor(var_ : Value, lo : Value, nextexp : Value, cond : Value, body : Value) -> Value raise
+declare fn cfor(
+  var_ : Value,
+  lo : Value,
+  nextexp : Value,
+  cond : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// defun cgoto -- ../share/contrib/gentran/allgentran.lisp:3919
@@ -36944,7 +45631,13 @@ declare fn mkfcexit() -> Value raise
 
 ///|
 /// defun mkfcfor -- ../share/contrib/gentran/allgentran.lisp:4073
-declare fn mkfcfor(var1 : Value, lo : Value, cond : Value, var2 : Value, nextexp : Value) -> Value raise
+declare fn mkfcfor(
+  var1 : Value,
+  lo : Value,
+  cond : Value,
+  var2 : Value,
+  nextexp : Value,
+) -> Value raise
 
 ///|
 /// defun mkfcgo -- ../share/contrib/gentran/allgentran.lisp:4083
@@ -36964,7 +45657,11 @@ declare fn mkfcliteral(args : Value) -> Value raise
 
 ///|
 /// defun mkfcprocdec -- ../share/contrib/gentran/allgentran.lisp:4101
-declare fn mkfcprocdec(type_ : Value, name : Value, params : Value) -> Value raise
+declare fn mkfcprocdec(
+  type_ : Value,
+  name : Value,
+  params : Value,
+) -> Value raise
 
 ///|
 /// defun mkfcreturn -- ../share/contrib/gentran/allgentran.lisp:4112
@@ -37132,15 +45829,34 @@ declare fn mcoerce(x : Value, ntype : Value) -> Value raise
 
 ///|
 /// defun expr-to-compiled-fun -- ../share/contrib/symplectic_ode/symplectic_ode.lisp:48
-declare fn expr_to_compiled_fun(e : Value, ntype : Value, args : Value) -> Value raise
+declare fn expr_to_compiled_fun(
+  e : Value,
+  ntype : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun $poisson_bracket -- ../share/contrib/symplectic_ode/symplectic_ode.lisp:61
-declare fn d_poisson_bracket(f : Value, g : Value, p : Value, q : Value) -> Value raise
+declare fn d_poisson_bracket(
+  f : Value,
+  g : Value,
+  p : Value,
+  q : Value,
+) -> Value raise
 
 ///|
 /// defun $symplectic_ode -- ../share/contrib/symplectic_ode/symplectic_ode.lisp:211
-declare fn d_symplectic_ode(ham : Value, p : Value, q : Value, po : Value, qo : Value, dt : Value, nn : Value, sym_method? : Value = q_d_symplectic_euler, ntype? : Value = q_d_float) -> Value raise
+declare fn d_symplectic_ode(
+  ham : Value,
+  p : Value,
+  q : Value,
+  po : Value,
+  qo : Value,
+  dt : Value,
+  nn : Value,
+  sym_method~ : Value = q_d_symplectic_euler,
+  ntype~ : Value = q_d_float,
+) -> Value raise
 
 ///|
 /// defmfun $ec_set_curve -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:81
@@ -37236,11 +45952,19 @@ declare fn ec_point_p(pt : Value) -> Value raise
 
 ///|
 /// defmfun $ec_point_order -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:352
-declare fn d_ec_point_order(pt : Value, ord : Value, fs_ord? : Value = Nil) -> Value raise
+declare fn d_ec_point_order(
+  pt : Value,
+  ord : Value,
+  fs_ord~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun ec-point-order -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:371
-declare fn ec_point_order(pt : Value, ord : Value, fs_ord : Value) -> Value raise
+declare fn ec_point_order(
+  pt : Value,
+  ord : Value,
+  fs_ord : Value,
+) -> Value raise
 
 ///|
 /// defmfun $ec_log -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:387
@@ -37281,7 +46005,15 @@ declare fn d_ec_mueller_7_3(l : Value, g : Value) -> Value raise
 ///|
 /// defun ec-mueller-7-3 -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:501
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn ec_mueller_7_3(l : Value, gl : Value, g : Value, j : Value, a : Value, b : Value, p : Value) -> (Value, Value, Value) raise
+declare fn ec_mueller_7_3(
+  l : Value,
+  gl : Value,
+  g : Value,
+  j : Value,
+  a : Value,
+  b : Value,
+  p : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun ec-at-y -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:574
@@ -37306,11 +46038,31 @@ declare fn ec_dy(f : Value) -> Value raise
 ///|
 /// defun ec-isogenous-from-atkin -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:628
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn ec_isogenous_from_atkin(l : Value, gl : Value, g : Value, j : Value, a : Value, b : Value, p : Value) -> (Value, Value, Value) raise
+declare fn ec_isogenous_from_atkin(
+  l : Value,
+  gl : Value,
+  g : Value,
+  j : Value,
+  a : Value,
+  b : Value,
+  p : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun ec-compute-u -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:664
-declare fn ec_compute_u(gp : Value, glxxg : Value, glxyg : Value, glyyg : Value, j : Value, glygj : Value, glxgj : Value, q : Value, e4 : Value, e6 : Value, p : Value) -> Value raise
+declare fn ec_compute_u(
+  gp : Value,
+  glxxg : Value,
+  glxyg : Value,
+  glyyg : Value,
+  j : Value,
+  glygj : Value,
+  glxgj : Value,
+  q : Value,
+  e4 : Value,
+  e6 : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun ec-glg-roots -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:677
@@ -37318,7 +46070,14 @@ declare fn ec_glg_roots(gl : Value, g : Value, p : Value) -> Value raise
 
 ///|
 /// defun ec-set-div-poly-mod -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:691
-declare fn ec_set_div_poly_mod(cap : Value, n : Value, red : Value, a : Value, b : Value, p : Value) -> Value raise
+declare fn ec_set_div_poly_mod(
+  cap : Value,
+  n : Value,
+  red : Value,
+  a : Value,
+  b : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun ec-set-div-poly-mod1 -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:720
@@ -37334,7 +46093,12 @@ declare fn gf_ktimes(x : Value, y : Value, red : Value) -> Value raise
 
 ///|
 /// defun gf-nktimes -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:777
-declare fn gf_nktimes(x : Value, y : Value, n : Value, red : Value) -> Value raise
+declare fn gf_nktimes(
+  x : Value,
+  y : Value,
+  n : Value,
+  red : Value,
+) -> Value raise
 
 ///|
 /// defun gf-ksq -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:798
@@ -37351,12 +46115,27 @@ declare fn gf_nsplit(x : Value, n : Value) -> (Value, Value) raise
 
 ///|
 /// defmfun $ec_mueller_7_8 -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:856
-declare fn d_ec_mueller_7_8(l : Value, at : Value, bt : Value, p1 : Value) -> Value raise
+declare fn d_ec_mueller_7_8(
+  l : Value,
+  at : Value,
+  bt : Value,
+  p1 : Value,
+) -> Value raise
 
 ///|
 /// defun ec-mueller-7-8 -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:862
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn ec_mueller_7_8(l : Value, at : Value, bt : Value, p1 : Value, ck : Value, wpv : Value, a : Value, b : Value, p : Value) -> (Value, Value, Value) raise
+declare fn ec_mueller_7_8(
+  l : Value,
+  at : Value,
+  bt : Value,
+  p1 : Value,
+  ck : Value,
+  wpv : Value,
+  a : Value,
+  b : Value,
+  p : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun ec-ck -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:879
@@ -37372,7 +46151,14 @@ declare fn ec_weierstrass(l : Value, ck : Value) -> Value raise
 
 ///|
 /// defun ec-hlp -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:919
-declare fn ec_hlp(l : Value, l3 : Value, ck : Value, ctk : Value, p1 : Value, p : Value) -> Value raise
+declare fn ec_hlp(
+  l : Value,
+  l3 : Value,
+  ck : Value,
+  ctk : Value,
+  p1 : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun ec-h-init -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:932
@@ -37389,7 +46175,11 @@ declare fn d_ec_mueller_7_9(l : Value, fc : Value) -> Value raise
 ///|
 /// defun ec-mueller-7-9 -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:970
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn ec_mueller_7_9(l : Value, fc : Value, p : Value) -> (Value, Value) raise
+declare fn ec_mueller_7_9(
+  l : Value,
+  fc : Value,
+  p : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun ec-rx -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1002
@@ -37401,24 +46191,64 @@ declare fn ec_ry(n : Value, cub : Value, fc : Value) -> Value raise
 
 ///|
 /// defun gf-pow-sliding-window -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1027
-declare fn gf_pow_sliding_window(x : Value, e : Value, red : Value) -> Value raise
+declare fn gf_pow_sliding_window(
+  x : Value,
+  e : Value,
+  red : Value,
+) -> Value raise
 
 ///|
 /// defun gf-pow-sliding-window-table -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1052
-declare fn gf_pow_sliding_window_table(x : Value, k : Value, red : Value) -> Value raise
+declare fn gf_pow_sliding_window_table(
+  x : Value,
+  k : Value,
+  red : Value,
+) -> Value raise
 
 ///|
 /// defun ec-elkies-l^i -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1070
-declare fn ec_elkies_l_hati(i : Value, n : Value, l : Value, l1 : Value, gl : Value, tau1 : Value, i1_m : Value, iso1 : Value, a0 : Value, b0 : Value, a1 : Value, b1 : Value, a : Value, b : Value, p : Value) -> Value raise
+declare fn ec_elkies_l_hati(
+  i : Value,
+  n : Value,
+  l : Value,
+  l1 : Value,
+  gl : Value,
+  tau1 : Value,
+  i1_m : Value,
+  iso1 : Value,
+  a0 : Value,
+  b0 : Value,
+  a1 : Value,
+  b1 : Value,
+  a : Value,
+  b : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun ec-k1 -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1125
-declare fn ec_k1(l : Value, a : Value, b : Value, at : Value, bt : Value, h1 : Value, p : Value) -> Value raise
+declare fn ec_k1(
+  l : Value,
+  a : Value,
+  b : Value,
+  at : Value,
+  bt : Value,
+  h1 : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun ec-c-mod-l^i -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1152
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn ec_c_mod_l_hati(l_hati : Value, l : Value, alpha : Value, gt : Value, a0 : Value, b0 : Value, p : Value) -> (Value, Value) raise
+declare fn ec_c_mod_l_hati(
+  l_hati : Value,
+  l : Value,
+  alpha : Value,
+  gt : Value,
+  a0 : Value,
+  b0 : Value,
+  p : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun ec-mueller-9-2 -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1188
@@ -37446,7 +46276,13 @@ declare fn d_ec_mueller_10_1(l : Value) -> Value raise
 
 ///|
 /// defun ec-mueller-10-1 -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1262
-declare fn ec_mueller_10_1(l : Value, j : Value, a : Value, b : Value, p : Value) -> Value raise
+declare fn ec_mueller_10_1(
+  l : Value,
+  j : Value,
+  a : Value,
+  b : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defmfun $ec_glj_roots -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1294
@@ -37455,7 +46291,11 @@ declare fn d_ec_glj_roots(l : Value) -> Value raise
 ///|
 /// defun ec-glj-roots -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1307
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn ec_glj_roots(l : Value, j : Value, p : Value) -> (Value, Value, Value, Value) raise
+declare fn ec_glj_roots(
+  l : Value,
+  j : Value,
+  p : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun ec-gl-mod-p -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1324
@@ -37467,7 +46307,16 @@ declare fn ec_extract_roots(factors : Value, p : Value) -> Value raise
 
 ///|
 /// defun ec-elkies -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1342
-declare fn ec_elkies(k : Value, l : Value, gl : Value, rts : Value, j : Value, a : Value, b : Value, p : Value) -> Value raise
+declare fn ec_elkies(
+  k : Value,
+  l : Value,
+  gl : Value,
+  rts : Value,
+  j : Value,
+  a : Value,
+  b : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun ec-one-root -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1383
@@ -37479,11 +46328,21 @@ declare fn ec_lp1_roots(l : Value, p : Value) -> Value raise
 
 ///|
 /// defun ec-atkin -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1403
-declare fn ec_atkin(l : Value, glj : Value, x_hatp : Value, p : Value) -> Value raise
+declare fn ec_atkin(
+  l : Value,
+  glj : Value,
+  x_hatp : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun ec-comp-d -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1454
-declare fn ec_comp_d(l : Value, glj : Value, x_hatp : Value, p : Value) -> Value raise
+declare fn ec_comp_d(
+  l : Value,
+  glj : Value,
+  x_hatp : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun zn-nrank -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1473
@@ -37495,20 +46354,35 @@ declare fn zn_ncrow(row : Value, c : Value, p : Value) -> Value raise
 
 ///|
 /// defun zn-naddrows -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1499
-declare fn zn_naddrows(row : Value, c : Value, piv : Value, p : Value) -> Value raise
+declare fn zn_naddrows(
+  row : Value,
+  c : Value,
+  piv : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun ec-champions -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1525
-declare fn ec_champions(cost : Value, profit : Value, atkin_bound : Value) -> Value raise
+declare fn ec_champions(
+  cost : Value,
+  profit : Value,
+  atkin_bound : Value,
+) -> Value raise
 
 ///|
 /// defun ec-pattern2val -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1577
-declare fn ec_pattern2val(pattern : Value, vec : Value, k : Value) -> Value raise
+declare fn ec_pattern2val(
+  pattern : Value,
+  vec : Value,
+  k : Value,
+) -> Value raise
 
 ///|
 /// defun ec-cm12 -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1588
 /// Returns 6 values (CL multiple values) as a tuple.
-declare fn ec_cm12(atkin : Value) -> (Value, Value, Value, Value, Value, Value) raise
+declare fn ec_cm12(
+  atkin : Value,
+) -> (Value, Value, Value, Value, Value, Value) raise
 
 ///|
 /// defun ec-combine-init -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1630
@@ -37520,7 +46394,11 @@ declare fn ec_combine(l1 : Value, l2 : Value) -> Value raise
 
 ///|
 /// defun ec-mueller-10-4 -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1641
-declare fn ec_mueller_10_4(elkies : Value, atkin : Value, p : Value) -> Value raise
+declare fn ec_mueller_10_4(
+  elkies : Value,
+  atkin : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun ec-binary-pt-search -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1792
@@ -37528,7 +46406,11 @@ declare fn ec_binary_pt_search(pt : Value, a : Value) -> Value raise
 
 ///|
 /// defun ec-mult-by-table -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1815
-declare fn ec_mult_by_table(n : Value, pt : Value, pt_star2i : Value) -> Value raise
+declare fn ec_mult_by_table(
+  n : Value,
+  pt : Value,
+  pt_star2i : Value,
+) -> Value raise
 
 ///|
 /// defun ec-mult-table -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1828
@@ -37544,7 +46426,13 @@ declare fn ec_mueller_10_5(a : Value, b : Value, p : Value) -> Value raise
 
 ///|
 /// defun ec-elkies-fallback -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1936
-declare fn ec_elkies_fallback(elkies : Value, j : Value, a : Value, b : Value, p : Value) -> Value raise
+declare fn ec_elkies_fallback(
+  elkies : Value,
+  j : Value,
+  a : Value,
+  b : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun ec-trace-mod-2 -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:1948
@@ -37564,7 +46452,12 @@ declare fn ec_shanks_mestre(a : Value, b : Value, p : Value) -> Value raise
 
 ///|
 /// defun ec-baby-giant -- ../share/contrib/elliptic_curves/elliptic_curves.lisp:2018
-declare fn ec_baby_giant(pt : Value, m : Value, bb : Value, p : Value) -> Value raise
+declare fn ec_baby_giant(
+  pt : Value,
+  m : Value,
+  bb : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defmfun $ec2_set_curve -- ../share/contrib/elliptic_curves/ec2.lisp:82
@@ -37576,7 +46469,7 @@ declare fn ec2_set_q(fun : Value) -> Value raise
 
 ///|
 /// defmfun $ec2_reduction -- ../share/contrib/elliptic_curves/ec2.lisp:105
-declare fn d_ec2_reduction(rtype? : Value = Nil) -> Value raise
+declare fn d_ec2_reduction(rtype~ : Value = Nil) -> Value raise
 
 ///|
 /// defun ec2-m2l -- ../share/contrib/elliptic_curves/ec2.lisp:113
@@ -37648,11 +46541,19 @@ declare fn ec2_point_p(pt : Value) -> Value raise
 
 ///|
 /// defmfun $ec2_point_order -- ../share/contrib/elliptic_curves/ec2.lisp:318
-declare fn d_ec2_point_order(pt : Value, ord : Value, fs_ord? : Value = Nil) -> Value raise
+declare fn d_ec2_point_order(
+  pt : Value,
+  ord : Value,
+  fs_ord~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun ec2-point-order -- ../share/contrib/elliptic_curves/ec2.lisp:337
-declare fn ec2_point_order(pt : Value, ord : Value, fs_ord : Value) -> Value raise
+declare fn ec2_point_order(
+  pt : Value,
+  ord : Value,
+  fs_ord : Value,
+) -> Value raise
 
 ///|
 /// defun mzerop -- ../share/contrib/altsimp/altsimp.lisp:122
@@ -37720,11 +46621,15 @@ declare fn d_tex_displa(x : Value) -> Value raise
 
 ///|
 /// defun $alt_display_output_type -- ../share/contrib/alt-display/alt-display.lisp:11
-declare fn d_alt_display_output_type(form? : Value = Nil) -> Value raise
+declare fn d_alt_display_output_type(form~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $set_prompt -- ../share/contrib/alt-display/alt-display.lisp:28
-declare fn d_set_prompt(type_ : Value, value : Value, args : Value) -> Value raise
+declare fn d_set_prompt(
+  type_ : Value,
+  value : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// defun $reset_prompts -- ../share/contrib/alt-display/alt-display.lisp:42
@@ -37732,7 +46637,11 @@ declare fn d_reset_prompts() -> Value raise
 
 ///|
 /// defun $set_alt_display -- ../share/contrib/alt-display/alt-display.lisp:47
-declare fn d_set_alt_display(type_ : Value, f? : Value = Nil, warn? : Value = Nil) -> Value raise
+declare fn d_set_alt_display(
+  type_ : Value,
+  f~ : Value = Nil,
+  warn~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $smath_displa -- ../share/contrib/smath/smath.lisp:12
@@ -37748,7 +46657,7 @@ declare fn d_to_mx_display() -> Value raise
 
 ///|
 /// defun $smkill -- ../share/contrib/smath/smath.lisp:39
-declare fn d_smkill(s? : Value = Nil) -> Value raise
+declare fn d_smkill(s~ : Value = Nil) -> Value raise
 
 ///|
 /// defun macsyma-display -- ../share/affine/polya.lisp:82
@@ -37765,7 +46674,9 @@ declare fn list_terms(poly : Value) -> Value raise
 ///|
 /// defun numerical-coefficient-and-monomial -- ../share/affine/polya.lisp:109
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn numerical_coefficient_and_monomial(term : Value) -> (Value, Value) raise
+declare fn numerical_coefficient_and_monomial(
+  term : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun make-monomial -- ../share/affine/polya.lisp:152
@@ -37786,7 +46697,12 @@ declare fn show_coeff(poly : Value) -> Value raise
 ///|
 /// defun convert-polynomial-to-vector -- ../share/affine/polya.lisp:183
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn convert_polynomial_to_vector(polynomial : Value, hash_table : Value, last_column_number? : Value = Nil, parts_of_monomial? : Value = Nil) -> (Value, Value) raise
+declare fn convert_polynomial_to_vector(
+  polynomial : Value,
+  hash_table : Value,
+  last_column_number~ : Value = Nil,
+  parts_of_monomial~ : Value = Nil,
+) -> (Value, Value) raise
 
 ///|
 /// defun mac-add* -- ../share/affine/polya.lisp:217
@@ -37810,7 +46726,10 @@ declare fn get_key(table : Value, value : Value) -> Value raise
 
 ///|
 /// defun convert-polynomial-row -- ../share/affine/polya.lisp:264
-declare fn convert_polynomial_row(row : Value, hash_table : Value) -> Value raise
+declare fn convert_polynomial_row(
+  row : Value,
+  hash_table : Value,
+) -> Value raise
 
 ///|
 /// defun make-one-dimensional -- ../share/affine/polya.lisp:278
@@ -37822,7 +46741,10 @@ declare fn total_dimension(an_array : Value) -> Value raise
 
 ///|
 /// defun pv-get-rows-from-macsyma-equations -- ../share/affine/polya.lisp:291
-declare fn pv_get_rows_from_macsyma_equations(self_ : Value, equations : Value) -> Value raise
+declare fn pv_get_rows_from_macsyma_equations(
+  self_ : Value,
+  equations : Value,
+) -> Value raise
 
 ///|
 /// defun pv-set-up-sparse-matrix-from-rows -- ../share/affine/polya.lisp:309
@@ -37842,7 +46764,11 @@ declare fn pv_solve_suitable_to_sublis(self_ : Value) -> Value raise
 
 ///|
 /// defun pv-get-rows-from-list-of-polynomials -- ../share/affine/polya.lisp:397
-declare fn pv_get_rows_from_list_of_polynomials(self_ : Value, mac_list : Value, parts_of_monomial? : Value = Nil) -> Value raise
+declare fn pv_get_rows_from_list_of_polynomials(
+  self_ : Value,
+  mac_list : Value,
+  parts_of_monomial~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $find_rank_of_list_of_polynomials -- ../share/affine/polya.lisp:403
@@ -37850,11 +46776,20 @@ declare fn d_find_rank_of_list_of_polynomials(a_list : Value) -> Value raise
 
 ///|
 /// defun pv-get-rows-from-array-of-polynomials -- ../share/affine/polya.lisp:415
-declare fn pv_get_rows_from_array_of_polynomials(self_ : Value, an_array : Value, parts_of_monomial? : Value = Nil, last_column_number? : Value = Nil) -> Value raise
+declare fn pv_get_rows_from_array_of_polynomials(
+  self_ : Value,
+  an_array : Value,
+  parts_of_monomial~ : Value = Nil,
+  last_column_number~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun check-conversion -- ../share/affine/polya.lisp:472
-declare fn check_conversion(polynomial : Value, row : Value, table : Value) -> Value raise
+declare fn check_conversion(
+  polynomial : Value,
+  row : Value,
+  table : Value,
+) -> Value raise
 
 ///|
 /// defun pv-check-type-of-entries -- ../share/affine/polya.lisp:480
@@ -37866,7 +46801,12 @@ declare fn pv_set_up_hash_tables(self_ : Value) -> Value raise
 
 ///|
 /// defun $my_sum -- ../share/affine/polya.lisp:504
-declare fn d_my_sum(quote_form : Value, quote_index : Value, start : Value, end? : Value = Nil) -> Value raise
+declare fn d_my_sum(
+  quote_form : Value,
+  quote_index : Value,
+  start : Value,
+  end~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $list_dot -- ../share/affine/polya.lisp:520
@@ -37878,7 +46818,9 @@ declare fn permutations(a_list : Value, size? : Value) -> Value raise
 
 ///|
 /// defun sign-of-permutation -- ../share/affine/polya.lisp:537
-declare fn sign_of_permutation(perm_of_first_n_non_negative_integers : Value) -> Value raise
+declare fn sign_of_permutation(
+  perm_of_first_n_non_negative_integers : Value,
+) -> Value raise
 
 ///|
 /// defun nsign-of-permutation -- ../share/affine/polya.lisp:541
@@ -37918,11 +46860,19 @@ declare fn initial_sublist(lista : Value, biglist : Value) -> Value raise
 
 ///|
 /// defun $replace_the_pattern -- ../share/affine/polya.lisp:605
-declare fn d_replace_the_pattern(adp : Value, pattern : Value, replacement : Value) -> Value raise
+declare fn d_replace_the_pattern(
+  adp : Value,
+  pattern : Value,
+  replacement : Value,
+) -> Value raise
 
 ///|
 /// defun dotsimp-one-term -- ../share/affine/polya.lisp:620
-declare fn dotsimp_one_term(monom : Value, coeff : Value, ignor : Value) -> Value raise
+declare fn dotsimp_one_term(
+  monom : Value,
+  coeff : Value,
+  ignor : Value,
+) -> Value raise
 
 ///|
 /// defun dotsimp-atom -- ../share/affine/polya.lisp:623
@@ -38010,7 +46960,11 @@ declare fn d_my_coeff(f : Value, x : Value) -> Value raise
 
 ///|
 /// defun $ncoeff -- ../share/affine/polya.lisp:1007
-declare fn d_ncoeff(f : Value, x : Value, exponent? : Value = Fix(1L)) -> Value raise
+declare fn d_ncoeff(
+  f : Value,
+  x : Value,
+  exponent~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun $matrix_equationp -- ../share/affine/polya.lisp:1043
@@ -38018,11 +46972,18 @@ declare fn d_matrix_equationp(expr : Value) -> Value raise
 
 ///|
 /// defun $extract_linear_equations -- ../share/affine/polya.lisp:1050
-declare fn d_extract_linear_equations(equations : Value, independent_monomials? : Value) -> Value raise
+declare fn d_extract_linear_equations(
+  equations : Value,
+  independent_monomials? : Value,
+) -> Value raise
 
 ///|
 /// defun extract-linear-equations -- ../share/affine/polya.lisp:1091
-declare fn extract_linear_equations(list_eqns : Value, tem? : Value = Nil, all_ind_mons? : Value = Nil) -> Value raise
+declare fn extract_linear_equations(
+  list_eqns : Value,
+  tem~ : Value = Nil,
+  all_ind_mons~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun member-even -- ../share/affine/polya.lisp:1112
@@ -38113,7 +47074,11 @@ declare fn d_sump(x : Value) -> Value raise
 
 ///|
 /// defun $nc_coeff -- ../share/affine/polya.lisp:1456
-declare fn d_nc_coeff(expr : Value, monom : Value, deg? : Value = Fix(1L)) -> Value raise
+declare fn d_nc_coeff(
+  expr : Value,
+  monom : Value,
+  deg~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun number-and-zerop -- ../share/affine/polya.lisp:1487
@@ -38125,11 +47090,19 @@ declare fn ncsimp(expr : Value) -> Value raise
 
 ///|
 /// defun $independent_linsolve -- ../share/affine/polya.lisp:1543
-declare fn d_independent_linsolve(eqns : Value, independent_monomials : Value, unknowns? : Value = Nil) -> Value raise
+declare fn d_independent_linsolve(
+  eqns : Value,
+  independent_monomials : Value,
+  unknowns~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $extr_eqns -- ../share/affine/polya.lisp:1551
-declare fn d_extr_eqns(eqns : Value, independent_monomials : Value, unknowns? : Value = Nil) -> Value raise
+declare fn d_extr_eqns(
+  eqns : Value,
+  independent_monomials : Value,
+  unknowns~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $nc_coefficients -- ../share/affine/polya.lisp:1556
@@ -38154,7 +47127,10 @@ declare fn create_list2(form : Value, l : Value) -> Value raise
 ///|
 /// defun $general_sum -- ../share/affine/polya.lisp:1604
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn d_general_sum(terms : Value, coefficients? : Value = Nil) -> (Value, Value) raise
+declare fn d_general_sum(
+  terms : Value,
+  coefficients~ : Value = Nil,
+) -> (Value, Value) raise
 
 ///|
 /// defun a-less -- ../share/affine/polya.lisp:1616
@@ -38162,11 +47138,17 @@ declare fn a_less(u : Value, v : Value) -> Value raise
 
 ///|
 /// defun degree -- ../share/affine/polya.lisp:1647
-declare fn degree(a_list : Value, type_of_weight? : Value = q_kw_weight) -> Value raise
+declare fn degree(
+  a_list : Value,
+  type_of_weight~ : Value = q_kw_weight,
+) -> Value raise
 
 ///|
 /// defun $commutative_dot_monomials -- ../share/affine/polya.lisp:1657
-declare fn d_commutative_dot_monomials(a_list : Value, degree : Value) -> Value raise
+declare fn d_commutative_dot_monomials(
+  a_list : Value,
+  degree : Value,
+) -> Value raise
 
 ///|
 /// defun $declare_scalar_list -- ../share/affine/polya.lisp:1662
@@ -38186,7 +47168,11 @@ declare fn d_constant_term(expr : Value, variables : Value) -> Value raise
 
 ///|
 /// defun pv-get-rows-from-macsyma-equations-and-variables -- ../share/affine/polya.lisp:1718
-declare fn pv_get_rows_from_macsyma_equations_and_variables(self_ : Value, equations : Value, the_variables : Value) -> Value raise
+declare fn pv_get_rows_from_macsyma_equations_and_variables(
+  self_ : Value,
+  equations : Value,
+  the_variables : Value,
+) -> Value raise
 
 ///|
 /// defun fast-linsolve -- ../share/affine/polya.lisp:1831
@@ -38194,7 +47180,7 @@ declare fn fast_linsolve(poly_eqns : Value, variables : Value) -> Value raise
 
 ///|
 /// defun $fast_linsolve -- ../share/affine/polya.lisp:1853
-declare fn d_fast_linsolve(eqn : Value, variables? : Value = Nil) -> Value raise
+declare fn d_fast_linsolve(eqn : Value, variables~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $nexp -- ../share/affine/polya.lisp:1878
@@ -38214,7 +47200,11 @@ declare fn replace_dot_simplifications(expr : Value) -> Value raise
 
 ///|
 /// defun test_pattern -- ../share/affine/polya.lisp:1908
-declare fn test_pattern(adp : Value, pattern : Value, replacement : Value) -> Value raise
+declare fn test_pattern(
+  adp : Value,
+  pattern : Value,
+  replacement : Value,
+) -> Value raise
 
 ///|
 /// defun $nsdot -- ../share/affine/polya.lisp:1919
@@ -38230,7 +47220,9 @@ declare fn tail_alphalessp(x : Value, y : Value) -> Value raise
 
 ///|
 /// defun unreplaced-monomials-in-dot-simplifications -- ../share/affine/polya.lisp:1941
-declare fn unreplaced_monomials_in_dot_simplifications(macsyma_list? : Value) -> Value raise
+declare fn unreplaced_monomials_in_dot_simplifications(
+  macsyma_list? : Value,
+) -> Value raise
 
 ///|
 /// defun ordered-sublist -- ../share/affine/polya.lisp:1955
@@ -38242,7 +47234,11 @@ declare fn d_set_dot_simplifications(l : Value) -> Value raise
 
 ///|
 /// defun $generate_array_of_relations -- ../share/affine/polya.lisp:1994
-declare fn d_generate_array_of_relations(variables : Value, degree : Value, relations : Value) -> Value raise
+declare fn d_generate_array_of_relations(
+  variables : Value,
+  degree : Value,
+  relations : Value,
+) -> Value raise
 
 ///|
 /// defun $find_rank -- ../share/affine/polya.lisp:2031
@@ -38250,7 +47246,9 @@ declare fn d_find_rank(nc_polynomials : Value) -> Value raise
 
 ///|
 /// defun $find_simplifications -- ../share/affine/polya.lisp:2039
-declare fn d_find_simplifications(nc_polynomial_relations : Value) -> Value raise
+declare fn d_find_simplifications(
+  nc_polynomial_relations : Value,
+) -> Value raise
 
 ///|
 /// defun join-arrays -- ../share/affine/polya.lisp:2045
@@ -38258,15 +47256,23 @@ declare fn join_arrays(l : Value) -> Value raise
 
 ///|
 /// defun $com -- ../share/affine/polya.lisp:2057
-declare fn d_com(x : Value, y : Value, zet? : Value = Fix(1L)) -> Value raise
+declare fn d_com(x : Value, y : Value, zet~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defun set-up-graded-relations -- ../share/affine/polya.lisp:2070
-declare fn set_up_graded_relations(the_variables : Value, deg : Value, new_relations : Value) -> Value raise
+declare fn set_up_graded_relations(
+  the_variables : Value,
+  deg : Value,
+  new_relations : Value,
+) -> Value raise
 
 ///|
 /// defun $find_central_elements -- ../share/affine/polya.lisp:2094
-declare fn d_find_central_elements(variables : Value, degree : Value, relations? : Value) -> Value raise
+declare fn d_find_central_elements(
+  variables : Value,
+  degree : Value,
+  relations? : Value,
+) -> Value raise
 
 ///|
 /// defun pv-get-basis -- ../share/affine/polya.lisp:2134
@@ -38274,7 +47280,11 @@ declare fn pv_get_basis(self_ : Value) -> Value raise
 
 ///|
 /// defun $express_in_terms_of_basis -- ../share/affine/polya.lisp:2158
-declare fn d_express_in_terms_of_basis(variables : Value, form : Value, relations? : Value) -> Value raise
+declare fn d_express_in_terms_of_basis(
+  variables : Value,
+  form : Value,
+  relations? : Value,
+) -> Value raise
 
 ///|
 /// defun $test -- ../share/affine/polya.lisp:2176
@@ -38282,11 +47292,18 @@ declare fn d_test(d_generators : Value) -> Value raise
 
 ///|
 /// defun $find_rank_of_relations -- ../share/affine/polya.lisp:2178
-declare fn d_find_rank_of_relations(var_ : Value, deg : Value, relat? : Value) -> Value raise
+declare fn d_find_rank_of_relations(
+  var_ : Value,
+  deg : Value,
+  relat? : Value,
+) -> Value raise
 
 ///|
 /// defun $nc_degree -- ../share/affine/polya.lisp:2183
-declare fn d_nc_degree(f : Value, type_of_weight? : Value = q_kw_weight) -> Value raise
+declare fn d_nc_degree(
+  f : Value,
+  type_of_weight~ : Value = q_kw_weight,
+) -> Value raise
 
 ///|
 /// defun free-ncmul -- ../share/affine/polya.lisp:2225
@@ -38294,11 +47311,18 @@ declare fn free_ncmul(l : Value) -> Value raise
 
 ///|
 /// defun $mono -- ../share/affine/polya.lisp:2229
-declare fn d_mono(variables : Value, n : Value, reset? : Value = Nil) -> Value raise
+declare fn d_mono(
+  variables : Value,
+  n : Value,
+  reset~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $separate_parameters -- ../share/affine/polya.lisp:2385
-declare fn d_separate_parameters(expression : Value, parameters : Value) -> Value raise
+declare fn d_separate_parameters(
+  expression : Value,
+  parameters : Value,
+) -> Value raise
 
 ///|
 /// defun pv-clean-up -- ../share/affine/polya.lisp:2403
@@ -38306,23 +47330,42 @@ declare fn pv_clean_up(self_ : Value) -> Value raise
 
 ///|
 /// defun $find_relation -- ../share/affine/polya.lisp:2412
-declare fn d_find_relation(variables : Value, degree : Value, monoms : Value, relations? : Value) -> Value raise
+declare fn d_find_relation(
+  variables : Value,
+  degree : Value,
+  monoms : Value,
+  relations? : Value,
+) -> Value raise
 
 ///|
 /// defun $determinant_of_equations -- ../share/affine/polya.lisp:2448
-declare fn d_determinant_of_equations(eqn : Value, variables? : Value = Nil) -> Value raise
+declare fn d_determinant_of_equations(
+  eqn : Value,
+  variables~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $special_find_central_elements -- ../share/affine/polya.lisp:2470
-declare fn d_special_find_central_elements(vari : Value, deg : Value, infinites : Value) -> Value raise
+declare fn d_special_find_central_elements(
+  vari : Value,
+  deg : Value,
+  infinites : Value,
+) -> Value raise
 
 ///|
 /// defun $solve_nc_coefficients -- ../share/affine/polya.lisp:2497
-declare fn d_solve_nc_coefficients(d_list_eqns : Value, variable_strings : Value) -> Value raise
+declare fn d_solve_nc_coefficients(
+  d_list_eqns : Value,
+  variable_strings : Value,
+) -> Value raise
 
 ///|
 /// defun gencoeff -- ../share/affine/polya.lisp:2503
-declare fn gencoeff(form : Value, mon : Value, vars_to_exclude? : Value) -> Value raise
+declare fn gencoeff(
+  form : Value,
+  mon : Value,
+  vars_to_exclude? : Value,
+) -> Value raise
 
 ///|
 /// defun poly-data-from-nc-matrix -- ../share/affine/polya.lisp:2513
@@ -38354,7 +47397,12 @@ declare fn d_nc_matrix_quotient(mat1 : Value, modulo_mat : Value) -> Value raise
 
 ///|
 /// defun tilde-q-fsh -- ../share/affine/compat.lisp:9
-declare fn tilde_q_fsh(stream : Value, arg : Value, colonp : Value, at_p : Value) -> Value raise
+declare fn tilde_q_fsh(
+  stream : Value,
+  arg : Value,
+  colonp : Value,
+  at_p : Value,
+) -> Value raise
 
 ///|
 /// defun nn+ -- ../share/affine/modsimp.lisp:10
@@ -38374,7 +47422,11 @@ declare fn matrix_column(mat : Value, n : Value) -> Value raise
 
 ///|
 /// defun $find_kernel -- ../share/affine/modsimp.lisp:120
-declare fn d_find_kernel(in_deg : Value, matrix : Value, multiply_on_left? : Value = Nil) -> Value raise
+declare fn d_find_kernel(
+  in_deg : Value,
+  matrix : Value,
+  multiply_on_left~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $find_basis -- ../share/affine/modsimp.lisp:154
@@ -38391,7 +47443,11 @@ declare fn replace_parameters_by(expr : Value, prefix : Value) -> Value raise
 
 ///|
 /// defun $leftsocle -- ../share/affine/modsimp.lisp:182
-declare fn d_leftsocle(in_degree : Value, module_relations : Value, rad : Value) -> Value raise
+declare fn d_leftsocle(
+  in_degree : Value,
+  module_relations : Value,
+  rad : Value,
+) -> Value raise
 
 ///|
 /// defun $try_bezout -- ../share/affine/modsimp.lisp:223
@@ -38399,11 +47455,21 @@ declare fn d_try_bezout(f : Value, g : Value, linears? : Value) -> Value raise
 
 ///|
 /// defun $intersect_principals_variety -- ../share/affine/modsimp.lisp:246
-declare fn d_intersect_principals_variety(d_f1 : Value, d_f2 : Value, in_deg : Value, in_free_ring? : Value = Nil) -> Value raise
+declare fn d_intersect_principals_variety(
+  d_f1 : Value,
+  d_f2 : Value,
+  in_deg : Value,
+  in_free_ring~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $intersect_principals -- ../share/affine/modsimp.lisp:257
-declare fn d_intersect_principals(d_f1 : Value, d_f2 : Value, in_deg : Value, modulo_free_ring? : Value = Nil) -> Value raise
+declare fn d_intersect_principals(
+  d_f1 : Value,
+  d_f2 : Value,
+  in_deg : Value,
+  modulo_free_ring~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun module-monom-must-replacep -- ../share/affine/modsimp.lisp:285
@@ -38423,7 +47489,11 @@ declare fn module_simp(fun : Value) -> Value raise
 
 ///|
 /// defun delete-from-simps -- ../share/affine/modsimp.lisp:339
-declare fn delete_from_simps(simps : Value, mon : Value, repl : Value) -> Value raise
+declare fn delete_from_simps(
+  simps : Value,
+  mon : Value,
+  repl : Value,
+) -> Value raise
 
 ///|
 /// defun make-relation -- ../share/affine/modsimp.lisp:368
@@ -38439,7 +47509,12 @@ declare fn module_and_dot_simp(pol : Value) -> Value raise
 
 ///|
 /// defun gen-dot-check-associative -- ../share/affine/modsimp.lisp:398
-declare fn gen_dot_check_associative(a : Value, b : Value, c : Value, simplifier? : Value = q_module_and_dot_simp) -> Value raise
+declare fn gen_dot_check_associative(
+  a : Value,
+  b : Value,
+  c : Value,
+  simplifier~ : Value = q_module_and_dot_simp,
+) -> Value raise
 
 ///|
 /// defun coerce-nctimes -- ../share/affine/modsimp.lisp:432
@@ -38455,7 +47530,11 @@ declare fn d_firstn_ncdegree(mon : Value, n : Value) -> Value raise
 
 ///|
 /// defun $find_right_lap -- ../share/affine/modsimp.lisp:481
-declare fn d_find_right_lap(left : Value, right : Value, tot_deg : Value) -> Value raise
+declare fn d_find_right_lap(
+  left : Value,
+  right : Value,
+  tot_deg : Value,
+) -> Value raise
 
 ///|
 /// defun initial-seg -- ../share/affine/modsimp.lisp:541
@@ -38494,7 +47573,10 @@ declare fn ratl_function_id(number_or_rational_function : Value) -> Value raise
 ///|
 /// defun type-ii-simp -- ../share/affine/modsimp.lisp:663
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn type_ii_simp(from_deg : Value, to_deg : Value) -> (Value, Value) raise
+declare fn type_ii_simp(
+  from_deg : Value,
+  to_deg : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun fake-header -- ../share/affine/modsimp.lisp:717
@@ -38506,7 +47588,10 @@ declare fn d_modsimp(form : Value) -> Value raise
 
 ///|
 /// defun $cyclic_module_basis -- ../share/affine/modsimp.lisp:730
-declare fn d_cyclic_module_basis(degree : Value, variables? : Value) -> Value raise
+declare fn d_cyclic_module_basis(
+  degree : Value,
+  variables? : Value,
+) -> Value raise
 
 ///|
 /// defun $module_replacements -- ../share/affine/modsimp.lisp:733
@@ -38518,7 +47603,10 @@ declare fn d_module_dimensions(to_n : Value, variables? : Value) -> Value raise
 
 ///|
 /// defun $set_up_module_simplifications -- ../share/affine/modsimp.lisp:762
-declare fn d_set_up_module_simplifications(relations : Value, to_deg? : Value = Nil) -> Value raise
+declare fn d_set_up_module_simplifications(
+  relations : Value,
+  to_deg~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $shift_sequence -- ../share/affine/modsimp.lisp:776
@@ -38526,7 +47614,11 @@ declare fn d_shift_sequence(seq : Value, n : Value) -> Value raise
 
 ///|
 /// defun $euler_sum -- ../share/affine/modsimp.lisp:783
-declare fn d_euler_sum(deg_seq : Value, size_of_module : Value, map_degs : Value) -> Value raise
+declare fn d_euler_sum(
+  deg_seq : Value,
+  size_of_module : Value,
+  map_degs : Value,
+) -> Value raise
 
 ///|
 /// defun $solve_sp -- ../share/affine/modsimp.lisp:795
@@ -38550,7 +47642,10 @@ declare fn zl_pairlis(a : Value, b : Value) -> Value raise
 
 ///|
 /// defun remove-common-factors -- ../share/affine/sheafa.lisp:265
-declare fn remove_common_factors(from_poly : Value, divisor : Value) -> Value raise
+declare fn remove_common_factors(
+  from_poly : Value,
+  divisor : Value,
+) -> Value raise
 
 ///|
 /// defun strings-search -- ../share/affine/sheafa.lisp:271
@@ -38578,11 +47673,18 @@ declare fn d_list_tableaux(length_ : Value, dimension : Value) -> Value raise
 
 ///|
 /// defun $sub_matrix -- ../share/affine/sheafa.lisp:337
-declare fn d_sub_matrix(mat : Value, rows_to_take : Value, cols_to_take : Value) -> Value raise
+declare fn d_sub_matrix(
+  mat : Value,
+  rows_to_take : Value,
+  cols_to_take : Value,
+) -> Value raise
 
 ///|
 /// defun $sub_matrix_columns -- ../share/affine/sheafa.lisp:349
-declare fn d_sub_matrix_columns(mat : Value, cols_to_take : Value) -> Value raise
+declare fn d_sub_matrix_columns(
+  mat : Value,
+  cols_to_take : Value,
+) -> Value raise
 
 ///|
 /// defun $plucker -- ../share/affine/sheafa.lisp:360
@@ -38598,7 +47700,11 @@ declare fn d_sort_solution_tree() -> Value raise
 
 ///|
 /// defun $dichotomy -- ../share/affine/sheafa.lisp:399
-declare fn d_dichotomy(polynomials : Value, dich : Value, add_to_tree? : Value = Nil) -> Value raise
+declare fn d_dichotomy(
+  polynomials : Value,
+  dich : Value,
+  add_to_tree~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun constant-term -- ../share/affine/sheafa.lisp:428
@@ -38606,7 +47712,11 @@ declare fn constant_term(poly : Value) -> Value raise
 
 ///|
 /// defun gone-prepared -- ../share/affine/sheafa.lisp:437
-declare fn gone_prepared(poly : Value, inequal? : Value = Fix(1L), linear_variables? : Value = Nil) -> Value raise
+declare fn gone_prepared(
+  poly : Value,
+  inequal~ : Value = Fix(1L),
+  linear_variables~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun degree-one-variables -- ../share/affine/sheafa.lisp:450
@@ -38614,23 +47724,43 @@ declare fn degree_one_variables(poly : Value) -> Value raise
 
 ///|
 /// defun one-prepared -- ../share/affine/sheafa.lisp:455
-declare fn one_prepared(poly : Value, linear_variables? : Value = Nil) -> Value raise
+declare fn one_prepared(
+  poly : Value,
+  linear_variables~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun gm-all-prepared -- ../share/affine/sheafa.lisp:495
-declare fn gm_all_prepared(poly : Value, m? : Value = Nil, inequal? : Value = Fix(1L), linear_variables? : Value = Nil) -> Value raise
+declare fn gm_all_prepared(
+  poly : Value,
+  m~ : Value = Nil,
+  inequal~ : Value = Fix(1L),
+  linear_variables~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun gm-prepared -- ../share/affine/sheafa.lisp:521
-declare fn gm_prepared(poly : Value, m? : Value = Nil, inequal? : Value = Fix(1L), linear_variables? : Value = Nil) -> Value raise
+declare fn gm_prepared(
+  poly : Value,
+  m~ : Value = Nil,
+  inequal~ : Value = Fix(1L),
+  linear_variables~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun m-prepared -- ../share/affine/sheafa.lisp:546
-declare fn m_prepared(poly : Value, m? : Value = Nil, linear_variables? : Value = Nil) -> Value raise
+declare fn m_prepared(
+  poly : Value,
+  m~ : Value = Nil,
+  linear_variables~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun non-constant-factors -- ../share/affine/sheafa.lisp:563
-declare fn non_constant_factors(poly : Value, invert? : Value = Nil) -> Value raise
+declare fn non_constant_factors(
+  poly : Value,
+  invert~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun gen-ptimes -- ../share/affine/sheafa.lisp:575
@@ -38638,7 +47768,10 @@ declare fn gen_ptimes(l : Value) -> Value raise
 
 ///|
 /// defun find-good-dichotomy -- ../share/affine/sheafa.lisp:581
-declare fn find_good_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn find_good_dichotomy(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun order-dichotomy -- ../share/affine/sheafa.lisp:664
@@ -38646,15 +47779,27 @@ declare fn order_dichotomy(dich : Value) -> Value raise
 
 ///|
 /// defun any-linearp -- ../share/affine/sheafa.lisp:710
-declare fn any_linearp(f : Value, g : Value, variables_to_exclude? : Value = Nil, among_variables? : Value = Nil) -> Value raise
+declare fn any_linearp(
+  f : Value,
+  g : Value,
+  variables_to_exclude~ : Value = Nil,
+  among_variables~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun any-invertible-leading-coefficient -- ../share/affine/sheafa.lisp:719
-declare fn any_invertible_leading_coefficient(f : Value, g : Value) -> Value raise
+declare fn any_invertible_leading_coefficient(
+  f : Value,
+  g : Value,
+) -> Value raise
 
 ///|
 /// defun invertible-leading-coefficient -- ../share/affine/sheafa.lisp:732
-declare fn invertible_leading_coefficient(poly : Value, var_ : Value, inequal : Value) -> Value raise
+declare fn invertible_leading_coefficient(
+  poly : Value,
+  var_ : Value,
+  inequal : Value,
+) -> Value raise
 
 ///|
 /// defun plength-order -- ../share/affine/sheafa.lisp:735
@@ -38662,7 +47807,13 @@ declare fn plength_order(u : Value, v : Value) -> Value raise
 
 ///|
 /// defun replace-functions -- ../share/affine/sheafa.lisp:757
-declare fn replace_functions(list_to_replace : Value, f : Value, var_ : Value, general_leading_cof? : Value = Nil, invertible_g? : Value = Fix(1L)) -> Value raise
+declare fn replace_functions(
+  list_to_replace : Value,
+  f : Value,
+  var_ : Value,
+  general_leading_cof~ : Value = Nil,
+  invertible_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun any-gm-prepared -- ../share/affine/sheafa.lisp:782
@@ -38674,7 +47825,12 @@ declare fn check_for_gm_prepared(list_eqns : Value, gg : Value) -> Value raise
 
 ///|
 /// defun ldata-simplifications -- ../share/affine/sheafa.lisp:824
-declare fn ldata_simplifications(ldata : Value, open_g? : Value = Fix(1L), error_check_containments? : Value = Nil, recursive_p? : Value = Nil) -> Value raise
+declare fn ldata_simplifications(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+  error_check_containments~ : Value = Nil,
+  recursive_p~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun any-irreducible -- ../share/affine/sheafa.lisp:946
@@ -38686,7 +47842,11 @@ declare fn leading_cof(poly : Value, var_ : Value) -> Value raise
 
 ///|
 /// defun find-variable-with-simple-lc -- ../share/affine/sheafa.lisp:955
-declare fn find_variable_with_simple_lc(f : Value, fns : Value, gg : Value) -> Value raise
+declare fn find_variable_with_simple_lc(
+  f : Value,
+  fns : Value,
+  gg : Value,
+) -> Value raise
 
 ///|
 /// defun ldata-unused -- ../share/affine/sheafa.lisp:962
@@ -38694,7 +47854,10 @@ declare fn ldata_unused(ld : Value) -> Value raise
 
 ///|
 /// defun make-dichotomy -- ../share/affine/sheafa.lisp:1059
-declare fn make_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn make_dichotomy(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun order-variables-by-occurence -- ../share/affine/sheafa.lisp:1145
@@ -38702,7 +47865,11 @@ declare fn order_variables_by_occurence(list_eqns : Value) -> Value raise
 
 ///|
 /// defun simp-lead -- ../share/affine/sheafa.lisp:1160
-declare fn simp_lead(eqns : Value, open_g? : Value = Fix(1L), variables? : Value = Nil) -> Value raise
+declare fn simp_lead(
+  eqns : Value,
+  open_g~ : Value = Fix(1L),
+  variables~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun test-simp-lead -- ../share/affine/sheafa.lisp:1177
@@ -38710,15 +47877,26 @@ declare fn test_simp_lead(eqns : Value) -> Value raise
 
 ///|
 /// defun simp-lead1 -- ../share/affine/sheafa.lisp:1188
-declare fn simp_lead1(eqns : Value, open_g? : Value = Fix(1L), variables? : Value = Nil) -> Value raise
+declare fn simp_lead1(
+  eqns : Value,
+  open_g~ : Value = Fix(1L),
+  variables~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun affine-open -- ../share/affine/sheafa.lisp:1244
-declare fn affine_open(list_vars : Value, inequal? : Value = Fix(1L)) -> Value raise
+declare fn affine_open(
+  list_vars : Value,
+  inequal~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun construct-pre-ldata-sheaves -- ../share/affine/sheafa.lisp:1258
-declare fn construct_pre_ldata_sheaves(s_var? : Value = Nil, data? : Value = Nil, opens? : Value = Nil) -> Value raise
+declare fn construct_pre_ldata_sheaves(
+  s_var~ : Value = Nil,
+  data~ : Value = Nil,
+  opens~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun grobner-remember -- ../share/affine/sheafa.lisp:1278
@@ -38727,11 +47905,21 @@ declare fn grobner_remember(basis : Value) -> Value raise
 ///|
 /// defun variety-ldata-subset -- ../share/affine/sheafa.lisp:1307
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn variety_ldata_subset(ld1 : Value, ld2 : Value, open_g? : Value = Fix(1L), ignore_ldata_inequalities? : Value = Nil) -> (Value, Value) raise
+declare fn variety_ldata_subset(
+  ld1 : Value,
+  ld2 : Value,
+  open_g~ : Value = Fix(1L),
+  ignore_ldata_inequalities~ : Value = Nil,
+) -> (Value, Value) raise
 
 ///|
 /// defun delete-redundant-ldata -- ../share/affine/sheafa.lisp:1402
-declare fn delete_redundant_ldata(list_ld : Value, open_g? : Value = Fix(1L), gg? : Value = Fix(1L), ignore_ldata_inequalities? : Value = Nil) -> Value raise
+declare fn delete_redundant_ldata(
+  list_ld : Value,
+  open_g~ : Value = Fix(1L),
+  gg~ : Value = Fix(1L),
+  ignore_ldata_inequalities~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun describe-ldata -- ../share/affine/sheafa.lisp:1431
@@ -38751,7 +47939,7 @@ declare fn d_list_irreducible_factors(poly : Value) -> Value raise
 
 ///|
 /// defun $show_solution_tree -- ../share/affine/sheafa.lisp:1501
-declare fn d_show_solution_tree(full_format? : Value = Nil) -> Value raise
+declare fn d_show_solution_tree(full_format~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $eliminate_nonzero_factors -- ../share/affine/sheafa.lisp:1515
@@ -38759,15 +47947,27 @@ declare fn d_eliminate_nonzero_factors(system : Value, l : Value) -> Value raise
 
 ///|
 /// defun $cancel_factors_and_denominators -- ../share/affine/sheafa.lisp:1525
-declare fn d_cancel_factors_and_denominators(variety : Value, factors_to_elim : Value, homogeneous? : Value = Nil) -> Value raise
+declare fn d_cancel_factors_and_denominators(
+  variety : Value,
+  factors_to_elim : Value,
+  homogeneous~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $blowup_chart -- ../share/affine/sheafa.lisp:1583
-declare fn d_blowup_chart(chart : Value, variety : Value, homogeneous? : Value = Nil) -> Value raise
+declare fn d_blowup_chart(
+  chart : Value,
+  variety : Value,
+  homogeneous~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun my-minor -- ../share/affine/sheafa.lisp:1609
-declare fn my_minor(mat : Value, rows_to_take : Value, cols_to_take : Value) -> Value raise
+declare fn my_minor(
+  mat : Value,
+  rows_to_take : Value,
+  cols_to_take : Value,
+) -> Value raise
 
 ///|
 /// defun $wedge_matrix -- ../share/affine/sheafa.lisp:1612
@@ -38775,7 +47975,11 @@ declare fn d_wedge_matrix(mat : Value, n : Value) -> Value raise
 
 ///|
 /// defun $sublis_and_add -- ../share/affine/sheafa.lisp:1623
-declare fn d_sublis_and_add(eqns : Value, expr : Value, elimin : Value) -> Value raise
+declare fn d_sublis_and_add(
+  eqns : Value,
+  expr : Value,
+  elimin : Value,
+) -> Value raise
 
 ///|
 /// defun $remove_linears -- ../share/affine/sheafa.lisp:1671
@@ -38791,19 +47995,32 @@ declare fn may_invertp(poly : Value, invertible_poly : Value) -> Value raise
 
 ///|
 /// defun poly-linearp -- ../share/affine/sheafa.lisp:1765
-declare fn poly_linearp(poly : Value, var_ : Value, may_invert : Value) -> Value raise
+declare fn poly_linearp(
+  poly : Value,
+  var_ : Value,
+  may_invert : Value,
+) -> Value raise
 
 ///|
 /// defun remove-linears -- ../share/affine/sheafa.lisp:1780
-declare fn remove_linears(eqns : Value, may_invert? : Value = Fix(1L)) -> Value raise
+declare fn remove_linears(
+  eqns : Value,
+  may_invert~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun $ritt_set -- ../share/affine/sheafa.lisp:1797
-declare fn d_ritt_set(ideal_generators : Value, may_invert? : Value = Fix(1L)) -> Value raise
+declare fn d_ritt_set(
+  ideal_generators : Value,
+  may_invert~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun eliminate-factors -- ../share/affine/sheafa.lisp:1841
-declare fn eliminate_factors(good : Value, factors_to_elim : Value) -> Value raise
+declare fn eliminate_factors(
+  good : Value,
+  factors_to_elim : Value,
+) -> Value raise
 
 ///|
 /// defun header-fake -- ../share/affine/sheafa.lisp:1850
@@ -38851,12 +48068,20 @@ declare fn new_testdivide(f : Value, g : Value) -> Value raise
 
 ///|
 /// defun eliminate-highest-power-dividing-homogeneously -- ../share/affine/sheafa.lisp:2015
-declare fn eliminate_highest_power_dividing_homogeneously(list_fns : Value, divisor : Value, highest_deg? : Value = Fix(10000L)) -> Value raise
+declare fn eliminate_highest_power_dividing_homogeneously(
+  list_fns : Value,
+  divisor : Value,
+  highest_deg~ : Value = Fix(10000L),
+) -> Value raise
 
 ///|
 /// defun sort-remember -- ../share/affine/sheafa.lisp:2049
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn sort_remember(list_ : Value, predicate : Value, key? : Value = Nil) -> (Value, Value) raise
+declare fn sort_remember(
+  list_ : Value,
+  predicate : Value,
+  key~ : Value = Nil,
+) -> (Value, Value) raise
 
 ///|
 /// defun un-sort -- ../share/affine/sheafa.lisp:2059
@@ -38869,7 +48094,13 @@ declare fn sort_by_ordering(list_ : Value, ordering : Value) -> Value raise
 ///|
 /// defun copy-sort -- ../share/affine/sheafa.lisp:2069
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn copy_sort(list_ : Value, predicate : Value, key? : Value = Nil, slow_key? : Value = Nil, remember? : Value = Nil) -> (Value, Value) raise
+declare fn copy_sort(
+  list_ : Value,
+  predicate : Value,
+  key~ : Value = Nil,
+  slow_key~ : Value = Nil,
+  remember~ : Value = Nil,
+) -> (Value, Value) raise
 
 ///|
 /// defun eliminate-common-factors -- ../share/affine/sheafa.lisp:2081
@@ -38925,7 +48156,10 @@ declare fn describe_pls(pls : Value) -> Value raise
 
 ///|
 /// defun make-component-history -- ../share/affine/sheafa.lisp:2310
-declare fn make_component_history(pls : Value, add_to_open_history? : Value = t) -> Value raise
+declare fn make_component_history(
+  pls : Value,
+  add_to_open_history~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun zopen-dim -- ../share/affine/sheafa.lisp:2326
@@ -38933,7 +48167,11 @@ declare fn zopen_dim(zop : Value) -> Value raise
 
 ///|
 /// defun point-of-tensors -- ../share/affine/dim-3.lisp:10
-declare fn point_of_tensors(special_tensor : Value, standard_tensor : Value, nc_monomials? : Value) -> Value raise
+declare fn point_of_tensors(
+  special_tensor : Value,
+  standard_tensor : Value,
+  nc_monomials? : Value,
+) -> Value raise
 
 ///|
 /// defun gen-matrix-rows -- ../share/affine/dim-3.lisp:26
@@ -38941,11 +48179,19 @@ declare fn gen_matrix_rows(mat : Value) -> Value raise
 
 ///|
 /// defun point-of-algebras -- ../share/affine/dim-3.lisp:31
-declare fn point_of_algebras(special_tensor : Value, standard_tensor : Value, q : Value, standard_q : Value) -> Value raise
+declare fn point_of_algebras(
+  special_tensor : Value,
+  standard_tensor : Value,
+  q : Value,
+  standard_q : Value,
+) -> Value raise
 
 ///|
 /// defun $dimensions_for_replacements -- ../share/affine/dim-3.lisp:38
-declare fn d_dimensions_for_replacements(d_repl_list : Value, degree? : Value = Fix(7L)) -> Value raise
+declare fn d_dimensions_for_replacements(
+  d_repl_list : Value,
+  degree~ : Value = Fix(7L),
+) -> Value raise
 
 ///|
 /// defun $normalizing_element_p -- ../share/affine/dim-3.lisp:49
@@ -38961,7 +48207,12 @@ declare fn collect_atoms1(tree : Value, pred : Value) -> Value raise
 
 ///|
 /// defun $find_coefficients_for_linear_combination -- ../share/affine/dim-3.lisp:79
-declare fn d_find_coefficients_for_linear_combination(items : Value, in_terms_of : Value, monoms : Value, cofs? : Value) -> Value raise
+declare fn d_find_coefficients_for_linear_combination(
+  items : Value,
+  in_terms_of : Value,
+  monoms : Value,
+  cofs? : Value,
+) -> Value raise
 
 ///|
 /// defun $generate_matrix -- ../share/affine/dim-3.lisp:95
@@ -38969,15 +48220,30 @@ declare fn d_generate_matrix(fun : Value, i : Value, j : Value) -> Value raise
 
 ///|
 /// defun gen-matrix-row-plus -- ../share/affine/dim-3.lisp:103
-declare fn gen_matrix_row_plus(row1 : Value, row2 : Value, row1_multiple? : Value = Nil, row2_multiple? : Value = Nil) -> Value raise
+declare fn gen_matrix_row_plus(
+  row1 : Value,
+  row2 : Value,
+  row1_multiple~ : Value = Nil,
+  row2_multiple~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $interchange_matrix_columns -- ../share/affine/dim-3.lisp:114
-declare fn d_interchange_matrix_columns(matrix : Value, i : Value, j : Value, copy_? : Value = Nil) -> Value raise
+declare fn d_interchange_matrix_columns(
+  matrix : Value,
+  i : Value,
+  j : Value,
+  copy_~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $interchange_matrix_rows -- ../share/affine/dim-3.lisp:125
-declare fn d_interchange_matrix_rows(matrix : Value, i : Value, j : Value, copy_? : Value = Nil) -> Value raise
+declare fn d_interchange_matrix_rows(
+  matrix : Value,
+  i : Value,
+  j : Value,
+  copy_~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $multiply_row -- ../share/affine/dim-3.lisp:135
@@ -38993,11 +48259,20 @@ declare fn d_new_disrep(item : Value) -> Value raise
 
 ///|
 /// defun $symbol_matrix -- ../share/affine/dim-3.lisp:172
-declare fn d_symbol_matrix(symbol : Value, rows : Value, columns : Value) -> Value raise
+declare fn d_symbol_matrix(
+  symbol : Value,
+  rows : Value,
+  columns : Value,
+) -> Value raise
 
 ///|
 /// defun replace-symbols -- ../share/affine/dim-3.lisp:182
-declare fn replace_symbols(form : Value, containing_string : Value, prefix? : Value = Nil, replacements? : Value = Nil) -> Value raise
+declare fn replace_symbols(
+  form : Value,
+  containing_string : Value,
+  prefix~ : Value = Nil,
+  replacements~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun check-cases -- ../share/affine/dim-3.lisp:193
@@ -39005,11 +48280,19 @@ declare fn check_cases(roots_of_one : Value) -> Value raise
 
 ///|
 /// defun check-centrals -- ../share/affine/dim-3.lisp:203
-declare fn check_centrals(in_degree : Value, relations? : Value = Nil, set_up? : Value = Nil) -> Value raise
+declare fn check_centrals(
+  in_degree : Value,
+  relations~ : Value = Nil,
+  set_up~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $check_transpose_condition_2_1 -- ../share/affine/dim-3.lisp:213
-declare fn d_check_transpose_condition_2_1(mm : Value, q : Value, variables? : Value) -> Value raise
+declare fn d_check_transpose_condition_2_1(
+  mm : Value,
+  q : Value,
+  variables? : Value,
+) -> Value raise
 
 ///|
 /// defun $m_from_f -- ../share/affine/dim-3.lisp:217
@@ -39021,15 +48304,25 @@ declare fn d_diagonal(lis : Value) -> Value raise
 
 ///|
 /// defun $dim3_relations -- ../share/affine/dim-3.lisp:279
-declare fn d_dim3_relations(type_ : Value, number_variables : Value) -> Value raise
+declare fn d_dim3_relations(
+  type_ : Value,
+  number_variables : Value,
+) -> Value raise
 
 ///|
 /// defun $maybe_ldata_solve -- ../share/affine/dim-3.lisp:313
-declare fn d_maybe_ldata_solve(eqns : Value, inequality? : Value = Fix(1L), yes? : Value = Nil) -> Value raise
+declare fn d_maybe_ldata_solve(
+  eqns : Value,
+  inequality~ : Value = Fix(1L),
+  yes~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $normalizing_conditions -- ../share/affine/dim-3.lisp:327
-declare fn d_normalizing_conditions(deg_or_element : Value, auto_data? : Value = Nil) -> Value raise
+declare fn d_normalizing_conditions(
+  deg_or_element : Value,
+  auto_data~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $ldata_disrep -- ../share/affine/dim-3.lisp:353
@@ -39037,7 +48330,11 @@ declare fn d_ldata_disrep(lis : Value) -> Value raise
 
 ///|
 /// defun $linear_automorphism_group -- ../share/affine/dim-3.lisp:361
-declare fn d_linear_automorphism_group(relations? : Value, set_up_simps? : Value = Nil, variables? : Value) -> Value raise
+declare fn d_linear_automorphism_group(
+  relations? : Value,
+  set_up_simps~ : Value = Nil,
+  variables? : Value,
+) -> Value raise
 
 ///|
 /// defun $algebra_trace -- ../share/affine/dim-3.lisp:393
@@ -39058,7 +48355,11 @@ declare fn d_algebra_trace_matrix(basis : Value) -> (Value, Value, Value) raise
 
 ///|
 /// defun $trace_general_element -- ../share/affine/dim-3.lisp:438
-declare fn d_trace_general_element(elt_ : Value, basis : Value, basis_trace : Value) -> Value raise
+declare fn d_trace_general_element(
+  elt_ : Value,
+  basis : Value,
+  basis_trace : Value,
+) -> Value raise
 
 ///|
 /// defun maxima-matrix-from-array -- ../share/affine/dim-3.lisp:444
@@ -39066,7 +48367,11 @@ declare fn maxima_matrix_from_array(ar : Value) -> Value raise
 
 ///|
 /// defun make-pairing-function -- ../share/affine/dim-3.lisp:450
-declare fn make_pairing_function(domain : Value, range : Value, test_? : Value = q_alike) -> Value raise
+declare fn make_pairing_function(
+  domain : Value,
+  range : Value,
+  test_~ : Value = q_alike,
+) -> Value raise
 
 ///|
 /// defun apply-linear-function -- ../share/affine/dim-3.lisp:458
@@ -39074,16 +48379,25 @@ declare fn apply_linear_function(fn_ : Value, expr : Value) -> Value raise
 
 ///|
 /// defun dual-basis-element -- ../share/affine/dim-3.lisp:479
-declare fn dual_basis_element(number_of_element_in_basis : Value, trace_matrix : Value, basis? : Value) -> Value raise
+declare fn dual_basis_element(
+  number_of_element_in_basis : Value,
+  trace_matrix : Value,
+  basis? : Value,
+) -> Value raise
 
 ///|
 /// defun $linear_variables -- ../share/affine/dim-3.lisp:495
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn d_linear_variables(eqns : Value, constants? : Value = Nil) -> (Value, Value) raise
+declare fn d_linear_variables(
+  eqns : Value,
+  constants~ : Value = Nil,
+) -> (Value, Value) raise
 
 ///|
 /// defun $fast_linsolve_inconsistent_equations -- ../share/affine/dim-3.lisp:517
-declare fn d_fast_linsolve_inconsistent_equations(disrep? : Value = t) -> Value raise
+declare fn d_fast_linsolve_inconsistent_equations(
+  disrep~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun find-extra-conditions -- ../share/affine/dim-3.lisp:522
@@ -39107,7 +48421,7 @@ declare fn d_centralize_rels(lis1 : Value, lis2 : Value) -> Value raise
 
 ///|
 /// defun $set_up -- ../share/affine/dim-3.lisp:554
-declare fn d_set_up(rels : Value, n? : Value = Nil) -> Value raise
+declare fn d_set_up(rels : Value, n~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $half_quantum_rels -- ../share/affine/dim-3.lisp:563
@@ -39115,15 +48429,30 @@ declare fn d_half_quantum_rels(rel3 : Value, m : Value) -> Value raise
 
 ///|
 /// defun list-ordered-pairs-with-repeat-count -- ../share/affine/dim-3.lisp:592
-declare fn list_ordered_pairs_with_repeat_count(i : Value, j : Value, n : Value, nrepeats : Value) -> Value raise
+declare fn list_ordered_pairs_with_repeat_count(
+  i : Value,
+  j : Value,
+  n : Value,
+  nrepeats : Value,
+) -> Value raise
 
 ///|
 /// defun repeat-ok1 -- ../share/affine/dim-3.lisp:598
-declare fn repeat_ok1(i : Value, j : Value, lis : Value, nrepeats : Value) -> Value raise
+declare fn repeat_ok1(
+  i : Value,
+  j : Value,
+  lis : Value,
+  nrepeats : Value,
+) -> Value raise
 
 ///|
 /// defun list-ordered-pairs-with-repeat-count1 -- ../share/affine/dim-3.lisp:610
-declare fn list_ordered_pairs_with_repeat_count1(i : Value, j : Value, number_pairs : Value, number_repeats : Value) -> Value raise
+declare fn list_ordered_pairs_with_repeat_count1(
+  i : Value,
+  j : Value,
+  number_pairs : Value,
+  number_repeats : Value,
+) -> Value raise
 
 ///|
 /// defun extract_cof1 -- ../share/affine/dim-3.lisp:625
@@ -39131,7 +48460,10 @@ declare fn extract_cof1(f : Value, vars : Value) -> Value raise
 
 ///|
 /// defun $extract_linear_from_commutative -- ../share/affine/dim-3.lisp:634
-declare fn d_extract_linear_from_commutative(form : Value, vars : Value) -> Value raise
+declare fn d_extract_linear_from_commutative(
+  form : Value,
+  vars : Value,
+) -> Value raise
 
 ///|
 /// defun get-altq -- ../share/affine/polysmp.lisp:10
@@ -39155,11 +48487,19 @@ declare fn part_above1(poly : Value, monom : Value) -> Value raise
 
 ///|
 /// defun pcoeff -- ../share/affine/polysmp.lisp:105
-declare fn pcoeff(poly : Value, monom : Value, variables_to_exclude_from_cof? : Value) -> Value raise
+declare fn pcoeff(
+  poly : Value,
+  monom : Value,
+  variables_to_exclude_from_cof? : Value,
+) -> Value raise
 
 ///|
 /// defun pcoeff1 -- ../share/affine/polysmp.lisp:117
-declare fn pcoeff1(poly : Value, monom : Value, variables_to_exclude_from_cof? : Value) -> Value raise
+declare fn pcoeff1(
+  poly : Value,
+  monom : Value,
+  variables_to_exclude_from_cof? : Value,
+) -> Value raise
 
 ///|
 /// defun replacements -- ../share/affine/polysmp.lisp:151
@@ -39217,15 +48557,29 @@ declare fn deg_sequence(variables : Value, degrees : Value) -> Value raise
 
 ///|
 /// defun factor-out-monomial -- ../share/affine/polysmp.lisp:262
-declare fn factor_out_monomial(poly : Value, monomial_degs : Value, copy_ : Value) -> Value raise
+declare fn factor_out_monomial(
+  poly : Value,
+  monomial_degs : Value,
+  copy_ : Value,
+) -> Value raise
 
 ///|
 /// defun replace-monomial -- ../share/affine/polysmp.lisp:280
-declare fn replace_monomial(poly : Value, replacement : Value, monomial_degs : Value, part_above? : Value = Nil) -> Value raise
+declare fn replace_monomial(
+  poly : Value,
+  replacement : Value,
+  monomial_degs : Value,
+  part_above~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun replace-monomial-rat -- ../share/affine/polysmp.lisp:310
-declare fn replace_monomial_rat(poly : Value, replacement : Value, monomial_degs : Value, part_above? : Value = Nil) -> Value raise
+declare fn replace_monomial_rat(
+  poly : Value,
+  replacement : Value,
+  monomial_degs : Value,
+  part_above~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun maybe-ratreduce -- ../share/affine/polysmp.lisp:343
@@ -39237,15 +48591,26 @@ declare fn d_add_to_poly_simplifications(rat_monom : Value) -> Value raise
 
 ///|
 /// defun add-to-poly-simplifications -- ../share/affine/polysmp.lisp:355
-declare fn add_to_poly_simplifications(rat_monom : Value, simplify? : Value = t) -> Value raise
+declare fn add_to_poly_simplifications(
+  rat_monom : Value,
+  simplify~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun grobner-basis -- ../share/affine/polysmp.lisp:397
-declare fn grobner_basis(list_polys : Value, homogeneous? : Value = Nil) -> Value raise
+declare fn grobner_basis(
+  list_polys : Value,
+  homogeneous~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun ideal-subsetp -- ../share/affine/polysmp.lisp:415
-declare fn ideal_subsetp(id1 : Value, id2 : Value, verbose? : Value = t, reset_basis? : Value = t) -> Value raise
+declare fn ideal_subsetp(
+  id1 : Value,
+  id2 : Value,
+  verbose~ : Value = t,
+  reset_basis~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun $set_up_poly_simplifications -- ../share/affine/polysmp.lisp:425
@@ -39270,7 +48635,11 @@ declare fn sort_poly_simplifications() -> Value raise
 
 ///|
 /// defun check-simp -- ../share/affine/polysmp.lisp:463
-declare fn check_simp(a : Value, simped : Value, tag? : Value = q_simps_not_equal) -> Value raise
+declare fn check_simp(
+  a : Value,
+  simped : Value,
+  tag~ : Value = q_simps_not_equal,
+) -> Value raise
 
 ///|
 /// defun conclusionp -- ../share/affine/polysmp.lisp:467
@@ -39302,7 +48671,9 @@ declare fn basis_from_simps(simps? : Value) -> Value raise
 
 ///|
 /// defun convert-poly-simplifications-to-macsyma-form -- ../share/affine/polysmp.lisp:607
-declare fn convert_poly_simplifications_to_macsyma_form(simps : Value) -> Value raise
+declare fn convert_poly_simplifications_to_macsyma_form(
+  simps : Value,
+) -> Value raise
 
 ///|
 /// defun overlap-degree -- ../share/affine/polysmp.lisp:614
@@ -39342,7 +48713,15 @@ declare fn timedbasis(initial_time : Value) -> Value raise
 
 ///|
 /// defun check-overlaps -- ../share/affine/polysmp.lisp:663
-declare fn check_overlaps(deg : Value, reset? : Value = Nil, homogeneous? : Value = Nil, from_degree? : Value = Fix(1L), add_to_simps? : Value = t, maybe_reset? : Value = t, initial_time? : Value) -> Value raise
+declare fn check_overlaps(
+  deg : Value,
+  reset~ : Value = Nil,
+  homogeneous~ : Value = Nil,
+  from_degree~ : Value = Fix(1L),
+  add_to_simps~ : Value = t,
+  maybe_reset~ : Value = t,
+  initial_time? : Value,
+) -> Value raise
 
 ///|
 /// defun $polysimp -- ../share/affine/polysmp.lisp:714
@@ -39350,7 +48729,11 @@ declare fn d_polysimp(f : Value) -> Value raise
 
 ///|
 /// defun check-associative -- ../share/affine/polysmp.lisp:726
-declare fn check_associative(a : Value, overlap : Value, b : Value) -> Value raise
+declare fn check_associative(
+  a : Value,
+  overlap : Value,
+  b : Value,
+) -> Value raise
 
 ///|
 /// defun reverse-z-order-sequence -- ../share/affine/polysmp.lisp:760
@@ -39407,7 +48790,12 @@ declare fn d_current_grobner_basis(simps? : Value) -> Value raise
 
 ///|
 /// defun $grobner_basis -- ../share/affine/polysmp.lisp:986
-declare fn d_grobner_basis(ideal : Value, no_concl? : Value = Nil, homogeneous? : Value = Nil, upto? : Value = Fix(100L)) -> Value raise
+declare fn d_grobner_basis(
+  ideal : Value,
+  no_concl~ : Value = Nil,
+  homogeneous~ : Value = Nil,
+  upto~ : Value = Fix(100L),
+) -> Value raise
 
 ///|
 /// defun delete-pair -- ../share/affine/polysmp.lisp:996
@@ -39419,7 +48807,9 @@ declare fn seq_subset(seqa : Value, seqb : Value) -> Value raise
 
 ///|
 /// defun substitute-real-symbols-for-genvar -- ../share/affine/polysmp.lisp:1019
-declare fn substitute_real_symbols_for_genvar(a_list? : Value = Nil) -> Value raise
+declare fn substitute_real_symbols_for_genvar(
+  a_list~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $nilpotent -- ../share/affine/polysmp.lisp:1041
@@ -39439,11 +48829,19 @@ declare fn sort_list_of_monomials(a_list : Value) -> Value raise
 
 ///|
 /// defun $poly_monomial_dimensions -- ../share/affine/polysmp.lisp:1099
-declare fn d_poly_monomial_dimensions(variables : Value, to_deg : Value) -> Value raise
+declare fn d_poly_monomial_dimensions(
+  variables : Value,
+  to_deg : Value,
+) -> Value raise
 
 ///|
 /// defun $grobner_monomials -- ../share/affine/polysmp.lisp:1151
-declare fn d_grobner_monomials(variables : Value, n : Value, replacements? : Value, reset? : Value = Nil) -> Value raise
+declare fn d_grobner_monomials(
+  variables : Value,
+  n : Value,
+  replacements? : Value,
+  reset~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $list_relations -- ../share/affine/polysmp.lisp:1157
@@ -39456,11 +48854,20 @@ declare fn rat_degree(poly : Value, var_ : Value) -> Value raise
 ///|
 /// defun rational-sub -- ../share/affine/polysmp.lisp:1173
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn rational_sub(poly : Value, var_ : Value, new_denom : Value) -> (Value, Value, Value) raise
+declare fn rational_sub(
+  poly : Value,
+  var_ : Value,
+  new_denom : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun rational-sub1 -- ../share/affine/polysmp.lisp:1180
-declare fn rational_sub1(poly : Value, var_ : Value, new_denom : Value, degree : Value) -> Value raise
+declare fn rational_sub1(
+  poly : Value,
+  var_ : Value,
+  new_denom : Value,
+  degree : Value,
+) -> Value raise
 
 ///|
 /// defun $te -- ../share/affine/polysmp.lisp:1192
@@ -39468,7 +48875,11 @@ declare fn d_te(poly : Value, var_ : Value, repl : Value) -> Value raise
 
 ///|
 /// defun $contract_to_variables -- ../share/affine/polysmp.lisp:1198
-declare fn d_contract_to_variables(a_list : Value, upto_variable : Value, before_var? : Value = Nil) -> Value raise
+declare fn d_contract_to_variables(
+  a_list : Value,
+  upto_variable : Value,
+  before_var~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun st-rat -- ../share/affine/polysmp.lisp:1237
@@ -39488,7 +48899,10 @@ declare fn d_ideal_intersection(ideal1 : Value, ideal2 : Value) -> Value raise
 
 ///|
 /// defun $grobner_basis_of_slice -- ../share/affine/polysmp.lisp:1272
-declare fn d_grobner_basis_of_slice(slices : Value, original_relations : Value) -> Value raise
+declare fn d_grobner_basis_of_slice(
+  slices : Value,
+  original_relations : Value,
+) -> Value raise
 
 ///|
 /// defun display -- ../share/affine/polysmp.lisp:1415
@@ -39496,7 +48910,11 @@ declare fn display(expr : Value) -> Value raise
 
 ///|
 /// defun ldata-simplifications-write -- ../share/affine/polysmp.lisp:1423
-declare fn ldata_simplifications_write(ldata : Value, open_g? : Value = Fix(1L), pathname? : Value = Str("haskell:>wfs>answer.lisp")) -> Value raise
+declare fn ldata_simplifications_write(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+  pathname~ : Value = Str("haskell:>wfs>answer.lisp"),
+) -> Value raise
 
 ///|
 /// defun alphagreatp -- ../share/affine/amacros.lisp:13
@@ -39512,7 +48930,10 @@ declare fn d_monomial_alphagreatp(x : Value, y : Value) -> Value raise
 
 ///|
 /// defun $power_series_monomial_alphalessp -- ../share/affine/amacros.lisp:32
-declare fn d_power_series_monomial_alphalessp(x : Value, y : Value) -> Value raise
+declare fn d_power_series_monomial_alphalessp(
+  x : Value,
+  y : Value,
+) -> Value raise
 
 ///|
 /// defun $polynomial_monomial_alphalessp -- ../share/affine/amacros.lisp:42
@@ -39553,7 +48974,10 @@ declare fn dot_subword(small : Value, big : Value) -> Value raise
 ///|
 /// defun split-numerator -- ../share/affine/ndotsimp.lisp:54
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn split_numerator(reduced : Value, rest_ : Value) -> (Value, Value) raise
+declare fn split_numerator(
+  reduced : Value,
+  rest_ : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun new-dotsimp -- ../share/affine/ndotsimp.lisp:63
@@ -39569,11 +48993,19 @@ declare fn simp_once_monomial(monom : Value) -> Value raise
 
 ///|
 /// defun $dot_factor -- ../share/affine/ndotsimp.lisp:154
-declare fn d_dot_factor(form : Value, variables : Value, slot? : Value = Fix(1L)) -> Value raise
+declare fn d_dot_factor(
+  form : Value,
+  variables : Value,
+  slot~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun rational-subst -- ../share/affine/sub-proj.lisp:10
-declare fn rational_subst(poly : Value, var_ : Value, denom : Value) -> Value raise
+declare fn rational_subst(
+  poly : Value,
+  var_ : Value,
+  denom : Value,
+) -> Value raise
 
 ///|
 /// defun $degree -- ../share/affine/sub-proj.lisp:64
@@ -39581,11 +49013,21 @@ declare fn d_degree(form : Value, var_ : Value) -> Value raise
 
 ///|
 /// defun sub-rat2 -- ../share/affine/sub-proj.lisp:68
-declare fn sub_rat2(poly : Value, var_ : Value, denom : Value, deg : Value) -> Value raise
+declare fn sub_rat2(
+  poly : Value,
+  var_ : Value,
+  denom : Value,
+  deg : Value,
+) -> Value raise
 
 ///|
 /// defun $sub1 -- ../share/affine/sub-proj.lisp:96
-declare fn d_sub1(poly : Value, var_ : Value, denom : Value, deg? : Value = Nil) -> Value raise
+declare fn d_sub1(
+  poly : Value,
+  var_ : Value,
+  denom : Value,
+  deg~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun poly-subst -- ../share/affine/sub-proj.lisp:104
@@ -39601,7 +49043,14 @@ declare fn d_polysub(poly : Value, var_ : Value, repl : Value) -> Value raise
 
 ///|
 /// defun rsublis -- ../share/affine/sub-proj.lisp:145
-declare fn rsublis(a_list : Value, denom : Value, poly : Value, degree? : Value = Nil, vars_to_sub? : Value = Nil, reduce_? : Value = Nil) -> Value raise
+declare fn rsublis(
+  a_list : Value,
+  denom : Value,
+  poly : Value,
+  degree~ : Value = Nil,
+  vars_to_sub~ : Value = Nil,
+  reduce_~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $psublis -- ../share/affine/sub-proj.lisp:168
@@ -39626,7 +49075,10 @@ declare fn gen_vrem(b : Value, divisor : Value) -> Value raise
 ///|
 /// defun highest-power-dividing -- ../share/affine/sub-proj.lisp:268
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn highest_power_dividing(f : Value, divisor : Value) -> (Value, Value) raise
+declare fn highest_power_dividing(
+  f : Value,
+  divisor : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun gen-prem -- ../share/affine/sub-proj.lisp:279
@@ -39655,7 +49107,12 @@ declare fn gen_psublis(old : Value, new_ : Value, poly : Value) -> Value raise
 
 ///|
 /// defun gen-rat-sublis -- ../share/affine/sub-proj.lisp:410
-declare fn gen_rat_sublis(old : Value, new_ : Value, f : Value, switch? : Value = t) -> Value raise
+declare fn gen_rat_sublis(
+  old : Value,
+  new_ : Value,
+  f : Value,
+  switch~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun subs-for-psublis -- ../share/affine/sub-proj.lisp:413
@@ -39664,7 +49121,11 @@ declare fn subs_for_psublis(old : Value, new_ : Value) -> (Value, Value) raise
 
 ///|
 /// defun simple-rat-sublis -- ../share/affine/sub-proj.lisp:444
-declare fn simple_rat_sublis(subs : Value, f : Value, switch? : Value = t) -> Value raise
+declare fn simple_rat_sublis(
+  subs : Value,
+  f : Value,
+  switch~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun subs-for-simple-rat-sublis -- ../share/affine/sub-proj.lisp:461
@@ -39672,15 +49133,25 @@ declare fn subs_for_simple_rat_sublis(varl : Value, subs : Value) -> Value raise
 
 ///|
 /// defun collect-monomial-coefficients -- ../share/affine/sub-proj.lisp:488
-declare fn collect_monomial_coefficients(poly : Value, variables : Value) -> Value raise
+declare fn collect_monomial_coefficients(
+  poly : Value,
+  variables : Value,
+) -> Value raise
 
 ///|
 /// defun collect-monomial-coefficients-and-monomials -- ../share/affine/sub-proj.lisp:502
-declare fn collect_monomial_coefficients_and_monomials(poly : Value, variables : Value, monomial? : Value = Fix(1L)) -> Value raise
+declare fn collect_monomial_coefficients_and_monomials(
+  poly : Value,
+  variables : Value,
+  monomial~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun collect-and-verify-coefficients -- ../share/affine/sub-proj.lisp:521
-declare fn collect_and_verify_coefficients(poly : Value, variables : Value) -> Value raise
+declare fn collect_and_verify_coefficients(
+  poly : Value,
+  variables : Value,
+) -> Value raise
 
 ///|
 /// defun va -- ../share/affine/sub-proj.lisp:529
@@ -39688,7 +49159,11 @@ declare fn va(h : Value) -> Value raise
 
 ///|
 /// defun safe-putprop -- ../share/affine/new-rat.lisp:46
-declare fn safe_putprop(sym_ : Value, value : Value, indicator : Value) -> Value raise
+declare fn safe_putprop(
+  sym_ : Value,
+  value : Value,
+  indicator : Value,
+) -> Value raise
 
 ///|
 /// defun new-prep1 -- ../share/affine/new-rat.lisp:52
@@ -39725,7 +49200,10 @@ declare fn add_newvar_to_genpairs(va : Value) -> Value raise
 ///|
 /// defun add-newvar -- ../share/affine/new-rat.lisp:214
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn add_newvar(va : Value, use__stargenpairs_star? : Value = t) -> (Value, Value) raise
+declare fn add_newvar(
+  va : Value,
+  use__stargenpairs_star~ : Value = t,
+) -> (Value, Value) raise
 
 ///|
 /// defun rat-setup1 -- ../share/affine/new-rat.lisp:247
@@ -39829,7 +49307,11 @@ declare fn sp_row_dot(sp_mat : Value, arow : Value, brow : Value) -> Value raise
 
 ///|
 /// defun sp-row-dot-row-numbers -- ../share/affine/sparsemat.lisp:245
-declare fn sp_row_dot_row_numbers(sp_mat : Value, i : Value, j : Value) -> Value raise
+declare fn sp_row_dot_row_numbers(
+  sp_mat : Value,
+  i : Value,
+  j : Value,
+) -> Value raise
 
 ///|
 /// defun maybe-move-back-fill-pointer -- ../share/affine/sparsemat.lisp:262
@@ -39845,7 +49327,11 @@ declare fn sp_reset_list_of_all_columns_occurring(sp_mat : Value) -> Value raise
 
 ///|
 /// defun sp-set-rows -- ../share/affine/sparsemat.lisp:297
-declare fn sp_set_rows(sp_mat : Value, the_rows : Value, list_of_columns? : Value = Nil) -> Value raise
+declare fn sp_set_rows(
+  sp_mat : Value,
+  the_rows : Value,
+  list_of_columns~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun ml-sort -- ../share/affine/sparsemat.lisp:321
@@ -39873,11 +49359,18 @@ declare fn fix_even(n : Value) -> Value raise
 
 ///|
 /// defun sp-grow-current-row -- ../share/affine/sparsemat.lisp:372
-declare fn sp_grow_current_row(sp_mat : Value, ratio? : Value = Flo(1.3)) -> Value raise
+declare fn sp_grow_current_row(
+  sp_mat : Value,
+  ratio~ : Value = Flo(1.3),
+) -> Value raise
 
 ///|
 /// defun sp-grow-row -- ../share/affine/sparsemat.lisp:383
-declare fn sp_grow_row(sp_mat : Value, row_number : Value, ratio? : Value = Flo(1.3)) -> Value raise
+declare fn sp_grow_row(
+  sp_mat : Value,
+  row_number : Value,
+  ratio~ : Value = Flo(1.3),
+) -> Value raise
 
 ///|
 /// defun set-entry -- ../share/affine/sparsemat.lisp:443
@@ -39885,11 +49378,20 @@ declare fn set_entry(value : Value, arow : Value, index : Value) -> Value raise
 
 ///|
 /// defun sp-set-current-row-entry -- ../share/affine/sparsemat.lisp:485
-declare fn sp_set_current_row_entry(sp_mat : Value, value : Value, ind : Value) -> Value raise
+declare fn sp_set_current_row_entry(
+  sp_mat : Value,
+  value : Value,
+  ind : Value,
+) -> Value raise
 
 ///|
 /// defun sp-set-entry -- ../share/affine/sparsemat.lisp:488
-declare fn sp_set_entry(sp_mat : Value, value : Value, i : Value, j : Value) -> Value raise
+declare fn sp_set_entry(
+  sp_mat : Value,
+  value : Value,
+  i : Value,
+  j : Value,
+) -> Value raise
 
 ///|
 /// defun sp-row-operation -- ../share/affine/sparsemat.lisp:576
@@ -39901,7 +49403,11 @@ declare fn get_rows_from_array(matrix : Value) -> Value raise
 
 ///|
 /// defun random-matrix -- ../share/affine/sparsemat.lisp:630
-declare fn random_matrix(m : Value, n : Value, random_size? : Value = Fix(5L)) -> Value raise
+declare fn random_matrix(
+  m : Value,
+  n : Value,
+  random_size~ : Value = Fix(5L),
+) -> Value raise
 
 ///|
 /// defun sp-gcd-row -- ../share/affine/sparsemat.lisp:637
@@ -39937,7 +49443,10 @@ declare fn sp_enter_pivot_data(sp_mat : Value, col : Value) -> Value raise
 
 ///|
 /// defun sp-remove-zero-entries-from-row -- ../share/affine/sparsemat.lisp:756
-declare fn sp_remove_zero_entries_from_row(sp_mat : Value, i : Value) -> Value raise
+declare fn sp_remove_zero_entries_from_row(
+  sp_mat : Value,
+  i : Value,
+) -> Value raise
 
 ///|
 /// defun show-hash -- ../share/affine/sparsemat.lisp:763
@@ -39949,11 +49458,11 @@ declare fn sp_show_rows(sp_mat : Value, l : Value) -> Value raise
 
 ///|
 /// defun sp-list-pivots -- ../share/affine/sparsemat.lisp:775
-declare fn sp_list_pivots(sp_mat : Value, pred? : Value = Nil) -> Value raise
+declare fn sp_list_pivots(sp_mat : Value, pred~ : Value = Nil) -> Value raise
 
 ///|
 /// defun sp-show-pivots -- ../share/affine/sparsemat.lisp:787
-declare fn sp_show_pivots(sp_mat : Value, pred? : Value = Nil) -> Value raise
+declare fn sp_show_pivots(sp_mat : Value, pred~ : Value = Nil) -> Value raise
 
 ///|
 /// defun sp-show-matrix -- ../share/affine/sparsemat.lisp:801
@@ -39961,15 +49470,25 @@ declare fn sp_show_matrix(sp_mat : Value) -> Value raise
 
 ///|
 /// defun sp-reduce -- ../share/affine/sparsemat.lisp:863
-declare fn sp_reduce(sp_mat : Value, type_of_entry? : Value = Nil) -> Value raise
+declare fn sp_reduce(
+  sp_mat : Value,
+  type_of_entry~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun sp-kill-extra-rows -- ../share/affine/sparsemat.lisp:896
-declare fn sp_kill_extra_rows(sp_mat : Value, original_number_of_rows : Value) -> Value raise
+declare fn sp_kill_extra_rows(
+  sp_mat : Value,
+  original_number_of_rows : Value,
+) -> Value raise
 
 ///|
 /// defun sp-multiply-row -- ../share/affine/sparsemat.lisp:906
-declare fn sp_multiply_row(sp_mat : Value, row_number : Value, factor : Value) -> Value raise
+declare fn sp_multiply_row(
+  sp_mat : Value,
+  row_number : Value,
+  factor : Value,
+) -> Value raise
 
 ///|
 /// defun sp-clear-pivots -- ../share/affine/sparsemat.lisp:926
@@ -39977,7 +49496,11 @@ declare fn sp_clear_pivots(sp_mat : Value) -> Value raise
 
 ///|
 /// defun sp-get-rows-from-array -- ../share/affine/sparsemat.lisp:933
-declare fn sp_get_rows_from_array(sp_mat : Value, aarray : Value, type_? : Value = q_kw_integer) -> Value raise
+declare fn sp_get_rows_from_array(
+  sp_mat : Value,
+  aarray : Value,
+  type_~ : Value = q_kw_integer,
+) -> Value raise
 
 ///|
 /// defun genmatrix -- ../share/affine/sparsemat.lisp:945
@@ -39985,7 +49508,10 @@ declare fn genmatrix(m : Value, n : Value, fun : Value) -> Value raise
 
 ///|
 /// defun macsyma-array-to-row -- ../share/affine/sparsemat.lisp:952
-declare fn macsyma_array_to_row(aarray : Value, grow_ratio? : Value = Fix(1L)) -> Value raise
+declare fn macsyma_array_to_row(
+  aarray : Value,
+  grow_ratio~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun list-of-macsyma-arrays-to-rows -- ../share/affine/sparsemat.lisp:970
@@ -39993,11 +49519,18 @@ declare fn list_of_macsyma_arrays_to_rows(llist : Value) -> Value raise
 
 ///|
 /// defun sp-number-of-pivots -- ../share/affine/sparsemat.lisp:1038
-declare fn sp_number_of_pivots(sp_mat : Value, below_row? : Value) -> Value raise
+declare fn sp_number_of_pivots(
+  sp_mat : Value,
+  below_row? : Value,
+) -> Value raise
 
 ///|
 /// defun sp-solve -- ../share/affine/sparsemat.lisp:1057
-declare fn sp_solve(sp_mat : Value, reduce_? : Value = Nil, reset_list_of_columns_occurring? : Value = Nil) -> Value raise
+declare fn sp_solve(
+  sp_mat : Value,
+  reduce_~ : Value = Nil,
+  reset_list_of_columns_occurring~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun bring-to-left-side -- ../share/affine/sparsemat.lisp:1224
@@ -40045,7 +49578,10 @@ declare fn sp_smallest_possible_pivot(sp_mat : Value) -> Value raise
 
 ///|
 /// defun sp-verify-solutions-for-original-array -- ../share/affine/sparsemat.lisp:1526
-declare fn sp_verify_solutions_for_original_array(sp_mat : Value, aarray : Value) -> Value raise
+declare fn sp_verify_solutions_for_original_array(
+  sp_mat : Value,
+  aarray : Value,
+) -> Value raise
 
 ///|
 /// defun sp-init -- ../share/affine/sparsemat.lisp:1531
@@ -40057,7 +49593,10 @@ declare fn sp_make_transpose(sp_mat : Value) -> Value raise
 
 ///|
 /// defun sp-set-current-column-above-pivot-row-number -- ../share/affine/sparsemat.lisp:1619
-declare fn sp_set_current_column_above_pivot_row_number(sp_mat : Value, j : Value) -> Value raise
+declare fn sp_set_current_column_above_pivot_row_number(
+  sp_mat : Value,
+  j : Value,
+) -> Value raise
 
 ///|
 /// defun sp-set-constants-column -- ../share/affine/sparsemat.lisp:1637
@@ -40069,11 +49608,18 @@ declare fn where_the_min(an_array : Value) -> Value raise
 
 ///|
 /// defun sp-force-pivot-row-to-contain-gcd -- ../share/affine/sparsemat.lisp:1692
-declare fn sp_force_pivot_row_to_contain_gcd(sp_mat : Value, j : Value) -> Value raise
+declare fn sp_force_pivot_row_to_contain_gcd(
+  sp_mat : Value,
+  j : Value,
+) -> Value raise
 
 ///|
 /// defun sp-add-new-row -- ../share/affine/sparsemat.lisp:1770
-declare fn sp_add_new_row(self_ : Value, a_row : Value, constant? : Value = Nil) -> Value raise
+declare fn sp_add_new_row(
+  self_ : Value,
+  a_row : Value,
+  constant~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun gcd-array -- ../share/affine/sparsemat.lisp:1846
@@ -40118,11 +49664,16 @@ declare fn sp_show_column(sp_mat : Value, j : Value) -> Value raise
 
 ///|
 /// defun sp-verify-columns-above-pivots-are-zero -- ../share/affine/sparsemat.lisp:1915
-declare fn sp_verify_columns_above_pivots_are_zero(sp_mat : Value) -> Value raise
+declare fn sp_verify_columns_above_pivots_are_zero(
+  sp_mat : Value,
+) -> Value raise
 
 ///|
 /// defun sp-reduce-row-with-respect-to-rows -- ../share/affine/sparsemat.lisp:1929
-declare fn sp_reduce_row_with_respect_to_rows(sp_mat : Value, a_row : Value) -> Value raise
+declare fn sp_reduce_row_with_respect_to_rows(
+  sp_mat : Value,
+  a_row : Value,
+) -> Value raise
 
 ///|
 /// defun sp-determinant -- ../share/affine/sparsemat.lisp:1960
@@ -40138,7 +49689,16 @@ declare fn gcd_and_cofs(b : Value, a : Value) -> Value raise
 
 ///|
 /// defun convert-to-sparse-matrix -- ../share/affine/sparsemat.lisp:2021
-declare fn convert_to_sparse_matrix(row_list_matrix : Value, re_use_sparse_matrix? : Value = Nil, old_index_base? : Value = Fix(1L), rows_to_use? : Value = Nil, columns_to_use? : Value = Nil, rows_not_to_use? : Value = Nil, renumber_columns? : Value = Fix(0L), columns_not_to_use? : Value = Nil) -> Value raise
+declare fn convert_to_sparse_matrix(
+  row_list_matrix : Value,
+  re_use_sparse_matrix~ : Value = Nil,
+  old_index_base~ : Value = Fix(1L),
+  rows_to_use~ : Value = Nil,
+  columns_to_use~ : Value = Nil,
+  rows_not_to_use~ : Value = Nil,
+  renumber_columns~ : Value = Fix(0L),
+  columns_not_to_use~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun make-test -- ../share/affine/sparsemat.lisp:2117
@@ -40158,12 +49718,19 @@ declare fn float_zerop(n : Value) -> Value raise
 
 ///|
 /// defun sp-make-sparse-matrix -- ../share/affine/sparsemat.lisp:2174
-declare fn sp_make_sparse_matrix(list_of_rows : Value, sp? : Value, type_of_entries? : Value = q_kw_any_macsyma) -> Value raise
+declare fn sp_make_sparse_matrix(
+  list_of_rows : Value,
+  sp? : Value,
+  type_of_entries~ : Value = q_kw_any_macsyma,
+) -> Value raise
 
 ///|
 /// defun sp-quotient-space-basis -- ../share/affine/sparsemat.lisp:2185
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn sp_quotient_space_basis(list_subspace_rows : Value, all_rows : Value) -> (Value, Value) raise
+declare fn sp_quotient_space_basis(
+  list_subspace_rows : Value,
+  all_rows : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun $fast_determinant -- ../share/affine/sparsemat.lisp:2203
@@ -40175,7 +49742,12 @@ declare fn which_centrals_to_add() -> Value raise
 
 ///|
 /// defun find-number-of-centrals -- ../share/affine/polyd.lisp:34
-declare fn find_number_of_centrals(n : Value, from_degree? : Value = Fix(2L), to_degree? : Value = Fix(10L), reset_centrals_so_far? : Value = Nil) -> Value raise
+declare fn find_number_of_centrals(
+  n : Value,
+  from_degree~ : Value = Fix(2L),
+  to_degree~ : Value = Fix(10L),
+  reset_centrals_so_far~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun monomials-and-rank-function-agree -- ../share/affine/polyd.lisp:69
@@ -40183,7 +49755,12 @@ declare fn monomials_and_rank_function_agree(n : Value) -> Value raise
 
 ///|
 /// defun $check_a_case -- ../share/affine/polyd.lisp:88
-declare fn d_check_a_case(relations : Value, to_degree? : Value = Fix(10L), rank_function? : Value = q_d_global_dimension_3, variables? : Value = Nil) -> Value raise
+declare fn d_check_a_case(
+  relations : Value,
+  to_degree~ : Value = Fix(10L),
+  rank_function~ : Value = q_d_global_dimension_3,
+  variables~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $check_programs -- ../share/affine/polyd.lisp:171
@@ -40191,11 +49768,17 @@ declare fn d_check_programs(list_relations : Value) -> Value raise
 
 ///|
 /// defun new-convert-relation-to-dot-simp -- ../share/affine/polyd.lisp:178
-declare fn new_convert_relation_to_dot_simp(relat : Value, ordering? : Value, then_simplify? : Value = Nil) -> Value raise
+declare fn new_convert_relation_to_dot_simp(
+  relat : Value,
+  ordering? : Value,
+  then_simplify~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $simplify_dot_simplifications -- ../share/affine/polyd.lisp:199
-declare fn d_simplify_dot_simplifications(from_degree? : Value = Fix(0L)) -> Value raise
+declare fn d_simplify_dot_simplifications(
+  from_degree~ : Value = Fix(0L),
+) -> Value raise
 
 ///|
 /// defun $monomial_and_degree_lessp -- ../share/affine/polyd.lisp:230
@@ -40219,7 +49802,12 @@ declare fn d_global_dimension_3(n : Value) -> Value raise
 
 ///|
 /// defun dimension-from-sequence -- ../share/affine/polyd.lisp:263
-declare fn dimension_from_sequence(list_powers : Value, list_degree_maps : Value, degree : Value, number_variables : Value) -> Value raise
+declare fn dimension_from_sequence(
+  list_powers : Value,
+  list_degree_maps : Value,
+  degree : Value,
+  number_variables : Value,
+) -> Value raise
 
 ///|
 /// defun $sum_hilbert -- ../share/affine/polyd.lisp:283
@@ -40247,7 +49835,12 @@ declare fn d_rat_the_dot_simplifications() -> Value raise
 
 ///|
 /// defun $fast_central_elements_given_commutator -- ../share/affine/polyd.lisp:338
-declare fn d_fast_central_elements_given_commutator(variables : Value, deg : Value, comut : Value, used_var : Value) -> Value raise
+declare fn d_fast_central_elements_given_commutator(
+  variables : Value,
+  deg : Value,
+  comut : Value,
+  used_var : Value,
+) -> Value raise
 
 ///|
 /// defun $read_lisp_string -- ../share/affine/polyd.lisp:388
@@ -40283,7 +49876,10 @@ declare fn npgcd(f : Value, g : Value) -> Value raise
 
 ///|
 /// defun make-polynomial -- ../share/affine/aquotient.lisp:30
-declare fn make_polynomial(var_? : Value = Nil, terms? : Value = Nil) -> Value raise
+declare fn make_polynomial(
+  var_~ : Value = Nil,
+  terms~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun afc-quotient -- ../share/affine/aquotient.lisp:33
@@ -40319,7 +49915,10 @@ declare fn afp_plus(f : Value, g : Value) -> Value raise
 
 ///|
 /// defun afp-constant-term-plus -- ../share/affine/aquotient.lisp:193
-declare fn afp_constant_term_plus(constant : Value, terms : Value) -> Value raise
+declare fn afp_constant_term_plus(
+  constant : Value,
+  terms : Value,
+) -> Value raise
 
 ///|
 /// defun afp-terms-plus -- ../share/affine/aquotient.lisp:206
@@ -40343,11 +49942,17 @@ declare fn afp_terms_differ(terms_f : Value, terms_g : Value) -> Value raise
 
 ///|
 /// defun afp-terms-constant-main-differ -- ../share/affine/aquotient.lisp:272
-declare fn afp_terms_constant_main_differ(const_ : Value, main_ : Value) -> Value raise
+declare fn afp_terms_constant_main_differ(
+  const_ : Value,
+  main_ : Value,
+) -> Value raise
 
 ///|
 /// defun afp-terms-main-constant-differ -- ../share/affine/aquotient.lisp:280
-declare fn afp_terms_main_constant_differ(main_ : Value, const_ : Value) -> Value raise
+declare fn afp_terms_main_constant_differ(
+  main_ : Value,
+  const_ : Value,
+) -> Value raise
 
 ///|
 /// defun afp-quotient -- ../share/affine/aquotient.lisp:289
@@ -40365,7 +49970,10 @@ declare fn afc_remainder(n : Value, divisor : Value) -> (Value, Value) raise
 ///|
 /// defun afp-pseudo-quotient -- ../share/affine/aquotient.lisp:338
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn afp_pseudo_quotient(f : Value, g : Value) -> (Value, Value, Value) raise
+declare fn afp_pseudo_quotient(
+  f : Value,
+  g : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun gen-pointergp -- ../share/affine/aquotient.lisp:386
@@ -40401,7 +50009,9 @@ declare fn one_ptimes(f : Value, g : Value) -> Value raise
 
 ///|
 /// defun exponent-product -- ../share/affine/aquotient.lisp:503
-declare fn exponent_product(alternating_factor_exponent_list : Value) -> Value raise
+declare fn exponent_product(
+  alternating_factor_exponent_list : Value,
+) -> Value raise
 
 ///|
 /// defun same-main-and-degree -- ../share/affine/aquotient.lisp:520
@@ -40438,7 +50048,7 @@ declare fn afp_pctimes(poly : Value, number : Value) -> Value raise
 
 ///|
 /// defun test-times -- ../share/affine/aquotient.lisp:761
-declare fn test_times(f : Value, g : Value, empty? : Value = Nil) -> Value raise
+declare fn test_times(f : Value, g : Value, empty~ : Value = Nil) -> Value raise
 
 ///|
 /// defun remove-zero-coefficients -- ../share/affine/aquotient.lisp:774
@@ -40447,12 +50057,18 @@ declare fn remove_zero_coefficients(poly : Value) -> Value raise
 ///|
 /// defun recursive-ideal-gcd1 -- ../share/affine/aquotient.lisp:787
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn recursive_ideal_gcd1(f : Value, g : Value) -> (Value, Value, Value) raise
+declare fn recursive_ideal_gcd1(
+  f : Value,
+  g : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun recursive-ideal-gcd -- ../share/affine/aquotient.lisp:803
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn recursive_ideal_gcd(f : Value, g : Value) -> (Value, Value, Value) raise
+declare fn recursive_ideal_gcd(
+  f : Value,
+  g : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun $list_poles_of_sum -- ../share/affine/aquotient.lisp:830
@@ -40480,7 +50096,7 @@ declare fn bin_gcd(u : Value, v : Value) -> Value raise
 
 ///|
 /// defun poly-to-row -- ../share/affine/aquotient.lisp:972
-declare fn poly_to_row(poly : Value, row? : Value = Nil) -> Value raise
+declare fn poly_to_row(poly : Value, row~ : Value = Nil) -> Value raise
 
 ///|
 /// defun row-to-terms -- ../share/affine/aquotient.lisp:986
@@ -40496,7 +50112,11 @@ declare fn afp_terms_square(p__terms : Value) -> Value raise
 
 ///|
 /// defun afp-expt-modulo -- ../share/affine/aquotient.lisp:1133
-declare fn afp_expt_modulo(poly : Value, exponent : Value, work_modulo : Value) -> Value raise
+declare fn afp_expt_modulo(
+  poly : Value,
+  exponent : Value,
+  work_modulo : Value,
+) -> Value raise
 
 ///|
 /// defun afp-expt -- ../share/affine/aquotient.lisp:1137
@@ -40504,19 +50124,33 @@ declare fn afp_expt(poly : Value, exponent : Value) -> Value raise
 
 ///|
 /// defun berlekamp-set-up-and-reduce-matrix -- ../share/affine/aquotient.lisp:1173
-declare fn berlekamp_set_up_and_reduce_matrix(u : Value, p : Value) -> Value raise
+declare fn berlekamp_set_up_and_reduce_matrix(
+  u : Value,
+  p : Value,
+) -> Value raise
 
 ///|
 /// defun berlekamp-polynomial-solutions -- ../share/affine/aquotient.lisp:1220
-declare fn berlekamp_polynomial_solutions(sp : Value, polynomial : Value) -> Value raise
+declare fn berlekamp_polynomial_solutions(
+  sp : Value,
+  polynomial : Value,
+) -> Value raise
 
 ///|
 /// defun berlekamp-get-factors-little-prime -- ../share/affine/aquotient.lisp:1227
-declare fn berlekamp_get_factors_little_prime(u : Value, reduced_sparse_matrix : Value, prime : Value) -> Value raise
+declare fn berlekamp_get_factors_little_prime(
+  u : Value,
+  reduced_sparse_matrix : Value,
+  prime : Value,
+) -> Value raise
 
 ///|
 /// defun berlekamp-get-factors-big-prime -- ../share/affine/aquotient.lisp:1257
-declare fn berlekamp_get_factors_big_prime(u : Value, reduced_sparse_matrix : Value, prime : Value) -> Value raise
+declare fn berlekamp_get_factors_big_prime(
+  u : Value,
+  reduced_sparse_matrix : Value,
+  prime : Value,
+) -> Value raise
 
 ///|
 /// defun afp-make-monic -- ../share/affine/aquotient.lisp:1288
@@ -40532,11 +50166,19 @@ declare fn afp_berlekamp_factor(pol : Value) -> Value raise
 
 ///|
 /// defun afp-berlekamp-factor1 -- ../share/affine/aquotient.lisp:1311
-declare fn afp_berlekamp_factor1(pol : Value, p : Value, use_little? : Value = Nil, use_big? : Value = Nil) -> Value raise
+declare fn afp_berlekamp_factor1(
+  pol : Value,
+  p : Value,
+  use_little~ : Value = Nil,
+  use_big~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun afp-factor -- ../share/affine/aquotient.lisp:1327
-declare fn afp_factor(pol : Value, square_free_arg? : Value = Nil) -> Value raise
+declare fn afp_factor(
+  pol : Value,
+  square_free_arg~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun afp-mod -- ../share/affine/aquotient.lisp:1354
@@ -40556,7 +50198,12 @@ declare fn one_degree_factors(u : Value, deg : Value, p : Value) -> Value raise
 
 ///|
 /// defun generate-t-for-one-degree-factors -- ../share/affine/aquotient.lisp:1432
-declare fn generate_t_for_one_degree_factors(u : Value, deg : Value, p : Value, i : Value) -> Value raise
+declare fn generate_t_for_one_degree_factors(
+  u : Value,
+  deg : Value,
+  p : Value,
+  i : Value,
+) -> Value raise
 
 ///|
 /// defun ff -- ../share/affine/aquotient.lisp:1440
@@ -40569,7 +50216,13 @@ declare fn nnpfactor(pol : Value) -> Value raise
 ///|
 /// defun hensel-lift -- ../share/affine/aquotient.lisp:1464
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn hensel_lift(product : Value, v : Value, w : Value, prime : Value, up_to_size : Value) -> (Value, Value) raise
+declare fn hensel_lift(
+  product : Value,
+  v : Value,
+  w : Value,
+  prime : Value,
+  up_to_size : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun gen-afp-times -- ../share/affine/aquotient.lisp:1483
@@ -40585,11 +50238,24 @@ declare fn smallest_power_bigger(p : Value, up_to : Value) -> Value raise
 
 ///|
 /// defun hensel-lift-list -- ../share/affine/aquotient.lisp:1504
-declare fn hensel_lift_list(product : Value, factor_list : Value, prime : Value, up_to_size : Value) -> Value raise
+declare fn hensel_lift_list(
+  product : Value,
+  factor_list : Value,
+  prime : Value,
+  up_to_size : Value,
+) -> Value raise
 
 ///|
 /// defun hensel-lift1 -- ../share/affine/aquotient.lisp:1512
-declare fn hensel_lift1(product : Value, ve : Value, we : Value, prev_modulus : Value, prime : Value, a? : Value = Nil, b? : Value = Nil) -> Value raise
+declare fn hensel_lift1(
+  product : Value,
+  ve : Value,
+  we : Value,
+  prev_modulus : Value,
+  prime : Value,
+  a~ : Value = Nil,
+  b~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun collect-number-factors -- ../share/affine/aquotient.lisp:1536
@@ -40601,7 +50267,11 @@ declare fn integer_univariate_factor(poly : Value) -> Value raise
 
 ///|
 /// defun find-small-prime-so-square-free -- ../share/affine/aquotient.lisp:1565
-declare fn find_small_prime_so_square_free(poly : Value, variable? : Value, prime_start? : Value = Fix(13L)) -> Value raise
+declare fn find_small_prime_so_square_free(
+  poly : Value,
+  variable? : Value,
+  prime_start~ : Value = Fix(13L),
+) -> Value raise
 
 ///|
 /// defun integer-univariate-factor1 -- ../share/affine/aquotient.lisp:1580
@@ -40613,7 +50283,12 @@ declare fn sub_lists(leng : Value, list_ : Value) -> Value raise
 
 ///|
 /// defun correct-factors -- ../share/affine/aquotient.lisp:1600
-declare fn correct_factors(pol : Value, factors : Value, p : Value, mod_ : Value) -> Value raise
+declare fn correct_factors(
+  pol : Value,
+  factors : Value,
+  p : Value,
+  mod_ : Value,
+) -> Value raise
 
 ///|
 /// defun q-primep -- ../share/affine/aquotient.lisp:1628
@@ -40625,23 +50300,46 @@ declare fn test_integer_factor(pol : Value) -> Value raise
 
 ///|
 /// defun subs-translate-sublis -- ../share/affine/aquotient.lisp:1643
-declare fn subs_translate_sublis(point : Value, inv? : Value = Nil) -> Value raise
+declare fn subs_translate_sublis(
+  point : Value,
+  inv~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun express-x^i -- ../share/affine/aquotient.lisp:1656
-declare fn express_x_hati(f : Value, g : Value, k : Value, modulus? : Value) -> Value raise
+declare fn express_x_hati(
+  f : Value,
+  g : Value,
+  k : Value,
+  modulus? : Value,
+) -> Value raise
 
 ///|
 /// defun wr-lift -- ../share/affine/aquotient.lisp:1684
-declare fn wr_lift(u : Value, fi : Value, gi : Value, up_to_k : Value, big_mod : Value, point : Value) -> Value raise
+declare fn wr_lift(
+  u : Value,
+  fi : Value,
+  gi : Value,
+  up_to_k : Value,
+  big_mod : Value,
+  point : Value,
+) -> Value raise
 
 ///|
 /// defun afp-truncate-powers -- ../share/affine/aquotient.lisp:1716
-declare fn afp_truncate_powers(pol : Value, varl : Value, deg : Value) -> Value raise
+declare fn afp_truncate_powers(
+  pol : Value,
+  varl : Value,
+  deg : Value,
+) -> Value raise
 
 ///|
 /// defun afp-truncate-powers1 -- ../share/affine/aquotient.lisp:1720
-declare fn afp_truncate_powers1(pol : Value, varl : Value, above_deg : Value) -> Value raise
+declare fn afp_truncate_powers1(
+  pol : Value,
+  varl : Value,
+  above_deg : Value,
+) -> Value raise
 
 ///|
 /// defun normalize-factor-list -- ../share/affine/aquotient.lisp:1741
@@ -40649,7 +50347,10 @@ declare fn normalize_factor_list(factor_list : Value) -> Value raise
 
 ///|
 /// defun find-factor-list-given-irreducible-factors -- ../share/affine/aquotient.lisp:1765
-declare fn find_factor_list_given_irreducible_factors(pol : Value, fact_list : Value) -> Value raise
+declare fn find_factor_list_given_irreducible_factors(
+  pol : Value,
+  fact_list : Value,
+) -> Value raise
 
 ///|
 /// defun try-multi-factor0 -- ../share/affine/aquotient.lisp:1784
@@ -40661,7 +50362,10 @@ declare fn afp_degvector(pol : Value, vars : Value) -> Value raise
 
 ///|
 /// defun afp-smallest-var -- ../share/affine/aquotient.lisp:1807
-declare fn afp_smallest_var(degvector : Value, list_variables : Value) -> Value raise
+declare fn afp_smallest_var(
+  degvector : Value,
+  list_variables : Value,
+) -> Value raise
 
 ///|
 /// defun reset-vgp -- ../share/affine/polyc.lisp:16
@@ -40745,7 +50449,11 @@ declare fn d_eij(n : Value, i : Value, j : Value) -> Value raise
 
 ///|
 /// defun $unipotent_invariant_vectors -- ../share/affine/polyc.lisp:242
-declare fn d_unipotent_invariant_vectors(representation : Value, n1 : Value, n2 : Value) -> Value raise
+declare fn d_unipotent_invariant_vectors(
+  representation : Value,
+  n1 : Value,
+  n2 : Value,
+) -> Value raise
 
 ///|
 /// defun $matrix_from_list -- ../share/affine/polyc.lisp:255
@@ -40765,7 +50473,10 @@ declare fn d_standard_rep(mat : Value, v : Value) -> Value raise
 
 ///|
 /// defun $unlist_matrix_entries -- ../share/affine/polyc.lisp:283
-declare fn d_unlist_matrix_entries(vect : Value, size? : Value = Nil) -> Value raise
+declare fn d_unlist_matrix_entries(
+  vect : Value,
+  size~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun sub-list -- ../share/affine/polyc.lisp:292
@@ -40789,7 +50500,11 @@ declare fn d_sum5_standard_rep(mat : Value, v : Value) -> Value raise
 
 ///|
 /// defun list-ind-to-tensor-ind -- ../share/affine/polyc.lisp:405
-declare fn list_ind_to_tensor_ind(dimv : Value, tensor_power : Value, ind : Value) -> Value raise
+declare fn list_ind_to_tensor_ind(
+  dimv : Value,
+  tensor_power : Value,
+  ind : Value,
+) -> Value raise
 
 ///|
 /// defun tensor-ind-to-list-ind -- ../share/affine/polyc.lisp:412
@@ -40797,15 +50512,30 @@ declare fn tensor_ind_to_list_ind(dimv : Value, ll : Value) -> Value raise
 
 ///|
 /// defun $tensor_product_representation -- ../share/affine/polyc.lisp:432
-declare fn d_tensor_product_representation(rep1 : Value, d1 : Value, rep2 : Value, d2 : Value, p : Value, w : Value) -> Value raise
+declare fn d_tensor_product_representation(
+  rep1 : Value,
+  d1 : Value,
+  rep2 : Value,
+  d2 : Value,
+  p : Value,
+  w : Value,
+) -> Value raise
 
 ///|
 /// defun $find_matrix_of_operator -- ../share/affine/polyc.lisp:442
-declare fn d_find_matrix_of_operator(operator : Value, basis : Value) -> Value raise
+declare fn d_find_matrix_of_operator(
+  operator : Value,
+  basis : Value,
+) -> Value raise
 
 ///|
 /// defun $restriction_representation -- ../share/affine/polyc.lisp:483
-declare fn d_restriction_representation(repr : Value, elt_gln : Value, vector_ : Value, sub_basis : Value) -> Value raise
+declare fn d_restriction_representation(
+  repr : Value,
+  elt_gln : Value,
+  vector_ : Value,
+  sub_basis : Value,
+) -> Value raise
 
 ///|
 /// defun $standard_basis -- ../share/affine/polyc.lisp:487
@@ -40813,11 +50543,20 @@ declare fn d_standard_basis(n : Value) -> Value raise
 
 ///|
 /// defun $find_highest_weight_vectors -- ../share/affine/polyc.lisp:490
-declare fn d_find_highest_weight_vectors(rep : Value, n1 : Value, n2 : Value) -> Value raise
+declare fn d_find_highest_weight_vectors(
+  rep : Value,
+  n1 : Value,
+  n2 : Value,
+) -> Value raise
 
 ///|
 /// defun $diagonalize_torus -- ../share/affine/polyc.lisp:498
-declare fn d_diagonalize_torus(representation : Value, n1 : Value, n2 : Value, basis : Value) -> Value raise
+declare fn d_diagonalize_torus(
+  representation : Value,
+  n1 : Value,
+  n2 : Value,
+  basis : Value,
+) -> Value raise
 
 ///|
 /// defun $find_eigenvectors -- ../share/affine/polyc.lisp:518
@@ -40825,7 +50564,11 @@ declare fn d_find_eigenvectors(mat : Value, eigenvalue : Value) -> Value raise
 
 ///|
 /// defun $rank_of_representation -- ../share/affine/polyc.lisp:531
-declare fn d_rank_of_representation(rep : Value, n1 : Value, list_of_generators : Value) -> Value raise
+declare fn d_rank_of_representation(
+  rep : Value,
+  n1 : Value,
+  list_of_generators : Value,
+) -> Value raise
 
 ///|
 /// defun $general_matrix -- ../share/affine/polyc.lisp:539
@@ -40833,7 +50576,10 @@ declare fn d_general_matrix(n : Value, a_list : Value) -> Value raise
 
 ///|
 /// defun exponent-vector -- ../share/affine/polyc.lisp:549
-declare fn exponent_vector(n : Value, length_vector? : Value = Fix(10L)) -> Value raise
+declare fn exponent_vector(
+  n : Value,
+  length_vector~ : Value = Fix(10L),
+) -> Value raise
 
 ///|
 /// defun replace-parameters-by-aa -- ../share/affine/polyc.lisp:565
@@ -40894,7 +50640,10 @@ declare fn poly_scalarp(a : Value) -> Value raise
 
 ///|
 /// defun $coefficient_matrix -- ../share/affine/polyc.lisp:785
-declare fn d_coefficient_matrix(a_list : Value, variables : Value) -> Value raise
+declare fn d_coefficient_matrix(
+  a_list : Value,
+  variables : Value,
+) -> Value raise
 
 ///|
 /// defun $new_rat -- ../share/affine/polyc.lisp:870
@@ -40910,7 +50659,10 @@ declare fn d_spur(expr : Value, function : Value, n : Value) -> Value raise
 
 ///|
 /// defun $basis_of_invariant_ring -- ../share/affine/polyc.lisp:904
-declare fn d_basis_of_invariant_ring(n : Value, variables? : Value) -> Value raise
+declare fn d_basis_of_invariant_ring(
+  n : Value,
+  variables? : Value,
+) -> Value raise
 
 ///|
 /// defun $case_rep -- ../share/affine/polyc.lisp:929
@@ -40926,7 +50678,11 @@ declare fn iblowup(zopen : Value, i : Value, firstk : Value) -> Value raise
 
 ///|
 /// defun s-blow -- ../share/affine/sheafb.lisp:23
-declare fn s_blow(simp_pls : Value, open_number : Value, component_number : Value) -> Value raise
+declare fn s_blow(
+  simp_pls : Value,
+  open_number : Value,
+  component_number : Value,
+) -> Value raise
 
 ///|
 /// defun high-dimensional-component -- ../share/affine/sheafb.lisp:30
@@ -40935,7 +50691,12 @@ declare fn high_dimensional_component(pls : Value) -> (Value, Value) raise
 
 ///|
 /// defun blowup-pls-using-high-dimensional-components -- ../share/affine/sheafb.lisp:50
-declare fn blowup_pls_using_high_dimensional_components(pls : Value, n : Value, one_open? : Value = t, already_blown_up? : Value = Nil) -> Value raise
+declare fn blowup_pls_using_high_dimensional_components(
+  pls : Value,
+  n : Value,
+  one_open~ : Value = t,
+  already_blown_up~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun eliminate-empty-and-larger-opens -- ../share/affine/sheafb.lisp:160
@@ -40943,11 +50704,25 @@ declare fn eliminate_empty_and_larger_opens(pls : Value) -> Value raise
 
 ///|
 /// defun blowup-pls-using-choices -- ../share/affine/sheafb.lisp:172
-declare fn blowup_pls_using_choices(pls : Value, n : Value, query_user? : Value = t, one_open? : Value = t, already_blown_up? : Value = Nil, number_to_reduce? : Value = Fix(3L)) -> Value raise
+declare fn blowup_pls_using_choices(
+  pls : Value,
+  n : Value,
+  query_user~ : Value = t,
+  one_open~ : Value = t,
+  already_blown_up~ : Value = Nil,
+  number_to_reduce~ : Value = Fix(3L),
+) -> Value raise
 
 ///|
 /// defun restart-blowup -- ../share/affine/sheafb.lisp:234
-declare fn restart_blowup(part? : Value = Nil, use_blewup? : Value = Nil, one_open? : Value = Nil, query_user? : Value = Nil, after? : Value = Fix(0L), number_to_reduce? : Value = Fix(3L)) -> Value raise
+declare fn restart_blowup(
+  part~ : Value = Nil,
+  use_blewup~ : Value = Nil,
+  one_open~ : Value = Nil,
+  query_user~ : Value = Nil,
+  after~ : Value = Fix(0L),
+  number_to_reduce~ : Value = Fix(3L),
+) -> Value raise
 
 ///|
 /// defun gen-pcomplexity -- ../share/affine/sheafb.lisp:259
@@ -40955,7 +50730,11 @@ declare fn gen_pcomplexity(lis : Value) -> Value raise
 
 ///|
 /// defun provide-some-choices-to-blowup -- ../share/affine/sheafb.lisp:283
-declare fn provide_some_choices_to_blowup(new_pls : Value, query_user? : Value = t, number_to_reduce? : Value = Fix(3L)) -> Value raise
+declare fn provide_some_choices_to_blowup(
+  new_pls : Value,
+  query_user~ : Value = t,
+  number_to_reduce~ : Value = Fix(3L),
+) -> Value raise
 
 ///|
 /// defun sort-the-reduced-history -- ../share/affine/sheafb.lisp:411
@@ -40967,11 +50746,24 @@ declare fn order_ldata(u : Value, v : Value) -> Value raise
 
 ///|
 /// defun proper-transform -- ../share/affine/sheafb.lisp:506
-declare fn proper_transform(ld : Value, ith : Value, firstk : Value, ambient_dim : Value) -> Value raise
+declare fn proper_transform(
+  ld : Value,
+  ith : Value,
+  firstk : Value,
+  ambient_dim : Value,
+) -> Value raise
 
 ///|
 /// defun blowup-sheaf -- ../share/affine/sheafb.lisp:578
-declare fn blowup_sheaf(pls : Value, firstk : Value, opens_not_to_blowup? : Value = Nil, opens_to_blowup? : Value = Nil, simplify_homogeneous? : Value = Nil, add_exceptional_divisor_ldata? : Value = Nil, keep_history? : Value = t) -> Value raise
+declare fn blowup_sheaf(
+  pls : Value,
+  firstk : Value,
+  opens_not_to_blowup~ : Value = Nil,
+  opens_to_blowup~ : Value = Nil,
+  simplify_homogeneous~ : Value = Nil,
+  add_exceptional_divisor_ldata~ : Value = Nil,
+  keep_history~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun linear-poly-solve -- ../share/affine/sheafb.lisp:627
@@ -40979,11 +50771,16 @@ declare fn linear_poly_solve(poly : Value, var_ : Value) -> Value raise
 
 ///|
 /// defun unused-variables -- ../share/affine/sheafb.lisp:630
-declare fn unused_variables(n : Value, strin? : Value = Nil) -> Value raise
+declare fn unused_variables(n : Value, strin~ : Value = Nil) -> Value raise
 
 ///|
 /// defun apply-rmap -- ../share/affine/sheafb.lisp:694
-declare fn apply_rmap(rmap : Value, fns : Value, coords_for_fn? : Value, subs? : Value = Nil) -> Value raise
+declare fn apply_rmap(
+  rmap : Value,
+  fns : Value,
+  coords_for_fn? : Value,
+  subs~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun ldatap -- ../share/affine/sheafb.lisp:724
@@ -40991,7 +50788,11 @@ declare fn ldatap(obj : Value) -> Value raise
 
 ///|
 /// defun make-normal-zopen -- ../share/affine/sheafb.lisp:845
-declare fn make_normal_zopen(eqns : Value, dim : Value, gg : Value) -> Value raise
+declare fn make_normal_zopen(
+  eqns : Value,
+  dim : Value,
+  gg : Value,
+) -> Value raise
 
 ///|
 /// defun check-zopen-inv -- ../share/affine/sheafb.lisp:941
@@ -40999,16 +50800,30 @@ declare fn check_zopen_inv(zopen : Value) -> Value raise
 
 ///|
 /// defun solve-simple-system -- ../share/affine/sheafb.lisp:949
-declare fn solve_simple_system(eqns : Value, variables : Value, invertible? : Value = Fix(1L)) -> Value raise
+declare fn solve_simple_system(
+  eqns : Value,
+  variables : Value,
+  invertible~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun normalize-zopen -- ../share/affine/sheafb.lisp:967
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn normalize_zopen(zopen : Value, eqns : Value, inequality? : Value = Nil, data? : Value = Nil) -> (Value, Value) raise
+declare fn normalize_zopen(
+  zopen : Value,
+  eqns : Value,
+  inequality~ : Value = Nil,
+  data~ : Value = Nil,
+) -> (Value, Value) raise
 
 ///|
 /// defun normalize-zopen-in-pls -- ../share/affine/sheafb.lisp:979
-declare fn normalize_zopen_in_pls(pls : Value, zopen_number : Value, eqns : Value, copy_? : Value = Nil) -> Value raise
+declare fn normalize_zopen_in_pls(
+  pls : Value,
+  zopen_number : Value,
+  eqns : Value,
+  copy_~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun copy-list-structure -- ../share/affine/sheafb.lisp:993
@@ -41020,7 +50835,10 @@ declare fn best_open_cover(list_fns : Value, open_g : Value) -> Value raise
 
 ///|
 /// defun eliminate-multiples -- ../share/affine/sheafb.lisp:1063
-declare fn eliminate_multiples(list_fns : Value, square_free? : Value = t) -> Value raise
+declare fn eliminate_multiples(
+  list_fns : Value,
+  square_free~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun best-open-cover1 -- ../share/affine/sheafb.lisp:1071
@@ -41032,16 +50850,33 @@ declare fn all_perms(list_lists : Value) -> Value raise
 
 ///|
 /// defun open-refinement -- ../share/affine/sheafb.lisp:1117
-declare fn open_refinement(zopen : Value, gmprep_poly : Value, m : Value) -> Value raise
+declare fn open_refinement(
+  zopen : Value,
+  gmprep_poly : Value,
+  m : Value,
+) -> Value raise
 
 ///|
 /// defun ldata-refinement -- ../share/affine/sheafb.lisp:1158
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn ldata_refinement(ldata : Value, gmprep_poly : Value, m : Value, inequality? : Value = Fix(1L)) -> (Value, Value) raise
+declare fn ldata_refinement(
+  ldata : Value,
+  gmprep_poly : Value,
+  m : Value,
+  inequality~ : Value = Fix(1L),
+) -> (Value, Value) raise
 
 ///|
 /// defun simplify-svar-ldata -- ../share/affine/sheafb.lisp:1212
-declare fn simplify_svar_ldata(pls : Value, keep_opens_with_empty_ldata? : Value = Nil, check_containment? : Value = t, set_ldata_inequalities_to_one? : Value = t, refine_opens? : Value = t, keep_history? : Value = t, opens_not_to_simplify? : Value = Nil) -> Value raise
+declare fn simplify_svar_ldata(
+  pls : Value,
+  keep_opens_with_empty_ldata~ : Value = Nil,
+  check_containment~ : Value = t,
+  set_ldata_inequalities_to_one~ : Value = t,
+  refine_opens~ : Value = t,
+  keep_history~ : Value = t,
+  opens_not_to_simplify~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun set-inequalities-to-one -- ../share/affine/sheafb.lisp:1319
@@ -41049,11 +50884,18 @@ declare fn set_inequalities_to_one(form : Value) -> Value raise
 
 ///|
 /// defun check-component-containment -- ../share/affine/sheafb.lisp:1332
-declare fn check_component_containment(orig_ldata_list : Value, list_ldat : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn check_component_containment(
+  orig_ldata_list : Value,
+  list_ldat : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun check-components-contain-original -- ../share/affine/sheafb.lisp:1357
-declare fn check_components_contain_original(ldata : Value, list_ldat : Value) -> Value raise
+declare fn check_components_contain_original(
+  ldata : Value,
+  list_ldat : Value,
+) -> Value raise
 
 ///|
 /// defun variable-doesnt-occur -- ../share/affine/sheafb.lisp:1376
@@ -41069,11 +50911,21 @@ declare fn rerat(form : Value) -> Value raise
 
 ///|
 /// defun affine-svar -- ../share/affine/sheafb.lisp:1464
-declare fn affine_svar(dim? : Value = Nil, eqns? : Value = Nil, inequality? : Value = Fix(1L), ld_inequality? : Value = Fix(1L), list_ldata? : Value = Nil) -> Value raise
+declare fn affine_svar(
+  dim~ : Value = Nil,
+  eqns~ : Value = Nil,
+  inequality~ : Value = Fix(1L),
+  ld_inequality~ : Value = Fix(1L),
+  list_ldata~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun affine-ldata -- ../share/affine/sheafb.lisp:1472
-declare fn affine_ldata(n : Value, eqns : Value, inequality : Value) -> Value raise
+declare fn affine_ldata(
+  n : Value,
+  eqns : Value,
+  inequality : Value,
+) -> Value raise
 
 ///|
 /// defun change-strings-to-symbols -- ../share/affine/sheafb.lisp:1494
@@ -41093,7 +50945,12 @@ declare fn find_ring_map(from_open : Value, to_open : Value) -> Value raise
 
 ///|
 /// defun translate-component -- ../share/affine/sheafb.lisp:1540
-declare fn translate_component(from_open : Value, to_open : Value, ldata : Value, pls? : Value = Nil) -> Value raise
+declare fn translate_component(
+  from_open : Value,
+  to_open : Value,
+  ldata : Value,
+  pls~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun sftimes -- ../share/affine/sheafb.lisp:1573
@@ -41101,12 +50958,20 @@ declare fn sftimes(f : Value, g : Value) -> Value raise
 
 ///|
 /// defun apply-rmap-to-square-free-factors -- ../share/affine/sheafb.lisp:1578
-declare fn apply_rmap_to_square_free_factors(mapl : Value, pol : Value) -> Value raise
+declare fn apply_rmap_to_square_free_factors(
+  mapl : Value,
+  pol : Value,
+) -> Value raise
 
 ///|
 /// defun translate-component-and-reduce -- ../share/affine/sheafb.lisp:1592
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn translate_component_and_reduce(from_open : Value, to_open : Value, ldata : Value, use_inverse_inequal? : Value = t) -> (Value, Value) raise
+declare fn translate_component_and_reduce(
+  from_open : Value,
+  to_open : Value,
+  ldata : Value,
+  use_inverse_inequal~ : Value = t,
+) -> (Value, Value) raise
 
 ///|
 /// defun ldata-codim -- ../share/affine/sheafb.lisp:1640
@@ -41115,7 +50980,12 @@ declare fn ldata_codim(ldata : Value) -> Value raise
 ///|
 /// defun translate-reduced-component-and-reduce -- ../share/affine/sheafb.lisp:1643
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn translate_reduced_component_and_reduce(from_open : Value, to_open : Value, ldata : Value, homogeneous_ldata_on_to_open? : Value = Nil) -> (Value, Value) raise
+declare fn translate_reduced_component_and_reduce(
+  from_open : Value,
+  to_open : Value,
+  ldata : Value,
+  homogeneous_ldata_on_to_open~ : Value = Nil,
+) -> (Value, Value) raise
 
 ///|
 /// defun ldata-subset -- ../share/affine/sheafb.lisp:1740
@@ -41123,7 +50993,11 @@ declare fn ldata_subset(ld : Value, ldd : Value) -> Value raise
 
 ///|
 /// defun pls-ldata -- ../share/affine/sheafb.lisp:1754
-declare fn pls_ldata(pls : Value, open_ : Value, ldata_number? : Value = Nil) -> Value raise
+declare fn pls_ldata(
+  pls : Value,
+  open_ : Value,
+  ldata_number~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun union-equal -- ../share/affine/sheafb.lisp:1826
@@ -41135,7 +51009,7 @@ declare fn intersection_equal1(l : Value) -> Value raise
 
 ///|
 /// defun intersectp -- ../share/affine/sheafb.lisp:1839
-declare fn intersectp(a : Value, b : Value, test_? : Value = Nil) -> Value raise
+declare fn intersectp(a : Value, b : Value, test_~ : Value = Nil) -> Value raise
 
 ///|
 /// defun build-equiv -- ../share/affine/sheafb.lisp:1855
@@ -41151,11 +51025,25 @@ declare fn add_zopen_history(zopen : Value, n : Value) -> Value raise
 
 ///|
 /// defun final-check-contained-in -- ../share/affine/sheafb.lisp:1933
-declare fn final_check_contained_in(lis_ld : Value, orig_image : Value, hh : Value, current_open : Value, current_ld_number : Value, nth_open : Value) -> Value raise
+declare fn final_check_contained_in(
+  lis_ld : Value,
+  orig_image : Value,
+  hh : Value,
+  current_open : Value,
+  current_ld_number : Value,
+  nth_open : Value,
+) -> Value raise
 
 ///|
 /// defun match-components -- ../share/affine/sheafb.lisp:2031
-declare fn match_components(pls : Value, nth_open : Value, check_equal? : Value = Nil, break_on_bad? : Value = Nil, ignore_empty_opens? : Value = Nil, ldata_number? : Value = Nil) -> Value raise
+declare fn match_components(
+  pls : Value,
+  nth_open : Value,
+  check_equal~ : Value = Nil,
+  break_on_bad~ : Value = Nil,
+  ignore_empty_opens~ : Value = Nil,
+  ldata_number~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun list-opens1 -- ../share/affine/sheafb.lisp:2111
@@ -41163,7 +51051,10 @@ declare fn list_opens1(components : Value) -> Value raise
 
 ///|
 /// defun short-list-open-numbers -- ../share/affine/sheafb.lisp:2117
-declare fn short_list_open_numbers(components_to_cover : Value, opens_used? : Value = Nil) -> Value raise
+declare fn short_list_open_numbers(
+  components_to_cover : Value,
+  opens_used~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun fast-match-components -- ../share/affine/sheafb.lisp:2136
@@ -41176,11 +51067,18 @@ declare fn get_component(components : Value, cons_op_ld : Value) -> Value raise
 
 ///|
 /// defun list-opens-with-component -- ../share/affine/sheafb.lisp:2203
-declare fn list_opens_with_component(pls : Value, open_num : Value, compon_num : Value) -> Value raise
+declare fn list_opens_with_component(
+  pls : Value,
+  open_num : Value,
+  compon_num : Value,
+) -> Value raise
 
 ///|
 /// defun match-all-components -- ../share/affine/sheafb.lisp:2212
-declare fn match_all_components(pls : Value, ignore_empty_opens? : Value = t) -> Value raise
+declare fn match_all_components(
+  pls : Value,
+  ignore_empty_opens~ : Value = t,
+) -> Value raise
 
 ///|
 /// defun verify-simplification -- ../share/affine/sheafb.lisp:2227
@@ -41193,7 +51091,9 @@ declare fn good_order_variables(ldata : Value) -> Value raise
 ///|
 /// defun charactaristic-setp -- ../share/affine/sheafb.lisp:2386
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn charactaristic_setp(eqns : Value) -> (Value, Value, Value, Value) raise
+declare fn charactaristic_setp(
+  eqns : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun order-equations -- ../share/affine/sheafb.lisp:2412
@@ -41206,7 +51106,7 @@ declare fn highest_variables(variables : Value, occurs : Value) -> Value raise
 
 ///|
 /// defun all-linear-variables -- ../share/affine/sheafb.lisp:2428
-declare fn all_linear_variables(f : Value, g? : Value = Nil) -> Value raise
+declare fn all_linear_variables(f : Value, g~ : Value = Nil) -> Value raise
 
 ///|
 /// defun poly-relations-from-simplifications -- ../share/affine/sheafb.lisp:2433
@@ -41214,15 +51114,26 @@ declare fn poly_relations_from_simplifications(simps? : Value) -> Value raise
 
 ///|
 /// defun simplify-ldata -- ../share/affine/sheafb.lisp:2442
-declare fn simplify_ldata(ldata : Value, open_g? : Value = Fix(1L), refine_opens? : Value = Nil, error_check_containments? : Value = Nil) -> Value raise
+declare fn simplify_ldata(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+  refine_opens~ : Value = Nil,
+  error_check_containments~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun try-factor-irreducible-ldata -- ../share/affine/sheafb.lisp:2464
-declare fn try_factor_irreducible_ldata(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn try_factor_irreducible_ldata(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun matrix-to-sparse-matrix -- ../share/affine/sheafb.lisp:2521
-declare fn matrix_to_sparse_matrix(mat : Value, re_use_sparse_matrix? : Value) -> Value raise
+declare fn matrix_to_sparse_matrix(
+  mat : Value,
+  re_use_sparse_matrix? : Value,
+) -> Value raise
 
 ///|
 /// defun matrix-rank -- ../share/affine/sheafb.lisp:2525
@@ -41234,16 +51145,25 @@ declare fn show_matrix(mat : Value) -> Value raise
 
 ///|
 /// defun jacobian-matrix -- ../share/affine/sheafb.lisp:2551
-declare fn jacobian_matrix(list_eqns : Value, variables? : Value = Nil) -> Value raise
+declare fn jacobian_matrix(
+  list_eqns : Value,
+  variables~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun find-repeats -- ../share/affine/sheafb.lisp:2733
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn find_repeats(highest_variables : Value, eqns : Value) -> (Value, Value) raise
+declare fn find_repeats(
+  highest_variables : Value,
+  eqns : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun divide-dichotomy -- ../share/affine/sheafb.lisp:2797
-declare fn divide_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn divide_dichotomy(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun triangularp -- ../share/affine/sheafb.lisp:3106
@@ -41251,23 +51171,38 @@ declare fn triangularp(ldata : Value) -> Value raise
 
 ///|
 /// defun sort-expensive-key -- ../share/affine/sheafb.lisp:3126
-declare fn sort_expensive_key(a_list : Value, pred : Value, key : Value) -> Value raise
+declare fn sort_expensive_key(
+  a_list : Value,
+  pred : Value,
+  key : Value,
+) -> Value raise
 
 ///|
 /// defun linear-dichotomy -- ../share/affine/sheafb.lisp:3196
-declare fn linear_dichotomy(ldata : Value, open_g? : Value = Fix(1L), in_linear_dich? : Value = Nil) -> Value raise
+declare fn linear_dichotomy(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+  in_linear_dich~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun simplify-affine-ldata -- ../share/affine/sheafb.lisp:3238
-declare fn simplify_affine_ldata(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn simplify_affine_ldata(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun simplify-affine-ldata-write -- ../share/affine/sheafb.lisp:3245
-declare fn simplify_affine_ldata_write(ldata : Value, open_g? : Value = Fix(1L), pathname? : Value = Str("haskell:>wfs>answer.lisp")) -> Value raise
+declare fn simplify_affine_ldata_write(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+  pathname~ : Value = Str("haskell:>wfs>answer.lisp"),
+) -> Value raise
 
 ///|
 /// defun $complexity -- ../share/affine/dim4-help.lisp:4
-declare fn d_complexity(v : Value, sum? : Value = Nil) -> Value raise
+declare fn d_complexity(v : Value, sum~ : Value = Nil) -> Value raise
 
 ///|
 /// defun complexity-difference1 -- ../share/affine/dim4-help.lisp:13
@@ -41303,7 +51238,10 @@ declare fn d_eliminate_pivot(mat : Value, i : Value, j : Value) -> Value raise
 
 ///|
 /// defun $eliminate_pivot_list_hack -- ../share/affine/dim4-help.lisp:92
-declare fn d_eliminate_pivot_list_hack(matrix : Value, pivot_list : Value) -> Value raise
+declare fn d_eliminate_pivot_list_hack(
+  matrix : Value,
+  pivot_list : Value,
+) -> Value raise
 
 ///|
 /// defun $get_relation_matrix -- ../share/affine/dim4-help.lisp:100
@@ -41343,7 +51281,7 @@ declare fn d_invertible_pivots(mat : Value, g : Value) -> Value raise
 
 ///|
 /// defun $reduce_by_complexity -- ../share/affine/dim4-help.lisp:174
-declare fn d_reduce_by_complexity(mat? : Value = Nil) -> Value raise
+declare fn d_reduce_by_complexity(mat~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $sort_complexity -- ../share/affine/dim4-help.lisp:182
@@ -41351,7 +51289,7 @@ declare fn d_sort_complexity(list_ : Value) -> Value raise
 
 ///|
 /// defun $p_projective -- ../share/affine/dim4-help.lisp:190
-declare fn d_p_projective(lis : Value, agcd? : Value = Nil) -> Value raise
+declare fn d_p_projective(lis : Value, agcd~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $cancel_pivot -- ../share/affine/dim4-help.lisp:219
@@ -41395,7 +51333,10 @@ declare fn monoms(polys : Value, degs : Value, cross? : Value) -> Value raise
 
 ///|
 /// defun $extract_c_equations -- ../share/affine/dim4-help.lisp:306
-declare fn d_extract_c_equations(poly : Value, vars_to_exclude : Value) -> Value raise
+declare fn d_extract_c_equations(
+  poly : Value,
+  vars_to_exclude : Value,
+) -> Value raise
 
 ///|
 /// defun affine-polynomialp -- ../share/affine/polybas.lisp:13
@@ -41415,11 +51356,23 @@ declare fn rational_functionp(x : Value) -> Value raise
 
 ///|
 /// defun psublis -- ../share/affine/polybas.lisp:46
-declare fn psublis(a_list : Value, denom : Value, poly : Value, degree? : Value = Nil, vars_to_sub? : Value = Nil) -> Value raise
+declare fn psublis(
+  a_list : Value,
+  denom : Value,
+  poly : Value,
+  degree~ : Value = Nil,
+  vars_to_sub~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun psublis1 -- ../share/affine/polybas.lisp:64
-declare fn psublis1(a_list : Value, denom : Value, poly : Value, degree : Value, varl : Value) -> Value raise
+declare fn psublis1(
+  a_list : Value,
+  denom : Value,
+  poly : Value,
+  degree : Value,
+  varl : Value,
+) -> Value raise
 
 ///|
 /// defun zero-sublis -- ../share/affine/polybas.lisp:91
@@ -41471,11 +51424,19 @@ declare fn sh(expr : Value, stream? : Value) -> Value raise
 
 ///|
 /// defun splice-in -- ../share/affine/polybas.lisp:246
-declare fn splice_in(after_nth : Value, item : Value, a_list : Value) -> Value raise
+declare fn splice_in(
+  after_nth : Value,
+  item : Value,
+  a_list : Value,
+) -> Value raise
 
 ///|
 /// defun nsplice-in -- ../share/affine/polybas.lisp:252
-declare fn nsplice_in(after_nth : Value, item : Value, a_list : Value) -> Value raise
+declare fn nsplice_in(
+  after_nth : Value,
+  item : Value,
+  a_list : Value,
+) -> Value raise
 
 ///|
 /// defun nc-equal -- ../share/affine/polybas.lisp:262
@@ -41484,7 +51445,12 @@ declare fn nc_equal(p1 : Value, p2 : Value) -> Value raise
 ///|
 /// defun find-in-ordered-list -- ../share/affine/polybas.lisp:268
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn find_in_ordered_list(x : Value, a_list : Value, order_function? : Value, order_equal? : Value) -> (Value, Value, Value) raise
+declare fn find_in_ordered_list(
+  x : Value,
+  a_list : Value,
+  order_function? : Value,
+  order_equal? : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun disrep-list -- ../share/affine/polybas.lisp:300
@@ -41509,20 +51475,34 @@ declare fn zl_union(l : Value) -> Value raise
 ///|
 /// defun grobner-subset -- ../share/affine/sheafc.lisp:27
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn grobner_subset(id1 : Value, id2 : Value, may_invert? : Value = Fix(1L)) -> (Value, Value) raise
+declare fn grobner_subset(
+  id1 : Value,
+  id2 : Value,
+  may_invert~ : Value = Fix(1L),
+) -> (Value, Value) raise
 
 ///|
 /// defun fast-grobner-basis -- ../share/affine/sheafc.lisp:47
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn fast_grobner_basis(list_eqns : Value, may_invert? : Value = Fix(1L), string_for_inverse_name? : Value = Str("")) -> (Value, Value) raise
+declare fn fast_grobner_basis(
+  list_eqns : Value,
+  may_invert~ : Value = Fix(1L),
+  string_for_inverse_name~ : Value = Str(""),
+) -> (Value, Value) raise
 
 ///|
 /// defun contract-ideal-localization -- ../share/affine/sheafc.lisp:78
-declare fn contract_ideal_localization(list_eqns : Value, may_invert : Value) -> Value raise
+declare fn contract_ideal_localization(
+  list_eqns : Value,
+  may_invert : Value,
+) -> Value raise
 
 ///|
 /// defun unit-idealp -- ../share/affine/sheafc.lisp:91
-declare fn unit_idealp(list_eqns : Value, may_invert? : Value = Fix(1L)) -> Value raise
+declare fn unit_idealp(
+  list_eqns : Value,
+  may_invert~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun ptruncate -- ../share/affine/sheafc.lisp:106
@@ -41534,7 +51514,12 @@ declare fn ptruncate1(poly : Value, var_ : Value, degree : Value) -> Value raise
 
 ///|
 /// defun sort-key -- ../share/affine/sheafc.lisp:129
-declare fn sort_key(data : Value, pred : Value, key : Value, rest_key_arg : Value) -> Value raise
+declare fn sort_key(
+  data : Value,
+  pred : Value,
+  key : Value,
+  rest_key_arg : Value,
+) -> Value raise
 
 ///|
 /// defun leading-coefficient -- ../share/affine/sheafc.lisp:135
@@ -41542,15 +51527,32 @@ declare fn leading_coefficient(poly : Value, var_ : Value) -> Value raise
 
 ///|
 /// defun open-refinement-for-list -- ../share/affine/sheafc.lisp:163
-declare fn open_refinement_for_list(zopen : Value, list_eqns : Value) -> Value raise
+declare fn open_refinement_for_list(
+  zopen : Value,
+  list_eqns : Value,
+) -> Value raise
 
 ///|
 /// defun eliminate-larger -- ../share/affine/sheafc.lisp:229
-declare fn eliminate_larger(a_list : Value, key? : Value = q_identity, test_? : Value = Nil, test_not? : Value = Nil, verify? : Value = Nil, destructive? : Value = Nil) -> Value raise
+declare fn eliminate_larger(
+  a_list : Value,
+  key~ : Value = q_identity,
+  test_~ : Value = Nil,
+  test_not~ : Value = Nil,
+  verify~ : Value = Nil,
+  destructive~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun eliminate-smaller -- ../share/affine/sheafc.lisp:264
-declare fn eliminate_smaller(a_list : Value, key? : Value = q_identity, test_? : Value = Nil, test_not? : Value = Nil, verify? : Value = Nil, destructive? : Value = Nil) -> Value raise
+declare fn eliminate_smaller(
+  a_list : Value,
+  key~ : Value = q_identity,
+  test_~ : Value = Nil,
+  test_not~ : Value = Nil,
+  verify~ : Value = Nil,
+  destructive~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun add-pls-zopen-history -- ../share/affine/sheafc.lisp:297
@@ -41558,12 +51560,20 @@ declare fn add_pls_zopen_history(pls : Value) -> Value raise
 
 ///|
 /// defun find-position-in-list -- ../share/affine/sheafc.lisp:303
-declare fn find_position_in_list(item : Value, list_ : Value, test_? : Value) -> Value raise
+declare fn find_position_in_list(
+  item : Value,
+  list_ : Value,
+  test_? : Value,
+) -> Value raise
 
 ///|
 /// defun normalize-pls -- ../share/affine/sheafc.lisp:309
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn normalize_pls(pls : Value, open_ : Value, ld_number : Value) -> (Value, Value, Value) raise
+declare fn normalize_pls(
+  pls : Value,
+  open_ : Value,
+  ld_number : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun a-factor -- ../share/affine/sheafc.lisp:362
@@ -41583,7 +51593,10 @@ declare fn one_variablep(f : Value) -> Value raise
 
 ///|
 /// defun ldata-simplify-homogeneous -- ../share/affine/sheafc.lisp:382
-declare fn ldata_simplify_homogeneous(ldata : Value, may_invert? : Value = Fix(1L)) -> Value raise
+declare fn ldata_simplify_homogeneous(
+  ldata : Value,
+  may_invert~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun simplify-svar-homogeneous -- ../share/affine/sheafc.lisp:462
@@ -41591,7 +51604,10 @@ declare fn simplify_svar_homogeneous(pls : Value) -> Value raise
 
 ///|
 /// defun intersection-inequality-in-op1 -- ../share/affine/sheafc.lisp:475
-declare fn intersection_inequality_in_op1(op1 : Value, op2 : Value) -> Value raise
+declare fn intersection_inequality_in_op1(
+  op1 : Value,
+  op2 : Value,
+) -> Value raise
 
 ///|
 /// defun refine-pls -- ../share/affine/sheafc.lisp:484
@@ -41600,7 +51616,7 @@ declare fn refine_pls(pls : Value, list_eqns : Value) -> (Value, Value) raise
 
 ///|
 /// defun all-linearp -- ../share/affine/sheafc.lisp:518
-declare fn all_linearp(eqns : Value, inequal? : Value = Fix(1L)) -> Value raise
+declare fn all_linearp(eqns : Value, inequal~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defun zopen-special-subset -- ../share/affine/sheafc.lisp:556
@@ -41612,56 +51628,116 @@ declare fn zopen_equal(op1 : Value, op2 : Value) -> Value raise
 
 ///|
 /// defun try-harder-and-intersect -- ../share/affine/sheafc.lisp:564
-declare fn try_harder_and_intersect(op : Value, trans_ld : Value, lis_dat : Value, hh : Value) -> Value raise
+declare fn try_harder_and_intersect(
+  op : Value,
+  trans_ld : Value,
+  lis_dat : Value,
+  hh : Value,
+) -> Value raise
 
 ///|
 /// defun prepare-for-blowup -- ../share/affine/sheafc.lisp:577
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn prepare_for_blowup(pls : Value, open_for_equations : Value, eqns : Value) -> (Value, Value) raise
+declare fn prepare_for_blowup(
+  pls : Value,
+  open_for_equations : Value,
+  eqns : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun check-normalization -- ../share/affine/sheafc.lisp:645
-declare fn check_normalization(original_open : Value, norm_op : Value, original_eqns : Value) -> Value raise
+declare fn check_normalization(
+  original_open : Value,
+  norm_op : Value,
+  original_eqns : Value,
+) -> Value raise
 
 ///|
 /// defun hhh -- ../share/affine/sheafc.lisp:657
-declare fn hhh(pls : Value, reduced_pls : Value, op_num : Value, dat_num : Value) -> Value raise
+declare fn hhh(
+  pls : Value,
+  reduced_pls : Value,
+  op_num : Value,
+  dat_num : Value,
+) -> Value raise
 
 ///|
 /// defun blowup-pls-and-reduced-pls -- ../share/affine/sheafc.lisp:660
-declare fn blowup_pls_and_reduced_pls(pls : Value, reduced_pls : Value, opens_for_eqns : Value, eqns : Value) -> Value raise
+declare fn blowup_pls_and_reduced_pls(
+  pls : Value,
+  reduced_pls : Value,
+  opens_for_eqns : Value,
+  eqns : Value,
+) -> Value raise
 
 ///|
 /// defun blowup-pls -- ../share/affine/sheafc.lisp:667
-declare fn blowup_pls(pls : Value, open_for_eqns : Value, eqns : Value, simplify_homogeneous? : Value = Nil, throw_out_components_in_exceptional_divisor? : Value = Nil) -> Value raise
+declare fn blowup_pls(
+  pls : Value,
+  open_for_eqns : Value,
+  eqns : Value,
+  simplify_homogeneous~ : Value = Nil,
+  throw_out_components_in_exceptional_divisor~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun blowup-keep-exceptional -- ../share/affine/sheafc.lisp:700
-declare fn blowup_keep_exceptional(pls : Value, red_pls_list? : Value = Nil, open_eqns_list? : Value = Nil) -> Value raise
+declare fn blowup_keep_exceptional(
+  pls : Value,
+  red_pls_list~ : Value = Nil,
+  open_eqns_list~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun blowup-pls-by-component-of-reduced -- ../share/affine/sheafc.lisp:723
-declare fn blowup_pls_by_component_of_reduced(pls : Value, red_pls : Value, red_open_number : Value, ld_number : Value) -> Value raise
+declare fn blowup_pls_by_component_of_reduced(
+  pls : Value,
+  red_pls : Value,
+  red_open_number : Value,
+  ld_number : Value,
+) -> Value raise
 
 ///|
 /// defun linear-ldatap -- ../share/affine/sheafc.lisp:737
-declare fn linear_ldatap(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn linear_ldatap(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun reduce-linear-ldata -- ../share/affine/sheafc.lisp:758
-declare fn reduce_linear_ldata(ldata : Value, variables : Value, open_g? : Value = Nil) -> Value raise
+declare fn reduce_linear_ldata(
+  ldata : Value,
+  variables : Value,
+  open_g~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun check-containment -- ../share/affine/sheafc.lisp:815
-declare fn check_containment(ld1 : Value, ld2 : Value, dich_f : Value, open_g? : Value = Fix(1L), simplify? : Value = Nil) -> Value raise
+declare fn check_containment(
+  ld1 : Value,
+  ld2 : Value,
+  dich_f : Value,
+  open_g~ : Value = Fix(1L),
+  simplify~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun check-containment1 -- ../share/affine/sheafc.lisp:832
-declare fn check_containment1(ld1 : Value, ld2 : Value, dich_f : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn check_containment1(
+  ld1 : Value,
+  ld2 : Value,
+  dich_f : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun sub-scheme -- ../share/affine/sheafc.lisp:848
-declare fn sub_scheme(pls : Value, op_number : Value, ld_number : Value) -> Value raise
+declare fn sub_scheme(
+  pls : Value,
+  op_number : Value,
+  ld_number : Value,
+) -> Value raise
 
 ///|
 /// defun open-sub-scheme -- ../share/affine/sheafc.lisp:855
@@ -41669,7 +51745,11 @@ declare fn open_sub_scheme(pls : Value, op_numbers : Value) -> Value raise
 
 ///|
 /// defun intersect-ldata -- ../share/affine/sheafc.lisp:864
-declare fn intersect_ldata(ld1 : Value, ld2 : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn intersect_ldata(
+  ld1 : Value,
+  ld2 : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun save-parts -- ../share/affine/sheafc.lisp:880
@@ -41685,11 +51765,22 @@ declare fn delete_nth(n : Value, a_list : Value) -> Value raise
 
 ///|
 /// defun linear-triangularp -- ../share/affine/sheafc.lisp:956
-declare fn linear_triangularp(fns : Value, variables_solved_for? : Value = Nil, variables_in_prev_eqns? : Value = Nil, varlist_of_fns? : Value = Nil) -> Value raise
+declare fn linear_triangularp(
+  fns : Value,
+  variables_solved_for~ : Value = Nil,
+  variables_in_prev_eqns~ : Value = Nil,
+  varlist_of_fns~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun linear-solvedp -- ../share/affine/sheafc.lisp:983
-declare fn linear_solvedp(fns : Value, variables_solved_for? : Value = Nil, variables_in_prev_eqns? : Value = Nil, order_functions? : Value = Nil, varlist_of_fns? : Value = Nil) -> Value raise
+declare fn linear_solvedp(
+  fns : Value,
+  variables_solved_for~ : Value = Nil,
+  variables_in_prev_eqns~ : Value = Nil,
+  order_functions~ : Value = Nil,
+  varlist_of_fns~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun plain-simplify-svar-ldata -- ../share/affine/sheafc.lisp:1090
@@ -41697,30 +51788,48 @@ declare fn plain_simplify_svar_ldata(pls : Value) -> Value raise
 
 ///|
 /// defun svar-simp -- ../share/affine/sheafc.lisp:1122
-declare fn svar_simp(ld : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn svar_simp(ld : Value, open_g~ : Value = Fix(1L)) -> Value raise
 
 ///|
 /// defun jacobian -- ../share/affine/sheafc.lisp:1125
-declare fn jacobian(eqns : Value, variables? : Value, codim? : Value) -> Value raise
+declare fn jacobian(
+  eqns : Value,
+  variables? : Value,
+  codim? : Value,
+) -> Value raise
 
 ///|
 /// defun rank-generic-reduce-jacobian -- ../share/affine/sheafc.lisp:1151
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn rank_generic_reduce_jacobian(eqns : Value, variables? : Value) -> (Value, Value) raise
+declare fn rank_generic_reduce_jacobian(
+  eqns : Value,
+  variables? : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun reduce-jacobian -- ../share/affine/sheafc.lisp:1157
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn reduce_jacobian(eqns : Value, variables? : Value) -> (Value, Value) raise
+declare fn reduce_jacobian(
+  eqns : Value,
+  variables? : Value,
+) -> (Value, Value) raise
 
 ///|
 /// defun non-singular-complete-intersection-p -- ../share/affine/sheafc.lisp:1170
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn non_singular_complete_intersection_p(eqns : Value, open_g? : Value = Fix(1L), use_simplification? : Value = t) -> (Value, Value) raise
+declare fn non_singular_complete_intersection_p(
+  eqns : Value,
+  open_g~ : Value = Fix(1L),
+  use_simplification~ : Value = t,
+) -> (Value, Value) raise
 
 ///|
 /// defun simplify-dichotomy -- ../share/affine/sheafc.lisp:1208
-declare fn simplify_dichotomy(ldata : Value, fn_ : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn simplify_dichotomy(
+  ldata : Value,
+  fn_ : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun non-trivial-open-sub-scheme -- ../share/affine/sheafc.lisp:1217
@@ -41732,7 +51841,10 @@ declare fn show_divisors(pls : Value) -> Value raise
 
 ///|
 /// defun jacobian-dichotomy -- ../share/affine/sheafc.lisp:1240
-declare fn jacobian_dichotomy(ldata : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn jacobian_dichotomy(
+  ldata : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun $list_components -- ../share/affine/sheafc.lisp:1262
@@ -41740,7 +51852,10 @@ declare fn d_list_components(lis_ldat : Value) -> Value raise
 
 ///|
 /// defun $simple_solve -- ../share/affine/sheafc.lisp:1270
-declare fn d_simple_solve(eqns : Value, open_g? : Value = Fix(1L)) -> Value raise
+declare fn d_simple_solve(
+  eqns : Value,
+  open_g~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun $circle_times -- ../share/affine/polyb.lisp:10
@@ -41748,7 +51863,11 @@ declare fn d_circle_times(l : Value) -> Value raise
 
 ///|
 /// defun sort-grouped-list -- ../share/affine/polyb.lisp:23
-declare fn sort_grouped_list(a_list : Value, group_size : Value, pred : Value) -> Value raise
+declare fn sort_grouped_list(
+  a_list : Value,
+  group_size : Value,
+  pred : Value,
+) -> Value raise
 
 ///|
 /// defun $sort_dot_simplifications -- ../share/affine/polyb.lisp:45
@@ -41800,7 +51919,12 @@ declare fn rank_1_1_1_9(n : Value) -> Value raise
 
 ///|
 /// defun $check_overlaps -- ../share/affine/polyb.lisp:299
-declare fn d_check_overlaps(up_to_degree : Value, add_to_simps? : Value = Nil, maybe_reset? : Value = t, from_degree? : Value = Nil) -> Value raise
+declare fn d_check_overlaps(
+  up_to_degree : Value,
+  add_to_simps~ : Value = Nil,
+  maybe_reset~ : Value = t,
+  from_degree~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun rank-dimension-three -- ../share/affine/polyb.lisp:422
@@ -41808,15 +51932,26 @@ declare fn rank_dimension_three(n : Value) -> Value raise
 
 ///|
 /// defun ordered-pair-in-list -- ../share/affine/polyb.lisp:435
-declare fn ordered_pair_in_list(a : Value, b : Value, a_list_of_pairs : Value) -> Value raise
+declare fn ordered_pair_in_list(
+  a : Value,
+  b : Value,
+  a_list_of_pairs : Value,
+) -> Value raise
 
 ///|
 /// defun $set_up_dot_simplifications -- ../share/affine/polyb.lisp:448
-declare fn d_set_up_dot_simplifications(relations : Value, check_thru_deg? : Value = Nil, ordering? : Value) -> Value raise
+declare fn d_set_up_dot_simplifications(
+  relations : Value,
+  check_thru_deg~ : Value = Nil,
+  ordering? : Value,
+) -> Value raise
 
 ///|
 /// defun convert-relation-to-dot-simp -- ../share/affine/polyb.lisp:468
-declare fn convert_relation_to_dot_simp(relat : Value, ordering? : Value) -> Value raise
+declare fn convert_relation_to_dot_simp(
+  relat : Value,
+  ordering? : Value,
+) -> Value raise
 
 ///|
 /// defun vadd* -- ../share/affine/polyb.lisp:633
@@ -41892,7 +52027,10 @@ declare fn d_hh(a : Value) -> Value raise
 
 ///|
 /// defun $monomial_dimensions -- ../share/affine/polyb.lisp:794
-declare fn d_monomial_dimensions(n : Value, order_weight? : Value = Nil) -> Value raise
+declare fn d_monomial_dimensions(
+  n : Value,
+  order_weight~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $mono_weighted -- ../share/affine/polyb.lisp:826
@@ -41900,7 +52038,11 @@ declare fn d_mono_weighted(n : Value) -> Value raise
 
 ///|
 /// defun $find_relations_among -- ../share/affine/polyb.lisp:838
-declare fn d_find_relations_among(a_list : Value, dotsimp_first? : Value = Nil, term_names? : Value = Nil) -> Value raise
+declare fn d_find_relations_among(
+  a_list : Value,
+  dotsimp_first~ : Value = Nil,
+  term_names~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $check_skew_relations -- ../share/affine/polyb.lisp:860
@@ -41936,15 +52078,27 @@ declare fn fast_scalarp(x : Value) -> Value raise
 
 ///|
 /// defun my-ratcoeff -- ../share/affine/polyb.lisp:946
-declare fn my_ratcoeff(expr : Value, monom : Value, deg? : Value = Fix(1L)) -> Value raise
+declare fn my_ratcoeff(
+  expr : Value,
+  monom : Value,
+  deg~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun my-ratcoeff1 -- ../share/affine/polyb.lisp:959
-declare fn my_ratcoeff1(expr : Value, monom : Value, deg? : Value = Fix(1L)) -> Value raise
+declare fn my_ratcoeff1(
+  expr : Value,
+  monom : Value,
+  deg~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun my-ratcoeff2 -- ../share/affine/polyb.lisp:1005
-declare fn my_ratcoeff2(rat_expr : Value, gen_var : Value, deg? : Value = Fix(1L)) -> Value raise
+declare fn my_ratcoeff2(
+  rat_expr : Value,
+  gen_var : Value,
+  deg~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// defun $denominator -- ../share/affine/polyb.lisp:1055
@@ -41976,11 +52130,19 @@ declare fn d_socle(variables : Value, deg : Value) -> Value raise
 
 ///|
 /// defun $fast_normal_elements -- ../share/affine/polyb.lisp:1173
-declare fn d_fast_normal_elements(deg : Value, variables? : Value, up_to_deg? : Value = Nil, auto? : Value = Nil) -> Value raise
+declare fn d_fast_normal_elements(
+  deg : Value,
+  variables? : Value,
+  up_to_deg~ : Value = Nil,
+  auto~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $fast_central_elements -- ../share/affine/polyb.lisp:1214
-declare fn d_fast_central_elements(variables : Value, deg : Value) -> Value raise
+declare fn d_fast_central_elements(
+  variables : Value,
+  deg : Value,
+) -> Value raise
 
 ///|
 /// defun $central_elements_in_degrees -- ../share/affine/polyb.lisp:1248
@@ -41996,11 +52158,19 @@ declare fn new_concat(a : Value, b : Value) -> Value raise
 
 ///|
 /// defun $list_sublis -- ../share/affine/polyb.lisp:1273
-declare fn d_list_sublis(a_list : Value, b_list : Value, expr : Value) -> Value raise
+declare fn d_list_sublis(
+  a_list : Value,
+  b_list : Value,
+  expr : Value,
+) -> Value raise
 
 ///|
 /// defun string-grind -- ../share/affine/polyb.lisp:1282
-declare fn string_grind(x : Value, d_display2d? : Value = Nil, stream? : Value = Nil) -> Value raise
+declare fn string_grind(
+  x : Value,
+  d_display2d~ : Value = Nil,
+  stream~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun macsyma-typep -- ../share/affine/polyb.lisp:1291
@@ -42036,15 +52206,24 @@ declare fn d_expense(x : Value) -> Value raise
 
 ///|
 /// defun $nelder_mead -- ../share/nelder_mead/nm-maxima.lisp:3
-declare fn d_nelder_mead(expr : Value, vars : Value, init_ : Value, options : Value) -> Value raise
+declare fn d_nelder_mead(
+  expr : Value,
+  vars : Value,
+  init_ : Value,
+  options : Value,
+) -> Value raise
 
 ///|
 /// defun neldermead::ip -- ../share/nelder_mead/la.lisp:15
-declare fn neldermead_ip(v : Value, w : Value, start? : Value = Fix(0L)) -> Value raise
+declare fn neldermead_ip(
+  v : Value,
+  w : Value,
+  start~ : Value = Fix(0L),
+) -> Value raise
 
 ///|
 /// defun neldermead::norm -- ../share/nelder_mead/la.lisp:23
-declare fn neldermead_norm(v : Value, start? : Value = Fix(0L)) -> Value raise
+declare fn neldermead_norm(v : Value, start~ : Value = Fix(0L)) -> Value raise
 
 ///|
 /// defun neldermead::make-matrix -- ../share/nelder_mead/la.lisp:26
@@ -42052,7 +52231,10 @@ declare fn neldermead_make_matrix(m : Value, n : Value) -> Value raise
 
 ///|
 /// defun neldermead::make-vector -- ../share/nelder_mead/la.lisp:31
-declare fn neldermead_make_vector(n : Value, initial_element? : Value = Flo(0.0)) -> Value raise
+declare fn neldermead_make_vector(
+  n : Value,
+  initial_element~ : Value = Flo(0.0),
+) -> Value raise
 
 ///|
 /// defun neldermead::v*c -- ../share/nelder_mead/la.lisp:36
@@ -42060,16 +52242,26 @@ declare fn neldermead_v_starc(vector_ : Value, constant : Value) -> Value raise
 
 ///|
 /// defun neldermead::v+w*c -- ../share/nelder_mead/la.lisp:44
-declare fn neldermead_v_plusw_starc(v : Value, w : Value, c : Value) -> Value raise
+declare fn neldermead_v_plusw_starc(
+  v : Value,
+  w : Value,
+  c : Value,
+) -> Value raise
 
 ///|
 /// defun neldermead::qr-factorization -- ../share/nelder_mead/la.lisp:54
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn neldermead_qr_factorization(mat : Value, with_q? : Value = t) -> (Value, Value) raise
+declare fn neldermead_qr_factorization(
+  mat : Value,
+  with_q~ : Value = t,
+) -> (Value, Value) raise
 
 ///|
 /// defun neldermead::initial-simplex -- ../share/nelder_mead/neldermead.lisp:76
-declare fn neldermead_initial_simplex(x0 : Value, displace? : Value = Flo(0.1)) -> Value raise
+declare fn neldermead_initial_simplex(
+  x0 : Value,
+  displace~ : Value = Flo(0.1),
+) -> Value raise
 
 ///|
 /// defun neldermead::default-initial-simplex -- ../share/nelder_mead/neldermead.lisp:98
@@ -42078,7 +52270,9 @@ declare fn neldermead_default_initial_simplex(x0 : Value) -> Value raise
 ///|
 /// defun neldermead::simplex-qr-thing -- ../share/nelder_mead/neldermead.lisp:162
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn neldermead_simplex_qr_thing(sidev : Value) -> (Value, Value, Value) raise
+declare fn neldermead_simplex_qr_thing(
+  sidev : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defun neldermead::qrthing-closure -- ../share/nelder_mead/neldermead.lisp:182
@@ -42086,7 +52280,16 @@ declare fn neldermead_qrthing_closure(s : Value, n : Value) -> Value raise
 
 ///|
 /// defun neldermead::nm-iteration -- ../share/nelder_mead/neldermead.lisp:201
-declare fn neldermead_nm_iteration(simplex : Value, f : Value, verbose? : Value = Nil, gamma_reflect? : Value = Flo(1.0), gamma_expand? : Value = Flo(2.0), gamma_outer_contraction? : Value = Flo(0.5), gamma_inner_contraction? : Value = Flo(-0.5), gamma_shrink? : Value = Flo(0.5)) -> Value raise
+declare fn neldermead_nm_iteration(
+  simplex : Value,
+  f : Value,
+  verbose~ : Value = Nil,
+  gamma_reflect~ : Value = Flo(1.0),
+  gamma_expand~ : Value = Flo(2.0),
+  gamma_outer_contraction~ : Value = Flo(0.5),
+  gamma_inner_contraction~ : Value = Flo(-0.5),
+  gamma_shrink~ : Value = Flo(0.5),
+) -> Value raise
 
 ///|
 /// defun neldermead::pp-volume-test -- ../share/nelder_mead/neldermead.lisp:285
@@ -42094,28 +52297,65 @@ declare fn neldermead_pp_volume_test(cside : Value) -> Value raise
 
 ///|
 /// defun neldermead::nm-optimize -- ../share/nelder_mead/neldermead.lisp:295
-declare fn neldermead_nm_optimize(objective_function : Value, initial_guess : Value, max_function_calls? : Value = Fix(100000L), convergence_p? : Value, verbose? : Value = Nil) -> Value raise
+declare fn neldermead_nm_optimize(
+  objective_function : Value,
+  initial_guess : Value,
+  max_function_calls~ : Value = Fix(100000L),
+  convergence_p? : Value,
+  verbose~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun neldermead::nm-iteration-burmen-et-al -- ../share/nelder_mead/neldermead.lisp:434
 /// Returns 2 values (CL multiple values) as a tuple.
-declare fn neldermead_nm_iteration_burmen_et_al(simplex : Value, f : Value, grid : Value, verbose? : Value = Nil, gamma_reflect? : Value = Flo(1.0), gamma_expand? : Value = Flo(2.0), gamma_outer_contraction? : Value = Flo(0.5), gamma_inner_contraction? : Value = Flo(-0.5)) -> (Value, Value) raise
+declare fn neldermead_nm_iteration_burmen_et_al(
+  simplex : Value,
+  f : Value,
+  grid : Value,
+  verbose~ : Value = Nil,
+  gamma_reflect~ : Value = Flo(1.0),
+  gamma_expand~ : Value = Flo(2.0),
+  gamma_outer_contraction~ : Value = Flo(0.5),
+  gamma_inner_contraction~ : Value = Flo(-0.5),
+) -> (Value, Value) raise
 
 ///|
 /// defun neldermead::burmen-et-al-convergence-test -- ../share/nelder_mead/neldermead.lisp:502
-declare fn neldermead_burmen_et_al_convergence_test(tol_x? : Value = Flo(1.0e-08), tol_f? : Value = Flo(1.0e-15), rel? : Value = Flo(1.0e-15)) -> Value raise
+declare fn neldermead_burmen_et_al_convergence_test(
+  tol_x~ : Value = Flo(1.0e-08),
+  tol_f~ : Value = Flo(1.0e-15),
+  rel~ : Value = Flo(1.0e-15),
+) -> Value raise
 
 ///|
 /// defun neldermead::regrid -- ../share/nelder_mead/neldermead.lisp:521
-declare fn neldermead_regrid(g : Value, x1 : Value, dmin : Value, fkt : Value) -> Value raise
+declare fn neldermead_regrid(
+  g : Value,
+  x1 : Value,
+  dmin : Value,
+  fkt : Value,
+) -> Value raise
 
 ///|
 /// defun neldermead::deep-shrink -- ../share/nelder_mead/neldermead.lisp:545
-declare fn neldermead_deep_shrink(f : Value, s : Value, g : Value, gamma_s : Value, convergence_p : Value, verbose : Value) -> Value raise
+declare fn neldermead_deep_shrink(
+  f : Value,
+  s : Value,
+  g : Value,
+  gamma_s : Value,
+  convergence_p : Value,
+  verbose : Value,
+) -> Value raise
 
 ///|
 /// defun neldermead::grnm-optimize -- ../share/nelder_mead/neldermead.lisp:592
-declare fn neldermead_grnm_optimize(objective_function : Value, initial_guess : Value, max_function_calls? : Value = Nil, convergence_p? : Value, verbose? : Value = Nil) -> Value raise
+declare fn neldermead_grnm_optimize(
+  objective_function : Value,
+  initial_guess : Value,
+  max_function_calls~ : Value = Nil,
+  convergence_p? : Value,
+  verbose~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun neldermead::standard-quadratic -- ../share/nelder_mead/neldermead.lisp:699
@@ -42379,7 +52619,13 @@ declare fn conmetderiv(e : Value, g : Value, indexl : Value) -> Value raise
 
 ///|
 /// defun cmdexpand -- ../share/tensor/gener.lisp:319
-declare fn cmdexpand(g : Value, i : Value, j : Value, k : Value, indexl : Value) -> Value raise
+declare fn cmdexpand(
+  g : Value,
+  i : Value,
+  j : Value,
+  k : Value,
+  indexl : Value,
+) -> Value raise
 
 ///|
 /// defun $flush1deriv -- ../share/tensor/gener.lisp:335
@@ -42395,7 +52641,13 @@ declare fn d_igeodesic_coords(exp_ : Value, g : Value) -> Value raise
 
 ///|
 /// defun $decsym -- ../share/tensor/symtry.lisp:28
-declare fn d_decsym(name : Value, ncov : Value, ncontr : Value, covl : Value, contrl : Value) -> Value raise
+declare fn d_decsym(
+  name : Value,
+  ncov : Value,
+  ncontr : Value,
+  covl : Value,
+  contrl : Value,
+) -> Value raise
 
 ///|
 /// defun check-symargs -- ../share/tensor/symtry.lisp:80
@@ -42539,7 +52791,7 @@ declare fn d_save_sound_wav() -> Value raise
 
 ///|
 /// defun $load_sound_wav -- ../share/sound/sound.lisp:347
-declare fn d_load_sound_wav(fname : Value, verbose? : Value = t) -> Value raise
+declare fn d_load_sound_wav(fname : Value, verbose~ : Value = t) -> Value raise
 
 ///|
 /// defun save-sound -- ../share/sound/sound.lisp:442
@@ -42583,7 +52835,11 @@ declare fn apply_noise(samp : Value) -> Value raise
 
 ///|
 /// defun apply-oscillator-model -- ../share/sound/sound.lisp:712
-declare fn apply_oscillator_model(samp : Value, per1_samp : Value, ampl : Value) -> Value raise
+declare fn apply_oscillator_model(
+  samp : Value,
+  per1_samp : Value,
+  ampl : Value,
+) -> Value raise
 
 ///|
 /// defun $note_freq -- ../share/sound/sound.lisp:790
@@ -42591,11 +52847,22 @@ declare fn d_note_freq(note : Value, oct : Value) -> Value raise
 
 ///|
 /// defun wave -- ../share/sound/sound.lisp:826
-declare fn wave(fcn : Value, var_ : Value, ini : Value, end : Value, sample_positions : Value) -> Value raise
+declare fn wave(
+  fcn : Value,
+  var_ : Value,
+  ini : Value,
+  end : Value,
+  sample_positions : Value,
+) -> Value raise
 
 ///|
 /// defun note -- ../share/sound/sound.lisp:863
-declare fn note(freq : Value, ampl : Value, dur : Value, sample_positions : Value) -> Value raise
+declare fn note(
+  freq : Value,
+  ampl : Value,
+  dur : Value,
+  sample_positions : Value,
+) -> Value raise
 
 ///|
 /// defun sample-from-list -- ../share/sound/sound.lisp:903
@@ -42611,7 +52878,12 @@ declare fn sample(data : Value, sample_positions : Value) -> Value raise
 
 ///|
 /// defun add-wave -- ../share/sound/sound.lisp:972
-declare fn add_wave(guest : Value, chn : Value, att : Value, ini : Value) -> Value raise
+declare fn add_wave(
+  guest : Value,
+  chn : Value,
+  att : Value,
+  ini : Value,
+) -> Value raise
 
 ///|
 /// defun sound-normalize -- ../share/sound/sound.lisp:986
@@ -42723,7 +52995,7 @@ declare fn zero__dolmatrix_p(obj : Value) -> Value raise
 
 ///|
 /// defun $stand -- ../share/algebra/grob1.lisp:64
-declare fn d_stand(d_liste : Value, ordre? : Value = q_ordlex) -> Value raise
+declare fn d_stand(d_liste : Value, ordre~ : Value = q_ordlex) -> Value raise
 
 ///|
 /// defun lire1 -- ../share/algebra/grob1.lisp:80
@@ -42847,7 +53119,12 @@ declare fn primpart(p : Value) -> Value raise
 
 ///|
 /// defun apparier -- ../share/algebra/grob1.lisp:524
-declare fn apparier(p : Value, q : Value, expp : Value, expq : Value) -> Value raise
+declare fn apparier(
+  p : Value,
+  q : Value,
+  expp : Value,
+  expq : Value,
+) -> Value raise
 
 ///|
 /// defun vivier -- ../share/algebra/grob1.lisp:534
@@ -42955,11 +53232,20 @@ declare fn d_ordinal_string(i : Value) -> Value raise
 
 ///|
 /// defun require-list-of-symbols -- ../share/algebra/charsets/charsets_powers.lisp:94
-declare fn require_list_of_symbols(v : Value, f : Value, i : Value) -> Value raise
+declare fn require_list_of_symbols(
+  v : Value,
+  f : Value,
+  i : Value,
+) -> Value raise
 
 ///|
 /// defun require-poly -- ../share/algebra/charsets/charsets_powers.lisp:100
-declare fn require_poly(p : Value, v : Value, f : Value, i : Value) -> Value raise
+declare fn require_poly(
+  p : Value,
+  v : Value,
+  f : Value,
+  i : Value,
+) -> Value raise
 
 ///|
 /// defun require-nonlist -- ../share/algebra/charsets/charsets_powers.lisp:105
@@ -42995,7 +53281,7 @@ declare fn allcoeffs(e : Value, x : Value) -> Value raise
 
 ///|
 /// defun $lcoeff -- ../share/algebra/charsets/charsets_powers.lisp:182
-declare fn d_lcoeff(e : Value, v? : Value = Nil) -> Value raise
+declare fn d_lcoeff(e : Value, v~ : Value = Nil) -> Value raise
 
 ///|
 /// defun lcoeff -- ../share/algebra/charsets/charsets_powers.lisp:188
@@ -43003,7 +53289,7 @@ declare fn lcoeff(e : Value, x : Value) -> Value raise
 
 ///|
 /// defun $tcoeff -- ../share/algebra/charsets/charsets_powers.lisp:195
-declare fn d_tcoeff(e : Value, v? : Value = Nil) -> Value raise
+declare fn d_tcoeff(e : Value, v~ : Value = Nil) -> Value raise
 
 ///|
 /// defun tcoeff -- ../share/algebra/charsets/charsets_powers.lisp:201
@@ -43011,7 +53297,7 @@ declare fn tcoeff(e : Value, x : Value) -> Value raise
 
 ///|
 /// defun $total_degree -- ../share/algebra/charsets/charsets_powers.lisp:227
-declare fn d_total_degree(p : Value, v? : Value = Nil) -> Value raise
+declare fn d_total_degree(p : Value, v~ : Value = Nil) -> Value raise
 
 ///|
 /// defun total-degree -- ../share/algebra/charsets/charsets_powers.lisp:232
@@ -43027,7 +53313,7 @@ declare fn d_spoly(f : Value, g : Value, v : Value) -> Value raise
 
 ///|
 /// defun $lterm -- ../share/algebra/charsets/charsets_powers.lisp:253
-declare fn d_lterm(p : Value, v? : Value = Nil) -> Value raise
+declare fn d_lterm(p : Value, v~ : Value = Nil) -> Value raise
 
 ///|
 /// defun lterm -- ../share/algebra/charsets/charsets_powers.lisp:258
@@ -43039,7 +53325,12 @@ declare fn d_get_exponents(p : Value, x : Value) -> Value raise
 
 ///|
 /// defun $charsets_polynomialp -- ../share/algebra/charsets/charsets_powers.lisp:276
-declare fn d_charsets_polynomialp(e : Value, vars? : Value = Nil, cp? : Value = Nil, ep? : Value = Nil) -> Value raise
+declare fn d_charsets_polynomialp(
+  e : Value,
+  vars~ : Value = Nil,
+  cp~ : Value = Nil,
+  ep~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun $charsets_polylength -- ../share/algebra/charsets/fateman-len.lisp:6
@@ -43175,7 +53466,12 @@ declare fn charsets_impuremonomialp(x : Value) -> Value raise
 
 ///|
 /// defun charsets_partial-length -- ../share/algebra/charsets/charsets_length.lisp:112
-declare fn charsets_partial_length(h_length : Value, n__terms : Value, x : Value, insum : Value) -> Value raise
+declare fn charsets_partial_length(
+  h_length : Value,
+  n__terms : Value,
+  x : Value,
+  insum : Value,
+) -> Value raise
 
 ///|
 /// defun charsets_polyrecur -- ../share/algebra/charsets/charsets_length.lisp:115
@@ -43231,16 +53527,20 @@ declare fn find_constant(x : Value) -> Value raise
 
 ///|
 /// defun reduce-constants -- ../share/simplification/rducon.lisp:119
-declare fn reduce_constants(x : Value, newconst? : Value = Nil) -> Value raise
+declare fn reduce_constants(x : Value, newconst~ : Value = Nil) -> Value raise
 
 ///|
 /// defun $reduce_consts -- ../share/simplification/rducon.lisp:266
-declare fn d_reduce_consts(x : Value, newconstant? : Value = Nil) -> Value raise
+declare fn d_reduce_consts(x : Value, newconstant~ : Value = Nil) -> Value raise
 
 ///|
 /// defun parse-equations -- ../share/hompack/hompack-interface.lisp:10
 /// Returns 4 values (CL multiple values) as a tuple.
-declare fn parse_equations(eqnlist : Value, varlist : Value, fname : Value) -> (Value, Value, Value, Value) raise
+declare fn parse_equations(
+  eqnlist : Value,
+  varlist : Value,
+  fname : Value,
+) -> (Value, Value, Value, Value) raise
 
 ///|
 /// defun convert-coef -- ../share/hompack/hompack-interface.lisp:83
@@ -43252,7 +53552,16 @@ declare fn convert_kdeg(kdeg : Value, numt : Value) -> Value raise
 
 ///|
 /// defmfun $hompack_polsys -- ../share/hompack/hompack-interface.lisp:124
-declare fn d_hompack_polsys(eqnlist : Value, varlist : Value, iflg1? : Value = Fix(0L), epsbig? : Value = Flo(0.0001), epssml? : Value = Flo(1.0e-14), numrr? : Value = Fix(10L), iflg2? : Value = Nil, sspar? : Value = Nil) -> Value raise
+declare fn d_hompack_polsys(
+  eqnlist : Value,
+  varlist : Value,
+  iflg1~ : Value = Fix(0L),
+  epsbig~ : Value = Flo(0.0001),
+  epssml~ : Value = Flo(1.0e-14),
+  numrr~ : Value = Fix(10L),
+  iflg2~ : Value = Nil,
+  sspar~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defun hompack::f -- ../share/hompack/hompack-interface.lisp:292
@@ -43262,43 +53571,120 @@ declare fn hompack_f(x : Value, v : Value) -> (Value, Value) raise
 ///|
 /// defun hompack::fjac -- ../share/hompack/hompack-interface.lisp:304
 /// Returns 3 values (CL multiple values) as a tuple.
-declare fn hompack_fjac(x : Value, v : Value, k : Value) -> (Value, Value, Value) raise
+declare fn hompack_fjac(
+  x : Value,
+  v : Value,
+  k : Value,
+) -> (Value, Value, Value) raise
 
 ///|
 /// defmfun $hompack_fixpdf -- ../share/hompack/hompack-interface.lisp:314
-declare fn d_hompack_fixpdf(fcns : Value, varlist : Value, iflag? : Value = Fix(-1L), arctol? : Value = Flo(-1.0), eps? : Value = Flo(1.0e-05), trace? : Value = Fix(0L), inita? : Value = Nil) -> Value raise
+declare fn d_hompack_fixpdf(
+  fcns : Value,
+  varlist : Value,
+  iflag~ : Value = Fix(-1L),
+  arctol~ : Value = Flo(-1.0),
+  eps~ : Value = Flo(1.0e-05),
+  trace~ : Value = Fix(0L),
+  inita~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// defmfun $minpack_lsquares -- ../share/minpack/minpack-interface.lisp:10
-declare fn d_minpack_lsquares(fcns : Value, vars : Value, init_x : Value, jacobian? : Value = t, tolerance? : Value) -> Value raise
+declare fn d_minpack_lsquares(
+  fcns : Value,
+  vars : Value,
+  init_x : Value,
+  jacobian~ : Value = t,
+  tolerance? : Value,
+) -> Value raise
 
 ///|
 /// defmfun $minpack_solve -- ../share/minpack/minpack-interface.lisp:163
-declare fn d_minpack_solve(fcns : Value, vars : Value, init_x : Value, jacobian? : Value = t, tolerance? : Value) -> Value raise
+declare fn d_minpack_solve(
+  fcns : Value,
+  vars : Value,
+  init_x : Value,
+  jacobian~ : Value = t,
+  tolerance? : Value,
+) -> Value raise
 
 ///|
 /// defun cobyla::calcfc -- ../share/cobyla/cobyla-interface.lisp:19
-declare fn cobyla_calcfc(n : Value, m : Value, x : Value, f : Value, con : Value) -> Value raise
+declare fn cobyla_calcfc(
+  n : Value,
+  m : Value,
+  x : Value,
+  f : Value,
+  con : Value,
+) -> Value raise
 
 ///|
 /// defmfun $fmin_cobyla -- ../share/cobyla/cobyla-interface.lisp:23
-declare fn d_fmin_cobyla(f : Value, vars : Value, init_x : Value, constraints? : Value = Nil, rhobeg? : Value = Flo(1.0), rhoend? : Value = Flo(1.0e-06), iprint? : Value = Fix(0L), maxfun? : Value = Fix(1000L)) -> Value raise
+declare fn d_fmin_cobyla(
+  f : Value,
+  vars : Value,
+  init_x : Value,
+  constraints~ : Value = Nil,
+  rhobeg~ : Value = Flo(1.0),
+  rhoend~ : Value = Flo(1.0e-06),
+  iprint~ : Value = Fix(0L),
+  maxfun~ : Value = Fix(1000L),
+) -> Value raise
 
 ///|
 /// defun bigfloat::calcfc -- ../share/cobyla/bf-cobyla-interface.lisp:18
-declare fn bf_calcfc(n : Value, m : Value, x : Value, f : Value, con : Value) -> Value raise
+declare fn bf_calcfc(
+  n : Value,
+  m : Value,
+  x : Value,
+  f : Value,
+  con : Value,
+) -> Value raise
 
 ///|
 /// defmfun $bf_fmin_cobyla -- ../share/cobyla/bf-cobyla-interface.lisp:27
-declare fn d_bf_fmin_cobyla(f : Value, vars : Value, init_x : Value, constraints? : Value = Nil, rhobeg? : Value = Flo(1.0), rhoend? : Value = Nil, iprint? : Value = Fix(0L), maxfun? : Value = Fix(1000L)) -> Value raise
+declare fn d_bf_fmin_cobyla(
+  f : Value,
+  vars : Value,
+  init_x : Value,
+  constraints~ : Value = Nil,
+  rhobeg~ : Value = Flo(1.0),
+  rhoend~ : Value = Nil,
+  iprint~ : Value = Fix(0L),
+  maxfun~ : Value = Fix(1000L),
+) -> Value raise
 
 ///|
 /// defun $colnew_expert -- ../share/colnew/colnew-if.lisp:8
-declare fn d_colnew_expert(ncomp : Value, m : Value, aleft : Value, aright : Value, zeta : Value, ipar : Value, ltol : Value, tol : Value, fixpnt : Value, ispace : Value, fspace : Value, iflag : Value, f : Value, df : Value, g : Value, dg : Value, init_guess : Value) -> Value raise
+declare fn d_colnew_expert(
+  ncomp : Value,
+  m : Value,
+  aleft : Value,
+  aright : Value,
+  zeta : Value,
+  ipar : Value,
+  ltol : Value,
+  tol : Value,
+  fixpnt : Value,
+  ispace : Value,
+  fspace : Value,
+  iflag : Value,
+  f : Value,
+  df : Value,
+  g : Value,
+  dg : Value,
+  init_guess : Value,
+) -> Value raise
 
 ///|
 /// defun $colnew_appsln -- ../share/colnew/colnew-if.lisp:110
-declare fn d_colnew_appsln(x : Value, zlen : Value, fspace : Value, ispace : Value) -> Value raise
+declare fn d_colnew_appsln(
+  x : Value,
+  zlen : Value,
+  fspace : Value,
+  ispace : Value,
+) -> Value raise
 
 // ---- Function-like macros (implemented as functions by the porter of the defining file)
 
@@ -43312,15 +53698,28 @@ declare fn intl_gettext(string_ : Value) -> Value raise
 
 ///|
 /// macro intl::ngettext (singular plural n) -- intl.lisp:517
-declare fn intl_ngettext(singular : Value, plural : Value, n : Value) -> Value raise
+declare fn intl_ngettext(
+  singular : Value,
+  plural : Value,
+  n : Value,
+) -> Value raise
 
 ///|
 /// macro defmvar (var &optional val doc &rest options) -- globals.lisp:46
-declare fn defmvar(var_ : Value, val? : Value = Nil, doc? : Value = Nil, options : Value) -> Value raise
+declare fn defmvar(
+  var_ : Value,
+  val~ : Value = Nil,
+  doc~ : Value = Nil,
+  options : Value,
+) -> Value raise
 
 ///|
 /// macro pregexp::pregexp-recur (name varvals &rest body) -- pregexp.lisp:12
-declare fn rx_pregexp_recur(name : Value, varvals : Value, body : Value) -> Value raise
+declare fn rx_pregexp_recur(
+  name : Value,
+  varvals : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// macro declare-top (&rest decl-specs) -- lmdcls.lisp:43
@@ -43344,11 +53743,16 @@ declare fn errset_(l : Value) -> Value raise
 
 ///|
 /// macro def-op (name arg-type op &optional return-type) -- clmacs.lisp:12
-declare fn def_op(name : Value, arg_type : Value, op : Value, return_type? : Value = Nil) -> Value raise
+declare fn def_op(
+  name : Value,
+  arg_type : Value,
+  op : Value,
+  return_type~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro status (option &optional item) -- clmacs.lisp:65
-declare fn status(option : Value, item? : Value = Nil) -> Value raise
+declare fn status(option : Value, item~ : Value = Nil) -> Value raise
 
 ///|
 /// macro symbol-array (sym) -- clmacs.lisp:225
@@ -43376,15 +53780,30 @@ declare fn xcons(x : Value, y : Value) -> Value raise
 
 ///|
 /// macro float (x &optional (y 1.0)) -- clmacs.lisp:416
-declare fn float(x : Value, y? : Value = Flo(1.0)) -> Value raise
+declare fn float(x : Value, y~ : Value = Flo(1.0)) -> Value raise
 
 ///|
 /// macro do-merge-symm (list1 list2 eqfun lessfun bothfun onefun) -- clmacs.lisp:428
-declare fn do_merge_symm(list1 : Value, list2 : Value, eqfun : Value, lessfun : Value, bothfun : Value, onefun : Value) -> Value raise
+declare fn do_merge_symm(
+  list1 : Value,
+  list2 : Value,
+  eqfun : Value,
+  lessfun : Value,
+  bothfun : Value,
+  onefun : Value,
+) -> Value raise
 
 ///|
 /// macro do-merge-asym (list1 list2 eqfun lessfun bothfun only1fun only2fun) -- clmacs.lisp:433
-declare fn do_merge_asym(list1 : Value, list2 : Value, eqfun : Value, lessfun : Value, bothfun : Value, only1fun : Value, only2fun : Value) -> Value raise
+declare fn do_merge_asym(
+  list1 : Value,
+  list2 : Value,
+  eqfun : Value,
+  lessfun : Value,
+  bothfun : Value,
+  only1fun : Value,
+  only2fun : Value,
+) -> Value raise
 
 ///|
 /// macro maxima-error (datum &rest args) -- commac.lisp:122
@@ -43460,7 +53879,12 @@ declare fn mbinding(variable_specification : Value, body : Value) -> Value raise
 
 ///|
 /// macro mbinding-sub (variables values function-name &rest body &aux (win (gensym))) -- maxmac.lisp:77
-declare fn mbinding_sub(variables : Value, values : Value, function_name : Value, body : Value) -> Value raise
+declare fn mbinding_sub(
+  variables : Value,
+  values : Value,
+  function_name : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// macro matanp (x) -- maxmac.lisp:89
@@ -43508,11 +53932,20 @@ declare fn mdefprop(sym_ : Value, val : Value, indicator : Value) -> Value raise
 
 ///|
 /// macro +def-mformat-var (type var val init-condition) -- mforma.lisp:49
-declare fn n_plusdef_mformat_var(type_ : Value, var_ : Value, val : Value, init_condition : Value) -> Value raise
+declare fn n_plusdef_mformat_var(
+  type_ : Value,
+  var_ : Value,
+  val : Value,
+  init_condition : Value,
+) -> Value raise
 
 ///|
 /// macro +def-mformat-op (type char &rest body) -- mforma.lisp:56
-declare fn n_plusdef_mformat_op(type_ : Value, char_ : Value, body : Value) -> Value raise
+declare fn n_plusdef_mformat_op(
+  type_ : Value,
+  char_ : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// macro pop-mformat-arg () -- mforma.lisp:62
@@ -43560,7 +53993,11 @@ declare fn def_mformat_op_c(char_ : Value, body : Value) -> Value raise
 
 ///|
 /// macro def-mformat-var-c (var val init) -- mforma.lisp:169
-declare fn def_mformat_var_c(var_ : Value, val : Value, init_ : Value) -> Value raise
+declare fn def_mformat_var_c(
+  var_ : Value,
+  val : Value,
+  init_ : Value,
+) -> Value raise
 
 ///|
 /// macro mformat-loop-c (&rest endcode) -- mforma.lisp:172
@@ -43576,7 +54013,11 @@ declare fn push_text_temp_c() -> Value raise
 
 ///|
 /// macro mformat-open (stream sstring &rest other-shit) -- mforma.lisp:247
-declare fn mformat_open(stream : Value, sstring : Value, other_shit : Value) -> Value raise
+declare fn mformat_open(
+  stream : Value,
+  sstring : Value,
+  other_shit : Value,
+) -> Value raise
 
 ///|
 /// macro mtell-open (message &rest other-shit) -- mforma.lisp:252
@@ -43792,7 +54233,12 @@ declare fn negate_if(predicate : Value, value : Value) -> Value raise
 
 ///|
 /// macro set-either (first-var second-var switch value &aux (temp (gensym))) -- rzmac.lisp:46
-declare fn set_either(first_var : Value, second_var : Value, switch : Value, value : Value) -> Value raise
+declare fn set_either(
+  first_var : Value,
+  second_var : Value,
+  switch : Value,
+  value : Value,
+) -> Value raise
 
 ///|
 /// macro m+ (&rest body) -- rzmac.lisp:54
@@ -43904,7 +54350,10 @@ declare fn make_mtimes_simp(args : Value) -> Value raise
 
 ///|
 /// macro make-mexpt (thing-being-raised-to-power expt) -- strmac.lisp:43
-declare fn make_mexpt(thing_being_raised_to_power : Value, expt_ : Value) -> Value raise
+declare fn make_mexpt(
+  thing_being_raised_to_power : Value,
+  expt_ : Value,
+) -> Value raise
 
 ///|
 /// macro make-mexpt-l (llist) -- strmac.lisp:45
@@ -43912,7 +54361,10 @@ declare fn make_mexpt_l(llist : Value) -> Value raise
 
 ///|
 /// macro make-mexpt-simp (thing-being-raised-to-power expt) -- strmac.lisp:46
-declare fn make_mexpt_simp(thing_being_raised_to_power : Value, expt_ : Value) -> Value raise
+declare fn make_mexpt_simp(
+  thing_being_raised_to_power : Value,
+  expt_ : Value,
+) -> Value raise
 
 ///|
 /// macro mexpt-base (mexpt) -- strmac.lisp:49
@@ -43992,7 +54444,12 @@ declare fn mrat_denom(mrat : Value) -> Value raise
 
 ///|
 /// macro make-mrat (varlist genvars numer denom) -- strmac.lisp:87
-declare fn make_mrat(varlist : Value, genvars : Value, numer : Value, denom : Value) -> Value raise
+declare fn make_mrat(
+  varlist : Value,
+  genvars : Value,
+  numer : Value,
+  denom : Value,
+) -> Value raise
 
 ///|
 /// macro make-mrat-body (numer denom) -- strmac.lisp:90
@@ -44044,7 +54501,11 @@ declare fn push_string(string_ : Value, symbol : Value) -> Value raise
 
 ///|
 /// macro displa-def (operator dim-function &rest rest &aux l-dissym r-dissym lbp rbp) -- displm.lisp:44
-declare fn displa_def(operator : Value, dim_function : Value, rest_ : Value) -> Value raise
+declare fn displa_def(
+  operator : Value,
+  dim_function : Value,
+  rest_ : Value,
+) -> Value raise
 
 ///|
 /// macro pcoefp (e) -- ratmac.lisp:78
@@ -44092,7 +54553,12 @@ declare fn rzerop(a : Value) -> Value raise
 
 ///|
 /// macro make-poly (var &optional (terms-or-e nil options?) (c nil e-c?) (terms nil terms?)) -- ratmac.lisp:211
-declare fn make_poly(var_ : Value, terms_or_e? : Value, c? : Value, terms? : Value) -> Value raise
+declare fn make_poly(
+  var_ : Value,
+  terms_or_e? : Value,
+  c? : Value,
+  terms? : Value,
+) -> Value raise
 
 ///|
 /// macro p-var (p) -- ratmac.lisp:221
@@ -44140,7 +54606,7 @@ declare fn pscoefp(e : Value) -> Value raise
 
 ///|
 /// macro psquo (ps1 &optional ps2) -- mhayat.lisp:63
-declare fn psquo(ps1 : Value, ps2? : Value = Nil) -> Value raise
+declare fn psquo(ps1 : Value, ps2~ : Value = Nil) -> Value raise
 
 ///|
 /// macro pslog-gvar (gvar) -- mhayat.lisp:67
@@ -44212,7 +54678,11 @@ declare fn term(e : Value, c : Value) -> Value raise
 
 ///|
 /// macro make-ps (var-or-data-poly pdata-or-terms &optional (terms () var-pdata-case?)) -- mhayat.lisp:102
-declare fn make_ps(var_or_data_poly : Value, pdata_or_terms : Value, terms? : Value) -> Value raise
+declare fn make_ps(
+  var_or_data_poly : Value,
+  pdata_or_terms : Value,
+  terms? : Value,
+) -> Value raise
 
 ///|
 /// macro del-lt (ps) -- mhayat.lisp:112
@@ -44220,7 +54690,11 @@ declare fn del_lt(ps : Value) -> Value raise
 
 ///|
 /// macro add-term (terms &optional (term-or-e nil adding?) (c nil e-c?)) -- mhayat.lisp:114
-declare fn add_term(terms : Value, term_or_e? : Value, c? : Value) -> Value raise
+declare fn add_term(
+  terms : Value,
+  term_or_e? : Value,
+  c? : Value,
+) -> Value raise
 
 ///|
 /// macro add-term-&-pop (terms &rest args) -- mhayat.lisp:120
@@ -44348,7 +54822,10 @@ declare fn first_datum() -> Value raise
 
 ///|
 /// macro get-datum (expr &optional not-canonicalized?) -- mhayat.lisp:216
-declare fn get_datum(expr : Value, not_canonicalized_q? : Value = Nil) -> Value raise
+declare fn get_datum(
+  expr : Value,
+  not_canonicalized_q~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro var-data (var) -- mhayat.lisp:221
@@ -44412,7 +54889,12 @@ declare fn tlist_mapc(datum_var : Value, comp : Value) -> Value raise
 
 ///|
 /// macro find-lexp (exp &optional e-start errflag accum-vars) -- mhayat.lisp:257
-declare fn find_lexp(exp_ : Value, e_start? : Value = Nil, errflag? : Value = Nil, accum_vars? : Value = Nil) -> Value raise
+declare fn find_lexp(
+  exp_ : Value,
+  e_start~ : Value = Nil,
+  errflag~ : Value = Nil,
+  accum_vars~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro tay-err (msg) -- mhayat.lisp:260
@@ -44568,7 +55050,11 @@ declare fn def_mformat_op(char_ : Value, body : Value) -> Value raise
 
 ///|
 /// macro def-mformat-var (var val init) -- mformt.lisp:23
-declare fn def_mformat_var(var_ : Value, val : Value, init_ : Value) -> Value raise
+declare fn def_mformat_var(
+  var_ : Value,
+  val : Value,
+  init_ : Value,
+) -> Value raise
 
 ///|
 /// macro mformat-loop (&rest endcode) -- mformt.lisp:26
@@ -44592,7 +55078,11 @@ declare fn get_integrand(fun : Value, var_ : Value) -> Value raise
 
 ///|
 /// macro float-integrand-or-lose (name fun var) -- numerical/slatec/quadpack.lisp:29
-declare fn float_integrand_or_lose(name : Value, fun : Value, var_ : Value) -> Value raise
+declare fn float_integrand_or_lose(
+  name : Value,
+  fun : Value,
+  var_ : Value,
+) -> Value raise
 
 ///|
 /// macro half () -- rpart.lisp:788
@@ -44612,7 +55102,12 @@ declare fn with_maxima_io_syntax(forms : Value) -> Value raise
 
 ///|
 /// macro setcall (fn a b &rest args) -- lesfac.lisp:23
-declare fn setcall(fn_ : Value, a : Value, b : Value, args : Value) -> Value raise
+declare fn setcall(
+  fn_ : Value,
+  a : Value,
+  b : Value,
+  args : Value,
+) -> Value raise
 
 ///|
 /// macro a (row col) -- algfac.lisp:298
@@ -44644,7 +55139,11 @@ declare fn mor_tr(operands : Value) -> Value raise
 
 ///|
 /// macro def-mtrvar (v a &optional (priority 1)) -- transq.lisp:21
-declare fn def_mtrvar(v : Value, a : Value, priority? : Value = Fix(1L)) -> Value raise
+declare fn def_mtrvar(
+  v : Value,
+  a : Value,
+  priority~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// macro m-tlambda (bvl &rest body) -- transq.lisp:98
@@ -44868,7 +55367,7 @@ declare fn lisp_eval(l_lisp_eval : Value) -> Value raise
 
 ///|
 /// macro do-break (&optional name &rest l) -- mdebug.lisp:706
-declare fn do_break(name? : Value = Nil, l : Value) -> Value raise
+declare fn do_break(name~ : Value = Nil, l : Value) -> Value raise
 
 ///|
 /// macro sum-arg (sum) -- asum.lisp:389
@@ -44928,7 +55427,12 @@ declare fn psmake(p : Value, tpf : Value) -> Value raise
 
 ///|
 /// macro def-nary (fn arg f-body id) -- nset.lisp:1133
-declare fn def_nary(fn_ : Value, arg : Value, f_body : Value, id : Value) -> Value raise
+declare fn def_nary(
+  fn_ : Value,
+  arg : Value,
+  f_body : Value,
+  id : Value,
+) -> Value raise
 
 ///|
 /// macro key (&rest l) -- pois3.lisp:341
@@ -45024,11 +55528,21 @@ declare fn zval(points : Value, verts : Value, i : Value) -> Value raise
 
 ///|
 /// macro grobner-makelist-1 (expr var lo hi &optional (step 1)) -- ../share/contrib/Grobner/grobner.lisp:48
-declare fn grobner_makelist_1(expr : Value, var_ : Value, lo : Value, hi : Value, step? : Value = Fix(1L)) -> Value raise
+declare fn grobner_makelist_1(
+  expr : Value,
+  var_ : Value,
+  lo : Value,
+  hi : Value,
+  step~ : Value = Fix(1L),
+) -> Value raise
 
 ///|
 /// macro make-monom (dim &key (initial-contents nil initial-contents-supplied-p) (initial-element 0 initial-element-supplied-p)) -- ../share/contrib/Grobner/grobner.lisp:108
-declare fn make_monom(dim : Value, initial_contents? : Value = Nil, initial_element? : Value = Fix(0L)) -> Value raise
+declare fn make_monom(
+  dim : Value,
+  initial_contents~ : Value = Nil,
+  initial_element~ : Value = Fix(0L),
+) -> Value raise
 
 ///|
 /// macro monom-elt (m index) -- ../share/contrib/Grobner/grobner.lisp:127
@@ -45068,11 +55582,19 @@ declare fn debug_cgb(args : Value) -> Value raise
 
 ///|
 /// macro define-unop (maxima-name fun-name &optional (documentation nil documentation-supplied-p)) -- ../share/contrib/Grobner/grobner.lisp:2117
-declare fn define_unop(maxima_name : Value, fun_name : Value, documentation? : Value) -> Value raise
+declare fn define_unop(
+  maxima_name : Value,
+  fun_name : Value,
+  documentation? : Value,
+) -> Value raise
 
 ///|
 /// macro define-binop (maxima-name fun-name &optional (documentation nil documentation-supplied-p)) -- ../share/contrib/Grobner/grobner.lisp:2127
-declare fn define_binop(maxima_name : Value, fun_name : Value, documentation? : Value) -> Value raise
+declare fn define_binop(
+  maxima_name : Value,
+  fun_name : Value,
+  documentation? : Value,
+) -> Value raise
 
 ///|
 /// macro lgi (sym) -- ../share/sym/macros.lisp:26
@@ -45156,7 +55678,16 @@ declare fn listify_arguments(args : Value) -> Value raise
 
 ///|
 /// macro make-triangle-vertices (i1 j1 k1 i2 j2 k2 e1 e2) -- ../share/draw/grcommon.lisp:1934
-declare fn make_triangle_vertices(i1 : Value, j1 : Value, k1 : Value, i2 : Value, j2 : Value, k2 : Value, e1 : Value, e2 : Value) -> Value raise
+declare fn make_triangle_vertices(
+  i1 : Value,
+  j1 : Value,
+  k1 : Value,
+  i2 : Value,
+  j2 : Value,
+  k2 : Value,
+  e1 : Value,
+  e2 : Value,
+) -> Value raise
 
 ///|
 /// macro update-range (axi vmin vmax) -- ../share/draw/gnuplot.lisp:101
@@ -45180,7 +55711,13 @@ declare fn build_polygon(coord : Value) -> Value raise
 
 ///|
 /// macro check-tube-extreme (ex cx cy cz circ) -- ../share/draw/gnuplot.lisp:2511
-declare fn check_tube_extreme(ex : Value, cx : Value, cy : Value, cz : Value, circ : Value) -> Value raise
+declare fn check_tube_extreme(
+  ex : Value,
+  cx : Value,
+  cy : Value,
+  cz : Value,
+  circ : Value,
+) -> Value raise
 
 ///|
 /// macro write-palette-code () -- ../share/draw/gnuplot.lisp:2773
@@ -45192,7 +55729,12 @@ declare fn write_subarray(arr : Value, str : Value) -> Value raise
 
 ///|
 /// macro vtk-check-tube-extreme (ex cx cy cz) -- ../share/draw/vtk.lisp:2629
-declare fn vtk_check_tube_extreme(ex : Value, cx : Value, cy : Value, cz : Value) -> Value raise
+declare fn vtk_check_tube_extreme(
+  ex : Value,
+  cx : Value,
+  cy : Value,
+  cz : Value,
+) -> Value raise
 
 ///|
 /// macro cl-sloop::sloop (&rest body) -- ../share/utils/sloop.lisp:2
@@ -45200,7 +55742,13 @@ declare fn cl_sloop_sloop(body : Value) -> Value raise
 
 ///|
 /// macro foreach (elt kw1 lst kw2 stmt) -- ../share/contrib/gentran/allgentran.lisp:36
-declare fn foreach(elt_ : Value, kw1 : Value, lst : Value, kw2 : Value, stmt : Value) -> Value raise
+declare fn foreach(
+  elt_ : Value,
+  kw1 : Value,
+  lst : Value,
+  kw2 : Value,
+  stmt : Value,
+) -> Value raise
 
 ///|
 /// macro aconc (m1 m2) -- ../share/contrib/gentran/allgentran.lisp:77
@@ -45232,7 +55780,11 @@ declare fn spaces(m : Value) -> Value raise
 
 ///|
 /// macro massert (assertion vars &rest action) -- ../share/contrib/alt-display/alt-display.lisp:6
-declare fn massert(assertion : Value, vars : Value, action : Value) -> Value raise
+declare fn massert(
+  assertion : Value,
+  vars : Value,
+  action : Value,
+) -> Value raise
 
 ///|
 /// macro get-rid-of-array (ar) -- ../share/affine/polya.lisp:60
@@ -45280,15 +55832,28 @@ declare fn from_case(a_list : Value) -> Value raise
 
 ///|
 /// macro type? (a form &optional descrip &aux (ctrl-string "not a ~A")) -- ../share/affine/sheafa.lisp:388
-declare fn type_q(a : Value, form : Value, descrip? : Value = Nil) -> Value raise
+declare fn type_q(
+  a : Value,
+  form : Value,
+  descrip~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro check-containments (ldata lis-ldat &optional gg) -- ../share/affine/sheafa.lisp:821
-declare fn check_containments(ldata : Value, lis_ldat : Value, gg? : Value = Nil) -> Value raise
+declare fn check_containments(
+  ldata : Value,
+  lis_ldat : Value,
+  gg~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro find-minimal (in-list ordering &optional such-that ind) -- ../share/affine/sheafa.lisp:1697
-declare fn find_minimal(in_list : Value, ordering : Value, such_that? : Value = Nil, ind? : Value = Nil) -> Value raise
+declare fn find_minimal(
+  in_list : Value,
+  ordering : Value,
+  such_that~ : Value = Nil,
+  ind~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro with-vc (var-corr &rest body) -- ../share/affine/sheafa.lisp:1936
@@ -45312,7 +55877,11 @@ declare fn iassert(expr : Value) -> Value raise
 
 ///|
 /// macro defremember (func-spec arglist &rest body &aux hash-args hash-put-args (call-arglist (copy-list arglist))) -- ../share/affine/amacros.lisp:79
-declare fn defremember(func_spec : Value, arglist : Value, body : Value) -> Value raise
+declare fn defremember(
+  func_spec : Value,
+  arglist : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// macro disable-remember (f) -- ../share/affine/amacros.lisp:126
@@ -45340,19 +55909,35 @@ declare fn tim(body : Value) -> Value raise
 
 ///|
 /// macro compare-functions (defa defb &rest assertions) -- ../share/affine/amacros.lisp:211
-declare fn compare_functions(defa : Value, defb : Value, assertions : Value) -> Value raise
+declare fn compare_functions(
+  defa : Value,
+  defb : Value,
+  assertions : Value,
+) -> Value raise
 
 ///|
 /// macro compare-recursive-functions (fn-a fn-b &rest assertions) -- ../share/affine/amacros.lisp:243
-declare fn compare_recursive_functions(fn_a : Value, fn_b : Value, assertions : Value) -> Value raise
+declare fn compare_recursive_functions(
+  fn_a : Value,
+  fn_b : Value,
+  assertions : Value,
+) -> Value raise
 
 ///|
 /// macro set-slots (struct conc-prefix &rest alt-list) -- ../share/affine/amacros.lisp:291
-declare fn set_slots(struct_ : Value, conc_prefix : Value, alt_list : Value) -> Value raise
+declare fn set_slots(
+  struct_ : Value,
+  conc_prefix : Value,
+  alt_list : Value,
+) -> Value raise
 
 ///|
 /// macro zl-copy-structure (struct conc-prefix &rest alt-list) -- ../share/affine/amacros.lisp:301
-declare fn zl_copy_structure(struct_ : Value, conc_prefix : Value, alt_list : Value) -> Value raise
+declare fn zl_copy_structure(
+  struct_ : Value,
+  conc_prefix : Value,
+  alt_list : Value,
+) -> Value raise
 
 ///|
 /// macro gshow (form) -- ../share/affine/amacros.lisp:376
@@ -45372,11 +55957,21 @@ declare fn if_verbose(l : Value) -> Value raise
 
 ///|
 /// macro sum-over-polynomial (deg cof poly summand) -- ../share/affine/sub-proj.lisp:49
-declare fn sum_over_polynomial(deg : Value, cof : Value, poly : Value, summand : Value) -> Value raise
+declare fn sum_over_polynomial(
+  deg : Value,
+  cof : Value,
+  poly : Value,
+  summand : Value,
+) -> Value raise
 
 ///|
 /// macro replace-polynomial-coefficients (deg cof poly replacement) -- ../share/affine/sub-proj.lisp:56
-declare fn replace_polynomial_coefficients(deg : Value, cof : Value, poly : Value, replacement : Value) -> Value raise
+declare fn replace_polynomial_coefficients(
+  deg : Value,
+  cof : Value,
+  poly : Value,
+  replacement : Value,
+) -> Value raise
 
 ///|
 /// macro row-length (arow) -- ../share/affine/sparsemat.lisp:51
@@ -45384,7 +55979,12 @@ declare fn row_length(arow : Value) -> Value raise
 
 ///|
 /// macro array-push-extend-replace (aarray data &key amount-to-grow replace &aux forms) -- ../share/affine/sparsemat.lisp:94
-declare fn array_push_extend_replace(aarray : Value, data : Value, amount_to_grow? : Value = Nil, replace? : Value = Nil) -> Value raise
+declare fn array_push_extend_replace(
+  aarray : Value,
+  data : Value,
+  amount_to_grow~ : Value = Nil,
+  replace~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro sp-number-of-rows (self) -- ../share/affine/sparsemat.lisp:123
@@ -45428,7 +56028,11 @@ declare fn row_slot(row : Value, index : Value) -> Value raise
 
 ///|
 /// macro set-current-row-entry-in-new-column (value row index) -- ../share/affine/sparsemat.lisp:558
-declare fn set_current_row_entry_in_new_column(value : Value, row : Value, index : Value) -> Value raise
+declare fn set_current_row_entry_in_new_column(
+  value : Value,
+  row : Value,
+  index : Value,
+) -> Value raise
 
 ///|
 /// macro show-row (arow) -- ../share/affine/sparsemat.lisp:652
@@ -45476,11 +56080,21 @@ declare fn term_deg(terms : Value) -> Value raise
 
 ///|
 /// macro term-operation (f g operation-function &optional deg-shift-result) -- ../share/affine/aquotient.lisp:69
-declare fn term_operation(f : Value, g : Value, operation_function : Value, deg_shift_result? : Value = Nil) -> Value raise
+declare fn term_operation(
+  f : Value,
+  g : Value,
+  operation_function : Value,
+  deg_shift_result~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro plain-term-operation (terms-f terms-g operation-function &optional deg-shift-result) -- ../share/affine/aquotient.lisp:85
-declare fn plain_term_operation(terms_f : Value, terms_g : Value, operation_function : Value, deg_shift_result? : Value = Nil) -> Value raise
+declare fn plain_term_operation(
+  terms_f : Value,
+  terms_g : Value,
+  operation_function : Value,
+  deg_shift_result~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro quotient-not-exact () -- ../share/affine/aquotient.lisp:99
@@ -45488,7 +56102,10 @@ declare fn quotient_not_exact() -> Value raise
 
 ///|
 /// macro afp-main-plus-non-main (constant f-main) -- ../share/affine/aquotient.lisp:173
-declare fn afp_main_plus_non_main(constant : Value, f_main : Value) -> Value raise
+declare fn afp_main_plus_non_main(
+  constant : Value,
+  f_main : Value,
+) -> Value raise
 
 ///|
 /// macro afp-number-plus (number poly) -- ../share/affine/aquotient.lisp:178
@@ -45504,11 +56121,19 @@ declare fn add_one_term(deg : Value, cof : Value, terms : Value) -> Value raise
 
 ///|
 /// macro assume-pointerg-or-equal-p (f g &optional reverse-flag) -- ../share/affine/aquotient.lisp:380
-declare fn assume_pointerg_or_equal_p(f : Value, g : Value, reverse_flag? : Value = Nil) -> Value raise
+declare fn assume_pointerg_or_equal_p(
+  f : Value,
+  g : Value,
+  reverse_flag~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro assume-greater-equal-degree (f g &optional reverse-flag) -- ../share/affine/aquotient.lisp:395
-declare fn assume_greater_equal_degree(f : Value, g : Value, reverse_flag? : Value = Nil) -> Value raise
+declare fn assume_greater_equal_degree(
+  f : Value,
+  g : Value,
+  reverse_flag~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro butlastn (n list) -- ../share/affine/aquotient.lisp:755
@@ -45520,7 +56145,12 @@ declare fn def_test(f1 : Value, f2 : Value) -> Value raise
 
 ///|
 /// macro push-poly-number-deg-cof (rows poly-number deg cof &aux (row (make-symbol "row"))) -- ../share/affine/aquotient.lisp:1167
-declare fn push_poly_number_deg_cof(rows : Value, poly_number : Value, deg : Value, cof : Value) -> Value raise
+declare fn push_poly_number_deg_cof(
+  rows : Value,
+  poly_number : Value,
+  deg : Value,
+  cof : Value,
+) -> Value raise
 
 ///|
 /// macro defrep (name argu &rest body &aux v mat) -- ../share/affine/polyc.lisp:296
@@ -45544,19 +56174,44 @@ declare fn desn_editor(expr : Value) -> Value raise
 
 ///|
 /// macro minimize (for v in a-list quantity) -- ../share/affine/sheafb.lisp:2254
-declare fn minimize(for_ : Value, v : Value, in_ : Value, a_list : Value, quantity : Value) -> Value raise
+declare fn minimize(
+  for_ : Value,
+  v : Value,
+  in_ : Value,
+  a_list : Value,
+  quantity : Value,
+) -> Value raise
 
 ///|
 /// macro for (v in-or-on a-list &rest body &aux when-clause operation quantity pred op init) -- ../share/affine/sheafb.lisp:2266
-declare fn for_(v : Value, in_or_on : Value, a_list : Value, body : Value) -> Value raise
+declare fn for_(
+  v : Value,
+  in_or_on : Value,
+  a_list : Value,
+  body : Value,
+) -> Value raise
 
 ///|
 /// macro allow-rest-argument (new-funct binary-op answer-for-null-argument rest-arg) -- ../share/affine/polybas.lisp:105
-declare fn allow_rest_argument(new_funct : Value, binary_op : Value, answer_for_null_argument : Value, rest_arg : Value) -> Value raise
+declare fn allow_rest_argument(
+  new_funct : Value,
+  binary_op : Value,
+  answer_for_null_argument : Value,
+  rest_arg : Value,
+) -> Value raise
 
 ///|
 /// macro polyop (x y identity-x identity-y number-op poly-op rat-op &optional rat-switch) -- ../share/affine/polybas.lisp:113
-declare fn polyop(x : Value, y : Value, identity_x : Value, identity_y : Value, number_op : Value, poly_op : Value, rat_op : Value, rat_switch? : Value = Nil) -> Value raise
+declare fn polyop(
+  x : Value,
+  y : Value,
+  identity_x : Value,
+  identity_y : Value,
+  number_op : Value,
+  poly_op : Value,
+  rat_op : Value,
+  rat_switch~ : Value = Nil,
+) -> Value raise
 
 ///|
 /// macro setq-num-den (num den expr &aux form .expr.) -- ../share/affine/polybas.lisp:234
@@ -45624,7 +56279,11 @@ declare fn rat_variable_info(cre_form : Value) -> Value raise
 
 ///|
 /// macro eval&reduce (oper eval list &aux (temp (gensym)) (val (gensym))) -- ../share/numeric/expense.lisp:88
-declare fn eval_ampreduce(oper : Value, eval : Value, list_ : Value) -> Value raise
+declare fn eval_ampreduce(
+  oper : Value,
+  eval : Value,
+  list_ : Value,
+) -> Value raise
 
 ///|
 /// macro make-expt (base exponent) -- ../share/simplification/scifac.lisp:13
@@ -47755,4 +58414,3 @@ declare fn init_share_bf__cobyla_interface() -> Unit raise
 ///|
 /// top-level forms of ../share/colnew/colnew-if.lisp
 declare fn init_share_colnew_if() -> Unit raise
-

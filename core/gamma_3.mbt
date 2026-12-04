@@ -14,7 +14,7 @@ let gamma3__beta_inc_reg_undefined : String = "beta_incomplete_regularized: beta
 
 ///|
 /// '((rat simp) n d)
-fn gamma3__rat(n : Int, d : Int) -> Value {
+fn gamma3__rat(n : Int32, d : Int32) -> Value {
   mk_simp(q_rat, [int(n), int(d)])
 }
 
@@ -32,7 +32,12 @@ fn gamma3__factorial(n : Value) -> Value raise {
 
 ///|
 /// CL complex number with rational parts, e.g. (complex 1/2 -1/2).
-fn gamma3__cl_complex(rn : Int, rd : Int, in_ : Int, id : Int) -> Value raise {
+fn gamma3__cl_complex(
+  rn : Int32,
+  rd : Int32,
+  in_ : Int32,
+  id : Int32,
+) -> Value raise {
   bf_complex(num_div(int(rn), int(rd)), b=num_div(int(in_), int(id)))
 }
 
@@ -158,7 +163,11 @@ fn bf_bf_fresnel_c(z : Value) -> Value raise {
 
 ///|
 /// fresnel_s is a simplifying function
-fn simp__pctfresnel_s(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctfresnel_s(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   if length(cdr(form)) != 1 {
     wna_err(
@@ -273,7 +282,11 @@ fn simplim_pctfresnel_c(exp_ : Value, var_ : Value, val : Value) -> Value raise 
 
 ///|
 /// fresnel_c is a simplifying function
-fn simp__pctfresnel_c(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctfresnel_c(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   if length(cdr(form)) != 1 {
     wna_err(
@@ -368,7 +381,11 @@ fn simp__pctfresnel_c(form : Value, y : Value, p__pctsimpflag : Value) -> Value 
 // Incomplete Beta function
 
 ///|
-fn simp__pctbeta_incomplete(form : Value, y : Value, p__pctsimpflag : Value) -> Value raise {
+fn simp__pctbeta_incomplete(
+  form : Value,
+  y : Value,
+  p__pctsimpflag : Value,
+) -> Value raise {
   ignore(y)
   if length(cdr(form)) != 3 {
     wna_err(
@@ -381,7 +398,9 @@ fn simp__pctbeta_incomplete(form : Value, y : Value, p__pctsimpflag : Value) -> 
   let a = simpcheck(nth(1, form), p__pctsimpflag)
   let b = simpcheck(nth(2, form), p__pctsimpflag)
   let z = simpcheck(nth(3, form), p__pctsimpflag)
-  let give_up = () => eqtest(cons(list1(q_p_beta_incomplete), list3(a, b, z)), form)
+  let give_up = () => {
+    eqtest(cons(list1(q_p_beta_incomplete), list3(a, b, z)), form)
+  }
   with_special(q_d_simpsum, t, () => {
     if symval(q_ear_debug_gamma).truthy() {
       format(t, "~&SIMP-BETA-INCOMPLETE:~%", []) |> ignore
@@ -428,14 +447,10 @@ fn simp__pctbeta_incomplete(form : Value, y : Value, p__pctsimpflag : Value) -> 
 
     // Check for numerical evaluation in Float or Bigfloat precision
     if complex_float_numerical_eval_p(list3(a, b, z)).truthy() {
-      return if !(
-          integer_representation_p(a).truthy() && num_lt(a, Flo(0.0))
-        ) {
-        with_special(
-          q_ear_beta_incomplete_eps,
-          bf_epsilon(d_float(Flo(1.0))),
-          () => beta_incomplete(d_float(a), d_float(b), d_float(z)),
-        )
+      return if !(integer_representation_p(a).truthy() && num_lt(a, Flo(0.0))) {
+        with_special(q_ear_beta_incomplete_eps, bf_epsilon(d_float(Flo(1.0))), () => {
+          beta_incomplete(d_float(a), d_float(b), d_float(z))
+        })
       } else {
         // Negative integer a and b is in a valid range. Expand.
         d_rectform(
@@ -448,9 +463,7 @@ fn simp__pctbeta_incomplete(form : Value, y : Value, p__pctsimpflag : Value) -> 
       }
     }
     if complex_bigfloat_numerical_eval_p(list3(a, b, z)).truthy() {
-      return if !(
-          integer_representation_p(a).truthy() && eq(d_sign(a), q_d_neg)
-        ) {
+      return if !(integer_representation_p(a).truthy() && eq(d_sign(a), q_d_neg)) {
         with_special(
           q_ear_beta_incomplete_eps,
           bf_epsilon(bf_bigfloat(Flo(1.0))),
@@ -494,18 +507,21 @@ fn simp__pctbeta_incomplete(form : Value, y : Value, p__pctsimpflag : Value) -> 
         ftake_star(q_p_beta, [a, b]),
         sub(
           int(1),
-          mul2(power(sub(int(1), z), b), {
-            let index = gensumindex()
-            simpsum1(
-              div(
-                mul2(gamma3__pochhammer(b, index), power(z, index)),
-                gamma3__factorial(index),
-              ),
-              index,
-              int(0),
-              sub(a, int(1)),
-            )
-          }),
+          mul2(
+            power(sub(int(1), z), b),
+            {
+              let index = gensumindex()
+              simpsum1(
+                div(
+                  mul2(gamma3__pochhammer(b, index), power(z, index)),
+                  gamma3__factorial(index),
+                ),
+                index,
+                int(0),
+                sub(a, int(1)),
+              )
+            },
+          ),
         ),
       )
     }
@@ -540,37 +556,40 @@ fn simp__pctbeta_incomplete(form : Value, y : Value, p__pctsimpflag : Value) -> 
           div(gamma3__pochhammer(a, n), gamma3__pochhammer(add2(a, b), n)),
           ftake(q_p_beta_incomplete, [a, b, z]),
         ),
-        mul2(power(add(list([a, b, n, int(-1)])), int(-1)), {
-          let index = gensumindex()
-          simpsum1(
-            mul2(
-              div(
-                gamma3__pochhammer(
-                  add(list([int(1), mul2(int(-1), a), mul2(int(-1), n)])),
-                  index,
-                ),
-                gamma3__pochhammer(
-                  add(
-                    list([
-                      int(2),
-                      mul2(int(-1), a),
-                      mul2(int(-1), b),
-                      mul2(int(-1), n),
-                    ]),
-                  ),
-                  index,
-                ),
-              ),
+        mul2(
+          power(add(list([a, b, n, int(-1)])), int(-1)),
+          {
+            let index = gensumindex()
+            simpsum1(
               mul2(
-                power(sub(int(1), z), b),
-                power(z, add(list([a, n, mul2(int(-1), index), int(-1)]))),
+                div(
+                  gamma3__pochhammer(
+                    add(list([int(1), mul2(int(-1), a), mul2(int(-1), n)])),
+                    index,
+                  ),
+                  gamma3__pochhammer(
+                    add(
+                      list([
+                        int(2),
+                        mul2(int(-1), a),
+                        mul2(int(-1), b),
+                        mul2(int(-1), n),
+                      ]),
+                    ),
+                    index,
+                  ),
+                ),
+                mul2(
+                  power(sub(int(1), z), b),
+                  power(z, add(list([a, n, mul2(int(-1), index), int(-1)]))),
+                ),
               ),
-            ),
-            index,
-            int(0),
-            sub(n, int(1)),
-          )
-        }),
+              index,
+              int(0),
+              sub(n, int(1)),
+            )
+          },
+        ),
       )
     }
     if symval(q_d_beta_expand).truthy() &&
@@ -667,15 +686,17 @@ fn beta_incomplete_expand_negative_integer(
     power(z, a),
     {
       let index = gensumindex()
-      with_special(q_d_simpsum, t, () => simpsum1(
-        div(
-          mul2(gamma3__pochhammer(sub(int(1), b), index), power(z, index)),
-          mul2(add2(index, a), gamma3__factorial(index)),
-        ),
-        index,
-        int(0),
-        sub(b, int(1)),
-      ))
+      with_special(q_d_simpsum, t, () => {
+        simpsum1(
+          div(
+            mul2(gamma3__pochhammer(sub(int(1), b), index), power(z, index)),
+            mul2(add2(index, a), gamma3__factorial(index)),
+          ),
+          index,
+          int(0),
+          sub(b, int(1)),
+        )
+      })
     },
   )
 }
@@ -796,15 +817,11 @@ fn conjugate_beta_incomplete_generalized(args : Value) -> Value raise {
   let z1 = third(args)
   let z2 = fourth(args)
   if off_negative_real_axisp(z1).truthy() &&
-    !(
-      zerop1(d_imagpart(z1)).truthy() &&
-      eq(d_sign(sub(d_realpart(z1), int(1))), q_d_pos)
-    ) &&
+    !(zerop1(d_imagpart(z1)).truthy() &&
+    eq(d_sign(sub(d_realpart(z1), int(1))), q_d_pos)) &&
     off_negative_real_axisp(z2).truthy() &&
-    !(
-      zerop1(d_imagpart(z2)).truthy() &&
-      eq(d_sign(sub(d_realpart(z2), int(1))), q_d_pos)
-    ) {
+    !(zerop1(d_imagpart(z2)).truthy() &&
+    eq(d_sign(sub(d_realpart(z2), int(1))), q_d_pos)) {
     simplify(
       list([
         list1(q_p_beta_incomplete_generalized),
@@ -843,10 +860,12 @@ fn simp__pctbeta_incomplete_generalized(
   let b = simpcheck(nth(2, form), p__pctsimpflag)
   let z1 = simpcheck(nth(3, form), p__pctsimpflag)
   let z2 = simpcheck(nth(4, form), p__pctsimpflag)
-  let give_up = () => eqtest(
-    cons(list1(q_p_beta_incomplete_generalized), list4(a, b, z1, z2)),
-    form,
-  )
+  let give_up = () => {
+    eqtest(
+      cons(list1(q_p_beta_incomplete_generalized), list4(a, b, z1, z2)),
+      form,
+    )
+  }
   with_special(q_d_simpsum, t, () => {
     // Check for specific values
     if zerop1(z2).truthy() {
@@ -903,20 +922,24 @@ fn simp__pctbeta_incomplete_generalized(
       return with_special(
         q_ear_beta_incomplete_eps,
         bf_epsilon(d_float(Flo(1.0))),
-        () => sub(
-          beta_incomplete(d_float(a), d_float(b), d_float(z2)),
-          beta_incomplete(d_float(a), d_float(b), d_float(z1)),
-        ),
+        () => {
+          sub(
+            beta_incomplete(d_float(a), d_float(b), d_float(z2)),
+            beta_incomplete(d_float(a), d_float(b), d_float(z1)),
+          )
+        },
       )
     }
     if complex_bigfloat_numerical_eval_p(list4(a, b, z1, z2)).truthy() {
       return with_special(
         q_ear_beta_incomplete_eps,
         bf_epsilon(bf_bigfloat(Flo(1.0))),
-        () => sub(
-          beta_incomplete(d_bfloat(a), d_bfloat(b), d_bfloat(z2)),
-          beta_incomplete(d_bfloat(a), d_bfloat(b), d_bfloat(z1)),
-        ),
+        () => {
+          sub(
+            beta_incomplete(d_bfloat(a), d_bfloat(b), d_bfloat(z2)),
+            beta_incomplete(d_bfloat(a), d_bfloat(b), d_bfloat(z1)),
+          )
+        },
       )
     }
 
@@ -925,30 +948,36 @@ fn simp__pctbeta_incomplete_generalized(
       return mul2(
         ftake_star(q_p_beta, [a, b]),
         sub(
-          mul2(power(sub(int(1), z1), b), {
-            let index = gensumindex()
-            simpsum1(
-              div(
-                mul2(gamma3__pochhammer(b, index), power(z1, index)),
-                gamma3__factorial(index),
-              ),
-              index,
-              int(0),
-              sub(a, int(1)),
-            )
-          }),
-          mul2(power(sub(int(1), z2), b), {
-            let index = gensumindex()
-            simpsum1(
-              div(
-                mul2(gamma3__pochhammer(b, index), power(z2, index)),
-                gamma3__factorial(index),
-              ),
-              index,
-              int(0),
-              sub(a, int(1)),
-            )
-          }),
+          mul2(
+            power(sub(int(1), z1), b),
+            {
+              let index = gensumindex()
+              simpsum1(
+                div(
+                  mul2(gamma3__pochhammer(b, index), power(z1, index)),
+                  gamma3__factorial(index),
+                ),
+                index,
+                int(0),
+                sub(a, int(1)),
+              )
+            },
+          ),
+          mul2(
+            power(sub(int(1), z2), b),
+            {
+              let index = gensumindex()
+              simpsum1(
+                div(
+                  mul2(gamma3__pochhammer(b, index), power(z2, index)),
+                  gamma3__factorial(index),
+                ),
+                index,
+                int(0),
+                sub(a, int(1)),
+              )
+            },
+          ),
         ),
       )
     }
@@ -956,36 +985,42 @@ fn simp__pctbeta_incomplete_generalized(
       return mul2(
         ftake_star(q_p_beta, [a, b]),
         sub(
-          mul2(power(z2, a), {
-            let index = gensumindex()
-            simpsum1(
-              div(
-                mul2(
-                  gamma3__pochhammer(a, index),
-                  power(sub(int(1), z2), index),
+          mul2(
+            power(z2, a),
+            {
+              let index = gensumindex()
+              simpsum1(
+                div(
+                  mul2(
+                    gamma3__pochhammer(a, index),
+                    power(sub(int(1), z2), index),
+                  ),
+                  gamma3__factorial(index),
                 ),
-                gamma3__factorial(index),
-              ),
-              index,
-              int(0),
-              sub(b, int(1)),
-            )
-          }),
-          mul2(power(z1, a), {
-            let index = gensumindex()
-            simpsum1(
-              div(
-                mul2(
-                  gamma3__pochhammer(a, index),
-                  power(sub(int(1), z1), index),
+                index,
+                int(0),
+                sub(b, int(1)),
+              )
+            },
+          ),
+          mul2(
+            power(z1, a),
+            {
+              let index = gensumindex()
+              simpsum1(
+                div(
+                  mul2(
+                    gamma3__pochhammer(a, index),
+                    power(sub(int(1), z1), index),
+                  ),
+                  gamma3__factorial(index),
                 ),
-                gamma3__factorial(index),
-              ),
-              index,
-              int(0),
-              sub(b, int(1)),
-            )
-          }),
+                index,
+                int(0),
+                sub(b, int(1)),
+              )
+            },
+          ),
         ),
       )
     }
@@ -1000,43 +1035,46 @@ fn simp__pctbeta_incomplete_generalized(
           div(gamma3__pochhammer(a, n), gamma3__pochhammer(add2(a, b), n)),
           take(list1(q_p_beta_incomplete_generalized), [a, b, z1, z2]),
         ),
-        mul2(power(add(list([a, b, n, int(-1)])), int(-1)), {
-          let index = gensumindex()
-          simpsum1(
-            mul2(
-              div(
-                gamma3__pochhammer(
-                  add(list([int(1), mul2(int(-1), a), mul2(int(-1), n)])),
-                  index,
-                ),
-                gamma3__pochhammer(
-                  add(
-                    list([
-                      int(2),
-                      mul2(int(-1), a),
-                      mul2(int(-1), b),
-                      mul2(int(-1), n),
-                    ]),
+        mul2(
+          power(add(list([a, b, n, int(-1)])), int(-1)),
+          {
+            let index = gensumindex()
+            simpsum1(
+              mul2(
+                div(
+                  gamma3__pochhammer(
+                    add(list([int(1), mul2(int(-1), a), mul2(int(-1), n)])),
+                    index,
                   ),
-                  index,
+                  gamma3__pochhammer(
+                    add(
+                      list([
+                        int(2),
+                        mul2(int(-1), a),
+                        mul2(int(-1), b),
+                        mul2(int(-1), n),
+                      ]),
+                    ),
+                    index,
+                  ),
+                ),
+                sub(
+                  mul2(
+                    power(sub(int(1), z1), b),
+                    power(z1, add(list([a, n, mul2(int(-1), index), int(-1)]))),
+                  ),
+                  mul2(
+                    power(sub(int(1), z2), b),
+                    power(z2, add(list([a, n, mul2(int(-1), index), int(-1)]))),
+                  ),
                 ),
               ),
-              sub(
-                mul2(
-                  power(sub(int(1), z1), b),
-                  power(z1, add(list([a, n, mul2(int(-1), index), int(-1)]))),
-                ),
-                mul2(
-                  power(sub(int(1), z2), b),
-                  power(z2, add(list([a, n, mul2(int(-1), index), int(-1)]))),
-                ),
-              ),
-            ),
-            index,
-            int(0),
-            sub(n, int(1)),
-          )
-        }),
+              index,
+              int(0),
+              sub(n, int(1)),
+            )
+          },
+        ),
       )
     }
     if symval(q_d_beta_expand).truthy() &&
@@ -1131,10 +1169,9 @@ fn simp__pctbeta_incomplete_regularized(
   let z = simpcheck(nth(3, form), p__pctsimpflag)
   let a0 = a
   let b0 = b
-  let give_up = () => eqtest(
-    cons(list1(q_p_beta_incomplete_regularized), list3(a0, b0, z)),
-    form,
-  )
+  let give_up = () => {
+    eqtest(cons(list1(q_p_beta_incomplete_regularized), list3(a0, b0, z)), form)
+  }
   with_special(q_d_simpsum, t, () => {
     // Check for specific values
     if zerop1(z).truthy() {
@@ -1167,10 +1204,7 @@ fn simp__pctbeta_incomplete_regularized(
     if integer_representation_p(a).truthy() && gamma3__bf_or_num_minusp(a) {
       // TODO: The following line does not work for bigfloats.
       return if integer_representation_p(b).truthy() && num_le(b, num_neg(a)) {
-        div(
-          ftake(q_p_beta_incomplete, [a, b, z]),
-          ftake_star(q_p_beta, [a, b]),
-        )
+        div(ftake(q_p_beta_incomplete, [a, b, z]), ftake_star(q_p_beta, [a, b]))
       } else {
         int(1)
       }
@@ -1186,21 +1220,24 @@ fn simp__pctbeta_incomplete_regularized(
           b = d_float(b)
           let beta = ftake_star(q_p_beta, [a, b])
           let mut ibeta : Value = Nil
-          let underflow = num_lt(d_abs(beta), Flo(1.0e-307)) || {
-            ibeta = beta_incomplete(a, b, d_float(z))
-            num_lt(d_abs(ibeta), Flo(1.0e-307))
-          }
+          let underflow = num_lt(d_abs(beta), Flo(1.0e-307)) ||
+            ({
+              ibeta = beta_incomplete(a, b, d_float(z))
+              num_lt(d_abs(ibeta), Flo(1.0e-307))
+            })
           if underflow {
             // In case of underflow (see bug #2999) or precision loss use bigfloats
             // and emporarily give some extra precision but avoid fpprec dependency.
             // Is this workaround correct for complex values?
-            with_special(q_fpprec, int(70), () => d_float(
-              take(list1(q_p_beta_incomplete_regularized), [
-                d_bfloat(a),
-                d_bfloat(b),
-                z,
-              ]),
-            ))
+            with_special(q_fpprec, int(70), () => {
+              d_float(
+                take(list1(q_p_beta_incomplete_regularized), [
+                  d_bfloat(a),
+                  d_bfloat(b),
+                  z,
+                ]),
+              )
+            })
           } else {
             d_rectform(div(ibeta, beta))
           }
@@ -1256,9 +1293,7 @@ fn simp__pctbeta_incomplete_regularized(
                   list([
                     div(
                       gamma3__pochhammer(
-                        add(
-                          list([int(1), mul2(int(-1), a), mul2(int(-1), n)]),
-                        ),
+                        add(list([int(1), mul2(int(-1), a), mul2(int(-1), n)])),
                         index,
                       ),
                       gamma3__pochhammer(
@@ -1331,7 +1366,11 @@ fn simp__pctbeta_incomplete_regularized(
 // Top-level forms
 
 ///|
-fn gamma3__defgrad(name : Value, args : Array[Value], grads : Array[Value]) -> Unit {
+fn gamma3__defgrad(
+  name : Value,
+  args : Array[Value],
+  grads : Array[Value],
+) -> Unit {
   push_special(name, q_ear_defgrad_syms) |> ignore
   setf_get(name, q_grad, cons(list(args), list(grads))) |> ignore
 }
@@ -1418,9 +1457,7 @@ fn gamma3__init() -> Unit raise {
   // beta_incomplete_generalized
   putprop(q_p_beta_incomplete_generalized, bags, q_distribute_over) |> ignore
   putprop(
-    q_p_beta_incomplete_generalized,
-    q_conjugate_beta_incomplete_generalized,
-    q_conjugate_function,
+    q_p_beta_incomplete_generalized, q_conjugate_beta_incomplete_generalized, q_conjugate_function,
   )
   |> ignore
   gamma3__defgrad(

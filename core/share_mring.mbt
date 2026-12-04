@@ -41,7 +41,11 @@ fn share_mring__name(fld : Value) -> Value raise {
 
 ///|
 /// `(funcall (mring-<slot> fld) args...)`
-fn share_mring__call(fld : Value, name : String, args : Array[Value]) -> Value raise {
+fn share_mring__call(
+  fld : Value,
+  name : String,
+  args : Array[Value],
+) -> Value raise {
   funcall(share_mring__slot(fld, name), args)
 }
 
@@ -87,7 +91,9 @@ fn d_require_ring(ringname : Value, pos : Value, fun : Value) -> Value raise {
 
 ///|
 fn share_mring__fzerop_float(s : Value) -> Value raise {
-  lbool(num_lt(num_abs(s), num_mul(Fix(4L), symval(q_n_plusflonum_epsilon_plus))))
+  lbool(
+    num_lt(num_abs(s), num_mul(Fix(4L), symval(q_n_plusflonum_epsilon_plus))),
+  )
 }
 
 ///|
@@ -111,16 +117,11 @@ fn rational_square_root(z : Value) -> Value raise {
   let mut im = imagpart(z)
   re = div(d_num(re), d_denom(re))
   im = div(d_num(im), d_denom(im))
-  let q = risplit(
-    ftake(q_p_sqrt, [add2(re, mul2(q_d__pcti, im))]),
-  )
+  let q = risplit(ftake(q_p_sqrt, [add2(re, mul2(q_d__pcti, im))]))
   re = car(q)
   im = cdr(q)
   if d_ratnump(re).truthy() && d_ratnump(im).truthy() {
-    complex(
-      num_div(d_num(re), d_denom(re)),
-      i=num_div(d_num(im), d_denom(im)),
-    )
+    complex(num_div(d_num(re), d_denom(re)), i=num_div(d_num(im), d_denom(im)))
   } else {
     Nil
   }
@@ -202,10 +203,7 @@ fn d_addmatrices(fn_ : Value, m : Value) -> Value raise {
 
 ///|
 /// `(reduce f l :from-end t)` for a nonempty list.
-fn share_mring__reduce_from_end(
-  f : Value,
-  l : Value,
-) -> Value raise {
+fn share_mring__reduce_from_end(f : Value, l : Value) -> Value raise {
   let xs = list_to_array(l)
   if xs.length() == 0 {
     return funcall(f, [])
@@ -234,7 +232,10 @@ fn ring_eval(e : Value, fld : Value) -> Value raise {
   } else if op_equalp(e, list1(q_mminus)).truthy() {
     funcall(fnegate, [ring_eval(first(margs(e)), fld)])
   } else if op_equalp(e, list1(q_mtimes)).truthy() {
-    share_mring__reduce_from_end(fmult, mapcar(s => ring_eval(s, fld), margs(e)))
+    share_mring__reduce_from_end(
+      fmult,
+      mapcar(s => ring_eval(s, fld), margs(e)),
+    )
   } else if op_equalp(e, list1(q_mquotient)).truthy() {
     funcall(fdiv, [
       ring_eval(first(margs(e)), fld),
@@ -320,17 +321,16 @@ fn init_share_mring() -> Unit raise {
   let negate = share_mring__f1("-", a => num_neg(a))
   let cl_abs = share_mring__f1("abs", a => num_abs(a))
   let gt = share_mring__f2(">", (a, b) => lbool(num_gt(a, b)))
-  let general_great = share_mring__f2("great", (_a, b) => lbool(
-    eq(t, meqp(b, Fix(0L))),
-  ))
-  let general_fzerop = share_mring__f1("fzerop", s => lbool(
-    eq(t, meqp(s, Fix(0L))),
-  ))
+  let general_great = share_mring__f2("great", (_a, b) => {
+    lbool(eq(t, meqp(b, Fix(0L))))
+  })
+  let general_fzerop = share_mring__f1("fzerop", s => {
+    lbool(eq(t, meqp(s, Fix(0L))))
+  })
   let cabs = share_mring__f1("$cabs", s => ftake(q_p_cabs, [s]))
-  let msqrt = share_mring__f1("psqrt", s => ftake(q_mexpt, [
-    s,
-    div(Fix(1L), Fix(2L)),
-  ]))
+  let msqrt = share_mring__f1("psqrt", s => {
+    ftake(q_mexpt, [s, div(Fix(1L), Fix(2L))])
+  })
   let mconj = share_mring__f1("adjoint", s => ftake(q_d_conjugate, [s]))
   let recip_m = share_mring__f1("reciprocal", s => div(Fix(1L), s))
   let neg_m = share_mring__f1("negate", s => mul2(Fix(-1L), s))
@@ -349,8 +349,12 @@ fn init_share_mring() -> Unit raise {
     ("negate", negate),
     (
       "psqrt",
-      share_mring__f1("psqrt", s => if num_ge(s, Fix(0L)) { lsqrt(s) } else {
-        Nil
+      share_mring__f1("psqrt", s => {
+        if num_ge(s, Fix(0L)) {
+          lsqrt(s)
+        } else {
+          Nil
+        }
       }),
     ),
     ("add-id", share_mring__f0("add-id", () => Flo(0.0))),
@@ -386,11 +390,12 @@ fn init_share_mring() -> Unit raise {
     ("negate", negate),
     (
       "psqrt",
-      share_mring__f1("psqrt", s => if num_eq(Fix(0L), imagpart(s)) &&
-        num_ge(realpart(s), Fix(0L)) {
-        lsqrt(s)
-      } else {
-        Nil
+      share_mring__f1("psqrt", s => {
+        if num_eq(Fix(0L), imagpart(s)) && num_ge(realpart(s), Fix(0L)) {
+          lsqrt(s)
+        } else {
+          Nil
+        }
       }),
     ),
     ("add-id", share_mring__f0("add-id", () => Flo(0.0))),
@@ -399,10 +404,9 @@ fn init_share_mring() -> Unit raise {
     ("adjoint", share_mring__f1("conjugate", a => conjugate(a))),
     (
       "mring-to-maxima",
-      share_mring__f1("mring-to-maxima", s => add2(
-        realpart(s),
-        mul2(q_d__pcti, imagpart(s)),
-      )),
+      share_mring__f1("mring-to-maxima", s => {
+        add2(realpart(s), mul2(q_d__pcti, imagpart(s)))
+      }),
     ),
     ("maxima-to-mring", q_coerce_expr_to_clcomplex),
   ])
@@ -521,10 +525,12 @@ fn init_share_mring() -> Unit raise {
     ("negate", neg_m),
     (
       "psqrt",
-      share_mring__f1("psqrt", s => if mlsp(s, Fix(0L)).truthy() {
-        Nil
-      } else {
-        ftake(q_p_sqrt, [s])
+      share_mring__f1("psqrt", s => {
+        if mlsp(s, Fix(0L)).truthy() {
+          Nil
+        } else {
+          ftake(q_p_sqrt, [s])
+        }
       }),
     ),
     ("add-id", share_mring__f0("add-id", () => symval(q_ear_bigfloatzero))),
@@ -556,20 +562,11 @@ fn init_share_mring() -> Unit raise {
     ("abs", q_gf_cmod),
     ("great", share_mring__f2("great", (_a, b) => lbool(num_eq(Fix(0L), b)))),
     ("add", q_gf_cplus_b),
-    (
-      "div",
-      share_mring__f2("div", (a, b) => gf_ctimes(a, gf_cinv(b))),
-    ),
-    (
-      "rdiv",
-      share_mring__f2("rdiv", (a, b) => gf_ctimes(a, gf_cinv(b))),
-    ),
+    ("div", share_mring__f2("div", (a, b) => gf_ctimes(a, gf_cinv(b)))),
+    ("rdiv", share_mring__f2("rdiv", (a, b) => gf_ctimes(a, gf_cinv(b)))),
     ("reciprocal", q_gf_cinv),
     ("mult", q_gf_ctimes),
-    (
-      "sub",
-      share_mring__f2("sub", (a, b) => gf_cplus_b(a, gf_cminus_b(b))),
-    ),
+    ("sub", share_mring__f2("sub", (a, b) => gf_cplus_b(a, gf_cminus_b(b)))),
     ("negate", q_gf_cminus_b),
     (
       "psqrt",
@@ -600,19 +597,15 @@ fn init_share_mring() -> Unit raise {
       ("add", q_gf_plus),
       (
         "div",
-        share_mring__f2("div", (a, b) => gf_times(
-          a,
-          gf_inv(b, symval(red)),
-          symval(red),
-        )),
+        share_mring__f2("div", (a, b) => {
+          gf_times(a, gf_inv(b, symval(red)), symval(red))
+        }),
       ),
       (
         "rdiv",
-        share_mring__f2("rdiv", (a, b) => gf_times(
-          a,
-          gf_inv(b, symval(red)),
-          symval(red),
-        )),
+        share_mring__f2("rdiv", (a, b) => {
+          gf_times(a, gf_inv(b, symval(red)), symval(red))
+        }),
       ),
       ("reciprocal", share_mring__f1("reciprocal", a => gf_inv(a, symval(red)))),
       ("mult", share_mring__f2("mult", (a, b) => gf_times(a, b, symval(red)))),
@@ -648,10 +641,12 @@ fn init_share_mring() -> Unit raise {
     ("name", q_d_runningerror),
     (
       "coerce-to-lisp-float",
-      share_mring__f1("coerce-to-lisp-float", s => if consp(s) {
-        first(s)
-      } else {
-        s
+      share_mring__f1("coerce-to-lisp-float", s => {
+        if consp(s) {
+          first(s)
+        } else {
+          s
+        }
       }),
     ),
     ("abs", q_fp_abs),
@@ -674,10 +669,12 @@ fn init_share_mring() -> Unit raise {
     ),
     (
       "psqrt",
-      share_mring__f1("psqrt", s => if num_gt(first(s), Fix(0L)) {
-        list2(lsqrt(first(s)), num_add(Fix(1L), second(s)))
-      } else {
-        Nil
+      share_mring__f1("psqrt", s => {
+        if num_gt(first(s), Fix(0L)) {
+          list2(lsqrt(first(s)), num_add(Fix(1L), second(s)))
+        } else {
+          Nil
+        }
       }),
     ),
     ("add-id", share_mring__f0("add-id", () => list2(Fix(0L), Fix(0L)))),
@@ -690,10 +687,12 @@ fn init_share_mring() -> Unit raise {
     ),
     (
       "maxima-to-mring",
-      share_mring__f1("maxima-to-mring", s => if d_listp(s).truthy() {
-        cdr(s)
-      } else {
-        list2(d_float(s), Fix(1L))
+      share_mring__f1("maxima-to-mring", s => {
+        if d_listp(s).truthy() {
+          cdr(s)
+        } else {
+          list2(d_float(s), Fix(1L))
+        }
       }),
     ),
   ])
@@ -705,37 +704,40 @@ fn init_share_mring() -> Unit raise {
     ("abs", cabs),
     (
       "great",
-      share_mring__f2("great", (_a, b) => lbool(
-        !invertible_matrixp(b, q_d_noncommutingring).truthy(),
-      )),
+      share_mring__f2("great", (_a, b) => {
+        lbool(!invertible_matrixp(b, q_d_noncommutingring).truthy())
+      }),
     ),
     ("add", share_mring__f2("add", add2)),
     (
       "div",
-      share_mring__f2("div", (a, b) => share_mring__noncommuting_env(() => {
-        let b = share_mring__nc_inverse(b)
-        take(list1(q_mnctimes), [a, b])
-      })),
+      share_mring__f2("div", (a, b) => {
+        share_mring__noncommuting_env(() => {
+          let b = share_mring__nc_inverse(b)
+          take(list1(q_mnctimes), [a, b])
+        })
+      }),
     ),
     (
       "rdiv",
-      share_mring__f2("rdiv", (a, b) => share_mring__noncommuting_env(() => {
-        let b = share_mring__nc_inverse(b)
-        take(list1(q_mnctimes), [b, a])
-      })),
+      share_mring__f2("rdiv", (a, b) => {
+        share_mring__noncommuting_env(() => {
+          let b = share_mring__nc_inverse(b)
+          take(list1(q_mnctimes), [b, a])
+        })
+      }),
     ),
     (
       "reciprocal",
-      share_mring__f1("reciprocal", s => share_mring__noncommuting_env(() => share_mring__nc_inverse(
-        s,
-      ))),
+      share_mring__f1("reciprocal", s => {
+        share_mring__noncommuting_env(() => share_mring__nc_inverse(s))
+      }),
     ),
     (
       "mult",
-      share_mring__f2("mult", (a, b) => share_mring__noncommuting_env(() => take(
-        list1(q_mnctimes),
-        [a, b],
-      ))),
+      share_mring__f2("mult", (a, b) => {
+        share_mring__noncommuting_env(() => take(list1(q_mnctimes), [a, b]))
+      }),
     ),
     ("sub", share_mring__f2("sub", sub)),
     ("negate", neg_m),
@@ -744,15 +746,15 @@ fn init_share_mring() -> Unit raise {
     ("mult-id", share_mring__f0("mult-id", () => Fix(1L))),
     (
       "fzerop",
-      share_mring__f1("fzerop", s => lbool(
-        !invertible_matrixp(s, q_d_noncommutingring).truthy(),
-      )),
+      share_mring__f1("fzerop", s => {
+        lbool(!invertible_matrixp(s, q_d_noncommutingring).truthy())
+      }),
     ),
     (
       "adjoint",
-      share_mring__f1("adjoint", s => d_transpose(
-        take(list1(q_d_conjugate), [s]),
-      )),
+      share_mring__f1("adjoint", s => {
+        d_transpose(take(list1(q_d_conjugate), [s]))
+      }),
     ),
     ("mring-to-maxima", identity),
     ("maxima-to-mring", identity),

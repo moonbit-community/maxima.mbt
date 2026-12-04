@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/zlatrs.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let zlatrs_zero : Double = 0.0
 
@@ -17,17 +16,32 @@ let zlatrs_two : Double = 2.0
 
 ///|
 fn zlatrs_cabs1(zdum : Complex) -> Double {
-  (d_abs(zdum.re)) + (d_abs(zdum.im))
+  d_abs(zdum.re) + d_abs(zdum.im)
 }
 
 ///|
 fn zlatrs_cabs2(zdum : Complex) -> Double {
-  (d_abs((zdum.re / 2.0))) + (d_abs((zdum.im / 2.0)))
+  d_abs(zdum.re / 2.0) + d_abs(zdum.im / 2.0)
 }
 
 ///|
 /// Translated from BLAS/LAPACK routine ZLATRS (share/lapack/{blas,lapack}/zlatrs.lisp).
-pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n : Int, a : FixedArray[Complex], a_off : Int, lda : Int, x : FixedArray[Complex], x_off : Int, scale : Double, cnorm : FixedArray[Double], cnorm_off : Int, info : Int) -> (Double, Int) {
+pub fn zlatrs(
+  uplo : String,
+  trans : String,
+  diag : String,
+  normin : String,
+  n : Int32,
+  a : FixedArray[Complex],
+  a_off : Int32,
+  lda : Int32,
+  x : FixedArray[Complex],
+  x_off : Int32,
+  scale : Double,
+  cnorm : FixedArray[Double],
+  cnorm_off : Int32,
+  info : Int32,
+) -> (Double, Int32) {
   let mut scale = scale
   let mut info = info
   let mut csumj : Complex = cplx(0.0, 0.0)
@@ -44,12 +58,12 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
   let mut xbnd : Double = 0.0
   let mut xj : Double = 0.0
   let mut xmax : Double = 0.0
-  let mut i : Int = 0
-  let mut imax : Int = 0
-  let mut j : Int = 0
-  let mut jfirst : Int = 0
-  let mut jinc : Int = 0
-  let mut jlast : Int = 0
+  let mut i : Int32 = 0
+  let mut imax : Int32 = 0
+  let mut j : Int32 = 0
+  let mut jfirst : Int32 = 0
+  let mut jinc : Int32 = 0
+  let mut jlast : Int32 = 0
   let mut notran : Bool = false
   let mut nounit : Bool = false
   let mut upper : Bool = false
@@ -57,17 +71,17 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
   upper = lsame(uplo, "U")
   notran = lsame(trans, "N")
   nounit = lsame(diag, "N")
-  if !upper && !(lsame(uplo, "L")) {
+  if !upper && !lsame(uplo, "L") {
     info = -1
-  } else if !notran && !(lsame(trans, "T")) && !(lsame(trans, "C")) {
+  } else if !notran && !lsame(trans, "T") && !lsame(trans, "C") {
     info = -2
-  } else if !nounit && !(lsame(diag, "U")) {
+  } else if !nounit && !lsame(diag, "U") {
     info = -3
-  } else if !(lsame(normin, "Y")) && !(lsame(normin, "N")) {
+  } else if !lsame(normin, "Y") && !lsame(normin, "N") {
     info = -4
   } else if n < 0 {
     info = -5
-  } else if lda < (i_max(1, n)) {
+  } else if lda < i_max(1, n) {
     info = -7
   }
   if info != 0 {
@@ -82,7 +96,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
   let (mv2, mv3) = dlabad(smlnum, bignum)
   smlnum = mv2
   bignum = mv3
-  smlnum = smlnum / (dlamch("Precision"))
+  smlnum = smlnum / dlamch("Precision")
   bignum = zlatrs_one / smlnum
   scale = zlatrs_one
   if lsame(normin, "N") {
@@ -90,15 +104,25 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
       let mut cnt4 = i_max(0, (n - 1 + 1) / 1)
       j = 1
       while cnt4 > 0 {
-        cnorm[cnorm_off + (j - 1)] = dzasum((j - 1), a, a_off + ((1 - 1) + lda * (j - 1)), 1)
+        cnorm[cnorm_off + (j - 1)] = dzasum(
+          j - 1,
+          a,
+          a_off + (1 - 1 + lda * (j - 1)),
+          1,
+        )
         j = j + 1
         cnt4 = cnt4 - 1
       }
     } else {
-      let mut cnt5 = i_max(0, ((n + (-1)) - 1 + 1) / 1)
+      let mut cnt5 = i_max(0, (n + -1 - 1 + 1) / 1)
       j = 1
       while cnt5 > 0 {
-        cnorm[cnorm_off + (j - 1)] = dzasum((n - j), a, a_off + (((j + 1) - 1) + lda * (j - 1)), 1)
+        cnorm[cnorm_off + (j - 1)] = dzasum(
+          n - j,
+          a,
+          a_off + (j + 1 - 1 + lda * (j - 1)),
+          1,
+        )
         j = j + 1
         cnt5 = cnt5 - 1
       }
@@ -107,7 +131,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
   }
   imax = idamax(n, cnorm, cnorm_off, 1)
   tmax = cnorm[cnorm_off + (imax - 1)]
-  if tmax <= (bignum * zlatrs_half) {
+  if tmax <= bignum * zlatrs_half {
     tscal = zlatrs_one
   } else {
     tscal = zlatrs_half / (smlnum * tmax)
@@ -138,7 +162,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
         break tb7~
       }
       if nounit {
-        grow = zlatrs_half / (d_max(xbnd, smlnum))
+        grow = zlatrs_half / d_max(xbnd, smlnum)
         xbnd = grow
         let step9 = jinc
         let mut cnt8 = i_max(0, (jlast - jfirst + step9) / step9)
@@ -147,14 +171,14 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
           if grow <= smlnum {
             break tb7~
           }
-          tjjs = a[a_off + ((j - 1) + lda * (j - 1))]
+          tjjs = a[a_off + (j - 1 + lda * (j - 1))]
           tjj = zlatrs_cabs1(tjjs)
           if tjj >= smlnum {
-            xbnd = d_min(xbnd, ((d_min(zlatrs_one, tjj)) * grow))
+            xbnd = d_min(xbnd, d_min(zlatrs_one, tjj) * grow)
           } else {
             xbnd = zlatrs_zero
           }
-          if (tjj + cnorm[cnorm_off + (j - 1)]) >= smlnum {
+          if tjj + cnorm[cnorm_off + (j - 1)] >= smlnum {
             grow = grow * (tjj / (tjj + cnorm[cnorm_off + (j - 1)]))
           } else {
             grow = zlatrs_zero
@@ -164,7 +188,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
         }
         grow = xbnd
       } else {
-        grow = d_min(zlatrs_one, (zlatrs_half / (d_max(xbnd, smlnum))))
+        grow = d_min(zlatrs_one, zlatrs_half / d_max(xbnd, smlnum))
         let step11 = jinc
         let mut cnt10 = i_max(0, (jlast - jfirst + step11) / step11)
         j = jfirst
@@ -195,7 +219,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
         break tb12~
       }
       if nounit {
-        grow = zlatrs_half / (d_max(xbnd, smlnum))
+        grow = zlatrs_half / d_max(xbnd, smlnum)
         xbnd = grow
         let step14 = jinc
         let mut cnt13 = i_max(0, (jlast - jfirst + step14) / step14)
@@ -205,8 +229,8 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
             break tb12~
           }
           xj = zlatrs_one + cnorm[cnorm_off + (j - 1)]
-          grow = d_min(grow, (xbnd / xj))
-          tjjs = a[a_off + ((j - 1) + lda * (j - 1))]
+          grow = d_min(grow, xbnd / xj)
+          tjjs = a[a_off + (j - 1 + lda * (j - 1))]
           tjj = zlatrs_cabs1(tjjs)
           if tjj >= smlnum {
             if xj > tjj {
@@ -220,7 +244,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
         }
         grow = d_min(grow, xbnd)
       } else {
-        grow = d_min(zlatrs_one, (zlatrs_half / (d_max(xbnd, smlnum))))
+        grow = d_min(zlatrs_one, zlatrs_half / d_max(xbnd, smlnum))
         let step16 = jinc
         let mut cnt15 = i_max(0, (jlast - jfirst + step16) / step16)
         j = jfirst
@@ -237,11 +261,11 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
       break tb12~
     }
   }
-  if (grow * tscal) > smlnum {
+  if grow * tscal > smlnum {
     ztrsv(uplo, trans, diag, n, a, a_off, lda, x, x_off, 1)
   } else {
-    if xmax > (bignum * zlatrs_half) {
-      scale = (bignum * zlatrs_half) / xmax
+    if xmax > bignum * zlatrs_half {
+      scale = bignum * zlatrs_half / xmax
       zdscal(n, scale, x, x_off, 1)
       xmax = bignum
     } else {
@@ -258,7 +282,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
             0 => {
               xj = zlatrs_cabs1(x[x_off + (j - 1)])
               if nounit {
-                tjjs = c_mul_d(a[a_off + ((j - 1) + lda * (j - 1))], tscal)
+                tjjs = c_mul_d(a[a_off + (j - 1 + lda * (j - 1))], tscal)
               } else {
                 tjjs = cplx(tscal, 0.0)
                 if tscal == zlatrs_one {
@@ -269,7 +293,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
               tjj = zlatrs_cabs1(tjjs)
               if tjj > smlnum {
                 if tjj < zlatrs_one {
-                  if xj > (tjj * bignum) {
+                  if xj > tjj * bignum {
                     rec = zlatrs_one / xj
                     zdscal(n, rec, x, x_off, 1)
                     scale = scale * rec
@@ -279,8 +303,8 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
                 x[x_off + (j - 1)] = zladiv(x[x_off + (j - 1)], tjjs)
                 xj = zlatrs_cabs1(x[x_off + (j - 1)])
               } else if tjj > zlatrs_zero {
-                if xj > (tjj * bignum) {
-                  rec = (tjj * bignum) / xj
+                if xj > tjj * bignum {
+                  rec = tjj * bignum / xj
                   if cnorm[cnorm_off + (j - 1)] > zlatrs_one {
                     rec = rec / cnorm[cnorm_off + (j - 1)]
                   }
@@ -309,27 +333,43 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
             1 => {
               if xj > zlatrs_one {
                 rec = zlatrs_one / xj
-                if cnorm[cnorm_off + (j - 1)] > ((bignum + (-xmax)) * rec) {
+                if cnorm[cnorm_off + (j - 1)] > (bignum + -xmax) * rec {
                   rec = rec * zlatrs_half
                   zdscal(n, rec, x, x_off, 1)
                   scale = scale * rec
                 }
-              } else if (xj * cnorm[cnorm_off + (j - 1)]) > (bignum + (-xmax)) {
+              } else if xj * cnorm[cnorm_off + (j - 1)] > bignum + -xmax {
                 zdscal(n, zlatrs_half, x, x_off, 1)
                 scale = scale * zlatrs_half
               }
               if upper {
                 if j > 1 {
-                  zaxpy((j - 1), c_mul_d(c_neg(x[x_off + (j - 1)]), tscal), a, a_off + ((1 - 1) + lda * (j - 1)), 1, x, x_off, 1)
-                  i = izamax((j - 1), x, x_off, 1)
+                  zaxpy(
+                    j - 1,
+                    c_mul_d(c_neg(x[x_off + (j - 1)]), tscal),
+                    a,
+                    a_off + (1 - 1 + lda * (j - 1)),
+                    1,
+                    x,
+                    x_off,
+                    1,
+                  )
+                  i = izamax(j - 1, x, x_off, 1)
                   xmax = zlatrs_cabs1(x[x_off + (i - 1)])
                 }
-              } else {
-                if j < n {
-                  zaxpy((n - j), c_mul_d(c_neg(x[x_off + (j - 1)]), tscal), a, a_off + (((j + 1) - 1) + lda * (j - 1)), 1, x, x_off + ((j + 1) - 1), 1)
-                  i = j + (izamax((n - j), x, x_off + ((j + 1) - 1), 1))
-                  xmax = zlatrs_cabs1(x[x_off + (i - 1)])
-                }
+              } else if j < n {
+                zaxpy(
+                  n - j,
+                  c_mul_d(c_neg(x[x_off + (j - 1)]), tscal),
+                  a,
+                  a_off + (j + 1 - 1 + lda * (j - 1)),
+                  1,
+                  x,
+                  x_off + (j + 1 - 1),
+                  1,
+                )
+                i = j + izamax(n - j, x, x_off + (j + 1 - 1), 1)
+                xmax = zlatrs_cabs1(x[x_off + (i - 1)])
               }
               break tb19~
             }
@@ -346,17 +386,17 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
       while cnt22 > 0 {
         xj = zlatrs_cabs1(x[x_off + (j - 1)])
         uscal = cplx(tscal, 0.0)
-        rec = zlatrs_one / (d_max(xmax, zlatrs_one))
-        if cnorm[cnorm_off + (j - 1)] > ((bignum + (-xj)) * rec) {
+        rec = zlatrs_one / d_max(xmax, zlatrs_one)
+        if cnorm[cnorm_off + (j - 1)] > (bignum + -xj) * rec {
           rec = rec * zlatrs_half
           if nounit {
-            tjjs = c_mul_d(a[a_off + ((j - 1) + lda * (j - 1))], tscal)
+            tjjs = c_mul_d(a[a_off + (j - 1 + lda * (j - 1))], tscal)
           } else {
             tjjs = cplx(tscal, 0.0)
           }
           tjj = zlatrs_cabs1(tjjs)
           if tjj > zlatrs_one {
-            rec = d_min(zlatrs_one, (rec * tjj))
+            rec = d_min(zlatrs_one, rec * tjj)
             uscal = zladiv(uscal, tjjs)
           }
           if rec < zlatrs_one {
@@ -368,27 +408,53 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
         csumj = cplx(zlatrs_zero, 0.0)
         if c_eq(uscal, cplx(zlatrs_one, 0.0)) {
           if upper {
-            csumj = zdotu((j - 1), a, a_off + ((1 - 1) + lda * (j - 1)), 1, x, x_off, 1)
+            csumj = zdotu(
+              j - 1,
+              a,
+              a_off + (1 - 1 + lda * (j - 1)),
+              1,
+              x,
+              x_off,
+              1,
+            )
           } else if j < n {
-            csumj = zdotu((n - j), a, a_off + (((j + 1) - 1) + lda * (j - 1)), 1, x, x_off + ((j + 1) - 1), 1)
+            csumj = zdotu(
+              n - j,
+              a,
+              a_off + (j + 1 - 1 + lda * (j - 1)),
+              1,
+              x,
+              x_off + (j + 1 - 1),
+              1,
+            )
           }
-        } else {
-          if upper {
-            let mut cnt24 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
-            i = 1
-            while cnt24 > 0 {
-              csumj = c_add(csumj, c_mul(c_mul(a[a_off + ((i - 1) + lda * (j - 1))], uscal), x[x_off + (i - 1)]))
-              i = i + 1
-              cnt24 = cnt24 - 1
-            }
-          } else if j < n {
-            let mut cnt25 = i_max(0, (n - (j + 1) + 1) / 1)
-            i = j + 1
-            while cnt25 > 0 {
-              csumj = c_add(csumj, c_mul(c_mul(a[a_off + ((i - 1) + lda * (j - 1))], uscal), x[x_off + (i - 1)]))
-              i = i + 1
-              cnt25 = cnt25 - 1
-            }
+        } else if upper {
+          let mut cnt24 = i_max(0, (j + -1 - 1 + 1) / 1)
+          i = 1
+          while cnt24 > 0 {
+            csumj = c_add(
+              csumj,
+              c_mul(
+                c_mul(a[a_off + (i - 1 + lda * (j - 1))], uscal),
+                x[x_off + (i - 1)],
+              ),
+            )
+            i = i + 1
+            cnt24 = cnt24 - 1
+          }
+        } else if j < n {
+          let mut cnt25 = i_max(0, (n - (j + 1) + 1) / 1)
+          i = j + 1
+          while cnt25 > 0 {
+            csumj = c_add(
+              csumj,
+              c_mul(
+                c_mul(a[a_off + (i - 1 + lda * (j - 1))], uscal),
+                x[x_off + (i - 1)],
+              ),
+            )
+            i = i + 1
+            cnt25 = cnt25 - 1
           }
         }
         if c_eq(uscal, cplx(tscal, 0.0)) {
@@ -396,7 +462,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
             x[x_off + (j - 1)] = c_sub(x[x_off + (j - 1)], csumj)
             xj = zlatrs_cabs1(x[x_off + (j - 1)])
             if nounit {
-              tjjs = c_mul_d(a[a_off + ((j - 1) + lda * (j - 1))], tscal)
+              tjjs = c_mul_d(a[a_off + (j - 1 + lda * (j - 1))], tscal)
             } else {
               tjjs = cplx(tscal, 0.0)
               if tscal == zlatrs_one {
@@ -406,7 +472,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
             tjj = zlatrs_cabs1(tjjs)
             if tjj > smlnum {
               if tjj < zlatrs_one {
-                if xj > (tjj * bignum) {
+                if xj > tjj * bignum {
                   rec = zlatrs_one / xj
                   zdscal(n, rec, x, x_off, 1)
                   scale = scale * rec
@@ -415,8 +481,8 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
               }
               x[x_off + (j - 1)] = zladiv(x[x_off + (j - 1)], tjjs)
             } else if tjj > zlatrs_zero {
-              if xj > (tjj * bignum) {
-                rec = (tjj * bignum) / xj
+              if xj > tjj * bignum {
+                rec = tjj * bignum / xj
                 zdscal(n, rec, x, x_off, 1)
                 scale = scale * rec
                 xmax = xmax * rec
@@ -450,17 +516,17 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
       while cnt28 > 0 {
         xj = zlatrs_cabs1(x[x_off + (j - 1)])
         uscal = cplx(tscal, 0.0)
-        rec = zlatrs_one / (d_max(xmax, zlatrs_one))
-        if cnorm[cnorm_off + (j - 1)] > ((bignum + (-xj)) * rec) {
+        rec = zlatrs_one / d_max(xmax, zlatrs_one)
+        if cnorm[cnorm_off + (j - 1)] > (bignum + -xj) * rec {
           rec = rec * zlatrs_half
           if nounit {
-            tjjs = c_mul_d(c_conj(a[a_off + ((j - 1) + lda * (j - 1))]), tscal)
+            tjjs = c_mul_d(c_conj(a[a_off + (j - 1 + lda * (j - 1))]), tscal)
           } else {
             tjjs = cplx(tscal, 0.0)
           }
           tjj = zlatrs_cabs1(tjjs)
           if tjj > zlatrs_one {
-            rec = d_min(zlatrs_one, (rec * tjj))
+            rec = d_min(zlatrs_one, rec * tjj)
             uscal = zladiv(uscal, tjjs)
           }
           if rec < zlatrs_one {
@@ -472,27 +538,53 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
         csumj = cplx(zlatrs_zero, 0.0)
         if c_eq(uscal, cplx(zlatrs_one, 0.0)) {
           if upper {
-            csumj = zdotc((j - 1), a, a_off + ((1 - 1) + lda * (j - 1)), 1, x, x_off, 1)
+            csumj = zdotc(
+              j - 1,
+              a,
+              a_off + (1 - 1 + lda * (j - 1)),
+              1,
+              x,
+              x_off,
+              1,
+            )
           } else if j < n {
-            csumj = zdotc((n - j), a, a_off + (((j + 1) - 1) + lda * (j - 1)), 1, x, x_off + ((j + 1) - 1), 1)
+            csumj = zdotc(
+              n - j,
+              a,
+              a_off + (j + 1 - 1 + lda * (j - 1)),
+              1,
+              x,
+              x_off + (j + 1 - 1),
+              1,
+            )
           }
-        } else {
-          if upper {
-            let mut cnt30 = i_max(0, ((j + (-1)) - 1 + 1) / 1)
-            i = 1
-            while cnt30 > 0 {
-              csumj = c_add(csumj, c_mul(c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), uscal), x[x_off + (i - 1)]))
-              i = i + 1
-              cnt30 = cnt30 - 1
-            }
-          } else if j < n {
-            let mut cnt31 = i_max(0, (n - (j + 1) + 1) / 1)
-            i = j + 1
-            while cnt31 > 0 {
-              csumj = c_add(csumj, c_mul(c_mul(c_conj(a[a_off + ((i - 1) + lda * (j - 1))]), uscal), x[x_off + (i - 1)]))
-              i = i + 1
-              cnt31 = cnt31 - 1
-            }
+        } else if upper {
+          let mut cnt30 = i_max(0, (j + -1 - 1 + 1) / 1)
+          i = 1
+          while cnt30 > 0 {
+            csumj = c_add(
+              csumj,
+              c_mul(
+                c_mul(c_conj(a[a_off + (i - 1 + lda * (j - 1))]), uscal),
+                x[x_off + (i - 1)],
+              ),
+            )
+            i = i + 1
+            cnt30 = cnt30 - 1
+          }
+        } else if j < n {
+          let mut cnt31 = i_max(0, (n - (j + 1) + 1) / 1)
+          i = j + 1
+          while cnt31 > 0 {
+            csumj = c_add(
+              csumj,
+              c_mul(
+                c_mul(c_conj(a[a_off + (i - 1 + lda * (j - 1))]), uscal),
+                x[x_off + (i - 1)],
+              ),
+            )
+            i = i + 1
+            cnt31 = cnt31 - 1
           }
         }
         if c_eq(uscal, cplx(tscal, 0.0)) {
@@ -500,7 +592,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
             x[x_off + (j - 1)] = c_sub(x[x_off + (j - 1)], csumj)
             xj = zlatrs_cabs1(x[x_off + (j - 1)])
             if nounit {
-              tjjs = c_mul_d(c_conj(a[a_off + ((j - 1) + lda * (j - 1))]), tscal)
+              tjjs = c_mul_d(c_conj(a[a_off + (j - 1 + lda * (j - 1))]), tscal)
             } else {
               tjjs = cplx(tscal, 0.0)
               if tscal == zlatrs_one {
@@ -510,7 +602,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
             tjj = zlatrs_cabs1(tjjs)
             if tjj > smlnum {
               if tjj < zlatrs_one {
-                if xj > (tjj * bignum) {
+                if xj > tjj * bignum {
                   rec = zlatrs_one / xj
                   zdscal(n, rec, x, x_off, 1)
                   scale = scale * rec
@@ -519,8 +611,8 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
               }
               x[x_off + (j - 1)] = zladiv(x[x_off + (j - 1)], tjjs)
             } else if tjj > zlatrs_zero {
-              if xj > (tjj * bignum) {
-                rec = (tjj * bignum) / xj
+              if xj > tjj * bignum {
+                rec = tjj * bignum / xj
                 zdscal(n, rec, x, x_off, 1)
                 scale = scale * rec
                 xmax = xmax * rec
@@ -551,7 +643,7 @@ pub fn zlatrs(uplo : String, trans : String, diag : String, normin : String, n :
     scale = scale / tscal
   }
   if tscal != zlatrs_one {
-    dscal(n, (zlatrs_one / tscal), cnorm, cnorm_off, 1)
+    dscal(n, zlatrs_one / tscal, cnorm, cnorm_off, 1)
   }
   (scale, info)
 }

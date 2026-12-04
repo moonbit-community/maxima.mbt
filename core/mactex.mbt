@@ -131,7 +131,7 @@ fn quote_chars(sym_ : Value, ch_str : Value) -> Value raise {
   // that occurs in CH_STR; done here in one linear pass.
   let strsym = mactex__string(sym_)
   let chs = string_chars(mactex__string(ch_str))
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in strsym {
     if chs.contains(c) {
       sb.write_char('\\')
@@ -147,7 +147,7 @@ fn quote_chars(sym_ : Value, ch_str : Value) -> Value raise {
 /// reaches the new definition through the function cell. The functions
 /// below that are called directly (not through a TEX property) first look
 /// here for such a definition, keyed by the Lisp function name.
-let mactex__redefined : Map[String, (Array[Value]) -> Value raise] = Map::new()
+let mactex__redefined : Map[String, (Array[Value]) -> Value raise] = Map([])
 
 ///|
 fn quote__pct(sym_ : Value) -> Value raise {
@@ -158,7 +158,7 @@ fn quote__pct(sym_ : Value) -> Value raise {
 }
 
 ///|
-fn tex1(mexplabel : Value, filename_or_stream? : Value = Nil) -> Value raise {
+fn tex1(mexplabel : Value, filename_or_stream~ : Value = Nil) -> Value raise {
   if mactex__redefined.get("tex1") is Some(f) {
     return f([mexplabel, filename_or_stream])
   }
@@ -220,12 +220,9 @@ fn tex1(mexplabel : Value, filename_or_stream? : Value = Nil) -> Value raise {
     let ll = string_length(lab)
     li <= ll &&
     substring(inchar, 1, end=li) == substring(lab, 1, end=li) &&
-    !(
-      lo <= ll && substring(outchar, 1, end=lo) == substring(lab, 1, end=lo)
-    )
+    !(lo <= ll && substring(outchar, 1, end=lo) == substring(lab, 1, end=lo))
   }
-  if !atom(mexp) &&
-    (eq(caar(mexp), q_mdefine) || eq(caar(mexp), q_mdefmacro)) {
+  if !atom(mexp) && (eq(caar(mexp), q_mdefine) || eq(caar(mexp), q_mdefmacro)) {
     format(texport, mactex__string(car(get_tex_environment(caar(mexp)))), [])
     |> ignore
     if mexplabel.truthy() {
@@ -247,11 +244,11 @@ fn tex1(mexplabel : Value, filename_or_stream? : Value = Nil) -> Value raise {
       mexplabel = quote__pct(mexplabel)
     }
     // display the expression for TeX now:
-    myprinc(car(get_tex_environment(mexp)), texport=texport) |> ignore
+    myprinc(car(get_tex_environment(mexp)), texport~) |> ignore
     // initially the left and right contexts are empty lists, and there are
     // implicit parens around the whole expression
     for x in tex(mexp, Nil, Nil, q_mparen, q_mparen).iter() {
-      myprinc(x, texport=texport) |> ignore
+      myprinc(x, texport~) |> ignore
     }
     if mexplabel.truthy() {
       format(texport, "\\leqno{\\tt ~a}", [mexplabel]) |> ignore
@@ -272,7 +269,7 @@ fn tex1(mexplabel : Value, filename_or_stream? : Value = Nil) -> Value raise {
 // a threshold.
 
 ///|
-let mactex__ccol : Ref[Int] = Ref(1)
+let mactex__ccol : Ref[Int32] = Ref(1)
 
 ///|
 fn reset_ccol() -> Value raise {
@@ -281,7 +278,7 @@ fn reset_ccol() -> Value raise {
 }
 
 ///|
-fn myprinc(chstr : Value, texport? : Value = Nil) -> Value raise {
+fn myprinc(chstr : Value, texport~ : Value = Nil) -> Value raise {
   let chlst = exploden(chstr)
   if length(chlst) + mactex__ccol.val > to_int(symval(q_d_linel)) &&
     (stringp(chstr) || eq(chstr, sym(" "))) {
@@ -305,7 +302,13 @@ fn myprinc(chstr : Value, texport? : Value = Nil) -> Value raise {
 /// x is the expression of interest; l is the list of strings to its left,
 /// r to its right. lop and rop are the operators on the left and right of
 /// x in the tree, and will determine if parens must be inserted.
-fn tex(x : Value, l : Value, r : Value, lop : Value, rop : Value) -> Value raise {
+fn tex(
+  x : Value,
+  l : Value,
+  r : Value,
+  lop : Value,
+  rop : Value,
+) -> Value raise {
   with_specials([(q_lop, lop), (q_rop, rop)], () => {
     let x = nformat(x)
     if atom(x) {
@@ -330,8 +333,10 @@ fn tex_atom(x : Value, l : Value, r : Value) -> Value raise {
   let item = if numberp(x) {
     texnumformat(x)
   } else if symbolp(x) &&
-    (get(x, q_texword).truthy() ||
-    get(get(x, q_reversealias), q_texword).truthy()) {
+    (
+      get(x, q_texword).truthy() ||
+      get(get(x, q_reversealias), q_texword).truthy()
+    ) {
     let w = get(x, q_texword)
     if w.truthy() {
       w
@@ -420,9 +425,12 @@ fn tex_stripdollar(sym_ : Value) -> Value raise {
       rplaca(nn_list, Str("{%i}")) |> ignore
     }
     // SYM matches foo_mm_nn.
-    let head = list2(sym(mactex__string(first(nn_list))), list2(q_quote, q_array))
+    let head = list2(
+      sym(mactex__string(first(nn_list))),
+      list2(q_quote, q_array),
+    )
     let parts = tex_array(cons(head, rest(nn_list)), Nil, Nil)
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     for p in parts.iter() {
       sb.write_string(mactex__string(p))
     }
@@ -439,7 +447,7 @@ fn tex_stripdollar(sym_ : Value) -> Value raise {
 }
 
 ///|
-fn mactex__all_digits(s : String, from : Int) -> Bool {
+fn mactex__all_digits(s : String, from : Int32) -> Bool {
   let cs = string_chars(s)
   if from >= cs.length() {
     return false
@@ -504,7 +512,7 @@ fn extract_trailing_digits(s : Value) -> Value raise {
 
 ///|
 fn strcat(args : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for a in args.iter() {
     sb.write_string(mactex__string(a))
   }
@@ -521,9 +529,11 @@ fn texnumformat(atom_ : Value) -> Value raise {
     Str(char_list_to_string(exploden(atom_)))
   } else {
     let r = exploden(atom_)
-    let is_e = (c : Value) => match c {
-      Char('e') | Char('E') => true
-      _ => false
+    let is_e = (c : Value) => {
+      match c {
+        Char('e') | Char('E') => true
+        _ => false
+      }
     }
     // is it ddd.ddde+EE
     let mut exponent = r
@@ -923,7 +933,13 @@ fn tex_mexpt(x : Value, l : Value, r : Value) -> Value raise {
         q_mparen,
       )
     } else {
-      tex(cadr(x), mactex__strs(["^ {- "]), cons(Str(" }"), r), q_mminus, q_mparen)
+      tex(
+        cadr(x),
+        mactex__strs(["^ {- "]),
+        cons(Str(" }"), r),
+        q_mminus,
+        q_mparen,
+      )
     }
   } else if nc {
     tex(
@@ -994,7 +1010,9 @@ fn tex_matrix(x : Value, l : Value, r : Value) -> Value raise {
   )
   append_n([
     l,
-    mactex__strs(["\\ifx\\endpmatrix\\undefined\\pmatrix{\\else\\begin{pmatrix}\\fi "]),
+    mactex__strs([
+      "\\ifx\\endpmatrix\\undefined\\pmatrix{\\else\\begin{pmatrix}\\fi ",
+    ]),
     rows,
     mactex__strs(["\\ifx\\endpmatrix\\undefined}\\else\\end{pmatrix}\\fi "]),
     r,
@@ -1314,7 +1332,9 @@ fn odds(list_ : Value, c : Value) -> Value raise {
   } else if eql(c, Fix(0L)) {
     cdr(list_) // get the (second, fourth ... ) element
   } else {
-    raise LispError::SimpleError("ODDS: fell through ECASE expression; wanted one of (1 0)")
+    raise LispError::SimpleError(
+      "ODDS: fell through ECASE expression; wanted one of (1 0)",
+    )
   }
   let col = Collector::new()
   let mut e = start
@@ -1364,10 +1384,7 @@ fn mactex__mcond_recurse(x : Value, l : Value, r : Value) -> Value raise {
 /// DIM-MCOND in displa.lisp. Like DIM-MCOND, the final "else" is omitted
 /// when it is `false` or missing.
 fn tex_mcond(x : Value, l : Value, r : Value) -> Value raise {
-  append(
-    l,
-    mactex__mcond_recurse(cdr(x), mactex__strs(["\\mathbf{if}\\;"]), r),
-  )
+  append(l, mactex__mcond_recurse(cdr(x), mactex__strs(["\\mathbf{if}\\;"]), r))
 }
 
 ///|
@@ -1495,10 +1512,7 @@ fn tex_mlabel(x : Value, l : Value, r : Value) -> Value raise {
 
 ///|
 fn tex_spaceout(x : Value, l : Value, r : Value) -> Value raise {
-  append(
-    l,
-    cons(format(Nil, "\\hspace{~dmm}", [num_mul(Fix(3L), cadr(x))]), r),
-  )
+  append(l, cons(format(Nil, "\\hspace{~dmm}", [num_mul(Fix(3L), cadr(x))]), r))
 }
 
 ///|
@@ -1520,7 +1534,11 @@ fn d_texend(filename : Value) -> Value raise {
 /// OP. The constructed function calls a Maxima function F to generate TeX
 /// output for OP. F must take 1 argument (an expression which has operator
 /// OP) and must return a string (the TeX output).
-fn make_maxima_tex_glue(op : Value, f : Value, previous_f : Value) -> Value raise {
+fn make_maxima_tex_glue(
+  op : Value,
+  f : Value,
+  previous_f : Value,
+) -> Value raise {
   let glue_f = gensym(prefix="tex-glue-")
   defun(glue_f, args => {
     let x = arg(args, 0)
@@ -1601,15 +1619,12 @@ fn tex_space_after_control_word(s : Value) -> Value raise {
 }
 
 ///|
-fn d_texput(e : Value, s : Value, tx? : Value = Nil) -> Value raise {
+fn d_texput(e : Value, s : Value, tx~ : Value = Nil) -> Value raise {
   let mut e = e
   if stringp(e) {
     e = d_verbify(e)
   } else if !symbolp(e) {
-    merr(
-      "texput: first argument must be a string or a symbol; found: ~M",
-      [e],
-    )
+    merr("texput: first argument must be a string or a symbol; found: ~M", [e])
     |> ignore
   }
   let s = if d_listp(s).truthy() { margs(s) } else { list1(s) }
@@ -1632,10 +1647,7 @@ fn d_texput(e : Value, s : Value, tx? : Value = Nil) -> Value raise {
     putprop(e, q_tex_matchfix, q_tex) |> ignore
     let n = length(s)
     if n < 2 {
-      merr(
-        "texput: expected a list of two items for matchfix operator.",
-        [],
-      )
+      merr("texput: expected a list of two items for matchfix operator.", [])
       |> ignore
     } else if n == 2 {
       putprop(e, list2(list1(first(s)), second(s)), q_texsym) |> ignore
@@ -1700,10 +1712,7 @@ fn d_texput(e : Value, s : Value, tx? : Value = Nil) -> Value raise {
 
 ///|
 fn init_mactex() -> Unit raise {
-  let verbatim = cons(
-    Str("\n\\begin{verbatim}\n"),
-    Str(";\n\\end{verbatim}\n"),
-  )
+  let verbatim = cons(Str("\n\\begin{verbatim}\n"), Str(";\n\\end{verbatim}\n"))
   for op in [q_mdefine, q_mdefmacro, q_mlabel] {
     setf_get(op, q_tex_environment, verbatim) |> ignore
   }

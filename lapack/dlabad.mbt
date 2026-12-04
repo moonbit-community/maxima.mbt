@@ -2,13 +2,12 @@
 // share/lapack/{blas,lapack}/dlabad.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 /// Translated from BLAS/LAPACK routine DLABAD (share/lapack/{blas,lapack}/dlabad.lisp).
 pub fn dlabad(small : Double, large : Double) -> (Double, Double) {
   let mut small = small
   let mut large = large
-  if (f_log10(large)) > 2000.0 {
+  if f_log10(large) > 2000.0 {
     small = f_sqrt(small)
     large = f_sqrt(large)
   }

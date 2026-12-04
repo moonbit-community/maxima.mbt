@@ -29,12 +29,10 @@ fn d_decsym(
 ) -> Value raise {
   if !symbolp(name) {
     merr("First argument must be a possible tensor name", []) |> ignore
-  } else if !(
-      fixnump(ncov) &&
-      fixnump(ncontr) &&
-      num_ge(ncov, Fix(0L)) &&
-      num_ge(ncontr, Fix(0L))
-    ) {
+  } else if !(fixnump(ncov) &&
+    fixnump(ncontr) &&
+    num_ge(ncov, Fix(0L)) &&
+    num_ge(ncontr, Fix(0L))) {
     merr("2nd and 3rd arguments must be non-negative integers", []) |> ignore
   } else if !(eq(caar(covl), q_mlist) && eq(caar(contrl), q_mlist)) {
     merr("4th and 5th arguments must be lists", []) |> ignore
@@ -42,10 +40,7 @@ fn d_decsym(
     merr("This object can have no symmetry properties", []) |> ignore
   } else if (num_lt(ncov, Fix(2L)) && cdr(covl).truthy()) ||
     (num_lt(ncontr, Fix(2L)) && cdr(contrl).truthy()) {
-    merr(
-      "Non-null list associated with zero or single index specification",
-      [],
-    )
+    merr("Non-null list associated with zero or single index specification", [])
     |> ignore
   }
   let tensor = share_itensor__symname(name, ncov, ncontr)
@@ -99,11 +94,7 @@ fn check_symargs(ll : Value, n : Value) -> Value raise {
 
 ///|
 /// DISPlay SYMmetries
-fn d_dispsym(
-  name : Value,
-  ncov : Value,
-  ncontr : Value,
-) -> Value raise {
+fn d_dispsym(name : Value, ncov : Value, ncontr : Value) -> Value raise {
   let tensor = share_itensor__symname(name, ncov, ncontr)
   if member_equal(tensor, cdr(symval(q_d_symmetries))) is Nil {
     return list1(share_itensor__sm())
@@ -130,11 +121,7 @@ fn d_dispsym(
 }
 
 ///|
-fn d_remsym(
-  name : Value,
-  ncov : Value,
-  ncontr : Value,
-) -> Value raise {
+fn d_remsym(name : Value, ncov : Value, ncontr : Value) -> Value raise {
   let tensor = share_itensor__symname(name, ncov, ncontr)
   if member_equal(tensor, cdr(symval(q_d_symmetries))) is Nil {
     mtell(list1(Str("~&No symmetries have been declared for this tensor.~%")))
@@ -180,10 +167,7 @@ fn d_canform(args : Value) -> Value raise {
   } else {
     mysubst0(
       simplifya(
-        cons(
-          list1(caar(e)),
-          mapcar(ee => symtry__canform2(ee, f), cdr(e)),
-        ),
+        cons(list1(caar(e)), mapcar(ee => symtry__canform2(ee, f), cdr(e))),
         t,
       ),
       e,
@@ -202,7 +186,11 @@ fn canten(e : Value, nfprpobjs : Value) -> Value raise {
   let mut cov = copy_tree(cdadr(e))
   let mut contr = copy_tree(cdaddr(e))
   let deriv = copy_tree(cdddr(e))
-  let tensor0 = share_itensor__symname(caar(e), int(length(cov)), int(length(contr)))
+  let tensor0 = share_itensor__symname(
+    caar(e),
+    int(length(cov)),
+    int(length(contr)),
+  )
   // Set when reordering antisymmetric indices. Indicates whether overall
   // sign of expression needs changing.
   set(q_csign, Nil) |> ignore
@@ -213,24 +201,18 @@ fn canten(e : Value, nfprpobjs : Value) -> Value raise {
     eq(op, q_p_kdelta) {
     cov = antisort(cov)
     contr = antisort(contr)
-  } else if symval(q_d_allsym).truthy() || eq(op, q_d_kdels) || eq(op, q_p_kdels) {
+  } else if symval(q_d_allsym).truthy() ||
+    eq(op, q_d_kdels) ||
+    eq(op, q_p_kdels) {
     cov = itensor_sort(cov)
     contr = itensor_sort(contr)
   } else if member_equal(d_verbify(tensor0), cdr(symval(q_d_symmetries))).truthy() {
     for type_ in symval(q_symtypes).iter() {
       for p in car(zl_get(d_verbify(tensor0), type_)).iter() {
-        cov = inserts(
-          symsort(extract_elements(p, cov), type_),
-          cov,
-          p,
-        )
+        cov = inserts(symsort(extract_elements(p, cov), type_), cov, p)
       }
       for p in cdr(zl_get(d_verbify(tensor0), type_)).iter() {
-        contr = inserts(
-          symsort(extract_elements(p, contr), type_),
-          contr,
-          p,
-        )
+        contr = inserts(symsort(extract_elements(p, contr), type_), contr, p)
       }
     }
   }
@@ -277,17 +259,27 @@ fn canten(e : Value, nfprpobjs : Value) -> Value raise {
     // g([a,b],[],y,d)
     let d1 = d_idummy()
     let d2 : Value = d_idummy()
-    fn sg() -> Value { if symval(q_csign).truthy() { Fix(1L) } else { Fix(-1L) } }
-    let gl = (a : Value, b : Value, ders : Array[Value]) => share_itensor__metric(
-      share_itensor__msl([a, b]),
-      share_itensor__empty_ml(),
-      ders,
-    )
-    let gu = (ders : Array[Value]) => share_itensor__metric(
-      share_itensor__empty_ml(),
-      share_itensor__msl([d1, d2]),
-      ders,
-    )
+    fn sg() -> Value {
+      if symval(q_csign).truthy() {
+        Fix(1L)
+      } else {
+        Fix(-1L)
+      }
+    }
+    let gl = (a : Value, b : Value, ders : Array[Value]) => {
+      share_itensor__metric(
+        share_itensor__msl([a, b]),
+        share_itensor__empty_ml(),
+        ders,
+      )
+    }
+    let gu = (ders : Array[Value]) => {
+      share_itensor__metric(
+        share_itensor__empty_ml(),
+        share_itensor__msl([d1, d2]),
+        ders,
+      )
+    }
     return symtry__canform2(
       list4(
         list2(q_mplus, q_simp),
@@ -409,10 +401,7 @@ fn symsort(l : Value, type_ : Value) -> Value raise {
 ///|
 /// SORT ANTIsymmetric indices and set CSIGN as needed
 fn antisort(l : Value) -> Value raise {
-  let q = sort_list(index(l), (a, b) => share_itensor__less_p(
-    car(a),
-    car(b),
-  ))
+  let q = sort_list(index(l), (a, b) => share_itensor__less_p(car(a), car(b)))
   if equal(d_levi_civita(consmlist(mapcar(x => cdr(x), q))), Fix(-1L)) {
     set(q_csign, lbool(symval(q_csign) is Nil)) |> ignore
   }
@@ -483,21 +472,13 @@ fn canprod(e : Value, f : Value) -> Value raise {
   if indexed is Nil {
     e
   } else if cdr(indexed) is Nil {
-    nconc_n([
-      list1(list1(q_mtimes)),
-      scalars,
-      list1(canten(car(indexed), t)),
-    ])
+    nconc_n([list1(list1(q_mtimes)), scalars, list1(canten(car(indexed), t))])
   } else {
     let free_indices = nonumber(cdadr(d_indices(e)))
-    let described = mapcar(
-      x => describe_tensor(free_indices, x),
-      indexed,
-    )
-    let sorted = sort_list(described, (a, b) => tensorpred(
-        car(a),
-        car(b),
-      ).truthy())
+    let described = mapcar(x => describe_tensor(free_indices, x), indexed)
+    let sorted = sort_list(described, (a, b) => {
+      tensorpred(car(a), car(b)).truthy()
+    })
     let sorted = if symval(q_d_flipflag).truthy() {
       reverse(sorted)
     } else {
@@ -512,11 +493,7 @@ fn canprod(e : Value, f : Value) -> Value raise {
     } else {
       q
     }
-    nconc_n([
-      list1(list1(q_mtimes)),
-      scalars,
-      mapcar(z => canten(z, Nil), q),
-    ])
+    nconc_n([list1(list1(q_mtimes)), scalars, mapcar(z => canten(z, Nil), q)])
   }
 }
 

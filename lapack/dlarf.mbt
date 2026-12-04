@@ -2,7 +2,6 @@
 // share/lapack/{blas,lapack}/dlarf.lisp (f2cl translation of BLAS and LAPACK).
 // Do not edit by hand; regenerate instead.
 
-
 ///|
 let dlarf_one : Double = 1.0
 
@@ -11,16 +10,33 @@ let dlarf_zero : Double = 0.0
 
 ///|
 /// Translated from BLAS/LAPACK routine DLARF (share/lapack/{blas,lapack}/dlarf.lisp).
-pub fn dlarf(side : String, m : Int, n : Int, v : FixedArray[Double], v_off : Int, incv : Int, tau : Double, c : FixedArray[Double], c_off : Int, ldc : Int, work : FixedArray[Double], work_off : Int) -> Unit {
+pub fn dlarf(
+  side : String,
+  m : Int32,
+  n : Int32,
+  v : FixedArray[Double],
+  v_off : Int32,
+  incv : Int32,
+  tau : Double,
+  c : FixedArray[Double],
+  c_off : Int32,
+  ldc : Int32,
+  work : FixedArray[Double],
+  work_off : Int32,
+) -> Unit {
   if lsame(side, "L") {
     if tau != dlarf_zero {
-      dgemv("Transpose", m, n, dlarf_one, c, c_off, ldc, v, v_off, incv, dlarf_zero, work, work_off, 1)
+      dgemv(
+        "Transpose", m, n, dlarf_one, c, c_off, ldc, v, v_off, incv, dlarf_zero,
+        work, work_off, 1,
+      )
       dger(m, n, -tau, v, v_off, incv, work, work_off, 1, c, c_off, ldc)
     }
-  } else {
-    if tau != dlarf_zero {
-      dgemv("No transpose", m, n, dlarf_one, c, c_off, ldc, v, v_off, incv, dlarf_zero, work, work_off, 1)
-      dger(m, n, -tau, work, work_off, 1, v, v_off, incv, c, c_off, ldc)
-    }
+  } else if tau != dlarf_zero {
+    dgemv(
+      "No transpose", m, n, dlarf_one, c, c_off, ldc, v, v_off, incv, dlarf_zero,
+      work, work_off, 1,
+    )
+    dger(m, n, -tau, work, work_off, 1, v, v_off, incv, c, c_off, ldc)
   }
 }

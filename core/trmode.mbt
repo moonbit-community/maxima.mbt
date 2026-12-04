@@ -14,11 +14,9 @@ fn assign_mode_check(var_ : Value, value : Value) -> Value raise {
   let mode = tr_get_mode(var_)
   let user_level = d_get(var_, q_d_value_check)
   if mode.truthy() {
-    with_specials([(q_d_mode_check_warnp, t), (q_d_mode_check_errorp, t)], () => chekvalue(
-      var_,
-      mode,
-      val=value,
-    ))
+    with_specials([(q_d_mode_check_warnp, t), (q_d_mode_check_errorp, t)], () => {
+      chekvalue(var_, mode, val=value)
+    })
     |> ignore
   }
   if user_level.truthy() {
@@ -44,7 +42,10 @@ fn trmode__tr_define_variable(form : Value) -> Value raise {
     while l is Cons(_) {
       // REMOVE SOME OVERKILL
       if eq(caar(l), q_def_mtrvar) && eq(cadar(l), var_) {
-        set(q_ear_pre_transl_forms, remove(car(l), symval(q_ear_pre_transl_forms)))
+        set(
+          q_ear_pre_transl_forms,
+          remove(car(l), symval(q_ear_pre_transl_forms)),
+        )
         |> ignore
       }
       l = cdr(l)
@@ -273,9 +274,11 @@ fn chekvalue(my_v : Value, mode : Value, val? : Value) -> Value raise {
     _ => false
   }
   let bad = bad ||
-    (not_done &&
-    nchecker.truthy() &&
-    !mfuncall(q_d_featurep, list2(val, nchecker)).truthy())
+    (
+      not_done &&
+      nchecker.truthy() &&
+      !mfuncall(q_d_featurep, list2(val, nchecker)).truthy()
+    )
   if bad {
     signal_mode_error(my_v, mode, val)
   } else {
@@ -328,7 +331,7 @@ fn trmode__tr_modedeclare(form : Value) -> Value raise {
 
 ///|
 /// ASS-EQ-REF
-fn ass_eq_ref(table : Value, key : Value, dflt? : Value = Nil) -> Value raise {
+fn ass_eq_ref(table : Value, key : Value, dflt~ : Value = Nil) -> Value raise {
   let val = assq(key, table)
   if val.truthy() {
     cdr(val)

@@ -94,10 +94,9 @@ fn tstimes(l : Value) -> Value raise {
   }
   l = nconc(expl, funl) // now try expanding
   let l0 = l
-  expl = with_special(q_trunc_constants_q, Nil, () => cons(
-    Fix(0L),
-    mapcar(exp_ => cons(exp_, taylor2(exp_)), l0),
-  ))
+  expl = with_special(q_trunc_constants_q, Nil, () => {
+    cons(Fix(0L), mapcar(exp_ => cons(exp_, taylor2(exp_)), l0))
+  })
   // EXPL is now of the form (0 ( <form> . <taylor2(form)> ) ...)
   // L points behind the cons considered for destructive updating.
   let mut l = expl
@@ -156,7 +155,10 @@ fn tstimes(l : Value) -> Value raise {
         let mut pws = pw
         while !(ds is Nil) && !(lels is Nil) && !(pws is Nil) {
           let datum = car(ds)
-          push_pw(datum, e_plus(current_trunc(datum), e_(car(lels), e2=car(pws))))
+          push_pw(
+            datum,
+            e_plus(current_trunc(datum), e_(car(lels), e2=car(pws))),
+          )
           |> ignore
           ds = cdr(ds)
           lels = cdr(lels)
@@ -314,10 +316,9 @@ fn tsexpt_red(l : Value) -> Value raise {
           // simplify after removing simp flag and convert to logarithmic form
           let nf = nfree
           l = list1(
-            with_special(q_d_logarc, t, () => simplifya(
-              cons(list1(caaar(nf)), cdar(nf)),
-              Nil,
-            )),
+            with_special(q_d_logarc, t, () => {
+              simplifya(cons(list1(caaar(nf)), cdar(nf)), Nil)
+            }),
           )
           nfree = cdr(nfree)
           continue
@@ -327,7 +328,9 @@ fn tsexpt_red(l : Value) -> Value raise {
       }
       // Must have truncs > 0 so that logs in the expt aren't trunc'd.
       // E.g, consider taylor(x^(x-1),x,0,-1).
-      mhayat__tlist_mapc(d => push_pw(d, emax(current_trunc(d), rcone())) |> ignore)
+      mhayat__tlist_mapc(d => {
+        push_pw(d, emax(current_trunc(d), rcone())) |> ignore
+      })
       |> ignore
       let expt = muln(append(nfree, free), Nil)
       let mut ps = taylor2(expt)
@@ -422,10 +425,9 @@ fn tsexpt1(b : Value, e : Value) -> Value raise {
       // constant here
       tb
     } else {
-      mhayat__let_pw(get_datum(get_key_var(gvar(tb))), s, () => strip_zeroes(
-        taylor2(b),
-        t,
-      ))
+      mhayat__let_pw(get_datum(get_key_var(gvar(tb))), s, () => {
+        strip_zeroes(taylor2(b), t)
+      })
     },
     e,
   )
@@ -454,7 +456,10 @@ fn increment_truncs(ps : Value) -> Value raise {
       data = cons(assq(get_key_var(gvar(ps)), symval(q_tlist)), data)
       push_pw(
         car(data),
-        e_plus(e_star(e_plus(trunc, rctwo()), ps_le(ps)), current_trunc(car(data))),
+        e_plus(
+          e_star(e_plus(trunc, rctwo()), ps_le(ps)),
+          current_trunc(car(data)),
+        ),
       )
       |> ignore
       trunc = e_plus(trunc, current_trunc(car(data)))
@@ -485,7 +490,10 @@ fn tslog(arg : Value) -> Value raise {
     datum = cons(get_datum(get_key_var(gvar(ps))), datum)
     if e_gt(ps_le(ps), rczero()).truthy() &&
       e_gt(current_trunc(car(datum)), rczero()).truthy() {
-      push_pw(car(datum), e_plus(e_star(shift, ps_le(ps)), current_trunc(car(datum))))
+      push_pw(
+        car(datum),
+        e_plus(e_star(shift, ps_le(ps)), current_trunc(car(datum))),
+      )
       |> ignore
     } else {
       datum = cdr(datum)
@@ -514,7 +522,8 @@ fn get_lexp(exp_ : Value, e_start : Value, zerocheck_q : Value) -> Value raise {
   if equal(exp_, Fix(0L)) {
     return if zerocheck_q.truthy() { tay_depth_err() } else { rczero() }
   }
-  mhayat__tlist_mapc(d => push_pw(
+  mhayat__tlist_mapc(d => {
+    push_pw(
       d,
       if e_start.truthy() {
         e_start
@@ -522,7 +531,8 @@ fn get_lexp(exp_ : Value, e_start : Value, zerocheck_q : Value) -> Value raise {
         emax(orig_trunc(d), rcone())
       },
     )
-    |> ignore)
+    |> ignore
+  })
   |> ignore
   let mut i = to_int64(symval(q_d_taylordepth)) + 1L
   while true {
@@ -616,7 +626,10 @@ fn tsprsum(f : Value, l : Value, type_ : Value) -> Value raise {
     if eq(type_, q_p_sum) {
       type_ = Nil
     }
-    let m = num_mul(n_lbmax_trunc_rb(), ash(Fix(1L), to_int(symval(q_d_taylordepth))))
+    let m = num_mul(
+      n_lbmax_trunc_rb(),
+      ash(Fix(1L), to_int(symval(q_d_taylordepth))),
+    )
     let mut k : Value = Fix(0L)
     let mut ans = taylor2(maxima_substitute(car(lv), car(li), f))
     let mut a : Value = Nil
@@ -756,15 +769,17 @@ fn no_sing_err(x : Value) -> Value raise {
 ///|
 /// Evaluate deriv at location var2=pt.
 fn eval_deriv(deriv : Value, var2 : Value, pt : Value) -> Value raise {
-  with_special(q_errorsw, t, () => no_sing_err(
-    list2(
-      q_meval,
+  with_special(q_errorsw, t, () => {
+    no_sing_err(
       list2(
-        q_quote,
-        list3(list1(q_d_at), deriv, list3(list1(q_mequal), var2, pt)),
+        q_meval,
+        list2(
+          q_quote,
+          list3(list1(q_d_at), deriv, list3(list1(q_mequal), var2, pt)),
+        ),
       ),
-    ),
-  ))
+    )
+  })
 }
 
 ///|
@@ -850,45 +865,44 @@ fn striptimes(a : Value) -> Value raise {
 ///|
 fn srdis(x : Value) -> Value raise {
   // Called only internally, no need to expand.
-  with_special(q_d_psexpand, Nil, () => d_ratdisrep(
-    cons(
-      list([
-        q_mrat,
-        q_simp,
-        symval(q_varlist),
-        symval(q_genvar),
-        symval(q_tlist),
-        q_trunc,
-      ]),
-      x,
-    ),
-  ))
+  with_special(q_d_psexpand, Nil, () => {
+    d_ratdisrep(
+      cons(
+        list([
+          q_mrat,
+          q_simp,
+          symval(q_varlist),
+          symval(q_genvar),
+          symval(q_tlist),
+          q_trunc,
+        ]),
+        x,
+      ),
+    )
+  })
 }
 
 ///|
 fn srdisrep(r : Value) -> Value raise {
-  with_specials(
-    [(q_varlist, mrat_varlist(r)), (q_genvar, mrat_genvar(r))],
-    () => {
-      mapcar2(
-        (exp_, genv) => {
-          putprop(genv, exp_, q_disrep) |> ignore
-          Nil
-        },
-        symval(q_varlist),
-        symval(q_genvar),
-      )
-      |> ignore
-      setup_multivar_disrep(r) |> ignore
-      // This used to return 0 if psdisrep returned () but this is wrong
-      // since taylor(false,x,0,0) would lose.
-      if eq(symval(q_d_psexpand), q_d_multi) {
-        psdisexpand(cdr(r))
-      } else {
-        psdisrep(cdr(r))
-      }
-    },
-  )
+  with_specials([(q_varlist, mrat_varlist(r)), (q_genvar, mrat_genvar(r))], () => {
+    mapcar2(
+      (exp_, genv) => {
+        putprop(genv, exp_, q_disrep) |> ignore
+        Nil
+      },
+      symval(q_varlist),
+      symval(q_genvar),
+    )
+    |> ignore
+    setup_multivar_disrep(r) |> ignore
+    // This used to return 0 if psdisrep returned () but this is wrong
+    // since taylor(false,x,0,0) would lose.
+    if eq(symval(q_d_psexpand), q_d_multi) {
+      psdisexpand(cdr(r))
+    } else {
+      psdisrep(cdr(r))
+    }
+  })
 }
 
 ///|
@@ -981,7 +995,10 @@ fn psdisrep2expand(p : Value, var2 : Value) -> Value raise {
   let mut p = p
   let mut l : Value = Nil
   while !(p is Nil) {
-    l = nconc(psdisrep_starexpand(psdisrep(lc(p)), psdisrep_hat(le(p), var2)), l)
+    l = nconc(
+      psdisrep_starexpand(psdisrep(lc(p)), psdisrep_hat(le(p), var2)),
+      l,
+    )
     p = cdr(p)
   }
   l
@@ -1007,10 +1024,12 @@ fn psdisexpand(p : Value) -> Value raise {
     psdisexcnt(p, Nil, rczero()) |> ignore
     let ans = nreverse(
       mapcar(
-        x => if cddr(x) is Nil {
-          cadr(x)
-        } else {
-          cons(list2(q_mplus, q_trunc), cdr(x))
+        x => {
+          if cddr(x) is Nil {
+            cadr(x)
+          } else {
+            cons(list2(q_mplus, q_trunc), cdr(x))
+          }
         },
         cdr(symval(q_ans)),
       ),
@@ -1033,7 +1052,11 @@ fn psdisexcnt(p : Value, l : Value, n : Value) -> Value raise {
       if rczerop(le(ll)).truthy() {
         psdisexcnt(lc(ll), l, n) |> ignore
       } else {
-        psdisexcnt(lc(ll), cons(psdisrep_hat(le(ll), var2), l), e_plus(le(ll), n))
+        psdisexcnt(
+          lc(ll),
+          cons(psdisrep_hat(le(ll), var2), l),
+          e_plus(le(ll), n),
+        )
         |> ignore
       }
       ll = n__term(ll)
@@ -1267,16 +1290,16 @@ fn init_hayat() -> Unit raise {
   set(
     q_n_starpscirc,
     list([
-      q_p_cot, q_p_tan, q_p_csc, q_p_sin, q_p_sec, q_p_cos, q_p_coth, q_p_tanh,
-      q_p_csch, q_p_sinh, q_p_sech, q_p_cosh,
+      q_p_cot, q_p_tan, q_p_csc, q_p_sin, q_p_sec, q_p_cos, q_p_coth, q_p_tanh, q_p_csch,
+      q_p_sinh, q_p_sech, q_p_cosh,
     ]),
   )
   |> ignore
   set(
     q_n_starpsacirc,
     list([
-      q_p_acot, q_p_atan, q_p_acsc, q_p_asin, q_p_asec, q_p_acos, q_p_acoth,
-      q_p_atanh, q_p_acsch, q_p_asinh, q_p_asech, q_p_acosh,
+      q_p_acot, q_p_atan, q_p_acsc, q_p_asin, q_p_asec, q_p_acos, q_p_acoth, q_p_atanh,
+      q_p_acsch, q_p_asinh, q_p_asech, q_p_acosh,
     ]),
   )
   |> ignore
@@ -1316,10 +1339,10 @@ fn init_hayat() -> Unit raise {
     ),
   )
   |> ignore
-  for f in [
-    q_p_acos, q_p_acot, q_p_asec, q_p_acsc, q_p_acosh, q_p_acoth, q_p_asech,
-    q_p_acsch,
-  ] {
+  for
+    f in [
+      q_p_acos, q_p_acot, q_p_asec, q_p_acsc, q_p_acosh, q_p_acoth, q_p_asech, q_p_acsch,
+    ] {
     putprop(f, q_atrig_trans, q_tay_trans) |> ignore
   }
   putprop(q_p_atan2, q_atan2_trans, q_tay_trans) |> ignore
