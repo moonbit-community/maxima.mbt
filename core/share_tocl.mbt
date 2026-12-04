@@ -83,7 +83,7 @@ fn share_tocl__prin1(sb : StringBuilder, x : Value) -> Unit raise {
 ///|
 /// CL PRINT: newline, PRIN1, space.
 fn share_tocl__print(x : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   sb.write_char('\n')
   share_tocl__prin1(sb, x)
   sb.write_char(' ')

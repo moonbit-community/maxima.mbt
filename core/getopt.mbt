@@ -73,10 +73,10 @@ fn getopt_decompose_arg(
   match name_end {
     Some(e) =>
       (
-        Str(chars_to_string(cs[start:e].to_array())),
-        Str(chars_to_string(cs[e + 1:].to_array())),
+        Str(chars_to_string(cs[start:e].to_owned())),
+        Str(chars_to_string(cs[e + 1:].to_owned())),
       )
-    None => (Str(chars_to_string(cs[start:].to_array())), Nil)
+    None => (Str(chars_to_string(cs[start:].to_owned())), Nil)
   }
 }
 
@@ -251,7 +251,7 @@ fn getopt_getopt(
           // effectively replace "-abc" with the replacement.  We setf the
           // cdr because the do loop will remove "-abc" for us.
           let expanded = list(
-            cs[1:].to_array().map(c => Str("-" + c.to_string())),
+            cs[1:].to_owned().map(c => Str("-" + c.to_string())),
           )
           setf_cdr(pos, append(expanded, cdr(pos))) |> ignore
         }

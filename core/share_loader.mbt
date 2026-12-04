@@ -8,7 +8,7 @@
 /// "dir/stem" of a path: the parent directory name and the file name
 /// without extension.
 fn share_loader__key(path : String) -> String {
-  let parts = path.split("/").to_array().map(v => v.to_string())
+  let parts = path.split("/").to_array().map(v => v.to_owned())
   let n = parts.length()
   let base = parts[n - 1]
   let stem = match base.rev_find(".") {

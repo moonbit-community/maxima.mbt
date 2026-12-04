@@ -181,7 +181,7 @@ fn md5sum_return(rtype : Value) -> Value raise {
     }
     acc
   } else if equal(rtype, q_d_string) {
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     for x in h.iter() {
       sb.write_string(share_cryptools__hex(x, 8))
     }
@@ -236,7 +236,7 @@ fn md5sum_stream(s : Value, rtype : Value) -> Value raise {
     len = len + len_1
     len_1 = share_md5__read_sequence(s, bytes)
   }
-  md5_final(list(bytes[0:len_1].to_array()), int(len_1), int(len + len_1))
+  md5_final(list(bytes[0:len_1].to_owned()), int(len_1), int(len + len_1))
   |> ignore
   set(q_ear_h5, mapcar(x => swap_endian32(x), symval(q_ear_h5))) |> ignore
   md5sum_return(rtype)

@@ -507,7 +507,7 @@ fn mdebug__read_from_string(line : String) -> (Value, Int32) raise {
         cs[i] == ';') {
     i += 1
   }
-  let datum = lread(chars_to_string(cs[start:i].to_array()))
+  let datum = lread(chars_to_string(cs[start:i].to_owned()))
   // the delimiting whitespace character is consumed
   if i < n && (cs[i] == ' ' || cs[i] == '\t' || cs[i] == '\n') {
     i += 1
@@ -998,7 +998,7 @@ fn short_name(name : Value) -> Value raise {
     }
   }
   if pos >= 0 {
-    Str(chars_to_string(cs[pos + 1:].to_array()))
+    Str(chars_to_string(cs[pos + 1:].to_owned()))
   } else {
     name
   }

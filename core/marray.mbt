@@ -15,7 +15,7 @@ fn d_listarray(ary : Value) -> Value raise {
     } else {
       // (coerce (make-array (apply '* dims) :displaced-to ary) 'list)
       let a = as_array(ary)
-      list(a.data[0:array_total_size(ary)].to_array())
+      list(a.data[0:array_total_size(ary)].to_owned())
     }
   } else if hash_table_p(ary) {
     let mut vals : Value = Nil

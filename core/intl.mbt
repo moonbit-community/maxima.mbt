@@ -578,7 +578,7 @@ fn intl_string_to_octets(string_ : Value, encoding : Value) -> Value raise {
 ///|
 fn intl_octets_to_string(octets : Value, encoding : Value) -> Value raise {
   let bytes = as_array(octets).data.map(b => to_int(b))
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   if intl__latin1_p(encoding) {
     for b in bytes {
       sb.write_char(code_char(b))
@@ -736,7 +736,7 @@ fn intl_domain_lookup_plural(
     while j < bytes.length() && !num_eq(bytes[j], Fix(0L)) {
       j += 1
     }
-    parts.add(intl_octets_to_string(vector(bytes[i:j].to_array()), enc))
+    parts.add(intl_octets_to_string(vector(bytes[i:j].to_owned()), enc))
     if j >= bytes.length() {
       break
     }
@@ -900,7 +900,7 @@ fn intl__read_string(stream : Value) -> Value raise {
     Char('"') => ()
     _ => raise LispError::SimpleError("expected a string")
   }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   while true {
     match read_char(stream~, eof_value=Nil) {
       Char('"') => break
@@ -975,7 +975,7 @@ fn intl_read_comment(stream : Value, char_ : Value) -> Value raise {
       }
     } else if state == 3 {
       if text is None {
-        text = Some(StringBuilder::new())
+        text = Some(StringBuilder::StringBuilder())
       }
       text.unwrap().write_char(c)
     }
@@ -1048,7 +1048,7 @@ fn intl_read_nested_comment(
       }
     } else if state == 3 {
       if text is None {
-        text = Some(StringBuilder::new())
+        text = Some(StringBuilder::StringBuilder())
       }
       text.unwrap().write_char(prev)
     }
@@ -1179,7 +1179,7 @@ fn intl__str(
 ///|
 /// Write the noted translatable strings as .pot files to standard output.
 fn intl_dump_pot_files(copyright~ : Value = Nil) -> Value raise {
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   let fresh = () => {
     let s = out.to_string()
     if s.length() > 0 && !s.has_suffix("\n") {

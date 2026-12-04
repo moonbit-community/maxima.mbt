@@ -35,7 +35,7 @@ fn reconstitute_tilde_m(param : Value) -> Value raise {
 
 ///|
 fn generate_tilde_m_placeholder() -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for _ in 1..<=6 {
     let code = if eq(d_random(int(2)), int(0)) {
       num_add(d_random(int(92 - 33)), int(33))
@@ -857,7 +857,7 @@ fn bprintf(
   let s0 = string_left_trim("-", lstring(d_sconcat(list1(bf))))
   let sgn = to_int(signum(cadr(bf)))
   let sc = string_chars(s0)
-  let part1 = chars_to_string(sc[0:1].to_array())
+  let part1 = chars_to_string(sc[0:1].to_owned())
   let pos = {
     let mut r = -1
     for i, c in sc {
@@ -868,19 +868,19 @@ fn bprintf(
     }
     r
   }
-  let part2 = string_right_trim("0", chars_to_string(sc[2:pos].to_array()))
+  let part2 = string_right_trim("0", chars_to_string(sc[2:pos].to_owned()))
   let mut len = string_length(part2)
   let mut pow = to_int(
-    share_printf__parse_integer(Str(chars_to_string(sc[pos + 1:].to_array()))),
+    share_printf__parse_integer(Str(chars_to_string(sc[pos + 1:].to_owned()))),
   )
   let dd_ = if dd.truthy() { Some(to_int(dd)) } else { None }
   let mut s = ""
   let p2c = string_chars(part2)
   if pow > 0 && len > pow {
     s = part1 +
-      chars_to_string(p2c[0:pow].to_array()) +
+      chars_to_string(p2c[0:pow].to_owned()) +
       "." +
-      chars_to_string(p2c[pow:].to_array())
+      chars_to_string(p2c[pow:].to_owned())
     match dd_ {
       Some(d) if d + pow > len => s = s + ms(d + pow - len, '0')
       _ => ()
@@ -1062,7 +1062,7 @@ fn share_printf__parse_dir(
         ctl[j + 1] >= '0' &&
         ctl[j + 1] <= '9'
       ) {
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       sb.write_char(c)
       j += 1
       while j < n && ctl[j] >= '0' && ctl[j] <= '9' {
@@ -1251,7 +1251,7 @@ fn share_printf__princ(v : Value, base~ : Int32 = 10) -> String {
     Nil => "NIL"
     Sym(s) => if s.name == "t" { "T" } else { invert_case(s.name) }
     Cons(_) => {
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       sb.write_char('(')
       let mut l = v
       let mut first = true
@@ -1306,7 +1306,7 @@ fn share_printf__char_name(c : Char) -> String? {
 fn share_printf__prin1(v : Value) -> String {
   match v {
     Str(s) => {
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       sb.write_char('"')
       for c in s {
         if c == '"' || c == '\\' {
@@ -1324,7 +1324,7 @@ fn share_printf__prin1(v : Value) -> String {
         None => c.to_string()
       })
     Cons(_) => {
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       sb.write_char('(')
       let mut l = v
       let mut first = true
@@ -1394,7 +1394,7 @@ fn share_printf__add_commas(
   let commas = (l - 1) / interval
   let extra = (l - 1) % interval
   ignore(commas)
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let first = extra + 1
   for i in 0..<first.min(l) {
     sb.write_char(cs[i])
@@ -1698,7 +1698,7 @@ fn share_printf__generate(
   high_ok : Bool,
   low_ok : Bool,
 ) -> String raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let ten = BigInt::from_int(10)
   let mut r = r0
   let mut mp = mp0
@@ -1927,7 +1927,7 @@ fn share_printf__flonum_to_string(
   }
   let cs = string_chars(string)
   let l = cs.length()
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   if (e == 0 && exponent_zero is Some(_)) || e > 0 {
     let m = l.min(e)
     for i in 0..<m {
@@ -2337,7 +2337,7 @@ fn share_printf__case(s : String, colon : Bool, at : Bool) -> String {
     return chars_to_string(cs.map(c => share_stringproc__char_downcase(c)))
   }
   // capitalize (each word) or capitalize-first (first word only)
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut in_word = false
   let mut first_done = false
   for c in cs {
@@ -2765,7 +2765,7 @@ fn share_printf__directive(
       let p = share_printf__params(d, a)
       share_printf__max_params(p, 0)
       let (_, ci, cd) = share_printf__find_close(ctl, d.next, ')')
-      let sub = { sb: StringBuilder::new(), col: out.col, }
+      let sub = { sb: StringBuilder::StringBuilder(), col: out.col, }
       let flush = fn() {
         let s = share_printf__case(sub.sb.to_string(), d.colon, d.at)
         out.put(s)
@@ -2946,7 +2946,7 @@ fn share_printf__directive(
       let mut line_len = 72
       let mut first = 0
       let segment = fn(k : Int32) raise {
-        let sub = { sb: StringBuilder::new(), col: 0, }
+        let sub = { sb: StringBuilder::StringBuilder(), col: 0, }
         share_printf__interpret(ctl, starts[k], ends[k], a, sub)
         sub.sb.to_string()
       }
@@ -3028,7 +3028,7 @@ fn share_printf__format(
     Stream(_) => stream_column(stream=dest)
     _ => stream_column()
   }
-  let out = { sb: StringBuilder::new(), col: start_col, }
+  let out = { sb: StringBuilder::StringBuilder(), col: start_col, }
   let a = { all: args, i: 0, outside_empty: None, }
   let cs = string_chars(ctl)
   share_printf__interpret(cs, 0, cs.length(), a, out) catch {

@@ -1399,7 +1399,7 @@ fn random_name(count : Value) -> Value raise {
     int(process_id() * 1000 + plot__random_counter.val),
   )
   let state = mt__make_random_object(mt_init_random_state(seed~))
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for _ in 0..<to_int(count) {
     let k = to_int(mt_random(Fix(36L), state~))
     sb.write_char(chars.get_char(k).unwrap_or('0'))

@@ -465,7 +465,7 @@ let share_draw_vtk__rescalearray_lines : Array[String] = [
 
 ///|
 fn vtkappendpolydata_code(an : Value, fe : Value, fl : Value) -> Value raise {
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let table = symval(q_ear_enhanced3d_or_isolines_code)
   if hash_table_count(table) > 0 {
     // (format str (format nil "~V@{~a~:*~}~%" 18 "~a~%") ...): the 18
@@ -590,7 +590,7 @@ fn vtktextproperty_code(tn : Value) -> Value raise {
 
 ///|
 fn vtkcubeaxesactor2d_code(can : Value, adn : Value, tn : Value) -> Value raise {
-  let s = StringBuilder::new()
+  let s = StringBuilder::StringBuilder()
   s.write_string(share_draw_vtk__f("~a=vtk.vtkCubeAxesActor2D()~%", [can]))
   s.write_string(
     share_draw_vtk__f("~a.SetInputConnection(~a.GetOutputPort())~%", [can, adn]),
@@ -640,7 +640,7 @@ fn vtkrenderer3d_code(
   )
   let z = share_draw_vtk__m(q_p_cos, rvk)
   let colist = share_draw__hex_to_numeric_list(bgcol)
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   str.write_string(share_draw_vtk__f("~a=vtk.vtkCamera()~%", [cn]))
   str.write_string(
     share_draw_vtk__f("~a.SetPosition(~a,~a,~a)~%", [cn, x, y, z]),
@@ -679,7 +679,7 @@ fn vtkrenderer2d_code(cn : Value, rn : Value) -> Value raise {
   let colist = share_draw__hex_to_numeric_list(get_option(q_d_background_color))
   let xrange = get_option(q_d_xrange)
   let yrange = get_option(q_d_yrange)
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   if yrange.truthy() {
     str.write_string(share_draw_vtk__f("~a.GetAxis(0).SetBehavior(1)~%", [cn]))
     str.write_string(
@@ -794,7 +794,7 @@ fn vtkrenderer2d_code(cn : Value, rn : Value) -> Value raise {
 
 ///|
 fn vtkchartxy_code(cn : Value) -> Value raise {
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   str.write_string(share_draw_vtk__f("~a = vtk.vtkChartXY()~%", [cn]))
   str.write_string(
     share_draw_vtk__f("~a.GetAxis(0).SetGridVisible(~a)~%", [
@@ -826,7 +826,7 @@ fn vtkcellarray_code(
   celldim : Value,
   ind : Value,
 ) -> Value raise {
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   str.write_string(share_draw_vtk__f("~a=vtk.vtkCellArray()~%", [cn]))
   for c in ind.iter() {
     str.write_string(
@@ -860,7 +860,7 @@ fn vtkfloatarray_code(
   addarr~ : Value = t,
 ) -> Value raise {
   let n = length(values)
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   str.write_string(share_draw_vtk__f("~a=vtk.vtkFloatArray()~%", [fan]))
   for k in 0..<n {
     str.write_string(
@@ -901,7 +901,7 @@ fn vtkpoints_code(
   z : Value,
 ) -> Value raise {
   let n = length(x)
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   str.write_string(share_draw_vtk__f("~a=vtk.vtkPoints()~%", [pn]))
   str.write_string(
     share_draw_vtk__f("~a.SetNumberOfPoints(~a)~%", [pn, int(n)]),
@@ -1029,7 +1029,7 @@ fn vtktubefilter_code(tn : Value, fn_ : Value, lt : Value) -> Value raise {
 
 ///|
 fn vtkcontourfilter_code(in_ : Value, fn_ : Value) -> Value raise {
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let contours = get_option(q_d_isolines_levels)
   str.write_string(share_draw_vtk__f("~a=vtk.vtkContourFilter()~%", [in_]))
   str.write_string(
@@ -1066,7 +1066,7 @@ fn vtkcontourfilter_code(in_ : Value, fn_ : Value) -> Value raise {
 fn vtkrendererwindow_code(ns : Value) -> Value raise {
   let dim = get_option(q_d_dimensions)
   let ncol = get_option(q_d_columns)
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let mut alloc = reverse(symval(q_ear_allocations))
   let mut nilcounter = 0
   let mut nnil = 0
@@ -1320,7 +1320,7 @@ fn check_lookup_table() -> Value raise {
   } else if listp(palette) && every(x => listp(x) && length(x) == 3, palette) {
     // build user defined lookup table without transparency
     let n = length(palette)
-    let s = StringBuilder::new()
+    let s = StringBuilder::StringBuilder()
     s.write_string(
       share_draw_vtk__f("~a=vtk.vtkLookupTable()~%", [palette_name]),
     )
@@ -1343,7 +1343,7 @@ fn check_lookup_table() -> Value raise {
   } else if listp(palette) && every(x => listp(x) && length(x) == 4, palette) {
     // build user defined lookup table with transparency
     let n = length(palette)
-    let s = StringBuilder::new()
+    let s = StringBuilder::StringBuilder()
     s.write_string(
       share_draw_vtk__f("~a=vtk.vtkLookupTable()~%", [palette_name]),
     )
@@ -1443,7 +1443,7 @@ fn vtk3d_cone(
     merr("draw3d: cone direction must be a list of three numbers", []) |> ignore
   }
   let capn : Value = if first(capping).truthy() { Fix(1L) } else { Fix(0L) }
-  let s = StringBuilder::new()
+  let s = StringBuilder::StringBuilder()
   s.write_string(share_draw_vtk__f("~a=vtk.vtkConeSource()~%", [source_name]))
   s.write_string(share_draw_vtk__f("~a.SetHeight(~a)~%", [source_name, fhei]))
   s.write_string(share_draw_vtk__f("~a.SetRadius(~a)~%", [source_name, frad]))
@@ -1623,7 +1623,7 @@ fn vtk3d_prism(
   let actor_name = get_actor_name()
   let trans_name = get_trans_name()
   let filter_name = get_filter_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let fcen = d_float(cen)
   let fedgp = d_float(edgp)
   let fhei = d_float(hei)
@@ -1871,7 +1871,7 @@ fn vtk3d_cylinder(
     )
   }
   // python code
-  let s = StringBuilder::new()
+  let s = StringBuilder::StringBuilder()
   s.write_string(
     share_draw_vtk__f("~a=vtk.vtkCylinderSource()~%", [source_name]),
   )
@@ -1954,7 +1954,7 @@ fn vtk3d_cube(
   if !share_draw_vtk__list3_floats(fcen) {
     merr("draw3d: cube center must be a list of three floats", []) |> ignore
   }
-  let s = StringBuilder::new()
+  let s = StringBuilder::StringBuilder()
   s.write_string(share_draw_vtk__f("~a=vtk.vtkCubeSource()~%", [source_name]))
   s.write_string(share_draw_vtk__f("~a.SetXLength(~a)~%", [source_name, fxlen]))
   s.write_string(share_draw_vtk__f("~a.SetYLength(~a)~%", [source_name, fylen]))
@@ -2013,7 +2013,7 @@ fn vtk3d_sphere(cen : Value, rad : Value) -> Value raise {
     merr("draw3d: sphere radius must be a number greater than zero", [])
     |> ignore
   }
-  let s = StringBuilder::new()
+  let s = StringBuilder::StringBuilder()
   s.write_string(share_draw_vtk__f("~a=vtk.vtkSphereSource()~%", [source_name]))
   s.write_string(share_draw_vtk__f("~a.SetRadius(~a)~%", [source_name, frad]))
   s.write_string(
@@ -2068,7 +2068,7 @@ fn vtk3d_parallelogram(ori : Value, p1 : Value, p2 : Value) -> Value raise {
   let filter_name = get_filter_name()
   let mapper_name = get_mapper_name()
   let actor_name = get_actor_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let fori = share_draw__float_list(rest(ori))
   let fp1 = share_draw__float_list(rest(p1))
   let fp2 = share_draw__float_list(rest(p2))
@@ -2163,7 +2163,7 @@ fn vtk3d_triangle(v1 : Value, v2 : Value, v3 : Value) -> Value raise {
   let filter_name = get_filter_name()
   let mapper_name = get_mapper_name()
   let actor_name = get_actor_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let fv1 = share_draw__float_list(rest(v1))
   let fv2 = share_draw__float_list(rest(v2))
   let fv3 = share_draw__float_list(rest(v3))
@@ -2311,7 +2311,7 @@ fn vtk3d_vector(arg1 : Value, arg2 : Value) -> Value raise {
     ndy = Flo(0.0)
     ndz = Flo(-1.0)
   }
-  let s = StringBuilder::new()
+  let s = StringBuilder::StringBuilder()
   s.write_string(share_draw_vtk__f("~a=vtk.vtkArrowSource()~%", [source_name]))
   s.write_string(
     share_draw_vtk__f("~a.SetTipResolution(~a)~%", [source_name, Fix(20L)]),

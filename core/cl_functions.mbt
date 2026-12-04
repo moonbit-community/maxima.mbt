@@ -104,14 +104,14 @@ fn register_cl_functions() -> Unit {
     if a.length() == 1 {
       num_neg(a[0])
     } else {
-      cl__arith(a[1:].to_array(), a[0], (x, y) => num_sub(x, y))
+      cl__arith(a[1:].to_owned(), a[0], (x, y) => num_sub(x, y))
     }
   })
   cl__def("/", a => {
     if a.length() == 1 {
       num_inv(a[0])
     } else {
-      cl__arith(a[1:].to_array(), a[0], (x, y) => num_div(x, y))
+      cl__arith(a[1:].to_owned(), a[0], (x, y) => num_div(x, y))
     }
   })
   cl__def("1+", a => one_plus(arg(a, 0)))
@@ -121,8 +121,8 @@ fn register_cl_functions() -> Unit {
   cl__def(">", a => cl__chain(a, (x, y) => num_gt(x, y)))
   cl__def("<=", a => cl__chain(a, (x, y) => num_le(x, y)))
   cl__def(">=", a => cl__chain(a, (x, y) => num_ge(x, y)))
-  cl__def("max", a => cl__arith(a[1:].to_array(), a[0], (x, y) => num_max(x, y)))
-  cl__def("min", a => cl__arith(a[1:].to_array(), a[0], (x, y) => num_min(x, y)))
+  cl__def("max", a => cl__arith(a[1:].to_owned(), a[0], (x, y) => num_max(x, y)))
+  cl__def("min", a => cl__arith(a[1:].to_owned(), a[0], (x, y) => num_min(x, y)))
   cl__def("abs", a => num_abs(arg(a, 0)))
   cl__def("mod", a => num_mod(arg(a, 0), arg(a, 1)))
   cl__def("rem", a => num_rem(arg(a, 0), arg(a, 1)))
@@ -177,11 +177,11 @@ fn register_cl_functions() -> Unit {
   cl__def("intern", a => sym(lstring(arg(a, 0))))
   cl__def("make-symbol", a => make_symbol(lstring(arg(a, 0))))
   cl__def("gensym", a => gensym())
-  cl__def("funcall", a => funcall(arg(a, 0), a[1:].to_array()))
+  cl__def("funcall", a => funcall(arg(a, 0), a[1:].to_owned()))
   // (apply f a1 ... list): the last argument is a list of further args
   cl__def("apply", a => {
     let spread = list_to_array(arg(a, a.length() - 1))
-    let lead = if a.length() > 2 { a[1:a.length() - 1].to_array() } else { [] }
+    let lead = if a.length() > 2 { a[1:a.length() - 1].to_owned() } else { [] }
     funcall(arg(a, 0), lead + spread)
   })
   cl__def("identity", a => arg(a, 0))
@@ -193,13 +193,13 @@ fn register_cl_functions() -> Unit {
     terpri()
     Nil
   })
-  cl__def("format", a => format(arg(a, 0), lstring(arg(a, 1)), a[2:].to_array()))
+  cl__def("format", a => format(arg(a, 0), lstring(arg(a, 1)), a[2:].to_owned()))
   cl__def("string", a => string(arg(a, 0)))
   cl__def("string-upcase", a => Str(string_upcase(lstring(arg(a, 0)))))
   cl__def("string-downcase", a => Str(string_downcase(lstring(arg(a, 0)))))
   cl__def("char", a => aref1(arg(a, 0), to_int(arg(a, 1))))
   cl__def("aref", a => {
-    aref(arg(a, 0), a[1:].to_array().map(x => to_int(x) catch { _ => 0 }))
+    aref(arg(a, 0), a[1:].to_owned().map(x => to_int(x) catch { _ => 0 }))
   })
   cl__def("make-hash-table", _ => make_hash_table(kind=Equal))
   cl__def("gethash", a => gethash(arg(a, 0), arg(a, 1)))
@@ -224,7 +224,7 @@ fn register_cl_functions() -> Unit {
           Some(f) => f
           None => v.data.length()
         }
-        let sorted = sort_array(v.data[0:n].to_array(), lt)
+        let sorted = sort_array(v.data[0:n].to_owned(), lt)
         for i in 0..<n {
           v.data[i] = sorted[i]
         }
@@ -236,7 +236,7 @@ fn register_cl_functions() -> Unit {
   cl__def("copy-seq", a => copy_seq(arg(a, 0)))
   // (mapcar f l1 l2 ...): stops at the shortest list
   cl__def("mapcar", a => {
-    let ls = a[1:].to_array().map(list_to_array)
+    let ls = a[1:].to_owned().map(list_to_array)
     let n = ls.fold(init=if ls.is_empty() { 0 } else { ls[0].length() }, (m, l) => {
       m.min(l.length())
     })

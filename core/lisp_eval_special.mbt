@@ -953,7 +953,7 @@ fn le__install_function(name : Value, fv : Value) -> Unit raise {
   match (name, fv) {
     (Sym(s), Func(lf)) => {
       s.func = Some(lf)
-      le__interpreted_defuns.add(s.id)
+      le__interpreted_defuns.insert(s.id)
       remprop(name, le__q_macro_function) |> ignore
     }
     (

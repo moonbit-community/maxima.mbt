@@ -570,7 +570,7 @@ fn nparse__number_markers(dot : Bool) -> Value {
 ///|
 /// The definition of MAKE-NUMBER installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let nparse__redefined_make_number : Ref[((Value) -> Value raise)?] = Ref::new(
+let nparse__redefined_make_number : Ref[((Value) -> Value raise)?] = Ref::Ref(
   None,
 )
 

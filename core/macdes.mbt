@@ -17,7 +17,7 @@ fn macdes__read_topic(st : Value) -> Value raise {
       _ => break
     }
   }
-  let tok = StringBuilder::new()
+  let tok = StringBuilder::StringBuilder()
   while true {
     match peek_char(stream=st, eof_value=Nil) {
       Char(c) if !(c == ' ' ||
@@ -306,7 +306,7 @@ fn encode_char(char_ : Value) -> Value raise {
 
 ///|
 fn url_encode(url : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in lstring(url) {
     if needs_encoding_p(Char(c)).truthy() {
       sb.write_string(lstring(encode_char(Char(c))))

@@ -111,7 +111,7 @@ fn wxmx_read_octets(stream : Value, count : Value) -> Value raise {
     return Nil
   }
   let n = to_int(count)
-  let octets = data[pos:pos + n].to_array()
+  let octets = data[pos:pos + n].to_owned()
   wxmx__set_stream_pos(stream, pos + n)
   Vec({ data: octets, dims: [n], fill: None, elt: "(unsigned-byte 8)", })
 }
@@ -148,7 +148,7 @@ fn wxmx__octets(octets : Value) -> Array[Int32] raise {
 /// are UTF-8 or CP437; the ones we look for are plain ASCII, where the two
 /// agree.
 fn wxmx_member_name(octets : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for b in wxmx__octets(octets) {
     sb.write_char(Int32::unsafe_to_char(b))
   }
@@ -248,7 +248,7 @@ fn wxmx_code_char(code : Value) -> Value raise {
 fn wxmx_utf_8_string(octets : Value) -> Value raise {
   let octets = wxmx__octets(octets)
   let length = octets.length()
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut i = 0
   while i < length {
     let byte = octets[i]
@@ -337,9 +337,9 @@ fn wxmx_push_reference(name : Value, string_ : Value) -> Value raise {
   } else if n == "apos" {
     Fix(39L)
   } else if hexadecimal {
-    wxmx_parse_integer(Str(chars_to_string(chars[2:].to_array())), Fix(16L))
+    wxmx_parse_integer(Str(chars_to_string(chars[2:].to_owned())), Fix(16L))
   } else if digits {
-    wxmx_parse_integer(Str(chars_to_string(chars[1:].to_array())), Fix(10L))
+    wxmx_parse_integer(Str(chars_to_string(chars[1:].to_owned())), Fix(10L))
   } else {
     Nil
   }
@@ -403,7 +403,7 @@ fn wxmx_push_text(
     }
     if semicolon >= 0 {
       wxmx_push_reference(
-        Str(chars_to_string(cs[i + 1:semicolon].to_array())),
+        Str(chars_to_string(cs[i + 1:semicolon].to_owned())),
         string_,
       )
       |> ignore
@@ -477,7 +477,7 @@ fn wxmx_push_lines(
 ///|
 /// (coerce string 'simple-string) of a character vector.
 fn wxmx__simple_string(string_ : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let n = fill_pointer(string_)
   for i in 0..<n {
     match aref1(string_, i) {

@@ -8,7 +8,7 @@
 ///|
 /// (coerce (list of characters) 'string)
 fn share_f90__chars_to_string(l : Value) -> String raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in l.iter() {
     match c {
       Char(ch) => sb.write_char(ch)
@@ -49,7 +49,7 @@ fn f90_print(x : Value) -> Value raise {
     let x = s.to_array()
     let max = to_int(symval(q_ear_f90_output_line_length_max))
     let sub = (a : Array[Char], s : Int32, e : Int32) => {
-      String::from_array(a[s:e].to_array())
+      String::from_array(a[s:e].to_owned())
     }
     if x.length() >= max {
       // Split this line and print it with trailing ampersand. Previous
@@ -61,13 +61,13 @@ fn f90_print(x : Value) -> Value raise {
       princ(Str("&")) |> ignore
       terpri() |> ignore
       princ(Str("&")) |> ignore
-      line = line[break_point:].to_array()
+      line = line[break_point:].to_owned()
       while line.length() > break_point {
         princ(Str(sub(line, 0, break_point))) |> ignore
         princ(Str("&")) |> ignore
         terpri() |> ignore
         princ(Str("&")) |> ignore
-        line = line[break_point:].to_array()
+        line = line[break_point:].to_owned()
       }
       if line.length() > 0 {
         princ(Str(String::from_array(line))) |> ignore

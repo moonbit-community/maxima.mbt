@@ -347,7 +347,7 @@ fn sanitize_string_for_path(s : Value) -> Value raise {
   let str = lstring(s)
   let chars = string_chars(str)
   let n = if chars.length() < 142 { chars.length() } else { 142 }
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   for i in 0..<n {
     let x = chars[i]
     out.write_char(if alphanumericp(x) { x } else { '_' })

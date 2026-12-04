@@ -131,7 +131,7 @@ fn quote_chars(sym_ : Value, ch_str : Value) -> Value raise {
   // that occurs in CH_STR; done here in one linear pass.
   let strsym = mactex__string(sym_)
   let chs = string_chars(mactex__string(ch_str))
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in strsym {
     if chs.contains(c) {
       sb.write_char('\\')
@@ -430,7 +430,7 @@ fn tex_stripdollar(sym_ : Value) -> Value raise {
       list2(q_quote, q_array),
     )
     let parts = tex_array(cons(head, rest(nn_list)), Nil, Nil)
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     for p in parts.iter() {
       sb.write_string(mactex__string(p))
     }
@@ -512,7 +512,7 @@ fn extract_trailing_digits(s : Value) -> Value raise {
 
 ///|
 fn strcat(args : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for a in args.iter() {
     sb.write_string(mactex__string(a))
   }

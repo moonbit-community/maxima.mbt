@@ -859,7 +859,7 @@ fn d_with_stdout(arg : Value) -> Value raise {
 
 ///|
 fn d_sconcat(x : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for v in x.iter() {
     match v {
       Str(s) => sb.write_string(s)
@@ -888,7 +888,7 @@ fn d_system(args : Value) -> Value raise {
   )
   // (loop for line = (read-line output-stream nil) while line
   //       do (format out "~a~%" line))
-  let lines = text.split("\n").map(v => v.to_string()).to_array()
+  let lines = text.split("\n").map(v => v.to_owned()).to_array()
   if lines.length() > 0 && lines[lines.length() - 1] == "" {
     lines.pop() |> ignore
   }

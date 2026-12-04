@@ -57,7 +57,7 @@ fn cl_info__parse_integer_junk(
   } else if cs[i] == '+' {
     i += 1
   }
-  let digits = StringBuilder::new()
+  let digits = StringBuilder::StringBuilder()
   while i < n && digit_char_p(cs[i]) is Some(_) {
     digits.write_char(cs[i])
     i += 1
@@ -100,7 +100,7 @@ fn info_parse_user_choice(nitems : Value) -> Value raise {
       list.add(nth_)
     }
   }
-  let rest = string_right_trim(" \t\n;", chars_to_string(cs[pos:].to_array()))
+  let rest = string_right_trim(" \t\n;", chars_to_string(cs[pos:].to_owned()))
   let mut keyword : Value = Nil
   for entry in symval(q_n_plusselect_by_keyword_alist_plus).iter() {
     let mut found = false
@@ -149,7 +149,7 @@ fn info_select_info_items(selection : Value, items : Value) -> Value raise {
 /// multiple consecutive slashes into a single slash.
 fn info_combine_path(list_ : Value) -> Value raise {
   let raw_path = lstring(format(Nil, "~{~A~^/~}", [list_]))
-  let out = StringBuilder::new()
+  let out = StringBuilder::StringBuilder()
   let mut prev_slash = false
   for c in raw_path {
     if c == '/' {
@@ -178,7 +178,7 @@ fn cl_info__warn(msg : String) -> Unit {
 fn cl_info__index_warning(detail_lines : Array[String]) -> String {
   let prefix = "(Details: CL-INFO::LOAD-PRIMARY-INDEX: "
   let indent = " ".repeat(string_length(prefix))
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   sb.write_string("Maxima is unable to set up the help system.\n")
   sb.write_string(prefix)
   for i, l in detail_lines {
@@ -438,7 +438,7 @@ fn info_strip_quotes(s : Value) -> Value raise {
     let last_char = cs[n - 1]
     if (first_char == '\'' && last_char == '\'') ||
       (first_char == '"' && last_char == '"') {
-      Str(chars_to_string(cs[1:n - 1].to_array()))
+      Str(chars_to_string(cs[1:n - 1].to_owned()))
     } else {
       s
     }
@@ -519,7 +519,7 @@ fn cl_info__merge_path(filename : String, dir_name : Value) -> String {
 ///|
 /// Decode UTF-8 OCTETS[start:] into at most COUNT characters.
 fn cl_info__decode_utf8(octets : Bytes, start : Int32, count : Int32) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let n = octets.length()
   let mut i = start
   let mut k = 0

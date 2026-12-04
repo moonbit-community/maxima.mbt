@@ -14,8 +14,8 @@ fn pwilt_add_parts(a : Value, b : Value) -> Value raise {
   fn pwilt_merge(ap : Value, bp : Value) -> Value raise {
     cons(car(ap), add2(cdr(ap), cdr(bp)))
   }
-  let a = Ref::new(a)
-  let b = Ref::new(b)
+  let a = Ref::Ref(a)
+  let b = Ref::Ref(b)
   let mut r : Value = Nil
   while true {
     if a.val is Nil {

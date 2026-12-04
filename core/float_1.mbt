@@ -117,7 +117,7 @@ fn hipart_zerop(x : Value, nn : Value) -> Value raise {
 ///|
 /// The definition of FPPREC1 installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_fpprec1 : Ref[((Value, Value) -> Value raise)?] = Ref::new(
+let float__redefined_fpprec1 : Ref[((Value, Value) -> Value raise)?] = Ref::Ref(
   None,
 )
 
@@ -142,7 +142,7 @@ fn fpprec1(assign_var : Value, q : Value) -> Value raise {
 ///|
 /// The definition of BIGFLOAT-PREC installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_bigfloat_prec : Ref[((Value) -> Value raise)?] = Ref::new(
+let float__redefined_bigfloat_prec : Ref[((Value) -> Value raise)?] = Ref::Ref(
   None,
 )
 
@@ -158,7 +158,7 @@ fn bigfloat_prec(x : Value) -> Value raise {
 ///|
 /// The definition of BIGFLOATP installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_bigfloatp : Ref[((Value) -> Value raise)?] = Ref::new(None)
+let float__redefined_bigfloatp : Ref[((Value) -> Value raise)?] = Ref::Ref(None)
 
 ///|
 /// Tells you if you have a bigfloat object.  BUT, if it is a bigfloat, it
@@ -249,7 +249,7 @@ fn floattofp(x : Value) -> Value raise {
 ///|
 /// The definition of FP2FLO installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_fp2flo : Ref[((Value) -> Value raise)?] = Ref::new(None)
+let float__redefined_fp2flo : Ref[((Value) -> Value raise)?] = Ref::Ref(None)
 
 ///|
 /// Convert a bigfloat into a floating point number.
@@ -304,7 +304,7 @@ fn bcons(s : Value) -> Value raise {
 ///|
 /// The definition of $BFLOAT installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_bfloat : Ref[((Value) -> Value raise)?] = Ref::new(None)
+let float__redefined_bfloat : Ref[((Value) -> Value raise)?] = Ref::Ref(None)
 
 ///|
 fn d_bfloat(x : Value) -> Value raise {
@@ -1044,7 +1044,7 @@ fn fproot_sqrt(a : Value) -> Value raise {
 ///|
 /// The definition of TIMESBIGFLOAT installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_timesbigfloat : Ref[((Value) -> Value raise)?] = Ref::new(
+let float__redefined_timesbigfloat : Ref[((Value) -> Value raise)?] = Ref::Ref(
   None,
 )
 
@@ -1081,7 +1081,7 @@ fn timesbigfloat(h : Value) -> Value raise {
 ///|
 /// The definition of INVERTBIGFLOAT installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_invertbigfloat : Ref[((Value) -> Value raise)?] = Ref::new(
+let float__redefined_invertbigfloat : Ref[((Value) -> Value raise)?] = Ref::Ref(
   None,
 )
 

@@ -852,7 +852,7 @@ fn zn_primroot(n : Value, phi : Value, fs_phi : Value) -> Value raise {
 // Chinese Remainder Theorem
 
 ///|
-let numth__chinese_warned : Ref[Bool] = Ref::new(false)
+let numth__chinese_warned : Ref[Bool] = Ref::Ref(false)
 
 ///|
 /// `chinese` is deprecated in favour of `solve_congruences`.

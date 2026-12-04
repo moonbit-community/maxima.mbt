@@ -95,7 +95,7 @@ fn d_xml_sanitize(x : Value, strings~ : Value = Str("'\"<>&;#")) -> Value raise 
       "The value NIL is not of type CHARACTER when coercing to STRING",
     )
   }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in chars {
     let mut done = false
     for e in html_entities {

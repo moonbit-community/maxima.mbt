@@ -118,7 +118,7 @@ impl @cobyla.BfReal for BfCobylaValue with fn format_directive(a, d) {
       Fix(n) => AI(n.to_int())
       _ => return princ_to_string(a.0)
     }
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     let saved = @f2cl.output_hook.val
     @f2cl.output_hook.val = s => sb.write_string(s)
     @f2cl.fformat(6, [Dir("~" + body + "E")], [arg])
@@ -127,7 +127,7 @@ impl @cobyla.BfReal for BfCobylaValue with fn format_directive(a, d) {
   }
   let params : Array[Value] = []
   for p in body.split(",") {
-    let p = p.to_string()
+    let p = p.to_owned()
     params.push(
       if p == "" {
         Nil

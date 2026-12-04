@@ -228,7 +228,7 @@ fn bf_imag_value(b : Value) -> Value raise {
 ///|
 /// The definition of BIGFLOAT:BIGFLOAT installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let numeric__redefined_bigfloat : Ref[((Value, Value) -> Value raise)?] = Ref::new(
+let numeric__redefined_bigfloat : Ref[((Value, Value) -> Value raise)?] = Ref::Ref(
   None,
 )
 

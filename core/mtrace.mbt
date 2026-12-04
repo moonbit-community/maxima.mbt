@@ -1101,6 +1101,6 @@ fn init_mtrace() -> Unit raise {
   // The mfexpr+trace lambda calls `((funcall) hook args...)` through the
   // evaluator; make sure the CL function FUNCALL is callable by name.
   if !fboundp(q_funcall) {
-    defun(q_funcall, args => funcall(arg(args, 0), args[1:].to_array()))
+    defun(q_funcall, args => funcall(arg(args, 0), args[1:].to_owned()))
   }
 }

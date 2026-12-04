@@ -1808,7 +1808,7 @@ test "princ of a keyword omits the colon" {
 ///|
 test "output pipes" {
   let (_, tmp) = shell_command_output("mktemp")
-  let file = tmp.trim_end(chars="\n").to_string()
+  let file = tmp.trim_end(chars="\n").to_owned()
   let h = open_output_pipe("cat > '" + file + "'")
   assert_true(h >= 0)
   assert_true(pipe_write_string(h, "line 1\n"))

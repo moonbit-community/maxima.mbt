@@ -161,7 +161,7 @@ fn le__special_p(s : Symbol) -> Bool {
 ///|
 fn le__proclaim_special(s : Value) -> Unit {
   match s {
-    Sym(sy) => le__proclaimed.add(sy.name)
+    Sym(sy) => le__proclaimed.insert(sy.name)
     _ => ()
   }
 }

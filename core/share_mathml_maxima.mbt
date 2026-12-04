@@ -218,7 +218,7 @@ fn next_char() -> Value raise {
           Char(' '),
           Char('\n'),
           Char('\r'),
-          Char('\x0c'),
+          Char('\u{C}'),
         ]),
       ).truthy() {
       return c
@@ -261,7 +261,7 @@ fn get_atag(endc~ : Value = Nil) -> (Value, Value) raise {
   }
   let tag_attributes = share_mathml_maxima__split_string(
     share_mathml_maxima__str(str),
-    "\t \n\r\x0c",
+    "\t \n\r\u{C}",
   )
   let tag = car(tag_attributes)
   let attributes = mapcar(a => split_attribute(a), cdr(tag_attributes))
@@ -276,7 +276,7 @@ fn get_atag(endc~ : Value = Nil) -> (Value, Value) raise {
 /// characters not in BAG.
 fn share_mathml_maxima__split_string(s : String, bag : String) -> Value {
   let parts = Collector::new()
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut any = false
   for c in string_chars(s) {
     if bag.contains_char(c) {
@@ -324,7 +324,7 @@ fn dequotify(s : Value) -> Value raise {
   let first_char = chars[0]
   let last_char = chars[chars.length() - 1]
   if (first_char == '"' || first_char == '\'') && last_char == first_char {
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     for i in 1..<(chars.length() - 1) {
       sb.write_char(chars[i])
     }
@@ -374,7 +374,7 @@ fn get_token(endc~ : Value = Nil) -> Value raise {
           Char(' '),
           Char('\n'),
           Char('\r'),
-          Char('\x0c'),
+          Char('\u{C}'),
         ]),
       ).truthy() {
       break
@@ -460,7 +460,7 @@ fn share_mathml_maxima__str(x : Value) -> String raise {
 ///|
 /// (coerce list-of-characters 'string)
 fn share_mathml_maxima__coerce_string(l : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in l.iter() {
     sb.write_char(share_mathml_maxima__char(c))
   }

@@ -26,7 +26,7 @@ fn d_tex_displa(x : Value) -> Value raise {
     )
   }
   Str(
-    String::from_array(chars[0:n].to_array()) +
+    String::from_array(chars[0:n].to_owned()) +
     lstring(car(env)) +
     e +
     lstring(cdr(env)),

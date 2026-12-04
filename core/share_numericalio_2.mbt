@@ -83,7 +83,7 @@ fn share_numericalio__open_input(path : String, binary : Bool) -> Value raise {
           sym("utf-8")
         },
         prefix: b"",
-        buf: StringBuilder::new(),
+        buf: StringBuilder::StringBuilder(),
         output: false,
         text,
         closed: false,
@@ -747,7 +747,7 @@ fn read_struct_name_stem(file_name : Value) -> Value raise {
       '_'
     }
   })
-  let cs = if cs.length() > 32 { cs[0:32].to_array() } else { cs }
+  let cs = if cs.length() > 32 { cs[0:32].to_owned() } else { cs }
   if cs.length() == 0 || cs[0].is_ascii_digit() {
     Str("_" + chars_to_string(cs))
   } else {
@@ -1085,7 +1085,7 @@ fn scan_plain_number(s : Value, start : Value, end : Value) -> Value raise {
   if i != end {
     return Nil
   }
-  let text = cs[start:end].to_array()
+  let text = cs[start:end].to_owned()
   // MAKE-NUMBER puts +FLONUM-EXPONENT-MARKER+ in place of the exponent
   // marker, so that a number written with any marker is read as a flonum.
   match marker_index {
@@ -1194,13 +1194,13 @@ fn d_read_maxima_array(
 
 ///|
 /// The closure state of RESET-FOR-PARSE-NEXT-ELEMENT / PARSE-NEXT-ELEMENT.
-let share_numericalio__prev_token_sep_ch : Ref[Value] = Ref::new(Nil)
+let share_numericalio__prev_token_sep_ch : Ref[Value] = Ref::Ref(Nil)
 
 ///|
-let share_numericalio__sign : Ref[Value] = Ref::new(Nil)
+let share_numericalio__sign : Ref[Value] = Ref::Ref(Nil)
 
 ///|
-let share_numericalio__start_of_line : Ref[Value] = Ref::new(Nil)
+let share_numericalio__start_of_line : Ref[Value] = Ref::Ref(Nil)
 
 ///|
 fn reset_for_parse_next_element() -> Value raise {

@@ -482,7 +482,7 @@ fn vtk2d_points(arg1 : Value, arg2~ : Value = Nil) -> Value raise {
   let arrayx_name = get_arrayx_name()
   let arrayy_name = get_arrayy_name()
   let table_name = get_table_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   if share_draw_vtk__trim_key(key) != "" {
     set(
       q_ear_vtk_2dkey_counter,
@@ -664,7 +664,7 @@ fn vtk3d_parametric(
   let tmax = d_float(parmax)
   let mut tt = tmin
   let eps = num_div(num_sub(tmax, tmin), num_sub(nticks, Fix(1L)))
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let mut count = -1
   let mut lookup_table_name : Value = Nil
   let mut scalars : Value = Nil
@@ -827,7 +827,7 @@ fn vtk2d_parametric(
   let table_name = get_table_name()
   let tmin = d_float(parmin)
   let tmax = d_float(parmax)
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let b1 = bind(q_d_numer, t)
   defer unbind(b1)
   let eps = num_div(num_sub(tmax, tmin), num_sub(d_float(nticks), Fix(1L)))
@@ -980,7 +980,7 @@ fn vtk3d_parametric_surface(
   let actor_name = get_actor_name()
   let trans_name = get_trans_name()
   let filter_name = get_filter_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let mut scalars2_count = -1
   let mut scalars_count = -1
   let nx = to_int(xu_grid) + 1
@@ -1187,7 +1187,7 @@ fn vtk3d_explicit(
   let actor_name = get_actor_name()
   let trans_name = get_trans_name()
   let filter_name = get_filter_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let b = bind(q_d_numer, t)
   defer unbind(b)
   let mut count = -1
@@ -1319,7 +1319,7 @@ fn vtk2d_explicit(
   let arrayx_name = get_arrayx_name()
   let arrayy_name = get_arrayy_name()
   let table_name = get_table_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let b1 = bind(
     share_draw__q_plot_realpart,
     symval(share_draw__q_plot_realpart),
@@ -1541,7 +1541,7 @@ fn vtk3d_elevation_grid(
   let actor_name = get_actor_name()
   let trans_name = get_trans_name()
   let filter_name = get_filter_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let mut yi = num_add(fy0, fheight)
   let mut count = -1
   let mut scalars : Value = Nil
@@ -1689,7 +1689,7 @@ fn vtk3d_implicit(
   let actor_name = get_actor_name()
   let trans_name = get_trans_name()
   let filter_name = get_filter_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let mut scalars : Value = Nil
   let mut scalars2 : Value = Nil
   check_enhanced3d_model(Str("implicit"), share_draw_vtk__ints([0, 3, 99]))
@@ -1869,7 +1869,7 @@ fn vtk3d_tube(
   let filter_name = get_filter_name()
   let mapper_name = get_mapper_name()
   let actor_name = get_actor_name()
-  let str = StringBuilder::new()
+  let str = StringBuilder::StringBuilder()
   let mut count = -1
   let mut scalars : Value = Nil
   let mut scalars2 : Value = Nil
@@ -2349,7 +2349,7 @@ fn make_vtk_scene_3d(args : Value) -> Value raise {
     cons(get_option(q_d_allocation), symval(q_ear_allocations)),
   )
   |> ignore
-  let s = StringBuilder::new()
+  let s = StringBuilder::StringBuilder()
   s.write_string(objects)
   if num_gt(symval(q_ear_vtk_extract_counter), Fix(0L)) {
     s.write_string(lstring(scenebounds()))
@@ -2454,7 +2454,7 @@ fn draw_vtk(args : Value) -> Value raise {
   let gfn = share_draw__plot_temp_file(
     format(Nil, "maxout~d.py", [share_draw__getpid()]),
   )
-  let cmdstorage = StringBuilder::new()
+  let cmdstorage = StringBuilder::StringBuilder()
   // pull in required packages
   cmdstorage.write_string(
     share_draw_vtk__f("~a~%~a~%~%~a~%~a~%~%~a~%~%", [

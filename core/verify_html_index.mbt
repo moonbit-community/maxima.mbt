@@ -149,7 +149,7 @@ fn verify_html_index() -> Value raise {
       format(s, "~D ~A:~% ~{~S~^ ~}", [
         int(length(diffs)),
         Str(prefix_msg),
-        list(list_to_array(diffs)[0:displayed_length].to_array()),
+        list(list_to_array(diffs)[0:displayed_length].to_owned()),
       ])
       |> ignore
       if diff_length > max_display_length {

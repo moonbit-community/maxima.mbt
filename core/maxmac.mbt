@@ -93,7 +93,7 @@ fn mbinding_sub(
   function_name : Value,
   body : Value,
 ) -> Value raise {
-  let win = Ref::new(false)
+  let win = Ref::Ref(false)
   defer (if win.val { (munbind(variables) catch { _ => Nil }) |> ignore })
   mbind(variables, values, function_name) |> ignore
   win.val = true

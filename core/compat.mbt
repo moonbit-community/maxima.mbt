@@ -3,7 +3,7 @@
 ///|
 /// Make a symbol out of the printed representations of all args.
 fn symbolconc(args : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for s in args.iter() {
     match s {
       Fix(_) | Big(_) => sb.write_string(format_to_string("~d", [s]))

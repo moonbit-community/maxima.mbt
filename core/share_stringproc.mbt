@@ -544,7 +544,7 @@ fn share_stringproc__subseq(
 ) -> Value raise {
   let cs = share_stringproc__chars(str)
   let (s, e) = share_stringproc__bounds(cs.length(), start, end)
-  share_stringproc__str(cs[s:e].to_array())
+  share_stringproc__str(cs[s:e].to_owned())
 }
 
 ///|
@@ -753,8 +753,8 @@ fn share_stringproc__stable_sort(
     return a.copy()
   }
   let mid = a.length() / 2
-  let l = share_stringproc__stable_sort(a[0:mid].to_array(), less)
-  let r = share_stringproc__stable_sort(a[mid:].to_array(), less)
+  let l = share_stringproc__stable_sort(a[0:mid].to_owned(), less)
+  let r = share_stringproc__stable_sort(a[mid:].to_owned(), less)
   let out : Array[Value] = []
   let mut i = 0
   let mut j = 0
@@ -877,7 +877,7 @@ fn share_stringproc__open_output(
   @fs.write_bytes_to_file(path, prefix) catch {
     _ => raise share_stringproc__file_error(path, "Permission denied")
   }
-  let buf = StringBuilder::new()
+  let buf = StringBuilder::StringBuilder()
   let st : LStream = {
     input: "",
     pos: 0,
@@ -1007,7 +1007,7 @@ fn d_openr(file : Value, enc~ : Value = Nil) -> Value raise {
         path,
         enc: encoding_to_use,
         prefix: b"",
-        buf: StringBuilder::new(),
+        buf: StringBuilder::StringBuilder(),
         output: false,
         text,
         closed: false,
@@ -1035,7 +1035,7 @@ fn d_make_string_input_stream(
   let r = errset(() => {
     let cs = string_chars(lstring(str))
     let (s, e) = share_stringproc__bounds(cs.length(), start, end)
-    make_string_input_stream(chars_to_string(cs[s:e].to_array()))
+    make_string_input_stream(chars_to_string(cs[s:e].to_owned()))
   })
   match r {
     Some(v) if v.truthy() => v
@@ -1133,7 +1133,7 @@ fn share_stringproc__file_position(stream : Value, pos : Value?) -> Value raise 
         match f {
           Some(f) =>
             int(
-              share_stringproc__encode_chars(f.text[0:n].to_array(), f.enc).length(),
+              share_stringproc__encode_chars(f.text[0:n].to_owned(), f.enc).length(),
             )
           None => int(n)
         }
@@ -1169,7 +1169,7 @@ fn share_stringproc__file_position(stream : Value, pos : Value?) -> Value raise 
         }
         None => if p <= cs.length() { p } else { return Nil }
       }
-      st.pos = chars_to_string(cs[0:ci].to_array()).length()
+      st.pos = chars_to_string(cs[0:ci].to_owned()).length()
       st.unread.clear()
       t
     }
@@ -1819,7 +1819,7 @@ fn utf_8_m_char(len : Value, ol : Value) -> Value raise {
   if num_eq(len, int(1)) {
     Str(share_stringproc__code_char(car(ol)).to_string())
   } else {
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     let mut l = ol
     for _ in 0..<to_int(len) {
       if l is Nil {
@@ -1923,7 +1923,7 @@ fn d_smake(n : Value, mc : Value) -> Value raise {
     acc
   } else {
     let c = share_stringproc__chars(mc)[0]
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     for _ in 0..<share_stringproc__index(n) {
       sb.write_char(c)
     }
@@ -2055,10 +2055,10 @@ fn tokens(str : Value, test_ : Value, start : Value) -> Value raise {
     }
   }
   if pos2 < 0 {
-    cons(share_stringproc__str(cs[pos1:].to_array()), Nil)
+    cons(share_stringproc__str(cs[pos1:].to_owned()), Nil)
   } else {
     cons(
-      share_stringproc__str(cs[pos1:pos2].to_array()),
+      share_stringproc__str(cs[pos1:pos2].to_owned()),
       tokens(str, test_, int(pos2)),
     )
   }
@@ -2140,7 +2140,7 @@ fn split(str : Value, ds : Value, multiple_q~ : Value = t) -> Value raise {
     return list1(str)
   }
   let mut pos1 = to_int(pos1)
-  let mut ss = share_stringproc__str(s[0:pos1].to_array())
+  let mut ss = share_stringproc__str(s[0:pos1].to_owned())
   let mut lst : Value = Nil
   if !(multiple && lstring(ss) == "") {
     lst = cons(ss, lst)
@@ -2192,7 +2192,7 @@ fn d_simplode(li : Value, ds~ : Value = Str("")) -> Value raise {
     }
     acc
   } else {
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     while true {
       sb.write_string(lstring(d_sconcat(list1(car(li)))))
       li = cdr(li)
@@ -2286,7 +2286,7 @@ fn utf_8_sreverse(str : Value) -> Value raise {
     ol = rest
     m_chars = cons(utf_8_m_char(int(length(ch)), ch), m_chars)
   }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for s in m_chars.iter() {
     sb.write_string(lstring(s))
   }
@@ -2625,9 +2625,9 @@ fn ssubstfirst(
     let (_, _) = share_stringproc__bounds(cs.length(), pos, Nil)
     let (_, _) = share_stringproc__bounds(cs.length(), int(p + len), Nil)
     Str(
-      chars_to_string(cs[0:p].to_array()) +
+      chars_to_string(cs[0:p].to_owned()) +
       lstring(new_) +
-      chars_to_string(cs[p + len:].to_array()),
+      chars_to_string(cs[p + len:].to_owned()),
     )
   }
 }
@@ -2874,7 +2874,7 @@ fn utf_8_ssort(str : Value, test_~ : Value = q_clessp) -> Value raise {
       num_gt(a, b)
     }
   })
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for n in sorted {
     sb.write_string(lstring(d_unicode(n)))
   }
@@ -3014,7 +3014,7 @@ fn d_sinvertcase(
 ///|
 fn s_invert_case(str : Value) -> Value raise {
   let cs = share_stringproc__chars(str)
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in cs {
     sb.write_char(share_stringproc__lchar(c_invert_case(Char(c))))
   }

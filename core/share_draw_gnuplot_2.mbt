@@ -1357,7 +1357,7 @@ fn resolve_suggestions(largs : Value) -> Value raise {
 ///|
 /// Concatenation of the strings (nil counts as an empty sequence).
 fn share_draw__concat(parts : Array[Value]) -> Value {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for p in parts {
     match p {
       Str(s) => sb.write_string(s)
@@ -1952,7 +1952,7 @@ fn make_scene_3d(args : Value) -> Value raise {
 /// Macro WRITE-SUBARRAY: the elements of ARR (a vector), each followed by
 /// a space, then a newline.
 fn share_draw__write_subarray(arr : Array[Value], str : Value) -> Unit raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for z in arr {
     sb.write_string(format_to_string("~a ", [z]))
   }
@@ -1965,7 +1965,7 @@ fn share_draw__vec_data(v : Value) -> Array[Value] raise {
   match v {
     Vec(a) =>
       match a.fill {
-        Some(f) => a.data[0:f].to_array()
+        Some(f) => a.data[0:f].to_owned()
         None => a.data
       }
     _ => raise LispError::SimpleError("not a vector: " + princ_to_string(v))
@@ -1990,7 +1990,7 @@ fn share_draw__subseq(
       ".",
     )
   }
-  v[start:end].to_array()
+  v[start:end].to_owned()
 }
 
 ///|

@@ -35,10 +35,10 @@ fn float_properties__most_negative_normalized_float_exponent() -> Int32 {
 }
 
 ///|
-let float_properties__float_bits_warned : Ref[Bool] = Ref::new(false)
+let float_properties__float_bits_warned : Ref[Bool] = Ref::Ref(false)
 
 ///|
-let float_properties__bigfloat_bits_warned : Ref[Bool] = Ref::new(false)
+let float_properties__bigfloat_bits_warned : Ref[Bool] = Ref::Ref(false)
 
 ///|
 /// The once-only warning printed by a DEFMFUN with :deprecated-p.

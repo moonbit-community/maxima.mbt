@@ -144,7 +144,7 @@ fn expr_to_str(fun : Value) -> Value raise {
 ///|
 /// (concatenate 'string ...) of strings and lists of characters.
 fn plotdf__concat(parts : Array[Value]) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for p in parts {
     match p {
       Str(s) => sb.write_string(s)

@@ -139,7 +139,7 @@ fn minpack__debug(
     // fill-style conditional newlines, as SBCL's pretty printer does with
     // a line length of 80 (a line holds at most 79 characters).
     format(t, "f(~{~A~^, ~}) =~%", [minpack__section_list(x, xo)]) |> ignore
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     sb.write_char('[')
     let mut col = 1
     let items = minpack__cdr(val)

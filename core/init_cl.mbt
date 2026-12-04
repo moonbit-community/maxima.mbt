@@ -126,7 +126,7 @@ fn init_cl__getenv(name : String) -> Value raise {
 /// collapsing multiple consecutive slashes into a single slash.
 fn init_cl__combine_path(parts : Array[String]) -> String {
   let raw = parts.join("/")
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut prev_slash = false
   for c in raw {
     if c == '/' {
@@ -189,7 +189,7 @@ fn maxima_parse_dirstring(str : Value) -> Value raise {
   // The device and directory components of the pathname (POSIX: no device).
   let comps = s
     .split("/")
-    .map(v => v.to_string())
+    .map(v => v.to_owned())
     .filter(v => v != "")
     .collect()
   Str("/" + init_cl__combine_path(comps))
@@ -1327,13 +1327,13 @@ fn maxima_objdir_base() -> Value raise {
   if stringp(initial) && objdir == init_cl__str(initial) {
     // *MAXIMA-OBJDIR* has its default value: strip the last 3
     // subdirectories
-    let comps = path.split("/").map(v => v.to_string()).collect()
+    let comps = path.split("/").map(v => v.to_owned()).collect()
     // comps ends with "" (trailing slash); drop the 3 directories before it
-    let dirs = comps[0:comps.length() - 1].to_array()
+    let dirs = comps[0:comps.length() - 1].to_owned()
     let keep = if dirs.length() > 3 {
-      dirs[0:dirs.length() - 3].to_array()
+      dirs[0:dirs.length() - 3].to_owned()
     } else {
-      dirs[0:1].to_array()
+      dirs[0:1].to_owned()
     }
     Str(keep.join("/") + "/")
   } else {

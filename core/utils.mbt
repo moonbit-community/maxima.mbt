@@ -131,7 +131,7 @@ fn prefixp(prefix : Value, sequence : Value, test_? : Value) -> Value raise {
       Str(str) => str.iter().map(c => Value::Char(c)).collect()
       Vec(a) =>
         match a.fill {
-          Some(f) => a.data[0:f].to_array()
+          Some(f) => a.data[0:f].to_owned()
           None => a.data
         }
       _ => list_to_array(s)

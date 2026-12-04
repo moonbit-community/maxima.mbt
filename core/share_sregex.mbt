@@ -258,7 +258,7 @@ fn share_sregex__read_escaped_number(
   n : Int32,
 ) -> (Value, Int32)? raise {
   let mut i = i
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   while i < n && share_sregex__ascii_digit_p(share_sregex__char(s, i)) {
     sb.write_char(s[i])
     i += 1
@@ -304,7 +304,7 @@ fn share_sregex__read_posix_char_class(
   n : Int32,
 ) -> (Value, Int32) raise {
   let mut i = i
-  let r = StringBuilder::new()
+  let r = StringBuilder::StringBuilder()
   let mut negp = false
   while true {
     if i >= n {
@@ -484,8 +484,8 @@ fn share_sregex__read_nums(
   n : Int32,
 ) -> (Value, Value, Int32) raise {
   let mut i = i
-  let p = StringBuilder::new()
-  let q = StringBuilder::new()
+  let p = StringBuilder::StringBuilder()
+  let q = StringBuilder::StringBuilder()
   let mut reading = 1
   while true {
     if i >= n {
@@ -880,7 +880,7 @@ fn share_sregex__match_loop(
     if backref.truthy() {
       let a = to_int(car(backref))
       let b = to_int(cdr(backref))
-      share_sregex__string_match(s[a:b].to_array(), s, i, ctx.n, sk, fk)
+      share_sregex__string_match(s[a:b].to_owned(), s, i, ctx.n, sk, fk)
     } else {
       sk(i)
     }
@@ -1169,7 +1169,7 @@ fn share_sregex__replace_aux(
   n : Int32,
   backrefs : Value,
 ) -> String raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut i = 0
   while true {
     if i >= n {
@@ -1239,7 +1239,7 @@ fn share_sregex__pregexp_replace_star(
   let n = string_length(lstring(str))
   let insc = share_stringproc__chars(ins)
   let mut i = 0
-  let r = StringBuilder::new()
+  let r = StringBuilder::StringBuilder()
   while true {
     if i >= n {
       return Str(r.to_string())
@@ -1265,7 +1265,7 @@ fn share_sregex__pregexp_replace_star(
 ///|
 fn share_sregex__pregexp_quote(s : Value) -> Value raise {
   let cs = share_stringproc__chars(s)
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in cs {
     if ['\\', '.', '?', '*', '+', '|', '^', '$', '[', ']', '{', '}', '(', ')'].contains(
         c,

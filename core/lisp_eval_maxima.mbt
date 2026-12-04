@@ -243,10 +243,10 @@ fn le__register_maxima_support() -> Unit {
         let n = nreq.min(nargs)
         let keys = defmfun_keywords(
           pretty,
-          list(args[n:].to_array()),
+          list(args[n:].to_owned()),
           maxima_keywords,
         )
-        le__funcall(implv, args[0:n].to_array() + list_to_array(keys))
+        le__funcall(implv, args[0:n].to_owned() + list_to_array(keys))
       } else {
         le__funcall(implv, args)
       }

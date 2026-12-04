@@ -681,7 +681,7 @@ fn flonum_eval(op : Value, z : Value) -> Value raise {
 ///|
 /// The definition of BIG-FLOAT-EVAL installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let trigi__redefined_big_float_eval : Ref[((Value, Value) -> Value raise)?] = Ref::new(
+let trigi__redefined_big_float_eval : Ref[((Value, Value) -> Value raise)?] = Ref::Ref(
   None,
 )
 

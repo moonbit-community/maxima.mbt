@@ -57,7 +57,7 @@ fn fpscan(lft : Value, rt : Value, exp_ : Value) -> Value raise {
 ///|
 /// The definition of DIM-BIGFLOAT installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_dim_bigfloat : Ref[((Value, Value) -> Value raise)?] = Ref::new(
+let float__redefined_dim_bigfloat : Ref[((Value, Value) -> Value raise)?] = Ref::Ref(
   None,
 )
 
@@ -180,7 +180,7 @@ fn fpformat(l0 : Value) -> Value raise {
 ///|
 /// `(format nil "~{~A~}" list)`
 fn float__concat(l : Value) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for x in l.iter() {
     sb.write_string(princ_to_string(x))
   }
@@ -212,7 +212,7 @@ fn float__make_list(n : Int32, x : Value) -> Value {
 
 ///|
 fn float__zeros(n : Int32) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for _ in 0..<n {
     sb.write_char('0')
   }
@@ -624,7 +624,7 @@ fn bfloat_format_g(
 ///|
 /// The definition of BIGFLOAT2RAT installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_bigfloat2rat : Ref[((Value) -> Value raise)?] = Ref::new(
+let float__redefined_bigfloat2rat : Ref[((Value) -> Value raise)?] = Ref::Ref(
   None,
 )
 
@@ -672,7 +672,7 @@ fn bigfloat2rat(x0 : Value) -> Value raise {
 ///|
 /// The definition of FPRATION1 installed by
 /// share/numeric/decfp-core.lisp, which redefines it when loaded.
-let float__redefined_fpration1 : Ref[((Value) -> Value raise)?] = Ref::new(None)
+let float__redefined_fpration1 : Ref[((Value) -> Value raise)?] = Ref::Ref(None)
 
 ///|
 fn fpration1(x : Value) -> Value raise {

@@ -186,7 +186,7 @@ fn caddddr(x : Value) -> Value raise {
 ///|
 /// `(compress lst)  -->  (implode lst)`: the string of a list of characters.
 fn compress(m : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in m.iter() {
     match c {
       Char(ch) => sb.write_char(ch)

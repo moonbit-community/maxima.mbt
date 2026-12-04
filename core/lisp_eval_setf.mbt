@@ -115,14 +115,14 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
               },
             ) =>
               return {
-                args: args[1:].to_array(),
+                args: args[1:].to_owned(),
                 access: a => {
                   list_star(
                     [sym("apply"), list2(sym("function"), sym("aref"))] + a,
                   )
                 },
                 store: (a, v) => {
-                  let lead = a[0:a.length() - 1].to_array()
+                  let lead = a[0:a.length() - 1].to_owned()
                   list_star(
                     [sym("apply"), list2(sym("function"), sym("si::setaref"))] +
                     lead +
@@ -180,7 +180,7 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
             access: a => {
               list4(
                 sym("getf"),
-                (inner.access)(a[0:ni].to_array()),
+                (inner.access)(a[0:ni].to_owned()),
                 a[ni],
                 if a.length() > ni + 1 {
                   a[ni + 1]
@@ -191,7 +191,7 @@ fn le__place(place : Value, env : LeEnv) -> LePlace raise {
             },
             store: (a, v) => {
               let g = le__gensym("new")
-              let ia = a[0:ni].to_array()
+              let ia = a[0:ni].to_owned()
               list4(
                 sym("let"),
                 list1(list2(g, v)),
@@ -497,7 +497,7 @@ fn le__m_remf(form : Value, env : LeEnv) -> Value raise {
 fn le__m_shiftf(form : Value, env : LeEnv) -> Value raise {
   let items = list_to_array(cdr(form))
   let newval = items[items.length() - 1]
-  let places = items[0:items.length() - 1].to_array()
+  let places = items[0:items.length() - 1].to_owned()
   let binds = []
   let ps : Array[(LePlace, Array[Value])] = []
   let olds = []

@@ -48,7 +48,7 @@ pub fn cli_main(args : Array[String]) -> Int32 {
     }
     init_cl__set_application_args(
       if args.length() > 0 {
-        args[1:].to_array()
+        args[1:].to_owned()
       } else {
         []
       },

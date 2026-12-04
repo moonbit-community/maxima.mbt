@@ -76,7 +76,7 @@ fn share_readfile__get_link_element_index(e : Value) -> Value raise {
 
 ///|
 fn share_readfile__whitespace(c : Char) -> Bool {
-  c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\x0C'
+  c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\u{C}'
 }
 
 ///|
@@ -94,7 +94,7 @@ fn share_readfile__read_token(s : String, pos : Int32) -> (Value, Int32) raise {
   if i >= n {
     raise LispError::SimpleError("end of file on string input stream")
   }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   while i < n && !share_readfile__whitespace(chars[i]) {
     sb.write_char(chars[i])
     i = i + 1
@@ -122,7 +122,7 @@ fn process_line(l : Value) -> Value raise {
   let ex : Value = if p3 >= chars.length() {
     Nil
   } else {
-    Str(String::from_array(chars[p3:].to_array()))
+    Str(String::from_array(chars[p3:].to_owned()))
   }
   let ty_name = invert_case(symbol_name(ty))
   list([
@@ -143,7 +143,7 @@ fn process_line(l : Value) -> Value raise {
 fn share_readfile__readfile(filename : Value) -> Value raise {
   let mut a = list1(list1(q_mlist))
   let text = read_file(lstring(print_invert_case(stripdollar(filename))))
-  let lines = text.split("\n").map(x => x.to_string()).to_array()
+  let lines = text.split("\n").map(x => x.to_owned()).to_array()
   // a final newline does not start another line
   if lines.length() > 0 && lines[lines.length() - 1] == "" {
     lines.pop() |> ignore

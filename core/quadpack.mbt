@@ -876,7 +876,7 @@ fn quadpack__defmfun(
       }
       found
     })
-    impl_(args[0:nreq].to_array(), vals)
+    impl_(args[0:nreq].to_owned(), vals)
   })
 }
 

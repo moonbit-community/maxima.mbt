@@ -256,7 +256,7 @@ fn ShareUnicodedataReader::skip_ws(self : ShareUnicodedataReader) -> Unit {
       while self.i < self.cs.length() && self.cs[self.i] != '\n' {
         self.i += 1
       }
-    } else if c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\x0c' {
+    } else if c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\u{C}' {
       self.i += 1
     } else {
       break
@@ -266,7 +266,7 @@ fn ShareUnicodedataReader::skip_ws(self : ShareUnicodedataReader) -> Unit {
 
 ///|
 fn ShareUnicodedataReader::token_text(self : ShareUnicodedataReader) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   while self.i < self.cs.length() {
     let c = self.cs[self.i]
     if " \t\n\r()'\";".contains_char(c) {

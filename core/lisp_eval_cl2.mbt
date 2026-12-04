@@ -384,7 +384,7 @@ fn le__coerce_condition(a : Array[Value], default_type : String) -> Value raise 
   let d = le__arg(a, 0)
   match d {
     Str(fmt) => {
-      let args = a[1:].to_array()
+      let args = a[1:].to_owned()
       let msg = format_to_string(fmt, args)
       make_struct("si::condition", [
         sym(default_type),
@@ -394,7 +394,7 @@ fn le__coerce_condition(a : Array[Value], default_type : String) -> Value raise 
       ])
     }
     Sym(s) => {
-      let initargs = list(a[1:].to_array())
+      let initargs = list(a[1:].to_owned())
       let msg = match getf(initargs, sym(":format-control")) {
         Str(fmt) =>
           format_to_string(
@@ -574,7 +574,7 @@ fn le__warn(a : Array[Value]) -> Value raise {
 ///|
 fn le__register_conditions() -> Unit {
   le__def("error", a => le__lisp_error(a))
-  le__def("cerror", a => le__lisp_error(a[1:].to_array()))
+  le__def("cerror", a => le__lisp_error(a[1:].to_owned()))
   le__def("warn", a => le__warn(a))
   le__def("signal", a => {
     let c = le__coerce_condition(a, "simple-condition")
@@ -1055,7 +1055,7 @@ fn le__register_arrays() -> Unit {
     let x = le__arg(a, 0)
     match x {
       Str(s) => Char(char_at(s, le__int(le__arg(a, 1))))
-      _ => aref(x, a[1:].to_array().map(i => to_int(i) catch { _ => 0 }))
+      _ => aref(x, a[1:].to_owned().map(i => to_int(i) catch { _ => 0 }))
     }
   })
   le__def("svref", a => aref1(le__arg(a, 0), le__int(le__arg(a, 1))))
@@ -1069,7 +1069,7 @@ fn le__register_arrays() -> Unit {
     let x = le__arg(a, 0)
     let v = a[a.length() - 1]
     let idx = a[1:a.length() - 1]
-      .to_array()
+      .to_owned()
       .map(i => to_int(i) catch { _ => 0 })
     aset(x, idx, v) |> ignore
     v
@@ -1163,7 +1163,7 @@ fn le__register_symbols() -> Unit {
     match (le__arg(a, 0), v) {
       (Sym(s), Func(lf)) => {
         s.func = Some(lf)
-        le__interpreted_defuns.add(s.id)
+        le__interpreted_defuns.insert(s.id)
       }
       (Sym(s), Nil) => s.func = None
       (n, _) => le__install_function(n, v)
@@ -1353,7 +1353,7 @@ fn le__open(a : Array[Value]) -> Value raise {
           Str(path),
         )
       }
-      let buf = StringBuilder::new()
+      let buf = StringBuilder::StringBuilder()
       buf.write_string(prefix)
       let st : LStream = {
         input: "",
@@ -1460,7 +1460,7 @@ fn le__register_streams() -> Unit {
     let cs = string_chars(s)
     let (st, en) = le__start_end(a, 2, cs.length())
     write_string(
-      chars_to_string(cs[st:en].to_array()),
+      chars_to_string(cs[st:en].to_owned()),
       stream=le__stream_arg(a, 1),
     )
     le__arg(a, 0)
@@ -1573,7 +1573,7 @@ fn le__register_streams() -> Unit {
     } else {
       cs.length()
     }
-    make_string_input_stream(chars_to_string(cs[st:en].to_array()))
+    make_string_input_stream(chars_to_string(cs[st:en].to_owned()))
   })
   le__def("streamp", a => le__bool(streamp(le__arg(a, 0))))
   le__def("input-stream-p", a => {
@@ -1632,12 +1632,12 @@ fn le__register_streams() -> Unit {
         le__funcall(
           ctl,
           [if dest is Nil { make_string_output_stream() } else { dest }] +
-          a[2:].to_array(),
+          a[2:].to_owned(),
         )
         |> ignore
         Nil
       }
-      _ => format(dest, le__str(ctl), a[2:].to_array())
+      _ => format(dest, le__str(ctl), a[2:].to_owned())
     }
   })
   le__def("probe-file", a => {
@@ -1676,7 +1676,7 @@ fn le__register_streams() -> Unit {
     let parts = d
       .split("/")
       .to_array()
-      .map(x => x.to_string())
+      .map(x => x.to_owned())
       .filter(x => x != "")
     cons(
       sym(if d.has_prefix("/") { ":absolute" } else { ":relative" }),
@@ -1690,7 +1690,7 @@ fn le__register_streams() -> Unit {
     }
     let dir = match le__kwarg(a, 0, ":directory") {
       Some(Cons({ car: kind, cdr: parts, })) => {
-        let sb = StringBuilder::new()
+        let sb = StringBuilder::StringBuilder()
         if kind is Sym({ name: ":absolute", .. }) {
           sb.write_string("/")
         }
@@ -1754,13 +1754,13 @@ fn le__register_streams() -> Unit {
 ///|
 fn le__register_eval() -> Unit {
   le__def("eval", a => le__eval_toplevel(le__arg(a, 0)))
-  le__def("funcall", a => le__funcall(le__arg(a, 0), a[1:].to_array()))
+  le__def("funcall", a => le__funcall(le__arg(a, 0), a[1:].to_owned()))
   le__def("apply", a => {
     if a.length() == 0 {
       return le__error("apply: too few arguments")
     }
     let spread = list_to_array(a[a.length() - 1])
-    let lead = if a.length() > 2 { a[1:a.length() - 1].to_array() } else { [] }
+    let lead = if a.length() > 2 { a[1:a.length() - 1].to_owned() } else { [] }
     le__funcall(le__arg(a, 0), lead + spread)
   })
   le__def("values", a => le__values(a))

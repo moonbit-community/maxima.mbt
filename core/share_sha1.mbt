@@ -290,7 +290,7 @@ fn share_sha1__return(h : Value, rtype : Value, name : String) -> Value raise {
     }
     acc
   } else if equal(rtype, q_d_string) {
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     for x in h.iter() {
       sb.write_string(share_cryptools__hex(x, 8))
     }

@@ -146,7 +146,7 @@ fn transs__print(sb : StringBuilder, x : Value, pretty~ : Bool = false) -> Unit 
 ///|
 /// The flat printed representation of X.
 fn transs__flat(x : Value, pretty~ : Bool = true) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   transs__print(sb, x, pretty~)
   sb.to_string()
 }
@@ -222,7 +222,7 @@ fn transs__pprint(sb : StringBuilder, x : Value, col : Int32) -> Unit {
 ///|
 /// `(prin1 x stream)` with *PRINT-PRETTY* PRETTY, in Maxima io syntax.
 fn transs__prin1(x : Value, stream : Value, pretty : Bool) -> Unit {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   if pretty {
     transs__pprint(sb, x, 0)
   } else {

@@ -41,7 +41,7 @@ fn real01p(x : Value) -> Value raise {
 /// or 'Dark blue', all meaning darkblue.
 fn atom_to_downcased_string(val : Value) -> Value raise {
   let s = string_downcase(string_trim("\"", char_list_to_string(mstring(val))))
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in s {
     let n = c.to_int()
     if n != 32 && n != 45 && n != 95 {

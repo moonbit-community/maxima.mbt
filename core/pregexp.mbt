@@ -892,7 +892,7 @@ fn pregexp__match_loop(
     if backref.truthy() {
       let a = pregexp__int(car(backref))
       let b = pregexp__int(cdr(backref))
-      pregexp__string_match(s[a:b].to_array(), s, i, ctx.n, sk, fk)
+      pregexp__string_match(s[a:b].to_owned(), s, i, ctx.n, sk, fk)
     } else {
       sk(i)
     }
@@ -1099,7 +1099,7 @@ fn pregexp__subseq(s : Array[Char], a : Int32, b : Int32) -> String raise {
       "The bounding indices \{a} and \{b} are bad for a sequence of length \{s.length()}.",
     )
   }
-  chars_to_string(s[a:b].to_array())
+  chars_to_string(s[a:b].to_owned())
 }
 
 ///|
@@ -1109,7 +1109,7 @@ fn pregexp__replace_aux(
   n : Int32,
   backrefs : Value,
 ) -> String raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let mut i = 0
   while true {
     if i >= n {
@@ -1517,7 +1517,7 @@ fn rx_pregexp_replace_star(
   let insc = pregexp__chars(ins)
   let ins_len = insc.length()
   let mut i = 0
-  let r = StringBuilder::new()
+  let r = StringBuilder::StringBuilder()
   while true {
     // i = index in str to start replacing from
     // r = already calculated prefix of answer
@@ -1544,7 +1544,7 @@ fn rx_pregexp_replace_star(
 ///|
 fn rx_pregexp_quote(s : Value) -> Value raise {
   let cs = pregexp__chars(s)
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in cs {
     if ['\\', '.', '?', '*', '+', '|', '^', '$', '[', ']', '{', '}', '(', ')'].contains(
         c,

@@ -135,7 +135,7 @@ fn le__seq_elems(s : Value) -> Array[Value] raise {
         Some(f) => f
         None => v.data.length()
       }
-      v.data[0:n].to_array()
+      v.data[0:n].to_owned()
     }
     _ => {
       le__error("not a sequence: " + prin1_to_string(s)) |> ignore
@@ -261,7 +261,7 @@ fn le__register_cl_lists() -> Unit {
           Some(f) => f
           None => v.data.length()
         }
-        let r = v.data[0:n].to_array().rev()
+        let r = v.data[0:n].to_owned().rev()
         for i in 0..<n {
           v.data[i] = r[i]
         }
@@ -607,7 +607,7 @@ fn le__map_lists(
   collect : Bool,
 ) -> Value raise {
   let f = le__arg(a, 0)
-  let ls = a[1:].to_array()
+  let ls = a[1:].to_owned()
   let r = Collector::new()
   if ls.length() == 1 {
     let mut l = ls[0]
@@ -762,7 +762,7 @@ fn le__register_cl_sequences() -> Unit {
     let elems0 = le__seq_elems(s)
     let (st, en) = le__start_end(a, 2, elems0.length())
     let elems = elems0[st:en]
-      .to_array()
+      .to_owned()
       .map(x => le__apply_key(key, x) catch { _ => x })
     let init = le__kwarg(a, 2, ":initial-value")
     if from_end {
@@ -800,7 +800,7 @@ fn le__register_cl_sequences() -> Unit {
   })
   le__def("every", a => {
     let f = le__arg(a, 0)
-    let seqs = a[1:].to_array().map(s => le__seq_elems(s) catch { _ => [] })
+    let seqs = a[1:].to_owned().map(s => le__seq_elems(s) catch { _ => [] })
     let n = seqs.fold(
       init=if seqs.length() == 0 { 0 } else { seqs[0].length() },
       (m, s) => m.min(s.length()),
@@ -814,7 +814,7 @@ fn le__register_cl_sequences() -> Unit {
   })
   le__def("some", a => {
     let f = le__arg(a, 0)
-    let seqs = a[1:].to_array().map(s => le__seq_elems(s) catch { _ => [] })
+    let seqs = a[1:].to_owned().map(s => le__seq_elems(s) catch { _ => [] })
     let n = seqs.fold(
       init=if seqs.length() == 0 { 0 } else { seqs[0].length() },
       (m, s) => m.min(s.length()),
@@ -832,7 +832,7 @@ fn le__register_cl_sequences() -> Unit {
   le__def("map", a => {
     let ty = le__arg(a, 0)
     let f = le__arg(a, 1)
-    let seqs = a[2:].to_array().map(s => le__seq_elems(s) catch { _ => [] })
+    let seqs = a[2:].to_owned().map(s => le__seq_elems(s) catch { _ => [] })
     let n = seqs.fold(
       init=if seqs.length() == 0 { 0 } else { seqs[0].length() },
       (m, s) => m.min(s.length()),
@@ -852,7 +852,7 @@ fn le__register_cl_sequences() -> Unit {
   le__def("map-into", a => {
     let target = le__arg(a, 0)
     let f = le__arg(a, 1)
-    let seqs = a[2:].to_array().map(s => le__seq_elems(s) catch { _ => [] })
+    let seqs = a[2:].to_owned().map(s => le__seq_elems(s) catch { _ => [] })
     let tl = le__seq_elems(target).length()
     let n = seqs.fold(init=tl, (m, s) => m.min(s.length()))
     for i in 0..<n {
@@ -868,7 +868,7 @@ fn le__register_cl_sequences() -> Unit {
   le__def("stable-sort", a => le__sort(a))
   le__def("merge", a => {
     let elems = le__seq_elems(le__arg(a, 1)) + le__seq_elems(le__arg(a, 2))
-    let sorted = le__sort([list(elems), le__arg(a, 3)] + a[4:].to_array())
+    let sorted = le__sort([list(elems), le__arg(a, 3)] + a[4:].to_owned())
     le__coerce(sorted, le__arg(a, 0))
   })
   le__def("fill", a => {
@@ -1086,7 +1086,7 @@ fn le__sort(a : Array[Value]) -> Value raise {
         Some(f) => f
         None => v.data.length()
       }
-      let sorted = sort_array(v.data[0:n].to_array(), lt)
+      let sorted = sort_array(v.data[0:n].to_owned(), lt)
       for i in 0..<n {
         v.data[i] = sorted[i]
       }
@@ -1235,7 +1235,7 @@ fn le__register_cl_numbers() -> Unit {
     let (st, en) = le__start_end(a, 1, chars.length())
     let radix = le__int(le__kwarg_or(a, 1, ":radix", Fix(10L)))
     let junk = le__kwarg_or(a, 1, ":junk-allowed", Nil).truthy()
-    let sub = chars_to_string(chars[st:en].to_array())
+    let sub = chars_to_string(chars[st:en].to_owned())
     match parse_integer(sub, radix~) {
       Some(n) => le__values([n, int(en)])
       None =>
@@ -1253,7 +1253,7 @@ fn le__register_cl_numbers() -> Unit {
             i += 1
           }
           match
-            parse_integer(chars_to_string(chars[start:i].to_array()), radix~) {
+            parse_integer(chars_to_string(chars[start:i].to_owned()), radix~) {
             Some(n) => le__values([n, int(i)])
             None => le__values([Nil, int(i)])
           }

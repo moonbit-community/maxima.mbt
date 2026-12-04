@@ -54,7 +54,7 @@ fn mload__parse(s : String) -> Mload__Path {
 
 ///|
 fn mload__namestring(p : Mload__Path) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   if p.abs {
     sb.write_string("/")
   }
@@ -178,7 +178,7 @@ fn mload__cwd() -> String {
 ///|
 /// The absolute directory namestring for a parsed directory part.
 fn mload__dir_string(abs : Bool, dirs : Array[String]) -> String {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   if abs {
     sb.write_string("/")
   } else {
@@ -319,7 +319,7 @@ fn mload__opt_wild(s : String?) -> Bool {
 ///|
 /// COMBINE-PATH (cl-info.lisp): join path components with "/".
 fn mload__combine_path(parts : Array[Value]) -> String raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for i = 0; i < parts.length(); i = i + 1 {
     let s = mload__str(parts[i])
     if i > 0 && !sb.to_string().has_suffix("/") {
@@ -1714,7 +1714,7 @@ fn new_file_search(name : Value, template : Value) -> Value raise {
       let arr = list_to_array(pathnames).map(v => lstring(v))
       arr.sort()
       if arr.length() != 1 {
-        let sb = StringBuilder::new()
+        let sb = StringBuilder::StringBuilder()
         sb.write_string(
           "More than one file matches.  Selecting the first file from:",
         )

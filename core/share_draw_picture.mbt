@@ -71,7 +71,7 @@ fn share_draw_picture__data(v : Value) -> Array[Value] raise {
   match v {
     Vec(a) =>
       match a.fill {
-        Some(f) => a.data[0:f].to_array()
+        Some(f) => a.data[0:f].to_owned()
         None => a.data
       }
     _ => raise LispError::SimpleError("not a vector: " + princ_to_string(v))
@@ -380,7 +380,7 @@ fn extract_r_g_b_bits(
 ///|
 /// A character of the XPM reader's whitespace (comma included).
 fn share_draw_picture__whitespace(c : Char) -> Bool {
-  c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == ',' || c == '\x0c'
+  c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == ',' || c == '\u{C}'
 }
 
 ///|
@@ -455,7 +455,7 @@ fn share_draw_picture__read(
     }
   }
   if first == '"' {
-    let sb = StringBuilder::new()
+    let sb = StringBuilder::StringBuilder()
     while true {
       match read_char(stream=f, eof_value=Nil) {
         Char('"') => break
@@ -480,7 +480,7 @@ fn share_draw_picture__read(
     }
     return Str(sb.to_string())
   }
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   sb.write_char(first)
   while true {
     match read_char(stream=f, eof_value=Nil) {
@@ -516,7 +516,7 @@ fn read_colour(f : Value) -> Value raise {
       // We have encountered an RGB color in hexadecimal format. Return a
       // list of two elements comprising packed rgb bits and alpha = 255
       // (fully opaque color).
-      let sb = StringBuilder::new()
+      let sb = StringBuilder::StringBuilder()
       let mut ndigits = 0
       while true {
         match read_char(stream=f, eof_value=Nil) {
@@ -565,7 +565,7 @@ fn read_colour(f : Value) -> Value raise {
         } else {
           let s = lstring(color_table_value)
           color_bits = match
-            parse_integer(s.view(start_offset=1).to_string(), radix=16) {
+            parse_integer(s.view(start_offset=1).to_owned(), radix=16) {
             Some(v) => v
             None => raise LispError::SimpleError("parse-integer: junk in " + s)
           }
@@ -579,7 +579,7 @@ fn read_colour(f : Value) -> Value raise {
 
 ///|
 fn read_charspec(f : Value, cnt : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for _ in 0..<to_int(cnt) {
     match read_char(stream=f, eof_value=Nil) {
       Char(c) => sb.write_char(c)

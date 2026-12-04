@@ -1305,7 +1305,7 @@ fn replace_substring(
   let s = lstring(string_)
   let p = lstring(part)
   let r = lstring(replacement)
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   let chars = s.to_array()
   let pchars = p.to_array()
   let n = chars.length()

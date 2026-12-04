@@ -771,7 +771,7 @@ fn primep(n : Value) -> Value raise {
 /// The first K primes, as a list.
 fn ifactor__bases(k : Int32) -> Value {
   let ps : Array[Int64] = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]
-  list(ps[0:k].to_array().map(p => Fix(p)))
+  list(ps[0:k].to_owned().map(p => Fix(p)))
 }
 
 ///|

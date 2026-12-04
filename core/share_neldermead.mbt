@@ -213,7 +213,7 @@ fn neldermead__dimension(s : Value) -> Int32 raise {
 ///|
 /// PRINT-OBJECT of an NM-SIMPLEX.
 fn neldermead__print_simplex(s : Value) -> String raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   sb.write_string("#<NM-SIMPLEX")
   let level = symval(q_ear_verbose_level)
   if eql(level, Fix(2L)) {

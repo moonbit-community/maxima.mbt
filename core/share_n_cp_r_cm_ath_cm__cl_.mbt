@@ -414,7 +414,7 @@ fn mpr_at_difference(mexpress : Value) -> Value raise {
 /// COERCE of a list of characters and strings to a string: CL signals a
 /// type error for the strings.
 fn share_prmathml__coerce_chars(l : Value) -> Value raise {
-  let sb = StringBuilder::new()
+  let sb = StringBuilder::StringBuilder()
   for c in l.iter() {
     match c {
       Char(ch) => sb.write_char(ch)

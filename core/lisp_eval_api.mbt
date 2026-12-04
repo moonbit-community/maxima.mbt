@@ -230,14 +230,14 @@ fn le__prelude_macros() -> Set[String] {
     None => {
       let s : Set[String] = Set::new()
       for line in le__prelude.split("\n") {
-        let l = line.to_string()
+        let l = line.to_owned()
         if l.has_prefix("(defmacro ") {
           let rest = l.substring(start=10)
           let name = match rest.find(" ") {
             Some(i) => rest.substring(end=i)
             None => rest
           }
-          s.add(name)
+          s.insert(name)
         }
       }
       le__prelude_macro_names.val = Some(s)
